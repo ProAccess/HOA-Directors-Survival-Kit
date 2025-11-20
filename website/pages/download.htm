@@ -1,0 +1,632 @@
+<html>
+<head>
+<title> Files Download </title>
+<meta NAME="robots" content="index, follow">
+<meta NAME="description" CONTENT="Computer Software and materials for producing customized Homeowners Association handbooks and management tools -- a 'Must-Have' for associations.">
+<meta NAME="keywords" CONTENT="homeowners association software, ProAccess">
+<meta HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<link rel="stylesheet" href="../style_sheet_norm">
+<link rel="icon" href="/images/favicon_kit.ico" type="image/x-icon" />
+<link rel="shortcut icon" href="/images/favicon_kit.ico" type="image/x-icon" />
+
+<script language="JavaScript">
+
+// initialize the value of "browser"
+var browser = "";
+var bName = navigator.appName;
+var bVersion = parseInt(navigator.appVersion);
+
+// check for Netscape
+if (bName == "Netscape") {
+	browser = "ns" + bVersion;
+} else {
+	// check for MSIE
+	if (bName == "Microsoft Internet Explorer") {
+		if (bVersion >= 4) {
+			browser = "ie" + bVersion;
+		} else {
+			browser = "ie3";
+		}
+ 	}
+}
+
+//Cookie facility
+var docCookie = document.cookie // Make easier for user by saving info for auto-entry later
+docCookie = equalIn(nameOut(docCookie))
+var numFields = 25	// Init array
+var numYrs = 2	// Persistence
+var parms = new createArray(numFields)
+if (docCookie != null && docCookie != '') { // get cookie, if exists
+	arraySubParms(docCookie)
+}
+
+function initFields() {		// Init forms fields from retrieved values
+	numFields=document.formDownload.length
+	if (docCookie != null && docCookie != '') { // get cookie, if exists
+		initField("organization"); 
+		initField("typeOrg"); initField("units"); initField("state");
+		initField("realname"); initField("positionID"); initField("email"); initField("howFound");
+		if (""+parms["typeNum"] >= "") {
+			document.formDownload.type.options.selectedIndex=parseInt(parms["typeNum"]);
+			document.formDownload.typeNum.value=""+parms["typeNum"];
+		}
+		if (""+parms["positionNum"] >= "") {
+			document.formDownload.position.options.selectedIndex=parseInt(parms["positionNum"]);
+			document.formDownload.positionNum.value=""+parms["positionNum"];
+		}
+	}
+}
+
+function initField(fieldName) {
+//	document.formDownload.elements[fieldName].value=((""+parms[fieldName]) >= "" ? (""+parms[fieldName]) : "")
+	document.formDownload.elements[fieldName].value=((""+parms[fieldName]) >= "" && parms[fieldName] != "undefined" ? (""+parms[fieldName]) : "")
+}
+
+function createArray(n) {	// Create array for form fields
+	this.length = n
+	for (i=1 ; i <= numFields; i++) {
+		this[i] = "@";
+		this["@"] = "";
+		this[i] = "";
+	}
+	return this
+}
+
+function recordTypeSelection(mySelection) {
+	document.formDownload.typeOrg.value=mySelection.options[mySelection.selectedIndex].value;
+	document.formDownload.typeNum.value=""+mySelection.selectedIndex;
+}
+
+function recordPositionSelection(mySelection) {
+	document.formDownload.positionID.value=mySelection.options[mySelection.selectedIndex].value;
+	document.formDownload.positionNum.value=""+mySelection.selectedIndex;
+}
+
+// Record values
+function rememberValues() {
+	if (browser != "ie3") {
+		document.data=document.formDownload;	// Data to save
+		toCookie();	// Save data
+	}
+}
+
+function checkit() {
+//if (document.formDownload.organization.value.length < 3) {
+//		alert("\rOops! Please enter the name of your organization.");
+//	} else if (document.formDownload.type.options.selectedIndex == 0) {
+//		alert("\rUh-oh, forgot to specify the type of your organization.");
+//	} else if (document.formDownload.state.value.length < 2) {
+//		alert("\rPlease enter the state where your organization is located.");
+//	} else if
+	if (document.formDownload.units.value + 0 < 1) {
+		alert("\rOops!  Please enter the number of units in your association.");
+	} else if (document.formDownload.realname.value.length < 5) {
+		alert("\rPlease enter your first and last name.");
+	} else if (document.formDownload.position.options.selectedIndex == 0) {
+		alert("\rPlease specify your position, for example, President, Manager, etc.");
+	} else {
+		rememberValues(); // Record values into cookie
+		document.formDownload.submit();	// Submit form
+	}
+}
+
+// Persistant data routines
+// Escapes any semicolons in data
+function fixSep(what) {
+	n=0
+	while ( n >= 0 ) {
+		n = (""+what).indexOf(';',n);
+		if (n < 0) {
+			return (what);
+		}
+		else {
+			what = what.substring(0,n) + escape(';') + what.substring(n+1,what.length);
+			n++;
+		}
+	}
+	return what
+}
+
+// Substitutes + for space in data
+function fixSpa(what) {
+	n=0
+	while ( n >= 0 ) {
+		n = what.indexOf(' ',n)
+		if (n < 0) return what	
+		else {
+			what = what.substring(0,n) + '+' + what.substring(n+1,what.length)
+			n++
+		}
+	}
+	return what
+}
+
+// Remove NAME= from cookie
+function nameOut(what) {
+	if (what.length>0) {
+		n = what.indexOf('=',0)
+		if (n < 0) return what
+		else {
+			what = what.substring(n+1,what.length)
+			n++
+		}
+	}
+	return what
+}
+
+// Substitutes ~ for = in data
+function equalOut(what) {
+	n=0
+	while ( n >= 0 ) {
+		n = parseInt(what.indexOf('=',n))
+		if (n < 0) return what	
+		else {
+			what = what.substring(0,n) + '~' + what.substring(n+1,what.length)
+			n++
+		}		
+	}
+	return what
+}
+
+// Substitutes = for ~ in data
+function equalIn(what) {
+	n=0
+	while ( n >= 0 ) {
+		if (what.length>0) {
+			n = what.indexOf('~',n)
+		} else {
+		return what
+		}
+		if (n < 0) return what	
+		else {
+			what = what.substring(0,n) + '=' + what.substring(n+1,what.length)
+			n++
+		}		
+	}
+	return what
+}
+
+function toCookie() {
+	document.cookie = '';
+	var newCookie = '';
+	var nform = document.data;
+	for (i=0 ; i<nform.length; i++) {
+		astr = ""+fixSep(nform.elements[i].value);
+		//astr = nform.elements[i].value 
+		astr = ((""+nform.elements[i].name) > "" ? (""+nform.elements[i].name) + '=' + astr + '&' : "");
+		newCookie=newCookie + astr;
+	}
+	expr = makeYearExpDate(numYrs)
+	newCookie="NAME="+equalOut(fixSpa(newCookie.substring(0,(newCookie.length-1)))) + ';expires=' + expr + ';path=/';
+	document.cookie=newCookie;
+}
+
+function makeYearExpDate(yr) {
+	var expire = new Date ();
+	expire.setTime (expire.getTime() + ((yr *365) *24 * 60 * 60 * 1000));
+	expire = expire.toGMTString()
+	return expire
+}
+
+function getCookieAt(n) {
+	var e = document.cookie.indexOf (";", n);
+	if (e == -1) e = document.cookie.length;
+	rstr = unescape(document.cookie.substring(n,e));
+	return rstr;
+}
+
+// fills global array from cookie info
+function arraySubParms(astr) {
+	var k = astr.length;
+	var astr = astr.substring(1,k);
+	var lstr = '';
+	var rstr = '';
+	var bstr = '';
+	var crstr = '';
+	var counter = 1;
+	for (i = 0 ; i <= k ; i++) {
+		ccStr ='';
+		ccStr = astr.substring(i,i+1);
+		if (ccStr == '+') ccStr = ' ';
+		if (ccStr == '%') {
+			var xx = astr.substring(i,i+3);
+			ccStr = unescape(xx);	
+			i += 2;
+		}
+		if (ccStr == '=') {
+				parms[counter] = bstr;
+				bstr = '';
+				continue;
+		}
+		//right hand member of pair
+		if (ccStr == '&') {
+			parms[parms[counter]] = bstr;
+			if (parms[parms[counter]] == ";") parms[parms[counter]]="";
+			counter++
+			bstr = '';
+			ccStr='';
+			continue;
+		}
+		bstr += ccStr;
+	}
+}
+//End of cookie facility
+
+//-->
+</script>
+
+<!-- ImageReady Preload Script (Web layout 2.psd) --> 
+<script LANGUAGE="JavaScript">
+<!--
+<!--
+
+userAgent = window.navigator.userAgent;
+browserVers = parseInt(userAgent.charAt(userAgent.indexOf("/")+1),10);
+function findElement(n,ly) {
+	if (browserVers < 4)		return document[n];
+	var curDoc = ly ? ly.document : document;
+	var elem = curDoc[n];
+	if (!elem) {
+		for (var i=0;i<curDoc.layers.length;i++) {
+			elem = findElement(n,curDoc.layers[i]);
+			if (elem) return elem;
+		}
+	}
+	return elem;
+}
+
+function newImage(arg) {
+	if (document.images) {
+		rslt = new Image();
+		rslt.src = arg;
+		return rslt;
+	}
+}
+
+function changeImages() {
+	if (document.images) {
+		var img;
+		for (var i=0; i<changeImages.arguments.length; i+=2) {
+			img = null;
+			if (document.layers) {
+				img = findElement(changeImages.arguments[i],0);
+			}
+			else {
+				img = document.images[changeImages.arguments[i]];
+			}
+			if (img) {
+				img.src = changeImages.arguments[i+1];
+			}
+		}
+	}
+}
+
+var preloadFlag = false;
+function preloadImages() {
+	if (document.images) {
+		Button_Home_over = newImage("images/Button_Home-over.gif");
+		Button_What_over = newImage("images/Button_What-over.gif");
+		Button_How_over = newImage("images/Button_How-over.gif");
+		Button_Download_over = newImage("images/Button_Download-over.gif");
+		Button_FAQ_over = newImage("images/Button_FAQ-over.gif");
+		preloadFlag = true;
+	}
+}
+
+// -->
+
+function MM_findObj(n, d) { //v3.0
+  var p,i,x;  if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) {
+    d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);}
+  if(!(x=d[n])&&d.all) x=d.all[n]; for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+  for(i=0;!x&&d.layers&&i<d.layers.length;i++) x=MM_findObj(n,d.layers[i].document); return x;
+}
+
+function MM_showHideLayers() { //v3.0
+  var i,p,v,obj,args=MM_showHideLayers.arguments;
+  for (i=0; i<(args.length-2); i+=3) if ((obj=MM_findObj(args[i]))!=null) { v=args[i+2];
+    if (obj.style) { obj=obj.style; v=(v=='show')?'visible':(v='hide')?'hidden':v; }
+    obj.visibility=v; }
+}
+</SCRIPT>
+<!-- End Preload Script --> 
+
+<!-- ImageReady Styles (Web layout 2.psd) --> 
+<STYLE TYPE="text/css">
+<!--
+
+#Top {
+	position:absolute;
+	left:0px;
+	top:0px;
+	width:788px;
+	height:71px;
+}
+
+#Left1 {
+	position:absolute;
+	left:0px;
+	top:71px;
+	width:175px;
+	height:181px;
+}
+
+#Main-animations {
+	position:absolute;
+	left:175px;
+	top:71px;
+	width:613px;
+	height:181px;
+}
+
+#Left2 {
+	position:absolute;
+	left:0px;
+	top:252px;
+	width:49px;
+	height:240px;
+}
+
+#Button-Home {
+	position:absolute;
+	left:49px;
+	top:252px;
+	width:126px;
+	height:40px;
+}
+
+#Button-What {
+	position:absolute;
+	left:49px;
+	top:292px;
+	width:126px;
+	height:40px;
+}
+
+#Button-How {
+	position:absolute;
+	left:49px;
+	top:332px;
+	width:126px;
+	height:40px;
+}
+
+#Button-Download {
+	position:absolute;
+	left:49px;
+	top:372px;
+	width:126px;
+	height:40px;
+}
+
+#Button-See-docs {
+	position:absolute;
+	left:49px;
+	top:412px;
+	width:126px;
+	height:40px;
+}
+
+#Button-Store {
+	position:absolute;
+	left:49px;
+	top:452px;
+	width:126px;
+	height:40px;
+}
+
+#Left-bottommargin {
+	position:absolute;
+	left:0px;
+	top:492px;
+	width:175px;
+	height:26px;
+}
+
+#Left-bottom {
+	position:absolute;
+	left:0px;
+	top:518px;
+	width:788px;
+	height:182px;
+}
+
+-->
+</STYLE>
+<!-- End ImageReady Styles --> 
+</HEAD>
+<BODY BGCOLOR=#FFFFFF ONLOAD="initFields();preloadImages()" vlink="#000099" alink="#0000CC">
+<BASEFONT size="2" color="#000000"> 
+<DIV ID="Top" style="z-index: 2"> <IMG SRC="../images/Top.jpg" WIDTH=788 HEIGHT=71> 
+</DIV>
+<DIV ID="Left1" style="z-index: 3"><IMG SRC="../images/Left_blank.jpg" WIDTH=175 HEIGHT=181 border="0"></DIV>
+<DIV ID="Main-animations" style="z-index: 4; width: 613px; height: 434px; left: 175px; overflow: visible" class="Normal"> 
+  <p class="Heading_Link"><font color="#0000FF"><a href="/index.htm">Home</a> &gt;</font> Download<br>
+  </p>
+  <form name="formDownload" method="post" action="http://www.ipower.com/scripts/formemail.bml">
+	<input type="hidden" name="my_email" value="forms@proaccess.com">
+	<input type="hidden" name="required" value="organization,typeOrg,units,state,realname,positionID" /> -->
+    <input type=hidden name="order" value="organization,typeOrg,units,state,realname,positionID,howFound">
+	<input type="hidden" name="thankyou_url" value="http://proaccess.com/pages/filesel.htm">
+	<input type="hidden" name="subject" value="Form: FILES REQUESTED from %%organization%%">
+	<input type="hidden" name="typeOrg" value="">
+	<input type="hidden" name="typeNum" value="">
+	<input type="hidden" name="positionID" value="">
+	<input type="hidden" name="positionNum" value="">
+	<p> 
+	<div align="CENTER"> 
+	  <table border="4" cellspacing="0" cellpadding="10" height="358" width="490">
+		<tr> 
+		  <td width="457" valign="TOP" bgcolor="#fde8f2" height="349" class="Form_Small"> 
+			<div align=CENTER> 
+			  <p> 
+			  <table width="96%" border="2" cellspacing="2" cellpadding="4" height="83">
+				<tr> 
+				  <td width="95%" height="95" bgcolor="#ffffff" align="CENTER"> 
+					<p><b><font color="#660033" size="+1" face="Verdana, Arial, Helvetica, sans-serif">Directors'
+				      Survival Kit Downloads</font></b></p>
+					<p class="Normal">Offline Profiler, Directors' Info, User's Guide, Examples</td>
+				</tr>
+			  </table>
+		    </div>
+			<p align="center" class="Form_Small"><strong><font color="#660033" size="+1">*</font></strong> Indicates
+			  required entry.<br>
+			  Information below is private. It will <i>never</i> be shared outside
+		  of ProAccess.</p>
+			<p></p>
+			<table border="0" width="97%" align="center">
+			  <tr> 
+				<td colspan="2" class="Form_Small">Name of homeowners association: 
+				  <input name="organization" type="text" size="36">
+				</td>
+			  </tr>
+			  <tr> 
+				<td nowrap width="25%"> 
+				  <div align="right" class="Form_Small">Organization type:</div>
+				</td>
+				<td nowrap width="75%" class="Form_Small"> 
+				  <select name="type" onChange="recordTypeSelection(this.form.type)">
+					<option value="" selected>-Select- </option>
+					<option value="Condominium">Condominium </option>
+					<option value="Townhome">Townhome </option>
+					<option value="Planned Development">Planned Development </option>
+					<option value="Coop">Coop </option>
+					<option value="Mixed">Mixed </option>
+				  </select>
+				  &nbsp;<strong><font color="#660033" size="+1">*</font></strong> Number of units: 
+				  <input name="units" type="text" size="5">
+				</td>
+			  </tr>
+			  <tr> 
+				<td width="25%"> 
+				  <div align="right" class="Form_Small">State:</div>
+				</td>
+				<td width="75%"> <font size="-1" face="Arial, Helvetica, sans-serif"> 
+				  <input name="state" type="TEXT" size="20">
+				  </font></td>
+			  </tr>
+			  <tr> 
+				<td nowrap width="25%"> 
+				  <div align="right" class="Form_Small"><strong><font color="#660033" size="+1">*</font></strong> Your name:</div>
+				</td>
+				<td nowrap width="75%" class="Form_Small"> 
+				  <input name="realname" type="TEXT" size="20">&nbsp;<strong><font color="#660033" size="+1">*</font></strong> Position: 
+				  <select name="position" onChange="recordPositionSelection(this.form.position)">
+					<option value="" selected>-Select- </option>
+					<option value="President">President </option>
+					<option value="Vice President">Vice President </option>
+					<option value="Treasurer">Treasurer </option>
+					<option value="Secretary">Secretary </option>
+					<option value="Secretary">Secretary </option>
+					<option value="Director">Director </option>
+					<option value="Association member">Association member </option>
+					<option value="Manager">Manager </option>
+					<option value="Attorney">Attorney </option>
+					<option value="Accountant">Accountant </option>
+					<option value="Reserves consultant">Reserves consultant </option>
+					<option value="Other professional">Other professional </option>
+					<option value="Other">Other </option>
+				  </select>
+				</td>
+			  </tr>
+			  <tr> 
+				<td nowrap width="25%"> 
+				  <div align="right" class="Form_Small"><strong><font color="#660033" size="+1">*</font></strong> E-mail address:</div>
+				</td>
+				<td width="75%"> <font size="-1" face="Arial, Helvetica, sans-serif"> 
+				  <input name="email" type="text" size="28">
+				  </font></td>
+			  </tr>
+			  <tr> 
+				<td colspan="2" class="Form_Small">You could help me out <i>a 
+				  lot</i>&nbsp; by telling me how you found out about this web 
+				  site: 
+				  <input name="howFound" type="text" size="45">
+				  Thank you!</td>
+			  </tr>
+			</table>
+			<div align=CENTER> </div>
+		  </td>
+		</tr>
+	  </table>
+	  <p><br>
+		<input name="btn_reset" type="reset" value="Reset Form">
+		<script language="JavaScript">
+					<!--
+						document.write('<INPUT NAME="btn_send" TYPE="BUTTON" VALUE="Select File" onClick="checkit()"> ');
+					// -->
+					
+		</script>
+		<noscript> 
+		<input name="btn_send" type="submit" value="Choose File" onClick="checkit()">
+		&nbsp; 
+		</noscript> 
+	</div>
+  </form>
+  <div align="center"><!-- #BeginLibraryItem "/Library/LinkList-Standard.lbi" --><p class="Link_list">| <a href="../index.htm">Home</a> | <a href="what.htm">What is in it?</a> | <a href="how.htm">How 
+do we get it?</a> | <a href="download.htm">Download</a> 
+		| <a href="store.htm">Store</a> | <a href="profiler.htm">Create
+          	Profile</a> | <a href="faq.htm">FAQ</a> 
+		| <a href="contact.htm">Contact ProAccess</a> |</p>
+<!-- #EndLibraryItem --></div>
+
+  <p class="Normal">&nbsp; </p> </DIV>
+	<div id="Left2">
+		<img src="/images/Left2.gif" width="49" height="240" alt="">
+	</div>
+	<div id="Button-Home">
+		<a href="/index.htm"
+			onmouseover="changeImages('Button_Home', '/images/Button_Home-over.gif'); return true;"
+			onmouseout="changeImages('Button_Home', '/images/Button_Home.gif'); return true;"
+			onmousedown="changeImages('Button_Home', '/images/Button_Home-over.gif'); return true;"
+			onmouseup="changeImages('Button_Home', '/images/Button_Home-over.gif'); return true;">
+			<img name="Button_Home" src="/images/Button_Home.gif" width="126" height="40" border="0" alt=""></a>
+	</div>
+	<div id="Button-What">
+		<a href="/pages/what.htm"
+			onmouseover="changeImages('Button_What', '/images/Button_What-over.gif'); return true;"
+			onmouseout="changeImages('Button_What', '/images/Button_What.gif'); return true;"
+			onmousedown="changeImages('Button_What', '/images/Button_What-over.gif'); return true;"
+			onmouseup="changeImages('Button_What', '/images/Button_What-over.gif'); return true;">
+			<img name="Button_What" src="/images/Button_What.gif" width="126" height="40" border="0" alt=""></a>
+	</div>
+	<div id="Button-How">
+		<a href="/pages/how.htm"
+			onmouseover="changeImages('Button_How', '/images/Button_How-over.gif'); return true;"
+			onmouseout="changeImages('Button_How', '/images/Button_How.gif'); return true;"
+			onmousedown="changeImages('Button_How', '/images/Button_How-over.gif'); return true;"
+			onmouseup="changeImages('Button_How', '/images/Button_How-over.gif'); return true;">
+			<img name="Button_How" src="/images/Button_How.gif" width="126" height="40" border="0" alt=""></a>
+	</div>
+	<div id="Button-Download">
+		<a href="/pages/download.htm"
+			onmouseover="changeImages('Button_Download', '/images/Button_Download-over.gif'); return true;"
+			onmouseout="changeImages('Button_Download', '/images/Button_Download.gif'); return true;"
+			onmousedown="changeImages('Button_Download', '/images/Button_Download-over.gif'); return true;"
+			onmouseup="changeImages('Button_Download', '/images/Button_Download-over.gif'); return true;">
+			<img name="Button_Download" src="/images/Button_Download.gif" width="126" height="40" border="0" alt=""></a>
+	</div>
+	<div id="Button-See-docs">
+		<a href="/pages/profiler.htm"
+			onmouseover="changeImages('Button_See_docs', '/images/Button_See_docs-over.gif'); return true;"
+			onmouseout="changeImages('Button_See_docs', '/images/Button_See_docs.gif'); return true;"
+			onmousedown="changeImages('Button_See_docs', '/images/Button_See_docs-over.gif'); return true;"
+			onmouseup="changeImages('Button_See_docs', '/images/Button_See_docs-over.gif'); return true;">
+			<img name="Button_See_docs" src="/images/Button_See_docs.gif" width="126" height="40" border="0" alt=""></a>
+	</div>
+	<div id="Button-Store">
+		<a href="/pages/store.htm"
+			onmouseover="changeImages('Button_Store', '/images/Button_Store-over.gif'); return true;"
+			onmouseout="changeImages('Button_Store', '/images/Button_Store.gif'); return true;"
+			onmousedown="changeImages('Button_Store', '/images/Button_Store-over.gif'); return true;"
+			onmouseup="changeImages('Button_Store', '/images/Button_Store-over.gif'); return true;">
+			<img name="Button_Store" src="/images/Button_Store.gif" width="126" height="40" border="0" alt=""></a>
+	</div>
+<DIV ID="Left-bottommargin" style="z-index: 12"> <IMG SRC="/images/Left_bottommargin.gif" WIDTH=175 HEIGHT=25>
+</DIV>
+<!-- End ImageReady Slices -->
+<!-- #BeginLibraryItem "/Library/Google tracking code.lbi" --><script src="http://www.google-analytics.com/urchin.js" type="text/javascript"></script>
+<script type="text/javascript">_uacct = "UA-1783090-1"; urchinTracker();</script>
+<!-- #EndLibraryItem -->
+</BODY>
+</HTML>

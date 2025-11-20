@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Field Cleanup Tool - HOA Directors' Survival Kit</title>
+    <link rel="stylesheet" href="../../css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .cleanup-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .content-area {
+            min-height: 300px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+        
+        .report-area {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        .pattern-list {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .btn-cleanup {
+            background-color: #28a745;
+            border-color: #28a745;
+            color: white;
+            margin-right: 10px;
+        }
+        
+        .btn-cleanup:hover {
+            background-color: #218838;
+            border-color: #1e7e34;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="cleanup-container">
+        <h1 class="text-center mb-4">Word Field Cleanup Tool</h1>
+        <p class="text-center text-muted">Post-process converted Word documents to fix remaining field patterns</p>
+        
+        <div class="row">
+            <div class="col-12">
+                <div class="form-group">
+                    <label for="inputContent"><strong>Original Content:</strong></label>
+                    <textarea id="inputContent" class="form-control content-area" rows="15" 
+                              placeholder="Paste your converted Word document content here..."></textarea>
+                </div>
+                
+                <div class="text-center mb-3">
+                    <button id="cleanupBtn" class="btn btn-cleanup btn-lg">
+                        <i class="fas fa-magic"></i> Clean Up Word Fields
+                    </button>
+                    <button id="loadSampleBtn" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-file-alt"></i> Load Sample
+                    </button>
+                    <button id="copyResultBtn" class="btn btn-primary btn-lg" disabled>
+                        <i class="fas fa-copy"></i> Copy Result
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row" id="resultsSection" style="display: none;">
+            <div class="col-12">
+                <div class="form-group">
+                    <label for="outputContent"><strong>Cleaned Content:</strong></label>
+                    <textarea id="outputContent" class="form-control content-area" rows="15" readonly></textarea>
+                </div>
+                
+                <div class="report-area">
+                    <h5>Cleanup Report</h5>
+                    <div id="reportContent">
+                        <!-- Report content will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include the cleanup utility -->
+    <script src="word_field_cleanup.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputContent = document.getElementById('inputContent');
+            const outputContent = document.getElementById('outputContent');
+            const cleanupBtn = document.getElementById('cleanupBtn');
+            const loadSampleBtn = document.getElementById('loadSampleBtn');
+            const copyResultBtn = document.getElementById('copyResultBtn');
+            const resultsSection = document.getElementById('resultsSection');
+            const reportContent = document.getElementById('reportContent');
+
+            // Load sample content for testing
+            loadSampleBtn.addEventListener('click', function() {
+                const sampleContent = 'Our { IF }{ true }{ = "true" "Secretary and }{ Association Manager }{ keep" "Secretary keeps" }Secretary and ${mg_reference} Association Manager keep sets of those records.\n\n' +
+                    'However, having access to those many, in-depth reference works now available is important{ IF }{ = AND( }{ COMPARE }{ 94043 }{ >= 94000 }{ 1 }{ , }{ COMPARE }{ 94043 }{ <= 95500 }{ 1 }{ ) }{ 1 }{ = 1 " such as the Executive Council of Home Owners (ECHO), based in San Jose, California, }{ www.echo-ca.org. }{ " "" }.\n\n' +
+                    '{ IF }{ Camellia Park }{ = "Camellia Park" "Written by George Markle" "[Insert names of individuals and organizations.]" }\n\n' +
+                    '{ IF }{ =MOD( }{ PAGE \\* arabic }{ 3 }{ , 2) }{ 1 }{ = 1 " }{ " " " }\n\n' +
+                    '{ IF }{ document }{ Directors\' Handbook }{ = "Directors\' Handbook" "Table of Contents }\n\n' +
+                    '{ [MarkerTOC_1-3] }\n\n' +
+                    '{ " "" }';
+                
+                inputContent.value = sampleContent;
+            });
+
+            // Cleanup button event
+            cleanupBtn.addEventListener('click', function() {
+                const content = inputContent.value.trim();
+                
+                if (!content) {
+                    alert('Please enter some content to clean up.');
+                    return;
+                }
+
+                try {
+                    console.log('Starting Word field cleanup...');
+                    const result = cleanupWordFields(content);
+                    
+                    // Display results
+                    outputContent.value = result.cleanedContent;
+                    
+                    // Generate report
+                    const report = result.report;
+                    reportContent.innerHTML = 
+                        '<div class="row">' +
+                            '<div class="col-md-6">' +
+                                '<p><strong>Patterns Fixed:</strong> ' + report.patternsFixed + '</p>' +
+                                '<p><strong>Cleanup Time:</strong> ' + new Date(report.timestamp).toLocaleTimeString() + '</p>' +
+                            '</div>' +
+                            '<div class="col-md-6">' +
+                                '<p><strong>Pattern Types:</strong></p>' +
+                                '<div class="pattern-list">' +
+                                    report.patternTypes.map(pattern => '<div class="small text-muted">• ' + pattern + '</div>').join('') +
+                                '</div>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="mt-2">' +
+                            '<p class="small text-success">' +
+                                '<strong>Content Length:</strong> ' +
+                                result.originalContent.length + ' → ' + result.cleanedContent.length + ' ' +
+                                '(' + (result.cleanedContent.length - result.originalContent.length > 0 ? '+' : '') + (result.cleanedContent.length - result.originalContent.length) + ' characters)' +
+                            '</p>' +
+                        '</div>';
+                    
+                    // Show results section
+                    resultsSection.style.display = 'block';
+                    copyResultBtn.disabled = false;
+                    
+                    // Scroll to results
+                    resultsSection.scrollIntoView({ behavior: 'smooth' });
+                    
+                    console.log('Word field cleanup completed successfully');
+                    
+                } catch (error) {
+                    console.error('Error during cleanup:', error);
+                    alert('Error during cleanup: ' + error.message);
+                }
+            });
+
+            // Copy result button
+            copyResultBtn.addEventListener('click', function() {
+                outputContent.select();
+                document.execCommand('copy');
+                
+                // Temporarily change button text
+                const originalText = copyResultBtn.innerHTML;
+                copyResultBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                copyResultBtn.classList.add('btn-success');
+                copyResultBtn.classList.remove('btn-primary');
+                
+                setTimeout(() => {
+                    copyResultBtn.innerHTML = originalText;
+                    copyResultBtn.classList.remove('btn-success');
+                    copyResultBtn.classList.add('btn-primary');
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>\`

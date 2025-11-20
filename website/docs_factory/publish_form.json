@@ -1,0 +1,57 @@
+{
+  "appearance": {
+    "section_background_img": "linear-gradient(hsl(${section_hue}, 80%, 94%), hsl(${section_hue}, 80%, 98%))",
+    "section_border": "1.5pt solid hsl(${section_hue}, 50%, 100%)",
+    "section_default_label_align": "left",
+    "section_default_label_width": "150px"
+  },
+  "publish_settings": {
+    "section_descrip": "Publication Settings",
+    "section_hue": 180,
+    "yaml_title": {
+      "starts_new_group": true,
+      "placeholder": "Document Title",
+      "type": "text",
+      "width": "cf_size_large",
+      "label": "Title:",
+      "hlpMsg": "The main title that will appear on the document",
+      "default_value": "",
+      "required": true
+    },
+    "yaml_subtitle": {
+      "placeholder": "Document Subtitle",
+      "type": "textarea",
+      "width": "cf_size_large",
+      "label": "Subtitle:",
+      "hlpMsg": "Optional subtitle that appears below the main title",
+      "rows": 2,
+      "default_value": ""
+    },
+    "yaml_author": {
+      "placeholder": "Author Name",
+      "type": "text",
+      "width": "cf_size_medium",
+      "label": "Author:",
+      "hlpMsg": "Author name(s) to appear on the document",
+      "default_value": ""
+    },
+    "yaml_date": {
+      "placeholder": "Publication Date",
+      "type": "date",
+      "width": "cf_size_medium",
+      "label": "Date:",
+      "hlpMsg": "Publication date for the document",
+      "default_value": "${today}"
+    }
+  },
+  "publication_selection": {
+    "section_descrip": "Publications",
+    "section_hue": 120,
+    "publications_table": {
+      "type": "custom_publications_table",
+      "label": "Select Publications:",
+      "hlpMsg": "Select publications and formats for processing",
+      "width": "cf_size_full"
+    }
+  }
+}

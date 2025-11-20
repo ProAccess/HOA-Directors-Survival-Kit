@@ -1,0 +1,161 @@
+<?php
+
+/**
+ * Package Template Endpoint
+ * 
+ * Creates a ZIP package of a template for publication.
+ * Called from the Package & Publish page.
+ */
+
+// Start output buffering to prevent any stray output from breaking JSON response
+ob_start();
+
+// Increase execution time for packaging (can take 60+ seconds for large templates)
+set_time_limit(180);
+
+session_start();
+
+// Set JSON header early
+header('Content-Type: application/json');
+
+// Security check
+if (!isset($_SESSION['login']) || empty($_SESSION['login'])) {
+    ob_end_clean();
+    http_response_code(403);
+    echo json_encode([
+        'success' => false,
+        'message' => 'Not authenticated'
+    ]);
+    exit;
+}
+
+// Require author mode
+if (!isset($_SESSION['is_author_mode']) || !$_SESSION['is_author_mode']) {
+    ob_end_clean();
+    http_response_code(403);
+    echo json_encode([
+        'success' => false,
+        'message' => 'Author mode required'
+    ]);
+    exit;
+}
+
+require_once(__DIR__ . '/../config.php');
+require_once(__DIR__ . '/package_publish.php');
+
+// Clear any output from included files
+ob_end_clean();
+
+try {
+    $action = $_POST['action'] ?? '';
+
+    if ($action === 'createPackage') {
+        $templateName = $_POST['templateName'] ?? '';
+        $templatePath = $_POST['templatePath'] ?? '';
+
+        if (empty($templateName) || empty($templatePath)) {
+            echo json_encode([
+                'success' => false,
+                'message' => 'Template name and path are required'
+            ]);
+            exit;
+        }
+
+        // Get author ID from session
+        $author_id = $_SESSION['uid'] ?? $_SESSION['author_id'] ?? '1';
+
+        // Extract the markdown filename from the full path
+        // Path format: Directors_Handbook/Directors_Handbook.md (relative to templates folder)
+        $pathParts = explode('/', $templatePath);
+        $markdownFile = end($pathParts);
+
+        // Template folder is just the template name (e.g., "Directors_Handbook")
+        // getFileOperationBasePath() already returns path ending with "templates/"
+        $templateFolder = $templateName;
+
+        error_log("📦 Package Template Request:");
+        error_log("  - Author ID: " . $author_id);
+        error_log("  - Template Name: " . $templateName);
+        error_log("  - Template Path: " . $templatePath);
+        error_log("  - Template Folder: " . $templateFolder);
+        error_log("  - Markdown File: " . $markdownFile);
+
+        // Call the packaging function from package_publish.php utilities
+        $result = packageTemplateForPublication($author_id, $templateFolder, $markdownFile);
+
+        if ($result['success']) {
+            // Add the zip file name to the response
+            $zipFilename = $author_id . '_' . $templateName . '.zip';
+            $result['packageFile'] = $zipFilename;
+
+            error_log("✅ Package created successfully: " . $zipFilename);
+        } else {
+            error_log("❌ Package creation failed: " . ($result['message'] ?? 'Unknown error'));
+        }
+
+        echo json_encode($result);
+    } elseif ($action === 'fileExists') {
+        // New action to check if package file exists
+        global $path_userfiles;
+
+        $filename = $_POST['filename'] ?? '';
+        $authorId = $_POST['authorId'] ?? '';
+
+        error_log("🔍 File existence check:");
+        error_log("  - Filename: " . $filename);
+        error_log("  - Author ID: " . $authorId);
+
+        if (empty($filename) || empty($authorId)) {
+            echo json_encode([
+                'success' => false,
+                'exists' => false,
+                'message' => 'Filename and author ID are required'
+            ]);
+            exit;
+        }
+
+        // Extract template name from filename (format: authorId_TemplateName.zip)
+        // Example: "1_Directors_Handbook.zip" -> "Directors_Handbook"
+        $templateName = preg_replace('/^' . preg_quote($authorId, '/') . '_(.+)\.zip$/', '$1', $filename);
+
+        error_log("  - Extracted template name: " . $templateName);
+
+        // Construct the full path to the package file
+        // Packages are created in the template folder: authorfiles/{authorId}/templates/{templateName}/
+        $authorfiles_base = getFileOperationBasePath($authorId);
+        $packageZipPath = $authorfiles_base . $templateName . '/' . $filename;
+        $packageFolderPath = $authorfiles_base . $templateName . '/' . $authorId . '_' . $templateName;
+
+        error_log("  - Package zip path: " . $packageZipPath);
+        error_log("  - Package folder path: " . $packageFolderPath);
+
+        $zipExists = file_exists($packageZipPath);
+        $folderExists = is_dir($packageFolderPath);
+
+        error_log("  - Zip file exists: " . ($zipExists ? 'YES' : 'NO'));
+        error_log("  - Package folder exists: " . ($folderExists ? 'YES' : 'NO'));
+
+        // Both must exist for a complete package
+        $packageComplete = $zipExists && $folderExists;
+
+        echo json_encode([
+            'success' => true,
+            'exists' => $packageComplete,
+            'zipExists' => $zipExists,
+            'folderExists' => $folderExists,
+            'zipPath' => $packageZipPath,
+            'folderPath' => $packageFolderPath
+        ]);
+    } else {
+        echo json_encode([
+            'success' => false,
+            'message' => 'Invalid action'
+        ]);
+    }
+} catch (Exception $e) {
+    error_log("❌ Package Template Error: " . $e->getMessage());
+    echo json_encode([
+        'success' => false,
+        'message' => 'Server error: ' . $e->getMessage()
+    ]);
+}
