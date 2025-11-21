@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 48.125">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #004075;
+      }
+
+      .cls-2 {
+        fill: #fff;
+        font-family: AvenirNextCondensed-DemiBold, 'Avenir Next Condensed';
+        font-size: 24px;
+        font-weight: 300;
+      }
+    </style>
+  </defs>
+  <g>
+    <path class="cls-1" d="M2.65479,47.23096l19.12598-22.48633c.31787-.37354.31787-.92236,0-1.2959L2.70654,1.01904h188.33154l19.6494,23.10596-19.6494,23.10596H2.65479Z"/>
+    <path class="cls-1" d="M190.57544,2.01882l18.79919,22.10619-18.79919,22.10619H4.82086l17.7215-20.83894c.63525-.74697.63525-1.84435,0-2.59132L4.86914,2.01882h185.7063M.5188-.00958l-.0188.0284h.04297l-.02417-.0284h0ZM191.5.01882H.54297l20.47583,24.07778L.5188,48.20276l-.0188.02844h191l20.5-24.10619L191.5.01882h0Z"/>
+  </g>
+  <text class="cls-2" transform="translate(35.2666 32.5874)"><tspan x="0" y="0">Edit Documents</tspan></text>
+</svg>

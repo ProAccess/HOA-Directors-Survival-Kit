@@ -1,0 +1,4829 @@
+<?php
+// This file contains functions for handling file operations such as saving, renaming, deleting, and uploading files.
+// It also includes functions for creating folders and checking if files exist.
+// It is designed to work with a specific directory structure and user permissions.
+// The script handles various actions based on the POST request and performs the corresponding file operations.
+// It is important to ensure that the paths are validated and sanitized to prevent directory traversal attacks.
+
+session_start(); // Start session to access session variables
+include_once("../config.php"); // Include globals;
+
+// Include package & publish utilities
+include_once(__DIR__ . "/package_publish.php");
+
+// Handle GET requests for file serving (e.g., images)
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    $action = $_GET['action'] ?? '';
+    $assn_ID = $_GET['assn_ID'] ?? '';
+    $path = $_GET['path'] ?? '';
+
+    if ($action === 'getFile' && !empty($assn_ID) && !empty($path)) {
+        // Set up paths using mode-aware helper functions from config.php
+        $rel_pages_base_dir = getFileOperationBasePath($assn_ID);
+        $area_segment = getAreaSegment(); // Get "documents/" or "templates/" based on current mode
+
+        // Decode the URL-encoded path
+        $decodedPath = urldecode($path);
+
+        // Remove leading area segment (documents/ or templates/) if present
+        $cleanPath = str_replace($area_segment, "", $decodedPath);
+
+        // Build full file path
+        $fullFilePath = $rel_pages_base_dir . $cleanPath;
+
+        // Security validation - ensure file is within allowed directory
+        $realBasePath = realpath($rel_pages_base_dir);
+        $realFilePath = realpath($fullFilePath);
+
+        if ($realFilePath && $realBasePath && strpos($realFilePath, $realBasePath) === 0 && file_exists($fullFilePath)) {
+            // Get file info
+            $fileInfo = pathinfo($fullFilePath);
+            $extension = strtolower($fileInfo['extension']);
+
+            // Set appropriate content type for images
+            $contentTypes = [
+                'jpg' => 'image/jpeg',
+                'jpeg' => 'image/jpeg',
+                'png' => 'image/png',
+                'gif' => 'image/gif',
+                'webp' => 'image/webp',
+                'svg' => 'image/svg+xml'
+            ];
+
+            if (isset($contentTypes[$extension])) {
+                header('Content-Type: ' . $contentTypes[$extension]);
+                header('Content-Length: ' . filesize($fullFilePath));
+                readfile($fullFilePath);
+                exit;
+            }
+        }
+
+        // If we get here, file not found or invalid
+        http_response_code(404);
+        echo "File not found";
+        exit;
+    }
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $action = $_POST['action'] ?? '';
+    $assn_ID = $_POST['assn_ID'] ?? '';
+    $pub_ID = $_POST['pub_ID'] ?? '';
+    $content = $_POST['content'] ?? '';
+    $pathFile = $_POST['pathFile'] ?? 'untitled';   // Posted filename includes local path, (to be added to $rel_pages_base_dir)
+    $targetPathFile = $_POST['targetPathFile'] ?? ''; // Target path for moving files
+
+
+
+    cleanupTempFiles(); // Clean up any temporary files from previous actions
+    if ($pathFile === 'undefined') {
+        $pathFile = 'untitled'; // Default filename if not provided
+    }
+
+    // Get mode-aware area segment and base path
+    $area_segment = getAreaSegment(); // Get "documents/" or "templates/" based on current mode
+
+    $pathFile = str_replace($area_segment, "", $pathFile); // Remove any leading area segment from the path
+    if ($targetPathFile) {
+        $targetPathFile = str_replace($area_segment, "", $targetPathFile); // Remove any leading area segment from the path
+    }
+    $rel_pages_base_dir = getFileOperationBasePath($assn_ID); // Mode-aware base directory
+    $user_publications_path = $rel_pages_base_dir; // Same as rel_pages_base_dir
+
+    if ($pathFile !== "") { // If a path is provided
+        $pathFile = validatePath($pathFile); // Validate the path to prevent directory traversal
+
+        // More permissive sanitization - only remove truly dangerous characters
+        // Allow most printable ASCII characters except: < > : " | ? * and control characters
+        $pathFile = preg_replace("/[<>:\"|?*\x00-\x1f\x7f]/", '', $pathFile); // Sanitize the path
+        if (substr($pathFile, -1, 1) === "/") {  // If the path ends with a slash, not a file
+            $isFile = false;
+            $pathFile = str_replace("//", "/", $pathFile); // Remove any trailing dual slash
+        } else {
+            $isFile = true;
+            $filename = basename($pathFile); // Get the filename
+        }
+    }
+
+    // Ensure user's base documents directory exists
+    if (!is_dir($rel_pages_base_dir)) {
+        if (!mkdir($rel_pages_base_dir, 0777, true)) {
+            error_log("Failed to create user documents directory: $rel_pages_base_dir");
+        }
+    }
+
+    if ($action === 'saveAs') {
+        header('Content-Type: application/json');
+        if (saveToFile($assn_ID, $rel_pages_base_dir . $pathFile, $content)) {
+            echo json_encode(['success' => true]);
+        } else {
+            http_response_code(500);
+            echo json_encode(['error' => 'Failed to save the file.']);
+        }
+    } elseif ($action === 'getFileList') {
+        $fullPath = $rel_pages_base_dir . $pathFile;
+
+        $fileListResult = getFileList($fullPath); // Pass the path to list unless it's the documents area
+
+        header('Content-Type: application/json'); // Ensure correct content type
+        echo json_encode($fileListResult); // Echo the JSON result
+        exit; // Stop script after handling action
+
+    } elseif ($action === 'openFile') {
+        // Validate the path to prevent directory traversal
+        $pathFile = validatePath($pathFile);
+
+        $filePath = $rel_pages_base_dir . $pathFile; // Full path to the file
+        header('Content-Type: application/json'); // Ensure correct content type
+
+
+
+        // Add path validation check similar to other actions
+        if (strpos(realpath(dirname($filePath)), realpath($rel_pages_base_dir)) !== 0) {
+            http_response_code(403); // Forbidden
+            echo json_encode(['error' => 'Access Denied: Path is outside allowed directory.']);
+            exit;
+        }
+
+        if (file_exists($filePath) && is_readable($filePath)) { // Check if the file exists and is readable
+            $content = file_get_contents($filePath);    // Read the file content
+            if ($content === false) {
+                http_response_code(500); // Internal Server Error
+                echo json_encode(['error' => 'Failed to read file content.']);
+            } else {
+                //chdir($filePath); // Change directory to the file's directory
+                // Return content within a JSON structure
+                echo json_encode(['content' => $content, 'error' => null]);
+            }
+        } else {
+            http_response_code(404); // Not Found
+            // Return error within a JSON structure
+            echo json_encode(['error' => 'File not found or not readable.']);
+        }
+        exit; // Stop script after handling action
+
+    } elseif ($action === 'renameFile') {
+        $oldPathFile = $pathFile ?? '';
+        $newFileName = $_POST['newFileName'] ?? '';
+        $newFileName = validatePath(basename($newFileName)); // Ensure it's just a filename
+        header('Content-Type: application/json'); // Ensure JSON response
+
+        if (empty($oldPathFile) || empty($newFileName) || $newFileName === '.' || $newFileName === '..') {
+            http_response_code(400);
+            echo json_encode(['error' => 'Invalid old path or new filename provided.']);
+            exit;
+        }
+        $fullOldPath = $rel_pages_base_dir . $oldPathFile;
+        $directory = dirname($fullOldPath);
+
+        // Check if this is a directory rename (path ends with /)
+        $isDirectory = substr($oldPathFile, -1) === '/';
+        if ($isDirectory) {
+            // For directories, remove trailing slash and adjust paths
+            $fullOldPath = rtrim($fullOldPath, '/');
+            $directory = dirname($fullOldPath);
+            $fullNewPath = $directory . '/' . $newFileName;
+        } else {
+            $fullNewPath = $directory . '/' . $newFileName;
+        }
+
+        if (strpos(realpath($directory), realpath($rel_pages_base_dir)) !== 0 || strpos(realpath($fullOldPath), realpath($rel_pages_base_dir)) !== 0) {
+            http_response_code(403); // Forbidden
+            echo json_encode(['error' => 'Access Denied: Path is outside allowed directory.']);
+            exit;
+        }
+        // Check if old file/directory exists
+        if (!file_exists($fullOldPath)) {
+            http_response_code(404);
+            echo json_encode(['error' => 'Original file or directory not found.']);
+            exit;
+        }
+
+        // Verify it's the expected type (file or directory)
+        if ($isDirectory && !is_dir($fullOldPath)) {
+            http_response_code(400);
+            echo json_encode(['error' => 'Expected directory but found file.']);
+            exit;
+        }
+        if (!$isDirectory && !is_file($fullOldPath)) {
+            http_response_code(400);
+            echo json_encode(['error' => 'Expected file but found directory.']);
+            exit;
+        }
+
+        // Check if new file/directory name already exists
+        if (file_exists($fullNewPath)) {
+            http_response_code(409); // Conflict
+            echo json_encode(['error' => 'A file or directory with the new name already exists in this location.']);
+            exit;
+        }
+
+        // Attempt to rename
+        if (rename($fullOldPath, $fullNewPath)) {
+            echo json_encode(['success' => true]);
+        } else {
+            http_response_code(500);
+            echo json_encode(['error' => 'Failed to rename the ' . ($isDirectory ? 'directory' : 'file') . ' on the server. Check permissions.']);
+        }
+        exit; // Stop script after handling action
+
+    } elseif ($action === 'deleteFile') {
+        $pathToDelete = $pathFile;
+        header('Content-Type: application/json');
+        if (empty($pathToDelete)) {
+            http_response_code(400);
+            echo json_encode(['error' => 'Invalid file path provided.']);
+            exit;
+        }
+
+        // Check if this is a directory delete (path ends with /)
+        $isDirectory = substr($pathToDelete, -1) === '/';
+        $fullPathToDelete = $rel_pages_base_dir . $pathToDelete;
+
+        if ($isDirectory) {
+            // For directories, remove trailing slash
+            $fullPathToDelete = rtrim($fullPathToDelete, '/');
+        }
+
+        // Security Check
+        if (strpos(realpath(dirname($fullPathToDelete)), realpath($rel_pages_base_dir)) !== 0 || strpos(realpath($fullPathToDelete), realpath($rel_pages_base_dir)) !== 0) {
+            http_response_code(403);
+            echo json_encode(['error' => 'Access Denied: Path is outside allowed directory.']);
+            exit;
+        }
+
+        // Check existence and type
+        if (!file_exists($fullPathToDelete)) {
+            http_response_code(404);
+            echo json_encode(['error' => ($isDirectory ? 'Directory' : 'File') . ' not found. Path: ' . $pathToDelete]);
+            exit;
+        }
+
+        // Verify it's the expected type (file or directory)
+        if ($isDirectory && !is_dir($fullPathToDelete)) {
+            http_response_code(400);
+            echo json_encode(['error' => 'Expected directory but found file.']);
+            exit;
+        }
+        if (!$isDirectory && !is_file($fullPathToDelete)) {
+            http_response_code(400);
+            echo json_encode(['error' => 'Expected file but found directory.']);
+            exit;
+        }
+
+        // Attempt deletion
+        if ($isDirectory) {
+            // For directories, check if empty first
+            $allFiles = array_diff(scandir($fullPathToDelete), array('..', '.'));
+
+            // Filter out common system/hidden files that we can safely ignore
+            $ignoredFiles = ['.DS_Store', 'Thumbs.db', '.localized', '.fseventsd', '.Spotlight-V100', '.Trashes'];
+            $significantFiles = array_filter($allFiles, function ($file) use ($ignoredFiles) {
+                return !in_array($file, $ignoredFiles);
+            });
+
+            $forceDelete = $_POST['forceDelete'] ?? false;
+
+            if (!empty($significantFiles) && !$forceDelete) {
+                // Get detailed directory contents for enhanced warning
+                $dirContents = getDirectoryContents($fullPathToDelete);
+                $totalFileCount = $dirContents['fileCount'];
+                $totalDirectoryCount = $dirContents['directoryCount'];
+
+                // Only show significant files in the error message
+                http_response_code(409); // Conflict
+                echo json_encode([
+                    'error' => 'Directory is not empty and cannot be deleted. Contains: ' . implode(', ', $significantFiles),
+                    'canForceDelete' => true,
+                    'fileCount' => $totalFileCount,
+                    'directoryCount' => $totalDirectoryCount,
+                    'files' => array_slice($significantFiles, 0, 10), // Limit displayed files to 10
+                    'ignoredSystemFiles' => array_intersect($allFiles, $ignoredFiles)
+                ]);
+                exit;
+            }
+
+            // If directory only contains ignored system files, treat as empty and delete directly
+            if (empty($significantFiles) && !empty($allFiles)) {
+                // Directory only contains system files - delete them first, then the directory
+                foreach ($allFiles as $file) {
+                    $filePath = $fullPathToDelete . '/' . $file;
+                    if (is_file($filePath)) {
+                        unlink($filePath);
+                    }
+                }
+                if (rmdir($fullPathToDelete)) {
+                    echo json_encode(['success' => true, 'message' => 'Directory deleted (removed system files: ' . implode(', ', $allFiles) . ')']);
+                } else {
+                    http_response_code(500);
+                    echo json_encode(['error' => 'Failed to delete directory after removing system files. Check permissions.']);
+                }
+                exit;
+            }
+
+            if (!empty($significantFiles) && $forceDelete) {
+                // Recursive delete for non-empty directory
+                if (deleteDirectory($fullPathToDelete)) {
+                    echo json_encode(['success' => true, 'message' => 'Directory and all contents deleted successfully.']);
+                } else {
+                    http_response_code(500);
+                    echo json_encode(['error' => 'Failed to delete directory and its contents. Check permissions.']);
+                }
+            } else if (empty($allFiles)) {
+                // Delete truly empty directory
+                if (rmdir($fullPathToDelete)) {
+                    echo json_encode(['success' => true]);
+                } else {
+                    http_response_code(500);
+                    echo json_encode(['error' => 'Failed to delete directory. Check permissions.']);
+                }
+            }
+        } else {
+            // Delete file
+            if (unlink($fullPathToDelete)) {
+                echo json_encode(['success' => true]);
+            } else {
+                http_response_code(500);
+                echo json_encode(['error' => 'Failed to delete file. Check permissions.']);
+            }
+        }
+        exit;
+    } elseif ($action === 'uploadFile') {
+        $targetDirRelative = $pathFile ?? ''; // The relative directory path within documents/
+        header('Content-Type: application/json');
+
+        if (!isset($_FILES['fileToUpload'])) {
+            http_response_code(400);
+            echo json_encode(['error' => 'No file uploaded.']);
+            exit;
+        }
+        $file = $_FILES['fileToUpload'];
+        if ($file['error'] !== UPLOAD_ERR_OK) {
+            http_response_code(500);
+            echo json_encode(['error' => 'Upload error code: ' . $file['error']]);
+            exit;
+        }
+        $targetDirectoryFullPath = $rel_pages_base_dir . $targetDirRelative;
+        // Security Check: Ensure target directory is within baseDir
+        $realTargetPath = realpath($targetDirectoryFullPath);
+        $realBasePath = realpath($rel_pages_base_dir);
+
+        // If realpath fails (directory doesn't exist), check if parent directory is valid
+        if ($realTargetPath === false) {
+            $parentDir = dirname($targetDirectoryFullPath);
+            $realParentPath = realpath($parentDir);
+            if ($realParentPath === false || $realBasePath === false || strpos($realParentPath, $realBasePath) !== 0) {
+                http_response_code(403);
+                echo json_encode(['error' => 'Access Denied: Invalid upload directory.']);
+                exit;
+            }
+        } else {
+            // Directory exists, do normal security check
+            if ($realBasePath === false || strpos($realTargetPath, $realBasePath) !== 0) {
+                http_response_code(403);
+                echo json_encode(['error' => 'Access Denied: Invalid upload directory.']);
+                exit;
+            }
+        }
+        // Ensure target directory exists (it should, if navigated correctly)
+        if (!is_dir($targetDirectoryFullPath)) {
+            http_response_code(404);
+            echo json_encode(['error' => 'Target directory not found.']);
+            exit;
+        }
+        // Sanitize filename (important!)
+        $fileName = basename($file['name']);
+        $fileName = preg_replace("/[<>:\"|?*\x00-\x1f\x7f]/", '', $fileName); // Remove dangerous characters only
+        $targetFilePath = rtrim($targetDirectoryFullPath, '/') . '/' . $fileName;
+        // Optional: Check if file already exists
+        if (file_exists($targetFilePath)) {
+            http_response_code(409); // Conflict
+            echo json_encode(['error' => 'File with this name already exists in the target directory.']);
+            exit;
+        }
+        // Optional: Check file size/type server-side
+        if ($file['size'] > $max_file_size_bytes) {
+            http_response_code(405); // Not Allowed
+            echo json_encode(['error' => 'File size exceeds the maximum limit of ' . $max_file_size_mb . 'mb.']);
+            exit;
+        }
+        $allowedMimeTypes = ['text/plain', 'text/markdown', 'image/jpeg', 'image/jpg', 'image/gif', 'image/png', 'image/apng', 'image/svg', 'image/tif', 'image/tiff', 'image/ico', 'image/webp'];
+        $allowedTextExtensions = ['txt', 'md', 'rmd', 'markdown']; // Add extensions you consider plain text
+
+        $fileExtension = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
+        $isAllowedType = false;
+
+        // Check MIME type first
+        if (in_array($file['type'], $allowedMimeTypes)) {
+            $isAllowedType = true;
+        }
+
+        // If MIME type check failed or was generic, check extension for text files
+        if (!$isAllowedType && in_array($fileExtension, $allowedTextExtensions)) {
+            // Potentially double-check if it's truly a text file if browser sent octet-stream
+            // For now, trusting the extension for these types
+            $isAllowedType = true;
+        }
+
+        if (!$isAllowedType) {
+            http_response_code(415); // Unsupported Media Type
+            error_log("Unsupported file type. Reported by browser: " . $file['type'] . ", Filename: " . $fileName . ", Extension: " . $fileExtension); // Log details
+            echo json_encode(['error' => 'Unsupported file type. Must be a plain text (e.g., .txt, .md, .rmd) or image file.']);
+            exit;
+        }
+
+        // Move the uploaded file
+        if (move_uploaded_file($file['tmp_name'], $targetFilePath)) {
+            echo json_encode(['success' => true]);
+        } else {
+            http_response_code(500);
+            echo json_encode(['error' => 'Failed to move uploaded file. Check permissions.']);
+        }
+        exit;
+    } elseif ($action === 'moveFile') {
+        $sourcePathRelative =  $pathFile;
+        $targetPathRelative = $targetPathFile; // This is the full target path including filename
+        header('Content-Type: application/json');
+        // Validate and sanitize paths
+        $sourcePathRelative = validatePath($sourcePathRelative);
+        $targetPathRelative = validatePath($targetPathRelative);
+
+        if (empty($sourcePathRelative) || empty($targetPathRelative)) {
+            http_response_code(400);
+            echo json_encode(['error' => 'Source or target path missing.']);
+            exit;
+        }
+
+        // Check if this is a directory move (source path ends with /)
+        $isDirectory = substr($sourcePathRelative, -1) === '/';
+
+        $fullSourcePath = $rel_pages_base_dir . $sourcePathRelative;
+        $fullTargetPath = $rel_pages_base_dir . $targetPathRelative;
+
+        if ($isDirectory) {
+            // For directories, remove trailing slash from source
+            $fullSourcePath = rtrim($fullSourcePath, '/');
+            // Target path should also not have trailing slash for the move operation
+            $fullTargetPath = rtrim($fullTargetPath, '/');
+        }
+
+        $fullTargetDir = dirname($fullTargetPath);
+
+        // Security checks
+        if (
+            strpos(realpath($fullSourcePath), realpath($rel_pages_base_dir)) !== 0 ||
+            strpos(realpath($fullTargetDir), realpath($rel_pages_base_dir)) !== 0
+        ) {
+            http_response_code(403);
+            echo json_encode(['error' => 'Access Denied: Operation outside allowed directory.']);
+            exit;
+        }
+
+        // Check source exists and is the expected type
+        if (!file_exists($fullSourcePath)) {
+            http_response_code(404);
+            echo json_encode(['error' => 'Source ' . ($isDirectory ? 'directory' : 'file') . ' not found.']);
+            exit;
+        }
+
+        // Verify it's the expected type (file or directory)
+        if ($isDirectory && !is_dir($fullSourcePath)) {
+            http_response_code(400);
+            echo json_encode(['error' => 'Expected directory but found file.']);
+            exit;
+        }
+        if (!$isDirectory && !is_file($fullSourcePath)) {
+            http_response_code(400);
+            echo json_encode(['error' => 'Expected file but found directory.']);
+            exit;
+        }
+
+        if (!is_dir($fullTargetDir)) {
+            http_response_code(404);
+            echo json_encode(['error' => 'Target directory does not exist.']);
+            exit;
+        }
+
+        if (file_exists($fullTargetPath)) {
+            http_response_code(409); // Conflict
+            echo json_encode(['error' => 'A ' . ($isDirectory ? 'directory' : 'file') . ' with the same name already exists in the target directory.']);
+            exit;
+        }
+
+        if (rename($fullSourcePath, $fullTargetPath)) {
+            echo json_encode(['success' => true]);
+        } else {
+            error_log("Failed to move " . ($isDirectory ? 'directory' : 'file') . " from {$fullSourcePath} to {$fullTargetPath}");
+            http_response_code(500);
+            echo json_encode(['error' => 'Failed to move ' . ($isDirectory ? 'directory' : 'file') . '. Check server logs and permissions.']);
+        }
+        exit;
+    } elseif ($action === 'copyFile') {
+        $sourcePathRelative = $_POST['sourceFile'] ?? $pathFile;
+        $targetPathRelative = $_POST['targetFile'] ?? $_POST['targetPathFile'];
+
+        // Remove any leading area segment from the paths (same fix as download action)
+        $sourcePathRelative = str_replace($area_segment, "", $sourcePathRelative);
+        $targetPathRelative = str_replace($area_segment, "", $targetPathRelative);
+
+        header('Content-Type: application/json');
+
+        // Validate and sanitize paths
+        $sourcePathRelative = validatePath($sourcePathRelative);
+        $targetPathRelative = validatePath($targetPathRelative);
+
+        if (empty($sourcePathRelative) || empty($targetPathRelative)) {
+            http_response_code(400);
+            echo json_encode(['error' => 'Source or target path missing.']);
+            exit;
+        }
+
+        $fullSourcePath = $rel_pages_base_dir . $sourcePathRelative;
+        $fullTargetPath = $rel_pages_base_dir . $targetPathRelative;
+        $fullTargetDir = dirname($fullTargetPath);
+
+        // Security checks - use realpath for directories that exist, but validate paths properly
+        $realBaseDir = realpath($rel_pages_base_dir);
+        $realSourcePath = realpath($fullSourcePath);
+        $realTargetDir = realpath($fullTargetDir);
+
+        // Check source file security
+        if (!$realSourcePath || strpos($realSourcePath, $realBaseDir) !== 0) {
+            http_response_code(403);
+            echo json_encode(['error' => 'Access Denied: Source file outside allowed directory.']);
+            exit;
+        }
+
+        // Check target directory security
+        if (!$realTargetDir || strpos($realTargetDir, $realBaseDir) !== 0) {
+            http_response_code(403);
+            echo json_encode(['error' => 'Access Denied: Target directory outside allowed directory.']);
+            exit;
+        }
+
+        if (!file_exists($fullSourcePath) || !is_file($fullSourcePath)) {
+            http_response_code(404);
+            echo json_encode(['error' => 'Source file not found.']);
+            exit;
+        }
+
+        if (!is_dir($fullTargetDir)) {
+            http_response_code(404);
+            echo json_encode(['error' => 'Target directory does not exist.']);
+            exit;
+        }
+
+        if (file_exists($fullTargetPath)) {
+            http_response_code(409); // Conflict
+            echo json_encode(['error' => 'A file with the same name already exists in the target directory.']);
+            exit;
+        }
+
+        // Copy the file
+        if (copy($fullSourcePath, $fullTargetPath)) {
+            echo json_encode(['success' => true]);
+        } else {
+            error_log("Failed to copy file from {$fullSourcePath} to {$fullTargetPath}");
+            http_response_code(500);
+            echo json_encode(['error' => 'Failed to copy file. Check server logs and permissions.']);
+        }
+        exit;
+    } elseif ($action === 'copyGlobalResource') {
+        // Special action to copy files from gendocs directory to user directories
+        $resourceType = $_POST['resourceType'] ?? '';
+        $targetPathRelative = $_POST['targetFile'] ?? '';
+
+        header('Content-Type: application/json');
+
+        // Validate resource type
+        if ($resourceType !== 'mdstyles.css') {
+            http_response_code(400);
+            echo json_encode(['error' => 'Invalid resource type. Only mdstyles.css is currently supported.']);
+            exit;
+        }
+
+        // Remove any leading area segment from target path
+        $targetPathRelative = str_replace($area_segment, "", $targetPathRelative);
+        $targetPathRelative = validatePath($targetPathRelative);
+
+        if (empty($targetPathRelative)) {
+            http_response_code(400);
+            echo json_encode(['error' => 'Target path missing.']);
+            exit;
+        }
+
+        // Use config path for source file
+        global $path_css_folder_abs;
+        if ($resourceType === 'mdstyles.css') {
+            $fullSourcePath = $path_css_folder_abs . 'mdstyles.css';
+        }
+
+        $fullTargetPath = $rel_pages_base_dir . $targetPathRelative;
+        $fullTargetDir = dirname($fullTargetPath);
+
+        // Security checks for target directory
+        $realBaseDir = realpath($rel_pages_base_dir);
+        $realTargetDir = realpath($fullTargetDir);
+
+        if (!$realTargetDir || strpos($realTargetDir, $realBaseDir) !== 0) {
+            http_response_code(403);
+            echo json_encode(['error' => 'Access denied. Target directory is outside allowed path.']);
+            exit;
+        }
+
+        // Check if source file exists
+        if (!file_exists($fullSourcePath)) {
+            http_response_code(404);
+            echo json_encode(['error' => 'Global resource file not found: ' . $resourceType]);
+            exit;
+        }
+
+        // Ensure target directory exists
+        if (!is_dir($fullTargetDir)) {
+            if (!mkdir($fullTargetDir, 0755, true)) {
+                http_response_code(500);
+                echo json_encode(['error' => 'Failed to create target directory.']);
+                exit;
+            }
+        }
+
+        // Copy the global resource file
+        if (copy($fullSourcePath, $fullTargetPath)) {
+            echo json_encode([
+                'success' => true,
+                'message' => "Successfully copied {$resourceType} to target location."
+            ]);
+        } else {
+            error_log("Failed to copy global resource from {$fullSourcePath} to {$fullTargetPath}");
+            http_response_code(500);
+            echo json_encode(['error' => 'Failed to copy global resource. Check server logs and permissions.']);
+        }
+        exit;
+    } elseif ($action === 'createFolder') {
+        $folderName = $_POST['folderName'] ?? "";
+        $parentDirectory = $_POST['parentDirectory'] ?? ""; // Use parentDirectory if provided, otherwise empty string for root
+
+        header('Content-Type: application/json');
+
+        if (empty($folderName)) {
+            http_response_code(400);
+            echo json_encode(['error' => 'Folder name is required.']);
+            exit;
+        }
+
+        // Ensure parentDirectory is properly formatted
+        if (!empty($parentDirectory)) {
+            $parentDirectory = str_replace($area_segment, "", $parentDirectory); // Remove any leading area segment from the path
+            $parentDirectory = validatePath($parentDirectory); // Validate the path
+            // Ensure it ends with a slash if it's not empty
+            if (!empty($parentDirectory) && substr($parentDirectory, -1) !== '/') {
+                $parentDirectory .= '/';
+            }
+        }
+
+        $result = createFolder($assn_ID, $rel_pages_base_dir . $parentDirectory, $folderName);
+        if ($result['success']) {
+            echo json_encode(['success' => true]);
+        } else {
+            http_response_code(500);
+            echo json_encode(['error' => $result['error']]);
+        }
+        exit;
+    } elseif ($action === 'getProfileList') {
+        // Get list of available profiles for template testing
+        $assn_ID = $_POST['assn_ID'] ?? null;
+
+        // Check if we're in Author Mode (from session)
+        $isAuthorMode = isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'] === true;
+
+        header('Content-Type: application/json');
+
+        if (!$assn_ID) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'message' => 'Association ID required']);
+            exit;
+        }
+
+        try {
+            $profiles = [];
+
+            if ($isAuthorMode) {
+                // In Author Mode: use author's test_profiles folder
+                // First we need to get the author_ID from session or compute it
+                $author_ID = getCurrentAuthorID();
+
+                if ($author_ID) {
+                    $profilesDir = $path_authorfiles . $author_ID . "/test_profiles/";
+                } else {
+                    // Fallback to old Dev-profiles if no author_ID
+                    $userDocumentsDir = getFileOperationBasePath($assn_ID);
+                    $profilesDir = $userDocumentsDir . "Dev-profiles/";
+                }
+            } else {
+                // Normal Mode: use the regular user's Dev-profiles directory
+                $userDocumentsDir = getFileOperationBasePath($assn_ID);
+                $profilesDir = $userDocumentsDir . "Dev-profiles/";
+            }
+
+            // Check if profiles directory exists
+            if (is_dir($profilesDir)) {
+                $files = scandir($profilesDir);
+                foreach ($files as $file) {
+                    if ($file !== '.' && $file !== '..' && is_file($profilesDir . $file)) {
+                        $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
+                        if ($ext === 'json' || $ext === 'txt') {
+                            $profiles[] = [
+                                'filename' => $file,
+                                'displayName' => pathinfo($file, PATHINFO_FILENAME),
+                                'lastModified' => filemtime($profilesDir . $file)
+                            ];
+                        }
+                    }
+                }
+            }
+
+            // Sort by display name
+            usort($profiles, function ($a, $b) {
+                return strcmp($a['displayName'], $b['displayName']);
+            });
+
+            echo json_encode(['success' => true, 'profiles' => $profiles]);
+        } catch (Exception $e) {
+            error_log("Error getting profile list: " . $e->getMessage());
+            http_response_code(500);
+            echo json_encode(['success' => false, 'message' => 'Failed to load profiles']);
+        }
+        exit;
+    } elseif ($action === 'loadProfile') {
+        // Load specific profile data for template testing
+        $assn_ID = $_POST['assn_ID'] ?? null;
+        $filename = $_POST['filename'] ?? null;
+
+        // Check if we're in Author Mode (from session)
+        $isAuthorMode = isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'] === true;
+
+        header('Content-Type: application/json');
+
+        if (!$assn_ID || !$filename) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'message' => 'Association ID and filename required']);
+            exit;
+        }
+
+        try {
+            // Validate filename to prevent directory traversal
+            $filename = basename($filename);
+            if (empty($filename) || strpos($filename, '..') !== false) {
+                throw new Exception('Invalid filename');
+            }
+
+            // Determine profile directory based on mode
+            if ($isAuthorMode) {
+                // In Author Mode: use author's test_profiles folder
+                $author_ID = getCurrentAuthorID();
+
+                if ($author_ID) {
+                    $profilesDir = $path_authorfiles . $author_ID . "/test_profiles/";
+                } else {
+                    // Fallback to old Dev-profiles if no author_ID
+                    $userDocumentsDir = getFileOperationBasePath($assn_ID);
+                    $profilesDir = $userDocumentsDir . "Dev-profiles/";
+                }
+            } else {
+                // Normal Mode: use the regular user's Dev-profiles directory
+                $userDocumentsDir = getFileOperationBasePath($assn_ID);
+                $profilesDir = $userDocumentsDir . "Dev-profiles/";
+            }
+
+            $profilePath = $profilesDir . $filename;
+
+            if (!file_exists($profilePath)) {
+                throw new Exception('Profile file not found');
+            }
+
+            $profileContent = file_get_contents($profilePath);
+            if ($profileContent === false) {
+                throw new Exception('Failed to read profile file');
+            }
+
+            // Try to parse as JSON first
+            $profileData = json_decode($profileContent, true);
+
+            // If JSON parsing fails, try to parse as simple key=value format
+            if ($profileData === null) {
+                $profileData = [];
+                $lines = explode("\n", $profileContent);
+                foreach ($lines as $line) {
+                    $line = trim($line);
+                    if (!empty($line) && strpos($line, '=') !== false) {
+                        list($key, $value) = explode('=', $line, 2);
+                        $profileData[trim($key)] = trim($value);
+                    }
+                }
+            }
+
+            if (empty($profileData)) {
+                throw new Exception('No valid profile data found');
+            }
+
+            echo json_encode(['success' => true, 'profileData' => $profileData]);
+        } catch (Exception $e) {
+            error_log("Error loading profile: " . $e->getMessage());
+            http_response_code(500);
+            echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+        }
+        exit;
+    } elseif ($action === 'saveProfile') {
+        // Save profile data to appropriate directory based on mode
+        $assn_ID = $_POST['assn_ID'] ?? null;
+        $filename = $_POST['filename'] ?? null;
+        $profileData = $_POST['profileData'] ?? null;
+
+        // Check if we're in Author Mode (from session)
+        $isAuthorMode = isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'] === true;
+
+        header('Content-Type: application/json');
+
+        if (!$assn_ID || !$filename || !$profileData) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'message' => 'Association ID, filename, and profile data required']);
+            exit;
+        }
+
+        try {
+            // Validate filename to prevent directory traversal
+            $filename = basename($filename);
+            if (empty($filename) || strpos($filename, '..') !== false) {
+                throw new Exception('Invalid filename');
+            }
+
+            // Ensure filename has .json extension
+            if (pathinfo($filename, PATHINFO_EXTENSION) !== 'json') {
+                $filename = pathinfo($filename, PATHINFO_FILENAME) . '.json';
+            }
+
+            // Determine profile directory based on mode
+            if ($isAuthorMode) {
+                // In Author Mode: use author's test_profiles folder
+                $author_ID = getCurrentAuthorID();
+
+                if ($author_ID) {
+                    $profilesDir = $path_authorfiles . $author_ID . "/test_profiles/";
+                } else {
+                    // Fallback to old Dev-profiles if no author_ID
+                    $userDocumentsDir = getFileOperationBasePath($assn_ID);
+                    $profilesDir = $userDocumentsDir . "Dev-profiles/";
+                }
+            } else {
+                // Normal Mode: use the regular user's Dev-profiles directory
+                $userDocumentsDir = getFileOperationBasePath($assn_ID);
+                $profilesDir = $userDocumentsDir . "Dev-profiles/";
+            }
+
+            // Create profiles directory if it doesn't exist
+            if (!is_dir($profilesDir)) {
+                if (!mkdir($profilesDir, 0755, true)) {
+                    throw new Exception('Failed to create profiles directory');
+                }
+            }
+
+            $profilePath = $profilesDir . $filename;
+
+            // Validate that the profileData is valid JSON or convert it
+            if (is_string($profileData)) {
+                $decoded = json_decode($profileData, true);
+                if ($decoded === null && json_last_error() !== JSON_ERROR_NONE) {
+                    throw new Exception('Invalid JSON profile data');
+                }
+                $profileContent = $profileData;
+            } else {
+                $profileContent = json_encode($profileData, JSON_PRETTY_PRINT);
+            }
+
+            // Write the profile file
+            if (file_put_contents($profilePath, $profileContent) === false) {
+                throw new Exception('Failed to write profile file');
+            }
+
+            echo json_encode(['success' => true, 'message' => 'Profile saved successfully', 'filename' => $filename]);
+        } catch (Exception $e) {
+            error_log("Error saving profile: " . $e->getMessage());
+            http_response_code(500);
+            echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+        }
+        exit;
+    } elseif ($action === 'checkFileExists') {
+        $assn_ID = $_POST['assn_ID'] ?? null;
+        $filePathRelative = $_POST['filePathRelative'] ?? null;
+
+        // Remove any leading area segment from the path (same fix as other actions)
+        if ($filePathRelative) {
+            $filePathRelative = str_replace($area_segment, "", $filePathRelative);
+        }
+
+        header('Content-Type: application/json');
+        $response = ['success' => false, 'exists' => false, 'message' => ''];
+
+        if (!$assn_ID || !$filePathRelative) {
+            $response['message'] = 'Missing parameters for file check.';
+            echo json_encode($response);
+            exit;
+        }
+
+        // $rel_pages_base_dir is set earlier based on $assn_ID
+        $fullFilePath = $rel_pages_base_dir . validatePath($filePathRelative);
+
+
+        // Security check: Ensure the path is within the user's directory
+        if (strpos(realpath(dirname($fullFilePath)), realpath($rel_pages_base_dir)) !== 0) {
+            $response['message'] = 'Access Denied: File path is outside the allowed directory.';
+            error_log("checkFileExists Access Denied: Path " . dirname($fullFilePath) . " vs Base " . $rel_pages_base_dir);
+            echo json_encode($response);
+            exit;
+        }
+
+        if (file_exists($fullFilePath)) {
+            $response['success'] = true;
+            $response['exists'] = true;
+            if (is_file($fullFilePath)) {
+                $response['message'] = 'File exists.';
+            } else if (is_dir($fullFilePath)) {
+                $response['message'] = 'Directory exists.';
+            } else {
+                $response['message'] = 'Path exists but is neither file nor directory.';
+            }
+        } else {
+            $response['success'] = true; // Operation successful, file just doesn't exist
+            $response['exists'] = false;
+            $response['message'] = 'File/directory does not exist.';
+        }
+        echo json_encode($response);
+        exit;
+    } elseif ($action === 'recordDownload') {
+        // Record document download for analytics tracking
+        // Start output buffering to capture any errors
+        if (ob_get_level() == 0) ob_start();
+        ob_clean();
+
+        header('Content-Type: application/json');
+
+        // Include database connection
+        include_once(APP_ROOT . '/hoa_kit_db.php');
+
+        $user_id = $_POST['user_id'] ?? null;
+        $pub_title = $_POST['pub_title'] ?? '';
+        $pub_category = $_POST['pub_category'] ?? null;
+        $pub_id = $_POST['pub_id'] ?? null;
+        $assn_id = $_POST['assn_id'] ?? '';
+        $author_id = $_POST['author_id'] ?? null;
+        $output_format = $_POST['output_format'] ?? '';
+        $file_size = $_POST['file_size'] ?? null;
+        $origin = $_POST['origin'] ?? 'user'; // 'user' or 'author'
+
+        if (!$user_id || !$pub_title || !$output_format) {
+            http_response_code(400);
+            echo json_encode([
+                'success' => false,
+                'message' => 'Missing required parameters (user_id, pub_title, output_format)'
+            ]);
+            exit;
+        }
+
+        // Validate origin - trim whitespace first
+        $origin = trim($origin);
+        if (!in_array($origin, ['user', 'author'], true)) {
+            $origin = 'user';
+        }
+
+        // Get IP address
+        $ip_address = $_SERVER['REMOTE_ADDR'] ?? null;
+
+        try {
+            // Handle NULL values for optional fields
+            $pub_id_val = $pub_id ? (int)$pub_id : null;
+            $author_id_val = $author_id ? (int)$author_id : null;
+            $file_size_val = $file_size ? (float)$file_size : null;
+
+            // Insert into published table
+            $stmt = $conn->prepare("
+                INSERT INTO published (
+                    user_id, pub_id, pub_title, pub_category, assn_id, 
+                    author_id, origin, output_format, download_date, 
+                    file_size, ip_address
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW(), ?, ?)
+            ");
+
+            $stmt->bind_param(
+                "iisssissds",
+                $user_id,
+                $pub_id_val,
+                $pub_title,
+                $pub_category,
+                $assn_id,
+                $author_id_val,
+                $origin,
+                $output_format,
+                $file_size_val,
+                $ip_address
+            );
+
+            if ($stmt->execute()) {
+                $download_id = $stmt->insert_id;
+
+                // Update associations table last_activity and total_downloads if assn_id exists
+                if (!empty($assn_id)) {
+                    $updateStmt = $conn->prepare("
+                        INSERT INTO associations (assn_id, assn_name, last_activity, total_downloads)
+                        VALUES (?, 'Unknown', NOW(), 1)
+                        ON DUPLICATE KEY UPDATE 
+                            last_activity = NOW(),
+                            total_downloads = total_downloads + 1
+                    ");
+                    $updateStmt->bind_param("s", $assn_id);
+                    $updateStmt->execute();
+                    $updateStmt->close();
+                }
+
+                echo json_encode([
+                    'success' => true,
+                    'download_id' => $download_id,
+                    'message' => 'Download recorded successfully'
+                ]);
+            } else {
+                throw new Exception('Failed to insert download record: ' . $stmt->error);
+            }
+
+            $stmt->close();
+        } catch (Exception $e) {
+            error_log("recordDownload error: " . $e->getMessage());
+            http_response_code(500);
+            echo json_encode([
+                'success' => false,
+                'message' => 'Database error: ' . $e->getMessage()
+            ]);
+        }
+
+        exit;
+    } elseif ($action === 'createYamlFromTemplate') {
+        $destinationFileRelativePath = $_POST['targetPathFile'] ?? null;
+        $publicationFolderPath = $_POST['publicationFolderPath'] ?? null;
+        $targetFormat = $_POST['targetFormat'] ?? 'html5';
+        $yaml_title = $_POST['yaml_title'] ?? '';
+        $yaml_subtitle = $_POST['yaml_subtitle'] ?? '';
+        $yaml_author = $_POST['yaml_author'] ?? '';
+        $yaml_date = $_POST['yaml_date'] ?? '';
+
+        header('Content-Type: application/json');
+
+        if (!$assn_ID || !$destinationFileRelativePath || !$publicationFolderPath) {
+            echo json_encode(['success' => false, 'message' => 'Missing parameters for createYamlFromTemplate.']);
+            exit;
+        }
+
+        global $publish_config;
+        $engine = $publish_config['supported_formats'][$targetFormat]['engine'] ?? 'rmarkdown';
+        $templateName = ($engine === 'rmarkdown') ? 'R_header.yaml' : 'Pandoc_header.yaml';
+        $templatePath = $path_gendocs_abs . $templateName;
+
+        if (!file_exists($templatePath)) {
+            echo json_encode(['success' => false, 'message' => 'Template file not found: ' . $templateName]);
+            exit;
+        }
+
+        $fullDestinationPath = $rel_pages_base_dir . validatePath($destinationFileRelativePath);
+        $destinationDir = dirname($fullDestinationPath);
+
+        if (strpos(realpath($destinationDir), realpath($rel_pages_base_dir)) !== 0) {
+            echo json_encode(['success' => false, 'message' => 'Access Denied: Destination path is outside allowed directory.']);
+            exit;
+        }
+
+        $templateContent = file_get_contents($templatePath);
+
+        // Get author_id from session (for author mode)
+        $author_id = $_SESSION['author_id'] ?? '';
+
+        // Perform all substitutions
+        $processedContent = str_replace(
+            ['${title}', '${subtitle}', '${author}', '${author_id}', '${date}', '${targetPathFile}'],
+            [$yaml_title, $yaml_subtitle, $yaml_author, $author_id, $yaml_date, $publicationFolderPath],
+            $templateContent
+        );
+
+        if (!is_dir($destinationDir)) {
+            mkdir($destinationDir, 0777, true);
+        }
+
+        if (file_put_contents($fullDestinationPath, $processedContent) !== false) {
+            echo json_encode(['success' => true, 'message' => 'YAML file created successfully from ' . $templateName]);
+        } else {
+            echo json_encode(['success' => false, 'message' => 'Failed to write processed YAML file.']);
+        }
+        exit;
+    } elseif ($action === 'copyAndRenameFile') {
+        $sourceFileRelativePath = $_POST['sourceFileRelativePath'] ?? null;
+        $destinationFileRelativePath = $_POST['destinationFileRelativePath'] ?? null;
+        $targetFormat = $_POST['targetFormat'] ?? 'html5';
+
+        // Remove any leading area segment from the paths (same fix as other actions)
+        if ($sourceFileRelativePath) {
+            $sourceFileRelativePath = str_replace($area_segment, "", $sourceFileRelativePath);
+        }
+        if ($destinationFileRelativePath) {
+            $destinationFileRelativePath = str_replace($area_segment, "", $destinationFileRelativePath);
+        }
+
+        // Get YAML metadata values from POST
+        $yaml_title = $_POST['yaml_title'] ?? '';
+        $yaml_subtitle = $_POST['yaml_subtitle'] ?? '';
+        $yaml_author = $_POST['yaml_author'] ?? '';
+        $yaml_date = $_POST['yaml_date'] ?? '';
+
+        header('Content-Type: application/json');
+
+        if (!$assn_ID || !$sourceFileRelativePath || !$destinationFileRelativePath) {
+            echo json_encode(['success' => false, 'message' => 'Missing parameters for file copy operation.']);
+            exit;
+        }
+
+        global $publish_config;
+
+        // Determine engine based on target format
+        $engine = 'rmarkdown'; // default
+        if (isset($publish_config['supported_formats'][$targetFormat])) {
+            $engine = $publish_config['supported_formats'][$targetFormat]['engine'];
+        }
+
+        // Select appropriate template
+        if ($engine === 'rmarkdown') {
+            $templatePath = $path_gendocs_abs . 'R_header.yaml';
+        } else {
+            $templatePath = $path_gendocs_abs . 'Pandoc_header.yaml';
+        }
+
+        $fullSourcePath = realpath($templatePath);
+        if (!$fullSourcePath || !file_exists($fullSourcePath)) {
+            echo json_encode(['success' => false, 'message' => 'Template file not found for engine: ' . $engine]);
+            exit;
+        }
+
+        $fullDestinationPath = $rel_pages_base_dir . validatePath($destinationFileRelativePath);
+
+        // Security check
+        if (strpos(realpath(dirname($fullDestinationPath)), realpath($rel_pages_base_dir)) !== 0) {
+            echo json_encode(['success' => false, 'message' => 'Access Denied: Destination path outside allowed directory.']);
+            exit;
+        }
+
+        // Read template content
+        $templateContent = file_get_contents($fullSourcePath);
+        if ($templateContent === false) {
+            echo json_encode(['success' => false, 'message' => 'Failed to read template content.']);
+            exit;
+        }
+
+        // Set default values
+        $default_toc_value = $publish_config['yaml_defaults']['toc'] === 'normal' ? "true" : "false";
+        $default_toc_depth_value = (string)$publish_config['yaml_defaults']['toc_depth'];
+
+        // Get author_id from session (for author mode)
+        $author_id = $_SESSION['author_id'] ?? '';
+
+        // Replace placeholders based on engine
+        if ($engine === 'rmarkdown') {
+            // Full replacement for RMarkdown
+            $processedContent = str_replace(
+                ['${title}', '${subtitle}', '${author}', '${author_id}', '${date}', '${toc}', '${tocDepth}'],
+                [$yaml_title, $yaml_subtitle, $yaml_author, $author_id, $yaml_date, $default_toc_value, $default_toc_depth_value],
+                $templateContent
+            );
+        } else {
+            // Simple replacement for Pandoc
+            $processedContent = str_replace(
+                ['${title}', '${subtitle}', '${author}', '${author_id}', '${date}'],
+                [$yaml_title, $yaml_subtitle, $yaml_author, $author_id, $yaml_date],
+                $templateContent
+            );
+        }
+
+        /*         // Clean the content (remove YAML delimiters if present)
+        $processedContent = trim($processedContent);
+        if (substr($processedContent, 0, 3) === '---') {
+            $processedContent = substr($processedContent, 3);
+        }
+        if (substr($processedContent, -3) === '---') {
+            $processedContent = substr($processedContent, 0, -3);
+        }
+        $processedContent = trim($processedContent); */
+
+        // Create directory if needed
+        $destinationDir = dirname($fullDestinationPath);
+        if (!is_dir($destinationDir)) {
+            if (!mkdir($destinationDir, 0777, true)) {
+                echo json_encode(['success' => false, 'message' => 'Failed to create destination directory.']);
+                exit;
+            }
+        }
+
+        // Write the processed content
+        if (file_put_contents($fullDestinationPath, $processedContent) !== false) {
+            echo json_encode(['success' => true, 'message' => 'YAML file created successfully with ' . $engine . ' template.']);
+        } else {
+            echo json_encode(['success' => false, 'message' => 'Failed to write processed YAML file.']);
+        }
+        exit;
+    } elseif ($action === 'copyTemplateDirectory') {
+        // Copy entire template directory to user's document area
+        $templateFolderName = $_POST['templateFolderName'] ?? null; // e.g., "Directors_Handbook"
+        $authorId = $_POST['authorId'] ?? null;
+        $overwrite = isset($_POST['overwrite']) && $_POST['overwrite'] === 'true';
+
+        header('Content-Type: application/json');
+
+        if (!$assn_ID || !$templateFolderName || !$authorId) {
+            echo json_encode(['success' => false, 'message' => 'Missing required parameters for template directory copy.']);
+            exit;
+        }
+
+        try {
+            // Source: published template directory
+            $sourcePath = APP_ROOT . '/docs_factory/publications/authors/' . $authorId . '/templates/' . $templateFolderName;
+
+            // Destination: user's documents area
+            $destinationPath = $rel_pages_base_dir . $templateFolderName;
+
+            // Validate source exists
+            if (!is_dir($sourcePath)) {
+                echo json_encode(['success' => false, 'message' => 'Template directory not found: ' . $templateFolderName]);
+                exit;
+            }
+
+            // Check if destination already exists
+            if (is_dir($destinationPath)) {
+                if (!$overwrite) {
+                    // Don't overwrite - return error so user can be prompted
+                    echo json_encode(['success' => false, 'message' => 'A directory with this name already exists in your documents.']);
+                    exit;
+                } else {
+                    // Delete existing directory first
+                    deleteDirectory($destinationPath);
+                }
+            }
+
+            // Use the copyDirectory helper function
+            copyDirectory($sourcePath, $destinationPath);
+
+            echo json_encode([
+                'success' => true,
+                'message' => 'Template directory copied successfully.',
+                'folderName' => $templateFolderName
+            ]);
+        } catch (Exception $e) {
+            echo json_encode(['success' => false, 'message' => 'Error copying template directory: ' . $e->getMessage()]);
+        }
+        exit;
+    } elseif ($action === 'getYamlData') {
+        $yamlFileRelativePath = $_POST['yamlFileRelativePath'] ?? '';
+        $publicationTitle = $_POST['publicationTitle'] ?? 'Default Title';
+        $publicationSubtitle = $_POST['publicationSubtitle'] ?? '';
+        $publicationAuthor = $_POST['publicationAuthor'] ?? '';
+        // $assn_ID is available
+
+        // Remove any leading area segment from the path (same fix as other actions)
+        if ($yamlFileRelativePath) {
+            $yamlFileRelativePath = str_replace($area_segment, "", $yamlFileRelativePath);
+        }
+
+        header('Content-Type: application/json');
+        if (empty($yamlFileRelativePath) || empty($assn_ID)) {
+            echo json_encode(['success' => false, 'message' => 'Missing parameters for getYamlData.']);
+            exit;
+        }
+
+        $fullYamlPath = $rel_pages_base_dir . validatePath($yamlFileRelativePath);
+        $templatePath = __DIR__ . '/../gendocs/R_header.yaml'; // More robust path
+        $is_template = false;
+        $yamlContent = '';
+
+        // Check if the user's YAML file exists
+        if (file_exists($fullYamlPath)) {
+            $yamlContent = file_get_contents($fullYamlPath);
+            if ($yamlContent === false) {
+                echo json_encode(['success' => false, 'message' => 'Could not read existing YAML file.']);
+                exit;
+            }
+
+            // Convert format:parameter to format.parameter
+            //$yamlContent = convert_format_indicators($yamlContent);
+        } else {
+            // File doesn't exist, create it from the template
+            if (!file_exists($templatePath)) {
+                echo json_encode(['success' => false, 'message' => 'YAML template file not found.']);
+                exit;
+            }
+            $templateContent = file_get_contents($templatePath);
+            if ($templateContent === false) {
+                echo json_encode(['success' => false, 'message' => 'Could not read YAML template file.']);
+                exit;
+            }
+
+            // Get author_id from session (for author mode)
+            $author_id = $_SESSION['author_id'] ?? '';
+
+            // Replace placeholders
+            $yamlContent = str_replace(
+                ['${title}', '${subtitle}', '${author}', '${author_id}', '${date}'],
+                [$publicationTitle, $publicationSubtitle, $publicationAuthor, $author_id, date('F j, Y')],
+                $templateContent
+            );
+
+            // Ensure the directory exists before writing
+            $yamlDir = dirname($fullYamlPath);
+            if (!is_dir($yamlDir)) {
+                mkdir($yamlDir, 0777, true);
+            }
+
+            // Save the new YAML file
+            if (file_put_contents($fullYamlPath, $yamlContent) === false) {
+                echo json_encode(['success' => false, 'message' => 'Could not write new YAML file.']);
+                exit;
+            }
+            $is_template = true;
+        }
+
+        echo json_encode([
+            'success' => true,
+            'data' => $yamlContent,
+            'is_template' => $is_template,
+            'yaml_content' => $yamlContent // For compatibility with some client-side logic
+        ]);
+        exit;
+    } elseif ($action === 'saveYamlData') {
+        $yamlPathFileRelative = $_POST['yamlPathFile'] ?? '';
+        $yamlContent = $_POST['yamlContent'] ?? null; // Content can be empty if user clears all
+        // $assn_ID is available
+
+        // Remove any leading area segment from the path (same fix as other actions)
+        if ($yamlPathFileRelative) {
+            $yamlPathFileRelative = str_replace($area_segment, "", $yamlPathFileRelative);
+        }
+
+        header('Content-Type: application/json');
+        if (empty($yamlPathFileRelative) || $yamlContent === null || empty($assn_ID)) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'message' => 'YAML file path, content, or Association ID missing.']);
+            exit;
+        }
+
+        // Convert format:parameter to format.parameter if needed
+        //$yamlContent = convert_format_indicators($yamlContent);
+
+        $fullYamlPath = $rel_pages_base_dir . validatePath($yamlPathFileRelative);
+        $fullYamlPath = $rel_pages_base_dir . validatePath($yamlPathFileRelative);
+        $yamlDir = dirname($fullYamlPath);
+
+        if (strpos(realpath($yamlDir), realpath($rel_pages_base_dir)) !== 0) {
+            http_response_code(403);
+            echo json_encode(['success' => false, 'message' => 'Access Denied: YAML path outside allowed directory.']);
+            exit;
+        }
+        if (!is_dir($yamlDir)) { // Should exist if _YAML.txt was created, but good check
+            mkdir($yamlDir, 0777, true);
+        }
+
+        if (file_put_contents($fullYamlPath, $yamlContent) !== false) {
+            echo json_encode(['success' => true, 'message' => 'YAML data saved.']);
+        } else {
+            http_response_code(500);
+            echo json_encode(['success' => false, 'message' => 'Failed to save YAML data.']);
+        }
+        exit;
+    } elseif ($action === 'saveYamlString') { // This action saves a YAML string to a file
+        $yamlFileRelativePath = $_POST['yamlFileRelativePath'] ?? null;
+        $yamlContentString = $_POST['yamlContentString'] ?? null;
+
+        // Remove any leading area segment from the path (same fix as other actions)
+        if ($yamlFileRelativePath) {
+            $yamlFileRelativePath = str_replace($area_segment, "", $yamlFileRelativePath);
+        }
+
+        header('Content-Type: application/json');
+
+        if (!$assn_ID || !$yamlFileRelativePath || is_null($yamlContentString)) {
+            echo json_encode(['success' => false, 'message' => 'Missing parameters for saveYamlString.']);
+            exit;
+        }
+
+        // Convert format:parameter to format.parameter
+        //$yamlContentString = convert_format_indicators($yamlContentString);
+
+        $fullYamlPath = $rel_pages_base_dir . validatePath($yamlFileRelativePath);
+        // Security check to ensure we are writing inside the user's directory
+        if (strpos(realpath(dirname($fullYamlPath)), realpath($rel_pages_base_dir)) !== 0) {
+            echo json_encode(['success' => false, 'message' => 'Access Denied: YAML file path is outside the allowed directory.']);
+            exit;
+        }
+
+        // This is the key fix: file_put_contents() by default overwrites the file.
+        // This prevents the creation of a multi-document YAML stream.
+        if (file_put_contents($fullYamlPath, $yamlContentString) !== false) {
+            echo json_encode(['success' => true, 'message' => 'YAML properties saved successfully.']);
+        } else {
+            echo json_encode(['success' => false, 'message' => 'Failed to write to YAML file. Check file permissions.']);
+        }
+        exit;
+    } elseif ($action === 'prepareRmdFile') {
+        $markdownFileRelativePath = $_POST['markdownFileRelativePath'] ?? null;
+        $yamlFileRelativePath = $_POST['yamlFileRelativePath'] ?? null;
+        $outputRmdFileRelativePath = $_POST['outputRmdFileRelativePath'] ?? null;
+
+        // Remove any leading area segment from the paths (same fix as other actions)
+        if ($markdownFileRelativePath) {
+            $markdownFileRelativePath = str_replace($area_segment, "", $markdownFileRelativePath);
+        }
+        if ($yamlFileRelativePath) {
+            $yamlFileRelativePath = str_replace($area_segment, "", $yamlFileRelativePath);
+        }
+        if ($outputRmdFileRelativePath) {
+            $outputRmdFileRelativePath = str_replace($area_segment, "", $outputRmdFileRelativePath);
+        }
+
+        header('Content-Type: application/json');
+
+        if (!$assn_ID || !$markdownFileRelativePath || !$yamlFileRelativePath || !$outputRmdFileRelativePath) {
+            echo json_encode(['success' => false, 'message' => 'Missing parameters for prepareRmdFile.']);
+            exit;
+        }
+
+        // Call the YAML processing function (defined in this file)
+        error_log("prepareRmdFile: About to call prepareRmdDocument with params - assn_ID: $assn_ID, markdown: $markdownFileRelativePath, yaml: $yamlFileRelativePath, output: $outputRmdFileRelativePath");
+
+        try {
+            $result = prepareRmdDocument(
+                $assn_ID,
+                $markdownFileRelativePath,
+                $yamlFileRelativePath,
+                $outputRmdFileRelativePath
+            );
+            error_log("prepareRmdFile: prepareRmdDocument returned - success: " . ($result['success'] ? 'true' : 'false') . ", message: " . $result['message']);
+        } catch (Exception $e) {
+            error_log("prepareRmdFile: Exception in prepareRmdDocument - " . $e->getMessage());
+            $result = ['success' => false, 'message' => 'Error: ' . $e->getMessage()];
+        }
+
+        // Add backwards compatibility fields if needed
+        if ($result['success']) {
+            $result['rmdPathForConversion'] = $result['rmdPath'];
+            $result['yamlSourceFile'] = $yamlFileRelativePath;
+        }
+
+        echo json_encode($result);
+        exit;
+    } elseif ($action === 'getFileModTime') {
+        // Get file modification time for cache validation
+        $path = $_POST['path'] ?? null;
+        $validationTimestamp = $_POST['validationTimestamp'] ?? null;
+
+        header('Content-Type: application/json');
+
+        if (!$assn_ID || !$path || !$validationTimestamp) {
+            echo json_encode(['success' => false, 'error' => 'Missing parameters for getFileModTime.']);
+            exit;
+        }
+
+        // Remove any leading area segment from the path
+        $cleanPath = str_replace($area_segment, "", $path);
+        $fullFilePath = $rel_pages_base_dir . $cleanPath;
+
+        try {
+            // Validate path to prevent directory traversal
+            $cleanPath = validatePath($cleanPath);
+            $fullFilePath = $rel_pages_base_dir . $cleanPath;
+
+            if (!file_exists($fullFilePath)) {
+                echo json_encode(['success' => false, 'error' => 'File not found: ' . $cleanPath]);
+                exit;
+            }
+
+            // Get file modification time (in milliseconds for JavaScript compatibility)
+            $fileModTime = filemtime($fullFilePath) * 1000;
+            $validationTime = intval($validationTimestamp);
+            $isModified = $fileModTime > $validationTime;
+
+            echo json_encode([
+                'success' => true,
+                'fileModTime' => $fileModTime,
+                'validationTimestamp' => $validationTime,
+                'isModified' => $isModified,
+                'filePath' => $cleanPath
+            ]);
+        } catch (Exception $e) {
+            echo json_encode(['success' => false, 'error' => 'Error checking file modification time: ' . $e->getMessage()]);
+        }
+        exit;
+    } elseif ($action === 'downloadFile') {
+        $filePathRelative = $_POST['pathFile'] ?? null;
+
+        if (!$assn_ID || !$filePathRelative) {
+            http_response_code(400);
+            echo "Missing parameters for file download.";
+            exit;
+        }
+
+        // Remove any leading area segment from the path (same as other actions)
+        $filePathRelative = str_replace($area_segment, "", $filePathRelative);
+
+        $fullFilePath = $rel_pages_base_dir . validatePath($filePathRelative);
+
+        // Security check - more robust approach
+        $realBasePath = realpath($rel_pages_base_dir);
+        $realFileDir = realpath(dirname($fullFilePath));
+
+        // First check if the file exists before doing realpath checks
+        if (!file_exists($fullFilePath) || !is_file($fullFilePath)) {
+            http_response_code(404);
+            echo "File not found. Requested: " . htmlspecialchars($filePathRelative) . " (Full path: " . htmlspecialchars($fullFilePath) . ")";
+            exit;
+        }
+
+        // Now do security check with existing file
+        if (!$realBasePath || !$realFileDir || strpos($realFileDir, $realBasePath) !== 0) {
+            http_response_code(403);
+            echo "Access Denied: File path outside allowed directory.";
+            exit;
+        }
+
+        // Determine MIME type
+        $mimeType = 'application/octet-stream';
+        $extension = strtolower(pathinfo($fullFilePath, PATHINFO_EXTENSION));
+
+        $mimeTypes = [
+            'pdf' => 'application/pdf',
+            'html' => 'text/html',
+            'htm' => 'text/html',
+            'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'odt' => 'application/odt',
+            'latex' => 'application/latex',
+            'rtf' => 'application/rtf',
+            'txt' => 'text/plain',
+            'md' => 'text/markdown',
+            'epub' => 'application/epub+zip',
+            // Image formats
+            'jpg' => 'image/jpeg',
+            'jpeg' => 'image/jpeg',
+            'png' => 'image/png',
+            'gif' => 'image/gif',
+            'webp' => 'image/webp',
+            'svg' => 'image/svg+xml',
+            'bmp' => 'image/bmp',
+            'tif' => 'image/tiff',
+            'tiff' => 'image/tiff',
+            'ico' => 'image/x-icon'
+        ];
+
+        if (isset($mimeTypes[$extension])) {
+            $mimeType = $mimeTypes[$extension];
+        }
+
+        // Set headers for download
+        header('Content-Type: ' . $mimeType);
+        header('Content-Disposition: attachment; filename="' . basename($fullFilePath) . '"');
+        header('Content-Length: ' . filesize($fullFilePath));
+        header('Cache-Control: must-revalidate, post-check=0, pre-check=0');
+        header('Pragma: public');
+
+        // Output file content
+        readfile($fullFilePath);
+        exit;
+    } elseif ($action === 'downloadAuthorFile') {
+        // Handle downloads for Author mode files
+        $filePathRelative = $_POST['pathFile'] ?? null;
+        $author_ID = $_SESSION['author_id'] ?? '';
+
+        if (!$author_ID || !$filePathRelative) {
+            http_response_code(400);
+            echo "Missing parameters for author file download. Author ID: " . ($author_ID ? 'present' : 'missing') . ", File path: " . ($filePathRelative ? 'present' : 'missing');
+            exit;
+        }
+
+        // Construct full path for author files
+        $fullFilePath = $path_authorfiles . $author_ID . "/templates/" . validatePath($filePathRelative);
+
+        // Security check
+        $realBasePath = realpath($path_authorfiles . $author_ID);
+        $realFileDir = realpath(dirname($fullFilePath));
+
+        // First check if the file exists
+        if (!file_exists($fullFilePath) || !is_file($fullFilePath)) {
+            http_response_code(404);
+            echo "Author file not found. Requested: " . htmlspecialchars($filePathRelative) . " (Full path: " . htmlspecialchars($fullFilePath) . ")";
+            exit;
+        }
+
+        // Security check - ensure file is within author's directory
+        if (!$realBasePath || !$realFileDir || strpos($realFileDir, $realBasePath) !== 0) {
+            http_response_code(403);
+            echo "Access Denied: File path outside allowed author directory.";
+            exit;
+        }
+
+        // Determine MIME type (same logic as downloadFile action)
+        $mimeType = 'application/octet-stream';
+        $extension = strtolower(pathinfo($fullFilePath, PATHINFO_EXTENSION));
+
+        $mimeTypes = [
+            'pdf' => 'application/pdf',
+            'html' => 'text/html',
+            'htm' => 'text/html',
+            'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'odt' => 'application/odt',
+            'latex' => 'application/latex',
+            'rtf' => 'application/rtf',
+            'txt' => 'text/plain',
+            'md' => 'text/markdown',
+            'epub' => 'application/epub+zip',
+            'jpg' => 'image/jpeg',
+            'jpeg' => 'image/jpeg',
+            'png' => 'image/png',
+            'gif' => 'image/gif',
+            'webp' => 'image/webp',
+            'svg' => 'image/svg+xml',
+            'bmp' => 'image/bmp',
+            'tif' => 'image/tiff',
+            'tiff' => 'image/tiff',
+            'ico' => 'image/x-icon'
+        ];
+
+        if (isset($mimeTypes[$extension])) {
+            $mimeType = $mimeTypes[$extension];
+        }
+
+        // Set headers for download
+        header('Content-Type: ' . $mimeType);
+        header('Content-Disposition: attachment; filename="' . basename($fullFilePath) . '"');
+        header('Content-Length: ' . filesize($fullFilePath));
+        header('Cache-Control: must-revalidate, post-check=0, pre-check=0');
+        header('Pragma: public');
+
+        // Output file content
+        readfile($fullFilePath);
+        exit;
+    } elseif ($action === 'openAuthorFileForApp') {
+        // Handle opening Author mode files for external applications like Word
+        // Uses 'inline' disposition to encourage browser to open with associated app
+        $filePathRelative = $_POST['pathFile'] ?? null;
+        $author_ID = $_SESSION['author_id'] ?? '';
+
+        if (!$author_ID || !$filePathRelative) {
+            http_response_code(400);
+            echo "Missing parameters for author file opening. Author ID: " . ($author_ID ? 'present' : 'missing') . ", File path: " . ($filePathRelative ? 'present' : 'missing');
+            exit;
+        }
+
+        // Construct full path for author files
+        $fullFilePath = $path_authorfiles . $author_ID . "/templates/" . validatePath($filePathRelative);
+
+        // Security check
+        $realBasePath = realpath($path_authorfiles . $author_ID);
+        $realFileDir = realpath(dirname($fullFilePath));
+
+        // First check if the file exists
+        if (!file_exists($fullFilePath) || !is_file($fullFilePath)) {
+            http_response_code(404);
+            echo "Author file not found for opening. Requested: " . htmlspecialchars($filePathRelative);
+            exit;
+        }
+
+        // Security check - ensure file is within author's directory
+        if (!$realBasePath || !$realFileDir || strpos($realFileDir, $realBasePath) !== 0) {
+            http_response_code(403);
+            echo "Access Denied: File path outside allowed author directory.";
+            exit;
+        }
+
+        // Determine MIME type
+        $mimeType = 'application/octet-stream';
+        $extension = strtolower(pathinfo($fullFilePath, PATHINFO_EXTENSION));
+
+        $mimeTypes = [
+            'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'pdf' => 'application/pdf',
+            'odt' => 'application/odt',
+            'rtf' => 'application/rtf'
+        ];
+
+        if (isset($mimeTypes[$extension])) {
+            $mimeType = $mimeTypes[$extension];
+        }
+
+        // Set headers for opening (not downloading)
+        header('Content-Type: ' . $mimeType);
+        header('Content-Disposition: inline; filename="' . basename($fullFilePath) . '"');
+        header('Content-Length: ' . filesize($fullFilePath));
+        header('Cache-Control: must-revalidate, post-check=0, pre-check=0');
+        header('Pragma: public');
+
+        // Output file content
+        readfile($fullFilePath);
+        exit;
+    } elseif ($action === 'createHtmlZipPackage') {
+        $htmlFilePath = $_POST['htmlFilePath'] ?? '';
+
+        // Remove any leading area segment from the path (same fix as other actions)
+        if ($htmlFilePath) {
+            $htmlFilePath = str_replace($area_segment, "", $htmlFilePath);
+        }
+
+        if (empty($htmlFilePath)) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'message' => 'HTML file path not provided']);
+            exit;
+        }
+
+        // Check for Author mode and use appropriate base directory
+        $isAuthorMode = isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'] === true;
+
+        if ($isAuthorMode) {
+            // Author mode: use authorfiles directory
+            $author_ID = $_SESSION['author_id'] ?? '';
+            if (empty($author_ID)) {
+                http_response_code(400);
+                echo json_encode(['success' => false, 'message' => 'Author ID not found in session']);
+                exit;
+            }
+            $fullHtmlPath = $path_authorfiles . $author_ID . "/templates/" . validatePath($htmlFilePath);
+        } else {
+            // Normal mode: use regular user documents directory
+            $fullHtmlPath = $rel_pages_base_dir . validatePath($htmlFilePath);
+        }
+        $htmlDirPath = dirname($fullHtmlPath);
+        $htmlFileName = basename($fullHtmlPath);
+        $fileNameWithoutExt = pathinfo($htmlFileName, PATHINFO_FILENAME);
+
+        // Check if images folder exists
+        $imagesFolderPath = $htmlDirPath . '/images-md';
+        $hasImagesFolder = is_dir($imagesFolderPath);
+
+        // Create a temporary directory for the zip package
+        $tempDir = $rel_pages_base_dir . '/temp/' . uniqid('html_pkg_');
+        if (!is_dir($tempDir)) {
+            mkdir($tempDir, 0777, true);
+        }
+
+        // Create a subdirectory with the HTML file name
+        $packageDir = $tempDir . '/' . $fileNameWithoutExt;
+        mkdir($packageDir, 0777);
+
+        // Copy the HTML file
+        copy($fullHtmlPath, $packageDir . '/' . $htmlFileName);
+
+        // Copy the images folder if it exists
+        if ($hasImagesFolder) {
+            copyDirectory($imagesFolderPath, $packageDir . '/images-md');
+        }
+
+        // Copy the css-md folder if it exists
+        $cssFolderPath = $htmlDirPath . '/css-md';
+        if (is_dir($cssFolderPath)) {
+            copyDirectory($cssFolderPath, $packageDir . '/css-md');
+        }
+
+        // Find and copy ALL RMarkdown dependency folders (any folder ending with "_files")
+        // This includes folders like "My-Document_files", "html_dependencies_*_files", etc.
+        $dirContents = scandir($htmlDirPath);
+        foreach ($dirContents as $item) {
+            if ($item === '.' || $item === '..') continue;
+
+            $itemPath = $htmlDirPath . '/' . $item;
+            // Check if it's a directory ending with "_files"
+            if (is_dir($itemPath) && str_ends_with($item, '_files')) {
+                copyDirectory($itemPath, $packageDir . '/' . $item);
+                error_log("HTML ZIP: Included dependency folder: " . $item);
+            }
+        }
+
+        // Create the ZIP file
+        $zipFilePath = $tempDir . '/' . $fileNameWithoutExt . '.zip';
+        $zip = new ZipArchive();
+        if ($zip->open($zipFilePath, ZipArchive::CREATE) === TRUE) {
+            // FIX: Use proper directory prefix for zip entries
+            addDirToZip($zip, $packageDir, $fileNameWithoutExt);
+            $zip->close();
+
+            // Return the path to the ZIP file (relative to base dir)
+            $relativeZipPath = str_replace($rel_pages_base_dir, '', $zipFilePath);
+            echo json_encode([
+                'success' => true,
+                'zipFilePath' => $relativeZipPath,
+                'message' => 'HTML package created successfully'
+            ]);
+
+            // DEBUGGING: Temporarily disable cleanup to debug ZIP download issue
+            global $debug;
+            error_log("DEBUG: ZIP file created at: " . $zipFilePath . " (size: " . filesize($zipFilePath) . " bytes)");
+            error_log("DEBUG: ZIP file will be kept for debugging - manual cleanup required");
+
+            // Comment out cleanup for debugging
+            /*
+            if (!isset($debug) || $debug !== true) {
+                // Schedule the temp files for deletion after download completes
+                // Store the paths to delete in a session variable
+                if (!isset($_SESSION['temp_files_to_delete'])) {
+                    $_SESSION['temp_files_to_delete'] = [];
+                }
+                if (!isset($_SESSION['temp_files_to_delete'])) {
+                    $_SESSION['temp_files_to_delete'] = [];
+                }
+                $currentTime = time();
+                $_SESSION['temp_files_to_delete'][] = [
+                    'path' => $zipFilePath,
+                    'created' => $currentTime,
+                    'type' => 'file'
+                ];
+                $_SESSION['temp_files_to_delete'][] = [
+                    'path' => $tempDir,
+                    'created' => $currentTime,
+                    'type' => 'directory'
+                ];
+                deleteDirectory($packageDir);
+
+                // The zip file will be deleted by a separate cleanup process
+                // after download completes
+            }
+            */
+        } else {
+            echo json_encode(['success' => false, 'message' => 'Failed to create ZIP file']);
+        }
+        exit;
+    } elseif ($action === 'checkFileSize') {
+        $filePath = $_POST['filePath'] ?? '';
+
+        if (empty($filePath)) {
+            echo json_encode(['success' => false, 'error' => 'File path is required', 'size' => 0]);
+            exit;
+        }
+
+        // Handle both absolute and relative paths
+        $fullPath = $filePath;
+        if (!file_exists($fullPath)) {
+            // Try as relative path from base directory
+            $fullPath = $rel_pages_base_dir . $filePath;
+        }
+
+        if (file_exists($fullPath)) {
+            $fileSize = filesize($fullPath);
+            echo json_encode(['success' => true, 'size' => $fileSize, 'path' => $fullPath]);
+        } else {
+            echo json_encode(['success' => false, 'error' => 'File not found', 'size' => 0, 'attempted_path' => $fullPath]);
+        }
+        exit;
+    } elseif ($action === 'multiMoveFiles') {
+        $filesToMove = json_decode($_POST['filesToMove'] ?? '[]', true);
+        $targetPath = $_POST['targetPath'] ?? '';
+
+        if (empty($filesToMove) || empty($targetPath)) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'Files to move and target path are required']);
+            exit;
+        }
+
+        // Remove any leading area segment from the target path
+        $targetPath = str_replace($area_segment, "", $targetPath);
+        $targetPath = validatePath($targetPath);
+
+        $results = [];
+        $errors = [];
+        $successful = 0;
+
+        foreach ($filesToMove as $filePath) {
+            // Remove any leading area segment from the file path
+            $filePath = str_replace($area_segment, "", $filePath);
+            $filePath = validatePath($filePath);
+
+            $sourcePath = $rel_pages_base_dir . $filePath;
+            $fileName = basename($filePath);
+            $targetFilePath = $rel_pages_base_dir . $targetPath . $fileName;
+
+            // Check if source exists
+            if (!file_exists($sourcePath)) {
+                $errors[] = "Source file not found: $fileName";
+                continue;
+            }
+
+            // Check if target already exists
+            if (file_exists($targetFilePath)) {
+                $errors[] = "Target already exists: $fileName";
+                continue;
+            }
+
+            // Perform the move
+            if (rename($sourcePath, $targetFilePath)) {
+                $results[] = "Successfully moved: $fileName";
+                $successful++;
+            } else {
+                $errors[] = "Failed to move: $fileName";
+            }
+        }
+
+        if ($successful > 0) {
+            $message = "Successfully moved $successful file(s)";
+            if (!empty($errors)) {
+                $message .= ". Errors: " . implode(', ', $errors);
+            }
+            echo json_encode(['success' => true, 'message' => $message, 'results' => $results, 'errors' => $errors]);
+        } else {
+            echo json_encode(['success' => false, 'error' => 'No files were moved successfully. Errors: ' . implode(', ', $errors)]);
+        }
+        exit;
+    } elseif ($action === 'duplicateDirectory') {
+        // Duplicate a directory and all its contents
+        $sourcePath = $_POST['sourcePath'] ?? null;
+        $newName = $_POST['newName'] ?? null;
+
+        header('Content-Type: application/json');
+
+        if (!$assn_ID || !$sourcePath || !$newName) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'Missing parameters for directory duplication']);
+            exit;
+        }
+
+        // Validate and sanitize paths
+        $sourcePath = str_replace($area_segment, "", $sourcePath);
+        $sourcePath = validatePath($sourcePath);
+        $newName = validatePath(basename($newName)); // Ensure it's just a name, not a path
+
+        if (!$sourcePath || !$newName || $sourcePath === $newName) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'Invalid source path or new directory name']);
+            exit;
+        }
+
+        // Build full paths
+        $fullSourcePath = rtrim($rel_pages_base_dir . $sourcePath, '/');
+        $parentDir = dirname($fullSourcePath);
+        $fullNewPath = $parentDir . '/' . $newName;
+
+        // Security checks
+        $realBasePath = realpath($rel_pages_base_dir);
+        $realSourcePath = realpath($fullSourcePath);
+        $realParentPath = realpath($parentDir);
+
+        if (
+            !$realBasePath || !$realSourcePath || !$realParentPath ||
+            strpos($realSourcePath, $realBasePath) !== 0 ||
+            strpos($realParentPath, $realBasePath) !== 0
+        ) {
+            http_response_code(403);
+            echo json_encode(['success' => false, 'error' => 'Access denied: Invalid directory paths']);
+            exit;
+        }
+
+        // Check source exists and is a directory
+        if (!is_dir($fullSourcePath)) {
+            http_response_code(404);
+            echo json_encode(['success' => false, 'error' => 'Source directory not found']);
+            exit;
+        }
+
+        // Check target doesn't already exist
+        if (file_exists($fullNewPath)) {
+            http_response_code(409);
+            echo json_encode(['success' => false, 'error' => 'A directory with that name already exists']);
+            exit;
+        }
+
+        // Duplicate the directory recursively
+        if (duplicateDirectoryRecursive($fullSourcePath, $fullNewPath)) {
+            echo json_encode(['success' => true, 'message' => 'Directory duplicated successfully']);
+        } else {
+            http_response_code(500);
+            echo json_encode(['success' => false, 'error' => 'Failed to duplicate directory']);
+        }
+        exit;
+    } elseif ($action === 'downloadDirectory') {
+        // Create a ZIP file of directory contents for download
+        $dirPath = $_POST['dirPath'] ?? null;
+
+        header('Content-Type: application/json');
+
+        if (!$assn_ID || !$dirPath) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'Missing parameters for directory download']);
+            exit;
+        }
+
+        // Validate and sanitize path
+        $dirPath = str_replace($area_segment, "", $dirPath);
+        $dirPath = validatePath($dirPath);
+
+        if (!$dirPath) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'Invalid directory path']);
+            exit;
+        }
+
+        // Build full path
+        $fullDirPath = rtrim($rel_pages_base_dir . $dirPath, '/');
+
+        // Security check
+        $realBasePath = realpath($rel_pages_base_dir);
+        $realDirPath = realpath($fullDirPath);
+
+        if (!$realBasePath || !$realDirPath || strpos($realDirPath, $realBasePath) !== 0) {
+            http_response_code(403);
+            echo json_encode(['success' => false, 'error' => 'Access denied: Invalid directory path']);
+            exit;
+        }
+
+        // Check directory exists
+        if (!is_dir($fullDirPath)) {
+            http_response_code(404);
+            echo json_encode(['success' => false, 'error' => 'Directory not found']);
+            exit;
+        }
+
+        // Create ZIP file
+        $dirName = basename($fullDirPath);
+        $zipFileName = $dirName . '_' . date('Y-m-d_H-i-s') . '.zip';
+        $tempZipPath = sys_get_temp_dir() . '/' . $zipFileName;
+
+        if (createDirectoryZip($fullDirPath, $tempZipPath)) {
+            // Move to a web-accessible location
+            $webZipDir = $rel_pages_base_dir . 'temp_downloads/';
+            if (!is_dir($webZipDir)) {
+                mkdir($webZipDir, 0755, true);
+            }
+
+            $webZipPath = $webZipDir . $zipFileName;
+            if (rename($tempZipPath, $webZipPath)) {
+                // Return the web URL for download
+                $downloadUrl = str_replace($_SERVER['DOCUMENT_ROOT'], '', $webZipPath);
+                echo json_encode([
+                    'success' => true,
+                    'zipFile' => $downloadUrl,
+                    'message' => 'Directory ZIP created successfully'
+                ]);
+            } else {
+                http_response_code(500);
+                echo json_encode(['success' => false, 'error' => 'Failed to prepare ZIP for download']);
+            }
+        } else {
+            http_response_code(500);
+            echo json_encode(['success' => false, 'error' => 'Failed to create ZIP file']);
+        }
+        exit;
+    } elseif ($action === 'directoryExists') {
+        // Check if a directory exists
+        $dirPath = $_POST['dirPath'] ?? null;
+
+        header('Content-Type: application/json');
+
+        if (!$assn_ID || !$dirPath) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'Missing parameters']);
+            exit;
+        }
+
+        // Validate and sanitize path
+        $dirPath = str_replace($area_segment, "", $dirPath);
+        $dirPath = validatePath($dirPath);
+
+        if (!$dirPath) {
+            echo json_encode(['exists' => false]);
+            exit;
+        }
+
+        $fullDirPath = rtrim($rel_pages_base_dir . $dirPath, '/');
+
+        // Security check
+        $realBasePath = realpath($rel_pages_base_dir);
+        if ($realBasePath && strpos($fullDirPath, $realBasePath) === 0) {
+            echo json_encode(['exists' => is_dir($fullDirPath)]);
+        } else {
+            echo json_encode(['exists' => false]);
+        }
+        exit;
+    } elseif ($action === 'convertWordXmlToFieldCodes') {
+        // Step 1: Extract field codes from Word XML (instruction areas only)
+        $xmlContent = $_POST['xmlContent'] ?? '';
+        $sessionId = $_POST['sessionId'] ?? null;
+
+        if (empty($xmlContent)) {
+            echo json_encode(['success' => false, 'error' => 'No XML content provided']);
+            exit;
+        }
+
+        $result = convertWordXmlToFieldCodes($xmlContent, $sessionId);
+        echo json_encode($result);
+        exit;
+    } elseif ($action === 'convertFieldCodesToMarkdownTemplate') {
+        // Step 2: Convert field codes to JavaScript template literals
+        $markdownContent = $_POST['markdownContent'] ?? '';
+        $sessionId = $_POST['sessionId'] ?? null;
+
+        if (empty($markdownContent)) {
+            echo json_encode(['success' => false, 'error' => 'No markdown content provided']);
+            exit;
+        }
+
+        $result = convertFieldCodesToMarkdownTemplate($markdownContent, $sessionId);
+        echo json_encode($result);
+        exit;
+    } elseif ($action === 'getUserInfo') {
+        // Get user information from the database for autofill functionality
+
+        // Check if user is logged in
+        if (!isset($_SESSION['login']) || !$_SESSION['login']) {
+            echo json_encode([
+                'success' => false,
+                'message' => 'User not logged in',
+                'data' => null
+            ]);
+            exit;
+        }
+
+        try {
+            // Include database connection
+            include_once(APP_ROOT . '/hoa_kit_db.php');
+
+            // Get user email from session
+            $userEmail = $_SESSION['user_email'] ?? '';
+
+            if (empty($userEmail)) {
+                echo json_encode([
+                    'success' => false,
+                    'message' => 'No user email in session',
+                    'data' => null
+                ]);
+                exit;
+            }
+
+            // Query user_info table for user details
+            $stmt = $conn->prepare("SELECT name_first, name_last, prefix, suffix, position, organization, email_author, phone, address1, address2, city, state, zip FROM user_info WHERE email_author = ?");
+            $stmt->bind_param("s", $userEmail);
+            $stmt->execute();
+            $result = $stmt->get_result();
+
+            if ($result->num_rows > 0) {
+                $userInfo = $result->fetch_assoc();
+                echo json_encode([
+                    'success' => true,
+                    'message' => 'User info retrieved successfully',
+                    'data' => $userInfo
+                ]);
+            } else {
+                echo json_encode([
+                    'success' => false,
+                    'message' => 'User not found in database',
+                    'data' => null
+                ]);
+            }
+
+            $stmt->close();
+        } catch (Exception $e) {
+            error_log("Error getting user info: " . $e->getMessage());
+            echo json_encode([
+                'success' => false,
+                'message' => 'Database error: ' . $e->getMessage(),
+                'data' => null
+            ]);
+        }
+        exit;
+    } elseif ($action === 'checkPackageExists') {
+        // Check if a package zip file exists for the given template
+        header('Content-Type: application/json');
+
+        $author_id = $_POST['author_id'] ?? '';
+        $template_folder = $_POST['template_folder'] ?? '';
+        $zip_name = $_POST['zip_name'] ?? '';
+
+        if (empty($author_id) || empty($template_folder) || empty($zip_name)) {
+            echo json_encode([
+                'success' => false,
+                'exists' => false,
+                'message' => 'Missing required parameters: author_id, template_folder, or zip_name'
+            ]);
+            exit;
+        }
+
+        try {
+            // Get templates base path
+            $templatesBasePath = getFileOperationBasePath($author_id, 'author');
+
+            // Construct expected zip file path: {templates_base}/{template_folder}/{zip_name}
+            $zipFilePath = $templatesBasePath . $template_folder . '/' . $zip_name;
+
+            // Check if the zip file exists
+            $exists = file_exists($zipFilePath);
+
+            echo json_encode([
+                'success' => true,
+                'exists' => $exists,
+                'zip_path' => $zipFilePath,
+                'message' => $exists ? 'Package zip file found' : 'Package zip file not found'
+            ]);
+        } catch (Exception $e) {
+            error_log("Error checking package existence: " . $e->getMessage());
+            echo json_encode([
+                'success' => false,
+                'exists' => false,
+                'message' => 'Error checking package: ' . $e->getMessage()
+            ]);
+        }
+        exit;
+    } elseif ($action === 'packageTemplate') {
+        // Package template for publication after successful test conversion
+        $author_id = $_POST['author_id'] ?? '';
+        $template_folder = $_POST['template_folder'] ?? '';
+        $markdown_file = $_POST['markdown_file'] ?? '';
+
+        if (empty($author_id) || empty($template_folder) || empty($markdown_file)) {
+            echo json_encode([
+                'success' => false,
+                'message' => 'Missing required parameters: author_id, template_folder, or markdown_file'
+            ]);
+            exit;
+        }
+
+        // Call the packaging function
+        try {
+            // Clear any output buffer to prevent PHP warnings/errors from corrupting JSON
+            if (ob_get_level()) {
+                ob_clean();
+            }
+
+            // Set JSON content type
+            header('Content-Type: application/json');
+
+            $result = packageTemplateForPublication($author_id, $template_folder, $markdown_file);
+
+            // Log for debugging
+            error_log("Packaging result: " . json_encode($result));
+
+            echo json_encode($result);
+            exit;
+        } catch (Exception $e) {
+            error_log("Package template exception: " . $e->getMessage());
+            echo json_encode([
+                'success' => false,
+                'message' => 'Packaging error: ' . $e->getMessage()
+            ]);
+            exit;
+        }
+    } elseif ($action === 'scheduleCleanup') {
+        // AUTHOR MODE ONLY: Schedule file cleanup after specified delay
+        $file_path = $_POST['file_path'] ?? '';
+        $max_age = (int)($_POST['max_age'] ?? 300); // Default 5 minutes
+
+        if (empty($file_path)) {
+            echo json_encode(['success' => false, 'error' => 'File path is required']);
+            exit;
+        }
+
+        // Validate file path exists and is within allowed directories
+        if (!file_exists($file_path)) {
+            echo json_encode(['success' => false, 'error' => 'File not found']);
+            exit;
+        }
+
+        // For security, ensure file is in a temp or allowed directory
+        $allowed_paths = [
+            $path_userfiles,
+            $path_authorfiles,
+            $path_gendocs_abs
+        ];
+
+        $file_real_path = realpath($file_path);
+        $is_allowed = false;
+        foreach ($allowed_paths as $allowed) {
+            if (strpos($file_real_path, realpath($allowed)) === 0) {
+                $is_allowed = true;
+                break;
+            }
+        }
+
+        if (!$is_allowed) {
+            echo json_encode(['success' => false, 'error' => 'File cleanup not allowed for this path']);
+            exit;
+        }
+
+        // Log the cleanup request (files will be cleaned up by background process)
+        $cleanup_info = [
+            'file_path' => $file_path,
+            'scheduled_time' => time(),
+            'cleanup_time' => time() + $max_age,
+            'max_age' => $max_age
+        ];
+
+        // For now, just acknowledge the request - actual cleanup would be handled by cron job
+        echo json_encode([
+            'success' => true,
+            'message' => 'File cleanup scheduled',
+            'cleanup_info' => $cleanup_info
+        ]);
+        exit;
+    } else {
+        http_response_code(400);
+        //echo "Invalid action requested from " . $path_file_utils . ".";
+    }
+}
+
+/**
+ * Get the current user's author ID for author mode operations.
+ * Returns the author_id that was set during login from the database.
+ * @return string|null The author ID or null if not available
+ */
+function getCurrentAuthorID()
+{
+    // Check if we have author_id in session (set during login from database)
+    if (!isset($_SESSION['author_id']) || empty($_SESSION['author_id'])) {
+        error_log('getCurrentAuthorID: User must be a registered author to access author mode features.');
+        return null;
+    }
+
+    $author_id = $_SESSION['author_id'];
+    return $author_id;
+}
+
+/**
+ * Preprocesses markdown content to properly format images for Pandoc.
+ * - Images without captions: Add blank lines before AND after.
+ * - Images with captions: Add blank line before, remove blank lines after.
+ * @param string $markdownContent The raw markdown content.
+ * @return string The processed markdown content.
+ */
+function preprocess_images_for_pandoc_php($markdownContent)
+{
+    $lines = explode("\n", $markdownContent);
+    $result = [];
+    $lineCount = count($lines);
+
+    for ($i = 0; $i < $lineCount; $i++) {
+        $currentLine = $lines[$i];
+
+        // Check if this line is an image expression
+        $isImageLine = preg_match('/^\s*!\[.*?\]\(.*?\)(?:\s*{.*?})?\s*$/', $currentLine);
+        $isFloated = preg_match('/^\s*!\[.*?\]\(.*?\)\s*{.*?\.?float.*?}\s*$/', $currentLine);
+
+        if ($isImageLine) {
+            // Determine if it has a caption
+            preg_match('/!\[(.*?)\]/', $currentLine, $captionTextMatches);
+            $hasAttributeCaption = preg_match('/{\s*(?:\.?caption|fig-cap)/', $currentLine);
+            $hasCaption = $hasAttributeCaption || (isset($captionTextMatches[1]) && trim($captionTextMatches[1]) !== "");
+            // Ensure there's a blank line before
+            if (count($result) > 0 && trim(end($result)) !== '') {
+                $result[] = '';
+            }
+            $currentLine .= '<!-- simulated-Pandoc-blank-line -->';
+            while ($i + 1 < $lineCount && trim($lines[$i + 1]) === '') {  // Skip any blank lines after image line
+                $i++;
+            }
+            if (!$isFloated) { // If not floated image, we add a blank line after}
+                $result[] = $currentLine . "\n";
+            } else {
+                $result[] = $currentLine;
+            }
+        } else {  // Not an image line, just add it as is          
+            $result[] = $currentLine;
+        }
+    }
+    $markdownContent = implode("\n", $result); // Reassemble the lines into a single string
+    // If image is before a new title or section, we must follow image and faux blank line with a new blank line to ensure next text is recognized as title or section
+    $markdownContent = str_replace("<!-- simulated-Pandoc-blank-line -->\n#", "<!-- simulated-Pandoc-blank-line -->\n\n#", $markdownContent);
+    return $markdownContent;
+}
+
+/**
+ * STEP 1: Convert Word XML to Field Codes (instruction extraction only)
+ * Extracts field codes from Word XML instruction areas as they would appear 
+ * when "Show Field Codes" is enabled in Word.
+ * 
+ * This is step 1 of the two-step conversion process:
+ * Step 1: Word XML → Field Codes (this function)
+ * Step 2: Field Codes → JavaScript Templates (separate function)
+ *
+ * @param string $xmlContent Word document XML content
+ * @param string $sessionId Optional session ID for progress tracking
+ * @return array Result with extracted field codes
+ */
+function convertWordXmlToFieldCodes($xmlContent, $sessionId = null)
+{
+
+    if ($sessionId) {
+        updateConversionProgress($sessionId, 10, 'Starting field code extraction...');
+    }
+
+    $result = [
+        'success' => true,
+        'content' => '',
+        'extractedFields' => [],
+        'conversionLog' => ['Step 1: Extracting field codes from Word XML instruction areas'],
+        'warnings' => []
+    ];
+
+    try {
+        // Parse XML and extract text with field codes from instruction areas
+        $extractedContent = extractTextFromWordXmlWithFieldCodes($xmlContent, $sessionId);
+
+        $result['content'] = $extractedContent['content'];
+        $result['extractedFields'] = $extractedContent['fields'];
+        $result['conversionLog'] = array_merge($result['conversionLog'], $extractedContent['log']);
+        $result['warnings'] = $extractedContent['warnings'];
+
+        if ($sessionId) {
+            updateConversionProgress($sessionId, 100, 'Field code extraction complete');
+        }
+
+        return $result;
+    } catch (Exception $e) {
+        error_log("ERROR convertWordXmlToFieldCodes: " . $e->getMessage());
+        $result['success'] = false;
+        $result['error'] = $e->getMessage();
+        return $result;
+    }
+}
+
+/**
+ * Extract text from Word XML while preserving field codes from instruction areas
+ * Based on the working approach from edit copy 47.php
+ */
+function extractTextFromWordXmlWithFieldCodes($xmlContent, $sessionId = null)
+{
+    $log = [];
+    $warnings = [];
+    $extractedFields = [];
+
+    if ($sessionId) {
+        updateConversionProgress($sessionId, 20, 'Parsing Word XML...');
+    }
+
+    // Load XML with error handling
+    $dom = new DOMDocument();
+    $dom->preserveWhiteSpace = false;
+    $dom->formatOutput = false;
+
+    // Suppress XML parsing warnings
+    libxml_use_internal_errors(true);
+
+    if (!$dom->loadXML($xmlContent)) {
+        $errors = libxml_get_errors();
+        $errorMsg = "XML parsing failed: " . implode(', ', array_map(function ($e) {
+            return $e->message;
+        }, $errors));
+        throw new Exception($errorMsg);
+    }
+
+    libxml_clear_errors();
+    libxml_use_internal_errors(false);
+
+    if ($sessionId) {
+        updateConversionProgress($sessionId, 40, 'Processing paragraphs...');
+    }
+
+    // Find all paragraphs and tables in document order
+    $xpath = new DOMXPath($dom);
+    $xpath->registerNamespace('w', 'http://schemas.openxmlformats.org/wordprocessingml/2006/main');
+
+    $paragraphs = $xpath->query('//w:p');
+    $tables = $xpath->query('//w:tbl');
+    $log[] = "Found " . $paragraphs->length . " paragraphs and " . $tables->length . " tables to process";
+
+    // Process all body elements (paragraphs and tables) in document order
+    $bodyElements = $xpath->query('//w:body/*[self::w:p or self::w:tbl]');
+    $log[] = "Processing " . $bodyElements->length . " body elements in document order";
+
+    $markdownContent = '';
+    $processedElements = 0;
+
+    foreach ($bodyElements as $element) {
+        if ($element->nodeName === 'w:p') {
+            // Process paragraph
+            $paragraphResult = buildParagraphWithFieldCodes($element, $xpath);
+
+            if (!empty($paragraphResult['text'])) {
+                if (!empty($markdownContent)) {
+                    $markdownContent .= "\n\n";
+                }
+
+                // Apply heading formatting if detected
+                if ($paragraphResult['headingLevel'] > 0 && $paragraphResult['headingLevel'] <= 6) {
+                    $hashMarks = str_repeat('#', $paragraphResult['headingLevel']);
+                    $markdownContent .= $hashMarks . ' ' . trim($paragraphResult['text']);
+                } elseif ($paragraphResult['listInfo']['isList']) {
+                    // Apply list formatting
+                    $indent = str_repeat('  ', $paragraphResult['listInfo']['level']);
+                    $marker = $paragraphResult['listInfo']['isOrdered'] ? '1. ' : '- ';
+                    $markdownContent .= $indent . $marker . trim($paragraphResult['text']);
+                } else {
+                    $markdownContent .= trim($paragraphResult['text']);
+                }
+            }
+
+            $extractedFields = array_merge($extractedFields, $paragraphResult['fields']);
+        } elseif ($element->nodeName === 'w:tbl') {
+            // Process table
+            $tableResult = buildTableMarkdown($element, $xpath);
+
+            if (!empty($tableResult['markdown'])) {
+                if (!empty($markdownContent)) {
+                    $markdownContent .= "\n\n";
+                }
+                $markdownContent .= $tableResult['markdown'];
+            }
+
+            $extractedFields = array_merge($extractedFields, $tableResult['fields']);
+        }
+
+        $processedElements++;
+
+        if ($sessionId && $processedElements % 10 == 0) {
+            $progress = 40 + (($processedElements / $bodyElements->length) * 50);
+            updateConversionProgress($sessionId, intval($progress), "Processed $processedElements elements...");
+        }
+    }
+
+    if ($sessionId) {
+        updateConversionProgress($sessionId, 90, 'Finalizing content...');
+    }
+
+    // Final cleanup
+    $markdownContent = preg_replace('/\n{3,}/', "\n\n", trim($markdownContent));
+
+    $log[] = "Extracted " . strlen($markdownContent) . " characters of content";
+    $log[] = "Found " . count($extractedFields) . " field codes";
+
+    return [
+        'content' => $markdownContent,
+        'fields' => $extractedFields,
+        'log' => $log,
+        'warnings' => $warnings
+    ];
+}
+
+/**
+ * Build paragraph content with field codes extracted from instruction areas
+ * This is the core function that distinguishes instruction areas from result areas
+ */
+function buildParagraphWithFieldCodes($paragraph, $xpath)
+{
+    $paragraphText = '';
+    $headingLevel = 0;
+    $fields = [];
+    $listInfo = [
+        'isList' => false,
+        'isOrdered' => false,
+        'level' => 0
+    ];
+
+    // Check for heading style and list properties
+    $pPr = $xpath->query('w:pPr', $paragraph)->item(0);
+    if ($pPr) {
+        // Check for heading style
+        $pStyle = $xpath->query('w:pStyle', $pPr)->item(0);
+        if ($pStyle) {
+            $styleId = $pStyle->getAttribute('w:val');
+            if (preg_match('/[Hh]eading(\d+)/', $styleId, $matches)) {
+                $headingLevel = intval($matches[1]);
+            }
+        }
+
+        // Check for list numbering
+        $numPr = $xpath->query('w:numPr', $pPr)->item(0);
+        if ($numPr) {
+            $listInfo['isList'] = true;
+
+            // Get list level
+            $ilvl = $xpath->query('w:ilvl', $numPr)->item(0);
+            if ($ilvl) {
+                $listInfo['level'] = intval($ilvl->getAttribute('w:val'));
+            }
+
+            // Try to determine if it's ordered or unordered
+            // This is a simplified detection - Word's numbering is complex
+            $numId = $xpath->query('w:numId', $numPr)->item(0);
+            if ($numId) {
+                $numIdVal = $numId->getAttribute('w:val');
+                // Simple heuristic: even numbers tend to be ordered lists
+                $listInfo['isOrdered'] = (intval($numIdVal) % 2 === 0);
+            }
+        }
+    }
+
+    // Process all child elements of the paragraph in document order
+    // This includes both w:r (runs) and w:fldSimple (simple fields) elements
+    $children = $paragraph->childNodes;
+    $childIndex = 0;
+
+    while ($childIndex < $children->length) {
+        $child = $children->item($childIndex);
+
+        // Skip non-element nodes (text nodes, comments, etc.)
+        if ($child->nodeType !== XML_ELEMENT_NODE) {
+            $childIndex++;
+            continue;
+        }
+
+        if ($child->nodeName === 'w:r') {
+            // This is a run - check if it starts a complex field
+            $fieldBegin = $xpath->query('w:fldChar[@w:fldCharType="begin"]', $child)->item(0);
+
+            if ($fieldBegin) {
+                // Process complex field using all paragraph children (w:r AND w:fldSimple elements)
+                $fieldResult = processComplexFieldWithAllChildren($children, $childIndex, $xpath);
+                $paragraphText .= $fieldResult['fieldCode'];
+                $fields[] = $fieldResult['fieldCode'];
+
+                // Also extract any nested MERGEFIELD references within the complex field
+                $nestedFields = extractNestedMergeFields($fieldResult['fieldCode']);
+                foreach ($nestedFields as $nestedField) {
+                    if (!in_array($nestedField, $fields)) {
+                        $fields[] = $nestedField;
+                    }
+                }
+
+                // Skip ahead past all elements that were part of this complex field
+                $childIndex = $fieldResult['nextChildIndex'];
+                continue;
+            }
+
+            // Regular run - check for simple fields and text
+            $simpleFields = $xpath->query('w:fldSimple', $child);
+            if ($simpleFields->length > 0) {
+                foreach ($simpleFields as $field) {
+                    $instr = $field->getAttribute('w:instr');
+                    if (strpos($instr, 'MERGEFIELD') !== false) {
+                        if (preg_match('/MERGEFIELD\s+([^\s\\\\]+)/', $instr, $matches)) {
+                            $fieldName = $matches[1];
+                            $fieldCode = "{ MERGEFIELD $fieldName }";
+                            $paragraphText .= $fieldCode;
+                            $fields[] = $fieldCode;
+                        }
+                    }
+                }
+            } else {
+                // Extract regular text from this run with formatting
+                $runText = extractFormattedTextFromRun($child, $xpath);
+                if (!empty($runText)) {
+                    $paragraphText .= $runText;
+                }
+            }
+        } elseif ($child->nodeName === 'w:fldSimple') {
+            // This is a simple field at paragraph level
+            $instr = $child->getAttribute('w:instr');
+            if (strpos($instr, 'MERGEFIELD') !== false) {
+                if (preg_match('/MERGEFIELD\s+([^\s\\\\]+)/', $instr, $matches)) {
+                    $fieldName = $matches[1];
+                    $fieldCode = "{ MERGEFIELD $fieldName }";
+                    $paragraphText .= $fieldCode;
+                    $fields[] = $fieldCode;
+                }
+            }
+        }
+        // For other elements (w:pPr, w:commentRangeStart, etc.), just skip them
+
+        $childIndex++;
+    }
+
+    return [
+        'text' => $paragraphText,
+        'headingLevel' => $headingLevel,
+        'listInfo' => $listInfo,
+        'fields' => $fields
+    ];
+}
+
+/**
+ * Extract formatted text from a Word run (w:r) element with Markdown conversion
+ * Handles bold, italic, underline, strikethrough, superscript, subscript, and line breaks
+ */
+function extractFormattedTextFromRun($runElement, $xpath)
+{
+    $runText = '';
+
+    // Get run properties (formatting)
+    $runProperties = $xpath->query('w:rPr', $runElement)->item(0);
+    $formatting = [
+        'bold' => false,
+        'italic' => false,
+        'underline' => false,
+        'strikethrough' => false,
+        'superscript' => false,
+        'subscript' => false
+    ];
+
+    if ($runProperties) {
+        // Check for bold
+        $bold = $xpath->query('w:b', $runProperties)->item(0);
+        if ($bold && ($bold->getAttribute('w:val') !== '0' && $bold->getAttribute('w:val') !== 'false')) {
+            $formatting['bold'] = true;
+        }
+
+        // Check for italic
+        $italic = $xpath->query('w:i', $runProperties)->item(0);
+        if ($italic && ($italic->getAttribute('w:val') !== '0' && $italic->getAttribute('w:val') !== 'false')) {
+            $formatting['italic'] = true;
+        }
+
+        // Check for underline
+        $underline = $xpath->query('w:u', $runProperties)->item(0);
+        if ($underline && $underline->getAttribute('w:val') !== 'none') {
+            $formatting['underline'] = true;
+        }
+
+        // Check for strikethrough
+        $strike = $xpath->query('w:strike', $runProperties)->item(0);
+        if ($strike && ($strike->getAttribute('w:val') !== '0' && $strike->getAttribute('w:val') !== 'false')) {
+            $formatting['strikethrough'] = true;
+        }
+
+        // Check for superscript/subscript
+        $vertAlign = $xpath->query('w:vertAlign', $runProperties)->item(0);
+        if ($vertAlign) {
+            $alignVal = $vertAlign->getAttribute('w:val');
+            if ($alignVal === 'superscript') {
+                $formatting['superscript'] = true;
+            } elseif ($alignVal === 'subscript') {
+                $formatting['subscript'] = true;
+            }
+        }
+    }
+
+    // Extract text content and line breaks
+    $children = $runElement->childNodes;
+    foreach ($children as $child) {
+        if ($child->nodeType === XML_ELEMENT_NODE) {
+            if ($child->nodeName === 'w:t') {
+                $text = $child->textContent;
+                if (!empty($text)) {
+                    $runText .= $text;
+                }
+            } elseif ($child->nodeName === 'w:br') {
+                // Handle line breaks
+                $breakType = $child->getAttribute('w:type');
+                if ($breakType === 'page') {
+                    $runText .= "\n\n---\n\n"; // Page break as horizontal rule
+                } else {
+                    $runText .= "  \n"; // Line break (two spaces + newline for Markdown)
+                }
+            } elseif ($child->nodeName === 'w:tab') {
+                $runText .= "\t"; // Tab character
+            } elseif ($child->nodeName === 'w:cr') {
+                $runText .= "\n"; // Carriage return
+            }
+        }
+    }
+
+    // Apply Markdown formatting
+    if (!empty($runText)) {
+        $formattedText = $runText;
+
+        // Apply formatting in order: superscript/subscript first, then others
+        if ($formatting['superscript']) {
+            $formattedText = '^' . $formattedText . '^';
+        } elseif ($formatting['subscript']) {
+            $formattedText = '~' . $formattedText . '~';
+        }
+
+        if ($formatting['strikethrough']) {
+            $formattedText = '~~' . $formattedText . '~~';
+        }
+
+        if ($formatting['underline']) {
+            // Markdown doesn't have native underline, use HTML
+            $formattedText = '<u>' . $formattedText . '</u>';
+        }
+
+        if ($formatting['italic']) {
+            $formattedText = '*' . $formattedText . '*';
+        }
+
+        if ($formatting['bold']) {
+            $formattedText = '**' . $formattedText . '**';
+        }
+
+        return $formattedText;
+    }
+
+    return '';
+}
+
+/**
+ * Build Markdown table from Word table element
+ */
+function buildTableMarkdown($tableElement, $xpath)
+{
+    $tableMarkdown = '';
+    $fields = [];
+
+    // Get all table rows
+    $rows = $xpath->query('w:tr', $tableElement);
+
+    if ($rows->length === 0) {
+        return ['markdown' => '', 'fields' => []];
+    }
+
+    $tableData = [];
+    $maxCols = 0;
+
+    // Process each row
+    foreach ($rows as $row) {
+        $cells = $xpath->query('w:tc', $row);
+        $rowData = [];
+
+        foreach ($cells as $cell) {
+            // Get all paragraphs in the cell
+            $cellParagraphs = $xpath->query('w:p', $cell);
+            $cellText = '';
+
+            foreach ($cellParagraphs as $para) {
+                $paraResult = buildParagraphWithFieldCodes($para, $xpath);
+                if (!empty($paraResult['text'])) {
+                    if (!empty($cellText)) {
+                        $cellText .= ' ';
+                    }
+                    $cellText .= trim($paraResult['text']);
+                    $fields = array_merge($fields, $paraResult['fields']);
+                }
+            }
+
+            // Clean up cell text for table format
+            $cellText = str_replace(["\n", "\r", "|"], [" ", " ", "\\|"], $cellText);
+            $rowData[] = trim($cellText);
+        }
+
+        $tableData[] = $rowData;
+        $maxCols = max($maxCols, count($rowData));
+    }
+
+    // Ensure all rows have the same number of columns
+    foreach ($tableData as &$row) {
+        while (count($row) < $maxCols) {
+            $row[] = '';
+        }
+    }
+
+    if (count($tableData) > 0) {
+        // Build Markdown table
+        foreach ($tableData as $index => $row) {
+            $tableMarkdown .= '| ' . implode(' | ', $row) . ' |' . "\n";
+
+            // Add separator after first row (header)
+            if ($index === 0) {
+                $separator = '|' . str_repeat(' --- |', $maxCols);
+                $tableMarkdown .= $separator . "\n";
+            }
+        }
+    }
+
+    return [
+        'markdown' => $tableMarkdown,
+        'fields' => $fields
+    ];
+}
+
+/**
+ * Extract nested MERGEFIELD references from a complex field code string
+ */
+function extractNestedMergeFields($fieldCode)
+{
+    $nestedFields = [];
+
+    // Look for both simple MERGEFIELD patterns and properly formatted MERGEFIELD patterns within the field code
+    // Pattern 1: Simple format "MERGEFIELD field_name"
+    if (preg_match_all('/MERGEFIELD\s+([^\s\}\\\\]+)/', $fieldCode, $matches)) {
+        foreach ($matches[1] as $fieldName) {
+            $nestedField = "{ MERGEFIELD $fieldName }";
+            $nestedFields[] = $nestedField;
+        }
+    }
+
+    // Pattern 2: Already properly formatted "{ MERGEFIELD field_name }"
+    if (preg_match_all('/\{\s*MERGEFIELD\s+([^\s\}\\\\]+)\s*\}/', $fieldCode, $matches)) {
+        foreach ($matches[0] as $fullMatch) {
+            if (!in_array($fullMatch, $nestedFields)) {
+                $nestedFields[] = $fullMatch;
+            }
+        }
+    }
+
+    return $nestedFields;
+}
+
+/**
+ * Process complex field completely - handle nested fields properly
+ * This reconstructs the complete field instruction including nested MERGEFIELDs
+ */
+function processComplexFieldComplete($runs, $startRunIndex, $xpath)
+{
+    // Find the complete field boundaries (outermost begin/end)
+    $separateIndex = null;
+    $endIndex = null;
+    $fieldDepth = 1; // We start with 1 because we're at the begin
+
+    for ($i = $startRunIndex + 1; $i < $runs->length; $i++) {
+        $run = $runs->item($i);
+        $fieldChars = $xpath->query('w:fldChar', $run);
+
+        foreach ($fieldChars as $char) {
+            $charType = $char->getAttribute('w:fldCharType');
+
+            if ($charType === 'begin') {
+                $fieldDepth++;
+            } elseif ($charType === 'end') {
+                $fieldDepth--;
+                if ($fieldDepth === 0) {
+                    $endIndex = $i;
+                    break 2;
+                }
+            } elseif ($charType === 'separate' && $fieldDepth === 1 && $separateIndex === null) {
+                // Only mark separate for the outermost field
+                $separateIndex = $i;
+            }
+        }
+    }
+
+    if ($endIndex === null) {
+        $endIndex = $runs->length - 1;
+    }
+
+    // Extract ONLY from instruction area (begin to separate of outermost field)
+    $instructionEnd = $separateIndex !== null ? $separateIndex : $endIndex;
+
+    // Reconstruct the complete field instruction
+    $fieldInstruction = reconstructFieldInstruction($runs, $startRunIndex + 1, $instructionEnd, $xpath);
+
+    // Build final field code
+    $finalFieldCode = '{' . trim($fieldInstruction) . '}';
+
+    return [
+        'fieldCode' => $finalFieldCode,
+        'nextRunIndex' => $endIndex + 1
+    ];
+}
+
+/**
+ * Reconstruct field instruction by processing instruction area runs sequentially
+ * This properly handles nested MERGEFIELD references within IF statements
+ */
+function reconstructFieldInstruction($runs, $startIndex, $endIndex, $xpath)
+{
+    $instruction = '';
+    $i = $startIndex;
+
+    while ($i < $endIndex) {
+        $run = $runs->item($i);
+
+        // Check if this run starts a nested field
+        $fieldBegin = $xpath->query('w:fldChar[@w:fldCharType="begin"]', $run)->item(0);
+
+        if ($fieldBegin) {
+            // Find the end of this nested field
+            $nestedEndIndex = findNestedFieldEnd($runs, $i, $xpath);
+
+            // Extract the nested field instruction
+            $nestedInstruction = extractNestedFieldInstruction($runs, $i, $nestedEndIndex, $xpath);
+            $instruction .= ' { ' . trim($nestedInstruction) . ' }';
+
+            // Move past the nested field
+            $i = $nestedEndIndex + 1;
+        } else {
+            // Extract instruction text from this run
+            $instrTexts = $xpath->query('w:instrText', $run);
+            foreach ($instrTexts as $instrText) {
+                $content = $instrText->textContent;
+                if (!empty($content)) {
+                    $instruction .= $content;
+                }
+            }
+
+            // Extract simple fields from this run - these are critical for complex IF statements
+            $simpleFields = $xpath->query('w:fldSimple', $run);
+            foreach ($simpleFields as $field) {
+                $instr = $field->getAttribute('w:instr');
+                if (strpos($instr, 'MERGEFIELD') !== false) {
+                    if (preg_match('/MERGEFIELD\s+([^\s\\\\]+)/', $instr, $matches)) {
+                        $fieldName = $matches[1];
+                        // Preserve the MERGEFIELD as a properly formatted field code within the instruction
+                        $instruction .= " { MERGEFIELD $fieldName }";
+                    }
+                } else {
+                    // Include other field types too
+                    $instruction .= " $instr ";
+                }
+            }
+
+            // Also check for any regular text that might be part of the instruction
+            $textNodes = $xpath->query('w:t', $run);
+            foreach ($textNodes as $textNode) {
+                $text = $textNode->textContent;
+                if (!empty($text)) {
+                    // Only include text if we haven't already processed it as an instruction
+                    if (empty($instrTexts->length) && empty($simpleFields->length)) {
+                        $instruction .= $text;
+                    }
+                }
+            }
+
+            $i++;
+        }
+    }
+
+    return $instruction;
+}
+
+/**
+ * Find the end index of a nested field
+ */
+function findNestedFieldEnd($runs, $startIndex, $xpath)
+{
+    $fieldDepth = 1;
+
+    for ($i = $startIndex + 1; $i < $runs->length; $i++) {
+        $run = $runs->item($i);
+        $fieldChars = $xpath->query('w:fldChar', $run);
+
+        foreach ($fieldChars as $char) {
+            $charType = $char->getAttribute('w:fldCharType');
+
+            if ($charType === 'begin') {
+                $fieldDepth++;
+            } elseif ($charType === 'end') {
+                $fieldDepth--;
+                if ($fieldDepth === 0) {
+                    return $i;
+                }
+            }
+        }
+    }
+
+    return $runs->length - 1;
+}
+
+/**
+ * Extract instruction from a nested field
+ */
+function extractNestedFieldInstruction($runs, $startIndex, $endIndex, $xpath)
+{
+    $instruction = '';
+
+    for ($i = $startIndex + 1; $i < $endIndex; $i++) {
+        $run = $runs->item($i);
+
+        // Skip any nested field markers
+        $fieldChars = $xpath->query('w:fldChar', $run);
+        if ($fieldChars->length > 0) {
+            continue;
+        }
+
+        // Extract instruction text
+        $instrTexts = $xpath->query('w:instrText', $run);
+        foreach ($instrTexts as $instrText) {
+            $content = $instrText->textContent;
+            if (!empty($content)) {
+                $instruction .= $content;
+            }
+        }
+
+        // Extract simple fields - critical for nested MERGEFIELD references
+        $simpleFields = $xpath->query('w:fldSimple', $run);
+        foreach ($simpleFields as $field) {
+            $instr = $field->getAttribute('w:instr');
+            if (strpos($instr, 'MERGEFIELD') !== false) {
+                if (preg_match('/MERGEFIELD\s+([^\s\\\\]+)/', $instr, $matches)) {
+                    $fieldName = $matches[1];
+                    // Preserve the MERGEFIELD as a properly formatted field code within the instruction
+                    $instruction .= " { MERGEFIELD $fieldName }";
+                }
+            } else {
+                $instruction .= " $instr ";
+            }
+        }
+
+        // Also check for any regular text that might be part of the instruction
+        $textNodes = $xpath->query('w:t', $run);
+        foreach ($textNodes as $textNode) {
+            $text = $textNode->textContent;
+            if (!empty($text)) {
+                // Only include text if we haven't already processed it as an instruction
+                if (empty($instrTexts->length) && empty($simpleFields->length)) {
+                    $instruction .= $text;
+                }
+            }
+        }
+    }
+
+    return trim($instruction);
+}
+
+/**
+ * Process complex field using all paragraph children (w:r AND w:fldSimple elements)
+ * This correctly handles the XML structure where w:fldSimple are siblings to w:r elements
+ */
+function processComplexFieldWithAllChildren($children, $startChildIndex, $xpath)
+{
+    // Find the complete field boundaries by scanning all children
+    $separateIndex = null;
+    $endIndex = null;
+    $fieldDepth = 1; // We start with 1 because we're at the begin
+
+    for ($i = $startChildIndex + 1; $i < $children->length; $i++) {
+        $child = $children->item($i);
+
+        // Skip non-element nodes
+        if ($child->nodeType !== XML_ELEMENT_NODE) {
+            continue;
+        }
+
+        // Only check field characters in w:r elements
+        if ($child->nodeName === 'w:r') {
+            $fieldChars = $xpath->query('w:fldChar', $child);
+
+            foreach ($fieldChars as $char) {
+                $charType = $char->getAttribute('w:fldCharType');
+
+                if ($charType === 'begin') {
+                    $fieldDepth++;
+                } elseif ($charType === 'end') {
+                    $fieldDepth--;
+                    if ($fieldDepth === 0) {
+                        $endIndex = $i;
+                        break 2; // Break out of foreach and for loops
+                    }
+                } elseif ($charType === 'separate' && $fieldDepth === 1 && $separateIndex === null) {
+                    // Only mark separate for the outermost field
+                    $separateIndex = $i;
+                }
+            }
+
+            // If we found the end, break out of the for loop
+            if ($endIndex !== null) {
+                break;
+            }
+        }
+    }
+
+    if ($endIndex === null) {
+        $endIndex = $children->length - 1;
+    }
+
+    // Extract ONLY from instruction area (begin to separate of outermost field)
+    $instructionEnd = $separateIndex !== null ? $separateIndex : $endIndex;
+
+    // Reconstruct the complete field instruction by processing all children in order
+    $fieldInstruction = reconstructFieldInstructionFromChildren($children, $startChildIndex + 1, $instructionEnd, $xpath);
+
+    // Build final field code
+    $finalFieldCode = '{' . trim($fieldInstruction) . '}';
+
+    return [
+        'fieldCode' => $finalFieldCode,
+        'nextChildIndex' => $endIndex + 1
+    ];
+}
+
+/**
+ * Reconstruct field instruction by processing all children (w:r and w:fldSimple) sequentially
+ * This properly handles nested MERGEFIELD references within IF statements
+ */
+function reconstructFieldInstructionFromChildren($children, $startIndex, $endIndex, $xpath)
+{
+    $instruction = '';
+    $i = $startIndex;
+
+    while ($i < $endIndex) {
+        $child = $children->item($i);
+
+        // Skip non-element nodes
+        if ($child->nodeType !== XML_ELEMENT_NODE) {
+            $i++;
+            continue;
+        }
+
+        if ($child->nodeName === 'w:r') {
+            // Check for nested complex fields
+            $nestedBegin = $xpath->query('w:fldChar[@w:fldCharType="begin"]', $child);
+            if ($nestedBegin->length > 0) {
+                // Handle nested complex field recursively
+                $nestedResult = processComplexFieldWithAllChildren($children, $i, $xpath);
+                $instruction .= ' ' . $nestedResult['fieldCode'];
+                $i = $nestedResult['nextChildIndex'];
+                continue;
+            }
+
+            // Extract instruction text from this run
+            $instrTexts = $xpath->query('w:instrText', $child);
+            foreach ($instrTexts as $instrText) {
+                $content = $instrText->textContent;
+                if (!empty($content)) {
+                    $instruction .= $content;
+                }
+            }
+
+            // Also check for text content not in instrText (fallback for regular text)
+            if ($instrTexts->length === 0) {
+                $textNodes = $xpath->query('w:t', $child);
+                foreach ($textNodes as $textNode) {
+                    $text = $textNode->textContent;
+                    if (!empty($text)) {
+                        $instruction .= $text;
+                    }
+                }
+            }
+        } elseif ($child->nodeName === 'w:fldSimple') {
+            // Handle simple field (like MERGEFIELD) - this is the key fix!
+            $instr = $child->getAttribute('w:instr');
+            if (strpos($instr, 'MERGEFIELD') !== false) {
+                if (preg_match('/MERGEFIELD\s+([^\s\\\\]+)/', $instr, $matches)) {
+                    $fieldName = $matches[1];
+                    $instruction .= ' { MERGEFIELD ' . $fieldName . ' }';
+                }
+            } else {
+                // For non-MERGEFIELD simple fields, include the raw instruction
+                $instruction .= ' { ' . trim($instr) . ' }';
+            }
+        }
+
+        $i++;
+    }
+
+    return trim($instruction);
+}
+
+/**
+ * Process complex field by extracting ONLY from instruction area (before separate marker)
+ * This is the critical fix - ignore result area completely
+ */
+function processComplexFieldFromInstruction($runs, $startRunIndex, $xpath)
+{
+    // Find field boundaries
+    $separateIndex = null;
+    $endIndex = null;
+
+    for ($i = $startRunIndex + 1; $i < $runs->length; $i++) {
+        $run = $runs->item($i);
+        $fieldChars = $xpath->query('w:fldChar', $run);
+
+        foreach ($fieldChars as $char) {
+            $charType = $char->getAttribute('w:fldCharType');
+
+            if ($charType === 'separate' && $separateIndex === null) {
+                $separateIndex = $i;
+                break;
+            } elseif ($charType === 'end') {
+                $endIndex = $i;
+                break 2;
+            }
+        }
+    }
+
+    if ($endIndex === null) {
+        $endIndex = $runs->length - 1;
+    }
+
+    // CRITICAL: Extract ONLY from instruction area (begin to separate)
+    $instructionEnd = $separateIndex !== null ? $separateIndex : $endIndex;
+
+    $fieldInstruction = '';
+    $nestedFieldDepth = 0;
+
+    // Process only instruction runs (between begin and separate)
+    for ($i = $startRunIndex + 1; $i < $instructionEnd; $i++) {
+        $run = $runs->item($i);
+
+        // Check for nested field markers
+        $fieldChars = $xpath->query('w:fldChar', $run);
+        foreach ($fieldChars as $char) {
+            $charType = $char->getAttribute('w:fldCharType');
+            if ($charType === 'begin') {
+                $nestedFieldDepth++;
+            } elseif ($charType === 'end') {
+                $nestedFieldDepth--;
+            }
+        }
+
+        // Extract instruction text
+        $instrTexts = $xpath->query('w:instrText', $run);
+        foreach ($instrTexts as $instrText) {
+            $content = trim($instrText->textContent);
+            if (!empty($content)) {
+                $fieldInstruction .= ' ' . $content;
+            }
+        }
+
+        // Extract embedded simple fields in instruction area
+        $simpleFields = $xpath->query('w:fldSimple', $run);
+        foreach ($simpleFields as $field) {
+            $instr = $field->getAttribute('w:instr');
+            if (strpos($instr, 'MERGEFIELD') !== false) {
+                if (preg_match('/MERGEFIELD\s+([^\s\\\\]+)/', $instr, $matches)) {
+                    $fieldName = $matches[1];
+                    $fieldInstruction .= " { MERGEFIELD $fieldName }";
+                }
+            }
+        }
+
+        // If we encounter a nested MERGEFIELD in instruction text, format it properly
+        if ($nestedFieldDepth > 0) {
+            // Look for MERGEFIELD in instrText and wrap it
+            $instrTexts = $xpath->query('w:instrText', $run);
+            foreach ($instrTexts as $instrText) {
+                $content = $instrText->textContent;
+                if (strpos($content, 'MERGEFIELD') !== false) {
+                    if (preg_match('/MERGEFIELD\s+([^\s\\\\]+)/', $content, $matches)) {
+                        $fieldName = $matches[1];
+                        // Replace the MERGEFIELD text with properly formatted version
+                        $formattedField = "{ MERGEFIELD $fieldName }";
+                        $fieldInstruction = str_replace("MERGEFIELD $fieldName", $formattedField, $fieldInstruction);
+                    }
+                }
+            }
+        }
+    }
+
+    $fieldInstruction = trim($fieldInstruction);
+
+    // Build final field code with proper nested field handling
+    $finalFieldCode = '';
+
+    if (strpos($fieldInstruction, 'IF') !== false) {
+        // For IF fields, preserve exact instruction format but ensure nested MERGEFIELD are properly formatted
+        $processedInstruction = $fieldInstruction;
+
+        // Make sure all MERGEFIELD references are properly wrapped
+        $processedInstruction = preg_replace(
+            '/(?<!{ )MERGEFIELD\s+([^\s}]+)(?! })/',
+            '{ MERGEFIELD $1 }',
+            $processedInstruction
+        );
+
+        $finalFieldCode = '{' . $processedInstruction . '}';
+    } elseif (strpos($fieldInstruction, 'MERGEFIELD') !== false) {
+        // Simple MERGEFIELD
+        if (preg_match('/MERGEFIELD\s+([^\s\\\\]+)/', $fieldInstruction, $matches)) {
+            $finalFieldCode = "{ MERGEFIELD " . $matches[1] . " }";
+        }
+    } else {
+        // Other field types
+        $finalFieldCode = '{' . $fieldInstruction . '}';
+    }
+
+    return [
+        'fieldCode' => $finalFieldCode,
+        'nextRunIndex' => $endIndex + 1
+    ];
+}
+
+/**
+ * Progress tracking functions
+ */
+function updateConversionProgress($sessionId, $progress, $message)
+{
+    if (empty($sessionId)) return;
+
+    $progressData = [
+        'progress' => min(100, max(0, $progress)),
+        'message' => $message,
+        'timestamp' => time()
+    ];
+
+    // Store in session or temporary file
+    $_SESSION['conversion_progress_' . $sessionId] = $progressData;
+}
+
+function getConversionProgress($sessionId)
+{
+    if (empty($sessionId)) {
+        return ['progress' => 0, 'message' => 'No session ID provided'];
+    }
+
+    $key = 'conversion_progress_' . $sessionId;
+    return $_SESSION[$key] ?? ['progress' => 0, 'message' => 'Not started'];
+}
+
+/**
+ * Processes template expressions in YAML content using the unified evaluation system
+ * 
+ * @param string $yamlContent Raw YAML content that may contain {expression} syntax
+ * @param string $assn_ID Association ID for profile data loading
+ * @return string YAML content with expressions evaluated
+ */
+function processYamlTemplateExpressions($yamlContent, $assn_ID)
+{
+    try {
+        error_log("processYamlTemplateExpressions: START - Processing YAML content for assn_ID: $assn_ID");
+
+        // Load profile data for expression evaluation
+        session_start();
+        $profileData = null;
+
+        // Try multiple approaches to get profile data
+
+        // 1. Check session fields (JavaScript fields object converted to PHP)
+        if (isset($_SESSION['fields'])) {
+            $profileData = $_SESSION['fields'];
+            error_log("processYamlTemplateExpressions: Using session fields");
+        }
+
+        // 2. Check for Author mode test profile in POST data
+        if (!$profileData && isset($_POST['profileData'])) {
+            $profileData = json_decode($_POST['profileData'], true);
+            error_log("processYamlTemplateExpressions: Using POST profile data");
+        }
+
+        // 3. Try to load profile from file system
+        if (!$profileData) {
+            global $path_userfiles, $documents_area_segment;
+
+            // Try different profile file locations
+            $profilePaths = [
+                $path_userfiles . $assn_ID . '/profile.json',
+                $path_userfiles . $assn_ID . '/Profile_' . $assn_ID . '.json'
+            ];
+
+            foreach ($profilePaths as $profilePath) {
+                if (file_exists($profilePath)) {
+                    $profileJson = file_get_contents($profilePath);
+                    $profileData = json_decode($profileJson, true);
+                    if ($profileData) {
+                        error_log("processYamlTemplateExpressions: Loaded profile from: $profilePath");
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (!$profileData) {
+            error_log("processYamlTemplateExpressions: No profile data available for expressions - assn_ID: $assn_ID");
+            error_log("processYamlTemplateExpressions: Checked session, POST, and file system locations");
+            return $yamlContent; // Return original if no profile data
+        }
+
+        error_log("processYamlTemplateExpressions: Found profile data with keys: " . implode(', ', array_keys($profileData)));
+
+        // Check if YAML content actually contains expressions
+        if (strpos($yamlContent, '{') === false) {
+            error_log("processYamlTemplateExpressions: No expressions found in YAML content, returning unchanged");
+            return $yamlContent;
+        }
+
+        error_log("processYamlTemplateExpressions: Found expressions in YAML, processing...");
+
+        // Process all {expression} patterns in YAML content
+        $processedYaml = preg_replace_callback(
+            '/\{([^}]+)\}/',
+            function ($matches) use ($profileData) {
+                $expression = trim($matches[1]);
+
+                // Use the existing unified evaluation system from profiler_form.php
+                // This gives us access to all template functions (formatDate, if, upperCase, etc.)
+                $result = evaluateExpressionForYaml($expression, $profileData);
+
+                if ($result['success']) {
+                    return $result['value'];
+                } else {
+                    // Log error but don't break YAML - return original expression
+                    error_log("YAML expression error in '{$expression}': " . $result['message']);
+                    return $matches[0]; // Return original {expression}
+                }
+            },
+            $yamlContent
+        );
+
+        error_log("processYamlTemplateExpressions: COMPLETE - Processed YAML successfully");
+        return $processedYaml;
+    } catch (Exception $e) {
+        error_log("processYamlTemplateExpressions error: " . $e->getMessage());
+        return $yamlContent; // Return original on any error
+    }
+}
+
+/**
+ * Helper function to evaluate expressions in YAML context using unified evaluation system
+ * 
+ * @param string $expression Expression to evaluate
+ * @param array $profileData Profile data for evaluation context
+ * @return array Result with success flag and evaluated value
+ */
+function evaluateExpressionForYaml($expression, $profileData)
+{
+    try {
+        // IMPORTANT: Don't use require_once in this context - files should already be loaded
+        // The hanging might be caused by repeated autoloader calls in complex call stacks
+
+        // Instead, check if the class exists and load only if needed
+        if (!class_exists('\\HOAKit\\TemplateExpressionHandler')) {
+            error_log("YAML Expression Debug - Loading TemplateExpressionHandler class");
+            require_once __DIR__ . '/../../vendor/autoload.php';
+            require_once __DIR__ . '/../../src/TemplateExpressionHandler.php';
+        } else {
+            error_log("YAML Expression Debug - TemplateExpressionHandler already loaded, skipping requires");
+        }
+
+        // Transform nested profile data structure to flat array for expression evaluation
+        // Profile data has structure like: {"assn_name": {"value": "Cypress Point Lakes"}}
+        // We need to flatten it to: {"assn_name": "Cypress Point Lakes"}
+        $flatProfileData = [];
+        if (is_array($profileData)) {
+            foreach ($profileData as $key => $fieldData) {
+                if (is_array($fieldData) && isset($fieldData['value'])) {
+                    $flatProfileData[$key] = $fieldData['value'];
+                } else {
+                    // Handle cases where it's already flat or has different structure
+                    $flatProfileData[$key] = $fieldData;
+                }
+            }
+        }
+
+        error_log("YAML Expression Debug - Flattened profile data keys: " . implode(', ', array_keys($flatProfileData)));
+        error_log("YAML Expression Debug - About to evaluate: '$expression'");
+
+        // TEST: Try Symfony evaluation now that we fixed the require_once issue
+        error_log("YAML Expression Debug - Attempting Symfony evaluation (fixed require_once)");
+
+        try {
+            $handler = new \HOAKit\TemplateExpressionHandler();
+            error_log("YAML Expression Debug - Handler created successfully");
+
+            $result = $handler->evaluate($expression, $flatProfileData);
+            error_log("YAML Expression Debug - Symfony evaluation completed");
+
+            if ($result['success']) {
+                error_log("YAML Expression Symfony Success - '{$expression}' resolved to: '{$result['result']}'");
+                return ['success' => true, 'value' => $result['result']];
+            } else {
+                error_log("YAML Expression Symfony Failed - '{$expression}': {$result['error']}");
+                // Fall back to direct variable substitution
+            }
+        } catch (Exception $symfonyException) {
+            error_log("YAML Expression Symfony Exception - '{$expression}': {$symfonyException->getMessage()}");
+            // Fall back to direct variable substitution
+        }
+
+        // FALLBACK: Direct variable substitution if Symfony fails
+        error_log("YAML Expression Debug - Using direct variable substitution fallback");
+
+        // Try simple variable lookup from flattened profile data first
+        if (isset($flatProfileData[$expression])) {
+            $value = $flatProfileData[$expression];
+            error_log("YAML Expression Direct Success - '{$expression}' resolved to: '{$value}'");
+            return ['success' => true, 'value' => $value];
+        }
+
+        // Try nested profile data structure as backup
+        foreach ($profileData as $key => $fieldData) {
+            if ($key === $expression) {
+                $value = is_array($fieldData) && isset($fieldData['value'])
+                    ? $fieldData['value']
+                    : $fieldData;
+                error_log("YAML Expression Direct Success - '{$expression}' resolved to: '{$value}' (from nested structure)");
+                return ['success' => true, 'value' => $value];
+            }
+        }
+
+        // If variable not found in profile data
+        error_log("YAML Expression Direct - Variable '{$expression}' not found in profile data, returning original");
+        return ['success' => false, 'message' => "Variable '$expression' not found in profile data"];
+    } catch (Exception $e) {
+        error_log("YAML Expression Error - '{$expression}': {$e->getMessage()}");
+        return ['success' => false, 'message' => $e->getMessage()];
+    }
+}
+
+/**
+ * Prepares an Rmd file by combining YAML front matter with markdown content
+ * 
+ * @param string $assn_ID Association ID
+ * @param string $markdownPath Relative path to markdown file
+ * @param string $yamlPath Relative path to YAML file
+ * @param string $outputRmdPath Relative path for output Rmd file
+ * @return array Result with success status and message
+ */
+function prepareRmdDocument($assn_ID, $markdownPath, $yamlPath, $outputRmdPath)
+{
+    error_log("prepareRmdDocument: START - assn_ID: $assn_ID, markdownPath: $markdownPath, yamlPath: $yamlPath");
+
+    $result = [
+        'success' => false,
+        'message' => '',
+        'rmdPath' => ''
+    ];
+
+    // Build full paths using mode-aware helper function
+    $rel_pages_base_dir = getFileOperationBasePath($assn_ID);
+    $fullMarkdownPath = $rel_pages_base_dir . validatePath($markdownPath);
+    $fullYamlPath = $rel_pages_base_dir . validatePath($yamlPath);
+    $fullOutputRmdPath = $rel_pages_base_dir . validatePath($outputRmdPath);
+
+    error_log("prepareRmdDocument: Full paths - YAML: $fullYamlPath, Markdown: $fullMarkdownPath, Output: $fullOutputRmdPath");
+
+    try {
+        // Read the markdown file content
+        if (!file_exists($fullMarkdownPath)) {
+            throw new Exception("Input file not found: $markdownPath (full path: $fullMarkdownPath)");
+        }
+        $markdownContent = file_get_contents($fullMarkdownPath);
+
+        // Read the YAML file content
+        if (!file_exists($fullYamlPath)) {
+            throw new Exception("YAML file not found: $yamlPath (full path: $fullYamlPath)");
+        }
+        $yamlContent = file_get_contents($fullYamlPath);
+
+        // NEW: Process template expressions in YAML content using existing unified evaluation system
+        $yamlContent = processYamlTemplateExpressions($yamlContent, $assn_ID);
+
+        // Get the proper gendocs path from config.php
+        global $path_gendocs_abs;
+        $yamlContent = str_replace(
+            '../../../../gendocs/',
+            $path_gendocs_abs, // Use config.php path variable for clean absolute path
+            $yamlContent // Fix relative paths in YAML
+        );
+        // Convert format indicators if needed
+        //$yamlContent = convert_format_indicators($yamlContent);
+
+        // Ensure the YAML content has correct delimiters
+        // Strip any existing delimiters more carefully
+        $yamlContent = trim($yamlContent);
+
+        // Remove leading --- if present
+        if (substr($yamlContent, 0, 3) === '---') {
+            $yamlContent = substr($yamlContent, 3);
+        }
+
+        // Remove trailing --- more robustly - handle blank lines
+        $lines = explode("\n", $yamlContent);
+
+        // Remove empty lines and --- from the end
+        while (count($lines) > 0) {
+            $lastLine = trim(end($lines));
+            if ($lastLine === '' || $lastLine === '---') {
+                array_pop($lines);
+            } else {
+                break;
+            }
+        }
+        $yamlContent = implode("\n", $lines);
+
+
+        $yamlContent = trim($yamlContent);
+
+        // Strip any existing YAML front matter from the markdown file
+        $markdownContent = strip_yaml_front_matter($markdownContent);
+
+        // Preprocess images in the markdown content for Pandoc
+        $markdownContent = preprocess_images_for_pandoc_php($markdownContent);
+
+        // Combine with proper delimiters
+        $combinedRmdContent = "---\n" . $yamlContent . "\n---\n\n" . $markdownContent;
+
+        // Create output directory if needed
+        $outputDir = dirname($fullOutputRmdPath);
+        if (!is_dir($outputDir)) {
+            mkdir($outputDir, 0777, true);
+        }
+
+        // Write the combined content to the output Rmd file
+        if (file_put_contents($fullOutputRmdPath, $combinedRmdContent) !== false) {
+            $result['success'] = true;
+            $result['message'] = 'Rmd file prepared successfully';
+            $result['rmdPath'] = $outputRmdPath;
+        } else {
+            $result['message'] = 'Failed to write combined Rmd file';
+        }
+    } catch (Exception $e) {
+        error_log("prepareRmdDocument: ERROR - " . $e->getMessage());
+        $result['message'] = $e->getMessage();
+    }
+
+    error_log("prepareRmdDocument: COMPLETE - Success: " . ($result['success'] ? 'true' : 'false') . ", Message: " . $result['message']);
+    return $result;
+}
+
+/**
+ * Converts an Rmd file to the specified format
+ * 
+ * @param string $assn_ID Association ID
+ * @param string $rmdPath Relative path to Rmd file
+ * @param string $format Output format (html, pdf, docx, etc.)
+ * @return array Result with success status and output file path
+ */
+function convertRmdToFormat($assn_ID, $rmdPath, $format)
+{
+    // This function would call your existing conversion utility
+    // but handle all the common logic between edit.php and publish.php
+
+    $result = [
+        'success' => false,
+        'message' => '',
+        'output_file' => ''
+    ];
+
+    // Prepare form data for the conversion request
+    $formData = [
+        'assn_ID' => $assn_ID,
+        'markdownFile' => $rmdPath,
+        'format' => $format
+    ];
+
+    // Make the request to convert_md.php
+    // This could be done via internal PHP function call or via HTTP request
+    // For now, we'll use curl to make an HTTP request to your existing utility
+
+    global $convert_util;
+    $url = $_SERVER['REQUEST_SCHEME'] . '://' . $_SERVER['HTTP_HOST'] . $convert_util;
+
+    $ch = curl_init($url);
+    curl_setopt($ch, CURLOPT_POST, 1);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, $formData);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+
+    $response = curl_exec($ch);
+    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+
+    if ($httpCode == 200) {
+        $responseData = json_decode($response, true);
+        if ($responseData && isset($responseData['success'])) {
+            return $responseData;
+        } else {
+            $result['message'] = 'Invalid response from conversion utility';
+        }
+    } else {
+        $result['message'] = "HTTP error $httpCode from conversion utility";
+    }
+
+    return $result;
+}
+
+function cleanupTempFiles()
+{
+    // Get cleanup configuration from config.php
+    global $publish_config;
+    $maxAge = $publish_config['cleanup_config']['temp_file_max_age'] ?? 1800; // Default 30 minutes
+    $currentTime = time();
+    // Check if there are any temp files to delete
+    if (isset($_SESSION['temp_files_to_delete']) && is_array($_SESSION['temp_files_to_delete'])) {
+        $filesToKeep = [];
+
+        foreach ($_SESSION['temp_files_to_delete'] as $fileInfo) {
+            // Skip invalid entries
+            if (!is_array($fileInfo) || !isset($fileInfo['path']) || !isset($fileInfo['created'])) {
+                continue;
+            }
+
+            $path = $fileInfo['path'];
+            $created = $fileInfo['created'];
+            $fileAge = $currentTime - $created;
+
+            // Delete files older than maxAge
+            if ($fileAge > $maxAge && file_exists($path)) {
+                if (isset($fileInfo['type']) && $fileInfo['type'] === 'directory') {
+                    deleteDirectory($path);
+                    error_log("Deleted old temporary directory: $path (age: {$fileAge}s)");
+                } else {
+                    unlink($path);
+                    error_log("Deleted old temporary file: $path (age: {$fileAge}s)");
+                }
+            } else if (file_exists($path)) {
+                // Keep track of files that still exist but aren't old enough
+                $filesToKeep[] = $fileInfo;
+            }
+        }
+
+        // Update the session with only the files we're keeping
+        $_SESSION['temp_files_to_delete'] = $filesToKeep;
+    }
+
+    // Clean up empty temp directories
+    global $rel_pages_base_dir;
+    $tempParentDir = $rel_pages_base_dir . '/temp';
+
+    if (is_dir($tempParentDir)) {
+        // Scan for subdirectories that might be empty
+        $subdirs = glob($tempParentDir . '/*', GLOB_ONLYDIR);
+        foreach ($subdirs as $subdir) {
+            // Get all files in the directory except . and ..
+            $files = array_diff(scandir($subdir), array('.', '..'));
+
+            // If the directory is empty, remove it
+            if (count($files) === 0) {
+                rmdir($subdir);
+                error_log("Removed empty temp subdirectory: $subdir");
+            }
+        }
+
+        // Check if the parent temp dir is empty and can be removed
+        $remainingItems = array_diff(scandir($tempParentDir), array('.', '..'));
+        if (count($remainingItems) === 0) {
+            rmdir($tempParentDir);
+            error_log("Removed empty temp parent directory");
+        }
+    }
+
+    // Clean up test and debug files from website root
+    $websiteRoot = dirname(dirname(dirname(__FILE__))); // Go up 3 levels from utilities
+    $testDebugMaxAge = $publish_config['cleanup_config']['test_debug_file_max_age'] ?? 86400; // Default 24 hours
+
+    if (is_dir($websiteRoot)) {
+        $files = glob($websiteRoot . '/{test_*,debug_*,*test*,*debug*}', GLOB_BRACE);
+
+        foreach ($files as $file) {
+            // Skip if it's a directory we want to preserve (like docs_factory itself)
+            if (is_dir($file)) {
+                $basename = basename($file);
+                // Skip important directories that might contain 'test' in their name
+                if (in_array($basename, ['docs_factory', 'css', 'js', 'images', 'pages'])) {
+                    continue;
+                }
+            }
+
+            // Check file age
+            $fileAge = $currentTime - filemtime($file);
+
+            if ($fileAge > $testDebugMaxAge) {
+                if (is_dir($file)) {
+                    deleteDirectory($file);
+                    error_log("Deleted old test/debug directory: $file (age: {$fileAge}s)");
+                } else if (is_file($file)) {
+                    unlink($file);
+                    error_log("Deleted old test/debug file: $file (age: {$fileAge}s)");
+                }
+            }
+        }
+    }
+
+    // The following block is commented out because it's too aggressive and deletes
+    // temporary files (like ZIP packages for download) before the user has a chance
+    // to download them. The session-based cleanup at the start of this function
+    // is a safer approach.
+    /*
+    global $path_userfiles, $documents_area_segment;
+
+    // Scan all user directories
+    if (is_dir($path_userfiles)) {
+        $userDirs = glob($path_userfiles . '*', GLOB_ONLYDIR);
+        foreach ($userDirs as $userDir) {
+            $documentsDir = $userDir . '/' . $documents_area_segment;
+            $tempDir = $documentsDir . '/temp';
+            if (is_dir($tempDir)) {
+                // Remove the temp directory and all its contents
+                deleteDirectory($tempDir);
+                error_log("Removed lingering temp directory: $tempDir");
+            }
+        }
+    }
+    */
+}
+
+// Helper function to add directory contents to ZIP file
+
+
+// Helper function to recursively copy a directory
+function copyDirectory($source, $dest)
+{
+    if (!is_dir($source)) {
+        throw new InvalidArgumentException("Source directory does not exist: $source");
+    }
+
+    // Create the destination directory if it doesn't exist
+    if (!is_dir($dest)) {
+        if (!mkdir($dest, 0777, true)) {
+            throw new RuntimeException("Failed to create destination directory: $dest");
+        }
+    }
+
+    $iterator = new \RecursiveIteratorIterator(
+        new \RecursiveDirectoryIterator($source, \RecursiveDirectoryIterator::SKIP_DOTS),
+        \RecursiveIteratorIterator::SELF_FIRST
+    );
+
+    foreach ($iterator as $item) {
+        $targetPath = $dest . '/' . $iterator->getSubPathname();
+        if ($item->isDir()) {
+            if (!is_dir($targetPath)) {
+                if (!mkdir($targetPath)) {
+                    throw new RuntimeException("Failed to create directory: $targetPath");
+                }
+            }
+        } else {
+            if (!copy($item, $targetPath)) {
+                throw new RuntimeException("Failed to copy file: $item to $targetPath");
+            }
+        }
+    }
+}
+// Add helper function to delete directory and its contents
+function deleteDirectory($dir)
+{
+    if (!is_dir($dir)) {
+        return;
+    }
+    $files = array_diff(scandir($dir), ['.', '..']);
+    foreach ($files as $file) {
+        $path = $dir . '/' . $file;
+
+        if (is_dir($path)) {
+            deleteDirectory($path);
+        } else {
+            unlink($path);
+        }
+    }
+    return rmdir($dir);
+}
+
+// Function to validate path to prevent directory traversal
+function validatePath($fpath)
+{
+    $original_path = $fpath;
+    $fpath = ltrim($fpath, '/');    // Remove any leading slashes
+    // Replace any occurrences of .. (parent directory) with an empty string
+    $fpath = str_replace('..', '', $fpath); // Remove any occurrences of .. (parent directory)
+
+
+    return $fpath;
+}
+
+function getFileList($fullPathToList)
+{
+    $flist = []; // Initialize an empty array to hold the file list
+    global $rel_pages_base_dir;
+
+    $realFullPath = realpath($fullPathToList);
+    $realBasePath = realpath($rel_pages_base_dir);
+
+    // If target directory doesn't exist, check if parent directory is valid
+    if ($realFullPath === false) {
+        $parentDir = dirname($fullPathToList);
+        $realParentPath = realpath($parentDir);
+        if ($realParentPath === false || $realBasePath === false || strpos($realParentPath, $realBasePath) !== 0) {
+            return ['error' => 'Access Denied: Invalid path.']; // Return error structure
+        }
+        // If we get here, parent is valid but target doesn't exist
+        return ['error' => 'Directory does not exist.'];
+    } else {
+        // Directory exists, do normal security check
+        if ($realBasePath === false || strpos($realFullPath, $realBasePath) !== 0) {
+            return ['error' => 'Access Denied: Invalid path.']; // Return error structure
+        }
+    }
+
+    if (is_dir($fullPathToList)) { // Check if the target directory exists
+        if ($handle = opendir($fullPathToList)) {  // Open the target directory
+            while (false !== ($entry = readdir($handle))) {
+                // Skip the current and parent directory entries and hidden files
+                // Also skip files starting with underscore or containing "INVISIBLE"
+                $isDir = is_dir(rtrim($fullPathToList, '/') . '/' . $entry);
+
+                if (
+                    $entry != "." && $entry != ".." &&
+                    ($isDir || ($entry[0] !== '.' && $entry[0] !== '_' && $entry[0] !== '~' &&
+                        stripos($entry, 'INVISIBLE') === false))
+                ) {
+
+                    $itemFullPath = rtrim($fullPathToList, '/') . '/' . $entry;
+
+                    $modTime = file_exists($itemFullPath) ? filemtime($itemFullPath) : null;
+                    $itemType = $isDir ? 'directory' : 'file';
+
+                    // Get file info
+                    $fileInfo = [
+                        'name' => $entry,
+                        'type' => $itemType,
+                        'size' => $isDir ? null : filesize($itemFullPath),
+                        'modified' => $modTime
+                    ];
+                    array_push($flist, $fileInfo);
+                }
+            }
+            closedir($handle);
+        } else {
+            return ['error' => 'Could not open directory.'];
+        }
+    } else {
+        return ['error' => 'Directory does not exist.'];
+    }
+    return ['files' => $flist];
+}
+
+// Write a generated document to a file on the server
+function saveToFile($assn_ID, $full_path, $content)
+{
+    $directory = dirname($full_path) . "/";   // Get full
+    if (!is_dir($directory)) {  // Ensure the directory exists
+        if (!mkdir($directory, 0777, true)) { // Create directories recursively
+            http_response_code(500);
+            //echo "Failed to create directories for the file: $directory";
+            return false;
+        }
+    }
+
+    // Write the content to the file
+    if (file_put_contents($full_path, $content) === false) {
+        http_response_code(500);
+        //echo "Failed to save the file: $full_path";
+        return false;    // Return failure
+    }
+    return true;    // Return success
+}
+
+// Function to create a new folder
+function createFolder($assn_ID, $path, $folderName)
+{
+    global $rel_pages_base_dir;
+
+    // Validate the folder name to prevent directory traversal
+    $folderName = validatePath($folderName);
+    if (empty($folderName) || $folderName === '.' || $folderName === '..') {
+        return ['success' => false, 'error' => 'Invalid folder name.'];
+    }
+
+    $fullPath = rtrim($path, '/') . '/' . $folderName;
+
+    // Security check to prevent creating folders outside the user's directory
+    // Use the parent directory for realpath check since the target folder might not exist yet
+    $parentDir = dirname($fullPath);
+    $realParentDir = realpath($parentDir);
+    $realBaseDir = realpath($rel_pages_base_dir);
+
+    if ($realParentDir === false || $realBaseDir === false || strpos($realParentDir, $realBaseDir) !== 0) {
+        return ['success' => false, 'error' => 'Access denied: Invalid path.'];
+    }
+
+    if (!is_dir($fullPath)) {
+        if (mkdir($fullPath, 0777, true)) {
+            return ['success' => true];
+        } else {
+            return ['success' => false, 'error' => 'Failed to create folder.'];
+        }
+    } else {
+        // Folder already exists - this is OK for our use case
+        return ['success' => true];
+    }
+}
+
+// Helper function to strip YAML front matter from a string
+function strip_yaml_front_matter($content)
+{
+    // Check if content starts with '---' which indicates YAML front matter
+    if (!is_string($content) || trim($content) === '') {
+        return $content;
+    }
+
+    $lines = explode("\n", $content);
+
+    // Check if the first line is the YAML delimiter
+    if (count($lines) < 2 || trim($lines[0]) !== '---') {
+        return $content; // No YAML front matter found
+    }
+
+    // Find the closing '---'
+    $end_index = -1;
+    for ($i = 1; $i < count($lines); $i++) {
+        if (trim($lines[$i]) === '---') {
+            $end_index = $i;
+            break;
+        }
+    }
+
+    // If we found a closing delimiter, return everything after it
+    if ($end_index > 0) {
+        return implode("\n", array_slice($lines, $end_index + 1));
+    }
+
+    // No valid YAML front matter found
+    return $content;
+}
+
+/* function convert_format_indicators($yamlContent)
+{
+    // This regex finds patterns like 'format:parameter:' and converts to 'format.parameter:'
+    $pattern = '/([a-zA-Z0-9_]+):([a-zA-Z0-9_]+):/';
+    $replacement = '$1.$2:';
+
+    return preg_replace($pattern, $replacement, $yamlContent);
+}
+ */
+
+/**
+ * Convert field codes to JavaScript template literals (Step 2)
+ * 
+ * This function takes markdown content with field codes and converts them
+ * to JavaScript template literal format for dynamic document generation.
+ * 
+ * @param string $markdownContent Markdown content with field codes
+ * @param string $sessionId Optional session ID for progress tracking
+ * @return array Result with JavaScript template
+ */
+function convertFieldCodesToMarkdownTemplate($markdownContent, $sessionId = null)
+{
+
+    if ($sessionId) {
+        updateConversionProgress($sessionId, 10, 'Starting template conversion...');
+    }
+
+    $result = [
+        'success' => true,
+        'template' => '',
+        'fieldReferences' => [],
+        'conversionLog' => [],
+        'warnings' => []
+    ];
+
+    $log = &$result['conversionLog'];
+    $warnings = &$result['warnings'];
+
+    $log[] = "Step 2: Converting field codes to JavaScript template literals";
+
+    // Start with the markdown content
+    $template = $markdownContent;
+
+    // Track all field references found
+    $fieldReferences = [];
+
+    if ($sessionId) {
+        updateConversionProgress($sessionId, 30, 'Processing MERGEFIELD codes...');
+    }
+
+    // Convert MERGEFIELD codes to JavaScript template expressions
+    // Pattern 1: { MERGEFIELD field_name } -> ${field_name}
+    $mergeFieldPattern = '/\{\s*MERGEFIELD\s+([^\s\}\\\\]+)/';
+    $template = preg_replace_callback($mergeFieldPattern, function ($matches) use (&$fieldReferences) {
+        $fieldName = $matches[1];
+        $fieldReferences[] = $fieldName;
+        return '${' . $fieldName . '}';
+    }, $template);
+
+    // Pattern 2: Handle MERGEFIELD with extra spaces: { MERGEFIELD field_name }
+    $mergeFieldPatternSpaced = '/\{\s+MERGEFIELD\s+([^\s\}\\\\]+)/';
+    $template = preg_replace_callback($mergeFieldPatternSpaced, function ($matches) use (&$fieldReferences) {
+        $fieldName = $matches[1];
+        $fieldReferences[] = $fieldName;
+        return '${' . $fieldName . '}';
+    }, $template);
+
+    // Pattern 3: Handle broken MERGEFIELDs (field name missing) - for debugging
+    $brokenMergeFieldPattern = '/\{\s*MERGEFIELD\s*\}/';
+    $brokenCount = preg_match_all($brokenMergeFieldPattern, $template, $brokenMatches);
+    if ($brokenCount > 0) {
+        $log[] = "WARNING: Found $brokenCount broken MERGEFIELD codes (missing field names)";
+    }
+
+    $log[] = "Converted " . count($fieldReferences) . " MERGEFIELD references";
+
+    if ($sessionId) {
+        updateConversionProgress($sessionId, 60, 'Processing IF statements...');
+    }
+
+    // Convert IF statements to JavaScript ternary operators
+    // This is more complex as IF statements can be nested
+    $template = convertIfStatementsToJavaScript($template, $fieldReferences, $log, $warnings);
+
+    if ($sessionId) {
+        updateConversionProgress($sessionId, 80, 'Finalizing template...');
+    }
+
+    // Wrap the entire content in a template literal
+    $template = "const documentTemplate = `\n" . $template . "\n`;";
+
+    // Remove duplicate field references
+    $fieldReferences = array_unique($fieldReferences);
+    sort($fieldReferences);
+
+    $log[] = "Template conversion completed";
+    $log[] = "Found " . count($fieldReferences) . " unique field references";
+
+    $result['template'] = $template;
+    $result['fieldReferences'] = $fieldReferences;
+
+    if ($sessionId) {
+        updateConversionProgress($sessionId, 100, 'Template conversion completed');
+    }
+
+    return $result;
+}
+
+/**
+ * Convert IF statements to JavaScript ternary operators using stack-based parsing
+ * Based on the recursive expression evaluation approach from generate.php
+ */
+function convertIfStatementsToJavaScript($content, &$fieldReferences, &$log, &$warnings)
+{
+    $log[] = "Starting stack-based IF statement conversion...";
+    $originalCount = preg_match_all('/\{\s*IF\s+/', $content, $matches);
+    $log[] = "Found $originalCount IF statements to process";
+
+    // Use stack-based recursive parsing similar to evalExpressions approach
+    $content = parseAndConvertIfStatements($content, $fieldReferences, $log, $warnings);
+
+    $finalCount = preg_match_all('/\{\s*IF\s+/', $content, $matches);
+    $convertedCount = $originalCount - $finalCount;
+
+    if ($finalCount > 0) {
+        $warnings[] = "Warning: $finalCount IF statements could not be converted (complex patterns)";
+        $log[] = "Warning: $finalCount unconverted IF statements remain";
+
+        // Log examples of remaining unconverted patterns for debugging
+        preg_match_all('/\{\s*IF\s+[^}]*\}/', $content, $remainingMatches, PREG_SET_ORDER);
+        $sampleCount = min(3, count($remainingMatches[0]));
+        for ($i = 0; $i < $sampleCount; $i++) {
+            $sample = substr($remainingMatches[0][$i], 0, 100) . (strlen($remainingMatches[0][$i]) > 100 ? '...' : '');
+            $log[] = "Unconverted IF example " . ($i + 1) . ": " . $sample;
+        }
+    }
+
+    $log[] = "Successfully converted $convertedCount IF statements";
+
+    return $content;
+}
+
+/**
+ * Stack-based recursive parser for IF statements
+ */
+function parseAndConvertIfStatements($text, &$fieldReferences, &$log, &$warnings)
+{
+    $log[] = "Starting stack-based IF statement parsing...";
+
+    // Find all IF statement positions using stack-based parsing
+    $ifStatements = findIfStatements($text, $log);
+
+    if (empty($ifStatements)) {
+        $log[] = "No IF statements found to convert";
+        return $text;
+    }
+
+    $log[] = "Found " . count($ifStatements) . " IF statements to process";
+
+    // Sort IF statements in reverse order (right-to-left) for proper nested evaluation
+    usort($ifStatements, function ($a, $b) {
+        return $b['start'] - $a['start'];
+    });
+
+    // Process each IF statement from right-to-left
+    foreach ($ifStatements as $ifStatement) {
+        $originalStatement = substr($text, $ifStatement['start'], $ifStatement['length']);
+        $convertedStatement = convertSingleIfStatement($originalStatement, $fieldReferences, $log, $warnings);
+
+        if ($convertedStatement !== $originalStatement) {
+            // Replace the IF statement with the converted version
+            $text = substr($text, 0, $ifStatement['start']) .
+                $convertedStatement .
+                substr($text, $ifStatement['start'] + $ifStatement['length']);
+        }
+    }
+
+    return $text;
+}
+
+/**
+ * Find all IF statements and their boundaries using stack-based parsing
+ */
+function findIfStatements($text, &$log)
+{
+    $ifStatements = [];
+    $length = strlen($text);
+    $i = 0;
+
+    while ($i < $length) {
+        // Look for start of IF statement
+        if (
+            substr($text, $i, 3) === '{IF' ||
+            (substr($text, $i, 4) === '{ IF' && preg_match('/\{\s*IF\s+/', substr($text, $i, 10)))
+        ) {
+
+            // Find the matching closing brace using bracket counting
+            $braceCount = 0;
+            $start = $i;
+            $current = $i;
+
+            while ($current < $length) {
+                if ($text[$current] === '{') {
+                    $braceCount++;
+                } elseif ($text[$current] === '}') {
+                    $braceCount--;
+                    if ($braceCount === 0) {
+                        // Found the matching closing brace
+                        $ifStatements[] = [
+                            'start' => $start,
+                            'length' => $current - $start + 1,
+                            'text' => substr($text, $start, $current - $start + 1)
+                        ];
+                        break;
+                    }
+                }
+                $current++;
+            }
+
+            if ($braceCount > 0) {
+                // Unmatched braces - skip this potential IF
+                $log[] = "Warning: Unmatched braces in IF statement starting at position $start";
+            }
+
+            $i = $current + 1;
+        } else {
+            $i++;
+        }
+    }
+
+    return $ifStatements;
+}
+
+/**
+ * Convert a single IF statement to JavaScript ternary
+ */
+function convertSingleIfStatement($statement, &$fieldReferences, &$log, &$warnings)
+{
+    $log[] = "Converting IF statement: " . substr($statement, 0, 100) . (strlen($statement) > 100 ? '...' : '');
+
+    // Remove outer braces and IF keyword
+    $inner = trim(substr($statement, 1, -1)); // Remove { and }
+    $inner = preg_replace('/^\s*IF\s+/', '', $inner); // Remove IF keyword
+
+    // Try different IF statement patterns
+
+    // Pattern 1: Complex AND with COMPARE - {= AND( {COMPARE {MERGEFIELD field} >= value}, {COMPARE {MERGEFIELD field} <= value} )} = 1 "text" "text"
+    if (preg_match('/^\{\s*=\s*AND\(\s*\{\s*COMPARE\s+\{\s*MERGEFIELD\s+(\w+)\s*\}\s*(>=|<=|=|<|>)\s*(\d+)\s*\}\s*,\s*\{\s*COMPARE\s+\{\s*MERGEFIELD\s+(\w+)\s*\}\s*(>=|<=|=|<|>)\s*(\d+)\s*\}\s*\)\s*\}\s*=\s*1\s+"([^"]*(?:\{[^}]*\}[^"]*)*)"\s+"([^"]*)"\s*$/', $inner, $matches)) {
+
+        $field1 = $matches[1];
+        $op1 = $matches[2];
+        $value1 = $matches[3];
+        $field2 = $matches[4];
+        $op2 = $matches[5];
+        $value2 = $matches[6];
+        $trueText = $matches[7];
+        $falseText = $matches[8];
+
+        $fieldReferences[] = $field1;
+        $fieldReferences[] = $field2;
+
+        // Convert operators
+        $jsOp1 = ($op1 === '=') ? '===' : $op1;
+        $jsOp2 = ($op2 === '=') ? '===' : $op2;
+
+        // Process any embedded IF statements in the true text
+        $processedTrueText = processEmbeddedIfStatements($trueText, $fieldReferences, $log, $warnings);
+
+        $result = '${(' . $field1 . ' ' . $jsOp1 . ' ' . $value1 . ' && ' . $field2 . ' ' . $jsOp2 . ' ' . $value2 . ') ? `' . addslashes($processedTrueText) . '` : "' . addslashes($falseText) . '"}';
+        $log[] = "Converted complex AND-COMPARE IF: {$field1} {$jsOp1} {$value1} && {$field2} {$jsOp2} {$value2}";
+        return $result;
+    }
+
+    // Pattern 2: Simple MERGEFIELD equality with spaced syntax - { MERGEFIELD field } = "value" "text1" "text2"
+    if (preg_match('/^\{\s*MERGEFIELD\s+(\w+)\s*\}\s*=\s*"([^"]*)"\s+"([^"]*)"\s+"([^"]*)"\s*$/', $inner, $matches)) {
+        $fieldName = $matches[1];
+        $value = $matches[2];
+        $trueText = $matches[3];
+        $falseText = $matches[4];
+
+        $fieldReferences[] = $fieldName;
+
+        $result = '${' . $fieldName . ' === "' . addslashes($value) . '" ? "' . addslashes($trueText) . '" : "' . addslashes($falseText) . '"}';
+        $log[] = "Converted spaced MERGEFIELD IF: {$fieldName} === \"{$value}\"";
+        return $result;
+    }
+
+    // Pattern 3: Handle MERGEFIELD with extra spaces: { MERGEFIELD field_name }
+    $mergeFieldPatternSpaced = '/\{\s+MERGEFIELD\s+([^\s\}\\\\]+)/';
+    $template = preg_replace_callback($mergeFieldPatternSpaced, function ($matches) use (&$fieldReferences) {
+        $fieldName = $matches[1];
+        $fieldReferences[] = $fieldName;
+        return '${' . $fieldName . '}';
+    }, $statement);
+
+    // Pattern 4: Boolean field checks with MERGEFIELD: {MERGEFIELD field} = "true" "text1" "text2"
+    if (preg_match('/^\{\s*MERGEFIELD\s+(\w+)\s*\}\s*=\s*"(true|false)"\s+"([^"]*)"\s+"([^"]*)"\s*$/', $inner, $matches)) {
+        $fieldName = $matches[1];
+        $boolValue = $matches[2];
+        $trueText = $matches[3];
+        $falseText = $matches[4];
+
+        $fieldReferences[] = $fieldName;
+
+        $result = '${' . $fieldName . ' === "' . $boolValue . '" ? "' . addslashes($trueText) . '" : "' . addslashes($falseText) . '"}';
+        $log[] = "Converted boolean MERGEFIELD IF: {$fieldName} === \"{$boolValue}\"";
+        return $result;
+    }
+
+    // Pattern 5: Simple field equality: field = "value" "text1" "text2"
+    if (preg_match('/^(\w+)\s*=\s*"([^"]*)"\s+"([^"]*)"\s+"([^"]*)"\s*$/', $inner, $matches)) {
+        $fieldName = $matches[1];
+        $value = $matches[2];
+        $trueText = $matches[3];
+        $falseText = $matches[4];
+
+        $fieldReferences[] = $fieldName;
+
+        $result = '${' . $fieldName . ' === "' . addslashes($value) . '" ? "' . addslashes($trueText) . '" : "' . addslashes($falseText) . '"}';
+        $log[] = "Converted simple field IF: {$fieldName} === \"{$value}\"";
+        return $result;
+    }
+
+    // Pattern 6: Mathematical expressions with PAGE - {=MOD( {PAGE \* arabic}, 2)} = 1 "text1" "text2"
+    if (preg_match('/^\{\s*=\s*MOD\(\s*\{\s*PAGE\s*\\\\?\s*\*\s*arabic\s*\}\s*,\s*(\d+)\s*\)\s*\}\s*=\s*(\d+)\s+"([^"]*)"\s+"([^"]*)"\s*$/', $inner, $matches)) {
+        $modValue = $matches[1];
+        $compareValue = $matches[2];
+        $trueText = $matches[3];
+        $falseText = $matches[4];
+
+        // Add page reference (assuming it's available as a variable)
+        $fieldReferences[] = 'page';
+
+        $result = '${(page % ' . $modValue . ') === ' . $compareValue . ' ? "' . addslashes($trueText) . '" : "' . addslashes($falseText) . '"}';
+        $log[] = "Converted PAGE MOD IF: (page % {$modValue}) === {$compareValue}";
+        return $result;
+    }
+
+    // Pattern 7: Variable syntax IF statements - ${field}= "value" "text1" "text2"
+    if (preg_match('/^\s*\$\{(\w+)\}\s*=\s*"([^"]*)"\s+"([^"]*)"\s+"([^"]*)"\s*$/', $inner, $matches)) {
+        $fieldName = $matches[1];
+        $value = $matches[2];
+        $trueText = $matches[3];
+        $falseText = $matches[4];
+
+        $fieldReferences[] = $fieldName;
+
+        $result = '${' . $fieldName . ' === "' . addslashes($value) . '" ? "' . addslashes($trueText) . '" : "' . addslashes($falseText) . '"}';
+        $log[] = "Converted variable syntax IF: {$fieldName} === \"{$value}\"";
+        return $result;
+    }
+
+    // Pattern 7b: Variable syntax with escaped quotes - ${field} = \"value\" \"text1\" \"text2\"
+    if (preg_match('/^\s*\$\{(\w+)\}\s*=\s*\\"([^\\"]*)\\"\s+\\"([^\\"]*)\\"\s+\\"([^\\"]*)\\"\s*$/', $inner, $matches)) {
+        $fieldName = $matches[1];
+        $value = $matches[2];
+        $trueText = $matches[3];
+        $falseText = $matches[4];
+
+        $fieldReferences[] = $fieldName;
+
+        $result = '${' . $fieldName . ' === "' . addslashes($value) . '" ? "' . addslashes($trueText) . '" : "' . addslashes($falseText) . '"}';
+        $log[] = "Converted escaped quote variable syntax IF: {$fieldName} === \"{$value}\"";
+        return $result;
+    }
+
+    // Pattern 7c: Flexible escaped quote pattern - ${field}=\"value\" \"text1\" \"text2\"
+    if (preg_match('/^\s*\$\{(\w+)\}\s*=\s*\\"([^\\"]*)\\"\s*\\"([^\\"]*)\\"\s*\\"([^\\"]*)\\"\s*$/', $inner, $matches)) {
+        $fieldName = $matches[1];
+        $value = $matches[2];
+        $trueText = $matches[3];
+        $falseText = $matches[4];
+
+        $fieldReferences[] = $fieldName;
+
+        $result = '${' . $fieldName . ' === "' . addslashes($value) . '" ? "' . addslashes($trueText) . '" : "' . addslashes($falseText) . '"}';
+        $log[] = "Converted flexible escaped quote variable syntax IF: {$fieldName} === \"{$value}\"";
+        return $result;
+    }
+
+    // Pattern 7d: Mixed quote pattern - ${field} = "value" \"text1\" \"text2\"
+    if (preg_match('/^\s*\$\{(\w+)\}\s*=\s*"([^"]*)"\s+\\\\\"([^\\\\\"]*)\\\\\"\s+\\\\\"([^\\\\\"]*)\\\\\"\s*$/', $inner, $matches)) {
+        $fieldName = $matches[1];
+        $value = $matches[2];
+        $trueText = $matches[3];
+        $falseText = $matches[4];
+
+        $fieldReferences[] = $fieldName;
+
+        $result = '${' . $fieldName . ' === "' . addslashes($value) . '" ? "' . addslashes($trueText) . '" : "' . addslashes($falseText) . '"}';
+        $log[] = "Converted mixed quote variable syntax IF: {$fieldName} === \"{$value}\"";
+        return $result;
+    }
+
+    // Pattern 7f: Mixed quote with variables - ${field} = "value" \"text with ${var}\" \"text2\"
+    if (preg_match('/^\s*\$\{(\w+)\}\s*=\s*"([^"]*)"\s+\\\\\"(.*?)\\\\\"\s+\\\\\"(.*?)\\\\\"\s*$/', $inner, $matches)) {
+        // This pattern allows for ${variable} content between escaped quotes
+        $fieldName = $matches[1];
+        $value = $matches[2];
+        $trueText = $matches[3];
+        $falseText = $matches[4];
+
+        $fieldReferences[] = $fieldName;
+
+        $result = '${' . $fieldName . ' === "' . addslashes($value) . '" ? "' . addslashes($trueText) . '" : "' . addslashes($falseText) . '"}';
+        $log[] = "Converted mixed quote with variables IF: {$fieldName} === \"{$value}\"";
+        return $result;
+    }
+
+    // Pattern 7e: Mixed quote pattern without space - ${field}= "value" \"text1\" \"text2\"
+    if (preg_match('/^\s*\$\{(\w+)\}\s*=\s*"([^"]*)"\s*\\\\\"([^\\\\\"]*)\\\\\"\s*\\\\\"([^\\\\\"]*)\\\\\"\s*$/', $inner, $matches)) {
+        $fieldName = $matches[1];
+        $value = $matches[2];
+        $trueText = $matches[3];
+        $falseText = $matches[4];
+
+        $fieldReferences[] = $fieldName;
+
+        $result = '${' . $fieldName . ' === "' . addslashes($value) . '" ? "' . addslashes($trueText) . '" : "' . addslashes($falseText) . '"}';
+        $log[] = "Converted mixed quote compact variable syntax IF: {$fieldName} === \"{$value}\"";
+        return $result;
+    }
+
+    // Pattern 8: Variable syntax with numeric comparison - ${field}> 0 "text1" "text2"
+    if (preg_match('/^\s*\$\{(\w+)\}\s*(>|>=|<|<=|<>)\s*(\d+)\s+"([^"]*)"\s+"([^"]*)"\s*$/', $inner, $matches)) {
+        $fieldName = $matches[1];
+        $operator = $matches[2];
+        $value = $matches[3];
+        $trueText = $matches[4];
+        $falseText = $matches[5];
+
+        $fieldReferences[] = $fieldName;
+
+        // Convert operators
+        $jsOperator = ($operator === '<>') ? '!==' : $operator;
+
+        $result = '${' . $fieldName . ' ' . $jsOperator . ' ' . $value . ' ? "' . addslashes($trueText) . '" : "' . addslashes($falseText) . '"}';
+        $log[] = "Converted variable numeric comparison IF: {$fieldName} {$jsOperator} {$value}";
+        return $result;
+    }
+
+    // Pattern 9: Variable syntax with inequality - ${field}<> "value" "text1" "text2"
+    if (preg_match('/^\$\{(\w+)\}\s*<>\s*"([^"]*)"\s+"([^"]*)"\s+"([^"]*)"\s*$/', $inner, $matches)) {
+        $fieldName = $matches[1];
+        $value = $matches[2];
+        $trueText = $matches[3];
+        $falseText = $matches[4];
+
+        $fieldReferences[] = $fieldName;
+
+        $result = '${' . $fieldName . ' !== "' . addslashes($value) . '" ? "' . addslashes($trueText) . '" : "' . addslashes($falseText) . '"}';
+        $log[] = "Converted variable inequality IF: {$fieldName} !== \"{$value}\"";
+        return $result;
+    }
+
+    // Pattern 9b: Malformed header with escaped quotes - ${field}= \"value\" \"text\"
+    if (preg_match('/^\$\{(\w+)\}\s*=\s*\\"([^\\"]*)\\"\s+\\"([^\\"]*)\\"\s+\\"([^\\"]*)\\"\s*$/', $inner, $matches)) {
+        $fieldName = $matches[1];
+        $value = $matches[2];
+        $text = $matches[3];
+
+        $fieldReferences[] = $fieldName;
+
+        $result = '${' . $fieldName . ' === "' . addslashes($value) . '" ? "' . addslashes($text) . '" : ""}';
+        $log[] = "Converted escaped quote malformed header IF: {$fieldName} === \"{$value}\" (true case only)";
+        $warnings[] = "Warning: Malformed IF statement for field '{$fieldName}' - assuming true case only";
+        return $result;
+    }
+
+    // Pattern 9c: Mixed quote malformed header - ${field}= "value" \"text\"
+    if (preg_match('/^\$\{(\w+)\}\s*=\s*"([^"]*)"\s+\\"([^\\"]*)\\"\s*$/', $inner, $matches)) {
+        $fieldName = $matches[1];
+        $value = $matches[2];
+        $text = $matches[3];
+
+        $fieldReferences[] = $fieldName;
+
+        $result = '${' . $fieldName . ' === "' . addslashes($value) . '" ? "' . addslashes($text) . '" : ""}';
+        $log[] = "Converted mixed quote malformed header IF: {$fieldName} === \"{$value}\" (true case only)";
+        $warnings[] = "Warning: Malformed IF statement for field '{$fieldName}' - assuming true case only";
+        return $result;
+    }
+
+    // Pattern 10: Incomplete patterns - ${field} or {field}
+    if (preg_match('/^(?:\$\{(\w+)\}|\{\s*(\w+)\s*\})\s*$/', $inner, $matches)) {
+        $fieldName = !empty($matches[1]) ? $matches[1] : $matches[2];
+
+        if ($fieldName === 'document') {
+            // Special case for document field - likely a document existence check
+            $warnings[] = "Warning: Incomplete IF statement with 'document' field - leaving unconverted for manual review";
+            $log[] = "Found incomplete IF with 'document' field - leaving unconverted";
+            return $statement; // Return unchanged
+        } else {
+            // Assume it's a boolean check
+            $fieldReferences[] = $fieldName;
+            $result = '${' . $fieldName . ' ? "" : ""}'; // Default to empty strings
+            $log[] = "Converted incomplete IF to boolean check: {$fieldName}";
+            $warnings[] = "Warning: Incomplete IF statement for field '{$fieldName}' - assuming boolean check with empty outputs";
+            return $result;
+        }
+    }
+
+    // Pattern 10: AND-COMPARE pattern - {= AND( {COMPARE ${field} >= value}, {COMPARE ${field} <= value} )} = 1 "text1" "text2"
+    if (preg_match('/^\s*\{\s*=\s*AND\(\s*\{COMPARE\s+\$\{(\w+)\}\s*(>=|<=|>|<|=)\s*(\d+)\}\s*,\s*\{COMPARE\s+\$\{(\w+)\}\s*(>=|<=|>|<|=)\s*(\d+)\}\s*\)\s*\}\s*=\s*1\s+"([^"]*)"\s+"([^"]*)"\s*$/', $inner, $matches)) {
+        $field1 = $matches[1];
+        $op1 = $matches[2];
+        $val1 = $matches[3];
+        $field2 = $matches[4];
+        $op2 = $matches[5];
+        $val2 = $matches[6];
+        $trueText = $matches[7];
+        $falseText = $matches[8];
+
+        $fieldReferences[] = $field1;
+        if ($field2 !== $field1) {
+            $fieldReferences[] = $field2;
+        }
+
+        // Convert operators
+        $jsOp1 = ($op1 === '=') ? '===' : $op1;
+        $jsOp2 = ($op2 === '=') ? '===' : $op2;
+
+        $result = '${(' . $field1 . ' ' . $jsOp1 . ' ' . $val1 . ' && ' . $field2 . ' ' . $jsOp2 . ' ' . $val2 . ') ? "' . addslashes($trueText) . '" : "' . addslashes($falseText) . '"}';
+        $log[] = "Converted AND-COMPARE IF: ({$field1} {$jsOp1} {$val1} && {$field2} {$jsOp2} {$val2})";
+        return $result;
+    }
+
+    // Pattern 11: OR-COMPARE pattern - {=OR( {COMPARE {COMPARE ${field}= "value"}}, {COMPARE ${field}= "value2"})} = 1 "text1" "text2"
+
+    if (preg_match('/^\s*\{\s*=\s*OR\(\s*\{COMPARE\s+\{COMPARE\s+\$\{(\w+)\}\s*=\s*"([^"]*)"\}\}\s*,\s*\{COMPARE\s+\$\{(\w+)\}\s*=\s*"([^"]*)"\}\s*\)\s*\}\s*=\s*1\s+"([^"]*)"\s+"([^"]*)"\s*$/', $inner, $matches)) {
+        $field1 = $matches[1];
+        $val1 = $matches[2];
+        $field2 = $matches[3];
+        $val2 = $matches[4];
+        $trueText = $matches[5];
+        $falseText = $matches[6];
+
+        $fieldReferences[] = $field1;
+        if ($field2 !== $field1) {
+            $fieldReferences[] = $field2;
+        }
+
+        $result = '${(' . $field1 . ' === "' . addslashes($val1) . '" || ' . $field2 . ' === "' . addslashes($val2) . '") ? "' . addslashes($trueText) . '" : "' . addslashes($falseText) . '"}';
+        $log[] = "Converted OR-COMPARE IF: ({$field1} === \"{$val1}\" || {$field2} === \"{$val2}\")";
+        return $result;
+    }
+
+    // Pattern 12: Nested AND-COMPARE pattern - {=AND( {COMPARE {COMPARE ${field}= "value"}}, {COMPARE ${field2}= "value2"})} = 1 "text1" "text2"
+    if (preg_match('/^\s*\{\s*=\s*AND\(\s*\{COMPARE\s+\{COMPARE\s+\$\{(\w+)\}\s*=\s*"([^"]*)"\}\}\s*,\s*\{COMPARE\s+\$\{(\w+)\}\s*=\s*"([^"]*)"\}\s*\)\s*\}\s*=\s*1\s+"([^"]*)"\s+"([^"]*)"\s*$/', $inner, $matches)) {
+        $field1 = $matches[1];
+        $val1 = $matches[2];
+        $field2 = $matches[3];
+        $val2 = $matches[4];
+        $trueText = $matches[5];
+        $falseText = $matches[6];
+
+        $fieldReferences[] = $field1;
+        if ($field2 !== $field1) {
+            $fieldReferences[] = $field2;
+        }
+
+        $result = '${(' . $field1 . ' === "' . addslashes($val1) . '" && ' . $field2 . ' === "' . addslashes($val2) . '") ? "' . addslashes($trueText) . '" : "' . addslashes($falseText) . '"}';
+        $log[] = "Converted nested AND-COMPARE IF: ({$field1} === \"{$val1}\" && {$field2} === \"{$val2}\")";
+        return $result;
+    }
+
+    // Pattern 13: Document reference patterns
+    if (preg_match('/^\s*\{\s*IF\s+\{\s*document\s*\}\s*\}\s*$/', $inner)) {
+        $log[] = "Converted document reference IF (removed)";
+        return ''; // Empty document references are removed
+    }
+
+    // Pattern 14: Incomplete closing braces - missing true/false text and closing brace
+    if (preg_match('/^\s*\{\s*IF\s+\$\{(\w+)\}\s*=\s*"([^"]*)"\s+"?([^"}]*)"?\s*\}?\s*$/', $inner, $matches)) {
+        $field = $matches[1];
+        $value = $matches[2];
+        $trueText = isset($matches[3]) ? trim($matches[3], '"') : "";
+
+        $fieldReferences[] = $field;
+
+        if (!empty($trueText)) {
+            $result = '${(' . $field . ' === "' . addslashes($value) . '") ? "' . addslashes($trueText) . '" : ""}';
+            $log[] = "Converted incomplete IF with true text: $field === \"$value\"";
+        } else {
+            $result = '${(' . $field . ' === "' . addslashes($value) . '") ? "[conditional content]" : ""}';
+            $log[] = "Converted incomplete IF (empty true text): $field === \"$value\"";
+        }
+        return $result;
+    }
+
+    // Pattern 15: Nested IF statements (simplified conversion)
+    if (preg_match('/^\s*\{\s*IF\s+\$\{(\w+)\}\s*>\s*(\d+)\s+"([^"]*\{\s*IF[^}]*\}[^"]*)"([^}]*)\}\s*$/', $inner, $matches)) {
+        $field = $matches[1];
+        $value = $matches[2];
+        $nestedContent = $matches[3];
+        $falseText = isset($matches[4]) ? trim($matches[4], ' "') : "";
+
+        $fieldReferences[] = $field;
+
+        // For now, convert nested IF to a simplified version
+        $simpleContent = preg_replace('/\{\s*IF[^}]*\}/', '[conditional text]', $nestedContent);
+        $result = '${(' . $field . ' > ' . $value . ') ? "' . addslashes($simpleContent) . '" : "' . addslashes($falseText) . '"}';
+        $log[] = "Converted nested IF (simplified): $field > $value";
+        return $result;
+    }
+
+    // If no pattern matched, return unchanged with warning
+    $warnings[] = "Warning: Could not convert IF statement pattern: " . substr($statement, 0, 100) . (strlen($statement) > 100 ? '...' : '');
+    $log[] = "No conversion pattern matched for: " . substr($statement, 0, 100) . (strlen($statement) > 100 ? '...' : '');
+    return $statement;
+}
+
+/**
+ * Process embedded IF statements within text content
+ */
+function processEmbeddedIfStatements($text, &$fieldReferences, &$log, &$warnings)
+{
+    // Handle embedded IF statements with variable syntax: {IF ${field}= "value" " ${other}" "text"}
+    $embeddedIFPattern = '/\{\s*IF\s+\$\{(\w+)\}\s*=\s*"([^"]*)"\s+"([^"]*)"\s+"([^"]*)"\s*\}/';
+    $processedText = preg_replace_callback($embeddedIFPattern, function ($matches) use (&$fieldReferences, &$log) {
+        $embeddedField = $matches[1];
+        $embeddedValue = $matches[2];
+        $embeddedTrue = $matches[3];
+        $embeddedFalse = $matches[4];
+
+        $fieldReferences[] = $embeddedField;
+
+        // Convert any ${field} references in the embedded text
+        $processedEmbeddedTrue = preg_replace('/\$\{(\w+)\}/', '${$1}', $embeddedTrue);
+        $processedEmbeddedFalse = preg_replace('/\$\{(\w+)\}/', '${$1}', $embeddedFalse);
+
+        // Extract field references from embedded text
+        if (preg_match_all('/\$\{(\w+)\}/', $embeddedTrue . $embeddedFalse, $embeddedFieldMatches)) {
+            foreach ($embeddedFieldMatches[1] as $embeddedFieldRef) {
+                $fieldReferences[] = $embeddedFieldRef;
+            }
+        }
+
+        $embeddedResult = '${' . $embeddedField . ' === "' . addslashes($embeddedValue) . '" ? `' . addslashes($processedEmbeddedTrue) . '` : `' . addslashes($processedEmbeddedFalse) . '`}';
+        $log[] = "Converted embedded IF: {$embeddedField} === \"{$embeddedValue}\"";
+        return $embeddedResult;
+    }, $text);
+
+    // Handle any remaining ${field} references
+    if (preg_match_all('/\$\{(\w+)\}/', $processedText, $varMatches)) {
+        foreach ($varMatches[1] as $varField) {
+            $fieldReferences[] = $varField;
+        }
+    }
+
+    return $processedText;
+}
+
+// Directory Operation Helper Functions ================================
+
+/**
+ * Recursively duplicate a directory and all its contents
+ */
+function duplicateDirectoryRecursive($source, $destination)
+{
+    if (!is_dir($source)) {
+        return false;
+    }
+
+    // Create destination directory
+    if (!mkdir($destination, 0755, true)) {
+        return false;
+    }
+
+    $iterator = new RecursiveIteratorIterator(
+        new RecursiveDirectoryIterator($source, RecursiveDirectoryIterator::SKIP_DOTS),
+        RecursiveIteratorIterator::SELF_FIRST
+    );
+
+    foreach ($iterator as $item) {
+        $targetPath = $destination . DIRECTORY_SEPARATOR . $iterator->getSubPathName();
+
+        if ($item->isDir()) {
+            if (!mkdir($targetPath, 0755, true)) {
+                return false;
+            }
+        } else {
+            if (!copy($item->getRealPath(), $targetPath)) {
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
+
+/**
+ * Create a ZIP file from a directory
+ */
+
+
+/**
+ * Enhanced directory deletion with detailed content reporting
+ */
+function getDirectoryContents($dirPath)
+{
+    $contents = [
+        'files' => [],
+        'directories' => [],
+        'fileCount' => 0,
+        'directoryCount' => 0
+    ];
+
+    if (!is_dir($dirPath)) {
+        return $contents;
+    }
+
+    $iterator = new RecursiveIteratorIterator(
+        new RecursiveDirectoryIterator($dirPath, RecursiveDirectoryIterator::SKIP_DOTS),
+        RecursiveIteratorIterator::CHILD_FIRST
+    );
+
+    foreach ($iterator as $item) {
+        $relativePath = substr($item->getRealPath(), strlen($dirPath) + 1);
+
+        if ($item->isDir()) {
+            $contents['directories'][] = $relativePath;
+            $contents['directoryCount']++;
+        } else {
+            $contents['files'][] = $relativePath;
+            $contents['fileCount']++;
+        }
+    }
+
+    return $contents;
+}

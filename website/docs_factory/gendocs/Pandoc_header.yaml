@@ -1,0 +1,6 @@
+title: "${title}"
+subtitle: "${subtitle}"
+author: "${author}"
+author_id: "${author_id}"
+date: "${date}"
+titlepage: "yes"

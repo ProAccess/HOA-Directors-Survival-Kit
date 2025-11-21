@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="" >
+<head>
+    <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="author" content="George Markle" />
+      <meta name="dcterms.date" content="2025-08-15" />
+        <title>AI_Guided_Document_Generation.knit</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+    <script src="AI_Guided_Document_Generation_files/header-attrs-2.29/header-attrs.js"></script>
+    <script src="AI_Guided_Document_Generation_files/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="AI_Guided_Document_Generation_files/bootstrap-3.3.5/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="AI_Guided_Document_Generation_files/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+    <script src="AI_Guided_Document_Generation_files/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+    <script src="AI_Guided_Document_Generation_files/bootstrap-3.3.5/shim/respond.min.js"></script>
+    <style>h1 {font-size: 34px;}
+           h1.title {font-size: 38px;}
+           h2 {font-size: 30px;}
+           h3 {font-size: 24px;}
+           h4 {font-size: 18px;}
+           h5 {font-size: 16px;}
+           h6 {font-size: 12px;}
+           code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+           pre:not([class]) { background-color: white }</style>
+    <script src="AI_Guided_Document_Generation_files/navigation-1.1/tabsets.js"></script>
+    <link href="AI_Guided_Document_Generation_files/pagedtable-1.1/css/pagedtable.css" rel="stylesheet" />
+    <script src="AI_Guided_Document_Generation_files/pagedtable-1.1/js/pagedtable.js"></script>
+      <link rel="stylesheet" href="/Users/gbmarkle/Sites/HOADirectorsSurvivalKit/website/docs_factory/utilities/../gendocs/css-md/mdstyles.css" />
+      <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+        <nav id="TOC" role="doc-toc">
+        <ul>
+        <li><a
+        href="#ai-guided-document-generation-for-hoa-directors-survival-kit"
+        id="toc-ai-guided-document-generation-for-hoa-directors-survival-kit"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>AI-Guided Document Generation for HOA Directors’ Survival Kit</a>
+        <ul>
+        <li><a href="#executive-summary"
+        id="toc-executive-summary"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Executive Summary</a></li>
+        </ul></li>
+        <li><a
+        href="#ai-guided-document-generation-for-hoa-directors-survival-kit-1"
+        id="toc-ai-guided-document-generation-for-hoa-directors-survival-kit-1"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>AI-Guided Document Generation for HOA Directors’ Survival Kit</a>
+        <ul>
+        <li><a href="#executive-summary-1"
+        id="toc-executive-summary-1"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Executive Summary</a></li>
+        <li><a href="#current-system-architecture"
+        id="toc-current-system-architecture"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Current System Architecture</a>
+        <ul>
+        <li><a href="#existing-workflow"
+        id="toc-existing-workflow"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Existing Workflow</a></li>
+        <li><a href="#key-strengths-to-preserve"
+        id="toc-key-strengths-to-preserve"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Key Strengths to Preserve</a></li>
+        </ul></li>
+        <li><a href="#ai-integration-strategy"
+        id="toc-ai-integration-strategy"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>AI Integration Strategy</a>
+        <ul>
+        <li><a href="#phase-1-hybrid-enhancement-immediate"
+        id="toc-phase-1-hybrid-enhancement-immediate"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Phase 1: Hybrid Enhancement (Immediate)</a></li>
+        <li><a href="#phase-2-modular-ai-architecture-6-12-months"
+        id="toc-phase-2-modular-ai-architecture-6-12-months"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Phase 2: Modular AI Architecture (6-12 months)</a></li>
+        <li><a href="#phase-3-full-ai-integration-12-18-months"
+        id="toc-phase-3-full-ai-integration-12-18-months"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Phase 3: Full AI Integration (12-18 months)</a></li>
+        </ul></li>
+        <li><a href="#technical-implementation"
+        id="toc-technical-implementation"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Technical Implementation</a>
+        <ul>
+        <li><a href="#ai-service-integration"
+        id="toc-ai-service-integration"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>AI Service Integration</a></li>
+        <li><a href="#data-architecture-for-ai"
+        id="toc-data-architecture-for-ai"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Data Architecture for AI</a></li>
+        </ul></li>
+        <li><a href="#content-strategy"
+        id="toc-content-strategy"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Content Strategy</a>
+        <ul>
+        <li><a href="#core-document-types"
+        id="toc-core-document-types"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Core Document Types</a></li>
+        <li><a href="#professional-author-integration"
+        id="toc-professional-author-integration"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Professional Author Integration</a></li>
+        </ul></li>
+        <li><a href="#implementation-phases"
+        id="toc-implementation-phases"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Implementation Phases</a>
+        <ul>
+        <li><a href="#phase-1-foundation-months-1-3"
+        id="toc-phase-1-foundation-months-1-3"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Phase 1: Foundation (Months 1-3)</a></li>
+        <li><a href="#phase-2-enhanced-templates-months-4-9"
+        id="toc-phase-2-enhanced-templates-months-4-9"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Phase 2: Enhanced Templates (Months 4-9)</a></li>
+        <li><a href="#phase-3-full-platform-months-10-18"
+        id="toc-phase-3-full-platform-months-10-18"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Phase 3: Full Platform (Months 10-18)</a></li>
+        <li><a href="#phase-4-intelligence-layer-months-19-24"
+        id="toc-phase-4-intelligence-layer-months-19-24"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Phase 4: Intelligence Layer (Months 19-24)</a></li>
+        </ul></li>
+        <li><a href="#quality-assurance-framework"
+        id="toc-quality-assurance-framework"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Quality Assurance Framework</a>
+        <ul>
+        <li><a href="#ai-output-validation"
+        id="toc-ai-output-validation"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>AI Output Validation</a></li>
+        <li><a href="#human-review-integration"
+        id="toc-human-review-integration"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Human Review Integration</a></li>
+        </ul></li>
+        <li><a href="#risk-management"
+        id="toc-risk-management"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Risk Management</a>
+        <ul>
+        <li><a href="#legal-considerations"
+        id="toc-legal-considerations"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Legal Considerations</a></li>
+        <li><a href="#quality-control"
+        id="toc-quality-control"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Quality Control</a></li>
+        </ul></li>
+        <li><a href="#business-model-evolution"
+        id="toc-business-model-evolution"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Business Model Evolution</a>
+        <ul>
+        <li><a href="#service-tiers"
+        id="toc-service-tiers"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Service Tiers</a></li>
+        <li><a href="#revenue-streams"
+        id="toc-revenue-streams"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Revenue Streams</a></li>
+        </ul></li>
+        <li><a href="#technology-stack-recommendations"
+        id="toc-technology-stack-recommendations"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Technology Stack Recommendations</a>
+        <ul>
+        <li><a href="#ai-infrastructure"
+        id="toc-ai-infrastructure"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>AI Infrastructure</a></li>
+        <li><a href="#monitoring-and-analytics"
+        id="toc-monitoring-and-analytics"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Monitoring and Analytics</a></li>
+        </ul></li>
+        <li><a href="#conclusion"
+        id="toc-conclusion"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Conclusion</a></li>
+        </ul></li>
+        </ul>
+  </nav>
+    <div
+    id="ai-guided-document-generation-for-hoa-directors-survival-kit"
+    class="section level1">
+    <h1><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>AI-Guided Document Generation for HOA Directors’ Survival Kit</h1>
+    <div id="executive-summary" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Executive Summary</h2>
+    </div>
+    </div>
+    <div
+    id="ai-guided-document-generation-for-hoa-directors-survival-kit-1"
+    class="section level1">
+    <h1><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>AI-Guided Document Generation for HOA Directors’ Survival Kit</h1>
+    <div id="executive-summary-1" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Executive Summary</h2>
+    <p>This guide outlines a strategic roadmap for transforming the HOA
+    Directors’ Survival Kit from a template-based document generation
+    system into an AI-powered platform that creates highly customized,
+    legally-compliant governance documents for homeowners
+    associations.</p>
+    </div>
+    <div id="current-system-architecture" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Current System Architecture</h2>
+    <div id="existing-workflow" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Existing Workflow</h3>
+    <ol style="list-style-type: decimal">
+    <li><strong>Profile Creation</strong> → HOA enters ~60 data points
+    via <code>profiler_form.php</code></li>
+    <li><strong>Template Selection</strong> → User selects from
+    pre-built templates via <code>generate.php</code></li>
+    <li><strong>Document Generation</strong> → Variables and
+    <code>${}</code> expressions processed into markdown</li>
+    <li><strong>Editing</strong> → Manual refinement via
+    <code>edit.php</code> with CodeMirror</li>
+    <li><strong>Publishing</strong> → R/RMarkdown + Pandoc conversion to
+    PDF/DOCX/HTML via <code>publish.php</code></li>
+    </ol>
+    </div>
+    <div id="key-strengths-to-preserve" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Key Strengths to Preserve</h3>
+    <ul>
+    <li><strong>Robust R/RMarkdown Pipeline</strong> → Professional
+    document formatting</li>
+    <li><strong>JavaScript Template Engine</strong> → Sophisticated
+    conditional logic</li>
+    <li><strong>Dual-Mode Architecture</strong> → User documents +
+    Author template creation</li>
+    <li><strong>Professional Output</strong> → Attorney-ready legal
+    documents</li>
+    </ul>
+    </div>
+    </div>
+    <div id="ai-integration-strategy" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>AI Integration Strategy</h2>
+    <div id="phase-1-hybrid-enhancement-immediate"
+    class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Phase 1: Hybrid Enhancement (Immediate)</h3>
+    <div id="ai-refinement-button" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>AI Refinement Button</h4>
+    <p>Add an “AI Refinement” button to the editing phase that:</p>
+    <div class="sourceCode" id="cb1"><pre
+    class="sourceCode php"><code class="sourceCode php"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="co">// In edit.php - AI integration point</span></span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="kw">function</span> generateAIPrompt(<span class="va">$hoaProfile</span><span class="ot">,</span> <span class="va">$documentContent</span>) {</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>    <span class="va">$prompt</span> <span class="op">=</span> <span class="st">&quot;</span></span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="st">    HOA Profile Context:</span></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="st">    &quot;</span> <span class="op">.</span> <span class="fu">json_encode</span>(<span class="va">$hoaProfile</span><span class="ot">,</span> <span class="cn">JSON_PRETTY_PRINT</span>) <span class="op">.</span> <span class="st">&quot;</span></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="st">    </span></span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="st">    Current Document:</span></span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="st">    &quot;</span> <span class="op">.</span> <span class="va">$documentContent</span> <span class="op">.</span> <span class="st">&quot;</span></span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a><span class="st">    </span></span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a><span class="st">    Instructions:</span></span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a><span class="st">    - Review for state law compliance (State: </span>{<span class="va">$hoaProfile</span>[<span class="st">&#39;state&#39;</span>]}<span class="st">)</span></span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a><span class="st">    - Add amenity-specific sections if applicable</span></span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a><span class="st">    - Ensure governance best practices</span></span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a><span class="st">    - Maintain professional tone for volunteer directors</span></span>
+<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a><span class="st">    - Flag any legal issues requiring attorney review</span></span>
+<span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a><span class="st">    &quot;</span><span class="ot">;</span></span>
+<span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">$prompt</span><span class="ot">;</span></span>
+<span id="cb1-18"><a href="#cb1-18" tabindex="-1"></a>}</span></code></pre></div>
+    </div>
+    <div id="smart-template-comments" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Smart Template Comments</h4>
+    <p>Evolve templates from static variables to AI instructions:</p>
+    <div class="sourceCode" id="cb2"><pre
+    class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="co">&lt;!-- CURRENT: Static variable substitution --&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>${association_name} board meetings occur ${meeting_frequency}.</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">&lt;!-- FUTURE: AI-guided content generation --&gt;</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">&lt;!-- AI: Generate board meeting procedures section.</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">     Context: ${association_name}, ${meeting_frequency}, ${board_size}, ${state_law}</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">     Requirements: </span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">     - Include state-specific legal requirements for ${state}</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">     - Address common volunteer director concerns</span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">     - Provide practical examples for ${board_size}-member board</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">     - Length: 3-4 paragraphs</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">     - Tone: Professional but accessible to volunteers</span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">--&gt;</span></span></code></pre></div>
+    </div>
+    </div>
+    <div id="phase-2-modular-ai-architecture-6-12-months"
+    class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Phase 2: Modular AI Architecture (6-12 months)</h3>
+    <div id="specialized-content-modules" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Specialized Content Modules</h4>
+    <p>Instead of monolithic documents, create focused modules:</p>
+    <pre><code>/ai-modules/
+├── amenities/
+│   ├── swimming-pool-management.md
+│   ├── tennis-court-maintenance.md
+│   ├── playground-safety.md
+│   └── elevator-compliance.md
+├── governance/
+│   ├── election-procedures/
+│   │   ├── california.md
+│   │   ├── florida.md
+│   │   └── default.md
+│   ├── rules-enforcement.md
+│   └── financial-oversight.md
+└── legal/
+    ├── cc-r-amendments.md
+    ├── ada-compliance.md
+    └── insurance-requirements.md</code></pre>
+    </div>
+    <div id="conditional-module-inclusion" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Conditional Module Inclusion</h4>
+    <div class="sourceCode" id="cb4"><pre
+    class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="co">&lt;!-- AI: Evaluate HOA profile and conditionally include relevant modules</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co">     If hasAmenity(&#39;swimming_pool&#39;): include(&#39;amenities/swimming-pool-management.md&#39;)</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">     If hasAmenity(&#39;tennis_courts&#39;): include(&#39;amenities/tennis-court-maintenance.md&#39;)</span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">     If state === &#39;CA&#39;: include(&#39;governance/election-procedures/california.md&#39;)</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">--&gt;</span></span></code></pre></div>
+    </div>
+    </div>
+    <div id="phase-3-full-ai-integration-12-18-months"
+    class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Phase 3: Full AI Integration (12-18 months)</h3>
+    <div id="dynamic-content-generation" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Dynamic Content Generation</h4>
+    <p>Transform templates into AI instruction sets:</p>
+    <div class="sourceCode" id="cb5"><pre
+    class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="co"># Template Metadata</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="fu">template_id</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;directors-handbook-v3&quot;</span></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="fu">ai_generation</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="fu">expertise_level</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;volunteer-directors&quot;</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="fu">legal_review_required</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co"># AI Generation Instructions</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="fu">content_sections</span><span class="kw">:</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">section</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;governance_overview&quot;</span></span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="fu">    ai_prompt</span><span class="kw">: </span><span class="ch">|</span></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a>      Generate governance overview for ${association_type} HOA in ${state}.</span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a>      Focus on volunteer director responsibilities and legal obligations.</span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a>      Include state-specific requirements and common pitfalls.</span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a>      </span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">section</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;meeting_procedures&quot;</span><span class="at"> </span></span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a><span class="fu">    ai_prompt</span><span class="kw">: </span><span class="ch">|</span></span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a>      Create meeting procedures section customized for:</span>
+<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a>      - Board size: ${board_size}</span>
+<span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a>      - Meeting frequency: ${meeting_frequency}</span>
+<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a>      - State requirements: ${state}</span>
+<span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a>      Include practical examples and templates.</span>
+<span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a></span>
+<span id="cb5-23"><a href="#cb5-23" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">section</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;amenities_management&quot;</span></span>
+<span id="cb5-24"><a href="#cb5-24" tabindex="-1"></a><span class="at">    </span><span class="fu">conditional</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;hasAmenities()&quot;</span></span>
+<span id="cb5-25"><a href="#cb5-25" tabindex="-1"></a><span class="fu">    ai_prompt</span><span class="kw">: </span><span class="ch">|</span></span>
+<span id="cb5-26"><a href="#cb5-26" tabindex="-1"></a>      Generate amenity management guidance based on:</span>
+<span id="cb5-27"><a href="#cb5-27" tabindex="-1"></a>      ${amenities_list}</span>
+<span id="cb5-28"><a href="#cb5-28" tabindex="-1"></a>      Include maintenance schedules, vendor management, and resident rules.</span></code></pre></div>
+    </div>
+    </div>
+    </div>
+    <div id="technical-implementation" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Technical Implementation</h2>
+    <div id="ai-service-integration" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>AI Service Integration</h3>
+    <div id="recommended-ai-apis" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Recommended AI APIs</h4>
+    <ol style="list-style-type: decimal">
+    <li><strong>OpenAI GPT-4</strong> → General content generation</li>
+    <li><strong>Anthropic Claude</strong> → Legal document review</li>
+    <li><strong>Google Gemini</strong> → Research integration</li>
+    <li><strong>Custom Legal AI</strong> → State law compliance
+    checking</li>
+    </ol>
+    </div>
+    <div id="integration-pattern" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Integration Pattern</h4>
+    <div class="sourceCode" id="cb6"><pre
+    class="sourceCode php"><code class="sourceCode php"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="kw">class</span> AIDocumentGenerator {</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>    <span class="kw">private</span> <span class="va">$openAIClient</span><span class="ot">;</span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>    <span class="kw">private</span> <span class="va">$claudeClient</span><span class="ot">;</span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>    </span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> generateSection(<span class="va">$sectionType</span><span class="ot">,</span> <span class="va">$hoaProfile</span><span class="ot">,</span> <span class="va">$instructions</span>) {</span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>        <span class="va">$prompt</span> <span class="op">=</span> <span class="va">$this</span>-&gt;buildPrompt(<span class="va">$sectionType</span><span class="ot">,</span> <span class="va">$hoaProfile</span><span class="ot">,</span> <span class="va">$instructions</span>)<span class="ot">;</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>        </span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>        <span class="cf">switch</span>(<span class="va">$sectionType</span>) {</span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a>            <span class="cf">case</span> <span class="st">&#39;legal_compliance&#39;</span><span class="ot">:</span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a>                <span class="cf">return</span> <span class="va">$this</span>-&gt;claudeClient-&gt;generate(<span class="va">$prompt</span>)<span class="ot">;</span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a>            <span class="cf">case</span> <span class="st">&#39;general_content&#39;</span><span class="ot">:</span></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a>                <span class="cf">return</span> <span class="va">$this</span>-&gt;openAIClient-&gt;generate(<span class="va">$prompt</span>)<span class="ot">;</span></span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a>            <span class="cf">default</span><span class="ot">:</span></span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a>                <span class="cf">return</span> <span class="va">$this</span>-&gt;openAIClient-&gt;generate(<span class="va">$prompt</span>)<span class="ot">;</span></span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a>        }</span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a>    }</span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a>    </span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a>    <span class="kw">private</span> <span class="kw">function</span> buildPrompt(<span class="va">$type</span><span class="ot">,</span> <span class="va">$profile</span><span class="ot">,</span> <span class="va">$instructions</span>) {</span>
+<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a>        <span class="cf">return</span> [</span>
+<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a>            <span class="st">&#39;system&#39;</span> =&gt; <span class="st">&#39;You are an expert in HOA governance and legal compliance.&#39;</span><span class="ot">,</span></span>
+<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a>            <span class="st">&#39;context&#39;</span> =&gt; <span class="fu">json_encode</span>(<span class="va">$profile</span>)<span class="ot">,</span></span>
+<span id="cb6-22"><a href="#cb6-22" tabindex="-1"></a>            <span class="st">&#39;instructions&#39;</span> =&gt; <span class="va">$instructions</span><span class="ot">,</span></span>
+<span id="cb6-23"><a href="#cb6-23" tabindex="-1"></a>            <span class="st">&#39;constraints&#39;</span> =&gt; [</span>
+<span id="cb6-24"><a href="#cb6-24" tabindex="-1"></a>                <span class="st">&#39;tone&#39;</span> =&gt; <span class="st">&#39;professional but accessible&#39;</span><span class="ot">,</span></span>
+<span id="cb6-25"><a href="#cb6-25" tabindex="-1"></a>                <span class="st">&#39;audience&#39;</span> =&gt; <span class="st">&#39;volunteer directors&#39;</span><span class="ot">,</span></span>
+<span id="cb6-26"><a href="#cb6-26" tabindex="-1"></a>                <span class="st">&#39;legal_disclaimer&#39;</span> =&gt; <span class="st">&#39;attorney review required&#39;</span></span>
+<span id="cb6-27"><a href="#cb6-27" tabindex="-1"></a>            ]</span>
+<span id="cb6-28"><a href="#cb6-28" tabindex="-1"></a>        ]<span class="ot">;</span></span>
+<span id="cb6-29"><a href="#cb6-29" tabindex="-1"></a>    }</span>
+<span id="cb6-30"><a href="#cb6-30" tabindex="-1"></a>}</span></code></pre></div>
+    </div>
+    </div>
+    <div id="data-architecture-for-ai" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Data Architecture for AI</h3>
+    <div id="enhanced-profile-structure" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Enhanced Profile Structure</h4>
+    <p>Extend the existing JSON profile to include AI-relevant
+    metadata:</p>
+    <div class="sourceCode" id="cb7"><pre
+    class="sourceCode json"><code class="sourceCode json"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>  <span class="dt">&quot;association_data&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>    <span class="er">//</span> <span class="er">Existing</span> <span class="er">profile</span> <span class="er">fields...</span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>  <span class="dt">&quot;ai_context&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>    <span class="dt">&quot;complexity_level&quot;</span><span class="fu">:</span> <span class="st">&quot;intermediate&quot;</span><span class="fu">,</span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>    <span class="dt">&quot;risk_tolerance&quot;</span><span class="fu">:</span> <span class="st">&quot;conservative&quot;</span><span class="fu">,</span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>    <span class="dt">&quot;priority_areas&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;compliance&quot;</span><span class="ot">,</span> <span class="st">&quot;financial&quot;</span><span class="ot">,</span> <span class="st">&quot;maintenance&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a>    <span class="dt">&quot;excluded_topics&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;political&quot;</span><span class="ot">,</span> <span class="st">&quot;religious&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a>    <span class="dt">&quot;custom_instructions&quot;</span><span class="fu">:</span> <span class="st">&quot;Focus on practical implementation&quot;</span></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a>  <span class="dt">&quot;legal_requirements&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a>    <span class="dt">&quot;state&quot;</span><span class="fu">:</span> <span class="st">&quot;CA&quot;</span><span class="fu">,</span></span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a>    <span class="dt">&quot;municipality&quot;</span><span class="fu">:</span> <span class="st">&quot;Los Angeles&quot;</span><span class="fu">,</span></span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a>    <span class="dt">&quot;special_districts&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;water&quot;</span><span class="ot">,</span> <span class="st">&quot;fire&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a>    <span class="dt">&quot;compliance_frameworks&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;ADA&quot;</span><span class="ot">,</span> <span class="st">&quot;fair_housing&quot;</span><span class="ot">,</span> <span class="st">&quot;environmental&quot;</span><span class="ot">]</span></span>
+<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+    </div>
+    <div id="template-evolution-framework" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Template Evolution Framework</h4>
+    <div class="sourceCode" id="cb8"><pre
+    class="sourceCode json"><code class="sourceCode json"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>  <span class="dt">&quot;template_version&quot;</span><span class="fu">:</span> <span class="st">&quot;3.0-ai&quot;</span><span class="fu">,</span></span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>  <span class="dt">&quot;generation_method&quot;</span><span class="fu">:</span> <span class="st">&quot;hybrid&quot;</span><span class="fu">,</span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>  <span class="dt">&quot;static_sections&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>      <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;header&quot;</span><span class="fu">,</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>      <span class="dt">&quot;content&quot;</span><span class="fu">:</span> <span class="st">&quot;# ${association_name} Directors&#39; Handbook&quot;</span><span class="fu">,</span></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a>      <span class="dt">&quot;ai_enhancement&quot;</span><span class="fu">:</span> <span class="kw">false</span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a>  <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a>  <span class="dt">&quot;ai_sections&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a>      <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;governance_procedures&quot;</span><span class="fu">,</span></span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a>      <span class="dt">&quot;ai_prompt&quot;</span><span class="fu">:</span> <span class="st">&quot;&lt;!-- AI: Generate governance procedures... --&gt;&quot;</span><span class="fu">,</span></span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a>      <span class="dt">&quot;validation_rules&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;legal_compliance&quot;</span><span class="ot">,</span> <span class="st">&quot;length_limit&quot;</span><span class="ot">,</span> <span class="st">&quot;tone_check&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a>      <span class="dt">&quot;fallback_template&quot;</span><span class="fu">:</span> <span class="st">&quot;governance_procedures_default.md&quot;</span></span>
+<span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+    </div>
+    </div>
+    </div>
+    <div id="content-strategy" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Content Strategy</h2>
+    <div id="core-document-types" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Core Document Types</h3>
+    <div id="directors-handbook" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>1. Directors’ Handbook</h4>
+    <p><strong>AI Enhancement Focus:</strong> - State-specific legal
+    requirements - Board size-optimized procedures - Common scenario
+    handling - Vendor management templates</p>
+    </div>
+    <div id="committees-handbook" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>2. Committees’ Handbook</h4>
+    <p><strong>AI Enhancement Focus:</strong> - Committee structure
+    recommendations - Role definition customization - Reporting
+    templates - Delegation frameworks</p>
+    </div>
+    <div id="residents-handbook" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>3. Residents’ Handbook</h4>
+    <p><strong>AI Enhancement Focus:</strong> - Community-specific rules
+    - Communication protocols - Violation procedures - Amenity usage
+    guidelines</p>
+    </div>
+    </div>
+    <div id="professional-author-integration" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Professional Author Integration</h3>
+    <div id="author-portal-features" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Author Portal Features</h4>
+    <div class="sourceCode" id="cb9"><pre
+    class="sourceCode php"><code class="sourceCode php"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="co">// Author template creation workflow</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="kw">class</span> AuthorWorkflow {</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> createAITemplate(<span class="va">$authorID</span><span class="ot">,</span> <span class="va">$templateData</span>) {</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>        <span class="co">// 1. Template structure definition</span></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>        <span class="va">$structure</span> <span class="op">=</span> <span class="va">$this</span>-&gt;defineTemplateStructure(<span class="va">$templateData</span>)<span class="ot">;</span></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>        </span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>        <span class="co">// 2. AI prompt engineering interface</span></span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a>        <span class="va">$prompts</span> <span class="op">=</span> <span class="va">$this</span>-&gt;buildAIPrompts(<span class="va">$structure</span>)<span class="ot">;</span></span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a>        </span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a>        <span class="co">// 3. Test with sample profiles</span></span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a>        <span class="va">$testResults</span> <span class="op">=</span> <span class="va">$this</span>-&gt;testWithProfiles(<span class="va">$prompts</span>)<span class="ot">;</span></span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a>        </span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a>        <span class="co">// 4. Validation and approval workflow</span></span>
+<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">$this</span>-&gt;submitForApproval(<span class="va">$authorID</span><span class="ot">,</span> <span class="va">$structure</span><span class="ot">,</span> <span class="va">$prompts</span>)<span class="ot">;</span></span>
+<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a>    }</span>
+<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a>}</span></code></pre></div>
+    </div>
+    <div id="author-expertise-areas" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Author Expertise Areas</h4>
+    <ul>
+    <li><strong>Legal Professionals</strong> → Compliance templates</li>
+    <li><strong>CPAs</strong> → Financial management modules<br />
+    </li>
+    <li><strong>Property Managers</strong> → Operations procedures</li>
+    <li><strong>Insurance Agents</strong> → Risk management
+    guidance</li>
+    <li><strong>Contractors</strong> → Maintenance specifications</li>
+    </ul>
+    </div>
+    </div>
+    </div>
+    <div id="implementation-phases" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Implementation Phases</h2>
+    <div id="phase-1-foundation-months-1-3" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Phase 1: Foundation (Months 1-3)</h3>
+    <ul class="task-list">
+    <li><label><input type="checkbox" />Add AI refinement button to
+    edit.php</label></li>
+    <li><label><input type="checkbox" />Implement basic OpenAI
+    integration</label></li>
+    <li><label><input type="checkbox" />Create AI prompt generation from
+    profile data</label></li>
+    <li><label><input type="checkbox" />Add state-law compliance
+    checking</label></li>
+    <li><label><input type="checkbox" />Test with existing
+    templates</label></li>
+    </ul>
+    </div>
+    <div id="phase-2-enhanced-templates-months-4-9"
+    class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Phase 2: Enhanced Templates (Months 4-9)</h3>
+    <ul class="task-list">
+    <li><label><input type="checkbox" />Convert static templates to
+    AI-instruction format</label></li>
+    <li><label><input type="checkbox" />Implement modular content
+    system</label></li>
+    <li><label><input type="checkbox" />Add conditional section
+    inclusion</label></li>
+    <li><label><input type="checkbox" />Create author AI-template
+    builder</label></li>
+    <li><label><input type="checkbox" />Beta test with select
+    HOAs</label></li>
+    </ul>
+    </div>
+    <div id="phase-3-full-platform-months-10-18" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Phase 3: Full Platform (Months 10-18)</h3>
+    <ul class="task-list">
+    <li><label><input type="checkbox" />Complete AI-native document
+    generation</label></li>
+    <li><label><input type="checkbox" />Advanced legal compliance
+    checking</label></li>
+    <li><label><input type="checkbox" />Multi-AI service
+    integration</label></li>
+    <li><label><input type="checkbox" />Professional author
+    marketplace</label></li>
+    <li><label><input type="checkbox" />Advanced customization
+    options</label></li>
+    </ul>
+    </div>
+    <div id="phase-4-intelligence-layer-months-19-24"
+    class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Phase 4: Intelligence Layer (Months 19-24)</h3>
+    <ul class="task-list">
+    <li><label><input type="checkbox" />Learning from document usage
+    patterns</label></li>
+    <li><label><input type="checkbox" />Predictive content
+    suggestions</label></li>
+    <li><label><input type="checkbox" />Automated legal update
+    notifications</label></li>
+    <li><label><input type="checkbox" />Community knowledge
+    sharing</label></li>
+    <li><label><input type="checkbox" />Advanced analytics and
+    insights</label></li>
+    </ul>
+    </div>
+    </div>
+    <div id="quality-assurance-framework" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Quality Assurance Framework</h2>
+    <div id="ai-output-validation" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>AI Output Validation</h3>
+    <div class="sourceCode" id="cb10"><pre
+    class="sourceCode php"><code class="sourceCode php"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="kw">class</span> AIOutputValidator {</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">function</span> validateContent(<span class="va">$aiContent</span><span class="ot">,</span> <span class="va">$profile</span><span class="ot">,</span> <span class="va">$requirements</span>) {</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>        <span class="va">$validations</span> <span class="op">=</span> [</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>            <span class="st">&#39;legal_compliance&#39;</span> =&gt; <span class="va">$this</span>-&gt;checkLegalCompliance(<span class="va">$aiContent</span><span class="ot">,</span> <span class="va">$profile</span>[<span class="st">&#39;state&#39;</span>])<span class="ot">,</span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>            <span class="st">&#39;tone_appropriateness&#39;</span> =&gt; <span class="va">$this</span>-&gt;analyzeTone(<span class="va">$aiContent</span>)<span class="ot">,</span></span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>            <span class="st">&#39;factual_accuracy&#39;</span> =&gt; <span class="va">$this</span>-&gt;checkFacts(<span class="va">$aiContent</span>)<span class="ot">,</span></span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a>            <span class="st">&#39;completeness&#39;</span> =&gt; <span class="va">$this</span>-&gt;checkCompleteness(<span class="va">$aiContent</span><span class="ot">,</span> <span class="va">$requirements</span>)<span class="ot">,</span></span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a>            <span class="st">&#39;length_compliance&#39;</span> =&gt; <span class="va">$this</span>-&gt;checkLength(<span class="va">$aiContent</span><span class="ot">,</span> <span class="va">$requirements</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a>        ]<span class="ot">;</span></span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a>        </span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">$this</span>-&gt;generateValidationReport(<span class="va">$validations</span>)<span class="ot">;</span></span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a>    }</span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a>}</span></code></pre></div>
+    </div>
+    <div id="human-review-integration" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Human Review Integration</h3>
+    <ol style="list-style-type: decimal">
+    <li><strong>Automated Pre-screening</strong> → AI output
+    validation</li>
+    <li><strong>Expert Review</strong> → Legal/professional
+    verification</li>
+    <li><strong>User Feedback</strong> → Continuous improvement</li>
+    <li><strong>Attorney Gateway</strong> → Final legal review
+    requirement</li>
+    </ol>
+    </div>
+    </div>
+    <div id="risk-management" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Risk Management</h2>
+    <div id="legal-considerations" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Legal Considerations</h3>
+    <ul>
+    <li><strong>Liability Protection</strong> → Clear AI-assistance
+    disclaimers</li>
+    <li><strong>Attorney Review Requirement</strong> → Mandatory for
+    legal sections</li>
+    <li><strong>Version Control</strong> → Track AI vs human
+    contributions</li>
+    <li><strong>Audit Trail</strong> → Document generation history</li>
+    </ul>
+    </div>
+    <div id="quality-control" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Quality Control</h3>
+    <ul>
+    <li><strong>Fallback Templates</strong> → Manual templates when AI
+    fails</li>
+    <li><strong>Human Override</strong> → Always allow manual
+    editing</li>
+    <li><strong>Validation Layers</strong> → Multiple quality
+    checks</li>
+    <li><strong>User Feedback</strong> → Continuous improvement
+    loop</li>
+    </ul>
+    </div>
+    </div>
+    <div id="business-model-evolution" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Business Model Evolution</h2>
+    <div id="service-tiers" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Service Tiers</h3>
+    <ol style="list-style-type: decimal">
+    <li><strong>Basic</strong> → Template-based generation (current
+    system)</li>
+    <li><strong>Enhanced</strong> → AI refinement and customization</li>
+    <li><strong>Professional</strong> → Full AI generation with expert
+    review</li>
+    <li><strong>Enterprise</strong> → Custom AI training and author
+    partnerships</li>
+    </ol>
+    </div>
+    <div id="revenue-streams" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Revenue Streams</h3>
+    <ul>
+    <li><strong>Subscription Tiers</strong> → Feature-based pricing</li>
+    <li><strong>Professional Services</strong> → Expert author
+    content</li>
+    <li><strong>API Licensing</strong> → Third-party integrations</li>
+    <li><strong>Training Services</strong> → HOA education programs</li>
+    </ul>
+    </div>
+    </div>
+    <div id="technology-stack-recommendations" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Technology Stack Recommendations</h2>
+    <div id="ai-infrastructure" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>AI Infrastructure</h3>
+    <div class="sourceCode" id="cb11"><pre
+    class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">Primary AI Services</span><span class="kw">:</span></span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">OpenAI GPT-4</span><span class="kw">:</span><span class="at"> General content generation</span></span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">Anthropic Claude</span><span class="kw">:</span><span class="at"> Legal document review</span></span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">Google Gemini</span><span class="kw">:</span><span class="at"> Research integration</span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="fu">Supporting Services</span><span class="kw">:</span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">Pinecone</span><span class="kw">:</span><span class="at"> Vector database for template similarity</span></span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">LangChain</span><span class="kw">:</span><span class="at"> AI workflow orchestration  </span></span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">Redis</span><span class="kw">:</span><span class="at"> Caching for API responses</span></span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">PostgreSQL</span><span class="kw">:</span><span class="at"> Enhanced profile and template storage</span></span></code></pre></div>
+    </div>
+    <div id="monitoring-and-analytics" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Monitoring and Analytics</h3>
+    <ul>
+    <li><strong>AI Response Quality</strong> → Automated scoring</li>
+    <li><strong>User Satisfaction</strong> → Feedback tracking</li>
+    <li><strong>Document Usage</strong> → Popular sections analysis</li>
+    <li><strong>Error Patterns</strong> → Continuous improvement
+    data</li>
+    </ul>
+    </div>
+    </div>
+    <div id="conclusion" class="section level2">
+    <h2><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Conclusion</h2>
+    <p>The transformation to AI-guided document generation represents a
+    significant evolution from static templates to dynamic, intelligent
+    content creation. By maintaining the existing R/RMarkdown pipeline
+    while adding AI enhancement layers, the HOA Directors’ Survival Kit
+    can become the definitive platform for HOA governance
+    documentation.</p>
+    <p>The modular approach ensures maintainability, the hybrid
+    architecture preserves reliability, and the professional author
+    integration creates a sustainable content ecosystem. Most
+    importantly, the focus remains on serving volunteer directors with
+    practical, legally-compliant guidance tailored to their specific
+    community needs.</p>
+    <p>This roadmap balances innovation with proven reliability,
+    ensuring that the platform continues to serve its core mission while
+    evolving to meet the sophisticated demands of modern HOA
+    governance.</p>
+    <hr />
+    <p><em>This guide should be treated as a living document, updated as
+    AI capabilities evolve and user needs become clearer through
+    implementation and feedback.</em></p>
+    </div>
+    </div>
+  </body>
+
+</html>
