@@ -6,6 +6,7 @@
     var sel_pub_path_full = ""; // Selected publication path full
     var sel_pub_filename = ""; // Selected publication filename
     var sel_pub_name = ""; // Selected publication name
+    var sel_pub_generated_folder = ""; // Generated document folder base from pub_filename
     var sel_pub_div = ""; // Selected publication div
     var gen_doc_folder = ""; // Folder for generated documents
     //var gen_doc_filename = ""; // Filename for generated document
@@ -72,13 +73,31 @@
                 if (modalOverlay) modalOverlay.style.display = 'none';
             }
         }
-        registerAgree(true); // Register agreement    
+        registerAgree(true); // Register agreement
+
+        // Show processing message immediately (using theme color instead of red)
+        const processingMsg = '<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> Processing...</span>';
+        updateErrorMessage(processingMsg);
+        document.getElementById('pubGenErrMsgTop').innerHTML = processingMsg;
+
+        // Disable Create Document buttons to prevent double-clicking
+        const createButtons = document.querySelectorAll('button[onclick*="genDoc"]');
+        createButtons.forEach(btn => {
+            btn.disabled = true;
+            btn.style.opacity = '0.6';
+        });
+
         // Open window immediately (synchronous with user click to avoid popup blocker)
         // Start it tiny and off-screen, we'll resize/reposition after dialog
         let newDocWindow = window.open("", "DocumentGeneration", `width=1,height=1,left=-3000,top=-3000,menubar=no,toolbar=no,resizable=yes,scrollbars=yes,location=no,status=no`);
         if (!newDocWindow) { // Check if window opening was blocked
             showAlert("Pop-up blocked! Please allow pop-ups for this site to generate documents.", "Pop-up Blocked", "error");
             updateErrorMessage("Pop-up blocked. Please allow pop-ups.");
+            // Re-enable buttons on error
+            createButtons.forEach(btn => {
+                btn.disabled = false;
+                btn.style.opacity = '1';
+            });
             return; // Stop execution if window failed to open
         }
         // Write blank content and minimize to dock to hide it completely
@@ -102,6 +121,20 @@
             // Optionally clear any previous error messages
             updateErrorMessage("");
         }
+    }
+
+    // Helper function to clear processing message and re-enable buttons
+    function clearProcessingState() {
+        // Clear processing messages
+        updateErrorMessage("");
+        document.getElementById('pubGenErrMsgTop').innerHTML = "";
+
+        // Re-enable Create Document buttons
+        const createButtons = document.querySelectorAll('button[onclick*="genDoc"]');
+        createButtons.forEach(btn => {
+            btn.disabled = false;
+            btn.style.opacity = '1';
+        });
     }
 
     function loadPublications() {
@@ -196,9 +229,8 @@
 
                                 sel_pub_filename = pubContainer.dataset.templateFilename; // e.g., Title.md
 
-                                // Base name for the USER'S generated document folder (e.g., pubid_pubtitle)
-                                // This will be combined with assn_ID and documents_area later
-                                const generatedDocFolderBase = pubContainer.dataset.generatedDocFolderBase;
+                                // Base name for the USER'S generated document folder (from pub_filename)
+                                sel_pub_generated_folder = pubContainer.dataset.generatedDocFolderBase || sel_pub_name.replace(/[^a-zA-Z0-9]/g, '_');
                                 // Construct the folder path where the user's generated document will be saved
                                 // Assuming 'documents_area' is defined in PHP and available to JS, or construct as needed.
                                 // For now, let's assume gen_doc_folder is set later in genDoc2 using sel_pub_ID and sel_pub_name
@@ -218,6 +250,7 @@
                                 sel_pub_name = "";
                                 sel_pub_folder = "";
                                 sel_pub_filename = "";
+                                sel_pub_generated_folder = "";
                             }
                         } else {
                             sel_pub_div = "";
@@ -225,6 +258,7 @@
                             sel_pub_name = "";
                             sel_pub_folder = "";
                             sel_pub_filename = "";
+                            sel_pub_generated_folder = "";
 
                             // Hide the Publication Properties form (author-mode only)
                             if (typeof hidePublicationPropertiesForm === 'function') {
@@ -327,8 +361,8 @@
             // STEP 1: Copy entire template directory BEFORE processing
             // This ensures include() statements can find all necessary files
             const assn_ID = fields.assn_ID.value;
-            const sanitizedPubName = sel_pub_name.replace(/[^a-zA-Z0-9]/g, '_');
-            const templateFolderName = sanitizedPubName;
+            // Use the pre-calculated folder name from pub_filename
+            const templateFolderName = sel_pub_generated_folder;
 
             // Get author ID from the publication container with checked checkbox
             const checkedCheckbox = document.querySelector('.pub-checkbox:checked');
@@ -366,17 +400,23 @@
                     await new Promise((resolve, reject) => {
                         // Create a temporary function for the Replace button
                         window.tempReplaceExisting = async function(event) {
-                            // Try again with overwrite flag BEFORE closing dialog
+                            // Close dialog immediately to provide feedback
+                            closeDialog(event);
+
+                            // Show processing message
+                            const processingMsg = '<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> Processing...</span>';
+                            updateErrorMessage(processingMsg);
+                            document.getElementById('pubGenErrMsgTop').innerHTML = processingMsg;
+
+                            // Try again with overwrite flag
                             try {
                                 copyResult = await copyTemplateDirectory(true);
-                                closeDialog(event); // Close dialog after operation completes
                                 if (!copyResult.success) {
                                     reject(new Error(copyResult.message));
                                 } else {
                                     resolve();
                                 }
                             } catch (err) {
-                                closeDialog(event); // Close dialog even on error
                                 reject(err);
                             }
                             // Clean up temporary function
@@ -559,6 +599,10 @@
                     console.error(`Error loading file "${sel_pub_filename_param}" or processing:`, error);
                     const errorMsg = `Error loading template "${sel_pub_filename_param}": ${error.message}.`;
                     document.getElementById('pubGenErrMsg').innerHTML = errorMsg;
+
+                    // Clear processing state
+                    clearProcessingState();
+
                     try {
                         if (newDocWindow_param && !newDocWindow_param.closed) {
                             newDocWindow_param.document.getElementById('genStatusHdg').innerHTML = "Error";
@@ -987,9 +1031,8 @@
 
             const assn_ID = fields.assn_ID.value;
             const output_filename = sel_pub_filename;
-            // Generate folder name based on publication title (no pub_id prefix)
-            const sanitizedPubName = sel_pub_name.replace(/[^a-zA-Z0-9]/g, '_');
-            gen_doc_folder = `${sanitizedPubName}/`;
+            // Use the pre-calculated folder name from pub_filename (no pub_id prefix)
+            gen_doc_folder = `${sel_pub_generated_folder}/`;
             console.log("Generated doc folder set to: " + gen_doc_folder);
 
             if (!assn_ID || !output_filename || !gen_doc_folder) {
@@ -1020,6 +1063,9 @@
                 docWindow_param.document.getElementById('genStatus').innerHTML = successMsg;
                 docWindow_param.focus();
 
+                // Clear processing state
+                clearProcessingState();
+
                 // Activate edit page first, then write to editor after initialization
                 activateCollapsible("edit");
 
@@ -1038,12 +1084,19 @@
                 docWindow_param.document.getElementById('genStatusHdg').innerHTML = errorTitle;
                 docWindow_param.document.getElementById('genStatus').innerHTML = errorMsg;
                 docWindow_param.focus();
+
+                // Clear processing state
+                clearProcessingState();
             }
 
         } catch (error) {
             console.error("Error during final processing, display, or saving:", error);
             const finalErrorMsg = `Error generating document: ${error.message}`;
             document.getElementById('pubGenErrMsg').innerHTML = finalErrorMsg;
+
+            // Clear processing state
+            clearProcessingState();
+
             if (docWindow_param && !docWindow_param.closed) {
                 try {
                     docWindow_param.document.getElementById('genStatusHdg').innerHTML = "Critical Error";

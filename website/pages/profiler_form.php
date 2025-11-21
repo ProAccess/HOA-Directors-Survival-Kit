@@ -2,7 +2,8 @@
 /* ========================================================================
    PROFILER_FORM.PHP - MAIN APPLICATION ENTRY POINT
    ========================================================================
-   
+
+
    ARCHITECTURE OVERVIEW:
    - Main entry point that loads all activity files (generate.php, edit.php, publish.php)
    - All JavaScript functions exist in shared global scope across included files
@@ -10117,7 +10118,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             loadTestProfile(selectedProfile);
         }
 
-        async function loadTestProfile(filename) {
+        async function loadTestProfile(filename, showError = true) {
             try {
                 const assn_ID = fields.assn_ID?.value || create_assn_ID();
 
@@ -10159,7 +10160,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             } catch (error) {
                 console.error('Error loading test profile:', error);
-                showAlert(`Error loading test profile: ${error.message}`);
+                if (showError) {
+                    showAlert(`Error loading test profile: ${error.message}`);
+                }
+                throw error; // Re-throw for caller to handle
             }
         }
 

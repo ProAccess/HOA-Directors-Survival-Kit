@@ -2948,10 +2948,31 @@ if (!isset($imageFormats)) {
                 dropdown.appendChild(placeholderOption);
                 dropdown.value = savedProfile;
 
-                // Load the profile data immediately
+                // Load the profile data immediately with error handling
                 if (typeof loadTestProfile === 'function') {
-                    loadTestProfile(savedProfile);
-                    console.log("✅ Immediately loaded saved profile");
+                    try {
+                        // Don't show error alert during automatic restoration (showError = false)
+                        loadTestProfile(savedProfile, false).catch(error => {
+                            console.warn("⚠️ Failed to restore saved profile, clearing sessionStorage:", error);
+                            // Clear invalid saved profile
+                            sessionStorage.removeItem("savedProfile");
+                            sessionStorage.removeItem("savedProfileType");
+                            // Remove placeholder option
+                            placeholderOption.remove();
+                            // Reset dropdown
+                            dropdown.value = "";
+                        });
+                        console.log("✅ Immediately loaded saved profile");
+                    } catch (error) {
+                        console.warn("⚠️ Failed to restore saved profile, clearing sessionStorage:", error);
+                        // Clear invalid saved profile
+                        sessionStorage.removeItem("savedProfile");
+                        sessionStorage.removeItem("savedProfileType");
+                        // Remove placeholder option
+                        placeholderOption.remove();
+                        // Reset dropdown
+                        dropdown.value = "";
+                    }
                 }
 
                 // Update internal state
