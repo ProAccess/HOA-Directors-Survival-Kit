@@ -1,16 +1,14 @@
-Directors’ Handbook
+{requireOnce("calculated_values.md")}
 
-{formal_name}
+## {formal_name}
 
-##### ---
-
-You are an author of this handbook
+##### You are an author of this handbook
 
 This is a living document. So that we can build upon what we’ve learned rather than keep reinventing the wheel, as a Board member you are encouraged to write-in additions and changes as you learn new lessons. Periodically, please give a copy of your suggested changes to the President or other designated editor for consideration of integrating into an updated version of this document. Text for this handbook is in a computer file so it is easily changed.
-
+Now is the time
 ##### You are responsible for maintaining your Director’s Binder
 
-While serving on the Board, please place final versions of policies and important resolutions into the *Policies* section after they are passed to ensure they become part of our permanent record and observed by future Boards. Please *, do not* file other documents of a transient nature into the binder, such as minutes, agendas or manager’s reports. Our {mg_has === true ? "true" : "Secretary and {mg_reference} keep" "Secretary keeps"} sets of those records.
+While serving on the Board, please place final versions of policies and important resolutions into the *Policies* section after they are passed to ensure they become part of our permanent record and observed by future Boards. Please *, do not* file other documents of a transient nature into the binder, such as minutes, agendas or manager’s reports. Our {ifThen(!contains(mg_type, "self"), "Secretary and " + mg_reference + " keep", "Secretary keeps")} sets of those records.
 
 ##### Please return it when you leave the Board
 
@@ -20,35 +18,31 @@ Please keep your Director’s binder in good order and return it to the Presiden
 
 As with any business, there are many disciplines involved in running a homeowners association, including project management, accounting, construction, horticulture and law. Various skills are needed—skills in planning, problem-solving, facilitating, organizing, delegating and motivating, diplomacy, human resources, negotiating and many others. Therefore, this Directors’ Handbook is not intended to be a comprehensive, *everything you need to know* -source for successfully managing an association. What it *does* do is provide a cursory, practical orientation for Board members of a community association and a framework for applying required disciplines and skills. An objective in its design was to keep it relatively brief to better ensure its chances of *being read.*
 
-However, having access to those many, in-depth reference works now available is important. Many good references have been written for specific aspects of community association management. You can obtain such materials from organizations such as Community Associations Institute (CAI) in Alexandria, Virginia, www.caionline.org , or from homeowner association support organizations in your area{{AND( {COMPARE zip5 >= 94000}, {COMPARE zip5 <= 95500} )} === 1 === true ? " such as the Executive Council of Home Owners (ECHO), based in San Jose, California, www.echo-ca.org." : "" IF {state} = "California" " Another invaluable website for homeowners associations in California is at www.californiacondoguru.com." ""}
+However, having access to those many, in-depth reference works now available is important. Many good references have been written for specific aspects of community association management. You can obtain such materials from organizations such as Community Associations Institute (CAI) in Alexandria, Virginia, www.caionline.org, or from similar HOA support organizations in your area{ifThen(zip >= 94000 && zip <= 95500, " like ECHO (Educational Community of Homeowners). Support such organizations provide are essential for fiduciaries like yourself, obligated for expert oversight encompassing multiple disciplines. Their periodicals will help you to keep apprised of accepted standards and practices of managing homeowners associations and new laws affecting us. (If you do not start receiving such periodicals soon after joining the Board, ask our " + ifThen(!contains(mg_type, "self"), mg_reference, "Secretary") + " to ensure we remain members and the organization has contact information for our directors.)", "")}
 
 A tabbed section is included in this Director’s Binder for such material, entitled *CID/HOA Industry. *
 
 ##### Conflicts in authority
 
-The contents of this document are subordinate to the {docs_abbrev} ({docs_name} ), Bylaws and other governing documents of {formal_name} and codes and ordinances of the City of {city} and laws of the State of {state} . Any inconsistencies between this document and those authorities defer to the latter. Because applicable laws may change, we should have this handbook reviewed annually by our attorney.
-
-##### Do not distribute outside of {assn_name}
-
-These documents include copyrighted, protected material from another organization, , therefore we may not distribute any of this material to other associations, management companies or any other organizations or individuals for use outside of {formal_name} .
+The contents of this document are subordinate to the {docs_abbrev} ({docs_name} ), Bylaws and other governing documents of {formal_name} and codes and ordinances of the City of {city} and laws of the State of {state} . Any inconsistencies between this document and those authorities defer to the latter. Because applicable laws may change, we should have this handbook reviewed annually by our attorney or whenever we have a substantive change.
 
 ##### Important notice of reliance
 
-This handbook and these materials are intended to provide benefits of experience of current and former Board and committee members of {assn_name} , , and other organizations, as lay participants in community association management. No contributor has acted in a legal, accounting, or other professional capacity in providing material. Such professionals should be consulted in the normal course of operating our association and we were advised to do so before publishing this handbook.
+This handbook and these materials are intended to provide benefits of experience of current and former Board and committee members of {assn_name} and other organizations, as lay participants in community association management. No lay contributor has acted in a legal, accounting, or other professional capacity in providing material. Such professionals should be consulted in the normal course of operating our association and we were advised to do so before publishing this handbook.
 
 ##### Acknowledgments
 
 This document was the product of countless hours of meetings, research, writing and review by people with many years of experience in common interest management, including some of your neighbors.
 
-{assn_name === true ? "Camellia Park" : "Written by George Markle" "[Insert names of individuals and organizations.]"}
+Written by George Markle, [include names of additional contributors here.]
 
-{{MOD( {PAGE \* arabic}, 2)} === 1 === true ? " " : " " {MOD( {PAGE \* arabic}, 2)} === 1 === true ? " " : " "}
+\newpage
 
-{IF {document}}
-
-Table of Contents
+### Table of Contents
 
 [MarkerTOC_1-3]
+
+\newpage
 
 # Directors’ Orientation
 
@@ -64,40 +58,36 @@ Experiencing the *adventure* with other Board members will evolve relationships 
 
 Shortly after becoming a Board member you received this Director’s Binder containing these sections:
 
-**Directors’ Handbook** —This contains a *Directors’ Orientation* (what you are now reading—information that every director *must* know) and *Directors’ Topics* (discussions of important topics you likely will deal with as a director).
+- **Directors’ Handbook** — This contains a *Directors’ Orientation* (what you are now reading—information that every director *must* know) and *Directors’ Topics* (discussions of important topics you likely will deal with as a director).
 
-**Committees’ Handbook** —containing charters of each of our committees and those we may appoint from time to time, their objectives, suggested activities and other helpful information. It also includes discussion about getting and keeping committee volunteers.
+- **Committees’ Handbook** — containing charters of each of our committees and those we may appoint from time to time, their objectives, suggested activities and other helpful information. It also includes discussion about getting and keeping committee volunteers.
 
-**Residents’ Handbook** —containing information every {assn_name} resident should know. We distribute a copy of this document to every resident, both homeowners and renters.
+- **Residents’ Handbook** — containing information every {assn_name} resident should know. We distribute a copy of this document to every resident, both homeowners and renters.
 
-**Periodic Activities Calendar** —important deadlines and schedules for recurring activities.
+- **Periodic Activities Calendar** — important deadlines and schedules for recurring activities.
 
-**Policies** —important policies and resolutions that determine how we deal with certain issues. While serving on our Board, when an important new policy or resolution is created, don’t forget to place a copy of it into this section for future reference by you and those who will serve on our Board after you who will use this binder.
+- **Policies** — important policies and resolutions that determine how we deal with certain issues. While serving on our Board, when an important new policy or resolution is created, don’t forget to place a copy of it into this section for future reference by you and those who will serve on our Board after you who will use this binder.
 
-**Articles of Incorporation and Bylaws** —documenting our recognition by the State of {state} as a non-profit {state === true ? "California" : "mutual benefit corporation " "organization "} and describing requirements for our meetings, notices and procedures. *Directors should read and be familiar with the * *Bylaws* * * *by the end of their first year on the Board.*
+- **Articles of Incorporation and Bylaws** — documenting our recognition by the State of {state} as a non-profit {ifThen(state === "California", "mutual benefit corporation ", "organization ")} and describing requirements for our meetings, notices and procedures. *Directors should read and be familiar with the * *Bylaws* * * *by the end of their first year on the Board.*
 
-{docs_abbrev} ({docs_name} )—our most comprehensive governing document, describing the relationship between our association and our members, our Association's rights and owners' rights, adminis tration, membership, property and voting rights, maintenance and assessments, duties and powers, use restrictions, architectural controls and other important provisions. *Directors should read and be familiar with the *{docs_name} * * *by the end of their first year on the Board.*
+- **{docs_abbrev} ({docs_name} )** — our most comprehensive governing document, describing the relationship between our association and our members, our Association's rights and owners' rights, adminis tration, membership, property and voting rights, maintenance and assessments, duties and powers, use restrictions, architectural controls and other important provisions. *Directors should read and be familiar with the *{docs_name} * * *by the end of their first year on the Board.*
 
-1. There are several things you should do, as a minimum, to prepare yourself to serve on our Board of Directors:
+There are several things you should do, as a minimum, to prepare yourself to serve on our Board of Directors:
 
-| | **Read this short Director’s Orientation,** *at least * all pages with the words *MUST READ* at the bottom. Then scan the remainder. It isn’t very long—only a very small part of the Directors’ Binder. Directors who have come before you have tried to distill the essential information into this orientation section. |
+- **Read this short Director’s Orientation,** *at least * all pages with the words *MUST READ* at the bottom. Then scan the remainder. It isn’t very long—only a very small part of the Directors’ Binder. Directors who have come before you have tried to distill the essential information into this orientation section. |
 | --- | --- |
 
-**Review our Residents’ Handbook.** This will 1. help you to understand what a homeowners association is. 1. provide answers to the kinds of questions you’re likely to be asked as a director—information you should know. 1. explain the Architectural Review process, one you will be dealing with often as a director.
+- **Review our Residents’ Handbook.** This will 1. help you to understand what a homeowners association is. 1. provide answers to the kinds of questions you’re likely to be asked as a director—information you should know. 1. explain the Architectural Review process, one you will be dealing with often as a director.
 
-**Become familiar with our Bylaws and **{docs_abbrev} **.** It may not be realistic to expect new Directors to be intimate with every page of these documents right away, but at least you should scan them to get a sense of content and learn to reference them easily. As a director, you *are* responsible to see they are followed. *Directors should read and be familiar with * *these documents* * by the end of their first year on the Board.*
+- **Become familiar with our Bylaws and **{docs_abbrev}** It may not be realistic to expect new Directors to be intimate with every page of these documents right away, but at least you should scan them to get a sense of content and learn to reference them easily. As a director, you *are* responsible to see they are followed. *Directors should read and be familiar with * *these documents* * by the end of their first year on the Board.*
 
-{{AND( {COMPARE zip5 >= 94000}, {COMPARE zip5 <= 95500} )} === 1 === true ? "Review each issue of the ECHO newsletter. ECHO is the Executive Council of Home Owners, an organization of homeowner associations, property management companies, and HOA services providers who share information about managing homeowners associations. Its newsletter will help you to keep apprised of accepted standards and practices of managing homeowners associations and new laws affecting us. (If you don’t start receiving your ECHO newsletter soon after joining the Board, ask our {IF {mg_has}= “true” " {mg_reference}" : "Secretary"}}
+Review each issue of {ifThen(zip >= 94000 && zip <= 95500, "the ECHO periodical. ECHO is the *Educational Community of Homeowners,*", "the CAI periodical. CAI is the *Community Associations Institute,* ")} an organization of HOAs, management companies, attorneys and other HOA services providers who share essential information about HOA oversight. Its periodicals will help you to keep apprised of accepted standards and practices and new laws affecting us. (If you don't start receiving these publications soon after joining the Board, ask our {ifThen(!contains(mg_type, "self"), mg_reference, "Secretary")}).
 
-{mg_has === “true” === true ? " {mg_reference}" : "Secretary"}
-
-**Review each issue of the ECHO newsletter.** ECHO is the *Executive Council of Home Owners,* an organization of homeowner associations, property management companies, and HOA services providers who share information about managing homeowners associations. Its newsletter will help you to keep apprised of accepted standards and practices of managing homeowners associations and new laws affecting us. (If you don’t start receiving your ECHO newsletter soon after joining the Board, ask our Association Manager to update ECHO about our current Directors.)
-
-Also very helpful is attending at least one ECHO seminar. These are held once or twice a year and announced in the ECHO newsletter. Attending one will really open your eyes to the complexity of good HOA management. Even the most experienced Board members will be impressed with the volume of information they still don’t know. You will get a lot of practical *how-to* knowledge you can immediately apply to our management.
+Also very helpful is attending at least one seminar. These are held periodically and announced in their publication. Attending one will really open your eyes to the complexity of good HOA management. Even the most experienced Board members will be impressed with the volume of information they still don’t know. You will get a lot of practical *how-to* knowledge you can immediately apply to our management.
 
 ## Our mission
 
-{formal_name} is a business, recognized by the State of {state} as a non-profit {state === true ? "California" : "mutual benefit corporation" "organization"} *.* As with any business, we have a stated mission. *Our mission is to preserve, protect and enhance our investment.*
+{formal_name} is a business, recognized by the State of {state} as a non-profit {ifThen(state === "California", "mutual benefit corporation", "organization")} *.* As with any business, we have a stated mission. *Our mission is to preserve, protect and enhance our investment.*
 
 The value of our investment—the most significant component of which is our *property values* —is determined and impacted by many internal and external factors. We can manage most of the internal factors and can even influence many of the external ones
 
@@ -107,11 +97,11 @@ We spend most of our time managing the internal factors: our assets and living e
 
 #### Managing our assets
 
-Our assets include physical assets like {streets> 0 === true ? "streets, curbs, " : ""} sidewalks, {IF {driveways}> 0 "driveways, " ""parking_lots> 0 === true ? "parking areas, " : ""IF {assn_type}<> “Planned Development” "buildings, " "" pools> 0 === true ? " {IF {pools}> 1 " {pools} pools" : "pool"}, " "" tennis_courts> 0 === true ? " {IF {tennis_courts}> 1 " {tennis_courts} tennis courts" : "tennis court"}, " "" hot_tubs> 0 === true ? " {IF {hot_tubs}> 1 " {hot_tubs} hot tubs" : "hot tub"}, " "" clubhouses> 0 === true ? " {IF {clubhouses}> 1 " {clubhouses} {clubhouse_ref}s" : " {clubhouse_ref}"}, " ""} exterior lighting, children’s play equipment, trees and landscaping and other physical assets. Assets also include operating and reserve funds in bank savings and checking accounts and in Certificates of Deposit (CD’s).
+Our assets include physical assets like {conditionalPlural("streets", 2, "street", ", ") + ifThen(streets > 0, " curbs, ", "") + "sidewalks, "}{conditionalPlural(driveways, 2, "driveway", ", ")} {conditionalPlural(parking_lots, 2, "parking area", ", ")}{ifThen(assn_type !== "Planned Development", "buildings, ")}{conditionalPlural(pools, 2, "pool", ", ")}{conditionalPlural(tennis_courts, 2, "tennis court", ", ")}{conditionalPlural(hot_tubs, 2, "hot tub", ", ")}{conditionalPlural(clubhouses > 0, 2, clubhouse_ref, ", ")}exterior lighting, children’s play equipment, trees and landscaping and other physical assets. Assets also include operating and reserve funds in bank savings and checking accounts and in Certificates of Deposit (CD’s).
 
-To help us to *keep score* in managing our assets, we use a budget. We develop our budget beginning in {month_budget_start} , and approve and mail it to homeowners in {month_budget_due} . In preparing the budget, we estimate next year’s expenses. We also estimate remaining life for our physical assets and update our projections of their eventual replacement costs. This helps us to decide how much money we should set aside for that year as reserves for future repair and replacement. Once we’ve estimated next year’s expenses and contributions to reserves, we can calculate dues.
+To help us to *keep score* in managing our assets, we use a budget. We develop our budget beginning in {month_budget_start} , and approve and mail it to homeowners in {month_budget_due}. In preparing the budget, we estimate next year’s expenses. We also estimate remaining life for our physical assets and update our projections of their eventual replacement costs. This helps us to decide how much money we should set aside for that year as reserves for future repair and replacement. Once we’ve estimated next year’s expenses and contributions to reserves, we can calculate dues.
 
-At each Board meeting, we make decisions affecting maintenance of physical assets such as painting, sealing, cleaning, repairs and landscape maintenance. We also decide about funds transfers and CD investments and terms. To help us to stay on track, we review our financial condition; we look at our latest income statement, which describes our income and expenses, and our balance sheet, which describes the state of our assets and liabilities. Our treasurer {IF {mg_has}= “true” "or {mg_reference} " ""} reports on our condition described in those financial documents relative to our budget.
+At each Board meeting, we make decisions affecting maintenance of physical assets such as painting, sealing, cleaning, repairs and landscape maintenance. We also decide about funds transfers and CD investments and terms. To help us to stay on track, we review our financial condition; we look at our latest income statement, which describes our income and expenses, and our balance sheet, which describes the state of our assets and liabilities. Our treasurer {!contains(mg_type, "self", "or " + mg_reference)} reports on our condition described in those financial documents relative to our budget.
 
 #### Managing our living environment
 
@@ -119,17 +109,15 @@ At meetings we also manage issues relating to our living environment, such as ru
 
 We create and enforce rules to protect members’ interests and rights to quiet enjoyment of their properties. Respect for and protection of each others’ rights is necessary to maintain the pleasantness of our environment, very important in how we perceive the value of our properties.
 
-We have a class of rules relating to architectural control that protect us from the impact that uncontrolled exterior changes could have on our property values. Our {acc_name} oversees the process by which homeowners wishing to construct improvements apply to that committee for approval. The Board may be involved should it be asked to grant a variance (exception) for an application that has been rejected by the committee or when considering an amendment to our architectural standards.
+We have a class of rules relating to architectural control that protect us from the impact that uncontrolled exterior changes could have on our property values. Our {ACC_name} oversees the process by which homeowners wishing to construct improvements apply to that committee for approval. The Board may be involved should it be asked to grant a variance (exception) for an application that has been rejected by the committee or when considering an amendment to our architectural standards.
 
 Occasional social events, such as a summer picnic, holiday social, and the social we have following our Annual Meeting, provide a number of dividends. Homeowners tend to feel more responsible to neighbors they have met and know personally. This may mean fewer conflicts and more cooperation—neighbor-to-neighbor and neighbor-to-association. Knowing each other also helps us to be aware of good candidates to tap for future Boards, committees and special projects.
 
 ### Managing external factors
 
-Common interests may also include issues related to the community outside of our development. {assn_name === true ? "Camellia Park" : "Past examples include participation in a City hearing to keep the Stierlin Road on-ramp open to Central Expressway, promoting programs to help our schools, working with the City and neighboring car wash for noise abatement, coordinating promotion and education about recycling, participating in hearings affecting construction of the nearby Adult Education facility and shopping center, writing county supervisors about light rail extensions to Mountain View, negotiating with the Fire Department to rescind their order to have our curbs painted red, cooperating with the City in using our Master Plan as their model for other HOA’s, and sponsoring meetings for earthquake preparedness, drought discussion and crime prevention." "Examples may include participation in City hearings or working with the City on nearby street, traffic, transportation, school or crime issues."}
+As a Board member, please keep your eyes and ears open for issues outside of our development that may affect our property values and alert other Board members so that we can consider participation. Occasionally, we even ally ourselves with one or more neighboring homeowners associations to combine our numbers and amplify our influence with the City or other authority. Keep an eye on city council agenda items that might affect your association.
 
-As a Board member, please keep your eyes and ears open for issues outside of our development that may affect our property values and alert other Board members so that we can consider participation. Occasionally, we even ally ourselves with one or more neighboring homeowners associations to combine our numbers and amplify our influence with the City or other authority.
-
-Another major common interest we can affect is the legal environment we operate in. By supporting associations such as {{AND( {COMPARE zip5 >= 94000}, {COMPARE zip5 <= 95500} )} === 1 === true ? "the Executive Council of Home Owners (ECHO), based in San Jose, California" : "Community Associations Institute, (CAI) in Alexandria Virginia"} , we can influence laws that are passed affecting us. Interested volunteers can work with other members in writing letters to elected representatives in government and contacting other members or preparing testimony for state legislature hearings.
+Another major common interest we can affect is the legal environment we operate in. By supporting associations such as {ifThen(zip >= 94000 && zip <= 95500, "the Executive Council of Home Owners (ECHO), based in San Jose, California", "Community Associations Institute, (CAI) in Alexandria Virginia")} , we can influence laws that are passed affecting us. Interested volunteers can work with other members in writing letters to elected representatives in government and contacting other members or preparing testimony for state legislature hearings.
 
 ## The environment
 
@@ -139,17 +127,9 @@ As a member of our Board of Directors you will operate in a complex and interest
 
 Let’s face it—many Board and Committee members aren’t experienced business managers. Sometimes there is a tendency for new Board and Committee members to manage our collective affairs as they manage their personal affairs. But the variety and complexity and nature of issues are different and the liability environment and fiduciary responsibilities require a different approach.
 
-As a business we are expected to apply generally accepted business practices and to comply with accepted standards and practices of the common interest community association management field. Trying to ensure that we have at least one or more members with business management skills on our Board of Directors can help greatly. Learning about managing a homeowners association by reading your {{AND( {COMPARE zip5 >= 94000}, {COMPARE zip5 <= 95500} )} === 1 === true ? "ECHO newsletters" : "CAI newsletters and magazine"} will also help you to fulfill your obligations.
+As a business we are expected to apply generally accepted business practices and to comply with accepted standards and practices of the common interest community association management field. Trying to ensure that we have at least one or more members with business management skills on our Board of Directors can help greatly. Learning about managing a homeowners association by reading your {ifThen(zip >= 94000 && zip <= 95500, "ECHO newsletters", "CAI newsletters and magazine")} will also help you to fulfill your obligations.
 
-#### {IF {state}= "California" "}
-
-#### We’re more like a ‘Government’ than a ‘Corporation’
-
-Though we strive to apply proven standards and practices of prudent business manage ment, there are important differences between how we may operate vs. the way many businesses may operate.
-
-Although we are a non-profit, mutual-benefit *corporation* , it is imperative we understand the legislature intended we be operated as a * mini-government* . A California Appeals Court and the California Supreme Court have determined homeowners associations are *quasi-government* *s,* like small, democratic, municipal governments with mand ated transparency and freedom of speech.
-
-This is very different from most *businesses* and the legislature provided additional, separate Corporations Code and Civil Code to ensure this difference. For example, some policies frequently employed by businesses that tightly control information to protect the Board’s and organization’s *image* to its stockholders and public would be illegal for us. Should a homeowners association Board impose some such restrictions, it may, in effect, inhibit the valid exercise of the constitutional rights of freedom of speech in connection with a public issue and violate provisions of the Davis Sterling Act mandating openness and transparency. Should the Board make decisions by e-mail or otherwise deliberate on issues without a proper meeting with notice, this too may violate the Open Meeting Act other businesses aren’t subject to.
+#### {ifThen(state === "California", "\n#### We’re both a *Government* and a *Corporation*\n\nThough we strive to apply proven standards and practices of prudent business manage ment, there are important differences between how we may operate vs. the way many businesses may operate.\n\nAlthough we are a non-profit, mutual-benefit *corporation* , it is imperative we understand the legislature intended we be operated as a * mini-government*. A California Appeals Court and the California Supreme Court have determined homeowners associations are *quasi-government* *s,* like small, democratic, municipal governments with mandated transparency and freedom of speech.\n\nThis is very different from most *businesses* and the legislature provided additional, separate Corporations Code and Civil Code to ensure this difference. For example, some policies frequently employed by businesses that tightly control information to protect the Board’s and organization’s *image* to its stockholders and public would be illegal for us. Should a homeowners association Board impose some such restrictions, it may, in effect, inhibit the valid exercise of the constitutional rights of freedom of speech in connection with a public issue and violate provisions of the Davis Sterling Act mandating openness and transparency. Should the Board make decisions by e-mail or otherwise deliberate on issues without a proper meeting with notice, this too may violate the Open Meeting Act other businesses aren’t subject to.")}
 
 ### The legal environment
 
@@ -161,7 +141,7 @@ Inherent in our roles as directors is the reconciling of the familiar social con
 
 #### You are now a fiduciary
 
-When we become Board members, we acquire the responsibilities described in {state === true ? "California" : "California Corporations Code for directors of a non-profit mutual benefit corporation." " {state} Corporations Code for directors."} This means that we are obligated to duties it imposes as well as those of our {docs_abbrev} and Bylaws and rules and architectural controls—or incur liabilities if we do not. If we’ve been too casual about adherence or enforcement, we may find ourselves on the losing end of a lawsuit—or barred from enforcement through estoppel (by previous neglect of proper enforcement). And if we lose enforcement remedies we are charged with protecting, we could be sued for that too.
+When we become Board members, we acquire the responsibilities described in {ifThen(state === "California", "California Corporations Code for directors of a non-profit mutual benefit corporation.", state + " Corporations Code for directors.")} This means that we are obligated to duties it imposes as well as those of our {docs_abbrev} and Bylaws and rules and architectural controls—or incur liabilities if we do not. If we’ve been too casual about adherence or enforcement, we may find ourselves on the losing end of a lawsuit—or barred from enforcement through estoppel (by previous neglect of proper enforcement). And if we lose enforcement remedies we are charged with protecting, we could be sued for that too.
 
 If the Board and/or members feel that a rule or a particular provision of our Bylaws or {docs_abbrev} is unfair, not in our members’ interest and not otherwise justified or required by our lenders or city or the law, we can change it. Both our Bylaws and {docs_abbrev} have provisions for amendment. But we do not have the option of non-enforcement, or of inconsistent, arbitrary or capricious enforcement.
 
@@ -171,7 +151,7 @@ As fiduciaries, we also have a duty to exercise *due diligence* in the conduct o
 
 #### You are obligated to study and investigate to ensure decisions are informed
 
-Making important decisions based simply upon impressions, intuition or personal values is insufficient. {state === true ? "California" : "California Corporations Code Section 7231 mandates d" "D"} *irectors * *must demonstrate * *due diligence* * through reasonable investigation * *in their decision making* *.* Failure to do this may expose a director to personal liability.
+Making important decisions based simply upon impressions, intuition or personal values is insufficient. {ifThen(state === "California", "California Corporations Code Section 7231 mandates d", "D")} *irectors * *must demonstrate * *due diligence* * through reasonable investigation * *in their decision making* *.* Failure to do this may expose a director to personal liability.
 
 When dealing with an issue we are unfamiliar with, we may find among our own members those with particular education or experience in business management, accounting, construction, employee supervision or other relevant discipline. We can demonstrate exercise of due diligence by relying upon advice from a committee comprised of such individuals or by consulting with an appropriate professional, such as an attorney, accountant or construction expert.
 
@@ -179,9 +159,9 @@ When dealing with an issue we are unfamiliar with, we may find among our own mem
 
 Failure to meet any of our obligations may get us into trouble. Lawsuits are not uncommon in homeowners associations, particularly if poorly run or neglected. We do carry liability insurance for board members but a suit may impact premiums and be quite costly in other ways, and there are exclusions in our policy.
 
-When in doubt about your obligations as a Board member, consult our {docs_abbrev} or Bylaws or applicable laws easily assessable online. {state === true ? "California" : "By the end of their fourth year, Directors are expected to have read and be familiar with the Davis-Stirling Act (beginning at Civil Code Section 4000) and Corporations Code for non-profit mutual benefit corporations beginning at Corporations Code Section 7210. " ""}
+When in doubt about your obligations as a Board member, consult our {docs_abbrev} or Bylaws or applicable laws easily assessable online. {ifThen(state === "California", "By the end of their fourth year, Directors are expected to have read and be familiar with the Davis-Stirling Act (beginning at Civil Code Section 4000) and Corporations Code for non-profit mutual benefit corporations beginning at Corporations Code Section 7210. ", "")}
 
-You also may consult with other directors or members of our Board Advisory Committee{IF {mg_has}= “true” " and/or our {mg_reference}" ""} .
+You also may consult with other directors or members of our Board Advisory Committee{!contains(mg_type, "self") ? " and/or our {mg_reference}" : ""} .
 
 Occasionally, there may be uncertainty about the treatment of a significant legal issue, in which case the President, or other person authorized by the President or Board, should consult with our attorney. Normally, following the meeting with the attorney, the member or members who attended should produce and distribute a report of the conference to Board members. (For conferences relating to some unusually sensitive issues, our attorney may advise against us keeping a written record of such a conference inasmuch as records not in possession of our attorney can be subject to subpoena and can be misinterpreted to the detriment of the Association.)
 
@@ -193,15 +173,13 @@ The Board should ensure it has money budgeted for such conferences. It may be li
 
 As discussed above, some homeowners may imagine the Board to be simply neighbors meeting somewhat informally to resolve problems and deal with common issues, arriving at a consensus of what seems fair in our customary democratic style. Unfortunately, this misconception sometimes results in misunderstandings between Boards and homeowners regarding directors’ obligations for uniform enforcement . So enforcing rules compliance by neighbors and friends can seem extremely awkward. We have these means of dealing with this:
 
-fairness
+- fairness
 
-education
+- education
 
-{IF {mg_has}}
+{ifThen(!contains(mg_type, "self"), "- administrative insulation\n", "")}
 
-administrative insulation
-
-participation
+- participation
 
 #### Fairness
 
@@ -227,29 +205,17 @@ We can educate our members about rights and obligations with emphasis on the *wh
 
 We can educate through
 
-our newsletter.
-
-our website.
-
-our Residents’ Handbook.
-
-notices and letters.
-
-how we relate to homeowners at meetings.
-
-our committees.
-
-neighbor-to-neighbor conversations.
+* our newsletter.
+* our website.
+* our Residents’ Handbook.
+* notices and letters.
+* how we relate to homeowners at meetings.
+* our committees.
+* neighbor-to-neighbor conversations.
 
 Our newsletter and our website are our principal means for this. They are the face of our association—the only face many members will ever see. These important communication tools are discussed more completely under *Newsletter & Website Committee* in the Committees Handbook section.
 
-#### {IF {mg_has}="true"}
-
-{mg_referencemg_refmg_ref mg_reference}
-
-#### Administrative insulation
-
-We have some degree of insulation through our professional {mg_reference} . Having a {mg_ref} , the Board can concentrate objectively on the rules, standards and policies, while the {mg_ref} has the less pleasant but important task of administering them. He or she can send notices and contact homeowners for most violations. A good {mg_reference} will also have diplomatic skills to resolve problems amicably and without further involvement by the Board. Of course, there will be occasions when the Board must become involved.
+{!contains(mg_type, "self"), "#### Administrative insulation\n\nWe have some degree of insulation through our professional " + mg_reference + ". Having a " + mg_ref + ", the Board can concentrate objectively on the rules, standards and policies, while the " + mg_ref + " has the less pleasant but important task of administering them. He or she can send notices and contact homeowners for most violations. A good " + mg_reference + " will also have diplomatic skills to resolve problems amicably and without further involvement by the Board. Of course, there will be occasions when the Board must become involved." : "")}
 
 #### Participation
 
@@ -317,9 +283,9 @@ It is okay to be an animated advocate and meetings may have some lively debate, 
 
 #### Meetings must be ‘open’ and our business ‘transparent’
 
-*Light of Day* and *Open Meeting* laws require that no meeting may be held by Board members to discuss or conduct association business without notice to members as specified in our Bylaws. {state === true ? "California" : "California Civil Code 4935" "State laws"} and our Bylaws may permit certain kinds of issues to be discussed in closed executive session. However, general descriptions of topics discussed must be published.
+*Light of Day* and *Open Meeting* laws require that no meeting may be held by Board members to discuss or conduct association business without notice to members as specified in our Bylaws. {ifThen(state === "California", "California Civil Code 4935", "State laws")} and our Bylaws may permit certain kinds of issues to be discussed in closed executive session. However, general descriptions of topics discussed must be published.
 
-Directors are *not* free to decide what issues will be confined to such closed executive sessions ; only those issues specifically described by statute and/or our Bylaws may be considered in such meetings . {state === true ? "California" : "In {state} this includes litigation, formation of contracts, member discipline, personnel matters or to meet with a member, upon the member's request, regarding payment of assessments. Then, any matter discussed in executive session shall be generally noted in its minutes." " "}
+Directors are *not* free to decide what issues will be confined to such closed executive sessions ; only those issues specifically described by statute and/or our Bylaws may be considered in such meetings . {{state === California ? "In {state} this includes litigation, formation of contracts, member discipline, personnel matters or to meet with a member, upon the member's request, regarding payment of assessments. Then, any matter discussed in executive session shall be generally noted in its minutes." : " "}}
 
 Minutes of *all* open meetings must be recorded and, except for closed executive sessions , must be available for inspection by any member as described in our Bylaws.
 
@@ -365,7 +331,7 @@ Maintaining these assets means using them, periodically reevaluating them and re
 
 **Committee Handbook and Charters** —Located within this Directors’ Binder, committee charters define and describe the purpose of each committee. *Every* significant committee should have a charter. A charter may also suggest activities; this can be very helpful when a new committee is formed and to orient new committee members who may find example activities helpful.
 
-{IF {AND( {COMPARE {zip5} >= 94000}, {COMPARE {zip5} <= 95500} )} = 1 "ECHO newsletters and Guide for Officers and Directors—The Executive Council of Home Owners newsletters contain interesting, valuable articles on managing a homeowners association. The ECHO Guide for Officers and Directors}
+{IF {AND( {COMPARE {zip} >= 94000}, {COMPARE {zip} <= 95500} )} = 1 "ECHO newsletters and Guide for Officers and Directors—The Executive Council of Home Owners newsletters contain interesting, valuable articles on managing a homeowners association. The ECHO Guide for Officers and Directors}
 
 **ECHO newsletters and Guide for Officers and Directors** —The Executive Council of Home Owners newsletters contain interesting, valuable articles on managing a homeowners association. The ECHO *Guide for Officers and Directors* is a collection of the best articles from past ECHO newsletters and seminar documents. You are encouraged to borrow it from the President when you’re ready to look at it.
 
@@ -377,23 +343,17 @@ Maintaining these assets means using them, periodically reevaluating them and re
 
 ### Our experience resources
 
-#### {IF {mg_has}}
-
 #### Former Board members
 
 We also have a wealth of experience in our former Board and committee members. This, also, is an asset that we shouldn’t waste. We created a charter for a Board Advisory Committee (described in the Committee Handbook section) to include former Board members and enable us to draw upon their experience. Typically, there will be members of that committee present at a Board meeting as well as other former Board and committee members and long-time residents with valuable experience to draw upon.
 
-#### {IF {mg_has}= “true” "Our}
+#### {!contains(mg_type, "self") ? "Our {mg_reference}
 
-{mg_referencemg_refmg_ref}
-
-#### Our {mg_reference}
-
-One of the foremost experience resources is our {mg_reference} . A primary reason we contract with a {mg_ref} is for the continuity his or her knowledge provides—Board-to-Board, year after year. Failing to draw upon the experience of a professional whose business is to know how to manage homeowner association affairs, who may have managed the Association longer than anyone has been on the Board, and who has worked through many more issues and solutions in this and other associations than any of our Board members will ever see, is a waste. Ask the opinion of our {mg_ref} often.
+One of the foremost experience resources is our {mg_reference} . A primary reason we contract with a {mg_ref} is for the continuity his or her knowledge provides—Board-to-Board, year after year. Failing to draw upon the experience of a professional whose business is to know how to manage homeowner association affairs, who may have managed the Association longer than anyone has been on the Board, and who has worked through many more issues and solutions in this and other associations than any of our Board members will ever see, is a waste. Ask the opinion of our {mg_ref} often." : ""
 
 ### Our committee resources
 
-With our {num_homes} {dwelling_type} s, {assn_name} has much talent we can draw upon for special projects and committees. As Board members, we should be alert for such talent and not be afraid to knock on doors to tap this resource.
+With our {num_homes} {dwelling_type}s, {assn_name} has much talent we can draw upon for special projects and committees. As Board members, we should be alert for such talent and not be afraid to knock on doors to tap this resource.
 
 Appointing volunteers onto committees isn’t enough and won’t, by itself, accomplish tasks or solve problems effectively. As with any business enterprise, talent must be *managed* if we expect to exploit it and especially to keep it. Managing committees includes
 
@@ -413,13 +373,11 @@ A more complete discussion on getting and keeping committee volunteers, as well 
 
 ### Use these assets!
 
-Every Board member should know that we already have this wealth of management assets—written tools as well as our bank of experienced people. Use them. The President has the primary responsibility to be familiar with what and where they are. Most written assets are documented here in the Directors’ binders. Most are in computer files, convenient for periodic updating and republishing. Every Board member should be aware there are probably people present at any Board meeting with experience that can be applied toward almost any issue.
+Every Board member should know that we already have this wealth of management assets—written tools as well as our bank of experienced people. Use them. The President has the primary responsibility to be familiar with what and where they are. Most written assets are documented here in the Directors’ binders. Most are in computer files, convenient for periodic updating and republishing. Every Board member should be aware there are probably people present at any Board meeting with experience that can be applied toward almost any issue. 
 
 When a problem is discussed, inquire publicly of an existing practice or solution method or background or history. Usually someone will be able to offer information or insight that can be applied toward resolution of the problem.
 
 *Let’s build upon what we have rather than keep reinventing the wheel—to keep *{assn_name} * moving forward rather than in circles. Let’s make constructive use of our written management tools and experience resources.*
-
-{{MOD( {PAGE \* arabic}, 2)} === 1 === true ? " " : " "}
 
 # Directors’ Topics
 
@@ -441,7 +399,7 @@ Annual report
 
 Rules enforcement
 
-Our {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"}
+Our {!contains(mg_type, "self") ? " {mg_reference}" : "Association Manager"}
 
 We can add additional topics to this section as we learn new lessons.
 
@@ -455,7 +413,7 @@ This is one distribution of duties that has worked well with some other associat
 
 Someone must be responsible to see that it all works. That’s the President. The President sets the course and, more than any other individual, determines the success of the Association. Duties of the President include:
 
-{IF {mg_has}= “true” " Be principal liaison with the {mg_reference}}
+{!contains(mg_type,  " Be principal liaison with the {mg_reference}}
 
 Be principal liaison with the {mg_reference} , communicate with him or her as necessary between Board meetings.
 
@@ -489,7 +447,7 @@ Facilitate meetings. Board meetings are pivotal; this is where our course is set
 
 These are some things you can do to keep meetings moving and productive:
 
-Meetings are more productive and streamlined when you have prepared an agenda that includes specific topics—not just “Call to Order, Unfinished Business, New Business,” etc. (An example agenda is included in this Directors’ binder under Directors’ Topics.) Prepare an agenda before each meeting, drawing from previous agenda items, the Activities Tracking Report, Periodic Events Calendar, issues that have arisen since the last meeting, projects-in-progress, items that others have requested be placed onto the agenda, and so on. {IF {mg_has} = “true” "You should also consult the {mg_reference} for agenda items. " ""} It is usually handy to keep a working list you add-to between meetings as other items occur to you.
+Meetings are more productive and streamlined when you have prepared an agenda that includes specific topics—not just “Call to Order, Unfinished Business, New Business,” etc. (An example agenda is included in this Directors’ binder under Directors’ Topics.) Prepare an agenda before each meeting, drawing from previous agenda items, the Activities Tracking Report, Periodic Events Calendar, issues that have arisen since the last meeting, projects-in-progress, items that others have requested be placed onto the agenda, and so on. {!contains(mg_type, "self") ? "You should also consult the {mg_reference} for agenda items. " ""} It is usually handy to keep a working list you add-to between meetings as other items occur to you.
 
 Identify those topics that may require special study or inordinate periods of time—those that would be better considered by a committee or at a separate meeting—and delegate or schedule that meeting if appropriate.
 
@@ -497,9 +455,9 @@ When placing an item onto the agenda, compile material that can be provided to B
 
 When placing a problem item onto the agenda, also try to develop a proposal for its solution. Encourage other Board members to do likewise when broaching problems. Even if the proposal isn’t accepted, having a document to seed discussion will provide an important head start. Some of the finer issues will have already been addressed and you’ll be closer to a solution. Waiting until you’re at the meeting and then hurriedly attempting to craft a solution, policy, rule or letter on the spot often leads to a poor product and an unnecessarily long meeting.
 
-Be somewhat familiar with rules of procedure we have adopted for meetings. {state === true ? "California" : "We are required by a 1992 California statute to adopt such rules. " ""} Occasion ally, it may be necessary to invoke a rule to resolve a procedural question or to help you maintain control of a meeting.
+Be somewhat familiar with rules of procedure we have adopted for meetings. {ifThen(state === "California", "California", "We are required by a 1992 California statute to adopt such rules.")} Occasion ally, it may be necessary to invoke a rule to resolve a procedural question or to help you maintain control of a meeting.
 
-{mg_has === “true” === true ? "Have regular meetings with the {mg_ref} to review the status and follow-up of activities on the Activities Tracking Report and others. You should probably meet approximately mid-way between Board meetings and have telephone contact as needed," : "Review the status and follow-up on activities of the Activities Tracking Report"} at least once {num_homes< 20 === true ? "each month" : " {IF {num_homes}> 450 "each week" "every 2-3 weeks"}"} .
+{ifThen(!contains(mg_type, "self"), "Have regular meetings with the " + mg_ref + " to review the status and follow-up of activities on the Activities Tracking Report and others. You should probably meet approximately mid-way between Board meetings and have telephone contact as needed,", "Review the status and follow-up on activities of the Activities Tracking Report")} at least once {ifThen(num_homes < 20, "each month", ifThen(num_homes > 450, "each week", "every 2-3 weeks"))} .
 
 Maintain the Periodic Events Calendar. (An example calendar is located in this handbook under Directors’ Topics.) Bring events upcoming on the calendar to the attention of the Board as necessary. Have upcoming calendar entries placed onto the Activities Tracking Report if appropriate .
 
@@ -509,7 +467,7 @@ Be familiar with the content of our website.
 
 #### Quarterly
 
-Review the escrow file disclosure letter and ensure it is up to date. This is the letter we {mg_has === “true” === true ? "or our {mg_reference} " : ""} send to prospective {dwelling_type} buyers in which we meet any legal obligations for disclosure that {state} requires, such as litigation or major problems with our facilities. If necessary, make any necessary changes {IF {mg_has} = “true” "and forward to the {mg_reference} " ""} for the escrow materials duplication file.
+Review the escrow file disclosure letter and ensure it is up to date. This is the letter we {!contains(mg_type, "self") ? "or our {mg_reference} " : ""} send to prospective {dwelling_type} buyers in which we meet any legal obligations for disclosure that {state} requires, such as litigation or major problems with our facilities. If necessary, make any necessary changes {!contains(mg_type, "self") ? "and forward to the {mg_reference} " ""} for the escrow materials duplication file.
 
 Below is a month-by-month description of activities usually requiring particular attention by the President.
 
@@ -521,7 +479,7 @@ Ensure standing and ad-hoc committees are appointed as necessary. Draft voluntee
 
 Visit and welcome new homeowners. Make them feel welcome, explain how everyone contributes to managing {assn_name} , provide them with a copy of the Residents’ Handbook if they don’t already have one and invite them to attend meetings. A warm, favorable first impression may have lasting impact on their relationship with the association and their willingness to contribute.
 
-There will be occasion where a resident complains about another resident, usually alleging some nuisance or rules violation. An informal, private visit with each party will often reveal a solution without having to take the matter to the Board for official consideration; the latter can result in more unpleasantness, expend considerable time, and risk Board liabilities and undesirable precedents. Therefore, it can be advantageous for the President, or someone he or she designates with a sensitivity and talent in resolving interpersonal differences, to tactfully handle minor conflicts in this way. {IF {mg_has} = “true” "If there is no one comfortable or adept in handling such matters this way, this function can be given to the {mg_reference}." ""}
+There will be occasion where a resident complains about another resident, usually alleging some nuisance or rules violation. An informal, private visit with each party will often reveal a solution without having to take the matter to the Board for official consideration; the latter can result in more unpleasantness, expend considerable time, and risk Board liabilities and undesirable precedents. Therefore, it can be advantageous for the President, or someone he or she designates with a sensitivity and talent in resolving interpersonal differences, to tactfully handle minor conflicts in this way. {!contains(mg_type, "self") ? "If there is no one comfortable or adept in handling such matters this way, this function can be given to the {mg_reference}." ""}
 
 #### President’s Inventory
 
@@ -551,7 +509,7 @@ Oversees the financial affairs of the Association:
 
 #### General
 
-{mg_has === “true” === true ? "Once or twice each month, our {mg_reference} will send you vendors’ invoices along with checks already made out to them. Review and sign the checks, then deliver them to the President to review, sign and mail. " : "Once or twice each month, examine each vendor's invoice and make out a check for payment. "} In reviewing each invoice:
+{!contains(mg_type, "self") ? "Once or twice each month, our {mg_reference} will send you vendors’ invoices along with checks already made out to them. Review and sign the checks, then deliver them to the President to review, sign and mail. " : "Once or twice each month, examine each vendor's invoice and make out a check for payment. "} In reviewing each invoice:
 
 Verify that the check amount is the same as the invoice amount, or reconcile any difference.
 
@@ -561,11 +519,11 @@ Verify the check amount is being posted to the correct account, for example, if 
 
 Verify that we haven’t been double-billed and that a check hasn’t already been paid.
 
-{IF {mg_has} = “true” "If you note a problem with a check or bill that you can’t figure out, contact the {mg_reference}}
+{!contains(mg_type, "self") ? "If you note a problem with a check or bill that you can’t figure out, contact the {mg_reference}}
 
 If you note a problem with a check or bill that you can’t figure out, contact the {mg_reference} for an explanation.
 
-Provide financial control by reviewing monthly statements and cash journal for correct allocation to accounts, double billings, and other discrepancies. {IF {mg_has} = “true” "Work with the {mg_ref} to resolve any problems." ""}
+Provide financial control by reviewing monthly statements and cash journal for correct allocation to accounts, double billings, and other discrepancies. {!contains(mg_type, "self") ? "Work with the {mg_ref} to resolve any problems." ""}
 
 Provide analysis of trends in expense and reserve accounts activity and keep an eye on budget versus actual.
 
@@ -587,7 +545,7 @@ Report on these affairs at regular meetings.
 
 #### Treasurer’s Inventory
 
-{mg_has === “true” === true ? "Our {mg_reference} is responsible for maintaining a complete set of Association records off site. For backup as well as for convenience for on-site access and analysis, the Treasurer is responsible for maintaining a set of records as well." : "The Treasurer is responsible for maintaining a complete set of Association financial records."} If you become our Treasurer, please coordinate with the outgoing Treasurer to transfer to you one or more boxes of records, which include:
+{!contains(mg_type, "self") ? "Our {mg_reference} is responsible for maintaining a complete set of Association records off site. For backup as well as for convenience for on-site access and analysis, the Treasurer is responsible for maintaining a set of records as well." : "The Treasurer is responsible for maintaining a complete set of Association financial records."} If you become our Treasurer, please coordinate with the outgoing Treasurer to transfer to you one or more boxes of records, which include:
 
 Our budget
 
@@ -601,7 +559,7 @@ Copies of CD and other bank statements
 
 Other records relevant to our finances.
 
-Monthly, you will receive {IF {mg_has} = “true” "from our {mg_ref} the latest journals, " ""} statements and invoices. File them in the appropriate folders. Annually, or as they fill up, start new folders. Please keep them neat and organized for the next Treasurer!
+Monthly, you will receive {!contains(mg_type, "self") ? "from our {mg_ref} the latest journals, " ""} statements and invoices. File them in the appropriate folders. Annually, or as they fill up, start new folders. Please keep them neat and organized for the next Treasurer!
 
 ### Secretary
 
@@ -625,7 +583,7 @@ Ensure that copies of each of the following and other important documents are pl
 
 regular meeting minutes
 
-{IF {mg_has} = “true” " {mg_ref}}
+{!contains(mg_type, "self") ? " {mg_ref}}
 
 {mg_ref} ’s reports
 
@@ -651,13 +609,13 @@ completed.
 
 Prepare and help distribute announcements and notices.
 
-Take minutes at meetings{IF {mg_has} = “true” " when the {mg_ref} isn’t present" ""} .
+Take minutes at meetings{!contains(mg_type, "self") ? " when the {mg_ref} isn’t present" ""} .
 
 #### Secretary’s Inventory
 
-{mg_has === true ? "true" : "Our {mg_reference} is responsible for maintaining a complete set of Association records off site. For backup as well as for convenience for on-site access and analysis, the Secretary is responsible for maintaining a set of records as well. " "Our Secretary is responsible for maintaining a complete set of Association records. "} Should you become our Secretary, please coordinate with the outgoing Secretary to transfer to you these items and records:
+{!contains(mg_type, "self") ? "Our {mg_reference} is responsible for maintaining a complete set of Association records off site. For backup as well as for convenience for on-site access and analysis, the Secretary is responsible for maintaining a set of records as well. " : "Our Secretary is responsible for maintaining a complete set of Association records. "}} Should you become our Secretary, please coordinate with the outgoing Secretary to transfer to you these items and records:
 
-- {IF {assn_name}= "Camellia Park" "A maroon box, approximately 16 x 10.5 x 2 inches containing a binder with a gold-embossed label: Corporate Records.}
+- {ifThen(assn_name == "Camellia Park", "A maroon box, approximately 16 x 10.5 x 2 inches containing a binder with a gold-embossed label: Corporate Records.", "")}
 
 - A maroon box, approximately 16 x 10.5 x 2 inches containing a binder with a gold-embossed label: *Corporate Records.* This binder contains the original copies of our Articles of Incorporation, Bylaws, CC&R’s., original project inventory and budget worksheets filed with the California Department of Real Estate.
 
@@ -667,15 +625,13 @@ The {assn_name} corporate seal. You may wish to use this to emboss important doc
 
 Minutes of Board meetings
 
-{IF {mg_has} = "true" " Copies of {mg_ref}}
-
-Copies of {mg_ref} ’s reports presented at each Board meeting
+{!contains(mg_type, "self") ? "Copies of {mg_ref} ’s reports presented at each Board meeting
 
 All newsletters we have ever published
 
 Copies of all letters and notices we have ever sent to members
 
-Copies of some correspondence. This may include letters to individual members, vendors, etc. This may not be a complete file inasmuch as the President{mg_has === true ? "true" : " and {mg_reference}" ""} will also have files. Occasionally, a letter may be given to the secretary to file.
+Copies of some correspondence. This may include letters to individual members, vendors, etc. This may not be a complete file inasmuch as the President{!contains(mg_type, "self") ? " and {mg_reference}" : ""}} will also have files. Occasionally, a letter may be given to the secretary to file.
 
 Some of these records, particularly newsletters and notices, are kept as a form of insurance—to establish that we have met legal requirements of notice for certain issues that we may be compelled to prove some day.
 
@@ -711,27 +667,25 @@ Included below is an example agenda . Parts of it include
 
 **Call to order** —Calling the meeting to order at the scheduled time (or as soon as a quorum is present) establishes to everyone that meetings will start on time. Otherwise Board members may learn it is okay to arrive late, and meetings will tend to start later and later.
 
-**Approval of minutes** —Minutes should be sent to Board members by the {mg_has === “true” === true ? " {mg_reference}" : "Secretary"} within two weeks following a meeting. We should have read those minutes and sent suggested changes to the {mg_has === “true” === true ? " {mg_reference}" : "Secretary"} within a week of receiving them. By the time of the next meeting, we should have read the revised minutes returned to us in the Board packet and be ready to approve them with few, if any, changes. We should *not* wait until the meeting to read the minutes for the first time.
+**Approval of minutes** —Minutes should be sent to Board members by the {!contains(mg_type, "self") ? " {mg_reference}" : "Secretary"} within two weeks following a meeting. We should have read those minutes and sent suggested changes to the {!contains(mg_type, "self") ? " {mg_reference}" : "Secretary"} within a week of receiving them. By the time of the next meeting, we should have read the revised minutes returned to us in the Board packet and be ready to approve them with few, if any, changes. We should *not* wait until the meeting to read the minutes for the first time.
 
 **Open forum** —Including this section reinforces our image as being open and interested in participation by members at our meetings, while strictly limiting such discussion to five minutes, thus protecting meeting continuity.
 
 **Treasurer’s report** —Our treasurer highlights any significant operating expenses and reserves draw, any unusual conditions or trends and the status of our finances.
 
-{mg_has === “true” === true ? " Manager’s report—Our {IF {mg_has} = "true" : " {mg_reference}" "Association Manager"}}
-
-** Manager’s report** —Our Association Manager reports on all significant management activites, important correspondence and notices, bid results, progress on projects, etc.
+{!contains(mg_type, "self") ? ”**Manager’s report**—Our {mg_reference} reports on all significant management activites, important correspondence and notices, bid results, progress on projects, etc." : ""}
 
 **Other committee reports** —This is where other committees report on their activities. Identify each reporting committee on the agenda by name. We try to give their participants visibility, thank them and validate their contributions.
 
-**Activities Tracking report** —Sometimes referred to as an Action List, this is the very important control document used to ensure that tasks assigned to volunteers {mg_has === true ? "true" : "and our {mg_ref}" ""} are accomplished and objectives and projects are followed-up on. It ensures that no important tasks drop through the cracks. It is a list that includes maintenance items, projects assigned to individuals and committees, and management tasks to be completed. It includes the status for each activity such as priority, who’s responsible for completing, date put on list, and objective completion date, if appropriate. Items on the list are marked-off as completed. Ensuring the Activities Tracking Report remains on the written agenda ensures the report will always be reviewed at every meeting. The certainty of public review has a way of getting things done.
+**Activities Tracking report** —Sometimes referred to as an Action List, this is the very important control document used to ensure that tasks assigned to volunteers {!contains(mg_type, "self") ? "and our {mg_ref}" : ""}} are accomplished and objectives and projects are followed-up on. It ensures that no important tasks drop through the cracks. It is a list that includes maintenance items, projects assigned to individuals and committees, and management tasks to be completed. It includes the status for each activity such as priority, who’s responsible for completing, date put on list, and objective completion date, if appropriate. Items on the list are marked-off as completed. Ensuring the Activities Tracking Report remains on the written agenda ensures the report will always be reviewed at every meeting. The certainty of public review has a way of getting things done.
 
-**Unfinished business** —Historically this has been referred to as *Old* business. Much unfinished business may already have been addressed under {mg_has === true ? "true" : " {mg_reference}s and " ""} other committee reports earlier. Remaining unfinished business items may be discussed at this point.
+**Unfinished business** —Historically this has been referred to as *Old* business. Much unfinished business may already have been addressed under {!contains(mg_type, "self") ? " {mg_reference}s and " : ""}} other committee reports earlier. Remaining unfinished business items may be discussed at this point.
 
 **New business** —Some new business items may already have been addressed in earlier reports. Remaining new business items may be discussed at this point.
 
 **Adjournment**
 
-**Policy of member participation at Board meetings** —It helps to have our policy explicitly stated for the benefit of attending members, as in the example that follows. This should help prevent misunderstandings and bad feelings about limits on homeowner participation at Board meetings that sometimes may be necessary{num_homes> 150 === true ? " for an association of {num_homes} {dwelling_type}s" : ""} . {IF {num_homes}< 75 "Since we have only {num_homes} {dwelling_type}s, and particularly f" "F"} or meetings with few attending homeowners, our President may use discretion to allow some homeowners to introduce items not already on the agenda under New Business, with the understanding that the Board should not be expected to make decisions on the same evening that a matter is first introduced. It is a good idea to publish our Board meeting member participation policy on our website and in our newsletter from time to time.
+**Policy of member participation at Board meetings** —It helps to have our policy explicitly stated for the benefit of attending members, as in the example that follows. This should help prevent misunderstandings and bad feelings about limits on homeowner participation at Board meetings that sometimes may be necessary{ifThen(num_homes > 150, " for an association of " + num_homes + " " + dwelling_type + "s")} . {ifThen(num_homes < 75, "Since we have only " + num_homes + " " + dwelling_type + "s, and particularly f", "F")} or meetings with few attending homeowners, our President may use discretion to allow some homeowners to introduce items not already on the agenda under New Business, with the understanding that the Board should not be expected to make decisions on the same evening that a matter is first introduced. It may be a good idea to publish our Board meeting member participation policy on our website and in our newsletter from time to time.
 
 We may wish to include on the agenda, either regularly or occasionally, a reminder of refreshments after the meeting. (See charter for our Social Committee.) This provides an opportunity for attending members to visit with us and other neighbors afterwards in a more relaxed, social setting.
 
@@ -753,9 +707,7 @@ Regular Meeting of Board of Directors
 
 - [Other committee reports go here]
 
-- {IF {mg_has} = "true" " {mg_ref}}
-
-- {mg_ref} 's Report
+- {!contains(mg_type, "self") ? " {mg_ref} report}"
 
 - Activities Tracking Report Review
 
@@ -786,9 +738,9 @@ The example report included here may be shorter than what we can normally expect
 | 1 | 3 | 5/13/{new Date().toLocaleDateString()} | 6/15/{new Date().toLocaleDateString()} | Terry | Have exterior light fixtures and electrical boxes painted |
 | 2 | 3 | 5/13/{new Date().toLocaleDateString()} | 6/15/{new Date().toLocaleDateString()} | Jim & Kevin | Locate source of replacement mailboxes to fit current mailbox standards. |
 | 3 | 3 | 3/3/{new Date().toLocaleDateString()} | 5/31/{new Date().toLocaleDateString()} | Terry | Tom still has not received yellow copies of homeowner “condition-correction” notices from last walk-through of March 3rd. Please re-verify conditions and send. |
-| 4 | 4 | 5/13/{new Date().toLocaleDateString()} | 5/22/{new Date().toLocaleDateString()} | Terry | Send "Final notice to correct condition" to 417 {home_or_townhome === true ? "true" : " Windmill Lane" ""} |
+| 4 | 4 | 5/13/{new Date().toLocaleDateString()} | 5/22/{new Date().toLocaleDateString()} | Terry | Send "Final notice to correct condition" to 417{ifThen(home_or_townhome === "true", " Windmill Lane", "")} |
 | 5 | 4 | 5/13/{new Date().toLocaleDateString()} | 7/8/{new Date().toLocaleDateString()} | Terry | Establish new reserves accounts for: mailbox standard staining & replacement, mailbox painting & replacement, lamp post & electrical box painting, financial review every 4 years. |
-| 6 | 4 | 5/13/{new Date().toLocaleDateString()} | 7/8/{new Date().toLocaleDateString()} | Terry | Establish budget expense account for {{AND( {COMPARE zip5 >= 94000}, {COMPARE zip5 <= 95500} )} === 1 === true ? "ECHO" : "CAI"} seminars and publications. |
+| 6 | 4 | 5/13/{new Date().toLocaleDateString()} | 7/8/{new Date().toLocaleDateString()} | Terry | Establish budget expense account for {ifThen(zip >= 94000 && zip <= 95500, "ECHO", "CAI")} seminars and publications. |
 | 7 | 4 | 5/13/{new Date().toLocaleDateString()} | 6/15/{new Date().toLocaleDateString()} | Tom | Research authority and restrictions for special assessments. |
 | 8 | 5 | | {mo_budget_start} /8/{new Date().toLocaleDateString()} | Terry | First budget draft due at Board meeting. |
 | 9 | 5 | 4/8/{new Date().toLocaleDateString()} | 7/8/{new Date().toLocaleDateString()} | Terry | Need architectural app. from 143{IF {home_or_townhome} = “true” " Wildflower Lane" ""} for rear sunscreen. |
@@ -808,7 +760,7 @@ The example report included here may be shorter than what we can normally expect
 | 21 | 5 | 12/12/{new Date().toLocaleDateString()} | monthly | Terry + G&M Comtee. | Walk-through inspection of neighborhood |
 | | | | | | |
 | | | | | | ***Completed*** |
-| 22 | 5 | 3/3/{new Date().toLocaleDateString()} | 5/13/{new Date().toLocaleDateString()} | Terry | Deck constructed without {ACC_abbrev} application. Get {ACC_abbrev} application from 340{IF {home_or_townhome} = “true” " Windmill Lane" ""} . |
+| 22 | 5 | 3/3/{new Date().toLocaleDateString()} | 5/13/{new Date().toLocaleDateString()} | Terry | Deck constructed without {ACC_abbrev} application. Get {ACC_abbrev} application from 340{ifThen(dwelling_type === "home" || dwelling_type === "townhome", " Windmill Lane", "")} . |
 | 23 | 5 | 3/3/{new Date().toLocaleDateString()} | 3/10/{new Date().toLocaleDateString()} | Terry | Lamps 28, 29, 34 out. Replace bulbs. |
 | 24 | 3 | 3/3/{new Date().toLocaleDateString()} | 5/1/{new Date().toLocaleDateString()} | Terry | Dead plants at 147{IF {home_or_townhome} = “true” " Wildflower Lane " ""} still not removed or replaced. Send notice if not corrected by 5/31. |
 | 24 | 3 | 3/3/{new Date().toLocaleDateString()} | 5/1/{new Date().toLocaleDateString()} | Terry | Dead plants at 147{IF {home_or_townhome} = “true” " Wildflower Lane " ""} still not removed or replaced. Send notice if not corrected by 5/31. |
@@ -833,13 +785,13 @@ A notice is sent to our members announcing Board openings and requesting that an
 
 An Awards Committee is appointed. (See the charter for the Awards Committee described in our Committees’ Handbook.)
 
-Either one or three Election Inspectors must be appointed to oversee fairness of the elections. An Election Inspector may be a member or non-member but should be an independent third party, unrelated to a candidate or Board member. Additionally, an independent third party may not be a person or part of a business entity who is currently employed or under contract to the association for any paid services unless expressly authorized and deemed neutral and without conflict of interest by the Board of Directors . {state === true ? "California" : "The Election Inspector(s) are to receive and count the ballots and perform other duties as described under California Civil Code section 5110. " ""} We provide the Election Inspector(s) with a list of duties described on page {PAGEREF page_election_inspectors \h} .
+Either one or three Election Inspectors must be appointed to oversee fairness of the elections. An Election Inspector may be a member or non-member but should be an independent third party, unrelated to a candidate or Board member. Additionally, an independent third party may not be a person or part of a business entity who is currently employed or under contract to the association for any paid services unless expressly authorized and deemed neutral and without conflict of interest by the Board of Directors . {ifThen(state === "California", "The Election Inspector(s) are to receive and count the ballots and perform other duties as described under California Civil Code section 5110. ", "")} We provide the Election Inspector(s) with a list of duties described on page {PAGEREF page_election_inspectors \h} .
 
-{IF {ballot_counters} > 1 "About the same time we appoint {ballot_counters} or so pairs of ballot counters (a reader and a tally marker in each pair) to assist the Election Inspectors(s) in counting ballots. They, too, should be independent third parties, unrelated to candidates or Board members and not employed by the Association.}
+{ifThen(ballot_counters > 1, "About the same time we appoint " ~ ballot_counters ~ " or so pairs of ballot counters (a reader and a tally marker in each pair) to assist the Election Inspectors(s) in counting ballots. They, too, should be independent third parties, unrelated to candidates or Board members and not employed by the Association.", "")}
 
 #### At least forty-five days before the meeting
 
-The Nominating committee completes its nominations and forwards any nominee statements it has received to our {mg_has === “true” === true ? " {mg_ref}" : "secretary"} for preparing our Annual Meeting and ballot announcement mailer. Helpful notes for preparing the mailer are included beginning on page {PAGEREF page_annual_meeting_mailer \h} .
+The Nominating committee completes its nominations and forwards any nominee statements it has received to our {!contains(mg_type, "self") ? " {mg_ref}" : "secretary"} for preparing our Annual Meeting and ballot announcement mailer. Helpful notes for preparing the mailer are included beginning on page {PAGEREF page_annual_meeting_mailer \h} .
 
 #### At least thirty days before the meeting
 
@@ -887,7 +839,7 @@ At this time in the meeting, any Board candidates who wish may make a statement 
 
 The Election Inspector opens the floor for final write-in nominations. Then, nominations are closed and members mark, seal and submit any remaining ballots. Then, the polls are closed.
 
-If we do not have a quorum represented by attendees, ballots and proxies, elections may not be completed that evening and the Annual Meeting will be reconvened at the first Board meeting following the Annual Meeting{state === true ? "California" : " at which time the legal quorum requirement drops to 25% of membership, making it much easier to conclude the election" " giving us more time to solicit sufficient ballots and proxies to conclude the elections"} .
+If we do not have a quorum represented by attendees, ballots and proxies, elections may not be completed that evening and the Annual Meeting will be reconvened at the first Board meeting following the Annual Meeting{ifThen(state === "California", " at which time the legal quorum requirement drops to 25% of membership, making it much easier to conclude the election", " giving us more time to solicit sufficient ballots and proxies to conclude the elections")} .
 
 While the meeting continues, the Election Inspector(s) should complete validation of submitted ballots and then, in preparation for counting the ballots, remove the inner ballot envelopes from any mailing envelope containing voter identification. The inner ballot envelopes should remain sealed for now.
 
@@ -943,7 +895,7 @@ The/an Election Inspector announces that the counting and tabulation of ballots 
 
 By this point the Election Inspector(s) should have removed all inner ballot envelopes from any mailing envelopes containing voter identification information. Additionally, the inner ballot envelopes already may have been divided up into piles for any ballot counters the Election Inspector(s) wish to use.
 
-{ballot_counters > 1 === true ? "For an association our size, the Election Inspector(s) may find it useful to have {ballot_counters} pairs of ballot counters to assist in counting ballots. These should be independent third parties, unrelated to candidates or Board members; additionally, they should not be a person or part of a business entity who is currently employed or under contract to the association for any paid services unless expressly authorized and deemed neutral and without conflict of interest by the Board of Directors. In pairs, one person can open and read ballots to the other, who tallies the votes onto a Ballots Tabulation Worksheet (see page {PAGEREF page_ballot_tab_worksheet \h})." : ""} {IF {ballot_counters} > 2 "Results from multiple worksheets can then be aggregated onto a single summary sheet." ""}
+{ifThen(ballot_counters > 1, "For an association our size, the Election Inspector(s) may find it useful to have " ~ ballot_counters ~ " pairs of ballot counters to assist in counting ballots. These should be independent third parties, unrelated to candidates or Board members; additionally, they should not be a person or part of a business entity who is currently employed or under contract to the association for any paid services unless expressly authorized and deemed neutral and without conflict of interest by the Board of Directors. In pairs, one person can open and read ballots to the other, who tallies the votes onto a Ballots Tabulation Worksheet (see page {PAGEREF page_ballot_tab_worksheet \h}).", "")} {ifThen(ballot_counters > 2, "Results from multiple worksheets can then be aggregated onto a single summary sheet.", "")}
 
 The President may announce that, while ballots are being counted, we’ll recess for refreshments. This allows members to witness the counting and/or socialize, making good use of the time.
 
@@ -959,7 +911,7 @@ This is our official notification of our Annual Meeting and elections.
 
 At least 30-days before we mail this announcement, we should send members a notice, via our newsletter or a letter, requesting those interested in running for the Board to inform the Board and provide a brief personal statement by no later than 45-days before the Annual Meeting. This allows us to include their names on the ballot and their statements with our Annual Meeting and ballot announcement .
 
-{state === true ? "California" : "California Civil Code 5115 requires that—for an association that conducts elections at its annual meeting—we must mail our Annual Meeting and ballot announcement at least 30-days before the elections." "Our Bylaws lists specific requirements for mailing the meeting notice. In any event, to give our members sufficient notice to attend, we should try to mail it at least 30-days before the meeting."}
+{ifThen(state === "California", "California Civil Code 5115 requires that—for an association that conducts elections at its annual meeting—we must mail our Annual Meeting and ballot announcement at least 30-days before the elections.", "Our Bylaws lists specific requirements for mailing the meeting notice. In any event, to give our members sufficient notice to attend, we should try to mail it at least 30-days before the meeting.")}
 
 **Annual Meeting and ballot announcement mailer**
 
@@ -993,7 +945,7 @@ EXAMPLE ANNUAL MEETING & BALLOT ANNOUNCEMENT LETTER
 
 {formal_name}
 
-{mg_has === true ? "true" : "c/o {mg_co} {mg_address1} {IF {mg_address2}> " " " {mg_address2}" ""} {mg_city}, {mg_state} {mg_zip}" " {address1} {address2> === true ? " " : " {address2}" ""} {city}, {state} "}
+{ifThen(!contains(mg_type, "self"), "c/o " + mg_co + ", " + mg_address1 + ", " + ifThen(valueExists(mg_address2), mg_address2, "") + "; " + mg_city + ", " + mg_state + " " + mg_zip, address1 + " " + ifThen(valueExists(mg_adddress2), address2, "") + "; " + city + ", " + state + " " + zip)}
 
 **Re: Our Annual Meeting, Board Elections and Social**
 
@@ -1021,7 +973,7 @@ Either way, *your ballot must be received by the closing of the polls at the mee
 
 If you do not intend to vote and there is any possibility you will be unable to attend our Annual Meeting, please complete the enclosed proxy form and give it either to another member who will attend **or** return it now in the enclosed envelope to help us to establish a quorum.
 
-We look forward to seeing you there and at our social afterwards! If you would like to add a topic to the agenda, please call me at [President’s telephone number] or send an e-mail to [e-mail address] before [deadline—a few days before the meeting]. Should you have any questions about the enclosed or about the meeting, please contact our {mg_name> === true ? " " : " {mg_reference}, {mg_name} at {mg_phone}" "secretary"} , or contact me.
+We look forward to seeing you there and at our social afterwards! If you would like to add a topic to the agenda, please call me at [President’s telephone number] or send an e-mail to [e-mail address] before [deadline—a few days before the meeting]. Should you have any questions about the enclosed or about the meeting, please contact {!contains(mg_type, "self"), "our " + mg_reference + ", " + mg_name + " at " + mg_phone, "secretary"} , or contact me.
 
 Thanks, and we look forward to seeing you on [day, date and time]!
 
@@ -1041,34 +993,34 @@ Annual Meeting
 
 1. Call to Order
 
-1. Final candidate nominations from the floor
+2. Final candidate nominations from the floor
 
-1. Statements from candidates and issues advocates
+3. Statements from candidates and issues advocates
 (Candidate limit 3 min., Issues advocates 2 min.)
 
 1. Submission of remaining ballots, closing of polls
 
-1. Introductions of current Board and Committee members
+2. Introductions of current Board and Committee members
 
-1. Treasurer’s report
+3. Treasurer’s report
 
-1. Committee reports
+4. Committee reports
 
-1. President’s report
+5. President’s report
 
-1. Unfinished business
+6. Unfinished business
 
-1. New business
+7. New business
 
-1. [Any special programs can go here]
+8. [Any special programs can go here]
 
-1. Awards presentation
+9. Awards presentation
 
-1. Recess for refreshments and counting of Ballots
+10. Recess for refreshments and counting of Ballots
 
-1. Election results are announced if quorum represented
+11. Election results are announced if quorum represented
 
-1. Adjournment
+12. Adjournment
 
 ---
 
@@ -1083,19 +1035,19 @@ Annual Meeting and Elections
 
 Candidates for this year’s elections include Greg McManus, Linda Olson and Jim Barton. Nominations will also be accepted from the floor on the evening of the meeting.
 
-**Greg McManus** {home_or_townhome === true ? "FALSE" : "# 220" "620 Fountain Lane "}
+**Greg McManus** {ifThen(home_or_townhome === false, "# 220", "620 Fountain Lane ")}
 
 I bought a {dwelling_type} here at {assn_name} in 1989 and have very much enjoyed living here. I have served on our Board for the past year and on the Architectural Committee for the two years preceding that. I am keenly interested in the appearance of our neighborhood and in maintaining the quality and uniqueness that attracted me here. As a Board member, I would continue to help the Board protect our property values and represent the interests of our community.
 
-**Linda Olson** {home_or_townhome === true ? "FALSE" : "# 156" "716 Fountain Lane "}
+**Linda Olson** {ifThen(home_or_townhome === false, "# 156", "716 Fountain Lane ")}
 
 I am presently employed as accounting supervisor for a local manufacturing firm, where I have been working for 7 years. I have a Masters in Accounting from Northeastern University. I have participated for the last two years on the Budget committee as well as the Grounds and Maintenance Committee. Last year I worked with our Treasurer on long term cash flow projections, analyses of maintenance and utility expenses and projects to improve the market value of our property. I hope to continue to serve our community by being elected to our Board.
 
-**Jim Barton** {home_or_townhome === true ? "FALSE" : "# 132" "712 Fountain Lane "}
+**Jim Barton** {ifThen(home_or_townhome === false, "# 132", "712 Fountain Lane ")}
 
 Jim has lived in {city} for eight years and has enjoyed watching {city} develop and the downtown area be renovated. He and Jane have two children: Linda, four years old and Janine, 16 months old. He has previously served 4 years on our Board. A registered Professional Engineer, Jim is a project manager for a nearby mechanical engineering and contracting firm. He told us “I would be pleased to fulfill my duty and take my turn helping to manage {assn_name} .”
 
-EXAMPLE PROXY {state === true ? "California" : "(OPTIONAL)" ""}
+EXAMPLE PROXY {ifThen(state === "California", "(OPTIONAL)", "")}
 
 Proxy Instructions
 
@@ -1187,7 +1139,7 @@ An envelope must be enclosed to enable members to return the Ballot Envelope or 
 
 ### The Election Inspector(s)
 
-To ensure fair elections, our Board appoints either one or three Election Inspectors(s){IF {state} = "California" ", in accordance with California Civil Code § 5105}
+To ensure fair elections, our Board appoints either one or three Election Inspectors(s){ifThen(state == "California", ", in accordance with California Civil Code § 5105", "")}
 
 , in accordance with California Civil Code § 5105 , which applies to
 
@@ -1295,7 +1247,7 @@ Using a prepared list of eligible voters helps to ensure only one vote is receiv
 ---
 
 EXAMPLE BALLOTS TABULATION WORKSHEET
-{IF {ballot_counters} > 1 "Multiple worksheets may be used—one for each pair of ballot counters appointed by the Election Inspector(s)—and consolidated on a master sheet." ""}
+{ifThen(ballot_counters > 1, "Multiple worksheets may be used—one for each pair of ballot counters appointed by the Election Inspector(s)—and consolidated on a master sheet.", "")}
 
 **Ballots Tabulation Worksheet ** **
 ** **Annual Meeting Elections for** **
@@ -1451,7 +1403,7 @@ President
 
 # STATEMENT OF RECORDS LOCATION
 
-Corporate books and records, including names and addresses of our current members, are located at {mg_has === true ? "true" : " {mg_co}, {mg_address1}, {IF {mg_address2}> “ “ " {mg_address2}, " ""} {mg_city}, {mg_state} {mg_zip}" " {address1}, {address2> “ “ === true ? " {address2}, " : ""} {city}, {state} "} . They may be examined by members by appointment during normal business hours.
+Corporate books and records, including names and addresses of our current members, are located at {!contains(mg_type, "self") ? "{mg_co}, {mg_address1}, {valueExists(mg_address2) ? ', {mg_address2}, ' : ''} {mg_city}, {mg_state} {mg_zip}" : " {address1}, {valueExists(address2) ? " {address2}, " : ""} {city}, {state} "} . They may be examined by members by appointment during normal business hours.
 
 # TREASURER’S REPORT
 
@@ -1486,7 +1438,7 @@ The Board welcomes any and all comments and sug gestions that will help us manag
 William Bonner
 Treasurer
 
-[Here, include income statement and balance sheet as of the end of the fiscal year, and a statement of changes in financial position for the fiscal year.{state === true ? "California" : " If we received $10,000 or more in gross revenues or receipts during the fiscal year, we must accompany our statements with any report by an independent accountant or, if there is no such report, the certificate of an authorized officer that such statements were prepared without audit from the books and records of the association." ""} ]
+[Here, include income statement and balance sheet as of the end of the fiscal year, and a statement of changes in financial position for the fiscal year.{ifThen(state === "California", " If we received $10,000 or more in gross revenues or receipts during the fiscal year, we must accompany our statements with any report by an independent accountant or, if there is no such report, the certificate of an authorized officer that such statements were prepared without audit from the books and records of the association.", "")} ]
 
 ## Rules creation and enforcement
 
@@ -1552,7 +1504,7 @@ Just as occasionally we may need to remind ourselves that enforcement is our obl
 
 Most violators will come into compliance once given notice—and a little leeway. None of us wants to feel as though we’re living in a neighborhood where our association is waiting to pounce upon us for the slightest infraction. Most of us are responsible people who may step over a line occasionally, usually by accident although sometimes, perhaps, testing limits a little. Gentle reminders that provide the benefit of the doubt usually solve the problem while keeping the important Board/Homeowner relationship intact. And gentle reminders that are ignored will be followed by less-gentle notices.
 
-A deliberate enforcement schedule is, administratively, more realistic. It is easier {mg_has === “true” === true ? "both for the {mg_reference} and for us as Board Members, " : "to follow, "} making it more likely to be followed consistently and uniformly.
+A deliberate enforcement schedule is, administratively, more realistic. It is easier {!contains(mg_type, "self") ? "both for the {mg_reference} and for us as Board Members, " : "to follow, "} making it more likely to be followed consistently and uniformly.
 
 If you’ve been the Board member chosen to defend the Association in a court room pursuant to a contested enforcement action, you know how much time, expense and emotional drain that can be caused by neglecting the smallest enforcement detail—such as the inability to produce sufficient evidence of a rule’s notice or publication, or alleged failure by the Association to properly deliver a notice, or inability to provide evidence of consistent enforcement. Many judges have a bias in favor of the *little guy* and against a bureaucracy like a homeowners association. The thoroughness of our enforcement procedure may seem unnecessary at first, and some members may think the Board too lenient in not immediately towing a vehicle or assessing a fine, but you will be thankful that we observed the procedure should you find yourself at the defendant’s table when being sued for unfair enforcement. For example, in the case of a parking violation, a violator may be able to sell a judge excuses for one or two violations, but almost any judge should be impressed with our patience and diligence in issuing *three* Courtesy Reminder notices before a fine was levied. (See below.)
 
@@ -1592,11 +1544,11 @@ The two notices are our *Courtesy Reminder* and our *Vehicle Violation* forms:
 
 **Courtesy Reminder** —for use by residents as well as Board members and management, this form has at least three important benefits: 1. It provides a courteous way to inform a visitor or the first-time or infrequent offender about what our rules are. This usually resolves the problem. 1. Residents may get extremely frustrated with certain types of vehicle rules violations, such as vehicles parked where they shouldn’t be. Providing residents with Courtesy Reminder forms has the benefit both of relieving frustration by allowing residents to take positive steps themselves with the support of the association, as well as the benefit of educating offenders about our rules. 1. Enforcement proceedings may be handled only by our Board. However, because Courtesy Reminders are simply notices about what our rules are, rather than real *tickets* with real fines, we can provide them to anyone for use. 1. Because the two-part NCR forms produce copies for our records, those copies will serve to document the offenses and strengthen our position should enforcement be necessary.
 
-Vehicle Violation—for use only by Board members and management, or others specifically authorized by the Board, such as a Parking and Vehicles Committee. (See charter for that committee.) We use this form under these circumstances: 1. Typically, we will use it for all vehicle violations occurring after we have collected three Courtesy Reminders documenting vehicle violations by the same offender. Should the offense happen a fourth time (or more), a member of the Parking and Vehicles Committee, a Board member {IF {mg_has}= “true” "or the {mg_reference} " ""} or other party specifically authorized by the Board may be contacted either to place a Vehicle Violation notice upon a windshield or to send it to the responsible property owner, if known. 1. This form may be used without previous Courtesy Reminder notices only for blatant violations of well-known city vehicle ordinances or state vehicle code or association rules where there is risk to property or safety, for example, parking in a fire lane.
+Vehicle Violation—for use only by Board members and management, or others specifically authorized by the Board, such as a Parking and Vehicles Committee. (See charter for that committee.) We use this form under these circumstances: 1. Typically, we will use it for all vehicle violations occurring after we have collected three Courtesy Reminders documenting vehicle violations by the same offender. Should the offense happen a fourth time (or more), a member of the Parking and Vehicles Committee, a Board member {!contains(mg_type, "self") ? "or the {mg_reference} " ""} or other party specifically authorized by the Board may be contacted either to place a Vehicle Violation notice upon a windshield or to send it to the responsible property owner, if known. 1. This form may be used without previous Courtesy Reminder notices only for blatant violations of well-known city vehicle ordinances or state vehicle code or association rules where there is risk to property or safety, for example, parking in a fire lane.
 
 After a Vehicle Violation notice has been issued, another form entitled *Notice of hearing* should also be sent to the property owner, pursuant to our Bylaws requirements for such notice, notifying the owner of a hearing for consideration of levying a fine. (That form and the disciplinary hearing are discussed later in this section.) The form also provides the option that the violator may elect not to contest the violation and not to attend the hearing by paying a fine as listed under *Fine Schedules * in the Policies section of the Directors’ Binder. This has the benefit of allowing uncontested violations to be resolved easily and without a hearing while informing the alleged violator of the right to a hearing.
 
-A common misconception is that vehicles in violation of *any* vehicle rule may be towed. For example, as a director, a resident may ask you to have a vehicle towed simply because it has been parked in the wrong place. Towing may not be used as a *penalty* for a vehicle violation. It may only be used to *remedy* a hazardous or obstructive or prolonged nuisance condition and then only in accordance with state law and local ordinances where no other recourse is practical or available. {state === true ? "California" : "For example, a vehicle may be towed if parked in a fire lane, parked in a handicapped space without a proper permit, is blocking an access or parked within fifteen feet of a fire hydrant, in accordance with California Vehicle Code 22658." ""}
+A common misconception is that vehicles in violation of *any* vehicle rule may be towed. For example, as a director, a resident may ask you to have a vehicle towed simply because it has been parked in the wrong place. Towing may not be used as a *penalty* for a vehicle violation. It may only be used to *remedy* a hazardous or obstructive or prolonged nuisance condition and then only in accordance with state law and local ordinances where no other recourse is practical or available. {state === "California" ? "For example, a vehicle may be towed if parked in a fire lane, parked in a handicapped space without a proper permit, is blocking an access or parked within fifteen feet of a fire hydrant, in accordance with California Vehicle Code 22658." ""}
 
 The reason for the towing notice on the Courtesy Reminder and Vehicle Violation forms is to help protect us should we have to have the vehicle towed for good reason—not necessarily to indicate that a vehicle will be towed for any violation.
 
@@ -1612,7 +1564,7 @@ As described on the enforcement flowchart, if this form is ignored or if an owne
 
 {formal_name}
 
-{mg_has === true ? "true" : "c/o {mg_co} {mg_address1} {IF {mg_address2}> “ “ " {mg_address2}" ""} {mg_city}, {mg_state} {mg_zip}" " {address1} {address2> “ “ === true ? " {address2}" : ""} {city}, {state} "}
+{!contains(mg_type, "self") ? "c/o {mg_co} {mg_address1} {IF {mg_address2}> “ “ " {mg_address2}" ""} {mg_city}, {mg_state} {mg_zip}" " {address1} {address2> “ “ === true ? " {address2}" : ""} {city}, {state} "}
 
 ***Request to correct condition*** Notice date : <u> </u> <u> </u> <u> </u> <u> </u>
 
@@ -1638,7 +1590,7 @@ Explanation:
 </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u>
 </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u>
 
-Thank you for helping us. For correspondence or answers to questions, please contact us at the address at the top of this form{mg_phone> === true ? " " : " or call {mg_phone}" ""} .
+Thank you for helping us. For correspondence or answers to questions, please contact us at the address at the top of this form{valueExists(mg_phone>) ? " or call {mg_phone}" ""} .
 
 #### Final notice to correct condition
 Final notice to submit application
@@ -1647,7 +1599,7 @@ We send whichever one of these is appropriate should the previous *Request to co
 
 {formal_name}
 
-{mg_has === true ? "true" : "c/o {mg_co} {mg_address1} {IF {mg_address2}> “ “ " {mg_address2}" ""} {mg_city}, {mg_state} {mg_zip}" " {address1} {address2> “ “ === true ? " {address2}" : ""} {city}, {state} "}
+{ifThen(contains(mg_type, "self")), "c/o {mg_co} {mg_address1} {ifThen(valueExists(mg_address2), mg_address2 + ", ")} {mg_city}, {mg_state} {mg_zip}" " {address1} {valueExists(address2), address2}; {city}, {state} "}
 
 ***Final notice to correct condition*** Notice date: <u> </u> <u> </u> <u> </u> <u> </u>
 
@@ -1655,13 +1607,13 @@ To: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> Re: <u> </u> <u> </u> 
 </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u>
 </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u>
 
-A consequence of living in a high-density {assn_type} is that some of our actions may affect others. Therefore, {state === true ? "California" : "before purchasing your {dwelling_type} you may have been required by the State, City and your lender to sign a form {IF {assn_type}= "Planned Development" "entitled \“Planned Unit Development Rider,\” FNMA/FHLMC uniform instrument number 3150 " ""}in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the CC&R’s, Bylaws and rules of {formal_name}." "when purchasing your {dwelling_type} you agreed to become bound by and to abide by the CC&R’s, Bylaws and rules of the {formal_name}."} This was intended to protect all parties.
+A consequence of living in a high-density {assn_type} is that some of our actions may affect others. Therefore, {state === "California" ? "before purchasing your {dwelling_type} you may have been required by the State, City and your lender to sign a form {IF {assn_type}= "Planned Development" "entitled \“Planned Unit Development Rider,\” FNMA/FHLMC uniform instrument number 3150 " ""}in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the CC&R’s, Bylaws and rules of {formal_name}." "when purchasing your {dwelling_type} you agreed to become bound by and to abide by the CC&R’s, Bylaws and rules of the {formal_name}."} This was intended to protect all parties.
 
 We each received a copy of our {docs_abbrev} and Bylaws before purchasing our {dwelling_type} s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents’ Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your {dwelling_type} .
 
 Just as each of us is legally obligated to abide by our rules, collectively we are obligated to enforce them. We have been trying very hard to meet our obligations but you must also do your part. On <u> </u> <u> </u> <u> </u> <u> </u> we requested that you correct the problem described below. However, the violation remains uncorrected.
 
-**IMPORTANT NOTICE:** Any or all of the following may be put into effect if the following condition is not corrected within 15 days of the date at the top of this letter, or as of any other date indicated below: Pursuant to our Bylaws {assn_name === true ? "Camellia Park" : "Article 4 " ""} and established policies, fines may be levied against your property up to $200 for *each* violation or month or partial month during which your property is in violation, and other penalties may be imposed as described in our Bylaws and {docs_abbrev} including, but not limited to, suspension of voting rights, restrictions on use of common facilities, recovery of any damages and/or injunctive relief sought through the court. You may bear the costs for any of these enforcement actions.
+**IMPORTANT NOTICE:** Any or all of the following may be put into effect if the following condition is not corrected within 15 days of the date at the top of this letter, or as of any other date indicated below: Pursuant to our Bylaws and established policies, fines may be levied against your property up to $200 for *each* violation or month or partial month during which your property is in violation, and other penalties may be imposed as described in our Bylaws and {docs_abbrev} including, but not limited to, suspension of voting rights, restrictions on use of common facilities, recovery of any damages and/or injunctive relief sought through the court. You may bear the costs for any of these enforcement actions.
 
 The violation is described as:
 
@@ -1678,7 +1630,7 @@ Board of Directors
 
 {formal_name}
 
-{mg_has === true ? "true" : "c/o {mg_co} {mg_address1} {IF {mg_address2}> “ “ " {mg_address2}" ""} {mg_city}, {mg_state} {mg_zip}" " {address1} {address2> “ “ === true ? " {address2}" : ""} {city}, {state} "}
+{!contains(mg_type, "self") ? "c/o {mg_co} {mg_address1} {IF {mg_address2}> “ “ " {mg_address2}" ""} {mg_city}, {mg_state} {mg_zip}" " {address1} {valueExists(address2) ? ", {address2}" : ""} {city}, {state} "}
 
 ***Final notice to submit application*** Notice date: <u> </u> <u> </u> <u> </u> <u> </u>
 
@@ -1686,17 +1638,19 @@ To: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> Re: <u> </u> <u> </u> 
 <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u>
 </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u>
 
-Because of our high-density living environment and our common design elements, our property values may be impacted by exterior changes residents may make to their {dwelling_type} s. Therefore, our lenders, {state === true ? "California" : "the California Department of Real Estate " "the state of {state} "} and the City of {city} required that certain protections against uncontrolled changes be provided, to run with the land as {docs_name} ({docs_abbrev} ). {acc_article} of our {docs_abbrev} prescribes a process through which exterior modifications are reviewed for compatibility with {assn_name === true ? "Camellia Park" : "a Master Plan of architectural standards approved by the City. You may even have helped in the creation of our Master Plan by participating in one or more of our well-publicized board meetings and hearings in 1990 and 1991" "architectural standards approved by our Board of Directors"} .
+Because of our high-density living environment and our common design elements, our property values may be impacted by exterior changes residents may make to their {dwelling_type} s. Therefore, our lenders, {ifThen(state === "California", "the California Department of Real Estate", "the state of " ~ state)} and the City of {city} required that certain protections against uncontrolled changes be provided, to run with the land as {docs_name} ({docs_abbrev} ). {acc_article} of our {docs_abbrev} prescribes a process through which exterior modifications are reviewed for compatibility with architectural standards approved by our Board of Directors.
 
-As part of the review process, a member must submit an application for approval of exterior modifications to a {dwelling_type} . In addition to having been informed of this requirement before purchasing your {dwelling_type} , you have since also received {assn_name === true ? "Camellia Park" : "at least eight " ""} additional notices in the form of letters, {assn_name === true ? "Camellia Park" : "published Architectural Committee guidelines, " ""} newsletter articles and your Residents’ Handbook. Additionally, before purchasing your {dwelling_type} , you signed a form {{AND( {COMPARE {COMPARE state === true ? "California"}}, {COMPARE {assn_type}= "Planned Development"})}= 1 "entitled Planned Unit Development Rider, FNMA/FHLMC uniform instrument number 3150 " : " "} in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the {docs_abbrev} , rules, regulations and other Association governing documents. Just as you are legally obligated to abide by our review process, collectively we are obligated to enforce it. We have been trying very hard to meet our obligation to maintain this process but you must also do your part. On <u> </u> <u> </u> <u> </u> we sent you a notice of the requirement to submit an application for approval of an improvement you have made to your {dwelling_type} exterior. We still have not received your completed application.
+As part of the review process, a member must submit an application for approval of exterior modifications to a {dwelling_type} . In addition to having been informed of this requirement before purchasing your {dwelling_type} , you have since also received additional notices in the form of letters, {ACC_abbrev} guidelines, newsletter articles and your Residents’ Handbook. Additionally, before purchasing your {dwelling_type} , you signed a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the {docs_abbrev} , rules, regulations and other Association governing documents. Just as you are legally obligated to abide by our review process, collectively we are obligated to enforce it. We have been trying very hard to meet our obligation to maintain this process but you must also do your part. On <u> </u> <u> </u> <u> </u> we sent you a notice of the requirement to submit an application for approval of an improvement you have made to your {dwelling_type} exterior. We still have not received your completed application.
 
-**IMPORTANT NOTICE:** Any or all of the following may be put into effect if we have not received your completed application within 15 days of the date at the top of this letter: Fines may be levied for each month for which an application has not been received: $40 1st mo., $80 2nd mo., $120 3rd mo., $160 4th mo. and $200 each month thereafter. A notice of non-compliance may be filed with the County Recorder against your property, possibly affecting its marketability. Injunctive relief may be sought through the court, forcing removal of modifications. {assn_type === “Planned Development” === true ? "Enforcement proceedings may be commenced of applicable City provisions with respect to required building permits {IF {assn_name}= "Camellia Park" : " and/or compliance with the Camellia Park Master Plan approved by the City" ""}." ""} As provided in the {docs_abbrev} , you may bear the costs for any or all of these enforcement actions.
+**IMPORTANT NOTICE:** Any or all of the following may be put into effect if we have not received your completed application within 15 days of the date at the top of this letter: Fines may be levied for each month for which an application has not been received: $40 1st mo., $80 2nd mo., $120 3rd mo., $160 4th mo. and $200 each month thereafter. A notice of non-compliance may be filed with the County Recorder against your property, possibly affecting its marketability. Injunctive relief may be sought through the court, forcing removal of modifications. As provided in the {docs_abbrev} , you may bear the costs for any or all of these enforcement actions.
 
 Thank you for your prompt attention to this. Your neighbors have always welcomed and encouraged your attendance at Board and committee meetings. We have found that our *openness* policy has been very effective in preventing problems and misunderstandings. As always, we again invite your attendance that you might learn more about your homeowners association.
 
 Sincerely,
 
 Board of Directors
+
+
 
 #### Notice of hearing
 
@@ -1708,7 +1662,7 @@ Our Bylaws may have specific requirements for delivery of this notice. We must e
 
 {formal_name}
 
-{mg_has === true ? "true" : "c/o {mg_co} {mg_address1} {IF {mg_address2}> “ “ " {mg_address2}" ""} {mg_city}, {mg_state} {mg_zip}" " {address1} {address2> “ “ === true ? " {address2}" : ""} {city}, {state} "}
+{!contains(mg_type, "self") ? "c/o {mg_co} {mg_address1} {IF {mg_address2}> “ “ " {mg_address2}" ""} {mg_city}, {mg_state} {mg_zip}" " {address1} {address2> “ “ === true ? " {address2}" : ""} {city}, {state} "}
 
 ***Notice of hearing*** Notice date: <u> </u> <u> </u> <u> </u> <u> </u>
 
@@ -1716,7 +1670,7 @@ To: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> Re: <u> </u> <u> </u> 
 <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u>
 </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u>
 
-A consequence of living in a high-density {assn_type} is that some of our actions may affect others. Therefore, {state === true ? "California" : "before purchasing your {dwelling_type} you were required by the State, City and your lender to sign a form {IF {assn_type}= "Planned Development" "entitled “Planned Unit Development Rider, ” FNMA/FHLMC uniform instrument number 3150 " ""}in which you certified to your lender and participating parties that you agreed to become bound by the CC&R’s, Bylaws and rules of {formal_name}." "when purchasing your {dwelling_type} you agreed to become bound by the CC&R’s, Bylaws and rules of the {formal_name}."} This was intended to protect all parties.
+A consequence of living in a high-density {assn_type} is that some of our actions may affect others. Therefore, {ifThen(state === "California", "before purchasing your {dwelling_type} you were required by the State, City and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by the CC&R’s, Bylaws and rules of {formal_name}." "when purchasing your {dwelling_type} you agreed to become bound by the CC&R’s, Bylaws and rules of the {formal_name}."} This was intended to protect all parties.
 
 We each received a copy of our {docs_abbrev} and Bylaws before purchasing our {dwelling_type} s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents’ Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your {dwelling_type} .
 
@@ -1734,7 +1688,7 @@ at (location) <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u>
 
 The effective date of any determined penalties will be either 15 days from the date at the top of this notice, or 5 days after the date of the hearing, whichever is later.
 
-**<u>IMPORTANT NOTICE</u>** **: : ** ** If this box is checked, you may elect not to contest this violation and not to attend this hearing by paying a fine of $** **<u> </u>** **<u> </u>** **, sending it to the address at the top of this form** **. Otherwise, it is very important that you attend this hearing. Pursuant to our Bylaws **{assn_name === true ? "Camellia Park" : "Article 4 " ""} **and established policies, fines may be levied against your property up to $200 for ** ***each*** ** violation or month or partial month during which your property is in violation, and other penalties may be imposed as described in our Bylaws and **{docs_abbrev} **, including, but not limited to, suspension of voting rights, restrictions on use of common facilities, recovery of any damages and/or injunctive relief sought through the court. You may bear the costs for any of these enforcement actions.**
+**<u>IMPORTANT NOTICE</u>** **: : ** ** If this box is checked, you may elect not to contest this violation and not to attend this hearing by paying a fine of $** **<u> </u>** **<u> </u>** **, sending it to the address at the top of this form** **. Otherwise, it is very important that you attend this hearing. Pursuant to our Bylaws **{ifThen(assn_name === "Camellia Park", "Camellia Park", "Article 4")} **and established policies, fines may be levied against your property up to $200 for ** ***each*** ** violation or month or partial month during which your property is in violation, and other penalties may be imposed as described in our Bylaws and **{docs_abbrev} **, including, but not limited to, suspension of voting rights, restrictions on use of common facilities, recovery of any damages and/or injunctive relief sought through the court. You may bear the costs for any of these enforcement actions.**
 
 Sincerely,
 Board of Directors
@@ -1755,117 +1709,117 @@ witnesses must be present at the hearing so that the individual may cross-examin
 
 Every effort should be made to hear all relevant facts at the hearing in order to avoid a continuance that could prolong the process. Therefore, before the hearing care should be taken to prepare arguments on behalf of the association and to compile all documents that are material to the violation. *All* documents, evidence and witnesses should be ready and available at the hearing.
 
-Normally, the President will prepare the arguments and materials{mg_has === “true” === true ? ", with the assistance of the {mg_reference}" : ""} . Normally, the President will present the association’s case at the hearing though {IF {mg_has}= “true” "the {mg_ref} or " ""} any other person may be designated to do this.
+Normally, the President will prepare the arguments and materials{!contains(mg_type, "self") ? ", with the assistance of the {mg_reference}" : ""}. Normally, the President will present the association’s case at the hearing though {!contains(mg_type, "self") ? "the {mg_ref} or " : ""} any other person may be designated to do this.
 
 If, after having been given notice of a hearing, an owner asks that another hearing date be selected because of a conflict or hardship, we should attempt to accommodate a credible request within reason.
 
 An owner given notice may decide not to appear at a hearing. However, absence of the owner is not a valid reason to cancel the hearing. We should continue with the hearing, consider any facts known to us that support that owner’s interests and make our best objective assessment as to whether a violation occurred and what, if any, fine or other disciplinary action is appropriate. Unless there are clear extenuating circumstances, failing to assess a penalty may compromise future enforcement. If a rule has been violated, disciplinary action should be taken consistent with our policies on fines. (See the Policies section of this Directors’ binder.)
 
-Should penalties be assessed, our {IF {mg_has}= “true” " {mg_reference} or " ""} Secretary should write a letter informing the owner, pursuant to our Bylaws requirements for such notice. The assessment should be levied, payments tracked and interest charges added as provided by our Bylaws.
+Should penalties be assessed, our {!contains(mg_type, "self") ? " {mg_reference} or " ""} Secretary should write a letter informing the owner, pursuant to our Bylaws requirements for such notice. The assessment should be levied, payments tracked and interest charges added as provided by our Bylaws.
 
-## Our {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"}
+## Our {!contains(mg_type, "self") ? " {mg_reference}" : "Association Manager"}
 
-{IF {mg_has}= "FALSE" "Even though we may not have engaged a professional association management company to help us manage {assn_name}}
+{contains(mg_type, "self" ? "Even though we may not have engaged a professional association management company to help us manage {assn_name}
 
-Some associations manage themselves without engaging the services of a {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} . Self-management can be very successful for those associations whose members understand the importance of everyone’s participation and support and have resolved to commit the required time and resources. However, over time many associations develop apathy among their members and have a problem maintaining commitment sufficient for good management. Therefore, at some point most associations face the decision of whether to engage the services of a professional association management company or {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} . Here are some considerations:
+Some associations manage themselves without engaging the services of a {!contains(mg_type, "self") ? " {mg_reference}" : "Association Manager"} . Self-management can be very successful for those associations whose members understand the importance of everyone’s participation and support and have resolved to commit the required time and resources. However, over time many associations develop apathy among their members and have a problem maintaining commitment sufficient for good management. Therefore, at some point most associations face the decision of whether to engage the services of a professional association management company or {!contains(mg_type, "self") ? " {mg_reference}" : "Association Manager"} . Here are some considerations:
 
 Hiring a management company can provide these benefits:
 
-Continuity. A {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} carries an intimate knowledge of the association, its members, governing documents and physical assets year after year and from one Board to the next. This continuity is important in a homeowners association where there is frequent director turnover.
+Continuity. A {!contains(mg_type, "self") ? " {mg_reference}" : "Association Manager"} carries an intimate knowledge of the association, its members, governing documents and physical assets year after year and from one Board to the next. This continuity is important in a homeowners association where there is frequent director turnover.
 
-Helping to keep us legal and current. Although the {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} isn’t an attorney, a good {mg_has === “true” === true ? " {mg_ref}" : "manager"} should alert us to important news circulating within the field of HOA management such as court decisions and new statutes affecting homeowners associations. The {mg_has === “true” === true ? " {mg_ref}" : "manager"} also can alert us to other news and resources that can be of value to us.
+Helping to keep us legal and current. Although the {!contains(mg_type, "self") ? " {mg_reference}" : "Association Manager"} isn’t an attorney, a good {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} should alert us to important news circulating within the field of HOA management such as court decisions and new statutes affecting homeowners associations. The {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} also can alert us to other news and resources that can be of value to us.
 
-Shared resources. Having a {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} automatically provides copying, publishing, mailing, accounting, clerical and other necessary services. We share the overhead for these services with other associations.
+Shared resources. Having a {!contains(mg_type, "self") ? " {mg_reference}" : "Association Manager"} automatically provides copying, publishing, mailing, accounting, clerical and other necessary services. We share the overhead for these services with other associations.
 
-Experience. A good {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} will have much more experience with homeowner association issues than most of our directors will ever have—experience in working with boards of other associations and dealing with a spectrum of problems and issues similar to those we will face. That’s invaluable.
+Experience. A good {!contains(mg_type, "self") ? " {mg_reference}" : "Association Manager"} will have much more experience with homeowner association issues than most of our directors will ever have—experience in working with boards of other associations and dealing with a spectrum of problems and issues similar to those we will face. That’s invaluable.
 
-Knowledge of services vendors. When getting bids for us, a {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} may already know the best companies to contact and also (very importantly) whom *not* to contact.
+Knowledge of services vendors. When getting bids for us, a {!contains(mg_type, "self") ? " {mg_reference}" : "Association Manager"} may already know the best companies to contact and also (very importantly) whom *not* to contact.
 
-Administrative insulation for rules enforcement. A {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} will do much of the routine *dirty work* of rules enforcement, insulating Board members from the wrath of unenlightened violators. A good {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} also will have a talent for resolving many problems tactfully and diplomatically, without need for formal enforcement proceedings.
+Administrative insulation for rules enforcement. A {!contains(mg_type, "self") ? " {mg_reference}" : "Association Manager"} will do much of the routine *dirty work* of rules enforcement, insulating Board members from the wrath of unenlightened violators. A good {!contains(mg_type, "self") ? " {mg_reference}" : "Association Manager"} also will have a talent for resolving many problems tactfully and diplomatically, without need for formal enforcement proceedings.
 
-Off-loading the day-to-day administration such as mailing statements, tracking receivables, paying bills, generating financial statements, preparing budget drafts, handling complaints, and other important services. This is particularly important with associations where apathy is a problem. If members don’t volunteer, how can they expect those who *have * volunteered to assume the added burden of day-to-day management in addition to the burden of running a Board and committees with few volunteers? *Wherever there is an association with members reluctant to volunteer, there can be no valid complaint by an apathetic member about assessment of dues to pay for the services of a *{mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} *.*
+Off-loading the day-to-day administration such as mailing statements, tracking receivables, paying bills, generating financial statements, preparing budget drafts, handling complaints, and other important services. This is particularly important with associations where apathy is a problem. If members don’t volunteer, how can they expect those who *have * volunteered to assume the added burden of day-to-day management in addition to the burden of running a Board and committees with few volunteers? *Wherever there is an association with members reluctant to volunteer, there can be no valid complaint by an apathetic member about assessment of dues to pay for the services of a *{!contains(mg_type, "self") ? " {mg_reference}" : "Association Manager"} *.*
 
-### What to expect of {mg_has === “true” === true ? "our " : "a " mg_has === “true” === true ? " {mg_reference}" : "Association Manager"}
+### What to expect of {ifThen(!contains(mg_type, "self"), "our " ~ mg_reference, "an Association Manager")}
 
 A common mistake is for Board members to imagine that signing a contract and paying a monthly management fee means we can sit back and expect *flawless* management of our Association, with the burden of all management functions lifted from our backs. That won’t happen.
 
-First, a management contract is not a blank check for a {mg_has === “true” === true ? " {mg_ref}" : "manager"} ’s time. We aren’t paying for *perfection* or to have any tasks we wish performed by our {mg_has === “true” === true ? " {mg_ref}" : "manager"} . What we are really paying for is *performance to industry standards * of duties described in our management contract. Failing to understand this may result in mistaken expectations of the {mg_has === “true” === true ? " {mg_ref}" : "manager"} .
+First, a management contract is not a blank check for a {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} ’s time. We aren’t paying for *perfection* or to have any tasks we wish performed by our {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} . What we are really paying for is *performance to industry standards * of duties described in our management contract. Failing to understand this may result in mistaken expectations of the {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} .
 
 While, admittedly, somewhat subjective, *industry standards* means completion of tasks in a workman-like, competent manner as a reasonable worker or professional in the trade would accomplish them.
 
 This doesn’t mean we should not have much higher standards or be very particular in the way our business is managed. We should. But high standards mandate two more things: flexibility and homeowner involvement
 
-**Flexibility** —Subjective standards of performance cannot be in every management contract. Therefore, we should have some flexibility and expect flexibility in return from our {mg_has === “true” === true ? " {mg_ref}" : "manager"} . We should be willing to pay for extras not specified in the contract and for additional time to perform certain tasks to unusually high standards. In return, a good {mg_has === “true” === true ? " {mg_ref}" : "manager"} should be willing to go the extra mile for us when we need it. The relationship must serve the interests of both parties.
+**Flexibility** —Subjective standards of performance cannot be in every management contract. Therefore, we should have some flexibility and expect flexibility in return from our {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} . We should be willing to pay for extras not specified in the contract and for additional time to perform certain tasks to unusually high standards. In return, a good {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} should be willing to go the extra mile for us when we need it. The relationship must serve the interests of both parties.
 
-**Homeowner involvement** —by volunteers who are willing to spend the evenings and weekends necessary to write that newsletter or compose that nice enforcement letter or walk through the neighborhood and make those detailed descriptions of problem areas, or attend that City hearing, or edit that handbook, or spearhead a project, or commit to chair a committee, or do whatever else it takes to effect a quality result. * No one, including *{mg_has === “true” === true ? "our " : "a " mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} *, can represent certain interests of our homeowners better than our homeowners. There is no substitute for homeowner involvement.*
+**Homeowner involvement** —by volunteers who are willing to spend the evenings and weekends necessary to write that newsletter or compose that nice enforcement letter or walk through the neighborhood and make those detailed descriptions of problem areas, or attend that City hearing, or edit that handbook, or spearhead a project, or commit to chair a committee, or do whatever else it takes to effect a quality result. * No one, including *{ifThen(!contains(mg_type, "self"), "our " ~ mg_reference, "an Association Manager")} *, can represent certain interests of our homeowners better than our homeowners. There is no substitute for homeowner involvement.*
 
 ### Normal supervision
 
-The President is the principal liaison with the {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} , responsible for direct supervision. The Treasurer will also work directly with the {mg_has === “true” === true ? " {mg_ref}" : "manager"} on financial issues, however, he or she is not a *co-supervisor* and should direct non-routine or special problems to the attention of the President. Other contact with the {mg_has === “true” === true ? " {mg_ref}" : "manager"} for Association business may be authorized by the President or Board and arranged with the {mg_has === “true” === true ? " {mg_ref}" : "manager"} for a specific purpose, but such contact should be minimal.
+The President is the principal liaison with the {!contains(mg_type, "self") ? " {mg_reference}" : "Association Manager"} , responsible for direct supervision. The Treasurer will also work directly with the {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} on financial issues, however, he or she is not a *co-supervisor* and should direct non-routine or special problems to the attention of the President. Other contact with the {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} for Association business may be authorized by the President or Board and arranged with the {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} for a specific purpose, but such contact should be minimal.
 
-Effective management requires that the President have regular meetings and/or e-mail or telephone contact with the {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} to review the status and follow-up of activities. There should be at least one or two such contacts between regular Board meetings—or more if required.
+Effective management requires that the President have regular meetings and/or e-mail or telephone contact with the {!contains(mg_type, "self") ? " {mg_reference}" : "Association Manager"} to review the status and follow-up of activities. There should be at least one or two such contacts between regular Board meetings—or more if required.
 
-Imagine having a new boss, someone far-less experienced than you but determined to direct or supervise your every action. How would you feel? This is what some {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} s have to deal with—board members who, mostly, haven’t been board members for more than a few years, making the same mistakes all of us make in a new field. Of course, the message is that we must be careful not to *micro-manage* the {mg_has === “true” === true ? " {mg_ref}" : "manager"} . Give {mg_has === “true” === true ? "our " : "the " mg_has === “true” === true ? " {mg_ref}" : "manager"} some credit for knowing his or her job and leeway to do it. If {mg_has === “true” === true ? "our " : "the " mg_has === “true” === true ? " {mg_ref}" : "manager"} is so incompetent as to require micro-managing then we should get a new {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} .
+Imagine having a new boss, someone far-less experienced than you but determined to direct or supervise your every action. How would you feel? This is what some {ifThen(!contains(mg_type, "self"), mg_reference ~ "s", "Association Managers")} have to deal with—board members who, mostly, haven’t been board members for more than a few years, making the same mistakes all of us make in a new field. Of course, the message is that we must be careful not to *micro-manage* the {ifThen(!contains(mg_type, "self"), mg_ref, "manager")} . Give {ifThen(!contains(mg_type, "self"), "our " ~ mg_ref, "the manager")} some credit for knowing his or her job and leeway to do it. If {ifThen(!contains(mg_type, "self"), "our " ~ mg_ref, "the manager")} is so incompetent as to require micro-managing then we should get a new {ifThen(!contains(mg_type, "self"), mg_reference, "Association Manager")} .
 
-{mg_has === “true” === true ? "Our " : "The " mg_has === “true” === true ? " {mg_ref}" : "manager"} supervises {mg_has === “true” === true ? "our " : "the "} services contractors. Care must be taken not to undermine the {mg_has === “true” === true ? " {mg_ref}" : "manager"} ’s authority with them. Should a Board member present his or her business card when meeting and welcoming a contractor as part of establishing the initial relationship, there must be no doubt that the {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} is the person with whom the contractor is to interface and take direction.
+{ifThen(!contains(mg_type, "self"), "our", "the")} {ifThen(!contains(mg_type, "self"), mg_ref ~ "'s", "manager's")}} supervises {!contains(mg_type, "self") ? "our " : "the "} services contractors. Care must be taken not to undermine the {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} ’s authority with them. Should a Board member present his or her business card when meeting and welcoming a contractor as part of establishing the initial relationship, there must be no doubt that the {ifThen(!contains(mg_type, "self"), mg_reference, "Association Manager")} is the person with whom the contractor is to interface and take direction.
 
-The primary tool used by the President for supervising {mg_has === “true” === true ? "our " : "the " mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} is the Activity Tracking Report (ATR). (See discussion under *Activity Tracking Report* earlier in this section.) This is a list of tasks and activities assigned to the {mg_has === “true” === true ? " {mg_ref}" : "manager"} and to others. The ATR is also distributed to Board members at or before every regular Board meeting and should be reviewed by the Board at *every* regular meeting. *The certainty of public review has a way of getting things done.*
+The primary tool used by the President for supervising {ifThen(!contains(mg_type, "self"), "our " ~ mg_reference, "the Association Manager")} is the Activity Tracking Report (ATR). (See discussion under *Activity Tracking Report* earlier in this section.) This is a list of tasks and activities assigned to the {ifThen(!contains(mg_type, "self"), mg_ref, "manager")} and to others. The ATR is also distributed to Board members at or before every regular Board meeting and should be reviewed by the Board at *every* regular meeting. *The certainty of public review has a way of getting things done.*
 
 ### Managing problem performance
 
-Realistically, performance of any contractor, including a {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} , may vary. Consider that competitive {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} s must manage a fair number of associations in order to generate a fair income. Also, good {mg_has === “true” === true ? " {mg_ref}" : "manager"} s are very much in demand. Consequently, they can be stretched rather thin. At the busiest times a {mg_has === “true” === true ? " {mg_ref}" : "manager"} may find him- or herself overworked and unable to adequately perform all tasks for all associations he or she is managing. The Board and President should understand this and have some flexibility for performance variation on low-priority matters, the contingencies of which are minimal. This assumes, of course, that important matters are being handled well.
+Realistically, performance of any contractor, including a {!contains(mg_type, "self") ? " {mg_reference}" : "Association Manager"} , may vary. Consider that competitive {!contains(mg_type, "self") ? " {mg_reference}" : "Association Manager"} s must manage a fair number of associations in order to generate a fair income. Also, good {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} s are very much in demand. Consequently, they can be stretched rather thin. At the busiest times a {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} may find him- or herself overworked and unable to adequately perform all tasks for all associations he or she is managing. The Board and President should understand this and have some flexibility for performance variation on low-priority matters, the contingencies of which are minimal. This assumes, of course, that important matters are being handled well.
 
-Repeated lapses on important matters, and even failure to handle lower-priority matters over time, can be very frustrating for a Board. The longer a performance problem continues without discussing it with the {mg_has === “true” === true ? " {mg_ref}" : "manager"} , the more frustrated the Board likely will become. As with any problem, *the President should waste no time in meeting with the *{mg_has === “true” === true ? " {mg_ref}" : "manager"} * to discuss problem performance.*
+Repeated lapses on important matters, and even failure to handle lower-priority matters over time, can be very frustrating for a Board. The longer a performance problem continues without discussing it with the {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} , the more frustrated the Board likely will become. As with any problem, *the President should waste no time in meeting with the *{!contains(mg_type, "self") ? " {mg_ref}" : "manager"} * to discuss problem performance.*
 
-Because homeowner association boards often have members inexperienced in personnel management, sometimes a President without such experience is reluctant to engage the {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} about performance. He or she may have anxiety in anticipation of an unpleasant confrontation and rationalize why a meeting probably wouldn’t work. However, this avoidance can be very damaging to the Association. *The President has a duty to supervise.*
+Because homeowner association boards often have members inexperienced in personnel management, sometimes a President without such experience is reluctant to engage the {!contains(mg_type, "self") ? " {mg_reference}" : "Association Manager"} about performance. He or she may have anxiety in anticipation of an unpleasant confrontation and rationalize why a meeting probably wouldn’t work. However, this avoidance can be very damaging to the Association. *The President has a duty to supervise.*
 
-Good {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} s are hard to find! We cannot simply look in the yellow pages or go down the street to the next management office and expect to find someone who won’t disappoint us after a few months. And firing {mg_has === true ? "True" : "our " "the " mg_has === “true” === true ? " {mg_ref}" : "manager"} destroys the continuity asset described above from which it may take years to recover.
+Good {!contains(mg_type, "self") ? " {mg_reference}" : "Association Manager"} s are hard to find! We cannot simply look in the yellow pages or go down the street to the next management office and expect to find someone who won’t disappoint us after a few months. And firing {!contains(mg_type, "self") ? "our " "the " !contains(mg_type, "self") ? " {mg_ref}" : "manager"} destroys the continuity asset described above from which it may take years to recover.
 
-A good {mg_has === “true” === true ? " {mg_ref}" : "manager"} knows the score and will respond positively to feedback on performance. The President may also learn something that will help him or her and the Board to understand the reason for the lapses and if there was a misunderstanding it will likely be cleared up. Such a meeting almost always results in relief from frustration and a new understanding. Frequent communication is *vital * to maintaining a healthy relationship with {mg_has === “true” === true ? "our " : "the " mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} .
+A good {ifThen(!contains(mg_type, "self"), mg_ref, "manager")} knows the score and will respond positively to feedback on performance. The President may also learn something that will help him or her and the Board to understand the reason for the lapses and if there was a misunderstanding it will likely be cleared up. Such a meeting almost always results in relief from frustration and a new understanding. Frequent communication is *vital * to maintaining a healthy relationship with {ifThen(!contains(mg_type, "self"), "our " ~ mg_reference, "the Association Manager")} .
 
-Withholding payment from a {mg_has === “true” === true ? " {mg_ref}" : "manager"} for failure to perform to certain standards is *never* acceptable, unless explicitly provided-for in a management contract. Withholding payment may be deemed a significant breach of contract, releasing the contractor from further obligation to perform. and/or compromising our position should a legal contest develop. Specific lapses or failures by a {mg_has === “true” === true ? " {mg_ref}" : "manager"} who otherwise has substantially performed other duties does not release us from our primary obligation to pay. Also, it would be a substantial breach of faith from which recovery may be difficult without a Board turnover.
+Withholding payment from a {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} for failure to perform to certain standards is *never* acceptable, unless explicitly provided-for in a management contract. Withholding payment may be deemed a significant breach of contract, releasing the contractor from further obligation to perform. and/or compromising our position should a legal contest develop. Specific lapses or failures by a {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} who otherwise has substantially performed other duties does not release us from our primary obligation to pay. Also, it would be a substantial breach of faith from which recovery may be difficult without a Board turnover.
 
-For chronic problems, the President should reassess the diligence with which he or she has supervised the {mg_has === “true” === true ? " {mg_ref}" : "manager"} as described above, and then increase the frequency of performance reviews and make clear to the {mg_has === “true” === true ? " {mg_ref}" : "manager"} the importance with which the Board regards performance improvement. Finally, the President may place the {mg_has === “true” === true ? " {mg_ref}" : "manager"} on probation for a period, putting the {mg_has === “true” === true ? " {mg_ref}" : "manager"} on notice that his relationship with our association is on the line. If this fails to improve the situation, then our Board either should request that the current management company assign a new {mg_has === “true” === true ? " {mg_ref}" : "manager"} to us or we should engage in a careful, systematic search and screening for a new management company.
+For chronic problems, the President should reassess the diligence with which he or she has supervised the {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} as described above, and then increase the frequency of performance reviews and make clear to the {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} the importance with which the Board regards performance improvement. Finally, the President may place the {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} on probation for a period, putting the {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} on notice that his relationship with our association is on the line. If this fails to improve the situation, then our Board either should request that the current management company assign a new {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} to us or we should engage in a careful, systematic search and screening for a new management company.
 
-If the latter is necessary, a Board should try to conduct its search for a new management company before dismissing the existing company and {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} . Otherwise, Board members should be prepared to self-manage between {mg_has === “true” === true ? " {mg_ref}" : "manager"} s. Unless a management disaster has taken place, a Board may even consider including the existing {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} in a search to gauge the quality of candidates. It may be that the {mg_has === “true” === true ? " {mg_ref}" : "manager"} survives the screening as the best candidate. (There are a lot of *idiots* out there.)
+If the latter is necessary, a Board should try to conduct its search for a new management company before dismissing the existing company and {!contains(mg_type, "self") ? " {mg_reference}" : "Association Manager"} . Otherwise, Board members should be prepared to self-manage between {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} s. Unless a management disaster has taken place, a Board may even consider including the existing {!contains(mg_type, "self") ? " {mg_reference}" : "Association Manager"} in a search to gauge the quality of candidates. It may be that the {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} survives the screening as the best candidate. (There are a lot of *idiots* out there.)
 
-If a management change is warranted, our Board should try to make the transition with the cooperation of the existing {mg_has === “true” === true ? " {mg_ref}" : "manager"} . A smooth transition with the goodwill of the departing {mg_has === “true” === true ? " {mg_ref}" : "manager"} intact is in the interest of those we represent and may even be worth some extra expenditure. The alternative could mean expensive audits, situation cleanup and fixes, and a lot of wasted emotional energy—or worse.
+If a management change is warranted, our Board should try to make the transition with the cooperation of the existing {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} . A smooth transition with the goodwill of the departing {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} intact is in the interest of those we represent and may even be worth some extra expenditure. The alternative could mean expensive audits, situation cleanup and fixes, and a lot of wasted emotional energy—or worse.
 
-This discussion about {mg_has === “true” === true ? " {mg_ref}" : "manager"} termination and transition shouldn’t be taken to mean that we should expect it will happen. We should be optimistic and positive in {mg_has === “true” === true ? "our " : "a "} relationship with {mg_has === “true” === true ? "our " : "a " mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} . But should a transition be necessary, it can be nightmarish if the above isn’t taken into account.
+This discussion about {ifThen(!contains(mg_type, "self"), mg_ref, "manager")} termination and transition shouldn’t be taken to mean that we should expect it will happen. We should be optimistic and positive in {ifThen(!contains(mg_type, "self"), "our", "a")} relationship with {ifThen(!contains(mg_type, "self"), "our " ~ mg_reference, "an Association Manager")} . But should a transition be necessary, it can be nightmarish if the above isn’t taken into account.
 
-### The search for a good {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"}
+### The search for a good {ifThen(!contains(mg_type, "self"), mg_reference, "Association Manager")}
 
-Should you be on a Board that decides to look for a new {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} , if possible obtain the names of at least 10 association management companies in our area. Contact them and tell them about our Association. Request information from them, including client references. Screen them down to a list of four or five likely candidates. Then, using a form like the one entitled *Prospective Association Management Rating Survey* , at the end of this section, call Board members of the homeowners associations listed as references and ask questions like those on the form. The form provides a means of rating and comparing various aspects of a {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} ’s performance. Tally the scores on the forms, discuss the results, and screen the candidates down to the final three.
+Should you be on a Board that decides to look for a new {!contains(mg_type, "self") ? " {mg_reference}" : "Association Manager"} , if possible obtain the names of at least 10 association management companies in our area. Contact them and tell them about our Association. Request information from them, including client references. Screen them down to a list of four or five likely candidates. Then, using a form like the one entitled *Prospective Association Management Rating Survey* , at the end of this section, call Board members of the homeowners associations listed as references and ask questions like those on the form. The form provides a means of rating and comparing various aspects of a {!contains(mg_type, "self") ? " {mg_reference}" : "Association Manager"} ’s performance. Tally the scores on the forms, discuss the results, and screen the candidates down to the final three.
 
-When arranging for an interview with the three management candidate finalists, ask that the person who would be our {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} attend the interview. Often a management company will send the company heavyweights out for the interview and to close the deal, but then assign a less-experienced {mg_has === “true” === true ? " {mg_ref}" : "manager"} to the account. It is okay to have a principle come but ensure that the manager who would be assigned to our association is there too.
+When arranging for an interview with the three management candidate finalists, ask that the person who would be our {!contains(mg_type, "self") ? " {mg_reference}" : "Association Manager"} attend the interview. Often a management company will send the company heavyweights out for the interview and to close the deal, but then assign a less-experienced {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} to the account. It is okay to have a principle come but ensure that the manager who would be assigned to our association is there too.
 
 When arranging the presentations by the management companies, don’t ask all to come at the same time; space interviews appropriately, for example, every 30-45 minutes, so they aren’t all present at the same time.
 
-During the interview, ask whatever questions of the prospective {mg_has === “true” === true ? " {mg_ref}" : "manager"} that you must to ensure your confidence in him or her as our next {mg_has === “true” === true ? " {mg_ref}" : "manager"} .
+During the interview, ask whatever questions of the prospective {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} that you must to ensure your confidence in him or her as our next {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} .
 
-Be aware that management companies may find the larger associations to be the more desirable accounts. There is a certain amount of overhead for each association and, of course, the monthly income from the larger association is greater. {num_homes >= 200 === true ? "As an association with {num_homes} {dwelling_type}s, this can work to our advantage. " : ""} Smaller associations {IF {num_homes}<= 50 "like ours may find that we " "may find that they "} have to pay more per household for a good {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} . But, again, this still may be a prudent investment if it better ensures quality management and helps in fulfilling {num_homes <= 50 === true ? "our Board’s mission to preserve, protect and enhance our investment." : "the Board’s mission to preserve, protect and enhance the investment."}
+Be aware that management companies may find the larger associations to be the more desirable accounts. There is a certain amount of overhead for each association and, of course, the monthly income from the larger association is greater. {ifThen(num_homes >= 200, "As an association with {num_homes} {dwelling_type}s, this can work to our advantage. ")} Smaller associations {ifThen(num_homes <= 50), "like ours may find that we ", "may find that they "} have to pay more per household for a good {ifThen(!contains(mg_type, "self"), mg_reference, "Association Manager")}. But, again, this still may be a prudent investment if it better ensures quality management and helps in fulfilling {ifThen(num_homes <= 50, "our Board’s mission to preserve, protect and enhance our investment.", "the Board’s mission to preserve, protect and enhance the investment.")}
 
-Remember, *this is not an exercise to discover which candidate has the lowest fees* . Selecting management talent who may considerably affect the value of the most important investments many of our members will ever make is not an occasion to fall into a trap of false economy. A single action by an inexperienced or incompetent {mg_has === “true” === true ? " {mg_ref}" : "manager"} or a failure to act, can cost us *far* more than the apparent savings in management fees. As fiduciaries we must use our best judgment to find the management talent that provides the best *value* —even if that means spending more for the {mg_has === “true” === true ? " {mg_ref}" : "manager"} .
+Remember, *this is not an exercise to discover which candidate has the lowest fees* . Selecting management talent who may considerably affect the value of the most important investments many of our members will ever make is not an occasion to fall into a trap of false economy. A single action by an inexperienced or incompetent {ifThen(!contains(mg_type, "self"), mg_ref, "manager")} or a failure to act, can cost us *far* more than the apparent savings in management fees. As fiduciaries we must use our best judgment to find the management talent that provides the best *value* — even if that means spending more for the {ifThen(!contains(mg_type, "self"), {mg_ref}", "manager")}.
 
-### Be good to {mg_has === “true” === true ? "our " : "the " mg_has === “true” === true ? " {mg_ref}" : "Manager"}
+### Be good to {ifThen(!contains(mg_type, "self"), "our " + {mg_ref}, "Manager".)}
 
-Any long-term relationship must be managed, be it a contract, employment or a marriage. We should never take {mg_has === “true” === true ? "the " : "a "} relationship we have with {mg_has === “true” === true ? "our " : "a " mg_has === “true” === true ? " {mg_ref}" : "manager"} for granted.
+Any long-term relationship must be managed, be it a contract, employment or a marriage. We should never take the relationship we have with our manager for granted.
 
-The President should meet regularly with {mg_has === “true” === true ? "our " : "the " mg_has === “true” === true ? " {mg_ref}" : "manager"} as described above; keep communication lines wide open.
+The President should meet regularly with {ifThen(!contains(mg_type, "self"), "our " ~ mg_ref, "the manager")} as described above; keep communication lines wide open.
 
-Treat {mg_has === “true” === true ? "our" : "a"} {mg_has === “true” === true ? " {mg_ref}" : "manager"} as a partner, not a servant.
+Treat {ifThen(!contains(mg_type, "self"), "our " ~ mg_ref, "a manager")} as a partner, not a servant.
 
-Frequently ask the advice of our {mg_has === “true” === true ? " {mg_ref}" : "manager"} . How else can we benefit from his or her experience?
+Frequently ask the advice of our {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} . How else can we benefit from his or her experience?
 
-Don’t berate our {mg_has === “true” === true ? " {mg_reference}" : "Association Manager"} in public. (Imagine how you would feel if your employer upbraided you in front of those you worked for and with.) The President should discuss any performance problems with our manager privately.
+Don’t berate our {!contains(mg_type, "self") ? " {mg_reference}" : "Association Manager"} in public. (Imagine how you would feel if your employer upbraided you in front of those you worked for and with.) The President should discuss any performance problems with our manager privately.
 
-As the *point* person, {mg_has === “true” === true ? "our " : "the " mg_has === “true” === true ? " {mg_ref}" : "manager"} occasionally may be assailed at a meeting by an irate homeowner. If that happens unfairly, support him or her; don’t leave him or her *hanging* .
+As the *point* person, {ifThen(!contains(mg_type, "self"), "our " ~ mg_ref, "the manager")} occasionally may be assailed at a meeting by an irate homeowner. If that happens unfairly, support him or her; don’t leave him or her *hanging* .
 
-Be especially good to our {mg_has === “true” === true ? " {mg_ref}" : "manager"} on his or her birthday; give him or her a balloon and a stupid hat.
+Be especially good to our {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} on his or her birthday; give him or her a balloon and a stupid hat.
 
 ### Prospective association management company rating form
 
-Below is a form that has been used successfully by other homeowners associations in the screening process for a new Association Manger. After getting names of client HOA’s from our candidate management companies, call their client board members and use this form to rate the {mg_has === “true” === true ? " {mg_ref}" : "manager"} s.
+Below is a form that has been used successfully by other homeowners associations in the screening process for a new Association Manger. After getting names of client HOA’s from our candidate management companies, call their client board members and use this form to rate the {!contains(mg_type, "self") ? " {mg_ref}" : "manager"} s.
 
 ---
 
@@ -1928,8 +1882,6 @@ Full service  Yes  No Take meeting minutes  Yes  No Full accounting 
 Interviewer’s overall impression of responder:
 
 Other notes:
-
-{{MOD( {PAGE \* arabic}, 2)} === 1 === true ? " " : " "}
 
 [Marker_DirTopics]
 

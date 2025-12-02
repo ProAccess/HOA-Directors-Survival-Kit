@@ -3481,7 +3481,7 @@ if (!isset($imageFormats)) {
                 }
 
                 const result = await response.json();
-                console.log('📋 Profile load response:', result);
+                Logger.debug('📋 Profile load response keys:', Object.keys(result));
 
                 if (result.success && result.profileData) {
                     selectedTemplateProfile = result.profileData;
@@ -5726,7 +5726,7 @@ if (!isset($imageFormats)) {
                     .then(data => {
                         updateUnifiedProgress(40, 'Step 1: Processing extracted field codes...');
 
-                        console.log('Full server response:', data);
+                        Logger.debug('Full server response keys:', Object.keys(data));
                         console.log('convertedContent element:', convertedContent);
                         console.log('convertedContent exists:', !!convertedContent);
 
@@ -6262,7 +6262,7 @@ if (!isset($imageFormats)) {
 
                     const data = await response.json();
 
-                    console.log('DOCX Import - Full server response:', data);
+                    Logger.debug('DOCX Import - Full server response keys:', Object.keys(data));
 
                     if (data.success) {
                         // Server returns 'content' field, not 'result'  
@@ -6473,7 +6473,7 @@ if (!isset($imageFormats)) {
                 markdownContent = markdownContent.replace(/\n{3,}/g, '\n\n').trim();
 
                 console.log('Final content length:', markdownContent.length);
-                console.log('Final content preview (first 200 chars):', markdownContent.substring(0, 200) + '...');
+                Logger.debug('Final content preview (first 200 chars):', markdownContent.substring(0, 200) + '...');
 
                 return markdownContent;
 
@@ -6965,169 +6965,6 @@ if (!isset($imageFormats)) {
                 console.log('Unified progress bar removed');
             }
         }
-
-        // TEST FUNCTION for debugging XML parsing
-        function testXMLParsing() {
-            console.log('=== TESTING FIELD INSTRUCTION EXTRACTION (NOT RESULT TEXT) ===');
-
-            // Test XML from user's example - the problematic complex nested field
-            const testXML = `<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> IF </w:instrText></w:r><w:fldSimple w:instr=" MERGEFIELD mg_has "><w:r w:rsidRPr="00432322"><w:rPr><w:noProof/></w:rPr><w:instrText>true</w:instrText></w:r></w:fldSimple><w:r><w:instrText xml:space="preserve">= "true" "Secretary and </w:instrText></w:r><w:fldSimple w:instr=" MERGEFIELD mg_reference "><w:r w:rsidRPr="00432322"><w:rPr><w:noProof/></w:rPr><w:instrText>Association Manager</w:instrText></w:r></w:fldSimple><w:r><w:instrText xml:space="preserve"> keep" "Secretary keeps" </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:rPr><w:noProof/></w:rPr><w:t xml:space="preserve">Secretary and </w:t></w:r><w:r><w:rPr><w:noProof/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:rPr><w:noProof/></w:rPr><w:instrText xml:space="preserve"> MERGEFIELD mg_reference </w:instrText></w:r><w:r><w:rPr><w:noProof/></w:rPr><w:fldChar w:fldCharType="separate"/></w:r><w:r w:rsidRPr="00432322"><w:rPr><w:noProof/></w:rPr><w:t>Association Manager</w:t></w:r><w:r><w:rPr><w:noProof/></w:rPr><w:fldChar w:fldCharType="end"/></w:r><w:r><w:rPr><w:noProof/></w:rPr><w:t xml:space="preserve"> keep</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r><w:r><w:t xml:space="preserve"> sets of those records.</w:t></w:r></w:p>`;
-
-            // Full test document XML
-            const xmlDeclaration = '<' + '?xml version="1.0" encoding="UTF-8" standalone="yes"?' + '>';
-            const fullTestXML = xmlDeclaration + `
-<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
-    <w:body>
-        <w:p>
-            <w:r><w:t>Our </w:t></w:r>${testXML}
-        </w:p>
-    </w:body>
-</w:document>`;
-
-            console.log('XML STRUCTURE ANALYSIS:');
-            console.log('- INSTRUCTION CONTENT (what we want): w:instrText elements');
-            console.log('- RESULT CONTENT (what we ignore): w:t elements between separate and end');
-            console.log('- EMBEDDED FIELDS: w:fldSimple within instruction area');
-
-            // Expected outputs for comparison
-            const currentProblematic = 'Our Secretary and Association Manager keep sets of those records.';
-            const expectedFieldCodes = 'Our { IF { MERGEFIELD mg_has } = "true" "Secretary and { MERGEFIELD mg_reference } keep" "Secretary keeps" } sets of those records.';
-
-            console.log('\n=== COMPARISON ===');
-            console.log('WRONG (current result - field evaluation):', currentProblematic);
-            console.log('CORRECT (target - field instruction):', expectedFieldCodes);
-
-            try {
-                // Test our new instruction-focused algorithm
-                const result = extractTextFromDocumentXml(fullTestXML);
-                console.log('\nNEW ALGORITHM RESULT:', result);
-
-                // Analysis - check for field instruction vs field result
-                const isFieldInstruction = result.includes('{ IF') && result.includes('MERGEFIELD');
-                const isFieldResult = result === currentProblematic;
-                const hasProperStructure = result.includes('{ IF { MERGEFIELD mg_has }');
-                const hasEmbeddedField = result.includes('{ MERGEFIELD mg_reference }');
-                const hasBothClauses = result.includes('"Secretary and') && result.includes('"Secretary keeps"');
-
-                console.log('\n=== INSTRUCTION vs RESULT ANALYSIS ===');
-                console.log('✓ Shows field instruction (not result):', isFieldInstruction);
-                console.log('✗ Shows field result (wrong):', isFieldResult);
-                console.log('✓ Has proper nested MERGEFIELD in condition:', hasProperStructure);
-                console.log('✓ Has embedded MERGEFIELD in true clause:', hasEmbeddedField);
-                console.log('✓ Has both true/false clauses:', hasBothClauses);
-
-                if (isFieldResult) {
-                    console.log('🚨 CRITICAL: Algorithm is still extracting FIELD RESULTS instead of FIELD INSTRUCTIONS');
-                    console.log('   The algorithm needs to focus on w:instrText content, not w:t content');
-                } else if (isFieldInstruction) {
-                    console.log('🎉 SUCCESS: Algorithm is now extracting FIELD INSTRUCTIONS correctly');
-                } else {
-                    console.log('🔧 PARTIAL: Algorithm changed behavior but not yet correct');
-                }
-
-                return result;
-
-            } catch (error) {
-                console.error('Test failed:', error);
-                return 'Test failed: ' + error.message;
-            }
-        }
-
-
-
-        // FOCUSED TEST for the problematic sentence - can be run independently
-        function testProblematicSentence() {
-            console.log('\n=== FOCUSED TEST: Problematic Sentence ===');
-
-            // The exact XML that's causing the problem - just the sentence with the complex IF field
-            const problematicXML = `
-                <w:p>
-                    <w:r><w:t>Our </w:t></w:r>
-                    <w:r><w:fldChar w:fldCharType="begin"/></w:r>
-                    <w:r><w:instrText xml:space="preserve"> IF </w:instrText></w:r>
-                    <w:fldSimple w:instr=" MERGEFIELD mg_has ">
-                        <w:r w:rsidRPr="00432322">
-                            <w:rPr><w:noProof/></w:rPr>
-                            <w:instrText>true</w:instrText>
-                        </w:r>
-                    </w:fldSimple>
-                    <w:r><w:instrText xml:space="preserve">= "true" "Secretary and </w:instrText></w:r>
-                    <w:fldSimple w:instr=" MERGEFIELD mg_reference ">
-                        <w:r w:rsidRPr="00432322">
-                            <w:rPr><w:noProof/></w:rPr>
-                            <w:instrText>Association Manager</w:instrText>
-                        </w:r>
-                    </w:fldSimple>
-                    <w:r><w:instrText xml:space="preserve"> keep" "Secretary keeps" </w:instrText></w:r>
-                    <w:r><w:fldChar w:fldCharType="separate"/></w:r>
-                    <w:r><w:rPr><w:noProof/></w:rPr><w:t xml:space="preserve">Secretary and </w:t></w:r>
-                    <w:r><w:rPr><w:noProof/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r>
-                    <w:r><w:rPr><w:noProof/></w:rPr><w:instrText xml:space="preserve"> MERGEFIELD mg_reference </w:instrText></w:r>
-                    <w:r><w:rPr><w:noProof/></w:rPr><w:fldChar w:fldCharType="separate"/></w:r>
-                    <w:r w:rsidRPr="00432322"><w:rPr><w:noProof/></w:rPr><w:t>Association Manager</w:t></w:r>
-                    <w:r><w:rPr><w:noProof/></w:rPr><w:fldChar w:fldCharType="end"/></w:r>
-                    <w:r><w:rPr><w:noProof/></w:rPr><w:t xml:space="preserve"> keep</w:t></w:r>
-                    <w:r><w:fldChar w:fldCharType="end"/></w:r>
-                    <w:r><w:t xml:space="preserve"> sets of those records.</w:t></w:r>
-                </w:p>
-            `;
-
-            // Expected target result
-            const expectedResult = 'Our { IF { MERGEFIELD mg_has } = "true" "Secretary and { MERGEFIELD mg_reference } keep" "Secretary keeps" } sets of those records.';
-            const wrongResult = 'Our Secretary and Association Manager keep sets of those records.';
-
-            console.log('EXPECTED RESULT:', expectedResult);
-            console.log('WRONG RESULT (what we\'re getting):', wrongResult);
-
-            try {
-                // Parse the XML
-                const parser = new DOMParser();
-                const doc = parser.parseFromString(problematicXML, 'text/xml');
-                const paragraph = doc.querySelector('p');
-
-                if (!paragraph) {
-                    console.error('Failed to parse test XML');
-                    return;
-                }
-
-                // Test our algorithm
-                console.log('\n--- Testing buildParagraphWithInlineFields ---');
-                const result = buildParagraphWithInlineFields(paragraph);
-                const actualOutput = result.text;
-
-                console.log('ACTUAL OUTPUT:', actualOutput);
-
-                // Analysis
-                const isCorrect = actualOutput === expectedResult;
-                const isWrong = actualOutput === wrongResult;
-
-                console.log('\n--- ANALYSIS ---');
-                console.log('✓ Correct field instruction format:', isCorrect);
-                console.log('✗ Wrong (resolved text):', isWrong);
-
-                if (isCorrect) {
-                    console.log('🎉 SUCCESS! Algorithm is now working correctly!');
-                } else if (isWrong) {
-                    console.log('🚨 STILL BROKEN: Algorithm is extracting resolved text instead of field instructions');
-                    console.log('   The algorithm is processing the result area (after separate marker) instead of instruction area');
-                } else {
-                    console.log('🔧 PARTIAL: Algorithm changed behavior but not yet correct');
-                }
-
-                return {
-                    expected: expectedResult,
-                    actual: actualOutput,
-                    isCorrect: isCorrect,
-                    isWrong: isWrong
-                };
-
-            } catch (error) {
-                console.error('Error in focused test:', error);
-                return null;
-            }
-        }
-
-
 
         async function showFileManager() {
             // Close the main file dropdown first
@@ -15674,7 +15511,7 @@ You can test various expressions:
                         includesProcessed = true;
                         regex.lastIndex = 0; // Reset regex index after modification
 
-                        console.log(`✅ Successfully included: ${filePath} (${fileContent.length} chars)`);
+                        Logger.verbose(`✅ Successfully included: ${filePath} (${fileContent.length} chars)`);
                     } catch (includeError) {
                         console.error(`❌ Failed to include file: ${filePath}`, includeError);
                         console.error(`❌ Attempted URL: ${templateFolderPath + filePath}`);
@@ -19591,8 +19428,8 @@ You can test various expressions:
                     let currentContent;
                     try {
                         currentContent = editor.getValue();
-                        console.log("🔧 Successfully got current content, length:", currentContent.length);
-                        console.log("🔧 First 100 chars:", currentContent.substring(0, 100));
+                        Logger.debug("🔧 Successfully got current content, length:", currentContent.length);
+                        Logger.debug("🔧 First 100 chars:", currentContent.substring(0, 100));
                     } catch (error) {
                         console.error("🚨 Error calling editor.getValue():", error);
                         return;

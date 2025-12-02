@@ -1,7 +1,8 @@
 <?php
 // Site globals used to set up the site and provide security.
 $app_version = "1.0.0"; // Version of the site
-$debug = false; // Set to false to turn off debugging
+$debug = false;   // Detailed technical debugging (Developer Mode)
+$verbose = false; // User-friendly status messages
 $site_name = "Directors' Survival Kit"; // Name of site
 define('OUR_AUTHOR_ID', '1');  // Our own author ID for published templates
 $service_email = "service@proaccess.com"; // Service email

@@ -474,7 +474,7 @@
                     throw new Error("Failed to copy template directory: " + copyResult.message);
                 }
 
-                console.log("Template directory copied successfully:", copyResult.folderName);
+                Logger.verbose("✅ Template directory copied successfully:", copyResult.folderName);
 
                 // NOW resize, reposition, and populate the window (it was opened tiny and off-screen earlier)
                 const width = parseInt(window.innerWidth * 0.9);
@@ -572,8 +572,8 @@
             };
 
             // Use direct file access - config.php path functions ensure proper URLs
-            console.log('DEBUG: userTemplatePath =', userTemplatePath);
-            console.log('DEBUG: sel_pub_filename_param =', sel_pub_filename_param);
+            Logger.debug('userTemplatePath =', userTemplatePath);
+            Logger.debug('sel_pub_filename_param =', sel_pub_filename_param);
 
             // Fetch template file from USER'S copied directory
             const templateUrl = encodeURI(userTemplatePath + sel_pub_filename_param);
@@ -971,7 +971,7 @@
         if (templateTestMode) {
             // For template testing: Show processed markdown, save file, STOP HERE
             try {
-                console.log("TEMPLATE AUTHOR MODE - Processing without editor updates");
+                Logger.debug("TEMPLATE AUTHOR MODE - Processing without editor updates");
 
                 if (docWindow_param && !docWindow_param.closed) {
                     docDisplayElement.innerHTML = textDisplay;

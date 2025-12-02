@@ -136,6 +136,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             url_path_file_utils: "<?php echo $url_path_file_utils; ?>",
             imageFormats: <?php echo json_encode($imageFormats); ?>,
             editableFormats: <?php echo json_encode($editableFormats); ?>, // Formats that can be edited in the editor
+            // Logging configuration
+            debug: <?php echo json_encode($debug); ?>,
+            verbose: <?php echo json_encode($verbose ?? false); ?>,
             // Session variables exposed to JavaScript
             session: {
                 isLoggedIn: <?php echo json_encode(isset($_SESSION['login']) && $_SESSION['login'] == true); ?>,
@@ -147,6 +150,56 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         // Set the ready flag that edit.php waits for
         window.HOA_CONFIG_READY = true;
+
+        /**
+         * Logger Utility - Centralized logging with debug/verbose control
+         * Available globally across all included files (edit.php, generate.php, publish.php)
+         */
+        window.Logger = {
+            /**
+             * Debug-level logging - only shows when debug=true
+             * Use for detailed technical information during development
+             */
+            debug: function(...args) {
+                if (window.HOA_CONFIG?.debug) {
+                    console.log('[DEBUG]', ...args);
+                }
+            },
+
+            /**
+             * Verbose-level logging - only shows when verbose=true
+             * Use for user-friendly status messages with emoji
+             */
+            verbose: function(...args) {
+                if (window.HOA_CONFIG?.verbose) {
+                    console.log(...args);
+                }
+            },
+
+            /**
+             * Info-level logging - always shows
+             * Use sparingly for critical information
+             */
+            info: function(...args) {
+                console.log(...args);
+            },
+
+            /**
+             * Warning-level logging - always shows
+             * Use for non-critical issues that should be addressed
+             */
+            warn: function(...args) {
+                console.warn(...args);
+            },
+
+            /**
+             * Error-level logging - always shows
+             * Use for errors and exceptions
+             */
+            error: function(...args) {
+                console.error(...args);
+            }
+        };
 
         /**
          * Shared utility functions for HOA Directors' Survival Kit
@@ -199,7 +252,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
          * @returns {Promise<{files: Array, error: string|null}>} Standardized file list response
          */
         async function getFileList(assn_ID, path) {
-            console.log("DEBUG: getFileList called with assn_ID:", assn_ID, "path:", path);
+            Logger.debug("getFileList called with assn_ID:", assn_ID, "path:", path);
             const formData = new FormData();
             formData.append("action", "getFileList");
             formData.append("assn_ID", assn_ID);
@@ -208,7 +261,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             try {
                 // Get the file utils URL from the global config
                 const fileUtilsUrl = window.HOA_CONFIG?.url_path_file_utils || '../docs_factory/utilities/file_functions.php';
-                console.log("DEBUG: Using fileUtilsUrl:", fileUtilsUrl);
+                Logger.debug("Using fileUtilsUrl:", fileUtilsUrl);
 
                 const response = await fetch(fileUtilsUrl, {
                     method: 'POST',
@@ -220,7 +273,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 }
 
                 const result = await response.json();
-                console.log("DEBUG: Backend response:", result);
+                Logger.debug("Backend response:", result);
 
                 if (result.error) {
                     console.error("getFileList error:", result.error);
@@ -3534,7 +3587,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                                 elements[0].removeAttribute("disabled");
                                             }
                                         }
-                                        console.log("Enabled: " + f);
+                                        Logger.debug("Enabled: " + f);
                                     }
                                 }
                             }
@@ -4188,7 +4241,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         function toggleTemplateVariablesPanel() {
             // Only allow in author mode
             if (!isAuthorMode()) {
-                console.log('Template variables panel only available in author mode');
+                Logger.debug('Template variables panel only available in author mode');
                 return;
             }
 
@@ -4296,7 +4349,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 showPanelTab(lastTab);
             }, 0);
 
-            console.log('Template variables panel opened');
+            Logger.debug('Template variables panel opened');
         }
 
         function closeTemplatePanel() {
@@ -4904,7 +4957,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     default:
                         activeButtonPosition = newlyActiveActivity;
                 }
-                console.log(`Author mode: activity "${newlyActiveActivity}" -> highlight button "${activeButtonPosition}"`);
+                Logger.debug(`Author mode: activity "${newlyActiveActivity}" -> highlight button "${activeButtonPosition}"`);
             }
 
             const profileImgEl = document.getElementById('progress_profile_img');
@@ -5105,7 +5158,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             // Fallback: check if we can determine from button states or other indicators
             if (typeof currentActiveActivity !== 'undefined' && currentActiveActivity) {
-                console.log(`getCurrentActivity using currentActiveActivity: ${currentActiveActivity}`);
+                Logger.debug(`getCurrentActivity using currentActiveActivity: ${currentActiveActivity}`);
                 return currentActiveActivity;
             }
 
@@ -5405,7 +5458,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         type: 'remove_spurious_dollar',
                         fixedExpression: fixAttempt
                     };
-                    console.log(`🔬 PATTERN ANALYZER: Pattern 0.5 - Auto-fix suggested: "${expression}" → "${fixAttempt}"`);
+                    Logger.debug(`🔬 PATTERN ANALYZER: Pattern 0.5 - Auto-fix suggested: "${expression}" → "${fixAttempt}"`);
                 }
 
                 // 🎭 FIX: Set user-friendly description before early return
@@ -5570,7 +5623,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         analysis.errorType = 'incomplete_expression';
                         analysis.suggestion = `Expression appears incomplete - check for missing closing <span style="color: ${mediumColor};">)</span> or <span style="color: ${mediumColor};">}</span>`;
                         analysis.enhancedMessage = 'Incomplete expression detected - check for missing closing punctuation';
-                        console.log(`🔬 PATTERN ANALYZER: Set errorType to "incomplete_expression"`);
+                        Logger.debug(`🔬 PATTERN ANALYZER: Set errorType to "incomplete_expression"`);
                     }
                 } else {
                     // Handle other unmatched cases
@@ -5678,7 +5731,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 console.log(`🔬 PATTERN ANALYZER: Variable match result:`, variableMatch);
                 if (variableMatch) {
                     const variableName = variableMatch[1] || variableMatch[2] || variableMatch[3] || variableMatch[4]; // Handle all capture groups
-                    console.log(`🔬 PATTERN ANALYZER: Variable name: "${variableName}", Expression includes it: ${expression.includes(variableName)}`);
+                    Logger.debug(`🔬 PATTERN ANALYZER: Variable name: "${variableName}", Expression includes it: ${expression.includes(variableName)}`);
                     // CRITICAL: Only apply this pattern if the variable name actually appears in the expression
                     if (expression.includes(variableName)) {
                         // Check if it's a function call (has parentheses) or a simple field reference
@@ -5802,7 +5855,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             // 🎭 Populate user-friendly description based on detected error type
             analysis.userFriendlyDescription = getUserFriendlyDescription(analysis.errorType);
-            console.log(`🔬 PATTERN ANALYZER: Final result - errorType: "${analysis.errorType}" for expression: "${expression}"`);
+            Logger.debug(`🔬 PATTERN ANALYZER: Final result - errorType: "${analysis.errorType}" for expression: "${expression}"`);
             console.log("🎭 DIAGNOSTIC: Set userFriendlyDescription =", analysis.userFriendlyDescription, "for errorType =", analysis.errorType);
 
             return analysis;
@@ -5851,7 +5904,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // ✨ ITERATIVE AUTO-FIX SIMULATION SYSTEM
         // Simulates complete repair sequences for multi-error expressions
         function simulateCompleteAutoFix(originalExpression, originalError) {
-            console.log(`🔄 ITERATIVE AUTO-FIX: Starting simulation for: "${originalExpression}"`);
+            Logger.debug(`🔄 ITERATIVE AUTO-FIX: Starting simulation for: "${originalExpression}"`);
             console.log(`🔄 ITERATIVE AUTO-FIX: Original error: "${originalError}"`);
 
             let currentExpression = originalExpression;
@@ -5861,12 +5914,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             const repairSteps = [];
 
             while (iterations < maxIterations) {
-                console.log(`🔄 Iteration ${iterations + 1}: Analyzing "${currentExpression}"`);
+                Logger.debug(`🔄 Iteration ${iterations + 1}: Analyzing "${currentExpression}"`);
                 iterations++; // ✅ FIX: Increment at start of loop to ensure it always increments
 
                 // 🛑 SAFETY: Detect if expression hasn't changed from previous iteration
                 if (previousExpression !== null && currentExpression === previousExpression) {
-                    console.log(`🛑 ITERATIVE AUTO-FIX: Expression unchanged after fix - stopping to prevent infinite loop`);
+                    Logger.debug(`🛑 ITERATIVE AUTO-FIX: Expression unchanged after fix - stopping to prevent infinite loop`);
                     return {
                         isComplete: false,
                         blockedAt: currentExpression,
@@ -5882,7 +5935,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 if (!currentError) {
                     // Expression is now valid - simulation complete
                     console.log(`✅ ITERATIVE AUTO-FIX: Complete repair achieved in ${repairSteps.length} repair steps`);
-                    console.log(`✅ ITERATIVE AUTO-FIX: Final expression: "${currentExpression}"`);
+                    Logger.debug(`✅ ITERATIVE AUTO-FIX: Final expression: "${currentExpression}"`);
                     return {
                         isComplete: true,
                         finalExpression: currentExpression,
@@ -5909,7 +5962,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 // Apply the fix
                 previousExpression = currentExpression; // Save before applying fix
                 const repairedExpression = applySingleFix(currentExpression, singleErrorAnalysis);
-                console.log(`🔧 ITERATIVE AUTO-FIX: Applied fix: "${currentExpression}" → "${repairedExpression}"`);
+                Logger.debug(`🔧 ITERATIVE AUTO-FIX: Applied fix: "${currentExpression}" → "${repairedExpression}"`);
                 repairSteps.push({
                     step: iterations,
                     before: currentExpression,
@@ -5923,7 +5976,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             // Max iterations reached
-            console.log(`⚠️ ITERATIVE AUTO-FIX: Max iterations reached for "${originalExpression}"`);
+            Logger.debug(`⚠️ ITERATIVE AUTO-FIX: Max iterations reached for "${originalExpression}"`);
             return {
                 isComplete: false,
                 blockedAt: currentExpression,
@@ -6053,7 +6106,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             // ✅ SIMPLIFIED: Use fixedExpression directly from object format
             if (singleErrorAnalysis.fixedExpression) {
-                console.log(`✅ Applying complete fix: "${expression}" → "${singleErrorAnalysis.fixedExpression}"`);
+                Logger.debug(`✅ Applying complete fix: "${expression}" → "${singleErrorAnalysis.fixedExpression}"`);
                 return singleErrorAnalysis.fixedExpression;
             }
 
@@ -6168,7 +6221,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 if (expression.trim().startsWith('let(')) {
                     try {
                         evaluateWithJavaScript(expression, templateData);
-                        console.log(`🔄 let() expression also executed in JavaScript to update fields object`);
+                        Logger.debug(`🔄 let() expression also executed in JavaScript to update fields object`);
 
                         // 🔧 CRITICAL FIX: Update templateData with new variable from let()
                         // Extract variable name from let("varName", value) expression
@@ -6297,7 +6350,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 return match; // Keep original if not a field name
             });
 
-            console.log(`🔧 Quote tolerance: "${expression}" → "${processedExpression}"`);
+            Logger.debug(`🔧 Quote tolerance: "${expression}" → "${processedExpression}"`);
             return processedExpression;
         }
 
@@ -6305,7 +6358,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         async function callSymfonyProcessor(expression, templateData, context) {
             return new Promise((resolve, reject) => {
                 const symfonyUrl = '<?php echo $url_symfony_processor; ?>';
-                console.log(`🔗 Symfony URL: ${symfonyUrl}`);
+                Logger.debug(`🔗 Symfony URL: ${symfonyUrl}`);
 
                 // Use the full template data stored during buildFixQueueFromEvaluation
                 // This ensures Symfony gets ALL the data, not just what's in window.fields
@@ -6324,12 +6377,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     }
                 }
 
-                console.log('🔍 FLATTENED DATA: Has mg_type:', 'mg_type' in flattenedData);
-                console.log('🔍 FLATTENED DATA: mg_type value:', flattenedData.mg_type);
-                console.log('🔍 FLATTENED DATA: Has formal_name:', 'formal_name' in flattenedData);
-                console.log('🔍 FLATTENED DATA: formal_name value:', flattenedData.formal_name);
-                console.log('🔍 FLATTENED DATA: Total keys:', Object.keys(flattenedData).length);
-                console.log('🔍 FLATTENED DATA: Sample keys:', Object.keys(flattenedData).slice(0, 10));
+                Logger.debug('🔍 FLATTENED DATA: Has mg_type:', 'mg_type' in flattenedData);
+                Logger.debug('🔍 FLATTENED DATA: mg_type value:', flattenedData.mg_type);
+                Logger.debug('🔍 FLATTENED DATA: Has formal_name:', 'formal_name' in flattenedData);
+                Logger.debug('🔍 FLATTENED DATA: formal_name value:', flattenedData.formal_name);
+                Logger.debug('🔍 FLATTENED DATA: Total keys:', Object.keys(flattenedData).length);
+                Logger.debug('🔍 FLATTENED DATA: Sample keys:', Object.keys(flattenedData).slice(0, 10));
 
                 $.ajax({
                     url: symfonyUrl,
@@ -6342,7 +6395,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         context: context
                     },
                     success: function(response) {
-                        console.log(`🔍 Symfony Response:`, response);
+                        Logger.debug(`🔍 Symfony Response:`, response);
                         if (response.success && response.errorCount === 0) {
                             resolve({
                                 result: response.processedContent.replace(/^\{|\}$/g, ''), // Remove wrapper braces
@@ -6360,7 +6413,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 // Extract smart context if available
                                 contextBefore = firstError.contextBefore || '';
                                 contextAfter = firstError.contextAfter || '';
-                                console.log('🎯 EXTRACTED SYMFONY CONTEXT:', {
+                                Logger.debug('🎯 EXTRACTED SYMFONY CONTEXT:', {
                                     contextBefore: contextBefore,
                                     contextAfter: contextAfter,
                                     hasContext: !!(contextBefore || contextAfter)
@@ -6526,15 +6579,15 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 // 🚨 CRITICAL: Check for undefined results that indicate missing variables
                 if (result === undefined) {
                     const undefinedVariableError = new Error(`Variable not found in expression: "${expression}". Check that all variable names are spelled correctly and exist in your profile.`);
-                    console.log(`❌ JS Eval ${evalId}: Undefined variable in "${expression}" → "${undefinedVariableError.message}"`);
+                    Logger.debug(`❌ JS Eval ${evalId}: Undefined variable in "${expression}" → "${undefinedVariableError.message}"`);
                     throw undefinedVariableError;
                 }
 
-                console.log(`✅ JS Eval ${evalId}: Success for "${expression}" → "${result}" (type: ${typeof result})`);
-                console.log(`🔍 JS Eval ${evalId}: Template data keys:`, Object.keys(templateData));
+                Logger.debug(`✅ JS Eval ${evalId}: Success for "${expression}" → "${result}" (type: ${typeof result})`);
+                Logger.debug(`🔍 JS Eval ${evalId}: Template data keys:`, Object.keys(templateData));
                 return result;
             } catch (error) {
-                console.log(`❌ JS Eval ${evalId}: Error for "${expression}" → "${error.message}"`);
+                Logger.debug(`❌ JS Eval ${evalId}: Error for "${expression}" → "${error.message}"`);
                 throw error;
             }
         }
@@ -6563,7 +6616,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // 🎯 SYNCHRONOUS WRAPPER for backward compatibility
         // Used in Vue.js contexts where async/await is not easily supported
         function evalExpressionsSync(fld, itemBeingChecked, text) {
-            console.warn('⚠️ Using synchronous wrapper - falling back to JavaScript evaluation only');
+            Logger.debug('⚠️ Using synchronous wrapper - falling back to JavaScript evaluation only');
 
             // For synchronous calls, use only JavaScript evaluation (no Symfony)
             text = text ?? "";
@@ -6587,7 +6640,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             result = result.replace(expressionPattern, (match, expression) => {
                 try {
                     const value = evaluateWithJavaScript(expression.trim(), dataForEvaluation);
-                    console.log(`🔍 Expression "${expression}" evaluated to:`, value, `(type: ${typeof value})`);
+                    Logger.debug(`🔍 Expression "${expression}" evaluated to:`, value, `(type: ${typeof value})`);
                     return value !== null && value !== undefined ? String(value) : match;
                 } catch (error) {
                     console.warn(`Sync evaluation failed for "${expression}":`, error);
@@ -6615,7 +6668,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         async function evalExpressions(fld, itemBeingChecked, text, live = false) {
             text = text ?? ""; // Ensure text exists
 
-            console.log(`🔍 UNIFIED EVALUATION DEBUG: Processing text of length ${text.length}`);
+            Logger.debug(`🔍 UNIFIED EVALUATION DEBUG: Processing text of length ${text.length}`);
             console.log(`🔍 First 200 chars: "${text.substring(0, 200)}..."`);
             console.log(`🔍 Contains curly braces: ${text.includes('{') ? 'YES' : 'NO'}`);
             if (text.includes('{')) {
@@ -6630,7 +6683,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             // Template expression pattern: {expression} - handle nested braces with balanced parsing
-            console.log("🔍 Using balanced bracket parser to find expressions");
+            Logger.debug("🔍 Using balanced bracket parser to find expressions");
 
             // Parse expressions with proper balanced bracket handling
             function parseBalancedExpressions(text) {
@@ -6677,7 +6730,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     }
                 }
 
-                console.log(`🔍 Balanced parser found ${expressions.length} expressions (after filtering markdown image options)`);
+                Logger.debug(`🔍 Balanced parser found ${expressions.length} expressions (after filtering markdown image options)`);
                 return expressions;
             }
 
@@ -6687,11 +6740,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             const allExpressions = parseBalancedExpressions(text);
             const letExpressions = allExpressions.filter(e => e.expression.trim().startsWith('let('));
 
-            console.log(`🔧 NEW ARCHITECTURE: Found ${letExpressions.length} let() expressions (will parse others after removal)`);
+            Logger.debug(`�� NEW ARCHITECTURE: Found ${letExpressions.length} let() expressions (will parse others after removal)`);
 
             // 🎯 CRITICAL FIX: Build evalExpressionsArray from ALL expressions in ORIGINAL text
             // This ensures positions are valid for editor content (which still has let())
-            console.log(`📊 Total expressions found: ${allExpressions.length} (including ${letExpressions.length} let())`);
+            Logger.debug(`📊 Total expressions found: ${allExpressions.length} (including ${letExpressions.length} let())`);
 
             window.evalExpressionsArray = [];
             for (const expr of allExpressions) {
@@ -6709,7 +6762,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     isLetExpression: isLet
                 });
             }
-            console.log(`✅ Built evalExpressionsArray with ${window.evalExpressionsArray.length} expressions (positions valid for original text)`);
+            Logger.debug(`✅ Built evalExpressionsArray with ${window.evalExpressionsArray.length} expressions (positions valid for original text)`);
 
             // Get template data
             const templateData = (typeof fields !== 'undefined' && fields !== null) ? fields : {};
@@ -6763,9 +6816,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     });
 
                     if (evalResult.success) {
-                        console.log(`✅ let() expression "${expr.expression}" evaluated (variable set)`);
+                        Logger.debug(`✅ let() expression "${expr.expression}" evaluated (variable set)`);
                     } else {
-                        console.log(`❌ let() expression "${expr.expression}" failed: ${evalResult.error}`);
+                        Logger.debug(`❌ let() expression "${expr.expression}" failed: ${evalResult.error}`);
                         // Store error for later (will add to array after parsing)
                         genErrNum++;
                         genErrors[genErrNum] = {
@@ -6820,24 +6873,24 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 }
 
                 result = cleanBefore + cleanAfter;
-                console.log(`🗑️ Removed let() expression from text: "${expr.expression}"`);
+                Logger.debug(`🗑️ Removed let() expression from text: "${expr.expression}"`);
             }
 
             // 🔧 UPDATE: Store the content after let() removal for display
             if (window.templateDebugger) {
                 window.templateDebugger.originalContent = result;
-                console.log(`✅ Updated templateDebugger.originalContent after let() removal (${result.length} chars)`);
+                Logger.debug(`✅ Updated templateDebugger.originalContent after let() removal (${result.length} chars)`);
             }
 
             // 🎯 SKIP RE-PARSING: evalExpressionsArray already built from original text with correct positions
             // The positions are still valid because they reference the ORIGINAL text (before let() removal)
             // which matches the editor content
 
-            console.log(`✅ Skipping re-parse - using ${window.evalExpressionsArray.length} expressions with original positions`);
+            Logger.debug(`✅ Skipping re-parse - using ${window.evalExpressionsArray.length} expressions with original positions`);
 
             // Get non-let() expressions for evaluation
             const nonLetExpressions = window.evalExpressionsArray.filter(e => !e.isLetExpression);
-            console.log(`📊 Will evaluate ${nonLetExpressions.length} non-let() expressions`);
+            Logger.debug(`📊 Will evaluate ${nonLetExpressions.length} non-let() expressions`);
 
             // 🎯 PHASE 4: Evaluate remaining expressions (positions stay correct!)
             // Sort right-to-left for potential text replacement (though we don't replace during evaluation)
@@ -6856,7 +6909,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                 // Progress indicator every 10 expressions
                 if (i % 10 === 0) {
-                    console.log(`📊 Processing expression ${i + 1} of ${expressionsToProcess.length}...`);
+                    Logger.debug(`📊 Processing expression ${i + 1} of ${expressionsToProcess.length}...`);
                 }
 
                 try {
@@ -6900,10 +6953,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     if (evalResult.success) {
                         // Note: We don't replace in 'result' during evaluation anymore
                         // The 'result' is for display only (with let() removed)
-                        console.log(`✅ Expression "${storedExpr.innerExpression}" → "${evalResult.value}" (${evalResult.method})`);
+                        Logger.debug(`✅ Expression "${storedExpr.innerExpression}" → "${evalResult.value}" (${evalResult.method})`);
                     } else {
                         // Expression failed - store error but leave expression in text
-                        console.log(`❌ Expression "${storedExpr.innerExpression}" failed: ${evalResult.error} (${evalResult.method})`);
+                        Logger.debug(`❌ Expression "${storedExpr.innerExpression}" failed: ${evalResult.error} (${evalResult.method})`);
 
                         // Array index already found above
                         genErrNum++;
@@ -7078,7 +7131,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             window.genErrNum = 0;
             window.genErrors = [];
 
-            console.log("🧪 Running unified evalExpressions on template content...");
+            Logger.debug("🧪 Running unified evalExpressions on template content...");
 
             // Use the unified evaluation system
             try {
@@ -7088,7 +7141,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 // Update templateDebugger with text after let() removal
                 if (window.templateDebugger && result.evaluatedText) {
                     window.templateDebugger.originalContent = result.evaluatedText;
-                    console.log(`✅ Updated templateDebugger.originalContent with evaluated text (${result.evaluatedText.length} chars, let() expressions removed)`);
+                    Logger.debug(`✅ Updated templateDebugger.originalContent with evaluated text (${result.evaluatedText.length} chars, let() expressions removed)`);
                 }
 
                 window.currentFixQueue = result.fixQueue || result; // Handle both old and new format
@@ -7109,7 +7162,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // Helper function to continue template processing after evaluation
         function continueTemplateProcessing(evaluatedText, originalContent, originalFields = null) {
 
-            console.log(`📊 evalExpressions completed: ${genErrNum} errors found`);
+            Logger.debug(`📊 evalExpressions completed: ${genErrNum} errors found`);
             console.log("📋 Error details:", genErrors);
 
             // 🔑 CRITICAL FIX: Use originalContent (WITH let()) for context extraction!
@@ -7129,7 +7182,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             if (genErrNum > 0) {
-                console.log(`📋 Found ${window.evalExpressionsArray.length} total expressions from evalExpressions`);
+                Logger.debug(`📋 Found.*evalExpressionsArray.length} total expressions from evalExpressions`);
                 console.log(`📋 Error details with position data:`, genErrors.slice(1));
 
                 // 🎯 POSITION-BASED APPROACH: Direct lookup using expression indices
@@ -7150,7 +7203,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                         // 🚫 Skip let() expressions - they're evaluated separately and removed from display
                         if (failingExpression.isLetExpression) {
-                            console.log(`⏭️ Skipping let() expression from fix queue: ${failingExpression.innerExpression}`);
+                            Logger.debug(`⏭️ Skipping let() expression from fix queue: ${failingExpression.innerExpression}`);
                             continue;
                         }
 
@@ -7220,7 +7273,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         const subExpressionData = extractSubExpressionAnalysisFromError(errorMessage, failingExpression.innerExpression);
                         if (subExpressionData) {
                             // 🔀 SORT SUB-EXPRESSIONS BY DEPENDENCY ORDER
-                            console.log("🔄 Sorting sub-expressions by dependency order...");
+                            Logger.debug("🔄 Sorting sub-expressions by dependency order...");
                             const sortedSubExpressions = sortSubExpressionsByDependency(
                                 subExpressionData.subExpressions,
                                 failingExpression.innerExpression
@@ -7230,16 +7283,16 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             fixItem.hasSubExpressions = subExpressionData.hasSubExpressions;
                             fixItem.analysisType = subExpressionData.analysisType; // 'tree', 'subexpression', or 'basic'
                             fixItem.dependencySorted = true; // Flag to indicate dependency sorting applied
-                            console.log(`🧩 Extracted and sorted ${sortedSubExpressions.length} sub-expressions using ${subExpressionData.analysisType} analysis`);
+                            Logger.debug(`🧩 Extracted and sorted ${sortedSubExpressions.length} sub-expressions using ${subExpressionData.analysisType} analysis`);
                         } else {
                             fixItem.hasSubExpressions = false;
                             fixItem.analysisType = 'basic';
                             fixItem.dependencySorted = false;
-                            console.log(`📝 No sub-expression analysis available for: ${failingExpression.fullMatch}`);
+                            Logger.debug(`📝 No sub-expression analysis available for: ${failingExpression.fullMatch}`);
                         }
 
                         fixQueue.push(fixItem);
-                        console.log(`📋 Added to fix queue via direct lookup (ID: ${fixItem.id}): ${failingExpression.innerExpression} - Error: ${errorMessage.substring(0, 100)}...`);
+                        Logger.debug(`📋 Added to fix queue via direct lookup (ID: ${fixItem.id}): ${failingExpression.innerExpression} - Error: ${errorMessage.substring(0, 100)}...`);
                         console.log(`   📍 Position: ${fixItem.startPosition}-${fixItem.endPosition}, Context: "${fixItem.contextBefore.substring(Math.max(0, fixItem.contextBefore.length - 20))}|${fixItem.contextAfter.substring(0, 20)}"`);
                     } else {
                         console.warn(`⚠️ Invalid expression index ${expressionIndex} for error: ${errorData.error}`);
@@ -7375,7 +7428,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 // Remove leading malformed syntax
                 cleanErrorExpression = cleanErrorExpression.replace(/^[")]+/, '');
 
-                console.log(`🔧 Cleaned error expression: "${cleanErrorExpression}"`);
+                Logger.debug(`🔧 Cleaned error expression: "${cleanErrorExpression}"`);
 
                 // PRECISE MATCHING: Use specific patterns instead of bidirectional containment
                 for (const expr of availableExpressions) {
@@ -7385,17 +7438,17 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     if (expr.innerExpression.length <= 20) {
                         isMatch = expr.innerExpression === cleanErrorExpression ||
                             cleanErrorExpression === expr.innerExpression;
-                        console.log(`🔍 Simple expression match: "${expr.innerExpression}" === "${cleanErrorExpression}" = ${isMatch}`);
+                        Logger.debug(`🔍 Simple expression match: "${expr.innerExpression}" === "${cleanErrorExpression}" = ${isMatch}`);
                     }
                     // For complex expressions, require the error expression to be contained in the available expression
                     // (not the other way around to avoid cross-matching)
                     else {
                         isMatch = cleanErrorExpression.length > 10 && expr.innerExpression.includes(cleanErrorExpression);
-                        console.log(`🔍 Complex expression match: "${expr.innerExpression}" contains "${cleanErrorExpression}" = ${isMatch}`);
+                        Logger.debug(`🔍 Complex expression match: "${expr.innerExpression}" contains "${cleanErrorExpression}" = ${isMatch}`);
                     }
 
                     if (isMatch) {
-                        console.log(`✅ Found precise match for errorData expression: ${expr.fullMatch}`);
+                        Logger.debug(`✅ Found precise match for errorData expression: ${expr.fullMatch}`);
                         return expr;
                     }
                 }
@@ -7406,7 +7459,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         if (expr.innerExpression.includes('state_abbr') ||
                             expr.innerExpression.includes('Davis-Stirling') ||
                             expr.innerExpression.includes('numberToWords')) {
-                            console.log(`✅ Found pattern match for complex expression: ${expr.fullMatch}`);
+                            Logger.debug(`✅ Found pattern match for complex expression: ${expr.fullMatch}`);
                             return expr;
                         }
                     }
@@ -7425,7 +7478,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             // Filter out already used expressions
             const availableExpressions = allExpressions.filter(expr => !usedExpressions.has(expr.fullMatch));
-            console.log(`🔄 ${availableExpressions.length} expressions available (${usedExpressions.size} already used)`);
+            Logger.debug(`🔄.*expressions available (${usedExpressions.size} already used)`);
 
             // Strategy 1: Extract expression directly from error message format (fallback)
             // Format: 'Problem with expression "EXPRESSION": ERROR_TYPE'
@@ -7443,7 +7496,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 const truncatedMatch = errorMessage.match(/Problem with expression "([^"]*)/);
                 if (truncatedMatch) {
                     expressionMatch = [null, truncatedMatch[1]]; // Create compatible array
-                    console.log(`🔧 Using truncated expression extraction: "${truncatedMatch[1]}"`);
+                    Logger.debug(`🔧 Using truncated expression extraction: "${truncatedMatch[1]}"`);
                 }
             }
 
@@ -7453,14 +7506,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 // Clean embedded error markers from the extracted expression
                 failingExpression = failingExpression.replace(/\*\*\[Error \d+\]\*\*/g, '').trim();
 
-                console.log(`🎯 Extracted failing expression from error message: "${failingExpression}"`);
-                console.log(`🔍 Available expressions for matching:`, availableExpressions.map(e => `"${e.innerExpression}"`));
+                Logger.debug(`🎯 Extracted failing expression from error message: "${failingExpression}"`);
+                Logger.debug(`🔍 Available expressions for matching:`, availableExpressions.map(e => `"${e.innerExpression}"`));
 
                 // Find expression that exactly matches this failing expression
                 for (const expr of availableExpressions) {
-                    console.log(`🔍 Checking exact match: "${expr.innerExpression}" === "${failingExpression}"`);
+                    Logger.debug(`🔍 Checking exact match: "${expr.innerExpression}" === "${failingExpression}"`);
                     if (expr.innerExpression === failingExpression) {
-                        console.log(`✅ Found exact match for failing expression: ${expr.fullMatch}`);
+                        Logger.debug(`✅ Found exact match for failing expression: ${expr.fullMatch}`);
                         return expr;
                     }
                 }
@@ -7470,7 +7523,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     const isPartialMatch = expr.innerExpression.includes(failingExpression) || failingExpression.includes(expr.innerExpression);
                     console.log(`🔍 Checking partial match: "${expr.innerExpression}" ↔ "${failingExpression}" = ${isPartialMatch}`);
                     if (isPartialMatch) {
-                        console.log(`✅ Found partial match for failing expression: ${expr.fullMatch}`);
+                        Logger.debug(`✅ Found partial match for failing expression: ${expr.fullMatch}`);
                         return expr;
                     }
                 }
@@ -7478,7 +7531,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 console.warn(`❌ Could not find expression matching: "${failingExpression}"`);
                 console.warn(`❌ Available expressions were:`, availableExpressions.map(e => e.innerExpression));
             } else {
-                console.log(`❌ Could not extract expression from error message format. Message: "${errorMessage.substring(0, 200)}"`);
+                Logger.debug(`❌ Could not extract expression from error message format. Message: "${errorMessage.substring(0, 200)}"`);
             }
 
             // Strategy 2: Look for expressions mentioned directly in the error message
@@ -7492,7 +7545,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 // Find expression containing this token (prefer unused expressions)
                 for (const expr of availableExpressions) {
                     if (expr.innerExpression.includes(errorToken)) {
-                        console.log(`✅ Found unused expression containing error token: ${expr.fullMatch}`);
+                        Logger.debug(`✅ Found unused expression containing error token: ${expr.fullMatch}`);
                         return expr;
                     }
                 }
@@ -7500,7 +7553,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 // If no unused expressions found, check all expressions as fallback
                 for (const expr of allExpressions) {
                     if (expr.innerExpression.includes(errorToken) && !usedExpressions.has(expr.fullMatch)) {
-                        console.log(`✅ Found expression containing error token (fallback): ${expr.fullMatch}`);
+                        Logger.debug(`✅ Found expression containing error token (fallback): ${expr.fullMatch}`);
                         return expr;
                     }
                 }
@@ -7510,11 +7563,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             const functionMatches = errorMessage.match(/(?:function|variable).*?[:"]([^"]+)["]/);
             if (functionMatches) {
                 const functionName = functionMatches[1];
-                console.log(`🎯 Looking for expression with function: "${functionName}"`);
+                Logger.debug(`�� Looking for expression with function: "${functionName}"`);
 
                 for (const expr of availableExpressions) {
                     if (expr.innerExpression.includes(functionName)) {
-                        console.log(`✅ Found unused expression containing function: ${expr.fullMatch}`);
+                        Logger.debug(`✅ Found unused expression containing function: ${expr.fullMatch}`);
                         return expr;
                     }
                 }
@@ -7522,20 +7575,20 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             // Strategy 4: Check for variable access errors - prefer simple expressions
             if (errorMessage.includes("Can't find variable") || errorMessage.includes('undefined variable')) {
-                console.log(`🎯 Processing variable error...`);
+                Logger.debug(`🎯 Processing variable error...`);
                 // Extract the variable name from the error
                 const variableMatch = errorMessage.match(/Can't find variable: ([^\s.,]+)/);
                 if (variableMatch) {
                     const variableName = variableMatch[1];
-                    console.log(`🎯 Looking for expression with undefined variable: "${variableName}"`);
-                    console.log(`🔍 Available expressions for variable matching:`, availableExpressions.map(e => `"${e.innerExpression}"`));
+                    Logger.debug(`🎯 Looking for expression with undefined variable: "${variableName}"`);
+                    Logger.debug(`🔍 Available expressions for variable matching:`, availableExpressions.map(e => `"${e.innerExpression}"`));
 
                     // Find expression containing this variable
                     for (const expr of availableExpressions) {
                         const containsVariable = expr.innerExpression.includes(variableName);
-                        console.log(`🔍 Checking variable match: "${expr.innerExpression}" contains "${variableName}" = ${containsVariable}`);
+                        Logger.debug(`🔍 Checking variable match: "${expr.innerExpression}" contains "${variableName}" = ${containsVariable}`);
                         if (containsVariable) {
-                            console.log(`✅ Found unused expression containing variable: ${expr.fullMatch}`);
+                            Logger.debug(`✅ Found unused expression containing variable: ${expr.fullMatch}`);
                             return expr;
                         }
                     }
@@ -7550,7 +7603,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 );
 
                 if (simpleExpressions.length > 0) {
-                    console.log(`🎯 Found simple unused expression for variable error: ${simpleExpressions[0].fullMatch}`);
+                    Logger.debug(`🎯 Found simple unused expression for variable error: ${simpleExpressions[0].fullMatch}`);
                     return simpleExpressions[0];
                 }
             }
@@ -7559,7 +7612,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             if (errorMessage.includes('Unexpected token') || errorMessage.includes('unexpected') || errorMessage.includes('syntax')) {
                 for (const expr of availableExpressions) {
                     if (expr.innerExpression.includes('?') && expr.innerExpression.includes(':')) {
-                        console.log(`🎯 Found unused conditional expression for syntax error: ${expr.fullMatch}`);
+                        Logger.debug(`🎯 Found unused conditional expression for syntax error: ${expr.fullMatch}`);
                         return expr;
                     }
                 }
@@ -7569,8 +7622,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // This reduces randomness and provides more consistent behavior
             if (availableExpressions.length > 0) {
                 const firstAvailable = availableExpressions[0];
-                console.log(`🎯 Using fallback strategy - Selected first available unused expression: ${firstAvailable.fullMatch}`);
-                console.log(`🎯 Fallback selection from available expressions:`, availableExpressions.map(e => e.innerExpression));
+                Logger.debug(`🎯 Using fallback strategy - Selected first available unused expression: ${firstAvailable.fullMatch}`);
+                Logger.debug(`🎯 Fallback selection from available expressions:`, availableExpressions.map(e => e.innerExpression));
                 return firstAvailable;
             }
 
@@ -7681,7 +7734,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // 📍 Location: profiler_form.php (main entry point - loads all other files)
         // 🎯 Purpose: Parse complex expressions into sub-components for progressive debugging
         function analyzeExpressionStructure(expression) {
-            console.log(`🔬 MERGED ANALYZER: Analyzing expression: "${expression}"`);
+            Logger.debug(`🔬 MERGED ANALYZER: Analyzing expression: "${expression}"`);
 
             const subExpressions = [];
             let idCounter = 1;
@@ -7695,11 +7748,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             const innerExpr = expr.innerExpression || expression;
 
-            console.log(`🔬 MERGED: Processing inner expression: "${innerExpr}"`);
+            Logger.debug(`🔬 MERGED: Processing inner expression: "${innerExpr}"`);
 
             // Pattern 1: Nested expressions (contains ${...} templates)
             if (innerExpr.includes('${')) {
-                console.log(`🔬 MERGED: Detected nested template expressions`);
+                Logger.debug(`🔬 MERGED: Detected nested template expressions`);
                 const nestedExprs = findBalancedDollarExpressions(innerExpr);
 
                 subExpressions.push({
@@ -7851,7 +7904,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     }
                 } else {
                     // Fallback: Even if ternary parsing fails, create basic sub-expressions for step-by-step navigation
-                    console.log(`🔬 MERGED: Ternary parsing failed, creating fallback sub-expressions`);
+                    Logger.debug(`🔬 MERGED: Ternary parsing failed, creating fallback sub-expressions`);
 
                     // Create a basic sub-expression for the malformed ternary
                     subExpressions.push({
@@ -7871,7 +7924,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             } else {
                 // Pattern 4: Simple variable/literal - but check for nested braces anyway
-                console.log(`🔬 MERGED: Simple expression, checking for nested braces`);
+                Logger.debug(`🔬 MERGED: Simple expression, checking for nested braces`);
 
                 // Check for any nested braces patterns like numberToWords({yearsSince(...)})
                 const nestedBraceMatches = innerExpr.match(/(\w+)\(\s*\{([^{}]*)\}\s*\)/g);
@@ -7929,38 +7982,38 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 }
             }
 
-            console.log(`🔬 MERGED ANALYZER: Found ${uniqueSubExpressions.length} unique sub-expressions`);
+            Logger.debug(`🔬 MERGED ANALYZER: Found ${uniqueSubExpressions.length} unique sub-expressions`);
             uniqueSubExpressions.forEach(sub => {
-                console.log(`  📍 ${sub.category}: "${sub.fullMatch}" → inner: "${sub.innerExpression}"`);
+                Logger.debug(`  📍 ${sub.category}: "${sub.fullMatch}" → inner: "${sub.innerExpression}"`);
             });
 
             // 🔍 VALIDATION FILTER: Only include sub-expressions that actually have errors
             // This prevents valid sub-expressions from being presented for step-by-step repair
-            console.log(`🔍 VALIDATION: Testing ${uniqueSubExpressions.length} sub-expressions for actual errors...`);
+            Logger.debug(`🔍 VALIDATION: Testing ${uniqueSubExpressions.length} sub-expressions for actual errors...`);
             const problematicSubExpressions = [];
 
             for (const sub of uniqueSubExpressions) {
                 try {
                     // Test if this sub-expression evaluates successfully
-                    console.log(`🧪 Testing sub-expression: "${sub.innerExpression}"`);
+                    Logger.debug(`🧪 Testing sub-expression: "${sub.innerExpression}"`);
 
                     // Create a simple evaluation test (synchronous check)
                     const testResult = quickValidateExpression(sub.innerExpression);
 
                     if (testResult.hasError) {
-                        console.log(`❌ Sub-expression "${sub.innerExpression}" has error: ${testResult.error}`);
+                        Logger.debug(`❌ Sub-expression.*has error: ${testResult.error}`);
                         problematicSubExpressions.push(sub);
                     } else {
-                        console.log(`✅ Sub-expression "${sub.innerExpression}" is valid - excluding from repair list`);
+                        Logger.debug(`✅ Sub-expression.*is valid - excluding from repair list`);
                     }
                 } catch (error) {
-                    console.log(`❌ Sub-expression "${sub.innerExpression}" validation failed: ${error.message}`);
+                    Logger.debug(`❌ Sub-expression.*validation failed: ${error.message}`);
                     // If validation fails, include it (better to include than miss a real error)
                     problematicSubExpressions.push(sub);
                 }
             }
 
-            console.log(`🎯 VALIDATION COMPLETE: ${problematicSubExpressions.length} of ${uniqueSubExpressions.length} sub-expressions need repair`);
+            Logger.debug(`🎯 VALIDATION COMPLETE: ${problematicSubExpressions.length} of ${uniqueSubExpressions.length} sub-expressions need repair`);
 
             // Return in expected format for extractSubExpressionAnalysisFromError
             return {
@@ -7995,11 +8048,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         // Function to analyze sub-expression dependencies and sort them by evaluation order
         function sortSubExpressionsByDependency(subExpressions, fullExpression) {
-            console.log("🔍 DEPENDENCY ANALYZER: Processing expression:", fullExpression);
-            console.log("📋 Original sub-expressions:", subExpressions);
+            Logger.debug("🔍 DEPENDENCY ANALYZER: Processing expression:", fullExpression);
+            Logger.debug("📋 Original sub-expressions:", subExpressions);
 
             if (!subExpressions || subExpressions.length <= 1) {
-                console.log("✅ No sorting needed - single or no sub-expressions");
+                Logger.debug("✅ No sorting needed - single or no sub-expressions");
                 return subExpressions;
             }
 
@@ -8024,7 +8077,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 const length = innerExpr.length;
                 const isSimpler = !containsOthers && openingBraces <= 1;
 
-                console.log(`📊 Sub-expression ${index}: depth=${nestingDepth}, containsOthers=${containsOthers}, length=${length}, isSimpler=${isSimpler}`);
+                Logger.debug(`📊 Sub-expression.*depth=${nestingDepth}, containsOthers=${containsOthers}, length=${length}, isSimpler=${isSimpler}`);
                 console.log(`   Inner: ${innerExpr}`);
                 console.log(`   Full: ${fullMatch}`);
 
@@ -8076,7 +8129,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             console.log("🚦 DEPENDENCY CHECKER: Checking advancement from index", currentIndex);
 
             if (!currentError || !currentError.subExpressions || currentIndex >= currentError.subExpressions.length - 1) {
-                console.log("❌ Cannot advance - no more sub-expressions");
+                Logger.debug("❌ Cannot advance - no more sub-expressions");
                 return {
                     canAdvance: false,
                     reason: "No more sub-expressions"
@@ -8086,8 +8139,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             const currentSubExpr = currentError.subExpressions[currentIndex];
             const nextSubExpr = currentError.subExpressions[currentIndex + 1];
 
-            console.log("🔍 Current:", currentSubExpr.fullMatch || currentSubExpr.innerExpression);
-            console.log("🔍 Next:", nextSubExpr.fullMatch || nextSubExpr.innerExpression);
+            Logger.debug("🔍 Current:", currentSubExpr.fullMatch || currentSubExpr.innerExpression);
+            Logger.debug("🔍 Next:", nextSubExpr.fullMatch || nextSubExpr.innerExpression);
             console.log("🔍 Current isSimpler:", currentSubExpr.isSimpler);
             console.log("🔍 Next containsOthers:", nextSubExpr.containsOthers);
 
@@ -8105,7 +8158,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             console.log("🔍 Has dependency relationship:", hasDependencyRelationship);
 
             if (nextContainsCurrent || hasDependencyRelationship) {
-                console.log("🚫 BLOCKED: Current expression must be fixed before next expression");
+                Logger.debug("🚫 BLOCKED: Current expression must be fixed before next expression");
                 return {
                     canAdvance: false,
                     reason: "This expression must be corrected first because the next expression depends upon it."
@@ -8113,7 +8166,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             // Allow advancement for truly independent expressions only
-            console.log("✅ ALLOWED: Expressions are independent");
+            Logger.debug("✅ ALLOWED: Expressions are independent");
             return {
                 canAdvance: true,
                 reason: ""
@@ -8124,7 +8177,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         let reAnalysisTimeout = null;
 
         function scheduleExpressionReAnalysis(currentError, newExpression, callback) {
-            console.log("⏱️ SCHEDULER: Scheduling re-analysis for:", newExpression);
+            Logger.debug("⏱️ SCHEDULER: Scheduling re-analysis for:", newExpression);
 
             // Clear existing timeout to prevent multiple rapid analyses
             if (reAnalysisTimeout) {
@@ -8142,7 +8195,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         // Re-analyze expression structure after user edits
         function reAnalyzeExpressionStructure(currentError, newExpression, callback) {
-            console.log("🔄 RE-ANALYZER: Processing edited expression:", newExpression);
+            Logger.debug("🔄 RE-ANALYZER: Processing edited expression:", newExpression);
 
             // Check if expression actually changed
             const originalExpression = currentError.expression;
@@ -8154,7 +8207,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             try {
                 // Run full analysis pipeline on new expression
-                console.log("🧪 Running unified evaluation on edited expression...");
+                Logger.debug("🧪 Running unified evaluation on edited expression...");
 
                 // Create temporary error object for analysis
                 const tempError = {
@@ -8178,7 +8231,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     tempError.hasSubExpressions = true;
                     tempError.reAnalyzed = true;
 
-                    console.log("✅ RE-ANALYZER: Found", sortedSubExpressions.length, "sub-expressions in edited expression");
+                    Logger.debug("✅ RE-ANALYZER: Found", sortedSubExpressions.length, "sub-expressions in edited expression");
                 } else {
                     tempError.subExpressions = [];
                     tempError.hasSubExpressions = false;
@@ -8203,14 +8256,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // 🎯 Used by: analyzeExpressionStructure() to filter out valid sub-expressions
         function quickValidateExpression(expression) {
             try {
-                console.log(`🧪 QUICK VALIDATE: Testing "${expression}"`);
+                Logger.debug(`🧪 QUICK VALIDATE: Testing "${expression}"`);
 
                 // Basic syntax checks first - these are fast
 
                 // ✅ UPDATED: Don't flag ${} patterns as errors since we now have proper detection & auto-fix
                 // Instead, only flag truly problematic $ usage (like standalone $ characters)
                 if (expression.includes('$') && !expression.includes('${')) {
-                    console.log(`❌ QUICK VALIDATE: Found problematic standalone $ syntax in "${expression}"`);
+                    Logger.debug(`❌ QUICK VALIDATE: Found problematic standalone $ syntax in "${expression}"`);
                     return {
                         hasError: true,
                         error: 'Contains problematic standalone $ syntax'
@@ -8221,7 +8274,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 // Check for unmatched quotes
                 const quotes = expression.match(/"/g) || [];
                 if (quotes.length % 2 !== 0) {
-                    console.log(`❌ QUICK VALIDATE: Unmatched quotes in "${expression}"`);
+                    Logger.debug(`❌ QUICK VALIDATE: Unmatched quotes in "${expression}"`);
                     return {
                         hasError: true,
                         error: 'Unmatched quotes'
@@ -8234,7 +8287,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     if (char === '(') parenCount++;
                     if (char === ')') parenCount--;
                     if (parenCount < 0) {
-                        console.log(`❌ QUICK VALIDATE: Unmatched parentheses in "${expression}"`);
+                        Logger.debug(`❌ QUICK VALIDATE: Unmatched parentheses in "${expression}"`);
                         return {
                             hasError: true,
                             error: 'Unmatched parentheses'
@@ -8242,7 +8295,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     }
                 }
                 if (parenCount !== 0) {
-                    console.log(`❌ QUICK VALIDATE: Unmatched parentheses in "${expression}"`);
+                    Logger.debug(`❌ QUICK VALIDATE: Unmatched parentheses in "${expression}"`);
                     return {
                         hasError: true,
                         error: 'Unmatched parentheses'
@@ -8251,7 +8304,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                 // Check for obvious invalid patterns
                 if (expression.includes('}}') || expression.includes('{{')) {
-                    console.log(`❌ QUICK VALIDATE: Double braces in "${expression}"`);
+                    Logger.debug(`❌ QUICK VALIDATE: Double braces in "${expression}"`);
                     return {
                         hasError: true,
                         error: 'Double braces'
@@ -8259,14 +8312,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 }
 
                 // If we get here, it looks syntactically valid
-                console.log(`✅ QUICK VALIDATE: Expression "${expression}" appears valid`);
+                Logger.debug(`✅ QUICK VALIDATE: Expression "${expression}" appears valid`);
                 return {
                     hasError: false,
                     error: null
                 };
 
             } catch (error) {
-                console.log(`❌ QUICK VALIDATE: Exception validating "${expression}": ${error.message}`);
+                Logger.debug(`❌ QUICK VALIDATE: Exception validating "${expression}": ${error.message}`);
                 return {
                     hasError: true,
                     error: error.message
@@ -8404,7 +8457,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         // Universal Smart Context Function - Works for ALL error types across Symfony and JavaScript evaluation paths
         function getUniversalSmartContext(content, errorPosition, contextLength = 150) {
-            console.log('🌟 UNIVERSAL SMART CONTEXT: Processing context at position', errorPosition);
+            Logger.debug('🌟 UNIVERSAL SMART CONTEXT: Processing context at position', errorPosition);
 
             if (!content || typeof errorPosition !== 'number' || errorPosition < 0) {
                 console.log('❌ Invalid parameters for universal smart context');
@@ -8502,7 +8555,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         // Extract sub-expression analysis from profiler_form.php enhanced error messages
         function extractSubExpressionAnalysisFromError(htmlErrorMessage, originalExpression) {
-            console.log("🔍 Extracting sub-expression analysis from profiler_form.php error message...");
+            Logger.debug("🔍 Extracting sub-expression analysis from profiler_form.php error message...");
 
             // Phase 3: Check for tree-based analysis (most precise)
             if (htmlErrorMessage.includes('Precise error location')) {
@@ -8515,18 +8568,18 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             // Phase 1: Use direct structure analysis as intelligent fallback
-            console.log("📝 No advanced sub-expression analysis found - using direct structure analysis");
+            Logger.debug("📝 No advanced sub-expression analysis found - using direct structure analysis");
             console.log("🚨 CACHE_BUSTER_2025_UNIQUE_STRING_12345 🚨");
-            console.log(`🔬 CALLING DIRECT ANALYZER with: "${originalExpression}"`);
+            Logger.debug(`🔬 CALLING DIRECT ANALYZER with: "${originalExpression}"`);
             const directAnalysis = analyzeExpressionStructure(originalExpression);
 
             if (directAnalysis.hasSubExpressions) {
-                console.log(`🎯 Direct analysis successful: Found ${directAnalysis.subExpressions.length} sub-expressions`);
+                Logger.debug(`🎯 Direct analysis successful: Found ${directAnalysis.subExpressions.length} sub-expressions`);
                 return directAnalysis;
             }
 
             // Final fallback: truly basic error with no sub-expressions
-            console.log("📝 Direct analysis found no sub-expressions - returning basic error");
+            Logger.debug("📝 Direct analysis found no sub-expressions - returning basic error");
             return {
                 subExpressions: [],
                 hasSubExpressions: false,
@@ -8563,18 +8616,18 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     originalExpression.includes('${') && !originalExpression.includes('}');
 
                 if (isSyntaxError || faultyExpression.length <= 5) {
-                    console.log("🔧 Syntax error or short error detected, providing complete expression for editing...");
+                    Logger.debug("🔧 Syntax error or short error detected, providing complete expression for editing...");
                     // Use the full original expression for meaningful editing
                     editableExpression = originalExpression;
                     editableStartPos = 0;
                     editableEndPos = originalExpression.length;
-                    console.log(`🔧 Complete expression for editing: "${editableExpression}" (${editableStartPos}-${editableEndPos})`);
+                    Logger.debug(`�� Complete expression for editing: "${editableExpression}" (${editableStartPos}-${editableEndPos})`);
                 } else {
                     // For specific token errors in well-formed expressions, use precise location
                     editableExpression = faultyExpression;
                     editableStartPos = startPos;
                     editableEndPos = endPos;
-                    console.log(`🔧 Precise error location: "${editableExpression}" (${editableStartPos}-${editableEndPos})`);
+                    Logger.debug(`🔧 Precise error location: "${editableExpression}" (${editableStartPos}-${editableEndPos})`);
                 }
 
                 const subExpression = {
@@ -8598,7 +8651,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     originalErrorToken: faultyExpression
                 };
 
-                console.log("🌳 Successfully extracted tree-based faulty node with enhanced context:", subExpression);
+                Logger.debug("🌳 Successfully extracted tree-based faulty node with enhanced context:", subExpression);
 
                 return {
                     subExpressions: [subExpression],
@@ -8613,7 +8666,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         // Extract Phase 2 sub-expression analysis data
         function extractSubExpressionFromError(htmlErrorMessage, originalExpression) {
-            console.log("🧩 Extracting Phase 2 sub-expression analysis...");
+            Logger.debug("🧩 Extracting Phase 2 sub-expression analysis...");
 
             // Parse sub-expression error details
             const subExprMatch = htmlErrorMessage.match(/Specific problem in sub-expression: <\/span><span class="errorCode">"([^"]+)"/);
@@ -8639,7 +8692,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     specificError: subError
                 };
 
-                console.log("🧩 Successfully extracted sub-expression:", subExpression);
+                Logger.debug("🧩 Successfully extracted sub-expression:", subExpression);
 
                 return {
                     subExpressions: [subExpression],
@@ -8648,7 +8701,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 };
             }
 
-            console.log("⚠️ Could not parse sub-expression analysis data - falling back");
+            Logger.debug("⚠️ Could not parse sub-expression analysis data - falling back");
             return null;
         }
 
@@ -10598,7 +10651,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     updateProfileSelectorDisplay();
 
                     // Profile loaded successfully - label will show this
-                    console.log('Test profile loaded successfully:', filename);
+                    Logger.verbose('✅ Test profile loaded successfully:', filename);
 
                 } else {
                     throw new Error(result.message || 'Failed to load profile');
@@ -12003,7 +12056,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 }
             }, 3000);
 
-            console.log(`🚀 Expression processing mode changed to: ${mode}`);
+            Logger.debug(`🚀 Expression processing mode changed to: ${mode}`);
         }
     </script>
 

@@ -87,13 +87,18 @@ class SessionMonitor {
     showExpiryWarning(minutesRemaining) {
         const self = this; // Capture context for button handlers
 
+        // Ensure minutesRemaining is a valid number
+        const mins = (typeof minutesRemaining === 'number' && !isNaN(minutesRemaining))
+            ? Math.max(1, Math.ceil(minutesRemaining))
+            : 5; // Default to 5 minutes if undefined
+
         if (typeof showDialog === 'function') {
             // Use existing dialog system
             showDialog({
                 title: 'Session Expiring Soon',
                 message: `
                     <div style="text-align: center; padding: 20px;">
-                        <p><strong>Your session will expire in ${minutesRemaining} minute(s).</strong></p>
+                        <p><strong>Your session will expire in approximately ${mins} minute(s).</strong></p>
                         <p>Any unsaved work will be lost.</p>
                         <p>Continue working to extend your session, or save your work now.</p>
                     </div>
@@ -124,7 +129,7 @@ class SessionMonitor {
             });
         } else {
             // Fallback to alert
-            const continueWorking = confirm(`Your session will expire in ${minutesRemaining} minute(s). Click OK to continue working, or Cancel to logout now.`);
+            const continueWorking = confirm(`Your session will expire in approximately ${mins} minute(s). Click OK to continue working, or Cancel to logout now.`);
             if (continueWorking) {
                 this.lastActivity = Date.now();
                 this.warningShown = false;

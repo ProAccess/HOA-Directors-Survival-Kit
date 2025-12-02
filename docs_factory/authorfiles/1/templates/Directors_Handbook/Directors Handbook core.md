@@ -215,11 +215,7 @@ We can educate through
 
 Our newsletter and our website are our principal means for this. They are the face of our association—the only face many members will ever see. These important communication tools are discussed more completely under *Newsletter & Website Committee* in the Committees Handbook section.
 
-#### {!contains(mg_type, "self") ? "
-
-#### Administrative insulation
-
-We have some degree of insulation through our professional {mg_reference} . Having a {mg_ref} , the Board can concentrate objectively on the rules, standards and policies, while the {mg_ref} has the less pleasant but important task of administering them. He or she can send notices and contact homeowners for most violations. A good {mg_reference} will also have diplomatic skills to resolve problems amicably and without further involvement by the Board. Of course, there will be occasions when the Board must become involved." : ""
+{!contains(mg_type, "self"), "#### Administrative insulation\n\nWe have some degree of insulation through our professional " + mg_reference + ". Having a " + mg_ref + ", the Board can concentrate objectively on the rules, standards and policies, while the " + mg_ref + " has the less pleasant but important task of administering them. He or she can send notices and contact homeowners for most violations. A good " + mg_reference + " will also have diplomatic skills to resolve problems amicably and without further involvement by the Board. Of course, there will be occasions when the Board must become involved." : "")}
 
 #### Participation
 

@@ -2447,7 +2447,7 @@
         // Check if css-md folder already exists using the shared getFileList function
         try {
             const fileList = await getFileList(assn_ID, templateDirectory);
-            console.log("Template directory file list:", fileList);
+            Logger.debug("Template directory file list:", fileList);
 
             // Look for css-md folder in the directory listing
             const cssMdExists = Array.isArray(fileList) && fileList.some(item =>
@@ -3152,7 +3152,7 @@
                     const currentMode = getCurrentModeForStorage();
                     if (currentMode === 'author') {
                         // Author mode: Show success message and enable Package & Publish tab, but defer packaging
-                        console.log("Test conversion successful - ready for packaging when user chooses");
+                        Logger.verbose("✅ Test conversion successful - ready for packaging when user chooses");
 
                         // Store conversion info for later packaging
                         window.testPublishData = {
@@ -5180,7 +5180,7 @@
             const result = await response.json();
 
             if (result.success) {
-                console.log("Template packaged successfully:", result.package_info);
+                Logger.verbose("✅ Template packaged successfully:", result.package_info);
 
                 // Store package info for Package & Publish tab (don't show packaging message on Test Publish page)
                 // The packaging success message will appear on the Package & Publish tab instead

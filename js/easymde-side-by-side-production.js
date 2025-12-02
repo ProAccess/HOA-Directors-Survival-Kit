@@ -17,7 +17,12 @@
 // Function to log messages with timestamp
 function logSideBySide(message, data) {
     const timestamp = new Date().toISOString().substring(11, 19);
-    console.log(`[Enhancement ${timestamp}] ${message}`, data || '');
+    // Use Logger.debug() if available, otherwise fall back to console.log
+    if (typeof Logger !== 'undefined' && Logger.debug) {
+        Logger.debug(`[Enhancement ${timestamp}] ${message}`, data || '');
+    } else {
+        console.log(`[Enhancement ${timestamp}] ${message}`, data || '');
+    }
 }
 
 /**
@@ -68,18 +73,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // Override previewRender to add image URL processing
         window.theEditor.options.previewRender = function (plainText, preview) {
-            logSideBySide('🔄 previewRender called with text length:', plainText?.length || 0);
+            // Process the preview render
 
             // Call original preview render (which calls theEditor.markdown)
             let html;
             if (originalPreviewRender) {
                 html = originalPreviewRender.call(this, plainText, preview);
-                logSideBySide('📝 UPDATED VERSION - Original preview render result:', typeof html, `"${html}"`);
+                // Try fallback markdown processor
             } else {
                 // Fallback to default behavior
                 if (window.theEditor && typeof window.theEditor.markdown === 'function') {
                     html = window.theEditor.markdown(plainText);
-                    logSideBySide('📝 UPDATED VERSION - Fallback markdown result:', typeof html, `"${html}"`);
+                    // Fallback successful
                 } else {
                     html = plainText;
                     logSideBySide('📝 UPDATED VERSION - No markdown processor available, using plain text');
@@ -88,16 +93,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
             // 🔧 FIX: If we got back the same text as input, empty string, or no HTML, the markdown processor isn't working
             // Let's do our own basic markdown processing
-            logSideBySide('🔍 Detailed analysis:',
-                `html type: ${typeof html}, length: ${html?.length || 0}, value: "${html}", charCodes: [${html ? Array.from(html).map(c => c.charCodeAt(0)).join(',') : 'none'}]`);
-            logSideBySide('🔍 Condition checks:',
-                `html === plainText: ${html === plainText}, 
-                 !html: ${!html}, 
-                 html.trim() === '': ${html && html.trim() === ''}, 
-                 !html.includes('<'): ${html && !html.includes('<')}`);
-
             if (html === plainText || !html || (html && html.trim() === '') || (html && !html.includes('<'))) {
-                logSideBySide('🔧 TRIGGERING MANUAL CONVERSION with input:', plainText?.substring(0, 100));
+                // Triggering manual markdown conversion
 
                 // Manual markdown processing for images
                 html = plainText.replace(/!\[([^\]]*)\]\(([^)]+)\)(\{[^}]*\})?/g, function (match, alt, src, options) {
@@ -123,13 +120,13 @@ document.addEventListener('DOMContentLoaded', function () {
                     return `<p>${p.replace(/\n/g, '<br>')}</p>`;
                 }).filter(p => p.length > 0).join('\n');
 
-                logSideBySide('📝 Manual markdown processing completed:', html.substring(0, 150));
+                // Manual processing complete
             }
 
             // 🔧 FIX: EasyMDE's markdown processor wraps image markdown in <p> tags instead of converting to <img>
             // Let's convert any wrapped markdown image syntax to actual <img> tags
             if (html) {
-                logSideBySide('🔧 Checking for wrapped markdown images in HTML:', html.substring(0, 200));
+                // Check for wrapped markdown images
 
                 // Convert markdown images that are wrapped in <p> tags to actual <img> tags
                 html = html.replace(/<p>!\[([^\]]*)\]\(([^)]+)\)(\{[^}]*\})?<\/p>/g, function (match, alt, src, options) {
@@ -143,7 +140,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     return `<img src="${src}" alt="${alt}" />`;
                 });
 
-                logSideBySide('🔧 After markdown image conversion:', html.substring(0, 200));
+                // Markdown image conversion complete
             }
 
             // Process image URLs if we got HTML content
