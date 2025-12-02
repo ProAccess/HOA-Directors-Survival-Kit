@@ -1,0 +1,1215 @@
+<?php
+
+namespace HOAKit;
+
+use Symfony\Component\ExpressionLanguage\ExpressionLanguage;
+use Symfony\Component\ExpressionLanguage\SyntaxError;
+use HOAKit\ErrorMessages;
+
+/**
+ * Template Expression Handler using Symfony ExpressionLanguage
+                                    // 🌟 UNIVERSAL SMART CONTEXT: Add enhanced context for ALL error types
+                    error_log("🌟 PROCESS TEMPLATE: About to find error position in content of length " . strlen($content));
+                    error_log("🌟 PROCESS TEMPLATE: Error message: " . substr($result['error'], 0, 100));
+                    error_log("🌟 PROCESS TEMPLATE: Expression: " . substr($expressionText, 0, 100) . "...");
+                    
+                    $errorPosition = $this->findErrorPositionInContent($content, $errorData, $result['error']);   // 🌟 UNIVERSAL SMART CONTEXT: Add enhanced context for ALL error types
+                    error_log("🌟 PROCESS TEMPLATE: About to find error position in content of length " . strlen($content));
+                    error_log("🌟 PROCESS TEMPLATE: Error message: " . substr($result['error'], 0, 100));
+                    error_log("🌟 PROCESS TEMPLATE: Expression: " . substr($expressionText, 0, 100) . "...");
+                    
+                    $errorPosition = $this->findErrorPositionInContent($content, $errorData, $result['error']);
+                    if ($errorPosition !== false) {
+                        error_log("🌟 PROCESS TEMPLATE: Adding universal smart context at position {$errorPosition}");
+                        $smartContext = $this->getUniversalSmartContext($content, $errorPosition, 150);
+                        $errorData['contextBefore'] = $smartContext['contextBefore'];
+                        $errorData['contextAfter'] = $smartContext['contextAfter'];
+                        error_log("🎯 UNIVERSAL CONTEXT RESULT: before='" . substr($smartContext['contextBefore'], -30) . "' after='" . substr($smartContext['contextAfter'], 0, 30) . "'");
+                    }JavaScript eval() with secure, author-friendly expression evaluation
+ *
+ * 📝 TEMPLATE AUTHOR GUIDANCE:
+ * Use '+' operator for ALL string concatenation in templates.
+ * The system intelligently handles conversion while preserving mathematical operations:
+ *   • {"Hello " + assn_name} → string concatenation
+ *   • {3 + 2} → mathematical addition (= 5)
+ *   • Works consistently across Symfony and JavaScript evaluation levels
+ */
+class TemplateExpressionHandler
+{
+    private $expressionLanguage;
+    private $availableVariables = [];
+    private $availableFunctions = [];
+    private $currentTemplateDir = '';
+    private $includedFiles = []; // Track files included with includeOnce/requireOnce
+
+    public function __construct()
+    {
+        $this->expressionLanguage = new ExpressionLanguage();
+        $this->registerCustomFunctions();
+    }
+
+    /**
+     * Register all custom functions used in HOA templates
+     */
+    private function registerCustomFunctions()
+    {
+        // numberToWords function - converts numbers to English words
+        $this->expressionLanguage->register(
+            'numberToWords',
+            function ($str) {
+                return sprintf('numberToWords(%s)', $str);
+            },
+            function ($arguments, $number) {
+                return $this->numberToWords($number);
+            }
+        );
+        $this->availableFunctions[] = 'numberToWords';
+
+        // yearsSince function - calculates years since a given year
+        $this->expressionLanguage->register(
+            'yearsSince',
+            function ($str) {
+                return sprintf('yearsSince(%s)', $str);
+            },
+            function ($arguments, $year) {
+                return $this->yearsSince($year);
+            }
+        );
+        $this->availableFunctions[] = 'yearsSince';
+
+        // pluralize function - handles singular/plural forms
+        $this->expressionLanguage->register(
+            'pluralize',
+            function ($count, $singular, $plural = null) {
+                return sprintf('pluralize(%s, %s, %s)', $count, $singular, $plural ?? 'null');
+            },
+            function ($arguments, $count, $singular, $plural = null) {
+                return $this->pluralize($count, $singular, $plural);
+            }
+        );
+        $this->availableFunctions[] = 'pluralize';
+
+        // conditionalPlural function - advanced plural handling with format options
+        $this->expressionLanguage->register(
+            'conditionalPlural',
+            function ($fieldname, $format, $word, $post = '""') {
+                return sprintf('conditionalPlural(%s, %s, %s, %s)', $fieldname, $format, $word, $post);
+            },
+            function ($arguments, $fieldname, $format, $word, $post = '') {
+                return $this->conditionalPlural($fieldname, $format, $word, $post);
+            }
+        );
+        $this->availableFunctions[] = 'conditionalPlural';
+
+        // upperCase function - converts text to uppercase
+        $this->expressionLanguage->register(
+            'upperCase',
+            function ($str) {
+                return sprintf('upperCase(%s)', $str);
+            },
+            function ($arguments, $text) {
+                return $this->upperCase($text);
+            }
+        );
+        $this->availableFunctions[] = 'upperCase';
+
+        // lowerCase function - converts text to lowercase
+        $this->expressionLanguage->register(
+            'lowerCase',
+            function ($str) {
+                return sprintf('lowerCase(%s)', $str);
+            },
+            function ($arguments, $text) {
+                return $this->lowerCase($text);
+            }
+        );
+        $this->availableFunctions[] = 'lowerCase';
+
+        // titleCase function - converts text to title case
+        $this->expressionLanguage->register(
+            'titleCase',
+            function ($str) {
+                return sprintf('titleCase(%s)', $str);
+            },
+            function ($arguments, $text) {
+                return $this->titleCase($text);
+            }
+        );
+        $this->availableFunctions[] = 'titleCase';
+
+        // let function - runtime variable assignment
+        // Note: This stores variables in $this->availableVariables for use in subsequent expressions
+        $handler = $this; // Capture $this for use in closure
+        $this->expressionLanguage->register(
+            'let',
+            function ($varName, $value) {
+                return sprintf('let(%s, %s)', $varName, $value);
+            },
+            function ($arguments, $varName, $value) use ($handler) {
+                // Store variable in the handler's availableVariables array for subsequent expressions
+                $handler->availableVariables[$varName] = $value;
+                error_log("📝 let(): Created Symfony variable '$varName' = '$value'");
+                return ''; // Return empty string (variable assignment doesn't produce output)
+            }
+        );
+        $this->availableFunctions[] = 'let';
+
+        // commafy function - format numbers with thousand separators
+        $this->expressionLanguage->register(
+            'commafy',
+            function ($num) {
+                return sprintf('commafy(%s)', $num);
+            },
+            function ($arguments, $num) {
+                if (!is_numeric($num)) {
+                    return $num; // Return as-is if not numeric
+                }
+                return number_format((float)$num, 0, '.', ',');
+            }
+        );
+        $this->availableFunctions[] = 'commafy';
+
+        // monthify function - converts number to month (1-12) with optional spelling
+        $this->expressionLanguage->register(
+            'monthify',
+            function ($n, $spelled = 'false') {
+                return sprintf('monthify(%s, %s)', $n, $spelled);
+            },
+            function ($arguments, $n, $spelled = false) {
+                // Convert to 1-12 range using modulo arithmetic
+                $monthNum = ((intval($n) - 1) % 12) + 1;
+
+                if (!$spelled) {
+                    return $monthNum;
+                }
+
+                $months = [
+                    'January',
+                    'February',
+                    'March',
+                    'April',
+                    'May',
+                    'June',
+                    'July',
+                    'August',
+                    'September',
+                    'October',
+                    'November',
+                    'December'
+                ];
+                return $months[$monthNum - 1];
+            }
+        );
+        $this->availableFunctions[] = 'monthify';
+
+        // monthNum function - converts month name to number (1-12)
+        $this->expressionLanguage->register(
+            'monthNum',
+            function ($month) {
+                return sprintf('(int)monthNum(%s)', $month);
+            },
+            function ($arguments, $month) {
+                // Convert month name to number (1-12) - returns integer
+                $months = [
+                    'january',
+                    'february',
+                    'march',
+                    'april',
+                    'may',
+                    'june',
+                    'july',
+                    'august',
+                    'september',
+                    'october',
+                    'november',
+                    'december'
+                ];
+                $monthLower = strtolower(trim(strval($month)));
+                $index = array_search($monthLower, $months, true);
+                if ($index === false) {
+                    return 0; // Return 0 for invalid month instead of null
+                }
+                $result = $index + 1;
+                return (int)$result;
+            }
+        );
+        $this->availableFunctions[] = 'monthNum';
+
+        // number function - explicit number conversion
+        $this->expressionLanguage->register(
+            'number',
+            function ($value) {
+                return sprintf('number(%s)', $value);
+            },
+            function ($arguments, $value) {
+                $num = is_numeric($value) ? (float)$value : 0;
+                return $num;
+            }
+        );
+        $this->availableFunctions[] = 'number';
+
+        // lengthOf function - returns the length of a field's value
+        $this->expressionLanguage->register(
+            'lengthOf',
+            function ($str) {
+                return sprintf('lengthOf(%s)', $str);
+            },
+            function ($arguments, $value) {
+                return $this->lengthOf($value);
+            }
+        );
+        $this->availableFunctions[] = 'lengthOf';
+
+        // valueExists function - checks if a field has a legitimate value
+        $this->expressionLanguage->register(
+            'valueExists',
+            function ($str) {
+                return sprintf('valueExists(%s)', $str);
+            },
+            function ($arguments, $value) {
+                return !empty($value);
+            }
+        );
+        $this->availableFunctions[] = 'valueExists';
+
+        // contains function - checks if a field contains a specific string
+        $this->expressionLanguage->register(
+            'contains',
+            function ($str, $searchStr) {
+                return sprintf('contains(%s, %s)', $str, $searchStr);
+            },
+            function ($arguments, $haystack, $needle) {
+                return stripos((string)$haystack, (string)$needle) !== false;
+            }
+        );
+        $this->availableFunctions[] = 'contains';
+
+        // ifThen function - clean conditional logic without ternary operator syntax issues
+        // Usage: ifThen(condition, valueIfTrue, valueIfFalse = "")
+        // Example: ifThen(zip > 94000, "Northern CA", "Southern CA")
+        // Example with default: ifThen(zip > 94000, "Northern CA") - returns "" if false
+        // Supports nesting: ifThen(test1, ifThen(test2, "A", "B"), "C")
+        $this->expressionLanguage->register(
+            'ifThen',
+            function ($condition, $trueValue, $falseValue = '""') {
+                return sprintf('(%s ? %s : %s)', $condition, $trueValue, $falseValue);
+            },
+            function ($arguments, $condition, $trueValue, $falseValue = '') {
+                return $condition ? $trueValue : $falseValue;
+            }
+        );
+        $this->availableFunctions[] = 'ifThen';
+
+        // include function - includes the contents of a file
+        $this->expressionLanguage->register(
+            'include',
+            function ($str) {
+                return sprintf('include(%s)', $str);
+            },
+            function ($arguments, $filename) {
+                return $this->includeFile($filename);
+            }
+        );
+        $this->availableFunctions[] = 'include';
+
+        // includeOnce function - includes file only once, silent if not found
+        $this->expressionLanguage->register(
+            'includeOnce',
+            function ($str) {
+                return sprintf('includeOnce(%s)', $str);
+            },
+            function ($arguments, $filename) {
+                return $this->includeOnceFile($filename);
+            }
+        );
+        $this->availableFunctions[] = 'includeOnce';
+
+        // require function - includes file always, error if not found
+        $this->expressionLanguage->register(
+            'require',
+            function ($str) {
+                return sprintf('require(%s)', $str);
+            },
+            function ($arguments, $filename) {
+                return $this->requireFile($filename);
+            }
+        );
+        $this->availableFunctions[] = 'require';
+
+        // requireOnce function - includes file only once, error if not found
+        $this->expressionLanguage->register(
+            'requireOnce',
+            function ($str) {
+                return sprintf('requireOnce(%s)', $str);
+            },
+            function ($arguments, $filename) {
+                return $this->requireOnceFile($filename);
+            }
+        );
+        $this->availableFunctions[] = 'requireOnce';
+    }
+
+    /**
+     * Set the current template directory for relative include() path resolution
+     */
+    public function setTemplateDirectory(string $dir): void
+    {
+        $this->currentTemplateDir = $dir;
+    }
+
+    /**
+     * Evaluate a template expression with enhanced error handling
+     */
+    public function evaluate(string $expression, array $variables = []): array
+    {
+        // Merge provided variables with any runtime variables created by let()
+        $this->availableVariables = array_merge($this->availableVariables, $variables);
+
+        try {
+            $result = $this->expressionLanguage->evaluate($expression, $this->availableVariables);
+            return [
+                'success' => true,
+                'result' => $result,
+                'expression' => $expression,
+                'error' => null
+            ];
+        } catch (SyntaxError $e) {
+            return [
+                'success' => false,
+                'result' => null,
+                'expression' => $expression,
+                'error' => $this->formatErrorForAuthors($e, $expression, $this->availableVariables)
+            ];
+        } catch (\Exception $e) {
+            return [
+                'success' => false,
+                'result' => null,
+                'expression' => $expression,
+                'error' => $this->formatGenericErrorForAuthors($e, $expression, $this->availableVariables)
+            ];
+        }
+    }
+
+    /**
+     * Process template content with expressions (replaces your current evalExpressions)
+     */
+    public function processTemplate(string $content, array $variables = []): array
+    {
+        $this->availableVariables = $variables;
+        $errors = [];
+        $processedContent = $content;
+
+        // Match expressions using {expression} syntax instead of ${expression}
+        $pattern = '/\{([^}]+)\}/';
+        $matches = [];
+
+        if (preg_match_all($pattern, $content, $matches, PREG_OFFSET_CAPTURE)) {
+            // Process matches in reverse order to maintain positions
+            $matchesReversed = array_reverse(array_map(null, $matches[0], $matches[1]));
+
+            foreach ($matchesReversed as $index => [$fullMatch, $expression]) {
+                [$fullText, $position] = $fullMatch;
+                [$expressionText, $exprPosition] = $expression;
+
+                // Use $this->availableVariables which includes let() created variables
+                $result = $this->evaluate($expressionText, $this->availableVariables);
+
+                if ($result['success']) {
+                    // Replace the expression with the evaluated result
+                    $processedContent = substr_replace($processedContent, $result['result'], $position, strlen($fullText));
+                    error_log("✅ PROCESS TEMPLATE: Successfully evaluated expression: " . substr($expressionText, 0, 50));
+                } else {
+                    error_log("🚨 PROCESS TEMPLATE: Expression failed: " . substr($expressionText, 0, 50));
+                    error_log("🚨 PROCESS TEMPLATE: Error: " . $result['error']);
+
+                    // Keep original expression and record error
+                    $errorData = [
+                        'expression' => $expressionText,
+                        'fullMatch' => $fullText,
+                        'position' => $position,
+                        'error' => $result['error'],
+                        'index' => count($errors) + 1
+                    ];
+
+                    // � UNIVERSAL SMART CONTEXT: Add enhanced context for ALL error types
+                    $errorPosition = $this->findErrorPositionInContent($content, $errorData, $result['error']);
+                    if ($errorPosition !== false) {
+                        error_log("� PROCESS TEMPLATE: Adding universal smart context at position {$errorPosition}");
+                        $smartContext = $this->getUniversalSmartContext($content, $errorPosition, 150);
+                        $errorData['contextBefore'] = $smartContext['contextBefore'];
+                        $errorData['contextAfter'] = $smartContext['contextAfter'];
+                        error_log("🎯 UNIVERSAL CONTEXT RESULT: before='" . substr($smartContext['contextBefore'], -30) . "' after='" . substr($smartContext['contextAfter'], 0, 30) . "'");
+                    } else {
+                        error_log("🚨 PROCESS TEMPLATE: Could not determine error position for smart context");
+                    }
+
+                    $errors[] = $errorData;
+                }
+            }
+        }
+
+        return [
+            'processedContent' => $processedContent,
+            'originalContent' => $content,
+            'errors' => $errors,
+            'errorCount' => count($errors),
+            'hasErrors' => count($errors) > 0
+        ];
+    }
+
+    /**
+     * Format Symfony syntax errors for template authors
+     */
+    private function formatErrorForAuthors(SyntaxError $e, string $expression, array $variables): string
+    {
+        $message = $e->getMessage();
+
+        // Apply error pattern translation first
+        $translatedMessage = $this->applyErrorPatternTranslation($message);
+        if ($translatedMessage !== $message) {
+            // Pattern translation was applied, return the author-friendly message
+            return $translatedMessage;
+        }
+
+        // Extract position information if available
+        $position = '';
+        $locationContext = '';
+        if (preg_match('/around position (\d+)/', $message, $matches)) {
+            $pos = (int)$matches[1];
+            $position = " at character {$pos}";
+
+            // 🎯 SMART CONTEXT: Use sentence boundary detection for valueOf errors
+            $contextBefore = '';
+            $contextAfter = '';
+            $isValueOfError = strpos($message, 'valueOf') !== false;
+
+            if ($isValueOfError) {
+                error_log("🎯 SYMFONY SMART CONTEXT: Found valueOf error at position {$pos}");
+
+                // 🔧 POSITION MAPPING FIX: Symfony expression uses ~ while original uses +
+                // Find valueOf in the original expression to get correct position
+                $valueOfPosition = strpos($expression, 'valueOf(');
+                if ($valueOfPosition !== false) {
+                    $correctedPos = $valueOfPosition;
+                    error_log("🔧 POSITION CORRECTION: Original pos {$pos} → corrected pos {$correctedPos} by finding 'valueOf(' in original expression");
+                } else {
+                    $correctedPos = $pos;
+                    error_log("🔧 POSITION CORRECTION: valueOf not found in original expression, using original pos {$pos}");
+                }
+
+                // Search backwards for sentence boundary (period + space) from corrected position
+                $searchStart = max(0, $correctedPos - 300);
+                $searchText = substr($expression, $searchStart, $correctedPos - $searchStart);
+                $lastPeriodPos = strrpos($searchText, '. ');
+
+                if ($lastPeriodPos !== false) {
+                    $sentenceStart = $searchStart + $lastPeriodPos + 2; // +2 to skip ". "
+                    $maxLength = 150;
+                    $actualLength = min($maxLength, $correctedPos - $sentenceStart);
+                    $contextBefore = substr($expression, $sentenceStart, $actualLength);
+                    error_log("🎯 SYMFONY SMART CONTEXT: Using sentence boundary context from corrected position: '{$contextBefore}'");
+                } else {
+                    // Fallback to simple context if no sentence boundary found
+                    $beforePos = max(0, $correctedPos - 50);
+                    $contextBefore = substr($expression, $beforePos, $correctedPos - $beforePos);
+                    error_log("🎯 SYMFONY SMART CONTEXT: No sentence boundary, using fallback context from corrected position");
+                }
+
+                // For valueOf errors, after context is less important, keep it short
+                $contextAfter = substr($expression, $pos, 20);
+            } else {
+                // Original logic for non-valueOf errors
+                $beforePos = max(0, $pos - 15);
+                $afterPos = min(strlen($expression), $pos + 15);
+                $contextBefore = substr($expression, $beforePos, $pos - $beforePos);
+                $contextAfter = substr($expression, $pos, $afterPos - $pos);
+            }
+
+            // Highlight the problematic character/area with visual emphasis
+            $problemChar = substr($expression, $pos, 1);
+            $highlightedChar = "<span style='background-color: #ffb3ba; padding: 2px 4px; border-radius: 3px; font-weight: bold;'>{$problemChar}</span>";
+            $locationContext = "\n📍 Exact location in your expression:\n" .
+                "   ...{$contextBefore}{$highlightedChar}{$contextAfter}...";
+        }
+
+        // Handle "Unexpected token" errors with author-friendly language
+        if (strpos($message, 'Unexpected token') !== false) {
+            // Extract the problematic token
+            if (preg_match("/Unexpected token '([^']+)'/", $message, $matches)) {
+                $token = $matches[1];
+
+                // Provide specific guidance based on the token
+                $guidance = $this->getTokenGuidance($token, $expression);
+
+                return "❌ Extra Character Found: '{$token}'{$position}\n" .
+                    "💡 {$guidance}\n" .
+                    "🔍 Look for unmatched parentheses, brackets, or extra punctuation{$locationContext}";
+            }
+
+            // Generic unexpected token handling
+            return "❌ Unexpected Character Found{$position}\n" .
+                "💡 There's an extra or misplaced character in your expression\n" .
+                "🔍 Check for unmatched parentheses ( ), brackets [ ], or extra punctuation{$locationContext}";
+        }
+
+        // Handle different types of syntax errors with user-friendly messages
+        if (strpos($message, 'Variable') !== false && strpos($message, 'is not defined') !== false) {
+            if (preg_match('/Variable "([^"]+)" is not defined/', $message, $matches)) {
+                $varName = $matches[1];
+                $availableVars = array_keys($variables);
+                return ErrorMessages::getVariableError($varName, $availableVars) . $locationContext;
+            }
+        }
+
+        if (strpos($message, 'Unknown function') !== false) {
+            if (preg_match('/Unknown function "([^"]+)"/', $message, $matches)) {
+                $funcName = $matches[1];
+                return ErrorMessages::getFunctionError($funcName, $this->availableFunctions) . $locationContext;
+            }
+        }
+
+        if (strpos($message, 'expected') !== false) {
+            return ErrorMessages::getSyntaxError('missing_character', [
+                'DETAILS' => $message
+            ]) . $locationContext;
+        }
+
+        // Generic syntax error with helpful context
+        return ErrorMessages::getSyntaxError('generic_error', [
+            'DETAILS' => $message,
+            'EXPRESSION' => $expression
+        ]) . $locationContext;
+    }
+
+    /**
+     * Apply error pattern translation from template-error-messages.json
+     */
+    private function applyErrorPatternTranslation(string $message): string
+    {
+        // Load error patterns from JSON
+        $jsonPath = __DIR__ . '/template-error-messages.json';
+        if (!file_exists($jsonPath)) {
+            return $message; // No translation file, return original
+        }
+
+        $json = file_get_contents($jsonPath);
+        $config = json_decode($json, true);
+
+        if (!isset($config['error_patterns'])) {
+            return $message; // No error patterns defined
+        }
+
+        // Define pattern priority order - more specific patterns first
+        $patternOrder = [
+            'parameter_pattern',  // Most specific - exact function parameter errors
+            'unexpected_identifier', // Specific - identifier errors in ternary context
+            'ternary_operator'    // General - ternary operator structure errors
+        ];
+
+        // Check patterns in priority order
+        foreach ($patternOrder as $patternKey) {
+            if (!isset($config['error_patterns'][$patternKey])) {
+                continue;
+            }
+
+            $patternData = $config['error_patterns'][$patternKey];
+            if (isset($patternData['pattern'])) {
+                // Use regex matching for pattern detection
+                if (preg_match('/' . $patternData['pattern'] . '/i', $message)) {
+                    // Pattern matches - return the author-friendly message
+                    return $patternData['message'];
+                }
+            }
+        }
+
+        // Check any remaining patterns not in the priority list
+        foreach ($config['error_patterns'] as $patternKey => $patternData) {
+            if (in_array($patternKey, $patternOrder)) {
+                continue; // Already checked
+            }
+
+            if (isset($patternData['pattern'])) {
+                if (preg_match('/' . $patternData['pattern'] . '/i', $message)) {
+                    return $patternData['message'];
+                }
+            }
+        }
+
+        return $message; // No pattern matched, return original
+    }
+
+    /**
+     * Public interface for translating JavaScript error messages
+     * Used by AJAX endpoint to provide unified error translation
+     */
+    public function translateErrorForJavaScript(string $message): string
+    {
+        return $this->applyErrorPatternTranslation($message);
+    }
+
+    /**
+     * Provide specific guidance based on the unexpected token
+     */
+    private function getTokenGuidance(string $token, string $expression): string
+    {
+        return ErrorMessages::getTokenGuidance($token, true);
+    }
+
+    /**
+     * Format generic errors for template authors
+     */
+    private function formatGenericErrorForAuthors(\Exception $e, string $expression, array $variables): string
+    {
+        return "❌ Expression Error: {$e->getMessage()}\n" .
+            "🔍 Expression: {$expression}";
+    }
+
+    /**
+     * Implementation of numberToWords function (simplified version)
+     */
+    private function numberToWords(int $number): string
+    {
+        if ($number < 0) return 'negative ' . $this->numberToWords(-$number);
+        if ($number == 0) return 'zero';
+
+        $words = [
+            '',
+            'one',
+            'two',
+            'three',
+            'four',
+            'five',
+            'six',
+            'seven',
+            'eight',
+            'nine',
+            'ten',
+            'eleven',
+            'twelve',
+            'thirteen',
+            'fourteen',
+            'fifteen',
+            'sixteen',
+            'seventeen',
+            'eighteen',
+            'nineteen',
+            'twenty'
+        ];
+
+        if ($number <= 20) return $words[$number];
+        if ($number < 100) {
+            $tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+            return $tens[intval($number / 10)] . ($number % 10 ? '-' . $words[$number % 10] : '');
+        }
+
+        return (string)$number; // Fallback for larger numbers
+    }
+
+    /**
+     * Implementation of yearsSince function
+     */
+    private function yearsSince($year): int
+    {
+        if (is_string($year) && strlen($year) === 4) {
+            $year = (int)$year;
+        }
+        return date('Y') - $year;
+    }
+
+    /**
+     * Implementation of lengthOf function
+     * Modern syntax only: lengthOf(field_value) - field value is passed directly
+     */
+    private function lengthOf($value)
+    {
+        // Check if this looks like a quoted field name (legacy syntax)
+        if (is_string($value) && isset($this->availableVariables[$value])) {
+            throw new \Exception("❌ Quoted Field Reference Error\n💡 Use lengthOf({$value}) instead of lengthOf(\"{$value}\")\n🔄 Modern syntax passes the field value directly, not the field name in quotes.");
+        }
+
+        // Modern syntax: use the value directly (field value was passed)
+        $stringValue = (string)$value;
+        return strlen($stringValue);
+    }
+    /**
+     * Implementation of valueExists function
+     * Modern syntax only: valueExists(field_value) - field value is passed directly
+     */
+    private function valueExists($value): bool
+    {
+        // Check if this looks like a quoted field name (legacy syntax)
+        if (is_string($value) && isset($this->availableVariables[$value])) {
+            throw new \Exception("❌ Quoted Field Reference Error\n💡 Use valueExists({$value}) instead of valueExists(\"{$value}\")\n🔄 Modern syntax passes the field value directly, not the field name in quotes.");
+        }
+
+        // Modern syntax: check the value directly (field value was passed)
+        return !empty($value);
+    }
+
+    /**
+     * Implementation of contains function
+     * Modern syntax: contains(field_value, "search_text") - field value is passed directly
+     */
+    private function contains($haystack, $needle): bool
+    {
+        // Check if first parameter looks like a quoted field name (legacy syntax)
+        if (is_string($haystack) && isset($this->availableVariables[$haystack])) {
+            throw new \Exception("❌ Quoted Field Reference Error\n💡 Use contains({$haystack}, \"{$needle}\") instead of contains(\"{$haystack}\", \"{$needle}\")\n🔄 Modern syntax passes the field value directly as the first parameter.");
+        }
+
+        // Case-insensitive search (like JavaScript implementation)
+        return stripos((string)$haystack, (string)$needle) !== false;
+    }
+
+    /**
+     * Implementation of pluralize function
+     */
+    private function pluralize(int $count, string $singular, ?string $plural = null): string
+    {
+        if ($count === 1) return $singular;
+        return $plural ?? $singular . 's';
+    }
+
+    /**
+     * Implementation of conditionalPlural function
+     * Matches JavaScript implementation in profiler_form.php
+     */
+    private function conditionalPlural(string $fieldname, int $format, string $word, string $post = ''): string
+    {
+        try {
+            // Get the numeric value from the field
+            $num = (int)($this->availableVariables[$fieldname] ?? 0);
+
+            if (!$num) {
+                return ''; // Return empty string if no items
+            }
+
+            // Add 's' if number is greater than 1
+            $result = $num > 1 ? $word . 's' : $word;
+
+            // Include number if format is not 0
+            if ($format) {
+                if ($format === 2) {
+                    // Use numberToWords for format 2
+                    $result = $this->numberToWords($num) . ' ' . $result;
+                } else {
+                    // Include raw number for format 1
+                    $result = $num . ' ' . $result;
+                }
+                $result = $result . $post; // Add post string
+            }
+
+            return $result;
+        } catch (\Exception $e) {
+            error_log("Cannot determine if plural is needed for field '$fieldname': " . $e->getMessage());
+            return '';
+        }
+    }
+
+    /**
+     * Implementation of upperCase function
+     */
+    private function upperCase(string $text): string
+    {
+        return strtoupper($text);
+    }
+
+    /**
+     * Implementation of lowerCase function
+     */
+    private function lowerCase(string $text): string
+    {
+        return strtolower($text);
+    }
+
+    /**
+     * Implementation of titleCase function
+     */
+    private function titleCase(string $text): string
+    {
+        // Convert to lowercase first, then capitalize significant words
+        $text = strtolower($text);
+
+        // List of words that should not be capitalized (articles, prepositions, conjunctions)
+        $lowercaseWords = [
+            'a',
+            'an',
+            'and',
+            'as',
+            'at',
+            'but',
+            'by',
+            'for',
+            'if',
+            'in',
+            'is',
+            'nor',
+            'of',
+            'on',
+            'or',
+            'the',
+            'to',
+            'up',
+            'yet',
+            'with',
+            'from',
+            'into',
+            'onto',
+            'upon',
+            'over',
+            'under',
+            'above',
+            'below',
+            'across',
+            'through',
+            'during',
+            'before',
+            'after',
+            'until',
+            'while',
+            'since'
+        ];
+
+        // Split into words and process each
+        $words = preg_split('/(\s+)/', $text, -1, PREG_SPLIT_DELIM_CAPTURE);
+
+        for ($i = 0; $i < count($words); $i++) {
+            $word = trim($words[$i]);
+
+            // Skip if it's just whitespace
+            if (empty($word) || ctype_space($words[$i])) {
+                continue;
+            }
+
+            // Always capitalize first and last words, regardless of type
+            if ($i === 0 || $i === count($words) - 1) {
+                $words[$i] = ucfirst($words[$i]);
+            }
+            // For middle words, check if they should remain lowercase
+            else if (in_array($word, $lowercaseWords)) {
+                $words[$i] = $word; // Keep lowercase
+            }
+            // Capitalize significant words
+            else {
+                $words[$i] = ucfirst($words[$i]);
+            }
+        }
+
+        return implode('', $words);
+    }
+
+    /**
+     * Include file contents - uses centralized path resolution from config.php
+     * Supports relative paths like ../OtherTemplate/file.md from current template directory
+     * Normal mode: /publications/authors/[author_ID]/templates/[document_id]/[document_name]
+     * Author mode: /authorfiles/[author_ID]/templates/[document_id]/[document_name]
+     */
+    private function includeFile(string $filename): string
+    {
+        try {
+            // Load config.php for centralized path resolution
+            $configPath = dirname(__DIR__) . '/docs_factory/config.php';
+            require_once $configPath;
+
+            // Use centralized include file finder from config.php with current template directory
+            $result = findIncludeFile($filename, $this->currentTemplateDir);
+
+            if ($result['found']) {
+                error_log("Successfully included file from: {$result['path']}");
+                return $result['content'];
+            } else {
+                error_log("Include file not found: {$result['error']}");
+                return "[Error: File not found - {$filename}]";
+            }
+        } catch (\Exception $e) {
+            error_log("Exception in includeFile: " . $e->getMessage());
+            return "[Error: File access denied - {$filename}]";
+        }
+    }
+
+    private function includeOnceFile(string $filename): string
+    {
+        try {
+            // Load config.php for centralized path resolution
+            $configPath = dirname(__DIR__) . '/docs_factory/config.php';
+            require_once $configPath;
+
+            // Get the resolved path for tracking
+            $result = findIncludeFile($filename, $this->currentTemplateDir);
+
+            if (!$result['found']) {
+                error_log("includeOnce: File not found (silent): {$filename}");
+                return ''; // Silent failure for includeOnce
+            }
+
+            $fullPath = $result['path'];
+
+            // Check if already included
+            if (in_array($fullPath, $this->includedFiles)) {
+                error_log("includeOnce: File already included, skipping: {$filename}");
+                return ''; // Return empty string
+            }
+
+            // Mark as included
+            $this->includedFiles[] = $fullPath;
+
+            error_log("includeOnce: Successfully included file from: {$fullPath}");
+            return $result['content'];
+        } catch (\Exception $e) {
+            error_log("includeOnce: Exception - {$e->getMessage()}");
+            return ''; // Silent failure for includeOnce
+        }
+    }
+
+    private function requireFile(string $filename): string
+    {
+        try {
+            // Load config.php for centralized path resolution
+            $configPath = dirname(__DIR__) . '/docs_factory/config.php';
+            require_once $configPath;
+
+            // Use centralized include file finder from config.php with current template directory
+            $result = findIncludeFile($filename, $this->currentTemplateDir);
+
+            if ($result['found']) {
+                error_log("require: Successfully included file from: {$result['path']}");
+                return $result['content'];
+            } else {
+                $errorMsg = "[ERROR: Required file not found - {$filename}]";
+                error_log("require: {$errorMsg}");
+                return $errorMsg; // Return error in output
+            }
+        } catch (\Exception $e) {
+            $errorMsg = "[ERROR: Required file access denied - {$filename}]";
+            error_log("require: Exception - " . $e->getMessage());
+            return $errorMsg; // Return error in output
+        }
+    }
+
+    private function requireOnceFile(string $filename): string
+    {
+        try {
+            // Load config.php for centralized path resolution
+            $configPath = dirname(__DIR__) . '/docs_factory/config.php';
+            require_once $configPath;
+
+            // Get the resolved path for tracking
+            $result = findIncludeFile($filename, $this->currentTemplateDir);
+
+            if (!$result['found']) {
+                $errorMsg = "[ERROR: Required file not found - {$filename}]";
+                error_log("requireOnce: {$errorMsg}");
+                return $errorMsg; // Return error in output
+            }
+
+            $fullPath = $result['path'];
+
+            // Check if already included
+            if (in_array($fullPath, $this->includedFiles)) {
+                error_log("requireOnce: File already included, skipping: {$filename}");
+                return ''; // Return empty string
+            }
+
+            // Mark as included
+            $this->includedFiles[] = $fullPath;
+
+            error_log("requireOnce: Successfully included file from: {$fullPath}");
+            return $result['content'];
+        } catch (\Exception $e) {
+            $errorMsg = "[ERROR: Required file access denied - {$filename}]";
+            error_log("requireOnce: Exception - " . $e->getMessage());
+            return $errorMsg; // Return error in output
+        }
+    }
+
+    /**
+     * Reset the included files registry (called at start of each evaluation)
+     */
+    public function resetIncludedFiles(): void
+    {
+        $this->includedFiles = [];
+        error_log("Include registry reset");
+    }
+
+    /**
+     * Get available variables for help messages
+     */
+    public function getAvailableVariables(): array
+    {
+        return array_keys($this->availableVariables);
+    }
+
+    /**
+     * Get available functions for help messages
+     */
+    public function getAvailableFunctions(): array
+    {
+        return $this->availableFunctions;
+    }
+
+    /**
+     * Find error position in content for universal smart context
+     */
+    private function findErrorPositionInContent(string $content, array $errorData, string $errorMessage): int|false
+    {
+        error_log("🔍 FIND ERROR POSITION: Looking for error in content, message: " . substr($errorMessage, 0, 100));
+
+        // Extract function name from error message using regex
+        if (preg_match('/The function "([^"]+)" does not exist/', $errorMessage, $matches)) {
+            $functionName = $matches[1];
+            error_log("🔍 FIND ERROR POSITION: Extracted function name: {$functionName}");
+
+            // Look for the function call in content
+            $position = strpos($content, $functionName . '(');
+            if ($position !== false) {
+                error_log("🎯 FIND ERROR POSITION: Found {$functionName} at position {$position}");
+                return $position;
+            }
+
+            // Also try without parentheses in case it's a variable reference
+            $position = strpos($content, $functionName);
+            if ($position !== false) {
+                error_log("🎯 FIND ERROR POSITION: Found {$functionName} (variable) at position {$position}");
+                return $position;
+            }
+        }
+
+        // Try other common error patterns
+        if (preg_match('/Variable "([^"]+)" is not defined/', $errorMessage, $matches)) {
+            $variableName = $matches[1];
+            error_log("🔍 FIND ERROR POSITION: Looking for undefined variable: {$variableName}");
+
+            $position = strpos($content, $variableName);
+            if ($position !== false) {
+                error_log("🎯 FIND ERROR POSITION: Found variable {$variableName} at position {$position}");
+                return $position;
+            }
+        }
+
+        // Generic search for common function names
+        $commonFunctions = ['valueOf', 'upperCase', 'lowerCase', 'formatCurrency', 'formatDate', 'numberToWords', 'pluralize'];
+        foreach ($commonFunctions as $func) {
+            if (strpos($errorMessage, $func) !== false) {
+                $position = strpos($content, $func . '(');
+                if ($position !== false) {
+                    error_log("🎯 FIND ERROR POSITION: Found {$func} at position {$position}");
+                    return $position;
+                }
+            }
+        }
+
+        // Fallback: look for any template expression braces and use the middle of the first long one
+        if (preg_match_all('/{[^}]+}/', $content, $matches, PREG_OFFSET_CAPTURE)) {
+            // Look for the longest expression (most likely to contain the error)
+            $longestMatch = '';
+            $longestPosition = 0;
+            foreach ($matches[0] as $match) {
+                if (strlen($match[0]) > strlen($longestMatch)) {
+                    $longestMatch = $match[0];
+                    $longestPosition = $match[1];
+                }
+            }
+
+            if ($longestPosition > 0) {
+                // Position at the middle of the expression for better context
+                $position = $longestPosition + (strlen($longestMatch) / 2);
+                error_log("🎯 FIND ERROR POSITION: Found longest template expression at position {$position}");
+                return intval($position);
+            }
+        }
+
+        error_log("🚨 FIND ERROR POSITION: Could not locate error position in content");
+        return false;
+    }
+
+    /**
+     * Universal Smart Context - PHP version matching JavaScript implementation
+     */
+    private function getUniversalSmartContext(string $content, int $errorPosition, int $contextLength = 150): array
+    {
+        error_log("🌟 UNIVERSAL SMART CONTEXT PHP: Processing context at position {$errorPosition}");
+
+        if (empty($content) || $errorPosition < 0) {
+            error_log("❌ Invalid parameters for universal smart context");
+            return ['contextBefore' => '', 'contextAfter' => ''];
+        }
+
+        // Ensure we don't exceed content bounds
+        $safePosition = min($errorPosition, strlen($content));
+
+        // Calculate initial context boundaries
+        $beforeStart = max(0, $safePosition - $contextLength);
+        $afterEnd = min(strlen($content), $safePosition + $contextLength);
+
+        // Extract raw context
+        $contextBefore = substr($content, $beforeStart, $safePosition - $beforeStart);
+        $contextAfter = substr($content, $safePosition, $afterEnd - $safePosition);
+
+        // Smart boundary detection for contextBefore
+        if ($beforeStart > 0) {
+            // Look for sentence boundaries (period, exclamation, question mark followed by space/newline)
+            if (preg_match_all('/[.!?]\s+/', $contextBefore, $matches, PREG_OFFSET_CAPTURE)) {
+                $lastMatch = end($matches[0]);
+                $lastBoundary = $lastMatch[1] + strlen($lastMatch[0]);
+
+                if ($lastBoundary > 0 && $lastBoundary > strlen($contextBefore) * 0.3) {
+                    // Found a good sentence boundary that's not too close to the start
+                    $contextBefore = substr($contextBefore, $lastBoundary);
+                    error_log("✂️ SMART CONTEXT PHP: Trimmed contextBefore at sentence boundary");
+                }
+            } else {
+                // Look for paragraph breaks as secondary boundary
+                $paragraphBreak = strrpos($contextBefore, "\n\n");
+                if ($paragraphBreak !== false && $paragraphBreak > strlen($contextBefore) * 0.3) {
+                    $contextBefore = substr($contextBefore, $paragraphBreak + 2);
+                    error_log("✂️ SMART CONTEXT PHP: Trimmed contextBefore at paragraph boundary");
+                } else {
+                    // Look for single line breaks as tertiary boundary
+                    $lineBreak = strrpos($contextBefore, "\n");
+                    if ($lineBreak !== false && $lineBreak > strlen($contextBefore) * 0.5) {
+                        $contextBefore = substr($contextBefore, $lineBreak + 1);
+                        error_log("✂️ SMART CONTEXT PHP: Trimmed contextBefore at line boundary");
+                    }
+                }
+            }
+        }
+
+        // Smart boundary detection for contextAfter
+        if ($afterEnd < strlen($content)) {
+            // Look for sentence boundaries
+            if (preg_match('/[.!?]\s+/', $contextAfter, $matches, PREG_OFFSET_CAPTURE)) {
+                $match = $matches[0];
+                if ($match[1] < strlen($contextAfter) * 0.7) {
+                    // Found a good sentence boundary that's not too close to the end
+                    $contextAfter = substr($contextAfter, 0, $match[1] + strlen($match[0]) - 1);
+                    error_log("✂️ SMART CONTEXT PHP: Trimmed contextAfter at sentence boundary");
+                }
+            } else {
+                // Look for paragraph breaks as secondary boundary
+                $paragraphBreak = strpos($contextAfter, "\n\n");
+                if ($paragraphBreak !== false && $paragraphBreak < strlen($contextAfter) * 0.7) {
+                    $contextAfter = substr($contextAfter, 0, $paragraphBreak);
+                    error_log("✂️ SMART CONTEXT PHP: Trimmed contextAfter at paragraph boundary");
+                } else {
+                    // Look for single line breaks as tertiary boundary
+                    $lineBreak = strpos($contextAfter, "\n");
+                    if ($lineBreak !== false && $lineBreak < strlen($contextAfter) * 0.5) {
+                        $contextAfter = substr($contextAfter, 0, $lineBreak);
+                        error_log("✂️ SMART CONTEXT PHP: Trimmed contextAfter at line boundary");
+                    }
+                }
+            }
+        }
+
+        // Clean up context - remove leading/trailing whitespace but preserve internal structure
+        $contextBefore = trim($contextBefore);
+        $contextAfter = trim($contextAfter);
+
+        error_log("🎯 UNIVERSAL SMART CONTEXT PHP RESULT: beforeLength=" . strlen($contextBefore) . " afterLength=" . strlen($contextAfter));
+
+        return [
+            'contextBefore' => $contextBefore,
+            'contextAfter' => $contextAfter
+        ];
+    }
+}

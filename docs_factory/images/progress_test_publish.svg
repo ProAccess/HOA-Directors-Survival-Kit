@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210.5 48">
+  <defs>
+    <style>
+      .cls-1 {
+        letter-spacing: -.02399em;
+      }
+
+      .cls-2 {
+        letter-spacing: -.03599em;
+      }
+
+      .cls-3 {
+        fill: #004075;
+      }
+
+      .cls-4 {
+        fill: #fff;
+        font-family: AvenirNextCondensed-DemiBold, 'Avenir Next Condensed';
+        font-size: 24px;
+        font-weight: 300;
+      }
+    </style>
+  </defs>
+  <g>
+    <path class="cls-3" d="M1.65479,47.10596l19.12598-22.48633c.31787-.37354.31787-.92236,0-1.2959L1.70654.89404h188.33154l19.64941,23.10596-19.64941,23.10596H1.65479Z"/>
+    <path class="cls-3" d="M189.57544,1.89383l18.79919,22.10619-18.79919,22.10619H3.8208l17.72156-20.83897c.63525-.74696.63525-1.84435,0-2.59131L3.8692,1.89383h185.70624M-.4812-.13461l-.0188.02844h.04297l-.02417-.02844H-.4812ZM190.5-.10617H-.45703l20.47583,24.07774L-.4812,48.07776l-.0188.02844h191l20.5-24.10619L190.5-.10617h0Z"/>
+  </g>
+  <text class="cls-4" transform="translate(51.40186 32.4624)"><tspan class="cls-2" x="0" y="0">T</tspan><tspan x="8.25586" y="0">est </tspan><tspan class="cls-1" x="39.40723" y="0">P</tspan><tspan x="50.71143" y="0">ublish</tspan></text>
+</svg>

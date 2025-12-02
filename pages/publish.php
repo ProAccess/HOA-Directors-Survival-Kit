@@ -1,0 +1,10111 @@
+<!-- Publish.php included -->
+<script>
+    // Set up authorModeChanged event listener for autofill button and author fields - use a single setup approach
+    function setupPublishAuthorModeListener() {
+        document.addEventListener('authorModeChanged', function(event) {
+            const isAuthorMode = event.detail.isAuthorMode;
+            console.log(`Author mode changed to: ${isAuthorMode ? 'Author' : 'Normal'} mode - will restore appropriate selections`);
+
+            // 🔄 SMART RELOAD: Cache becomes invalid because author/normal modes may show different templates
+            // Force reload to ensure we get the correct template set for the new mode
+            console.log('🎭 Author mode change detected - invalidating cache for mode-specific reload');
+            if (typeof forceReloadTemplates === 'function') {
+                forceReloadTemplates().then(() => {
+                    console.log(`Publications reloaded and ${isAuthorMode ? 'Author' : 'Normal'} mode selections restored`);
+                }).catch(error => {
+                    console.error('Error reloading publications after mode change:', error);
+                });
+            } else if (typeof loadPublicationsForPublishing === 'function') {
+                // Fallback to original function if smart loading not available
+                loadPublicationsForPublishing().then(() => {
+                    console.log(`Publications reloaded and ${isAuthorMode ? 'Author' : 'Normal'} mode selections restored`);
+                }).catch(error => {
+                    console.error('Error reloading publications after mode change:', error);
+                });
+            }
+
+            updateAuthorModeVisibility();
+
+            // Footer system removed - using integrated table row instead
+        });
+    }
+
+    // Set up the event listener when DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupPublishAuthorModeListener);
+    } else {
+        setupPublishAuthorModeListener();
+    }
+</script>
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Publish Documents</title>
+    <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+    <style>
+        .yaml-input {
+            float: left;
+            width: 100%;
+            box-sizing: border-box;
+            /* Important for padding and border calculations */
+            padding: 0px 5px 5px 5px;
+            margin-bottom: 5px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .yaml-checkbox-input {
+            padding: 0px 5px 5px 5px;
+            margin-bottom: 5px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .yaml-label {
+            font-weight: bold;
+            font-size: 12px;
+            color: #333;
+            margin: 5px 0px 3px 0px;
+            line-height: 1em;
+            display: block;
+        }
+
+        #yamlEditorControlsContainer {
+            /* Preserve original inline styles that are constant */
+            background-color: #f8f8f8;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 100%;
+            box-sizing: border-box;
+            /* Important for padding and border calculations */
+            padding-left: 10px;
+            padding-right: 10px;
+
+            /* Animation properties */
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            /* Set initial padding and margin to 0 if they should animate from 0 */
+            padding-top: 0;
+            padding-bottom: 0;
+            margin-top: 0;
+            /* This will animate from 0 to 15px */
+            /* margin-bottom: 0; /* If you want to animate margin-bottom */
+
+            transition: max-height 0.4s ease-out,
+                opacity 0.3s ease-out,
+                padding-top 0.4s ease-out,
+                padding-bottom 0.4s ease-out,
+                margin-top 0.4s ease-out;
+            /* Add margin-bottom to transition if used */
+        }
+
+        #yamlEditorControlsContainer.yaml-form-visible {
+            max-height: 800px;
+            /* Increased to accommodate all author fields and section controls */
+            opacity: 1;
+            /* Restore original padding and margin */
+            padding-top: 10px;
+            padding-bottom: 10px;
+            margin-top: 20px;
+            /* margin-bottom: 10px; /* Example if you had a bottom margin */
+        }
+
+        .publish-format-select {
+            width: 90%;
+            margin-top: 8px;
+            box-sizing: border-box;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        /*         #sectionHdgLabel,
+        #sectionHdgSep,
+        #sectionHdgSize,
+        #sectionHdgStyle {
+            border: 2px solid #666 !important;
+            outline: 1px solid #333;
+            border-radius: 2px;
+        }
+
+        #sectionHdgLabel:disabled,
+        #sectionHdgSep:disabled,
+        #sectionHdgSize:disabled,
+        #sectionHdgStyle:disabled {
+            border: 2px solid #444 !important;
+            outline: 1px solid #222;
+            background-color: #f0f0f0;
+            color: #888;
+        }
+ */
+        /* Make the separator field editable like a combobox */
+        #sectionHdgSep {
+            background-color: white;
+        }
+
+        /* Unified checkbox styling - applies to all YAML checkboxes */
+        .yaml-checkbox-enhanced {
+            border: 2px solid #666 !important;
+            outline: 1px solid #333;
+            border-radius: 2px;
+            background-color: white !important;
+        }
+
+        /* Standard disabled state for most checkboxes */
+        .yaml-checkbox-enhanced:disabled {
+            border: 2px solid #444 !important;
+            outline: 1px solid #222;
+            background-color: #f0f0f0;
+            opacity: 0.7;
+        }
+
+        /* Master control override - never appears disabled */
+        .yaml-checkbox-enhanced.master-control:disabled {
+            border: 2px solid #666 !important;
+            outline: 1px solid #333;
+            background-color: white !important;
+            opacity: 1 !important;
+        }
+
+        /* Theme-aware publication table row borders */
+        .normal-mode #publish_publications_table tbody tr {
+            border-bottom-color: <?php echo $color_dark_norm; ?> !important;
+        }
+
+        .author-mode #publish_publications_table tbody tr {
+            border-bottom-color: <?php echo $color_dark_dev; ?> !important;
+        }
+
+        /* Button text visibility based on mode */
+        .normal-mode .author-mode-text {
+            display: none;
+        }
+
+        .author-mode .normal-mode-text {
+            display: none;
+        }
+
+        /* Default to normal mode if no class is present */
+        body:not(.author-mode):not(.normal-mode) .author-mode-text {
+            display: none;
+        }
+
+        /* Template row layout styles */
+        #publish_publications_table .template-row-container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        #publish_publications_table .template-row-main {
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+            gap: 15px;
+        }
+
+        #publish_publications_table .template-info-area {
+            flex: 1;
+            min-width: 0;
+            /* Allow flex child to shrink */
+        }
+
+        #publish_publications_table .template-buttons-area {
+            width: 200px;
+            flex-shrink: 0;
+        }
+
+        #publish_publications_table .template-status-area {
+            width: 100%;
+            margin-top: 10px;
+            font-size: 13px;
+            color: #666;
+            min-height: 0px;
+            border-top: 1px solid #e0e0e0;
+            padding-top: 5px;
+            display: none;
+            /* Hidden by default */
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        #publish_publications_table .template-status-area:empty {
+            display: none !important;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        details {
+            display: block !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            font-size: 14px;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box !important;
+            overflow: hidden !important;
+            word-wrap: break-word !important;
+            overflow-wrap: break-word !important;
+            white-space: normal !important;
+        }
+
+        summary {
+            width: 100% !important;
+            max-width: 100% !important;
+            cursor: pointer;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+            word-wrap: break-word !important;
+            overflow-wrap: break-word !important;
+            white-space: normal !important;
+        }
+
+        details[open] {
+            overflow: visible !important;
+        }
+
+        details pre {
+            white-space: pre-wrap !important;
+            word-wrap: break-word !important;
+            overflow-wrap: break-word !important;
+            word-break: break-all !important;
+            /* Force breaking of long words */
+            overflow-x: hidden !important;
+            /* Hide horizontal overflow */
+            max-width: 100% !important;
+            width: 100% !important;
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-radius: 3px;
+            font-size: 12px;
+            line-height: 1.4;
+            margin: 5px 0;
+            box-sizing: border-box !important;
+        }
+
+        /* Enhanced error message container */
+        .error,
+        #publish_pubGenErrMsg {
+            color: red;
+            display: block !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            word-wrap: break-word !important;
+            overflow-wrap: break-word !important;
+            word-break: break-word !important;
+            /* Force breaking of long words */
+            white-space: normal !important;
+            overflow: hidden !important;
+        }
+
+        /* Force container to respect boundaries */
+        #publish_pubGenErrMsg * {
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            word-wrap: break-word !important;
+            overflow-wrap: break-word !important;
+        }
+
+        /* Style for the parent container to prevent overall overflow */
+        /*         .error {
+            max-width: 100%;
+            box-sizing: border-box;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+  */
+    </style>
+</head>
+<script>
+    console.log('🔧 Publish.php script starting to load...');
+
+    // Load configuration from PHP
+    const PUBLISH_CONFIG = <?php echo json_encode($publish_config); ?>;
+
+    // Theme colors from config.php
+    const THEME_COLOR_DARK = '<?php echo $color_dark_norm; ?>';
+    const THEME_COLOR_DARK_DEV = '<?php echo $color_dark_dev; ?>';
+
+    // Add fallback values if temp_suffixes are missing
+    if (!PUBLISH_CONFIG.temp_suffixes) {
+        PUBLISH_CONFIG.temp_suffixes = {
+            generated: '.Rmd',
+            temp_edited: '_TEMP_EDITED.Rmd'
+        };
+    }
+
+    // Create publishFormats array from config
+    const publishFormats = Object.entries(PUBLISH_CONFIG.supported_formats).map(([key, info]) => ({
+        value: key,
+        text: info.display_name
+    }));
+
+    function addFormChangeListeners() {
+        const formFields = [
+            'yamlTitle', 'yamlSubtitle', 'yamlDescription', 'yamlAuthor', 'yamlAuthorPrefix', 'yamlAuthorSuffix',
+            'yamlAuthorPosition', 'yamlAuthorOrganization', 'yamlDate',
+            'yamlTitlePage', 'yamlToc', 'yamlTocSeparate', 'yamlTocLevels',
+            'yamlTocFloat', 'yamlSectionNumbering', 'sectionHdgLabel',
+            'sectionHdgSep', 'sectionHdgSize', 'sectionHdgStyle'
+        ];
+
+        formFields.forEach(fieldId => {
+            const element = document.getElementById(fieldId);
+            if (element) {
+                const eventType = element.type === 'checkbox' ? 'change' : 'blur';
+                element.addEventListener(eventType, function() {
+                    // Debounce to avoid too many saves
+                    clearTimeout(window.yamlSaveTimeout);
+                    window.yamlSaveTimeout = setTimeout(async () => {
+                        const propsContainer = document.getElementById('yamlEditorControlsContainer');
+                        const errMsgEl = document.getElementById('publish_pubGenErrMsg');
+                        if (propsContainer.classList.contains('yaml-form-visible')) {
+                            await saveYamlChanges(propsContainer, fields.assn_ID.value, errMsgEl);
+                        }
+                    }, 1000); // Save 1 second after user stops typing
+                });
+            }
+        });
+    }
+
+    // Call this function after form is loaded
+    // Add to loadPublicationsForPublishing() after the table is created:
+    addFormChangeListeners();
+
+    function initializeFormTooltips() {
+        // Dispose any existing tooltips first
+        $('.yaml-input, .yaml-label').tooltip('dispose');
+
+        // Initialize Bootstrap tooltips using global configuration
+        $('.yaml-input, .yaml-label').tooltip();
+
+        // Add event handlers to hide tooltips on focus/input for form fields
+        $('.yaml-input').on('focus', function() {
+            $(this).tooltip('hide');
+        });
+    }
+
+    // Helper functions for publish operations
+    function getElementValue(elementId, defaultValue = '') {
+        const element = document.getElementById(elementId);
+        return element ? element.value : defaultValue;
+    }
+
+    function setElementValue(elementId, value) {
+        const element = document.getElementById(elementId);
+        if (element) element.value = value;
+    }
+
+    function getCheckboxValue(elementId, defaultValue = false) {
+        const element = document.getElementById(elementId);
+        return element ? element.checked : defaultValue;
+    }
+
+    function setCheckboxValue(elementId, value) {
+        const element = document.getElementById(elementId);
+        if (element) element.checked = !!value;
+    }
+
+    function formatMessage(template, replacements = {}) {
+        return template.replace(/\{(\w+)\}/g, (match, key) => replacements[key] || match);
+    }
+
+    function getFileDetails(filePath) {
+        // Add null check at the beginning
+        if (!filePath || typeof filePath !== 'string') {
+            console.warn("getFileDetails called with invalid filePath:", filePath);
+            return {
+                dirName: '',
+                baseName: 'untitled',
+                extension: '.md',
+                fullName: 'untitled.md'
+            };
+        }
+
+        const lastSlashIndex = filePath.lastIndexOf('/');
+        const dirName = lastSlashIndex !== -1 ? filePath.substring(0, lastSlashIndex) : '';
+        const fileName = lastSlashIndex !== -1 ? filePath.substring(lastSlashIndex + 1) : filePath;
+        const lastDotIndex = fileName.lastIndexOf('.');
+
+        const baseName = lastDotIndex !== -1 ? fileName.substring(0, lastDotIndex) : fileName;
+        const extension = lastDotIndex !== -1 ? fileName.substring(lastDotIndex) : '';
+
+        return {
+            dirName: dirName,
+            baseName: baseName,
+            extension: extension,
+            fullName: fileName
+        };
+    }
+
+    function isMarkdownFile(filePath) {
+        const ext = getFileDetails(filePath).extension;
+        return ext === PUBLISH_CONFIG.file_extensions.markdown || ext === PUBLISH_CONFIG.file_extensions.rmarkdown;
+    }
+
+    function extractYamlFrontMatter(rmdContent) {
+        if (typeof rmdContent !== 'string') return null;
+
+        const lines = rmdContent.split(/\r?\n/); // Split by newline, handling \r\n or \n
+
+        if (lines.length < 2 || lines[0].trim() !== '---') {
+            return null; // Must start with ---
+        }
+
+        let endYamlIndex = -1;
+        for (let i = 1; i < lines.length; i++) {
+            if (lines[i].trim() === '---') {
+                endYamlIndex = i;
+                break;
+            }
+        }
+
+        if (endYamlIndex === -1) {
+            return null; // No closing ---
+        }
+        return lines.slice(1, endYamlIndex).join('\n');
+    }
+
+    /**
+     * Helper function to get a value from the parsed YAML object.
+     * It prioritizes the format-specific value from the 'output' block,
+     * then falls back to the top-level value.
+     */
+    function getYamlValue(yamlObj, formatKey, propName, defaultValue) {
+        // 1. Check for format-specific value in output.<format_key>
+        if (yamlObj && yamlObj.output && yamlObj.output[formatKey] &&
+            typeof yamlObj.output[formatKey][propName] !== 'undefined') {
+            return yamlObj.output[formatKey][propName];
+        }
+
+        // 2. Fallback to top-level value
+        if (yamlObj && typeof yamlObj[propName] !== 'undefined') {
+            return yamlObj[propName];
+        }
+
+        // 3. Handle special case for sectionator properties (which are always global)
+        if (propName.startsWith('sectionator.')) {
+            const secPropName = propName.split('.')[1];
+            if (yamlObj && yamlObj.sectionator && typeof yamlObj.sectionator[secPropName] !== 'undefined') {
+                return yamlObj.sectionator[secPropName];
+            }
+        }
+
+        // 4. Return default if not found anywhere
+        return defaultValue;
+    }
+
+    async function loadYamlPropertiesToForm(assn_ID, publicationName, specificSelectedFileRelativePath) {
+        const yamlFormContainer = document.getElementById('yamlEditorControlsContainer');
+        const errMsgEl = document.getElementById('publish_pubGenErrMsg');
+        let yamlContentToParse = null;
+        let parsedYaml = {};
+        let yamlDataSourceInfo = '';
+
+        // Handle hiding/resetting the form
+        if (!assn_ID || !publicationName || !specificSelectedFileRelativePath) {
+            if (yamlFormContainer) {
+                yamlFormContainer.classList.remove('yaml-form-visible');
+                // Clear data attributes when hiding
+                delete yamlFormContainer.dataset.currentPubName;
+                delete yamlFormContainer.dataset.currentYamlFile;
+                delete yamlFormContainer.dataset.originalYamlObject;
+            }
+            return;
+        }
+
+        // Get the selected format to determine which properties to load
+        const pubRow = document.querySelector(`tr[data-pub-name="${publicationName}"]`);
+        const formatSelect = pubRow ? pubRow.querySelector('.publish-format-select') : null;
+        const selectedFormat = formatSelect ? formatSelect.value : 'html';
+        const selectedFormatKey = PUBLISH_CONFIG.supported_formats[selectedFormat]?.format || 'html_document';
+
+        try {
+            // Show form immediately, then populate
+            yamlFormContainer.classList.add('yaml-form-visible');
+
+            // Determine which YAML to load: from the RMD file or a separate _YAML.txt file.
+            const isRmd = isMarkdownFile(specificSelectedFileRelativePath);
+            const fileDetails = getFileDetails(specificSelectedFileRelativePath);
+            const rmdBaseName = fileDetails.baseName.replace(/\.(rmd|md)$/, '');
+            const yamlFileName = `${publicationName}_YAML.txt`;
+            const yamlPathToFetch = `${publicationName}/${yamlFileName}`;
+
+            yamlFormContainer.dataset.currentPubName = publicationName;
+            yamlFormContainer.dataset.currentYamlFile = yamlPathToFetch;
+            yamlDataSourceInfo = isRmd ? `RMD front matter for ${publicationName}` : `shared _YAML.txt for ${publicationName}`;
+
+            // Fetch YAML data from server (which creates it from template if it doesn't exist)
+            const formData = new FormData();
+            formData.append('assn_ID', assn_ID);
+            formData.append('action', 'getYamlData');
+            formData.append('yamlFileRelativePath', yamlPathToFetch);
+            // Pass metadata for template creation
+            const currentRow = document.querySelector(`#publish_publications_table tbody tr[data-pub-name="${publicationName}"]`);
+            formData.append('publicationTitle', currentRow?.dataset.pubTitle || publicationName);
+            formData.append('publicationSubtitle', currentRow?.dataset.pubSubtitle || '');
+            formData.append('publicationAuthor', currentRow?.dataset.pubAuthor || '');
+
+            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                method: 'POST',
+                body: formData
+            });
+            const result = await response.json();
+
+            if (result.success && result.data) {
+                yamlContentToParse = result.data;
+            } else {
+                throw new Error('Failed to load YAML data: ' + (result.message || 'Unknown error'));
+            }
+
+            // Parse the YAML content
+            try {
+                // Check for and clean YAML delimiters if present to ensure we have a single document
+                if (typeof yamlContentToParse === 'string') {
+                    let cleaned = yamlContentToParse.trim();
+                    // Remove starting delimiter if present
+                    if (cleaned.startsWith('---')) {
+                        const firstDelimiterEnd = cleaned.indexOf('\n');
+                        if (firstDelimiterEnd !== -1) {
+                            cleaned = cleaned.substring(firstDelimiterEnd + 1);
+                        }
+                    }
+                    // Remove ending delimiter if present
+                    const lastDelimiterPos = cleaned.lastIndexOf('\n---');
+                    if (lastDelimiterPos !== -1) {
+                        cleaned = cleaned.substring(0, lastDelimiterPos);
+                    }
+                    cleaned = cleaned.trim();
+
+                    // Now parse the cleaned content
+                    parsedYaml = jsyaml.load(cleaned, {
+                        schema: jsyaml.CORE_SCHEMA
+                    }) || {};
+                } else {
+                    parsedYaml = {};
+                }
+            } catch (parseError) {
+                console.error("YAML parsing failed:", parseError);
+                parsedYaml = {};
+            }
+            if (typeof parsedYaml !== 'object') parsedYaml = {};
+
+            // Store the original object for comparison during save
+            yamlFormContainer.dataset.originalYamlObject = JSON.stringify(parsedYaml);
+
+            // --- Populate Form Fields using the hierarchical logic ---
+            // Global properties (read from top-level only)
+            setElementValue('yamlTitle', parsedYaml.title || '');
+            setElementValue('yamlSubtitle', parsedYaml.subtitle || '');
+            setElementValue('yamlDescription', parsedYaml.description || '');
+            setElementValue('yamlAuthor', parsedYaml.author || '');
+            setElementValue('yamlAuthorPrefix', parsedYaml.author_prefix || '');
+            setElementValue('yamlAuthorSuffix', parsedYaml.author_suffix || '');
+            setElementValue('yamlAuthorPosition', parsedYaml.author_position || '');
+            setElementValue('yamlAuthorOrganization', parsedYaml.author_organization || '');
+
+            // Update author preview after loading values
+            updateAuthorPreview();
+
+            // Format default date as "January 3, 2026" instead of MM/DD/YYYY
+            const defaultDate = parsedYaml.date || (() => {
+                const now = new Date();
+                const months = ['January', 'February', 'March', 'April', 'May', 'June',
+                    'July', 'August', 'September', 'October', 'November', 'December'
+                ];
+                return `${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
+            })();
+            setElementValue('yamlDate', defaultDate);
+
+            // Overridable properties (use the helper function)
+            const titlepage = getYamlValue(parsedYaml, selectedFormatKey, 'titlepage', true);
+            setCheckboxValue('yamlTitlePage', titlepage === true || String(titlepage).toLowerCase() === 'yes');
+
+            const toc = getYamlValue(parsedYaml, selectedFormatKey, 'toc', false);
+            setCheckboxValue('yamlToc', toc === true || String(toc).toLowerCase() === 'true');
+
+            setElementValue('yamlTocLevels', getYamlValue(parsedYaml, selectedFormatKey, 'toc_depth', 3));
+
+            const tocOwnPage = getYamlValue(parsedYaml, selectedFormatKey, 'toc-own-page', false);
+            setCheckboxValue('yamlTocSeparate', tocOwnPage === true || String(tocOwnPage).toLowerCase() === 'yes');
+
+            const tocFloat = getYamlValue(parsedYaml, selectedFormatKey, 'toc_float', false);
+            let tocFloatValue = false;
+            if (typeof tocFloat === 'boolean') {
+                tocFloatValue = tocFloat;
+            } else if (typeof tocFloat === 'object' && tocFloat !== null) {
+                // If it's an object (like {collapsed: false, smooth_scroll: true}), consider it true
+                tocFloatValue = true;
+            } else if (typeof tocFloat === 'string') {
+                tocFloatValue = tocFloat.toLowerCase() === 'true';
+            }
+            setCheckboxValue('yamlTocFloat', tocFloatValue);
+
+            // Get format-specific sectionator values
+            let sectionNumbering = false;
+            let sectionHdgLabel = 'Section';
+            let sectionHdgSep = ':\\_';
+            let sectionHdgSize = 'normal';
+            let sectionHdgStyle = 'normal';
+
+            if (parsedYaml.sectionator) {
+                // Get format base name without version number (e.g., 'html5' -> 'html')
+                const formatBase = selectedFormat.replace(/\d+$/, '');
+                const formatPrefix = formatBase + ':';
+
+                // First check for format-specific values with prefix
+                // Only fall back to global values if format-specific ones don't exist
+                // Boolean values need special handling
+                if (parsedYaml.sectionator[formatPrefix + 'numbering'] !== undefined) {
+                    sectionNumbering = parsedYaml.sectionator[formatPrefix + 'numbering'] === true;
+                } else {
+                    sectionNumbering = parsedYaml.sectionator.numbering === true;
+                }
+
+                // For string values, use a more concise approach with fallbacks
+                sectionHdgLabel =
+                    parsedYaml.sectionator[formatPrefix + 'hdg_label'] !== undefined ?
+                    parsedYaml.sectionator[formatPrefix + 'hdg_label'] :
+                    (parsedYaml.sectionator.hdg_label || sectionHdgLabel);
+
+                sectionHdgSep =
+                    parsedYaml.sectionator[formatPrefix + 'hdg_sep'] !== undefined ?
+                    parsedYaml.sectionator[formatPrefix + 'hdg_sep'] :
+                    (parsedYaml.sectionator.hdg_sep || sectionHdgSep);
+
+                sectionHdgSize =
+                    parsedYaml.sectionator[formatPrefix + 'hdg_label_size'] !== undefined ?
+                    parsedYaml.sectionator[formatPrefix + 'hdg_label_size'] :
+                    (parsedYaml.sectionator.hdg_label_size || sectionHdgSize);
+
+                sectionHdgStyle =
+                    parsedYaml.sectionator[formatPrefix + 'hdg_label_style'] !== undefined ?
+                    parsedYaml.sectionator[formatPrefix + 'hdg_label_style'] :
+                    (parsedYaml.sectionator.hdg_label_style || sectionHdgStyle);
+            }
+
+            // Set form values
+            setCheckboxValue('yamlSectionNumbering', sectionNumbering);
+            setElementValue('sectionHdgLabel', sectionHdgLabel);
+            setElementValue('sectionHdgSep', sectionHdgSep);
+            setElementValue('sectionHdgSize', sectionHdgSize);
+            setElementValue('sectionHdgStyle', sectionHdgStyle);
+
+
+            // Update visibility of conditional fields and show the form
+            updateConditionalFieldsVisibility();
+            yamlFormContainer.classList.add('yaml-form-visible');
+
+        } catch (error) {
+            console.error("Error loading YAML properties:", error);
+            if (errMsgEl) errMsgEl.innerHTML = `<b>Error loading properties for ${publicationName}:</b> ${error.message}<br>`;
+            yamlFormContainer.classList.remove('yaml-form-visible');
+        }
+    } // End loadYamlPropertiesToForm function
+
+    async function handleSelectionChangeForYamlForm() {
+        if (typeof fields === 'undefined' || !fields.assn_ID || !fields.assn_ID.value) {
+            console.error('fields.assn_ID not available');
+            return;
+        }
+
+        const assn_ID = fields.assn_ID.value;
+        const tableRows = document.querySelectorAll("#publish_publications_table tbody tr");
+        let publicationToLoadYamlFor = null;
+        let specificFileToLoad = null;
+
+        // Template row approach: No publication selection needed for YAML loading
+        // Each template row manages its own state independently
+
+        const errMsgEl = document.getElementById('publish_pubGenErrMsg');
+        if (publicationToLoadYamlFor && specificFileToLoad) {
+            await loadYamlPropertiesToForm(assn_ID, publicationToLoadYamlFor, specificFileToLoad);
+        } else {
+            // No suitable publication found, hide/reset the form
+            await loadYamlPropertiesToForm(null, null, null);
+        }
+
+        // Update conditional fields after loading YAML
+        updateConditionalFieldsVisibility();
+    }
+
+    // Function to handle conditional field visibility
+    function updateConditionalFieldsVisibility() {
+        // Get the currently selected format from any checked publication
+        let selectedFormat = 'html'; // Default
+
+        // Template row approach: Use default format since no global selection exists  
+        // Individual template rows handle their own format selection
+
+        // Get the TOC checkbox state
+        const tocCheckbox = document.getElementById('yamlToc');
+        const tocEnabled = tocCheckbox ? tocCheckbox.checked : false;
+
+        // Get the section numbering checkbox state
+        const sectionNumberingCheckbox = document.getElementById('yamlSectionNumbering');
+        const sectionNumberingEnabled = sectionNumberingCheckbox ? sectionNumberingCheckbox.checked : false;
+
+        // Check if Word format is selected
+        const isWordFormat = selectedFormat === 'docx';
+
+        console.log('TOC enabled:', tocEnabled, 'Selected format:', selectedFormat,
+            'Section numbering enabled:', sectionNumberingEnabled,
+            'Is Word format:', isWordFormat); // DEBUG
+
+        // Handle TOC-dependent fields ONLY
+        const tocDependentFields = ['yamlTocLevels', 'yamlTocSeparate'];
+        // ... existing code for TOC fields ...
+
+        // Handle section numbering dependent fields
+        const sectionDependentFields = ['sectionHdgLabel', 'sectionHdgSep', 'sectionHdgSize', 'sectionHdgStyle'];
+        sectionDependentFields.forEach(fieldId => {
+            const fieldElement = document.getElementById(fieldId);
+
+            if (!fieldElement) {
+                return; // Skip this field
+            }
+
+            const containerElement = fieldElement.closest('div');
+
+            if (!containerElement) {
+                console.warn(`Container element not found for ${fieldId}`); // DEBUG
+                return; // Skip this field
+            }
+
+            // Disable fields for Word format regardless of section numbering
+            // Update the field state based on both section numbering AND format
+            const shouldDisable = !sectionNumberingEnabled || isWordFormat;
+            fieldElement.disabled = shouldDisable;
+
+            // If Word format, add special styling and messaging
+            if (isWordFormat) {
+                containerElement.style.opacity = '0.4'; // Make more faded than usual
+                containerElement.title = 'Not available for Word documents - Word uses its own heading numbering system';
+
+                // Clear value if it's Word format
+                if (fieldElement.tagName.toLowerCase() === 'select') {
+                    // For dropdowns, don't reset value but still disable
+                } else if (fieldElement.type === 'text') {
+                    // Optional: You could set a placeholder instead of clearing
+                    fieldElement.placeholder = 'N/A for Word';
+                }
+            } else {
+                containerElement.style.opacity = sectionNumberingEnabled ? '1' : '0.5';
+                containerElement.title = ''; // Clear any special message
+            }
+
+            console.log(`Section-dependent field ${fieldId}:`, {
+                found: true,
+                disabled: fieldElement.disabled,
+                opacity: containerElement.style.opacity,
+                sectionNumberingEnabled: sectionNumberingEnabled,
+                isWordFormat: isWordFormat
+            }); // DEBUG
+        });
+
+        // Handle format-dependent fields (like toc_float) and other conditions from config.php
+        const fieldConditions = PUBLISH_CONFIG.field_conditions || {};
+        Object.entries(fieldConditions).forEach(([fieldName, condition]) => {
+            const camelCaseFieldName = fieldName.replace(/_([a-z])/g, (match, letter) => letter.toUpperCase());
+            const elementId = `yaml${camelCaseFieldName.charAt(0).toUpperCase() + camelCaseFieldName.slice(1)}`;
+
+            // Skip the master TOC checkbox - it should never be dimmed
+            if (elementId === 'yamlToc') {
+                return;
+            }
+
+            const fieldElement = document.getElementById(elementId);
+            const containerElement = fieldElement?.closest('div');
+
+            if (fieldElement && containerElement) {
+                let shouldEnable = true;
+
+                // Handle complex 'and' conditions
+                if (condition.enabled_when?.and) {
+                    const andConditions = condition.enabled_when.and;
+                    shouldEnable = andConditions.every(conditionItem => {
+                        // Handle format condition
+                        if (conditionItem.format) {
+                            return conditionItem.format.includes(selectedFormat);
+                        }
+                        // Handle TOC condition
+                        if (conditionItem.toc !== undefined) {
+                            return conditionItem.toc === tocEnabled;
+                        }
+                        return true;
+                    });
+                } else {
+                    // Handle simple conditions
+                    // Check format conditions
+                    if (condition.enabled_when?.format) {
+                        const enabledFormats = condition.enabled_when.format;
+                        shouldEnable = shouldEnable && enabledFormats.includes(selectedFormat);
+                    }
+
+                    // Check TOC conditions
+                    if (condition.enabled_when?.toc !== undefined) {
+                        shouldEnable = shouldEnable && (condition.enabled_when.toc === tocEnabled);
+                    }
+                }
+
+                fieldElement.disabled = !shouldEnable;
+                containerElement.style.opacity = shouldEnable ? '1' : '0.5';
+
+                // PRESERVE checkbox values when disabled - don't clear format-specific settings
+                // The checkbox retains its saved value even when dimmed for incompatible formats
+                // This ensures HTML-specific settings like Floating TOC are preserved
+
+                console.log(`Config-driven field ${fieldName} (${elementId}):`, {
+                    shouldEnable,
+                    selectedFormat,
+                    tocEnabled,
+                    condition: condition.enabled_when
+                }); // DEBUG
+            } else {
+                console.warn(`Field element not found for config field: ${fieldName} (${elementId})`);
+            }
+        });
+
+        // Handle TOC levels - enable/disable based on TOC checkbox
+        const tocLevelsElement = document.getElementById('yamlTocLevels');
+        const tocLevelsContainer = tocLevelsElement?.closest('div');
+        if (tocLevelsElement && tocLevelsContainer) {
+            tocLevelsElement.disabled = !tocEnabled;
+            tocLevelsContainer.style.opacity = tocEnabled ? '1' : '0.5';
+        }
+
+        // Update autofill button and author fields visibility based on current author mode
+        updateAuthorModeVisibility();
+    }
+
+    // Publication selection persistence functions
+    function getCurrentModeForStorage() {
+        // Use the robust mode detection from profiler_form.php (shared scope)
+        // Returns 'author' or 'normal' string for storage purposes
+        return isCurrentlyInAuthorMode() ? 'author' : 'normal';
+    }
+
+    // Note: Using getAuthorID() from profiler_form.php (shared scope) instead of local function
+
+    function savePublicationSelection(publicationName, selectedMdFile, formatKey) {
+        const currentMode = getCurrentModeForStorage();
+        const selectionData = {
+            publicationName: publicationName,
+            selectedMdFile: selectedMdFile,
+            formatKey: formatKey,
+            mode: currentMode,
+            timestamp: Date.now()
+        };
+        const storageKey = `selectedPublication_${currentMode}`;
+        sessionStorage.setItem(storageKey, JSON.stringify(selectionData));
+        console.log(`Publication selection saved for ${currentMode} mode:`, selectionData);
+
+        // Update Package & Publish tab state when template selection changes
+        if (currentMode === 'author') {
+            console.log('📦 Template selection changed, updating Package & Publish tab state');
+            setTimeout(() => {
+                updatePackagePublishTabState();
+            }, 100);
+        }
+    }
+
+    function getLastPublicationSelection() {
+        try {
+            const currentMode = getCurrentModeForStorage();
+            const storageKey = `selectedPublication_${currentMode}`;
+            const stored = sessionStorage.getItem(storageKey);
+            if (stored) {
+                const selectionData = JSON.parse(stored);
+                console.log(`Retrieved publication selection for ${currentMode} mode:`, selectionData);
+                return selectionData;
+            }
+        } catch (e) {
+            console.warn('Error retrieving publication selection:', e);
+        }
+        return null;
+    }
+
+    function clearPublicationSelection() {
+        // Clear selections for both modes
+        sessionStorage.removeItem('selectedPublication_normal');
+        sessionStorage.removeItem('selectedPublication_author');
+        console.log('Cleared publication selections for both modes');
+    }
+
+    // Function to update autofill button and author fields visibility based on author mode
+    function updateAuthorModeVisibility() {
+        // Use the same logic as generate.php for consistency
+        const bodyIsAuthorMode = document.body.classList.contains('author-mode');
+        const bodyIsNormalMode = document.body.classList.contains('normal-mode');
+        const localStorageAuthorMode = localStorage.getItem('isAuthorMode') === 'true';
+
+        // Use body class as the source of truth (controlled by the main toggle)
+        // If neither class is present, default to normal mode
+        const isAuthorMode = bodyIsAuthorMode && !bodyIsNormalMode;
+
+        console.log('updateAuthorModeVisibility:', {
+            bodyIsAuthorMode,
+            bodyIsNormalMode,
+            localStorageAuthorMode,
+            finalDecision: isAuthorMode
+        });
+
+        // Update autofill button visibility
+        const autofillButton = document.getElementById('autofillButton');
+        if (autofillButton) {
+            if (isAuthorMode) {
+                autofillButton.style.display = 'inline-block';
+            } else {
+                autofillButton.style.display = 'none';
+            }
+        } else {
+            console.warn('Autofill button not found');
+        }
+
+        // Update author-specific fields visibility
+        const authorFields = [
+            'yamlDescription',
+            'yamlAuthor',
+            'yamlAuthorPrefix',
+            'yamlAuthorSuffix',
+            'yamlAuthorPosition',
+            'yamlAuthorOrganization',
+            'yamlAuthorPreview'
+        ];
+
+        authorFields.forEach(fieldId => {
+            const fieldElement = document.getElementById(fieldId);
+            if (fieldElement) {
+                const containerElement = fieldElement.closest('div');
+                if (containerElement) {
+                    if (isAuthorMode) {
+                        containerElement.style.display = '';
+                    } else {
+                        containerElement.style.display = 'none';
+                    }
+                }
+            }
+        });
+
+        // Update publish button tooltip based on mode
+        const publishButton = document.getElementById('publish_docs_button');
+        if (publishButton) {
+            const tooltipText = isAuthorMode ?
+                'Click for Publish Test. This will catch and identify any issues for you to correct. If successful, your published document can be downloaded for you to review. It also will be eligible for Packaging & Publishing for distribution.' :
+                'Click to publish your document. This will convert your document to the selected format and make it available for download.';
+
+            // Update Bootstrap tooltip
+            publishButton.setAttribute('data-original-title', tooltipText);
+
+            // Refresh tooltip if it's already initialized
+            if (typeof $(publishButton).tooltip === 'function') {
+                $(publishButton).tooltip('dispose').tooltip();
+            }
+        }
+
+        // Update test profile section visibility
+        updateTestProfileVisibility();
+    }
+
+    // Test Profile Management for Test Publish Page
+    async function loadTestProfiles(forceRefresh = false) {
+        const testProfileSelect = document.getElementById('testProfileSelect');
+        if (!testProfileSelect) return;
+
+        const context = 'test-publish';
+
+        // Clear cache if force refresh is requested
+        if (forceRefresh && typeof clearProfileCaches === 'function') {
+            console.log('🔄 Force refreshing profile cache for Test Publish');
+            clearProfileCaches();
+        }
+
+        // 🚫 DEDUPLICATION: Check if already loading profile list for this context
+        if (typeof isProfileListLoading === 'function' && isProfileListLoading(context)) {
+            console.log(`⏩ Profile list already loading for ${context}, skipping duplicate request`);
+            return;
+        }
+
+        // 📦 CACHE CHECK: Return cached profile list if available (unless force refresh)
+        if (!forceRefresh && typeof getCachedProfileList === 'function') {
+            const cachedList = getCachedProfileList(context);
+            if (cachedList) {
+                console.log(`📦 Using cached profile list for ${context}:`, cachedList.length, 'profiles');
+                populateTestProfileDropdown(cachedList);
+                return;
+            }
+        }
+
+        // 🔒 MARK AS LOADING: Prevent duplicate requests
+        if (typeof setProfileListLoading === 'function') {
+            setProfileListLoading(context);
+        }
+
+        try {
+            // Use same logic as Create Templates page to determine author mode
+            let isAuthor = false;
+            if (typeof window.isAuthorMode === 'function') {
+                isAuthor = window.isAuthorMode();
+            } else {
+                isAuthor = localStorage.getItem('isAuthorMode') === 'true';
+            }
+
+            console.log(`🔄 Loading test profiles for ${context}...`);
+
+            const formData = new FormData();
+            formData.append('action', 'getProfileList');
+
+            if (isAuthor) {
+                // Author Mode: Use author ID to load from author's test_profiles folder
+                let authorId = HOA_CONFIG?.session?.authorId;
+
+                // Fallback to getAuthorID function if not available or empty
+                if ((!authorId || authorId === '') && typeof getAuthorID === 'function') {
+                    authorId = getAuthorID();
+                    console.log(`🔄 Using getAuthorID() fallback, got: ${authorId}`);
+                }
+
+                // If still no author ID, try refreshing the session
+                if (!authorId || authorId === '') {
+                    console.warn('⚠️ Author ID missing from session, attempting refresh...');
+                    try {
+                        const refreshResponse = await fetch('<?php echo $url_base; ?>refresh_author_session.php');
+                        const refreshResult = await refreshResponse.json();
+
+                        if (refreshResult.success) {
+                            console.log('✅ Session refreshed, author_id:', refreshResult.author_id);
+                            authorId = refreshResult.author_id;
+
+                            // Update HOA_CONFIG with new author_id
+                            if (window.HOA_CONFIG && window.HOA_CONFIG.session) {
+                                window.HOA_CONFIG.session.authorId = authorId;
+                            }
+                        } else {
+                            console.error('❌ Session refresh failed:', refreshResult.error);
+                        }
+                    } catch (refreshError) {
+                        console.error('❌ Error refreshing session:', refreshError);
+                    }
+                }
+
+                if (!authorId || authorId === '') {
+                    console.error('❌ Author ID not available - cannot load test profiles');
+                    console.error('HOA_CONFIG.session:', HOA_CONFIG?.session);
+                    throw new Error('You must be a registered author to access test profiles.');
+                }
+                console.log(`🎭 Author Mode: Loading test profiles from author folder: ${authorId}`);
+                formData.append('assn_ID', authorId); // Use author ID instead of fields.assn_ID.value
+                formData.append('isAuthorMode', 'true');
+                formData.append('forceAuthorMode', 'true');
+            } else {
+                // Normal Mode: Use regular association ID (though this shouldn't happen since test profiles are author-only)
+                const assn_ID = fields.assn_ID.value;
+                formData.append('assn_ID', assn_ID);
+                formData.append('isAuthorMode', 'false');
+            }
+
+            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!response.ok) {
+                throw new Error(`Failed to load profiles: ${response.status}`);
+            }
+
+            const result = await response.json();
+
+            if (result.success && result.profiles) {
+                // 🔓 MARK AS LOADED: Cache the result and clear loading state
+                if (typeof setProfileListLoaded === 'function') {
+                    setProfileListLoaded(context, result.profiles);
+                }
+
+                populateTestProfileDropdown(result.profiles);
+                console.log(`✅ Loaded ${result.profiles.length} test profiles for ${context}`);
+            } else {
+                // 🔓 CLEAR LOADING STATE: Mark as completed even if no profiles found
+                if (typeof setProfileListLoaded === 'function') {
+                    setProfileListLoaded(context, []);
+                }
+
+                console.warn('No profiles found or failed to load profiles');
+                populateTestProfileDropdown([]);
+            }
+
+        } catch (error) {
+            console.error('Error loading test profiles:', error);
+
+            // 🔓 CLEAR LOADING STATE: Mark as completed even on error
+            if (typeof setProfileListLoaded === 'function') {
+                setProfileListLoaded(context, []);
+            }
+
+            populateTestProfileDropdown([]);
+        }
+    }
+
+    /**
+     * Populate the test profile dropdown with profiles (extracted for reuse)
+     * @param {array} profiles - Array of profile objects
+     */
+    function populateTestProfileDropdown(profiles) {
+        const testProfileSelect = document.getElementById('testProfileSelect');
+        if (!testProfileSelect) return;
+
+        // Clear existing options
+        testProfileSelect.innerHTML = '<option value="">Select a test profile...</option>';
+
+        if (profiles && profiles.length > 0) {
+            // Add profile options using same format as Create Templates page
+            profiles.forEach(profile => {
+                const option = document.createElement('option');
+                option.value = profile.filename;
+                option.textContent = profile.displayName || profile.filename.replace(/\.(json|txt)$/i, '');
+                testProfileSelect.appendChild(option);
+            });
+
+            // Try to set the current profile in the dropdown if it exists
+            setCurrentProfileInDropdown();
+        } else {
+            // Fallback to empty dropdown with message
+            testProfileSelect.innerHTML = '<option value="">No profiles available</option>';
+        }
+    }
+
+    function getCurrentTestProfileFilename() {
+        // Use the global getCurrentTestProfile function from profiler_form.php (shared scope)
+        if (typeof getCurrentTestProfile === 'function') {
+            const testProfile = getCurrentTestProfile();
+            if (testProfile && testProfile.filename && testProfile.isTestProfile) {
+                return testProfile.filename;
+            }
+        }
+
+        // Fallback: try to determine from global fields association name
+        if (fields && fields.assn_name && fields.assn_name.value) {
+            return fields.assn_name.value;
+        }
+        return null;
+    }
+
+    function setCurrentProfileInDropdown() {
+        const testProfileSelect = document.getElementById('testProfileSelect');
+        if (!testProfileSelect) return;
+
+        const currentProfileFilename = getCurrentTestProfileFilename();
+        if (!currentProfileFilename) return;
+
+        // First try exact filename match
+        const options = testProfileSelect.options;
+        for (let i = 0; i < options.length; i++) {
+            if (options[i].value === currentProfileFilename) {
+                testProfileSelect.value = options[i].value;
+                console.log(`Set current test profile in dropdown (exact match): ${options[i].textContent}`);
+                return;
+            }
+        }
+
+        // Fallback: try partial text matching
+        for (let i = 0; i < options.length; i++) {
+            const optionText = options[i].textContent.toLowerCase();
+            const profileNameLower = currentProfileFilename.toLowerCase().replace(/\.(json|txt)$/i, '');
+
+            // Match by display name
+            if (optionText.includes(profileNameLower) || profileNameLower.includes(optionText)) {
+                testProfileSelect.value = options[i].value;
+                console.log(`Set current test profile in dropdown (partial match): ${options[i].textContent}`);
+                return;
+            }
+        }
+    }
+
+    async function loadSelectedTestProfile() {
+        const testProfileSelect = document.getElementById('testProfileSelect');
+
+        if (!testProfileSelect || !testProfileSelect.value) {
+            return;
+        }
+
+        const selectedProfile = testProfileSelect.value;
+
+        try {
+            const assn_ID = fields.assn_ID.value;
+            const formData = new FormData();
+            formData.append('action', 'loadProfile');
+            formData.append('assn_ID', assn_ID);
+            formData.append('filename', selectedProfile);
+
+            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!response.ok) {
+                throw new Error(`Failed to load profile: ${response.status}`);
+            }
+
+            const result = await response.json();
+
+            if (result.success && result.profileData) {
+                // Update global fields object directly (same as main profile form)
+                const profileData = result.profileData;
+
+                Object.keys(profileData).forEach(key => {
+                    if (fields[key] && typeof fields[key] === 'object') {
+                        if (fields[key].type === 'checkbox') {
+                            if (fields[key].options) {
+                                for (const option in fields[key].options) {
+                                    fields[key].options[option] = profileData[key] && profileData[key][option] === true;
+                                }
+                            } else {
+                                fields[key].value = profileData[key] === true;
+                            }
+                        } else {
+                            fields[key].value = profileData[key] || '';
+                        }
+                    }
+                });
+
+                // Update the global test profile state using profiler_form.php function
+                if (typeof setCurrentTestProfile === 'function') {
+                    setCurrentTestProfile(selectedProfile, false);
+                    console.log(`Successfully loaded and set current test profile: ${selectedProfile}`);
+                } else {
+                    console.log(`Successfully loaded test profile: ${selectedProfile} (setCurrentTestProfile not available)`);
+                }
+            } else {
+                throw new Error(result.message || 'Failed to load profile data');
+            }
+        } catch (error) {
+            console.error('Error loading test profile:', error);
+            alert(`Failed to load profile "${selectedProfile}": ${error.message}`);
+
+            // Reset dropdown to empty selection on error
+            testProfileSelect.value = '';
+        }
+    }
+
+    function updateTestProfileVisibility() {
+        const testProfileSection = document.getElementById('testProfileSection');
+        if (!testProfileSection) return;
+
+        const bodyIsAuthorMode = document.body.classList.contains('author-mode');
+        const bodyIsNormalMode = document.body.classList.contains('normal-mode');
+        const isAuthorMode = bodyIsAuthorMode && !bodyIsNormalMode;
+
+        if (isAuthorMode) {
+            testProfileSection.style.display = 'block';
+            // Load test profiles when showing the section - force refresh to ensure current assn_ID
+            loadTestProfiles(true);
+        } else {
+            testProfileSection.style.display = 'none';
+        }
+    }
+
+    /**
+     * Smart Template Cache Management
+     * Tracks template metadata and timestamps to avoid unnecessary reloads
+     */
+    let templateCache = {
+        data: null,
+        timestamp: 0,
+        assn_ID: null,
+        isAuthorMode: null,
+        publicationListHash: null
+    };
+
+    /**
+     * Generate a hash of the current publication list for change detection
+     */
+    function generatePublicationListHash(publications) {
+        if (!publications || !Array.isArray(publications)) return null;
+
+        // Create a simple hash from publication names and count
+        const pubString = publications.map(pub => pub.name).sort().join('|');
+        return btoa(pubString).slice(0, 16); // Simple hash for change detection
+    }
+
+    /**
+     * Check if template cache is still valid
+     */
+    function isTemplateCacheValid(assn_ID, isAuthorMode) {
+        if (!templateCache.data) return false;
+        if (templateCache.assn_ID !== assn_ID) return false;
+        if (templateCache.isAuthorMode !== isAuthorMode) return false;
+
+        // Cache is valid for 30 seconds unless explicitly invalidated
+        const cacheAge = Date.now() - templateCache.timestamp;
+        const cacheMaxAge = 30000; // 30 seconds
+
+        return cacheAge < cacheMaxAge;
+    }
+
+    /**
+     * Store template data in cache
+     */
+    function cacheTemplateData(data, assn_ID, isAuthorMode, publicationListHash) {
+        templateCache = {
+            data: data,
+            timestamp: Date.now(),
+            assn_ID: assn_ID,
+            isAuthorMode: isAuthorMode,
+            publicationListHash: publicationListHash
+        };
+        console.log('📦 Template data cached for', assn_ID, isAuthorMode ? '(author mode)' : '(normal mode)');
+    }
+
+    /**
+     * Invalidate template cache (called when templates might have changed)
+     */
+    function invalidateTemplateCache() {
+        templateCache.data = null;
+        console.log('🔄 Template cache invalidated');
+    }
+
+    /**
+     * Smart wrapper for loadPublicationsForPublishing that uses caching
+     */
+    async function loadPublicationsForPublishingSmart(forceReload = false) {
+        const assn_ID = fields.assn_ID.value;
+        if (!assn_ID) {
+            console.error("Cannot load publications - Association ID is missing");
+            return loadPublicationsForPublishingInternal();
+        }
+
+        // Determine current author mode
+        const bodyIsAuthorMode = document.body.classList.contains('author-mode');
+        const isAuthorMode = bodyIsAuthorMode;
+
+        // Check if we can use cached data
+        if (!forceReload && isTemplateCacheValid(assn_ID, isAuthorMode)) {
+            console.log('⚡ Using cached template data - skipping reload');
+
+            // Quick verification: check if publication list has changed
+            try {
+                const fileListResult = await getFileList(assn_ID, "");
+                if (fileListResult && !fileListResult.error) {
+                    const publications = fileListResult.files.filter(item =>
+                        item.type === 'directory' &&
+                        item.name !== "<?php echo rtrim($miscArea, '/'); ?>" &&
+                        item.name !== "temp" &&
+                        item.name.search("<?php echo $customYAMLfileEnding ?>") === -1 &&
+                        !item.name.toLowerCase().startsWith('untitled')
+                    );
+
+                    const currentHash = generatePublicationListHash(publications);
+                    if (currentHash === templateCache.publicationListHash) {
+                        // Publication list unchanged - use cached data
+                        const publicationsDiv = document.getElementById('publish_publications_table');
+                        if (publicationsDiv && templateCache.data) {
+                            publicationsDiv.innerHTML = templateCache.data;
+                            console.log('📋 Restored cached template table');
+
+                            // Restore saved format preferences for all templates
+                            await restoreFormatPreferences(assn_ID);
+
+                            return;
+                        }
+                    } else {
+                        console.log('📝 Publication list changed - cache invalidated');
+                        invalidateTemplateCache();
+                    }
+                }
+            } catch (error) {
+                console.warn('⚠️ Cache validation failed, proceeding with reload:', error);
+            }
+        }
+
+        // Cache miss or invalidated - perform full reload
+        console.log('🔄 Loading publications (cache miss or invalidated)');
+        return loadPublicationsForPublishingInternal();
+    }
+
+    /**
+     * Original loadPublicationsForPublishing function renamed for internal use
+     */
+    async function loadPublicationsForPublishingInternal() {
+        // 🔄 PERSISTENCE FIX: Ensure validation tracking is initialized before building table
+        console.log('TABLE BUILD: Checking validation tracking state when building publications table...', {
+            validatedTemplatesExists: !!window.validatedTemplates,
+            isMap: window.validatedTemplates instanceof Map,
+            hasSize: window.validatedTemplates?.size !== undefined,
+            currentSize: window.validatedTemplates?.size
+        });
+
+        if (!window.validatedTemplates || !(window.validatedTemplates instanceof Map)) {
+            console.log('TABLE BUILD: Validation tracking not initialized - running backup initialization...');
+            initializeValidationTracking();
+        } else {
+            console.log('📋 TABLE BUILD: Validation tracking found with', window.validatedTemplates.size, 'entries');
+        }
+
+        const assn_ID = fields.assn_ID.value;
+        const errMsgEl = document.getElementById('publish_pubGenErrMsg');
+        const publicationsDiv = document.getElementById('publish_publications_table');
+        const yamlFormContainer = document.getElementById('yamlEditorControlsContainer');
+
+        if (yamlFormContainer) yamlFormContainer.classList.remove('yaml-form-visible');
+        if (!errMsgEl) {
+            console.error("Publish: 'publish_pubGenErrMsg' div not found.");
+        }
+
+        if (!assn_ID) {
+            if (errMsgEl) errMsgEl.innerHTML = "Association ID not found. Cannot load publications.";
+            console.error("Publish: Association ID is missing.");
+            return;
+        }
+        if (!publicationsDiv) {
+            console.error("Publish: 'publish_publications_table' div not found.");
+            if (errMsgEl) errMsgEl.innerHTML = "Publishing display area not found.";
+            return;
+        }
+        publicationsDiv.innerHTML = '<p style="text-align:center;"><img src="<?php echo $url_path_kit_images ?>processing.gif" width="25px"> Loading publications...</p>';
+
+        try {
+            // Check actual theme state from body class as well as localStorage
+            const bodyIsAuthorMode = document.body.classList.contains('author-mode');
+            const localStorageAuthorMode = localStorage.getItem('isAuthorMode') === 'true';
+
+            // Use body class as the source of truth (it's controlled by the main toggle)
+            const isAuthorMode = bodyIsAuthorMode;
+
+            // Use the appropriate color based on actual mode
+            const primaryColor = isAuthorMode ? '<?php echo $color_dark_dev; ?>' : '<?php echo $color_dark_norm; ?>';
+
+            // Get publication metadata from the same source as generate.php
+            const publicationsResponse = await fetch('<?php echo $url_base; ?>pages/publications.php?primaryColor=' + encodeURIComponent(primaryColor) + '&isAuthorMode=' + isAuthorMode);
+            const publicationsHTML = await publicationsResponse.text();
+
+            // Create a temporary DOM element to parse the publications HTML
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = publicationsHTML;
+
+            // Extract publication metadata from the .pub-container elements
+            const publicationMetadata = {};
+            const pubContainers = tempDiv.querySelectorAll('.pub-container');
+
+            pubContainers.forEach(container => {
+                const pubId = container.dataset.pubId;
+                const pubTitle = container.dataset.pubTitle;
+                const generatedDocFolderBase = container.dataset.generatedDocFolderBase;
+
+                publicationMetadata[generatedDocFolderBase] = {
+                    id: pubId,
+                    title: pubTitle,
+                    subtitle: container.dataset.pubSubtitle || '',
+                    author: container.dataset.pubAuthor || '',
+                    position: container.dataset.position || '',
+                    organization: container.dataset.organization || ''
+                };
+            });
+
+            const fileListResult = await getFileList(assn_ID, "");
+
+            if (!fileListResult || fileListResult.error) {
+                publicationsDiv.innerHTML = '<p style="text-align:center; font-style:italic;">Could not retrieve publication list.</p>';
+                updatePublishButtonState();
+                throw new Error(fileListResult.error || "Failed to retrieve file list");
+            }
+
+            const topLevelEntries = fileListResult.files;
+
+            // Filter out directories & files that are not publications
+            const publications = topLevelEntries.filter(item =>
+                item.type === 'directory' &&
+                item.name !== "<?php echo rtrim($miscArea, '/'); ?>" &&
+                item.name !== "temp" &&
+                item.name.search("<?php echo $customYAMLfileEnding ?>") === -1 &&
+                !item.name.toLowerCase().startsWith('untitled')
+            );
+            publications.sort((a, b) => a.name.localeCompare(b.name));
+
+            if (publications.length === 0) {
+                publicationsDiv.innerHTML = '<p style="text-align:center; font-style:italic;">No publications available to publish.</p>';
+                if (yamlFormContainer) yamlFormContainer.style.display = 'none';
+                updatePublishButtonState();
+                return;
+            }
+
+            let tableHTML = `
+            <div class="publish-table-background">
+                <table class="publish-table" style="border-spacing: 10px;">
+                    <thead>
+                        <tr class="publish-table-header">
+                            <th style="font-size: 80%; text-align:left; padding: 8px; border-bottom: 1px solid #fff; width: 100%;">Templates & Content Files</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        `;
+            let index = 0; // Initialize index for loop
+            for (const pub of publications) {
+                const pubName = pub.name;
+                let displayName = pubName;
+
+                // Remove patterns like "01_" from the beginning  
+                displayName = displayName.replace(/^\d+[_\s]+/, '');
+                displayName = displayName.replace(/[_\-]/g, ' ');
+
+                // Use actual publication metadata from database
+                const metadata = publicationMetadata[pubName] || {};
+
+                let publicationTitle = metadata.title || displayName;
+                let publicationSubtitle = metadata.subtitle || '';
+                let publicationAuthor = metadata.author || '';
+
+                // Build comprehensive author string if position/organization available
+                if (metadata.position || metadata.organization) {
+                    const authorParts = [publicationAuthor];
+                    if (metadata.position) authorParts.push(metadata.position);
+                    if (metadata.organization) authorParts.push(metadata.organization);
+                    publicationAuthor = authorParts.filter(part => part).join(', ');
+                }
+
+                let publicationCellHTML = `<b>${displayName}</b>`;
+                let defaultMdFile = '';
+                const pubDirResult = await getFileList(assn_ID, pubName);
+
+                // Check validation status for this template
+                let isValidated = false;
+                let validationBadge = '';
+                let rowBackgroundColor = '';
+                let mdFiles = [];
+                let pubDirContents = null; // Declare in broader scope
+
+                if (pubDirResult && !pubDirResult.error) {
+                    pubDirContents = pubDirResult.files; // Assign here
+                    mdFiles = pubDirContents.filter(file =>
+                        file.type === 'file' &&
+                        file.name.toLowerCase().endsWith('.md') &&
+                        !file.name.toLowerCase().endsWith('.rmd') &&
+                        !file.name.toLowerCase().startsWith('temp_') &&
+                        !file.name.toLowerCase().startsWith('customized_') &&
+                        !file.name.toLowerCase().startsWith('untitled') &&
+                        !file.name.toLowerCase().includes(' copy')
+                    );
+
+                    // 🆕 PHASE 2: Enhanced include file detection
+                    // Also check for files referenced by include() statements
+                    const allMdFilesSet = new Set(mdFiles.map(f => f.name));
+
+                    // Check each main .md file for include() statements
+                    for (const mdFile of [...mdFiles]) {
+                        try {
+                            // Load file content to check for includes
+                            const fileContent = await loadTemplateContent(pubName + "/" + mdFile.name);
+                            if (fileContent) {
+                                const includeRegex = /\{include\(([^)]+)\)\s*\}/g;
+                                let match;
+
+                                while ((match = includeRegex.exec(fileContent)) !== null) {
+                                    let includedFileName = match[1].trim().replace(/^['"]|['"]$/g, '');
+
+                                    // Check if this included file exists in the folder but wasn't already listed
+                                    const existsInFolder = pubDirContents.find(f =>
+                                        f.type === 'file' &&
+                                        f.name === includedFileName &&
+                                        f.name.toLowerCase().endsWith('.md')
+                                    );
+
+                                    if (existsInFolder && !allMdFilesSet.has(includedFileName)) {
+                                        // Add the included file to our list
+                                        mdFiles.push(existsInFolder);
+                                        allMdFilesSet.add(includedFileName);
+                                        console.log(`📝 Added included file to validation list: ${includedFileName}`);
+                                    }
+                                }
+                            }
+                        } catch (error) {
+                            console.warn(`Could not check includes for ${mdFile.name}:`, error);
+                        }
+                    }
+
+                    if (mdFiles.length > 0) {
+                        defaultMdFile = pubName + "/" + mdFiles[0].name;
+
+                        // 🆕 PHASE 2: Check validation status for template-level display
+                        // This determines row background color and overall template status
+                        const currentMode = getCurrentModeForStorage();
+                        if (currentMode === 'author') {
+                            // Check if ANY file in this template is validated
+                            let hasValidatedFiles = false;
+                            let hasUnvalidatedFiles = false;
+
+                            for (const mdFile of mdFiles) {
+                                const filePath = pubName + "/" + mdFile.name;
+                                const fileIsValidated = isTemplateValidated(filePath);
+                                if (fileIsValidated) {
+                                    hasValidatedFiles = true;
+                                } else {
+                                    hasUnvalidatedFiles = true;
+                                }
+                            }
+
+                            // Template-level badge based on overall status
+                            if (hasValidatedFiles && !hasUnvalidatedFiles) {
+                                // All files validated
+                                validationBadge = `<span style="
+                                    background: #28a745; 
+                                    color: white; 
+                                    padding: 2px 6px; 
+                                    border-radius: 3px; 
+                                    font-size: 11px; 
+                                    margin-left: 8px;
+                                    font-weight: normal;
+                                ">✓ ALL VALIDATED</span>`;
+                                rowBackgroundColor = 'background: linear-gradient(90deg, #f8fff8 0%, #ffffff 100%);';
+                            } else if (hasValidatedFiles && hasUnvalidatedFiles) {
+                                // Some files validated
+                                validationBadge = `<span style="
+                                    background: #007bff; 
+                                    color: white; 
+                                    padding: 2px 6px; 
+                                    border-radius: 3px; 
+                                    font-size: 11px; 
+                                    margin-left: 8px;
+                                    font-weight: normal;
+                                ">◐ PARTIALLY VALIDATED</span>`;
+                                rowBackgroundColor = 'background: linear-gradient(90deg, #fff5f0 0%, #ffffff 100%);';
+                            } else {
+                                // No files validated
+                                validationBadge = `<span style="
+                                    background: #ffc107; 
+                                    color: #856404; 
+                                    padding: 2px 6px; 
+                                    border-radius: 3px; 
+                                    font-size: 11px; 
+                                    margin-left: 8px;
+                                    font-weight: normal;
+                                ">⚠ NEEDS VALIDATION</span>`;
+                                rowBackgroundColor = 'background: linear-gradient(90deg, #fffdf0 0%, #ffffff 100%);';
+                            }
+                        }
+                    }
+                }
+
+                // Add validation badge to publication cell HTML with data attribute for targeted updates
+                publicationCellHTML += `<span class="template-validation-badge" data-template-name="${pubName}">${validationBadge}</span>`;
+
+                publicationCellHTML += `<div style="font-size: 90%; margin-top: 5px;">`;
+                if (mdFiles.length > 0) {
+                    publicationCellHTML += `${mdFiles.length} markdown file${mdFiles.length > 1 ? "s" : ""} found.`;
+                    mdFiles.forEach((mdFile, index) => {
+                        const filePath = pubName + "/" + mdFile.name; // Relative path for value
+                        if (index === 0) defaultMdFile = filePath;
+
+                        // Simple file listing without radio buttons
+                        publicationCellHTML += `<div class="markdown-file-entry" style="margin-top:3px;">`;
+
+                        let formattedDate = 'N/A';
+                        if (mdFile.modified && !isNaN(parseFloat(mdFile.modified)) && isFinite(mdFile.modified)) {
+                            try {
+                                const date = new Date(parseFloat(mdFile.modified) * 1000);
+                                if (!isNaN(date.getTime())) {
+                                    formattedDate = date.toLocaleString(undefined, {
+                                        year: 'numeric',
+                                        month: 'numeric',
+                                        day: 'numeric',
+                                        hour: 'numeric',
+                                        minute: '2-digit'
+                                    });
+                                } else {
+                                    formattedDate = 'Invalid Date';
+                                    console.warn(`Date object creation failed for ${mdFile.name}, timestamp: ${mdFile.modified}`);
+                                }
+                            } catch (e) {
+                                console.error(`Error formatting date for ${mdFile.name}:`, e, "Timestamp:", mdFile.modified);
+                                formattedDate = 'Date Error';
+                            }
+                        } else if (mdFile.hasOwnProperty('modified')) {
+                            formattedDate = 'Invalid Timestamp';
+                            console.warn(`Invalid or missing timestamp for ${mdFile.name}:`, mdFile.modified);
+                        }
+
+                        const fileSizeFormatted = typeof formatFileSize === 'function' ? formatFileSize(mdFile.size) : `${mdFile.size} Bytes`;
+
+                        // 🆕 PHASE 2: Add individual file validation badge
+                        let fileValidationBadge = '';
+                        const currentModeForFile = getCurrentModeForStorage();
+                        if (currentModeForFile === 'author') {
+                            const fileIsValidated = isTemplateValidated(filePath);
+
+                            if (fileIsValidated) {
+                                fileValidationBadge = `<span style="
+                                    background: #28a745; 
+                                    color: white; 
+                                    padding: 1px 4px; 
+                                    border-radius: 2px; 
+                                    font-size: 10px; 
+                                    margin-left: 6px;
+                                    font-weight: normal;
+                                    display: inline-block;
+                                ">✓</span>`;
+                            } else {
+                                fileValidationBadge = `<span style="
+                                    background: #ffc107; 
+                                    color: #856404; 
+                                    padding: 1px 4px; 
+                                    border-radius: 2px; 
+                                    font-size: 10px; 
+                                    margin-left: 6px;
+                                    font-weight: normal;
+                                    display: inline-block;
+                                ">⚠</span>`;
+                            }
+                        }
+
+                        // The span containing the text will now naturally wrap and align due to flexbox
+                        publicationCellHTML += `<span style="flex-grow: 1;">${mdFile.name} (${fileSizeFormatted}, ${formattedDate})<span class="file-validation-badge" data-file-path="${filePath}">${fileValidationBadge}</span></span>`;
+                        publicationCellHTML += `</div>`;
+                    });
+                } else {
+                    publicationCellHTML += `<div style="padding-left:15px; margin-top:3px; font-style:italic;">No Markdown (.md) file found.</div>`;
+                    defaultMdFile = ''; // No MD file to publish
+                }
+                publicationCellHTML += `</div>`;
+
+                // Check for images-md folder and count images
+                let imageCount = 0;
+                const imagesFolderEntry = pubDirContents ? pubDirContents.find(f => f.type === 'directory' && f.name.toLowerCase() === 'images-md') : null;
+                if (imagesFolderEntry) {
+                    const imagesDirResult = await getFileList(assn_ID, pubName + "/images-md");
+                    if (imagesDirResult && !imagesDirResult.error) {
+                        const imagesDirContents = imagesDirResult.files;
+                        imageCount = imagesDirContents.filter(f => f.type === 'file').length;
+                    }
+                }
+                publicationCellHTML += `<div style="font-size: 90%; margin-top: 5px;">Publication folder contains ${imageCount > 0 ? imageCount : 'no'} image${imageCount > 1 ? "s" : ""}.</div>`;
+
+                // Create action buttons for this template
+                const templateId = pubName.replace(/[^a-zA-Z0-9]/g, '_');
+                const rootMdFile = pubName.replace(/_/g, ' ') + '.md';
+
+                const actionButtonsHTML = `
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <button class="dialog-button author-mode-text" style="padding: 8px; font-size: 13px; width: 100%; box-sizing: border-box; margin: 0; border: 1px solid transparent;" 
+                                onclick="openPublicationInfoModal('${pubName}', '${rootMdFile}')" 
+                                id="pubInfo_${templateId}">
+                            📝 Enter Publication Info
+                        </button>
+                        <div style="border: 1px solid #ddd; border-radius: 6px; padding: 8px; background-color: #f8f9fa; width: 100%; box-sizing: border-box; margin: 0;">
+                            <select class="publish-format-select" style="width: 100%; padding: 6px; font-size: 12px; border: 1px solid #ccc; border-radius: 4px; margin: 0 0 8px 0; box-sizing: border-box; display: block;">
+                                ${publishFormats.map(format => `<option value="${format.value}">${format.text}</option>`).join('')}
+                            </select>
+                            <button class="dialog-button button-default" style="padding: 8px; font-size: 13px; width: 100%; box-sizing: border-box; margin: 0 0 8px 0; display: block;" 
+                                    onclick="testPublishTemplate('${pubName}', '${rootMdFile}').catch(e => console.error('Error in testPublishTemplate:', e));" 
+                                    id="testPublish_${templateId}">
+                                <span class="author-mode-text">🧪 Test Publish</span>
+                                <span class="normal-mode-text">📄 Publish</span>
+                            </button>
+                            <div style="display: flex; gap: 8px; width: 100%;">
+                                <button class="dialog-button" style="padding: 4px; font-size: 12px; box-sizing: border-box; flex: 1; margin: 0;" 
+                                        onclick="previewTemplate('${pubName}', '${rootMdFile}')" 
+                                        id="preview_${templateId}">
+                                    👁️ Preview
+                                </button>
+                                <button class="dialog-button" style="padding: 4px; font-size: 12px; box-sizing: border-box; flex: 1; margin: 0;" 
+                                        onclick="downloadTemplate('${pubName}', '${rootMdFile}')" 
+                                        id="download_${templateId}">
+                                    <i class="fas fa-file-arrow-down" style="font-size: 14px;"></i> Download
+                                </button>
+                            </div>
+                        </div>
+                        <button class="dialog-button button-default author-mode-text" style="padding: 8px; font-size: 13px; width: 100%; background: #28a745; color: white; box-sizing: border-box; margin: 0; border: 1px solid transparent;" 
+                                onclick="packageAndPublishTemplate('${pubName}', '${rootMdFile}')" 
+                                id="package_${templateId}" disabled
+                                data-toggle="tooltip"
+                                data-placement="bottom"
+                                data-original-title="Once you have successfully Test Published for both the HTML and PDF formats, this button will be enabled">
+                            📦 Package & Publish
+                        </button>
+                    </div>
+                `;
+
+                tableHTML += `<tr data-pub-name="${pubName}" 
+                    data-pub-title="${publicationTitle}"
+                    data-pub-subtitle="${publicationSubtitle}" 
+                    data-pub-author="${publicationAuthor}"
+                    data-selected-md-file="${rootMdFile}" 
+                    data-template-id="${templateId}"
+                    style="border-bottom: 5px solid #183F71; background: ${rowBackgroundColor};">
+                <td style="vertical-align: top; text-align: left; padding: 10px;">
+                    <div class="template-row-container">
+                        <div class="template-row-main">
+                            <div class="template-info-area">
+                                ${publicationCellHTML}
+                            </div>
+                            <div class="template-buttons-area">
+                                ${actionButtonsHTML}
+                            </div>
+                        </div>
+                        <div id="template-status-${templateId}" class="template-status-area">
+                            <!-- Status messages will appear here -->
+                        </div>
+                    </div>
+                </td>
+            </tr>`;
+            }
+            tableHTML += `</tbody></table></div>`;
+            publicationsDiv.innerHTML = tableHTML;
+            // --- End of placeholder table building ---
+
+            if (errMsgEl && errMsgEl.innerHTML.includes('Loading publications...')) errMsgEl.innerHTML = "";
+
+            // Template row buttons don't require selection restoration - each button works independently
+
+            // Template row buttons handle their own events - no global radio button listeners needed
+
+            // Template row buttons handle their own markdown file selection - no radio button listeners needed
+
+            // Add format change listeners
+            document.querySelectorAll('#publish_publications_table .publish-format-select').forEach(select => {
+                select.addEventListener('change', async function() {
+                    console.log('Format changed to:', this.value);
+                    document.getElementById('format_properties').innerHTML = " for " + this.value + " format";
+
+                    const row = this.closest('tr');
+                    const checkbox = row ? row.querySelector('.publish-select-checkbox') : null;
+                    const publicationName = row ? row.dataset.pubName : null;
+
+                    // Get the previous format before saving
+                    const previousFormat = this.dataset.previousFormat || this.value;
+
+                    // IMPORTANT: First save current form values with the previous format
+                    if (checkbox && checkbox.checked && publicationName &&
+                        document.getElementById('yamlEditorControlsContainer').classList.contains('yaml-form-visible')) {
+                        await saveYamlChanges(document.getElementById('yamlEditorControlsContainer'),
+                            fields.assn_ID.value,
+                            document.getElementById('publish_pubGenErrMsg'));
+                    }
+
+                    // Update the stored previous format for next time
+                    this.dataset.previousFormat = this.value;
+
+                    // Save preferred format to YAML
+                    if (publicationName) {
+                        try {
+                            await saveIndividualYamlField(
+                                fields.assn_ID.value,
+                                publicationName,
+                                'preferred_format',
+                                this.value
+                            );
+                            console.log(`✅ Saved preferred format: ${this.value} for ${publicationName}`);
+                        } catch (error) {
+                            console.error('❌ Error saving preferred format:', error);
+                        }
+                    }
+
+                    // Update conditional fields visibility based on new format
+                    updateConditionalFieldsVisibility();
+
+                    // Update Preview/Download button states based on new format
+                    const templateId = row.dataset.templateId;
+                    if (templateId) {
+                        await updatePreviewDownloadButtonStates(templateId);
+                    }
+
+                    // Template row buttons don't need format selection saving - handled individually
+
+                    // Now load values for the new format
+                    if (checkbox && checkbox.checked && publicationName) {
+                        const selectedFile = row.dataset.selectedMdFile;
+                        if (selectedFile) {
+                            await loadYamlPropertiesToForm(fields.assn_ID.value, publicationName, selectedFile);
+                        }
+                    }
+
+
+                });
+            });
+
+            // Restore saved format preferences for all templates
+            await restoreFormatPreferences(assn_ID);
+
+            updatePublishButtonState();
+
+            // Call conditional field visibility update after loading
+            updateConditionalFieldsVisibility();
+
+            // Add TOC checkbox change listener
+            document.getElementById('yamlToc')?.addEventListener('change', async function() {
+                // Update conditional fields when TOC checkbox changes
+                updateConditionalFieldsVisibility();
+
+                // Auto-save when TOC changes
+                const propsContainer = document.getElementById('yamlEditorControlsContainer');
+                const errMsgEl = document.getElementById('publish_pubGenErrMsg');
+                if (propsContainer.classList.contains('yaml-form-visible')) {
+                    await saveYamlChanges(propsContainer, fields.assn_ID.value, errMsgEl);
+                }
+            });
+
+            // Add TOC separate checkbox change listener
+            document.getElementById('yamlTocSeparate')?.addEventListener('change', function() {
+                // No additional logic needed, handled by form change listeners
+            });
+
+            // Add TOC float checkbox change listener
+            document.getElementById('yamlTocFloat')?.addEventListener('change', async function() {
+                updateConditionalFieldsVisibility(); // Update dependent field states
+
+                // Auto-save when TOC float changes
+                const propsContainer = document.getElementById('yamlEditorControlsContainer');
+                const errMsgEl = document.getElementById('publish_pubGenErrMsg');
+                if (propsContainer.classList.contains('yaml-form-visible')) {
+                    await saveYamlChanges(propsContainer, fields.assn_ID.value, errMsgEl);
+                }
+            });
+
+            // Add section numbering checkbox change listener
+            document.getElementById('yamlSectionNumbering')?.addEventListener('change', async function() {
+                updateConditionalFieldsVisibility(); // Update dependent field states
+
+                // Auto-save when section numbering changes
+                const propsContainer = document.getElementById('yamlEditorControlsContainer');
+                const errMsgEl = document.getElementById('publish_pubGenErrMsg');
+                if (propsContainer.classList.contains('yaml-form-visible')) {
+                    await saveYamlChanges(propsContainer, fields.assn_ID.value, errMsgEl);
+                }
+            });
+
+            // Add event listeners for all section-related fields
+            document.getElementById('sectionHdgLabel')?.addEventListener('change', function() {
+                // No additional logic needed, handled by form change listeners
+            });
+
+            document.getElementById('sectionHdgSep')?.addEventListener('change', function() {
+                // No additional logic needed, handled by form change listeners
+            });
+
+            document.getElementById('sectionHdgSize')?.addEventListener('change', function() {
+                // No additional logic needed, handled by form change listeners
+            });
+
+            document.getElementById('sectionHdgStyle')?.addEventListener('change', function() {
+                // No additional logic needed, handled by form change listeners
+            });
+
+            // Add event listeners for author fields to update preview
+            document.getElementById('yamlAuthor')?.addEventListener('input', updateAuthorPreview);
+            document.getElementById('yamlAuthorPrefix')?.addEventListener('input', updateAuthorPreview);
+            document.getElementById('yamlAuthorSuffix')?.addEventListener('input', updateAuthorPreview);
+            document.getElementById('yamlAuthorPosition')?.addEventListener('input', updateAuthorPreview);
+            document.getElementById('yamlAuthorOrganization')?.addEventListener('input', updateAuthorPreview);
+
+            if (yamlFormContainer.style.display !== 'none' && !document.querySelector("#publish_publications_table .publish-select-checkbox:checked")) {
+                await loadYamlPropertiesToForm(null, null, null);
+            }
+
+            if (yamlFormContainer.style.display !== 'none' && !document.querySelector("#publish_publications_table .publish-select-checkbox:checked")) {
+                await loadYamlPropertiesToForm(null, null, null);
+            }
+
+            updatePublishButtonState(); // Update Publish button state after loading publications
+
+            // Check for HTML/PDF files and enable Package & Publish buttons
+            await updateAllPackagePublishButtonStates();
+
+            // Check for format-specific files and enable Preview/Download buttons
+            await updateAllPreviewDownloadButtonStates();
+
+            updateConditionalFieldsVisibility(); // Call conditional field visibility
+            updateTestProfileVisibility(); // Update test profile section visibility
+
+            if (yamlFormContainer.style.display !== 'none' && !document.querySelector("#publish_publications_table .publish-select-checkbox:checked")) {
+                await loadYamlPropertiesToForm(null, null, null); // Explicitly hide if no checkbox is checked initially
+            }
+
+            // Load the form for the available publications (template row buttons handle individual selections)
+            await handleSelectionChangeForYamlForm();
+
+            addFormChangeListeners();
+
+            // Update button visibility based on author/normal mode
+            updateAuthorModeVisibility();
+
+            // 📦 SMART CACHING: Cache the successful template data
+            if (publicationsDiv && publicationsDiv.innerHTML && !publicationsDiv.innerHTML.includes('Failed to load')) {
+                const publicationListHash = generatePublicationListHash(publications);
+                cacheTemplateData(publicationsDiv.innerHTML, assn_ID, isAuthorMode, publicationListHash);
+            }
+
+        } catch (error) {
+            console.error("Error loading publications for publishing:", error);
+            publicationsDiv.innerHTML = `<p style="text-align:center; color:red;">Failed to load publications: ${error.message}</p>`;
+            if (yamlFormContainer) yamlFormContainer.style.display = 'none';
+            updatePublishButtonState();
+        }
+    }
+
+    /**
+     * Alias for backward compatibility - now points to smart wrapper
+     */
+    const loadPublicationsForPublishing = loadPublicationsForPublishingSmart;
+
+    /**
+     * Force reload templates (invalidates cache and reloads)
+     * Use when you know templates have changed
+     */
+    function forceReloadTemplates() {
+        console.log('🔄 Forcing template reload...');
+        invalidateTemplateCache();
+        return loadPublicationsForPublishingSmart(true);
+    }
+
+    /**
+     * Hook for file operations that might affect templates
+     * Call this when templates are created, deleted, or modified
+     */
+    function onTemplateChanged() {
+        console.log('📝 Template changed detected - invalidating cache');
+        invalidateTemplateCache();
+    }
+
+    // Expose cache invalidation for external use (e.g., file operations from edit.php)
+    window.onTemplateChanged = onTemplateChanged;
+    window.forceReloadTemplates = forceReloadTemplates;
+
+    function addFormatChangeListeners() {
+        document.querySelectorAll('#publish_publications_table .publish-format-select').forEach(select => {
+            select.addEventListener('change', async function() {
+                const row = this.closest('tr');
+                const checkbox = row ? row.querySelector('.publish-select-checkbox') : null;
+                const pubName = row ? row.dataset.pubName : null;
+
+                // If this publication is currently selected for YAML editing, reload its YAML
+                const yamlContainer = document.getElementById('yamlEditorControlsContainer');
+                const currentlySelectedPub = yamlContainer ? yamlContainer.dataset.currentPubName : null;
+
+
+                if (pubName && pubName === currentlySelectedPub) {
+                    console.log(`Format changed for ${pubName} to ${this.value}, reloading YAML...`);
+
+                    // Get the markdown file for this publication from row data
+                    let selectedMdFile = row.dataset.selectedMdFile;
+
+                    if (selectedMdFile) {
+                        // Reload YAML properties with new format
+                        await loadYamlPropertiesToForm(fields.assn_ID.value, pubName, selectedMdFile);
+                    }
+                }
+
+            });
+        });
+    }
+
+    function updatePublishButtonState() {
+        const publishButton = document.getElementById('publish_docs_button');
+        if (!publishButton) {
+            return;
+        }
+
+        // In the new template row approach, check if any publications are available
+        const publicationRows = document.querySelectorAll('#publish_publications_table tr[data-pub-name]');
+
+        if (publicationRows.length > 0) {
+            publishButton.removeAttribute('disabled');
+            publishButton.title = 'Click to publish documents using template row buttons below';
+        } else {
+            publishButton.setAttribute('disabled', 'true');
+            publishButton.title = 'No publications available';
+        }
+    }
+
+    // Save YAML changes to appropriate destination
+    async function saveYamlChanges(propsContainer, assn_ID, errMsgEl) {
+        const activePubNameForProps = propsContainer.dataset.currentPubName;
+        const activeYamlFileForProps = propsContainer.dataset.currentYamlFile;
+        const originalYamlObjectString = propsContainer.dataset.originalYamlObject;
+
+        if (!activePubNameForProps || !activeYamlFileForProps || !propsContainer.classList.contains('yaml-form-visible')) {
+            return {
+                success: true,
+                message: 'No active YAML form to save.'
+            };
+        }
+
+        // Get the currently selected format from the publication's row
+        const pubRow = document.querySelector(`tr[data-pub-name="${activePubNameForProps}"]`);
+        const formatSelect = pubRow ? pubRow.querySelector('.publish-format-select') : null;
+        const selectedFormat = formatSelect ? formatSelect.value : 'html';
+        const selectedFormatKey = PUBLISH_CONFIG.supported_formats[selectedFormat]?.format || 'html_document';
+        console.log(`Saving properties for format: ${selectedFormat} (key: ${selectedFormatKey})`);
+
+        try {
+            // Parse original YAML
+            let originalYaml = JSON.parse(originalYamlObjectString || '{}');
+            if (typeof originalYaml !== 'object' || originalYaml === null) originalYaml = {};
+
+            // Deep clone the original object to preserve all data
+            const yamlOutputObject = JSON.parse(JSON.stringify(originalYaml));
+
+            // Get current form values
+            const formValues = {
+                title: getElementValue('yamlTitle').trim(),
+                subtitle: getElementValue('yamlSubtitle').trim(),
+                description: getElementValue('yamlDescription').trim(),
+                author: getElementValue('yamlAuthor').trim(),
+                authorPrefix: getElementValue('yamlAuthorPrefix').trim(),
+                authorSuffix: getElementValue('yamlAuthorSuffix').trim(),
+                authorPosition: getElementValue('yamlAuthorPosition').trim(),
+                authorOrganization: getElementValue('yamlAuthorOrganization').trim(),
+                authorComplete: getElementValue('yamlAuthorPreview').trim(), // Computed author display string
+                date: getElementValue('yamlDate').trim(),
+                titlePage: getCheckboxValue('yamlTitlePage'),
+                toc: getCheckboxValue('yamlToc'),
+                tocSeparate: getCheckboxValue('yamlTocSeparate'),
+                tocDepth: parseInt(getElementValue('yamlTocLevels', '3'), 10) || 3,
+                tocFloat: getCheckboxValue('yamlTocFloat'),
+                sectionNumbering: getCheckboxValue('yamlSectionNumbering'),
+                sectionHdgLabel: getElementValue('sectionHdgLabel', 'Section'),
+                sectionHdgSep: getElementValue('sectionHdgSep', ':\\_'),
+                sectionHdgSize: getElementValue('sectionHdgSize', 'normal'),
+                sectionHdgStyle: getElementValue('sectionHdgStyle', 'normal')
+            };
+
+            // --- SAVING LOGIC ---
+            // 1. Update GLOBAL properties at the top level (except sectionator)
+            yamlOutputObject.title = formValues.title;
+            yamlOutputObject.subtitle = formValues.subtitle;
+            yamlOutputObject.description = formValues.description;
+            yamlOutputObject.author = formValues.author;
+            yamlOutputObject.author_prefix = formValues.authorPrefix;
+            yamlOutputObject.author_suffix = formValues.authorSuffix;
+            yamlOutputObject.author_position = formValues.authorPosition;
+            yamlOutputObject.author_organization = formValues.authorOrganization;
+            yamlOutputObject.author_complete = formValues.authorComplete;
+            yamlOutputObject.date = formValues.date;
+
+            console.log('🔍 DEBUG: formValues.authorComplete =', formValues.authorComplete);
+            console.log('🔍 DEBUG: yamlOutputObject.author_complete =', yamlOutputObject.author_complete);
+
+            // Initialize sectionator object if needed
+            if (!yamlOutputObject.sectionator) yamlOutputObject.sectionator = {};
+
+            // Get format base name without version number
+            const formatBase = selectedFormat.replace(/\d+$/, '');
+            const formatPrefix = formatBase + ':';
+
+            // Ensure there are global defaults if this is the first time setting parameters
+            if (!yamlOutputObject.sectionator.numbering &&
+                !Object.keys(yamlOutputObject.sectionator).some(k => k.endsWith(':numbering'))) {
+                yamlOutputObject.sectionator.numbering = formValues.sectionNumbering;
+            }
+
+            if (!yamlOutputObject.sectionator.hdg_label &&
+                !Object.keys(yamlOutputObject.sectionator).some(k => k.endsWith(':hdg_label'))) {
+                yamlOutputObject.sectionator.hdg_label = formValues.sectionHdgLabel;
+            }
+
+            if (!yamlOutputObject.sectionator.hdg_sep &&
+                !Object.keys(yamlOutputObject.sectionator).some(k => k.endsWith(':hdg_sep'))) {
+                yamlOutputObject.sectionator.hdg_sep = formValues.sectionHdgSep;
+            }
+
+            if (!yamlOutputObject.sectionator.hdg_label_size &&
+                !Object.keys(yamlOutputObject.sectionator).some(k => k.endsWith(':hdg_label_size'))) {
+                yamlOutputObject.sectionator.hdg_label_size = formValues.sectionHdgSize;
+            }
+
+            if (!yamlOutputObject.sectionator.hdg_label_style &&
+                !Object.keys(yamlOutputObject.sectionator).some(k => k.endsWith(':hdg_label_style'))) {
+                yamlOutputObject.sectionator.hdg_label_style = formValues.sectionHdgStyle;
+            }
+
+            // Remove any format-specific sectionator blocks from output sections
+            Object.keys(yamlOutputObject.output || {}).forEach(formatKey => {
+                if (yamlOutputObject.output[formatKey] && yamlOutputObject.output[formatKey].sectionator) {
+                    delete yamlOutputObject.output[formatKey].sectionator;
+                }
+            });
+
+            // Ensure all supported formats have format-specific parameters
+            const allFormats = ['pdf', 'html', 'docx', 'tex'];
+            allFormats.forEach(otherFormat => {
+                // Process all formats (including current format)
+
+                // Ensure format-specific parameters exist or update them
+                if (otherFormat === formatBase) {
+                    // For current format, always update with form values
+                    yamlOutputObject.sectionator[`${otherFormat}.numbering`] = formValues.sectionNumbering;
+                    yamlOutputObject.sectionator[`${otherFormat}.hdg_label`] = formValues.sectionHdgLabel;
+                    yamlOutputObject.sectionator[`${otherFormat}.hdg_sep`] = formValues.sectionHdgSep;
+                    yamlOutputObject.sectionator[`${otherFormat}.hdg_label_size`] = formValues.sectionHdgSize;
+                    yamlOutputObject.sectionator[`${otherFormat}.hdg_label_style`] = formValues.sectionHdgStyle;
+                } else {
+                    // For other formats, only add if missing
+                    if (yamlOutputObject.sectionator[`${otherFormat}.numbering`] === undefined) {
+                        yamlOutputObject.sectionator[`${otherFormat}.numbering`] =
+                            yamlOutputObject.sectionator.numbering !== undefined ?
+                            yamlOutputObject.sectionator.numbering : formValues.sectionNumbering;
+                    }
+                    // ... other parameters for other formats ...
+                }
+            }); // Remove any format-specific sectionator blocks from output sections
+            Object.keys(yamlOutputObject.output || {}).forEach(formatKey => {
+                if (yamlOutputObject.output[formatKey] && yamlOutputObject.output[formatKey].sectionator) {
+                    delete yamlOutputObject.output[formatKey].sectionator;
+                }
+            });
+            const outputBlock = yamlOutputObject.output[selectedFormatKey];
+            // Save overridable properties to the specific format block
+            // Only add titlepage for formats that support it (pdf, latex)
+            // Always add these standard properties
+            outputBlock.toc = formValues.toc;
+            outputBlock.toc_depth = formValues.tocDepth;
+
+            // Handle properties that are only valid for certain formats to avoid errors
+            // Handle properties that are only valid for certain formats to avoid errors
+            if (selectedFormatKey === 'html_document') {
+                if (formValues.tocFloat) {
+                    outputBlock.toc_float = {
+                        collapsed: false,
+                        smooth_scroll: true
+                    };
+                } else {
+                    delete outputBlock.toc_float;
+                }
+            } else if (selectedFormatKey === 'pdf_document' || selectedFormatKey === 'latex_document') {
+                delete outputBlock.toc_float; // Not valid for PDF/latex
+                delete outputBlock['toc-own-page']; // Not valid for PDF/latex
+                delete outputBlock.titlepage; // Not valid for PDF/latex
+            } else if (selectedFormatKey === 'rtf_document') {
+                delete outputBlock.toc; // Not valid for rtf
+                delete outputBlock['toc-own-page'];
+                delete outputBlock.titlepage;
+            } else {
+                // For other formats (e.g., word_document), remove properties that don't apply
+                delete outputBlock.toc_float;
+                delete outputBlock['toc-own-page'];
+                delete outputBlock.titlepage;
+            }
+
+            // Convert the final object back to a YAML string
+            console.log('🔍 DEBUG: Before jsyaml.dump, yamlOutputObject.author_complete =', yamlOutputObject.author_complete);
+            console.log('🔍 DEBUG: Full yamlOutputObject:', JSON.stringify(yamlOutputObject, null, 2));
+            const yamlStringToSend = "---\n" + jsyaml.dump(yamlOutputObject, {
+                indent: 2,
+                lineWidth: -1,
+                sortKeys: false,
+                skipInvalid: true,
+                noRefs: true
+            }) + "\n---";
+
+            console.log('🔍 DEBUG: Generated YAML string includes author_complete:', yamlStringToSend.includes('author_complete'));
+            console.log('🔍 DEBUG: First 1000 chars of YAML:', yamlStringToSend.substring(0, 1000));
+
+            // Save the string to the _YAML.txt file
+            const saveFormData = new FormData();
+            saveFormData.append('action', 'saveYamlString');
+            saveFormData.append('assn_ID', assn_ID);
+            saveFormData.append('yamlFileRelativePath', activeYamlFileForProps);
+            saveFormData.append('yamlContentString', yamlStringToSend);
+
+            const updateResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                method: 'POST',
+                body: saveFormData
+            });
+
+            const updateResult = await updateResponse.json();
+
+            if (updateResult.success) {
+                // Update the original object in the dataset to reflect the saved state
+                propsContainer.dataset.originalYamlObject = JSON.stringify(yamlOutputObject);
+                return {
+                    success: true,
+                    message: 'YAML properties saved.'
+                };
+            } else {
+                if (errMsgEl) errMsgEl.innerHTML += `<b>Failed to save properties: ${updateResult.message}</b><br>`;
+                return {
+                    success: false,
+                    message: updateResult.message
+                };
+            }
+
+        } catch (error) {
+            console.error("Error saving YAML changes:", error);
+            if (errMsgEl) errMsgEl.innerHTML += `<b>Error saving properties: ${error.message}</b><br>`;
+            return {
+                success: false,
+                message: error.message
+            };
+        }
+    }
+
+    async function ensureYamlExists(assn_ID, publicationName) {
+        const yamlPathToFetch = `${publicationName}/${publicationName}_YAML.txt`;
+
+        // Check if the YAML file exists and create it if it doesn't
+        const formData = new FormData();
+        formData.append('assn_ID', assn_ID);
+        formData.append('action', 'getYamlData');
+        formData.append('yamlFileRelativePath', yamlPathToFetch);
+
+        // Pass metadata for template creation
+        const currentRow = document.querySelector(`#publish_publications_table tbody tr[data-pub-name="${publicationName}"]`);
+        formData.append('publicationTitle', currentRow?.dataset.pubTitle || publicationName);
+        formData.append('publicationSubtitle', currentRow?.dataset.pubSubtitle || '');
+        formData.append('publicationAuthor', currentRow?.dataset.pubAuthor || '');
+
+        try {
+            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                method: 'POST',
+                body: formData
+            });
+            const result = await response.json();
+            return result.success;
+        } catch (error) {
+            console.error("Error ensuring YAML file exists:", error);
+            return false;
+        }
+    }
+
+    // getSelectedPublication() function removed - template row approach doesn't use radio button selection
+
+    // Prepare file for conversion
+    async function prepareFileForConversion(pub, propsContainer, assn_ID) {
+        const fileDetails = getFileDetails(pub.markdownFile);
+        const publicationName = fileDetails.dirName;
+
+        // Always use the shared YAML file for consistency
+        const sharedYamlFileForMdSource = `${publicationName}/${publicationName}_YAML.txt`;
+        const generatedRmdOutputPath = `${fileDetails.dirName}/${fileDetails.baseName}${PUBLISH_CONFIG.temp_suffixes.generated}`;
+
+        // Call the shared utility to prepare the file
+        const prepareMdFormData = new FormData();
+        prepareMdFormData.append('action', 'prepareRmdFile');
+        prepareMdFormData.append('assn_ID', assn_ID);
+        prepareMdFormData.append('markdownFileRelativePath', pub.markdownFile);
+        prepareMdFormData.append('yamlFileRelativePath', sharedYamlFileForMdSource);
+        prepareMdFormData.append('outputRmdFileRelativePath', generatedRmdOutputPath);
+
+        const prepareMdResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+            method: 'POST',
+            body: prepareMdFormData
+        });
+        const prepareMdResult = await prepareMdResponse.json();
+
+        if (!prepareMdResult.success || !prepareMdResult.rmdPathForConversion) {
+            throw new Error(prepareMdResult.message || `Failed to prepare .Rmd file from ${pub.markdownFile}.`);
+        }
+        return prepareMdResult.rmdPathForConversion;
+    }
+
+    // Race condition detection for file operations
+    const raceConditionDetector = {
+        activeOperations: new Set(),
+
+        startOperation: function(operationId) {
+            if (this.activeOperations.has(operationId)) {
+                console.warn(`⚠️ RACE CONDITION DETECTED: Operation ${operationId} already active!`);
+                return false;
+            }
+            this.activeOperations.add(operationId);
+            console.log(`🚀 Started operation: ${operationId}`);
+            return true;
+        },
+
+        endOperation: function(operationId) {
+            this.activeOperations.delete(operationId);
+            console.log(`✅ Completed operation: ${operationId}`);
+        },
+
+        getActiveOperations: function() {
+            return Array.from(this.activeOperations);
+        }
+    };
+
+    // Helper function to ensure css-md folder exists with mdstyles.css for HTML generation
+    async function ensureCssMdFolderExists(assn_ID, markdownFile) {
+        console.log("Checking css-md folder for HTML generation:", markdownFile);
+
+        const fileDetails = getFileDetails(markdownFile);
+        const templateDirectory = fileDetails.dirName;
+
+        // Check if css-md folder already exists using the shared getFileList function
+        try {
+            const fileList = await getFileList(assn_ID, templateDirectory);
+            console.log("Template directory file list:", fileList);
+
+            // Look for css-md folder in the directory listing
+            const cssMdExists = Array.isArray(fileList) && fileList.some(item =>
+                item.name === 'css-md' && item.type === 'directory'
+            );
+
+            if (cssMdExists) {
+                // Check if mdstyles.css exists in css-md folder
+                const cssFileList = await getFileList(assn_ID, templateDirectory + '/css-md');
+                console.log("css-md directory file list:", cssFileList);
+
+                const cssFileExists = Array.isArray(cssFileList) && cssFileList.some(item =>
+                    item.name === 'mdstyles.css' && item.type === 'file'
+                );
+
+                if (cssFileExists) {
+                    console.log("✅ css-md folder and mdstyles.css already exist");
+                    return;
+                }
+            }
+
+            // Create css-md folder if it doesn't exist
+            if (!cssMdExists) {
+                console.log("Creating css-md folder...");
+                const createFolderFormData = new FormData();
+                createFolderFormData.append('action', 'createFolder');
+                createFolderFormData.append('assn_ID', assn_ID);
+                createFolderFormData.append('parentDirectory', templateDirectory);
+                createFolderFormData.append('folderName', 'css-md');
+
+                const createResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                    method: 'POST',
+                    body: createFolderFormData
+                });
+                const createResult = await createResponse.json();
+
+                if (!createResult.success) {
+                    throw new Error("Failed to create css-md folder: " + createResult.message);
+                }
+                console.log("✅ css-md folder created");
+            }
+
+            // Copy mdstyles.css to css-md folder using global resource action
+            console.log("Copying mdstyles.css to css-md folder...");
+            const copyFormData = new FormData();
+            copyFormData.append('action', 'copyGlobalResource');
+            copyFormData.append('assn_ID', assn_ID);
+            copyFormData.append('resourceType', 'mdstyles.css');
+            copyFormData.append('targetFile', templateDirectory + '/css-md/mdstyles.css');
+
+            const copyResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                method: 'POST',
+                body: copyFormData
+            });
+            const copyResult = await copyResponse.json();
+
+            if (!copyResult.success) {
+                throw new Error("Failed to copy mdstyles.css: " + (copyResult.error || copyResult.message || "Unknown error"));
+            }
+            console.log("✅ mdstyles.css copied to css-md folder");
+
+        } catch (error) {
+            console.error("Error ensuring css-md folder exists:", error);
+            throw error;
+        }
+    }
+
+    // Performance monitoring for conversion patterns
+    const conversionMetrics = {
+        attempts: [],
+        patterns: new Map(),
+
+        recordAttempt: function(format, duration, success, errorType = null) {
+            const attempt = {
+                format,
+                duration,
+                success,
+                errorType,
+                timestamp: new Date().toISOString()
+            };
+            this.attempts.push(attempt);
+
+            // Track patterns by format
+            const key = `${format}_${success ? 'success' : 'failure'}`;
+            if (!this.patterns.has(key)) {
+                this.patterns.set(key, []);
+            }
+            this.patterns.get(key).push(duration);
+
+            // Keep only last 20 attempts to avoid memory bloat
+            if (this.attempts.length > 20) {
+                this.attempts = this.attempts.slice(-20);
+            }
+
+            console.log(`📈 Conversion metrics - ${format}: ${success ? '✅' : '❌'} ${duration}ms ${errorType ? `(${errorType})` : ''}`);
+        },
+
+        getStats: function() {
+            const stats = {};
+            for (const [key, durations] of this.patterns) {
+                const avg = durations.reduce((a, b) => a + b, 0) / durations.length;
+                const min = Math.min(...durations);
+                const max = Math.max(...durations);
+                stats[key] = {
+                    count: durations.length,
+                    avg: Math.round(avg),
+                    min,
+                    max
+                };
+            }
+            return stats;
+        }
+    };
+
+    async function convertFile(rmdPath, format, assn_ID) {
+        const conversionStartTime = performance.now();
+        const operationId = `convert_${format}_${rmdPath}_${Date.now()}`;
+
+        // Check for race conditions
+        if (!raceConditionDetector.startOperation(operationId)) {
+            console.error(`🚨 Aborting conversion due to race condition: ${rmdPath} (${format})`);
+            return {
+                success: false,
+                message: `Race condition detected for ${rmdPath}. Please wait for current operation to complete.`,
+                debug_output: [`Active operations: ${raceConditionDetector.getActiveOperations().join(', ')}`]
+            };
+        }
+
+        // In Author Mode, use the author ID for file operations, not the test profile association ID
+        const bodyIsAuthorMode = document.body.classList.contains('author-mode');
+        const bodyIsNormalMode = document.body.classList.contains('normal-mode');
+        const isAuthorMode = bodyIsAuthorMode && !bodyIsNormalMode;
+        const fileOperationID = isAuthorMode ? getAuthorID() : assn_ID;
+
+        // File operation mode determined: ${isAuthorMode ? 'Author' : 'Normal'}
+
+        // Verify file exists before attempting conversion
+        try {
+            // Check if the file exists first
+            const checkFormData = new FormData();
+            checkFormData.append('action', 'checkFileExists');
+            checkFormData.append('assn_ID', fileOperationID);
+            checkFormData.append('filePathRelative', rmdPath);
+
+            const checkResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                method: 'POST',
+                body: checkFormData
+            });
+
+            const checkResult = await checkResponse.json();
+            if (!checkResult.exists) {
+                console.error("FILE NOT FOUND BEFORE CONVERSION:", rmdPath);
+                return {
+                    success: false,
+                    message: `Source file not found: ${rmdPath}`,
+                    debug_output: ["File verification failed - source file not found on server"]
+                };
+            }
+
+            console.log("Source file verified, proceeding with conversion");
+
+            // Prepare conversion request
+            const convertFormData = new FormData();
+            convertFormData.append('assn_ID', fileOperationID);
+            convertFormData.append('markdownFile', rmdPath);
+            convertFormData.append('format', format);
+
+            // Add Author mode information for proper path resolution
+            convertFormData.append('isAuthorMode', isAuthorMode ? 'true' : 'false');
+
+            // Enhanced retry logic with intelligent delay scaling
+            let attempts = 0;
+            const maxAttempts = 3; // Increased from 2 for better reliability
+            while (attempts < maxAttempts) {
+                attempts++;
+                const attemptStartTime = performance.now();
+
+                try {
+                    console.log(`🔄 Conversion attempt ${attempts} of ${maxAttempts} starting at ${new Date().toISOString()}`);
+
+                    // Add small delay before R/pandoc requests to reduce server load
+                    if (attempts > 1) {
+                        await new Promise(resolve => setTimeout(resolve, 500));
+                    }
+
+                    const convertResponse = await fetch("<?php echo $convert_util ?>", {
+                        method: 'POST',
+                        body: convertFormData
+                    });
+
+                    if (!convertResponse.ok) {
+                        const errorText = await convertResponse.text();
+                        console.error(`❌ HTTP ${convertResponse.status} error:`, errorText);
+                        throw new Error(`Server error ${convertResponse.status}: ${errorText.substring(0, 200)}...`);
+                    }
+
+                    const responseText = await convertResponse.text();
+                    let result;
+                    try {
+                        result = JSON.parse(responseText);
+                    } catch (parseError) {
+                        console.error("❌ Failed to parse JSON response:", responseText);
+                        throw new Error(`Invalid JSON response: ${responseText.substring(0, 200)}...`);
+                    }
+
+                    const attemptDuration = Math.round(performance.now() - attemptStartTime);
+                    console.log(`⏱️ Conversion attempt ${attempts} completed in ${attemptDuration}ms:`, result);
+
+                    // Log timing information if available
+                    if (result.timing) {
+                        console.log(`📊 Server timing: ${result.timing.total_duration_ms}ms (${result.timing.start_time} to ${result.timing.end_time})`);
+                    }
+
+                    if (result.success) {
+                        console.log(`✅ Conversion successful on attempt ${attempts} (${attemptDuration}ms total)`);
+
+                        // Record successful conversion metrics
+                        const serverTiming = result.timing ? result.timing.total_duration_ms : attemptDuration;
+                        conversionMetrics.recordAttempt(format, serverTiming, true);
+                        console.log("📊 Current conversion patterns:", conversionMetrics.getStats());
+
+                        return result;
+                    } else if (attempts < maxAttempts) {
+                        // Intelligent retry conditions with different delay strategies
+                        const shouldRetry =
+                            result.message.includes("Load failed") ||
+                            result.message.includes("LaTeX Error") ||
+                            result.message.includes("YAML") ||
+                            result.message.includes("Emergency stop") ||
+                            attemptDuration < 1000; // Very quick failures might be race conditions
+
+                        if (shouldRetry) {
+                            // Adaptive delay based on error type and duration
+                            let retryDelay = 2000; // Base delay
+                            if (result.message.includes("LaTeX Error")) {
+                                retryDelay = 1000; // Shorter delay for LaTeX errors (recovery should be quick)
+                            } else if (attemptDuration < 1000) {
+                                retryDelay = 4000; // Longer delay for suspected race conditions
+                            }
+
+                            console.log(`🔄 Retrying after ${retryDelay}ms due to: ${result.message.substring(0, 100)}`);
+                            await new Promise(resolve => setTimeout(resolve, retryDelay));
+                        } else {
+                            console.log(`🛑 Not retrying - error type not suitable for retry: ${result.message.substring(0, 100)}`);
+
+                            // Record failed conversion metrics
+                            const errorType = result.message.includes('LaTeX') ? 'LATEX_ERROR' :
+                                result.message.includes('YAML') ? 'YAML_ERROR' : 'OTHER_ERROR';
+                            conversionMetrics.recordAttempt(format, attemptDuration, false, errorType);
+                            console.log("📊 Current conversion patterns:", conversionMetrics.getStats());
+
+                            return result;
+                        }
+                    } else {
+                        // Record final failure metrics
+                        const errorType = result.message.includes('LaTeX') ? 'LATEX_ERROR' :
+                            result.message.includes('YAML') ? 'YAML_ERROR' : 'FINAL_FAILURE';
+                        conversionMetrics.recordAttempt(format, attemptDuration, false, errorType);
+                        console.log("📊 Current conversion patterns:", conversionMetrics.getStats());
+
+                        return result;
+                    }
+                } catch (error) {
+                    const attemptDuration = Math.round(performance.now() - attemptStartTime);
+                    console.error(`❌ Conversion attempt ${attempts} failed after ${attemptDuration}ms:`, error);
+
+                    if (attempts >= maxAttempts) {
+                        return {
+                            success: false,
+                            message: error.message,
+                            debug_output: [`Fetch error after ${attemptDuration}ms: ${error.message}`]
+                        };
+                    }
+
+                    // Adaptive retry delay for network errors - increased for R/pandoc cleanup
+                    // If process took >30s, it likely crashed and needs more cleanup time
+                    const networkRetryDelay = attemptDuration > 30000 ? 15000 : // 15s for long-running failures
+                        attemptDuration < 500 ? 8000 : // 8s for immediate failures  
+                        5000; // 5s for normal failures
+                    console.log(`🔄 Network error retry in ${networkRetryDelay}ms (attempt took ${attemptDuration}ms)`);
+                    await new Promise(resolve => setTimeout(resolve, networkRetryDelay));
+                }
+            }
+        } catch (error) {
+            const totalDuration = Math.round(performance.now() - conversionStartTime);
+            console.error("=== convertFile ERROR ===", error);
+
+            // Record failed conversion metrics
+            conversionMetrics.recordAttempt(format, totalDuration, false, 'SYSTEM_ERROR');
+            console.log("📊 Current conversion patterns:", conversionMetrics.getStats());
+
+            return {
+                success: false,
+                message: error.message,
+                debug_output: [`Error in conversion process: ${error.message}`]
+            };
+        } finally {
+            // Always clean up race condition tracking and record metrics
+            raceConditionDetector.endOperation(operationId);
+
+            const totalDuration = Math.round(performance.now() - conversionStartTime);
+            if (totalDuration > 0) { // Only log if we actually measured something
+                console.log(`⏱️ convertFile() total duration: ${totalDuration}ms for ${format} format`);
+            }
+        }
+    }
+
+    // Clean up temporary files
+    async function cleanupTempFile(filePath, assn_ID) {
+        if (filePath.endsWith(PUBLISH_CONFIG.temp_suffixes.temp_edited) || filePath.endsWith(PUBLISH_CONFIG.temp_suffixes.generated)) {
+            const deleteTempData = new FormData();
+            deleteTempData.append('action', 'deleteFile');
+            deleteTempData.append('assn_ID', assn_ID);
+            deleteTempData.append('pathFile', filePath);
+
+            try {
+                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+
+                if (result.success && result.data !== undefined) {
+                    yamlContentToParse = result.data;
+
+                    // Parse YAML content directly without template replacement
+                    try {
+                        let contentToParse = yamlContentToParse;
+
+                        // Clean YAML delimiters
+                        if (typeof contentToParse === 'string') {
+                            let cleaned = contentToParse.trim();
+                            if (cleaned.startsWith('---')) {
+                                cleaned = cleaned.substring(3);
+                            }
+                            if (cleaned.endsWith('---')) {
+                                cleaned = cleaned.substring(0, cleaned.length - 3);
+                            }
+                            cleaned = cleaned.trim();
+
+                            actualYamlValues = jsyaml.load(cleaned, {
+                                schema: jsyaml.CORE_SCHEMA
+                            });
+
+                        } else {
+                            console.error("yamlContentToParse is not a string:", typeof yamlContentToParse);
+                        }
+
+                    } catch (parseError) {
+                        console.error("YAML parsing failed:", parseError);
+                        actualYamlValues = {};
+                    }
+
+                } else {
+                    throw new Error('Failed to load YAML data: ' + (result.message || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Error loading YAML:', error);
+                errMsgElement.textContent = 'Error loading YAML properties: ' + error.message;
+                return;
+            }
+        }
+    }
+
+    async function convertSinglePublication(assn_ID, markdownFile, format, errMsgEl, templateName = null) {
+        console.log(`🚀 convertSinglePublication ENTRY: ${markdownFile}, format: ${format}, templateName: ${templateName || 'undefined'}`);
+        const fileDetails = getFileDetails(markdownFile);
+        const publicationName = fileDetails.dirName;
+        try {
+            console.log(`🔧 ensureYamlExists starting for ${publicationName}`);
+            // Ensure YAML file exists and is fully written
+            await ensureYamlExists(assn_ID, publicationName);
+            console.log(`✅ ensureYamlExists completed for ${publicationName}`);
+            const propsContainer = document.getElementById('yamlEditorControlsContainer');
+            let rmdPathForConversion = null;
+
+            // Update working animation text (only for non-template-specific calls)
+            if (!templateName) {
+                const workingText = document.getElementById('working_text');
+                if (workingText) {
+                    const fileName = markdownFile.substring(markdownFile.indexOf("/") + 1);
+                    const formatDisplayName = PUBLISH_CONFIG.supported_formats[format]?.display_name || format;
+                    workingText.textContent = `Converting ${fileName} to ${formatDisplayName}...`;
+                }
+            }
+
+            // Prepare file with explicit promise handling
+            const pub = {
+                markdownFile,
+                format
+            };
+            console.log(`🔧 prepareFileForConversion starting with:`, pub);
+            try {
+                rmdPathForConversion = await prepareFileForConversion(pub, propsContainer, assn_ID);
+                console.log(`✅ prepareFileForConversion SUCCESS: ${rmdPathForConversion}`);
+
+                // For HTML format, ensure css-md folder exists with mdstyles.css
+                if (format === 'html') {
+                    try {
+                        await ensureCssMdFolderExists(assn_ID, markdownFile);
+                    } catch (cssError) {
+                        console.warn("Warning: Could not create css-md folder:", cssError);
+                        // Don't fail the entire conversion for CSS folder issues
+                    }
+                }
+
+                // Allow file system operations to complete fully before R processing
+                setTimeout(async () => {
+                    // Verify file exists and is readable before proceeding
+                    // This prevents R from starting before the .Rmd file is fully written
+                }, 100);
+            } catch (prepError) {
+                console.error("File preparation error:", prepError);
+                throw new Error(`File preparation failed: ${prepError.message}`);
+            }
+
+            // Convert with added reliability measures
+            console.log(`🚀 convertFile starting: ${rmdPathForConversion}, format: ${format}`);
+            try {
+                const convertResult = await convertFile(rmdPathForConversion, format, assn_ID);
+                console.log(`🎯 convertFile RESULT:`, convertResult);
+
+                // Clear working text only for non-template-specific calls
+                if (!templateName) {
+                    document.getElementById('working_text').innerHTML = "";
+                }
+
+                if (convertResult.success) {
+                    // Hide animation immediately when conversion completes
+                    hideWorkingAnimation();
+
+                    const formatDisplayName = PUBLISH_CONFIG.supported_formats[format]?.display_name || format;
+
+                    // For template-specific calls, don't show success message in main error area
+                    // Template row will handle its own success status
+                    if (!templateName) {
+                        errMsgEl.innerHTML = `<span class="success">&#9989; Successfully converted ${markdownFile.substring(markdownFile.indexOf("/")+1)} to ${formatDisplayName}. Your document is ready for download.</span>`;
+                    }
+
+                    // After success message displays for 3 seconds, scroll to preview
+                    setTimeout(() => {
+                        console.log('🔍 Starting delayed scroll to preview...');
+
+                        const formatType = format.toLowerCase();
+                        let targetContainer = null;
+
+                        // Try format-specific preview containers first (author mode embedded previews)
+                        if (formatType === 'html') {
+                            targetContainer = document.getElementById('html-preview-container');
+                            console.log('🔍 HTML embedded preview container found:', !!targetContainer);
+                        } else if (formatType === 'pdf') {
+                            targetContainer = document.getElementById('pdf-preview-container');
+                            console.log('🔍 PDF embedded preview container found:', !!targetContainer);
+                        }
+
+                        // If no format-specific container found, use the unified Preview/Download table
+                        // This works for both normal mode (always) and author mode (fallback)
+                        if (!targetContainer) {
+                            targetContainer = document.getElementById('unified-preview-download-table');
+                            console.log('🔍 Using unified Preview/Download table:', !!targetContainer);
+                        }
+
+                        if (targetContainer) {
+                            console.log('🔍 Container display style:', targetContainer.style.display);
+                            if (targetContainer.style.display !== 'none') {
+                                console.log('✅ Scrolling to preview area...');
+                                targetContainer.scrollIntoView({
+                                    behavior: 'smooth',
+                                    block: 'start'
+                                });
+                            } else {
+                                console.log('ℹ️ Container is hidden, skipping scroll');
+                            }
+                        } else {
+                            console.log('⚠️ No preview container found - this should not happen');
+                        }
+                    }, 3000); // 3 second delay to let user read success message
+
+                    return {
+                        success: true,
+                        outputFile: convertResult.output_file
+                    };
+                } else {
+                    // Hide animation immediately on error
+                    hideWorkingAnimation();
+
+                    const errorMessage = `Conversion failed for ${markdownFile} (${format}): ${convertResult.message}`;
+                    console.error(errorMessage, convertResult.debug_output);
+
+                    const currentMode = getCurrentModeForStorage();
+                    if (currentMode === 'author') {
+                        // Author mode: Show detailed debug information
+                        const debugOutput = Array.isArray(convertResult.debug_output) ?
+                            convertResult.debug_output.join('\n') :
+                            (convertResult.debug_output || 'No debug output available');
+
+                        errMsgEl.innerHTML = `<details><summary>${errorMessage}</summary><pre>${debugOutput}</pre></details>`;
+                    } else {
+                        // Normal mode: Show simplified error message
+                        errMsgEl.innerHTML = `<b>❌ ${errorMessage}</b><br>Please try again or contact support if the problem persists.<br>`;
+                    }
+
+                    return {
+                        success: false,
+                        outputFile: null
+                    };
+                }
+            } catch (convertError) {
+                const displayName = templateName || (selectedPublication ? selectedPublication.name : markdownFile);
+                console.error(`Error converting ${displayName}:`, convertError);
+                errMsgEl.innerHTML += `<b>Error publishing ${displayName}:</b> ${convertError.message}<br>`;
+            }
+        } catch (error) {
+            console.error(`Error converting ${markdownFile}:`, error);
+            if (errMsgEl) {
+                const displayName = templateName || markdownFile;
+                errMsgEl.innerHTML += `<b>Error converting ${displayName}: ${error.message}</b><br>`;
+            }
+            return {
+                success: false,
+                message: error.message
+            };
+        }
+    }
+
+    // Main publishing function
+    async function pubDoc(templateName = null, rootMdFile = null, selectedFormat = null) {
+        const errMsgEl = document.getElementById('publish_pubGenErrMsg');
+        const assn_ID = fields.assn_ID.value;
+        const propsContainer = document.getElementById('yamlEditorControlsContainer');
+
+        try {
+            // Step 1: Save YAML changes (no status message)
+            const yamlSaveResult = await saveYamlChanges(propsContainer, assn_ID, errMsgEl);
+            if (!yamlSaveResult.success) {
+                if (errMsgEl) errMsgEl.innerHTML += `<b>Warning:</b> ${yamlSaveResult.message}<br>`;
+            }
+
+            // Step 2: Get selected publication (from template parameters)
+            let selectedPublication;
+            let isTemplateSpecificCall = false;
+            if (templateName && rootMdFile && selectedFormat) {
+                // Use provided template parameters (for template-specific calls)
+                selectedPublication = {
+                    name: templateName,
+                    markdownFile: `${templateName}/${rootMdFile}`,
+                    format: selectedFormat
+                };
+                isTemplateSpecificCall = true;
+                console.log(`📝 Using provided template parameters: ${templateName}/${rootMdFile} (${selectedFormat})`);
+            } else {
+                // Template row approach - this code path should not be used
+                if (errMsgEl) errMsgEl.innerHTML = "Please use the individual template row buttons to publish specific documents.";
+                console.log('📝 Legacy radio button selection path - redirecting to template row buttons');
+                return;
+            }
+
+            // Step 2.5: Enhanced Author Mode Integration with genDoc2()
+            const currentMode = getCurrentModeForStorage();
+            console.log(`🚀 PUBDOC: Current mode check: ${currentMode}, isTemplateSpecificCall: ${isTemplateSpecificCall}`);
+            if (currentMode === 'author') {
+                console.log("🎭 Author Mode Test Publish: Using enhanced genDoc2() pipeline");
+
+                // Footer system removed - using integrated table row instead
+
+                // Get selected test profile from dropdown
+                const selectedProfile = getSelectedTestProfile();
+                if (!selectedProfile) {
+                    if (errMsgEl) errMsgEl.innerHTML = "⚠️ Please select a test profile for template testing.";
+                    return;
+                }
+
+                // Extract association ID from selected test profile filename for template processing
+                // e.g., "Profile_940437614505CPLAKE.json" -> "940437614505CPLAKE"
+                const testProfileAssociationID = extractAssociationIdFromProfileFilename(selectedProfile.filename);
+                if (!testProfileAssociationID) {
+                    if (errMsgEl) errMsgEl.innerHTML = "⚠️ Invalid test profile selected. Please select a valid test profile.";
+                    return;
+                }
+
+                console.log(`📋 Using test profile for validation: ${selectedProfile.filename || 'Selected Profile'}`);
+                console.log(`🆔 Extracted association ID for template processing: ${testProfileAssociationID}`);
+
+                try {
+                    // Load template content using author ID for file operations
+                    const templateContent = await loadTemplateContent(selectedPublication.markdownFile);
+                    const templateFolderPath = extractTemplateFolderPath(selectedPublication.markdownFile);
+
+                    console.log(`📄 Template loaded: ${selectedPublication.markdownFile}`);
+                    console.log(`📁 Template folder: ${templateFolderPath}`);
+
+                    // Use enhanced genDoc2() with author mode options  
+                    const genResult = await genDoc2(templateFolderPath, templateContent, null, {
+                        isAuthorMode: true,
+                        selectedProfile: selectedProfile,
+                        validationMode: true // Always do validation first
+                    });
+
+                    if (!genResult.success && genResult.errorType === 'TEMPLATE_VALIDATION_FAILED') {
+                        // For template-specific calls, don't show validation error in main error area
+                        if (!templateName) {
+                            // Template has errors - show detailed error information
+                            errMsgEl.innerHTML = `
+                                <div class="alert alert-warning" style="background-color: #fff3cd; border: 1px solid #ffeaa7; padding: 15px; border-radius: 4px; margin: 10px 0;">
+                                    <strong>⚠️ Template Validation Failed</strong><br>
+                                ${genResult.message}<br>
+                                <div style="margin: 10px 0;">
+                                    <strong>Errors Found:</strong>
+                                    <ul style="margin: 5px 0; padding-left: 20px;">
+                                        ${genResult.includeErrors?.map(err => `<li><strong>Include Error:</strong> ${err.filePath} - ${err.error}</li>`).join('') || ''}
+                                        ${genResult.expressionErrors?.map(err => `<li><strong>Expression Error:</strong> ${err.error}</li>`).join('') || ''}
+                                    </ul>
+                                </div>
+                                    <button onclick="switchToEditTabForDebugging('${selectedPublication.markdownFile}')" 
+                                            class="btn btn-sm btn-outline-primary" style="margin-top: 10px; padding: 5px 15px; border: 1px solid #007bff; color: #007bff; background: white; border-radius: 3px; cursor: pointer;">
+                                        🔧 Open in Test & Debug
+                                    </button>
+                                </div>
+                            `;
+                        }
+                        return;
+                    }
+
+                    if (genResult.success) {
+                        // Template validation passed
+                        console.log("✅ Template validation passed, proceeding with conversion");
+
+                        // For template-specific calls, don't show validation messages in main error area  
+                        if (!templateName) {
+                            errMsgEl.innerHTML = `
+                                <div class="alert alert-info" style="background-color: #d1ecf1; border: 1px solid #bee5eb; padding: 15px; border-radius: 4px; margin: 10px 0;">
+                                    <strong>✅ Template Validation Passed</strong><br>
+                                    Template processed successfully with selected test profile. Converting to ${selectedPublication.format}...
+                                </div>
+                            `;
+
+                            // 📺 VISIBILITY FIX: Ensure validation message is visible
+                            setTimeout(() => {
+                                errMsgEl.scrollIntoView({
+                                    behavior: 'smooth',
+                                    block: 'nearest'
+                                });
+                            }, 150);
+                        }
+
+                        // 🚀 UNIFIED PIPELINE: Both Test & Debug and Test Publish now use the same enhanced conversion
+                        console.log("🚀 Using unified convertProcessedTemplate pipeline for both Test & Debug and Test Publish");
+
+                        const convertResult = await convertProcessedTemplate(genResult.processedContent, selectedPublication, testProfileAssociationID, errMsgEl);
+
+                        if (convertResult.success) {
+                            console.log("🎉 Template conversion successful - proceeding with preview setup");
+                            await addDocumentPreviewForAuthorMode(convertResult, selectedPublication, errMsgEl, isTemplateSpecificCall);
+
+                            if (!isTemplateSpecificCall) {
+                                // Test & Debug: Package button available in template row
+                                console.log('✅ Test & Debug completed - Package & Publish button available in template row');
+                            } else {
+                                // Test Publish: Just show success message
+                                console.log("✅ Test Publish completed successfully");
+                            }
+                        } else {
+                            console.error("❌ Document conversion failed:", convertResult);
+                        }
+                        return; // Both Test & Debug and Test Publish exit here with processed content
+                    }
+
+                } catch (templateError) {
+                    console.error("Error in author mode template processing:", templateError);
+
+                    errMsgEl.innerHTML = `
+                        <div class="alert alert-danger" style="background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 15px; border-radius: 4px; margin: 10px 0;">
+                            <strong>❌ Template Processing Error</strong><br>
+                            ${templateError.message}
+                        </div>
+                    `;
+
+                    // Note: No immediate scroll on error - user can see error message in place
+
+                    return;
+                }
+            }
+
+            // Step 3: Normal Mode - Process the single publication using existing workflow
+            errMsgEl.innerHTML = ""; // Clear previous messages
+            console.log(`🚀 PUBDOC STEP 3: Processing publication: ${selectedPublication.name}`);
+            console.log(`🚀 PUBDOC STEP 3: Is template-specific call: ${isTemplateSpecificCall}`);
+
+            try {
+                const result = await convertSinglePublication(
+                    assn_ID,
+                    selectedPublication.markdownFile,
+                    selectedPublication.format,
+                    errMsgEl,
+                    templateName
+                );
+
+                if (!result.success) {
+                    errMsgEl.innerHTML += `<b>Error publishing ${selectedPublication.name}:</b> ${result.message}<br>`;
+                } else {
+                    // SUCCESS: Conversion passed
+                    const currentMode = getCurrentModeForStorage();
+                    if (currentMode === 'author') {
+                        // Author mode: Show success message and enable Package & Publish tab, but defer packaging
+                        console.log("Test conversion successful - ready for packaging when user chooses");
+
+                        // Store conversion info for later packaging
+                        window.testPublishData = {
+                            assn_ID: assn_ID,
+                            markdownFile: selectedPublication.markdownFile,
+                            templateFolder: getFileDetails(selectedPublication.markdownFile).dirName
+                        };
+
+                        // Enable Package & Publish tab without packaging yet
+                        enablePackagePublishTab();
+
+                        // Show success message with preview options but no packaging info
+                        await addDocumentPreviewForAuthorMode(result, selectedPublication, errMsgEl, isTemplateSpecificCall);
+
+                    } else {
+                        // Normal mode: Create embedded preview containers same as author mode
+                        console.log("Publish successful - creating preview/download interface for normal mode");
+
+                        // 🎯 UX ENHANCEMENT: Normal mode now gets same embedded preview containers as author mode
+                        // This provides consistent preview experience for all users
+                        await addDocumentPreviewForAuthorMode(result, selectedPublication, errMsgEl, isTemplateSpecificCall);
+                    }
+                }
+            } catch (convError) {
+                console.error(`Error converting ${selectedPublication.name}:`, convError);
+                errMsgEl.innerHTML += `<b>Error publishing ${selectedPublication.name}:</b> ${convError.message}<br>`;
+            }
+
+        } catch (error) {
+            console.error("Error in pubDoc:", error);
+            if (errMsgEl) {
+                errMsgEl.innerHTML += `<b>Publishing failed: ${error.message}</b><br>`;
+            }
+        }
+    } // End of pubDoc function
+
+    /**
+     * Template Validation Tracking System
+     * Tracks which templates have been validated and manages Package & Publish tab state
+     */
+
+    // Initialize validation tracking on page load
+    window.validatedTemplates = new Map();
+    window.currentTemplateBeingEdited = null;
+
+    // Load validation state from localStorage on page load
+    function initializeValidationTracking() {
+        console.log('🔄 initializeValidationTracking() called');
+
+        try {
+            const stored = localStorage.getItem('hoakit_validated_templates');
+            console.log('STORAGE DEBUG: Raw localStorage value:', stored ? `"${stored.substring(0, 100)}..."` : 'null');
+
+            if (stored) {
+                const data = JSON.parse(stored);
+                window.validatedTemplates = new Map(Object.entries(data));
+                console.log('STORAGE DEBUG: Created Map with size:', window.validatedTemplates.size);
+                console.log('PERSISTENCE RESTORED: Loaded validation tracking state:', {
+                    mapSize: window.validatedTemplates.size,
+                    entries: Object.fromEntries(window.validatedTemplates)
+                });
+            } else {
+                console.log('STORAGE DEBUG: No localStorage data found - creating empty Map');
+                console.log('PERSISTENCE FAILED: No validation tracking data found in localStorage');
+                window.validatedTemplates = new Map();
+            }
+        } catch (error) {
+            console.warn('PERSISTENCE ERROR: Error loading validation tracking state:', error);
+            window.validatedTemplates = new Map();
+        }
+
+        console.log('✅ initializeValidationTracking() completed, Map size:', window.validatedTemplates?.size || 'undefined');
+    }
+
+    // Save validation state to localStorage
+    function saveValidationTracking() {
+        try {
+            const data = Object.fromEntries(window.validatedTemplates);
+            localStorage.setItem('hoakit_validated_templates', JSON.stringify(data));
+            console.log('💾 Saved validation tracking state:', data);
+        } catch (error) {
+            console.warn('Error saving validation tracking state:', error);
+        }
+    }
+
+    // Mark a template as validated
+    async function markTemplateAsValidated(templatePath) {
+        if (!templatePath) return;
+
+        // 🔧 CRITICAL PATH NORMALIZATION: Always remove 'templates/' prefix before storing
+        // This ensures consistent path format regardless of where this function is called from
+        let normalizedPath = templatePath;
+        if (templatePath.startsWith('templates/')) {
+            normalizedPath = templatePath.substring('templates/'.length);
+            console.log(`🔧 Normalized validation path: ${templatePath} → ${normalizedPath}`);
+        }
+
+        window.validatedTemplates.set(normalizedPath, {
+            validated: true,
+            timestamp: Date.now(),
+            validatedBy: 'test-publish'
+        });
+
+        saveValidationTracking();
+        updatePackagePublishTabState();
+
+        // Use targeted refresh for better performance
+        await refreshSpecificTemplateValidation(normalizedPath);
+
+        console.log(`✅ Template marked as validated: ${normalizedPath}`);
+    }
+
+    // Check if a template is validated (with file modification time checking)
+    function isTemplateValidated(templatePath) {
+        console.log(`🔍 CHECKING TEMPLATE VALIDATION: ${templatePath}`);
+        if (!templatePath) return false;
+
+        if (!window.validatedTemplates) {
+            return false;
+        }
+
+        // 🔧 PATH NORMALIZATION FIX: Try both with and without 'templates/' prefix
+        const normalizedPath = templatePath.startsWith('templates/') ?
+            templatePath.substring('templates/'.length) : templatePath;
+        const prefixedPath = templatePath.startsWith('templates/') ?
+            templatePath : 'templates/' + templatePath;
+
+        // Try to find validation data with different path formats
+        let validation = window.validatedTemplates.get(templatePath) || // Exact match first
+            window.validatedTemplates.get(normalizedPath) || // Without templates/ prefix
+            window.validatedTemplates.get(prefixedPath); // With templates/ prefix
+
+        // 🚨 CACHE INVALIDATION: Check if file has been modified since validation
+        if (validation && validation.validated === true && validation.timestamp) {
+            console.log(`🔍 CACHE CHECK: Template found in cache, checking modification time...`, {
+                templatePath: templatePath,
+                cachedTimestamp: validation.timestamp,
+                cacheAge: Date.now() - validation.timestamp
+            });
+
+            // Check file modification time via server (async - fire and forget for cache cleanup)
+            checkFileModificationTime(templatePath, validation.timestamp)
+                .then(isModified => {
+                    if (isModified) {
+                        console.log(`🚨 CACHE INVALIDATION: Template modified since validation, clearing cache entry`);
+                        // Remove from cache - all possible path formats
+                        window.validatedTemplates.delete(templatePath);
+                        window.validatedTemplates.delete(normalizedPath);
+                        window.validatedTemplates.delete(prefixedPath);
+                        // Save updated cache
+                        saveValidationTracking();
+                        console.log(`🔄 CACHE CLEARED: Template will be re-validated on next check`);
+                    } else {
+                        console.log(`✅ CACHE VALID: Template has not been modified since validation`);
+                    }
+                })
+                .catch(error => {
+                    console.log(`⚠️ CACHE CHECK ERROR: Could not check file modification time, invalidating cache to be safe:`, error);
+                    // On error, invalidate cache to be safe
+                    window.validatedTemplates.delete(templatePath);
+                    window.validatedTemplates.delete(normalizedPath);
+                    window.validatedTemplates.delete(prefixedPath);
+                    saveValidationTracking();
+                });
+
+            // For immediate response, we'll trust the cache for this call
+            // but the async check above will clean it up if the file was modified
+        }
+
+        const isValid = validation && validation.validated === true;
+
+        console.log(`PATH NORMALIZATION: Template validation check for "${templatePath}"`, {
+            originalPath: templatePath,
+            normalizedPath: normalizedPath,
+            prefixedPath: prefixedPath,
+            exactMatch: window.validatedTemplates.has(templatePath),
+            normalizedMatch: window.validatedTemplates.has(normalizedPath),
+            prefixedMatch: window.validatedTemplates.has(prefixedPath),
+            foundValidation: !!validation,
+            isValid: isValid,
+            mapSize: window.validatedTemplates.size,
+            allKeys: Array.from(window.validatedTemplates.keys())
+        });
+
+        return isValid;
+    }
+
+    // Check if file has been modified since validation timestamp
+    async function checkFileModificationTime(templatePath, validationTimestamp) {
+        console.log(`🔍 FILE MODIFICATION CHECK: Checking ${templatePath} against timestamp ${validationTimestamp}`);
+
+        try {
+            const response = await fetch('/docs_factory/utilities/file_functions.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: new URLSearchParams({
+                    action: 'getFileModTime',
+                    assn_ID: getAuthorID(),
+                    path: templatePath,
+                    validationTimestamp: validationTimestamp
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            console.log(`🔍 FILE MODIFICATION RESULT:`, result);
+
+            if (result.success) {
+                const isModified = result.isModified;
+                console.log(`📅 File modification check: ${templatePath} - Modified: ${isModified}`, {
+                    fileModTime: result.fileModTime,
+                    validationTimestamp: validationTimestamp,
+                    timeDiff: result.fileModTime - validationTimestamp
+                });
+                return isModified;
+            } else {
+                console.log(`⚠️ File modification check failed:`, result.error);
+                return true; // Assume modified on error to be safe
+            }
+        } catch (error) {
+            console.log(`❌ File modification check error:`, error);
+            return true; // Assume modified on error to be safe
+        }
+    }
+
+    // Invalidate a template (when it gets edited)
+    async function invalidateTemplate(templatePath) {
+        console.log(`🚨 INVALIDATE TEMPLATE CALLED: ${templatePath}`);
+        if (!templatePath) return;
+
+        // 🔧 ROBUST PATH MATCHING: Try multiple path variations to ensure we find the validation key
+        let normalizedPath = templatePath;
+        if (templatePath.startsWith('templates/')) {
+            normalizedPath = templatePath.substring('templates/'.length);
+            console.log(`🔧 Normalized invalidation path: ${templatePath} → ${normalizedPath}`);
+        }
+
+        // 🎯 PATH VARIATIONS: Try multiple formats to match how validation might have been stored
+        const pathVariations = [
+            normalizedPath, // Standard normalized format: "1_Directors_Handbook/Directors Handbook.md"
+            templatePath, // Original format (might include templates/)
+            `templates/${normalizedPath}` // Prefixed format: "templates/1_Directors_Handbook/Directors Handbook.md"
+        ];
+
+        let foundKey = null;
+        let deletedCount = 0;
+
+        // Try each path variation to find and delete validation entries
+        for (const pathVar of pathVariations) {
+            if (window.validatedTemplates.has(pathVar)) {
+                window.validatedTemplates.delete(pathVar);
+                foundKey = pathVar;
+                deletedCount++;
+                console.log(`✅ Found and deleted validation key: ${pathVar}`);
+            }
+        }
+
+        if (deletedCount > 0) {
+            saveValidationTracking();
+            updatePackagePublishTabState();
+
+            // Use targeted refresh for better performance
+            await refreshSpecificTemplateValidation(normalizedPath);
+
+            console.log(`❌ Template validation invalidated: ${foundKey} (${deletedCount} entries removed)`);
+        } else {
+            console.warn(`⚠️ Template validation not found for invalidation: ${templatePath}`, {
+                normalizedPath: normalizedPath,
+                triedVariations: pathVariations,
+                currentValidatedTemplates: Array.from(window.validatedTemplates.keys())
+            });
+        }
+    }
+
+    // 🎯 TARGETED UPDATE FUNCTIONS - More efficient than full table reload
+
+    /**
+     * Update template-level validation badge without full table rebuild
+     */
+    function updateTemplateValidationBadge(templateName) {
+        const badgeElement = document.querySelector(`.template-validation-badge[data-template-name="${templateName}"]`);
+        if (!badgeElement) {
+            console.warn(`🔍 Template validation badge not found for: ${templateName}`);
+            return false;
+        }
+
+        // Calculate validation status for this template
+        const mdFiles = getTemplateFiles(templateName); // We'll need to implement this helper
+        if (!mdFiles || mdFiles.length === 0) {
+            badgeElement.innerHTML = ''; // No files, no badge
+            return true;
+        }
+
+        let hasValidatedFiles = false;
+        let hasUnvalidatedFiles = false;
+
+        for (const mdFile of mdFiles) {
+            const filePath = templateName + "/" + mdFile.name;
+            const fileIsValidated = isTemplateValidated(filePath);
+            if (fileIsValidated) {
+                hasValidatedFiles = true;
+            } else {
+                hasUnvalidatedFiles = true;
+            }
+        }
+
+        // Generate badge HTML based on validation status
+        let badgeHTML = '';
+        if (hasValidatedFiles && !hasUnvalidatedFiles) {
+            // All files validated
+            badgeHTML = `<span style="
+                background: #28a745; 
+                color: white; 
+                padding: 2px 6px; 
+                border-radius: 3px; 
+                font-size: 11px; 
+                margin-left: 8px;
+                font-weight: normal;
+            ">✓ ALL VALIDATED</span>`;
+        } else if (hasValidatedFiles && hasUnvalidatedFiles) {
+            // Some files validated
+            badgeHTML = `<span style="
+                background: #007bff; 
+                color: white; 
+                padding: 2px 6px; 
+                border-radius: 3px; 
+                font-size: 11px; 
+                margin-left: 8px;
+                font-weight: normal;
+            ">◐ PARTIALLY VALIDATED</span>`;
+        } else {
+            // No files validated
+            badgeHTML = `<span style="
+                background: #ffc107; 
+                color: #856404; 
+                padding: 2px 6px; 
+                border-radius: 3px; 
+                font-size: 11px; 
+                margin-left: 8px;
+                font-weight: normal;
+            ">⚠ NEEDS VALIDATION</span>`;
+        }
+
+        badgeElement.innerHTML = badgeHTML;
+
+        // Also update row background color
+        const templateRow = document.querySelector(`tr[data-pub-name="${templateName}"]`);
+        if (templateRow) {
+            let rowBackgroundColor = '';
+            if (hasValidatedFiles && !hasUnvalidatedFiles) {
+                rowBackgroundColor = 'background: linear-gradient(90deg, #f8fff8 0%, #ffffff 100%);';
+            } else if (hasValidatedFiles && hasUnvalidatedFiles) {
+                rowBackgroundColor = 'background: linear-gradient(90deg, #fff5f0 0%, #ffffff 100%);';
+            } else {
+                rowBackgroundColor = 'background: linear-gradient(90deg, #fffdf0 0%, #ffffff 100%);';
+            }
+            templateRow.style = `border-bottom: 5px solid #183F71; ${rowBackgroundColor}`;
+        }
+
+        console.log(`🎯 Updated template validation badge: ${templateName}`);
+        return true;
+    }
+
+    /**
+     * Update individual file validation badge without full table rebuild
+     */
+    function updateFileValidationBadge(filePath) {
+        const badgeElement = document.querySelector(`.file-validation-badge[data-file-path="${filePath}"]`);
+        if (!badgeElement) {
+            console.warn(`🔍 File validation badge not found for: ${filePath}`);
+            return false;
+        }
+
+        const isValid = isTemplateValidated(filePath);
+        const badgeHTML = isValid ?
+            `<span style="
+                background: #28a745; 
+                color: white; 
+                padding: 1px 4px; 
+                border-radius: 2px; 
+                font-size: 10px; 
+                margin-left: 5px;
+                font-weight: normal;
+            ">✓</span>` : '';
+
+        badgeElement.innerHTML = badgeHTML;
+        console.log(`🎯 Updated file validation badge: ${filePath} = ${isValid}`);
+        return true;
+    }
+
+    /**
+     * Helper function to get template files (needed for template-level badge calculation)
+     */
+    function getTemplateFiles(templateName) {
+        // Find the template row using data-pub-name attribute
+        const templateRow = document.querySelector(`tr[data-pub-name="${templateName}"]`);
+        if (!templateRow) return null;
+
+        // In the new template row approach, get the selected file from row data
+        const selectedMdFile = templateRow.dataset.selectedMdFile;
+        const files = [];
+        if (selectedMdFile) {
+            // Extract just the filename from the path  
+            const fileName = selectedMdFile.split('/').pop();
+            files.push({
+                name: fileName
+            });
+        }
+
+        return files;
+    }
+
+    /**
+     * Targeted refresh for a specific template path (most efficient)
+     */
+    async function refreshSpecificTemplateValidation(templatePath) {
+        if (!templatePath) return;
+
+        // 🛡️ DEFENSIVE: Don't interfere with active conversion processes
+        // Check if there's an active conversion by looking for conversion status elements
+        const workingAnimation = document.getElementById('working_animation');
+        const isConverting = workingAnimation && workingAnimation.classList.contains('show');
+
+        if (isConverting) {
+            console.log(`⚠️ Converting in progress, but proceeding with validation update: ${templatePath}`);
+            // Temporarily allowing updates during conversion for debugging
+            // return;
+        }
+
+        // Extract template name from path (e.g., "1_Directors_Handbook/file.md" -> "1_Directors_Handbook")
+        const templateName = templatePath.split('/')[0];
+
+        console.log(`🎯 Refreshing validation for specific template: ${templateName} (triggered by ${templatePath})`);
+
+        // Update the specific file badge
+        const fileUpdated = updateFileValidationBadge(templatePath);
+
+        // Update the template-level badge (recalculates all files in template)
+        const templateUpdated = updateTemplateValidationBadge(templateName);
+
+        if (fileUpdated || templateUpdated) {
+            updatePackagePublishTabState();
+            console.log(`✅ Updated validation badges for template: ${templateName}`);
+        } else {
+            console.warn(`⚠️ Could not find badges to update for: ${templatePath}`);
+        }
+    }
+
+    // Update Package & Publish tab state based on current template validation
+    function updatePackagePublishTabState() {
+        const currentMode = getCurrentModeForStorage();
+        if (currentMode !== 'author') {
+            return; // Only applies to author mode
+        }
+
+        const selectedTemplate = getLastPublicationSelection();
+        const isValid = selectedTemplate && isTemplateValidated(selectedTemplate.selectedMdFile);
+
+        // Find the Package & Publish tab button
+        const packagePublishButton = document.querySelector('img[onclick*="package-publish"]') ||
+            document.getElementById('progress_publish_img');
+
+        if (packagePublishButton) {
+            if (isValid) {
+                // Enable Package & Publish tab
+                packagePublishButton.style.opacity = '1';
+                packagePublishButton.style.cursor = 'pointer';
+                packagePublishButton.style.filter = 'none';
+                packagePublishButton.title = 'Package & Publish validated template';
+            } else {
+                // Disable Package & Publish tab
+                packagePublishButton.style.opacity = '0.5';
+                packagePublishButton.style.cursor = 'not-allowed';
+                packagePublishButton.style.filter = 'grayscale(100%)';
+                packagePublishButton.title = 'Template must be validated in Test Publish before packaging';
+            }
+        }
+
+        console.log(`📦 Package & Publish tab state updated: ${isValid ? 'enabled' : 'disabled'} for template ${selectedTemplate?.selectedMdFile || 'none'}`);
+    }
+
+    // Initialize validation tracking when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('🔄 DOMContentLoaded fired - initializing validation tracking...');
+        console.log('📍 PERSISTENCE DEBUG: Page fully reloaded, checking localStorage...');
+        initializeValidationTracking();
+        updatePackagePublishTabState();
+        console.log('✅ DOMContentLoaded validation tracking initialization complete');
+        console.log('📍 PERSISTENCE DEBUG: localStorage restoration complete after page reload');
+    });
+
+    /**
+     * Template Validation Functions for Test Publish
+     * Validates templates before conversion to prevent invalid documents
+     */
+
+    // Validate the selected template before conversion
+    async function validateSelectedTemplate(selectedTemplate) {
+        console.log('🔍 Starting Test Publish template validation...', selectedTemplate);
+        console.log('🔍 DEBUG: validateSelectedTemplate() ENTRY POINT - function called!');
+
+        // 🚀 SIMPLE CACHE BYPASS: If bypassCache is true, clear validation cache first
+        if (selectedTemplate.bypassCache) {
+            console.log('🚀 BYPASSING CACHE: Clearing validation cache for Test Publish (always validate)');
+            const templatePath = selectedTemplate.selectedMdFile;
+            if (window.validatedTemplates && templatePath) {
+                // Clear all possible path formats from cache
+                const normalizedPath = templatePath.startsWith('templates/') ?
+                    templatePath.substring('templates/'.length) : templatePath;
+                const prefixedPath = templatePath.startsWith('templates/') ?
+                    templatePath : 'templates/' + templatePath;
+
+                window.validatedTemplates.delete(templatePath);
+                window.validatedTemplates.delete(normalizedPath);
+                window.validatedTemplates.delete(prefixedPath);
+
+                console.log('🗑️ CACHE CLEARED: Removed all cache entries for template paths:', {
+                    templatePath,
+                    normalizedPath,
+                    prefixedPath
+                });
+
+                // Save updated cache
+                saveValidationTracking();
+            }
+        }
+
+        try {
+            // Get selected test profile for validation context
+            const selectedProfile = getSelectedTestProfile();
+            if (!selectedProfile) {
+                return {
+                    isValid: false,
+                    error: "No test profile selected for validation. Please select a test profile.",
+                    errorType: 'no-profile'
+                };
+            }
+
+            console.log('👤 Using test profile for validation:', selectedProfile.displayName || selectedProfile.filename);
+
+            // Load template content using author ID for file operations
+            const templateContent = await loadTemplateContent(selectedTemplate.selectedMdFile);
+            const templateFolderPath = extractTemplateFolderPath(selectedTemplate.selectedMdFile);
+
+            console.log('📄 Template loaded successfully');
+            console.log('📁 Template folder path:', templateFolderPath);
+
+            // 🆕 DIFFERENTIATED VALIDATION: Use Test & Debug approach with primary template validation first
+            console.log('🔄 Running differentiated template validation (Test & Debug approach)...');
+            const validationResult = await validateTemplateWithDifferentiatedApproach(
+                templateContent,
+                templateFolderPath,
+                selectedProfile
+            );
+
+            console.log('📊 Validation result:', validationResult);
+
+            // Analyze validation results using same logic as before
+            return analyzeValidationResult(validationResult, selectedTemplate);
+
+        } catch (error) {
+            console.error('❌ Template validation failed:', error);
+
+            // Check if this is a file not found error - look for FILE_NOT_FOUND anywhere in the message
+            if (error.message.includes('FILE_NOT_FOUND:')) {
+                // Extract the original FILE_NOT_FOUND message
+                const fileNotFoundMatch = error.message.match(/FILE_NOT_FOUND:\s*(.+)/);
+                const cleanMessage = fileNotFoundMatch ? fileNotFoundMatch[1] : 'The template file does not exist.';
+
+                return {
+                    isValid: false,
+                    error: cleanMessage,
+                    errorType: 'file-not-found'
+                };
+            }
+
+            // Other validation errors
+            return {
+                isValid: false,
+                error: `Validation failed: ${error.message}`,
+                errorType: 'validation-error'
+            };
+        }
+    }
+
+    // 🆕 NEW: Differentiated validation approach adapted from Test & Debug
+    async function validateTemplateWithDifferentiatedApproach(templateContent, templateFolderPath, selectedProfile) {
+        console.log('🔧 Starting differentiated template validation (primary template first)...');
+
+        // Initialize validation tracking
+        const validationResult = {
+            success: true,
+            includeErrors: [],
+            expressionErrors: [],
+            totalErrors: 0,
+            processedContent: templateContent
+        };
+
+        // PHASE 0: VALIDATE PRIMARY TEMPLATE FIRST (before includes)
+        console.log('🔍 PHASE 0: Validating primary template before include processing...');
+
+        try {
+            // Set up profile data for validation (similar to Test & Debug)
+            await setupProfileDataForValidation(selectedProfile, templateFolderPath);
+
+            // Reset template debugger for validation
+            if (window.templateDebugger) {
+                window.templateDebugger.reset();
+                window.templateDebugger.originalContent = templateContent;
+                window.templateDebugger.content = templateContent;
+            }
+
+            // 🚨 CRITICAL FIX: Reset global error state (same as Test & Debug does)
+            window.genErrNum = 0;
+            window.genErrors = [];
+            console.log('🔄 Reset global error state for fresh validation');
+
+            // Check for expressions in the primary template only (before includes)
+            const primaryTemplateHasExpressions = /\{[^}]+\}/.test(templateContent);
+            console.log(`🔍 PRIMARY TEMPLATE ANALYSIS:`, {
+                hasExpressions: primaryTemplateHasExpressions,
+                contentLength: templateContent.length,
+                contentPreview: templateContent.substring(0, 100) + '...'
+            });
+
+            if (primaryTemplateHasExpressions) {
+                console.log('🔧 Primary template contains expressions - validating...');
+
+                // Use evalExpressions from profiler_form.php (same as Test & Debug)
+                if (typeof evalExpressions === 'function') {
+                    console.log(`🔧 DEBUG: About to call evalExpressions with primaryTemplate content:`, templateContent.substring(0, 200));
+                    const primaryValidation = await evalExpressions('template', 'primary-template', templateContent);
+                    console.log(`🔧 DEBUG: evalExpressions returned:`, primaryValidation);
+
+                    // 🚨 BUG FIX: Check the actual return value from evalExpressions instead of relying on window.templateDebugger
+                    // The unified evaluation system may not populate templateDebugger the same way
+                    let primaryErrors = 0;
+                    let primaryErrorsArray = [];
+
+                    // Check multiple error sources
+                    if (window.templateDebugger && window.templateDebugger.totalErrors > 0) {
+                        primaryErrors = window.templateDebugger.totalErrors;
+                        primaryErrorsArray = window.templateDebugger.errors || [];
+                        console.log(`� Found ${primaryErrors} errors in window.templateDebugger`);
+                    }
+
+                    // 🚨 PROPER FIX: evalExpressions() only returns processed text, errors are stored in global genErrNum
+                    // Check the actual error count from global variables (how evalExpressions works)
+                    if (window.genErrNum > 0) {
+                        primaryErrors = Math.max(primaryErrors, window.genErrNum);
+                        if (window.genErrors && Array.isArray(window.genErrors)) {
+                            // Convert genErrors array to expected format (skip index 0 which is empty)
+                            for (let i = 1; i <= window.genErrNum; i++) {
+                                if (window.genErrors[i]) {
+                                    primaryErrorsArray.push({
+                                        error: window.genErrors[i].error || window.genErrors[i].enhancedError,
+                                        expression: window.genErrors[i].expression,
+                                        location: 'primary template file (evalExpressions)'
+                                    });
+                                }
+                            }
+                        }
+                        console.log(`Found ${window.genErrNum} errors in primary template`);
+                    }
+
+                    // Also check if evalExpressions returned error information directly (legacy check)
+                    if (primaryValidation && typeof primaryValidation === 'object') {
+                        if (primaryValidation.totalErrors > 0) {
+                            primaryErrors = Math.max(primaryErrors, primaryValidation.totalErrors);
+                            if (primaryValidation.errors && Array.isArray(primaryValidation.errors)) {
+                                primaryErrorsArray = primaryErrorsArray.concat(primaryValidation.errors);
+                            }
+                            console.log(`Found ${primaryValidation.totalErrors} errors in validation result`);
+                        }
+                    }
+
+                    // Debug: Check error detection from multiple sources
+                    console.log(`Primary error count: ${primaryErrors} (genErrNum: ${window.genErrNum || 0})`);
+
+                    if (primaryErrors > 0) {
+                        console.log(`Primary template validation failed: ${primaryErrors} errors found`);
+
+                        // Collect primary template errors
+                        for (let i = 0; i < primaryErrorsArray.length; i++) {
+                            const error = primaryErrorsArray[i];
+                            validationResult.expressionErrors.push({
+                                phase: 'primary-template',
+                                error: error.message || error.error || error,
+                                expression: error.expression || 'unknown',
+                                location: 'primary template file (before includes)'
+                            });
+                        }
+
+                        validationResult.totalErrors = primaryErrors;
+                        validationResult.success = false;
+
+                        // Return immediately - don't process includes if primary template has errors
+                        console.log('❌ Stopping validation - primary template has errors');
+                        return validationResult;
+                    } else {
+                        console.log('✅ Primary template validation passed - proceeding to includes');
+                    }
+                } else {
+                    console.warn('⚠️ evalExpressions function not available - skipping primary validation');
+                }
+            } else {
+                console.log('ℹ️ Primary template has no expressions to validate - will still process includes');
+            }
+
+        } catch (primaryError) {
+            console.error('❌ Primary template validation failed:', primaryError);
+            validationResult.expressionErrors.push({
+                phase: 'primary-template',
+                error: primaryError.message,
+                location: 'primary template validation'
+            });
+            validationResult.totalErrors++;
+            validationResult.success = false;
+            return validationResult;
+        }
+
+        // PHASE 1: Process includes (adapted from Test & Debug)
+        console.log('� PHASE 1: Processing include() statements...');
+        let currentTextContent = templateContent;
+        let includesProcessed = false;
+
+        console.log(`📄 DEBUG: Starting includes processing with content:`, templateContent.substring(0, 200) + '...');
+
+        try {
+            const regex = /\{include\(([^)]+)\)\s*\}/g;
+            let matches;
+
+            while ((matches = regex.exec(currentTextContent)) !== null) {
+                const fullMatch = matches[0];
+                let filePath = matches[1].trim().replace(/^['"]|['"]$/g, '');
+
+                try {
+                    console.log(`📥 Loading include file: ${filePath}`);
+                    const fullIncludeUrl = templateFolderPath + filePath;
+                    console.log(`🔗 Full include URL: ${fullIncludeUrl}`);
+
+                    // Get the file using the same getFile function as Test & Debug
+                    const fileContent = await getFile(fullIncludeUrl);
+                    currentTextContent = currentTextContent.replace(fullMatch, fileContent);
+                    includesProcessed = true;
+                    regex.lastIndex = 0; // Reset regex index after modification
+
+                    console.log(`✅ Successfully included: ${filePath} (${fileContent.length} chars)`);
+                } catch (includeError) {
+                    console.error(`❌ Failed to include file: ${filePath}`, includeError);
+                    validationResult.includeErrors.push({
+                        file: filePath,
+                        error: includeError.message,
+                        url: templateFolderPath + filePath
+                    });
+                    validationResult.totalErrors++;
+                    // Replace with error placeholder
+                    currentTextContent = currentTextContent.replace(fullMatch, `[INCLUDE_ERROR: ${filePath} - ${includeError.message}]`);
+                    regex.lastIndex = 0;
+                }
+            }
+
+            if (includesProcessed) {
+                console.log(`✅ Phase 1 complete: Processed includes. Content now ${currentTextContent.length} chars`);
+            } else {
+                console.log("ℹ️ Phase 1: No includes found to process");
+            }
+
+        } catch (includeProcessingError) {
+            console.error("❌ Error during include processing:", includeProcessingError);
+            validationResult.includeErrors.push({
+                file: 'include-processing',
+                error: includeProcessingError.message
+            });
+            validationResult.totalErrors++;
+        }
+
+        // PHASE 2: Validate expressions in combined content (adapted from Test & Debug)
+        console.log("� PHASE 2: Validating expressions in combined content...");
+
+        try {
+            // Reset debugger for final validation
+            if (window.templateDebugger) {
+                window.templateDebugger.reset();
+                window.templateDebugger.originalContent = currentTextContent;
+                window.templateDebugger.content = currentTextContent;
+            }
+
+            // Final expression validation on combined content
+            if (typeof evalExpressions === 'function') {
+                const finalValidation = await evalExpressions('template', 'combined-content', currentTextContent);
+
+                // 🚨 BUG FIX: Check both templateDebugger and evalExpressions return value for errors
+                let combinedErrors = 0;
+                let combinedErrorsArray = [];
+
+                // Check window.templateDebugger
+                if (window.templateDebugger && window.templateDebugger.totalErrors > 0) {
+                    combinedErrors = window.templateDebugger.totalErrors;
+                    combinedErrorsArray = window.templateDebugger.errors || [];
+                    console.log(`🔍 Found ${combinedErrors} errors in window.templateDebugger for combined content`);
+                }
+
+                // Also check evalExpressions return value
+                if (finalValidation && typeof finalValidation === 'object') {
+                    if (finalValidation.totalErrors > 0) {
+                        combinedErrors = Math.max(combinedErrors, finalValidation.totalErrors);
+                        if (finalValidation.errors && Array.isArray(finalValidation.errors)) {
+                            combinedErrorsArray = combinedErrorsArray.concat(finalValidation.errors);
+                        }
+                        console.log(`🔍 Found ${finalValidation.totalErrors} errors in evalExpressions return value for combined content`);
+                    }
+                }
+
+                if (combinedErrors > 0) {
+                    console.log(`⚠️ Found ${combinedErrors} errors in combined content`);
+
+                    // Add combined content errors
+                    for (let i = 0; i < combinedErrorsArray.length; i++) {
+                        const error = combinedErrorsArray[i];
+                        validationResult.expressionErrors.push({
+                            phase: 'combined-content',
+                            error: error.message || error.error || error,
+                            expression: error.expression || 'unknown',
+                            location: 'combined content (after includes)'
+                        });
+                    }
+
+                    validationResult.totalErrors += combinedErrors;
+                    validationResult.success = false;
+                } else {
+                    console.log('✅ Combined content validation passed');
+                }
+
+                validationResult.processedContent = currentTextContent;
+            }
+
+        } catch (expressionError) {
+            console.error('❌ Expression validation failed:', expressionError);
+            validationResult.expressionErrors.push({
+                phase: 'combined-content',
+                error: expressionError.message,
+                location: 'expression validation'
+            });
+            validationResult.totalErrors++;
+            validationResult.success = false;
+        }
+
+        // Final validation assessment
+        if (validationResult.totalErrors > 0) {
+            validationResult.success = false;
+        }
+
+        console.log(`🏁 Differentiated validation complete: ${validationResult.success ? 'PASSED' : 'FAILED'} (${validationResult.totalErrors} errors)`);
+        return validationResult;
+    }
+
+    // Helper function to set up profile data for validation (similar to Test & Debug)
+    async function setupProfileDataForValidation(selectedProfile, templateFolderPath) {
+        console.log('🔧 Setting up profile data for validation...');
+
+        try {
+            // Load the selected profile data into global fields object
+            // This mimics what Test & Debug does with profile data
+            if (selectedProfile && selectedProfile.filename) {
+                // The profile should already be loaded, but ensure it's available for validation
+                console.log('📋 Profile data ready for validation:', selectedProfile.filename);
+            }
+
+            // Load publication metadata for template expressions (pub_title, pub_author, etc.)
+            if (templateFolderPath && typeof loadPublicationMetadata === 'function') {
+                // Extract publication name from folder path
+                // Handle both URLs (from extractTemplateFolderPath) and relative paths
+                let publicationName;
+                if (templateFolderPath.startsWith('http://') || templateFolderPath.startsWith('https://')) {
+                    // Extract from URL: "https://.../templates/MyPublication/" -> "MyPublication"
+                    const pathParts = templateFolderPath.split('/');
+                    const templatesIndex = pathParts.indexOf('templates');
+                    publicationName = templatesIndex !== -1 && pathParts[templatesIndex + 1] ?
+                        pathParts[templatesIndex + 1] :
+                        pathParts[pathParts.length - 2] || pathParts[pathParts.length - 1];
+                } else {
+                    // Extract from relative path: "MyPublication/MyFile.md" -> "MyPublication"
+                    publicationName = templateFolderPath.split('/')[0];
+                }
+                console.log('📄 Loading publication metadata for:', publicationName);
+                await loadPublicationMetadata(publicationName);
+                console.log('✅ Publication metadata loaded and available for template expressions');
+            } else {
+                console.warn('⚠️ Cannot load publication metadata - missing templateFolderPath or loadPublicationMetadata function');
+                // Initialize with defaults if function exists
+                if (typeof initializeDefaultPublicationMetadata === 'function') {
+                    initializeDefaultPublicationMetadata();
+                    console.log('📋 Initialized default publication metadata');
+                }
+            }
+        } catch (error) {
+            console.warn('⚠️ Error setting up profile data:', error);
+        }
+    }
+
+    // Analyze validation results and determine if template is valid
+    function analyzeValidationResult(result, selectedTemplate) {
+        // Check for actual errors even if result.success is true
+        const hasIncludeErrors = result.includeErrors && result.includeErrors.length > 0;
+        const hasExpressionErrors = result.expressionErrors && result.expressionErrors.length > 0;
+        const hasErrors = result.errors && (
+            (Array.isArray(result.errors) && result.errors.length > 0) ||
+            (typeof result.errors === 'object' && result.errors.totalErrors > 0)
+        );
+
+        // 🔧 ENHANCED: Also check window.templateDebugger for consistency with Test & Debug
+        // This ensures Convert validation uses the same strict criteria as Test & Debug
+        const hasDebuggerErrors = window.templateDebugger && window.templateDebugger.totalErrors > 0;
+
+        // Template is only truly valid if success=true AND no actual errors found AND no debugger errors
+        const isActuallyValid = result.success && !hasIncludeErrors && !hasExpressionErrors && !hasErrors && !hasDebuggerErrors;
+
+        console.log('🔍 Validation result analysis:', {
+            'result.success': result.success,
+            'hasIncludeErrors': hasIncludeErrors,
+            'hasExpressionErrors': hasExpressionErrors,
+            'hasErrors': hasErrors,
+            'hasDebuggerErrors': hasDebuggerErrors,
+            'debuggerTotalErrors': window.templateDebugger?.totalErrors || 0,
+            'isActuallyValid': isActuallyValid,
+            'result.errors': result.errors,
+            'result.errors type': typeof result.errors,
+            'result.errors keys': result.errors ? Object.keys(result.errors) : 'null/undefined'
+        });
+
+        if (isActuallyValid) {
+            return {
+                isValid: true,
+                result: result,
+                selectedTemplate: selectedTemplate
+            };
+        } else {
+            return {
+                isValid: false,
+                result: result,
+                selectedTemplate: selectedTemplate,
+                errorType: 'template-errors',
+                includeErrors: result.includeErrors || [],
+                expressionErrors: result.expressionErrors || [],
+                errors: result.errors || {}
+            };
+        }
+    }
+
+    // Display validation errors in Test Publish interface - now redirects to template row
+    function showValidationErrorsInTestPublish(validationResult, selectedTemplate) {
+        console.log('🚨 showValidationErrorsInTestPublish called with:', validationResult, selectedTemplate);
+
+        // Extract templateId from selectedTemplate
+        const templateName = selectedTemplate.publicationName || selectedTemplate.selectedMdFile?.split('/')[0] || 'unknown';
+        const templateId = templateName.replace(/[^a-zA-Z0-9]/g, '_');
+
+        console.log('🎯 Redirecting validation errors to template row:', templateId);
+
+        // Hide the global validation error section since we're now using template rows
+        const errorSection = document.getElementById('validationErrorSection');
+        if (errorSection) {
+            errorSection.style.display = 'none';
+        }
+
+        console.log('✅ About to process error type:', validationResult.errorType);
+
+        // Check if this is a file not found error - show in template row
+        if (validationResult.errorType === 'file-not-found') {
+            console.log('📁 Showing file-not-found error in template row:', templateId);
+            showFileNotFoundInRow(templateId, 'source', 'validate', selectedTemplate);
+            return;
+        }
+
+        // For other validation errors, show in template row
+        console.log('⚠️ Showing validation errors in template row:', templateId);
+
+        // Store template info for the fix function (still needed for the fix button)
+        window.currentValidationError = {
+            selectedTemplate: selectedTemplate,
+            validationResult: validationResult
+        };
+
+        // Show validation errors in the template row using the existing detailed error structure
+        showValidationErrorsInTemplateRow(validationResult, templateId);
+
+        console.log(`❌ Displayed validation errors in template row for: ${selectedTemplate.selectedMdFile}`);
+    }
+
+    /**
+     * Show dialog for handling file switch when current file has unsaved changes
+     * Returns: Promise that resolves to 'save', 'discard', or 'cancel'
+     */
+    function showFileHandlingDialogForTemplateSwitch(currentFileName, targetFileName, selectedTemplate, validationResult) {
+        return new Promise((resolve) => {
+            const dialogMessage = `
+                <div style="margin-bottom: 15px;">
+                    <p><strong>Current file:</strong> "${currentFileName}"</p>
+                    <p><strong>Template to debug:</strong> "${targetFileName}"</p>
+                    <p style="color: #d73527; font-weight: 500; margin-top: 12px;">
+                        <i class="fas fa-exclamation-triangle" style="margin-right: 8px;"></i>
+                        The current file has unsaved changes.
+                    </p>
+                    <p style="margin-top: 12px;">To debug the template with errors, you must first close the current document.</p>
+                </div>`;
+
+            const buttons = [{
+                    text: 'Cancel',
+                    class: 'btn btn-secondary',
+                    onclick: 'cancelFileHandlingForTemplateSwitch()'
+                },
+                {
+                    text: 'Discard Changes & Load Template',
+                    class: 'btn btn-warning',
+                    onclick: 'discardAndLoadTemplate()'
+                },
+                {
+                    text: 'Save & Load Template',
+                    class: 'btn btn-primary',
+                    onclick: 'saveAndLoadTemplate()'
+                }
+            ];
+
+            // Create temporary functions for dialog handling
+            window.cancelFileHandlingForTemplateSwitch = function() {
+                closeDialog();
+                cleanupFileHandlingFunctions();
+                resolve('cancel');
+            };
+
+            window.saveAndLoadTemplate = async function() {
+                const assn_ID = (typeof getAssnID === 'function') ? getAssnID() : null;
+                if (!assn_ID) {
+                    alert('Unable to determine association ID for save operation');
+                    resolve('cancel');
+                    return;
+                }
+
+                // saveFile is from edit.php (shared global scope)
+                const saved = await saveFile(assn_ID);
+                if (saved) {
+                    // clearEditor is from edit.php (shared global scope)
+                    clearEditor();
+                    closeDialog();
+                    cleanupFileHandlingFunctions();
+                    resolve('save');
+                } else {
+                    // Save failed, stay on current file
+                    closeDialog();
+                    cleanupFileHandlingFunctions();
+                    resolve('cancel');
+                }
+            };
+
+            window.discardAndLoadTemplate = function() {
+                // clearEditor is from edit.php (shared global scope)
+                clearEditor();
+                closeDialog();
+                cleanupFileHandlingFunctions();
+                resolve('discard');
+            };
+
+            window.cleanupFileHandlingFunctions = function() {
+                delete window.cancelFileHandlingForTemplateSwitch;
+                delete window.saveAndLoadTemplate;
+                delete window.discardAndLoadTemplate;
+                delete window.cleanupFileHandlingFunctions;
+            };
+
+            // Show the dialog (showDialog is from profiler_form.php - shared global scope)
+            showDialog({
+                title: 'Close Current Document to Load Template',
+                dialogMsg: dialogMessage,
+                modal: true,
+                width: '<?php echo $dlg_width_normal; ?>',
+                buttons: buttons
+            });
+        });
+    }
+
+    // Navigate to Create Templates tab and fix errors
+    async function fixTemplateErrors(markdownFile, expressionErrors) {
+        console.log('🔧 fixTemplateErrors() called with params:', markdownFile, expressionErrors);
+        console.log('🔧 Function called at:', new Date().toISOString());
+        console.log('🔧 Current validation error context available:', !!window.currentValidationError);
+
+        // Support both parameter-based and context-based calling
+        let selectedTemplate;
+        let validationResult;
+
+        if (markdownFile && expressionErrors !== undefined) {
+            // Called with parameters - create template object
+            selectedTemplate = {
+                selectedMdFile: markdownFile,
+                markdownFile: markdownFile
+            };
+            validationResult = {
+                expressionErrors: expressionErrors
+            };
+            console.log('🔧 Using parameter-based template data');
+        } else if (window.currentValidationError) {
+            // Called without parameters - use stored context
+            selectedTemplate = window.currentValidationError.selectedTemplate;
+            validationResult = window.currentValidationError.validationResult;
+            console.log('🔧 Using stored validation error context');
+        } else {
+            console.error('❌ No validation error context available');
+            console.error('🔍 window.currentValidationError:', window.currentValidationError);
+            console.error('🔍 Available window properties:', Object.keys(window).filter(k => k.includes('validation') || k.includes('template')));
+            alert('No validation error context available. Please try validating the template again.\n\nCheck the console for debugging details.');
+            return;
+        }
+
+        console.log('🔧 Fixing template errors for:', selectedTemplate);
+
+        try {
+            // Check if we need to switch files in the editor
+            // These variables come from edit.php which is loaded by profiler_form.php
+            const currentlyEditing = (typeof currentFile !== 'undefined') ? currentFile : null;
+            const targetFile = selectedTemplate.selectedMdFile;
+            const hasOpenDocument = currentlyEditing && currentlyEditing !== "<?php echo $untitledName ?>";
+            const hasChanges = (typeof isDocumentChanged !== 'undefined') && isDocumentChanged;
+
+            // If there's an open document and we're switching to a different file
+            if (hasOpenDocument && currentlyEditing !== targetFile) {
+                // Show confirmation dialog if there are unsaved changes
+                if (hasChanges) {
+                    console.log(`💾 Current file "${currentlyEditing}" has unsaved changes, showing dialog...`);
+
+                    // Use a promise to wait for user's choice
+                    const userChoice = await showFileHandlingDialogForTemplateSwitch(
+                        currentlyEditing,
+                        targetFile,
+                        selectedTemplate,
+                        validationResult
+                    );
+
+                    if (userChoice === 'cancel') {
+                        console.log('❌ User cancelled file switch');
+                        return; // Exit early - user cancelled
+                    }
+                    // If 'save' or 'discard', the dialog already handled it
+                    console.log(`✅ User chose: ${userChoice}, proceeding with template load`);
+                } else {
+                    // No unsaved changes, just close the current file
+                    console.log(`� Closing current file without changes: ${currentlyEditing}`);
+                    if (typeof clearEditor === 'function') {
+                        clearEditor();
+                    }
+                }
+            } else if (!hasOpenDocument && hasChanges) {
+                // Edge case: untitled document with changes
+                console.log('📝 Untitled document has changes, closing without save');
+                if (typeof clearEditor === 'function') {
+                    clearEditor();
+                }
+            }
+
+            // Navigate to Create Templates (edit) tab
+            console.log('📂 Switching to Create Templates tab...');
+            activateCollapsible('edit');
+            console.log('✅ Tab switch completed, scheduling Test & Debug activation...');
+
+            // Show loading dialog immediately after tab switch
+            setTimeout(() => {
+                showLoadingTemplateDialog(targetFile);
+                console.log('📄 Loading template dialog shown');
+            }, 300);
+
+            // Wait a moment for tab to load, then find and click Test & Debug button
+            setTimeout(() => {
+                console.log('Looking for Test & Debug button after tab switch...');
+
+                // Look for Test & Debug button with multiple selectors
+                const testDebugSelectors = [
+                    'button[onclick*="testTemplate"]',
+                    'button[title*="Test"]',
+                    'button[title*="Debug"]',
+                    '.btn[onclick*="testTemplate"]',
+                    '#testDebugButton',
+                    'button:contains("Test & Debug")',
+                    'button:contains("Test")',
+                    'input[value*="Test"]',
+                    'button[onclick*="previewDocument"]'
+                ];
+
+                let testDebugButton = null;
+                for (const selector of testDebugSelectors) {
+                    try {
+                        testDebugButton = document.querySelector(selector);
+                        if (testDebugButton) {
+                            console.log(`🎯 Found Test & Debug button with selector: ${selector}`);
+                            break;
+                        }
+                    } catch (e) {
+                        // Skip invalid selectors
+                    }
+                }
+
+                if (testDebugButton) {
+                    console.log('✅ Test & Debug button found - DEFERRED until after file loading');
+                    // testDebugButton.click(); // DISABLED: Wait for file loading first
+                    // console.log('🎉 Test & Debug button clicked successfully!');
+                } else {
+                    console.log('❌ Test & Debug button not found. Available buttons:');
+                    const allButtons = document.querySelectorAll('button, input[type="button"], input[type="submit"]');
+                    allButtons.forEach((btn, i) => {
+                        console.log(`Button ${i}: ${btn.textContent || btn.value || btn.outerHTML.substring(0, 100)}`);
+                    });
+                }
+            }, 500); // Wait 500ms for tab to fully load
+
+            // Test setTimeout functionality first
+            setTimeout(() => {
+                console.log('🧪 TEST: Simple setTimeout is working!');
+            }, 100);
+
+            // Wait for tab to load, then open the correct file and activate Test & Debug
+            try {
+                console.log('🕐 About to schedule first setTimeout...');
+                setTimeout(async () => {
+                    console.log('🕐 First setTimeout executing - preparing to load file and activate Test & Debug');
+                    try {
+                        // Re-check current file after tab switch using correct method
+                        const currentFileAfterSwitch = sessionStorage.getItem("currentPathFile") || window.currentPathFile || null;
+                        console.log(`🔍 Checking file status after tab switch - current: ${currentFileAfterSwitch}, target: ${targetFile}`);
+
+                        if (currentFileAfterSwitch !== targetFile) {
+                            console.log(`📄 Loading template file: ${targetFile}`);
+                            if (typeof loadFileIntoEditor === 'function') {
+                                // Get author ID for file loading
+                                const authorId = (typeof getAuthorID === 'function') ? getAuthorID() : null;
+                                if (!authorId) {
+                                    closeLoadingTemplateDialog();
+                                    showDialog('Author ID Required', 'You must be a registered author to access template management features.', [{
+                                        text: 'OK',
+                                        className: 'btn btn-primary',
+                                        onclick: 'closeDialog()'
+                                    }]);
+                                    return;
+                                }
+                                console.log(`📄 loadFileIntoEditor function available, calling with authorId: ${authorId}...`);
+                                await loadFileIntoEditor(authorId, targetFile);
+                                console.log('📄 loadFileIntoEditor completed');
+                            } else {
+                                console.log('⚠️ loadFileIntoEditor function not available');
+                                // Close loading dialog and show manual instruction
+                                closeLoadingTemplateDialog();
+                                alert(`Please manually open the file: ${targetFile}`);
+                                return;
+                            }
+                        } else {
+                            console.log('✅ Target file already loaded, skipping file load');
+                        } // Close loading dialog and wait a bit more, then activate Test & Debug
+                        closeLoadingTemplateDialog();
+                        setTimeout(() => {
+                            console.log('Second setTimeout executing - activating Test & Debug...');
+                            console.log('Activating Test & Debug...');
+
+                            // Try multiple approaches to activate Test & Debug
+                            let testDebugActivated = false;
+
+                            // Method 1: Direct function call
+                            console.log('🔍 Checking for testTemplate functions...');
+                            if (typeof window.testTemplate === 'function') {
+                                console.log('🐛 Using window.testTemplate()');
+                                window.testTemplate();
+                                testDebugActivated = true;
+                            } else if (typeof testTemplate === 'function') {
+                                console.log('🐛 Using testTemplate()');
+                                testTemplate();
+                                testDebugActivated = true;
+                            }
+
+                            // Method 2: Button click fallback (Preview button that becomes Test & Debug in author mode)
+                            if (!testDebugActivated) {
+                                const testDebugButton = document.querySelector('button[onclick*="previewDocument"]') ||
+                                    document.querySelector('button[onclick*="testTemplate"]') ||
+                                    document.querySelector('.btn[onclick*="previewDocument"]') ||
+                                    document.querySelector('.dialog-button[onclick*="previewDocument"]') ||
+                                    document.getElementById('testDebugButton');
+                                if (testDebugButton) {
+                                    console.log('🐛 Clicking Test & Debug button as fallback');
+                                    testDebugButton.click();
+                                    testDebugActivated = true;
+                                } else {
+                                    console.warn('🐛 Test & Debug function and button not found');
+                                    alert('Could not automatically activate Test & Debug. Please manually click the "Test & Debug" button in the Create Templates tab.');
+                                }
+                            }
+
+                            if (testDebugActivated) {
+                                console.log('✅ Test & Debug activated successfully');
+
+                                // Close loading dialog now that everything is ready
+                                closeLoadingTemplateDialog();
+
+                                // Optional: Show success notification
+                                setTimeout(() => {
+                                    const notification = document.createElement('div');
+                                    notification.style.cssText = `
+                                    position: fixed; top: 20px; right: 20px; z-index: 10000;
+                                    background: #d4edda; color: #155724; border: 1px solid #c3e6cb;
+                                    padding: 15px; border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+                                    max-width: 300px; font-size: 14px;
+                                `;
+                                    notification.innerHTML = `
+                                    <strong>✅ Template Editor Ready!</strong><br>
+                                    The template has been loaded and Test & Debug is open showing any errors.
+                                `;
+                                    document.body.appendChild(notification);
+
+                                    // Auto-remove after 4 seconds
+                                    setTimeout(() => {
+                                        if (notification.parentNode) {
+                                            notification.parentNode.removeChild(notification);
+                                        }
+                                    }, 4000);
+                                }, 500);
+                            }
+                        }, 800); // Reduced from 2000ms - wait for Test & Debug activation
+
+                    } catch (error) {
+                        console.error('Error loading template file:', error);
+                    }
+                }, 600); // Reduced from 1000ms - wait for tab switch and file loading
+                console.log('✅ First setTimeout scheduled successfully');
+
+            } catch (setTimeoutError) {
+                console.error('❌ Error setting up setTimeout:', setTimeoutError);
+                alert('Error setting up template loading. The tab switch worked, but auto-loading failed.');
+            }
+
+        } catch (error) {
+            console.error('Error in fixTemplateErrors:', error);
+            alert('Error navigating to template editor. Please manually go to Create Templates tab and use Test & Debug.');
+        }
+    }
+
+    /**
+     * Show loading dialog while template is being loaded
+     */
+    function showLoadingTemplateDialog(templateFile) {
+        const dialogId = 'loadingTemplateDialog';
+
+        // Remove any existing loading dialog
+        const existingDialog = document.getElementById(dialogId);
+        if (existingDialog) {
+            existingDialog.remove();
+        }
+
+        const dialogHTML = `
+            <div id="${dialogId}" style="
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                z-index: 10000;
+                background: white;
+                border: 2px solid #007bff;
+                border-radius: 8px;
+                padding: 30px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+                text-align: center;
+                min-width: 300px;
+            ">
+                <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 15px;">
+                    <div style="
+                        border: 3px solid #f3f3f3;
+                        border-top: 3px solid #007bff;
+                        border-radius: 50%;
+                        width: 24px;
+                        height: 24px;
+                        animation: spin 1s linear infinite;
+                        margin-right: 10px;
+                    "></div>
+                    <strong>Loading Template...</strong>
+                </div>
+                <div style="color: #666; font-size: 14px;">
+                    Opening: <strong>${templateFile}</strong>
+                </div>
+                <style>
+                    @keyframes spin {
+                        0% { transform: rotate(0deg); }
+                        100% { transform: rotate(360deg); }
+                    }
+                </style>
+            </div>
+        `;
+
+        document.body.insertAdjacentHTML('beforeend', dialogHTML);
+        console.log('📄 Loading template dialog shown');
+    }
+
+    /**
+     * Close loading dialog
+     */
+    function closeLoadingTemplateDialog() {
+        const dialog = document.getElementById('loadingTemplateDialog');
+        if (dialog) {
+            dialog.remove();
+            console.log('📄 Loading template dialog closed');
+        }
+    }
+
+    // Ensure function is available globally
+    console.log('🔧 About to attach fixTemplateErrors to window...');
+    window.fixTemplateErrors = fixTemplateErrors;
+    console.log('🔧 fixTemplateErrors function attached to window object');
+
+    // Helper function to get currently editing file (if available)
+    function getCurrentEditingFile() {
+        // This would need to be implemented based on how the editor tracks current file
+        // For now, return null - this can be enhanced later
+        return window.currentTemplateBeingEdited || null;
+    }
+
+    /**
+     * Helper Functions for Enhanced Author Mode Test Publish Integration
+     */
+
+    function getSelectedTestProfile() {
+        // Use global profile selector from profiler_form.php
+        // This replaces the old testProfileSelect dropdown with the new unified profile selector
+        if (!window.currentTestProfile || !window.currentTestProfile.filename) {
+            console.warn('⚠️ No test profile selected in global profile selector');
+            return null;
+        }
+
+        console.log('✅ Found test profile from global selector:', window.currentTestProfile.filename);
+
+        return {
+            filename: window.currentTestProfile.filename,
+            displayName: window.currentTestProfile.filename.replace('Profile_', '').replace('.json', '') || window.currentTestProfile.filename
+        };
+    }
+
+    function extractAssociationIdFromProfileFilename(profileFilename) {
+        // Extract association ID from profile filename
+        // e.g., "Profile_940437614505CPLAKE.json" -> "940437614505CPLAKE"
+        if (!profileFilename || typeof profileFilename !== 'string') {
+            return null;
+        }
+
+        // Remove "Profile_" prefix and ".json" suffix
+        let extractedId = profileFilename;
+        if (extractedId.startsWith('Profile_')) {
+            extractedId = extractedId.substring('Profile_'.length);
+        }
+        if (extractedId.endsWith('.json')) {
+            extractedId = extractedId.substring(0, extractedId.length - '.json'.length);
+        }
+
+        // Validate that we have a reasonable association ID (not empty)
+        return extractedId.length > 0 ? extractedId : null;
+    }
+
+    async function loadTemplateContent(markdownFile) {
+        try {
+            const assn_ID = fields.assn_ID.value;
+
+            // Adjust path for author mode - add templates/ prefix if not already present
+            let adjustedPath = markdownFile;
+            if (!markdownFile.startsWith('templates/')) {
+                adjustedPath = `templates/${markdownFile}`;
+            }
+
+            console.log(`📄 Loading template content: ${adjustedPath}`);
+
+            const formData = new FormData();
+            formData.append('action', 'openFile');
+            formData.append('assn_ID', assn_ID);
+            formData.append('pathFile', adjustedPath);
+
+            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                method: 'POST',
+                body: formData
+            });
+
+            console.log(`📡 Response status: ${response.status} ${response.statusText}`);
+
+            if (!response.ok) {
+                // Handle 404 (file not found) specifically
+                if (response.status === 404) {
+                    console.error(`📁 HTTP 404: File does not exist: ${adjustedPath}`);
+                    throw new Error(`FILE_NOT_FOUND: The template file "${markdownFile}" could not be found on the server.`);
+                }
+                // Other HTTP errors
+                throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+            }
+
+            const responseText = await response.text();
+            console.log(`📄 Raw response text (first 200 chars):`, responseText.substring(0, 200));
+
+            let result;
+            try {
+                result = JSON.parse(responseText);
+            } catch (parseError) {
+                console.error(`❌ JSON parse error:`, parseError.message);
+                throw new Error(`Invalid JSON response: ${parseError.message}. Response: ${responseText.substring(0, 100)}`);
+            }
+
+            console.log(`📊 Parsed result:`, result);
+
+            // Check for error first - distinguish between file not found and other errors
+            if (result.error) {
+                console.error(`❌ Backend reported error:`, result.error);
+
+                // Check if this is a file not found error (only check JSON response, HTTP 404 already handled above)
+                if (result.error.includes('File not found') || result.error.includes('not readable')) {
+                    console.error(`📁 Backend error: File access issue: ${adjustedPath}`);
+                    throw new Error(`FILE_NOT_FOUND: The template file "${markdownFile}" is not accessible or readable.`);
+                }
+
+                // Other errors (permissions, server issues, etc.)
+                throw new Error(`Failed to load template: ${result.error}`);
+            }
+
+            if (result.content !== undefined) {
+                const content = result.content || '';
+                console.log(`✅ Template loaded successfully, content length: ${content.length}`);
+                return content;
+            }
+
+            // Fallback for different response formats
+            if (result.success && (result.data !== undefined)) {
+                const content = result.data || '';
+                console.log(`✅ Template loaded successfully (data field), content length: ${content.length}`);
+                return content;
+            }
+
+            console.error(`❌ Unexpected response format:`, result);
+            throw new Error(`Unexpected response format: No content or data field found`);
+        } catch (error) {
+            console.error(`❌ Error in loadTemplateContent:`, error);
+            throw new Error(`Error loading template content: ${error.message}`);
+        }
+    }
+
+    function extractTemplateFolderPath(markdownFile) {
+        // Extract the folder path from markdownFile and ensure it matches genDoc2's expectations
+        // genDoc2 expects a path that can be used for include() processing
+
+        let basePath = markdownFile;
+
+        // Remove templates/ prefix if present for path extraction
+        if (basePath.startsWith('templates/')) {
+            basePath = basePath.substring('templates/'.length);
+        }
+
+        const lastSlashIndex = basePath.lastIndexOf('/');
+        if (lastSlashIndex !== -1) {
+            const folderName = basePath.substring(0, lastSlashIndex + 1);
+
+            // Return the full author template path for genDoc2's include processing
+            // This should match the path structure used in edit.php Test & Debug
+            return `https://hoadirectorssurvivalkit:8890/docs_factory/authorfiles/${getAuthorID()}/templates/${folderName}`;
+        }
+
+        // Fallback to base author template path
+        return `https://hoadirectorssurvivalkit:8890/docs_factory/authorfiles/${getAuthorID()}/templates/`;
+    }
+
+    async function convertProcessedTemplate(processedContent, selectedPublication, assn_ID, errMsgEl) {
+        try {
+            // For Test Publish in Author Mode, create temporary file WITHOUT overwriting original
+            // This prevents the original template from being replaced with evaluated content
+            const fileDetails = getFileDetails(selectedPublication.markdownFile);
+            const originalBaseName = fileDetails.baseName; // e.g., "Directors Handbook"
+            const originalExtension = fileDetails.extension; // e.g., ".md" (includes dot)
+
+            // Use customized filename that won't overwrite original template
+            const tempFileName = `Customized_${originalBaseName}${originalExtension}`;
+            const tempFilePath = `${fileDetails.dirName}/${tempFileName}`;
+
+            console.log(`📄 Test Publish: Using customized filename: ${tempFileName} (preserving original)`);
+
+            // Save processed content to file with original name
+            const formData = new FormData();
+            formData.append('action', 'saveAs');
+            formData.append('assn_ID', assn_ID);
+            formData.append('pathFile', tempFilePath);
+            formData.append('content', processedContent);
+
+            const saveResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                method: 'POST',
+                body: formData
+            });
+
+            const saveResult = await saveResponse.json();
+            if (!saveResult.success) {
+                throw new Error(`Failed to save processed template: ${saveResult.message}`);
+            }
+
+            console.log(`✅ Processed template saved to: ${tempFilePath}`);
+
+            // Use existing conversion pipeline with the processed content
+            // Pass templateName to suppress global status messages (template row handles its own status)
+            const convertResult = await convertSinglePublication(
+                assn_ID,
+                tempFilePath,
+                selectedPublication.format,
+                errMsgEl,
+                selectedPublication.name // Pass template name to suppress global status messages
+            );
+
+            console.log(`🔍 convertProcessedTemplate result:`, convertResult);
+
+            // If conversion successful, rename output file to use original base name
+            let renamingSuccessful = false;
+            if (convertResult.success && convertResult.outputFile) {
+                try {
+                    console.log(`🔄 Attempting to rename output file: ${convertResult.outputFile}`);
+                    const renamedFile = await renameOutputFileToOriginalBaseName(
+                        assn_ID,
+                        convertResult.outputFile,
+                        originalBaseName,
+                        selectedPublication.format,
+                        fileDetails.dirName
+                    );
+
+                    // Update the result to reflect the new filename
+                    convertResult.outputFile = renamedFile;
+                    renamingSuccessful = true;
+                    console.log(`✅ Output file renamed successfully to: ${renamedFile}`);
+                } catch (renameError) {
+                    console.error('Failed to rename output file to original base name:', renameError.message);
+                    console.warn('⚠️ Keeping temporary output file due to rename failure');
+                    // Don't fail the entire operation for rename issues, but log the error
+                }
+            }
+
+            // Clean up temporary files and artifacts (original template is preserved)
+            setTimeout(async () => {
+                try {
+                    // Clean up the main temporary markdown file
+                    const deleteFormData = new FormData();
+                    deleteFormData.append('action', 'deleteFile');
+                    deleteFormData.append('assn_ID', assn_ID);
+                    deleteFormData.append('pathFile', tempFilePath);
+
+                    await fetch("<?php echo $url_path_file_utils; ?>", {
+                        method: 'POST',
+                        body: deleteFormData
+                    });
+                    console.log(`🧹 Cleaned up temporary file: ${tempFilePath} (original template preserved)`);
+
+                    // Also clean up any RMarkdown companion files/directories with temporary names
+                    await cleanupRMarkdownArtifacts(assn_ID, fileDetails.dirName, tempFileName, renamingSuccessful);
+
+                } catch (e) {
+                    console.warn('Failed to clean up temporary files:', e.message);
+                }
+            }, 5000); // Clean up after 5 seconds
+
+            return convertResult;
+
+        } catch (error) {
+            throw new Error(`Error converting processed template: ${error.message}`);
+        }
+    }
+
+    /**
+     * Rename the converted output file to use the original template's base name
+     * This ensures that output files use the clean base name instead of temporary names
+     */
+    async function renameOutputFileToOriginalBaseName(assn_ID, currentOutputFile, originalBaseName, format, dirName) {
+        try {
+            // Check if we're in Author Mode
+            const bodyIsAuthorMode = document.body.classList.contains('author-mode');
+            const bodyIsNormalMode = document.body.classList.contains('normal-mode');
+            const isAuthorMode = bodyIsAuthorMode && !bodyIsNormalMode;
+
+            // In Author Mode, we need to use the author ID for file operations, not the test profile association ID
+            const fileOperationID = isAuthorMode ? getAuthorID() : assn_ID;
+
+            console.log(`🔧 File operation mode check:`);
+            console.log(`   Author Mode: ${isAuthorMode}`);
+            console.log(`   Original assn_ID: ${assn_ID}`);
+            console.log(`   File operation ID: ${fileOperationID}`);
+
+            // Determine the expected output file extension for this format
+            const formatExtensions = {
+                'pdf': '.pdf',
+                'docx': '.docx',
+                'html': '.html',
+                'latex': '.tex'
+            };
+
+            const outputExtension = formatExtensions[format] || '.txt';
+
+            // The currentOutputFile from convert_md.php includes the relative path (e.g., "1_Directors_Handbook/filename.html")
+            // We need to construct the full path for file_functions.php
+            const currentFileName = currentOutputFile.includes('/') ?
+                currentOutputFile.split('/').pop() : currentOutputFile;
+
+            // Build full paths for file operations
+            const currentFilePath = currentOutputFile; // Use the path as returned from convert_md.php
+            const desiredFileName = `${originalBaseName}${outputExtension}`;
+            const desiredFilePath = currentOutputFile.includes('/') ?
+                currentOutputFile.replace(currentFileName, desiredFileName) : desiredFileName;
+
+            // Check if the file already has the desired name (no rename needed)
+            if (currentFilePath === desiredFilePath) {
+                console.log(`✅ Output file already has correct name, skipping rename: ${desiredFilePath}`);
+                return desiredFileName;
+            }
+
+            console.log(`📝 Renaming output file:`);
+            console.log(`   From: ${currentFilePath}`);
+            console.log(`   To: ${desiredFilePath}`);
+            console.log(`   AssociationID: ${assn_ID}`);
+
+            // Check if target file already exists and remove it first
+            const targetFileName = desiredFilePath.includes('/') ?
+                desiredFilePath.split('/').pop() : desiredFilePath;
+            const targetDirPath = desiredFilePath.includes('/') ?
+                desiredFilePath.substring(0, desiredFilePath.lastIndexOf('/')) : '';
+
+            console.log(`🔍 Conflict resolution check:`);
+            console.log(`   targetFileName: "${targetFileName}"`);
+            console.log(`   targetDirPath: "${targetDirPath}"`);
+            console.log(`   targetDirPath truthy: ${!!targetDirPath}`);
+
+            if (targetDirPath) {
+                // Check if target file exists
+                const checkFormData = new FormData();
+                checkFormData.append('action', 'getFileList');
+                checkFormData.append('assn_ID', fileOperationID);
+                checkFormData.append('pathDir', targetDirPath);
+
+                console.log(`🔍 Sending conflict check request:`);
+                console.log(`   action: getFileList`);
+                console.log(`   assn_ID: ${fileOperationID}`);
+                console.log(`   pathDir: ${targetDirPath}`);
+
+                const checkResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                    method: 'POST',
+                    body: checkFormData
+                });
+
+                const checkResult = await checkResponse.json();
+                console.log(`🔍 File list check result:`, checkResult); // Handle different response scenarios for conflict resolution
+                if (!checkResult.success && checkResult.error === "Directory does not exist.") {
+                    console.log(`📁 Target directory doesn't exist yet - no conflict possible`);
+                } else if (checkResult.success && checkResult.files) {
+                    console.log(`📁 Files in directory (${checkResult.files.length}):`, checkResult.files.map(f => f.name));
+
+                    const targetExists = checkResult.files.some(file => file.name === targetFileName);
+                    console.log(`🎯 Target file "${targetFileName}" exists: ${targetExists}`);
+
+                    if (targetExists) {
+                        console.log(`🗑️ Removing existing target file: ${targetFileName}`);
+
+                        // Remove existing target file
+                        const deleteFormData = new FormData();
+                        deleteFormData.append('action', 'deleteFile');
+                        deleteFormData.append('assn_ID', fileOperationID);
+                        deleteFormData.append('pathFile', desiredFilePath);
+
+                        const deleteResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                            method: 'POST',
+                            body: deleteFormData
+                        });
+
+                        const deleteResult = await deleteResponse.json();
+                        console.log(`🗑️ Delete operation result:`, deleteResult);
+
+                        if (deleteResult.success) {
+                            console.log(`✅ Existing target file removed successfully`);
+
+                            // Verify the file was actually deleted by checking again
+                            const verifyFormData = new FormData();
+                            verifyFormData.append('action', 'getFileList');
+                            verifyFormData.append('assn_ID', fileOperationID);
+                            verifyFormData.append('pathDir', targetDirPath);
+
+                            const verifyResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                                method: 'POST',
+                                body: verifyFormData
+                            });
+
+                            const verifyResult = await verifyResponse.json();
+                            const stillExists = verifyResult.success &&
+                                verifyResult.files &&
+                                verifyResult.files.some(file => file.name === targetFileName);
+
+                            if (stillExists) {
+                                console.error(`❌ Target file still exists after delete operation - this may cause move conflict`);
+                            } else {
+                                console.log(`✅ Verified target file was successfully deleted`);
+                            }
+                        } else {
+                            console.error(`❌ Failed to remove existing target file:`, deleteResult);
+                            throw new Error(`Cannot proceed with rename - target file exists and could not be removed: ${deleteResult.message || deleteResult.error || 'Unknown error'}`);
+                        }
+                    }
+                } else {
+                    console.log(`📁 Directory check failed but continuing with rename operation:`, checkResult);
+                }
+
+                // ADDITIONAL PROTECTION: Always attempt to delete target file using exact move parameters
+                // This handles cases where path mismatches prevent proper conflict detection
+                console.log(`🛡️ Proactive conflict prevention: Attempting to delete target file using move parameters`);
+                console.log(`   Target file path for deletion: ${desiredFilePath}`);
+
+                const proactiveDeleteFormData = new FormData();
+                proactiveDeleteFormData.append('action', 'deleteFile');
+                proactiveDeleteFormData.append('assn_ID', fileOperationID);
+                proactiveDeleteFormData.append('pathFile', desiredFilePath);
+
+                try {
+                    const proactiveDeleteResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                        method: 'POST',
+                        body: proactiveDeleteFormData
+                    });
+
+                    const proactiveDeleteResult = await proactiveDeleteResponse.json();
+                    console.log(`🛡️ Proactive delete result:`, proactiveDeleteResult);
+
+                    if (proactiveDeleteResult.success) {
+                        console.log(`✅ Target file successfully removed proactively`);
+                    } else {
+                        console.log(`ℹ️ Proactive delete failed (file may not exist):`, proactiveDeleteResult.message || proactiveDeleteResult.error);
+                    }
+                } catch (proactiveError) {
+                    console.log(`ℹ️ Proactive delete encountered error (continuing anyway):`, proactiveError.message);
+                }
+            }
+
+            // Use file_functions.php moveFile action to rename
+            const moveFormData = new FormData();
+            moveFormData.append('action', 'moveFile');
+            moveFormData.append('assn_ID', fileOperationID);
+            moveFormData.append('pathFile', currentFilePath);
+            moveFormData.append('targetPathFile', desiredFilePath);
+
+            console.log(`🔄 Sending move request:`);
+            console.log(`   action: moveFile`);
+            console.log(`   assn_ID: ${fileOperationID}`);
+            console.log(`   pathFile: ${currentFilePath}`);
+            console.log(`   targetPathFile: ${desiredFilePath}`);
+
+            const moveResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                method: 'POST',
+                body: moveFormData
+            });
+
+            const moveResult = await moveResponse.json();
+            console.log(`📋 Move operation result:`, moveResult);
+
+            if (!moveResult.success) {
+                const errorMsg = moveResult.message || moveResult.error || 'Unknown error from file_functions.php';
+                throw new Error(`Failed to rename output file: ${errorMsg}`);
+            }
+
+            console.log(`✅ Output file renamed to original base name: ${desiredFileName}`);
+            return desiredFileName;
+
+        } catch (error) {
+            console.error(`Failed to rename output file to original base name:`, error);
+            throw error;
+        }
+    }
+
+    /**
+     * Clean up RMarkdown companion files and directories that may be generated with temporary names
+     * This includes _files directories, _cache directories, and other artifacts
+     */
+    async function cleanupRMarkdownArtifacts(assn_ID, dirName, tempFileName, renamingSuccessful = true) {
+        try {
+            const tempBaseName = tempFileName.replace(/\.[^.]+$/, ''); // Remove extension from temp filename
+
+            // Common RMarkdown artifact patterns to clean up
+            const artifactPatterns = [
+                `${tempBaseName}_files`, // HTML companion directory
+                `${tempBaseName}_cache`, // RMarkdown cache directory
+                `${tempBaseName}.Rmd`, // Generated RMarkdown file
+                `${tempBaseName}.tex`, // LaTeX intermediate file
+                `${tempBaseName}.log`, // LaTeX log file
+                `${tempBaseName}.aux`, // LaTeX auxiliary file
+            ];
+
+            // Only clean up output files if renaming was successful
+            if (renamingSuccessful) {
+                artifactPatterns.push(
+                    `${tempBaseName}.html`, // Temporary HTML output file
+                    `${tempBaseName}.pdf`, // Temporary PDF output file
+                    `${tempBaseName}.docx` // Temporary DOCX output file
+                );
+                console.log(`🧹 Cleaning up RMarkdown artifacts for: ${tempBaseName} (including output files)`);
+            } else {
+                console.log(`🧹 Cleaning up RMarkdown artifacts for: ${tempBaseName} (preserving output files due to rename failure)`);
+            }
+
+            for (const artifactName of artifactPatterns) {
+                try {
+                    const artifactPath = `${dirName}/${artifactName}`;
+
+                    // First check if the file/directory exists using getFileList
+                    const checkFormData = new FormData();
+                    checkFormData.append('action', 'getFileList');
+                    checkFormData.append('assn_ID', assn_ID);
+                    checkFormData.append('pathDir', dirName);
+
+                    const checkResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                        method: 'POST',
+                        body: checkFormData
+                    });
+
+                    const checkResult = await checkResponse.json();
+
+                    // Look for the artifact in the file list
+                    const fileExists = checkResult.success &&
+                        checkResult.files &&
+                        checkResult.files.some(file => file.name === artifactName);
+
+                    if (fileExists) {
+                        // File exists, proceed with deletion
+                        const deleteFileData = new FormData();
+                        deleteFileData.append('action', 'deleteFile');
+                        deleteFileData.append('assn_ID', assn_ID);
+                        deleteFileData.append('pathFile', artifactPath);
+
+                        const deleteResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                            method: 'POST',
+                            body: deleteFileData
+                        });
+
+                        const deleteResult = await deleteResponse.json();
+                        if (deleteResult.success) {
+                            console.log(`🧹 Cleaned up artifact: ${artifactName}`);
+                        } else {
+                            console.warn(`⚠️ Failed to delete existing artifact: ${artifactName} - ${deleteResult.message || 'Unknown error'}`);
+                        }
+                    } else {
+                        // File doesn't exist, no need to attempt deletion
+                        console.log(`🧹 Artifact ${artifactName} not found (skipped)`);
+                    }
+                } catch (e) {
+                    // Only log actual errors, not expected missing files
+                    console.warn(`⚠️ Error checking/deleting artifact ${artifactName}:`, e.message);
+                }
+            }
+
+            const statusMsg = renamingSuccessful ?
+                `✅ RMarkdown artifact cleanup completed for: ${tempBaseName}` :
+                `✅ RMarkdown artifact cleanup completed for: ${tempBaseName} (output files preserved)`;
+            console.log(statusMsg);
+
+        } catch (error) {
+            console.warn('Failed to clean up RMarkdown artifacts:', error.message);
+        }
+    }
+
+    function switchToEditTabForDebugging(markdownFile) {
+        // This function should switch to the Edit tab and load the problematic template
+        // Implementation depends on your tab switching system
+        console.log(`🔧 Switching to Edit tab for debugging: ${markdownFile}`);
+
+        // Placeholder implementation - you'll need to integrate with your actual tab system
+        if (typeof switchTab === 'function') {
+            switchTab('edit');
+        }
+
+        // Load the problematic file in the editor
+        if (typeof loadFileInEditor === 'function') {
+            loadFileInEditor(markdownFile);
+        }
+
+        showAlert(`Please use the Test & Debug feature in the Edit tab to resolve template errors in: ${markdownFile}`, 'Switch to Test & Debug', 'info');
+    }
+
+    /**
+     * Package template for publication after successful test conversion
+     * Creates package folder, copies relevant files, creates zip, and enables Package & Publish tab
+     */
+    async function packageTemplateAfterSuccess(assn_ID, markdownFile, errMsgEl) {
+        try {
+            console.log('📦 Starting template packaging...');
+
+            // Extract template folder from markdown file path
+            const fileDetails = getFileDetails(markdownFile);
+            const templateFolder = fileDetails.dirName;
+
+            // Get author ID from global config (use correct path and fallback)
+            let authorId = HOA_CONFIG?.session?.authorId;
+
+            // Fallback to getAuthorID function if not available in config
+            if (!authorId && typeof getAuthorID === 'function') {
+                authorId = getAuthorID();
+            }
+
+            if (!authorId) {
+                console.error("No author ID available for packaging. HOA_CONFIG:", HOA_CONFIG);
+                errMsgEl.innerHTML += `<div style="margin-top: 10px; padding: 10px; background-color: #f8d7da; border: 1px solid #f5c6cb; border-radius: 4px; color: #721c24;">
+                    <strong>⚠️ Packaging Error</strong><br>
+                    No author ID available. Please ensure you're logged in as an author.<br>
+                    <small>Test conversion succeeded, but template packaging requires author authentication.</small>
+                </div>`;
+                return;
+            }
+
+            console.log(`Packaging template: ${templateFolder} for author: ${authorId}`);
+
+            // Call backend to package the template with overwrite capability
+            const formData = new FormData();
+            formData.append('action', 'packageTemplate');
+            formData.append('author_id', authorId);
+            formData.append('template_folder', templateFolder);
+            formData.append('markdown_file', markdownFile);
+            formData.append('overwrite_existing', 'true'); // Allow overwriting existing packages
+
+            const response = await fetch('/docs_factory/utilities/file_functions.php', {
+                method: 'POST',
+                body: formData
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                console.log("Template packaged successfully:", result.package_info);
+
+                // Store package info for Package & Publish tab (don't show packaging message on Test Publish page)
+                // The packaging success message will appear on the Package & Publish tab instead
+                window.currentPackageInfo = result.package_info;
+
+                // Store the template that was successfully packaged for validation
+                window.lastSelectedPublication = {
+                    name: templateFolder,
+                    markdownFile: markdownFile,
+                    format: 'docx' // Default format, could be enhanced to use actual format
+                };
+
+                // Enable Package & Publish tab by updating navigation state
+                enablePackagePublishTab();
+
+                // Update footer to show packaging completion
+                updateAuthorModeFooter('packaging_complete');
+            } else {
+                console.error("Template packaging failed:", result.message);
+
+                // Check if it's a "folder exists" error - this is a common development scenario
+                const isFolderExistsError = result.message && result.message.includes("File exists");
+
+                if (isFolderExistsError) {
+                    errMsgEl.innerHTML += `<div style="margin-top: 10px; padding: 10px; background-color: #fff3cd; border: 1px solid #ffeaa7; border-radius: 4px; color: #856404;">
+                        <strong>📦 Package Already Exists</strong><br>
+                        A package for this template already exists from a previous Test Publish.<br>
+                        <small>Test conversion succeeded. The existing package contains your previous work.</small>
+                    </div>`;
+                } else {
+                    errMsgEl.innerHTML += `<div style="margin-top: 10px; padding: 10px; background-color: #f8d7da; border: 1px solid #f5c6cb; border-radius: 4px; color: #721c24;">
+                        <strong>⚠️ Packaging Warning</strong><br>
+                        ${result.message}<br>
+                        <small>Test conversion succeeded, but template packaging failed. You can still download the converted file.</small>
+                    </div>`;
+                }
+
+                // Scroll to bottom to ensure the packaging status message is visible
+                setTimeout(() => {
+                    window.scrollTo({
+                        top: document.body.scrollHeight,
+                        behavior: 'smooth'
+                    });
+                }, 100);
+            }
+
+        } catch (error) {
+            console.error("Error packaging template:", error);
+
+            errMsgEl.innerHTML += `<div style="margin-top: 10px; padding: 10px; background-color: #f8d7da; border: 1px solid #f5c6cb; border-radius: 4px; color: #721c24;">
+                <strong>⚠️ Packaging Error</strong><br>
+                ${error.message}<br>
+                <small>Test conversion succeeded, but template packaging encountered an error.</small>
+            </div>`;
+
+            // Scroll to bottom to ensure the error message is visible
+            setTimeout(() => {
+                window.scrollTo({
+                    top: document.body.scrollHeight,
+                    behavior: 'smooth'
+                });
+            }, 100);
+        }
+    }
+
+    // Footer functionality removed - now using integrated Package & Publish row in table
+
+    // Footer mode change handling removed - using integrated Package & Publish row instead
+
+    // updateAuthorModeFooter function removed - footer button system replaced by template row buttons
+
+    /**
+     * Add document preview functionality after successful conversion
+     * Handles PDF.js preview, HTML windows, and DOCX download with auto-open
+     * WORKS FOR BOTH NORMAL MODE AND AUTHOR MODE - Creates embedded preview containers
+     */
+    /**
+     * Store generated file information in sessionStorage for Preview/Download buttons
+     * Works for both author mode and normal mode
+     */
+    function storeGeneratedFileInfo(convertResult, selectedPublication) {
+        try {
+            const format = selectedPublication.format;
+            const templateName = selectedPublication.name;
+
+            if (!templateName || !convertResult) {
+                console.warn('⚠️ Cannot store file info - missing template name or convert result');
+                return;
+            }
+
+            // Extract file information from convertResult
+            const outputFile = convertResult.outputFile || '';
+            const fileName = outputFile.split('/').pop() || 'document';
+
+            // Build file paths based on current mode
+            const currentMode = getCurrentModeForStorage();
+            const authorId = getAuthorID();
+
+            let downloadFilePath = ''; // Full HTTP path for preview iframe
+            let downloadRelativePath = ''; // Relative path for download (file_functions.php)
+
+            if (currentMode === 'author' && authorId && outputFile) {
+                // Author mode: construct paths for template files in authorfiles directory
+                if (outputFile.includes('/')) {
+                    // outputFile already has folder path (e.g., "1_Directors_Handbook/Directors Handbook.html")
+                    downloadFilePath = `/docs_factory/authorfiles/${authorId}/templates/${outputFile}`;
+                    downloadRelativePath = outputFile;
+                } else {
+                    // outputFile is just filename, need to add template folder
+                    downloadFilePath = `/docs_factory/authorfiles/${authorId}/templates/${templateName}/${outputFile}`;
+                    downloadRelativePath = `${templateName}/${outputFile}`;
+                }
+            } else {
+                // Normal mode: construct paths for user documents in userfiles directory
+                const assnID = fields.assn_ID.value;
+
+                // outputFile from convert_md.php is relative path like "templateName/filename.html"
+                downloadFilePath = `/docs_factory/userfiles/${assnID}/documents/${outputFile}`;
+                downloadRelativePath = outputFile; // Keep relative path for file_functions.php
+            }
+
+            // Store file information in sessionStorage for Preview/Download button access
+            const templateFileInfo = {
+                templateName: templateName,
+                format: format,
+                filePath: downloadFilePath, // Full HTTP path for preview
+                relativePath: downloadRelativePath, // Relative path for download
+                fileName: fileName,
+                timestamp: Date.now()
+            };
+
+            const storageKey = `templateFile_${templateName}_${format}`;
+            sessionStorage.setItem(storageKey, JSON.stringify(templateFileInfo));
+
+            console.log(`💾 Stored file info for ${templateName} (${format}):`, templateFileInfo);
+            console.log(`🔍 Storage key: ${storageKey}`);
+            console.log(`🔍 Preview path: "${downloadFilePath}"`);
+            console.log(`🔍 Download path: "${downloadRelativePath}"`);
+
+            return templateFileInfo;
+        } catch (error) {
+            console.error('❌ Error storing file info:', error);
+            return null;
+        }
+    }
+
+    async function addDocumentPreviewForAuthorMode(convertResult, selectedPublication, errMsgEl, skipTableCreation = false) {
+        try {
+            const format = selectedPublication.format;
+
+            // Extract file information from convertResult
+            const outputFile = convertResult.outputFile || '';
+            const fileName = outputFile.split('/').pop() || 'document'; // Get filename from path
+
+            // Build the complete URL path for the file
+            const currentMode = getCurrentModeForStorage();
+            const authorId = getAuthorID();
+
+            // Get theme colors based on current mode
+            const isAuthorMode = currentMode === 'author';
+            const primaryColor = isAuthorMode ? '<?php echo $color_dark_dev; ?>' : '<?php echo $color_dark_norm; ?>';
+            const borderColor = primaryColor;
+            let filePath = '';
+
+            if (currentMode === 'author' && authorId && outputFile) {
+                // Author mode: construct the path properly
+                // If outputFile already contains folder path, use it directly
+                // Otherwise, combine with the template folder from selectedPublication
+                if (outputFile.includes('/')) {
+                    // outputFile already has folder path (e.g., "Directors_Handbook/Directors Handbook.html")
+                    filePath = `/docs_factory/authorfiles/${authorId}/templates/${outputFile}`;
+                } else {
+                    // outputFile is just filename, need to add template folder
+                    const templateName = selectedPublication.name || '';
+                    filePath = `/docs_factory/authorfiles/${authorId}/templates/${templateName}/${outputFile}`;
+                }
+            } else {
+                // Normal mode: construct full path from user documents directory
+                const assnID = fields.assn_ID.value;
+                filePath = `/docs_factory/userfiles/${assnID}/documents/${outputFile}`;
+            }
+
+            console.log(`📄 Adding preview/download support for format: ${format}, file: ${fileName}`);
+            console.log(`🔍 Debug - outputFile: "${outputFile}"`);
+            console.log(`🔍 Debug - filePath: "${filePath}"`);
+
+            // Store file information for Preview/Download buttons (both modes, template-specific calls)
+            if (skipTableCreation && selectedPublication.name) {
+                storeGeneratedFileInfo(convertResult, selectedPublication);
+            }
+
+            // Create unified preview/download table - show only once and populate rows as formats complete
+            let previewTableId = 'unified-preview-download-table';
+            let existingTable = document.getElementById(previewTableId);
+
+            let previewHtml = '';
+
+            if (!skipTableCreation && !existingTable) {
+                console.log('🎯 Creating preview containers (table removed - using template row buttons)');
+                // Create preview containers only (duplicate button table removed)
+                previewHtml = `
+                    <div id="${previewTableId}" style="margin-top: 40px; width: 100%;">
+                        <!-- Preview containers -->
+                        <div id="pdf-preview-container" style="margin-top: 30px; display: none; width: 100%;">
+                            <div style="border: 2px solid ${borderColor}; border-radius: 8px; overflow: hidden; background: white; width: 100%;">
+                                <div style="background: ${primaryColor}; color: white; padding: 12px; font-weight: bold; display: flex; justify-content: space-between; align-items: center;">
+                                    <span>📄 PDF Preview: <span id="pdf-preview-filename"></span></span>
+                                    <button onclick="closePdfPreview()" 
+                                            class="dialog-button"
+                                            style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 6px 12px;">
+                                        ✕ Close
+                                    </button>
+                                </div>
+                                <iframe id="pdf-preview-iframe" style="width: 100%; height: 700px; border: none; background: white;"></iframe>
+                            </div>
+                        </div>
+                        
+                        <div id="html-preview-container" style="display: none; margin: 35px 0 20px 0; border: 2px solid ${borderColor}; border-radius: 8px; overflow: hidden; background: white; width: 100%;">
+                            <div style="background: ${primaryColor}; color: white; padding: 12px; font-weight: bold; display: flex; justify-content: space-between; align-items: center;">
+                                <span>📄 HTML Preview: <span id="html-preview-filename"></span></span>
+                                <button onclick="hideHtmlPreview('unified')" 
+                                        class="dialog-button"
+                                        style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 6px 12px;">
+                                    ✕ Close
+                                </button>
+                            </div>
+                            <iframe id="html-preview-iframe" 
+                                    style="width: 100%; height: 700px; border: none; background: white;" 
+                                    srcdoc="Loading preview...">
+                            </iframe>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Create or update preview container
+            if (!existingTable && previewHtml) {
+                // Find the main container that holds both the table and form
+                const publicationsTable = document.getElementById('publish_publications_table');
+                let mainContainer = null;
+
+                if (publicationsTable) {
+                    // Walk up the DOM to find a suitable main container
+                    let currentElement = publicationsTable.parentNode;
+                    while (currentElement && currentElement.tagName !== 'BODY') {
+                        // Look for a div that contains both table and form elements
+                        if (currentElement.tagName === 'DIV' && currentElement.offsetWidth > 800) {
+                            mainContainer = currentElement;
+                            break;
+                        }
+                        currentElement = currentElement.parentNode;
+                    }
+                }
+
+                if (mainContainer) {
+                    // Create preview container and append to main container
+                    const previewDiv = document.createElement('div');
+                    previewDiv.innerHTML = previewHtml;
+                    previewDiv.style.width = '100%';
+                    previewDiv.style.marginTop = '20px';
+                    previewDiv.style.clear = 'both';
+                    mainContainer.appendChild(previewDiv);
+                } else {
+                    // Fallback: add to document body
+                    const previewDiv = document.createElement('div');
+                    previewDiv.innerHTML = previewHtml;
+                    previewDiv.style.width = '100%';
+                    previewDiv.style.maxWidth = '1200px';
+                    previewDiv.style.margin = '20px auto';
+                    previewDiv.style.padding = '0 20px';
+                    document.body.appendChild(previewDiv);
+                }
+            } else if (skipTableCreation) {
+                console.log('🎯 Skipping preview/download table creation for template-specific conversion');
+                // Container will be created on-demand by ensureHtmlPreviewContainer()
+            }
+
+            // Auto-trigger document preview based on format
+            setTimeout(async () => {
+                const format = selectedPublication.format.toLowerCase();
+                console.log(`🚀 Auto-triggering preview for format: ${format}`);
+
+                switch (format) {
+                    case 'html':
+                        // Verify HTML file and dependencies exist before preview
+                        console.log(`🔍 Verifying HTML files exist before auto-preview: ${fileName}`);
+                        const filesReady = await verifyHtmlFilesExist(filePath, fileName);
+                        if (filesReady) {
+                            console.log(`✅ HTML files verified, starting auto-preview: ${fileName}`);
+                            previewHtmlEmbedded(filePath, fileName, true); // true = isAutoPreview
+                        } else {
+                            console.error(`❌ HTML files not ready for auto-preview: ${fileName}`);
+                            // Show user-friendly message
+                            const errMsgEl = document.getElementById('error_message');
+                            if (errMsgEl) {
+                                errMsgEl.innerHTML = `
+                                    <div class="alert alert-warning" style="margin: 10px 0;">
+                                        <strong>⚠️ Preview Delayed</strong><br>
+                                        The HTML file is still being processed. Please click the "Preview HTML" button in a moment to view your document.
+                                    </div>
+                                `;
+                                errMsgEl.style.display = 'block';
+                            }
+                        }
+                        break;
+                    case 'pdf':
+                        previewPdfEmbedded(filePath, fileName);
+                        break;
+                    case 'docx':
+                        // Auto-download DOCX (browsers cannot auto-open external apps)
+                        console.log(`📄 DOCX format - triggering auto-download`);
+                        showMessage(
+                            '📄 DOCX File Downloading',
+                            'Your DOCX file is downloading. Once complete, open it from your Downloads folder to edit in Microsoft Word.',
+                            'info'
+                        );
+                        setTimeout(() => {
+                            downloadFileSecurely(filePath, fileName).catch(error => {
+                                console.error('Failed to auto-download DOCX:', error);
+                                showMessage('Download Error', `Failed to download DOCX file: ${error.message}`, 'error');
+                            });
+                        }, 500);
+                        break;
+                    default:
+                        console.log(`No auto-preview available for format: ${format}`);
+                }
+            }, 500); // Small delay to ensure DOM is ready
+
+            // Schedule file cleanup after 5 minutes (Author mode only)
+            setTimeout(() => {
+                scheduleFileCleanup(filePath, fileName);
+            }, 300000); // 5 minutes = 300,000 milliseconds
+
+        } catch (error) {
+            console.error("Error adding document preview:", error);
+            // Don't fail the entire process - just log the error
+        }
+    }
+
+
+
+    /**
+     * AUTHOR MODE ONLY: Verify HTML file and dependencies exist before preview
+     * Retries with exponential backoff to handle file system write delays
+     */
+    async function verifyHtmlFilesExist(filePath, fileName, maxRetries = 5) {
+        const currentMode = getCurrentModeForStorage();
+        const authorId = getAuthorID();
+
+        // Determine correct association ID and paths based on current mode
+        let assnID, relativePath;
+
+        if (currentMode === 'author') {
+            // Author mode: use author ID, extract relative path from templates directory
+            assnID = authorId;
+            relativePath = filePath.replace(`/docs_factory/authorfiles/${authorId}/templates/`, '');
+        } else {
+            // Normal mode: use actual association ID, extract relative path from documents directory
+            assnID = fields.assn_ID.value;
+            relativePath = filePath.replace(`/docs_factory/userfiles/${assnID}/documents/`, '');
+        }
+
+        for (let attempt = 1; attempt <= maxRetries; attempt++) {
+            console.log(`🔍 Verification attempt ${attempt}/${maxRetries} for HTML file: ${fileName}`);
+
+            try {
+                // Check if the main HTML file exists
+                const formData = new FormData();
+                formData.append('action', 'openFile');
+                formData.append('assn_ID', assnID);
+                formData.append('pathFile', relativePath);
+
+                const response = await fetch('/docs_factory/utilities/file_functions.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.content && !result.error && result.content.trim().length > 0) {
+                    console.log(`✅ HTML file verified on attempt ${attempt}: ${fileName}`);
+
+                    // Additional check: verify the HTML content is complete (has closing html tag)
+                    if (result.content.includes('</html>') || result.content.includes('</HTML>')) {
+                        console.log(`✅ HTML file appears complete: ${fileName}`);
+                        return true;
+                    } else {
+                        console.log(`⚠️ HTML file incomplete on attempt ${attempt}: ${fileName}`);
+                    }
+                } else {
+                    console.log(`❌ HTML file not ready on attempt ${attempt}: ${fileName}`);
+                }
+            } catch (error) {
+                console.log(`❌ Error checking HTML file on attempt ${attempt}:`, error);
+            }
+
+            // Wait before retry (exponential backoff: 1s, 2s, 4s, 8s, 16s)
+            if (attempt < maxRetries) {
+                const delay = Math.pow(2, attempt - 1) * 1000;
+                console.log(`⏱️ Waiting ${delay}ms before retry...`);
+                await new Promise(resolve => setTimeout(resolve, delay));
+            }
+        }
+
+        console.log(`❌ HTML file verification failed after ${maxRetries} attempts: ${fileName}`);
+        return false;
+    }
+
+    /**
+     * AUTHOR MODE ONLY: Preview HTML embedded on the page using iframe
+     * No popups, no modals - just embedded content display
+     */
+    /**
+     * Ensure PDF preview container exists - creates it if needed
+     */
+    function ensurePdfPreviewContainer() {
+        let container = document.getElementById('pdf-preview-container');
+
+        if (!container) {
+            const currentMode = getCurrentModeForStorage();
+            const isAuthorMode = currentMode === 'author';
+            const primaryColor = isAuthorMode ? '<?php echo $color_dark_dev; ?>' : '<?php echo $color_dark_norm; ?>';
+            const borderColor = primaryColor;
+
+            const containerHtml = `
+                <div id="pdf-preview-container" style="margin-top: 30px; display: none; width: 100%;">
+                    <div style="border: 2px solid ${borderColor}; border-radius: 8px; overflow: hidden; background: white; width: 100%;">
+                        <div style="background: ${primaryColor}; color: white; padding: 12px; font-weight: bold; display: flex; justify-content: space-between; align-items: center;">
+                            <span>📄 PDF Preview: <span id="pdf-preview-filename"></span></span>
+                            <button onclick="closePdfPreview()" 
+                                    class="dialog-button"
+                                    style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 6px 12px;">
+                                ✕ Close
+                            </button>
+                        </div>
+                        <iframe id="pdf-preview-iframe" style="width: 100%; height: 700px; border: none; background: white;"></iframe>
+                    </div>
+                </div>
+            `;
+
+            // Find the main container to append the preview
+            const publicationsTable = document.getElementById('publish_publications_table');
+            let mainContainer = null;
+
+            if (publicationsTable) {
+                // Walk up the DOM to find a suitable main container
+                let currentElement = publicationsTable.parentNode;
+                while (currentElement && currentElement.tagName !== 'BODY') {
+                    // Look for a div that contains both table and form elements
+                    if (currentElement.tagName === 'DIV' && currentElement.offsetWidth > 800) {
+                        mainContainer = currentElement;
+                        break;
+                    }
+                    currentElement = currentElement.parentNode;
+                }
+            }
+
+            if (mainContainer) {
+                // Create preview container and append to main container
+                const previewDiv = document.createElement('div');
+                previewDiv.innerHTML = containerHtml;
+                previewDiv.style.width = '100%';
+                previewDiv.style.marginTop = '20px';
+                previewDiv.style.clear = 'both';
+                mainContainer.appendChild(previewDiv);
+            } else {
+                // Fallback: add to document body
+                const previewDiv = document.createElement('div');
+                previewDiv.innerHTML = containerHtml;
+                previewDiv.style.width = '100%';
+                previewDiv.style.maxWidth = '1200px';
+                previewDiv.style.margin = '20px auto';
+                previewDiv.style.padding = '0 20px';
+                document.body.appendChild(previewDiv);
+            }
+
+            container = document.getElementById('pdf-preview-container');
+        }
+
+        return container;
+    }
+
+    /**
+     * Ensure HTML preview container exists - creates it if needed
+     */
+    function ensureHtmlPreviewContainer() {
+        let container = document.getElementById('html-preview-container');
+
+        if (!container) {
+            const currentMode = getCurrentModeForStorage();
+            const isAuthorMode = currentMode === 'author';
+            const primaryColor = isAuthorMode ? '<?php echo $color_dark_dev; ?>' : '<?php echo $color_dark_norm; ?>';
+            const borderColor = primaryColor;
+
+            const containerHtml = `
+                <div id="html-preview-container" style="display: none; margin: 35px 0 20px 0; border: 2px solid ${borderColor}; border-radius: 8px; overflow: hidden; background: white; width: 100%;">
+                    <div style="background: ${primaryColor}; color: white; padding: 12px; font-weight: bold; display: flex; justify-content: space-between; align-items: center;">
+                        <span>📄 HTML Preview: <span id="html-preview-filename"></span></span>
+                        <button onclick="hideHtmlPreview('unified')" 
+                                class="dialog-button"
+                                style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 6px 12px;">
+                            ✕ Close
+                        </button>
+                    </div>
+                    <iframe id="html-preview-iframe" 
+                            style="width: 100%; height: 700px; border: none; background: white;" 
+                            srcdoc="Loading preview...">
+                    </iframe>
+                </div>
+            `;
+
+            // Find the main container to append the preview
+            const publicationsTable = document.getElementById('publish_publications_table');
+            let mainContainer = null;
+
+            if (publicationsTable) {
+                // Walk up the DOM to find a suitable main container
+                let currentElement = publicationsTable.parentNode;
+                while (currentElement && currentElement.tagName !== 'BODY') {
+                    // Look for a div that contains both table and form elements
+                    if (currentElement.tagName === 'DIV' && currentElement.offsetWidth > 800) {
+                        mainContainer = currentElement;
+                        break;
+                    }
+                    currentElement = currentElement.parentNode;
+                }
+            }
+
+            if (mainContainer) {
+                // Create preview container and append to main container
+                const previewDiv = document.createElement('div');
+                previewDiv.innerHTML = containerHtml;
+                previewDiv.style.width = '100%';
+                previewDiv.style.marginTop = '20px';
+                previewDiv.style.clear = 'both';
+                mainContainer.appendChild(previewDiv);
+            } else {
+                // Fallback: add to document body
+                const previewDiv = document.createElement('div');
+                previewDiv.innerHTML = containerHtml;
+                previewDiv.style.width = '100%';
+                previewDiv.style.maxWidth = '1200px';
+                previewDiv.style.margin = '20px auto';
+                previewDiv.style.padding = '0 20px';
+                document.body.appendChild(previewDiv);
+            }
+
+            container = document.getElementById('html-preview-container');
+        }
+
+        return container;
+    }
+
+    async function previewHtmlEmbedded(filePath, fileName, isAutoPreview = false) {
+        try {
+            // Preview is available in both normal and author modes
+            // Normal-mode users preview their generated documents
+            // Author-mode users preview template test outputs
+
+            // Ensure preview container exists
+            const container = ensureHtmlPreviewContainer();
+            const iframe = document.getElementById('html-preview-iframe');
+            const filenameSpan = document.getElementById('html-preview-filename');
+
+            if (!container || !iframe) {
+                console.error('Could not create or find HTML preview container');
+                return;
+            }
+
+            // For manual clicks, try to load immediately (file should already exist)
+            // For auto-preview, verify file exists first
+            let filesReady = true;
+            if (isAutoPreview) {
+                console.log(`🔍 Auto-preview: Verifying HTML file exists: ${fileName}`);
+                filesReady = await verifyHtmlFilesExist(filePath, fileName, 3);
+            } else {
+                console.log(`👆 Manual preview: Loading existing HTML file: ${fileName}`);
+            }
+
+            if (!filesReady) {
+                // Show user-friendly error message (only for auto-preview)
+                if (filenameSpan) filenameSpan.textContent = fileName;
+                container.style.display = 'block';
+                iframe.srcdoc = `
+                    <div style="background: #f8d7da; color: #721c24; padding: 20px; border: 1px solid #f5c6cb; border-radius: 4px; text-align: center; margin: 20px; font-family: Arial, sans-serif;">
+                        <h4>⚠️ Preview Not Ready</h4>
+                        <p>The HTML file is still being processed. Please wait a moment and try again.</p>
+                        <button onclick="previewCurrentDocument('html')" 
+                                style="margin-top: 10px; padding: 8px 16px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                            🔄 Try Again
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            console.log(`✅ HTML file ready for preview: ${fileName}`);
+
+            // Determine correct association ID and paths based on current mode
+            const currentMode = getCurrentModeForStorage();
+            const authorId = getAuthorID();
+
+            let assnID, relativePath, baseResourcePath;
+
+            if (currentMode === 'author') {
+                // Author mode: use author ID, extract relative path from templates directory
+                assnID = authorId;
+                relativePath = filePath.replace(`/docs_factory/authorfiles/${authorId}/templates/`, '');
+                const templateFolder = relativePath.split('/')[0];
+                baseResourcePath = `/docs_factory/authorfiles/${authorId}/templates/${templateFolder}/`;
+            } else {
+                // Normal mode: use actual association ID, extract relative path from documents directory
+                assnID = fields.assn_ID.value;
+                relativePath = filePath.replace(`/docs_factory/userfiles/${assnID}/documents/`, '');
+                const templateFolder = relativePath.split('/')[0];
+                baseResourcePath = `/docs_factory/userfiles/${assnID}/documents/${templateFolder}/`;
+            }
+
+            // FIRST: Check if file exists by trying to fetch it (BEFORE opening preview window)
+            const formData = new FormData();
+            formData.append('action', 'openFile');
+            formData.append('assn_ID', assnID);
+            formData.append('pathFile', relativePath);
+
+            console.log('🔍 POST parameters for embedded preview:', {
+                action: 'openFile',
+                assn_ID: assnID,
+                pathFile: relativePath,
+                originalFilePath: filePath,
+                currentMode: currentMode
+            });
+
+            const response = await fetch('/docs_factory/utilities/file_functions.php', {
+                method: 'POST',
+                body: formData
+            });
+
+            const result = await response.json();
+
+            console.log('🔍 POST response for embedded HTML preview:', result);
+
+            // If file doesn't exist, throw error BEFORE opening preview window
+            if (!result.content || result.error) {
+                const errorMsg = result.error || 'File not found or not readable';
+                console.error('Failed to load HTML content:', errorMsg);
+                throw new Error(errorMsg);
+            }
+
+            // File exists! Now we can safely open the preview window
+            // Update filename in header and show container
+            if (filenameSpan) filenameSpan.textContent = fileName;
+            container.style.display = 'block';
+            iframe.srcdoc = '<div style="padding: 20px; text-align: center; font-family: Arial, sans-serif;"><h3>🔄 Loading HTML preview...</h3></div>';
+
+            // For manual preview, scroll to container immediately
+            if (!isAutoPreview) {
+                setTimeout(() => {
+                    container.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }, 100);
+            }
+
+            // Fix relative paths in HTML content for proper resource loading
+            let htmlContent = result.content;
+
+            // baseResourcePath was already calculated above based on current mode
+
+            // Fix image paths - convert relative paths to absolute paths and handle URL encoding
+            htmlContent = htmlContent.replace(/src=['"](?!http|\/)/g, `src="${baseResourcePath}`);
+            htmlContent = htmlContent.replace(/href=['"](?!http|\/)/g, `href="${baseResourcePath}`);
+
+            // Fix URL encoding in image paths (e.g., %20 for spaces)
+            htmlContent = htmlContent.replace(/src=['"]([^'"]*%[0-9A-Fa-f]{2}[^'"]*)['"]/g, function(match, encodedPath) {
+                const decodedPath = decodeURIComponent(encodedPath);
+                return `src="${decodedPath}"`;
+            });
+
+            // Fix CSS and other asset references
+            htmlContent = htmlContent.replace(/url\((?!")(?!http)(?!\/)([^)]+)\)/g, `url(${baseResourcePath}$1)`);
+
+            console.log('🔍 Fixed HTML content with base path:', baseResourcePath);
+
+            // Set the corrected HTML content in the iframe
+            iframe.srcdoc = htmlContent;
+
+            // Schedule cleanup of the preview content after 5 minutes
+            setTimeout(() => {
+                schedulePreviewCleanup(filePath, fileName);
+            }, 5 * 60 * 1000); // 5 minutes
+
+        } catch (error) {
+            console.error('Error opening embedded HTML preview:', error);
+            throw error; // Re-throw so caller can handle with showFileNotFoundInRow
+        }
+    }
+
+    /**
+     * Hide the embedded HTML preview
+     */
+    function hideHtmlPreview(fileId) {
+        // Handle both old format and new unified container
+        if (fileId === 'unified') {
+            const container = document.getElementById('html-preview-container');
+            if (container) {
+                container.style.display = 'none';
+                // Clear the iframe content to free memory
+                const iframe = document.getElementById('html-preview-iframe');
+                if (iframe) {
+                    iframe.srcdoc = '';
+                }
+            }
+        } else {
+            // Legacy support for old format
+            const container = document.getElementById(`htmlPreviewContainer_${fileId}`);
+            if (container) {
+                container.style.display = 'none';
+                // Clear the iframe content to free memory
+                const iframe = document.getElementById(`htmlPreviewFrame_${fileId}`);
+                if (iframe) {
+                    iframe.srcdoc = '';
+                }
+            }
+        }
+    }
+
+    /**
+     * Schedule cleanup of preview files (similar to other temporary file cleanup)
+     */
+    async function schedulePreviewCleanup(filePath, fileName) {
+        try {
+            const currentMode = getCurrentModeForStorage();
+            const authorId = getAuthorID();
+
+            if (currentMode === 'author' && authorId) {
+                const outputFile = filePath.replace(`/docs_factory/authorfiles/${authorId}/templates/`, '');
+
+                // Use the existing scheduleCleanup action if available
+                const formData = new FormData();
+                formData.append('action', 'scheduleCleanup');
+                formData.append('assn_ID', authorId);
+                formData.append('pathFile', outputFile);
+                formData.append('max_age', '300'); // 5 minutes
+
+                await fetch('/docs_factory/utilities/file_functions.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                console.log(`🧹 Scheduled cleanup for preview file: ${fileName}`);
+            }
+        } catch (error) {
+            console.error('Error scheduling preview cleanup:', error);
+        }
+    }
+
+    /**
+     * Preview PDF embedded on the page using iframe
+     * Works for both normal mode and author mode
+     */
+    async function previewPdfEmbedded(filePath, fileName) {
+        try {
+            const currentMode = getCurrentModeForStorage();
+            const authorId = getAuthorID();
+
+            // Determine correct association ID and paths based on current mode
+            let assnID, relativePath;
+
+            if (currentMode === 'author') {
+                // Author mode: use author ID, extract relative path from templates directory
+                assnID = authorId;
+                relativePath = filePath.replace(`/docs_factory/authorfiles/${authorId}/templates/`, '');
+            } else {
+                // Normal mode: use actual association ID, extract relative path from documents directory
+                assnID = fields.assn_ID.value;
+                relativePath = filePath.replace(`/docs_factory/userfiles/${assnID}/documents/`, '');
+            }
+
+            // 🔍 VERIFY FILE EXISTS BEFORE SHOWING PREVIEW
+            console.log('🔍 Verifying PDF file exists before preview:', filePath);
+
+            try {
+                const formData = new FormData();
+                formData.append('action', 'checkFileExists');
+                formData.append('assn_ID', assnID);
+                formData.append('filePathRelative', relativePath);
+
+                const response = await fetch('/docs_factory/utilities/file_functions.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (!result.success || !result.exists) {
+                    console.error('❌ PDF file does not exist:', filePath);
+                    throw new Error(`File not found: ${fileName}`);
+                }
+
+                console.log('✅ PDF file exists, proceeding with preview');
+            } catch (checkError) {
+                console.error('❌ File existence check failed:', checkError);
+                throw new Error(`Cannot access file: ${fileName}`);
+            }
+
+            // Ensure preview container exists
+            const container = ensurePdfPreviewContainer();
+            const iframe = document.getElementById('pdf-preview-iframe');
+            const filenameSpan = document.getElementById('pdf-preview-filename');
+
+            if (!container || !iframe) {
+                console.error('Could not create or find PDF preview container');
+                return;
+            }
+
+            // Update filename in header
+            if (filenameSpan) filenameSpan.textContent = fileName;
+
+            // Show container and update iframe with loading message
+            container.style.display = 'block';
+            iframe.src = 'about:blank';
+
+            // Scroll to PDF preview container when manually triggered by user
+            setTimeout(() => {
+                container.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }, 100);
+
+            // For PDFs, construct proper HTTP URL since browsers need web-accessible paths
+            console.log('🔍 Loading PDF preview:', filePath);
+
+            // Convert internal file path to proper HTTP URL
+            let pdfUrl;
+            if (filePath.startsWith('/docs_factory/')) {
+                // Convert internal path to web-accessible URL (works for both authorfiles and userfiles)
+                pdfUrl = `https://hoadirectorssurvivalkit:8890${filePath}`;
+            } else {
+                // Fallback: assume it's already a proper URL
+                pdfUrl = filePath;
+            }
+
+            console.log('🔍 Using PDF URL:', pdfUrl);
+
+            // Set the PDF source with Safari-specific parameters to force controls
+            const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+
+            if (isSafari) {
+                // Safari-specific: Add URL fragments to force PDF controls
+                iframe.src = `${pdfUrl}#toolbar=1&navpanes=1&scrollbar=1&view=FitH`;
+                // Also set iframe attributes that may help Safari display controls
+                iframe.setAttribute('allowfullscreen', 'true');
+                iframe.setAttribute('webkitallowfullscreen', 'true');
+            } else {
+                // For Chrome and other browsers, use standard approach
+                iframe.src = pdfUrl;
+            }
+
+            // Add error handling for PDF loading
+            iframe.onload = function() {
+                console.log('✅ PDF preview loaded successfully');
+            };
+
+            iframe.onerror = function() {
+                console.error('❌ Error loading PDF preview');
+                iframe.src = 'data:text/html,<div style="padding: 20px; text-align: center; font-family: Arial, sans-serif; color: #dc3545;"><h3>❌ Error Loading PDF Preview</h3><p>Unable to display PDF content</p></div>';
+            };
+
+            // Schedule cleanup of the preview content after 5 minutes
+            setTimeout(() => {
+                if (document.getElementById('pdf-preview-iframe')) {
+                    schedulePreviewCleanup(filePath, fileName);
+                }
+            }, 5 * 60 * 1000); // 5 minutes
+
+        } catch (error) {
+            console.error('Error opening embedded PDF preview:', error);
+            const iframe = document.getElementById('pdf-preview-iframe');
+            if (iframe) {
+                iframe.src = 'data:text/html,<div style="padding: 20px; text-align: center; font-family: Arial, sans-serif; color: #dc3545;"><h3>❌ Error Loading Preview</h3><p>' + error.message + '</p></div>';
+            }
+        }
+    }
+
+    /**
+     * Close the embedded PDF preview
+     */
+    function closePdfPreview() {
+        const container = document.getElementById('pdf-preview-container');
+        if (container) {
+            container.style.display = 'none';
+
+            // Clear the iframe content to free memory
+            const iframe = document.getElementById('pdf-preview-iframe');
+            if (iframe) {
+                iframe.src = 'about:blank';
+            }
+        }
+    }
+
+    /**
+     * AUTHOR MODE ONLY: Download HTML with all dependencies as ZIP
+     */
+    async function downloadHtmlWithDependencies(filePath, fileName) {
+        try {
+            // For Author mode, we need to convert the full path to relative path
+            const currentMode = getCurrentModeForStorage();
+            const authorId = getAuthorID();
+            let htmlFilePath = filePath;
+
+            console.log('🔍 HTML ZIP Debug - filePath:', filePath);
+            console.log('🔍 HTML ZIP Debug - fileName:', fileName);
+            console.log('🔍 HTML ZIP Debug - currentMode:', currentMode);
+            console.log('🔍 HTML ZIP Debug - authorId:', authorId);
+
+            if (currentMode === 'author' && authorId) {
+                // If filePath is already relative (doesn't start with '/'), use it directly
+                // Otherwise convert from full path to relative path
+                if (filePath.startsWith('/')) {
+                    // Full path - convert to relative
+                    htmlFilePath = filePath.replace(`/docs_factory/authorfiles/${authorId}/templates/`, '');
+                } else {
+                    // Already relative - use as-is
+                    htmlFilePath = filePath;
+                }
+            }
+
+            console.log('🔍 HTML ZIP Debug - htmlFilePath:', htmlFilePath);
+
+            // Call the createHtmlZipPackage function 
+            const formData = new FormData();
+            formData.append('action', 'createHtmlZipPackage');
+            formData.append('assn_ID', authorId || ''); // Add assn_ID for backend
+            formData.append('htmlFilePath', htmlFilePath); // Correct parameter name
+            formData.append('output_name', fileName.replace('.html', ''));
+            formData.append('author_mode', currentMode === 'author' ? 'true' : 'false'); // Add author mode flag
+
+            console.log('🔍 HTML ZIP Debug - POST parameters:', {
+                action: 'createHtmlZipPackage',
+                assn_ID: authorId || '',
+                htmlFilePath: htmlFilePath,
+                output_name: fileName.replace('.html', ''),
+                author_mode: currentMode === 'author' ? 'true' : 'false'
+            });
+
+            const response = await fetch('/docs_factory/utilities/file_functions.php', {
+                method: 'POST',
+                body: formData
+            });
+
+            const result = await response.json();
+
+            console.log('🔍 HTML ZIP Debug - backend response:', result);
+
+            if (result.success && result.zipFilePath) {
+                // Wait for ZIP file to be fully created before downloading
+                console.log('⏳ Waiting for ZIP file to be fully created...');
+                const isReady = await waitForZipCompletion(result.zipFilePath);
+
+                if (!isReady) {
+                    console.warn('⚠️ ZIP file may not be fully ready, but proceeding with download');
+                }
+
+                // Construct the download URL from the zipFilePath
+                // Backend returns relative path like "/temp/html_pkg_xxx/file.zip"
+                // We need to make it web-accessible by prepending the base URL
+                let zipUrl;
+                if (currentMode === 'author' && authorId) {
+                    // Author mode: files are in authorfiles directory
+                    zipUrl = window.location.origin + '/docs_factory/authorfiles/' + authorId + '/templates' + result.zipFilePath;
+                } else {
+                    // Normal mode: files are in userfiles directory
+                    zipUrl = window.location.origin + '/docs_factory/userfiles/' + (authorId || '') + '/documents' + result.zipFilePath;
+                }
+                const zipFilename = result.zipFilePath.split('/').pop(); // Extract filename from path
+
+                console.log(`🔍 HTML ZIP Debug - zipUrl: ${zipUrl}`);
+                console.log(`🔍 HTML ZIP Debug - zipFilename: ${zipFilename}`);
+
+                // Create download link
+                const link = document.createElement('a');
+                link.href = zipUrl;
+                link.download = zipFilename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                console.log(`📦 HTML ZIP package downloaded: ${zipFilename}`);
+            } else {
+                console.error('Backend error:', result.message);
+                alert(`Error creating HTML package: ${result.message}`);
+            }
+        } catch (error) {
+            console.error('Error downloading HTML with dependencies:', error);
+            alert('Error creating HTML package. Please try the regular download instead.');
+        }
+    }
+
+    /**
+     * Wait for ZIP file to be fully created before downloading
+     */
+    async function waitForZipCompletion(zipPath, maxAttempts = 10, delayMs = 500) {
+        console.log(`🔍 Checking ZIP file completion: ${zipPath}`);
+
+        for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+            try {
+                const response = await fetch('/docs_factory/utilities/file_functions.php', {
+                    method: 'POST',
+                    body: new URLSearchParams({
+                        action: 'checkFileSize',
+                        filePath: zipPath
+                    })
+                });
+
+                const result = await response.json();
+                console.log(`🔍 ZIP check attempt ${attempt}: size=${result.size} bytes`);
+
+                if (result.size && result.size > 1000) { // Reasonable minimum size for a valid ZIP
+                    console.log(`✅ ZIP file ready for download: ${result.size} bytes`);
+                    return true;
+                }
+
+                if (attempt < maxAttempts) {
+                    console.log(`⏳ ZIP not ready, waiting ${delayMs}ms...`);
+                    await new Promise(resolve => setTimeout(resolve, delayMs));
+                }
+            } catch (error) {
+                console.error(`Error checking ZIP file on attempt ${attempt}:`, error);
+                if (attempt < maxAttempts) {
+                    await new Promise(resolve => setTimeout(resolve, delayMs));
+                }
+            }
+        }
+
+        console.warn(`⚠️ ZIP file may not be fully ready after ${maxAttempts} attempts`);
+        return false;
+    }
+
+    /**
+     * AUTHOR MODE ONLY: Download DOCX with enhanced instructions for opening
+     */
+    async function downloadAndOpenDocx(filePath, fileName) {
+        try {
+            // Use the reliable secure download method
+            await downloadFileSecurely(filePath, fileName);
+
+            console.log('✅ DOCX download completed:', fileName);
+            console.log(`📄 DOCX downloaded: ${fileName}`);
+        } catch (error) {
+            // Error already handled by downloadFileSecurely with alert
+            // Just re-throw to let the calling function know it failed
+            throw error;
+        }
+    }
+
+    /**
+     * AUTHOR MODE ONLY: Generic file download helper
+     */
+    function downloadFile(filePath, fileName) {
+        const link = document.createElement('a');
+        link.href = filePath;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    /**
+     * AUTHOR MODE ONLY: Schedule file cleanup after specified delay
+     */
+    function scheduleFileCleanup(filePath, fileName) {
+        try {
+            const formData = new FormData();
+            formData.append('action', 'scheduleCleanup');
+            formData.append('file_path', filePath);
+            formData.append('max_age', '<?php echo $publish_config["cleanup_config"]["temp_file_max_age"]; ?>'); // 5 minutes
+
+            fetch('/docs_factory/utilities/file_functions.php', {
+                    method: 'POST',
+                    body: formData
+                }).then(response => response.json())
+                .then(result => {
+                    if (result.success) {
+                        console.log(`🗑️ File cleanup scheduled for: ${fileName} (5 minutes)`);
+                    } else {
+                        console.warn(`Warning: Could not schedule cleanup for ${fileName}`);
+                    }
+                });
+        } catch (error) {
+            console.warn('Warning: Could not schedule file cleanup:', error);
+        }
+    }
+
+    /**
+     * AUTHOR MODE ONLY: Move to Package & Publish tab after successful Test Publish
+     * Navigate to the Package & Publish tab with template data
+     */
+    async function moveToPackagePublish() {
+        console.log("🚀 Moving to Package & Publish tab - checking prerequisites");
+
+        // Store template data for Package & Publish tab to use
+        const selectedTemplate = getLastPublicationSelection();
+        if (!selectedTemplate) {
+            console.error("No template selected");
+            showAlert("No template selected. Please select a template first.", "Template Required", "error");
+            return;
+        }
+
+        window.lastSelectedPublication = {
+            name: selectedTemplate.publicationName,
+            markdownFile: selectedTemplate.selectedMdFile,
+            format: selectedTemplate.formatKey || 'html'
+        };
+        console.log("📋 Template data stored for Package & Publish:", window.lastSelectedPublication);
+
+        // Check for required HTML and PDF files
+        // Extract template folder name from the markdown file path
+        let templateFolder = selectedTemplate.publicationName;
+
+        // If selectedMdFile includes a path, extract the folder name from it
+        if (selectedTemplate.selectedMdFile && selectedTemplate.selectedMdFile.includes('/')) {
+            const mdPath = selectedTemplate.selectedMdFile;
+            // Remove 'templates/' prefix if present
+            const cleanPath = mdPath.startsWith('templates/') ? mdPath.substring('templates/'.length) : mdPath;
+            // Get the folder part (everything before the last /)
+            const folderPart = cleanPath.substring(0, cleanPath.lastIndexOf('/'));
+            templateFolder = folderPart || selectedTemplate.publicationName;
+        }
+
+        const baseFilename = selectedTemplate.selectedMdFile.replace(/\.md$/i, '').split('/').pop();
+
+        console.log(`🔍 Checking for required files:`, {
+            publicationName: selectedTemplate.publicationName,
+            selectedMdFile: selectedTemplate.selectedMdFile,
+            extractedFolder: templateFolder,
+            baseFilename
+        });
+
+        try {
+            const [hasHtml, hasPdf] = await checkTemplateFiles(templateFolder, baseFilename);
+
+            console.log(`📄 File check results: HTML=${hasHtml}, PDF=${hasPdf}`);
+
+            if (!hasHtml && !hasPdf) {
+                // Neither file exists
+                await showMissingFilesDialog('both', templateFolder, baseFilename, selectedTemplate);
+            } else if (!hasHtml) {
+                // Only HTML missing
+                await showMissingFilesDialog('html', templateFolder, baseFilename, selectedTemplate);
+            } else if (!hasPdf) {
+                // Only PDF missing
+                await showMissingFilesDialog('pdf', templateFolder, baseFilename, selectedTemplate);
+            } else {
+                // Both files exist - proceed to Package & Publish
+                proceedToPackagePublish();
+            }
+
+        } catch (error) {
+            // Check if user cancelled
+            if (error.message === 'User cancelled') {
+                console.log("📋 User cancelled - staying on Test Publish tab");
+                return; // Don't proceed to Package & Publish
+            }
+
+            console.error("Error checking for required files:", error);
+            // On error, ask user if they want to proceed anyway
+            showAlert("Unable to verify required files. The Package & Publish process may fail if HTML and PDF versions haven't been created.", "File Check Warning", "warning");
+            proceedToPackagePublish(); // Allow user to proceed despite error
+        }
+    }
+
+    /**
+     * Check if HTML and PDF files exist for a template
+     */
+    async function checkTemplateFiles(templateFolder, baseFilename) {
+        // In author mode, we need the AUTHOR's ID (from login), not the test profile ID
+        // window.HOA_CONFIG.session.uid is the logged-in user's ID
+        // window.HOA_CONFIG.session.authorId might be the test profile ID during Test Publish
+        const userId = window.HOA_CONFIG?.session?.uid || window.HOA_CONFIG?.session?.authorId || getAuthorID() || '1';
+
+        // IMPORTANT: Do NOT add templates/ prefix here!
+        // In author mode, getFileOperationBasePath() already returns /authorfiles/{uid}/templates/
+        // So we just need the template folder name (e.g., "Directors_Handbook")
+        const templatePath = templateFolder.replace(/^templates\//, ''); // Remove templates/ if present
+
+        console.log(`🔍 Checking template files:`, {
+            userId,
+            originalTemplateFolder: templateFolder,
+            cleanedTemplatePath: templatePath,
+            baseFilename
+        });
+
+        const formData = new FormData();
+        formData.append('action', 'getFileList');
+        formData.append('assn_ID', userId); // Pass the logged-in user's ID, not test profile ID
+        formData.append('pathFile', templatePath); // Parameter must be 'pathFile' not 'path'
+
+        const response = await fetch('/docs_factory/utilities/file_functions.php', {
+            method: 'POST',
+            body: formData
+        });
+
+        const result = await response.json();
+
+        console.log(`📋 File list result:`, result);
+
+        // file_functions.php returns {files: []} on success or {error: "..."} on failure
+        if (result.error || !result.files || !Array.isArray(result.files)) {
+            console.warn(`⚠️ Failed to get file list:`, result.error || 'No files array in response');
+            return [false, false];
+        }
+
+        const htmlFile = `${baseFilename}.html`;
+        const pdfFile = `${baseFilename}.pdf`;
+
+        console.log(`🔍 Looking for files:`, {
+            htmlFile: htmlFile,
+            pdfFile: pdfFile,
+            htmlFileLength: htmlFile.length,
+            pdfFileLength: pdfFile.length
+        });
+
+        const hasHtml = result.files.some(file => {
+            const matches = file.name === htmlFile && !file.isDir;
+            if (file.name.includes('.html')) {
+                console.log(`🔍 HTML file comparison:`, {
+                    fileName: file.name,
+                    fileNameLength: file.name.length,
+                    expectedName: htmlFile,
+                    expectedLength: htmlFile.length,
+                    matches: matches,
+                    isDir: file.isDir
+                });
+            }
+            return matches;
+        });
+
+        const hasPdf = result.files.some(file => {
+            const matches = file.name === pdfFile && !file.isDir;
+            if (file.name.includes('.pdf')) {
+                console.log(`🔍 PDF file comparison:`, {
+                    fileName: file.name,
+                    fileNameLength: file.name.length,
+                    expectedName: pdfFile,
+                    expectedLength: pdfFile.length,
+                    matches: matches,
+                    isDir: file.isDir
+                });
+            }
+            return matches;
+        });
+
+        console.log(`📄 File check results:`, {
+            htmlFile,
+            hasHtml,
+            pdfFile,
+            hasPdf,
+            availableFiles: result.files.map(f => f.name)
+        });
+
+        return [hasHtml, hasPdf];
+    }
+
+    /**
+     * Show dialog when required HTML/PDF files are missing
+     */
+    async function showMissingFilesDialog(missing, templateFolder, baseFilename, selectedTemplate) {
+        let message;
+        if (missing === 'both') {
+            message = `<p>Recent 'html' and 'pdf' versions of this template must be Test Published before packaging and publishing this template. I cannot find either of these files.</p><p>Would you like me to create the missing versions?</p>`;
+        } else if (missing === 'html') {
+            message = `<p>Recent 'html' and 'pdf' versions of this template must be Test Published before packaging and publishing this template. I can only find the PDF version.</p><p>Would you like me to create the missing HTML version?</p>`;
+        } else {
+            message = `<p>Recent 'html' and 'pdf' versions of this template must be Test Published before packaging and publishing this template. I can only find the HTML version.</p><p>Would you like me to create the missing PDF version?</p>`;
+        }
+
+        return new Promise((resolve, reject) => {
+            window.tempGenerateMissing = async function(event) {
+                closeDialog(event);
+                try {
+                    await generateMissingVersions(missing, selectedTemplate);
+                    // Files generated successfully - now proceed to Package & Publish
+                    proceedToPackagePublish();
+                    resolve();
+                } catch (err) {
+                    console.error('Failed to generate missing files:', err);
+                    showAlert(`Failed to generate missing files: ${err.message}`, 'Generation Error', 'error');
+                    reject(err);
+                } finally {
+                    delete window.tempGenerateMissing;
+                    delete window.tempCancelGenerate;
+                }
+            };
+
+            window.tempCancelGenerate = function(event) {
+                closeDialog(event);
+                reject(new Error('User cancelled'));
+                delete window.tempGenerateMissing;
+                delete window.tempCancelGenerate;
+            };
+
+            showDialog({
+                modal: true,
+                title: 'Missing Required Files',
+                dialogMsg: message,
+                buttons: [{
+                    class: "dialog-button",
+                    text: "Cancel",
+                    onClick: "tempCancelGenerate(event)"
+                }, {
+                    class: "dialog-button button-primary",
+                    text: "Yes, Create Missing Files",
+                    onClick: "tempGenerateMissing(event)"
+                }]
+            });
+        });
+    }
+
+    /**
+     * Generate missing HTML and/or PDF versions
+     */
+    async function generateMissingVersions(missing, selectedTemplate) {
+        console.log(`📄 Generating missing ${missing} version(s)`);
+
+        const formats = missing === 'both' ? ['html', 'pdf'] : [missing];
+
+        for (const format of formats) {
+            console.log(`🔄 Converting to ${format.toUpperCase()}...`);
+
+            // Update the selected format and save
+            selectedTemplate.formatKey = format;
+            savePublicationSelection(selectedTemplate);
+
+            // Trigger conversion without showing preview
+            try {
+                await pubDoc(selectedTemplate.publicationName, selectedTemplate.selectedMdFile, format);
+                console.log(`✅ ${format.toUpperCase()} conversion completed`);
+            } catch (error) {
+                console.error(`❌ ${format.toUpperCase()} conversion failed:`, error);
+                throw new Error(`Failed to generate ${format.toUpperCase()} version: ${error.message}`);
+            }
+        }
+
+        console.log('✅ All required files generated successfully');
+        // Return successfully - let the caller decide whether to navigate
+    }
+
+    /**
+     * Proceed to Package & Publish tab
+     */
+    function proceedToPackagePublish() {
+        // Navigate to Package & Publish tab
+        if (typeof activateCollapsible === 'function') {
+            console.log("📦 Activating Package & Publish tab");
+            activateCollapsible('package-publish');
+        } else {
+            console.error("activateCollapsible function not available");
+            alert("Unable to switch to Package & Publish tab. Please click the Package & Publish tab manually.");
+        }
+    }
+
+    /**
+     * AUTHOR MODE ONLY: Activate the Package & Publish tab
+     */
+    function activatePackagePublishTab() {
+        try {
+            // Use the existing activateCollapsible function to switch to package-publish tab
+            if (typeof activateCollapsible === 'function') {
+                console.log("📦 Activating Package & Publish tab");
+                activateCollapsible('package-publish');
+
+                // Scroll to top to ensure the new tab is visible
+                setTimeout(() => {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                }, 500); // Allow time for tab transition
+
+            } else {
+                console.error("activateCollapsible function not available");
+                alert("Unable to switch to Package & Publish tab. Please click the Package & Publish tab manually.");
+            }
+        } catch (error) {
+            console.error("Error activating Package & Publish tab:", error);
+            alert("Unable to switch to Package & Publish tab. Please click the Package & Publish tab manually.");
+        }
+    }
+
+    /**
+     * Enable the Package & Publish tab after successful template packaging
+     */
+    function enablePackagePublishTab() {
+        console.log("Package & Publish tab enabled - template is ready for publication");
+
+        // Update UI state to indicate package is ready
+        // The actual tab functionality is handled by the navigation system
+        // No recursive call needed - this function just provides feedback
+    }
+
+    /**
+     * Package & Publish Validation Bridge Function
+     * Leverages existing Test & Debug infrastructure from profiler_form.php
+     * Uses the same validation engine (genDoc2) as edit.php Test & Debug
+     */
+    async function validateTemplateForPackaging() {
+        console.log('🔍 Starting Package & Publish template validation...');
+
+        // Show progress indicator
+        const progressIndicator = document.getElementById('validationProgress');
+        if (progressIndicator) {
+            progressIndicator.style.display = 'block';
+        }
+
+        try {
+            // Check if genDoc2 function exists
+            if (typeof genDoc2 !== 'function') {
+                throw new Error('genDoc2 function not available. Make sure profiler_form.php has loaded properly.');
+            }
+
+            // Get the selected template from Test Publish
+            const selectedTemplate = getLastSelectedTemplateFromTestPublish();
+            console.log('🔍 Template selection result:', selectedTemplate);
+
+            if (!selectedTemplate) {
+                showValidationError("⚠️ No template selected from Test Publish. Please complete a successful Test Publish first.");
+                return false;
+            }
+
+            console.log('📋 Validating template:', selectedTemplate);
+
+            // Get selected test profile for validation context
+            const selectedProfile = getSelectedTestProfile();
+            if (!selectedProfile) {
+                showValidationError("⚠️ No test profile selected for validation. Please select a test profile in Test Publish.");
+                return false;
+            }
+
+            console.log('👤 Using test profile for validation:', selectedProfile.displayName || selectedProfile.filename);
+
+            // Extract association ID from test profile for template processing
+            const testProfileAssociationID = extractAssociationIdFromProfileFilename(selectedProfile.filename);
+            if (!testProfileAssociationID) {
+                showValidationError("⚠️ Invalid test profile selected. Please select a valid test profile.");
+                return false;
+            }
+
+            // Load template content using author ID for file operations
+            const templateContent = await loadTemplateContent(selectedTemplate.markdownFile);
+            const templateFolderPath = extractTemplateFolderPath(selectedTemplate.markdownFile);
+
+            console.log('📄 Template loaded successfully');
+            console.log('📁 Template folder path:', templateFolderPath);
+
+            // Use genDoc2() validation pipeline (same as Test & Debug)
+            console.log('🔄 Running template validation using genDoc2()...');
+            const validationResult = await genDoc2(templateFolderPath, templateContent, null, {
+                isAuthorMode: true,
+                selectedProfile: selectedProfile,
+                validationMode: true,
+                skipProcessing: false // We want full validation including content processing
+            });
+
+            console.log('📊 Validation result:', validationResult);
+
+            return await handleValidationResult(validationResult, selectedTemplate);
+
+        } catch (error) {
+            console.error('❌ Template validation failed:', error);
+            showValidationError(`Validation failed: ${error.message}`);
+            return false;
+        } finally {
+            // Hide progress indicator
+            const progressIndicator = document.getElementById('validationProgress');
+            if (progressIndicator) {
+                progressIndicator.style.display = 'none';
+            }
+        }
+    }
+
+    /**
+     * Handle validation results and update UI accordingly
+     */
+    async function handleValidationResult(result, selectedTemplate) {
+        if (result.success) {
+            // Template is valid - enable packaging buttons
+            console.log('✅ Template validation passed');
+            await showValidationSuccess(selectedTemplate);
+            enablePackagingButtons();
+            updateValidationStatus('verified', 'Template verified');
+            return true;
+        } else {
+            // Template has errors - show detailed error info and navigation
+            console.log('❌ Template validation failed:', result);
+            showValidationErrors(result, selectedTemplate);
+            disablePackagingButtons();
+            updateValidationStatus('not-verified', 'Validation failed');
+            return false;
+        }
+    }
+
+    /**
+     * Display validation success message
+     */
+    async function showValidationSuccess(selectedTemplate) {
+        const resultsContainer = document.getElementById('validation-results-container');
+        if (!resultsContainer) return;
+
+        const successDisplay = `
+            <div class="alert alert-success validation-results" style="background-color: #d4edda; border: 1px solid #c3e6cb; padding: 15px; border-radius: 4px; margin: 10px 0;">
+                <h4 style="color: #155724; margin-bottom: 15px;">✅ Template Validation Successful</h4>
+                <p style="color: #155724; margin-bottom: 15px;">
+                    Template <strong>${selectedTemplate.name}</strong> has been validated and is ready for packaging.
+                </p>
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 4px; margin-top: 10px;">
+                    <strong style="color: #155724;">✨ Validation Complete:</strong>
+                    <ul style="margin: 5px 0; padding-left: 20px; color: #155724;">
+                        <li>All template expressions are valid</li>
+                        <li>All include files are accessible</li>
+                        <li>Template processes successfully with test profile</li>
+                        <li>Ready for submission to template library</li>
+                    </ul>
+                </div>
+            </div>
+        `;
+
+        resultsContainer.innerHTML = successDisplay;
+
+        // Refresh the template table to show updated validation badges
+        await refreshTemplateValidationIndicators();
+    }
+
+    /**
+     * Refresh template table to show updated validation indicators
+     */
+    async function refreshTemplateValidationIndicators() {
+        try {
+            // 🛡️ DEFENSIVE: Don't interfere with active conversion processes
+            const workingAnimation = document.getElementById('working_animation');
+            const isConverting = workingAnimation && workingAnimation.classList.contains('show');
+
+            if (isConverting) {
+                console.log('⚠️ Converting in progress, but proceeding with validation refresh for debugging');
+                // Temporarily allowing updates during conversion for debugging
+                // return;
+            }
+
+            console.log('🎯 Refreshing validation badges with targeted updates...');
+
+            // Get all template rows currently in the table
+            const templateRows = document.querySelectorAll('tr[data-pub-name]');
+            let updatedCount = 0;
+
+            templateRows.forEach(row => {
+                const templateName = row.getAttribute('data-pub-name');
+                if (templateName) {
+                    const success = updateTemplateValidationBadge(templateName);
+                    if (success) updatedCount++;
+
+                    // Also update individual file badges for this template
+                    const fileBadges = row.querySelectorAll('.file-validation-badge[data-file-path]');
+                    fileBadges.forEach(badge => {
+                        const filePath = badge.getAttribute('data-file-path');
+                        if (filePath) updateFileValidationBadge(filePath);
+                    });
+                }
+            });
+
+            updatePackagePublishTabState(); // Also update tab state
+            console.log(`✅ Updated ${updatedCount} template validation badges with targeted updates`);
+        } catch (error) {
+            console.error('⚠️ Failed to refresh validation badges:', error);
+            // Fallback to full table reload if targeted updates fail
+            console.log('🔄 Falling back to full table reload...');
+            await loadPublicationsForPublishing();
+        }
+    }
+
+    /**
+     * Display detailed validation errors with navigation to fix them
+     */
+    function showValidationErrors(result, selectedTemplate) {
+        const resultsContainer = document.getElementById('validation-results-container');
+        if (!resultsContainer) return;
+
+        // Build detailed error display
+        let errorItemsHtml = '';
+
+        // Include errors
+        if (result.includeErrors && result.includeErrors.length > 0) {
+            result.includeErrors.forEach(err => {
+                errorItemsHtml += `
+                    <div class="error-item" style="margin: 10px 0; padding: 10px; background: #fff3cd; border-left: 4px solid #ffc107; border-radius: 4px;">
+                        <strong style="color: #856404;">📁 Include Error:</strong><br>
+                        <span style="color: #856404;"><strong>File:</strong> ${err.filePath}</span><br>
+                        <span style="color: #856404;"><strong>Error:</strong> ${err.error}</span>
+                    </div>
+                `;
+            });
+        }
+
+        // Expression errors
+        if (result.expressionErrors && result.expressionErrors.length > 0) {
+            result.expressionErrors.forEach((err, index) => {
+                errorItemsHtml += `
+                    <div class="error-item" style="margin: 10px 0; padding: 10px; background: #f8d7da; border-left: 4px solid #dc3545; border-radius: 4px;">
+                        <strong style="color: #721c24;">⚠️ Expression Error ${index + 1}:</strong><br>
+                        <span style="color: #721c24;"><strong>Error:</strong> ${err.error}</span>
+                        ${err.location ? `<br><span style="color: #721c24;"><strong>Location:</strong> ${err.location}</span>` : ''}
+                        ${err.expression ? `<br><span style="color: #721c24;"><strong>Expression:</strong> <code>${err.expression}</code></span>` : ''}
+                    </div>
+                `;
+            });
+        }
+
+        const errorDisplay = `
+            <div class="alert alert-danger validation-results" style="background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 15px; border-radius: 4px; margin: 10px 0;">
+                <h4 style="color: #721c24; margin-bottom: 15px;">⚠️ Template Validation Failed</h4>
+                <p style="color: #721c24; margin-bottom: 15px;">
+                    Template <strong>${selectedTemplate.name}</strong> contains errors that must be fixed before packaging:
+                </p>
+                
+                ${errorItemsHtml}
+                
+                <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #f5c6cb;">
+                    <button onclick="fixTemplateErrors('${selectedTemplate.markdownFile}', ${JSON.stringify(result.expressionErrors || [])})" 
+                            class="dialog-button button-default" 
+                            style="background: #007bff; color: white; border: 1px solid #007bff; padding: 8px 16px; border-radius: 4px; cursor: pointer;">
+                        🔧 Fix in Template Editor
+                    </button>
+                    <button onclick="runValidationAgain()" 
+                            class="dialog-button" 
+                            style="margin-left: 10px; padding: 8px 16px; border-radius: 4px; cursor: pointer;">
+                        🔄 Validate Again
+                    </button>
+                </div>
+            </div>
+        `;
+
+        resultsContainer.innerHTML = errorDisplay;
+    }
+
+    /**
+     * Display validation error message
+     */
+    function showValidationError(message) {
+        const resultsContainer = document.getElementById('validation-results-container');
+        if (!resultsContainer) return;
+
+        const errorDisplay = `
+            <div class="alert alert-warning validation-results" style="background-color: #fff3cd; border: 1px solid #ffeaa7; padding: 15px; border-radius: 4px; margin: 10px 0;">
+                <h4 style="color: #856404; margin-bottom: 10px;">⚠️ Validation Error</h4>
+                <p style="color: #856404; margin: 0;">${message}</p>
+            </div>
+        `;
+
+        resultsContainer.innerHTML = errorDisplay;
+    }
+
+
+
+    /**
+     * Show instructions dialog after opening template editor
+     */
+    function showFixInstructionsDialog() {
+        const dialogContent = `
+            <div class="alert alert-info" style="background-color: #d1ecf1; border: 1px solid #bee5eb; padding: 15px; border-radius: 4px;">
+                <h4 style="color: #0c5460; margin-bottom: 15px;">🔧 Template Editor Ready</h4>
+                <p style="color: #0c5460; margin-bottom: 15px;">The problematic template has been loaded and Test & Debug opened to show errors.</p>
+                <ol style="margin: 5px 0; padding-left: 20px; line-height: 1.6; color: #0c5460;">
+                    <li><strong>Review the highlighted errors</strong> in Test & Debug</li>
+                    <li><strong>Fix the template expressions</strong> as needed</li>
+                    <li><strong>Use Test & Debug to verify fixes</strong> (re-run validation)</li>
+                    <li><strong>Return to Package & Publish</strong> to re-validate template</li>
+                </ol>
+                <div style="background: #f8f9fa; padding: 10px; border-radius: 4px; margin-top: 15px;">
+                    <strong style="color: #0c5460;">💡 Tip:</strong> Make sure to test your fixes with the same test profile you're using for Package & Publish validation.
+                </div>
+            </div>
+        `;
+
+        showDialog({
+            title: 'Template Editor Opened',
+            dialogMsg: dialogContent,
+            buttons: [{
+                text: 'Got it',
+                onclick: 'closeDialog()'
+            }]
+        });
+    }
+
+    /**
+     * Re-run validation (called from validation results)
+     */
+    async function runValidationAgain() {
+        console.log('🔄 Re-running template validation...');
+
+        // Clear previous results
+        const resultsContainer = document.getElementById('validation-results-container');
+        if (resultsContainer) {
+            resultsContainer.innerHTML = '<div class="text-center"><strong>🔄 Validating template...</strong></div>';
+        }
+
+        // Run validation again
+        await validateTemplateForPackaging();
+    }
+
+    /**
+     * Get the last selected template from Test Publish
+     */
+    function getLastSelectedTemplateFromTestPublish() {
+        console.log('🔍 Debug: Getting last selected template from Test Publish...');
+
+        // Get the current publication selection from Test Publish
+        const lastSelection = getLastPublicationSelection();
+        console.log('🔍 Debug: lastSelection from getLastPublicationSelection():', lastSelection);
+
+        if (lastSelection && lastSelection.publicationName && lastSelection.selectedMdFile) {
+            const template = {
+                name: lastSelection.publicationName,
+                markdownFile: lastSelection.selectedMdFile,
+                format: lastSelection.formatKey || 'html'
+            };
+            console.log('🔍 Debug: Found template from lastSelection:', template);
+            return template;
+        }
+
+        // Fallback: try to get from stored package info
+        if (window.lastSelectedPublication) {
+            console.log('🔍 Debug: Found template from window.lastSelectedPublication:', window.lastSelectedPublication);
+            return window.lastSelectedPublication;
+        }
+
+        console.log('🔍 Debug: No template found - returning null');
+        return null;
+    }
+
+    /**
+     * Enable packaging buttons after successful validation
+     */
+    function enablePackagingButtons() {
+        // Enable any packaging-related buttons in the Package & Publish interface
+        const packageButtons = document.querySelectorAll('.package-action-button');
+        packageButtons.forEach(button => {
+            button.disabled = false;
+            button.classList.remove('disabled');
+            button.style.cursor = 'pointer';
+            button.style.opacity = '1';
+        });
+
+        console.log('✅ Packaging buttons enabled');
+    }
+
+    /**
+     * Disable packaging buttons when validation fails
+     */
+    function disablePackagingButtons() {
+        // Disable packaging-related buttons until validation passes
+        const packageButtons = document.querySelectorAll('.package-action-button');
+        packageButtons.forEach(button => {
+            if (button.id !== 'validateTemplateButton') { // Don't disable the validate button itself
+                button.disabled = true;
+                button.classList.add('disabled');
+                button.style.cursor = 'not-allowed';
+                button.style.opacity = '0.6';
+            }
+        });
+
+        console.log('🔒 Packaging buttons disabled until validation passes');
+    }
+
+    /**
+     * Update validation status in Package & Publish interface
+     */
+    function updateValidationStatus(status, message) {
+        const validationStatusIndicator = document.getElementById('validationStatusIndicator');
+        if (!validationStatusIndicator) return;
+
+        switch (status) {
+            case 'verified':
+                validationStatusIndicator.innerHTML = '✅ Template verified';
+                validationStatusIndicator.style.color = '#28a745';
+                break;
+            case 'not-verified':
+                validationStatusIndicator.innerHTML = '❌ Not validated';
+                validationStatusIndicator.style.color = '#dc3545';
+                break;
+            default:
+                validationStatusIndicator.innerHTML = message || 'Not validated';
+                validationStatusIndicator.style.color = '#666';
+        }
+    }
+
+    /**
+     * Update the Package & Publish template selection display
+     */
+    function updatePackagePublishTemplateDisplay() {
+        const selectedTemplate = getLastSelectedTemplateFromTestPublish();
+
+        const templateNameDisplay = document.getElementById('templateNameDisplay');
+        const templateFileDisplay = document.getElementById('templateFileDisplay');
+
+        if (selectedTemplate && templateNameDisplay && templateFileDisplay) {
+            templateNameDisplay.textContent = selectedTemplate.name;
+            templateNameDisplay.style.color = '#007bff';
+
+            templateFileDisplay.textContent = selectedTemplate.markdownFile;
+            templateFileDisplay.style.color = '#6c757d';
+
+            console.log('📦 Updated Package & Publish template display:', selectedTemplate);
+        } else if (templateNameDisplay && templateFileDisplay) {
+            templateNameDisplay.textContent = 'No template selected from Test Publish';
+            templateNameDisplay.style.color = '#6c757d';
+
+            templateFileDisplay.textContent = 'Complete a successful Test Publish to select a template';
+            templateFileDisplay.style.color = '#6c757d';
+        }
+
+        // Reset validation status when template changes
+        updateValidationStatus('not-verified', 'Not validated');
+        disablePackagingButtons();
+
+        // Force cursor styles on Package & Publish buttons
+        setTimeout(() => {
+            const validateButton = document.getElementById('validateTemplateButton');
+            if (validateButton) {
+                validateButton.style.cursor = 'pointer !important';
+                console.log('🔍 Debug: Set cursor on validate button, current style:', validateButton.style.cursor);
+            }
+
+            // Apply pointer cursor to all package action buttons
+            const packageButtons = document.querySelectorAll('.package-action-button');
+            packageButtons.forEach((button, index) => {
+                if (button.id === 'validateTemplateButton') {
+                    button.style.cursor = 'pointer !important';
+                    button.style.setProperty('cursor', 'pointer', 'important');
+                } else {
+                    button.style.cursor = button.disabled ? 'not-allowed !important' : 'pointer !important';
+                    button.style.setProperty('cursor', button.disabled ? 'not-allowed' : 'pointer', 'important');
+                }
+                console.log(`🔍 Debug: Button ${index} (${button.id}) cursor:`, button.style.cursor);
+            });
+        }, 100);
+    } // Function to autofill Publication Properties form with user registration data
+    async function autofillFromUserInfo() {
+        try {
+            // Get user info from database
+            const formData = new FormData();
+            formData.append('action', 'getUserInfo');
+
+            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+
+            if (result.success && result.data) {
+                // Extract values from database
+                const authorName = `${result.data.name_first || ''} ${result.data.name_last || ''}`.trim();
+                const authorPrefix = result.data.prefix || '';
+                const authorSuffix = result.data.suffix || '';
+                const authorPosition = result.data.position || '';
+                const authorOrganization = result.data.organization || '';
+
+                // Set form values
+                setElementValue('yamlAuthor', authorName);
+                setElementValue('yamlAuthorPrefix', authorPrefix);
+                setElementValue('yamlAuthorSuffix', authorSuffix);
+                setElementValue('yamlAuthorPosition', authorPosition);
+                setElementValue('yamlAuthorOrganization', authorOrganization);
+
+                // Update author preview
+                updateAuthorPreview();
+
+                // Save the autofilled values to YAML file
+                const propsContainer = document.getElementById('yamlEditorControlsContainer');
+                const errMsgEl = document.getElementById('publish_pubGenErrMsg');
+                if (propsContainer && propsContainer.classList.contains('yaml-form-visible')) {
+                    await saveYamlChanges(propsContainer, fields.assn_ID.value, errMsgEl);
+                }
+
+                // Provide visual feedback
+                const button = document.getElementById('autofillButton');
+                if (button) {
+                    button.style.backgroundColor = '#4CAF50';
+                    button.style.color = 'white';
+                    setTimeout(() => {
+                        button.style.backgroundColor = '';
+                        button.style.color = '';
+                    }, 1000);
+                }
+
+            } else {
+                throw new Error(result.message || 'Failed to retrieve user info from database');
+            }
+
+        } catch (error) {
+            console.error('Error in autofillFromUserInfo:', error);
+
+            // Fallback: try to use fields object if available
+            if (typeof fields !== 'undefined' && fields.name_first && fields.name_last) {
+                const authorName = `${fields.name_first.value || ''} ${fields.name_last.value || ''}`.trim();
+                setElementValue('yamlAuthor', authorName);
+                updateAuthorPreview();
+            } else {
+                alert('Unable to autofill: ' + error.message);
+            }
+        }
+    }
+
+    // Function to update author preview
+    /**
+     * Build author display string from individual components
+     * Shared function to ensure consistent formatting across all contexts
+     * 
+     * @param {string} prefix - Author prefix (e.g., "Mr.", "Dr.")
+     * @param {string} author - Author full name
+     * @param {string} suffix - Author credentials/suffix (e.g., "CPA", "PhD")
+     * @param {string} position - Author position/title
+     * @param {string} organization - Author organization
+     * @return {string} Formatted author display string
+     */
+    function buildAuthorDisplayString(prefix, author, suffix, position, organization) {
+        let preview = '';
+        if (prefix) preview += prefix + ' ';
+        if (author) preview += author;
+        if (suffix) preview += (author ? ', ' : '') + suffix;
+        if (position) preview += (author || suffix ? ', ' : '') + position;
+        if (organization) preview += (author || suffix || position ? ', ' : '') + organization;
+        return preview.trim();
+    }
+
+    /**
+     * Update author preview for main publish page
+     */
+    function updateAuthorPreview() {
+        const prefix = getElementValue('yamlAuthorPrefix').trim();
+        const author = getElementValue('yamlAuthor').trim();
+        const suffix = getElementValue('yamlAuthorSuffix').trim();
+        const position = getElementValue('yamlAuthorPosition').trim();
+        const organization = getElementValue('yamlAuthorOrganization').trim();
+
+        const preview = buildAuthorDisplayString(prefix, author, suffix, position, organization);
+        setElementValue('yamlAuthorPreview', preview);
+    }
+
+    async function handlePublishClick() {
+        const publishButton = document.getElementById('publish_docs_button');
+        const errMsgEl = document.getElementById('publish_pubGenErrMsg');
+
+        // Clear any previous status messages
+        if (errMsgEl) {
+            errMsgEl.innerHTML = '';
+        }
+
+        // In the new template row approach, direct users to use individual template buttons
+        const publicationRows = document.querySelectorAll('#publish_publications_table tr[data-pub-name]');
+
+        if (publicationRows.length === 0) {
+            if (errMsgEl) {
+                errMsgEl.innerHTML = 'No publications available to publish.';
+            }
+            return;
+        }
+
+        const currentMode = getCurrentModeForStorage();
+        const buttonText = currentMode === 'author' ? 'Test Publish' : 'Publish';
+
+        if (errMsgEl) {
+            errMsgEl.innerHTML = `Please use the individual "${buttonText}" buttons for each template in the table above to publish specific documents.`;
+        }
+
+        // Optionally scroll to the publications table
+        const publicationsTable = document.getElementById('publish_publications_table');
+        if (publicationsTable) {
+            publicationsTable.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    }
+
+    function showWorkingAnimation(text = 'Publishing...') {
+        const workingDiv = document.getElementById('working_animation');
+        const workingText = document.getElementById('working_text');
+
+        // Clear any previous status messages when starting animation
+        const errMsgEl = document.getElementById('publish_pubGenErrMsg');
+        if (errMsgEl) {
+            errMsgEl.innerHTML = '';
+        }
+
+        if (workingDiv && workingText) {
+            workingText.textContent = text;
+            workingDiv.classList.add('show');
+        }
+
+        // Scroll to the conversion status area so user can see the animation and status messages
+        const statusAnchor = document.getElementById('conversion-status-anchor');
+        if (statusAnchor) {
+            setTimeout(() => {
+                statusAnchor.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center' // Center the anchor in the viewport for better visibility
+                });
+            }, 100); // Small delay to ensure animation is visible before scrolling
+        }
+    }
+
+    function hideWorkingAnimation() {
+        const workingDiv = document.getElementById('working_animation');
+        const workingText = document.getElementById('working_text');
+        if (workingDiv) {
+            workingDiv.classList.remove('show');
+        }
+        if (workingText) {
+            workingText.textContent = ""; // Clear the text content
+            workingText.classList.remove('show');
+        }
+    }
+
+    // Check if converted file exists for download
+
+
+    // Update download button state
+
+
+    function onPublishTabActivated() {
+        console.log("Publish tab activated. Loading publications.");
+        const errMsgEl = document.getElementById('publish_pubGenErrMsg');
+        if (typeof fields !== 'undefined' && fields.assn_ID && fields.assn_ID.value) {
+            loadPublicationsForPublishing().then(() => {
+                // Initialize tooltips after publications are loaded
+                initializeFormTooltips();
+
+                // Force initial visibility update
+                updateConditionalFieldsVisibility();
+
+                // Update Package & Publish template display
+                updatePackagePublishTemplateDisplay();
+            });
+        } else {
+            console.warn("onPublishTabActivated: fields.assn_ID.value not ready. Retrying in 1s.");
+            setTimeout(() => {
+                if (typeof fields !== 'undefined' && fields.assn_ID && fields.assn_ID.value) {
+                    loadPublicationsForPublishing().then(() => {
+                        initializeFormTooltips();
+                        updateConditionalFieldsVisibility();
+
+                        // Update Package & Publish template display
+                        updatePackagePublishTemplateDisplay();
+                    });
+                } else {
+                    console.error("fields.assn_ID.value still not available after retry.");
+                }
+            }, 1000);
+        }
+    }
+
+    /**
+     * Download a file securely through the session-authenticated file system
+     * Prevents authentication dialogs by using POST-based file serving
+     */
+    async function downloadFileSecurely(filePath, fileName) {
+        try {
+            console.log('🔍 Secure download initiated:', filePath);
+
+            const currentMode = getCurrentModeForStorage();
+            const authorId = getAuthorID();
+
+            if (currentMode === 'author' && authorId) {
+                // Author mode: use session-authenticated download through downloadAuthorFile action
+
+                // If filePath is already relative (doesn't start with '/'), use it directly
+                // Otherwise extract the relative path from the full path
+                let relativePath = filePath;
+                if (filePath.startsWith('/')) {
+                    // Full path - extract relative part
+                    if (filePath.includes('/templates/')) {
+                        relativePath = filePath.split('/templates/')[1];
+                    } else if (filePath.startsWith('/docs_factory/authorfiles/')) {
+                        // Remove the author-specific part and get just the template path
+                        const pathParts = filePath.split('/');
+                        const templatesIndex = pathParts.indexOf('templates');
+                        if (templatesIndex !== -1 && templatesIndex < pathParts.length - 1) {
+                            relativePath = pathParts.slice(templatesIndex + 1).join('/');
+                        }
+                    }
+                }
+                // If filePath doesn't start with '/', it's already relative - use as-is
+
+                const fileUrl = '/docs_factory/utilities/file_functions.php';
+                const formData = new FormData();
+                formData.append('action', 'downloadAuthorFile');
+                formData.append('pathFile', relativePath);
+
+                console.log('🔍 Author download parameters:', {
+                    action: 'downloadAuthorFile',
+                    pathFile: relativePath,
+                    author_id: authorId,
+                    originalFilePath: filePath
+                });
+
+                const response = await fetch(fileUrl, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const downloadUrl = URL.createObjectURL(blob);
+
+                    // Create temporary download link
+                    const downloadLink = document.createElement('a');
+                    downloadLink.href = downloadUrl;
+                    downloadLink.download = fileName;
+                    document.body.appendChild(downloadLink);
+                    downloadLink.click();
+                    document.body.removeChild(downloadLink);
+
+                    // Clean up blob URL
+                    URL.revokeObjectURL(downloadUrl);
+
+                    console.log('✅ Secure author download completed:', fileName);
+                } else {
+                    const errorText = await response.text();
+                    throw new Error(`HTTP ${response.status}: ${errorText}`);
+                }
+            } else {
+                // Normal mode: use secure download through file_functions.php
+                console.log('🔍 Using secure download for normal mode');
+
+                const assnID = fields.assn_ID.value;
+                const formData = new FormData();
+                formData.append('action', 'downloadFile');
+                formData.append('assn_ID', assnID);
+                formData.append('filePathRelative', filePath); // filePath is already relative for normal mode
+
+                const response = await fetch('/docs_factory/utilities/file_functions.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const downloadUrl = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = downloadUrl;
+                    link.download = fileName;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+
+                    // Clean up blob URL
+                    URL.revokeObjectURL(downloadUrl);
+
+                    console.log('✅ Secure download completed:', fileName);
+                } else {
+                    const errorText = await response.text();
+                    throw new Error(`HTTP ${response.status}: ${errorText}`);
+                }
+            }
+        } catch (error) {
+            console.error('❌ Error in secure download:', error);
+            throw error; // Re-throw for higher-level error handling
+        }
+    }
+
+    // Store the original YAML data when modal opens
+    let originalYamlDataForModal = null; // Extracted fields for form
+    let fullYamlObjectForModal = null; // Complete YAML structure from file
+
+    /**
+     * Load the complete YAML object from file (preserves all fields)
+     */
+    async function loadFullYamlObject(assn_ID, publicationName) {
+        try {
+            const yamlFileName = `${publicationName}_YAML.txt`;
+            const yamlPathToFetch = `${publicationName}/${yamlFileName}`;
+
+            const formData = new FormData();
+            formData.append('assn_ID', assn_ID);
+            formData.append('action', 'getYamlData');
+            formData.append('yamlFileRelativePath', yamlPathToFetch);
+
+            // Pass metadata for template creation
+            const currentRow = document.querySelector(`#publish_publications_table tbody tr[data-pub-name="${publicationName}"]`);
+            formData.append('publicationTitle', currentRow?.dataset.pubTitle || publicationName);
+            formData.append('publicationSubtitle', currentRow?.dataset.pubSubtitle || '');
+            formData.append('publicationAuthor', currentRow?.dataset.pubAuthor || '');
+
+            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                method: 'POST',
+                body: formData
+            });
+
+            const result = await response.json();
+            if (result.success && (result.yamlObject || result.yaml_content || result.data)) {
+                let yamlObj = result.yamlObject;
+
+                if (!yamlObj && (result.yaml_content || result.data)) {
+                    const yamlContent = result.yaml_content || result.data;
+                    const cleanYaml = yamlContent.replace(/^---\s*[\r\n]+|[\r\n]+---\s*$/g, '').trim();
+                    yamlObj = jsyaml.load(cleanYaml);
+                }
+
+                return yamlObj || {};
+            }
+            return {};
+        } catch (error) {
+            console.error('Error loading full YAML object:', error);
+            return {};
+        }
+    }
+
+    /**
+     * Open publication info modal for a specific template
+     */
+    async function openPublicationInfoModal(templateName, rootMdFile) {
+        console.log(`📝 Opening publication info modal for: ${templateName}/${rootMdFile}`);
+
+        // Set the template as selected so the YAML form can load its data
+        const templateRow = document.querySelector(`tr[data-pub-name="${templateName}"]`);
+        if (!templateRow) {
+            console.error('Template row not found:', templateName);
+            return;
+        }
+
+        const formatSelect = templateRow.querySelector('.publish-format-select');
+        const selectedFormat = formatSelect ? formatSelect.value : 'html';
+        const selectedMdFile = `${templateName}/${rootMdFile}`;
+
+        // Save the current selection for reference
+        savePublicationSelection(templateName, selectedMdFile, selectedFormat);
+
+        // Get association ID for form loading
+        const assn_ID = fields.assn_ID.value;
+
+        try {
+            // Load existing YAML data for this template
+            const yamlData = await loadYamlData(assn_ID, templateName, selectedMdFile);
+
+            // Store extracted fields for form population
+            originalYamlDataForModal = yamlData;
+
+            // Also load and store the complete YAML object for saving
+            fullYamlObjectForModal = await loadFullYamlObject(assn_ID, templateName);
+
+            // Create the modal content with the Publication Properties form
+            const modalContent = createPublicationPropertiesModalContent(templateName, selectedFormat, yamlData);
+
+            // Show the modal dialog using the shared dialog system
+            if (typeof showDialog === 'function') {
+                showDialog({
+                    title: `📝 Publication Properties - ${templateName.replace(/_/g, ' ')}`,
+                    dialogMsg: modalContent,
+                    modal: true,
+                    width: '800px',
+                    height: 'calc(100vh - 80px)',
+                    buttons: [{
+                            text: 'Cancel',
+                            class: 'btn btn-secondary',
+                            onclick: 'closeDialog()'
+                        },
+                        {
+                            text: 'Save',
+                            class: 'btn btn-primary',
+                            onclick: 'savePublicationPropertiesModal()'
+                        }
+                    ]
+                });
+
+                // Initialize form elements after modal is shown
+                setTimeout(() => {
+                    initializePublicationPropertiesForm(yamlData);
+                }, 100);
+
+                console.log(`✅ Publication properties modal opened for template: ${templateName}`);
+            } else {
+                console.error('showDialog function not available');
+                alert('Dialog system not available. Please try again.');
+            }
+        } catch (error) {
+            console.error('Error opening publication properties modal:', error);
+            alert(`Error opening publication form: ${error.message}`);
+        }
+    }
+
+    /**
+     * Save all changes from publication properties modal
+     */
+    async function savePublicationPropertiesModal() {
+        console.log('💾 Saving all publication properties...');
+
+        // Get association ID (same as used in openPublicationInfoModal)
+        const assn_ID = fields.assn_ID.value;
+
+        // Get the current publication selection
+        const lastSelection = getLastPublicationSelection();
+        if (!lastSelection || !lastSelection.publicationName) {
+            console.log('⚠️ No publication selected, closing without save');
+            closeDialog();
+            return;
+        }
+
+        try {
+            // Use the full YAML object stored when modal opened (preserves all fields)
+            if (!fullYamlObjectForModal || Object.keys(fullYamlObjectForModal).length === 0) {
+                throw new Error('No YAML data available - modal may not have loaded correctly');
+            }
+
+            // Deep clone to avoid modifying the original
+            const yamlData = JSON.parse(JSON.stringify(fullYamlObjectForModal));
+
+            // Update all fields from the form
+            yamlData.title = getElementValue('modal_yamlTitle').trim();
+            yamlData.subtitle = getElementValue('modal_yamlSubtitle').trim();
+            yamlData.description = getElementValue('modal_yamlDescription').trim();
+            yamlData.author = getElementValue('modal_yamlAuthor').trim();
+            yamlData.author_prefix = getElementValue('modal_yamlAuthorPrefix').trim();
+            yamlData.author_suffix = getElementValue('modal_yamlAuthorSuffix').trim();
+            yamlData.author_position = getElementValue('modal_yamlAuthorPosition').trim();
+            yamlData.author_organization = getElementValue('modal_yamlAuthorOrganization').trim();
+            yamlData.author_complete = getElementValue('modal_yamlAuthorPreview').trim(); // Computed author display
+            yamlData.date = getElementValue('modal_yamlDate').trim();
+            yamlData.toc = getCheckboxValue('modal_yamlToc');
+            yamlData.toc_separate = getCheckboxValue('modal_yamlTocSeparate');
+            yamlData.toc_depth = parseInt(getElementValue('modal_yamlTocLevels', '3'), 10) || 3;
+            yamlData.toc_float = getCheckboxValue('modal_yamlTocFloat');
+            yamlData.number_sections = getCheckboxValue('modal_yamlSectionNumbering');
+
+            // Sectionator settings
+            if (!yamlData.sectionator) {
+                yamlData.sectionator = {};
+            }
+            yamlData.sectionator.section_hdg_label = getElementValue('modal_sectionHdgLabel', 'Section');
+            yamlData.sectionator.section_hdg_sep = getElementValue('modal_sectionHdgSep', '\\_--\\_');
+            yamlData.sectionator.section_hdg_size = getElementValue('modal_sectionHdgSize', 'normal');
+            yamlData.sectionator.section_hdg_style = getElementValue('modal_sectionHdgStyle', 'normal');
+
+            console.log('🔍 DEBUG: Saving author_complete =', yamlData.author_complete);
+
+            // Convert to YAML string
+            const yamlString = "---\n" + jsyaml.dump(yamlData, {
+                indent: 2,
+                lineWidth: -1,
+                sortKeys: false,
+                skipInvalid: true,
+                noRefs: true
+            }) + "\n---";
+
+            console.log('🔍 DEBUG: YAML includes author_complete:', yamlString.includes('author_complete'));
+
+            // Save directly using saveYamlString action
+            const yamlFileName = `${lastSelection.publicationName}_YAML.txt`;
+            const yamlPathToSave = `${lastSelection.publicationName}/${yamlFileName}`;
+
+            const saveFormData = new FormData();
+            saveFormData.append('action', 'saveYamlString');
+            saveFormData.append('assn_ID', assn_ID);
+            saveFormData.append('yamlFileRelativePath', yamlPathToSave);
+            saveFormData.append('yamlContentString', yamlString);
+
+            const saveResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                method: 'POST',
+                body: saveFormData
+            });
+
+            const saveResult = await saveResponse.json();
+
+            if (!saveResult.success) {
+                throw new Error(saveResult.message || 'Failed to save YAML');
+            }
+
+            console.log('✅ All publication properties saved successfully');
+        } catch (error) {
+            console.error('❌ Error saving publication properties:', error);
+            alert('Error saving changes: ' + error.message);
+            return; // Don't close if save failed
+        }
+
+        // Cleanup tooltips before closing
+        if (typeof jQuery !== 'undefined') {
+            jQuery('#modal_dialog [data-toggle="tooltip"]').tooltip('dispose');
+        }
+        closeDialog();
+
+        // Show checkmark on Package & Publish page if opened from there
+        if (typeof document.getElementById('finalizeCheckmark') !== 'undefined' && document.getElementById('finalizeCheckmark')) {
+            document.getElementById('finalizeCheckmark').style.visibility = 'visible';
+        }
+    }
+
+    /**
+     * Create the HTML content for the Publication Properties modal
+     */
+    function createPublicationPropertiesModalContent(templateName, selectedFormat, yamlData) {
+        const displayName = templateName.replace(/_/g, ' ');
+
+        return `
+            <div style="height: 100%; overflow-y: auto; padding: 10px;">
+                <div style="margin-bottom: 15px;">
+                    <p style="font-size: 0.9em; color: #666; margin-bottom: 10px;">
+                        Configure publication properties for <strong>${displayName}</strong>.
+                        Click <strong>Save</strong> to commit your changes or <strong>Cancel</strong> to discard them.
+                    </p>
+                    <div style="padding: 10px; border-radius: 4px; margin-bottom: 15px;">
+                        <button id="modal_autofillButton" class="dialog-button"
+                                style="float: right; padding: 5px 10px; font-size: 14px;"
+                                onclick="autofillPublicationPropertiesInModal()"
+                                title="Automatically enter information from your user registration">
+                            Autofill
+                        </button>
+                        <div style="clear: both;"></div>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                    <div>
+                        <label for="modal_yamlTitle" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Title:</label>
+                        <input type="text" id="modal_yamlTitle" 
+                               style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;"
+                               data-toggle="tooltip"
+                               data-placement="top"
+                               title="The main title that will appear on the document"
+                               >
+                    </div>
+                    <div>
+                        <label for="modal_yamlSubtitle" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Subtitle:</label>
+                        <input type="text" id="modal_yamlSubtitle" 
+                               style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;"
+                               data-toggle="tooltip"
+                               data-placement="top"
+                               title="Optional subtitle that appears below the main title" 
+                               >
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 15px;">
+                    <label for="modal_yamlDescription" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Description:</label>
+                    <textarea id="modal_yamlDescription" rows="3"
+                              style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; resize: vertical;"
+                              data-toggle="tooltip"
+                              data-placement="top"
+                              title="Short description of document (less than 100 words)"
+                              ></textarea>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                    <div>
+                        <label for="modal_yamlAuthor" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Author:</label>
+                        <input type="text" id="modal_yamlAuthor" 
+                               style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;"
+                               data-toggle="tooltip"
+                               data-placement="top"
+                               title="Author name(s) to appear on the document"
+                               onchange="updateAuthorPreview()">
+                    </div>
+                    <div>
+                        <label for="modal_yamlAuthorPrefix" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Prefix:</label>
+                        <input type="text" id="modal_yamlAuthorPrefix" 
+                               style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;"
+                               data-toggle="tooltip"
+                               data-placement="top"
+                               title="Author title/prefix (e.g., Dr., Prof., Mr., Ms.)"
+                               onchange="updateAuthorPreview()">
+                    </div>
+                    <div>
+                        <label for="modal_yamlAuthorSuffix" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Credentials:</label>
+                        <input type="text" id="modal_yamlAuthorSuffix" 
+                               style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;"
+                               data-toggle="tooltip"
+                               data-placement="top"
+                               title="Author credentials/suffix (e.g., PhD, JD, CPA)" 
+                               onchange="updateAuthorPreview()">
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                    <div>
+                        <label for="modal_yamlAuthorPosition" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Position:</label>
+                        <input type="text" id="modal_yamlAuthorPosition" 
+                               style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;"
+                               data-toggle="tooltip"
+                               data-placement="top"
+                               title="Author position/title (e.g., Senior Partner, Director)"
+                               onchange="updateAuthorPreview()">
+                    </div>
+                    <div>
+                        <label for="modal_yamlAuthorOrganization" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Organization:</label>
+                        <input type="text" id="modal_yamlAuthorOrganization" 
+                               style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;"
+                               data-toggle="tooltip"
+                               data-placement="top"
+                               title="Author organization/company name"
+                               onchange="updateAuthorPreview()">
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 15px;">
+                    <label for="modal_yamlAuthorPreview" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Author Display Preview:</label>
+                    <input type="text" id="modal_yamlAuthorPreview" readonly
+                           style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; background-color: #f5f5f5; color: #666; font-style: italic;"
+                           data-toggle="tooltip"
+                           data-placement="top"
+                           title="Preview of how the author information will appear in the published document">
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                    <div>
+                        <label for="modal_yamlDate" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Date:</label>
+                        <input type="text" id="modal_yamlDate" 
+                               style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;"
+                               placeholder="Date"
+                               data-toggle="tooltip"
+                               data-placement="top"
+                               title="Publication date, e.g., June 15, 20XX"
+                               >
+                    </div>
+                </div>
+                <hr style="margin: 20px 0;">
+                <p style="margin-top: 15px; margin-bottom: 10px;">
+                    <strong>Note:</strong> Not all properties are available for certain formats. See tooltips.
+                </p>
+               <div id="tocControls" style="display: grid; grid-template-columns: 25% 25% 25% 25%; gap: 0px; margin-bottom: 15px;">
+                    <div style="text-align: center;">
+                        <label for="modal_yamlToc" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Table of Contents:</label>
+                        <input type="checkbox" id="modal_yamlToc" style="transform: scale(1.2)"
+                               data-toggle="tooltip"
+                               data-placement="top"
+                               title="Include a table of contents in the document"
+                               onchange="updateTocControls()">
+                    </div>
+                     <div id="tocSeparateContainer" style="text-align: center;">
+                        <label for="modal_yamlTocSeparate" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Separate Page:</label>
+                        <input type="checkbox" id="modal_yamlTocSeparate" style="transform: scale(1.2)"
+                               data-toggle="tooltip"
+                               data-placement="top"
+                               title="Put table of contents on its own page (PDF format only)"
+                               >
+                    </div>
+                    <div id="tocLevelsContainer" style="text-align: center;>
+                        <label for="modal_yamlTocLevels" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Levels:</label>
+                        <select id="modal_yamlTocLevels" 
+                                style="width: 50px; padding: 8px; border: 1px solid #ccc; border-radius: 4px;"
+                                data-toggle="tooltip"
+                                data-placement="top"
+                                title="Maximum heading level to include in table of contents"
+                                >
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3" selected>3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                        </select>
+                    </div>
+                    <div id="tocFloatContainer" style="text-align: center;">
+                        <label for="modal_yamlTocFloat" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Floating TOC:</label>
+                        <input type="checkbox" id="modal_yamlTocFloat" style="transform: scale(1.2)"
+                               data-toggle="tooltip"
+                               data-placement="top"
+                               title="Make table of contents float on the side (HTML format only)"
+                               >
+                    </div>
+                </div>
+                
+                <div id="sectionControls" style="display: grid; grid-template-columns: 20% 20% 20% 20% 20%; gap: 0px; margin-bottom: 15px;">
+                    <div  style="text-align: center;">
+                        <label for="modal_yamlSectionNumbering" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Section Numbering:</label>
+                        <input type="checkbox" id="modal_yamlSectionNumbering" style="transform: scale(1.2)"
+                               data-toggle="tooltip"
+                               data-placement="top"
+                               title="Add automatic section numbering to headings"
+                               onchange="updateSectionControls()">
+                    </div>
+                    <div id="sectionHdgLabelContainer" style="text-align: center;">
+                        <label for="modal_sectionHdgLabel" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Sec. Preface:</label>
+                        <input type="text" id="modal_sectionHdgLabel" value="Section"
+                               style="width: 60%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;"
+                               data-toggle="tooltip"
+                               data-placement="top"
+                               title="Text that appears before section numbers (for HTML and PDF formats only)"
+                               >
+                    </div>
+                    <div id="sectionHdgSepContainer" style="text-align: center;">
+                        <label for="modal_sectionHdgSep" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Separator:</label>
+                        <input type="text" id="modal_sectionHdgSep" value="\_--\_"
+                               style="width: 60%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;"
+                               data-toggle="tooltip"
+                               data-placement="top"
+                               title="Separator between preface and section number (for HTML and PDF formats only)"
+                               >
+                    </div>
+                    <div id="sectionHdgSizeContainer" style="text-align: center;">
+                        <label for="modal_sectionHdgSize" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Preface Size:</label>
+                        <select id="modal_sectionHdgSize" 
+                                style="width: 60%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;"
+                                data-toggle="tooltip"
+                                data-placement="top"
+                                title="Size of the section preface text"
+                                >
+                            <option value="tiny">tiny</option>
+                            <option value="smaller">smaller</option>
+                            <option value="small">small</option>
+                            <option value="normal" selected>normal</option>
+                            <option value="large">large</option>
+                            <option value="larger">larger</option>
+                            <option value="huge">huge</option>
+                        </select>
+                    </div>
+                    <div id="sectionHdgStyleContainer" style="text-align: center;">
+                        <label for="modal_sectionHdgStyle" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Preface Style:</label>
+                        <select id="modal_sectionHdgStyle" 
+                                style="width: 100px; padding: 8px; border: 1px solid #ccc; border-radius: 4px;"
+                                data-toggle="tooltip"
+                                data-placement="top"
+                                title="Style of the section preface text"
+                                >
+                            <option value="plain">plain</option>
+                            <option value="normal" selected>normal</option>
+                            <option value="italic">italic</option>
+                            <option value="bold">bold</option>
+                            <option value="oblique">oblique</option>
+                            <option value="bold-italic">bold-italic</option>
+                        </select>
+                    </div>
+                 </div>
+            </div>
+        `;
+    }
+
+    /**
+     * Initialize the publication properties form with existing data
+     */
+    function initializePublicationPropertiesForm(yamlData) {
+        console.log('🔧 Initializing publication properties form with data:', yamlData);
+
+        if (!yamlData) return;
+
+        // Populate text input fields with existing data
+        const textFields = [{
+                yamlKey: 'title',
+                modalId: 'modal_yamlTitle'
+            },
+            {
+                yamlKey: 'subtitle',
+                modalId: 'modal_yamlSubtitle'
+            },
+            {
+                yamlKey: 'description',
+                modalId: 'modal_yamlDescription'
+            },
+            {
+                yamlKey: 'author',
+                modalId: 'modal_yamlAuthor'
+            },
+            {
+                yamlKey: 'authorPrefix',
+                modalId: 'modal_yamlAuthorPrefix'
+            },
+            {
+                yamlKey: 'authorSuffix',
+                modalId: 'modal_yamlAuthorSuffix'
+            },
+            {
+                yamlKey: 'authorPosition',
+                modalId: 'modal_yamlAuthorPosition'
+            },
+            {
+                yamlKey: 'authorOrganization',
+                modalId: 'modal_yamlAuthorOrganization'
+            },
+            {
+                yamlKey: 'date',
+                modalId: 'modal_yamlDate'
+            },
+            {
+                yamlKey: 'sectionHdgLabel',
+                modalId: 'modal_sectionHdgLabel'
+            },
+            {
+                yamlKey: 'sectionHdgSep',
+                modalId: 'modal_sectionHdgSep'
+            }
+        ];
+
+        textFields.forEach(mapping => {
+            const fieldElement = document.getElementById(mapping.modalId);
+            if (fieldElement && yamlData[mapping.yamlKey] !== undefined && yamlData[mapping.yamlKey] !== null) {
+                fieldElement.value = yamlData[mapping.yamlKey];
+                console.log(`📝 Set ${mapping.modalId} = "${yamlData[mapping.yamlKey]}"`);
+            }
+        });
+
+        // Handle checkboxes
+        const checkboxFields = [{
+                yamlKey: 'toc',
+                modalId: 'modal_yamlToc'
+            },
+            {
+                yamlKey: 'tocSeparate',
+                modalId: 'modal_yamlTocSeparate'
+            },
+            {
+                yamlKey: 'tocFloat',
+                modalId: 'modal_yamlTocFloat'
+            },
+            {
+                yamlKey: 'sectionNumbering',
+                modalId: 'modal_yamlSectionNumbering'
+            }
+        ];
+
+        checkboxFields.forEach(mapping => {
+            const checkboxElement = document.getElementById(mapping.modalId);
+            if (checkboxElement && yamlData[mapping.yamlKey] !== undefined) {
+                checkboxElement.checked = !!yamlData[mapping.yamlKey];
+                console.log(`☑️ Set ${mapping.modalId} = ${!!yamlData[mapping.yamlKey]}`);
+            }
+        });
+
+        // Handle select elements
+        const selectFields = [{
+                yamlKey: 'tocLevels',
+                modalId: 'modal_yamlTocLevels'
+            },
+            {
+                yamlKey: 'sectionHdgSize',
+                modalId: 'modal_sectionHdgSize'
+            },
+            {
+                yamlKey: 'sectionHdgStyle',
+                modalId: 'modal_sectionHdgStyle'
+            }
+        ];
+
+        selectFields.forEach(mapping => {
+            const selectElement = document.getElementById(mapping.modalId);
+            if (selectElement && yamlData[mapping.yamlKey] !== undefined && yamlData[mapping.yamlKey] !== null) {
+                selectElement.value = yamlData[mapping.yamlKey];
+                console.log(`📋 Set ${mapping.modalId} = "${yamlData[mapping.yamlKey]}"`);
+            }
+        });
+
+        // Update dependent controls after populating
+        updateTocControls();
+        updateSectionControls();
+        updateAuthorPreview();
+
+        // Initialize Bootstrap tooltips for modal form elements
+        setTimeout(() => {
+            $('#modal_dialog [data-toggle="tooltip"]').each(function() {
+                $(this).tooltip({
+                    trigger: 'hover',
+                    html: true,
+                    container: 'body',
+                    delay: {
+                        "show": 500,
+                        "hide": 100
+                    }
+                });
+            });
+
+            // Hide tooltips on focus to prevent native tooltip conflicts
+            $('#modal_dialog input, #modal_dialog select, #modal_dialog textarea').on('focus mousedown', function() {
+                $(this).tooltip('hide');
+            });
+        }, 50);
+
+        console.log('✅ Publication properties form initialized with existing data');
+    }
+
+    /**
+     * Update TOC controls visibility based on TOC checkbox
+     * Note: Format-specific enabling/disabling removed - format selection is now per-template
+     * The TOC checkbox itself is never dimmed, only its dependent controls
+     */
+    function updateTocControls() {
+        const tocCheckbox = document.getElementById('modal_yamlToc');
+
+        if (tocCheckbox) {
+            const isEnabled = tocCheckbox.checked;
+
+            // Apply opacity individually to dependent control containers, not the TOC checkbox itself
+            const dependentContainers = ['tocSeparateContainer', 'tocLevelsContainer', 'tocFloatContainer'];
+            dependentContainers.forEach(containerId => {
+                const container = document.getElementById(containerId);
+                if (container) {
+                    container.style.opacity = isEnabled ? '1' : '0.5';
+                }
+            });
+
+            // Enable/disable individual controls based only on TOC checkbox state
+            ['modal_yamlTocSeparate', 'modal_yamlTocLevels', 'modal_yamlTocFloat'].forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.disabled = !isEnabled;
+                }
+            });
+        }
+    }
+
+    /**
+     * Update section controls visibility based on section numbering checkbox
+     * Note: Format-specific enabling/disabling removed - format selection is now per-template
+     * The Section Numbering checkbox itself is never dimmed, only its dependent controls
+     */
+    function updateSectionControls() {
+        const sectionCheckbox = document.getElementById('modal_yamlSectionNumbering');
+
+        if (sectionCheckbox) {
+            const isEnabled = sectionCheckbox.checked;
+
+            // Apply opacity individually to dependent control containers, not the Section Numbering checkbox itself
+            const dependentContainers = ['sectionHdgLabelContainer', 'sectionHdgSepContainer', 'sectionHdgSizeContainer', 'sectionHdgStyleContainer'];
+            dependentContainers.forEach(containerId => {
+                const container = document.getElementById(containerId);
+                if (container) {
+                    container.style.opacity = isEnabled ? '1' : '0.5';
+                }
+            });
+
+            // Enable/disable individual controls based only on section numbering checkbox state
+            ['modal_sectionHdgLabel', 'modal_sectionHdgSep', 'modal_sectionHdgSize', 'modal_sectionHdgStyle'].forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.disabled = !isEnabled;
+                }
+            });
+        }
+    }
+
+    /**
+     * Update author preview field
+     */
+    /**
+     * Update author preview for modal dialog
+     * Uses shared buildAuthorDisplayString() function
+     */
+    function updateAuthorPreview() {
+        const authorPreview = document.getElementById('modal_yamlAuthorPreview');
+        if (!authorPreview) return;
+
+        const prefix = document.getElementById('modal_yamlAuthorPrefix')?.value || '';
+        const author = document.getElementById('modal_yamlAuthor')?.value || '';
+        const suffix = document.getElementById('modal_yamlAuthorSuffix')?.value || '';
+        const position = document.getElementById('modal_yamlAuthorPosition')?.value || '';
+        const organization = document.getElementById('modal_yamlAuthorOrganization')?.value || '';
+
+        const preview = buildAuthorDisplayString(prefix, author, suffix, position, organization);
+        authorPreview.value = preview;
+    }
+
+    /**
+     * Save individual YAML field from modal form
+     */
+    async function saveYamlFieldFromModal(fieldName, value) {
+        console.log(`💾 Auto-saving field ${fieldName}:`, value);
+
+        // Get current publication selection
+        const lastSelection = getLastPublicationSelection();
+        if (!lastSelection) {
+            console.warn('No publication selected for auto-save');
+            return;
+        }
+
+        try {
+            const assn_ID = fields.assn_ID.value;
+            await saveIndividualYamlField(assn_ID, lastSelection.publicationName, fieldName, value);
+            console.log(`✅ Field ${fieldName} auto-saved successfully`);
+        } catch (error) {
+            console.error(`❌ Error auto-saving field ${fieldName}:`, error);
+        }
+    }
+
+    /**
+     * Save all publication properties from modal
+     */
+    async function savePublicationPropertiesFromModal(templateName, selectedMdFile) {
+        console.log('💾 Saving all publication properties from modal');
+
+        try {
+            const assn_ID = fields.assn_ID.value;
+
+            // Collect all form data
+            const formData = {
+                title: document.getElementById('modal_yamlTitle')?.value || '',
+                subtitle: document.getElementById('modal_yamlSubtitle')?.value || '',
+                description: document.getElementById('modal_yamlDescription')?.value || '',
+                author: document.getElementById('modal_yamlAuthor')?.value || '',
+                authorPrefix: document.getElementById('modal_yamlAuthorPrefix')?.value || '',
+                authorSuffix: document.getElementById('modal_yamlAuthorSuffix')?.value || '',
+                authorPosition: document.getElementById('modal_yamlAuthorPosition')?.value || '',
+                authorOrganization: document.getElementById('modal_yamlAuthorOrganization')?.value || '',
+                date: document.getElementById('modal_yamlDate')?.value || '',
+                toc: document.getElementById('modal_yamlToc')?.checked || false,
+                tocSeparate: document.getElementById('modal_yamlTocSeparate')?.checked || false,
+                tocLevels: document.getElementById('modal_yamlTocLevels')?.value || '3',
+                tocFloat: document.getElementById('modal_yamlTocFloat')?.checked || false,
+                sectionNumbering: document.getElementById('modal_yamlSectionNumbering')?.checked || false,
+                sectionHdgLabel: document.getElementById('modal_sectionHdgLabel')?.value || 'Section',
+                sectionHdgSep: document.getElementById('modal_sectionHdgSep')?.value || '\\_--\\_',
+                sectionHdgSize: document.getElementById('modal_sectionHdgSize')?.value || 'normal',
+                sectionHdgStyle: document.getElementById('modal_sectionHdgStyle')?.value || 'normal'
+            };
+
+            // Save all data at once
+            await saveAllYamlData(assn_ID, templateName, formData);
+            console.log('✅ All publication properties saved successfully');
+
+        } catch (error) {
+            console.error('❌ Error saving publication properties:', error);
+            alert(`Error saving publication properties: ${error.message}`);
+        }
+    }
+
+    /**
+     * Autofill publication properties in modal from user registration data
+     */
+    async function autofillPublicationPropertiesInModal() {
+        console.log('🔧 Autofilling publication properties in modal');
+
+        try {
+            // Get user registration data (reuse existing autofill logic)
+            const userData = await getUserRegistrationData();
+
+            if (userData) {
+                // Get current publication selection
+                const lastSelection = getLastPublicationSelection();
+                if (!lastSelection) {
+                    console.warn('No publication selected for autofill');
+                    return;
+                }
+
+                const assn_ID = fields.assn_ID.value;
+
+                // Load current YAML data once
+                const currentData = await loadYamlData(assn_ID, lastSelection.publicationName, null);
+
+                // Update all fields in the loaded data object
+                if (userData.name) {
+                    document.getElementById('modal_yamlAuthor').value = userData.name;
+                    currentData.author = userData.name;
+                }
+
+                if (userData.position) {
+                    document.getElementById('modal_yamlAuthorPosition').value = userData.position;
+                    currentData.author_position = userData.position;
+                }
+
+                if (userData.organization) {
+                    document.getElementById('modal_yamlAuthorOrganization').value = userData.organization;
+                    currentData.author_organization = userData.organization;
+                }
+
+                // Set current date in spelled-out format (e.g., "November 18, 2025")
+                const now = new Date();
+                const options = {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                };
+                const currentDate = now.toLocaleDateString('en-US', options);
+                document.getElementById('modal_yamlDate').value = currentDate;
+                currentData.date = currentDate;
+
+                // Save all changes in ONE operation to avoid race conditions
+                await saveAllYamlData(assn_ID, lastSelection.publicationName, currentData);
+                console.log('✅ All autofilled fields saved together');
+
+                // Update author preview
+                updateAuthorPreview();
+
+                console.log('✅ Autofill completed successfully');
+            }
+        } catch (error) {
+            console.error('❌ Error during autofill:', error);
+            alert(`Error during autofill: ${error.message}`);
+        }
+    }
+
+    /**
+     * Load YAML data for a specific template (used by modal)
+     */
+    async function loadYamlData(assn_ID, publicationName, specificSelectedFileRelativePath) {
+        try {
+            const yamlFileName = `${publicationName}_YAML.txt`;
+            const yamlPathToFetch = `${publicationName}/${yamlFileName}`;
+
+            console.log(`📄 Loading YAML data for modal: ${yamlPathToFetch}`);
+
+            // Fetch YAML data from server (same as original loadYamlPropertiesToForm)
+            const formData = new FormData();
+            formData.append('assn_ID', assn_ID);
+            formData.append('action', 'getYamlData');
+            formData.append('yamlFileRelativePath', yamlPathToFetch);
+
+            // Pass metadata for template creation (same as original)
+            const currentRow = document.querySelector(`#publish_publications_table tbody tr[data-pub-name="${publicationName}"]`);
+            formData.append('publicationTitle', currentRow?.dataset.pubTitle || publicationName);
+            formData.append('publicationSubtitle', currentRow?.dataset.pubSubtitle || '');
+            formData.append('publicationAuthor', currentRow?.dataset.pubAuthor || '');
+
+            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+            console.log(`📄 YAML data response:`, result);
+
+            if (result.success && (result.yamlObject || result.yaml_content || result.data)) {
+                // Parse YAML content if we have it but not the parsed object
+                let yamlObj = result.yamlObject;
+
+                if (!yamlObj && (result.yaml_content || result.data)) {
+                    console.log(`📄 YAML object not found, parsing YAML content...`);
+                    try {
+                        const yamlContent = result.yaml_content || result.data;
+                        // Remove YAML delimiters if present
+                        const cleanYaml = yamlContent.replace(/^---\s*[\r\n]+|[\r\n]+---\s*$/g, '').trim();
+                        console.log(`📄 Parsing YAML content:`, cleanYaml.substring(0, 200) + '...');
+                        yamlObj = jsyaml.load(cleanYaml);
+                        console.log(`📄 Parsed YAML object:`, yamlObj);
+                    } catch (parseError) {
+                        console.error('Error parsing YAML content:', parseError);
+                        yamlObj = null;
+                    }
+                }
+
+                if (yamlObj) {
+                    // Get the selected format to determine which properties to extract
+                    const pubRow = document.querySelector(`tr[data-pub-name="${publicationName}"]`);
+                    const formatSelect = pubRow ? pubRow.querySelector('.publish-format-select') : null;
+                    const selectedFormat = formatSelect ? formatSelect.value : 'html';
+                    const selectedFormatKey = PUBLISH_CONFIG.supported_formats[selectedFormat]?.format || 'html_document';
+
+                    console.log(`📄 Extracting YAML values for format: ${selectedFormat} (${selectedFormatKey})`);
+
+                    // Extract values using the same logic as the original loadYamlPropertiesToForm
+                    const extractedData = {
+                        title: getYamlValue(yamlObj, selectedFormatKey, 'title', ''),
+                        subtitle: getYamlValue(yamlObj, selectedFormatKey, 'subtitle', ''),
+                        description: getYamlValue(yamlObj, selectedFormatKey, 'description', ''),
+                        author: getYamlValue(yamlObj, selectedFormatKey, 'author', ''),
+                        authorPrefix: getYamlValue(yamlObj, selectedFormatKey, 'author_prefix', ''),
+                        authorSuffix: getYamlValue(yamlObj, selectedFormatKey, 'author_suffix', ''),
+                        authorPosition: getYamlValue(yamlObj, selectedFormatKey, 'author_position', ''),
+                        authorOrganization: getYamlValue(yamlObj, selectedFormatKey, 'author_organization', ''),
+                        date: getYamlValue(yamlObj, selectedFormatKey, 'date', ''),
+                        toc: getYamlValue(yamlObj, selectedFormatKey, 'toc', false),
+                        tocSeparate: getYamlValue(yamlObj, selectedFormatKey, 'toc_separate', false),
+                        tocLevels: getYamlValue(yamlObj, selectedFormatKey, 'toc_depth', '3'),
+                        tocFloat: getYamlValue(yamlObj, selectedFormatKey, 'toc_float', false),
+                        sectionNumbering: getYamlValue(yamlObj, selectedFormatKey, 'number_sections', false),
+                        sectionHdgLabel: getYamlValue(yamlObj, selectedFormatKey, 'sectionator.section_hdg_label', 'Section'),
+                        sectionHdgSep: getYamlValue(yamlObj, selectedFormatKey, 'sectionator.section_hdg_sep', '\\_--\\_'),
+                        sectionHdgSize: getYamlValue(yamlObj, selectedFormatKey, 'sectionator.section_hdg_size', 'normal'),
+                        // Include preferred_format from top-level YAML (not format-specific)
+                        preferred_format: yamlObj.preferred_format || null,
+                        sectionHdgStyle: getYamlValue(yamlObj, selectedFormatKey, 'sectionator.section_hdg_style', 'normal')
+                    };
+
+                    // 🎯 SMART DEFAULTS: If title is empty, suggest a default based on template name
+                    console.log(`🔍 Smart defaults check: title="${extractedData.title}", publicationName="${publicationName}"`);
+                    if (!extractedData.title || extractedData.title.trim() === '') {
+                        const defaultTitle = publicationName.replace(/_/g, ' ').replace(/^\d+[_\s]*/, '').trim();
+                        console.log(`🔍 Generated default title: "${defaultTitle}" from publication: "${publicationName}"`);
+                        if (defaultTitle) {
+                            extractedData.title = defaultTitle;
+                            console.log(`📝 Applied smart default title: "${defaultTitle}" for publication: ${publicationName}`);
+                        }
+                    }
+
+                    // 🎯 ENHANCED DEBUGGING: Show what we're actually returning
+                    console.log(`📄 Final extracted data being returned:`, extractedData);
+
+                    console.log(`📄 Extracted YAML data for modal:`, extractedData);
+                    return extractedData;
+                } else {
+                    console.warn('YAML object could not be parsed, returning defaults');
+                    return {};
+                }
+            } else {
+                console.warn('No YAML data found in response, returning defaults');
+                return {};
+            }
+        } catch (error) {
+            console.error('Error loading YAML data:', error);
+            return {};
+        }
+    }
+
+    /**
+     * Save individual YAML field (used for auto-save as user types)
+     */
+    async function saveIndividualYamlField(assn_ID, publicationName, fieldName, value) {
+        try {
+            const yamlFileName = `${publicationName}_YAML.txt`;
+            const yamlPathToFetch = `${publicationName}/${yamlFileName}`;
+
+            // Map JavaScript field names to YAML field names
+            const fieldNameMap = {
+                'authorPrefix': 'author_prefix',
+                'authorSuffix': 'author_suffix',
+                'authorPosition': 'author_position',
+                'authorOrganization': 'author_organization',
+                'tocSeparate': 'toc_separate',
+                'tocLevels': 'toc_depth',
+                'tocFloat': 'toc_float',
+                'sectionNumbering': 'number_sections',
+                'sectionHdgLabel': 'section_hdg_label',
+                'sectionHdgSep': 'section_hdg_sep',
+                'sectionHdgSize': 'section_hdg_size',
+                'sectionHdgStyle': 'section_hdg_style'
+            };
+
+            // Get the actual YAML field name
+            const yamlFieldName = fieldNameMap[fieldName] || fieldName;
+
+            // Load current YAML data
+            const currentData = await loadYamlData(assn_ID, publicationName, null);
+
+            // Update the specific field using the correct YAML field name
+            currentData[yamlFieldName] = value;
+
+            // Save the updated data
+            await saveAllYamlData(assn_ID, publicationName, currentData);
+        } catch (error) {
+            console.error(`Error saving individual YAML field ${fieldName}:`, error);
+            throw error;
+        }
+    }
+
+    /**
+     * Restore saved format preferences for all templates from YAML files
+     * Called after template table is built and format listeners are attached
+     */
+    async function restoreFormatPreferences(assn_ID) {
+        console.log('🔄 Restoring format preferences for all templates...');
+
+        const rows = document.querySelectorAll('#publish_publications_table tr[data-pub-name]');
+        let restoredCount = 0;
+
+        for (const row of rows) {
+            const pubName = row.dataset.pubName;
+            const formatSelect = row.querySelector('.publish-format-select');
+
+            if (pubName && formatSelect) {
+                try {
+                    const yamlData = await loadYamlData(assn_ID, pubName, null);
+                    if (yamlData?.preferred_format) {
+                        formatSelect.value = yamlData.preferred_format;
+                        // Update the previousFormat data attribute to match
+                        formatSelect.dataset.previousFormat = yamlData.preferred_format;
+                        restoredCount++;
+                        console.log(`✅ Restored format "${yamlData.preferred_format}" for ${pubName}`);
+                    }
+                } catch (error) {
+                    console.warn(`⚠️ Could not restore format for ${pubName}:`, error);
+                }
+            }
+        }
+
+        console.log(`✅ Format restoration complete: ${restoredCount}/${rows.length} templates`);
+    }
+
+    /**
+     * Save all YAML data for a template
+     * CRITICAL: Preserves the output: section and other YAML structure
+     */
+    async function saveAllYamlData(assn_ID, publicationName, yamlData) {
+        try {
+            const yamlFileName = `${publicationName}_YAML.txt`;
+            const yamlPathToFetch = `${publicationName}/${yamlFileName}`;
+
+            // 🎯 CRITICAL FIX: Load the full YAML file to preserve structure (especially output: section)
+            console.log(`🔍 Loading full YAML file to preserve structure: ${yamlPathToFetch}`);
+
+            const formData = new FormData();
+            formData.append('assn_ID', assn_ID);
+            formData.append('action', 'getYamlData');
+            formData.append('yamlFileRelativePath', yamlPathToFetch);
+            formData.append('publicationTitle', yamlData.title || publicationName);
+            formData.append('publicationSubtitle', yamlData.subtitle || '');
+            formData.append('publicationAuthor', yamlData.author || '');
+
+            const loadResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!loadResponse.ok) {
+                throw new Error(`Failed to load existing YAML: ${loadResponse.status}`);
+            }
+
+            const loadResult = await loadResponse.json();
+
+            if (!loadResult.success) {
+                throw new Error(loadResult.message || 'Failed to load existing YAML');
+            }
+
+            // Parse the full YAML to preserve all sections
+            let fullYamlObj = {};
+            if (loadResult.yaml_content || loadResult.data) {
+                try {
+                    const yamlContent = loadResult.yaml_content || loadResult.data;
+                    const cleanYaml = yamlContent.replace(/^---\s*[\r\n]+|[\r\n]+---\s*$/g, '').trim();
+                    fullYamlObj = jsyaml.load(cleanYaml) || {};
+                    console.log(`📄 Loaded full YAML structure with ${Object.keys(fullYamlObj).length} top-level keys`);
+                } catch (parseError) {
+                    console.warn('⚠️ Could not parse existing YAML, creating fresh structure:', parseError);
+                    fullYamlObj = {};
+                }
+            }
+
+            // 🎯 UPDATE: Merge user changes into the full structure, preserving output: and other sections
+            fullYamlObj.title = yamlData.title || '';
+            fullYamlObj.subtitle = yamlData.subtitle || '';
+            fullYamlObj.description = yamlData.description || '';
+            fullYamlObj.author = yamlData.author || '';
+            fullYamlObj.author_prefix = yamlData.authorPrefix || '';
+            fullYamlObj.author_suffix = yamlData.authorSuffix || '';
+            fullYamlObj.author_position = yamlData.authorPosition || '';
+            fullYamlObj.author_organization = yamlData.authorOrganization || '';
+            fullYamlObj.author_complete = yamlData.author_complete || ''; // Computed author display string
+            fullYamlObj.date = yamlData.date || '';
+            fullYamlObj.toc = yamlData.toc || false;
+            fullYamlObj.toc_separate = yamlData.tocSeparate || false;
+            fullYamlObj.toc_depth = yamlData.tocLevels || '3';
+            fullYamlObj.toc_float = yamlData.tocFloat || false;
+            fullYamlObj.number_sections = yamlData.sectionNumbering || false;
+
+            // Preferred format persistence
+            if (yamlData.preferred_format) {
+                fullYamlObj.preferred_format = yamlData.preferred_format;
+            }
+
+            // Sectionator settings
+            if (!fullYamlObj.sectionator) {
+                fullYamlObj.sectionator = {};
+            }
+            fullYamlObj.sectionator.section_hdg_label = yamlData.sectionHdgLabel || 'Section';
+            fullYamlObj.sectionator.section_hdg_sep = yamlData.sectionHdgSep || '\\_--\\_';
+            fullYamlObj.sectionator.section_hdg_size = yamlData.sectionHdgSize || 'normal';
+            fullYamlObj.sectionator.section_hdg_style = yamlData.sectionHdgStyle || 'normal';
+
+            // 🎯 PRESERVE: output: section and any other existing keys are automatically preserved
+            console.log(`✅ Updated YAML structure - preserved output: ${!!fullYamlObj.output ? 'YES' : 'NO (WARNING!)'}`);
+
+            // Convert full structure back to YAML string
+            const yamlString = "---\n" + jsyaml.dump(fullYamlObj, {
+                indent: 2,
+                lineWidth: -1,
+                sortKeys: false,
+                skipInvalid: true,
+                noRefs: true
+            }) + "\n---";
+
+            // Save to server
+            const saveFormData = new FormData();
+            saveFormData.append('action', 'saveYamlString');
+            saveFormData.append('assn_ID', assn_ID);
+            saveFormData.append('yamlFileRelativePath', yamlPathToFetch);
+            saveFormData.append('yamlContentString', yamlString);
+
+            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                method: 'POST',
+                body: saveFormData
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+
+            if (!result.success) {
+                throw new Error(result.message || 'Failed to save YAML data');
+            }
+
+            console.log(`✅ YAML saved successfully - structure preserved`);
+            return result;
+        } catch (error) {
+            console.error('Error saving YAML data:', error);
+            throw error;
+        }
+    }
+
+    /**
+     * Get user registration data for autofill (reuse existing logic)
+     */
+    async function getUserRegistrationData() {
+        try {
+            const formData = new FormData();
+            formData.append('action', 'getUserInfo');
+
+            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+
+            if (result.success && result.data) {
+                return {
+                    name: `${result.data.name_first || ''} ${result.data.name_last || ''}`.trim(),
+                    prefix: result.data.prefix || '',
+                    suffix: result.data.suffix || '',
+                    position: result.data.position || '',
+                    organization: result.data.organization || ''
+                };
+            }
+            return null;
+        } catch (error) {
+            console.error('Error getting user registration data:', error);
+            return null;
+        }
+    }
+
+    /**
+     * Publish a template (handles both author-mode Test Publish and normal-mode Publish)
+     * In author-mode: Validates template expressions before publishing
+     * In normal-mode: Skips validation (templates already validated by authors)
+     */
+    async function testPublishTemplate(templateName, rootMdFile) {
+        const isAuthorMode = isCurrentlyInAuthorMode();
+        const modeLabel = isAuthorMode ? 'Test publishing' : 'Publishing';
+        console.log(`${isAuthorMode ? '🧪' : '📄'} ${modeLabel}: ${templateName}/${rootMdFile}`);
+
+        const templateId = templateName.replace(/[^a-zA-Z0-9]/g, '_');
+        // Note: status_${templateId} div removed - now using template-status-${templateId} in table row
+
+        // 🧹 COMPREHENSIVE STATUS CLEARING at start of each Test Publish attempt
+        try {
+            // Clear main error message area
+            const errMsgEl = document.getElementById('publish_pubGenErrMsg');
+            if (errMsgEl) {
+                errMsgEl.innerHTML = '';
+            }
+
+            // Clear validation error dialog/section
+            const errorSection = document.getElementById('validationErrorSection');
+            if (errorSection) {
+                errorSection.style.display = 'none';
+            }
+
+            // Clear any previous status messages in template row
+            clearTemplateRowStatus(templateId);
+
+            // Clear any previous dialog/modal validation errors
+            const existingValidationDialogs = document.querySelectorAll('[id*="validationError"], [class*="validation-error"]');
+            existingValidationDialogs.forEach(dialog => {
+                if (dialog.style) dialog.style.display = 'none';
+            });
+
+            console.log('✨ Cleared all previous status messages');
+        } catch (clearError) {
+            console.warn('Non-critical error clearing status messages:', clearError);
+        }
+
+        try {
+            // Get the selected format for this template
+            const templateRow = document.querySelector(`tr[data-pub-name="${templateName}"]`);
+            const formatSelect = templateRow.querySelector('.publish-format-select');
+            const selectedFormat = formatSelect ? formatSelect.value : 'html';
+
+            const selectedMdFile = `${templateName}/${rootMdFile}`;
+            console.log(`📝 Template: ${templateName} -> ${selectedMdFile} (${selectedFormat})`);
+
+            // Show starting status with animation
+            const startingMessage = isAuthorMode ? 'Starting Test Publish...' : 'Starting Publish...';
+            showProcessingStatusInTemplateRow(templateId,
+                `<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"> ${startingMessage}`,
+                '#007bff');
+
+            // PHASE 1: Template validation (AUTHOR MODE ONLY)
+            // Normal-mode users work with pre-validated templates from the library
+            // Only authors creating/testing templates need validation
+            if (isAuthorMode) {
+                showProcessingStatusInTemplateRow(templateId,
+                    '<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"> Validating...',
+                    window.HOA_THEME_COLORS?.darkest || '#183F71');
+
+                console.log(`🔍 Author mode - running template validation (BYPASSING CACHE for Test Publish)...`, selectedMdFile);
+                console.log(`🔍 DEBUG: About to call validateSelectedTemplate() with FORCE_BYPASS_CACHE:`, {
+                    publicationName: templateName,
+                    selectedMdFile: selectedMdFile,
+                    formatKey: selectedFormat,
+                    bypassCache: true
+                });
+                const validationResult = await validateSelectedTemplate({
+                    publicationName: templateName,
+                    selectedMdFile: selectedMdFile,
+                    formatKey: selectedFormat,
+                    bypassCache: true // Always validate for Test Publish since validation is fast
+                });
+
+                console.log(`� Validation result:`, validationResult);
+
+                // Check validation result and handle errors
+                if (!validationResult.isValid || (validationResult.errors && validationResult.errors.length > 0)) {
+                    console.log('❌ Template validation failed - stopping Test Publish');
+
+                    // Show validation errors in the template row
+                    showValidationErrorsInTemplateRow(validationResult.result || validationResult, templateId);
+
+                    showValidationErrorsInTestPublish(validationResult, {
+                        publicationName: templateName,
+                        selectedMdFile: selectedMdFile,
+                        formatKey: selectedFormat
+                    });
+                    return;
+                }
+
+                await markTemplateAsValidated(selectedMdFile);
+                console.log('✅ Template validated, proceeding with conversion');
+
+                // Show validation success in template row
+                showValidationSuccessInTemplateRow(templateId);
+            } else {
+                console.log('📄 Normal mode - skipping template validation (using pre-validated template from library)');
+            }
+
+            // PHASE 2: Document conversion using modified pubDoc() with template parameters
+            const formatDisplayName = PUBLISH_CONFIG.supported_formats[selectedFormat]?.display_name || selectedFormat;
+            showProcessingStatusInTemplateRow(templateId,
+                `<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"> Converting to ${formatDisplayName}...`,
+                '#007bff');
+
+            console.log(`🔄 Calling pubDoc() with template parameters: ${templateName}, ${rootMdFile}, ${selectedFormat}`);
+            await pubDoc(templateName, rootMdFile, selectedFormat);
+
+            // PHASE 3: Success - Update UI and store file info for template-specific preview
+            showProcessingStatusInTemplateRow(templateId, `✅ Converted to ${formatDisplayName}`, '#28a745');
+
+            // Update button states after successful conversion
+            await updatePreviewDownloadButtonStates(templateId);
+            await updatePackagePublishButtonState(templateId);
+
+            console.log(`✅ Test Publish completed successfully: ${templateName}`);
+
+            // Note: Auto-preview is handled by pubDoc() -> addDocumentPreviewForAuthorMode
+            // No need for duplicate auto-preview logic here
+
+        } catch (error) {
+            console.error('❌ Test Publish error:', error);
+            showProcessingStatusInTemplateRow(templateId, 'Error occurred ❌', '#dc3545');
+
+            // Show error details if available (same as handlePublishClick)
+            const errMsgEl = document.getElementById('publish_pubGenErrMsg');
+            if (errMsgEl && error.message) {
+                errMsgEl.innerHTML = `Test Publish failed: ${error.message}`;
+            }
+        }
+    }
+
+    /**
+     * Store generated file information for template-specific preview/download buttons
+     */
+    async function storeTemplateGeneratedFiles(templateName, selectedFormat) {
+        try {
+            const currentMode = getCurrentModeForStorage();
+            const authorId = getAuthorID();
+
+            if (currentMode === 'author' && authorId) {
+                // Construct the expected file path based on the conversion pattern
+                const fileExtension = selectedFormat === 'html' ? 'html' : selectedFormat;
+                const fileName = `${templateName.replace(/[^a-zA-Z0-9]/g, '_')}.${fileExtension}`;
+                const filePath = `/docs_factory/authorfiles/${authorId}/templates/${templateName}/${fileName}`;
+
+                // Store in sessionStorage for this template
+                const templateFileInfo = {
+                    templateName: templateName,
+                    format: selectedFormat,
+                    filePath: filePath,
+                    fileName: fileName,
+                    timestamp: Date.now()
+                };
+
+                sessionStorage.setItem(`templateFile_${templateName}_${selectedFormat}`, JSON.stringify(templateFileInfo));
+                console.log(`💾 Stored file info for ${templateName} (${selectedFormat}):`, templateFileInfo);
+            }
+        } catch (error) {
+            console.error('Error storing template file info:', error);
+        }
+    }
+
+    /**
+     * Preview a template output - Updated to use template-specific generated files
+     */
+    async function previewTemplate(templateName, rootMdFile) {
+        console.log(`👁️ Previewing: ${templateName}/${rootMdFile}`);
+
+        const templateId = templateName.replace(/[^a-zA-Z0-9]/g, '_');
+
+        try {
+            // Get the selected format for this template
+            const templateRow = document.querySelector(`tr[data-pub-name="${templateName}"]`);
+            const formatSelect = templateRow.querySelector('.publish-format-select');
+            const selectedFormat = formatSelect ? formatSelect.value : 'html';
+
+            console.log(`🔍 Looking for generated file: ${templateName} (${selectedFormat})`);
+
+            // Check if we have stored file info for this template and format
+            let storedFileInfo = sessionStorage.getItem(`templateFile_${templateName}_${selectedFormat}`);
+            let fileInfo = null;
+
+            if (storedFileInfo) {
+                fileInfo = JSON.parse(storedFileInfo);
+                console.log(`✅ Found stored file info in sessionStorage:`, fileInfo);
+            } else {
+                // SessionStorage empty - check server for existing file
+                console.log(`🔍 SessionStorage empty, checking server for existing ${selectedFormat.toUpperCase()} file...`);
+
+                // Determine file extension and construct expected filename
+                const fileExtension = selectedFormat.toLowerCase();
+                const fileName = `${templateName.replace(/_/g, ' ')}.${fileExtension}`;
+                const relativePath = `${templateName}/${fileName}`;
+
+                // Get author ID for path construction
+                const authorId = fields.author_id.value;
+                const currentMode = getCurrentModeForStorage();
+
+                // Check if file exists on server
+                const formData = new FormData();
+                formData.append('action', 'checkFileExists');
+                formData.append('assn_ID', authorId);
+                formData.append('filePathRelative', relativePath);
+
+                try {
+                    const response = await fetch('<?php echo $url_path_file_utils ?>', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success && result.exists) {
+                        console.log(`✅ File exists on server: ${relativePath}`);
+
+                        // Construct file paths (same logic as storeTemplateFileInfo)
+                        const filePath = currentMode === 'author' ?
+                            `/docs_factory/authorfiles/${authorId}/templates/${relativePath}` :
+                            `/docs_factory/userfiles/${authorId}/documents/${relativePath}`;
+
+                        // Populate sessionStorage with discovered file info
+                        fileInfo = {
+                            templateName: templateName,
+                            format: selectedFormat,
+                            filePath: filePath,
+                            relativePath: relativePath,
+                            fileName: fileName,
+                            timestamp: Date.now()
+                        };
+
+                        const storageKey = `templateFile_${templateName}_${selectedFormat}`;
+                        sessionStorage.setItem(storageKey, JSON.stringify(fileInfo));
+                        console.log(`💾 Populated sessionStorage with discovered file:`, fileInfo);
+                    } else {
+                        console.log(`❌ File not found on server: ${relativePath}`);
+                    }
+                } catch (checkError) {
+                    console.error('❌ Error checking file existence:', checkError);
+                }
+            }
+
+            if (fileInfo) {
+                // Show the template-specific preview (may throw error if file doesn't actually exist)
+                try {
+                    if (selectedFormat === 'html') {
+                        await showTemplateHtmlPreview(fileInfo.filePath, fileInfo.fileName, templateName);
+                    } else if (selectedFormat === 'pdf') {
+                        await showTemplatePdfPreview(fileInfo.filePath, fileInfo.fileName, templateName);
+                    } else if (selectedFormat === 'docx') {
+                        // DOCX format - auto-download (browsers cannot auto-open external apps)
+                        console.log(`📄 DOCX format - triggering auto-download`);
+                        showProcessingStatusInTemplateRow(templateId,
+                            `📄 Downloading DOCX - check your Downloads folder and double-click your new DOCX file`,
+                            '#28a745');
+                        setTimeout(() => {
+                            downloadFileSecurely(fileInfo.filePath, fileInfo.fileName).catch(error => {
+                                console.error('Failed to auto-download DOCX:', error);
+                                showProcessingStatusInTemplateRow(templateId,
+                                    `Error downloading ${selectedFormat.toUpperCase()} file`,
+                                    '#dc3545');
+                            });
+                        }, 500);
+                    } else {
+                        console.log(`ℹ️ Format ${selectedFormat} does not support preview, use download instead`);
+                        showProcessingStatusInTemplateRow(templateId,
+                            `Preview not available for ${selectedFormat.toUpperCase()} format - use Download instead`,
+                            '#dc3545');
+                    }
+                } catch (previewError) {
+                    // File info was stored but actual file doesn't exist (cleanup/deletion)
+                    console.error('❌ Preview failed - file may have been deleted:', previewError);
+                    showFileNotFoundInRow(templateId, selectedFormat, 'preview');
+                }
+            } else {
+                console.log('❌ No generated file found for this template/format combination');
+
+                // Show inline status message instead of modal alert
+                showFileNotFoundInRow(templateId, selectedFormat, 'preview');
+            }
+
+        } catch (error) {
+            console.error('Preview template error:', error);
+            showProcessingStatusInTemplateRow(templateId, `Error previewing: ${error.message}`, '#dc3545');
+        }
+    }
+
+    /**
+     * Dynamic preview function that looks up current document file info from sessionStorage
+     * This ensures Preview buttons always use the most recent generated file
+     */
+    async function previewCurrentDocument(format) {
+        try {
+            console.log(`🔍 Dynamic preview: Looking up current document for format: ${format}`);
+
+            // Get current publication selection
+            const currentMode = getCurrentModeForStorage();
+            const publicationData = JSON.parse(localStorage.getItem(`publication_selection_${currentMode}`) || '{}');
+
+            if (!publicationData.publicationName) {
+                console.error('❌ No current publication selected');
+                alert('No document selected. Please select a document first.');
+                return;
+            }
+
+            const publicationName = publicationData.publicationName;
+            const sessionKey = `templateFile_${publicationName}_${format}`;
+            console.log(`🔑 Looking for sessionStorage key: ${sessionKey}`);
+
+            const storedFileInfo = sessionStorage.getItem(sessionKey);
+
+            if (!storedFileInfo) {
+                console.error(`❌ No generated file found for ${publicationName} (${format})`);
+                console.log(`🔍 Available sessionStorage keys:`, Object.keys(sessionStorage).filter(k => k.includes('templateFile')));
+                alert(`No ${format.toUpperCase()} file found. Please use Test Publish button first to generate the document.`);
+                return;
+            }
+
+            const fileInfo = JSON.parse(storedFileInfo);
+            console.log(`✅ Found current file info:`, fileInfo);
+
+            // Call appropriate preview function based on format
+            switch (format.toLowerCase()) {
+                case 'html':
+                    console.log(`🌐 Calling previewHtmlEmbedded with: ${fileInfo.filePath}, ${fileInfo.fileName}`);
+                    await previewHtmlEmbedded(fileInfo.filePath, fileInfo.fileName, false);
+                    break;
+                case 'pdf':
+                    console.log(`📄 Calling previewPdfEmbedded with: ${fileInfo.filePath}, ${fileInfo.fileName}`);
+                    await previewPdfEmbedded(fileInfo.filePath, fileInfo.fileName);
+                    break;
+                default:
+                    console.log(`ℹ️ Format ${format} does not support preview`);
+                    alert(`Preview not available for ${format.toUpperCase()} format. Use download instead.`);
+            }
+
+        } catch (error) {
+            console.error(`❌ Error previewing current document (${format}):`, error);
+            alert(`Error previewing document: ${error.message}`);
+        }
+    }
+
+    /**
+     * Dynamic download function that looks up current document file info from sessionStorage
+     */
+    async function downloadCurrentDocument(format) {
+        try {
+            console.log(`⬇️ Looking up current document for download: ${format}`);
+
+            // Get current publication selection
+            const currentMode = getCurrentModeForStorage();
+            const publicationData = JSON.parse(localStorage.getItem(`publication_selection_${currentMode}`) || '{}');
+
+            if (!publicationData.publicationName) {
+                console.error('❌ No current publication selected');
+                alert('No document selected. Please select a document first.');
+                return;
+            }
+
+            const publicationName = publicationData.publicationName;
+            const sessionKey = `templateFile_${publicationName}_${format}`;
+            const storedFileInfo = sessionStorage.getItem(sessionKey);
+
+            if (!storedFileInfo) {
+                console.error(`❌ No generated file found for ${publicationName} (${format})`);
+                alert(`No ${format.toUpperCase()} file found. Please use Test Publish button first to generate the document.`);
+                return;
+            }
+
+            const fileInfo = JSON.parse(storedFileInfo);
+            console.log(`✅ Found current file info for download:`, fileInfo);
+
+            // Use relativePath for downloads (file_functions.php backend), filePath for previews (HTTP URLs)
+            const downloadPath = fileInfo.relativePath || fileInfo.filePath;
+            console.log(`🔍 Download Debug - format: ${format}, downloadPath: ${downloadPath}, fileName: ${fileInfo.fileName}`);
+            console.log(`🔍 Download Debug - using relativePath: ${!!fileInfo.relativePath}, path: "${downloadPath}"`);
+
+            // Call appropriate download function based on format
+            switch (format.toLowerCase()) {
+                case 'html':
+                    // Show processing animation for HTML downloads (ZIP packaging takes time)
+                    showWorkingAnimation('Preparing HTML file for download...');
+                    console.log(`🌐 Calling downloadHtmlWithDependencies with: ${downloadPath}, ${fileInfo.fileName}`);
+                    try {
+                        await downloadHtmlWithDependencies(downloadPath, fileInfo.fileName);
+                    } finally {
+                        hideWorkingAnimation();
+                    }
+                    break;
+                case 'pdf':
+                    console.log(`📄 Calling downloadFileSecurely with: ${downloadPath}, ${fileInfo.fileName}`);
+                    await downloadFileSecurely(downloadPath, fileInfo.fileName);
+                    break;
+                case 'docx':
+                    console.log(`📄 Calling downloadAndOpenDocx with: ${downloadPath}, ${fileInfo.fileName}`);
+                    await downloadAndOpenDocx(downloadPath, fileInfo.fileName);
+                    break;
+                default:
+                    console.log(`ℹ️ Unknown download format: ${format}`);
+                    alert(`Download not available for ${format.toUpperCase()} format.`);
+            }
+
+        } catch (error) {
+            console.error(`❌ Error downloading current document (${format}):`, error);
+            hideWorkingAnimation(); // Ensure animation is hidden on error
+            alert(`Error downloading document: ${error.message}`);
+        }
+    }
+
+    // Helper function to show HTML preview for a specific template
+    async function showTemplateHtmlPreview(filePath, fileName, templateName) {
+        console.log(`🌐 Showing HTML preview for ${templateName}: ${filePath}`);
+
+        try {
+            // Use the existing previewHtmlEmbedded function (manual preview)
+            await previewHtmlEmbedded(filePath, fileName, false);
+        } catch (error) {
+            console.error(`❌ Error showing HTML preview for ${templateName}:`, error);
+            throw error; // Re-throw so caller can handle with showFileNotFoundInRow
+        }
+    }
+
+    // Helper function to show PDF preview for a specific template
+    async function showTemplatePdfPreview(filePath, fileName, templateName) {
+        console.log(`📄 Showing PDF preview for ${templateName}: ${filePath}`);
+
+        try {
+            // Use the existing previewPdfEmbedded function (manual preview)
+            await previewPdfEmbedded(filePath, fileName);
+        } catch (error) {
+            console.error(`❌ Error showing PDF preview for ${templateName}:`, error);
+            throw error; // Re-throw so caller can handle with showFileNotFoundInRow
+        }
+    }
+
+    // Helper function removed - replaced with proper download system using downloadFileSecurely
+
+    // Helper function to wait for file generation completion and then preview
+    async function waitForFileAndPreview(filePath, fileName, templateName) {
+        console.log(`⏳ Waiting for file generation to complete: ${fileName}`);
+
+        try {
+            const currentMode = getCurrentModeForStorage();
+            const authorId = getAuthorID();
+
+            if (currentMode !== 'author' || !authorId) {
+                console.error('❌ Not in author mode or no author ID');
+                return;
+            }
+
+            // Wait with progressive delays for the file to be ready
+            const maxAttempts = 10;
+            let attempt = 1;
+            let fileReady = false;
+
+            while (attempt <= maxAttempts && !fileReady) {
+                console.log(`🔍 File readiness check ${attempt}/${maxAttempts} for: ${fileName}`);
+
+                // Check if file exists and has content
+                const outputFile = filePath.replace(`/docs_factory/authorfiles/${authorId}/templates/`, '');
+
+                try {
+                    const formData = new FormData();
+                    formData.append('action', 'openFile');
+                    formData.append('assn_ID', authorId);
+                    formData.append('pathFile', outputFile);
+
+                    const response = await fetch('/docs_factory/utilities/file_functions.php', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const result = await response.json();
+
+                    if (result.content && !result.error && result.content.trim().length > 100) {
+                        // File exists and has substantial content
+                        console.log(`✅ File ready for preview: ${fileName}`);
+                        fileReady = true;
+                        break;
+                    }
+                } catch (checkError) {
+                    console.log(`⚠️ File check attempt ${attempt} failed:`, checkError.message);
+                }
+
+                // Progressive delay: 500ms, 1s, 1.5s, 2s, etc.
+                const delay = attempt * 500;
+                console.log(`⏱️ Waiting ${delay}ms before next check...`);
+                await new Promise(resolve => setTimeout(resolve, delay));
+                attempt++;
+            }
+
+            if (fileReady) {
+                console.log(`🌐 File ready, starting preview: ${fileName}`);
+                await previewHtmlEmbedded(filePath, fileName, false);
+            } else {
+                console.error(`❌ File not ready after ${maxAttempts} attempts: ${fileName}`);
+                console.log('ℹ️ You can try clicking the Preview button manually once generation is complete');
+            }
+
+        } catch (error) {
+            console.error(`❌ Error waiting for file ${fileName}:`, error);
+        }
+    }
+
+    /**
+     * Record document download to published table for analytics
+     * 
+     * @param {string} pubTitle - Title of the publication
+     * @param {string} pubCategory - Category of the publication (optional)
+     * @param {string} pubId - Publication ID from publications table (optional)
+     * @param {string} authorId - Author ID who created the template
+     * @param {string} outputFormat - Format downloaded (pdf, docx, html)
+     * @param {number} fileSize - Size of the downloaded file in bytes (optional)
+     * @param {string} origin - 'user' for normal downloads, 'author' for test downloads
+     */
+    async function recordDownload(pubTitle, pubCategory, pubId, authorId, outputFormat, fileSize = null, origin = 'user') {
+        try {
+            // Get current user ID from session (uid is set during login)
+            const userId = <?php echo isset($_SESSION['uid']) ? $_SESSION['uid'] : 'null'; ?>;
+
+            // Get assn_ID from cookie (not stored in database)
+            const assnId = getCookie('assn_ID') || '';
+
+            if (!userId) {
+                console.warn('⚠️ Cannot record download: No user ID in session');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('action', 'recordDownload');
+            formData.append('user_id', userId);
+            formData.append('pub_title', pubTitle);
+            formData.append('assn_id', assnId);
+            formData.append('output_format', outputFormat);
+            formData.append('origin', origin);
+
+            if (pubCategory) formData.append('pub_category', pubCategory);
+            if (pubId) formData.append('pub_id', pubId);
+            if (authorId) formData.append('author_id', authorId);
+            if (fileSize) formData.append('file_size', fileSize);
+
+            console.log(`📊 Recording ${origin} download: ${pubTitle} (${outputFormat})`);
+
+            const response = await fetch('<?php echo $url_path_file_utils; ?>', {
+                method: 'POST',
+                body: formData
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                console.log(`✅ Download recorded successfully (ID: ${result.download_id})`);
+            } else {
+                console.error('❌ Failed to record download:', result.message);
+            }
+        } catch (error) {
+            console.error('❌ Error recording download:', error);
+            // Don't throw - download tracking shouldn't break the download process
+        }
+    }
+
+    /**
+     * Helper function to get cookie value by name
+     */
+    function getCookie(name) {
+        const value = `; ${document.cookie}`;
+        const parts = value.split(`; ${name}=`);
+        if (parts.length === 2) return parts.pop().split(';').shift();
+        return null;
+    }
+
+    /**
+     * Download a template output  
+     * Sets the template selection and triggers the main Test Publish workflow for download
+     */
+    async function downloadTemplate(templateName, rootMdFile) {
+        console.log(`⬇️ Downloading: ${templateName}/${rootMdFile}`);
+
+        const templateId = templateName.replace(/[^a-zA-Z0-9]/g, '_');
+
+        try {
+            // Get the selected format for this template
+            const templateRow = document.querySelector(`tr[data-pub-name="${templateName}"]`);
+            const formatSelect = templateRow.querySelector('.publish-format-select');
+            const selectedFormat = formatSelect ? formatSelect.value : 'html';
+
+            console.log(`🔍 Looking for generated file: ${templateName} (${selectedFormat})`);
+
+            // Check if we have stored file info for this template and format
+            let storedFileInfo = sessionStorage.getItem(`templateFile_${templateName}_${selectedFormat}`);
+            let fileInfo = null;
+
+            if (storedFileInfo) {
+                fileInfo = JSON.parse(storedFileInfo);
+                console.log(`✅ Found stored file info in sessionStorage:`, fileInfo);
+            } else {
+                // SessionStorage empty - check server for existing file
+                console.log(`🔍 SessionStorage empty, checking server for existing ${selectedFormat.toUpperCase()} file...`);
+
+                // Determine file extension and construct expected filename
+                const fileExtension = selectedFormat.toLowerCase();
+                const fileName = `${templateName.replace(/_/g, ' ')}.${fileExtension}`;
+                const relativePath = `${templateName}/${fileName}`;
+
+                // Get author ID for path construction
+                const authorId = fields.author_id.value;
+                const currentMode = getCurrentModeForStorage();
+
+                // Check if file exists on server
+                const formData = new FormData();
+                formData.append('action', 'checkFileExists');
+                formData.append('assn_ID', authorId);
+                formData.append('filePathRelative', relativePath);
+
+                try {
+                    const response = await fetch('<?php echo $url_path_file_utils ?>', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success && result.exists) {
+                        console.log(`✅ File exists on server: ${relativePath}`);
+
+                        // Construct file paths (same logic as storeTemplateFileInfo)
+                        const filePath = currentMode === 'author' ?
+                            `/docs_factory/authorfiles/${authorId}/templates/${relativePath}` :
+                            `/docs_factory/userfiles/${authorId}/documents/${relativePath}`;
+
+                        // Populate sessionStorage with discovered file info
+                        fileInfo = {
+                            templateName: templateName,
+                            format: selectedFormat,
+                            filePath: filePath,
+                            relativePath: relativePath,
+                            fileName: fileName,
+                            timestamp: Date.now()
+                        };
+
+                        const storageKey = `templateFile_${templateName}_${selectedFormat}`;
+                        sessionStorage.setItem(storageKey, JSON.stringify(fileInfo));
+                        console.log(`💾 Populated sessionStorage with discovered file:`, fileInfo);
+                    } else {
+                        console.log(`❌ File not found on server: ${relativePath}`);
+                    }
+                } catch (checkError) {
+                    console.error('❌ Error checking file existence:', checkError);
+                }
+            }
+
+            if (fileInfo) {
+                // Use the proper download system with relativePath for backend operations
+                const downloadPath = fileInfo.relativePath || fileInfo.filePath;
+                console.log(`🔍 Download Debug - using relativePath: ${!!fileInfo.relativePath}, path: "${downloadPath}"`);
+
+                // Show downloading status with processing animation
+                const processingGif = '<?php echo $url_path_kit_images ?>processing.gif';
+                showProcessingStatusInTemplateRow(templateId,
+                    `<img src="${processingGif}" width="16px" style="vertical-align: middle;"> Downloading ${selectedFormat.toUpperCase()}...`,
+                    '#007bff');
+
+                // Determine if this is author mode (test download) or user mode (normal download)
+                const currentMode = getCurrentModeForStorage();
+                const downloadOrigin = (currentMode === 'author') ? 'author' : 'user';
+
+                // Get publication details from the template row for analytics
+                const pubTitle = templateRow?.dataset.pubTitle || templateName;
+                const pubAuthor = templateRow?.dataset.pubAuthor || null;
+
+                // Call appropriate download function based on format with error handling
+                try {
+                    switch (selectedFormat.toLowerCase()) {
+                        case 'html':
+                            console.log(`🌐 Calling downloadHtmlWithDependencies with: ${downloadPath}, ${fileInfo.fileName}`);
+                            await downloadHtmlWithDependencies(downloadPath, fileInfo.fileName);
+                            showProcessingStatusInTemplateRow(templateId, `✅ HTML downloaded`, '#28a745');
+                            // Record download for analytics
+                            await recordDownload(pubTitle, null, null, pubAuthor, 'html', null, downloadOrigin);
+                            break;
+                        case 'pdf':
+                            console.log(`📄 Calling downloadFileSecurely with: ${downloadPath}, ${fileInfo.fileName}`);
+                            await downloadFileSecurely(downloadPath, fileInfo.fileName);
+                            showProcessingStatusInTemplateRow(templateId, `✅ PDF downloaded`, '#28a745');
+                            // Record download for analytics
+                            await recordDownload(pubTitle, null, null, pubAuthor, 'pdf', null, downloadOrigin);
+                            break;
+                        case 'docx':
+                            console.log(`📄 Calling downloadAndOpenDocx with: ${downloadPath}, ${fileInfo.fileName}`);
+                            await downloadAndOpenDocx(downloadPath, fileInfo.fileName);
+                            showProcessingStatusInTemplateRow(templateId, `✅ DOCX downloaded`, '#28a745');
+                            // Record download for analytics
+                            await recordDownload(pubTitle, null, null, pubAuthor, 'docx', null, downloadOrigin);
+                            break;
+                        default:
+                            console.log(`ℹ️ Unknown download format: ${selectedFormat}`);
+                            showProcessingStatusInTemplateRow(templateId,
+                                `Download not available for ${selectedFormat.toUpperCase()} format`,
+                                '#ffc107');
+                            alert(`Download not available for ${selectedFormat.toUpperCase()} format.`);
+                    }
+                } catch (downloadError) {
+                    console.error(`❌ Download failed for ${selectedFormat}:`, downloadError);
+
+                    // Check if error indicates file not found
+                    const isFileNotFound = downloadError.message && (
+                        downloadError.message.includes('404') ||
+                        downloadError.message.includes('not found') ||
+                        downloadError.message.includes('Not Found')
+                    );
+
+                    if (isFileNotFound) {
+                        // Show inline status message instead of modal alert
+                        showFileNotFoundInRow(templateId, selectedFormat, 'download');
+                    } else {
+                        showProcessingStatusInTemplateRow(templateId, `Error downloading: ${downloadError.message}`, '#dc3545');
+                    }
+                    return; // Exit early on download error
+                }
+            } else {
+                console.log('❌ No generated file found for this template/format combination');
+
+                // Show inline status message instead of modal alert
+                showFileNotFoundInRow(templateId, selectedFormat, 'download');
+            }
+
+        } catch (error) {
+            console.error('Download template error:', error);
+            showProcessingStatusInTemplateRow(templateId, `Error downloading: ${error.message}`, '#dc3545');
+        }
+    }
+
+    /**
+     * Package and publish a template
+     * Sets the template selection and navigates to the Package & Publish tab
+     */
+    async function packageAndPublishTemplate(templateName, rootMdFile) {
+        console.log(`📦 Package & Publish: ${templateName}/${rootMdFile}`);
+
+        try {
+            // Get the selected format for this template
+            const templateRow = document.querySelector(`tr[data-pub-name="${templateName}"]`);
+            const formatSelect = templateRow.querySelector('.publish-format-select');
+            const selectedFormat = formatSelect ? formatSelect.value : 'html';
+
+            // Set this template as the currently active one for template row processing
+            const selectedMdFile = `${templateName}/${rootMdFile}`;
+            savePublicationSelection(templateName, selectedMdFile, selectedFormat);
+            console.log(`📝 Template selection set for packaging: ${templateName} -> ${selectedMdFile}`);
+
+            // Check if template is already validated
+            if (!isTemplateValidated(selectedMdFile)) {
+                console.log('⚠️ Template not validated yet. Must validate before packaging.');
+                alert(`Template "${templateName}" must be tested and validated before packaging. Please click "Test Publish" first.`);
+                return;
+            }
+
+            console.log('✅ Template already validated, proceeding to Package & Publish tab');
+
+            // Store template data for Package & Publish tab (same as moveToPackagePublish)
+            window.lastSelectedPublication = {
+                name: templateName,
+                publicationName: templateName,
+                markdownFile: selectedMdFile,
+                format: selectedFormat
+            };
+
+            // Navigate to Package & Publish tab using existing function
+            moveToPackagePublish();
+
+        } catch (error) {
+            console.error('Package & Publish template error:', error);
+            alert(`Error accessing Package & Publish: ${error.message}`);
+        }
+    }
+
+    /**
+     * Update Package & Publish button state based on HTML/PDF file existence
+     */
+    /**
+     * Check if a specific format file exists for a template
+     * @param {string} templateFolder - Template folder name
+     * @param {string} baseFilename - Base filename without extension
+     * @param {string} format - File format (html, pdf, docx)
+     * @returns {Promise<boolean>} - True if file exists
+     */
+    async function checkTemplateFileExists(templateFolder, baseFilename, format) {
+        const userId = window.HOA_CONFIG?.session?.uid || window.HOA_CONFIG?.session?.authorId || getAuthorID() || '1';
+        const templatePath = templateFolder.replace(/^templates\//, '');
+
+        const formData = new FormData();
+        formData.append('action', 'getFileList');
+        formData.append('assn_ID', userId);
+        formData.append('pathFile', templatePath);
+
+        try {
+            const response = await fetch('/docs_factory/utilities/file_functions.php', {
+                method: 'POST',
+                body: formData
+            });
+
+            const result = await response.json();
+
+            if (result.error || !result.files || !Array.isArray(result.files)) {
+                return false;
+            }
+
+            const targetFile = `${baseFilename}.${format}`;
+            const fileExists = result.files.some(file => file.name === targetFile && !file.isDir);
+
+            console.log(`🔍 File check for ${targetFile}: ${fileExists ? 'EXISTS' : 'NOT FOUND'}`);
+            return fileExists;
+        } catch (error) {
+            console.error(`Error checking file existence:`, error);
+            return false;
+        }
+    }
+
+    /**
+     * Update Preview and Download button states based on selected format file existence
+     */
+    async function updatePreviewDownloadButtonStates(templateId) {
+        const previewBtn = document.getElementById(`preview_${templateId}`);
+        const downloadBtn = document.getElementById(`download_${templateId}`);
+
+        if (!previewBtn || !downloadBtn) return;
+
+        // Get template information from the row
+        const templateRow = previewBtn.closest('tr');
+        const publicationName = templateRow.getAttribute('data-pub-name');
+        const rootMdFile = templateRow.getAttribute('data-selected-md-file');
+        const formatSelect = templateRow.querySelector('.publish-format-select');
+        const selectedFormat = formatSelect ? formatSelect.value : 'html';
+
+        // Extract folder and filename
+        let templateFolder = publicationName;
+        if (rootMdFile && rootMdFile.includes('/')) {
+            const cleanPath = rootMdFile.startsWith('templates/') ? rootMdFile.substring('templates/'.length) : rootMdFile;
+            const folderPart = cleanPath.substring(0, cleanPath.lastIndexOf('/'));
+            templateFolder = folderPart || publicationName;
+        }
+
+        const baseFilename = rootMdFile.replace(/\.md$/i, '').split('/').pop();
+
+        try {
+            const fileExists = await checkTemplateFileExists(templateFolder, baseFilename, selectedFormat);
+
+            // Update both buttons
+            [previewBtn, downloadBtn].forEach(btn => {
+                btn.disabled = !fileExists;
+
+                if (fileExists) {
+                    btn.style.opacity = '1';
+                    btn.style.cursor = 'pointer';
+                } else {
+                    btn.style.opacity = '0.5';
+                    btn.style.cursor = 'not-allowed';
+                }
+            });
+
+            // Update tooltips
+            const tooltipText = fileExists ?
+                `${selectedFormat.toUpperCase()} file is available` :
+                `No ${selectedFormat.toUpperCase()} file exists. Click Test Publish to generate it.`;
+
+            $(previewBtn).attr('data-original-title', tooltipText).tooltip('dispose').tooltip({
+                trigger: 'hover',
+                delay: {
+                    "show": 1000,
+                    "hide": 100
+                }
+            });
+
+            $(downloadBtn).attr('data-original-title', tooltipText).tooltip('dispose').tooltip({
+                trigger: 'hover',
+                delay: {
+                    "show": 1000,
+                    "hide": 100
+                }
+            });
+
+            console.log(`👁️ Preview/Download buttons for ${publicationName} (${selectedFormat}): ${fileExists ? 'enabled' : 'disabled'}`);
+        } catch (error) {
+            console.error(`Error updating preview/download buttons for ${publicationName}:`, error);
+            previewBtn.disabled = true;
+            downloadBtn.disabled = true;
+        }
+    }
+
+    async function updatePackagePublishButtonState(templateId) {
+        const packageBtn = document.getElementById(`package_${templateId}`);
+        if (!packageBtn) return;
+
+        // Get template information from the row
+        const templateRow = packageBtn.closest('tr');
+        const publicationName = templateRow.getAttribute('data-pub-name');
+        const rootMdFile = templateRow.getAttribute('data-selected-md-file');
+
+        // Extract folder and filename
+        let templateFolder = publicationName;
+        if (rootMdFile && rootMdFile.includes('/')) {
+            const cleanPath = rootMdFile.startsWith('templates/') ? rootMdFile.substring('templates/'.length) : rootMdFile;
+            const folderPart = cleanPath.substring(0, cleanPath.lastIndexOf('/'));
+            templateFolder = folderPart || publicationName;
+        }
+
+        const baseFilename = rootMdFile.replace(/\.md$/i, '').split('/').pop();
+
+        try {
+            const [hasHtml, hasPdf] = await checkTemplateFiles(templateFolder, baseFilename);
+
+            // Enable button only if both HTML and PDF exist
+            const shouldEnable = hasHtml && hasPdf;
+            packageBtn.disabled = !shouldEnable;
+
+            // Update button appearance when disabled
+            if (shouldEnable) {
+                packageBtn.style.opacity = '1';
+                packageBtn.style.cursor = 'pointer';
+            } else {
+                packageBtn.style.opacity = '0.5';
+                packageBtn.style.cursor = 'not-allowed';
+            }
+
+            // Update Bootstrap tooltip with standard delay configuration
+            const tooltipText = shouldEnable ?
+                'Package this template for publication' :
+                'Once you have successfully Test Published for both HTML and PDF formats, this button will be enabled';
+
+            $(packageBtn).attr('data-original-title', tooltipText).tooltip('dispose').tooltip({
+                trigger: 'hover',
+                delay: {
+                    "show": 1000,
+                    "hide": 100
+                }
+            });
+
+            console.log(`📦 Package & Publish button for ${publicationName}: ${shouldEnable ? 'enabled' : 'disabled'} (HTML=${hasHtml}, PDF=${hasPdf})`);
+        } catch (error) {
+            console.error(`Error checking files for ${publicationName}:`, error);
+            packageBtn.disabled = true;
+        }
+    }
+
+    /**
+     * Update all Package & Publish buttons after publications table loads
+     */
+    async function updateAllPackagePublishButtonStates() {
+        const packageButtons = document.querySelectorAll('[id^="package_"]');
+
+        for (const button of packageButtons) {
+            const templateId = button.id.replace('package_', '');
+            await updatePackagePublishButtonState(templateId);
+        }
+    }
+
+    /**
+     * Update all Preview/Download button states after publications table loads
+     */
+    async function updateAllPreviewDownloadButtonStates() {
+        const previewButtons = document.querySelectorAll('[id^="preview_"]');
+
+        for (const button of previewButtons) {
+            const templateId = button.id.replace('preview_', '');
+            await updatePreviewDownloadButtonStates(templateId);
+        }
+    }
+
+    /**
+     * Unified file not found error display in template row status div
+     * Handles both missing source templates and missing generated output files
+     * Mode-aware: different messages for author vs normal mode
+     * Context-aware: different styling/actions for source vs output files
+     * 
+     * @param {string} templateId - Sanitized template ID for DOM elements
+     * @param {string} fileType - 'source' for template .md file, or format like 'html'/'pdf'/'docx' for generated output
+     * @param {string} action - 'validate', 'preview', or 'download' - the action that failed
+     * @param {object} selectedTemplate - Template info object (for source file errors)
+     */
+    function showFileNotFoundInRow(templateId, fileType = 'source', action = 'validate', selectedTemplate = null) {
+        const statusDiv = document.getElementById(`template-status-${templateId}`);
+        if (!statusDiv) {
+            console.warn(`Status div not found for template ${templateId}`);
+            return;
+        }
+
+        const currentMode = getCurrentModeForStorage();
+        const publishButtonText = currentMode === 'author' ? 'Test Publish' : 'Publish';
+        const isSourceFile = (fileType === 'source');
+
+        if (isSourceFile) {
+            // SOURCE TEMPLATE FILE MISSING (validation error) - RED, more serious
+            const templateName = selectedTemplate?.publicationName || selectedTemplate?.selectedMdFile || templateId.replace(/_/g, ' ');
+
+            if (currentMode === 'author') {
+                statusDiv.innerHTML = `
+                    <div style="background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 15px; border-radius: 6px; color: #721c24;">
+                        <p style="margin: 0 0 10px 0; font-weight: bold;">📁 Template Source File Not Found</p>
+                        <p style="margin: 0 0 12px 0;">The template source file <strong>${templateName}.md</strong> could not be found.</p>
+                        <p style="margin: 0 0 8px 0; font-weight: bold;">Possible Causes:</p>
+                        <p style="margin: 0 0 4px 0;">• The template file was deleted or moved</p>
+                        <p style="margin: 0 0 4px 0;">• The file was renamed to a different name</p>
+                        <p style="margin: 0 0 12px 0;">• Multiple versions exist with different names</p>
+                        <p style="margin: 0 0 8px 0; font-weight: bold;">To Resolve:</p>
+                        <p style="margin: 0 0 8px 0;">Use the File Browser to locate and rename your template file, or create a new template with this name.</p>
+                        <div style="text-align: right;">
+                            <button onclick="browseTemplatesFromRow('${templateId}')" class="dialog-button" 
+                                    style="background: #007bff; border-color: #007bff; color: white; padding: 6px 12px; font-size: 13px;">
+                                📁 Browse Templates
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // Normal mode - source file missing
+                statusDiv.innerHTML = `
+                    <div style="background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 15px; border-radius: 6px; color: #721c24;">
+                        <p style="margin: 0 0 10px 0; font-weight: bold;">📁 Template File Not Found</p>
+                        <p style="margin: 0 0 12px 0;">The template named <strong>${templateName}.md</strong> could not be found.</p>
+                        <p style="margin: 0 0 8px 0; font-weight: bold;">What to do:</p>
+                        <p style="margin: 0 0 4px 0;">1. Click "Browse Templates" below to view your files</p>
+                        <p style="margin: 0 0 4px 0;">2. Check if the template was renamed</p>
+                        <p style="margin: 0;">3. Rename it back to <strong>${templateName}.md</strong> if needed</p>
+                        <div style="text-align: right; margin-top: 12px;">
+                            <button onclick="browseTemplatesFromRow('${templateId}')" class="dialog-button" 
+                                    style="background: #007bff; border-color: #007bff; color: white; padding: 6px 12px; font-size: 13px;">
+                                📁 Browse Templates
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+        } else {
+            // GENERATED OUTPUT FILE MISSING (preview/download error) - YELLOW, less serious
+            const formatUpper = fileType.toUpperCase();
+            const actionText = action === 'preview' ? 'Preview' : action === 'download' ? 'Download' : 'Access';
+            const templateName = templateId.replace(/_/g, ' ');
+            const filename = `${templateName}.${fileType}`;
+
+            if (currentMode === 'author') {
+                // Author mode: More detailed technical explanation
+                statusDiv.innerHTML = `
+                    <div style="background-color: #fff3cd; border: 1px solid #ffc107; padding: 15px; border-radius: 6px; color: #856404;">
+                        <p style="margin: 0 0 10px 0; font-weight: bold;">📄 ${formatUpper} File Not Found</p>
+                        <p style="margin: 0 0 12px 0;">The ${formatUpper} file <strong>${filename}</strong> is not available for ${actionText.toLowerCase()}.</p>
+                        <p style="margin: 0 0 8px 0; font-weight: bold;">Possible Causes:</p>
+                        <p style="margin: 0 0 4px 0;">• The file has not been generated yet</p>
+                        <p style="margin: 0 0 4px 0;">• The file was deleted or moved</p>
+                        <p style="margin: 0 0 12px 0;">• The document conversion process didn't complete successfully</p>
+                        <p style="margin: 0 0 8px 0; font-weight: bold;">To Resolve:</p>
+                        <p style="margin: 0;">Click the "${publishButtonText}" button above to generate a new ${formatUpper} file.</p>
+                    </div>
+                `;
+            } else {
+                // Normal mode: Simpler, action-focused message
+                statusDiv.innerHTML = `
+                    <div style="background-color: #fff3cd; border: 1px solid #ffc107; padding: 15px; border-radius: 6px; color: #856404;">
+                        <p style="margin: 0 0 10px 0; font-weight: bold;">📄 ${formatUpper} File Not Generated</p>
+                        <p style="margin: 0 0 12px 0;">No ${formatUpper} file has been generated yet for this document.</p>
+                        <p style="margin: 0 0 8px 0; font-weight: bold;">To generate the file:</p>
+                        <p style="margin: 0 0 4px 0;">1. Click the "${publishButtonText}" button above</p>
+                        <p style="margin: 0 0 4px 0;">2. Wait for the conversion to complete</p>
+                        <p style="margin: 0;">3. Then click ${actionText} again to view the document</p>
+                    </div>
+                `;
+            }
+        }
+
+        statusDiv.style.display = 'block';
+    }
+
+    /**
+     * Show validation errors in template row status div
+     */
+    function showValidationErrorsInTemplateRow(validationResult, templateId) {
+        const statusDiv = document.getElementById(`template-status-${templateId}`);
+        if (!statusDiv) {
+            console.warn(`Status div not found for template ${templateId}`);
+            return;
+        }
+
+        // Check if this is a file-not-found error
+        if (validationResult.errorType === 'file-not-found') {
+            // Extract template info from the validation result
+            const selectedTemplate = validationResult.selectedTemplate || {};
+            showFileNotFoundInRow(templateId, 'source', 'validate', selectedTemplate);
+            return;
+        }
+
+        let errorText = '⚠️ Template Validation Errors: ';
+        let hasErrors = false;
+
+        if (validationResult.includeErrors && validationResult.includeErrors.length > 0) {
+            errorText += `${validationResult.includeErrors.length} include error${validationResult.includeErrors.length > 1 ? 's' : ''}, `;
+            hasErrors = true;
+        }
+        if (validationResult.expressionErrors && validationResult.expressionErrors.length > 0) {
+            errorText += `${validationResult.expressionErrors.length} expression error${validationResult.expressionErrors.length > 1 ? 's' : ''}, `;
+            hasErrors = true;
+        }
+
+        if (hasErrors) {
+            errorText = errorText.replace(/, $/, '');
+
+            statusDiv.innerHTML = `
+                <div style="background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 15px; border-radius: 6px; color: #721c24;">
+                    <p style="margin: 0 0 15px 0; font-weight: bold;">⚠️ Template Validation Issues</p>
+                    <p style="margin: 0 0 15px 0;">The selected template has issues that must be resolved before documents can be generated.</p>
+                    <div style="text-align: right;">
+                        <button onclick="fixTemplateErrorsFromRow('${templateId}')" class="dialog-button" 
+                                style="background: #dc3545; border-color: #dc3545; color: white; padding: 6px 12px; font-size: 13px;">
+                            ↩️ Return to Editor to Fix Errors
+                        </button>
+                    </div>
+                </div>
+            `;
+            statusDiv.style.display = 'block';
+        } else {
+            clearTemplateRowStatus(templateId);
+        }
+    }
+
+    /**
+     * Show validation success in template row status div
+     */
+    function showValidationSuccessInTemplateRow(templateId) {
+        const statusDiv = document.getElementById(`template-status-${templateId}`);
+        if (!statusDiv) {
+            console.warn(`Status div not found for template ${templateId}`);
+            return;
+        }
+
+        statusDiv.innerHTML = `<span style="color: #5cb85c; font-weight: bold;">✅ Template validation passed</span>`;
+        statusDiv.style.display = 'block';
+    }
+
+    /**
+     * Show processing status in template row status div
+     */
+    function showProcessingStatusInTemplateRow(templateId, message, color = '#007bff') {
+        const statusDiv = document.getElementById(`template-status-${templateId}`);
+        if (statusDiv) {
+            statusDiv.innerHTML = `<span style="color: ${color};">${message}</span>`;
+            statusDiv.style.display = 'block';
+            statusDiv.style.textAlign = 'right'; // Right-justify to appear near buttons
+
+            // Scroll to ensure status message is visible, especially for last template in table
+            setTimeout(() => {
+                const templateRow = statusDiv.closest('tr');
+                if (templateRow) {
+                    const rowRect = templateRow.getBoundingClientRect();
+                    const viewportHeight = window.innerHeight;
+
+                    // Check if the bottom of the row is outside the viewport
+                    if (rowRect.bottom > viewportHeight) {
+                        // Scroll the row into view, aligned to the bottom with some padding
+                        templateRow.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'end',
+                            inline: 'nearest'
+                        });
+                    }
+                }
+            }, 100); // Small delay to ensure status message is rendered before scrolling
+        }
+    }
+
+    /**
+     * Clear template row status div
+     */
+    function clearTemplateRowStatus(templateId) {
+        const statusDiv = document.getElementById(`template-status-${templateId}`);
+        if (statusDiv) {
+            statusDiv.innerHTML = '';
+            statusDiv.style.display = 'none';
+        }
+    }
+
+    /**
+     * Handle Browse Templates button click from template row
+     */
+    function browseTemplatesFromRow(templateId) {
+        console.log('📁 Browse Templates button clicked from template row:', templateId);
+
+        // Navigate to Create Templates tab first
+        console.log('🔄 Switching to Create Templates tab...');
+        activateCollapsible('edit');
+
+        // Clear the template row status
+        clearTemplateRowStatus(templateId);
+
+        // Get the template directory from the table row data
+        const templateRow = document.querySelector(`tr[data-template-id="${templateId}"]`);
+        let templateDirectory = 'templates/'; // Default fallback
+
+        console.log('🔍 Looking for template row with templateId:', templateId);
+        console.log('🔍 Template row found:', !!templateRow);
+
+        if (templateRow) {
+            const pubName = templateRow.getAttribute('data-pub-name');
+            const selectedMdFile = templateRow.getAttribute('data-selected-md-file');
+            console.log('🔍 Publication name from row:', pubName);
+            console.log('🔍 Selected MD file from row:', selectedMdFile);
+
+            if (pubName) {
+                // Use the publication name as the template directory
+                templateDirectory = `templates/${pubName}/`;
+                console.log('📂 Using publication name for directory:', pubName, '->', templateDirectory);
+            } else if (selectedMdFile && selectedMdFile.includes('/')) {
+                // Fallback: try to extract directory from full path if available
+                const pathParts = selectedMdFile.split('/');
+                if (pathParts.length > 1) {
+                    const templateFolder = pathParts[0];
+                    templateDirectory = `templates/${templateFolder}/`;
+                    console.log('📂 Extracted template directory from path:', selectedMdFile, '->', templateDirectory);
+                }
+            } else {
+                console.log('⚠️ Could not determine template directory from row data');
+            }
+        } else {
+            console.log('⚠️ Template row not found, checking all rows...');
+            const allRows = document.querySelectorAll('#publish_publications_table tr[data-template-id]');
+            console.log('🔍 All template rows found:', allRows.length);
+            allRows.forEach((row, index) => {
+                console.log(`  Row ${index}: template-id="${row.getAttribute('data-template-id')}", pub-name="${row.getAttribute('data-pub-name')}"`);
+            });
+        }
+
+        // Wait for tab to fully load and initialize, then trigger File > Open
+        const waitForEditorAndOpenBrowser = async (attempt = 1) => {
+            console.log(`📂 Attempt ${attempt}: Checking if editor is ready and opening file browser...`);
+
+            // Check if editor is properly initialized
+            const editorReady = document.querySelector('#editor-container, .CodeMirror, #edit-content') &&
+                typeof openFileBrowser === 'function';
+
+            if (!editorReady && attempt < 5) {
+                console.log(`⏳ Editor not ready yet (attempt ${attempt}), waiting longer...`);
+                setTimeout(() => waitForEditorAndOpenBrowser(attempt + 1), 1000);
+                return;
+            }
+
+            if (editorReady) {
+                console.log('✅ Editor ready, opening file browser...');
+                try {
+                    // Get the correct assn_ID for author mode
+                    const assn_ID = (typeof getAuthorID === 'function') ? getAuthorID() : null;
+
+                    if (!assn_ID) {
+                        console.error('❌ Author ID not available for file browser');
+                        showDialog('Author ID Required', 'You must be a registered author to manage files in author mode.', [{
+                            text: 'OK',
+                            className: 'btn btn-primary',
+                            onclick: 'closeDialog()'
+                        }]);
+                        return;
+                    }
+                    console.log('📂 Opening file browser with assn_ID:', assn_ID, 'path:', templateDirectory);
+
+                    // Call openFileBrowser with proper parameters: assn_ID, path, selectedFile, mode
+                    openFileBrowser(assn_ID, templateDirectory, null, 'browse');
+                    console.log('✅ File browser opened successfully to template directory');
+                } catch (error) {
+                    console.error('❌ Error opening file browser:', error);
+                }
+            } else {
+                console.warn(`⚠️ Editor still not ready after ${attempt} attempts`);
+            }
+        };
+
+        setTimeout(waitForEditorAndOpenBrowser, 500);
+    }
+
+    /**
+     * Handle Fix Template Errors button click from template row
+     */
+    function fixTemplateErrorsFromRow(templateId) {
+        console.log('🔧 Fix Template Errors button clicked from template row:', templateId);
+
+        // Clear the template row status
+        clearTemplateRowStatus(templateId);
+
+        // Call the existing fixTemplateErrors function which handles the editor navigation
+        if (typeof fixTemplateErrors === 'function') {
+            console.log('✅ About to call fixTemplateErrors...');
+            fixTemplateErrors();
+            console.log('✅ fixTemplateErrors() call completed');
+        } else {
+            console.error('❌ fixTemplateErrors function not found!');
+        }
+    }
+
+    /**
+     * Show validation errors in status div (legacy function maintained for compatibility)
+     */
+    function showValidationErrorsInStatusDiv(validationResult, statusDiv) {
+        let errorText = 'Errors: ';
+        if (validationResult.includeErrors && validationResult.includeErrors.length > 0) {
+            errorText += `${validationResult.includeErrors.length} include, `;
+        }
+        if (validationResult.expressionErrors && validationResult.expressionErrors.length > 0) {
+            errorText += `${validationResult.expressionErrors.length} expression, `;
+        }
+        statusDiv.textContent = errorText.replace(/, $/, '');
+    }
+</script>
+
+<div id="app" class="b-container">
+    <!-- Test Profile Selection (Author Mode Only) - DEPRECATED: Now using global selector bar -->
+    <div id="testProfileSection" class="test-profile-section" style="display: none !important;">
+        <!-- Hidden: Global profile selector bar now handles profile selection -->
+    </div>
+
+    <div id="publish_publications_table" style="padding-top: 15px; text-align:center;">
+        <!-- Table will be inserted here by JavaScript -->
+    </div>
+
+    <div id="yamlEditorControlsContainer">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+            <h5 style="margin: 0;">Publication Properties <span id="format_properties"></span></h5>
+            <button id="autofillButton" class="dialog-button"
+                data-toggle="tooltip"
+                data-placement="left"
+                style="display: none;"
+                title="Automatically enter information from your user registration"
+                onclick="autofillFromUserInfo()">
+                Autofill
+            </button>
+        </div>
+        <p style="font-size: 0.9em;">Not all properties are available for some formats</p>
+        <div style="float:left; width: 500px; max-width: 100%; margin-right: 20px;">
+            <label for="yamlTitle" class="yaml-label">Title:</label>
+            <input type="text" id="yamlTitle" class="yaml-input"
+                data-toggle="tooltip"
+                data-placement="right"
+
+                title="The main title that will appear on the document">
+        </div>
+        <div style="float:left; width: 500px; max-width: 100%; margin-right: 20px;">
+            <label for="yamlSubtitle" class="yaml-label">Subtitle:</label>
+            <input type="text" id="yamlSubtitle" class="yaml-input"
+                data-toggle="tooltip"
+                data-placement="right"
+
+                title="Optional subtitle that appears below the main title">
+        </div>
+        <div style="float:left; width: 500px; max-width: 100%; margin-right: 20px; overflow: visible;">
+            <label for="yamlDescription" class="yaml-label">Description:</label>
+            <textarea id="yamlDescription"
+                rows="4"
+                style="resize: both !important; height: auto; min-height: 80px; width: 100%; min-width: 100%; max-width: calc(100vw - 220px) !important; padding: 0px 5px 5px 5px; margin-bottom: 5px; font-size: 16px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; float: none !important; position: relative;"
+                data-toggle="tooltip"
+                data-placement="right"
+
+                title="Short description of document (less than 100 words)"></textarea>
+        </div>
+        <div style=" float:left; width: 250px; margin-right: 20px;">
+            <label for="yamlAuthor" class="yaml-label">Author:</label>
+            <input type="text" id="yamlAuthor" class="yaml-input"
+                data-toggle="tooltip"
+                data-placement="right"
+
+                title="Author name(s) to appear on the document">
+        </div>
+        <div style="float:left; width: 120px; margin-right: 20px;">
+            <label for="yamlAuthorPrefix" class="yaml-label">Prefix:</label>
+            <input type="text" id="yamlAuthorPrefix" class="yaml-input"
+                data-toggle="tooltip"
+                data-placement="right"
+
+                title="Author title/prefix (e.g., Dr., Prof., Mr., Ms.)">
+        </div>
+        <div style="float:left; width: 150px; margin-right: 20px;">
+            <label for="yamlAuthorSuffix" class="yaml-label">Credentials:</label>
+            <input type="text" id="yamlAuthorSuffix" class="yaml-input"
+                data-toggle="tooltip"
+                data-placement="right"
+
+                title="Author credentials/suffix (e.g., PhD, JD, CPA)">
+        </div>
+        <div style="float:left; width: 200px; margin-right: 20px;">
+            <label for="yamlAuthorPosition" class="yaml-label">Position:</label>
+            <input type="text" id="yamlAuthorPosition" class="yaml-input"
+                data-toggle="tooltip"
+                data-placement="right"
+
+                title="Author position/title (e.g., Senior Partner, Director)">
+        </div>
+        <div style="float:left; width: 250px; margin-right: 20px;">
+            <label for="yamlAuthorOrganization" class="yaml-label">Organization:</label>
+            <input type="text" id="yamlAuthorOrganization" class="yaml-input"
+                data-toggle="tooltip"
+                data-placement="right"
+
+                title="Author organization/company name">
+        </div>
+        <div style="float:left; width: 100%; margin-right: 20px; clear:left;">
+            <label for="yamlAuthorPreview" class="yaml-label">Author Display Preview:</label>
+            <input type="text" id="yamlAuthorPreview" class="yaml-input" readonly
+                style="background-color: #f5f5f5; color: #666; font-style: italic;"
+                data-toggle="tooltip"
+                data-placement="right"
+
+                title="Preview of how the author information will appear in the published document">
+        </div>
+        <div style="float:left; width: 230px; margin-right: 20px;">
+            <label for="yamlDate" class="yaml-label">Date:</label>
+            <input type="text" id="yamlDate" class="yaml-input" placeholder="Date"
+                data-toggle="tooltip"
+                data-placement="right"
+
+                title="Publication date (YYYY-MM-DD format recommended)">
+        </div>
+        <!--         <div style="float:left; width:auto; margin-right: 20px; text-align:center; clear:left">
+            <label for="yamlTitlePage" class="yaml-label">Title Page:</label>
+            <input type="checkbox" id="yamlTitlePage" class="yaml-checkbox-input" style="transform: scale(1.5)" title="Whether to include a dedicated title page">
+        </div>
+ -->
+        <div style="float:left; width: auto; margin-right: 20px; text-align:center">
+            <label for="yamlToc" class="yaml-label">Table of Contents:</label>
+            <input type="checkbox" id="yamlToc" class="yaml-checkbox-input yaml-checkbox-enhanced master-control" style="transform: scale(1.2)"
+                data-toggle="tooltip"
+                data-placement="right"
+
+                title="Include a table of contents in the document">
+        </div>
+        <div style="float:left; width: auto; margin-right: 20px; text-align:center">
+            <label for="yamlTocSeparate" class="yaml-label">Separate Page:</label>
+            <input type="checkbox" id="yamlTocSeparate" class="yaml-checkbox-input yaml-checkbox-enhanced" style="transform: scale(1.2)"
+                data-toggle="tooltip"
+                data-placement="right"
+
+                title="Put table of contents on its own page">
+        </div>
+        <div style="float:left; width: auto; margin-right: 20px;">
+            <label for="yamlTocLevels" class="yaml-label">Levels:</label>
+            <select id="yamlTocLevels" class="yaml-checkbox-input" default="3"
+                data-toggle="tooltip"
+                data-placement="right"
+
+                title="Maximum heading level to include in table of contents (1=H1 only, 2=H1+H2, etc.)">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3" selected>3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+            </select>
+        </div>
+        <div style="float:left; width: auto; margin-right: 20px; text-align:center">
+            <label for="yamlTocFloat" class="yaml-label">Floating TOC:</label>
+            <input type="checkbox" id="yamlTocFloat" class="yaml-checkbox-input yaml-checkbox-enhanced" style="transform: scale(1.2)"
+                data-toggle="tooltip"
+                data-placement="right"
+
+                title="Make table of contents float on the side (HTML format only)">
+        </div>
+        <div style="float:left; width: auto; margin-right: 20px; text-align:center; clear:left">
+            <label for="yamlSectionNumbering" class="yaml-label">Section Numbering:</label>
+            <input type="checkbox" id="yamlSectionNumbering" class="yaml-checkbox-input yaml-checkbox-enhanced master-control" style="transform: scale(1.2)"
+                data-toggle="tooltip"
+                data-placement="right"
+
+                title="Add automatic section numbering to headings">
+        </div>
+        <div style="float:left; width: auto; margin-right: 20px; text-align:center">
+            <label for="sectionHdgLabel" class="yaml-label">Sec. Preface:</label>
+            <input type="text" id="sectionHdgLabel" class="yaml-input" value="Section" style="width: 100px;"
+                data-toggle="tooltip"
+                data-placement="right"
+
+                title="Text that appears before section numbers (e.g., 'Section', 'Article', 'Chapter', 'Appendix', etc.) NOTE: Word has its own numbering system you can set within Word, so this cannot be used for Word documents.">
+        </div>
+        <!--         <div style="float:left; width: auto; margin-right: 20px; text-align:center">
+            <label for="sectionHdgSep" class="yaml-label">Separator:</label>
+            <select id="sectionHdgSep" class="yaml-input" style="width: 80px;" 
+                data-toggle="tooltip" 
+                data-placement="right" 
+                
+                title="Separator between preface and section number">
+                <option value=":">:</option>
+                <option value=":_">:_</option>
+                <option value="--">--</option>
+                <option value="_--_">_--_</option>
+            </select>
+        </div>
+ -->
+        <div style=" float:left; width: 60px; margin-right: 20px; text-align:center">
+            <label for="sectionHdgSep" class="yaml-label">Separator:</label>
+            <input type="text" id="sectionHdgSep" class="yaml-input"
+                data-toggle="tooltip"
+                data-placement="right"
+
+                title='Separator between preface and section number. A backslash followed by an underscore ("\_") represents a space character. Two hyphens ("--") represent an em-dash. Example separators include  ":\_", "\_--\_", "--", etc. NOTE: Word has its own numbering/heading system you can set within Word, so this cannot be used for Word documents.' value="\_--\_">
+        </div>
+
+        <div style="float:left; width: auto; margin-right: 20px; text-align:center">
+            <label for="sectionHdgSize" class="yaml-label">Preface Size:</label>
+            <select id="sectionHdgSize" class="yaml-input" style="width: 100px;"
+                data-toggle="tooltip"
+                data-placement="right"
+
+                title="Size of the section preface text. NOTE: Word has its own numbering/heading system you can set within Word, so this cannot be used for Word documents.">
+                <option value="tiny">tiny</option>
+                <option value="smaller">smaller</option>
+                <option value="small">small</option>
+                <option value="normal" selected>normal</option>
+                <option value="large">large</option>
+                <option value="larger">larger</option>
+                <option value="huge">huge</option>
+            </select>
+        </div>
+        <div style="float:left; width: auto; margin-right: 20px; text-align:center">
+            <label for="sectionHdgStyle" class="yaml-label">Preface Style:</label>
+            <select id="sectionHdgStyle" class="yaml-input" style="width: 100px;"
+                data-toggle="tooltip"
+                data-placement="right"
+
+                title="Style of the section preface text. NOTE: Word has its own numbering/heading system you can set within Word, so this cannot be used for Word documents.">
+                <option value="plain">plain</option>
+                <option value="normal" selected>normal</option>
+                <option value="italic">italic</option>
+                <option value="bold">bold</option>
+                <option value="oblique">oblique</option>
+                <option value="bold-oblique">bold-oblique</option>
+                <option value="bold-italic">bold-italic</option>
+            </select>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- <div style="clear: both;"></div> Clear the float -->
+
+    <!-- Working animation and error messages - separate container for proper CSS control -->
+    <div id="conversion-status-anchor" style="margin-top: 10px;">
+        <div style="display: flex; align-items: center; justify-content: flex-end; gap: 10px;">
+            <div id="working_text"></div>
+            <div id="working_animation" class="working-animation"><img src="<?php echo $url_path_kit_images ?>processing.gif" width="35px"></div>
+        </div>
+        <span id="publish_pubGenErrMsg" class="error" style="text-align: right; display: block; margin-top: 5px;"></span>
+    </div>
+
+    <!-- Template Validation Error Display (Author Mode Only) -->
+    <div id="validationErrorSection" style="display: none; margin-top: 20px;">
+        <div class="alert alert-danger" style="background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 20px; border-radius: 8px; margin: 15px 0;">
+            <h4 id="validationErrorTitle" style="color: #721c24; margin-bottom: 15px;">⚠️ Template Issue Detected</h4>
+            <p id="validationErrorDescription" style="color: #721c24; margin-bottom: 15px;">
+                The selected template has issues that must be resolved before documents can be generated.
+            </p>
+            <div id="validationErrorContent" style="margin-bottom: 20px;">
+                <!-- Error details populated by JavaScript -->
+            </div>
+            <div style="text-align: center; border-top: 1px solid #f5c6cb; padding-top: 15px;">
+                <button id="fixTemplateErrorsButton" onclick="
+                    console.log('🔧 Fix Errors Button clicked!'); 
+                    console.log('🔍 Current validation error context:', window.currentValidationError);
+                    console.log('🔍 Function availability:', typeof fixTemplateErrors, typeof window.fixTemplateErrors); 
+                    
+                    try { 
+                        if (typeof fixTemplateErrors === 'function') { 
+                            console.log('✅ About to call fixTemplateErrors...'); 
+                            fixTemplateErrors(); 
+                            console.log('✅ fixTemplateErrors() call completed');
+                        } else { 
+                            console.error('❌ fixTemplateErrors function not found!');
+                            alert('fixTemplateErrors function not found! Check console for details.'); 
+                        } 
+                    } catch(e) { 
+                        console.error('❌ Error calling fixTemplateErrors:', e); 
+                        alert('Error calling fixTemplateErrors: ' + e.message + '\nCheck console for details.'); 
+                    }
+                " class="dialog-button"
+                    style="background: #dc3545; border-color: #dc3545; color: white; padding: 8px 16px;">
+                    ↩️ Return to Editor to Fix Errors
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div>
+</div>
+</body>
+
+</html>

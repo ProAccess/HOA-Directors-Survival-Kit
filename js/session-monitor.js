@@ -1,0 +1,163 @@
+/**
+ * Session Timeout Monitor
+ * Automatically redirects to logout page when session expires
+ */
+
+class SessionMonitor {
+    constructor(options = {}) {
+        this.checkInterval = options.checkInterval || 60000; // Check every minute
+        this.logoutUrl = options.logoutUrl || '/pages/logout.php';
+        this.warningTime = options.warningTime || 300000; // Warn 5 minutes before expiry
+        this.sessionTimeout = options.sessionTimeout || 7200000; // 2 hours in ms
+
+        this.lastActivity = Date.now();
+        this.warningShown = false;
+        this.intervalId = null;
+
+        this.init();
+    }
+
+    init() {
+        // Start monitoring
+        this.startMonitoring();
+
+        // Track user activity
+        this.trackActivity();
+
+        console.log('Session monitor initialized with', this.sessionTimeout / 1000 / 60, 'minute timeout');
+    }
+
+    startMonitoring() {
+        this.intervalId = setInterval(() => {
+            this.checkSession();
+        }, this.checkInterval);
+    }
+
+    trackActivity() {
+        // Track user interactions to reset timeout
+        const events = ['mousedown', 'mousemove', 'keypress', 'scroll', 'touchstart', 'click'];
+
+        events.forEach(event => {
+            document.addEventListener(event, () => {
+                this.lastActivity = Date.now();
+                this.warningShown = false;
+            }, true);
+        });
+    }
+
+    async checkSession() {
+        const timeElapsed = Date.now() - this.lastActivity;
+        const timeRemaining = this.sessionTimeout - timeElapsed;
+
+        // Show warning if close to expiry
+        if (timeRemaining <= this.warningTime && !this.warningShown) {
+            this.showExpiryWarning(Math.ceil(timeRemaining / 1000 / 60));
+            this.warningShown = true;
+        }
+
+        // Check server-side session status
+        if (timeElapsed >= this.sessionTimeout) {
+            await this.checkServerSession();
+        }
+    }
+
+    async checkServerSession() {
+        try {
+            const response = await fetch('/check_session.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ check: 'session' })
+            });
+
+            const result = await response.json();
+
+            if (!result.valid) {
+                console.log('Session expired, redirecting to logout...');
+                this.logout();
+            }
+        } catch (error) {
+            console.error('Session check failed:', error);
+            // On error, assume session expired for security
+            this.logout();
+        }
+    }
+
+    showExpiryWarning(minutesRemaining) {
+        const self = this; // Capture context for button handlers
+
+        if (typeof showDialog === 'function') {
+            // Use existing dialog system
+            showDialog({
+                title: 'Session Expiring Soon',
+                message: `
+                    <div style="text-align: center; padding: 20px;">
+                        <p><strong>Your session will expire in ${minutesRemaining} minute(s).</strong></p>
+                        <p>Any unsaved work will be lost.</p>
+                        <p>Continue working to extend your session, or save your work now.</p>
+                    </div>
+                `,
+                buttons: [
+                    {
+                        text: 'Continue Working',
+                        class: 'btn-primary',
+                        onclick: function () {
+                            self.lastActivity = Date.now();
+                            self.warningShown = false;
+                            if (typeof closeDialog === 'function') {
+                                closeDialog();
+                            }
+                        }
+                    },
+                    {
+                        text: 'Logout Now',
+                        class: 'btn-secondary',
+                        onclick: function () {
+                            if (typeof closeDialog === 'function') {
+                                closeDialog();
+                            }
+                            self.logout();
+                        }
+                    }
+                ]
+            });
+        } else {
+            // Fallback to alert
+            const continueWorking = confirm(`Your session will expire in ${minutesRemaining} minute(s). Click OK to continue working, or Cancel to logout now.`);
+            if (continueWorking) {
+                this.lastActivity = Date.now();
+                this.warningShown = false;
+            } else {
+                this.logout();
+            }
+        }
+    }
+
+    logout() {
+        // Clear monitoring
+        if (this.intervalId) {
+            clearInterval(this.intervalId);
+        }
+
+        console.log('Redirecting to logout page...');
+        window.location.href = this.logoutUrl;
+    }
+
+    destroy() {
+        if (this.intervalId) {
+            clearInterval(this.intervalId);
+        }
+    }
+}
+
+// Auto-initialize when DOM is ready
+document.addEventListener('DOMContentLoaded', function () {
+    // Only initialize if user is logged in
+    if (typeof HOA_CONFIG !== 'undefined' && HOA_CONFIG.session && HOA_CONFIG.session.isLoggedIn) {
+        window.sessionMonitor = new SessionMonitor({
+            sessionTimeout: (HOA_CONFIG.timeouts?.session_timeout || 7200) * 1000, // Convert to ms
+            logoutUrl: '/pages/logout.php'
+        });
+    }
+});

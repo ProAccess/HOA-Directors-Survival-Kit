@@ -43,4 +43,39 @@ _Archived items/
  copy.*
 /.Rhistory
 .Rmd
-~$*
+~$*.*
+*deprecated*.*
+
+# Additional patterns for test and copy files
+*copy*.php
+*copy*.html
+*copy*.lua
+*copy*.yaml
+*copy*.json
+*copy*.csv
+*copy*.md
+*copy*.docx
+* copy.*
+*exper*.php
+*nocopy*/
+Debug*.txt
+.vscode/
+_notes/
+
+# All .DS_Store files recursively
+**/.DS_Store
+
+# Backup and temporary files
+*.backup
+*.bak
+*.tmp
+~*
+
+# User data directories
+website/docs_factory/userfiles/*/documents/
+website/docs_factory/userfiles/*/Profile_*.json
+
+# Generated/compiled files
+*.Rhistory
+*_files/
+html_dependencies_*

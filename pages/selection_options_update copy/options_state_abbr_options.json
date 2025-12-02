@@ -1,0 +1,1124 @@
+{
+    "AK": {
+        "option_labels": [
+            "Alaska",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "AL": {
+        "option_labels": [
+            "Alabama",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "AR": {
+        "option_labels": [
+            "Arkansas",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "AZ": {
+        "option_labels": [
+            "Arizona",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "CA": {
+        "option_labels": [
+            "California",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "CO": {
+        "option_labels": [
+            "Colorado",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "CT": {
+        "option_labels": [
+            "Connecticut",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "DC": {
+        "option_labels": [
+            "District of Columbia",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "DE": {
+        "option_labels": [
+            "Delaware",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "FL": {
+        "option_labels": [
+            "Florida",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "GA": {
+        "option_labels": [
+            "Georgia",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "HI": {
+        "option_labels": [
+            "Hawaii",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "IA": {
+        "option_labels": [
+            "Iowa",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "ID": {
+        "option_labels": [
+            "Idaho",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "IL": {
+        "option_labels": [
+            "Illinois",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "IN": {
+        "option_labels": [
+            "Indiana",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "KS": {
+        "option_labels": [
+            "Kansas",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "KY": {
+        "option_labels": [
+            "Kentucky",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "LA": {
+        "option_labels": [
+            "Louisiana",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "MA": {
+        "option_labels": [
+            "Massachusetts",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "MD": {
+        "option_labels": [
+            "Maryland",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "ME": {
+        "option_labels": [
+            "Maine",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "MI": {
+        "option_labels": [
+            "Michigan",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "MN": {
+        "option_labels": [
+            "Minnesota",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "MO": {
+        "option_labels": [
+            "Missouri",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "MS": {
+        "option_labels": [
+            "Mississippi",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "MT": {
+        "option_labels": [
+            "Montana",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "NC": {
+        "option_labels": [
+            "North Carolina",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "ND": {
+        "option_labels": [
+            "North Dakota",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "NE": {
+        "option_labels": [
+            "Nebraska",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "NH": {
+        "option_labels": [
+            "New Hampshire",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "NJ": {
+        "option_labels": [
+            "New Jersey",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "NM": {
+        "option_labels": [
+            "New Mexico",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "NV": {
+        "option_labels": [
+            "Nevada",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "NY": {
+        "option_labels": [
+            "New York",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "OH": {
+        "option_labels": [
+            "Ohio",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "OK": {
+        "option_labels": [
+            "Oklahoma",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "OR": {
+        "option_labels": [
+            "Oregon",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "PA": {
+        "option_labels": [
+            "Pennsylvania",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "RI": {
+        "option_labels": [
+            "Rhode Island",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "SC": {
+        "option_labels": [
+            "South Carolina",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "SD": {
+        "option_labels": [
+            "South Dakota",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "TN": {
+        "option_labels": [
+            "Tennessee",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "TX": {
+        "option_labels": [
+            "Texas",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "UT": {
+        "option_labels": [
+            "Utah",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "VA": {
+        "option_labels": [
+            "Virginia",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "VT": {
+        "option_labels": [
+            "Vermont",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "WA": {
+        "option_labels": [
+            "Washington",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "WI": {
+        "option_labels": [
+            "Wisconsin",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "WV": {
+        "option_labels": [
+            "West Virginia",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+    "WY": {
+        "option_labels": [
+            "Wyoming",
+            "${_column[1]} - ${_column[2]}"
+        ],
+        "auto_fills": [
+               {
+                "source_column": 2,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 1,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "0",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+
+}
