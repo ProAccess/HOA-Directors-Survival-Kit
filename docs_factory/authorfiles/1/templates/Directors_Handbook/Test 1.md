@@ -1,11 +1,11 @@
 {requireOnce("calculated_values.md")}
-
+Now
 ## {formal_name}
 
 ##### You are an author of this handbook
 
 This is a living document. So that we can build upon what we’ve learned rather than keep reinventing the wheel, as a Board member you are encouraged to write-in additions and changes as you learn new lessons. Periodically, please give a copy of your suggested changes to the President or other designated editor for consideration of integrating into an updated version of this document. Text for this handbook is in a computer file so it is easily changed.
-Now is the time
+
 ##### You are responsible for maintaining your Director’s Binder
 
 While serving on the Board, please place final versions of policies and important resolutions into the *Policies* section after they are passed to ensure they become part of our permanent record and observed by future Boards. Please *, do not* file other documents of a transient nature into the binder, such as minutes, agendas or manager’s reports. Our {ifThen(!contains(mg_type, "self"), "Secretary and " + mg_reference + " keep", "Secretary keeps")} sets of those records.
@@ -109,7 +109,7 @@ At meetings we also manage issues relating to our living environment, such as ru
 
 We create and enforce rules to protect members’ interests and rights to quiet enjoyment of their properties. Respect for and protection of each others’ rights is necessary to maintain the pleasantness of our environment, very important in how we perceive the value of our properties.
 
-We have a class of rules relating to architectural control that protect us from the impact that uncontrolled exterior changes could have on our property values. Our {ACC_name} oversees the process by which homeowners wishing to construct improvements apply to that committee for approval. The Board may be involved should it be asked to grant a variance (exception) for an application that has been rejected by the committee or when considering an amendment to our architectural standards.
+We have a class of rules relating to architectural control that protect us from the impact that uncontrolled exterior changes could have on our property values. Our {arc_name} oversees the process by which homeowners wishing to construct improvements apply to that committee for approval. The Board may be involved should it be asked to grant a variance (exception) for an application that has been rejected by the committee or when considering an amendment to our architectural standards.
 
 Occasional social events, such as a summer picnic, holiday social, and the social we have following our Annual Meeting, provide a number of dividends. Homeowners tend to feel more responsible to neighbors they have met and know personally. This may mean fewer conflicts and more cooperation—neighbor-to-neighbor and neighbor-to-association. Knowing each other also helps us to be aware of good candidates to tap for future Boards, committees and special projects.
 
@@ -760,7 +760,7 @@ The example report included here may be shorter than what we can normally expect
 | 21 | 5 | 12/12/{new Date().toLocaleDateString()} | monthly | Terry + G&M Comtee. | Walk-through inspection of neighborhood |
 | | | | | | |
 | | | | | | ***Completed*** |
-| 22 | 5 | 3/3/{new Date().toLocaleDateString()} | 5/13/{new Date().toLocaleDateString()} | Terry | Deck constructed without {ACC_abbrev} application. Get {ACC_abbrev} application from 340{ifThen(dwelling_type === "home" || dwelling_type === "townhome", " Windmill Lane", "")} . |
+| 22 | 5 | 3/3/{new Date().toLocaleDateString()} | 5/13/{new Date().toLocaleDateString()} | Terry | Deck constructed without {arc_abbrev} application. Get {arc_abbrev} application from 340{ifThen(dwelling_type === "home" || dwelling_type === "townhome", " Windmill Lane", "")} . |
 | 23 | 5 | 3/3/{new Date().toLocaleDateString()} | 3/10/{new Date().toLocaleDateString()} | Terry | Lamps 28, 29, 34 out. Replace bulbs. |
 | 24 | 3 | 3/3/{new Date().toLocaleDateString()} | 5/1/{new Date().toLocaleDateString()} | Terry | Dead plants at 147{IF {home_or_townhome} = “true” " Wildflower Lane " ""} still not removed or replaced. Send notice if not corrected by 5/31. |
 | 24 | 3 | 3/3/{new Date().toLocaleDateString()} | 5/1/{new Date().toLocaleDateString()} | Terry | Dead plants at 147{IF {home_or_townhome} = “true” " Wildflower Lane " ""} still not removed or replaced. Send notice if not corrected by 5/31. |
@@ -1640,7 +1640,7 @@ To: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> Re: <u> </u> <u> </u> 
 
 Because of our high-density living environment and our common design elements, our property values may be impacted by exterior changes residents may make to their {dwelling_type} s. Therefore, our lenders, {ifThen(state === "California", "the California Department of Real Estate", "the state of " ~ state)} and the City of {city} required that certain protections against uncontrolled changes be provided, to run with the land as {docs_name} ({docs_abbrev} ). {acc_article} of our {docs_abbrev} prescribes a process through which exterior modifications are reviewed for compatibility with architectural standards approved by our Board of Directors.
 
-As part of the review process, a member must submit an application for approval of exterior modifications to a {dwelling_type} . In addition to having been informed of this requirement before purchasing your {dwelling_type} , you have since also received additional notices in the form of letters, {ACC_abbrev} guidelines, newsletter articles and your Residents’ Handbook. Additionally, before purchasing your {dwelling_type} , you signed a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the {docs_abbrev} , rules, regulations and other Association governing documents. Just as you are legally obligated to abide by our review process, collectively we are obligated to enforce it. We have been trying very hard to meet our obligation to maintain this process but you must also do your part. On <u> </u> <u> </u> <u> </u> we sent you a notice of the requirement to submit an application for approval of an improvement you have made to your {dwelling_type} exterior. We still have not received your completed application.
+As part of the review process, a member must submit an application for approval of exterior modifications to a {dwelling_type} . In addition to having been informed of this requirement before purchasing your {dwelling_type} , you have since also received additional notices in the form of letters, {arc_abbrev} guidelines, newsletter articles and your Residents’ Handbook. Additionally, before purchasing your {dwelling_type} , you signed a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the {docs_abbrev} , rules, regulations and other Association governing documents. Just as you are legally obligated to abide by our review process, collectively we are obligated to enforce it. We have been trying very hard to meet our obligation to maintain this process but you must also do your part. On <u> </u> <u> </u> <u> </u> we sent you a notice of the requirement to submit an application for approval of an improvement you have made to your {dwelling_type} exterior. We still have not received your completed application.
 
 **IMPORTANT NOTICE:** Any or all of the following may be put into effect if we have not received your completed application within 15 days of the date at the top of this letter: Fines may be levied for each month for which an application has not been received: $40 1st mo., $80 2nd mo., $120 3rd mo., $160 4th mo. and $200 each month thereafter. A notice of non-compliance may be filed with the County Recorder against your property, possibly affecting its marketability. Injunctive relief may be sought through the court, forcing removal of modifications. As provided in the {docs_abbrev} , you may bear the costs for any or all of these enforcement actions.
 
@@ -1839,7 +1839,7 @@ Survey taken by: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> Date: <u> </u> <u>
 | Administration of contractors and employees | 1 | 2 | 3 | 4 | 5 |
 | Obtaining bidding for maintenance, painting, common area repairs, landscape maintenance, etc. | 1 | 2 | 3 | 4 | 5 |
 | Response to emergencies | 1 | 2 | 3 | 4 | 5 |
-| Response and handling of problems with renters, {docs_abbrev} and {ACC_abbrev} violations | 1 | 2 | 3 | 4 | 5 |
+| Response and handling of problems with renters, {docs_abbrev} and {arc_abbrev} violations | 1 | 2 | 3 | 4 | 5 |
 | **FISCAL AND ACCOUNTING SERVICES:** | | | | | |
 | Assistance with budget preparation | 1 | 2 | 3 | 4 | 5 |
 | Monthly financials—accuracy, completeness, timeliness | 1 | 2 | 3 | 4 | 5 |

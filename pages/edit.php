@@ -1396,7 +1396,29 @@ if (!isset($imageFormats)) {
                         title: "Insert Image (Smart Placement)"
                     },
                     '|',
-                    'preview', 'side-by-side', 'fullscreen',
+                    'preview', 
+                    {
+                        name: "side-by-side",
+                        action: function(editor) {
+                            editor.toggleSideBySide();
+                            // Save the new state to localStorage AFTER toggle completes
+                            setTimeout(() => {
+                                let isActive = false;
+                                if (editor.isSideBySideActive && typeof editor.isSideBySideActive === 'function') {
+                                    isActive = editor.isSideBySideActive();
+                                } else {
+                                    // Fallback: check DOM for side-by-side class
+                                    const toolbar = document.querySelector('.editor-toolbar');
+                                    isActive = toolbar && toolbar.classList.contains('side-by-side');
+                                }
+                                localStorage.setItem('editorSideBySide', isActive ? 'true' : 'false');
+                                Logger.debug('Side-by-side toggled:', isActive ? 'ON' : 'OFF');
+                            }, 50);
+                        },
+                        className: "fa fa-columns",
+                        title: "Toggle Side by Side"
+                    },
+                    'fullscreen',
                     ...(isCurrentlyInAuthorMode() ? ['|', {
                         name: "template-var",
                         action: function(editor) {
@@ -2510,22 +2532,45 @@ if (!isset($imageFormats)) {
                 }
             };
 
-            // Set up change listener
-            editorChangeListener = function() {
-                if (ignoreNextChange) {
-                    ignoreNextChange = false;
-                    return;
+// Set up change listener with debounced preview updates
+// This prevents lag in dual-pane mode for large documents
+let previewUpdateTimer = null;
+const PREVIEW_DEBOUNCE_DELAY = 500; // milliseconds - adjust if needed
+
+editorChangeListener = function() {
+    if (ignoreNextChange) {
+        ignoreNextChange = false;
+        return;
+    }
+    isDocumentChanged = true;
+    updateMainDropdownMenuItems();
+    
+    // Debounce preview updates when in side-by-side mode
+    if (theEditor && theEditor.isSideBySideActive && theEditor.isSideBySideActive()) {
+        // Clear any pending preview update
+        if (previewUpdateTimer) {
+            clearTimeout(previewUpdateTimer);
+        }
+        
+        // Schedule a new preview update after the debounce delay
+        previewUpdateTimer = setTimeout(() => {
+            // Force preview refresh by triggering EasyMDE's internal update
+            if (theEditor.codemirror) {
+                const value = theEditor.codemirror.getValue();
+                if (theEditor.options.previewRender) {
+                    const previewEl = theEditor.gui.sideBySide || theEditor.gui.preview;
+                    if (previewEl) {
+                        previewEl.innerHTML = theEditor.options.previewRender(value, previewEl);
+                    }
                 }
-                isDocumentChanged = true;
-                updateMainDropdownMenuItems();
-            };
+            }
+            previewUpdateTimer = null;
+        }, PREVIEW_DEBOUNCE_DELAY);
+    }
+};
 
-            // Attach change listener to CodeMirror
-            codeMirror.on("change", editorChangeListener);
-
-
-
-
+// Attach change listener to CodeMirror
+codeMirror.on("change", editorChangeListener);
 
             // Add fullscreen state monitoring to hide File dropdown
             function updateFileDropdownVisibility() {
@@ -2634,13 +2679,50 @@ if (!isset($imageFormats)) {
                 }
             }, 150); // After editor setup but before side-by-side toggle
 
-            // Automatically enable dual-screen mode (side-by-side preview) on startup
+            // Restore side-by-side mode from localStorage
             setTimeout(() => {
+                console.log('🔧 Side-by-side restoration: Starting...');
                 if (theEditor && theEditor.toggleSideBySide) {
-                    theEditor.toggleSideBySide();
-
+                    const savedSideBySide = localStorage.getItem('editorSideBySide');
+                    console.log('🔧 Side-by-side restoration: savedSideBySide =', savedSideBySide);
+                    
+                    // Check if side-by-side is currently active
+                    let isSideBySideActive = false;
+                    if (theEditor.isSideBySideActive && typeof theEditor.isSideBySideActive === 'function') {
+                        isSideBySideActive = theEditor.isSideBySideActive();
+                    } else {
+                        // Fallback: check DOM for side-by-side class
+                        const toolbar = document.querySelector('.editor-toolbar');
+                        isSideBySideActive = toolbar && toolbar.classList.contains('side-by-side');
+                    }
+                    console.log('🔧 Side-by-side restoration: isSideBySideActive =', isSideBySideActive);
+                    
+                    // Apply the saved preference
+                    if (savedSideBySide === 'false' && isSideBySideActive) {
+                        // User explicitly turned it OFF - respect that
+                        console.log('🔧 Side-by-side restoration: Turning OFF (user preference)');
+                        theEditor.toggleSideBySide();
+                        Logger.debug('Restored side-by-side mode: OFF (user preference)');
+                    } else if (savedSideBySide === 'false' && !isSideBySideActive) {
+                        // User wants it OFF and it's already OFF - keep it OFF
+                        console.log('🔧 Side-by-side restoration: Keeping OFF (user preference)');
+                        Logger.debug('Restored side-by-side mode: OFF (user preference)');
+                    } else if (!isSideBySideActive) {
+                        // Either user wants it ON or no preference - turn it ON
+                        console.log('🔧 Side-by-side restoration: Turning ON (user preference or default)');
+                        theEditor.toggleSideBySide();
+                        if (!savedSideBySide) {
+                            localStorage.setItem('editorSideBySide', 'true');
+                        }
+                        Logger.debug('Restored side-by-side mode: ON');
+                    } else {
+                        console.log('🔧 Side-by-side restoration: Already ON');
+                        Logger.debug('Side-by-side mode: Already ON');
+                    }
+                } else {
+                    console.error('🔧 Side-by-side restoration: theEditor or toggleSideBySide not available');
                 }
-            }, 200); // Small delay to ensure editor is fully ready
+            }, 200);
         }
 
         // Make initializeEditor function globally accessible
@@ -10092,15 +10174,28 @@ if (!isset($imageFormats)) {
 
             const assn_ID = getAssnID();
 
-            // Use our helper to get the current directory, with fallback to current file's directory
-            let initialPath = getCurrentDirectoryPath();
+            // Priority order for initial path:
+            // 1. Current file's directory (if a file is open)
+            // 2. Last browsed directory from localStorage
+            // 3. Current area segment as fallback
+            let initialPath = '';
+            
             if (currentPathFile && currentPathFile.includes('/')) {
-                // If we have a current file, prefer its directory over stored path
+                // If we have a current file open, use its directory
                 const fileDirectory = currentPathFile.substring(0, currentPathFile.lastIndexOf('/') + 1);
                 if (fileDirectory.startsWith(getCurrentAreaSegment())) {
                     initialPath = fileDirectory;
+                    Logger.debug('Using current file directory for file browser:', initialPath);
                 }
             }
+            
+            // If no file is open, use last browsed directory from localStorage
+            if (!initialPath) {
+                initialPath = localStorage.getItem("currentPath") || getCurrentAreaSegment();
+                Logger.debug('Using last browsed directory for file browser:', initialPath);
+            }
+            
+            // Ensure path ends with slash
             if (!initialPath.endsWith('/')) initialPath += '/';
 
             console.log("Opening File > Open dialog in 'open' mode at path:", initialPath);
@@ -14339,6 +14434,30 @@ You can test various expressions:
                 height: 60px;
             `;
             fixTextarea.placeholder = 'Enter corrected expression here...';
+            
+            // Save cursor position when textarea loses focus (for variable/function insertion)
+            fixTextarea.addEventListener('blur', function() {
+                // Store cursor position globally for insertion
+                window.fixTextareaCursorPos = {
+                    start: this.selectionStart,
+                    end: this.selectionEnd
+                };
+            });
+            
+            // Update cursor position on any interaction
+            fixTextarea.addEventListener('click', function() {
+                window.fixTextareaCursorPos = {
+                    start: this.selectionStart,
+                    end: this.selectionEnd
+                };
+            });
+            
+            fixTextarea.addEventListener('keyup', function() {
+                window.fixTextareaCursorPos = {
+                    start: this.selectionStart,
+                    end: this.selectionEnd
+                };
+            });
 
             // Create Apply button container
             const applyButtonContainer = document.createElement('div');
@@ -14977,7 +15096,7 @@ You can test various expressions:
 
             // Update navigation counter
             const counterElement = document.getElementById('progressiveCounter');
-            console.log("🔍 DEBUG: Counter element found:", !!counterElement);
+            Logger.debug("🔍 DEBUG: Counter element found:", !!counterElement);
             if (counterElement) {
                 // Count only unfixed sub-expressions for counter display
                 const unfixedSubs = currentError.subExpressions.filter(sub => !sub.isFixed);
@@ -15418,7 +15537,7 @@ You can test various expressions:
                 const regex = /\{(?:include|includeOnce|require|requireOnce)\(([^)]+)\)\s*\}/g;
                 let matches;
 
-                console.log("📁 Phase 1: Processing include() statements...");
+                Logger.debug("📁 Phase 1: Processing include() statements...");
 
                 // Reset the included files registry for this evaluation
                 window._includedFiles = new Set();
@@ -15522,7 +15641,7 @@ You can test various expressions:
                 }
 
                 if (includesProcessed) {
-                    console.log(`✅ Phase 1 complete: Processed includes in ${iteration} iteration(s). Content now ${currentTextContent.length} chars`);
+                    Logger.debug(`✅ Phase 1 complete: Processed includes in ${iteration} iteration(s). Content now ${currentTextContent.length} chars`);
                     console.log(`📋 Included files: ${Array.from(window._includedFiles).join(', ')}`);
                     console.log(`📋 First 200 chars after includes: "${currentTextContent.substring(0, 200)}..."`);
                     
@@ -15531,7 +15650,7 @@ You can test various expressions:
                     // window.templateDebugger.originalContent = currentTextContent;
                     // window.templateDebugger.content = currentTextContent;
                 } else {
-                    console.log("ℹ️ Phase 1: No includes found to process");
+                    Logger.debug("ℹ️ Phase 1: No includes found to process");
                 }
             } catch (error) {
                 console.error("❌ Error during include processing:", error);
@@ -15539,7 +15658,7 @@ You can test various expressions:
             }
 
             // PHASE 2: Evaluate all expressions in the combined content
-            console.log("🔧 Phase 2: Evaluating expressions in combined content...");
+            Logger.debug("🔧 Phase 2: Evaluating expressions in combined content...");
 
             // Determine which data to use for template testing
             let templateData;
@@ -15689,10 +15808,10 @@ You can test various expressions:
                 const fixQueue = Array.isArray(fixQueueResult) ? fixQueueResult : (fixQueueResult.fixQueue || []);
                 const evaluatedText = fixQueueResult.evaluatedText || currentTextContent;
                 
-                console.log(`🔍 DEBUG fixQueueResult type: ${typeof fixQueueResult}, isArray: ${Array.isArray(fixQueueResult)}`);
-                console.log(`🔍 DEBUG fixQueueResult.fixQueue exists: ${!!fixQueueResult.fixQueue}`);
-                console.log(`🔍 DEBUG fixQueueResult.evaluatedText exists: ${!!fixQueueResult.evaluatedText}, length: ${fixQueueResult.evaluatedText ? fixQueueResult.evaluatedText.length : 'N/A'}`);
-                console.log(`🔍 DEBUG Using evaluatedText length: ${evaluatedText.length}, currentTextContent length: ${currentTextContent.length}`);
+                Logger.debug(`🔍 DEBUG fixQueueResult type: ${typeof fixQueueResult}, isArray: ${Array.isArray(fixQueueResult)}`);
+                Logger.debug(`🔍 DEBUG fixQueueResult.fixQueue exists: ${!!fixQueueResult.fixQueue}`);
+                Logger.debug(`🔍 DEBUG fixQueueResult.evaluatedText exists: ${!!fixQueueResult.evaluatedText}, length: ${fixQueueResult.evaluatedText ? fixQueueResult.evaluatedText.length : 'N/A'}`);
+                Logger.debug(`🔍 DEBUG Using evaluatedText length: ${evaluatedText.length}, currentTextContent length: ${currentTextContent.length}`);
                 
                 console.log(`📊 Fix queue contains ${fixQueue.length} expression(s) that failed evaluation`);
                 // Store errors in template debugger for UI display
@@ -15844,8 +15963,8 @@ You can test various expressions:
 
                 // 🔍 DEBUG: Track matching success/failure
                 if (!errorEntry) {
-                    console.log(`❌ NO MATCH: "${expr.innerExpression}" @ ${expr.startIndex}-${expr.endIndex}`);
-                    console.log(`   Available fixQueue positions:`, fixQueue.map(f => `[${f.startPosition}-${f.endPosition}]`).slice(0, 10));
+                    Logger.debug(`❌ NO MATCH: "${expr.innerExpression}" @ ${expr.startIndex}-${expr.endIndex}`);
+                    Logger.debug(`   Available fixQueue positions:`, fixQueue.map(f => `[${f.startPosition}-${f.endPosition}]`).slice(0, 10));
                 }
 
                 if (errorEntry) {
@@ -15970,7 +16089,7 @@ You can test various expressions:
                     console.log(`✅ Error replacement completed: "${replacement}"`);
                 } else {
                     // Expression succeeded - get result from stored evaluation data
-                    console.log(`✅ Processing successful expression: "${expr.innerExpression}"`);
+                    Logger.debug(`✅ Processing successful expression: "${expr.innerExpression}"`);
 
                     // Look for stored evaluation result with multiple matching strategies
                     let storedExpr = null;
@@ -16003,14 +16122,14 @@ You can test various expressions:
                         const start = expr.startIndex;
                         const end = expr.endIndex;
                         processedContent = processedContent.substring(0, start) + replacement + processedContent.substring(end);
-                        console.log(`✅ Expression "${expr.innerExpression}" → "${replacement}" (from evalExpressionsArray)`);
+                        Logger.debug(`✅ Expression "${expr.innerExpression}" → "${replacement}" (from evalExpressionsArray)`);
                     } else if (storedExpr && storedExpr.evaluatedResult === null && storedExpr.evaluationSuccess === true) {
                         // Expression evaluated successfully but to null/empty
                         const replacement = '';
                         const start = expr.startIndex;
                         const end = expr.endIndex;
                         processedContent = processedContent.substring(0, start) + replacement + processedContent.substring(end);
-                        console.log(`✅ Expression "${expr.innerExpression}" → (empty) (successful evaluation to null)`);
+                        Logger.debug(`✅ Expression "${expr.innerExpression}" → (empty) (successful evaluation to null)`);
                     } else {
                         // Couldn't find stored result - this shouldn't happen if evaluation worked
                         console.warn(`⚠️ No stored result found for successful expression: "${expr.innerExpression}"`);
@@ -16169,7 +16288,9 @@ You can test various expressions:
             }
             
             // Find the highlighted error element with this ID
-            const errorElement = leftPaneContent.querySelector(`[data-error-id="${errorId}"]`);
+            const errorElement = leftPaneContent.querySelector(`[data-error-id="${errorId}"]`) ||
+                                 leftPaneContent.querySelector(`#template-error-${errorId}`) ||
+                                 leftPaneContent.querySelector(`.template-error-${errorId}`);
             if (!errorElement) {
                 console.log(`⚠️ Cannot scroll processed output: error element with ID ${errorId} not found`);
                 return;
@@ -17187,7 +17308,7 @@ You can test various expressions:
                 const hasMultipleSubExpressions = uiCurrentError && uiCurrentError.hasSubExpressions &&
                     uiCurrentError.subExpressions && originalCount > 1;
 
-                console.log("🎛️ Progressive controls check:", {
+                Logger.debug("🎛️ Progressive controls check:", {
                     progressiveControls: !!progressiveControls,
                     currentError: !!uiCurrentError,
                     hasSubExpressions: uiCurrentError?.hasSubExpressions,
@@ -17229,12 +17350,12 @@ You can test various expressions:
 
                 if (progressiveControls && uiCurrentError && finalShouldShow) {
                     // Show progressive controls for complex expressions or those with step-by-step help
-                    console.log("✅ Showing progressive controls and initializing mode");
+                    Logger.debug("✅ Showing progressive controls and initializing mode");
                     progressiveControls.style.display = 'block';
                     initializeProgressiveMode(uiCurrentError);
                 } else if (progressiveControls) {
                     // Hide progressive controls for simple expressions or single sub-expressions
-                    console.log("❌ Hiding progressive controls - conditions not met:", {
+                    Logger.debug("❌ Hiding progressive controls - conditions not met:", {
                         hasProgressiveControls: !!progressiveControls,
                         hasCurrentError: !!uiCurrentError,
                         hasMultipleSubExpressions: hasMultipleSubExpressions,
@@ -17247,6 +17368,15 @@ You can test various expressions:
                             !hasMultipleSubExpressions && !hasStepByStepContent ? "Only single sub-expression or no step-by-step content" : "Unknown"
                     });
                     progressiveControls.style.display = 'none';
+                }
+
+                // 🔍 SCROLL PROCESSED OUTPUT TO ERROR
+                // Scroll the left pane (Processed Template Output) to show the current error
+                if (uiCurrentError && uiCurrentError.id) {
+                    console.log(`📍 updateFixHeaderUI: Scrolling processed output to error ${uiCurrentError.id}`);
+                    setTimeout(() => {
+                        scrollProcessedOutputToError(uiCurrentError.id);
+                    }, 100); // Small delay to ensure DOM is updated
                 }
 
             } catch (error) {
@@ -17605,7 +17735,7 @@ You can test various expressions:
                 try {
                     // Try to evaluate the expression
                     eval(rootExpr.innerExpression);
-                    console.log(`✅ Expression "${rootExpr.innerExpression}" evaluates successfully`);
+                    Logger.debug(`✅ Expression "${rootExpr.innerExpression}" evaluates successfully`);
                 } catch (error) {
                     console.log(`❌ Expression "${rootExpr.innerExpression}" failed: ${error.message}`);
 
@@ -17838,7 +17968,7 @@ You can test various expressions:
 
                 // Test the expression
                 const result = eval(editedExpression);
-                console.log(`✅ Expression result: ${result}`);
+                Logger.debug(`✅ Expression result: ${result}`);
 
                 // Restore fields
                 window.fields = originalFields;
@@ -19461,7 +19591,7 @@ You can test various expressions:
                     if (foundInEditor) {
                         // Case 1: Expression IS in editor - this is a template processing scenario
                         // The positions are wrong because include() was expanded, but the error is in THIS file
-                        console.log("✅ Expression found in editor - this is a template processing scenario, not an include file error");
+                        Logger.debug("✅ Expression found in editor - this is a template processing scenario, not an include file error");
                         console.log(`🔍 Searching for: ${searchPattern}`);
                         
                         const correctedExpression = "{" + newExpression + "}";
@@ -21257,7 +21387,7 @@ You can test various expressions:
                 // Process the markdown with evalExpressions
                 const result = await evalExpressions(markdown, templateData);
 
-                console.log("✅ Expression evaluated:", result);
+                Logger.debug("✅ Expression evaluated:", result);
 
                 // Show results in the preview window (same as full document test)
                 showSnippetResults(result.processedMarkdown || result, window.snippetTestExpression);

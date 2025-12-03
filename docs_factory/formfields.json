@@ -1647,7 +1647,7 @@
   },
   "ar_GovDocs_fields": {
     "section_descrip": "Governing Documents",
-    "section_proof": "{formal_name} is governed by its {docs_name}, abbreviated as <em>\"{docs_abbrev}.\"</em> Within the Common Interest Development industry, this comprehensive governing document also may be referred to generally as the organization's <em>\"CC&Rs.\"</em><br><br>Exterior changes members wish to make are regulated by our {ACC_name}, which we abbreviate as <em>\"{ACC_abbrev}.\"</em> That organization, its purpose and powers are described in our {docs_abbrev} under {ACC_article}.",
+    "section_proof": "{formal_name} is governed by its {docs_name}, abbreviated as <em>\"{docs_abbrev}.\"</em> Within the Common Interest Development industry, this comprehensive governing document also may be referred to generally as the organization's <em>\"CC&Rs.\"</em><br><br>Exterior changes members wish to make are regulated by our {arc_name}, which we abbreviate as <em>\"{arc_abbrev}.\"</em> That organization, its purpose and powers are described in our {docs_abbrev} under {arc_article}.",
     "section_hue": 35,
     "section_appearance": {
       "section_background_img": "linear-gradient(hsl({section_hue}, 80% , 94% ), hsl({section_hue}, 80%, 98% ), hsl({section_hue}, 80%, 94% ), hsl({section_hue}, 80% , 87% )",
@@ -1833,7 +1833,7 @@
       "hlpMsg": "Starting month of the Association's fiscal year. If the same as the calendar year or if unknown, this should be \"January.\"",
       "errCheck": "{requireFieldLength(\"month_fiscal_start\", 3, \"The starting month of the fiscal year. If unknown, this should be January\")}"
     },
-    "ACC_name": {
+    "arc_name": {
       "starts_new_group": true,
       "type": "select_smart",
       "options": {
@@ -1848,7 +1848,7 @@
           "auto_fills": [
             {
               "source_column": 1,
-              "dest_field": "ACC_abbrev",
+              "dest_field": "arc_abbrev",
               "overwrite": true
             }
           ]
@@ -1857,7 +1857,7 @@
           "auto_fills": [
             {
               "source_column": 2,
-              "dest_field": "ACC_abbrev",
+              "dest_field": "arc_abbrev",
               "overwrite": true
             }
           ]
@@ -1866,7 +1866,7 @@
           "auto_fills": [
             {
               "source_column": 3,
-              "dest_field": "ACC_abbrev",
+              "dest_field": "arc_abbrev",
               "overwrite": true
             }
           ]
@@ -1875,21 +1875,21 @@
       "placeholder": "Architectural Committee",
       "width": "cf_size_larger",
       "hlpMsg": "The name of the committee or organization described in the governing documents responsible for regulating exterior modifications. For example, \"Architectural Review Committee,\" \"Architectural Control Committee,\" Architectural Committee, etc.",
-      "errCheck": "{requireFieldLength(\"ACC_name\", 2, \"Please enter the name of the organization regulating exterior modifications.\")}"
+      "errCheck": "{requireFieldLength(\"arc_name\", 2, \"Please enter the name of the organization regulating exterior modifications.\")}"
     },
-    "ACC_abbrev": {
+    "arc_abbrev": {
       "type": "text",
       "placeholder": "Abbreviation",
       "width": "cf_size_small",
       "hlpMsg": "The abbreviation or shortened term referring to the organization described in the governing documents that is responsible for regulating exterior modifications. For example, \"ARC,\" \"ACC,\" \"AC,\" etc.",
-      "errCheck": "{requireFieldLength(\"ACC_abbrev\", 2, 'Please enter the abbreviation of the organization regulating exterior modifications. For example, \"ARC,\" \"ACC,\" \"AC,\" etc.')}"
+      "errCheck": "{requireFieldLength(\"arc_abbrev\", 2, 'Please enter the abbreviation of the organization regulating exterior modifications. For example, \"ARC,\" \"ACC,\" \"AC,\" etc.')}"
     },
-    "ACC_article": {
+    "arc_article": {
       "type": "text",
       "placeholder": "Article/Section",
       "width": "cf_size_small",
       "hlpMsg": "Number or name of the principal Section or Article within the governing documents that describes the architectural regulating organization, for example, \"Article 5,\" \"Section 6,\" etc.",
-      "errCheck": "{requireFieldLength(\"ACC_article\", 2, \"Please identify the principal Article that authorizes and describes the architectural regulating organization.\")}"
+      "errCheck": "{requireFieldLength(\"arc_article\", 2, \"Please identify the principal Article that authorizes and describes the architectural regulating organization.\")}"
     }
   },
   "ar_Assets_fields": {

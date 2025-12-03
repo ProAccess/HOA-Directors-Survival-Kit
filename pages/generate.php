@@ -164,7 +164,7 @@
                 'assn_type', 'incorporated', 'num_homes', 'dwelling_type', 'maint_yard_assn', 'avg_home_value',
                 'dues_monthly', 'restricted_commons', 'parking_residents_permitted', 'parking_visitors_permitted',
                 'docs_name', 'docs_abbrev', 'num_directors', 'yrs_dir_term', 'yr_built', 'yr_assn',
-                'month_annual_meeting', 'month_fiscal_start', 'ACC_name', 'ACC_abbrev', 'ACC_article',
+                'month_annual_meeting', 'month_fiscal_start', 'arc_name', 'arc_abbrev', 'arc_article',
                 'clubhouses', 'clubhouse_ref', 'heading', 'pools', 'tennis_courts', 'pickle_ball_courts',
                 'hot_tubs', 'laundry_rooms', 'streets', 'driveways', 'parking_lots', 'elevators',
                 'mg_type', 'mg_onsite', 'mg_co', 'mg_web', 'mg_reference', 'mg_ref', 'mg_name',

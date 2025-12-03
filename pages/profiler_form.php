@@ -198,6 +198,18 @@ $templateExpressionHandler = new TemplateExpressionHandler();
              */
             error: function(...args) {
                 console.error(...args);
+            },
+
+            /**
+             * Truncate long strings for logging to prevent console spam
+             * @param {string} str - String to truncate
+             * @param {number} maxLength - Maximum length (default 200)
+             * @returns {string} Truncated string with ellipsis if needed
+             */
+            truncate: function(str, maxLength = 200) {
+                if (typeof str !== 'string') return str;
+                if (str.length <= maxLength) return str;
+                return str.substring(0, maxLength) + '... [truncated ' + (str.length - maxLength) + ' chars]';
             }
         };
 
@@ -1386,7 +1398,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
          * @returns {string} Complete HTML for error display with suggestions
          */
         function generateUnifiedErrorDisplay(errorAnalysis, uiCurrentError) {
-            console.log("🎨 UNIFIED DISPLAY: Generating error display for type:", errorAnalysis.errorType);
+            Logger.debug("🎨 UNIFIED DISPLAY: Generating error display for type:", errorAnalysis.errorType);
 
             // Load template error messages (this should be loaded once and cached)
             const templateErrorMessages = <?php
@@ -1401,11 +1413,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // Get error type configuration
             const errorConfig = templateErrorMessages.error_types?.[errorAnalysis.errorType];
             if (!errorConfig) {
-                console.warn("🎨 UNIFIED DISPLAY: No config found for error type:", errorAnalysis.errorType);
+                Logger.debug("�� UNIFIED DISPLAY: No config found for error type:", errorAnalysis.errorType);
                 return generateFallbackErrorDisplay(errorAnalysis, uiCurrentError);
             }
 
-            console.log("🎨 UNIFIED DISPLAY: Using config:", errorConfig);
+            Logger.debug("🎨 UNIFIED DISPLAY: Using config:", errorConfig);
 
             // Determine display mode
             let displayMode = 'generic';
@@ -1424,7 +1436,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 displayConfig = templateErrorMessages.display_modes?.step_by_step?.single_subexpression;
             }
 
-            console.log("🎨 UNIFIED DISPLAY: Display mode:", displayMode);
+            Logger.debug("🎨 UNIFIED DISPLAY: Display mode:", displayMode);
 
             // Generate content based on display mode
             let stepByStepContent = '';
@@ -1500,7 +1512,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
          * @returns {string} Basic HTML for error display
          */
         function generateFallbackErrorDisplay(errorAnalysis, uiCurrentError) {
-            console.log("🎨 UNIFIED DISPLAY: Using fallback display");
+            Logger.debug("🎨 UNIFIED DISPLAY: Using fallback display");
             const mediumColor = document.body.classList.contains('author-mode') ? '<?php echo $color_medium_dev; ?>' : '<?php echo $color_medium_norm; ?>';
             const suggestion = errorAnalysis.suggestion || 'Check expression syntax';
 
@@ -4569,6 +4581,36 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         function insertTemplateVariable(variableText) {
             console.log('insertTemplateVariable called with:', variableText);
 
+            // Try Test & Debug textarea first
+            const fixTextarea = document.getElementById('fixTextarea');
+            if (fixTextarea) {
+                // Use saved cursor position or default to end of text
+                let startPos, endPos;
+                if (window.fixTextareaCursorPos) {
+                    startPos = window.fixTextareaCursorPos.start;
+                    endPos = window.fixTextareaCursorPos.end;
+                } else {
+                    startPos = endPos = fixTextarea.value.length;
+                }
+
+                const currentValue = fixTextarea.value;
+                fixTextarea.value = currentValue.substring(0, startPos) + variableText + currentValue.substring(endPos);
+
+                // Set cursor position after inserted text
+                const newCursorPos = startPos + variableText.length;
+                fixTextarea.selectionStart = fixTextarea.selectionEnd = newCursorPos;
+
+                // Update saved position
+                window.fixTextareaCursorPos = {
+                    start: newCursorPos,
+                    end: newCursorPos
+                };
+
+                fixTextarea.focus();
+                console.log('Variable inserted into fixTextarea:', variableText);
+                return; // Exit early after successful insertion
+            }
+
             // Check if we have a global editor instance
             if (typeof theEditor !== 'undefined' && theEditor) {
                 // EasyMDE compatibility: Use the insertValue method if available
@@ -4737,49 +4779,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             console.log('  Final relative path:', result);
             return result;
-        }
-
-        function insertTemplateVariable(variableText) {
-            console.log('insertTemplateVariable called with:', variableText);
-
-            // Check if we have a global editor instance
-            if (typeof theEditor !== 'undefined' && theEditor) {
-                // EasyMDE compatibility: Use the insertValue method if available
-                if (theEditor.insertValue && typeof theEditor.insertValue === 'function') {
-                    theEditor.insertValue(variableText);
-                    console.log('Variable inserted into EasyMDE editor:', variableText);
-                }
-                // Fallback to CodeMirror API for EasyMDE
-                else if (theEditor.codemirror) {
-                    const cm = theEditor.codemirror;
-                    const cursor = cm.getCursor();
-                    cm.replaceRange(variableText, cursor);
-                    cm.focus();
-                    console.log('Variable inserted via CodeMirror API:', variableText);
-                }
-                // Legacy Editor.md support (fallback)
-                else if (theEditor.getDoc) {
-                    const doc = theEditor.getDoc();
-                    const cursor = doc.getCursor();
-                    doc.replaceRange(variableText, cursor);
-                    const newPos = {
-                        line: cursor.line,
-                        ch: cursor.ch + variableText.length
-                    };
-                    doc.setCursor(newPos);
-                    theEditor.focus();
-                    console.log('Variable inserted via legacy Editor.md API:', variableText);
-                } else {
-                    console.error('Editor API not recognized - cannot insert variable');
-                    alert('Editor not compatible. Please refresh the page and try again.');
-                }
-            } else {
-                console.error('Editor not found - cannot insert variable');
-                alert('Editor not available. Please open a document in the editor first.');
-            }
-
-            // Close the panel after insertion
-            closeTemplatePanel();
         }
 
         // Update peek tab positions based on info tab's actual position
@@ -5388,8 +5387,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         function analyzeExpressionSyntax(expression, errorMessage) {
             // 🚫 DISABLE VERBOSE LOGGING TO PREVENT CONSOLE SPAM
-            // console.log(`🔬 PATTERN ANALYZER: Starting analysis for expression: "${expression}"`);
-            // console.log(`🔬 PATTERN ANALYZER: Error message: "${errorMessage}"`);
+            // Logger.debug(`🔬 PATTERN ANALYZER: Starting analysis for expression: "${expression}"`);
+            // Logger.debug(`🔬 PATTERN ANALYZER: Error message: "${errorMessage}"`);
 
             // 🔧 EXTRACT CORE ERROR MESSAGE from "Expression evaluation failed: ..." wrapper
             let coreErrorMessage = errorMessage;
@@ -5419,19 +5418,19 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             const isValidExpression = validPatterns.some(pattern => pattern.test(expression));
             // Disabled verbose logging
-            // console.log(`🔬 PATTERN ANALYZER: Pattern 0 - isValidExpression: ${isValidExpression}`);
+            // Logger.debug(`🔬 PATTERN ANALYZER: Pattern 0 - isValidExpression: ${isValidExpression}`);
 
             // 🔧 REFINED PATTERN 0: Only apply to complex expressions, not simple function calls
             // Allow specific patterns (5, 5.5, 8) to handle simple function/variable errors first
             const isSimpleFunctionCall = /^\w+\([^)]*\)$/.test(expression.trim());
             const isSimpleVariable = /^\w+$/.test(expression.trim());
             // Disabled verbose logging
-            // console.log(`🔬 PATTERN ANALYZER: Pattern 0 - isSimpleFunctionCall: ${isSimpleFunctionCall}`);
-            // console.log(`🔬 PATTERN ANALYZER: Pattern 0 - isSimpleVariable: ${isSimpleVariable}`);
+            // Logger.debug(`🔬 PATTERN ANALYZER: Pattern 0 - isSimpleFunctionCall: ${isSimpleFunctionCall}`);
+            // Logger.debug(`🔬 PATTERN ANALYZER: Pattern 0 - isSimpleVariable: ${isSimpleVariable}`);
 
             if (isValidExpression && !isSimpleFunctionCall && !isSimpleVariable &&
                 (coreErrorMessage.includes('ReferenceError') || coreErrorMessage.includes('is not defined') || coreErrorMessage.includes('not a function'))) {
-                // console.log(`🔬 PATTERN ANALYZER: Pattern 0 TRIGGERED - Valid complex expression with context error`);
+                // Logger.debug(`🔬 PATTERN ANALYZER: Pattern 0 TRIGGERED - Valid complex expression with context error`);
                 analysis.errorType = 'context_error';
                 analysis.suggestion = 'Expression syntax is valid - check that all functions and variables are defined';
                 analysis.enhancedMessage = 'Valid expression syntax detected - error may be due to missing context (undefined variables or functions)';
@@ -5440,13 +5439,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 analysis.userFriendlyDescription = getUserFriendlyDescription(analysis.errorType);
                 // console.log("🎭 DIAGNOSTIC: Set userFriendlyDescription =", analysis.userFriendlyDescription, "for errorType =", analysis.errorType);
 
-                // console.log(`🔬 PATTERN ANALYZER: Pattern 0 returning early with context_error`);
+                // Logger.debug(`🔬 PATTERN ANALYZER: Pattern 0 returning early with context_error`);
                 return analysis; // Skip further pattern analysis
             }
 
             // Pattern 0.5: Spurious dollar sign before braces - prioritize over other patterns
             if (expression.includes('${') || (expression.includes('$') && expression.includes('{'))) {
-                console.log(`🔬 PATTERN ANALYZER: Pattern 0.5 TRIGGERED - Spurious dollar sign detected`);
+                Logger.debug(`🔬 PATTERN ANALYZER: Pattern 0.5 TRIGGERED - Spurious dollar sign detected`);
                 analysis.errorType = 'spurious_dollar';
 
                 // Attempt to suggest a fix by removing $ before {
@@ -5465,7 +5464,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 analysis.userFriendlyDescription = getUserFriendlyDescription(analysis.errorType);
                 console.log("🎭 DIAGNOSTIC: Set userFriendlyDescription =", analysis.userFriendlyDescription, "for errorType =", analysis.errorType);
 
-                console.log(`🔬 PATTERN ANALYZER: Pattern 0.5 returning early with spurious_dollar`);
+                Logger.debug(`🔬 PATTERN ANALYZER: Pattern 0.5 returning early with spurious_dollar`);
                 return analysis; // Skip further pattern analysis
             }
 
@@ -5485,7 +5484,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         fixedExpression: fixAttempt
                     };
                 }
-                console.log(`🔬 PATTERN ANALYZER: Pattern 1 triggered - Double wrapper detected`);
+                Logger.debug(`🔬 PATTERN ANALYZER: Pattern 1 triggered - Double wrapper detected`);
             }
             // Pattern 1.5: Function argument wrapper detection (functionName({any_content}))
             else if (functionWrapperPattern.test(expression)) {
@@ -5500,7 +5499,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         fixedExpression: fixAttempt
                     };
                 }
-                console.log(`🔬 PATTERN ANALYZER: Pattern 1.5 triggered - Function argument wrapper detected`);
+                Logger.debug(`🔬 PATTERN ANALYZER: Pattern 1.5 triggered - Function argument wrapper detected`);
             }
 
             // Pattern 2: Enhanced syntax error detection for quote/character issues (CHECK BEFORE bracket patterns)
@@ -5508,7 +5507,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 coreErrorMessage.includes('Unexpected string') || coreErrorMessage.includes('Invalid left-hand side') ||
                 coreErrorMessage.includes('Unexpected number') || coreErrorMessage.includes('Unexpected character')) {
 
-                console.log(`🔬 PATTERN ANALYZER: Pattern 2 (Quote/Character) triggered - Syntax/Character error`);
+                Logger.debug(`🔬 PATTERN ANALYZER: Pattern 2 (Quote/Character) triggered - Syntax/Character error`);
 
                 // Check for common ternary operator issues
                 const ternaryPattern = /\?\s*"[^"]*"\s*:\s*"[^"]*"/;
@@ -5517,27 +5516,27 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                 if (hasIncompleteTernary) {
                     analysis.errorType = 'incomplete_ternary';
-                    console.log(`🔬 PATTERN ANALYZER: Set errorType to "incomplete_ternary"`);
+                    Logger.debug(`🔬 PATTERN ANALYZER: Set errorType to "incomplete_ternary"`);
                 } else if (hasMismatchedQuotes) {
                     analysis.errorType = 'unmatched_quotes';
-                    console.log(`🔬 PATTERN ANALYZER: Set errorType to "unmatched_quotes"`);
+                    Logger.debug(`🔬 PATTERN ANALYZER: Set errorType to "unmatched_quotes"`);
                 } else if (expression.includes('""') || expression.includes("''")) {
                     analysis.errorType = 'empty_string_literal';
-                    console.log(`🔬 PATTERN ANALYZER: Set errorType to "empty_string_literal"`);
+                    Logger.debug(`🔬 PATTERN ANALYZER: Set errorType to "empty_string_literal"`);
                 } else if (coreErrorMessage.includes('Unexpected character')) {
                     // Enhanced character detection for various syntax issues
                     analysis.errorType = 'unmatched_quotes';
-                    console.log(`🔬 PATTERN ANALYZER: Set errorType to "unmatched_quotes" for unexpected character`);
+                    Logger.debug(`🔬 PATTERN ANALYZER: Set errorType to "unmatched_quotes" for unexpected character`);
                 } else {
                     analysis.errorType = 'syntax_error';
-                    console.log(`🔬 PATTERN ANALYZER: Set errorType to "syntax_error"`);
+                    Logger.debug(`🔬 PATTERN ANALYZER: Set errorType to "syntax_error"`);
                 }
             }
 
             // Pattern 3: EOF and unmatched brackets/parentheses - User-friendly messaging (moved after quote checks)
             else if (coreErrorMessage.includes('Unexpected EOF') || coreErrorMessage.includes('end of script') || coreErrorMessage.includes('missing') || coreErrorMessage.includes('Unclosed')) {
 
-                console.log(`🔬 PATTERN ANALYZER: Pattern 3 (Brackets/EOF) triggered - Bracket/EOF error`);
+                Logger.debug(`🔬 PATTERN ANALYZER: Pattern 3 (Brackets/EOF) triggered - Bracket/EOF error`);
 
                 // Generic bracket counting for actual missing brackets
                 let parenCount = 0;
@@ -5600,7 +5599,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             type: 'add_missing_paren',
                             fixedExpression: fixAttempt
                         };
-                        console.log(`🔬 PATTERN ANALYZER: Set errorType to "missing_closing_paren"`);
+                        Logger.debug(`🔬 PATTERN ANALYZER: Set errorType to "missing_closing_paren"`);
                     } else if (braceCount > 0) {
                         analysis.errorType = 'missing_closing_brace';
                         analysis.suggestion = `Add ${braceCount} missing closing <span style="color: ${mediumColor};">}</span>`;
@@ -5613,12 +5612,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             type: 'add_missing_brace',
                             fixedExpression: fixAttempt
                         };
-                        console.log(`🔬 PATTERN ANALYZER: Set errorType to "missing_closing_brace"`);
+                        Logger.debug(`🔬 PATTERN ANALYZER: Set errorType to "missing_closing_brace"`);
                     } else if (inString || hasQuotes) {
                         analysis.errorType = 'missing_closing_quote';
                         analysis.suggestion = `Add missing closing quote <span style="color: ${mediumColor};">"</span> or <span style="color: ${mediumColor};">'</span>`;
                         analysis.enhancedMessage = `Missing closing quote - check for unmatched <span style="color: ${mediumColor};">"</span> or <span style="color: ${mediumColor};">'</span>`;
-                        console.log(`🔬 PATTERN ANALYZER: Set errorType to "missing_closing_quote"`);
+                        Logger.debug(`🔬 PATTERN ANALYZER: Set errorType to "missing_closing_quote"`);
                     } else {
                         analysis.errorType = 'incomplete_expression';
                         analysis.suggestion = `Expression appears incomplete - check for missing closing <span style="color: ${mediumColor};">)</span> or <span style="color: ${mediumColor};">}</span>`;
@@ -5653,7 +5652,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 };
                             }
                         }
-                        console.log(`🔬 PATTERN ANALYZER: Set errorType to "unmatched_parentheses"`);
+                        Logger.debug(`🔬 PATTERN ANALYZER: Set errorType to "unmatched_parentheses"`);
                     } else if (braceCount !== 0) {
                         analysis.errorType = 'unmatched_braces';
                         analysis.suggestion = braceCount > 0 ? `Add missing closing <span style="color: ${mediumColor};">}</span>` : `Remove extra closing <span style="color: ${mediumColor};">}</span>`;
@@ -5680,7 +5679,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 };
                             }
                         }
-                        console.log(`🔬 PATTERN ANALYZER: Set errorType to "unmatched_braces"`);
+                        Logger.debug(`🔬 PATTERN ANALYZER: Set errorType to "unmatched_braces"`);
                     }
                 }
             }
@@ -5713,22 +5712,22 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             // Pattern 6: Function call issues
             else if (coreErrorMessage.includes('is not a function')) {
-                console.log(`🔬 PATTERN ANALYZER: Pattern 6 triggered - Function call issue`);
+                Logger.debug(`🔬 PATTERN ANALYZER: Pattern 6 triggered - Function call issue`);
                 const functionMatch = coreErrorMessage.match(/(\w+) is not a function/);
-                console.log(`🔬 PATTERN ANALYZER: Function match result:`, functionMatch);
+                Logger.debug(`🔬 PATTERN ANALYZER: Function match result:`, functionMatch);
                 if (functionMatch) {
                     analysis.errorType = 'unknown_function';
                     analysis.suggestion = `Check function name spelling: '${functionMatch[1]}'`;
                     analysis.enhancedMessage = `Unknown function '${functionMatch[1]}' - check spelling or ensure function is available`;
-                    console.log(`🔬 PATTERN ANALYZER: Set errorType to "unknown_function" for function: ${functionMatch[1]}`);
+                    Logger.debug(`🔬 PATTERN ANALYZER: Set errorType to "unknown_function" for function: ${functionMatch[1]}`);
                 }
             }
 
             // Pattern 6.5: Variable/Function reference errors - differentiate between profile fields and expression functions
             else if (coreErrorMessage.includes("Can't find variable") || coreErrorMessage.includes('is not defined') || coreErrorMessage.includes('undefined') || coreErrorMessage.includes('does not exist')) {
-                console.log(`🔬 PATTERN ANALYZER: Pattern 6.5 triggered - Variable/Function reference error`);
+                Logger.debug(`🔬 PATTERN ANALYZER: Pattern 6.5 triggered - Variable/Function reference error`);
                 const variableMatch = coreErrorMessage.match(/Can't find variable: ([^\s.,]+)|(\w+) is not defined|The function "([^"]+)" does not exist|The variable "([^"]+)" does not exist/);
-                console.log(`🔬 PATTERN ANALYZER: Variable match result:`, variableMatch);
+                Logger.debug(`🔬 PATTERN ANALYZER: Variable match result:`, variableMatch);
                 if (variableMatch) {
                     const variableName = variableMatch[1] || variableMatch[2] || variableMatch[3] || variableMatch[4]; // Handle all capture groups
                     Logger.debug(`🔬 PATTERN ANALYZER: Variable name: "${variableName}", Expression includes it: ${expression.includes(variableName)}`);
@@ -5736,18 +5735,18 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     if (expression.includes(variableName)) {
                         // Check if it's a function call (has parentheses) or a simple field reference
                         const isFunctionCall = expression.includes(variableName + '(');
-                        console.log(`🔬 PATTERN ANALYZER: Is function call: ${isFunctionCall}`);
+                        Logger.debug(`🔬 PATTERN ANALYZER: Is function call: ${isFunctionCall}`);
 
                         if (isFunctionCall) {
                             analysis.errorType = 'unknown_function';
                             analysis.suggestion = `Unknown expression function: '${variableName}'. Check spelling or function availability.`;
                             analysis.enhancedMessage = `Expression function '${variableName}' not found - verify function name and availability`;
-                            console.log(`🔬 PATTERN ANALYZER: Set errorType to "unknown_function"`);
+                            Logger.debug(`🔬 PATTERN ANALYZER: Set errorType to "unknown_function"`);
                         } else {
                             analysis.errorType = 'unknown_field';
                             analysis.suggestion = `Unknown profile field: '${variableName}'. Check field name spelling.`;
                             analysis.enhancedMessage = `Profile field '${variableName}' not found - verify field name in profile data`;
-                            console.log(`🔬 PATTERN ANALYZER: Set errorType to "unknown_field"`);
+                            Logger.debug(`🔬 PATTERN ANALYZER: Set errorType to "unknown_field"`);
                         }
                     }
                     // If variableName doesn't appear in expression, let it fall through to other patterns
@@ -6226,15 +6225,22 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         // 🔧 CRITICAL FIX: Update templateData with new variable from let()
                         // Extract variable name from let("varName", value) expression
                         const letMatch = expression.match(/let\s*\(\s*["']([^"']+)["']/);
-                        if (letMatch && letMatch[1] && window.fields && window.fields[letMatch[1]]) {
+                        if (letMatch && letMatch[1]) {
                             const varName = letMatch[1];
-                            const varValue = window.fields[varName].value || window.fields[varName];
-                            templateData[varName] = varValue;
-                            // Also update the full template data cache
-                            if (window._fullTemplateData) {
-                                window._fullTemplateData[varName] = varValue;
+                            // Check window.fields AFTER JavaScript evaluation created it
+                            if (window.fields && window.fields[varName] !== undefined) {
+                                const varValue = (window.fields[varName] && typeof window.fields[varName] === 'object' && 'value' in window.fields[varName]) ?
+                                    window.fields[varName].value :
+                                    window.fields[varName];
+                                templateData[varName] = varValue;
+                                // Also update the full template data cache
+                                if (window._fullTemplateData) {
+                                    window._fullTemplateData[varName] = varValue;
+                                }
+                                console.log(`✅ Updated templateData with let() variable: ${varName} = ${varValue}`);
+                            } else {
+                                console.warn(`⚠️ let() variable ${varName} not found in window.fields after evaluation`);
                             }
-                            console.log(`✅ Updated templateData with let() variable: ${varName} = ${varValue}`);
                         }
                     } catch (jsError) {
                         console.warn(`⚠️ JavaScript let() failed, but Symfony succeeded:`, jsError);
@@ -6350,7 +6356,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 return match; // Keep original if not a field name
             });
 
-            Logger.debug(`🔧 Quote tolerance: "${expression}" → "${processedExpression}"`);
+            // Only log quote tolerance changes when verbose is enabled
+            if (window.HOA_CONFIG?.verbose) {
+                Logger.debug(`🔧 Quote tolerance: "${expression}" → "${processedExpression}"`);
+            }
             return processedExpression;
         }
 
@@ -6510,6 +6519,29 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     return condition ? trueValue : falseValue;
                 }
                 
+                /**
+                 * let() - Runtime variable assignment
+                 * Usage: let("varName", value)
+                 * Example: let("total", 100 + 50)
+                 * Creates a variable in window.fields for use in subsequent expressions
+                 */
+                function let(varName, value) {
+                    // Ensure window.fields exists
+                    if (!window.fields) {
+                        window.fields = {};
+                    }
+                    
+                    console.log('🔧 let() called: varName="' + varName + '", value="' + value + '" (type: ' + typeof value + ')');
+                    
+                    // Store the variable in window.fields
+                    window.fields[varName] = { value: value };
+                    
+                    console.log('✅ Stored in window.fields:', window.fields[varName]);
+                    
+                    // Return empty string (variable assignment doesn't produce output)
+                    return '';
+                }
+                
                 function numberToWords(num) {
                     num = Number(num);
                     if (num === 0) return 'zero';
@@ -6550,7 +6582,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 
                 function monthify(n, spelled = false) {
                     // Convert to 1-12 range using modulo arithmetic
-                    const monthNum = ((Number(n) - 1) % 12) + 1;
+                    // Handle 0 and negative numbers by adding 12 until positive
+                    let monthNum = Number(n);
+                    while (monthNum <= 0) {
+                        monthNum += 12;
+                    }
+                    monthNum = ((monthNum - 1) % 12) + 1;
                     
                     if (!spelled) {
                         return monthNum;
@@ -6578,16 +6615,19 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                 // 🚨 CRITICAL: Check for undefined results that indicate missing variables
                 if (result === undefined) {
-                    const undefinedVariableError = new Error(`Variable not found in expression: "${expression}". Check that all variable names are spelled correctly and exist in your profile.`);
-                    Logger.debug(`❌ JS Eval ${evalId}: Undefined variable in "${expression}" → "${undefinedVariableError.message}"`);
+                    const undefinedVariableError = new Error(`Variable not found in expression: "${Logger.truncate(expression)}". Check that all variable names are spelled correctly and exist in your profile.`);
+                    Logger.debug(`❌ JS Eval ${evalId}: Undefined variable in "${Logger.truncate(expression)}" → "${Logger.truncate(undefinedVariableError.message)}"`);
                     throw undefinedVariableError;
                 }
 
-                Logger.debug(`✅ JS Eval ${evalId}: Success for "${expression}" → "${result}" (type: ${typeof result})`);
-                Logger.debug(`🔍 JS Eval ${evalId}: Template data keys:`, Object.keys(templateData));
+                // Only log successful evaluations when verbose is enabled
+                if (window.HOA_CONFIG?.verbose) {
+                    Logger.debug(`✅ JS Eval ${evalId}: Success for "${expression}" → "${result}" (type: ${typeof result})`);
+                    Logger.debug(`🔍 JS Eval ${evalId}: Template data keys:`, Object.keys(templateData));
+                }
                 return result;
             } catch (error) {
-                Logger.debug(`❌ JS Eval ${evalId}: Error for "${expression}" → "${error.message}"`);
+                Logger.debug(`❌ JS Eval ${evalId}: Error for "${Logger.truncate(expression)}" → "${Logger.truncate(error.message)}"`);
                 throw error;
             }
         }
@@ -6640,10 +6680,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             result = result.replace(expressionPattern, (match, expression) => {
                 try {
                     const value = evaluateWithJavaScript(expression.trim(), dataForEvaluation);
-                    Logger.debug(`🔍 Expression "${expression}" evaluated to:`, value, `(type: ${typeof value})`);
+                    // Only log successful evaluations when verbose is enabled
+                    if (window.HOA_CONFIG?.verbose) {
+                        Logger.debug(`🔍 Expression "${expression}" evaluated to:`, value, `(type: ${typeof value})`);
+                    }
                     return value !== null && value !== undefined ? String(value) : match;
                 } catch (error) {
-                    console.warn(`Sync evaluation failed for "${expression}":`, error);
+                    console.warn(`Sync evaluation failed for "${Logger.truncate(expression)}":`, error);
                     return match; // Keep original expression on error
                 }
             });
@@ -6793,13 +6836,27 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // 🎯 PHASE 1: Evaluate let() expressions (no array building yet)
             for (const expr of letExpressions) {
                 try {
-                    // Rebuild dataForEvaluation to include any variables from previous let() calls
+                    // 🔧 CRITICAL FIX: Rebuild dataForEvaluation from window.fields to include 
+                    // variables created by previous let() expressions in this evaluation
                     const currentDataForEvaluation = {};
+
+                    // First, add original templateData
                     for (const key in templateData) {
                         if (templateData[key] && typeof templateData[key] === 'object' && 'value' in templateData[key]) {
                             currentDataForEvaluation[key] = templateData[key].value;
                         } else {
                             currentDataForEvaluation[key] = templateData[key];
+                        }
+                    }
+
+                    // Then overlay any new variables from window.fields (created by previous let() calls)
+                    if (window.fields) {
+                        for (const key in window.fields) {
+                            if (window.fields[key] && typeof window.fields[key] === 'object' && 'value' in window.fields[key]) {
+                                currentDataForEvaluation[key] = window.fields[key].value;
+                            } else if (window.fields[key] !== undefined) {
+                                currentDataForEvaluation[key] = window.fields[key];
+                            }
                         }
                     }
 
@@ -6857,6 +6914,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 // remove one of the newlines to avoid leaving blank lines
                 let cleanBefore = before;
                 let cleanAfter = after;
+                let actualRemovedLength = expr.full.length; // Track total characters removed
 
                 // Check if expression has newline before and after (it's on its own line)
                 const hasNewlineBefore = before.endsWith('\n') || before.endsWith('\r\n');
@@ -6867,13 +6925,26 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     // Remove the trailing newline from before, keep the leading newline in after
                     if (cleanBefore.endsWith('\r\n')) {
                         cleanBefore = cleanBefore.slice(0, -2);
+                        actualRemovedLength += 2; // Account for removed \r\n
                     } else if (cleanBefore.endsWith('\n')) {
                         cleanBefore = cleanBefore.slice(0, -1);
+                        actualRemovedLength += 1; // Account for removed \n
                     }
                 }
 
+                // Store the actual removed length in the expression object for offset calculation
+                expr.actualRemovedLength = actualRemovedLength;
+
+                // Also update the corresponding entry in evalExpressionsArray
+                const arrayIndex = window.evalExpressionsArray.findIndex(stored =>
+                    stored.fullMatch === expr.full && stored.startIndex === expr.index
+                );
+                if (arrayIndex >= 0) {
+                    window.evalExpressionsArray[arrayIndex].actualRemovedLength = actualRemovedLength;
+                }
+
                 result = cleanBefore + cleanAfter;
-                Logger.debug(`🗑️ Removed let() expression from text: "${expr.expression}"`);
+                Logger.debug(`🗑️ Removed let() expression from text: "${expr.expression}" (${actualRemovedLength} chars including whitespace)`);
             }
 
             // 🔧 UPDATE: Store the content after let() removal for display
@@ -6913,13 +6984,26 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 }
 
                 try {
-                    // 🔄 Rebuild dataForEvaluation to include variables from let() expressions
+                    // 🔄 CRITICAL FIX: Rebuild dataForEvaluation to include variables from let() expressions
                     const currentDataForEvaluation = {};
+
+                    // First, add original templateData
                     for (const key in templateData) {
                         if (templateData[key] && typeof templateData[key] === 'object' && 'value' in templateData[key]) {
                             currentDataForEvaluation[key] = templateData[key].value;
                         } else {
                             currentDataForEvaluation[key] = templateData[key];
+                        }
+                    }
+
+                    // Then overlay any new variables from window.fields (created by let() calls)
+                    if (window.fields) {
+                        for (const key in window.fields) {
+                            if (window.fields[key] && typeof window.fields[key] === 'object' && 'value' in window.fields[key]) {
+                                currentDataForEvaluation[key] = window.fields[key].value;
+                            } else if (window.fields[key] !== undefined) {
+                                currentDataForEvaluation[key] = window.fields[key];
+                            }
                         }
                     }
 
@@ -7355,6 +7439,24 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // Sort errors by position (right-to-left) to insert markers without breaking positions
             const sortedErrors = [...fixQueue].sort((a, b) => b.startPosition - a.startPosition);
 
+            console.log(`📍 Inserting error markers for ${sortedErrors.length} errors into text of length ${evaluatedText.length}`);
+            let successfulInsertions = 0;
+            let failedInsertions = 0;
+
+            // 🐛 DEBUG: Log first few errors and their positions
+            console.log(`🐛 First 5 errors to process:`, sortedErrors.slice(0, 5).map(e => ({
+                id: e.id,
+                expression: e.expression.substring(0, 50),
+                startPosition: e.startPosition
+            })));
+
+            // 🐛 DEBUG: Count let() expressions
+            const letExpressions = window.evalExpressionsArray.filter(e => e.isLetExpression);
+            console.log(`🐛 Found ${letExpressions.length} let() expressions in evalExpressionsArray`);
+            if (letExpressions.length > 0) {
+                console.log(`🐛 First let() at position ${letExpressions[0].startIndex}, last let() at position ${letExpressions[letExpressions.length - 1].startIndex}`);
+            }
+
             for (const errorItem of sortedErrors) {
                 // Find the expression in evalExpressionsArray to get its exact boundaries
                 const expr = window.evalExpressionsArray.find(e =>
@@ -7362,8 +7464,15 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     e.innerExpression === errorItem.expression
                 );
 
-                if (!expr || expr.evaluationSuccess) {
-                    // Skip if not found or if expression actually succeeded (shouldn't happen but be safe)
+                if (!expr) {
+                    console.warn(`⚠️ Could not find expression for error ${errorItem.id}: ${errorItem.expression}`);
+                    failedInsertions++;
+                    continue;
+                }
+
+                if (expr.evaluationSuccess) {
+                    // Skip if expression actually succeeded (shouldn't happen but be safe)
+                    console.log(`⏭️ Skipping error ${errorItem.id} - expression marked as successful`);
                     continue;
                 }
 
@@ -7375,26 +7484,71 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                 let offsetAdjustment = 0;
                 for (const letExpr of letExpressionsBeforeThis) {
-                    offsetAdjustment += letExpr.fullMatch.length; // Subtract the length of removed let() expressions
+                    // Use actualRemovedLength which includes removed newlines
+                    offsetAdjustment += letExpr.actualRemovedLength || letExpr.fullMatch.length;
                 }
 
                 const adjustedStart = expr.startIndex - offsetAdjustment;
                 const adjustedEnd = expr.endIndex - offsetAdjustment;
+
+                // 🐛 DEBUG: Log first few adjustments
+                if (errorItem.id <= 10) {
+                    console.log(`🐛 Error ${errorItem.id}: originalStart=${expr.startIndex}, offsetAdjustment=${offsetAdjustment}, adjustedStart=${adjustedStart}, letExpressionsBefore=${letExpressionsBeforeThis.length}`);
+                }
+
+                // Validate positions
+                if (adjustedStart < 0 || adjustedEnd < 0 || adjustedStart >= markedText.length || adjustedEnd > markedText.length || adjustedStart >= adjustedEnd) {
+                    console.error(`❌ Invalid position for error ${errorItem.id}: adjustedStart=${adjustedStart}, adjustedEnd=${adjustedEnd}, text length=${markedText.length}, original start=${expr.startIndex}, offset=${offsetAdjustment}`);
+                    failedInsertions++;
+                    continue;
+                }
 
                 // Insert error marker: <span data-error-id="X" class="template-error">{expr}‼️ERROR-X‼️</span>
                 const before = markedText.substring(0, adjustedStart);
                 const errorExpr = markedText.substring(adjustedStart, adjustedEnd);
                 const after = markedText.substring(adjustedEnd);
 
+                // 🐛 DEBUG: Log what we're wrapping and where for first 10 errors  
+                if (errorItem.id <= 10) {
+                    const contextBefore = before.substring(Math.max(0, before.length - 50));
+                    const contextAfter = after.substring(0, 50);
+                    console.log(`🐛 Error ${errorItem.id}:`);
+                    console.log(`   Position: ${adjustedStart}-${adjustedEnd} in text of length ${markedText.length}`);
+                    console.log(`   Context before: "...${contextBefore}"`);
+                    console.log(`   Wrapping: "${errorExpr.substring(0, 80)}..."`);
+                    console.log(`   Context after: "${contextAfter}..."`);
+                    console.log(`   errorExpr length: ${errorExpr.length}, contains newlines: ${errorExpr.includes('\n')}`);
+                }
+
+                // 🔒 HTML-escape the error expression to prevent breaking HTML structure
+                //    Also replace newlines with <br> tags to preserve formatting without breaking HTML parsing
+                const escapedErrorExpr = errorExpr
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;')
+                    .replace(/\r\n/g, '<br>') // Windows newlines
+                    .replace(/\n/g, '<br>') // Unix newlines
+                    .replace(/\r/g, '<br>'); // Old Mac newlines
+
+                const beforeLength = markedText.length;
                 markedText = before +
-                    `<span data-error-id="${errorItem.id}" class="template-error" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;">` +
+                    `<span data-error-id="${errorItem.id}" id="template-error-${errorItem.id}" class="template-error template-error-${errorItem.id}" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;">` +
                     `<strong style="color: #d32f2f;">ERROR-${errorItem.id}:</strong> ` +
-                    errorExpr +
+                    escapedErrorExpr +
                     `</span>` +
                     after;
+                const afterLength = markedText.length;
+
+                if (errorItem.id <= 10) {
+                    console.log(`   Marker inserted: text grew from ${beforeLength} to ${afterLength} chars (+${afterLength - beforeLength})`);
+                }
+
+                successfulInsertions++;
             }
 
-            console.log(`✅ Inserted ${sortedErrors.length} error markers into processed output`);
+            console.log(`✅ Inserted ${successfulInsertions} error markers into processed output (${failedInsertions} failed)`);
 
             // Return both the fix queue and the evaluated text (with let() expressions removed)
             return {
@@ -8569,7 +8723,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             // Phase 1: Use direct structure analysis as intelligent fallback
             Logger.debug("📝 No advanced sub-expression analysis found - using direct structure analysis");
-            console.log("🚨 CACHE_BUSTER_2025_UNIQUE_STRING_12345 🚨");
             Logger.debug(`🔬 CALLING DIRECT ANALYZER with: "${originalExpression}"`);
             const directAnalysis = analyzeExpressionStructure(originalExpression);
 
@@ -9912,9 +10065,41 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             // Create temporary function to handle variable insertion with smart bracing
             window.insertVariable = function(variableKey, element) {
+                const shouldAdd = shouldAddBraces();
+                const textToInsert = shouldAdd ? '{' + variableKey + '}' : variableKey;
+
+                // Try Test & Debug textarea first
+                const fixTextarea = document.getElementById('fixTextarea');
+                if (fixTextarea) {
+                    // Use saved cursor position or default to end of text
+                    let startPos, endPos;
+                    if (window.fixTextareaCursorPos) {
+                        startPos = window.fixTextareaCursorPos.start;
+                        endPos = window.fixTextareaCursorPos.end;
+                    } else {
+                        startPos = endPos = fixTextarea.value.length;
+                    }
+
+                    const currentValue = fixTextarea.value;
+                    fixTextarea.value = currentValue.substring(0, startPos) + textToInsert + currentValue.substring(endPos);
+
+                    // Set cursor position after inserted text
+                    const newCursorPos = startPos + textToInsert.length;
+                    fixTextarea.selectionStart = fixTextarea.selectionEnd = newCursorPos;
+
+                    // Update saved position
+                    window.fixTextareaCursorPos = {
+                        start: newCursorPos,
+                        end: newCursorPos
+                    };
+
+                    fixTextarea.focus();
+                    Logger.debug('Inserted variable into fixTextarea:', textToInsert);
+                    return; // Exit early after successful insertion
+                }
+
+                // Fall back to main editor
                 if (editor && editor.insertValue) {
-                    const shouldAdd = shouldAddBraces();
-                    const textToInsert = shouldAdd ? '{' + variableKey + '}' : variableKey;
                     editor.insertValue(textToInsert);
                     // Don't close dialog - keep it open for multiple insertions
                 } else {
@@ -9929,21 +10114,56 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     const fullFunctionText = _functions[functionIndex][0]; // e.g., "{functionName(args)}"
                     console.log('Full function text from array:', fullFunctionText);
 
-                    if (editor && editor.insertValue) {
-                        if (shouldAddBraces()) {
-                            // Insert full function with braces
-                            editor.insertValue(fullFunctionText);
-                            console.log('Inserted function with braces:', fullFunctionText);
-                        } else {
-                            // Extract function content without outer braces
-                            let functionContent = fullFunctionText;
-                            if (functionContent.startsWith('{') && functionContent.endsWith('}')) {
-                                functionContent = functionContent.slice(1, -1); // Remove { and }
-                            }
-                            editor.insertValue(functionContent);
-                            console.log('Inserted function content only (inside quotes/braces):', functionContent);
+                    // Determine text to insert based on bracing context
+                    const shouldAdd = shouldAddBraces();
+                    let textToInsert;
+                    if (shouldAdd) {
+                        // Insert full function with braces
+                        textToInsert = fullFunctionText;
+                        console.log('Inserting function with braces:', textToInsert);
+                    } else {
+                        // Extract function content without outer braces
+                        textToInsert = fullFunctionText;
+                        if (textToInsert.startsWith('{') && textToInsert.endsWith('}')) {
+                            textToInsert = textToInsert.slice(1, -1); // Remove { and }
                         }
-                        console.log('Function inserted successfully');
+                        console.log('Inserting function content only (inside quotes/braces):', textToInsert);
+                    }
+
+                    // Try Test & Debug textarea first
+                    const fixTextarea = document.getElementById('fixTextarea');
+                    if (fixTextarea) {
+                        // Use saved cursor position or default to end of text
+                        let startPos, endPos;
+                        if (window.fixTextareaCursorPos) {
+                            startPos = window.fixTextareaCursorPos.start;
+                            endPos = window.fixTextareaCursorPos.end;
+                        } else {
+                            startPos = endPos = fixTextarea.value.length;
+                        }
+
+                        const currentValue = fixTextarea.value;
+                        fixTextarea.value = currentValue.substring(0, startPos) + textToInsert + currentValue.substring(endPos);
+
+                        // Set cursor position after inserted text
+                        const newCursorPos = startPos + textToInsert.length;
+                        fixTextarea.selectionStart = fixTextarea.selectionEnd = newCursorPos;
+
+                        // Update saved position
+                        window.fixTextareaCursorPos = {
+                            start: newCursorPos,
+                            end: newCursorPos
+                        };
+
+                        fixTextarea.focus();
+                        Logger.debug('Inserted function into fixTextarea:', textToInsert);
+                        return; // Exit early after successful insertion
+                    }
+
+                    // Fall back to main editor
+                    if (editor && editor.insertValue) {
+                        editor.insertValue(textToInsert);
+                        console.log('Function inserted successfully into main editor');
                         // Don't close dialog - keep it open for multiple insertions
                     } else {
                         console.error('Editor not available for function insertion');
@@ -10659,7 +10879,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             } catch (error) {
                 console.error('Error loading test profile:', error);
+                // Only show error alert if explicitly requested AND this is a user-initiated action
+                // Don't show for automatic/background loads that might recover
                 if (showError) {
+                    Logger.debug(`Test profile load error (showError=${showError}):`, error.message);
                     showAlert(`Error loading test profile: ${error.message}`);
                 }
                 throw error; // Re-throw for caller to handle
@@ -10905,7 +11128,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     // Save to localStorage for persistence
                     localStorage.setItem('lastSelectedTestProfile', e.target.value);
                     console.log('💾 Saved test profile to localStorage:', e.target.value);
-                    await loadTestProfile(e.target.value);
+                    try {
+                        // Don't show error alert - if there's a transient error, profile may still load
+                        await loadTestProfile(e.target.value, false);
+                    } catch (error) {
+                        // Silently handle - error already logged
+                        Logger.debug('Profile selector: Load failed, but profile may recover:', error.message);
+                    }
                 } else {
                     // Clear localStorage when deselected
                     localStorage.removeItem('lastSelectedTestProfile');
