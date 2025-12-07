@@ -12,11 +12,21 @@ if (isset($_POST['return_url']) && !empty($_POST['return_url'])) {
 	$return_url = $_GET['return_url'];
 } elseif (isset($_SERVER['HTTP_REFERER'])) {
 	// Use the referring page, but only if it's from the same domain
+	// and it's not the login or logout page
 	$referer = $_SERVER['HTTP_REFERER'];
 	$host = $_SERVER['HTTP_HOST'];
-	if (strpos($referer, $host) !== false && !strpos($referer, 'login.php')) {
+	if (
+		strpos($referer, $host) !== false &&
+		!strpos($referer, 'login.php') &&
+		!strpos($referer, 'logout.php')
+	) {
 		$return_url = $referer;
 	}
+}
+
+// Additional safety: If return_url points to login.php or logout.php, clear it
+if (!empty($return_url) && (strpos($return_url, 'login.php') !== false || strpos($return_url, 'logout.php') !== false)) {
+	$return_url = '';
 }
 
 $email = $login_pw = "";
@@ -48,15 +58,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 	$formError = $emailErr . $login_pwErr;
 	if ($formError === "") { // If no errors process form
 		if (strlen($email . $login_pw) > 0) { // If an entry already has been made
+			error_log("LOGIN DEBUG: Attempting login for email: " . $email);
 			$sql = "SELECT users.uid, users.pw_hash, users.login_email, user_info.name_first, user_info.name_last, user_info.enable_author_mode FROM users
 			LEFT JOIN user_info ON users.uid=user_info.uid 
 			WHERE login_email='" . $email . "'"; // Is user found in login table?			
 			$result = mysqli_query($conn, $sql);
+			error_log("LOGIN DEBUG: Query executed, rows found: " . mysqli_num_rows($result));
 			if (mysqli_num_rows($result) > 0) { // If found user logon record
 				$row = mysqli_fetch_array($result, MYSQLI_ASSOC);
 				$pw_hash = $row['pw_hash']; // Get password hash
+				error_log("LOGIN DEBUG: Password hash retrieved");
 				if (genHash($login_pw, $email) === $pw_hash) {	// If password is correct
+					error_log("LOGIN DEBUG: Password correct!");
 					if (mysqli_num_rows($result) == 1) { // If found user logon record
+						error_log("LOGIN DEBUG: Setting session variables...");
 						$_SESSION['uid'] = $row['uid']; // Store the user ID
 						$_SESSION['user_email'] = $row['login_email']; // Get user e-mail
 						if ($_SESSION['user_email'] == $admin_email) {
@@ -76,6 +91,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 						$_SESSION['last_activity'] = time(); // Update the last activity time
 						$_SESSION['login'] = 1; // User is logged in
 						$loginErr = ""; // No error
+						error_log("LOGIN DEBUG: Session set - uid=" . $_SESSION['uid'] . ", login=" . $_SESSION['login']);
 
 						// Determine where to redirect after login
 						$redirect_url = $_SESSION['homepage']; // Default fallback
@@ -85,16 +101,30 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 							$redirect_url = $_SESSION['intended_url'];
 							unset($_SESSION['intended_url']); // Clear it after use
 						}
+						error_log("LOGIN DEBUG: Redirect URL: " . $redirect_url);
+						error_log("LOGIN DEBUG: Headers sent: " . (headers_sent() ? 'YES' : 'NO'));
 
-						header("Location: " . $redirect_url); // Redirect to intended page
-						exit; // Make sure to exit after redirect
+						// Try PHP redirect first
+						if (!headers_sent()) {
+							error_log("LOGIN DEBUG: Attempting header redirect...");
+							header("Location: " . $redirect_url);
+							exit;
+						} else {
+							error_log("LOGIN DEBUG: Headers already sent, using JavaScript");
+							// Fallback to JavaScript redirect if headers already sent
+							echo "<script>window.location.href = '" . htmlspecialchars($redirect_url, ENT_QUOTES) . "';</script>";
+							exit;
+						}
 					} else { // Incorrect owner password
+						error_log("LOGIN DEBUG: Row count check failed");
 						$loginErr = "<span style='color:red'>Incorrect e-mail or password</span>"; // Bad password
 					}
 				} else { // Incorrect password
+					error_log("LOGIN DEBUG: Password mismatch");
 					$loginErr = "<span style='color:red'>Incorrect e-mail or password</span>"; // Bad password
 				}
 			} else { // Bad login
+				error_log("LOGIN DEBUG: No user found with that email");
 				$loginErr = "<span style='color:red'>No account found with that e-mail address</span>"; // Bad e-mail
 			}
 		}

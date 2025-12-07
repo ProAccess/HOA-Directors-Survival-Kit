@@ -13,3 +13,4 @@
 {let("mo_an_meeting_prep", mo_annual_meeting - 2)}
 {let("mo_awards_committee", mo_annual_meeting - 2)}
 {let("ballot_counters", round(num_homes / 100))}
+{let("home_or_townhome", hasText(dwelling_type, "home"))}

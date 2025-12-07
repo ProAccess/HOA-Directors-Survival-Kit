@@ -137,22 +137,45 @@ class TemplateExpressionHandler
         );
         $this->availableFunctions[] = 'titleCase';
 
-        // let function - runtime variable assignment
-        // Note: This stores variables in $this->availableVariables for use in subsequent expressions
-        $handler = $this; // Capture $this for use in closure
+        // hasText function - checks if a field contains a specific string
+        // Uses a hybrid approach: inline PHP for compilation, direct call for evaluation
         $this->expressionLanguage->register(
-            'let',
-            function ($varName, $value) {
-                return sprintf('let(%s, %s)', $varName, $value);
+            'hasText',
+            function ($str, $searchStr) {
+                // Compiler: Generate PHP code that will be eval'd
+                // Note: This must be valid PHP that can be eval'd with the variable values
+                return sprintf('(stripos((string)(%s), (string)(%s)) !== false)', $str, $searchStr);
             },
-            function ($arguments, $varName, $value) use ($handler) {
-                // Store variable in the handler's availableVariables array for subsequent expressions
-                $handler->availableVariables[$varName] = $value;
-                error_log("📝 let(): Created Symfony variable '$varName' = '$value'");
-                return ''; // Return empty string (variable assignment doesn't produce output)
+            function ($arguments, $haystack, $needle) {
+                // Evaluator: Direct PHP execution for runtime evaluation
+                return stripos((string)$haystack, (string)$needle) !== false;
             }
         );
-        $this->availableFunctions[] = 'let';
+        // hasText function - checks if string contains substring (case-insensitive)
+        $this->expressionLanguage->register(
+            'hasText',
+            function ($str, $searchStr) {
+                return sprintf('(stripos((string)(%s), (string)(%s)) !== false)', $str, $searchStr);
+            },
+            function ($arguments, $haystack, $needle) {
+                return $this->hasText($haystack, $needle);
+            }
+        );
+        $this->availableFunctions[] = 'hasText';
+
+        // DEPRECATED: 'contains' alias for backward compatibility
+        // NOTE: 'contains' may conflict with Symfony ExpressionLanguage internals  
+        // Use 'hasText' instead in new templates
+        $this->expressionLanguage->register(
+            'contains',
+            function ($str, $searchStr) {
+                return sprintf('(stripos((string)(%s), (string)(%s)) !== false)', $str, $searchStr);
+            },
+            function ($arguments, $haystack, $needle) {
+                return $this->hasText($haystack, $needle);
+            }
+        );
+        $this->availableFunctions[] = 'contains';
 
         // commafy function - format numbers with thousand separators
         $this->expressionLanguage->register(
@@ -272,18 +295,6 @@ class TemplateExpressionHandler
         );
         $this->availableFunctions[] = 'valueExists';
 
-        // contains function - checks if a field contains a specific string
-        $this->expressionLanguage->register(
-            'contains',
-            function ($str, $searchStr) {
-                return sprintf('contains(%s, %s)', $str, $searchStr);
-            },
-            function ($arguments, $haystack, $needle) {
-                return stripos((string)$haystack, (string)$needle) !== false;
-            }
-        );
-        $this->availableFunctions[] = 'contains';
-
         // ifThen function - clean conditional logic without ternary operator syntax issues
         // Usage: ifThen(condition, valueIfTrue, valueIfFalse = "")
         // Example: ifThen(zip > 94000, "Northern CA", "Southern CA")
@@ -347,6 +358,93 @@ class TemplateExpressionHandler
             }
         );
         $this->availableFunctions[] = 'requireOnce';
+
+        // Math functions - Common mathematical operations
+        $this->expressionLanguage->register(
+            'round',
+            function ($num, $precision = '0') {
+                return sprintf('round(%s, %s)', $num, $precision);
+            },
+            function ($arguments, $num, $precision = 0) {
+                return round((float)$num, (int)$precision);
+            }
+        );
+        $this->availableFunctions[] = 'round';
+
+        $this->expressionLanguage->register(
+            'floor',
+            function ($num) {
+                return sprintf('floor(%s)', $num);
+            },
+            function ($arguments, $num) {
+                return floor((float)$num);
+            }
+        );
+        $this->availableFunctions[] = 'floor';
+
+        $this->expressionLanguage->register(
+            'ceil',
+            function ($num) {
+                return sprintf('ceil(%s)', $num);
+            },
+            function ($arguments, $num) {
+                return ceil((float)$num);
+            }
+        );
+        $this->availableFunctions[] = 'ceil';
+
+        $this->expressionLanguage->register(
+            'abs',
+            function ($num) {
+                return sprintf('abs(%s)', $num);
+            },
+            function ($arguments, $num) {
+                return abs((float)$num);
+            }
+        );
+        $this->availableFunctions[] = 'abs';
+
+        $this->expressionLanguage->register(
+            'min',
+            function ($a, $b) {
+                return sprintf('min(%s, %s)', $a, $b);
+            },
+            function ($arguments, $a, $b) {
+                return min((float)$a, (float)$b);
+            }
+        );
+        $this->availableFunctions[] = 'min';
+
+        $this->expressionLanguage->register(
+            'max',
+            function ($a, $b) {
+                return sprintf('max(%s, %s)', $a, $b);
+            },
+            function ($arguments, $a, $b) {
+                return max((float)$a, (float)$b);
+            }
+        );
+        $this->availableFunctions[] = 'max';
+
+        // let function - runtime variable assignment
+        // NOTE: Registered LAST so all other functions are available for use inside let() expressions
+        // This stores variables in $this->availableVariables for use in subsequent expressions
+        $handler = $this; // Capture $this for use in closure
+        $this->expressionLanguage->register(
+            'let',
+            function ($varName, $value) {
+                // The compiler just passes through - actual evaluation happens at runtime
+                // This prevents compilation errors when $value contains other custom functions
+                return sprintf('(%s)', $value);
+            },
+            function ($arguments, $varName, $value) use ($handler) {
+                // Store variable in the handler's availableVariables array for subsequent expressions
+                $handler->availableVariables[$varName] = $value;
+                error_log("📝 let(): Created Symfony variable '$varName' = '$value'");
+                return ''; // Return empty string (variable assignment doesn't produce output)
+            }
+        );
+        $this->availableFunctions[] = 'let';
     }
 
     /**
@@ -363,7 +461,14 @@ class TemplateExpressionHandler
     public function evaluate(string $expression, array $variables = []): array
     {
         // Merge provided variables with any runtime variables created by let()
-        $this->availableVariables = array_merge($this->availableVariables, $variables);
+        // Runtime variables (from let()) take precedence over incoming variables
+        $this->availableVariables = array_merge($variables, $this->availableVariables);
+
+        // Debug: Check if expression contains 'hasText' function
+        if (strpos($expression, 'hasText(') !== false) {
+            error_log("🔍 HASTEXT DEBUG: Expression has hasText() function: $expression");
+            error_log("🔍 HASTEXT DEBUG: Registered functions: " . implode(', ', $this->availableFunctions));
+        }
 
         try {
             $result = $this->expressionLanguage->evaluate($expression, $this->availableVariables);
@@ -374,6 +479,8 @@ class TemplateExpressionHandler
                 'error' => null
             ];
         } catch (SyntaxError $e) {
+            error_log("🚨 SYMFONY SYNTAX ERROR: " . $e->getMessage());
+            error_log("🚨 SYMFONY ERROR FULL: " . print_r($e, true));
             return [
                 'success' => false,
                 'result' => null,
@@ -412,6 +519,8 @@ class TemplateExpressionHandler
                 [$expressionText, $exprPosition] = $expression;
 
                 // Use $this->availableVariables which includes let() created variables
+                error_log("🔍 EVALUATE: About to evaluate expression: " . $expressionText);
+                error_log("🔍 EVALUATE: Available variables count: " . count($this->availableVariables));
                 $result = $this->evaluate($expressionText, $this->availableVariables);
 
                 if ($result['success']) {
@@ -747,14 +856,14 @@ class TemplateExpressionHandler
     }
 
     /**
-     * Implementation of contains function
-     * Modern syntax: contains(field_value, "search_text") - field value is passed directly
+     * Implementation of hasText function
+     * Modern syntax: hasText(field_value, "search_text") - field value is passed directly
      */
-    private function contains($haystack, $needle): bool
+    private function hasText($haystack, $needle): bool
     {
         // Check if first parameter looks like a quoted field name (legacy syntax)
         if (is_string($haystack) && isset($this->availableVariables[$haystack])) {
-            throw new \Exception("❌ Quoted Field Reference Error\n💡 Use contains({$haystack}, \"{$needle}\") instead of contains(\"{$haystack}\", \"{$needle}\")\n🔄 Modern syntax passes the field value directly as the first parameter.");
+            throw new \Exception("❌ Quoted Field Reference Error\n💡 Use hasText({$haystack}, \"{$needle}\") instead of hasText(\"{$haystack}\", \"{$needle}\")\n🔄 Modern syntax passes the field value directly as the first parameter.");
         }
 
         // Case-insensitive search (like JavaScript implementation)

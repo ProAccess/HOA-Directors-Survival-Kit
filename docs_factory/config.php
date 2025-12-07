@@ -787,16 +787,16 @@ function getUnifiedTemplateFunctions(): array
             'jsImplementation' => 'return String(value).length;'
         ],
 
-        'contains' => [
-            'name' => 'contains',
-            'signature' => 'contains(haystack, "needle")',
+        'hasText' => [
+            'name' => 'hasText',
+            'signature' => 'hasText(haystack, "needle")',
             'description' => 'Returns true if a field contains a specific string. Pass the field value directly as first parameter.',
-            'example' => 'contains(address1, "My Street")',
+            'example' => 'hasText(address1, "My Street")',
             'parameters' => [
                 ['name' => 'haystack', 'type' => 'string', 'description' => 'Text to search in'],
                 ['name' => 'needle', 'type' => 'string', 'description' => 'Text to search for']
             ],
-            'phpImplementation' => 'contains',
+            'phpImplementation' => 'hasText',
             'jsImplementation' => 'return String(haystack).indexOf(needle) !== -1;'
         ],
 

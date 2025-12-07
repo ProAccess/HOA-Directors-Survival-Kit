@@ -6,6 +6,9 @@ include_once("../docs_factory/config.php"); // Include globals
 session_unset();
 session_destroy();
 
+// Start a fresh session for the login page
+session_start();
+
 // Always redirect to login page
 $redirect_url = '/pages/login.php';
 ?>
@@ -19,6 +22,7 @@ $redirect_url = '/pages/login.php';
 <body>
     <script>
         // Clear Author Mode from localStorage on logout
+        // Note: assn_ID is stored in a cookie, so it persists automatically across logout/login
         localStorage.removeItem('isAuthorMode');
         localStorage.removeItem('authorModeTimestamp');
 

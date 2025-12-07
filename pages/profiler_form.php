@@ -615,10 +615,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     return formsdata.assn_ID;
                 }
 
-                // Fallback 2: Check localStorage cookie
-                const cookieAssn = localStorage.getItem('assn_ID');
+                // Fallback 2: Check cookie
+                const cookieAssn = getCookie('assn_ID');
                 if (cookieAssn) {
-                    console.log('getAssnID: Using localStorage assn_ID:', cookieAssn);
+                    console.log('getAssnID: Using cookie assn_ID:', cookieAssn);
                     return cookieAssn;
                 }
 
@@ -1082,7 +1082,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // Separate function for mode confirmation dialog
         async function showModeConfirmationDialog(checkbox, isAuthorMode, wasAuthorMode) {
             const modeText = isAuthorMode ? 'Author' : 'Normal';
-            const warningText = isAuthorMode ? "This mode is for professionals and experts with intimate knowledge of common interest development law, management, oversight, and support. Author Mode enables creation of specialized templates a user can select from the <em><b>Create Documents</b></em> menu, enabling HOA directors and owners to have HOA handbooks and documents customized for their specific homeowners association from its profile." : "You are returning from Author Mode to Normal Mode.";
+            const warningText = isAuthorMode ? "Author Mode enables experts on CID oversight to create specialized templates a user can select from the <em><b>Create Documents</b></em> menu, enabling HOA directors and owners to have HOA handbooks and documents customized for their specific homeowners association from its profile." : "You are returning from Author Mode to Normal Mode.";
 
             // Use showDialog instead of system confirm
             // Create temporary functions for dialog buttons
@@ -2965,8 +2965,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     loadJsonProfile(assn_ID);
                 }
             } else {
-                // Entering author mode - set up some basic test data if fields are empty
-                setupTestDataIfNeeded();
+                // Entering author mode - fields should remain empty for new users
+                // setupTestDataIfNeeded(); // REMOVED: Don't auto-populate test data
             }
 
             // Update profile context indicators
@@ -2976,20 +2976,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             updateAuthorModeUI(isAuthorMode);
         }
 
+        // DISABLED: setupTestDataIfNeeded() - Don't auto-populate test data
+        // New users and authors should see empty fields
         function setupTestDataIfNeeded() {
-            // Only set up test data if key fields are empty
-            if (!fields.formal_name?.value && !fields.address1?.value && !fields.zip?.value) {
-                console.log('Setting up basic test data for author mode');
-
-                // Set minimal data needed for test profile functionality
-                if (fields.formal_name) fields.formal_name.value = "Test HOA";
-                if (fields.address1) fields.address1.value = "123 Test St";
-                if (fields.city) fields.city.value = "Test City";
-                if (fields.state) fields.state.value = "CA";
-                if (fields.zip) fields.zip.value = "12345";
-
-                console.log('Test data set up for author mode');
-            }
+            // This function is no longer called - keeping for reference only
+            // If test data is needed, authors should manually select a test profile
+            console.log('setupTestDataIfNeeded: Function disabled - use test profiles instead');
         }
 
         // Listen for author mode changes from nav_header.php
@@ -4111,6 +4103,16 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             console.log(`=== CHECKBOX CHANGE COMPLETE ===`);
+        }
+
+        function handleSessionWarningCheckbox() {
+            const checkbox = document.getElementById('dontShowSessionWarning');
+            if (checkbox) {
+                const isChecked = checkbox.checked;
+                const cookieValue = isChecked ? 'true' : 'false';
+                setCookie('suppressSessionWarnings', cookieValue, 365);
+                console.log(`Session warning preference saved: suppressSessionWarnings = ${cookieValue}`);
+            }
         }
 
         function getInfoPanelContent(activity, isAuthorMode) {
@@ -6508,6 +6510,31 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     return words.join('');
                 }
                 
+                // Math functions - Common mathematical operations
+                function round(num, precision = 0) {
+                    return Math.round(num * Math.pow(10, precision)) / Math.pow(10, precision);
+                }
+                
+                function floor(num) {
+                    return Math.floor(num);
+                }
+                
+                function ceil(num) {
+                    return Math.ceil(num);
+                }
+                
+                function abs(num) {
+                    return Math.abs(num);
+                }
+                
+                function min(a, b) {
+                    return Math.min(a, b);
+                }
+                
+                function max(a, b) {
+                    return Math.max(a, b);
+                }
+                
                 /**
                  * ifThen() - Clean conditional logic without ternary operator syntax issues
                  * Usage: ifThen(condition, valueIfTrue, valueIfFalse)
@@ -6737,11 +6764,27 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     if (text[i] === '{') {
                         const startIndex = i;
 
-                        // ✅ FILTER OUT MARKDOWN IMAGE OPTIONS: Check if '{' is immediately preceded by ')'
-                        // This handles markdown image syntax: ![caption](path){option1=value1 option2=value2}
-                        if (startIndex > 0 && text[startIndex - 1] === ')') {
-                            console.log(`🖼️ SKIPPING: Found markdown image options at position ${startIndex}: ${text.substring(Math.max(0, startIndex - 10), startIndex + 20)}`);
-                            i++; // Skip this brace and continue
+                        // ✅ FILTER OUT MARKDOWN SYNTAX: Check if '{' is immediately preceded by ')' or ']'
+                        // - ![caption](path){options} = markdown image with options
+                        // - [link text]{#id} or [link text]{.class} = markdown link/text with attributes
+                        if (startIndex > 0 && (text[startIndex - 1] === ')' || text[startIndex - 1] === ']')) {
+                            console.log(`🔗 SKIPPING: Found markdown attribute syntax at position ${startIndex}: ${text.substring(Math.max(0, startIndex - 10), startIndex + 20)}`);
+                            // Skip to the closing brace
+                            let skipTo = text.indexOf('}', startIndex);
+                            i = skipTo >= 0 ? skipTo + 1 : i + 1;
+                            continue;
+                        }
+
+                        // ✅ FILTER OUT PANDOC ATTRIBUTES: Check if content starts with # or . (ID or class attributes)
+                        // - ### Header{#id} = header with ID
+                        // - Text{.class} = span with class
+                        // - {#id .class} = standalone attributes
+                        const nextChar = text[startIndex + 1];
+                        if (nextChar === '#' || nextChar === '.') {
+                            console.log(`🏷️ SKIPPING: Found Pandoc attribute syntax at position ${startIndex}: ${text.substring(Math.max(0, startIndex - 10), startIndex + 20)}`);
+                            // Skip to the closing brace
+                            let skipTo = text.indexOf('}', startIndex);
+                            i = skipTo >= 0 ? skipTo + 1 : i + 1;
                             continue;
                         }
 
@@ -8874,7 +8917,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             ['{number(value)}', 'Explicitly converts a value to a number for mathematical operations. E.g., {annual_budget / number(total_units)} ensures division works correctly.'],
             ['{valueExists(variable_name)}', "Returns true if a field has a legitimate value. Pass the field value directly (no quotes)."],
             ['{lengthOf(variable_name)}', 'Returns the length of a field\'s value. Pass the field value directly (no quotes).'],
-            ['{contains(address1, "Cherry Lane")}', "Returns true if a field contains a specific string. Pass the field value directly as first parameter."],
+            ['{hasText(address1, "Cherry Lane")}', "Returns true if a field contains a specific string. Pass the field value directly as first parameter."],
             ['{pluralize(number, "any word")}', 'If number is 1, returns "word". If not, returns "words". E.g., if we have 2 tennis courts, the expression \'We have {pluralize(tennis_courts, "tennis court")\' would yield, \'We have tennis courts\''],
             ['{conditionalPlural(fieldname, format, "any word", "post")}', 'If number of items in field is greater than 1, adds "s" to string. If "format" number is not 0, includes number of items before string. If "format" number is 2, the number of items is spelled out. Adds "post" string if it exists. E.g., \'We have {conditionalPlural("num_homes", 2, "home", ". ")}\' If the number of homes is 21, the result would be \"We have twenty-one homes. \")'],
             ['{yearsSince(year)}', 'Returns the number of years between the year specified and the present. E.g., if your association was created 15 years ago, \'{assn_name} has been in operation for {yearsSince("yr_assn")} years.\' might be rendered as \'Redwood Acres has been in operation for 15 years.\''],
@@ -9212,7 +9255,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             return result.substring(-0, result.length - divider.length); // Return jointed items
         }
 
-        function contains(haystack, needle) { // SIMPLIFIED FALLBACK: Check if value contains search string
+        function hasText(haystack, needle) { // SIMPLIFIED FALLBACK: Check if value contains search string
             try {
                 return String(haystack).toLowerCase().includes(String(needle).toLowerCase());
             } catch (e) {
@@ -10391,6 +10434,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             let response = JSON.parse(request.responseText);
                             msg = "Successfully saved.";
                             console.log('saveUserProfile: Success response:', response);
+
+                            // Store assn_ID in both cookie and localStorage for maximum persistence
+                            setCookie('assn_ID', assn_ID, 3650); // Store for 10 years (effectively permanent)
+                            localStorage.setItem('assn_ID', assn_ID);
+                            console.log('saveUserProfile: Stored assn_ID in cookie and localStorage:', assn_ID);
+
                             let lastSaved = new Date(); // Record time of save
                             let lastSavedDate = lastSaved.toLocaleDateString();
                             let lastSavedTime = lastSaved.toLocaleTimeString();
@@ -10575,6 +10624,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         fields.key = "profileData.key";
                     }
                 }
+
+                // Store the loaded assn_ID in cookie and localStorage for persistence
+                setCookie('assn_ID', assn_ID, 3650); // Store for 10 years (effectively permanent)
+                localStorage.setItem('assn_ID', assn_ID);
+                console.log('loadJsonProfile: Stored assn_ID in cookie and localStorage:', assn_ID);
+
                 let loadInfoDiv = document.getElementById('lastLoadedSpan');
                 if (loadInfoDiv && fields.formal_name) { // Check if elements/data exist
                     loadInfoDiv.innerHTML = fields.formal_name.value;
@@ -11385,7 +11440,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             const values = Object.values(context);
 
             // Add template functions to the context
-            params.push('valueExists', 'lengthOf', 'contains', 'pluralize', 'upperCase', 'lowerCase', 'titleCase', 'yearsSince');
+            params.push('valueExists', 'lengthOf', 'hasText', 'pluralize', 'upperCase', 'lowerCase', 'titleCase', 'yearsSince');
             values.push(valueExists, lengthOf, contains, pluralize, upperCase, lowerCase, titleCase, yearsSince);
 
             try {

@@ -1,6 +1,10 @@
 {requireOnce("calculated_values.md")}
-{month_fiscal_start}
-{mo_fiscal_start}
+month_fiscal_start: {month_fiscal_start}
+mo_fiscal_start: {mo_fiscal_start}
+dwelling_type: {dwelling_type}
+is_home: {hasText(dwelling_type, "condo")}
+Address: {ifThen(home_or_townhome, " Windmill Lane", "nada")}
+ballot_counters: {ballot_counters}
 
 ## {formal_name}
 

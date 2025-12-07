@@ -1556,14 +1556,6 @@
       "hlpMsg": "The legal form of {valueExists(assn_name) ? formal_name : 'your association'}. It may be one of, but not limited to, the following:  1) Condominium Development, 2) Cooperative Development, 3) Planned Development, or 4) Mixed use Development. (If your state has designated the Association as \"Planned Unit Development,\" this should be \"Planned Development.\")",
       "errCheck": "{requireFieldLength(\"assn_type\", 2, \"Please enter the legal form of \" + (valueExists(\"assn_name\") ? assn_name : \"your association\") + \". It may be one of, but not limited to, the following: 1) Condominium, 2) Cooperative, 3) Planned Development, or 4) Mixed use. (If your state has designated the Association as Planned Unit Development, select Planned Development.)\")}"
     },
-    "incorporated": {
-      "placeholder": "Incorporated",
-      "type": "checkbox",
-      "options": {
-        "Incorporated": false
-      },
-      "hlpMsg": "This box should be checked if {valueExists(\"assn_name\") ? assn_name : \"your association\"} is incorporated."
-    },
     "num_homes": {
       "starts_new_group": true,
       "placeholder": "#Homes",
@@ -1716,22 +1708,7 @@
       "hlpMsg": "A director's term of service (in years) as specified in the Bylaws.",
       "errCheck": "{requireFieldMin(\"yrs_dir_term\", 1, \"A valid term of service in years is required.\")}"
     },
-    "yr_built": {
-      "placeholder": "Yr built",
-      "type": "text",
-      "width": "cf_size_smaller",
-      "hlpMsg": "Year in which the development was constructed. If constructed in multiple phases, indicate the year of the earliest phase.",
-      "errCheck": "{requireFieldMin(\"yr_built\", 1600, \"Please enter a valid, 4-digit year of construction.\")}"
-    },
-    "yr_assn": {
-      "placeholder": "Yr formed",
-      "type": "text",
-      "width": "cf_size_smaller",
-      "hlpMsg": "Year in which the Association was formed.",
-      "errCheck": "{requireFieldMin(\"yr_assn\", 1800, \"Please enter the year in which the association was formed.\")}"
-    },
     "month_annual_meeting": {
-      "starts_new_group": true,
       "placeholder": "Annual mtg",
       "type": "select_smart",
       "options": {
@@ -1832,6 +1809,29 @@
       "width": "cf_size_small",
       "hlpMsg": "Starting month of the Association's fiscal year. If the same as the calendar year or if unknown, this should be \"January.\"",
       "errCheck": "{requireFieldLength(\"month_fiscal_start\", 3, \"The starting month of the fiscal year. If unknown, this should be January\")}"
+    },
+    "yr_built": {
+      "starts_new_group": true,
+      "placeholder": "Yr built",
+      "type": "text",
+      "width": "cf_size_smaller",
+      "hlpMsg": "Year in which the development was constructed. If constructed in multiple phases, indicate the year of the earliest phase.",
+      "errCheck": "{requireFieldMin(\"yr_built\", 1600, \"Please enter a valid, 4-digit year of construction.\")}"
+    },
+    "yr_assn": {
+      "placeholder": "Yr formed",
+      "type": "text",
+      "width": "cf_size_smaller",
+      "hlpMsg": "Year in which the Association was formed.",
+      "errCheck": "{requireFieldMin(\"yr_assn\", 1800, \"Please enter the year in which the association was formed.\")}"
+    },
+    "has_seal": {
+      "placeholder": "Has corporate seal",
+      "type": "checkbox",
+      "options": {
+        "Incorporated": false
+      },
+      "hlpMsg": "This box should be checked if {valueExists(\"assn_name\") ? assn_name : \"your association\"} has a corporate seal for embossing important documents."
     },
     "arc_name": {
       "starts_new_group": true,

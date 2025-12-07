@@ -49,8 +49,11 @@ class SessionMonitor {
         const timeElapsed = Date.now() - this.lastActivity;
         const timeRemaining = this.sessionTimeout - timeElapsed;
 
-        // Show warning if close to expiry
-        if (timeRemaining <= this.warningTime && !this.warningShown) {
+        // Check if user has suppressed session warnings (using cookie like other "Don't show again" features)
+        const warningsSuppressed = this.getCookie('suppressSessionWarnings') === 'true';
+
+        // Show warning if close to expiry and not suppressed
+        if (timeRemaining <= this.warningTime && !this.warningShown && !warningsSuppressed) {
             this.showExpiryWarning(Math.ceil(timeRemaining / 1000 / 60));
             this.warningShown = true;
         }
@@ -93,17 +96,25 @@ class SessionMonitor {
             : 5; // Default to 5 minutes if undefined
 
         if (typeof showDialog === 'function') {
-            // Use existing dialog system
+            // Use existing dialog system (non-modal so user can continue working)
             showDialog({
-                title: 'Session Expiring Soon',
-                message: `
+                title: `
+                    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 40px;">
+                        <span>Session Expiring Soon</span>
+                        <div class="info-panel-dont-show" style="font-size: 11px; margin: 0; display: flex; align-items: center; gap: 4px;">
+                            <input type="checkbox" id="dontShowSessionWarning" onchange="handleSessionWarningCheckbox()" style="margin: 0; vertical-align: middle;">
+                            <label for="dontShowSessionWarning" style="margin: 0; cursor: pointer; color: white; line-height: 1;">Don't show again</label>
+                        </div>
+                    </div>
+                `,
+                dialogMsg: `
                     <div style="text-align: center; padding: 20px;">
                         <p><strong>Your session will expire in approximately ${mins} minute(s).</strong></p>
                         <p>Any unsaved work will be lost.</p>
                         <p>Continue working to extend your session, or save your work now.</p>
                     </div>
                 `,
-                buttons: [
+                rightButtons: [
                     {
                         text: 'Continue Working',
                         class: 'btn-primary',
@@ -147,6 +158,13 @@ class SessionMonitor {
 
         console.log('Redirecting to logout page...');
         window.location.href = this.logoutUrl;
+    }
+
+    getCookie(name) {
+        const value = `; ${document.cookie}`;
+        const parts = value.split(`; ${name}=`);
+        if (parts.length === 2) return parts.pop().split(';').shift();
+        return null;
     }
 
     destroy() {

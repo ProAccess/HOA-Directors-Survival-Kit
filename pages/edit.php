@@ -1343,8 +1343,7 @@ if (!isset($imageFormats)) {
             // Include example initial content with instructions
             theEditor = new EasyMDE({
                 element: document.getElementById('markdown-content'),
-                initialValue: `
-# Your Markdown text here...\n\nWhat you enter here as *Markdown* text will appear in the *Preview* pane on the right, formatted almost as it will appear when published. You will see a more precise representation of how your document will appear when you test your template using the *Test Publish* tab above.\n\nThe *beauty* of creating documents in this Markdown format is that **it is readable and editable by humans *and* AI agents** and software applications and can then be output in a variety of formats, such as Word documents, Web (html), PDF, or other formats. It is also customizable.\n\nLearn about creating these Markdown files by clicking the ***Markdown Cheatsheet*** button above. And learn to control how images and captions display by clicking the ***Image Cheatsheet*** button.\n\nFor authors who wish to create customizable templates like this to share on this site, select *Author Mode*, which adds advanced, customizing features like:\n\n- **variables** and **conditional text** which, when combined, enable remarkable customization for an organization from its profile.\n- **Template testing** using profiles for various types of HOAs to gauge how well your template customizes for them.\n\n## Editing Documents\n\nClick *File* menu button above to open an existing document or create a new one.\n\n### A word about images\n\nMarkdown allows you to insert images and captions. But don't expect to see them sized and positioned as you've specified when looking at the Previews. There, you should see only the bare images with no captions. But you will see your images and captions properly sized and positioned in the final, published form, including in 'Test Publish.' \n\nFinally, I also created special, powerful *Lua Filters* that allow you to set the size, position and alignment of images and captions, including *floating* images allowing text to flow to the left or right around your images.
+                initialValue: `# Your Markdown text here...\n\nWhat you enter here as *Markdown* text will appear in the *Preview* pane on the right, formatted almost as it will appear when published. You will see a more precise representation of how your document will appear when you test your template using the *Test Publish* tab above.\n\nThe *beauty* of creating documents in this Markdown format is that **it is readable and editable by humans *and* AI agents** and software applications and can then be output in a variety of formats, such as Word documents, Web (html), PDF, or other formats. It is also customizable.\n\nLearn about creating these Markdown files by clicking the ***Markdown Cheatsheet*** button above. And learn to control how images and captions display by clicking the ***Image Cheatsheet*** button.\n\nFor authors who wish to create customizable templates like this to share on this site, select *Author Mode*, which adds advanced, customizing features like:\n\n- **variables** and **conditional text** which, when combined, enable remarkable customization for an organization from its profile.\n- **Template testing** using profiles for various types of HOAs to gauge how well your template customizes for them.\n\n## Editing Documents\n\nClick *File* menu button above to open an existing document or create a new one.\n\n### A word about images\n\nMarkdown allows you to insert images and captions. But don't expect to see them sized and positioned as you've specified when looking at the Previews. There, you should see only the bare images with no captions. But you will see your images and captions properly sized and positioned in the final, published form, including in 'Test Publish.' \n\nFinally, I also created special, powerful *Lua Filters* that allow you to set the size, position and alignment of images and captions, including *floating* images allowing text to flow to the left or right around your images.
                 `,
                 autofocus: true,
                 spellChecker: false,
@@ -1450,7 +1449,12 @@ if (!isset($imageFormats)) {
                     "togglePreview": "Cmd-P",
                     "toggleSideBySide": "F9",
                     "toggleFullScreen": "F11"
-                    // Note: find, findNext, replace are not defined here, which disables them
+                    // Custom find/replace shortcuts removed - using native CodeMirror search
+                    // Uncomment these lines and set USE_CUSTOM_SEARCH=true to use custom search
+                    // "find": "Cmd-F",
+                    // "findNext": "Cmd-G",
+                    // "findPrev": "Cmd-Shift-G",
+                    // "replace": "Cmd-Alt-F"
                 },
                 previewRender: function(plainText) {
                     // First render the markdown using the default renderer
@@ -1463,6 +1467,34 @@ if (!isset($imageFormats)) {
             // Store the CodeMirror instance for compatibility with existing code
             const codeMirror = theEditor.codemirror;
             theEditor.cm = codeMirror; // Create compatibility alias
+
+            // 🔍 NOTE: EasyMDE prototype overrides are controlled by USE_CUSTOM_SEARCH flag below
+            // When USE_CUSTOM_SEARCH = false, native CodeMirror search is used
+            // When USE_CUSTOM_SEARCH = true, these overrides call our custom search functions
+            
+            // Commenting out prototype overrides - will be set conditionally below based on USE_CUSTOM_SEARCH
+            /*
+            EasyMDE.prototype.find = function() {
+                if (window.editorSearchFunctions && typeof window.editorSearchFunctions.customFind === 'function') {
+                    window.editorSearchFunctions.customFind(this.codemirror);
+                }
+            };
+            EasyMDE.prototype.findNext = function() {
+                if (window.editorSearchFunctions && typeof window.editorSearchFunctions.findNext === 'function') {
+                    window.editorSearchFunctions.findNext(this.codemirror);
+                }
+            };
+            EasyMDE.prototype.findPrev = function() {
+                if (window.editorSearchFunctions && typeof window.editorSearchFunctions.findPrev === 'function') {
+                    window.editorSearchFunctions.findPrev(this.codemirror);
+                }
+            };
+            EasyMDE.prototype.replace = function() {
+                if (window.editorSearchFunctions && typeof window.editorSearchFunctions.customReplace === 'function') {
+                    window.editorSearchFunctions.customReplace(this.codemirror);
+                }
+            };
+            */
 
             // Add custom shortcut action for Ctrl-T
             if (typeof codeMirror.options.extraKeys === 'undefined') {
@@ -1478,30 +1510,47 @@ if (!isset($imageFormats)) {
             };
             
             // Add search shortcuts via CodeMirror extraKeys (more reliable than document-level events)
-            codeMirror.options.extraKeys["Cmd-F"] = function(cm) {
-                window.editorSearchFunctions.customFind(cm);
-            };
-            codeMirror.options.extraKeys["Ctrl-F"] = function(cm) {
-                window.editorSearchFunctions.customFind(cm);
-            };
-            codeMirror.options.extraKeys["Cmd-Alt-F"] = function(cm) {
-                window.editorSearchFunctions.customReplace(cm);
-            };
-            codeMirror.options.extraKeys["Ctrl-H"] = function(cm) {
-                window.editorSearchFunctions.customReplace(cm);
-            };
-            codeMirror.options.extraKeys["Cmd-G"] = function(cm) {
-                window.editorSearchFunctions.findNext(cm);
-            };
-            codeMirror.options.extraKeys["Ctrl-G"] = function(cm) {
-                window.editorSearchFunctions.findNext(cm);
-            };
-            codeMirror.options.extraKeys["Cmd-Shift-G"] = function(cm) {
-                window.editorSearchFunctions.findPrev(cm);
-            };
-            codeMirror.options.extraKeys["Ctrl-Shift-G"] = function(cm) {
-                window.editorSearchFunctions.findPrev(cm);
-            };
+            // Override browser defaults by returning true to signal event was handled
+            // 🔧 SET TO false TO USE NATIVE EASYMDE SEARCH/REPLACE
+            const USE_CUSTOM_SEARCH = false; // Toggle: true = custom dialog, false = native EasyMDE
+            
+            if (USE_CUSTOM_SEARCH) {
+                codeMirror.options.extraKeys["Cmd-F"] = function(cm) {
+                    window.editorSearchFunctions.customFind(cm);
+                    return true;
+                };
+                codeMirror.options.extraKeys["Ctrl-F"] = function(cm) {
+                    window.editorSearchFunctions.customFind(cm);
+                    return true;
+                };
+                codeMirror.options.extraKeys["Cmd-Alt-F"] = function(cm) {
+                    window.editorSearchFunctions.customReplace(cm);
+                    return true;
+                };
+                codeMirror.options.extraKeys["Ctrl-H"] = function(cm) {
+                    window.editorSearchFunctions.customReplace(cm);
+                    return true;
+                };
+                codeMirror.options.extraKeys["Cmd-G"] = function(cm) {
+                    window.editorSearchFunctions.findNext(cm);
+                    return true;
+                };
+                codeMirror.options.extraKeys["Ctrl-G"] = function(cm) {
+                    window.editorSearchFunctions.findNext(cm);
+                    return true;
+                };
+                codeMirror.options.extraKeys["Cmd-Shift-G"] = function(cm) {
+                    window.editorSearchFunctions.findPrev(cm);
+                    return true;
+                };
+                codeMirror.options.extraKeys["Ctrl-Shift-G"] = function(cm) {
+                    window.editorSearchFunctions.findPrev(cm);
+                    return true;
+                };
+            } else {
+                // Use native CodeMirror/EasyMDE search (no override)
+                console.log("Using native EasyMDE search/replace (Cmd+F, Cmd+Option+F, Ctrl+H)");
+            }
             
             // 🆕 Add save shortcuts via CodeMirror extraKeys (most reliable way to intercept)
             codeMirror.options.extraKeys["Cmd-S"] = function(cm) {
@@ -1714,7 +1763,23 @@ if (!isset($imageFormats)) {
                         }
                         .hoa-row {
                             margin-bottom: 3px;
-                            white-space: nowrap;
+                            overflow: visible;
+                            display: block;
+                        }
+                        #replaceSection {
+                            /* Ensure replace section shows its children */
+                        }
+                        #replaceSection .hoa-label {
+                            display: inline-block;
+                            width: 50px;
+                        }
+                        #replaceSection input[type="text"] {
+                            display: inline-block;
+                            width: 214px;
+                        }
+                        #replaceSection .hoa-spacer {
+                            display: inline-block;
+                            width: 20px;
                         }
                         .hoa-label {
                             display: inline-block;
@@ -1840,12 +1905,41 @@ if (!isset($imageFormats)) {
                         }
 
                         if (toggleBtn && replaceSection && replaceBtn && replaceAllBtn) {
-                            toggleBtn.addEventListener('click', () => {
-                                const isVisible = replaceSection.style.display !== 'none';
-                                replaceSection.style.display = isVisible ? 'none' : 'block';
-                                replaceBtn.style.display = isVisible ? 'none' : 'inline-block';
-                                replaceAllBtn.style.display = isVisible ? 'none' : 'inline-block';
-                                window.searchDialogMode = isVisible ? 'search' : 'replace';
+                            toggleBtn.addEventListener('click', (e) => {
+                                e.preventDefault();
+                                
+                                console.log('🔄 TOGGLE CLICKED');
+                                console.log('replaceSection element:', replaceSection);
+                                console.log('replaceSection.style.display BEFORE:', replaceSection.style.display);
+                                
+                                // Simple toggle - just check if it's currently hidden
+                                const isHidden = replaceSection.style.display === 'none' || 
+                                               replaceSection.style.display === '';
+                                
+                                console.log('isHidden:', isHidden);
+                                
+                                if (isHidden) {
+                                    // Show it
+                                    replaceSection.style.cssText = '';  // Clear all inline styles
+                                    replaceSection.style.display = 'block';
+                                    replaceSection.style.marginBottom = '3px';
+                                    replaceBtn.style.display = 'inline-block';
+                                    replaceAllBtn.style.display = 'inline-block';
+                                    window.searchDialogMode = 'replace';
+                                    if (dialog.querySelector('.hoa-search-header span')) {
+                                        dialog.querySelector('.hoa-search-header span').textContent = 'Find & Replace';
+                                    }
+                                    console.log('✅ SHOWING - display set to: block');
+                                } else {
+                                    // Hide it
+                                    replaceSection.style.cssText = 'display: none;';
+                                    replaceBtn.style.display = 'none';
+                                    replaceAllBtn.style.display = 'none';
+                                    window.searchDialogMode = 'search';
+                                    if (dialog.querySelector('.hoa-search-header span')) {
+                                        dialog.querySelector('.hoa-search-header span').textContent = 'Find';
+                                    }
+                                }
                             });
                         }
 
@@ -1889,80 +1983,8 @@ if (!isset($imageFormats)) {
                     window.searchDialogEditor = cm;
                     window.searchDialogMode = mode;
 
-                    showDialog({
-                        modal: false,
-                        isNonModal: true,
-                        title: title,
-                        dialogMsg: dialogHTML,
-                        buttons: buttons,
-                        width: '350px',
-                        height: 'auto',
-                        position: {
-                            top: '10px',
-                            right: '10px'
-                        }
-                    });
-
-                    // Focus the search input and set up event handlers
-                    setTimeout(() => {
-                        const searchInput = document.getElementById('searchInput');
-                        const replaceSection = document.getElementById('replaceSection');
-                        const toggleButton = document.getElementById('toggleReplace');
-
-                        if (searchInput) {
-                            searchInput.focus();
-                            searchInput.select();
-
-                            // Live search as user types
-                            searchInput.addEventListener('input', window.editorSearchFunctions.performLiveSearch);
-
-                            // Enter key finds next
-                            searchInput.addEventListener('keydown', (e) => {
-                                if (e.key === 'Enter') {
-                                    e.preventDefault();
-                                    if (e.shiftKey) {
-                                        window.editorSearchFunctions.dialogFindPrev();
-                                    } else {
-                                        window.editorSearchFunctions.dialogFindNext();
-                                    }
-                                }
-                            });
-                        }
-
-                        // Toggle replace section
-                        if (toggleButton && replaceSection) {
-                            toggleButton.addEventListener('click', () => {
-                                const isVisible = replaceSection.style.display !== 'none';
-                                replaceSection.style.display = isVisible ? 'none' : 'block';
-
-                                // Update dialog mode and buttons
-                                const newMode = isVisible ? 'search' : 'replace';
-                                window.searchDialogMode = newMode;
-
-                                // Refresh buttons dynamically
-                                window.editorSearchFunctions.updateDialogButtons();
-                            });
-                        }
-
-                        const replaceInput = document.getElementById('replaceInput');
-                        if (replaceInput) {
-                            replaceInput.addEventListener('keydown', (e) => {
-                                if (e.key === 'Enter') {
-                                    e.preventDefault();
-                                    if (e.ctrlKey || e.metaKey) {
-                                        window.editorSearchFunctions.dialogReplaceAll();
-                                    } else {
-                                        window.editorSearchFunctions.dialogReplace();
-                                    }
-                                }
-                            });
-                        }
-
-                        // Trigger initial search if there's a query
-                        if (searchInput && searchInput.value) {
-                            window.editorSearchFunctions.performLiveSearch();
-                        }
-                    }, 100);
+                    // NOTE: Dialog was already created above with custom HTML
+                    // Event handlers are set up in the first setTimeout block above
                 },
 
                 // Close search dialog and clear highlights
@@ -2679,50 +2701,60 @@ codeMirror.on("change", editorChangeListener);
                 }
             }, 150); // After editor setup but before side-by-side toggle
 
-            // Restore side-by-side mode from localStorage
-            setTimeout(() => {
-                console.log('🔧 Side-by-side restoration: Starting...');
-                if (theEditor && theEditor.toggleSideBySide) {
-                    const savedSideBySide = localStorage.getItem('editorSideBySide');
-                    console.log('🔧 Side-by-side restoration: savedSideBySide =', savedSideBySide);
-                    
-                    // Check if side-by-side is currently active
-                    let isSideBySideActive = false;
-                    if (theEditor.isSideBySideActive && typeof theEditor.isSideBySideActive === 'function') {
-                        isSideBySideActive = theEditor.isSideBySideActive();
-                    } else {
-                        // Fallback: check DOM for side-by-side class
-                        const toolbar = document.querySelector('.editor-toolbar');
-                        isSideBySideActive = toolbar && toolbar.classList.contains('side-by-side');
-                    }
-                    console.log('🔧 Side-by-side restoration: isSideBySideActive =', isSideBySideActive);
-                    
-                    // Apply the saved preference
-                    if (savedSideBySide === 'false' && isSideBySideActive) {
-                        // User explicitly turned it OFF - respect that
-                        console.log('🔧 Side-by-side restoration: Turning OFF (user preference)');
-                        theEditor.toggleSideBySide();
-                        Logger.debug('Restored side-by-side mode: OFF (user preference)');
-                    } else if (savedSideBySide === 'false' && !isSideBySideActive) {
-                        // User wants it OFF and it's already OFF - keep it OFF
-                        console.log('🔧 Side-by-side restoration: Keeping OFF (user preference)');
-                        Logger.debug('Restored side-by-side mode: OFF (user preference)');
-                    } else if (!isSideBySideActive) {
-                        // Either user wants it ON or no preference - turn it ON
-                        console.log('🔧 Side-by-side restoration: Turning ON (user preference or default)');
-                        theEditor.toggleSideBySide();
-                        if (!savedSideBySide) {
-                            localStorage.setItem('editorSideBySide', 'true');
-                        }
-                        Logger.debug('Restored side-by-side mode: ON');
-                    } else {
-                        console.log('🔧 Side-by-side restoration: Already ON');
-                        Logger.debug('Side-by-side mode: Already ON');
-                    }
-                } else {
-                    console.error('🔧 Side-by-side restoration: theEditor or toggleSideBySide not available');
-                }
-            }, 200);
+// Restore side-by-side mode from localStorage
+setTimeout(() => {
+    console.log('🔧 Side-by-side restoration: Starting...');
+    if (theEditor && theEditor.toggleSideBySide) {
+        // Check if we're restoring a file or starting fresh
+        const savedPathFile = localStorage.getItem("currentPathFile");
+        const isRestoringFile = savedPathFile && savedPathFile !== "documents/<?php echo $untitledName ?>";
+        
+        const savedSideBySide = localStorage.getItem('editorSideBySide');
+        console.log('🔧 Side-by-side restoration: savedSideBySide =', savedSideBySide);
+        console.log('🔧 Side-by-side restoration: isRestoringFile =', isRestoringFile);
+        
+        // Check if side-by-side is currently active
+        let isSideBySideActive = false;
+        if (theEditor.isSideBySideActive && typeof theEditor.isSideBySideActive === 'function') {
+            isSideBySideActive = theEditor.isSideBySideActive();
+        } else {
+            // Fallback: check DOM for side-by-side class
+            const toolbar = document.querySelector('.editor-toolbar');
+            isSideBySideActive = toolbar && toolbar.classList.contains('side-by-side');
+        }
+        console.log('🔧 Side-by-side restoration: isSideBySideActive =', isSideBySideActive);
+        
+        // Determine desired state
+        let shouldBeActive;
+        if (isRestoringFile) {
+            // Restoring a file - use saved preference, default to ON if no preference
+            shouldBeActive = savedSideBySide !== 'false';
+            console.log('🔧 Side-by-side restoration: Restoring file - using saved preference:', shouldBeActive);
+        } else {
+            // No file to restore - default to ON for new sessions
+            shouldBeActive = true;
+            console.log('🔧 Side-by-side restoration: No file - defaulting to ON');
+        }
+        
+        // Apply the desired state
+        if (shouldBeActive && !isSideBySideActive) {
+            console.log('🔧 Side-by-side restoration: Turning ON');
+            theEditor.toggleSideBySide();
+            localStorage.setItem('editorSideBySide', 'true');
+            Logger.debug('Side-by-side mode: ON');
+        } else if (!shouldBeActive && isSideBySideActive) {
+            console.log('🔧 Side-by-side restoration: Turning OFF');
+            theEditor.toggleSideBySide();
+            localStorage.setItem('editorSideBySide', 'false');
+            Logger.debug('Side-by-side mode: OFF');
+        } else {
+            console.log('🔧 Side-by-side restoration: Already in desired state:', shouldBeActive ? 'ON' : 'OFF');
+            Logger.debug('Side-by-side mode: Already ' + (shouldBeActive ? 'ON' : 'OFF'));
+        }
+    } else {
+        console.error('🔧 Side-by-side restoration: theEditor or toggleSideBySide not available');
+    }
+}, 200);
         }
 
         // Make initializeEditor function globally accessible
