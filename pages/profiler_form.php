@@ -6257,43 +6257,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     error: null
                 };
             } catch (symphonyError) {
-                // If Symfony provided an author-friendly error, use it but clean it first
-                if (symphonyError.authorFriendlyError) {
-
-                    // 🧹 CLEAN THE COMPLEX SYMFONY FORMATTING to extract just the simple message
-                    function extractSimpleErrorMessage(complexMessage) {
-                        // Remove all HTML tags, icons, and technical formatting
-                        let cleaned = complexMessage
-                            .replace(/<[^>]*>/g, '') // Remove HTML tags
-                            .replace(/❌|💡|📍|🔍/g, '') // Remove icons
-                            .replace(/Expression Error|Missing Character|Exact location in your expression:/gi, '') // Remove technical headers
-                            .replace(/Check your expression[^.]*\./gi, '') // Remove technical instructions
-                            .replace(/around position \d+[^.]*\./gi, '') // Remove position references
-                            .replace(/for expression `[^`]*`/gi, '') // Remove expression references
-                            .replace(/\s+/g, ' ') // Normalize whitespace
-                            .trim();
-
-                        // Extract the main descriptive sentence (usually the first substantial sentence)
-                        const sentences = cleaned.split(/[.!?]/).filter(s => s.trim().length > 20);
-                        return sentences[0] ? sentences[0].trim() + '.' : cleaned;
-                    }
-
-                    const cleanMessage = extractSimpleErrorMessage(symphonyError.authorFriendlyError);
-                    console.log(`🧹 CLEANED MESSAGE: "${cleanMessage}" from complex: "${symphonyError.authorFriendlyError.substring(0, 100)}..."`);
-
-                    return {
-                        success: false,
-                        value: null,
-                        expression: expression,
-                        method: 'symfony',
-                        error: cleanMessage, // Use cleaned message for basic display
-                        authorFriendlyError: symphonyError.authorFriendlyError // ✅ PRESERVE: Original detailed error for pattern analysis
-                    };
-                }
-
-                // Fallback to JavaScript evaluation
+                // Symfony failed - try JavaScript fallback before returning error
+                console.log(`⚠️ Symfony failed for "${expression}", trying JavaScript fallback...`);
+                
                 try {
                     const jsResult = evaluateWithJavaScript(expression, templateData);
+                    console.log(`✅ JavaScript fallback succeeded for "${expression}"`);
                     return {
                         success: true,
                         value: jsResult,
@@ -6302,7 +6271,42 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         error: null
                     };
                 } catch (jsError) {
-                    // Send JavaScript error to PHP for unified pattern translation
+                    console.log(`❌ JavaScript fallback also failed for "${expression}"`);
+                    
+                    // Both failed - return Symfony's author-friendly error if available
+                    if (symphonyError.authorFriendlyError) {
+                        // 🧹 CLEAN THE COMPLEX SYMFONY FORMATTING to extract just the simple message
+                        function extractSimpleErrorMessage(complexMessage) {
+                            // Remove all HTML tags, icons, and technical formatting
+                            let cleaned = complexMessage
+                                .replace(/<[^>]*>/g, '') // Remove HTML tags
+                                .replace(/❌|💡|📍|🔍/g, '') // Remove icons
+                                .replace(/Expression Error|Missing Character|Exact location in your expression:/gi, '') // Remove technical headers
+                                .replace(/Check your expression[^.]*\./gi, '') // Remove technical instructions
+                                .replace(/around position \d+[^.]*\./gi, '') // Remove position references
+                                .replace(/for expression `[^`]*`/gi, '') // Remove expression references
+                                .replace(/\s+/g, ' ') // Normalize whitespace
+                                .trim();
+
+                            // Extract the main descriptive sentence (usually the first substantial sentence)
+                            const sentences = cleaned.split(/[.!?]/).filter(s => s.trim().length > 20);
+                            return sentences[0] ? sentences[0].trim() + '.' : cleaned;
+                        }
+
+                        const cleanMessage = extractSimpleErrorMessage(symphonyError.authorFriendlyError);
+                        console.log(`🧹 CLEANED MESSAGE: "${cleanMessage}" from complex: "${symphonyError.authorFriendlyError.substring(0, 100)}..."`);
+
+                        return {
+                            success: false,
+                            value: null,
+                            expression: expression,
+                            method: 'both-failed',
+                            error: cleanMessage, // Use cleaned message for basic display
+                            authorFriendlyError: symphonyError.authorFriendlyError // ✅ PRESERVE: Original detailed error for pattern analysis
+                        };
+                    }
+
+                    // No author-friendly error from Symfony, use JavaScript error
                     const rawError = `Expression evaluation failed: ${jsError.message}`;
                     const translatedError = await translateErrorMessage(rawError, expression);
 
@@ -6371,15 +6375,23 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 const symfonyUrl = '<?php echo $url_symfony_processor; ?>';
                 Logger.debug(`🔗 Symfony URL: ${symfonyUrl}`);
 
-                // Use the full template data stored during buildFixQueueFromEvaluation
-                // This ensures Symfony gets ALL the data, not just what's in window.fields
-                const dataToUse = window._fullTemplateData || templateData;
+                // Use the template data passed as parameter (includes let() variables)
+                // Fall back to full template data if parameter is empty
+                const dataToUse = (templateData && Object.keys(templateData).length > 0) ? templateData : (window._fullTemplateData || {});
 
                 // Flatten templateData for Symfony - convert {field: {value: "x"}} to {field: "x"}
+                // For checkbox fields, preserve the options object
                 const flattenedData = {};
                 for (const key in dataToUse) {
                     if (dataToUse[key] && typeof dataToUse[key] === 'object' && 'value' in dataToUse[key]) {
-                        flattenedData[key] = dataToUse[key].value;
+                        // Check if this is a CHECKBOX field with options (not select/radio)
+                        if (dataToUse[key].type === 'checkbox' && dataToUse[key].options && typeof dataToUse[key].options === 'object') {
+                            // For checkbox fields, pass the options object (not the value)
+                            flattenedData[key] = dataToUse[key].options;
+                        } else {
+                            // For regular fields (including select, radio, text, etc.), pass the value
+                            flattenedData[key] = dataToUse[key].value;
+                        }
                     } else if (dataToUse[key] && typeof dataToUse[key] === 'object' && dataToUse[key] !== null) {
                         // Preserve nested objects as-is (like board.president, meeting.date, etc.)
                         flattenedData[key] = dataToUse[key];
@@ -6394,6 +6406,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 Logger.debug('🔍 FLATTENED DATA: formal_name value:', flattenedData.formal_name);
                 Logger.debug('🔍 FLATTENED DATA: Total keys:', Object.keys(flattenedData).length);
                 Logger.debug('🔍 FLATTENED DATA: Sample keys:', Object.keys(flattenedData).slice(0, 10));
+                
+                // Log runtime variables being sent
+                if (window._symphonyRuntimeVars && Object.keys(window._symphonyRuntimeVars).length > 0) {
+                    Logger.debug('📤 SENDING RUNTIME VARS:', Object.keys(window._symphonyRuntimeVars));
+                    Logger.debug('📤 RUNTIME VAR VALUES:', window._symphonyRuntimeVars);
+                }
+                
+                Logger.debug('📦 FLATTENED DATA INCLUDES:', Object.keys(flattenedData).filter(k => k.startsWith('mo_') || k.startsWith('month_')));
 
                 $.ajax({
                     url: symfonyUrl,
@@ -6403,10 +6423,18 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         action: 'processTemplate',
                         content: `{${expression}}`, // Wrap in braces for processing
                         variables: flattenedData, // Send flattened data
+                        runtimeVariables: window._symphonyRuntimeVars || {}, // Send accumulated runtime variables
                         context: context
                     },
                     success: function(response) {
                         Logger.debug(`🔍 Symfony Response:`, response);
+                        
+                        // Update runtime variables if Symfony returned them
+                        if (response.runtimeVariables) {
+                            window._symphonyRuntimeVars = response.runtimeVariables;
+                            Logger.debug(`📥 Updated runtime variables from Symfony:`, Object.keys(window._symphonyRuntimeVars));
+                        }
+                        
                         if (response.success && response.errorCount === 0) {
                             resolve({
                                 result: response.processedContent.replace(/^\{|\}$/g, ''), // Remove wrapper braces
@@ -6478,8 +6506,15 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 } = data;
                 
                 ${Object.keys(templateData)
-                    .filter(key => typeof templateData[key] !== 'object')
-                    .filter(key => /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(key)) // Valid JavaScript identifier
+                    .filter(key => {
+                        const value = templateData[key];
+                        // Exclude variables already destructured above
+                        if (key === 'association' || key === 'board' || key === 'meeting') {
+                            return false;
+                        }
+                        // Include if it's a primitive value (string, number, boolean) or a simple object
+                        return value !== null && value !== undefined && /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(key);
+                    })
                     .map(key => `const ${key} = data.${key};`)
                     .join('\n                ')}
                 
@@ -6601,6 +6636,30 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     return num > 1 ? word + "s" : word;
                 }
                 
+                function objJoined(fieldNameOrObj, divider = ', ') {
+                    let obj = fieldNameOrObj;
+                    
+                    // If it's a string (field name), look up the field's options
+                    if (typeof fieldNameOrObj === 'string') {
+                        const field = data[fieldNameOrObj];
+                        if (field && typeof field === 'object') {
+                            obj = field;
+                        } else {
+                            return "[No items selected]";
+                        }
+                    }
+                    
+                    // Collect selected items
+                    const selected = [];
+                    for (const key in obj) {
+                        if (obj[key] === true) {
+                            selected.push(key);
+                        }
+                    }
+                    
+                    return selected.length > 0 ? selected.join(divider) : "[Nothing selected from list of items]";
+                }
+                
                 function commafy(num) {
                     if (typeof num !== 'number') num = Number(num);
                     if (isNaN(num)) return num;
@@ -6683,7 +6742,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // 🎯 SYNCHRONOUS WRAPPER for backward compatibility
         // Used in Vue.js contexts where async/await is not easily supported
         function evalExpressionsSync(fld, itemBeingChecked, text) {
-            Logger.debug('⚠️ Using synchronous wrapper - falling back to JavaScript evaluation only');
+            // Only log in developer mode to avoid console noise for normal users
+            if (typeof isDeveloperMode !== 'undefined' && isDeveloperMode) {
+                Logger.debug('⚠️ Using synchronous wrapper - falling back to JavaScript evaluation only');
+            }
 
             // For synchronous calls, use only JavaScript evaluation (no Symfony)
             text = text ?? "";
@@ -6694,10 +6756,18 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             const templateData = (typeof fields !== 'undefined' && fields !== null) ? fields : {};
 
             // Convert fields object to simple key-value pairs
+            // For checkbox fields, preserve the options object
             const dataForEvaluation = {};
             for (const key in templateData) {
                 if (templateData[key] && typeof templateData[key] === 'object' && 'value' in templateData[key]) {
-                    dataForEvaluation[key] = templateData[key].value;
+                    // Check if this is a CHECKBOX field with options (not select/radio)
+                    if (templateData[key].type === 'checkbox' && templateData[key].options && typeof templateData[key].options === 'object') {
+                        // For checkbox fields, pass the options object (not the value)
+                        dataForEvaluation[key] = templateData[key].options;
+                    } else {
+                        // For regular fields (including select, radio, text, etc.), pass the value
+                        dataForEvaluation[key] = templateData[key].value;
+                    }
                 } else {
                     dataForEvaluation[key] = templateData[key];
                 }
@@ -6902,6 +6972,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             }
                         }
                     }
+                    
+                    // Finally, overlay Symfony runtime variables (created by previous Symfony let() calls)
+                    if (window._symphonyRuntimeVars) {
+                        for (const key in window._symphonyRuntimeVars) {
+                            currentDataForEvaluation[key] = window._symphonyRuntimeVars[key];
+                        }
+                    }
 
                     // Get current template directory for include() path resolution
                     const currentPathFile = localStorage.getItem("currentPathFile") || "";
@@ -7039,7 +7116,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         }
                     }
 
-                    // Then overlay any new variables from window.fields (created by let() calls)
+                    // Then overlay any new variables from window.fields (created by JavaScript let() calls)
                     if (window.fields) {
                         for (const key in window.fields) {
                             if (window.fields[key] && typeof window.fields[key] === 'object' && 'value' in window.fields[key]) {
@@ -7047,6 +7124,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             } else if (window.fields[key] !== undefined) {
                                 currentDataForEvaluation[key] = window.fields[key];
                             }
+                        }
+                    }
+                    
+                    // Finally, overlay Symfony runtime variables (created by Symfony let() calls)
+                    if (window._symphonyRuntimeVars) {
+                        for (const key in window._symphonyRuntimeVars) {
+                            currentDataForEvaluation[key] = window._symphonyRuntimeVars[key];
                         }
                     }
 
@@ -7232,6 +7316,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             // Reset the included files registry at the start of each evaluation
             resetIncludedFiles();
+            
+            // Reset Symfony runtime variables at the start of each evaluation
+            window._symphonyRuntimeVars = {};
 
             // Set up global fields object for evaluation
             const originalFields = window.fields;
@@ -8912,12 +8999,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             ['{requireOnce("filename")}', 'Includes the contents of a file only once per evaluation. If already included, skips silently. Shows ERROR if file not found. Best for critical dependencies. E.g., requireOnce("essential_values.md")'],
             ['{let("variable_name", value)}', 'Creates a runtime variable for use in subsequent expressions. Returns empty string (no inline output). E.g., {let("total_dues_income", num_homes * dues_monthly * 12)} creates variable for use as {total_dues_income}.'],
             ['{commafy(number)}', 'Formats a number with thousand separators. E.g., {commafy(1170000)} displays as "1,170,000". Useful for financial values.'],
-            ['{monthify(n, true)}', 'Converts a number (1-12) to its corresponding month, spelled out. Uses modulo arithmetic to wrap around. If "true" is included, returns month name; otherwise returns the number. E.g., assuming month_fiscal_start is January, then "We begin our budgeting process in {monthify(monthNum(month_fiscal_start) - 4, true)}" returns "September" as the month.'],
+            ['{monthify(n, true)}', 'Normalizes a number to a valid month (1-12) using modulo arithmetic, with optional spelling. Default returns month number; pass true to get month name spelled out. Handles negatives and overflow. E.g., {monthify(14)} returns 2 (February as number), {monthify(14, true)} returns "February", {monthify(-2)} returns 10 (October as number).'],
             ['{monthNum("month")}', 'Converts a month name to its corresponding number (1-12). Case-insensitive. E.g., {monthNum("June")} returns 6, {monthNum("december")} returns 12. Returns 0 if month name is invalid.'],
             ['{number(value)}', 'Explicitly converts a value to a number for mathematical operations. E.g., {annual_budget / number(total_units)} ensures division works correctly.'],
             ['{valueExists(variable_name)}', "Returns true if a field has a legitimate value. Pass the field value directly (no quotes)."],
             ['{lengthOf(variable_name)}', 'Returns the length of a field\'s value. Pass the field value directly (no quotes).'],
             ['{hasText(address1, "Cherry Lane")}', "Returns true if a field contains a specific string. Pass the field value directly as first parameter."],
+            ['{objJoined(fields.fieldname.options, ", ")}', 'Joins selected checkbox options with a divider string. Pass the checkbox field\'s options object and optional divider (defaults to ", "). E.g., {objJoined(fields.restricted_commons.options, ", ")} returns "patios, garages" if those checkboxes are selected.'],
             ['{pluralize(number, "any word")}', 'If number is 1, returns "word". If not, returns "words". E.g., if we have 2 tennis courts, the expression \'We have {pluralize(tennis_courts, "tennis court")\' would yield, \'We have tennis courts\''],
             ['{conditionalPlural(fieldname, format, "any word", "post")}', 'If number of items in field is greater than 1, adds "s" to string. If "format" number is not 0, includes number of items before string. If "format" number is 2, the number of items is spelled out. Adds "post" string if it exists. E.g., \'We have {conditionalPlural("num_homes", 2, "home", ". ")}\' If the number of homes is 21, the result would be \"We have twenty-one homes. \")'],
             ['{yearsSince(year)}', 'Returns the number of years between the year specified and the present. E.g., if your association was created 15 years ago, \'{assn_name} has been in operation for {yearsSince("yr_assn")} years.\' might be rendered as \'Redwood Acres has been in operation for 15 years.\''],
@@ -9242,17 +9330,40 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
         }
 
-        function objJoined(obj, divider) { // Join selected checkbox items in object list that have a value of true
-            result = ""; // Initialize result
-            for (r in obj) {
-                if (obj[r] == true) { // If checkbox is checked
-                    result += r + divider; // Join object name with divider
+        function objJoined(fieldNameOrObj, divider) { // Join selected checkbox items in object list that have a value of true
+            divider = divider || ', '; // Default divider
+            let result = ""; // Initialize result
+            let obj = fieldNameOrObj; // Assume it's already an object
+
+            // If it's a string (field name), look up the field's options
+            if (typeof fieldNameOrObj === 'string') {
+                try {
+                    const field = fields[fieldNameOrObj];
+                    if (field && field.options) {
+                        obj = field.options;
+                    } else {
+                        console.warn(`objJoined: Field "${fieldNameOrObj}" not found or has no options`);
+                        return "[No items selected]";
+                    }
+                } catch (e) {
+                    console.error(`objJoined: Error accessing field "${fieldNameOrObj}":`, e);
+                    return "[Error accessing field]";
                 }
             }
-            if (result === "") {
-                result = "\[Nothing selected from list of items\] " + " "; // Return message if no items
+
+            // Iterate through object and collect selected items
+            for (let key in obj) {
+                if (obj[key] === true) { // If checkbox is checked
+                    result += key + divider; // Join object name with divider
+                }
             }
-            return result.substring(-0, result.length - divider.length); // Return jointed items
+
+            if (result === "") {
+                return "[Nothing selected from list of items]";
+            }
+
+            // Remove trailing divider
+            return result.substring(0, result.length - divider.length);
         }
 
         function hasText(haystack, needle) { // SIMPLIFIED FALLBACK: Check if value contains search string
@@ -9400,6 +9511,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         function pluralize(num, word) { // Add "s" if number more than one
             return num > 1 ? word + "s" : word;
+        }
+        
+        function typeOf(value) { // Returns type of value (number, string, boolean, object, undefined)
+            return typeof value;
         }
 
         function yearsSince(year) {
@@ -10584,17 +10699,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         async function loadJsonProfile(assn_ID) {
             const data = new URLSearchParams();
             data.append("assn_ID", assn_ID);
-            // Call closeDialog if open *before* starting the fetch ---
-            // Assuming the 'Load Profile' button click opened a dialog that needs closing now.
-            const loadDialog = document.getElementById('modal_dialog') ?? document.getElementById('nonModal_dialog');
-            if (loadDialog && loadDialog.style.display !== 'none') {
-                const modalOverlay = document.getElementById('modalOverlay');
-                modalOverlay.style.display = 'none'; // Hide modal overlay
-                loadDialog.remove(); // Simple removal
-            }
 
             try {
-                const response = await fetch('<?php echo $url_load_json_profile ?>', { // MODIFIED
+                const response = await fetch('<?php echo $url_load_json_profile ?>', {
                     method: 'POST',
                     body: data,
                     headers: {
@@ -10603,19 +10710,25 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 });
 
                 if (!response.ok) {
-                    let errorMsg = `HTTP error! status: ${response.status}`;
-                    try {
-                        const errorData = await response.json(); // Try to get more specific error
-                        errorMsg = errorData.error || errorMsg;
-                    } catch (e) {
-                        // Ignore if response body isn't JSON
+                    // Show error in the dialog's error message area
+                    const errorDisplay = document.getElementById('loadMsg_red');
+                    if (errorDisplay) {
+                        errorDisplay.innerHTML = "Profile not found.";
                     }
-                    // --- Update UI for error ---
-                    const errorDisplay = document.getElementById('loadMsg_red'); // Assuming this is in the main page, not the closed dialog
-                    if (errorDisplay) errorDisplay.innerHTML = "Profile not found or error loading."; // Update appropriate error display
-                    throw new Error(errorMsg); // Throw error to be caught by catch block
+
+                    throw new Error("Profile not found.");
                 }
-                const profileData = await response.json(); // --- Response is OK, proceed to parse JSON
+
+                const profileData = await response.json();
+
+                // Profile loaded successfully - NOW close the dialog
+                const loadDialog = document.getElementById('modal_dialog') ?? document.getElementById('nonModal_dialog');
+                if (loadDialog && loadDialog.style.display !== 'none') {
+                    const modalOverlay = document.getElementById('modalOverlay');
+                    if (modalOverlay) modalOverlay.style.display = 'none';
+                    loadDialog.remove();
+                }
+
                 assignFields(profileData); // Assign field values from loaded json file
                 for (const key in fields) {
                     if (fields.hasOwnProperty(key) && profileData.hasOwnProperty(key)) {
@@ -10647,10 +10760,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             } catch (error) {
                 console.error('Could not load Profile:', error);
-                // Optionally update UI to show a generic load error message here
-                // Example:
-                // const errorDisplay = document.getElementById('some_generic_error_area');
-                // if(errorDisplay) errorDisplay.innerHTML = "Failed to load profile. Please try again.";
+
+                // Error message already displayed in dialog's loadMsg_red element
+                // Dialog remains open so user can try again or cancel
+
                 return false; // Indicate failure
             }
         }

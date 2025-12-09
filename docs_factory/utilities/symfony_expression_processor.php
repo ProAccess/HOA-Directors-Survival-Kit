@@ -49,10 +49,12 @@ try {
     if ($action === 'processTemplate') {
         $content = $_POST['content'] ?? '';
         $variables = $_POST['variables'] ?? [];
+        $runtimeVariables = $_POST['runtimeVariables'] ?? []; // Variables created by let()
         $context = $_POST['context'] ?? [];
 
         // Debug logging
         error_log("🔍 SYMFONY PROCESSOR: Received variables count: " . count($variables));
+        error_log("🔍 SYMFONY PROCESSOR: Received runtime variables count: " . count($runtimeVariables));
         error_log("🔍 SYMFONY PROCESSOR: Has mg_type: " . (isset($variables['mg_type']) ? 'YES' : 'NO'));
         if (isset($variables['mg_type'])) {
             error_log("🔍 SYMFONY PROCESSOR: mg_type value: " . json_encode($variables['mg_type']));
@@ -61,6 +63,12 @@ try {
 
         // Initialize Symfony handler
         $handler = new TemplateExpressionHandler();
+
+        // Set runtime variables from previous let() calls
+        if (!empty($runtimeVariables)) {
+            error_log("📥 SYMFONY PROCESSOR: Loading " . count($runtimeVariables) . " runtime variables");
+            $handler->setAvailableVariables($runtimeVariables);
+        }
 
         // Reset the included files registry at the start of each evaluation
         $handler->resetIncludedFiles();
@@ -79,6 +87,18 @@ try {
 
         // Process template
         $result = $handler->processTemplate($symfonyContent, $variables);
+
+        // Get ONLY NEW runtime variables created by let() (not the original variables)
+        $allVariables = $handler->getAllVariablesWithValues();
+        $newRuntimeVariables = array_diff_key($allVariables, $variables);
+        
+        // Merge with existing runtime variables
+        $updatedRuntimeVariables = array_merge($runtimeVariables, $newRuntimeVariables);
+        
+        error_log("📤 SYMFONY PROCESSOR: Returning " . count($updatedRuntimeVariables) . " runtime variables (" . count($newRuntimeVariables) . " new)");
+        if (count($newRuntimeVariables) > 0) {
+            error_log("📤 NEW RUNTIME VARS: " . implode(', ', array_keys($newRuntimeVariables)));
+        }
 
         // Convert back to display format if needed
         $processedContent = $result['processedContent'];
@@ -120,6 +140,7 @@ try {
             'errorCount' => $result['errorCount'],
             'errors' => $formattedErrors,
             'hasErrors' => $result['hasErrors'],
+            'runtimeVariables' => $updatedRuntimeVariables, // Return updated runtime variables
             'usingSymfony' => true
         ];
     } elseif ($action === 'evaluateExpression') {
@@ -227,20 +248,10 @@ function convertToSymfonySyntax($content)
         $expression = str_replace('!==', '!=', $expression);
         $expression = str_replace('===', '==', $expression);
 
-        // Only convert + to ~ when the expression appears to be string concatenation
-        // Check if expression contains quoted strings, function calls, or variables that indicate string concatenation
-        if (
-            preg_match('/"[^"]*"\s*\+\s*"[^"]*"/', $expression) ||           // "string" + "string"
-            preg_match('/"[^"]*"\s*\+\s*[a-zA-Z_]/', $expression) ||          // "string" + variable
-            preg_match('/[a-zA-Z_]\s*\+\s*"[^"]*"/', $expression) ||          // variable + "string"
-            preg_match('/\)\s*\+\s*"/', $expression) ||                       // function() + "string"
-            preg_match('/"[^"]*"\s*\+\s*\w+\(/', $expression)                 // "string" + function()
-        ) {
-            // This looks like string concatenation, convert + to ~
-            $expression = preg_replace('/\s*\+\s*/', ' ~ ', $expression);
-        }
-        // For pure mathematical expressions like "3 + 2", leave + unchanged
-        // For function calls like numberToWords(yearsSince("yr_assn")), leave unchanged
+        // CRITICAL: Symfony ExpressionLanguage correctly handles:
+        // - '+' for mathematical addition (e.g., 3 + 2 = 5)
+        // - '~' for string concatenation (e.g., "hello" ~ " world" = "hello world")
+        // DO NOT auto-convert operators - let Symfony handle them natively!
 
         return '{' . $expression . '}';
     }, $content);

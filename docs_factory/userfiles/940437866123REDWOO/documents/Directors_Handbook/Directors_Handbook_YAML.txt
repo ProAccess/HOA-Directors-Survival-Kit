@@ -1,9 +1,9 @@
 ---
 title: '{assn_name} Directors Handbook'
-subtitle: A Handbook for operating {assn_name}
+subtitle: An orientation and guide for operating {assn_name}
 author: George Markle
 author_id: '1'
-date: '2025-11-13'
+date: November 18, 2025
 titlepage: 'no'
 titlepage-background: ../../../../publications/images-common/title-page-plain.pdf
 titlepage-rule-color: 1b75bb
@@ -75,10 +75,12 @@ editor_options:
 description: ''
 author_prefix: ''
 author_suffix: ''
-author_position: ''
-author_organization: ''
+author_position: Founder
+author_organization: HOA Kit
+author_complete: ''
 toc_separate: false
 toc_float: true
 number_sections: false
+preferred_format: html
 
 ---

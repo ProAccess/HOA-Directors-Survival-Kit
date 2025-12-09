@@ -15642,10 +15642,11 @@ You can test various expressions:
                         // Construct full URL using template folder path + relative include path
                         const fullIncludeUrl = templateFolderPath + filePath;
 
-                        // Check for circular dependency
+                        // Check for already-included file (for requireOnce/includeOnce)
                         if (window._includedFiles.has(fullIncludeUrl)) {
-                            console.warn(`⚠️ Circular dependency detected: ${filePath} already included`);
-                            currentTextContent = currentTextContent.replace(fullMatch, `[INCLUDE_WARNING: Circular dependency - ${filePath} already included]`);
+                            console.log(`✓ File already included, skipping (requireOnce/includeOnce): ${filePath}`);
+                            // Replace with empty string - this is expected behavior for requireOnce/includeOnce
+                            currentTextContent = currentTextContent.replace(fullMatch, '');
                             regex.lastIndex = 0;
                             continue;
                         }

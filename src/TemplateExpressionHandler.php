@@ -101,6 +101,18 @@ class TemplateExpressionHandler
         );
         $this->availableFunctions[] = 'conditionalPlural';
 
+        // objJoined function - join selected checkbox options with a divider
+        $this->expressionLanguage->register(
+            'objJoined',
+            function ($fieldname, $divider = '", "') {
+                return sprintf('objJoined(%s, %s)', $fieldname, $divider);
+            },
+            function ($arguments, $fieldname, $divider = ', ') {
+                return $this->objJoined($fieldname, $divider);
+            }
+        );
+        $this->availableFunctions[] = 'objJoined';
+
         // upperCase function - converts text to uppercase
         $this->expressionLanguage->register(
             'upperCase',
@@ -200,10 +212,15 @@ class TemplateExpressionHandler
             },
             function ($arguments, $n, $spelled = false) {
                 // Convert to 1-12 range using modulo arithmetic
-                $monthNum = ((intval($n) - 1) % 12) + 1;
+                // Handle 0 and negative numbers by adding 12 until positive
+                $monthNum = intval($n);
+                while ($monthNum <= 0) {
+                    $monthNum += 12;
+                }
+                $monthNum = (($monthNum - 1) % 12) + 1;
 
                 if (!$spelled) {
-                    return $monthNum;
+                    return $monthNum; // Return integer month number
                 }
 
                 $months = [
@@ -220,7 +237,7 @@ class TemplateExpressionHandler
                     'November',
                     'December'
                 ];
-                return $months[$monthNum - 1];
+                return $months[$monthNum - 1]; // Return spelled-out month name
             }
         );
         $this->availableFunctions[] = 'monthify';
@@ -358,6 +375,51 @@ class TemplateExpressionHandler
             }
         );
         $this->availableFunctions[] = 'requireOnce';
+
+        // let function - creates runtime variables
+        $this->expressionLanguage->register(
+            'let',
+            function ($varName, $value) {
+                return sprintf('let(%s, %s)', $varName, $value);
+            },
+            function ($arguments, $varName, $value) {
+                error_log("🔧 LET FUNCTION CALLED: varName='$varName', value='$value'");
+                // Store the variable in availableVariables for use in subsequent expressions
+                $this->availableVariables[$varName] = $value;
+                error_log("✅ LET STORED: Total variables now: " . count($this->availableVariables));
+                // Return empty string (variable assignment doesn't produce output)
+                return '';
+            }
+        );
+        $this->availableFunctions[] = 'let';
+
+        // typeOf function - returns type of value (mimics JavaScript typeof operator)
+        $this->expressionLanguage->register(
+            'typeOf',
+            function ($value) {
+                return sprintf('typeOf(%s)', $value);
+            },
+            function ($arguments, $value) {
+                // Mimic JavaScript typeof behavior
+                if ($value === null) {
+                    return 'object'; // JavaScript quirk: typeof null === 'object'
+                }
+                if (is_bool($value)) {
+                    return 'boolean';
+                }
+                if (is_int($value) || is_float($value)) {
+                    return 'number';
+                }
+                if (is_string($value)) {
+                    return 'string';
+                }
+                if (is_array($value) || is_object($value)) {
+                    return 'object';
+                }
+                return 'undefined';
+            }
+        );
+        $this->availableFunctions[] = 'typeOf';
 
         // Math functions - Common mathematical operations
         $this->expressionLanguage->register(
@@ -916,6 +978,47 @@ class TemplateExpressionHandler
     }
 
     /**
+     * Implementation of objJoined function
+     * Join selected checkbox options with a divider
+     */
+    private function objJoined(string $fieldname, string $divider = ', '): string
+    {
+        try {
+            // Get the field's options (checkbox values)
+            if (!isset($this->availableVariables[$fieldname])) {
+                error_log("objJoined: Field '$fieldname' not found");
+                return '[No items selected]';
+            }
+
+            $fieldValue = $this->availableVariables[$fieldname];
+
+            // If the field value is an array, it should contain the selected options
+            // Check if it's a checkbox field with options structure
+            if (!is_array($fieldValue)) {
+                error_log("objJoined: Field '$fieldname' is not a checkbox field (not an array)");
+                return '[No items selected]';
+            }
+
+            // Collect selected items (those with value === true)
+            $selected = [];
+            foreach ($fieldValue as $key => $value) {
+                if ($value === true) {
+                    $selected[] = $key;
+                }
+            }
+
+            if (empty($selected)) {
+                return '[Nothing selected from list of items]';
+            }
+
+            return implode($divider, $selected);
+        } catch (\Exception $e) {
+            error_log("objJoined error for field '$fieldname': " . $e->getMessage());
+            return '[Error accessing field]';
+        }
+    }
+
+    /**
      * Implementation of upperCase function
      */
     private function upperCase(string $text): string
@@ -1146,6 +1249,22 @@ class TemplateExpressionHandler
     public function getAvailableVariables(): array
     {
         return array_keys($this->availableVariables);
+    }
+
+    /**
+     * Get all available variables with their values (for let() persistence)
+     */
+    public function getAllVariablesWithValues(): array
+    {
+        return $this->availableVariables;
+    }
+
+    /**
+     * Set available variables (for let() persistence across evaluations)
+     */
+    public function setAvailableVariables(array $variables): void
+    {
+        $this->availableVariables = array_merge($this->availableVariables, $variables);
     }
 
     /**

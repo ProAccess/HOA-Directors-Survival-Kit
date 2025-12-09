@@ -3880,22 +3880,31 @@
         }
 
         // PHASE 1: Process includes (adapted from Test & Debug)
-        console.log('� PHASE 1: Processing include() statements...');
+        console.log('📁 PHASE 1: Processing include() statements...');
         let currentTextContent = templateContent;
         let includesProcessed = false;
 
         console.log(`📄 DEBUG: Starting includes processing with content:`, templateContent.substring(0, 200) + '...');
+        console.log(`🔍 DEBUG: Content includes "requireOnce":`, templateContent.includes('requireOnce'));
+        console.log(`🔍 DEBUG: Content includes "require":`, templateContent.includes('require'));
 
         try {
-            const regex = /\{include\(([^)]+)\)\s*\}/g;
+            // Support all include variants: include, includeOnce, require, requireOnce
+            const regex = /\{(include|includeOnce|require|requireOnce)\(([^)]+)\)\s*\}/g;
+            console.log(`🔍 DEBUG: Testing regex against content...`);
             let matches;
+            let matchCount = 0;
 
             while ((matches = regex.exec(currentTextContent)) !== null) {
+                matchCount++;
                 const fullMatch = matches[0];
-                let filePath = matches[1].trim().replace(/^['"]|['"]$/g, '');
+                const includeFunction = matches[1]; // include, includeOnce, require, or requireOnce
+                let filePath = matches[2].trim().replace(/^['"]|['"]$/g, '');
+
+                console.log(`📥 Match #${matchCount}: ${includeFunction}("${filePath}")`);
 
                 try {
-                    console.log(`📥 Loading include file: ${filePath}`);
+                    console.log(`📥 Loading ${includeFunction} file: ${filePath}`);
                     const fullIncludeUrl = templateFolderPath + filePath;
                     console.log(`🔗 Full include URL: ${fullIncludeUrl}`);
 

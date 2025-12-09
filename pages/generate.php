@@ -16,6 +16,7 @@
     var textMarkup = ""; // Document source text with successful substitutions plus any error tags
     var textDisplay = ""; // Document source text with successful substitutions plus error messages for display
     var genErrors = []; // Document evaluation error messages to substitute for error tags
+    var filesWithErrors = []; // Track files that had template expression errors
     //var numGenErrors = 0; // Number of document evaluation error messages
     var genErrNum = 0; // Error number for document evaluation error messages
 
@@ -695,6 +696,7 @@
         let currentTextContent = template_file_content;
         let includesProcessed = false;
         genErrors = []; // Reset errors for this generation
+        filesWithErrors = []; // Reset files with errors
         genErrNum = 0; // Reset error count
 
         // Enhanced error tracking for author mode Test Publish validation
@@ -800,7 +802,13 @@
                 }
 
                 let includesFoundThisPass = false;
-                regex = /\$\{include\(([^)]+)\)\s*\}/g; // Reset regex
+                // Support both legacy ${include(...)} and new {requireOnce(...)}, {include(...)}, {require(...)} syntax
+                regex = /(?:\$\{include\(([^)]+)\)\s*\}|\{(include|includeOnce|require|requireOnce)\(([^)]+)\)\s*\})/g;
+
+                // Debug: Log content being searched
+                console.log(`🔍 DEBUG: Pass ${passNumber} - Searching for includes in content (${processedContent.length} chars)`);
+                console.log(`🔍 DEBUG: Content preview: ${processedContent.substring(0, 200)}`);
+                console.log(`🔍 DEBUG: Content includes "requireOnce": ${processedContent.includes('requireOnce')}`);
 
                 while ((matches = regex.exec(processedContent)) !== null) {
                     if (!templateTestMode && !isAuthorModeTestPublish && (!docWindow_param || docWindow_param.closed)) {
@@ -808,11 +816,16 @@
                     }
                     includesFoundThisPass = true;
                     const fullMatch = matches[0];
-                    let filePath = matches[1].trim().replace(/^['"]|['"]$/g, '');
+                    // matches[1] is for legacy ${include(...)} syntax
+                    // matches[3] is for new {requireOnce(...)} etc syntax
+                    let filePath = (matches[1] || matches[3]).trim().replace(/^['"]|['"]$/g, '');
+                    const includeFunction = matches[2] || 'include'; // The function name (include, requireOnce, etc.)
+
+                    console.log(`📥 Processing ${includeFunction}("${filePath}")`);
 
                     try {
                         if (!isAuthorModeTestPublish && docWindow_param && !docWindow_param.closed) {
-                            docWindow_param.document.getElementById('genStatus').innerHTML = `Pass ${passNumber}: Processing include: ${filePath}...`;
+                            docWindow_param.document.getElementById('genStatus').innerHTML = `Pass ${passNumber}: Processing ${includeFunction}: ${filePath}...`;
                         }
 
                         // Properly await the getFile call
@@ -821,13 +834,13 @@
                         includesProcessed = true;
                         contentChanged = true;
                         regex.lastIndex = 0; // Reset regex index after modification
-                        console.log(`✅ Include processed: ${filePath} (${result.length} chars)`);
+                        console.log(`✅ ${includeFunction} processed: ${filePath} (${result.length} chars)`);
                         break; // Process one include at a time, then restart the loop
                     } catch (includeError) {
                         let errorMsg = `Unable to find or load included file: ${filePath}. Error: ${includeError.message}`;
-                        console.error('Error including file:', includeError);
-                        processedContent = processedContent.replace(fullMatch, `\n**[Error ${++genErrNum}: Failed to include file: ${filePath}]**\n`);
-                        genErrors.push(`Failed to include file: ${filePath} - ${includeError.message}`);
+                        console.error(`Error processing ${includeFunction}:`, includeError);
+                        processedContent = processedContent.replace(fullMatch, `\n**[Error ${++genErrNum}: Failed to ${includeFunction} file: ${filePath}]**\n`);
+                        genErrors.push(`Failed to ${includeFunction} file: ${filePath} - ${includeError.message}`);
 
                         // Enhanced error tracking for author mode
                         if (errorTracker.isAuthorMode) {
@@ -950,6 +963,21 @@
         }
 
         // --- Prepare Final Display Content with Error Messages ---
+
+        // Check for unprocessed include expressions (indicates files with errors)
+        const unprocessedIncludes = textMarkup.match(/\{(?:include|includeOnce|require|requireOnce)\s*\(\s*["']([^"']+)["']\s*\)\}/g);
+        if (unprocessedIncludes && unprocessedIncludes.length > 0) {
+            unprocessedIncludes.forEach(match => {
+                const fileMatch = match.match(/["']([^"']+)["']/);
+                if (fileMatch && fileMatch[1]) {
+                    if (!filesWithErrors.includes(fileMatch[1])) {
+                        filesWithErrors.push(fileMatch[1]);
+                    }
+                }
+            });
+            console.log(`⚠️ Found ${filesWithErrors.length} file(s) with unprocessed include expressions:`, filesWithErrors);
+        }
+
         if (genErrNum > 0) {
             if (!textDisplay.startsWith('<span class="errorExplan">')) {
                 textDisplay = `<span class="errorExplan">Found ${genErrors.length} error(s) in the template. See explanation(s) below (in red) for details. A document cannot be generated from a template with errors. Author should fix and test again.</span><br><br>` + textDisplay;
@@ -1055,7 +1083,7 @@
             sessionStorage.setItem("currentPathFile", currentPathFile);
 
             // Final status update
-            if (genErrors.length === 0) {
+            if (genErrors.length === 0 && filesWithErrors.length === 0) {
                 const successTitle = `A draft of your <em>${sel_pub_name}</em> has been successfully created`;
                 const successMsg = "You can close this window or switch to the 'Edit Documents' tab to make further changes.";
 
@@ -1077,6 +1105,25 @@
                     isDocumentChanged = false;
                     console.log("Document change flag reset after editor content loaded");
                 }, 250); // Small delay to allow editor initialization
+            } else if (filesWithErrors.length > 0 && genErrors.length === 0) {
+                // Files with errors but main document processed
+                const filesWithErrorsList = filesWithErrors.map(f => `<code>${f}</code>`).join(', ');
+                const warningTitle = `Draft of <em>${sel_pub_name}</em> created with unprocessed files`;
+                const warningMsg = `<span style="color: #d00;">The following included file(s) contain template expression errors and were not processed:</span><br><br>${filesWithErrorsList}<br><br>Please fix the errors in these files and regenerate the document.`;
+
+                docWindow_param.document.getElementById('genStatusHdg').innerHTML = warningTitle;
+                docWindow_param.document.getElementById('genStatus').innerHTML = warningMsg;
+                docWindow_param.focus();
+
+                // Clear processing state
+                clearProcessingState();
+
+                // Still load the document for editing
+                activateCollapsible("edit");
+                setTimeout(() => {
+                    writeToEditor(textMarkup);
+                    isDocumentChanged = false;
+                }, 250);
             } else {
                 const errorTitle = `Draft of <em>${sel_pub_name}</em> created with errors`;
                 const errorMsg = "Errors found. See details above. Please correct the template or profile.";

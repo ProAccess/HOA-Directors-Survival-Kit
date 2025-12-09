@@ -1,6 +1,11 @@
 {requireOnce("calculated_values.md")}
+typeof mo_budget_start: {typeof mo_budget_start}
 month_fiscal_start: {month_fiscal_start}
+month_fiscal_end: {month_fiscal_end}
 mo_fiscal_start: {mo_fiscal_start}
+mo_budget_start: {mo_budget_start}
+month_budget_start: {month_budget_start}
+month_budget_due: {month_budget_due}
 dwelling_type: {dwelling_type}
 is_home: {hasText(dwelling_type, "condo")}
 Address: {ifThen(home_or_townhome, " Windmill Lane", "nada")}
