@@ -526,14 +526,29 @@ class TemplateExpressionHandler
         // Runtime variables (from let()) take precedence over incoming variables
         $this->availableVariables = array_merge($variables, $this->availableVariables);
 
+        // Debug: Log ALL expressions to identify problematic ones (respects $debug from config.php)
+        global $debug, $verbose;
+        if ($debug || $verbose) {
+            $expressionPreview = strlen($expression) > 100 ? substr($expression, 0, 100) . '...' : $expression;
+            error_log("🔍 EVALUATING: $expressionPreview");
+        }
+
         // Debug: Check if expression contains 'hasText' function
-        if (strpos($expression, 'hasText(') !== false) {
+        if ($debug && strpos($expression, 'hasText(') !== false) {
             error_log("🔍 HASTEXT DEBUG: Expression has hasText() function: $expression");
             error_log("🔍 HASTEXT DEBUG: Registered functions: " . implode(', ', $this->availableFunctions));
         }
 
+        // Debug: Check for potential legacy syntax patterns
+        if ($debug && preg_match('/^IF\s+\{/', $expression)) {
+            error_log("🚨 POTENTIAL LEGACY SYNTAX: $expression");
+        }
+
         try {
             $result = $this->expressionLanguage->evaluate($expression, $this->availableVariables);
+            if ($debug) {
+                error_log("✅ SUCCESS: $expressionPreview → " . (is_string($result) ? substr($result, 0, 50) : json_encode($result)));
+            }
             return [
                 'success' => true,
                 'result' => $result,
@@ -541,8 +556,12 @@ class TemplateExpressionHandler
                 'error' => null
             ];
         } catch (SyntaxError $e) {
-            error_log("🚨 SYMFONY SYNTAX ERROR: " . $e->getMessage());
-            error_log("🚨 SYMFONY ERROR FULL: " . print_r($e, true));
+            if ($debug || $verbose) {
+                error_log("🚨 SYMFONY SYNTAX ERROR: " . $e->getMessage());
+            }
+            if ($debug) {
+                error_log("🚨 SYMFONY ERROR FULL: " . print_r($e, true));
+            }
             return [
                 'success' => false,
                 'result' => null,

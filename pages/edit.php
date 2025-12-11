@@ -15915,6 +15915,38 @@ You can test various expressions:
         }
 
         function processTemplateResults(fixQueue, content, templateData) {
+            // 🎯 CRITICAL FIX: Check if content has ALL expected error markers, not just some
+            // If ALL errors have markers, use content AS-IS. Otherwise, re-process.
+            
+            // Count how many error markers are present
+            const errorMarkerMatches = content.match(/data-error-id="/g);
+            const markersFound = errorMarkerMatches ? errorMarkerMatches.length : 0;
+            const errorsExpected = fixQueue.length;
+            
+            console.log(`🔍 Error marker check: Found ${markersFound} markers, Expected ${errorsExpected} errors`);
+            
+            // Only skip re-processing if ALL errors have markers
+            if (markersFound > 0 && markersFound === errorsExpected) {
+                console.log(`✅ Content has ALL ${errorsExpected} error markers - using AS-IS without re-parsing`);
+                console.log(`🔍 Content length: ${content.length} chars`);
+                console.log(`🔍 First 300 chars: "${content.substring(0, 300)}..."`);
+                
+                // Store the content AS-IS
+                window.templateDebugger.processedContent = content;
+                
+                // Update UI
+                updateFixHeaderUI();
+                
+                return content;
+            }
+            
+            // 🎯 FALLBACK: Either no markers or incomplete markers - do full processing
+            if (markersFound > 0) {
+                console.log(`⚠️ Incomplete error markers (${markersFound}/${errorsExpected}) - will re-process to add missing markers`);
+            } else {
+                console.log(`⚠️ No error markers found - using legacy re-parsing`);
+            }
+            
             // 🎯 UNIFIED SYSTEM: Use stored results instead of re-evaluation
             // This eliminates the need for duplicate template functions
 
@@ -16325,11 +16357,25 @@ You can test various expressions:
                                  leftPaneContent.querySelector(`#template-error-${errorId}`) ||
                                  leftPaneContent.querySelector(`.template-error-${errorId}`);
             if (!errorElement) {
+                console.error(`❌ ERROR ELEMENT NOT FOUND FOR ID ${errorId}`);
+                console.error(`📋 Available error IDs in HTML:`, ids);
+                console.error(`📄 Left pane HTML (first 2000 chars):`, leftPaneContent.innerHTML.substring(0, 2000));
+                console.error(`🔍 Searching for patterns:`);
+                console.error(`   - data-error-id="${errorId}" found:`, leftPaneContent.innerHTML.includes(`data-error-id="${errorId}"`));
+                console.error(`   - template-error-${errorId} found:`, leftPaneContent.innerHTML.includes(`template-error-${errorId}`));
+                console.error(`   - ERROR-${errorId}: found:`, leftPaneContent.innerHTML.includes(`ERROR-${errorId}:`));
                 console.log(`⚠️ Cannot scroll processed output: error element with ID ${errorId} not found`);
                 return;
             }
             
             console.log(`📍 Scrolling processed output to error ID ${errorId}`);
+            
+            // 🔧 CLEAR PREVIOUS HIGHLIGHTS: Remove any existing temporary highlights
+            const allPreviousHighlights = leftPaneContent.querySelectorAll('[data-error-id]');
+            allPreviousHighlights.forEach(el => {
+                // Reset to original error background color (light red from inline style)
+                el.style.background = '#ffebee'; // Original error background
+            });
             
             // Scroll the element into view with smooth behavior
             errorElement.scrollIntoView({
@@ -16345,7 +16391,7 @@ You can test various expressions:
             let blinkCount = 0;
             const blinkInterval = setInterval(() => {
                 if (blinkCount % 2 === 0) {
-                    errorElement.style.background = '#ffd700'; // Gold flash
+                    errorElement.style.background = '#ff6b6b'; // Saturated red flash
                 } else {
                     errorElement.style.background = originalBackground;
                 }

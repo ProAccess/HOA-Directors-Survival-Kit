@@ -91,10 +91,10 @@ try {
         // Get ONLY NEW runtime variables created by let() (not the original variables)
         $allVariables = $handler->getAllVariablesWithValues();
         $newRuntimeVariables = array_diff_key($allVariables, $variables);
-        
+
         // Merge with existing runtime variables
         $updatedRuntimeVariables = array_merge($runtimeVariables, $newRuntimeVariables);
-        
+
         error_log("📤 SYMFONY PROCESSOR: Returning " . count($updatedRuntimeVariables) . " runtime variables (" . count($newRuntimeVariables) . " new)");
         if (count($newRuntimeVariables) > 0) {
             error_log("📤 NEW RUNTIME VARS: " . implode(', ', array_keys($newRuntimeVariables)));
@@ -248,10 +248,23 @@ function convertToSymfonySyntax($content)
         $expression = str_replace('!==', '!=', $expression);
         $expression = str_replace('===', '==', $expression);
 
-        // CRITICAL: Symfony ExpressionLanguage correctly handles:
-        // - '+' for mathematical addition (e.g., 3 + 2 = 5)
-        // - '~' for string concatenation (e.g., "hello" ~ " world" = "hello world")
-        // DO NOT auto-convert operators - let Symfony handle them natively!
+        // CRITICAL: Smart conversion of + operator
+        // - In string contexts: Convert + to ~ (concatenation)
+        // - In numeric contexts: Keep + (addition)
+
+        // Pattern 1: "string" + anything → "string" ~ anything
+        $expression = preg_replace(
+            '/("[^"]*")\s*\+\s*/',
+            '$1 ~ ',
+            $expression
+        );
+
+        // Pattern 2: anything + "string" → anything ~ "string"
+        $expression = preg_replace(
+            '/\s*\+\s*("[^"]*")/',
+            ' ~ $1',
+            $expression
+        );
 
         return '{' . $expression . '}';
     }, $content);

@@ -6259,7 +6259,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             } catch (symphonyError) {
                 // Symfony failed - try JavaScript fallback before returning error
                 console.log(`⚠️ Symfony failed for "${expression}", trying JavaScript fallback...`);
-                
+
                 try {
                     const jsResult = evaluateWithJavaScript(expression, templateData);
                     console.log(`✅ JavaScript fallback succeeded for "${expression}"`);
@@ -6272,7 +6272,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     };
                 } catch (jsError) {
                     console.log(`❌ JavaScript fallback also failed for "${expression}"`);
-                    
+
                     // Both failed - return Symfony's author-friendly error if available
                     if (symphonyError.authorFriendlyError) {
                         // 🧹 CLEAN THE COMPLEX SYMFONY FORMATTING to extract just the simple message
@@ -6406,13 +6406,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 Logger.debug('🔍 FLATTENED DATA: formal_name value:', flattenedData.formal_name);
                 Logger.debug('🔍 FLATTENED DATA: Total keys:', Object.keys(flattenedData).length);
                 Logger.debug('🔍 FLATTENED DATA: Sample keys:', Object.keys(flattenedData).slice(0, 10));
-                
+
                 // Log runtime variables being sent
                 if (window._symphonyRuntimeVars && Object.keys(window._symphonyRuntimeVars).length > 0) {
                     Logger.debug('📤 SENDING RUNTIME VARS:', Object.keys(window._symphonyRuntimeVars));
                     Logger.debug('📤 RUNTIME VAR VALUES:', window._symphonyRuntimeVars);
                 }
-                
+
                 Logger.debug('📦 FLATTENED DATA INCLUDES:', Object.keys(flattenedData).filter(k => k.startsWith('mo_') || k.startsWith('month_')));
 
                 $.ajax({
@@ -6428,13 +6428,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     },
                     success: function(response) {
                         Logger.debug(`🔍 Symfony Response:`, response);
-                        
+
                         // Update runtime variables if Symfony returned them
                         if (response.runtimeVariables) {
                             window._symphonyRuntimeVars = response.runtimeVariables;
                             Logger.debug(`📥 Updated runtime variables from Symfony:`, Object.keys(window._symphonyRuntimeVars));
                         }
-                        
+
                         if (response.success && response.errorCount === 0) {
                             resolve({
                                 result: response.processedContent.replace(/^\{|\}$/g, ''), // Remove wrapper braces
@@ -6515,7 +6515,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         // Include if it's a primitive value (string, number, boolean) or a simple object
                         return value !== null && value !== undefined && /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(key);
                     })
-                    .map(key => `const ${key} = data.${key};`)
+                    .map(key => `
+                const $ {
+                    key
+                } = data.$ {
+                    key
+                };
+                `)
                     .join('\n                ')}
                 
                 // Include all template functions
@@ -6890,10 +6896,67 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 return expressions;
             }
 
+            // 🔍 SYNTAX ERROR DETECTION: Find orphaned opening braces (missing closing brace)
+            // These are expressions that started but never completed - common author mistakes
+            function findOrphanedExpressions(text, validExpressions) {
+                const orphans = [];
+                const validPositions = new Set(validExpressions.map(e => e.index));
+
+                for (let i = 0; i < text.length; i++) {
+                    if (text[i] === '{' && !validPositions.has(i)) {
+                        // Found an opening brace that's not part of a valid expression
+                        // Check if it looks like a template expression (not markdown or other syntax)
+
+                        // Skip if it's a markdown image: ![text](url){...}
+                        if (i > 0 && text[i - 1] === ')') continue;
+
+                        // Skip if it's a Pandoc attribute: # Heading{#id}
+                        const beforeContext = text.substring(Math.max(0, i - 50), i);
+                        if (beforeContext.match(/[#]+[^{]*$/)) continue; // After heading markers
+
+                        // This looks like an orphaned template expression
+                        // Extract up to 200 chars or next closing brace
+                        let endPos = i + 1;
+                        let braceDepth = 1;
+                        const maxScan = Math.min(text.length, i + 200);
+
+                        while (endPos < maxScan && braceDepth > 0) {
+                            if (text[endPos] === '{') braceDepth++;
+                            else if (text[endPos] === '}') braceDepth--;
+                            endPos++;
+                        }
+
+                        // If we didn't find a closing brace, this is an orphan
+                        if (braceDepth > 0) {
+                            const orphanText = text.substring(i, endPos);
+                            orphans.push({
+                                full: orphanText,
+                                expression: orphanText.substring(1), // Remove opening {
+                                index: i,
+                                isSyntaxError: true,
+                                syntaxErrorType: 'missing_closing_brace'
+                            });
+                            console.log(`🔍 Found orphaned expression at position ${i}: "${orphanText.substring(0, 50)}..."`);
+                        }
+                    }
+                }
+
+                return orphans;
+            }
+
             // Find all expressions using balanced parsing
             // 🆕 NEW ARCHITECTURE: Only parse let() expressions initially
             // Regular expressions will be parsed AFTER let() removal for stable positions
             const allExpressions = parseBalancedExpressions(text);
+
+            // 🔍 ADD SYNTAX ERROR DETECTION: Find expressions with missing closing braces
+            const orphanedExpressions = findOrphanedExpressions(text, allExpressions);
+            if (orphanedExpressions.length > 0) {
+                console.log(`🚨 Found ${orphanedExpressions.length} orphaned expression(s) with missing closing braces`);
+                // Add them to the expression list so they get evaluated and flagged as errors
+                allExpressions.push(...orphanedExpressions);
+            }
+
             const letExpressions = allExpressions.filter(e => e.expression.trim().startsWith('let('));
 
             Logger.debug(`�� NEW ARCHITECTURE: Found ${letExpressions.length} let() expressions (will parse others after removal)`);
@@ -6901,6 +6964,58 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // 🎯 CRITICAL FIX: Build evalExpressionsArray from ALL expressions in ORIGINAL text
             // This ensures positions are valid for editor content (which still has let())
             Logger.debug(`📊 Total expressions found: ${allExpressions.length} (including ${letExpressions.length} let())`);
+
+            // 🔍 VALIDATE EXPRESSIONS FOR SYNTAX ERRORS
+            // Check each expression for unmatched quotes, parentheses, etc.
+            // Add syntax error markers for expressions that will fail to parse
+            for (const expr of allExpressions) {
+                if (expr.isSyntaxError) continue; // Already marked as syntax error
+
+                // Check for unmatched quotes and parentheses INSIDE the expression
+                const exprContent = expr.expression;
+                let parenCount = 0;
+                let inString = false;
+                let stringChar = null;
+                let lastChar = '';
+
+                for (let i = 0; i < exprContent.length; i++) {
+                    const char = exprContent[i];
+
+                    // Handle string delimiters (not escaped)
+                    if ((char === '"' || char === "'") && lastChar !== '\\') {
+                        if (!inString) {
+                            inString = true;
+                            stringChar = char;
+                        } else if (char === stringChar) {
+                            inString = false;
+                            stringChar = null;
+                        }
+                    }
+
+                    // Count parentheses outside of strings
+                    if (!inString) {
+                        if (char === '(') parenCount++;
+                        else if (char === ')') parenCount--;
+                    }
+
+                    lastChar = char;
+                }
+
+                // Mark expression as having syntax error if unmatched
+                if (parenCount !== 0) {
+                    expr.hasSyntaxError = true;
+                    expr.syntaxErrorType = parenCount > 0 ? 'missing_closing_paren' : 'extra_closing_paren';
+                    console.log(`🚨 Syntax error detected in expression at position ${expr.index}: ${expr.syntaxErrorType}`);
+                    console.log(`   Expression: "${expr.expression.substring(0, 80)}..."`);
+                }
+
+                if (inString) {
+                    expr.hasSyntaxError = true;
+                    expr.syntaxErrorType = 'unmatched_quotes';
+                    console.log(`🚨 Syntax error detected in expression at position ${expr.index}: unmatched quotes`);
+                    console.log(`   Expression: "${expr.expression.substring(0, 80)}..."`);
+                }
+            }
 
             window.evalExpressionsArray = [];
             for (const expr of allExpressions) {
@@ -6912,6 +7027,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     innerExpression: expr.expression,
                     fullMatch: expr.full,
                     startIndex: expr.index, // 🔑 Position in ORIGINAL text (before let() removal)
+                    hasSyntaxError: expr.hasSyntaxError || false,
+                    syntaxErrorType: expr.syntaxErrorType || null,
                     endIndex: expr.index + expr.full.length,
                     isComplete: true,
                     evaluatedResult: null,
@@ -6972,7 +7089,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             }
                         }
                     }
-                    
+
                     // Finally, overlay Symfony runtime variables (created by previous Symfony let() calls)
                     if (window._symphonyRuntimeVars) {
                         for (const key in window._symphonyRuntimeVars) {
@@ -7103,6 +7220,39 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     Logger.debug(`📊 Processing expression ${i + 1} of ${expressionsToProcess.length}...`);
                 }
 
+                // 🔍 CHECK FOR PRE-DETECTED SYNTAX ERRORS
+                // If expression has syntax error, add to error queue immediately without trying to evaluate
+                if (storedExpr.hasSyntaxError) {
+                    console.log(`🚨 Skipping evaluation of expression with syntax error: ${storedExpr.syntaxErrorType}`);
+                    console.log(`   Expression: "${storedExpr.innerExpression.substring(0, 80)}..."`);
+
+                    genErrNum++;
+                    genErrors[genErrNum] = {
+                        expressionIndex: i,
+                        expression: storedExpr.innerExpression,
+                        error: `Syntax error: ${storedExpr.syntaxErrorType.replace(/_/g, ' ')}`,
+                        authorFriendlyError: `Syntax error detected: ${storedExpr.syntaxErrorType.replace(/_/g, ' ')}. Check for missing or extra characters.`,
+                        enhancedError: `Syntax error: ${storedExpr.syntaxErrorType.replace(/_/g, ' ')}`,
+                        errorType: storedExpr.syntaxErrorType,
+                        suggestion: `Check for ${storedExpr.syntaxErrorType === 'missing_closing_paren' ? 'missing closing parenthesis )' : storedExpr.syntaxErrorType === 'unmatched_quotes' ? 'unmatched quote marks' : 'syntax issues'}`,
+                        canAutoFix: false,
+                        suggestedFix: null,
+                        startPosition: storedExpr.startIndex,
+                        endPosition: storedExpr.endIndex,
+                        fullMatch: storedExpr.fullMatch,
+                        evaluationMethod: 'syntax-check'
+                    };
+
+                    // Also mark in evalExpressionsArray
+                    if (window.evalExpressionsArray[i]) {
+                        window.evalExpressionsArray[i].evaluationSuccess = false;
+                        window.evalExpressionsArray[i].evaluationMethod = 'syntax-error';
+                        window.evalExpressionsArray[i].evaluatedResult = null;
+                    }
+
+                    continue; // Skip to next expression
+                }
+
                 try {
                     // 🔄 CRITICAL FIX: Rebuild dataForEvaluation to include variables from let() expressions
                     const currentDataForEvaluation = {};
@@ -7126,7 +7276,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             }
                         }
                     }
-                    
+
                     // Finally, overlay Symfony runtime variables (created by Symfony let() calls)
                     if (window._symphonyRuntimeVars) {
                         for (const key in window._symphonyRuntimeVars) {
@@ -7227,7 +7377,190 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 }
             }
 
-            return result;
+            // 🔧 CRITICAL FIX: Apply evaluated results using EXACT POSITIONS
+            // Uses the same position adjustment logic as error marker insertion (lines 7781-7792)
+            console.log(`🔧 Applying ${window.evalExpressionsArray.length} evaluated results using position-based replacement...`);
+
+            try {
+                // Get non-let expressions that evaluated successfully
+                const nonLetExpressions = window.evalExpressionsArray
+                    .filter(e => !e.isLetExpression && e.evaluationSuccess && e.evaluatedResult !== null && e.evaluatedResult !== undefined)
+                    .sort((a, b) => b.startIndex - a.startIndex); // REVERSE order (right-to-left) to preserve positions
+
+                console.log(`📝 Processing ${nonLetExpressions.length} evaluated expressions in reverse order...`);
+
+                let replacementCount = 0;
+                for (const expr of nonLetExpressions) {
+                    // Calculate position in result text (which has let() removed)
+                    // Same logic as error marker insertion (lines 7781-7792)
+                    const letExpressionsBeforeThis = window.evalExpressionsArray.filter(e =>
+                        e.isLetExpression && e.startIndex < expr.startIndex
+                    );
+
+                    let offsetAdjustment = 0;
+                    for (const letExpr of letExpressionsBeforeThis) {
+                        offsetAdjustment += letExpr.actualRemovedLength || letExpr.fullMatch.length;
+                    }
+
+                    const adjustedStart = expr.startIndex - offsetAdjustment;
+                    const adjustedEnd = expr.endIndex - offsetAdjustment;
+
+                    // Validate positions
+                    if (adjustedStart < 0 || adjustedEnd < 0 || adjustedStart >= result.length || adjustedEnd > result.length || adjustedStart >= adjustedEnd) {
+                        console.error(`❌ Invalid position for expression "${expr.innerExpression}": adjustedStart=${adjustedStart}, adjustedEnd=${adjustedEnd}, result length=${result.length}, original=${expr.startIndex}, offset=${offsetAdjustment}`);
+                        continue;
+                    }
+
+                    // Replace at exact position
+                    const before = result.substring(0, adjustedStart);
+                    const originalText = result.substring(adjustedStart, adjustedEnd);
+                    const after = result.substring(adjustedEnd);
+                    result = before + String(expr.evaluatedResult) + after;
+                    replacementCount++;
+
+                    if (replacementCount <= 5) { // Log first few
+                        console.log(`   ✅ [${adjustedStart}-${adjustedEnd}] (offset ${offsetAdjustment}): "${originalText.substring(0, 30)}..." → "${String(expr.evaluatedResult).substring(0, 30)}..."`);
+                    }
+                }
+
+                console.log(`✅ Position-based replacement complete: ${replacementCount} expression(s) replaced. Final length: ${result.length}`);
+            } catch (error) {
+                console.error(`❌ Error applying evaluated results:`, error);
+                console.error(`   Stack trace:`, error.stack);
+            }
+
+            // 🔍 DIAGNOSTIC: Check if we reach multi-pass section
+            console.log(`🔍 DIAGNOSTIC: About to start multi-pass. result exists: ${!!result}, result length: ${result?.length}, result type: ${typeof result}`);
+            console.log(`🔍 DIAGNOSTIC: result first 200 chars:`, result?.substring(0, 200));
+            console.log(`🔍 DIAGNOSTIC: genErrNum: ${genErrNum}, errors: ${genErrors.length}`);
+
+            // 🔄 MULTI-PASS RECURSIVE EVALUATION
+            // Continue evaluating expressions until no more are found (handles nested expressions in function results)
+            // This solves: {ifThen(condition, "text with {num_homes} {dwelling_type}...")} where inner expressions need evaluation
+            console.log(`🔄 Starting multi-pass recursive evaluation on result (${result.length} chars)...`);
+
+            let processedText = result;
+            let passNumber = 1;
+            const maxPasses = 10; // Safety limit to prevent infinite loops
+
+            while (passNumber <= maxPasses) {
+                console.log(`🔄 Pass ${passNumber}: Checking for nested expressions...`);
+
+                // 🔧 CRITICAL: Convert any remaining " + expr + " patterns to {expr} format
+                // This handles nested expressions that were inside string literals returned by outer expressions
+
+                let conversionsMade = 0;
+
+                // Pattern 1: Simple variables: " + varName + "
+                const simpleVarPattern = /"\s*\+\s*(\w+)\s*\+\s*"/g;
+                let newText = processedText.replace(simpleVarPattern, (match, varName) => {
+                    conversionsMade++;
+                    return `{${varName}}`;
+                });
+
+                // Pattern 2: Function calls with balanced parentheses: " + funcName(...) + "
+                // This needs to handle nested parentheses properly
+                const funcPattern = /"\s*\+\s*(\w+\([^)]*(?:\([^)]*\)[^)]*)*\))\s*\+\s*"/g;
+                newText = newText.replace(funcPattern, (match, funcCall) => {
+                    conversionsMade++;
+                    return `{${funcCall}}`;
+                });
+
+                if (conversionsMade > 0) {
+                    console.log(`   🔧 Converted ${conversionsMade} " + expr + " pattern(s) to {expr} format`);
+                    processedText = newText;
+                }
+
+                // Find any remaining expressions in the processed text
+                const remainingExpressions = parseBalancedExpressions(processedText);
+
+                if (remainingExpressions.length === 0) {
+                    console.log(`✅ Multi-pass complete: No more expressions found after ${passNumber - 1} pass(es)`);
+                    break;
+                }
+
+                console.log(`🔍 Pass ${passNumber}: Found ${remainingExpressions.length} nested expression(s) to evaluate`);
+
+                // 🐛 DEBUG: Check if dataForEvaluation has the needed variables
+                if (passNumber === 1) {
+                    console.log(`🐛 DEBUG dataForEvaluation keys:`, Object.keys(dataForEvaluation).slice(0, 20));
+                    console.log(`🐛 DEBUG has mg_reference:`, 'mg_reference' in dataForEvaluation, `value:`, dataForEvaluation.mg_reference);
+                    console.log(`🐛 DEBUG has mg_type:`, 'mg_type' in dataForEvaluation, `value:`, dataForEvaluation.mg_type);
+                }
+
+                // Process expressions right-to-left to preserve positions
+                const sortedExpressions = [...remainingExpressions].sort((a, b) => b.index - a.index);
+                let replacementsMade = 0;
+
+                for (const expr of sortedExpressions) {
+                    try {
+                        // Evaluate the nested expression WITH FULL TEMPLATE DATA CONTEXT
+                        // Use dataForEvaluation which contains all profile data + let() variables
+                        const evalResult = await evaluateExpression(expr.expression, dataForEvaluation, {
+                            templateDir: '' // Multi-pass doesn't need template directory context
+                        });
+
+                        if (evalResult.success) {
+                            // Replace the expression with its evaluated result
+                            const before = processedText.substring(0, expr.index);
+                            const after = processedText.substring(expr.index + expr.full.length);
+                            processedText = before + evalResult.value + after; // 🔧 FIX: Use .value not .result
+                            replacementsMade++;
+
+                            if (replacementsMade <= 3) { // Log first few replacements
+                                console.log(`   ✅ Replaced: "${expr.full.substring(0, 40)}..." → "${String(evalResult.value).substring(0, 40)}..."`);
+                            }
+                        } else {
+                            // Failed evaluation - leave expression in place and log error
+                            console.log(`   ❌ Failed to evaluate nested expression: ${expr.expression}`);
+                            genErrNum++;
+                            genErrors[genErrNum] = {
+                                expressionIndex: -1,
+                                expression: expr.expression,
+                                error: evalResult.error || 'Nested expression evaluation failed',
+                                errorType: "error",
+                                suggestion: "Check nested expression syntax",
+                                canAutoFix: false,
+                                startPosition: expr.index,
+                                endPosition: expr.index + expr.full.length,
+                                fullMatch: expr.full,
+                                evaluationMethod: 'error',
+                                passNumber: passNumber
+                            };
+                        }
+                    } catch (error) {
+                        console.error(`❌ Error evaluating nested expression in pass ${passNumber}:`, error);
+                    }
+                }
+
+                console.log(`✅ Pass ${passNumber} complete: ${replacementsMade} replacement(s) made`);
+
+                if (replacementsMade === 0) {
+                    // No replacements made - either all failed or loop detected
+                    console.log(`⚠️ No replacements in pass ${passNumber} - stopping to prevent infinite loop`);
+                    break;
+                }
+
+                passNumber++;
+            }
+
+            if (passNumber > maxPasses) {
+                console.warn(`⚠️ Reached maximum ${maxPasses} passes - possible circular reference or complex nesting`);
+            }
+
+            console.log(`🏁 Multi-pass evaluation complete: Processed ${passNumber - 1} pass(es), final text length ${processedText.length}`);
+
+            // 🎯 FINAL SUMMARY - Will appear at end of log even if earlier messages truncated
+            console.log(`\n\n========== EVALUATION SUMMARY ==========`);
+            console.log(`📊 Total expressions found: ${window.evalExpressionsArray.length}`);
+            console.log(`✅ Successful evaluations: ${window.evalExpressionsArray.filter(e => e.evaluationSuccess).length}`);
+            console.log(`❌ Failed evaluations: ${window.evalExpressionsArray.filter(e => !e.evaluationSuccess).length}`);
+            console.log(`🔄 Multi-pass iterations: ${passNumber - 1}`);
+            console.log(`📏 Final text length: ${processedText.length} chars`);
+            console.log(`⚠️  Error count: ${genErrNum}`);
+            console.log(`========================================\n\n`);
+
+            return processedText; // Return the fully processed text with all nested expressions evaluated
         }
 
         // Extract all expressions using balanced brace parsing (handles nested expressions)
@@ -7316,7 +7649,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             // Reset the included files registry at the start of each evaluation
             resetIncludedFiles();
-            
+
             // Reset Symfony runtime variables at the start of each evaluation
             window._symphonyRuntimeVars = {};
 
@@ -7564,116 +7897,180 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             // 🎯 INSERT ERROR MARKERS: Add data-error-id markers to failed expressions in evaluatedText
             // This allows scrollProcessedOutputToError() to find and scroll to errors in the left pane
+            //
+            // 🔑 KEY INSIGHT: We must extract error text from ORIGINAL content, not evaluatedText!
+            //    - evaluatedText has been transformed (successful expressions replaced, let() removed)
+            //    - Error positions are from ORIGINAL content before any transformations
+            //    - We need to extract from ORIGINAL content and insert into evaluatedText
+            // Therefore, we CANNOT use numeric positions from original text!
+            // Instead, we search for the expression text or [EVAL: ...] pattern.
+
             let markedText = evaluatedText;
-
-            // Sort errors by position (right-to-left) to insert markers without breaking positions
-            const sortedErrors = [...fixQueue].sort((a, b) => b.startPosition - a.startPosition);
-
-            console.log(`📍 Inserting error markers for ${sortedErrors.length} errors into text of length ${evaluatedText.length}`);
+            console.log(`📍 Inserting error markers for ${fixQueue.length} errors into text of length ${evaluatedText.length}`);
+            console.log(`📍 Original content length: ${originalContent.length}`);
             let successfulInsertions = 0;
             let failedInsertions = 0;
 
-            // 🐛 DEBUG: Log first few errors and their positions
-            console.log(`🐛 First 5 errors to process:`, sortedErrors.slice(0, 5).map(e => ({
-                id: e.id,
-                expression: e.expression.substring(0, 50),
-                startPosition: e.startPosition
-            })));
+            // Process errors in order (no need to sort by position since we're searching)
+            for (const errorItem of fixQueue) {
+                // 🎯 EXTRACT ERROR TEXT FROM ORIGINAL CONTENT
+                // Use the stored position to get the ACTUAL text from the original template
+                let originalErrorText = originalContent.substring(errorItem.startPosition, errorItem.endPosition);
 
-            // 🐛 DEBUG: Count let() expressions
-            const letExpressions = window.evalExpressionsArray.filter(e => e.isLetExpression);
-            console.log(`🐛 Found ${letExpressions.length} let() expressions in evalExpressionsArray`);
-            if (letExpressions.length > 0) {
-                console.log(`🐛 First let() at position ${letExpressions[0].startIndex}, last let() at position ${letExpressions[letExpressions.length - 1].startIndex}`);
-            }
+                // 🔍 SPECIAL HANDLING FOR ORPHANED EXPRESSIONS (missing closing brace)
+                // These were truncated at 200 chars, so the exact text won't exist in evaluatedText
+                // Search for a shorter prefix, but wrap the FULL visible portion
+                let isOrphanedExpression = originalErrorText.length >= 199 && !originalErrorText.endsWith('}');
+                let searchText = originalErrorText;
 
-            for (const errorItem of sortedErrors) {
-                // Find the expression in evalExpressionsArray to get its exact boundaries
-                const expr = window.evalExpressionsArray.find(e =>
-                    e.startIndex === errorItem.startPosition &&
-                    e.innerExpression === errorItem.expression
-                );
+                if (isOrphanedExpression) {
+                    // For orphaned expressions, use first 80 characters to FIND it
+                    searchText = originalErrorText.substring(0, Math.min(80, originalErrorText.length));
+                    if (errorItem.id <= 3) {
+                        console.log(`   🔍 Orphaned expression detected - searching for first 80 chars`);
+                    }
+                }
 
-                if (!expr) {
-                    console.warn(`⚠️ Could not find expression for error ${errorItem.id}: ${errorItem.expression}`);
+                // 🐛 DEBUG: Log what we're trying to find for first 3 errors
+                if (errorItem.id <= 3) {
+                    console.log(`🔍 Looking for error ${errorItem.id}:`);
+                    console.log(`   Expression: "${errorItem.expression.substring(0, 80)}..."`);
+                    console.log(`   Position in original: ${errorItem.startPosition}-${errorItem.endPosition}`);
+                    console.log(`   Original text at position: "${originalErrorText.substring(0, 100)}..."`);
+                }
+
+                // Search for this text (or prefix for orphans) in the markedText
+                let matchIndex = markedText.indexOf(searchText);
+
+                if (matchIndex === -1) {
+                    if (errorItem.id <= 3) {
+                        console.log(`   ❌ Original text not found in evaluatedText`);
+                        console.log(`   Trying [EVAL: wrapper...`);
+                    }
+                    // Try with [EVAL: wrapper in case it was added
+                    const evalPattern = `[EVAL: ${searchText.substring(1, searchText.length - (searchText.endsWith('}') ? 1 : 0))}]`;
+                    matchIndex = markedText.indexOf(evalPattern);
+                }
+
+                if (matchIndex === -1) {
+                    console.warn(`⚠️ Could not find error ${errorItem.id} original text in evaluatedText`);
+                    console.warn(`   Original text: "${originalErrorText.substring(0, 80)}..."`);
                     failedInsertions++;
                     continue;
                 }
 
-                if (expr.evaluationSuccess) {
-                    // Skip if expression actually succeeded (shouldn't happen but be safe)
-                    console.log(`⏭️ Skipping error ${errorItem.id} - expression marked as successful`);
-                    continue;
+                // For orphaned expressions, extract the FULL text that's actually in markedText
+                // Continue from matchIndex until we find a reasonable stopping point
+                let matchedText = originalErrorText;
+
+                if (isOrphanedExpression) {
+                    // Extract up to 1000 chars, then truncate at first MATCHING closing brace } or newline \n
+                    const maxExtract = 1000;
+                    const textAfterMatch = markedText.substring(matchIndex, Math.min(markedText.length, matchIndex + maxExtract));
+
+                    // Find stopping points: matching-level closing brace or newline
+                    let braceLevel = 0;
+                    let matchingClosingBracePos = -1;
+                    let firstNewlinePos = -1;
+
+                    // Scan through the text tracking brace depth
+                    for (let i = 0; i < textAfterMatch.length; i++) {
+                        const char = textAfterMatch[i];
+
+                        // Track newline position
+                        if (char === '\n' && firstNewlinePos === -1) {
+                            firstNewlinePos = i;
+                        }
+
+                        // Track brace levels (skip if inside strings)
+                        // Simple approach: count braces outside of quotes
+                        if (char === '{') {
+                            braceLevel++;
+                        } else if (char === '}') {
+                            if (braceLevel === 0) {
+                                // Found matching closing brace at same level as opening
+                                matchingClosingBracePos = i + 1; // Include the closing brace
+                                break;
+                            }
+                            braceLevel--;
+                        }
+                    }
+
+                    // Determine which comes first
+                    let extractEnd = matchIndex + maxExtract; // Default to max
+
+                    const stoppingPoints = [
+                        matchingClosingBracePos !== -1 ? matchingClosingBracePos : Infinity,
+                        firstNewlinePos !== -1 ? firstNewlinePos : Infinity
+                    ].filter(point => point !== Infinity);
+
+                    if (stoppingPoints.length > 0) {
+                        const earliestStop = Math.min(...stoppingPoints);
+                        extractEnd = matchIndex + earliestStop;
+                    }
+
+                    matchedText = markedText.substring(matchIndex, extractEnd);
+
+                    // 🔧 UPDATE ERROR ITEM: Replace truncated expression with full extracted text
+                    // This ensures the edit field shows the complete expression for repair
+                    const fullExpression = matchedText.startsWith('{') && matchedText.endsWith('}') ?
+                        matchedText.slice(1, -1) // Remove braces for expression field
+                        :
+                        matchedText.startsWith('{') ?
+                        matchedText.slice(1) // Remove opening brace only (orphaned)
+                        :
+                        matchedText;
+
+                    errorItem.expression = fullExpression;
+                    errorItem.fullMatch = matchedText; // Update fullMatch too
+
+                    if (errorItem.id <= 3) {
+                        const stopReason = matchingClosingBracePos !== -1 && matchingClosingBracePos < (firstNewlinePos !== -1 ? firstNewlinePos : Infinity) ?
+                            'matching closing brace' :
+                            firstNewlinePos !== -1 ?
+                            'newline' :
+                            'max length';
+                        console.log(`   🔧 Orphaned: Extracting ${matchedText.length} chars for display (stopped at ${stopReason})`);
+                        console.log(`   🔧 Updated errorItem.expression to ${fullExpression.length} chars for editing`);
+                    }
                 }
 
-                // Calculate position in evaluatedText (which has let() removed)
-                // We need to account for the offset caused by let() removal
-                const letExpressionsBeforeThis = window.evalExpressionsArray.filter(e =>
-                    e.isLetExpression && e.startIndex < expr.startIndex
-                );
-
-                let offsetAdjustment = 0;
-                for (const letExpr of letExpressionsBeforeThis) {
-                    // Use actualRemovedLength which includes removed newlines
-                    offsetAdjustment += letExpr.actualRemovedLength || letExpr.fullMatch.length;
+                if (errorItem.id <= 3) {
+                    console.log(`   ✅ Found at position ${matchIndex}`);
                 }
 
-                const adjustedStart = expr.startIndex - offsetAdjustment;
-                const adjustedEnd = expr.endIndex - offsetAdjustment;
-
-                // 🐛 DEBUG: Log first few adjustments
+                // 🐛 DEBUG: Log what we're wrapping for first 10 errors
                 if (errorItem.id <= 10) {
-                    console.log(`🐛 Error ${errorItem.id}: originalStart=${expr.startIndex}, offsetAdjustment=${offsetAdjustment}, adjustedStart=${adjustedStart}, letExpressionsBefore=${letExpressionsBeforeThis.length}`);
-                }
-
-                // Validate positions
-                if (adjustedStart < 0 || adjustedEnd < 0 || adjustedStart >= markedText.length || adjustedEnd > markedText.length || adjustedStart >= adjustedEnd) {
-                    console.error(`❌ Invalid position for error ${errorItem.id}: adjustedStart=${adjustedStart}, adjustedEnd=${adjustedEnd}, text length=${markedText.length}, original start=${expr.startIndex}, offset=${offsetAdjustment}`);
-                    failedInsertions++;
-                    continue;
-                }
-
-                // Insert error marker: <span data-error-id="X" class="template-error">{expr}‼️ERROR-X‼️</span>
-                const before = markedText.substring(0, adjustedStart);
-                const errorExpr = markedText.substring(adjustedStart, adjustedEnd);
-                const after = markedText.substring(adjustedEnd);
-
-                // 🐛 DEBUG: Log what we're wrapping and where for first 10 errors  
-                if (errorItem.id <= 10) {
-                    const contextBefore = before.substring(Math.max(0, before.length - 50));
-                    const contextAfter = after.substring(0, 50);
+                    const contextBefore = markedText.substring(Math.max(0, matchIndex - 50), matchIndex);
+                    const contextAfter = markedText.substring(matchIndex + matchedText.length, matchIndex + matchedText.length + 50);
                     console.log(`🐛 Error ${errorItem.id}:`);
-                    console.log(`   Position: ${adjustedStart}-${adjustedEnd} in text of length ${markedText.length}`);
+                    console.log(`   Found at position: ${matchIndex}`);
                     console.log(`   Context before: "...${contextBefore}"`);
-                    console.log(`   Wrapping: "${errorExpr.substring(0, 80)}..."`);
+                    console.log(`   Wrapping: "${matchedText.substring(0, 100)}${matchedText.length > 100 ? '...' : ''}"`);
                     console.log(`   Context after: "${contextAfter}..."`);
-                    console.log(`   errorExpr length: ${errorExpr.length}, contains newlines: ${errorExpr.includes('\n')}`);
                 }
 
-                // 🔒 HTML-escape the error expression to prevent breaking HTML structure
-                //    Also replace newlines with <br> tags to preserve formatting without breaking HTML parsing
-                const escapedErrorExpr = errorExpr
+                // Split text and insert marker
+                const before = markedText.substring(0, matchIndex);
+                const after = markedText.substring(matchIndex + matchedText.length);
+
+                // 🔒 HTML-escape the matched text
+                const escapedText = matchedText
                     .replace(/&/g, '&amp;')
                     .replace(/</g, '&lt;')
                     .replace(/>/g, '&gt;')
                     .replace(/"/g, '&quot;')
                     .replace(/'/g, '&#39;')
-                    .replace(/\r\n/g, '<br>') // Windows newlines
-                    .replace(/\n/g, '<br>') // Unix newlines
-                    .replace(/\r/g, '<br>'); // Old Mac newlines
+                    .replace(/\r\n/g, '<br>')
+                    .replace(/\n/g, '<br>')
+                    .replace(/\r/g, '<br>');
 
-                const beforeLength = markedText.length;
                 markedText = before +
                     `<span data-error-id="${errorItem.id}" id="template-error-${errorItem.id}" class="template-error template-error-${errorItem.id}" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;">` +
                     `<strong style="color: #d32f2f;">ERROR-${errorItem.id}:</strong> ` +
-                    escapedErrorExpr +
+                    escapedText +
                     `</span>` +
                     after;
-                const afterLength = markedText.length;
-
-                if (errorItem.id <= 10) {
-                    console.log(`   Marker inserted: text grew from ${beforeLength} to ${afterLength} chars (+${afterLength - beforeLength})`);
-                }
 
                 successfulInsertions++;
             }
@@ -9512,7 +9909,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         function pluralize(num, word) { // Add "s" if number more than one
             return num > 1 ? word + "s" : word;
         }
-        
+
         function typeOf(value) { // Returns type of value (number, string, boolean, object, undefined)
             return typeof value;
         }
@@ -10483,6 +10880,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         }
 
         function loadCookie() {
+            // First try to load from cookie
             const cookieName = "assn_ID="; // Indicate the cookie name
             const decodedCookie = decodeURIComponent(document.cookie);
             const cookieArray = decodedCookie.split(';'); // Split the cookie string into an array
@@ -10491,10 +10889,22 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 if (cookie.indexOf(cookieName) === 0) { // Find the cookie with the specified name
                     const value = cookie.substring(cookieName.length, cookie.length);
                     formsdata.setup.assn_ID.value = value;
+                    console.log('loadCookie: Loaded assn_ID from cookie:', value);
                     return value;
                 }
             }
-            return null; // Return null if the cookie is not found
+
+            // If cookie not found, try localStorage as fallback (more persistent)
+            const localStorageValue = localStorage.getItem('assn_ID');
+            if (localStorageValue) {
+                formsdata.setup.assn_ID.value = localStorageValue;
+                // Also restore the cookie for consistency
+                setCookie('assn_ID', localStorageValue, 3650);
+                console.log('loadCookie: Loaded assn_ID from localStorage (cookie was deleted):', localStorageValue);
+                return localStorageValue;
+            }
+
+            return null; // Return null if neither cookie nor localStorage has the value
         }
 
         function generateChecksum(key) { // This will be included in ID to prevent guessing

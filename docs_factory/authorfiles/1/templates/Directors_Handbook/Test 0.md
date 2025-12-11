@@ -10,6 +10,11 @@ dwelling_type: {dwelling_type}
 is_home: {hasText(dwelling_type, "condo")}
 Address: {ifThen(home_or_townhome, " Windmill Lane", "nada")}
 ballot_counters: {ballot_counters}
+Test line 0: {ifThen(num_homes > 100, 'medium-sized ' + {dwelling_type}, 'small')} 
+
+Test line 1: {ifThen(num_homes > 100, "We live in a " + ifThen(hasText(assn_type, "home"), assn_type + " of " + num_homes + " " + dwelling_type + "s.")}
+
+Test line 2: {ifThen(home_or_townhome, "We live in a {ifThen(num_homes > 100, 'medium-sized', 'small')} {assn_type}.")}
 
 ## {formal_name}
 
