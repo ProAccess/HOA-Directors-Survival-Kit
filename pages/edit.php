@@ -14102,8 +14102,27 @@ You can test various expressions:
                 // Process JavaScript expressions in the template
                 const processedContent = await processTemplateExpressions(documentContent);
 
+                console.log("🔍 IMMEDIATELY after processTemplateExpressions await:");
+                console.log("  - processedContent length:", processedContent?.length || 0);
+                console.log("  - window.templateDebugger exists:", !!window.templateDebugger);
+                console.log("  - window.templateDebugger.errors exists:", !!window.templateDebugger?.errors);
+                console.log("  - window.templateDebugger.errors.length:", window.templateDebugger?.errors?.length || 0);
+                console.log("  - window.templateDebugger.totalErrors:", window.templateDebugger?.totalErrors || 0);
+                if (window.templateDebugger?.errors?.length > 0) {
+                    console.log("  - First 3 errors:", window.templateDebugger.errors.slice(0, 3).map(e => ({
+                        id: e.id,
+                        expr: e.expression?.substring(0, 30)
+                    })));
+                }
+
                 // Update with processing results
                 updateResultsPanel(resultsPanel, 'processing', 'Finalizing results...');
+
+                // 🔍 DEBUG: Log error state after processing
+                console.log("🔍 After processTemplateExpressions:");
+                console.log("  - window.templateDebugger.errors.length:", window.templateDebugger?.errors?.length || 0);
+                console.log("  - window.templateDebugger.totalErrors:", window.templateDebugger?.totalErrors || 0);
+                console.log("  - First few errors:", window.templateDebugger?.errors?.slice(0, 3));
 
                 // Build final results content
                 const resultsContent = buildTemplateTestResults(processedContent, documentContent);
@@ -14369,8 +14388,8 @@ You can test various expressions:
             rescanButton.className = 'dialog-button';
             rescanButton.innerHTML = '<i class="fas fa-redo-alt"></i> Rescan';
             rescanButton.title = 'Re-evaluate template to show only remaining errors';
-            rescanButton.addEventListener('click', () => {
-                // Trigger a complete re-evaluation
+            rescanButton.addEventListener('click', async () => {
+                // Trigger a complete re-evaluation with include processing
                 Logger.verbose("🔄 Manual rescan requested");
                 
                 // Get editor reference - theEditor is the global EasyMDE instance
@@ -14387,31 +14406,27 @@ You can test various expressions:
                 }
                 
                 const currentContent = currentEditor.value();
-                const buildFunction = window.buildFixQueueFromEvaluation || buildFixQueueFromEvaluation;
-                if (typeof buildFunction === 'function') {
-                    const templateData = (typeof fields !== 'undefined' && fields !== null) ? fields : {};
-                    const fixQueueResult = buildFunction(currentContent, templateData);
+                
+                // Use processTemplateExpressions to handle includes properly
+                try {
+                    const processedContent = await processTemplateExpressions(currentContent);
                     
-                    const processResult = (result) => {
-                        const fixQueue = Array.isArray(result) ? result : (result.fixQueue || []);
-                        const evaluatedText = result.evaluatedText || currentContent;
-                        
-                        // Dispatch rescan event to update dialog
-                        const rescandEvent = new CustomEvent('templateRescan', {
-                            detail: {
-                                errors: fixQueue,
-                                evaluatedText: evaluatedText,
-                                originalContent: currentContent
-                            }
-                        });
-                        window.dispatchEvent(rescandEvent);
-                    };
-                    
-                    if (fixQueueResult && typeof fixQueueResult.then === 'function') {
-                        fixQueueResult.then(processResult);
-                    } else {
-                        processResult(fixQueueResult);
-                    }
+                    // Dispatch rescan event to update dialog with the processed content
+                    const rescandEvent = new CustomEvent('templateRescan', {
+                        detail: {
+                            errors: window.templateDebugger.errors || [],
+                            evaluatedText: processedContent,
+                            originalContent: currentContent
+                        }
+                    });
+                    window.dispatchEvent(rescandEvent);
+                } catch (error) {
+                    Logger.error("Error during rescan:", error);
+                    showAlert({
+                        message: `Rescan failed: ${error.message}`,
+                        title: "Rescan Error",
+                        type: "error"
+                    });
                 }
             });
             

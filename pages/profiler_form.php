@@ -7136,6 +7136,105 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
             Logger.debug(`✅ Built evalExpressionsArray with ${window.evalExpressionsArray.length} expressions (positions valid for original text)`);
 
+            // 🚨 BLOCKING ERROR DETECTION: Check for JavaScript code outside template braces
+            // Scan the text between template expressions for common JavaScript patterns
+            const javascriptPatterns = [{
+                    pattern: /new\s+Date\s*\(\)/gi,
+                    name: 'new Date()'
+                },
+                {
+                    pattern: /Math\.\w+/gi,
+                    name: 'Math.*'
+                },
+                {
+                    pattern: /\w+\s*\(\s*\)/g,
+                    name: 'function calls'
+                }, // Generic function calls
+                {
+                    pattern: /\.getFullYear\s*\(\)/gi,
+                    name: '.getFullYear()'
+                },
+                {
+                    pattern: /\.getMonth\s*\(\)/gi,
+                    name: '.getMonth()'
+                },
+                {
+                    pattern: /\.getDate\s*\(\)/gi,
+                    name: '.getDate()'
+                }
+            ];
+
+            let firstBlockingError = null;
+
+            // Check text between each expression for JavaScript patterns
+            for (let i = 0; i < window.evalExpressionsArray.length && !firstBlockingError; i++) {
+                const currentExpr = window.evalExpressionsArray[i];
+                const nextExpr = window.evalExpressionsArray[i + 1];
+
+                // Get text between current expression end and next expression start
+                const startPos = currentExpr.endIndex;
+                const endPos = nextExpr ? nextExpr.startIndex : text.length;
+                const textBetween = text.substring(startPos, endPos);
+
+                // Skip if text is too short or just whitespace
+                if (textBetween.trim().length < 3) continue;
+
+                // Check for JavaScript patterns - STOP at first match
+                for (const {
+                        pattern,
+                        name
+                    }
+                    of javascriptPatterns) {
+                    const matches = textBetween.matchAll(pattern);
+                    for (const match of matches) {
+                        const absolutePos = startPos + match.index;
+
+                        firstBlockingError = {
+                            position: absolutePos,
+                            code: match[0],
+                            pattern: name,
+                            contextBefore: text.substring(Math.max(0, absolutePos - 50), absolutePos),
+                            contextAfter: text.substring(absolutePos + match[0].length, Math.min(text.length, absolutePos + match[0].length + 50))
+                        };
+
+                        console.log(`🚨 BLOCKING ERROR FOUND: JavaScript "${match[0]}" outside braces at position ${absolutePos}`);
+                        console.log(`   Context: "...${text.substring(Math.max(0, absolutePos - 30), Math.min(text.length, absolutePos + match[0].length + 30))}..."`);
+                        console.log(`🛑 STOPPING ERROR DETECTION - Blocking error must be fixed first`);
+
+                        break; // Stop at first match
+                    }
+                    if (firstBlockingError) break; // Break outer loop too
+                }
+            }
+
+            // If blocking error found, clear evalExpressionsArray and add ONLY this error
+            if (firstBlockingError) {
+                console.log(`🚨 BLOCKING ERROR DETECTED - Clearing all other errors and showing only blocking error`);
+
+                // Clear the array and add only the blocking error
+                window.evalExpressionsArray = [{
+                    startIndex: firstBlockingError.position,
+                    endIndex: firstBlockingError.position + firstBlockingError.code.length,
+                    fullMatch: firstBlockingError.code,
+                    innerExpression: firstBlockingError.code,
+                    evaluationSuccess: false,
+                    evaluatedResult: null,
+                    isLetExpression: false,
+                    isBlockingError: true,
+                    blockingReason: 'javascript_outside_braces',
+                    blockingErrorDetails: {
+                        pattern: firstBlockingError.pattern,
+                        suggestion: `Wrap in curly braces: {${firstBlockingError.code}}`
+                    }
+                }];
+
+                // Set a flag that blocking error was found - stops further evaluation
+                window.hasBlockingError = true;
+                console.log(`✅ Set hasBlockingError flag - only 1 error will be shown`);
+            } else {
+                window.hasBlockingError = false;
+            }
+
             // Get template data
             const templateData = (typeof fields !== 'undefined' && fields !== null) ? fields : {};
 
@@ -7811,12 +7910,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             Logger.debug(`📊 evalExpressions completed: ${genErrNum} errors found`);
             console.log("📋 Error details:", genErrors);
 
-            // 🔑 CRITICAL FIX: Use originalContent (WITH let()) for context extraction!
-            // Positions in evalExpressionsArray were calculated from ORIGINAL text (before let() removal)
-            // So context must be extracted from ORIGINAL text too, not cleaned text
-            // originalContent = text WITH let() expressions (189K chars) ← positions relative to THIS
-            // evaluatedText = text WITHOUT let() expressions (184K chars) ← only for display
+            // � FIX: Use evaluatedText (without let()) for context extraction
+            // The positions in evalExpressionsArray are relative to the CLEANED text (after let() removal)
+            // because that's what gets displayed in the UI. So context must be extracted from cleaned text.
+            // evaluatedText = text WITHOUT let() expressions AND with includes processed
             const contentForContext = originalContent;
+
+            console.log(`🔍 Context source: originalContent with let() (${originalContent.length} chars)`);
+            console.log(`🔍 Display text: evaluatedText without let() (${evaluatedText.length} chars)`);
 
             // Build fix queue from expressions that actually failed
             const fixQueue = [];
@@ -7864,6 +7965,17 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         const rawError = errorData.authorFriendlyError || errorData.error;
                         const errorMessage = rawError.replace(/\(Line \d+\)/g, '').trim();
 
+                        // 🔍 DEBUG: Extract context with logging
+                        const contextStart = Math.max(0, failingExpression.startIndex - 50);
+                        const contextEnd = Math.min(contentForContext.length, failingExpression.endIndex + 50);
+
+                        console.log(`🔍 Extracting context for error at position ${failingExpression.startIndex}:`);
+                        console.log(`   - Expression: ${failingExpression.innerExpression.substring(0, 50)}...`);
+                        console.log(`   - contentForContext length: ${contentForContext.length}`);
+                        console.log(`   - Context range: ${contextStart} to ${contextEnd}`);
+                        console.log(`   - Before text: "${contentForContext.substring(contextStart, failingExpression.startIndex)}"`);
+                        console.log(`   - After text: "${contentForContext.substring(failingExpression.endIndex, contextEnd)}"`);
+
                         const fixItem = {
                             id: fixQueue.length + 1,
                             expression: failingExpression.innerExpression,
@@ -7873,15 +7985,34 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             startPosition: failingExpression.startIndex, // ✅ FIX: Use startPosition for ExpressionReplacer
                             endPosition: failingExpression.endIndex, // ✅ FIX: Use endPosition for ExpressionReplacer
                             originalPosition: failingExpression.startIndex, // Keep for backward compatibility
-                            // 🔧 NEW ARCHITECTURE: ALWAYS extract fresh context from contentForContext (cleaned text)
-                            // Don't use errorData.contextBefore/contextAfter - those were from Symfony before let() removal
-                            contextBefore: contentForContext.substring(Math.max(0, failingExpression.startIndex - 50), failingExpression.startIndex),
-                            contextAfter: contentForContext.substring(failingExpression.endIndex, Math.min(contentForContext.length, failingExpression.endIndex + 50)),
+                            contextBefore: contentForContext.substring(contextStart, failingExpression.startIndex),
+                            contextAfter: contentForContext.substring(failingExpression.endIndex, contextEnd),
                             isFixed: false,
                             // 🚨 PROGRESSIVE ERROR DISCOVERY: Preserve blocking error flag from expression detection
                             isBlockingError: failingExpression.isBlockingError || false,
                             blockingReason: failingExpression.blockingReason || null
                         };
+
+                        // 🚨 BLOCKING ERROR: JavaScript code outside braces
+                        if (failingExpression.isBlockingError && failingExpression.blockingReason === 'javascript_outside_braces') {
+                            console.log(`🚨 Processing blocking error: JavaScript outside braces at position ${failingExpression.startIndex}`);
+
+                            fixItem.errorType = 'javascript_outside_braces';
+                            fixItem.hasQuickFix = false;
+                            fixItem.canAutoFix = false;
+                            fixItem.suggestedFix = failingExpression.blockingErrorDetails?.suggestion || null;
+
+                            fixItem.errorMessage = `BLOCKING ERROR: JavaScript code "${failingExpression.innerExpression}" found outside template braces. This must be wrapped in {curly braces} to be evaluated as a template expression.`;
+                            fixItem.userFriendlyDescription = `**BLOCKING ERROR:** JavaScript code must be enclosed in {curly braces}. Change \`${failingExpression.innerExpression}\` to \`{${failingExpression.innerExpression}}\``;
+
+                            // Mark as blocking so it's highlighted prominently
+                            fixItem.isBlockingError = true;
+                            fixItem.blockingReason = 'javascript_outside_braces';
+
+                            // Add to queue and continue (skip normal analysis)
+                            fixQueue.push(fixItem);
+                            continue;
+                        }
 
                         // 🎯 RUN EXISTING SYNTAX ANALYSIS to determine error type
                         const quickFixAnalysis = analyzeExpressionSyntax(failingExpression.innerExpression, errorMessage);
@@ -8052,16 +8183,47 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     originalErrorText.substring(0, Math.min(80, originalErrorText.length)) :
                     originalErrorText;
 
+                // � CRITICAL FIX: Calculate adjusted position to find correct occurrence
+                // When the same expression appears multiple times, we need to search near the expected position
+                const letExpressionsBeforeThis = window.evalExpressionsArray.filter(e =>
+                    e.isLetExpression && e.startIndex < errorItem.startPosition
+                );
+                let offsetAdjustment = 0;
+                for (const letExpr of letExpressionsBeforeThis) {
+                    offsetAdjustment += letExpr.actualRemovedLength || letExpr.fullMatch.length;
+                }
+                const adjustedPosition = Math.max(0, errorItem.startPosition - offsetAdjustment);
+
                 // 🐛 DEBUG: Log what we're trying to find for first 3 errors
                 if (errorItem.id <= 3) {
                     console.log(`🔍 Looking for error ${errorItem.id}:`);
                     console.log(`   Expression: "${errorItem.expression.substring(0, 80)}..."`);
                     console.log(`   Is orphaned: ${isOrphanedExpression}`);
+                    console.log(`   Original position: ${errorItem.startPosition}, Adjusted position: ${adjustedPosition}, Offset: ${offsetAdjustment}`);
                     console.log(`   Search text (${searchText.length} chars): "${searchText.substring(0, 60)}..."`);
                 }
 
-                // Search for this text (or prefix for orphans) in the markedText
-                let matchIndex = markedText.indexOf(searchText);
+                // Search for this text starting near the adjusted position
+                // Find ALL occurrences, then pick the one closest to adjustedPosition
+                let matchIndex = -1;
+                const allMatches = [];
+                let searchIndex = 0;
+                while ((searchIndex = markedText.indexOf(searchText, searchIndex)) !== -1) {
+                    allMatches.push(searchIndex);
+                    searchIndex++;
+                }
+
+                if (allMatches.length > 0) {
+                    // Pick the match closest to adjustedPosition
+                    matchIndex = allMatches.reduce((closest, current) =>
+                        Math.abs(current - adjustedPosition) < Math.abs(closest - adjustedPosition) ? current : closest
+                    );
+
+                    if (allMatches.length > 1 && errorItem.id <= 3) {
+                        console.log(`   ℹ️ Found ${allMatches.length} occurrences at positions: ${allMatches.join(', ')}`);
+                        console.log(`   ✅ Selected occurrence at ${matchIndex} (closest to adjusted ${adjustedPosition})`);
+                    }
+                }
 
                 if (matchIndex === -1) {
                     if (errorItem.id <= 3) {

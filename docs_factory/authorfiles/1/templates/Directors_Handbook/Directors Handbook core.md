@@ -8,7 +8,7 @@ This is a living document. So that we can build upon what we’ve learned rather
 
 ##### You are responsible for maintaining your Director’s Binder
 
-While serving on the Board, please place final versions of policies and important resolutions into the *Policies* section after they are passed to ensure they become part of our permanent record and observed by future Boards. Please, *do not* file other documents of a transient nature into the binder, such as minutes, agendas or manager’s reports. Our {ifThen(!hasText(mg_type, "self"), "Secretary and " + mg_reference + " keep", "Secretary keeps")} sets of those records.
+While serving on the Board, please place final versions of policies and important resolutions into the *Policies* section after they are passed to ensure they become part of our permanent record and observed by future Boards. Please, *do not* file other documents of a transient nature into the binder, such as minutes, agendas or manager’s reports. Our {ifThen(!hasText(mg_type, "self"), "Secretary and " + mg_reference + " keep", "Secretary keeps"} sets of those records.
 
 ##### Please return it when you leave the Board
 
@@ -721,7 +721,7 @@ The example report included here may be shorter than what we can normally expect
 | ***#*** | ***Priority*** | ***Orig.*** | ***Target*** | ***Who*** | *** Description*** |
 | | 1=high 10=low | | | | |
 | | | | | | ***Current*** |
-| 1 | 3 | 5/13/new Date().getFullYear() | 6/15/new Date().getFullYear() | Terry | Have exterior light fixtures and electrical boxes painted |
+| 1 | 3 | 5/13/${new Date().getFullYear()} | 6/15/new Date().getFullYear() | Terry | Have exterior light fixtures and electrical boxes painted |
 | 2 | 3 | 5/13/new Date().getFullYear() | 6/15/new Date().getFullYear() | Jim & Kevin | Locate source of replacement mailboxes to fit current mailbox standards. |
 | 3 | 3 | 3/3/new Date().getFullYear() | 5/31/new Date().getFullYear() | Terry | Tom still has not received yellow copies of homeowner “condition-correction” notices from last walk-through of March 3rd. Please re-verify conditions and send. |
 | 4 | 4 | 5/13/new Date().getFullYear() | 5/22/new Date().getFullYear() | Terry | Send "Final notice to correct condition" to 417{ifThen(home_or_townhome === true, " Windmill Lane", "")} |
@@ -940,7 +940,7 @@ Some example mailer components follow.
 
 **Re: Our Annual Meeting, Board Elections and Social**
 
-{month_annual_meeting_minus_1} 15, new Date().getFullYear()
+{month_annual_meeting} 15, {new Date().getFullYear()}
 
 Dear Neighbor:
 
