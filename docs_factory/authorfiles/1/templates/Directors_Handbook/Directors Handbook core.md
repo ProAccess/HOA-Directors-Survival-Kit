@@ -1544,7 +1544,7 @@ As described on the enforcement flowchart, if this form is ignored or if an owne
 
 {formal_name}
 
-{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + "; " + mg_address1 + ifThen(valueExists(mg_address2)), mg_address2 + "; " + mg_city + "", " + mg_state + " " + mg_zip}
+{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + "; " + mg_address1 + ifThen(valueExists(mg_address2), mg_address2 + "; " + mg_city + ", " + mg_state + " " + mg_zip))}
 
 ***Request to correct condition*** Notice date : <u> </u> <u> </u> <u> </u> <u> </u>
 
@@ -1699,8 +1699,6 @@ Should penalties be assessed, our {ifThen(!hasText(mg_type, "self"), " {mg_refer
 
 ## Our {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}
 
-{contains(mg_type, "self" ? "Even though we may not have engaged a professional association management company to help us manage {assn_name}
-
 Some associations manage themselves without engaging the services of a {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}. Self-management can be very successful for those associations whose members understand the importance of everyone’s participation and support and have resolved to commit the required time and resources. However, over time many associations develop apathy among their members and have a problem maintaining commitment sufficient for good management. Therefore, at some point most associations face the decision of whether to engage the services of a professional association management company or {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}. Here are some considerations:
 
 Hiring a management company can provide these benefits:
@@ -1779,7 +1777,7 @@ During the interview, ask whatever questions of the prospective {ifThen(!hasText
 
 Be aware that management companies may find the larger associations to be the more desirable accounts. There is a certain amount of overhead for each association and, of course, the monthly income from the larger association is greater. {ifThen(num_homes >= 200, "As an association with {num_homes} {dwelling_type}s, this can work to our advantage. ")} Smaller associations {ifThen(num_homes <= 50), "like ours may find that we ", "may find that they "} have to pay more per household for a good {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}. But, again, this still may be a prudent investment if it better ensures quality management and helps in fulfilling {ifThen(num_homes <= 50, "our Board’s mission to preserve, protect and enhance our investment.", "the Board’s mission to preserve, protect and enhance the investment.")}
 
-Remember, *this is not an exercise to discover which candidate has the lowest fees* . Selecting management talent who may considerably affect the value of the most important investments many of our members will ever make is not an occasion to fall into a trap of false economy. A single action by an inexperienced or incompetent {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} or a failure to act, can cost us *far* more than the apparent savings in management fees. As fiduciaries we must use our best judgment to find the management talent that provides the best *value* — even if that means spending more for the {ifThen(!hasText(mg_type, "self"), {mg_ref}", "manager")}.
+Remember, *this is not an exercise to discover which candidate has the lowest fees* . Selecting management talent who may considerably affect the value of the most important investments many of our members will ever make is not an occasion to fall into a trap of false economy. A single action by an inexperienced or incompetent {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} or a failure to act, can cost us *far* more than the apparent savings in management fees. As fiduciaries we must use our best judgment to find the management talent that provides the best *value* — even if that means spending more for the {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")}
 
 ### Be good to {ifThen(!hasText(mg_type, "self"), "our " + {mg_ref}, "Manager".)}
 

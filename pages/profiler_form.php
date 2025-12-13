@@ -6820,6 +6820,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             if (text.includes('{')) {
                 const braceMatches = text.match(/\{[^}]*\}/g);
                 console.log(`🔍 Found ${braceMatches ? braceMatches.length : 0} brace patterns:`, braceMatches ? braceMatches.slice(0, 5) : 'none');
+
+                // 🐛 DEBUG: Store all simple patterns for comparison
+                window.allSimplePatterns = braceMatches || [];
             }
 
             // Preserve existing errors from processing file 'include' - don't reset if include errors exist
@@ -6834,16 +6837,27 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // Parse expressions with proper balanced bracket handling
             function parseBalancedExpressions(text) {
                 const expressions = [];
+                const debugLog = []; // Track all { } patterns found
                 let i = 0;
+                let totalBracesFound = 0;
 
                 while (i < text.length) {
                     if (text[i] === '{') {
+                        totalBracesFound++;
                         const startIndex = i;
+                        const contextBefore = text.substring(Math.max(0, startIndex - 20), startIndex);
 
                         // ✅ FILTER OUT MARKDOWN SYNTAX: Check if '{' is immediately preceded by ')' or ']'
                         // - ![caption](path){options} = markdown image with options
                         // - [link text]{#id} or [link text]{.class} = markdown link/text with attributes
                         if (startIndex > 0 && (text[startIndex - 1] === ')' || text[startIndex - 1] === ']')) {
+                            const preview = text.substring(startIndex, Math.min(text.length, startIndex + 30));
+                            debugLog.push({
+                                type: 'SKIPPED_MARKDOWN',
+                                pos: startIndex,
+                                preview,
+                                reason: 'preceded by ) or ]'
+                            });
                             console.log(`🔗 SKIPPING: Found markdown attribute syntax at position ${startIndex}: ${text.substring(Math.max(0, startIndex - 10), startIndex + 20)}`);
                             // Skip to the closing brace
                             let skipTo = text.indexOf('}', startIndex);
@@ -6857,6 +6871,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         // - {#id .class} = standalone attributes
                         const nextChar = text[startIndex + 1];
                         if (nextChar === '#' || nextChar === '.') {
+                            const preview = text.substring(startIndex, Math.min(text.length, startIndex + 30));
+                            debugLog.push({
+                                type: 'SKIPPED_PANDOC',
+                                pos: startIndex,
+                                preview,
+                                reason: 'starts with # or .'
+                            });
                             console.log(`🏷️ SKIPPING: Found Pandoc attribute syntax at position ${startIndex}: ${text.substring(Math.max(0, startIndex - 10), startIndex + 20)}`);
                             // Skip to the closing brace
                             let skipTo = text.indexOf('}', startIndex);
@@ -6881,6 +6902,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             const fullMatch = text.substring(startIndex, i);
                             const expression = text.substring(startIndex + 1, i - 1);
 
+                            debugLog.push({
+                                type: 'KEPT',
+                                pos: startIndex,
+                                preview: fullMatch.substring(0, 50)
+                            });
+
                             expressions.push({
                                 full: fullMatch,
                                 expression: expression,
@@ -6889,6 +6916,40 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         }
                     } else {
                         i++;
+                    }
+                }
+
+                // 🐛 DEBUG: Log summary of what was found/filtered
+                console.log(`📊 BALANCED PARSER SUMMARY:`);
+                console.log(`   Total { braces found: ${totalBracesFound}`);
+                console.log(`   Expressions kept: ${expressions.length}`);
+                console.log(`   Filtered out: ${debugLog.filter(d => d.type.startsWith('SKIPPED')).length}`);
+
+                // Show first 10 of each type
+                const kept = debugLog.filter(d => d.type === 'KEPT').slice(0, 10);
+                const skippedMD = debugLog.filter(d => d.type === 'SKIPPED_MARKDOWN').slice(0, 5);
+                const skippedPandoc = debugLog.filter(d => d.type === 'SKIPPED_PANDOC').slice(0, 5);
+
+                if (kept.length > 0) {
+                    console.log(`   First ${kept.length} kept expressions:`, kept.map(d => `${d.pos}:${d.preview}`));
+                }
+                if (skippedMD.length > 0) {
+                    console.log(`   Skipped markdown (${skippedMD.length}):`, skippedMD.map(d => `${d.pos}:${d.preview}`));
+                }
+                if (skippedPandoc.length > 0) {
+                    console.log(`   Skipped Pandoc (${skippedPandoc.length}):`, skippedPandoc.map(d => `${d.pos}:${d.preview}`));
+                }
+
+                // 🐛 DEBUG: Compare with simple regex patterns to find what we're missing
+                if (window.allSimplePatterns) {
+                    const foundPositions = new Set(expressions.map(e => e.index));
+                    const missedPatterns = window.allSimplePatterns.filter((pattern, idx) => {
+                        const pos = text.indexOf(pattern);
+                        return !foundPositions.has(pos);
+                    });
+                    if (missedPatterns.length > 0) {
+                        console.log(`🚨 BALANCED PARSER MISSED ${missedPatterns.length} expressions!`);
+                        console.log(`   First 10 missed:`, missedPatterns.slice(0, 10));
                     }
                 }
 
@@ -6915,26 +6976,55 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         if (beforeContext.match(/[#]+[^{]*$/)) continue; // After heading markers
 
                         // This looks like an orphaned template expression
-                        // Extract up to 200 chars or next closing brace
+                        // Extract up to max_expression_size chars, stop at matching closing brace or newline
                         let endPos = i + 1;
                         let braceDepth = 1;
-                        const maxScan = Math.min(text.length, i + 200);
+                        const maxScan = Math.min(text.length, i + <?php echo $max_expression_size; ?>);
+
+                        // Track if we're inside quotes to handle braces in strings correctly
+                        let inString = false;
+                        let stringChar = null;
 
                         while (endPos < maxScan && braceDepth > 0) {
-                            if (text[endPos] === '{') braceDepth++;
-                            else if (text[endPos] === '}') braceDepth--;
+                            const char = text[endPos];
+                            const prevChar = endPos > 0 ? text[endPos - 1] : '';
+
+                            // Stop at newline (orphaned expressions typically don't span multiple lines)
+                            if (char === '\n' && braceDepth > 0) {
+                                break; // Treat as orphaned if we hit newline before finding closing brace
+                            }
+
+                            // Handle quoted strings (don't count braces inside strings)
+                            if ((char === '"' || char === "'") && prevChar !== '\\') {
+                                if (!inString) {
+                                    inString = true;
+                                    stringChar = char;
+                                } else if (char === stringChar) {
+                                    inString = false;
+                                    stringChar = null;
+                                }
+                            }
+
+                            // Only count braces outside of strings
+                            if (!inString) {
+                                if (char === '{') braceDepth++;
+                                else if (char === '}') braceDepth--;
+                            }
+
                             endPos++;
                         }
 
-                        // If we didn't find a closing brace, this is an orphan
+                        // If we didn't find a closing brace (or hit newline/limit), this is an orphan
                         if (braceDepth > 0) {
-                            const orphanText = text.substring(i, endPos);
+                            const orphanText = text.substring(i, Math.min(endPos, i + 200)); // Limit stored text to 200 chars for display
                             orphans.push({
                                 full: orphanText,
                                 expression: orphanText.substring(1), // Remove opening {
                                 index: i,
                                 isSyntaxError: true,
-                                syntaxErrorType: 'missing_closing_brace'
+                                syntaxErrorType: 'missing_closing_brace',
+                                canAutoFix: false, // Orphaned expressions cannot be auto-fixed
+                                hasQuickFix: false // Disable auto-fix UI for orphaned expressions
                             });
                             console.log(`🔍 Found orphaned expression at position ${i}: "${orphanText.substring(0, 50)}..."`);
                         }
@@ -6953,6 +7043,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             const orphanedExpressions = findOrphanedExpressions(text, allExpressions);
             if (orphanedExpressions.length > 0) {
                 console.log(`🚨 Found ${orphanedExpressions.length} orphaned expression(s) with missing closing braces`);
+                console.log(`⚠️ These are BLOCKING ERRORS - fixing them may reveal additional hidden errors`);
+                // Mark as blocking errors
+                orphanedExpressions.forEach(expr => {
+                    expr.isBlockingError = true;
+                    expr.blockingReason = 'Incomplete expression prevents evaluation of nested content';
+                });
                 // Add them to the expression list so they get evaluated and flagged as errors
                 allExpressions.push(...orphanedExpressions);
             }
@@ -7032,7 +7128,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     endIndex: expr.index + expr.full.length,
                     isComplete: true,
                     evaluatedResult: null,
-                    isLetExpression: isLet
+                    isLetExpression: isLet,
+                    // 🚨 PROGRESSIVE ERROR DISCOVERY: Preserve blocking error flag
+                    isBlockingError: expr.isBlockingError || false,
+                    blockingReason: expr.blockingReason || null
                 });
             }
             Logger.debug(`✅ Built evalExpressionsArray with ${window.evalExpressionsArray.length} expressions (positions valid for original text)`);
@@ -7778,16 +7877,33 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             // Don't use errorData.contextBefore/contextAfter - those were from Symfony before let() removal
                             contextBefore: contentForContext.substring(Math.max(0, failingExpression.startIndex - 50), failingExpression.startIndex),
                             contextAfter: contentForContext.substring(failingExpression.endIndex, Math.min(contentForContext.length, failingExpression.endIndex + 50)),
-                            isFixed: false
+                            isFixed: false,
+                            // 🚨 PROGRESSIVE ERROR DISCOVERY: Preserve blocking error flag from expression detection
+                            isBlockingError: failingExpression.isBlockingError || false,
+                            blockingReason: failingExpression.blockingReason || null
                         };
 
                         // 🎯 RUN EXISTING SYNTAX ANALYSIS to determine error type
                         const quickFixAnalysis = analyzeExpressionSyntax(failingExpression.innerExpression, errorMessage);
                         if (quickFixAnalysis) {
                             fixItem.errorType = quickFixAnalysis.errorType;
-                            fixItem.hasQuickFix = quickFixAnalysis.canAutoFix;
-                            fixItem.canAutoFix = quickFixAnalysis.canAutoFix; // ✅ ADD: UI looks for both properties
-                            fixItem.suggestedFix = quickFixAnalysis.suggestedFix;
+                            // 🚨 ORPHANED EXPRESSION OVERRIDE: Don't allow auto-fix for orphaned expressions
+                            // Check if this is an orphaned expression (has canAutoFix explicitly set to false)
+                            const isOrphanedExpression = (failingExpression.canAutoFix === false ||
+                                failingExpression.hasQuickFix === false ||
+                                failingExpression.syntaxErrorType === 'missing_closing_brace');
+
+                            if (isOrphanedExpression) {
+                                // Preserve the disabled auto-fix from orphaned expression detection
+                                console.log("🚫 Orphaned expression detected - disabling auto-fix");
+                                fixItem.hasQuickFix = false;
+                                fixItem.canAutoFix = false;
+                                fixItem.suggestedFix = null; // Don't suggest fixes for orphaned expressions
+                            } else {
+                                fixItem.hasQuickFix = quickFixAnalysis.canAutoFix;
+                                fixItem.canAutoFix = quickFixAnalysis.canAutoFix; // ✅ ADD: UI looks for both properties
+                                fixItem.suggestedFix = quickFixAnalysis.suggestedFix;
+                            }
 
                             // ✨ ITERATIVE AUTO-FIX ENHANCEMENT - DISABLED FOR INITIAL LOAD
                             // 🚫 PERFORMANCE FIX: Do NOT run expensive iterative simulation during initial error detection
@@ -7915,28 +8031,33 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             for (const errorItem of fixQueue) {
                 // 🎯 EXTRACT ERROR TEXT FROM ORIGINAL CONTENT
                 // Use the stored position to get the ACTUAL text from the original template
-                let originalErrorText = originalContent.substring(errorItem.startPosition, errorItem.endPosition);
-
-                // 🔍 SPECIAL HANDLING FOR ORPHANED EXPRESSIONS (missing closing brace)
-                // These were truncated at 200 chars, so the exact text won't exist in evaluatedText
-                // Search for a shorter prefix, but wrap the FULL visible portion
-                let isOrphanedExpression = originalErrorText.length >= 199 && !originalErrorText.endsWith('}');
-                let searchText = originalErrorText;
+                // 🎯 EXTRACT ERROR TEXT - Use expression text directly for orphaned, position for others
+                // Orphaned expressions have unreliable positions due to let() removal shifting text
+                let originalErrorText;
+                let isOrphanedExpression = errorItem.fullMatch && errorItem.fullMatch.length >= 199 && !errorItem.fullMatch.endsWith('}');
 
                 if (isOrphanedExpression) {
-                    // For orphaned expressions, use first 80 characters to FIND it
-                    searchText = originalErrorText.substring(0, Math.min(80, originalErrorText.length));
+                    // For orphaned: use the stored fullMatch or reconstruct from expression
+                    originalErrorText = errorItem.fullMatch || `{${errorItem.expression}`;
                     if (errorItem.id <= 3) {
-                        console.log(`   🔍 Orphaned expression detected - searching for first 80 chars`);
+                        console.log(`   🔍 Orphaned expression - using stored fullMatch (${originalErrorText.length} chars)`);
                     }
+                } else {
+                    // For regular expressions: extract from original content using positions
+                    originalErrorText = originalContent.substring(errorItem.startPosition, errorItem.endPosition);
                 }
+
+                // For search, use first 80 chars for orphaned expressions
+                let searchText = isOrphanedExpression ?
+                    originalErrorText.substring(0, Math.min(80, originalErrorText.length)) :
+                    originalErrorText;
 
                 // 🐛 DEBUG: Log what we're trying to find for first 3 errors
                 if (errorItem.id <= 3) {
                     console.log(`🔍 Looking for error ${errorItem.id}:`);
                     console.log(`   Expression: "${errorItem.expression.substring(0, 80)}..."`);
-                    console.log(`   Position in original: ${errorItem.startPosition}-${errorItem.endPosition}`);
-                    console.log(`   Original text at position: "${originalErrorText.substring(0, 100)}..."`);
+                    console.log(`   Is orphaned: ${isOrphanedExpression}`);
+                    console.log(`   Search text (${searchText.length} chars): "${searchText.substring(0, 60)}..."`);
                 }
 
                 // Search for this text (or prefix for orphans) in the markedText

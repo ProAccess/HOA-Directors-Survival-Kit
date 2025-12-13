@@ -32,6 +32,13 @@ if (!isset($imageFormats)) {
     <!-- FontAwesome compatibility fix: removed duplicate editormd.css that conflicts with FA6 -->
     <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
     <style>
+        /* Template error highlighting - fixed errors show in green */
+        .template-error-fixed {
+            background-color: #d4edda !important;
+            border: 1px solid #28a745 !important;
+            color: #155724 !important;
+        }
+        
         /* EasyMDE Editor Styling - normal mode only */
         .editor-toolbar:not(.fullscreen) {
             border-top: 1px solid #bbb;
@@ -1013,6 +1020,7 @@ if (!isset($imageFormats)) {
                         <a href="#" onclick="event.preventDefault(); handleOpenFromMain(); return false;">Open</a>
                         <a href="#" onclick="event.preventDefault(); handleSaveFromMain(event); return false;" id="mainSaveMenuItem">Save</a>
                         <a href="#" onclick="event.preventDefault(); handleSaveAsFromMain(event); return false;">Save As...</a>
+                        <a href="#" onclick="event.preventDefault(); handleRevertFromMain(); return false;" id="mainRevertMenuItem">Revert</a>
                         <a href="#" onclick="event.preventDefault(); handleCloseFromMain(); return false;">Close</a>
                         <hr>
                         <a href="#" onclick="event.preventDefault(); handleInsertImageFromMain(); return false;" id="mainInsertImageMenuItem">Insert Image</a>
@@ -1190,7 +1198,7 @@ if (!isset($imageFormats)) {
 
         // Initialize display
         document.getElementById("showCurrentFile").innerHTML = currentFile; // Auto-save global variables
-        var autoSaveInterval = 5 * 60 * 1000; // 5 minutes in milliseconds
+        var autoSaveInterval = <?php echo $auto_save_interval_mins; ?> * 60 * 1000; // From config.php (0 = disabled)
         var autoSaveTimerId = null; // To store the interval ID
 
         // Global variable for selected file path in browser
@@ -5613,6 +5621,12 @@ setTimeout(() => {
         }
 
         function startAutoSave() {
+            // Check if auto-save is enabled (0 = disabled)
+            if (autoSaveInterval === 0) {
+                console.log('Auto-save is disabled (config: $auto_save_interval_mins = 0)');
+                return;
+            }
+            
             // Clear any existing timer first
             if (autoSaveTimerId) {
                 clearInterval(autoSaveTimerId);
@@ -10249,6 +10263,116 @@ setTimeout(() => {
             handleSaveAsAction();
         }
 
+        async function handleRevertFromMain() {
+            // Close the dropdown
+            document.querySelector('.file-menu .file-dropdown').classList.remove('show');
+            
+            console.log('🔄 Revert requested for:', currentFile);
+            console.log('🔄 Current path file:', currentPathFile);
+            
+            // Check if there's a file currently open
+            if (!currentPathFile || currentFile === "<?php echo $untitledName ?>") {
+                showAlert({
+                    message: "No file is currently open to revert.",
+                    title: "Cannot Revert",
+                    type: "warning"
+                });
+                return;
+            }
+            
+            // Use custom dialog for confirmation
+            showDialog({
+                title: 'Revert File?',
+                dialogMsg: `Revert <strong>"${currentFile}"</strong> to its last saved version?<br><br>This will discard all unsaved changes.`,
+                modal: true,
+                width: '<?php echo $dlg_width_normal; ?>',
+                buttons: [{
+                    text: 'Cancel',
+                    class: 'btn-secondary',
+                    onclick: 'closeDialog()'
+                }, {
+                    text: 'Revert',
+                    class: 'btn-primary button-default',
+                    onclick: 'executeRevert()'
+                }]
+            });
+        }
+        
+        // Execute the actual revert operation
+        async function executeRevert() {
+            closeDialog(); // Close the confirmation dialog
+            
+            console.log('✅ Revert confirmed, executing...');
+            
+            try {
+                isInternalFileOperation = true; // Prevent beforeunload warning
+                
+                const assn_ID = getAssnID();
+                
+                console.log('📡 Sending revert request:', {
+                    action: 'openFile',
+                    assn_ID: assn_ID,
+                    pathFile: currentPathFile
+                });
+                
+                // Use FormData like the existing openFile function
+                const formData = new FormData();
+                formData.append("action", "openFile");
+                formData.append("assn_ID", assn_ID);
+                formData.append("pathFile", currentPathFile);
+                
+                const response = await fetch('<?php echo $url_path_file_utils; ?>', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                console.log('📡 Response status:', response.status);
+                
+                const data = await response.json();
+                console.log('📡 Response data:', data);
+                
+                // Check for error or missing content property (content can be empty string for empty files)
+                if (data.error || data.content === undefined) {
+                    console.error('❌ Revert failed:', data.error);
+                    showAlert({
+                        message: `Failed to revert file: ${data.error || 'File content not returned'}`,
+                        title: "Revert Failed",
+                        type: "error"
+                    });
+                    return;
+                }
+                
+                // Success - update editor with saved content
+                if (theEditor && theEditor.value) {
+                    ignoreNextChange = true;
+                    theEditor.value(data.content);
+                    console.log('✅ Editor content updated with reverted content');
+                } else {
+                    console.error('❌ Editor not available');
+                }
+                
+                // Reset change tracking
+                isDocumentChanged = false;
+                lastSavedTimestamp = Date.now();
+                
+                // Update UI
+                const now = new Date();
+                document.getElementById('showLastSaved').innerHTML = 
+                    `Reverted at ${now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}`;
+                
+                console.log(`✅ File reverted successfully: ${currentFile}`);
+            } catch (error) {
+                console.error('❌ Error reverting file:', error);
+                showAlert({
+                    message: 'An error occurred while reverting the file. See console for details.',
+                    title: "Revert Error",
+                    type: "error"
+                });
+            } finally {
+                isInternalFileOperation = false;
+            }
+        }
+
         async function handleCloseFromMain() {
             // Close the dropdown
             document.querySelector('.file-menu .file-dropdown').classList.remove('show');
@@ -14236,32 +14360,75 @@ You can test various expressions:
             titleContainer.appendChild(title);
             titleContainer.appendChild(infoIcon);
 
+            // Create button container for right-side buttons using existing CSS class
+            const buttonContainer = document.createElement('div');
+            buttonContainer.className = 'dialog-buttons-right';
+
+            // Rescan button - triggers complete re-evaluation to remove fixed errors
+            const rescanButton = document.createElement('button');
+            rescanButton.className = 'dialog-button';
+            rescanButton.innerHTML = '<i class="fas fa-redo-alt"></i> Rescan';
+            rescanButton.title = 'Re-evaluate template to show only remaining errors';
+            rescanButton.addEventListener('click', () => {
+                // Trigger a complete re-evaluation
+                Logger.verbose("🔄 Manual rescan requested");
+                
+                // Get editor reference - theEditor is the global EasyMDE instance
+                let currentEditor = null;
+                if (window.theEditor) {
+                    currentEditor = window.theEditor;
+                } else if (window.easyMDEInstance) {
+                    currentEditor = window.easyMDEInstance;
+                }
+                
+                if (!currentEditor || typeof currentEditor.value !== 'function') {
+                    Logger.debug("Editor not available for rescan");
+                    return;
+                }
+                
+                const currentContent = currentEditor.value();
+                const buildFunction = window.buildFixQueueFromEvaluation || buildFixQueueFromEvaluation;
+                if (typeof buildFunction === 'function') {
+                    const templateData = (typeof fields !== 'undefined' && fields !== null) ? fields : {};
+                    const fixQueueResult = buildFunction(currentContent, templateData);
+                    
+                    const processResult = (result) => {
+                        const fixQueue = Array.isArray(result) ? result : (result.fixQueue || []);
+                        const evaluatedText = result.evaluatedText || currentContent;
+                        
+                        // Dispatch rescan event to update dialog
+                        const rescandEvent = new CustomEvent('templateRescan', {
+                            detail: {
+                                errors: fixQueue,
+                                evaluatedText: evaluatedText,
+                                originalContent: currentContent
+                            }
+                        });
+                        window.dispatchEvent(rescandEvent);
+                    };
+                    
+                    if (fixQueueResult && typeof fixQueueResult.then === 'function') {
+                        fixQueueResult.then(processResult);
+                    } else {
+                        processResult(fixQueueResult);
+                    }
+                }
+            });
+            
             const closeButton = document.createElement('button');
-            closeButton.style.cssText = `
-                background: ${window.HOA_THEME_COLORS ? window.HOA_THEME_COLORS.lightest : '<?php echo $color_lightest_norm; ?>'};
-                border: 1px solid rgba(0,0,0,0.1);
-                color: ${window.HOA_THEME_COLORS ? window.HOA_THEME_COLORS.darkest : '<?php echo $color_dark_norm; ?>'};
-                border-radius: 4px;
-                padding: 4px 8px;
-                cursor: pointer;
-                font-size: 0.85rem;
-                transition: all 0.2s;
-            `;
+            closeButton.className = 'dialog-button';
             closeButton.textContent = 'Return to Editor';
             closeButton.addEventListener('click', () => {
                 triggerImmediateTemplateTestCleanup();
                 resultsPanel.remove();
             });
-            closeButton.addEventListener('mouseenter', () => {
-                const hoverBg = window.HOA_THEME_COLORS ? window.HOA_THEME_COLORS.lightest : '<?php echo $color_lightest_norm; ?>';
-                closeButton.style.background = `color-mix(in srgb, ${hoverBg} 80%, rgba(0,0,0,0.1) 20%)`;
-            });
-            closeButton.addEventListener('mouseleave', () => {
-                closeButton.style.background = window.HOA_THEME_COLORS ? window.HOA_THEME_COLORS.lightest : '<?php echo $color_lightest_norm; ?>';
-            });
+
+            // Assemble button container: Rescan first, then Return to Editor
+            buttonContainer.appendChild(rescanButton);
+            buttonContainer.appendChild(closeButton);
 
             header.appendChild(titleContainer);
-            header.appendChild(closeButton);
+            header.appendChild(buttonContainer);
 
             // Create Template Error Fix Header (Phase 2)
             const fixHeader = document.createElement('div');
@@ -14587,6 +14754,8 @@ You can test various expressions:
                 font-size: 0.85em;
                 line-height: 1.4;
                 background: #fafafa;
+                white-space: pre-wrap;
+                word-wrap: break-word;
             `;
 
             leftPane.appendChild(leftPaneHeader);
@@ -14721,6 +14890,74 @@ You can test various expressions:
 
             // Add to page
             document.body.appendChild(resultsPanel);
+
+            // 🔄 ADD EVENT LISTENER FOR AUTO RE-SCAN
+            // Remove any existing listener first to avoid duplicates
+            if (window.templateRescanHandler) {
+                window.removeEventListener('templateRescan', window.templateRescanHandler);
+            }
+            
+            // Define the handler function
+            window.templateRescanHandler = function(event) {
+                const {errors, evaluatedText, originalContent} = event.detail;
+                
+                // Update the global template debugger with new results
+                window.templateDebugger.errors = errors;
+                window.templateDebugger.originalTotalErrors = errors.length;
+                window.templateDebugger.currentIndex = 0;
+                
+                // Use CURRENT editor content (which has the fix), not originalContent (pre-fix)
+                let currentEditor = null;
+                try {
+                    currentEditor = window.easyMDEInstance || (typeof editor !== 'undefined' ? editor : null);
+                } catch (e) {
+                    // Editor reference not available, will use fallback
+                }
+                
+                if (currentEditor && currentEditor.getValue) {
+                    window.templateDebugger.originalContent = currentEditor.getValue();
+                } else {
+                    window.templateDebugger.originalContent = originalContent;
+                }
+                
+                Logger.verbose(`🔄 Rescan complete: ${errors.length} error(s) found`);
+                
+                if (errors.length > 0) {
+                    // Update the left pane with the evaluated text (which has error markers)
+                    const leftPaneContent = document.getElementById('templateTestContent');
+                    if (leftPaneContent && evaluatedText) {
+                        leftPaneContent.style.whiteSpace = 'pre-wrap';
+                        leftPaneContent.style.wordWrap = 'break-word';
+                        leftPaneContent.innerHTML = evaluatedText;
+                    }
+                    
+                    // Set index to -1 so that navigating "next" goes to index 0
+                    window.templateDebugger.currentIndex = -1;
+                    
+                    // Navigate to first error
+                    if (typeof navigateTemplateError === 'function') {
+                        try {
+                            navigateTemplateError('next');
+                        } catch (error) {
+                            Logger.debug("Error during navigation:", error);
+                            showFixFeedback(`✅ Re-scan found ${errors.length} new error(s), but could not navigate automatically. Use arrow buttons to navigate.`, false);
+                        }
+                    } else {
+                        showFixFeedback(`✅ Re-scan found ${errors.length} new error(s). Please navigate using the arrow buttons.`, false);
+                    }
+                } else {
+                    showFixFeedback("✅ All errors fixed! Template is now valid.", false);
+                    setTimeout(() => {
+                        closeDialog();
+                    }, 2000);
+                }
+            };
+            
+            // Attach the listener
+            window.addEventListener('templateRescan', window.templateRescanHandler);
+            
+            // Store reference to dialog for auto-rescan
+            window.currentTemplateTestDialog = resultsPanel;
 
             // Make draggable and resizable (both vertical and horizontal)
             makeAdvancedDraggableAndResizable(resultsPanel, header, horizontalDivider, leftPane, rightPane, verticalDivider, rightPaneUpper, rightPaneLower);
@@ -15062,7 +15299,12 @@ You can test various expressions:
                                 <strong>Summary:</strong> 
                                 <span>
                                     <strong>Expressions:</strong> ${window.evalExpressionsArray ? window.evalExpressionsArray.length : 0} • 
-                                    <strong>Errors:</strong> ${errorCount} • 
+                                    <strong>Errors:</strong> ${errorCount}${(() => {
+                                        // Count blocking errors
+                                        const blockingCount = window.templateDebugger && window.templateDebugger.errors ? 
+                                            window.templateDebugger.errors.filter(e => e.isBlockingError).length : 0;
+                                        return blockingCount > 0 ? ` <span style="color: #ffc107; font-weight: 600;">(${blockingCount} blocking)</span>` : '';
+                                    })()} • 
                                     <strong>Status:</strong> 
                                     <span style="font-weight: 600; ${errorCount === 0 ? 'color: #28a745;' : 'color: #dc3545;'}">
                                         ${errorCount === 0 ? 
@@ -15335,6 +15577,7 @@ You can test various expressions:
         window.templateDebugger = {
             errors: [],
             currentIndex: 0,
+            originalTotalErrors: 0, // Store initial count for display purposes
             originalContent: '',
             processedContent: '',
             content: '',
@@ -15349,7 +15592,8 @@ You can test various expressions:
             },
 
             get totalErrors() {
-                return this.errors.length;
+                // Return the original count to keep navigation consistent
+                return this.originalTotalErrors || this.errors.length;
             },
 
             get isFirstError() {
@@ -15383,10 +15627,21 @@ You can test various expressions:
             },
 
             // Enhanced navigation method supporting both index and direction navigation
+            // Skips over errors marked as fixed (with template-error-fixed class)
             navigateToError(indexOrDirection, updateUI = false) {
                 if (this.errors.length === 0) return null;
 
                 let newIndex;
+                const maxAttempts = this.errors.length; // Prevent infinite loops
+                let attempts = 0;
+
+                // Helper function to check if an error is fixed
+                const isErrorFixed = (index) => {
+                    const error = this.errors[index];
+                    if (!error || !error.id) return false;
+                    const errorSpan = document.getElementById(`template-error-${error.id}`);
+                    return errorSpan && errorSpan.classList.contains('template-error-fixed');
+                };
 
                 // Handle different navigation types
                 if (typeof indexOrDirection === 'number') {
@@ -15397,14 +15652,24 @@ You can test various expressions:
                         return null;
                     }
                 } else if (typeof indexOrDirection === 'string') {
-                    // Direction-based navigation
+                    // Direction-based navigation - skip over fixed errors
                     const currentIndex = this.currentIndex;
                     const totalErrors = this.errors.length;
 
                     if (indexOrDirection === 'next') {
                         newIndex = (currentIndex + 1) % totalErrors;
+                        // Skip over fixed errors
+                        while (isErrorFixed(newIndex) && attempts < maxAttempts) {
+                            newIndex = (newIndex + 1) % totalErrors;
+                            attempts++;
+                        }
                     } else if (indexOrDirection === 'prev' || indexOrDirection === 'previous') {
                         newIndex = currentIndex === 0 ? totalErrors - 1 : currentIndex - 1;
+                        // Skip over fixed errors
+                        while (isErrorFixed(newIndex) && attempts < maxAttempts) {
+                            newIndex = newIndex === 0 ? totalErrors - 1 : newIndex - 1;
+                            attempts++;
+                        }
                     } else {
                         console.warn(`Invalid direction: ${indexOrDirection}. Use 'next', 'prev', or a number.`);
                         return null;
@@ -15412,6 +15677,12 @@ You can test various expressions:
                 } else {
                     console.warn('Invalid navigation parameter. Use a number (index) or string (direction).');
                     return null;
+                }
+
+                // If all errors are fixed, stay on current error
+                if (attempts >= maxAttempts) {
+                    Logger.verbose("All errors have been fixed!");
+                    return this.currentError;
                 }
 
                 // Update the current index
@@ -15812,6 +16083,7 @@ You can test various expressions:
                     console.log(`📊 Fix queue contains ${fixQueue.length} expression(s) that failed evaluation`);
                     // Store errors in template debugger for UI display
                     window.templateDebugger.errors = fixQueue;
+                    window.templateDebugger.originalTotalErrors = fixQueue.length;
                     
                     // 🔑 UPDATE: Use evaluatedText (with let() removed) instead of original content
                     if (result.evaluatedText) {
@@ -15849,6 +16121,7 @@ You can test various expressions:
                 console.log(`📊 Fix queue contains ${fixQueue.length} expression(s) that failed evaluation`);
                 // Store errors in template debugger for UI display
                 window.templateDebugger.errors = fixQueue;
+                window.templateDebugger.originalTotalErrors = fixQueue.length;
                 
                 // 🔑 UPDATE: Use evaluatedText (with let() removed) instead of original content
                 if (fixQueueResult.evaluatedText) {
@@ -16438,7 +16711,9 @@ You can test various expressions:
                         errorCounter.textContent = '0 / 0';
                         errorCounter.style.background = '#28a745'; // Green for no errors
                     } else {
-                        errorCounter.textContent = `${uiErrorCollection.currentIndex + 1} / ${uiTotalErrors}`;
+                        // Show the actual error ID, not the array index
+                        const currentErrorNumber = uiCurrentError && uiCurrentError.id ? uiCurrentError.id : (uiErrorCollection.currentIndex + 1);
+                        errorCounter.textContent = `${currentErrorNumber} / ${uiTotalErrors}`;
                         errorCounter.style.background = '#dc3545'; // Red for errors
                     }
                 }
@@ -16670,6 +16945,15 @@ You can test various expressions:
                             // Use userFriendlyDescription from analyzeExpressionSyntax if available
                             if (errorObj && errorObj.userFriendlyDescription) {
                                 console.log("🎭 Using user-friendly description:", errorObj.userFriendlyDescription);
+                                
+                                // 🚨 ADD BLOCKING ERROR BADGE if this is a blocking error
+                                if (errorObj.isBlockingError) {
+                                    const blockingBadge = `<div style="background: #fff3cd; border: 2px solid #ffc107; border-radius: 6px; padding: 10px; margin-bottom: 12px; font-weight: 600; color: #856404;">
+                                        ⚠️ BLOCKING ERROR - Fixing this may reveal additional hidden errors
+                                    </div>`;
+                                    return blockingBadge + errorObj.userFriendlyDescription;
+                                }
+                                
                                 return errorObj.userFriendlyDescription;
                             } else {
                                 console.log("🎭 NO USER-FRIENDLY DESCRIPTION - using original formatting logic");
@@ -16909,6 +17193,14 @@ You can test various expressions:
                                 formatted += '.';
                             }
 
+                            // 🚨 ADD BLOCKING ERROR BADGE for all error messages (not just userFriendlyDescription)
+                            if (errorObj && errorObj.isBlockingError) {
+                                const blockingBadge = `<div style="background: #fff3cd; border: 2px solid #ffc107; border-radius: 6px; padding: 10px; margin-bottom: 12px; font-weight: 600; color: #856404;">
+                                    ⚠️ BLOCKING ERROR - Fixing this may reveal additional hidden errors
+                                </div>`;
+                                formatted = blockingBadge + formatted;
+                            }
+
                             console.log("🎨 formatErrorMessage result:", formatted);
                             console.log("🎨 formatErrorMessage raw HTML:", formatted.replace(/</g, '&lt;').replace(/>/g, '&gt;'));
                             return formatted;
@@ -17036,12 +17328,22 @@ You can test various expressions:
                             console.log("🔍 RIGHT PANE DEBUG - Error Message:", uiCurrentError.errorMessage);
                             console.log("🔍 RIGHT PANE DEBUG - Error Type:", uiCurrentError.errorType);
                             console.log("🔍 RIGHT PANE DEBUG - User Friendly Description:", uiCurrentError.userFriendlyDescription);
+                            console.log("🔍 RIGHT PANE DEBUG - isBlockingError:", uiCurrentError.isBlockingError);
                             
                             // 🎨 SIMPLIFIED SYSTEM: Use simple description without colored div or lightbulb
                             console.log("🎨 SIMPLIFIED SYSTEM: Using clean description format");
                             
-                            // Return the user-friendly description directly without complex formatting
-                            return uiCurrentError.userFriendlyDescription || uiCurrentError.errorMessage || 'Unknown error occurred';
+                            // 🚨 ADD BLOCKING ERROR BADGE if this is a blocking error
+                            let description = uiCurrentError.userFriendlyDescription || uiCurrentError.errorMessage || 'Unknown error occurred';
+                            
+                            if (uiCurrentError.isBlockingError) {
+                                const blockingBadge = `<div style="background: #fff3cd; border: 2px solid #ffc107; border-radius: 6px; padding: 10px; margin-bottom: 12px; font-weight: 600; color: #856404;">
+                                    ⚠️ BLOCKING ERROR - Fixing this may reveal additional hidden errors
+                                </div>`;
+                                description = blockingBadge + description;
+                            }
+                            
+                            return description;
                         })()}</div>${complexityBadge}
 
                         <!-- Enhanced suggestion section - now handled by unified system -->
@@ -19794,7 +20096,79 @@ You can test various expressions:
                         currentError.fixedExpression = newExpression;
                         currentError.fixedAt = new Date().toISOString();
 
-                        console.log("Expression fixed successfully:", currentError);
+                        Logger.verbose("Expression fixed successfully:", currentError);
+
+                        // � UPDATE: Change error highlight color from red to green in left pane
+                        if (currentError.id) {
+                            const errorSpan = document.getElementById(`template-error-${currentError.id}`);
+                            if (errorSpan) {
+                                // Add the "fixed" class to change highlight from red to green
+                                errorSpan.classList.add('template-error-fixed');
+                           }
+                         }
+
+                        // �🆕 CHECK FOR BLOCKING ERROR: If this was a blocking error, trigger re-scan
+                        const wasBlockingError = currentError.isBlockingError;
+                        if (wasBlockingError) {
+                            showFixFeedback("✅ Blocking error fixed! Re-scanning template in 2 seconds to reveal any hidden errors...", false);
+                            
+                            // Auto re-scan after 2 seconds by re-running the evaluation
+                            setTimeout(() => {
+                                console.log("🔄 Triggering automatic re-scan...");
+                                
+                                try {
+                                    // Get current editor content
+                                    const currentContent = editor.getValue();
+                                    
+                                    // Re-run the build fix queue function
+                                    const buildFunction = window.buildFixQueueFromEvaluation || buildFixQueueFromEvaluation;
+                                    if (typeof buildFunction === 'function') {
+                                        console.log("🔄 Re-evaluating template with updated content...");
+                                        const templateData = (typeof fields !== 'undefined' && fields !== null) ? fields : {};
+                                        const fixQueueResult = buildFunction(currentContent, templateData);
+                                        
+                                        // Handle async or sync result
+                                        const processResult = (result) => {
+                                            const fixQueue = Array.isArray(result) ? result : (result.fixQueue || []);
+                                            const evaluatedText = result.evaluatedText || currentContent;
+                                            
+                                            console.log(`🔄 Re-scan complete: ${fixQueue.length} error(s) found`);
+                                            
+                                            // Update the debugger with new errors
+                                            window.templateDebugger.errors = fixQueue;
+                                            window.templateDebugger.originalTotalErrors = fixQueue.length;
+                                            window.templateDebugger.currentIndex = 0;
+                                            
+                                            // Dispatch event to update the dialog - always dispatch, let the listener handle it
+                                            console.log("🔄 Dispatching templateRescan event...");
+                                            const rescandEvent = new CustomEvent('templateRescan', {
+                                                detail: {
+                                                    errors: fixQueue,
+                                                    evaluatedText: evaluatedText,
+                                                    originalContent: currentContent
+                                                }
+                                            });
+                                            window.dispatchEvent(rescandEvent);
+                                            console.log("✅ templateRescan event dispatched");
+                                        };
+                                        
+                                        if (fixQueueResult && typeof fixQueueResult.then === 'function') {
+                                            fixQueueResult.then(processResult);
+                                        } else {
+                                            processResult(fixQueueResult);
+                                        }
+                                        
+                                    } else {
+                                        console.error("❌ buildFixQueueFromEvaluation function not available");
+                                        showFixFeedback("✅ Blocking error fixed! Please click 'Return to Editor' and run Test & Debug again.", false);
+                                    }
+                                } catch (error) {
+                                    console.error("❌ Error during auto re-scan:", error);
+                                    showFixFeedback("✅ Blocking error fixed! Please close this dialog and run Test & Debug again.", false);
+                                }
+                            }, 2000);
+                            return; // Don't auto-navigate to next error, we're re-scanning
+                        }
 
                         // ✅ NEW: Auto-navigate to next error after successful Apply Fix
                         console.log("⏭️ Scheduling navigation to next error in 800ms...");

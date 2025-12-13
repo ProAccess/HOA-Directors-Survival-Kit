@@ -1,7 +1,7 @@
-We will explain more about [how to conduct elections](#conducting_elections) later in the handbook.
+{requireOnce("calculated_values.md")}
 
-Miscellaneous text here...
+{conditionalPlural("streets", 2, "street", ", ")}
+{ifThen(streets > 0, " curbs, ", "")}
+{"sidewalks, "}
 
-### How to conduct elections{#conducting_elections}
-
-Here will explain how to consuct elections...
+{conditionalPlural("streets", 2, "street", ", ") + ifThen(streets > 0, " curbs, ", "") + "sidewalks, "}

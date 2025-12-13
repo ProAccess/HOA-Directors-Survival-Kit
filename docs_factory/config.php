@@ -14,6 +14,8 @@ $dlg_width_normal = "600px";    // For nominal messaging
 //$max_file_size_mb = 5; // Maximum file size in bytes (5 MB)
 define('MAX_FILE_SIZE_MB', 5);
 $max_file_size_bytes = constant('MAX_FILE_SIZE_MB') * 1024 * 1024; // Maximum file size in bytes (5 MB)
+$max_expression_size = 1000; // Maximum size of expressions in characters
+$auto_save_interval_mins = 0; // Auto-save interval in minutes; 0 to disable
 
 $template_hoainfo_simple = "{formal_name}; {assn_type} association with {num_homes} {dwelling_type}s; {num_directors} directors";
 $template_hoainfo = "{formal_name}{incorporated ? ', a ' + state + ' corporation' : ''}; {assn_type} association with {num_homes} {dwelling_type}s; {num_directors} directors";

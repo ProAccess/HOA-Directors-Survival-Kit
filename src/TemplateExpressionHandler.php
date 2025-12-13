@@ -526,6 +526,11 @@ class TemplateExpressionHandler
         // Runtime variables (from let()) take precedence over incoming variables
         $this->availableVariables = array_merge($variables, $this->availableVariables);
 
+        // 🔧 SMART OPERATOR CONVERSION: Convert + to ~ for string concatenation
+        // This allows JavaScript-style string concatenation to work in Symfony
+        // CRITICAL: Only convert when we can GUARANTEE it's string context
+        $expression = $this->convertStringConcatenation($expression);
+
         // Debug: Log ALL expressions to identify problematic ones (respects $debug from config.php)
         global $debug, $verbose;
         if ($debug || $verbose) {
@@ -1458,5 +1463,147 @@ class TemplateExpressionHandler
             'contextBefore' => $contextBefore,
             'contextAfter' => $contextAfter
         ];
+    }
+
+    /**
+     * Smart string concatenation operator conversion
+     * Converts JavaScript-style + to Symfony ~ for string concatenation
+     * CRITICAL: Only converts when we can guarantee it's string context, NOT math!
+     * 
+     * Detection strategy:
+     * - If + is between two quoted strings → convert to ~
+     * - If + is between a function call and a string → convert to ~
+     * - If + is between two numbers → keep as + (math)
+     * - If ambiguous → keep as + (safer to preserve math)
+     */
+    private function convertStringConcatenation(string $expression): string
+    {
+        // Pattern to match: "string" + something or something + "string"
+        // But NOT: number + number
+
+        // Use a state machine approach to track context
+        $result = '';
+        $i = 0;
+        $len = strlen($expression);
+
+        while ($i < $len) {
+            // Skip over quoted strings (don't process inside them)
+            if ($expression[$i] === '"' || $expression[$i] === "'") {
+                $quote = $expression[$i];
+                $result .= $expression[$i++];
+
+                // Copy until closing quote (handle escapes)
+                while ($i < $len) {
+                    if ($expression[$i] === '\\' && $i + 1 < $len) {
+                        $result .= $expression[$i++]; // Add backslash
+                        $result .= $expression[$i++]; // Add escaped char
+                    } elseif ($expression[$i] === $quote) {
+                        $result .= $expression[$i++];
+                        break;
+                    } else {
+                        $result .= $expression[$i++];
+                    }
+                }
+                continue;
+            }
+
+            // Check for + operator
+            if ($expression[$i] === '+') {
+                // Look backward and forward to determine context
+                $beforeContext = $this->getContextBeforeOperator($result);
+                $afterContext = $this->getContextAfterOperator($expression, $i + 1);
+
+                // Convert to ~ if either side is clearly a string
+                if ($beforeContext === 'string' || $afterContext === 'string') {
+                    $result .= '~'; // Use Symfony's concatenation operator
+                    $i++;
+                } else {
+                    $result .= $expression[$i++]; // Keep as +
+                }
+            } else {
+                $result .= $expression[$i++];
+            }
+        }
+
+        return $result;
+    }
+
+    /**
+     * Determine if the context before an operator is a string
+     */
+    private function getContextBeforeOperator(string $textBefore): string
+    {
+        $trimmed = rtrim($textBefore);
+        if (empty($trimmed)) return 'unknown';
+
+        // Ends with a quoted string?
+        if (preg_match('/["\']$/', $trimmed)) {
+            return 'string';
+        }
+
+        // Ends with a function call that returns a string?
+        // Common string-returning functions
+        $stringFunctions = [
+            'conditionalPlural',
+            'ifThen',
+            'upperCase',
+            'lowerCase',
+            'titleCase',
+            'objJoined',
+            'monthify',
+            'numberToWords'
+        ];
+        foreach ($stringFunctions as $func) {
+            if (preg_match('/' . preg_quote($func) . '\s*\([^)]*\)\s*$/', $trimmed)) {
+                return 'string';
+            }
+        }
+
+        // Ends with a digit?
+        if (preg_match('/\d\s*$/', $trimmed)) {
+            return 'number';
+        }
+
+        return 'unknown';
+    }
+
+    /**
+     * Determine if the context after an operator is a string
+     */
+    private function getContextAfterOperator(string $textAfter, int $startPos): string
+    {
+        if ($startPos >= strlen($textAfter)) return 'unknown';
+
+        $trimmed = ltrim(substr($textAfter, $startPos));
+        if (empty($trimmed)) return 'unknown';
+
+        // Starts with a quoted string?
+        if (preg_match('/^["\']/', $trimmed)) {
+            return 'string';
+        }
+
+        // Starts with a string-returning function?
+        $stringFunctions = [
+            'conditionalPlural',
+            'ifThen',
+            'upperCase',
+            'lowerCase',
+            'titleCase',
+            'objJoined',
+            'monthify',
+            'numberToWords'
+        ];
+        foreach ($stringFunctions as $func) {
+            if (preg_match('/^' . preg_quote($func) . '\s*\(/', $trimmed)) {
+                return 'string';
+            }
+        }
+
+        // Starts with a digit?
+        if (preg_match('/^\d/', $trimmed)) {
+            return 'number';
+        }
+
+        return 'unknown';
     }
 }
