@@ -552,7 +552,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         async function triggerImmediateTemplateTestCleanup() {
             try {
                 // Get the current association ID from session or global variable
-                const assn_ID = '<?php echo isset($_SESSION["assn_ID"]) ? $_SESSION["assn_ID"] : ""; ?>';
+                const assn_ID = await getAssociationID(); // Use restoration-aware function
                 if (!assn_ID) {
                     console.log('ℹ️ No association ID available for template test cleanup');
                     return;
@@ -570,6 +570,59 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             } catch (error) {
                 console.log(`ℹ️ Immediate template test cleanup: ${error.message}`);
+            }
+        }
+
+        /**
+         * Get Association ID with automatic session restoration
+         * Checks session first, then restores from localStorage if needed
+         * @returns {Promise<string|null>} Association ID or null
+         */
+        async function getAssociationID() {
+            // Check if session has assn_ID
+            let assn_ID = '<?php echo isset($_SESSION["assn_ID"]) ? $_SESSION["assn_ID"] : ""; ?>';
+
+            if (assn_ID) {
+                return assn_ID; // Session has it, return immediately
+            }
+
+            // Session doesn't have it - try to restore from localStorage
+            const storedAssn_ID = localStorage.getItem('assn_ID');
+            if (!storedAssn_ID) {
+                console.log('ℹ️ No assn_ID found in session or localStorage');
+                return null; // Neither session nor localStorage has it
+            }
+
+            // Attempt to restore to PHP session
+            try {
+                const response = await fetch('/restore_assn_id_session.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: `assn_ID=${encodeURIComponent(storedAssn_ID)}`
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    console.log('✅ Association ID restored to session from localStorage:', result.assn_ID);
+                    return result.assn_ID;
+                } else if (result.clearLocalStorage) {
+                    // Security issue - clear localStorage
+                    console.warn('⚠️ Association ID mismatch - clearing localStorage');
+                    localStorage.removeItem('assn_ID');
+                    return null;
+                } else if (result.requiresLogin) {
+                    console.log('ℹ️ User not logged in - cannot restore session');
+                    return null;
+                } else {
+                    console.error('Failed to restore assn_ID to session:', result.error);
+                    return null;
+                }
+            } catch (error) {
+                console.error('Error restoring assn_ID to session:', error);
+                return null;
             }
         }
 
@@ -2315,15 +2368,16 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             color: #555;
         }
 
-        /* Peek Tab - positioned immediately after the main navigation hr */
+        /* Info Panel Peek Tab - positioned in top navigation area at same level as activity buttons */
         .info-panel-peek-tab {
             position: fixed;
             right: -20px;
-            top: 200px;
-            /* Fixed position on screen, independent of panel state */
+            top: 90px;
+            /* Positioned at chevron button level, aligned with activity navigation */
             /* More protrusion - was -14px, now -20px (moved 6px further right) */
             width: 35px;
-            height: 80px;
+            height: 46px;
+            /* Matched to activity chevron height */
             border: 1px solid #ddd;
             border-right: none;
             border-radius: 8px 0 0 8px;
@@ -2370,61 +2424,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             /* Match the hidden position for fixed positioning */
         }
 
-        /* Template Variables Peek Tab - positioned second (below info tab), author mode only */
-        .template-vars-peek-tab {
-            position: fixed;
-            right: -20px;
-            /* Position will be set dynamically by JavaScript to align with page_edit div */
-            width: 35px;
-            height: 80px;
-            border: 1px solid #ddd;
-            border-right: none;
-            border-radius: 8px 0 0 8px;
-            box-shadow: -3px 0 12px rgba(0, 0, 0, 0.2);
-            z-index: 9997;
-            /* Lower than info tab */
-            cursor: pointer;
-            display: none;
-            /* Hidden by default */
-            align-items: center;
-            justify-content: center;
-            transition: right 0.3s ease-in-out;
-            font-size: 16px;
-            font-family: 'Courier New', monospace;
-            /* Monospace font for braces */
-            color: #666;
-            font-weight: bold;
-            line-height: 1.2;
-            letter-spacing: 2px;
-            /* Add space between the braces */
-            writing-mode: horizontal-tb;
-            /* Keep braces right-side up */
-        }
-
-        .template-vars-peek-tab.show {
-            right: -6px;
-            display: flex;
-            /* Show when active */
-        }
-
-        .template-vars-peek-tab:hover {
-            background: #f8f9fa;
-            color: #333;
-        }
-
-        /* Theme-aware template vars peek tab styling - author mode only */
-        .author-mode .template-vars-peek-tab {
-            background: <?php echo $color_lightest_dev; ?>;
-            border-color: <?php echo $color_dark_dev; ?>;
-            color: <?php echo $color_dark_dev; ?>;
-            /* Visibility controlled by JavaScript based on activity */
-        }
-
-        /* Hide template vars peek tab when any panel is open */
-        .info-panel.show~.template-vars-peek-tab,
-        .template-panel.show~.template-vars-peek-tab {
-            right: -20px;
-        }
+        /* Template Variables Peek Tab - REMOVED - functionality available via {} toolbar button */
 
         /* Theme-aware panel styling */
         .normal-mode .info-panel-header {
@@ -2634,7 +2634,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             $checkboxStyle = "transform: scale(1.2); cursor: not-allowed; opacity: 0.5;";
         }
         ?>
-        <div class="dev-mode-toggle" style="float: right; margin-top: 5px; margin-right: 20px; padding: 0px 12px;"
+        <div class="dev-mode-toggle" style="float: right; margin-top: 5px; margin-right: 30px; padding: 0px 12px;"
             data-toggle="tooltip"
             data-placement="bottom"
             title="<?php echo $tooltipText; ?>">
@@ -2642,18 +2642,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             <input type="checkbox" id="authorModeToggle" onchange="toggleAuthorMode(this)" style="<?php echo $checkboxStyle; ?>" <?php echo $disabledAttr; ?>>
         </div>
 
+        <!-- Info Panel Peek Tab - positioned in top navigation area -->
+        <div id="infoPanelPeekTab" class="info-panel-peek-tab" onclick="reopenInfoPanel()" data-toggle="tooltip" data-placement="left" title="Click for information">
+            ℹ
+        </div>
+
         <div style="clear: both;"></div>
         <hr id="mainNavHr" style="clear:both">
-    </div>
-
-    <!-- Template Variables Peek Tab - Author Mode Only, positioned first -->
-    <div id="templateVarsPeekTab" class="template-vars-peek-tab" onclick="showTemplateVariablesPanel()" data-toggle="tooltip" data-placement="left" title="Insert customizing Variables and Expressions">
-        {}
-    </div>
-
-    <!-- Peek Tab positioned below template tab -->
-    <div id="infoPanelPeekTab" class="info-panel-peek-tab" onclick="reopenInfoPanel()" data-toggle="tooltip" data-placement="left" title="Click for information">
-        ℹ
     </div>
 
     <script>
@@ -11173,6 +11168,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     const value = cookie.substring(cookieName.length, cookie.length);
                     formsdata.setup.assn_ID.value = value;
                     console.log('loadCookie: Loaded assn_ID from cookie:', value);
+                    // Restore to PHP session in case it expired
+                    restoreAssnIdToSession(value);
                     return value;
                 }
             }
@@ -11184,10 +11181,41 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 // Also restore the cookie for consistency
                 setCookie('assn_ID', localStorageValue, 3650);
                 console.log('loadCookie: Loaded assn_ID from localStorage (cookie was deleted):', localStorageValue);
+                // Restore to PHP session
+                restoreAssnIdToSession(localStorageValue);
                 return localStorageValue;
             }
 
             return null; // Return null if neither cookie nor localStorage has the value
+        }
+
+        /**
+         * Restore assn_ID to PHP session
+         * Syncs client-side localStorage/cookie value back to server-side session
+         */
+        async function restoreAssnIdToSession(assn_ID) {
+            if (!assn_ID) return;
+
+            try {
+                const response = await fetch('/restore_assn_id_session.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: 'assn_ID=' + encodeURIComponent(assn_ID)
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    console.log('✅ Session restored: assn_ID synced to PHP session');
+                } else if (result.requiresLogin) {
+                    console.log('ℹ️ Session restoration skipped: User not logged in');
+                } else {
+                    console.warn('⚠️ Session restoration failed:', result.error);
+                }
+            } catch (error) {
+                console.log('ℹ️ Session restoration request failed (may be normal):', error.message);
+            }
         }
 
         function generateChecksum(key) { // This will be included in ID to prevent guessing

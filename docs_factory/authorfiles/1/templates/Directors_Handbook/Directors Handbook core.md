@@ -715,41 +715,41 @@ The example report included here may be shorter than what we can normally expect
 
 ** ** An updated copy of the Activities Tracking Report should be distributed at or before every Board meeting and should be reviewed at *every* Board meeting. The certainty of public review has a way of getting things done.
 
-| Activities Tracking Report {assn_name} 5/15//new Date().getFullYear() | | | | | |
+| Activities Tracking Report {assn_name} 5/15//{new Date().getFullYear()} | | | | | |
 | --- | --- | --- | --- | --- | --- |
 | | | | | | |
 | ***#*** | ***Priority*** | ***Orig.*** | ***Target*** | ***Who*** | *** Description*** |
 | | 1=high 10=low | | | | |
 | | | | | | ***Current*** |
-| 1 | 3 | 5/13/${new Date().getFullYear()} | 6/15/new Date().getFullYear() | Terry | Have exterior light fixtures and electrical boxes painted |
-| 2 | 3 | 5/13/new Date().getFullYear() | 6/15/new Date().getFullYear() | Jim & Kevin | Locate source of replacement mailboxes to fit current mailbox standards. |
-| 3 | 3 | 3/3/new Date().getFullYear() | 5/31/new Date().getFullYear() | Terry | Tom still has not received yellow copies of homeowner “condition-correction” notices from last walk-through of March 3rd. Please re-verify conditions and send. |
-| 4 | 4 | 5/13/new Date().getFullYear() | 5/22/new Date().getFullYear() | Terry | Send "Final notice to correct condition" to 417{ifThen(home_or_townhome === true, " Windmill Lane", "")} |
-| 5 | 4 | 5/13/new Date().getFullYear() | 7/8/new Date().getFullYear() | Terry | Establish new reserves accounts for: mailbox standard staining & replacement, mailbox painting & replacement, lamp post & electrical box painting, financial review every 4 years. |
-| 6 | 4 | 5/13/new Date().getFullYear() | 7/8/new Date().getFullYear() | Terry | Establish budget expense account for {ifThen(zip >= 94000 && zip <= 95500, "ECHO", "CAI")} seminars and publications. |
-| 7 | 4 | 5/13/new Date().getFullYear() | 6/15/new Date().getFullYear() | Tom | Research authority and restrictions for special assessments. |
-| 8 | 5 | | {mo_budget_start} /8/new Date().getFullYear() | Terry | First budget draft due at Board meeting. |
-| 9 | 5 | 4/8/new Date().getFullYear() | 7/8/new Date().getFullYear() | Terry | Need architectural app. from 143{ifThen(home_or_townhome === "true", " Wildflower Lane", "")} for rear sunscreen. |
-| 10 | 5 | 2/11/new Date().getFullYear() | 5/31/new Date().getFullYear() | Terry | Tom still has not received yellow copy of notice to 236{ifThen(home_or_townhome === "true", " Windmill Lane", "")} requested at Feb. Board meeting regarding maintenance problems. |
-| 11 | 5 | 2/12/new Date().getFullYear() | 7/8/new Date().getFullYear() | Terry | Need architectural app. from 196{ifThen(home_or_townhome === "true", " Windmill Lane ", "")} for approval of window covering on west side of house and of new tree on east side. |
-| 12 | 5 | 3/11/new Date().getFullYear() | 8/15/new Date().getFullYear() | Tom | Work with Dave on irrigation pipes repairs. |
-| 13 | 5 | 4/8/new Date().getFullYear() | 7/8/new Date().getFullYear() | {arc_abbrev} | Need {arc_abbrev} application from 202{ifThen(home_or_townhome === "true", " Woodland Lane ", "")} for new picket fence. |
-| 14 | 6 | 5/13/new Date().getFullYear() | 9/9/new Date().getFullYear() | Terry | Prep for reserves study from DRE-registered assets inventory. |
-| 15 | 6 | 5/14/new Date().getFullYear() | 5/17/new Date().getFullYear() | Terry | Light #34 out. Replace bulb. |
-| 16 | 7 | 11/23/new Date().getFullYear() | 6/1/new Date().getFullYear() | {arc_abbrev} | Ensure 430{ifThen(home_or_townhome === "true", " Woodland Lane ", "")} deck and concrete have been trimmed back to be in compliance with architectural standards. |
-| 17 | 7 | 5/13/new Date().getFullYear() | 7/1/new Date().getFullYear() | Tom | Complete draft #2 of Directors' Handbook. |
-| 18 | 8 | 4/8/new Date().getFullYear() | 5/31/new Date().getFullYear() | {arc_abbrev} | 266{ifThen(home_or_townhome === "true", " Windmill Lane ", "")} notified to bring property within compliance (regarding misc. storage on doorstep) by May 31. Follow-up then. |
+| 1 | 3 | 5/13/${new Date().getFullYear()} | 6/15/{new Date().getFullYear()} | Terry | Have exterior light fixtures and electrical boxes painted |
+| 2 | 3 | 5/13/{new Date().getFullYear()} | 6/15/{new Date().getFullYear()} | Jim & Kevin | Locate source of replacement mailboxes to fit current mailbox standards. |
+| 3 | 3 | 3/3/{new Date().getFullYear()} | 5/31/{new Date().getFullYear()} | Terry | Tom still has not received yellow copies of homeowner “condition-correction” notices from last walk-through of March 3rd. Please re-verify conditions and send. |
+| 4 | 4 | 5/13/{new Date().getFullYear()} | 5/22/{new Date().getFullYear()} | Terry | Send "Final notice to correct condition" to 417{ifThen(home_or_townhome === true, " Windmill Lane", "")} |
+| 5 | 4 | 5/13/{new Date().getFullYear()} | 7/8/{new Date().getFullYear()} | Terry | Establish new reserves accounts for: mailbox standard staining & replacement, mailbox painting & replacement, lamp post & electrical box painting, financial review every 4 years. |
+| 6 | 4 | 5/13/{new Date().getFullYear()} | 7/8/{new Date().getFullYear()} | Terry | Establish budget expense account for {ifThen(zip >= 94000 && zip <= 95500, "ECHO", "CAI")} seminars and publications. |
+| 7 | 4 | 5/13/{new Date().getFullYear()} | 6/15/{new Date().getFullYear()} | Tom | Research authority and restrictions for special assessments. |
+| 8 | 5 | | {mo_budget_start} /8/{new Date().getFullYear()} | Terry | First budget draft due at Board meeting. |
+| 9 | 5 | 4/8/{new Date().getFullYear()} | 7/8/{new Date().getFullYear()} | Terry | Need architectural app. from 143{ifThen(home_or_townhome === "true", " Wildflower Lane", "")} for rear sunscreen. |
+| 10 | 5 | 2/11/{new Date().getFullYear()} | 5/31/{new Date().getFullYear()} | Terry | Tom still has not received yellow copy of notice to 236{ifThen(home_or_townhome === "true", " Windmill Lane", "")} requested at Feb. Board meeting regarding maintenance problems. |
+| 11 | 5 | 2/12/{new Date().getFullYear()} | 7/8/{new Date().getFullYear()} | Terry | Need architectural app. from 196{ifThen(home_or_townhome === "true", " Windmill Lane ", "")} for approval of window covering on west side of house and of new tree on east side. |
+| 12 | 5 | 3/11/{new Date().getFullYear()} | 8/15/{new Date().getFullYear()} | Tom | Work with Dave on irrigation pipes repairs. |
+| 13 | 5 | 4/8/{new Date().getFullYear()} | 7/8/{new Date().getFullYear()} | {arc_abbrev} | Need {arc_abbrev} application from 202{ifThen(home_or_townhome === "true", " Woodland Lane ", "")} for new picket fence. |
+| 14 | 6 | 5/13/{new Date().getFullYear()} | 9/9/{new Date().getFullYear()} | Terry | Prep for reserves study from DRE-registered assets inventory. |
+| 15 | 6 | 5/14/{new Date().getFullYear()} | 5/17/{new Date().getFullYear()} | Terry | Light #34 out. Replace bulb. |
+| 16 | 7 | 11/23/{new Date().getFullYear()} | 6/1/{new Date().getFullYear()} | {arc_abbrev} | Ensure 430{ifThen(home_or_townhome === "true", " Woodland Lane ", "")} deck and concrete have been trimmed back to be in compliance with architectural standards. |
+| 17 | 7 | 5/13/{new Date().getFullYear()} | 7/1/{new Date().getFullYear()} | Tom | Complete draft #2 of Directors' Handbook. |
+| 18 | 8 | 4/8/{new Date().getFullYear()} | 5/31/{new Date().getFullYear()} | {arc_abbrev} | 266{ifThen(home_or_townhome === "true", " Windmill Lane ", "")} notified to bring property within compliance (regarding misc. storage on doorstep) by May 31. Follow-up then. |
 | | | | | | |
 | | | | | | ***Standing*** |
-| 19 | 3 | 12/12/new Date().getFullYear() | 1 wk prior to ea. mtg. | Terry | Need to deliver board packets by weekend prior to meetings. |
+| 19 | 3 | 12/12/{new Date().getFullYear()} | 1 wk prior to ea. mtg. | Terry | Need to deliver board packets by weekend prior to meetings. |
 | 20 | 5 | | as needed | Terry | Follow-up on at least 60-day basis for all unanswered demand/request letters. |
-| 21 | 5 | 12/12/new Date().getFullYear() | monthly | Terry + G&M Comtee. | Walk-through inspection of neighborhood |
+| 21 | 5 | 12/12/{new Date().getFullYear()} | monthly | Terry + G&M Comtee. | Walk-through inspection of neighborhood |
 | | | | | | |
 | | | | | | ***Completed*** |
-| 22 | 5 | 3/3/new Date().getFullYear() | 5/13/new Date().getFullYear() | Terry | Deck constructed without {arc_abbrev} application. Get {arc_abbrev} application from 340{ifThen(dwelling_type === "home" || dwelling_type === "townhome", " Windmill Lane", "")} . |
-| 23 | 5 | 3/3/new Date().getFullYear() | 3/10/new Date().getFullYear() | Terry | Lamps 28, 29, 34 out. Replace bulbs. |
-| 24 | 3 | 3/3/new Date().getFullYear() | 5/1/new Date().getFullYear() | Terry | Dead plants at 147{ifThen(home_or_townhome === "true", " Wildflower Lane ", "")} still not removed or replaced. Send notice if not corrected by 5/31. |
-| 24 | 3 | 3/3/new Date().getFullYear() | 5/1/new Date().getFullYear() | Terry | Dead plants at 147{ifThen(home_or_townhome === "true", " Wildflower Lane ", "")} still not removed or replaced. Send notice if not corrected by 5/31. |
+| 22 | 5 | 3/3/{new Date().getFullYear()} | 5/13/{new Date().getFullYear()} | Terry | Deck constructed without {arc_abbrev} application. Get {arc_abbrev} application from 340{ifThen(dwelling_type === "home" || dwelling_type === "townhome", " Windmill Lane", "")} . |
+| 23 | 5 | 3/3/{new Date().getFullYear()} | 3/10/{new Date().getFullYear()} | Terry | Lamps 28, 29, 34 out. Replace bulbs. |
+| 24 | 3 | 3/3/{new Date().getFullYear()} | 5/1/{new Date().getFullYear()} | Terry | Dead plants at 147{ifThen(home_or_townhome === "true", " Wildflower Lane ", "")} still not removed or replaced. Send notice if not corrected by 5/31. |
+| 24 | 3 | 3/3/{new Date().getFullYear()} | 5/1/{new Date().getFullYear()} | Terry | Dead plants at 147{ifThen(home_or_townhome === "true", " Wildflower Lane ", "")} still not removed or replaced. Send notice if not corrected by 5/31. |
 
 ## Our Annual Meeting and Elections
 
