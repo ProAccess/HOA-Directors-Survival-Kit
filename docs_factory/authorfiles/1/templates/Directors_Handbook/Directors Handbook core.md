@@ -1,7 +1,9 @@
 {requireOnce("calculated_values.md")}
 
 ## {formal_name}
-
+{name_first}
+{requireFieldLength(name_first, 2, "First name is a required field.")}
+{requireFieldLength(name_first, 10, "First name is really a required field.")}
 ##### You are an author of this handbook
 
 This is a living document. So that we can build upon what we’ve learned rather than keep reinventing the wheel, as a Board member you are encouraged to write-in additions and changes as you learn new lessons. Periodically, please give a copy of your suggested changes to the President or other designated editor for consideration of integrating into an updated version of this document. Text for this handbook is in a computer file so it is easily changed.

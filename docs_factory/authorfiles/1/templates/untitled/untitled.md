@@ -1,4 +1,5 @@
 # Your Markdown text here...
+{requireFieldLength(name_first, 2, "First name is a required field.")}
 
 What you enter here as *Markdown* text will appear in the *Preview* pane on the right, formatted almost as it will appear when published. You will see a more precise representation of how your document will appear when you test your template using the *Test Publish* tab above.
 

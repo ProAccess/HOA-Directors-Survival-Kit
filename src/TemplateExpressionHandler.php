@@ -312,6 +312,54 @@ class TemplateExpressionHandler
         );
         $this->availableFunctions[] = 'valueExists';
 
+        // requireFieldLength function - validation: returns error message if field value is too short
+        // Usage: requireFieldLength(fieldValue, minLength, "error message")
+        // Example: requireFieldLength(city, 2, "Please enter the city name.")
+        // Returns empty string if valid, error message if invalid
+        $this->expressionLanguage->register(
+            'requireFieldLength',
+            function ($value, $minLength, $errorMessage) {
+                return sprintf('requireFieldLength(%s, %s, %s)', $value, $minLength, $errorMessage);
+            },
+            function ($arguments, $value, $minLength, $errorMessage = "This field is required.") {
+                $strValue = (string)$value;
+                return strlen($strValue) >= $minLength ? '' : $errorMessage;
+            }
+        );
+        $this->availableFunctions[] = 'requireFieldLength';
+
+        // requireFieldMin function - validation: returns error message if numeric value is too small
+        // Usage: requireFieldMin(fieldValue, minValue, "error message")
+        // Example: requireFieldMin(num_directors, 3, "A minimum of 3 directors is required.")
+        // Returns empty string if valid, error message if invalid
+        $this->expressionLanguage->register(
+            'requireFieldMin',
+            function ($value, $minValue, $errorMessage) {
+                return sprintf('requireFieldMin(%s, %s, %s)', $value, $minValue, $errorMessage);
+            },
+            function ($arguments, $value, $minValue, $errorMessage = "Value is below the minimum.") {
+                $numValue = is_numeric($value) ? (float)$value : 0;
+                return $numValue >= $minValue ? '' : $errorMessage;
+            }
+        );
+        $this->availableFunctions[] = 'requireFieldMin';
+
+        // requireFieldRange function - validation: returns error message if numeric value is out of range
+        // Usage: requireFieldRange(fieldValue, minValue, maxValue, "error message")
+        // Example: requireFieldRange(num_homes, 2, 10000, "Not within required range.")
+        // Returns empty string if valid, error message if invalid
+        $this->expressionLanguage->register(
+            'requireFieldRange',
+            function ($value, $minValue, $maxValue, $errorMessage) {
+                return sprintf('requireFieldRange(%s, %s, %s, %s)', $value, $minValue, $maxValue, $errorMessage);
+            },
+            function ($arguments, $value, $minValue, $maxValue, $errorMessage = "Value is out of range.") {
+                $numValue = is_numeric($value) ? (float)$value : 0;
+                return ($numValue >= $minValue && $numValue <= $maxValue) ? '' : $errorMessage;
+            }
+        );
+        $this->availableFunctions[] = 'requireFieldRange';
+
         // ifThen function - clean conditional logic without ternary operator syntax issues
         // Usage: ifThen(condition, valueIfTrue, valueIfFalse = "")
         // Example: ifThen(zip > 94000, "Northern CA", "Southern CA")

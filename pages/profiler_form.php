@@ -6492,6 +6492,21 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // Apply quote tolerance preprocessing
             expression = makeQuoteTolerant(expression, templateData);
 
+            // 🛡️ FORMATTER-PROOF: Build variable declarations separately to avoid template literal corruption
+            // Create const declarations for all profile fields (e.g., "const city = data.city;")
+            const variableDeclarations = Object.keys(templateData)
+                .filter(key => {
+                    const value = templateData[key];
+                    // Exclude variables already destructured in the function
+                    if (key === 'association' || key === 'board' || key === 'meeting') {
+                        return false;
+                    }
+                    // Include if it's a primitive value (string, number, boolean) or a simple object
+                    return value !== null && value !== undefined && /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(key);
+                })
+                .map(key => 'const ' + key + ' = data.' + key + ';')
+                .join('\n                ');
+
             // Create evaluation context with all template functions
             const evalFunction = new Function('data', `
                 const {
@@ -6500,24 +6515,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     meeting = {}
                 } = data;
                 
-                ${Object.keys(templateData)
-                    .filter(key => {
-                        const value = templateData[key];
-                        // Exclude variables already destructured above
-                        if (key === 'association' || key === 'board' || key === 'meeting') {
-                            return false;
-                        }
-                        // Include if it's a primitive value (string, number, boolean) or a simple object
-                        return value !== null && value !== undefined && /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(key);
-                    })
-                    .map(key => `
-                const $ {
-                    key
-                } = data.$ {
-                    key
-                };
-                `)
-                    .join('\n                ')}
+                ${variableDeclarations}
                 
                 // Include all template functions
                 function upperCase(text) {
@@ -6692,6 +6690,24 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     const monthLower = String(month).toLowerCase().trim();
                     const index = months.indexOf(monthLower);
                     return index !== -1 ? index + 1 : null;
+                }
+                
+                // Validation functions for form errCheck
+                function requireFieldLength(fieldValue, minsize, emsg = "This field is required.") {
+                    const value = fieldValue || "";
+                    return String(value).length >= minsize ? "" : emsg;
+                }
+                
+                function requireFieldMin(fieldValue, minval, emsg = "This value must be at least " + minval + ".") {
+                    const value = fieldValue || "";
+                    const numValue = Number(value);
+                    return (value && !isNaN(numValue) && numValue >= minval) ? "" : emsg;
+                }
+                
+                function requireFieldRange(fieldValue, minval, maxval, emsg = "This value must be between " + minval + " and " + maxval + ".") {
+                    const value = fieldValue || "";
+                    const numValue = Number(value);
+                    return (value && !isNaN(numValue) && numValue >= minval && numValue <= maxval) ? "" : emsg;
                 }
                 
                 return ${expression};
@@ -9665,6 +9681,40 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
 
         //=============== Code to add functions to expressions to be evaluated ======================
+        // 
+        // 🚨 CRITICAL: MULTI-LOCATION FUNCTION MAINTENANCE
+        // ============================================================================
+        // When adding or modifying template functions, you MUST update ALL THREE locations:
+        // 
+        // 1️⃣ SYMFONY (PRIMARY EVALUATION) - src/TemplateExpressionHandler.php
+        //    Location: registerCustomFunctions() method
+        //    Purpose: Primary evaluation engine with superior error messages
+        //    Example:
+        //    $this->expressionLanguage->register('functionName',
+        //        function ($params) { return sprintf('functionName(%s)', $params); },
+        //        function ($arguments, $params) { return $this->functionName($params); }
+        //    );
+        //
+        // 2️⃣ JAVASCRIPT FALLBACK - profiler_form.php (this file, below at ~line 9970)
+        //    Location: JavaScript FALLBACK FUNCTIONS section
+        //    Purpose: Emergency fallback when Symfony evaluation fails
+        //    Example:
+        //    function functionName(params) {
+        //        // Implementation matching Symfony behavior
+        //    }
+        //
+        // 3️⃣ INSERTION MENU - profiler_form.php (this file, _functions array below)
+        //    Location: const _functions array (this section)
+        //    Purpose: Shows function in Template Helper insertion menu
+        //    Format: ['{functionName(params)}', 'Description and usage example']
+        //
+        // ⚠️ VALIDATION FUNCTIONS SPECIAL NOTE:
+        // For validation functions (requireFieldLength, requireFieldMin, requireFieldRange):
+        // - They accept FIELD VALUES directly (not field names)
+        // - Used in errCheck field of formfields.json
+        // - Example: {requireFieldLength(city, 2, "Please enter city")}
+        //   NOT: {requireFieldLength("city", 2, "Please enter city")}
+        // ============================================================================
 
         const _functions = [
             ['{ifThen(condition, "Text_if_true", "Text_if_false")}', 'Conditional text. If condition evaluates to true, returns first text; if false, returns second text. The third parameter is optional (defaults to empty string). E.g., {ifThen(state_abbr == "CA", "the Davis-Stirling Act", "our state regulations governing residential common interest developments")} or simply {ifThen(has_pool, "Pool maintenance is required")} for true-only conditions.'],
@@ -9673,6 +9723,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             ['{require("filename")}', 'Includes the contents of a file at this location. Always includes even if duplicate. Shows ERROR if file not found. E.g., require("required_section.md")'],
             ['{requireOnce("filename")}', 'Includes the contents of a file only once per evaluation. If already included, skips silently. Shows ERROR if file not found. Best for critical dependencies. E.g., requireOnce("essential_values.md")'],
             ['{let("variable_name", value)}', 'Creates a runtime variable for use in subsequent expressions. Returns empty string (no inline output). E.g., {let("total_dues_income", num_homes * dues_monthly * 12)} creates variable for use as {total_dues_income}.'],
+            ['{requireFieldLength(fieldname, minimum_length, "error message")}', 'Validation function that returns an error message if the field value is shorter than the minimum length. Returns empty string if valid. Used in errCheck field. Pass the field value directly (no quotes). E.g., {requireFieldLength(city, 2, "Please enter the city name.")}'],
+            ['{requireFieldMin(fieldname, minimum_value, "error message")}', 'Validation function that returns an error message if the numeric field value is below the minimum. Returns empty string if valid. Used in errCheck field. Pass the field value directly (no quotes). E.g., {requireFieldMin(num_directors, 3, "A minimum of 3 directors is required.")}'],
+            ['{requireFieldRange(fieldname, min_value, max_value, "error message")}', 'Validation function that returns an error message if the numeric field value is outside the range. Returns empty string if valid. Used in errCheck field. Pass the field value directly (no quotes). E.g., {requireFieldRange(num_homes, 2, 10000, "Not within required range.")}'],
             ['{commafy(number)}', 'Formats a number with thousand separators. E.g., {commafy(1170000)} displays as "1,170,000". Useful for financial values.'],
             ['{monthify(n, true)}', 'Normalizes a number to a valid month (1-12) using modulo arithmetic, with optional spelling. Default returns month number; pass true to get month name spelled out. Handles negatives and overflow. E.g., {monthify(14)} returns 2 (February as number), {monthify(14, true)} returns "February", {monthify(-2)} returns 10 (October as number).'],
             ['{monthNum("month")}', 'Converts a month name to its corresponding number (1-12). Case-insensitive. E.g., {monthNum("June")} returns 6, {monthNum("december")} returns 12. Returns 0 if month name is invalid.'],
@@ -9694,6 +9747,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // evaluation fails. They use modern syntax (field values, not field names).
         // PRIMARY EVALUATION: Symfony ExpressionLanguage (PHP) - full features
         // FALLBACK EVALUATION: JavaScript (below) - simplified implementations
+        // 
+        // 🚨 CRITICAL: MULTI-LOCATION FUNCTION MAINTENANCE
+        // When adding or modifying functions here, ALSO update:
+        // 1️⃣ src/TemplateExpressionHandler.php (Symfony primary evaluation)
+        // 2️⃣ const _functions array above (~line 9669) (insertion menu)
+        // See detailed instructions in comment block above _functions array
         // ============================================================================
 
         function valueExists(value) { // SIMPLIFIED FALLBACK: Check if value exists directly
@@ -9965,40 +10024,41 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
         }
 
-        function requireFieldLength(fldname, minsize, emsg) { // Check if entry in specified field at least this long
+        function requireFieldLength(fieldValue, minsize, emsg) { // Check if field value is at least this long
             if (emsg === undefined) {
                 emsg = "This field is required.";
             }
-            try {
-                result = fields[fldname].value;
-            } catch (e) {
-                result = "";
-            }
-            if (result && result.length >= minsize) { // If field exists and is of minimum size
+            // Field value is passed directly (not field name)
+            const value = fieldValue || "";
+            if (value.length >= minsize) { // If value exists and is of minimum size
                 return ""; // Return no error message
             } else {
                 return emsg; // Return error message
             }
         }
 
-        function requireFieldMin(fldname, minval, emsg) { // Check if number in specified field at least this value
+        function requireFieldMin(fieldValue, minval, emsg) { // Check if numeric field value is at least this value
             if (emsg === undefined) {
                 emsg = "This value must be at least " + minval + ".";
             }
-            result = fields[fldname].value ?? "";
-            if (result && Number(result) >= minval) { // If field exists and is of minimum size
+            // Field value is passed directly (not field name)
+            const value = fieldValue || "";
+            const numValue = Number(value);
+            if (value && !isNaN(numValue) && numValue >= minval) { // If value exists and is of minimum size
                 return ""; // Return no error message
             } else {
                 return emsg; // Return error message
             }
         }
 
-        function requireFieldRange(fldname, minval, maxval, emsg) { // Check if number within limits
+        function requireFieldRange(fieldValue, minval, maxval, emsg) { // Check if numeric field value is within limits
             if (emsg === undefined) {
                 emsg = "This value must be between " + minval + " and " + maxval + ".";
             }
-            result = fields[fldname].value ?? "";
-            if (result && Number(result) >= minval && Number(result) <= maxval) { // If field exists and is of minimum size
+            // Field value is passed directly (not field name)
+            const value = fieldValue || "";
+            const numValue = Number(value);
+            if (value && !isNaN(numValue) && numValue >= minval && numValue <= maxval) { // If value exists and is within range
                 return ""; // Return no error message
             } else {
                 return emsg; // Return error message
