@@ -15,6 +15,7 @@ $dlg_width_normal = "600px";    // For nominal messaging
 define('MAX_FILE_SIZE_MB', 5);
 $max_file_size_bytes = constant('MAX_FILE_SIZE_MB') * 1024 * 1024; // Maximum file size in bytes (5 MB)
 $max_expression_size = 1000; // Maximum size of expressions in characters
+$max_doc_eval_time_secs = 240; // Maximum time to evaluate document expressions in seconds (4 minutes)
 $auto_save_interval_mins = 0; // Auto-save interval in minutes; 0 to disable
 
 $template_hoainfo_simple = "{formal_name}; {assn_type} association with {num_homes} {dwelling_type}s; {num_directors} directors";

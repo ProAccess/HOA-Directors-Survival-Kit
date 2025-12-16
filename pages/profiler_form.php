@@ -139,6 +139,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // Logging configuration
             debug: <?php echo json_encode($debug); ?>,
             verbose: <?php echo json_encode($verbose ?? false); ?>,
+            // Template evaluation configuration
+            maxDocEvalTimeSecs: <?php echo $max_doc_eval_time_secs; ?>, // Maximum time for document expression evaluation
             // Session variables exposed to JavaScript
             session: {
                 isLoggedIn: <?php echo json_encode(isset($_SESSION['login']) && $_SESSION['login'] == true); ?>,
@@ -739,23 +741,26 @@ $templateExpressionHandler = new TemplateExpressionHandler();
          * @param {string} type - Alert type: 'error', 'warning', 'success', 'info' (optional if using options object)
          */
         function showAlert(messageOrOptions, title = 'Alert', type = 'info') {
-            let message, alertTitle, alertType;
+            let message, alertTitle, alertType, callback;
 
             // Handle both string and object parameters for flexibility
             if (typeof messageOrOptions === 'object') {
                 message = messageOrOptions.message;
                 alertTitle = messageOrOptions.title || title;
                 alertType = messageOrOptions.type || type;
+                callback = messageOrOptions.callback; // Extract callback if provided
             } else {
                 message = messageOrOptions;
                 alertTitle = title;
                 alertType = type;
+                callback = null;
             }
 
             console.log('showAlert called with:', {
                 message,
                 title: alertTitle,
-                type: alertType
+                type: alertType,
+                hasCallback: !!callback
             });
 
             // Debounce mechanism - prevent duplicate alerts within 500ms
@@ -772,63 +777,48 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             const existingDialogs = document.querySelectorAll('.modal, .non-modal-dialog');
             console.log('Existing dialogs before creating alert:', existingDialogs.length);
 
-            // Icon mapping for different alert types
-            const iconMap = {
-                'error': 'fas fa-exclamation-triangle text-danger',
-                'warning': 'fas fa-exclamation-triangle text-warning',
-                'success': 'fas fa-check-circle text-success',
-                'info': 'fas fa-info-circle text-info'
-            };
-
-            const icon = iconMap[alertType] || iconMap['info'];
-
+            // Simple content without duplicate header/icons
             const alertContent = `
-                <div class="alert-header d-flex align-items-center mb-3">
-                    <i class="${icon}" style="font-size: 1.5em; margin-right: 10px;"></i>
-                    <span style="font-weight: bold; font-size: 1.1em;">${alertTitle}</span>
-                </div>
-                <div class="alert-message">
+                <div class="alert-message" style="padding: 15px 0;">
                     ${message}
                 </div>
             `;
+
+            // Create a temporary close function that handles callback
+            const closeHandlerName = `_alertClose_${Date.now()}`;
+            window[closeHandlerName] = async function() {
+                console.log('Alert OK clicked');
+                closeAlertDialog();
+
+                // Call callback if provided (support async callbacks)
+                if (typeof callback === 'function') {
+                    console.log('Calling alert callback');
+                    try {
+                        await callback();
+                        console.log('✅ Alert callback completed');
+                    } catch (error) {
+                        console.error('❌ Alert callback error:', error);
+                    }
+                }
+
+                // Clean up temporary function
+                delete window[closeHandlerName];
+            };
 
             const alertOptions = {
                 title: alertTitle,
                 dialogMsg: alertContent,
                 modal: true,
-                buttons: alertType === 'success' ? [] : [{
-                    text: 'Close',
+                buttons: [{
+                    text: 'OK',
                     class: 'btn btn-primary',
-                    onclick: 'closeAlertDialog()'
+                    onclick: `${closeHandlerName}()`
                 }]
             };
 
             showDialog(alertOptions);
 
-            // Auto-dismiss success messages with fade-out animation
-            if (alertType === 'success') {
-                setTimeout(() => {
-                    console.log('Auto-dismissing success alert with fade-out after 3 seconds');
-                    // Target the modal dialog specifically by ID
-                    const dialogElement = document.getElementById('modal_dialog');
-                    if (dialogElement) {
-                        console.log('Found success dialog element, starting fade-out');
-                        // Add fade-out effect
-                        dialogElement.style.transition = 'opacity 1s ease-out';
-                        dialogElement.style.opacity = '0';
-
-                        // Remove dialog after fade completes
-                        setTimeout(() => {
-                            console.log('Fade-out complete, closing dialog');
-                            closeAlertDialog();
-                        }, 1000);
-                    } else {
-                        console.warn('Success dialog element not found, using fallback close');
-                        // Fallback if element not found
-                        closeAlertDialog();
-                    }
-                }, 2000);
-            }
+            // NO auto-dismiss for any alert type - user must click OK
         }
 
         /**
@@ -6378,6 +6368,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 // For checkbox fields, preserve the options object
                 const flattenedData = {};
                 for (const key in dataToUse) {
+                    // 🚨 CRITICAL: Skip runtime variables created by let() expressions
+                    // They're sent separately via runtimeVariables param to prevent infinite loop
+                    if (window._symphonyRuntimeVars && key in window._symphonyRuntimeVars) {
+                        continue; // Skip - this is a runtime var, not profile data
+                    }
+
                     if (dataToUse[key] && typeof dataToUse[key] === 'object' && 'value' in dataToUse[key]) {
                         // Check if this is a CHECKBOX field with options (not select/radio)
                         if (dataToUse[key].type === 'checkbox' && dataToUse[key].options && typeof dataToUse[key].options === 'object') {
@@ -6393,6 +6389,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     } else {
                         flattenedData[key] = dataToUse[key];
                     }
+                }
+
+                if (skippedRuntimeVars > 0) {
+                    Logger.debug(`🔥 FILTERED OUT ${skippedRuntimeVars} runtime vars from flattenedData to prevent loop`);
                 }
 
                 Logger.debug('🔍 FLATTENED DATA: Has mg_type:', 'mg_type' in flattenedData);
@@ -6428,9 +6428,32 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         if (response.runtimeVariables) {
                             window._symphonyRuntimeVars = response.runtimeVariables;
                             Logger.debug(`📥 Updated runtime variables from Symfony:`, Object.keys(window._symphonyRuntimeVars));
+
+                            // ✅ Merge runtime variables into window.fields for JavaScript evaluation
+                            // NOW SAFE: Runtime vars are filtered out when building flattenedData for Symfony
+                            // So they won't create a feedback loop, but JavaScript still has access
+                            if (!window.fields) {
+                                window.fields = {};
+                            }
+                            for (const varName in response.runtimeVariables) {
+                                // Only merge if this variable is NOT already in fields (prevents re-merging 277 times!)
+                                if (!(varName in window.fields)) {
+                                    window.fields[varName] = {
+                                        value: response.runtimeVariables[varName]
+                                    };
+                                    Logger.debug(`  ✅ Merged NEW runtime var into fields: ${varName} = ${response.runtimeVariables[varName]}`);
+                                }
+                            }
                         }
 
                         if (response.success && response.errorCount === 0) {
+                            // Ensure processedContent exists before trying to use it
+                            if (!response.processedContent) {
+                                console.warn(`⚠️ Symfony response missing processedContent:`, response);
+                                reject(new Error('Symfony response missing processedContent'));
+                                return;
+                            }
+
                             resolve({
                                 result: response.processedContent.replace(/^\{|\}$/g, ''), // Remove wrapper braces
                                 method: 'symfony'
@@ -6489,8 +6512,18 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // Helper function for JavaScript evaluation fallback
         function evaluateWithJavaScript(expression, templateData) {
             const evalId = Date.now() + Math.random();
+
+            // 🔧 CRITICAL FIX: Strip outer {} braces if present
+            // Expression might come wrapped from evalExpressions: "{expression}"
+            // Need to unwrap for JavaScript Function constructor to work correctly
+            let unwrappedExpression = expression.trim();
+            if (unwrappedExpression.startsWith('{') && unwrappedExpression.endsWith('}')) {
+                unwrappedExpression = unwrappedExpression.slice(1, -1).trim();
+                console.log(`🔧 Unwrapped expression: "${expression}" → "${unwrappedExpression}"`);
+            }
+
             // Apply quote tolerance preprocessing
-            expression = makeQuoteTolerant(expression, templateData);
+            unwrappedExpression = makeQuoteTolerant(unwrappedExpression, templateData);
 
             // 🛡️ FORMATTER-PROOF: Build variable declarations separately to avoid template literal corruption
             // Create const declarations for all profile fields (e.g., "const city = data.city;")
@@ -6710,7 +6743,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     return (value && !isNaN(numValue) && numValue >= minval && numValue <= maxval) ? "" : emsg;
                 }
                 
-                return ${expression};
+                return ${unwrappedExpression};
             `);
 
             try {
@@ -6718,19 +6751,19 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                 // 🚨 CRITICAL: Check for undefined results that indicate missing variables
                 if (result === undefined) {
-                    const undefinedVariableError = new Error(`Variable not found in expression: "${Logger.truncate(expression)}". Check that all variable names are spelled correctly and exist in your profile.`);
-                    Logger.debug(`❌ JS Eval ${evalId}: Undefined variable in "${Logger.truncate(expression)}" → "${Logger.truncate(undefinedVariableError.message)}"`);
+                    const undefinedVariableError = new Error(`Variable not found in expression: "${Logger.truncate(unwrappedExpression)}". Check that all variable names are spelled correctly and exist in your profile.`);
+                    Logger.debug(`❌ JS Eval ${evalId}: Undefined variable in "${Logger.truncate(unwrappedExpression)}" → "${Logger.truncate(undefinedVariableError.message)}"`);
                     throw undefinedVariableError;
                 }
 
                 // Only log successful evaluations when verbose is enabled
                 if (window.HOA_CONFIG?.verbose) {
-                    Logger.debug(`✅ JS Eval ${evalId}: Success for "${expression}" → "${result}" (type: ${typeof result})`);
+                    Logger.debug(`✅ JS Eval ${evalId}: Success for "${unwrappedExpression}" → "${result}" (type: ${typeof result})`);
                     Logger.debug(`🔍 JS Eval ${evalId}: Template data keys:`, Object.keys(templateData));
                 }
                 return result;
             } catch (error) {
-                Logger.debug(`❌ JS Eval ${evalId}: Error for "${Logger.truncate(expression)}" → "${Logger.truncate(error.message)}"`);
+                Logger.debug(`❌ JS Eval ${evalId}: Error for "${Logger.truncate(unwrappedExpression)}" → "${Logger.truncate(error.message)}"`);
                 throw error;
             }
         }
@@ -6825,7 +6858,31 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         async function evalExpressions(fld, itemBeingChecked, text, live = false) {
             text = text ?? ""; // Ensure text exists
 
-            Logger.debug(`🔍 UNIFIED EVALUATION DEBUG: Processing text of length ${text.length}`);
+            // 🚨 INFINITE LOOP DETECTOR: Track evaluation calls to detect runaway recursion
+            // ALWAYS reset timer for each new evaluation (prevents stale timestamp)
+            if (!window._evalCallCount || window._evalCallCount === 0) {
+                window._evalCallCount = 0;
+                window._evalCallStartTime = Date.now();
+            }
+            window._evalCallCount++;
+
+            const MAX_EVAL_CALLS = 50; // Maximum evaluations before breaking infinite loop
+            const MAX_EVAL_TIME = (window.HOA_CONFIG?.maxDocEvalTimeSecs || 240) * 1000; // Convert seconds to milliseconds
+
+            if (window._evalCallCount > MAX_EVAL_CALLS) {
+                console.error(`🚨 INFINITE LOOP DETECTED: evalExpressions called ${window._evalCallCount} times!`);
+                console.error(`🚨 Breaking infinite loop. This is likely due to let() expressions triggering re-evaluation.`);
+                window._evalCallCount = 0; // Reset for next test
+                throw new Error(`Infinite evaluation loop detected after ${MAX_EVAL_CALLS} calls. Check let() expressions in calculated_values.md.`);
+            }
+
+            if (Date.now() - window._evalCallStartTime > MAX_EVAL_TIME) {
+                console.error(`🚨 TIMEOUT: Evaluation took longer than ${MAX_EVAL_TIME}ms`);
+                window._evalCallCount = 0;
+                throw new Error(`Evaluation timeout after ${MAX_EVAL_TIME}ms`);
+            }
+
+            Logger.debug(`🔍 UNIFIED EVALUATION DEBUG: Processing text of length ${text.length} (call #${window._evalCallCount})`);
             console.log(`🔍 First 200 chars: "${text.substring(0, 200)}..."`);
             console.log(`🔍 Contains curly braces: ${text.includes('{') ? 'YES' : 'NO'}`);
             if (text.includes('{')) {
@@ -6899,7 +6956,18 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         let braceCount = 1;
                         i++; // Move past the opening brace
 
-                        while (i < text.length && braceCount > 0) {
+                        // ⚠️ RUNAWAY EXPRESSION DETECTION: Limit scan to max_expression_size
+                        const maxScan = Math.min(text.length, startIndex + <?php echo $max_expression_size; ?>);
+
+                        while (i < maxScan && braceCount > 0) {
+                            const char = text[i];
+
+                            // Stop at newline (template expressions typically don't span multiple lines)
+                            // This helps catch malformed expressions early
+                            if (char === '\n' && braceCount > 0) {
+                                break; // Treat as unclosed if we hit newline before finding closing brace
+                            }
+
                             if (text[i] === '{') {
                                 braceCount++;
                             } else if (text[i] === '}') {
@@ -6923,6 +6991,42 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 full: fullMatch,
                                 expression: expression,
                                 index: startIndex
+                            });
+                        } else if (braceCount > 0) {
+                            // 🚨 BLOCKING ERROR: Unclosed expression (missing closing brace or exceeds size limit)
+                            // Show the FULL scanned text (up to maxScan or newline) so author can see where to add closing characters
+                            const malformedText = text.substring(startIndex, i);
+
+                            // Determine specific error message
+                            let errorMsg;
+                            const hitNewline = i < maxScan && text[i - 1] === '\n';
+                            if (hitNewline) {
+                                errorMsg = `Unclosed expression - missing closing brace '}' before line break`;
+                            } else if (i >= maxScan) {
+                                errorMsg = `Expression exceeds maximum size (${<?php echo $max_expression_size; ?>} characters) - likely missing closing brace '}'`;
+                            } else {
+                                errorMsg = `Unclosed expression - missing closing brace '}'`;
+                            }
+
+                            console.error(`🚨 ${errorMsg} at position ${startIndex}: "${malformedText}..."`);
+
+                            // Report as blocking error
+                            genErrNum++;
+                            genErrors.push({
+                                full: malformedText,
+                                expression: malformedText.substring(1),
+                                index: startIndex,
+                                error: errorMsg,
+                                isBlockingError: true,
+                                errorType: 'unclosed_expression',
+                                canAutoFix: false
+                            });
+
+                            debugLog.push({
+                                type: 'BLOCKING_ERROR',
+                                pos: startIndex,
+                                preview: malformedText,
+                                reason: errorMsg
                             });
                         }
                     } else {
@@ -7027,7 +7131,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                         // If we didn't find a closing brace (or hit newline/limit), this is an orphan
                         if (braceDepth > 0) {
-                            const orphanText = text.substring(i, Math.min(endPos, i + 200)); // Limit stored text to 200 chars for display
+                            // Show the FULL scanned text (up to maxScan or newline) so author can see where to add closing characters
+                            const orphanText = text.substring(i, endPos);
                             orphans.push({
                                 full: orphanText,
                                 expression: orphanText.substring(1), // Remove opening {
@@ -7075,6 +7180,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // 🔍 VALIDATE EXPRESSIONS FOR SYNTAX ERRORS
             // Check each expression for unmatched quotes, parentheses, etc.
             // Add syntax error markers for expressions that will fail to parse
+            // 🔧 SYNTAX CHECK DISABLED: The parenthesis/quote checker produces too many false positives
+            // when expressions use string concatenation with + operator (e.g., "text" + var + "more")
+            // The evaluator will catch real syntax errors anyway, so this pre-check is not needed.
+            /*
             for (const expr of allExpressions) {
                 if (expr.isSyntaxError) continue; // Already marked as syntax error
 
@@ -7123,6 +7232,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     console.log(`   Expression: "${expr.expression.substring(0, 80)}..."`);
                 }
             }
+            */
 
             window.evalExpressionsArray = [];
             for (const expr of allExpressions) {
@@ -7147,7 +7257,16 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
             Logger.debug(`✅ Built evalExpressionsArray with ${window.evalExpressionsArray.length} expressions (positions valid for original text)`);
 
-            // 🚨 BLOCKING ERROR DETECTION: Check for JavaScript code outside template braces
+            // � UPDATE UI: Show that we're checking for blocking errors
+            if (typeof window.updateCurrentExpressionDisplay === 'function') {
+                window.updateCurrentExpressionDisplay(
+                    'Scanning for blocking errors (JavaScript outside braces)...',
+                    0,
+                    window.evalExpressionsArray.length
+                );
+            }
+
+            // �🚨 BLOCKING ERROR DETECTION: Check for JavaScript code outside template braces
             // Scan the text between template expressions for common JavaScript patterns
             const javascriptPatterns = [{
                     pattern: /new\s+Date\s*\(\)/gi,
@@ -7176,6 +7295,37 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             ];
 
             let firstBlockingError = null;
+
+            /* DISABLED: Check text BEFORE the first expression
+            // Previous bug: only checked text between expressions, missing errors at start of file
+            if (window.evalExpressionsArray.length > 0) {
+                const firstExpr = window.evalExpressionsArray[0];
+                const textBeforeFirst = text.substring(0, firstExpr.startIndex);
+
+                if (textBeforeFirst.trim().length >= 3) {
+                    for (const {
+                            pattern,
+                            name
+                        }
+                        of javascriptPatterns) {
+                        const matches = textBeforeFirst.matchAll(pattern);
+                        for (const match of matches) {
+                            firstBlockingError = {
+                                position: match.index,
+                                code: match[0],
+                                pattern: name,
+                                contextBefore: text.substring(Math.max(0, match.index - 50), match.index),
+                                contextAfter: text.substring(match.index + match[0].length, Math.min(text.length, match.index + match[0].length + 50))
+                            };
+
+                            console.log(`🚨 BLOCKING ERROR FOUND: JavaScript "${match[0]}" outside braces at position ${match.index} (before first expression)`);
+                            console.log(`   Context: "...${text.substring(Math.max(0, match.index - 30), Math.min(text.length, match.index + match[0].length + 30))}..."`);
+                            break;
+                        }
+                        if (firstBlockingError) break;
+                    }
+                }
+            }
 
             // Check text between each expression for JavaScript patterns
             for (let i = 0; i < window.evalExpressionsArray.length && !firstBlockingError; i++) {
@@ -7212,13 +7362,25 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         console.log(`   Context: "...${text.substring(Math.max(0, absolutePos - 30), Math.min(text.length, absolutePos + match[0].length + 30))}..."`);
                         console.log(`🛑 STOPPING ERROR DETECTION - Blocking error must be fixed first`);
 
+                        // 🔄 UPDATE UI: Show the blocking error that was found
+                        if (typeof window.updateCurrentExpressionDisplay === 'function') {
+                            window.updateCurrentExpressionDisplay(
+                                `BLOCKING ERROR: ${match[0]} (not in braces)`,
+                                0,
+                                1
+                            );
+                        }
+
                         break; // Stop at first match
                     }
                     if (firstBlockingError) break; // Break outer loop too
                 }
             }
 
+            END OF DISABLED BLOCKING ERROR DETECTION CODE */
+
             // If blocking error found, clear evalExpressionsArray and add ONLY this error
+            /* DISABLED: firstBlockingError will always be null now
             if (firstBlockingError) {
                 console.log(`🚨 BLOCKING ERROR DETECTED - Clearing all other errors and showing only blocking error`);
 
@@ -7236,15 +7398,51 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     blockingErrorDetails: {
                         pattern: firstBlockingError.pattern,
                         suggestion: `Wrap in curly braces: {${firstBlockingError.code}}`
-                    }
+                    },
+                    expressionIndex: 0 // 🔑 ADD: Required for buildFixQueueFromEvaluation to find it
                 }];
 
-                // Set a flag that blocking error was found - stops further evaluation
+                // 🔑 CRITICAL FIX: Add blocking error to genErrors array so buildFixQueueFromEvaluation can find it
+                window.genErrNum = 1;
+                window.genErrors = [];
+                window.genErrors[1] = {
+                    error: `BLOCKING ERROR: JavaScript code "${firstBlockingError.code}" found outside template braces`,
+                    expression: firstBlockingError.code,
+                    expressionIndex: 0, // Points to evalExpressionsArray[0]
+                    isBlockingError: true,
+                    blockingReason: 'javascript_outside_braces'
+                };
+
+                // Set a flag that blocking error was found
                 window.hasBlockingError = true;
-                console.log(`✅ Set hasBlockingError flag - only 1 error will be shown`);
+                console.log(`✅ Set hasBlockingError flag - only blocking error will be shown`);
+
+                // 🚨 RETURN EARLY: Stop evaluation and show ONLY the blocking error
+                // User must fix this before other errors can be discovered (progressive error discovery)
+                console.log(`🛑 Returning early due to blocking error - evaluation stopped`);
+                return text; // Return original text unchanged - no expression evaluation performed
             } else {
                 window.hasBlockingError = false;
             }
+            END OF DISABLED firstBlockingError HANDLING */
+
+            // ✅ Blocking error detection disabled - focus on template expression errors only
+            window.hasBlockingError = false;
+
+            // ❌ DISABLED BLOCKING ERROR DETECTION - Code removed above (lines ~7201-7365)
+            // The blocking error detection for JavaScript patterns outside braces has been removed.
+            // REASON: Cannot determine where non-braced expressions end (e.g., "new Date().getFullYear()")
+            //         This created false blocking errors with no clear fix path for authors.
+            // DECISION: Focus only on errors within actual template expressions (starting with "{")
+            //           Authors will discover non-working code through testing.
+            // 
+            // PRESERVED PATTERN DEFINITIONS (for potential future use):
+            // - /new\s+Date\s*\(\)/gi - Detects: new Date()
+            // - /Math\.\w+/gi - Detects: Math.floor, Math.random, etc.
+            // - /\w+\s*\(\s*\)/g - Detects: Generic function calls like someFunction()
+            // - /\.getFullYear\s*\(\)/gi - Detects: .getFullYear()
+            // - /\.getMonth\s*\(\)/gi - Detects: .getMonth()
+            // - /\.getDate\s*\(\)/gi - Detects: .getDate()
 
             // Get template data
             const templateData = (typeof fields !== 'undefined' && fields !== null) ? fields : {};
@@ -7408,20 +7606,38 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // Get non-let() expressions for evaluation
             const nonLetExpressions = window.evalExpressionsArray.filter(e => !e.isLetExpression);
             Logger.debug(`📊 Will evaluate ${nonLetExpressions.length} non-let() expressions`);
+            console.log(`🔍 DIAGNOSTIC 1: About to process ${nonLetExpressions.length} non-let expressions`);
+            console.log(`🔍 DIAGNOSTIC 1a: First 3 non-let expressions:`, nonLetExpressions.slice(0, 3).map(e => ({
+                innerExpression: e.innerExpression?.substring(0, 50),
+                startIndex: e.startIndex,
+                isLetExpression: e.isLetExpression
+            })));
 
             // 🎯 PHASE 4: Evaluate remaining expressions (positions stay correct!)
             // Sort right-to-left for potential text replacement (though we don't replace during evaluation)
+            console.log(`🔍 DIAGNOSTIC 2: About to sort expressions`);
             const sortedNonLetExpressions = [...nonLetExpressions].sort((a, b) => b.startIndex - a.startIndex);
+            console.log(`🔍 DIAGNOSTIC 2a: Sorted ${sortedNonLetExpressions.length} expressions`);
+            console.log(`🔍 DIAGNOSTIC 2b: First 3 sorted expressions:`, sortedNonLetExpressions.slice(0, 3).map(e => ({
+                innerExpression: e.innerExpression?.substring(0, 50),
+                startIndex: e.startIndex
+            })));
 
             // 🚨 SAFETY LIMIT: For template testing with many errors, limit processing to prevent browser hang
+            console.log(`🔍 DIAGNOSTIC 3: About to apply limit check`);
             const MAX_EXPRESSIONS_TO_PROCESS = 400; // Process first 400 errors only - each makes async HTTP call
             const expressionsToProcess = sortedNonLetExpressions.slice(0, MAX_EXPRESSIONS_TO_PROCESS);
+            console.log(`🔍 DIAGNOSTIC 3a: Will process ${expressionsToProcess.length} expressions (limit: ${MAX_EXPRESSIONS_TO_PROCESS})`);
+            console.log(`🔍 DIAGNOSTIC 3b: expressionsToProcess is array:`, Array.isArray(expressionsToProcess));
+            console.log(`🔍 DIAGNOSTIC 3c: expressionsToProcess.length:`, expressionsToProcess.length);
 
             if (sortedNonLetExpressions.length > MAX_EXPRESSIONS_TO_PROCESS) {
                 console.warn(`⚠️ PERFORMANCE LIMIT: Processing only ${MAX_EXPRESSIONS_TO_PROCESS} of ${sortedNonLetExpressions.length} expressions to prevent browser hang`);
             }
 
+            console.log(`🔍 DIAGNOSTIC 4: About to enter FOR loop for ${expressionsToProcess.length} expressions`);
             for (let i = 0; i < expressionsToProcess.length; i++) {
+                console.log(`🔍 DIAGNOSTIC 4a: FOR loop iteration ${i + 1} of ${expressionsToProcess.length}`);
                 const storedExpr = expressionsToProcess[i]; // From evalExpressionsArray
 
                 // Progress indicator every 10 expressions
@@ -7429,7 +7645,16 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     Logger.debug(`📊 Processing expression ${i + 1} of ${expressionsToProcess.length}...`);
                 }
 
-                // 🔍 CHECK FOR PRE-DETECTED SYNTAX ERRORS
+                // � UPDATE UI: Show current expression being processed
+                if (typeof window.updateCurrentExpressionDisplay === 'function') {
+                    window.updateCurrentExpressionDisplay(
+                        storedExpr.innerExpression,
+                        i + 1,
+                        expressionsToProcess.length
+                    );
+                }
+
+                // �🔍 CHECK FOR PRE-DETECTED SYNTAX ERRORS
                 // If expression has syntax error, add to error queue immediately without trying to evaluate
                 if (storedExpr.hasSyntaxError) {
                     console.log(`🚨 Skipping evaluation of expression with syntax error: ${storedExpr.syntaxErrorType}`);
@@ -7939,7 +8164,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 console.warn("⚠️ window.evalExpressionsArray was undefined, initializing empty array");
             }
 
-            if (genErrNum > 0) {
+            // Process errors - handles both regular errors AND blocking errors
+            // Blocking errors are in evalExpressionsArray even when genErrNum is 0
+            if (genErrNum > 0 || (window.hasBlockingError && window.evalExpressionsArray.length > 0)) {
                 Logger.debug(`📋 Found.*evalExpressionsArray.length} total expressions from evalExpressions`);
                 console.log(`📋 Error details with position data:`, genErrors.slice(1));
 
@@ -9837,17 +10064,18 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     // 🔄 EVALUATE EXPRESSIONS: Publication metadata may contain template expressions
                     // that need to be evaluated (e.g., title: "{assn_name} Directors Handbook")
                     const evaluateMetadataValue = async (value) => {
+                        // 🚨 CRITICAL FIX: Disable metadata evaluation - causes infinite loop
+                        // The evalExpressions call processes includes which recursively calls evalExpressions
+                        // For Test & Debug, raw metadata values are sufficient - they'll be available
+                        // as fields.pub_title etc. for use in documents
+                        return value; // Return raw value without evaluation
+
+                        /* DISABLED - Causes infinite loop:
                         if (typeof value === 'string' && value.includes('{') && value.includes('}')) {
-                            // This value contains expressions - evaluate them
-                            try {
-                                const evaluated = await evalExpressions(null, 'pub_metadata', value);
-                                return evaluated;
-                            } catch (error) {
-                                console.warn('⚠️ Error evaluating expression in publication metadata:', error);
-                                return value; // Return original if evaluation fails
-                            }
+                            // [old code disabled]
                         }
                         return value;
+                        */
                     };
 
                     // Evaluate all metadata values that might contain expressions
@@ -9910,14 +10138,17 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         date: fields.pub_date.value
                     });
 
+                    console.log('🔧 DEBUG: loadPublicationMetadata about to return true');
                     return true;
                 } else {
                     console.warn('⚠️ Parsed YAML is not an object');
+                    console.log('🔧 DEBUG: loadPublicationMetadata about to return false (not object)');
                     return false;
                 }
 
             } catch (error) {
                 console.error('❌ Error loading publication metadata:', error);
+                console.log('🔧 DEBUG: loadPublicationMetadata about to return false (exception)');
                 return false;
             }
         }

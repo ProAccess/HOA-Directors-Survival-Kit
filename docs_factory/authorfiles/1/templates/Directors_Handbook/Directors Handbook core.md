@@ -10,7 +10,7 @@ This is a living document. So that we can build upon what we’ve learned rather
 
 ##### You are responsible for maintaining your Director’s Binder
 
-While serving on the Board, please place final versions of policies and important resolutions into the *Policies* section after they are passed to ensure they become part of our permanent record and observed by future Boards. Please, *do not* file other documents of a transient nature into the binder, such as minutes, agendas or manager’s reports. Our {ifThen(!hasText(mg_type, "self"), "Secretary and " + mg_reference + " keep", "Secretary keeps"} sets of those records.
+While serving on the Board, please place final versions of policies and important resolutions into the *Policies* section after they are passed to ensure they become part of our permanent record and observed by future Boards. Please, *do not* file other documents of a transient nature into the binder, such as minutes, agendas or manager’s reports. Our {ifThen(!hasText(mg_type, "self"), "Secretary and " + mg_reference + " keep", "Secretary keeps")} sets of those records.
 
 ##### Please return it when you leave the Board
 
@@ -287,7 +287,7 @@ It is okay to be an animated advocate and meetings may have some lively debate, 
 
 *Light of Day* and *Open Meeting* laws require that no meeting may be held by Board members to discuss or conduct association business without notice to members as specified in our Bylaws. {ifThen(state === "California", "California Civil Code 4935", "State laws")} and our Bylaws may permit certain kinds of issues to be discussed in closed executive session. However, general descriptions of topics discussed must be published.
 
-Directors are *not* free to decide what issues will be confined to such closed executive sessions ; only those issues specifically described by statute and/or our Bylaws may be considered in such meetings . {ifThen(state === "California", "In " ~ state ~ " this includes litigation, formation of contracts, member discipline, personnel matters or to meet with a member, upon the member's request, regarding payment of assessments. Then, any matter discussed in executive session shall be generally noted in its minutes.", " ")}
+Directors are *not* free to decide what issues will be confined to such closed executive sessions ; only those issues specifically described by statute and/or our Bylaws may be considered in such meetings . {ifThen(state === "California", "In " + state + " this includes litigation, formation of contracts, member discipline, personnel matters or to meet with a member, upon the member's request, regarding payment of assessments. Then, any matter discussed in executive session shall be generally noted in its minutes.", " ")}
 
 Minutes of *all* open meetings must be recorded and, except for closed executive sessions , must be available for inspection by any member as described in our Bylaws.
 
@@ -775,7 +775,7 @@ An Awards Committee is appointed. (See the charter for the Awards Committee desc
 
 Either one or three Election Inspectors must be appointed to oversee fairness of the elections. An Election Inspector may be a member or non-member but should be an independent third party, unrelated to a candidate or Board member. Additionally, an independent third party may not be a person or part of a business entity who is currently employed or under contract to the association for any paid services unless expressly authorized and deemed neutral and without conflict of interest by the Board of Directors . {ifThen(state === "California", "The Election Inspector(s) are to receive and count the ballots and perform other duties as described under California Civil Code section 5110. ", "")} We provide the Election Inspector(s) with a [list of duties](#page_election_inspectors).
 
-{ifThen(ballot_counters > 1, "About the same time we appoint " ~ ballot_counters ~ " or so pairs of ballot counters (a reader and a tally marker in each pair) to assist the Election Inspectors(s) in counting ballots. They, too, should be independent third parties, unrelated to candidates or Board members and not employed by the Association.", "")}
+{ifThen(ballot_counters > 1, "About the same time we appoint " + ballot_counters + " or so pairs of ballot counters (a reader and a tally marker in each pair) to assist the Election Inspectors(s) in counting ballots. They, too, should be independent third parties, unrelated to candidates or Board members and not employed by the Association.", "")}
 
 #### At least forty-five days before the meeting{#page_election_inspectors}
 

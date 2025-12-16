@@ -12819,6 +12819,14 @@ setTimeout(() => {
         // Separated function to handle the actual file opening process
         async function proceedWithFileOpening(assn_ID) {
 
+            // Use pending parent file if set, otherwise use selected file
+            const fileToOpen = window._pendingParentFileToLoad || selectedFilePathForOpen;
+            
+            // Clear the pending parent file flag
+            if (window._pendingParentFileToLoad) {
+                delete window._pendingParentFileToLoad;
+            }
+
             // Close the file browser dialog reliably
             const dialog = document.querySelector('.file-browser-dialog');
             const modalDialog = dialog?.closest('.modal, .non-modal-dialog');
@@ -12831,13 +12839,13 @@ setTimeout(() => {
             }
 
             // Extract the directory path from the file path
-            const directoryPath = selectedFilePathForOpen.substring(0, selectedFilePathForOpen.lastIndexOf('/') + 1);
+            const directoryPath = fileToOpen.substring(0, fileToOpen.lastIndexOf('/') + 1);
             console.log(`File directory path: ${directoryPath}`);
             try {
                 const formData = new FormData();
                 formData.append("action", "openFile");
                 formData.append("assn_ID", assn_ID);
-                formData.append("pathFile", selectedFilePathForOpen);
+                formData.append("pathFile", fileToOpen);
 
                 const response = await fetch("<?php echo $url_path_file_utils; ?>", {
                     method: "POST",
@@ -14097,6 +14105,9 @@ You can test various expressions:
                 // Show initial processing state
                 updateResultsPanel(resultsPanel, 'processing', 'Processing template expressions...');
 
+                // Small delay to ensure DOM is fully rendered before evaluation starts
+                await new Promise(resolve => setTimeout(resolve, 100));
+
                 console.log("Document content being processed:", documentContent.substring(0, 200) + "...");
 
                 // Process JavaScript expressions in the template
@@ -14433,7 +14444,31 @@ You can test various expressions:
             const closeButton = document.createElement('button');
             closeButton.className = 'dialog-button';
             closeButton.textContent = 'Return to Editor';
-            closeButton.addEventListener('click', () => {
+            closeButton.addEventListener('click', async () => {
+                // Check if we should return to parent file
+                if (window._returnToParentFile && window._parentTemplateFile) {
+                    console.log(`🔄 Returning to parent template file: ${window._parentTemplateFile}`);
+                    
+                    const assn_ID = getAssnID();
+                    
+                    if (typeof loadFileIntoEditor === 'function') {
+                        const result = await loadFileIntoEditor(assn_ID, window._parentTemplateFile);
+                        
+                        if (result.success) {
+                            console.log(`✅ Parent file loaded successfully`);
+                        } else {
+                            console.error(`❌ Failed to load parent file: ${result.error}`);
+                        }
+                        
+                        // Clear the tracking variables
+                        delete window._returnToParentFile;
+                        delete window._parentTemplateFile;
+                        delete window._lastIncludedFileForFix;
+                    } else {
+                        console.error(`❌ loadFileIntoEditor function not found`);
+                    }
+                }
+                
                 triggerImmediateTemplateTestCleanup();
                 resultsPanel.remove();
             });
@@ -15190,9 +15225,14 @@ You can test various expressions:
 
             if (state === 'processing') {
                 contentDiv.innerHTML = `
-                    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 200px; background: white; border-radius: 6px;">
+                    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 280px; background: white; border-radius: 6px;">
                         <img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-bottom: 12px;">
                         <div style="font-weight: 600; color: #007bff; text-align: center;">${content}</div>
+                        <textarea id="currentExpressionDisplay" 
+                               readonly 
+                               rows="4"
+                               style="margin-top: 16px; width: 100%; max-width: 800px; padding: 8px; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.85em; border: 1px solid #dee2e6; border-radius: 4px; background: #f8f9fa; color: #495057; resize: none; overflow-y: auto;"
+                               placeholder="Waiting for first expression..."></textarea>
                     </div>
                 `;
             } else if (state === 'error') {
@@ -15213,6 +15253,28 @@ You can test various expressions:
                 }, 200); // Increased delay to ensure DOM is fully updated
             }
         }
+
+        // Update the current expression display during processing
+        function updateCurrentExpressionDisplay(expression, index, total) {
+            const displayField = document.getElementById('currentExpressionDisplay');
+            console.log(`🔄 updateCurrentExpressionDisplay called - field exists: ${!!displayField}, expr: "${expression.substring(0, 50)}..."`);
+            if (displayField) {
+                // Truncate long expressions
+                const maxLength = 200; // Increased for 4-line display
+                let displayText = expression;
+                if (expression.length > maxLength) {
+                    displayText = expression.substring(0, maxLength) + '...';
+                }
+                displayField.value = `[${index}/${total}] ${displayText}`;
+                console.log(`✅ Updated display field with: "${displayField.value.substring(0, 50)}..."`);
+            } else {
+                console.warn(`⚠️ Display field not found - DOM might not be ready`);
+            }
+        }
+
+        // Make the function globally accessible for profiler_form.php to call
+        window.updateCurrentExpressionDisplay = updateCurrentExpressionDisplay;
+
 
         // Build the template test results HTML
         function buildTemplateTestResults(processedContent, originalContent) {
@@ -15798,7 +15860,144 @@ You can test various expressions:
         // All evaluation functions are now centralized in profiler_form.php
         // buildFixQueueFromEvaluation function removed - using version from profiler_form.php
 
+        // Validate an included file for template expression errors before combining with main document
+        // Returns: {isValid: boolean, errorMessage: string}
+        async function validateIncludedFile(fileContent, filePath) {
+            try {
+                console.log(`🔍 Validating included file using evalExpressions: ${filePath}`);
+                
+                // Clear any cached validation for this file to force fresh check
+                const currentPathFile = localStorage.getItem("currentPathFile") || '';
+                const includeFilePath = currentPathFile.substring(0, currentPathFile.lastIndexOf('/') + 1) + filePath;
+                if (typeof invalidateTemplate === 'function') {
+                    await invalidateTemplate(includeFilePath);
+                    console.log(`🗑️ Cleared validation cache for: ${includeFilePath}`);
+                }
+                
+                // 🔑 CRITICAL FIX: Ensure window.fields is available for evaluation
+                // This is the SAME profile data used in Phase 2, made available early
+                if (!window.fields || !window.fields.assn_name) {
+                    console.warn('⚠️ window.fields not properly initialized for validation');
+                    // Try to use fields from global scope (from profiler_form.php)
+                    if (typeof fields !== 'undefined' && fields) {
+                        window.fields = fields;
+                        console.log('✅ Restored window.fields from global fields object');
+                    }
+                }
+                
+                const assnNameValue = (window.fields && window.fields.assn_name && window.fields.assn_name.value) ? window.fields.assn_name.value : 'NOT AVAILABLE';
+                console.log('🔍 Profile data check - window.fields.assn_name:', assnNameValue);
+                
+                // Use evalExpressions to detect template expression errors
+                // This will find syntax errors in {expressions} but NOT flag JavaScript outside braces
+                
+                // 🔑 CRITICAL: Save current error state to restore later
+                // Validation should not pollute the global error collection
+                const savedGenErrNum = window.genErrNum || 0;
+                const savedGenErrors = window.genErrors ? [...window.genErrors] : [];
+                const savedBlockingError = window.hasBlockingError || false;
+                // 🔑 DEEP COPY: Must deep copy evalExpressionsArray because validation modifies objects inside it
+                const savedEvalExpressionsArray = window.evalExpressionsArray ? 
+                    JSON.parse(JSON.stringify(window.evalExpressionsArray)) : [];
+                
+                console.log(`💾 SAVING state before validation of ${filePath}:`);
+                console.log(`   - genErrNum: ${savedGenErrNum}`);
+                console.log(`   - genErrors.length: ${savedGenErrors.length}`);
+                console.log(`   - evalExpressionsArray.length: ${savedEvalExpressionsArray.length}`);
+                if (savedEvalExpressionsArray.length > 0) {
+                    console.log(`   - First expr hasSyntaxError: ${savedEvalExpressionsArray[0].hasSyntaxError || false}`);
+                }
+                
+                // Reset error state for validation
+                window.genErrNum = 0;
+                window.genErrors = [];
+                window.hasBlockingError = false;
+                window.evalExpressionsArray = [];
+                
+                // Call evalExpressions which will detect expression errors
+                // It will use window.fields for variable resolution
+                if (typeof evalExpressions === 'function') {
+                    await evalExpressions('template', `include-validation:${filePath}`, fileContent);
+                    
+                    // Check for any errors found during validation
+                    const validationErrorCount = window.genErrNum;
+                    const validationHasErrors = validationErrorCount > 0;
+                    
+                    console.log(`🔍 AFTER validation of ${filePath}:`);
+                    console.log(`   - genErrNum: ${validationErrorCount}`);
+                    console.log(`   - genErrors.length: ${window.genErrors.length}`);
+                    console.log(`   - evalExpressionsArray.length: ${window.evalExpressionsArray.length}`);
+                    if (window.evalExpressionsArray.length > 0) {
+                        const errorsInArray = window.evalExpressionsArray.filter(e => e.hasSyntaxError).length;
+                        console.log(`   - Expressions with hasSyntaxError: ${errorsInArray}`);
+                        if (errorsInArray > 0) {
+                            const first = window.evalExpressionsArray.find(e => e.hasSyntaxError);
+                            console.log(`   - First syntax error: "${first.innerExpression}" - ${first.syntaxErrorType}`);
+                        }
+                    }
+                    
+                    // Capture first error message before restoring
+                    let errorMsg = 'Template expression error(s) found';
+                    if (validationHasErrors && window.genErrors[1]) {
+                        errorMsg = window.genErrors[1].error || errorMsg;
+                    }
+                    
+                    // 🔑 CRITICAL: Restore original error state
+                    // Validation errors should not persist into main evaluation
+                    window.genErrNum = savedGenErrNum;
+                    window.genErrors = savedGenErrors;
+                    window.hasBlockingError = savedBlockingError;
+                    window.evalExpressionsArray = savedEvalExpressionsArray;
+                    
+                    console.log(`🔄 RESTORED state after validation of ${filePath}:`);
+                    console.log(`   - genErrNum: ${window.genErrNum}`);
+                    console.log(`   - genErrors.length: ${window.genErrors.length}`);
+                    console.log(`   - evalExpressionsArray.length: ${window.evalExpressionsArray.length}`);
+                    if (window.evalExpressionsArray.length > 0) {
+                        const errorsInArray = window.evalExpressionsArray.filter(e => e.hasSyntaxError).length;
+                        console.log(`   - Expressions with hasSyntaxError after restore: ${errorsInArray}`);
+                    }
+                    console.log(`🧹 Restored error state after validating ${filePath}`);
+                    
+                    if (validationHasErrors) {
+                        console.log(`❌ ${validationErrorCount} error(s) found in ${filePath}: ${errorMsg}`);
+                        return {
+                            isValid: false,
+                            errorMessage: errorMsg
+                        };
+                    }
+                }
+                
+                console.log(`✅ Included file validation passed: ${filePath}`);
+                return {isValid: true, errorMessage: ''};
+                
+            } catch (error) {
+                console.error(`❌ Error validating included file ${filePath}:`, error);
+                return {
+                    isValid: false,
+                    errorMessage: `Validation error: ${error.message}`
+                };
+            }
+        }
+
         async function processTemplateExpressions(content) {
+            // 🚨 CRITICAL FIX: Invalidate validation cache before testing
+            // This ensures Test & Debug always performs fresh evaluation, not relying on cached results
+            // Fixes race condition where cached "valid" result is returned before file modification check completes
+            console.log("🔄 TEST & DEBUG: Clearing validation cache for fresh evaluation");
+            const currentPathFile = localStorage.getItem("currentPathFile") || '';
+            if (currentPathFile && typeof invalidateTemplate === 'function') {
+                await invalidateTemplate(currentPathFile);
+                console.log(`✅ Cache cleared for: ${currentPathFile}`);
+            }
+            
+            // 🧹 CRITICAL: Clear all error state from previous test runs
+            window.genErrNum = 0;
+            window.genErrors = [];
+            window.hasBlockingError = false;
+            window.evalExpressionsArray = [];
+            console.log("🧹 Cleared error state from previous test");
+            
             // Reset the template debugger for new content
             window.templateDebugger.reset();
             // 🔧 NEW ARCHITECTURE: Don't set .content yet - wait for cleaned text after let() removal
@@ -15819,8 +16018,10 @@ You can test various expressions:
                     console.log('📄 Loading publication metadata for template testing:', publicationName);
                     
                     if (typeof loadPublicationMetadata === 'function') {
+                        console.log('🔧 DEBUG: About to await loadPublicationMetadata...');
                         await loadPublicationMetadata(publicationName);
                         console.log('✅ Publication metadata loaded for Test & Debug');
+                        console.log('🔧 DEBUG: loadPublicationMetadata completed successfully');
                     } else {
                         console.warn('⚠️ loadPublicationMetadata function not available');
                         // Initialize with defaults
@@ -15836,6 +16037,7 @@ You can test various expressions:
                 }
             } catch (error) {
                 console.warn('⚠️ Error loading publication metadata for testing:', error);
+                console.log('🔧 DEBUG: Exception caught in metadata loading:', error.message);
                 // Initialize with defaults on error
                 if (typeof initializeDefaultPublicationMetadata === 'function') {
                     initializeDefaultPublicationMetadata();
@@ -15844,6 +16046,7 @@ You can test various expressions:
 
             // 🆕 TWO-LEVEL EVALUATION: Process includes first, then evaluate expressions in the combined content
             // This matches the genDoc2() approach for complete template testing
+            console.log("🔧 DEBUG: Starting two-level template evaluation...");
             console.log("🔧 Starting two-level template evaluation (includes + expressions)...");
 
             let currentTextContent = content;
@@ -15945,6 +16148,98 @@ You can test various expressions:
 
                         // Get the file using the same getFile function as genDoc2
                         const fileContent = await getFile(fullIncludeUrl);
+                        
+                        // 🔍 PRE-VALIDATE INCLUDED FILE: Check for template expression errors before combining
+                        // This allows user to fix errors in included files one at a time
+                        // NOTE: validateIncludedFile now manages its own error state isolation
+                        console.log(`🔍 Pre-validating included file: ${filePath}`);
+                        const validationResult = await validateIncludedFile(fileContent, filePath);
+                        
+                        if (!validationResult.isValid) {
+                            console.error(`❌ Included file has errors: ${filePath}`);
+                            console.error(`   Error: ${validationResult.errorMessage}`);
+                            
+                            // Construct the full path for the problematic file
+                            const includeFilePath = currentPathFile.substring(0, currentPathFile.lastIndexOf('/') + 1) + filePath;
+                            console.log(`📂 File with error: ${includeFilePath}`);
+                            
+                            // Create temporary handler functions BEFORE showing dialog
+                            window.handleIncludeFileErrorCancel = function() {
+                                console.log('❌ User declined to fix included file error');
+                                closeDialog();
+                                // Clean up temporary functions
+                                delete window.handleIncludeFileErrorCancel;
+                                delete window.handleIncludeFileErrorOpen;
+                            };
+                            
+                            window.handleIncludeFileErrorOpen = async function() {
+                                console.log(`📂 Opening file for error correction: ${includeFilePath}`);
+                                closeDialog();
+                                
+                                // 🔑 Track the parent FILE so we can return to it after fixing
+                                const currentFile = localStorage.getItem("currentPathFile") || '';
+                                window._parentTemplateFile = currentFile;
+                                window._lastIncludedFileForFix = includeFilePath;
+                                console.log(`📝 Stored parent file for return: ${currentFile}`);
+                                
+                                const assn_ID = getAssnID();
+                                
+                                // Load the file into the editor using existing function
+                                const result = await loadFileIntoEditor(assn_ID, includeFilePath);
+                                
+                                if (result.success) {
+                                    console.log(`✅ File loaded successfully, now running Test & Debug...`);
+                                    
+                                    // Wait a moment for the editor to fully update
+                                    await new Promise(resolve => setTimeout(resolve, 300));
+                                    
+                                    // Trigger Test & Debug on the problematic file by calling previewDocument()
+                                    if (typeof previewDocument === 'function') {
+                                        await previewDocument();
+                                    } else {
+                                        console.warn('⚠️ previewDocument function not found');
+                                    }
+                                } else {
+                                    showAlert({
+                                        message: `Failed to load file: ${result.error}`,
+                                        title: 'File Load Error',
+                                        type: 'error'
+                                    });
+                                }
+                                
+                                // Clean up temporary functions
+                                delete window.handleIncludeFileErrorCancel;
+                                delete window.handleIncludeFileErrorOpen;
+                            };
+                            
+                            // Show error using showDialog (not confirm) - functions already created above
+                            showDialog({
+                                title: '❌ Included File Has Errors',
+                                dialogMsg: `<div style="margin-bottom: 15px;">
+                                    <p><strong>Cannot process template - included file has template expression errors:</strong></p>
+                                    <p><strong>File:</strong> <code>${filePath}</code></p>
+                                    <p><strong>Error:</strong> ${validationResult.errorMessage}</p>
+                                </div>
+                                <p>Would you like to open this file to fix the error?</p>`,
+                                modal: true,
+                                width: '500px',
+                                buttons: [{
+                                    text: 'Cancel',
+                                    class: 'btn-secondary',
+                                    onclick: 'handleIncludeFileErrorCancel()'
+                                }, {
+                                    text: 'Open File & Fix',
+                                    class: 'btn-primary button-default',
+                                    onclick: 'handleIncludeFileErrorOpen()'
+                                }]
+                            });
+                            
+                            // Stop processing - don't throw error, just return
+                            return; // Exit the include processing
+                        }
+                        
+                        console.log(`✅ Included file validated: ${filePath}`);
+                        
                         currentTextContent = currentTextContent.replace(fullMatch, fileContent);
                         includesProcessed = true;
                         regex.lastIndex = 0; // Reset regex index after modification
@@ -15974,6 +16269,15 @@ You can test various expressions:
             } catch (error) {
                 console.error("❌ Error during include processing:", error);
                 // Continue to phase 2 even if includes failed
+            }
+
+            // 🔧 NORMALIZE LINE ENDINGS: Convert Windows \r\n to Unix \n AFTER includes are combined
+            // This prevents double-spacing in the output when files have Windows line endings
+            const beforeLength = currentTextContent.length;
+            currentTextContent = currentTextContent.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+            const afterLength = currentTextContent.length;
+            if (beforeLength !== afterLength) {
+                console.log(`🔧 Line endings normalized: ${beforeLength} → ${afterLength} chars (removed ${beforeLength - afterLength} \\r characters)`);
             }
 
             // PHASE 2: Evaluate all expressions in the combined content
@@ -16076,86 +16380,37 @@ You can test various expressions:
             }
 
             console.log(`🔧 Building fix queue for combined content (${currentTextContent.length} chars)...`);
-            const fixQueueResult = buildFunction(currentTextContent, templateData);
+            console.log(`🔧 DEBUG: About to await buildFixQueueFromEvaluation...`);
+            const fixQueueResult = await buildFunction(currentTextContent, templateData);
+            console.log(`🔧 DEBUG: buildFixQueueFromEvaluation returned, type: ${typeof fixQueueResult}, isPromise: ${fixQueueResult && typeof fixQueueResult.then === 'function'}`);
 
-            // Handle both synchronous and asynchronous results
-            if (fixQueueResult && typeof fixQueueResult.then === 'function') {
-                // Async result (Promise)
-                return fixQueueResult.then(result => {
-                    // 🔍 DEBUG: Check what we got back
-                    console.log(`🔍 ASYNC result type: ${typeof result}, isArray: ${Array.isArray(result)}`);
-                    console.log(`🔍 result.fixQueue exists: ${!!result.fixQueue}, length: ${result.fixQueue ? result.fixQueue.length : 'N/A'}`);
-                    console.log(`🔍 result.evaluatedText exists: ${!!result.evaluatedText}, length: ${result.evaluatedText ? result.evaluatedText.length : 'N/A'}`);
-                    console.log(`🔍 currentTextContent length: ${currentTextContent.length}`);
-                    
-                    // Handle new format {fixQueue, evaluatedText} or legacy format (just array)
-                    const fixQueue = Array.isArray(result) ? result : (result.fixQueue || []);
-                    const evaluatedText = result.evaluatedText || currentTextContent;
-                    
-                    console.log(`🔍 Using evaluatedText length: ${evaluatedText.length} (should be ~184K, not ~190K)`);
-                    console.log(`🔍 evaluatedText has let(): ${evaluatedText.includes('let(') ? 'YES - WRONG!' : 'NO - Correct'}`);
-                    
-                    console.log(`📊 Fix queue contains ${fixQueue.length} expression(s) that failed evaluation`);
-                    // Store errors in template debugger for UI display
-                    window.templateDebugger.errors = fixQueue;
-                    window.templateDebugger.originalTotalErrors = fixQueue.length;
-                    
-                    // 🔑 UPDATE: Use evaluatedText (with let() removed) instead of original content
-                    if (result.evaluatedText) {
-                        window.templateDebugger.originalContent = evaluatedText;
-                        window.templateDebugger.content = evaluatedText; // 🔧 ALSO update .content property  
-                        console.log(`✅ Updated templateDebugger.originalContent with evaluatedText (${evaluatedText.length} chars, let() removed)`);
-                    }
-                    
-                    // 🔍 VERIFY: Check that renumbering persisted
-                    console.log(`🔍 VERIFY templateDebugger.errors (ASYNC): ${window.templateDebugger.errors.slice(0, 5).map((item, idx) => `[${idx}]=ID${item.id}:${item.expression.substring(0,20)}...`).join(', ')}`);
-
-                    // Reset ExpressionReplacer for new error session
-                    if (window.expressionReplacer && fixQueue.length > 0) {
-                        window.expressionReplacer.reset();
-                        console.log("🔄 ExpressionReplacer reset for new error session");
-                    }
-
-                    return processTemplateResults(fixQueue, evaluatedText, templateData);
-                }).catch(error => {
-                    console.error("❌ Error building fix queue:", error);
-                    window.templateDebugger.reset();
-                    return processTemplateResults([], content, templateData);
-                });
-            } else {
-                // Synchronous result
-                // Handle new format {fixQueue, evaluatedText} or legacy format (just array)
-                const fixQueue = Array.isArray(fixQueueResult) ? fixQueueResult : (fixQueueResult.fixQueue || []);
-                const evaluatedText = fixQueueResult.evaluatedText || currentTextContent;
-                
-                Logger.debug(`🔍 DEBUG fixQueueResult type: ${typeof fixQueueResult}, isArray: ${Array.isArray(fixQueueResult)}`);
-                Logger.debug(`🔍 DEBUG fixQueueResult.fixQueue exists: ${!!fixQueueResult.fixQueue}`);
-                Logger.debug(`🔍 DEBUG fixQueueResult.evaluatedText exists: ${!!fixQueueResult.evaluatedText}, length: ${fixQueueResult.evaluatedText ? fixQueueResult.evaluatedText.length : 'N/A'}`);
-                Logger.debug(`🔍 DEBUG Using evaluatedText length: ${evaluatedText.length}, currentTextContent length: ${currentTextContent.length}`);
-                
-                console.log(`📊 Fix queue contains ${fixQueue.length} expression(s) that failed evaluation`);
-                // Store errors in template debugger for UI display
-                window.templateDebugger.errors = fixQueue;
-                window.templateDebugger.originalTotalErrors = fixQueue.length;
-                
-                // 🔑 UPDATE: Use evaluatedText (with let() removed) instead of original content
-                if (fixQueueResult.evaluatedText) {
-                    window.templateDebugger.originalContent = evaluatedText;
-                    window.templateDebugger.content = evaluatedText; // 🔧 ALSO update .content property
-                    console.log(`✅ Updated templateDebugger.originalContent with evaluatedText (${evaluatedText.length} chars, let() removed)`);
-                }
-                
-                // 🔍 VERIFY: Check that renumbering persisted
-                console.log(`🔍 VERIFY templateDebugger.errors after assignment: ${window.templateDebugger.errors.slice(0, 5).map((item, idx) => `[${idx}]=ID${item.id}:${item.expression.substring(0,20)}...`).join(', ')}`);
-
-                // Reset ExpressionReplacer for new error session
-                if (window.expressionReplacer && fixQueue.length > 0) {
-                    window.expressionReplacer.reset();
-                    console.log("🔄 ExpressionReplacer reset for new error session");
-                }
-
-                return processTemplateResults(fixQueue, evaluatedText, templateData);
+            // Since we already awaited above, fixQueueResult should be the actual result, not a Promise
+            // Handle new format {fixQueue, evaluatedText} or legacy format (just array)
+            const fixQueue = Array.isArray(fixQueueResult) ? fixQueueResult : (fixQueueResult.fixQueue || []);
+            const evaluatedText = fixQueueResult.evaluatedText || currentTextContent;
+            
+            console.log(`🔧 DEBUG: fixQueue has ${fixQueue.length} errors`);
+            console.log(`🔧 DEBUG: evaluatedText length: ${evaluatedText.length}`);
+            
+            // Store errors in template debugger for UI display
+            window.templateDebugger.errors = fixQueue;
+            window.templateDebugger.originalTotalErrors = fixQueue.length;
+            
+            // Update content with let() removed
+            if (fixQueueResult.evaluatedText) {
+                window.templateDebugger.originalContent = evaluatedText;
+                window.templateDebugger.content = evaluatedText;
+                console.log(`✅ Updated templateDebugger.originalContent with evaluatedText (${evaluatedText.length} chars, let() removed)`);
             }
+            
+            // Reset ExpressionReplacer for new error session
+            if (window.expressionReplacer && fixQueue.length > 0) {
+                window.expressionReplacer.reset();
+                console.log("🔄 ExpressionReplacer reset for new error session");
+            }
+
+            console.log(`🔧 DEBUG: About to call processTemplateResults with ${fixQueue.length} errors...`);
+            return processTemplateResults(fixQueue, evaluatedText, templateData);
         }
 
         // Helper function: Calculate unique sub-expression count to match MERGED ANALYZER
@@ -20257,7 +20512,107 @@ You can test various expressions:
                 // Check if there are remaining errors to navigate to
                 if (uiErrorCollection.errors.length === 0) {
                     console.log("🎉 No more errors to fix!");
-                    showFixFeedback("🎉 All expressions have been fixed!");
+                    
+                    // Disable Apply Fix button - find it by looking for buttons with "Apply Fix" text
+                    const buttons = document.querySelectorAll('button');
+                    let applyBtn = null;
+                    for (const btn of buttons) {
+                        if (btn.textContent.includes('Apply Fix')) {
+                            applyBtn = btn;
+                            break;
+                        }
+                    }
+                    
+                    if (applyBtn) {
+                        applyBtn.disabled = true;
+                        applyBtn.style.opacity = '0.5';
+                        applyBtn.style.cursor = 'not-allowed';
+                        console.log("✅ Apply Fix button disabled");
+                    } else {
+                        console.warn("⚠️ Could not find Apply Fix button to disable");
+                    }
+                    
+                    // Check if this is an included file by looking at the validation context
+                    const currentPathFile = localStorage.getItem("currentPathFile") || '';
+                    const isIncludedFile = currentPathFile && (
+                        currentPathFile.includes('calculated_values.md') ||
+                        currentPathFile.includes('introduction.md') ||
+                        currentPathFile.includes(' core.md') ||
+                        window._lastIncludedFileForFix // Track from validation
+                    );
+                    
+                    let completionMessage = "All template expression errors have been fixed!\n\nDon't forget to save your changes.";
+                    
+                    if (isIncludedFile && window._parentTemplateFile) {
+                        completionMessage += "\n\nThe parent template file will be loaded next.";
+                    }
+                    
+                    // Show completion dialog
+                    showAlert({
+                        title: "✅ All Errors Fixed",
+                        message: completionMessage,
+                        type: "success",
+                        callback: async () => {
+                            console.log("🔧 Completion callback executing...");
+                            
+                            // Close the Test & Debug panel first to show user they're returning to editor
+                            const resultsPanel = document.getElementById('templateTestResults');
+                            if (resultsPanel) {
+                                console.log("🗑️ Removing Test & Debug panel...");
+                                resultsPanel.remove();
+                                console.log("✅ Test & Debug panel removed");
+                            } else {
+                                console.warn("⚠️ Test & Debug panel not found - may already be removed");
+                            }
+                            
+                            // Cleanup template test files
+                            triggerImmediateTemplateTestCleanup();
+                            
+                            // After user clicks OK, load parent file if this was an included file
+                            if (isIncludedFile && window._parentTemplateFile) {
+                                console.log(`🔄 Loading parent template file: ${window._parentTemplateFile}`);
+                                
+                                const assn_ID = getAssnID();
+                                const parentFileName = window._parentTemplateFile.substring(window._parentTemplateFile.lastIndexOf('/') + 1);
+                                
+                                // Check for unsaved changes before loading parent file
+                                if (isDocumentChanged) {
+                                    console.log("⚠️ Current file has unsaved changes, showing confirmation dialog");
+                                    
+                                    // Show confirmation dialog for unsaved changes
+                                    await showOpenFileConfirmationDialog(currentFile, parentFileName, true, assn_ID);
+                                    
+                                    // Store the parent file path for the dialog handlers to use
+                                    window._pendingParentFileToLoad = window._parentTemplateFile;
+                                    
+                                    // Clear tracking variables (will be used by dialog handlers)
+                                    delete window._returnToParentFile;
+                                    delete window._parentTemplateFile;
+                                    delete window._lastIncludedFileForFix;
+                                } else {
+                                    // No unsaved changes, load directly
+                                    if (typeof loadFileIntoEditor === 'function') {
+                                        const result = await loadFileIntoEditor(assn_ID, window._parentTemplateFile);
+                                        
+                                        if (result.success) {
+                                            console.log(`✅ Parent file loaded successfully`);
+                                        } else {
+                                            console.error(`❌ Failed to load parent file: ${result.error}`);
+                                        }
+                                        
+                                        // Clear the tracking variables
+                                        delete window._returnToParentFile;
+                                        delete window._parentTemplateFile;
+                                        delete window._lastIncludedFileForFix;
+                                    } else {
+                                        console.error(`❌ loadFileIntoEditor function not found`);
+                                    }
+                                }
+                            } else {
+                                console.log("ℹ️ Not an included file or no parent file tracked");
+                            }
+                        }
+                    });
                     return;
                 }
 

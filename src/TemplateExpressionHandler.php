@@ -539,7 +539,6 @@ class TemplateExpressionHandler
         // let function - runtime variable assignment
         // NOTE: Registered LAST so all other functions are available for use inside let() expressions
         // This stores variables in $this->availableVariables for use in subsequent expressions
-        $handler = $this; // Capture $this for use in closure
         $this->expressionLanguage->register(
             'let',
             function ($varName, $value) {
@@ -547,14 +546,23 @@ class TemplateExpressionHandler
                 // This prevents compilation errors when $value contains other custom functions
                 return sprintf('(%s)', $value);
             },
-            function ($arguments, $varName, $value) use ($handler) {
-                // Store variable in the handler's availableVariables array for subsequent expressions
-                $handler->availableVariables[$varName] = $value;
-                error_log("📝 let(): Created Symfony variable '$varName' = '$value'");
-                return ''; // Return empty string (variable assignment doesn't produce output)
+            function ($arguments, $varName, $value) {
+                // Call the handler method to store the variable
+                return $this->letFunction($varName, $value);
             }
         );
         $this->availableFunctions[] = 'let';
+    }
+
+    /**
+     * let() function implementation - stores runtime variables
+     */
+    private function letFunction($varName, $value)
+    {
+        // Store variable in availableVariables for use in subsequent expressions
+        $this->availableVariables[$varName] = $value;
+        error_log("📝 let(): Created Symfony variable '$varName' = " . (is_scalar($value) ? "'$value'" : gettype($value)));
+        return ''; // Return empty string (variable assignment doesn't produce output)
     }
 
     /**

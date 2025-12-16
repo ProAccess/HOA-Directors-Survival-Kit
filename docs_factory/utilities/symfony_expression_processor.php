@@ -266,6 +266,21 @@ function convertToSymfonySyntax($content)
             $expression
         );
 
+        // Pattern 3: variable + "string" or "string" + variable
+        // This catches cases where a variable is concatenated with strings
+        // E.g., state + " some text" or "text " + state + " more"
+        $expression = preg_replace(
+            '/([a-zA-Z_][a-zA-Z0-9_\.]*)\s*\+\s*("[^"]*")/',
+            '$1 ~ $2',
+            $expression
+        );
+
+        $expression = preg_replace(
+            '/("[^"]*")\s*\+\s*([a-zA-Z_][a-zA-Z0-9_\.]*)/',
+            '$1 ~ $2',
+            $expression
+        );
+
         return '{' . $expression . '}';
     }, $content);
 
