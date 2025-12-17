@@ -3282,7 +3282,7 @@
     }
 
     // Mark a template as validated
-    async function markTemplateAsValidated(templatePath) {
+    async function markTemplateAsValidated(templatePath, includedFiles = []) {
         if (!templatePath) return;
 
         // 🔧 CRITICAL PATH NORMALIZATION: Always remove 'templates/' prefix before storing
@@ -3299,6 +3299,25 @@
             timestamp: Date.now(),
             validatedBy: 'test-publish'
         });
+
+        // Also mark all included files as validated
+        if (includedFiles && includedFiles.length > 0) {
+            console.log(`✅ Marking ${includedFiles.length} included files as validated`);
+            for (const includedFile of includedFiles) {
+                let normalizedIncludedPath = includedFile;
+                if (includedFile.startsWith('templates/')) {
+                    normalizedIncludedPath = includedFile.substring('templates/'.length);
+                }
+                window.validatedTemplates.set(normalizedIncludedPath, {
+                    validated: true,
+                    errorCount: 0,
+                    timestamp: Date.now(),
+                    validatedBy: 'test-publish',
+                    isIncludedFile: true
+                });
+                console.log(`  ✓ Included file marked as validated: ${normalizedIncludedPath}`);
+            }
+        }
 
         saveValidationTracking();
         updatePackagePublishTabState();
@@ -4324,15 +4343,53 @@
 
         try {
             if (isActuallyValid) {
-                // Template passed validation - mark as validated
+                // Template passed validation - mark main template AND all included files as validated
                 if (typeof markTemplateAsValidated === 'function') {
-                    await markTemplateAsValidated(validationFilePath);
+                    // Get included files from the existing tracking system
+                    const templateFolder = validationFilePath.split('/')[0];
+                    const includedFilesSet = window.templateIncludedFiles?.get(templateFolder);
+                    const includedFilesList = includedFilesSet ? Array.from(includedFilesSet).map(fileName => `${templateFolder}/${fileName}`) : [];
+
+                    await markTemplateAsValidated(validationFilePath, includedFilesList);
                     console.log(`✅ Test Publish: Marked ${validationFilePath} as validated (no errors found)`);
+                    if (includedFilesList.length > 0) {
+                        console.log(`✅ Also marked ${includedFilesList.length} included files as validated`);
+                    }
                 } else {
                     console.warn("markTemplateAsValidated function not available - validation recording skipped");
                 }
             } else {
-                // Template has errors - invalidate it
+                // Template has errors - mark individual files based on validation results
+                const templateFolder = validationFilePath.split('/')[0];
+                const includedFilesSet = window.templateIncludedFiles?.get(templateFolder);
+                const allIncludedFiles = includedFilesSet ? Array.from(includedFilesSet) : [];
+
+                // Get list of files that had errors (filesWithErrors contains {filename, errorCount, errors})
+                const filesWithErrors = result.filesWithErrors || [];
+                const errorFileNames = filesWithErrors.map(f => f.filename).filter(f => f);
+
+                console.log(`📋 Marking individual file validation: ${allIncludedFiles.length} total included files, ${errorFileNames.length} with errors`);
+                console.log(`📋 Error file names:`, errorFileNames);
+
+                // Mark each included file individually
+                for (const fileName of allIncludedFiles) {
+                    const hasErrors = errorFileNames.includes(fileName);
+                    const fullPath = `${templateFolder}/${fileName}`;
+
+                    if (!hasErrors) {
+                        // This file passed - mark as validated
+                        await markTemplateAsValidated(fullPath, []);
+                        console.log(`  ✅ File validated: ${fullPath}`);
+                    } else {
+                        // This file had errors - invalidate it
+                        if (typeof invalidateTemplate === 'function') {
+                            await invalidateTemplate(fullPath);
+                            console.log(`  ❌ File invalidated: ${fullPath}`);
+                        }
+                    }
+                }
+
+                // Always invalidate the main template when there are errors
                 if (typeof invalidateTemplate === 'function') {
                     await invalidateTemplate(validationFilePath);
                     const errorCount = hasDebuggerErrors ? window.templateDebugger.totalErrors :
@@ -4343,11 +4400,12 @@
                 }
             }
 
-            // Refresh template validation indicators if function is available
-            if (typeof refreshTemplateValidationIndicators === 'function') {
-                await refreshTemplateValidationIndicators();
-                console.log("🔄 Refreshed template validation indicators after Test Publish");
-            }
+            // 🚫 DON'T refresh all indicators here - it would check all templates against incomplete validation map
+            // The template row will update its own badge based on the invalidateTemplate() call above
+            // Calling refreshTemplateValidationIndicators() here causes ALL templates to show as "Not Validated"
+            // because we just cleared the one template's cache, making the validation map incomplete
+            console.log("📋 Skipping global badge refresh after Test Publish to preserve other templates' validation state");
+
         } catch (error) {
             console.error("❌ Error recording Test Publish validation status:", error);
             // Don't throw - this shouldn't break the validation workflow
