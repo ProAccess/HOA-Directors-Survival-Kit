@@ -6846,6 +6846,16 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             return result;
         }
 
+        // Helper function to escape HTML in notification (defined first so it's available)
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // 🔔 NOTE: showUnclosedExpressionNotification() is now defined in edit.php
+        // (profiler_form.php loads edit.php, so the function is globally available)
+
         // 🎯 MAIN EVALUATION FUNCTION (Unified Option A+ Hybrid)
         // Uses unified evaluation that prioritizes Symfony for superior error messages
         //
@@ -6956,18 +6966,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         let braceCount = 1;
                         i++; // Move past the opening brace
 
-                        // ⚠️ RUNAWAY EXPRESSION DETECTION: Limit scan to max_expression_size
-                        const maxScan = Math.min(text.length, startIndex + <?php echo $max_expression_size; ?>);
+                        // ✅ NO SIZE LIMIT: Scan to document end to support large valid expressions (multi-paragraph conditionals)
+                        // Valid expressions can contain literal \n\n strings and span template source lines
 
-                        while (i < maxScan && braceCount > 0) {
-                            const char = text[i];
-
-                            // Stop at newline (template expressions typically don't span multiple lines)
-                            // This helps catch malformed expressions early
-                            if (char === '\n' && braceCount > 0) {
-                                break; // Treat as unclosed if we hit newline before finding closing brace
-                            }
-
+                        while (i < text.length && braceCount > 0) {
                             if (text[i] === '{') {
                                 braceCount++;
                             } else if (text[i] === '}') {
@@ -6993,24 +6995,21 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 index: startIndex
                             });
                         } else if (braceCount > 0) {
-                            // 🚨 BLOCKING ERROR: Unclosed expression (missing closing brace or exceeds size limit)
-                            // Show the FULL scanned text (up to maxScan or newline) so author can see where to add closing characters
+                            // 🚨 UNCLOSED EXPRESSION: Scanned to document end without finding closing brace
+                            // Too large to fix in Test & Debug - must fix in main editor
                             const malformedText = text.substring(startIndex, i);
+                            const preview = malformedText.substring(0, 200); // First 200 chars for notification
 
-                            // Determine specific error message
-                            let errorMsg;
-                            const hitNewline = i < maxScan && text[i - 1] === '\n';
-                            if (hitNewline) {
-                                errorMsg = `Unclosed expression - missing closing brace '}' before line break`;
-                            } else if (i >= maxScan) {
-                                errorMsg = `Expression exceeds maximum size (${<?php echo $max_expression_size; ?>} characters) - likely missing closing brace '}'`;
-                            } else {
-                                errorMsg = `Unclosed expression - missing closing brace '}'`;
-                            }
+                            // Calculate line number for error location
+                            const textBeforeError = text.substring(0, startIndex);
+                            const lineNumber = (textBeforeError.match(/\n/g) || []).length + 1;
 
-                            console.error(`🚨 ${errorMsg} at position ${startIndex}: "${malformedText}..."`);
+                            const errorMsg = `Unclosed expression starting at line ${lineNumber} - reached end of document without finding closing brace`;
 
-                            // Report as blocking error
+                            console.error(`🚨 ${errorMsg}`);
+                            console.error(`📝 Preview (first 200 chars): "${preview}..."`);
+
+                            // Report as blocking error that cannot be fixed in debugger
                             genErrNum++;
                             genErrors.push({
                                 full: malformedText,
@@ -7019,13 +7018,30 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 error: errorMsg,
                                 isBlockingError: true,
                                 errorType: 'unclosed_expression',
-                                canAutoFix: false
+                                canAutoFix: false,
+                                cannotFixInDebugger: true, // 🔑 Special flag: must fix in main editor
+                                lineNumber: lineNumber,
+                                preview: preview
+                            });
+
+                            // 🔑 CRITICAL: Add to expressions array so it appears in UI
+                            expressions.push({
+                                full: malformedText,
+                                expression: malformedText.substring(1),
+                                index: startIndex,
+                                isSyntaxError: true,
+                                syntaxErrorType: 'unclosed_expression',
+                                canAutoFix: false,
+                                cannotFixInDebugger: true,
+                                lineNumber: lineNumber,
+                                preview: preview,
+                                isBlockingError: true
                             });
 
                             debugLog.push({
                                 type: 'BLOCKING_ERROR',
                                 pos: startIndex,
-                                preview: malformedText,
+                                preview: preview,
                                 reason: errorMsg
                             });
                         }
@@ -7091,23 +7107,17 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         if (beforeContext.match(/[#]+[^{]*$/)) continue; // After heading markers
 
                         // This looks like an orphaned template expression
-                        // Extract up to max_expression_size chars, stop at matching closing brace or newline
+                        // Scan to document end to find closing brace (no size or newline limits)
                         let endPos = i + 1;
                         let braceDepth = 1;
-                        const maxScan = Math.min(text.length, i + <?php echo $max_expression_size; ?>);
 
                         // Track if we're inside quotes to handle braces in strings correctly
                         let inString = false;
                         let stringChar = null;
 
-                        while (endPos < maxScan && braceDepth > 0) {
+                        while (endPos < text.length && braceDepth > 0) {
                             const char = text[endPos];
                             const prevChar = endPos > 0 ? text[endPos - 1] : '';
-
-                            // Stop at newline (orphaned expressions typically don't span multiple lines)
-                            if (char === '\n' && braceDepth > 0) {
-                                break; // Treat as orphaned if we hit newline before finding closing brace
-                            }
 
                             // Handle quoted strings (don't count braces inside strings)
                             if ((char === '"' || char === "'") && prevChar !== '\\') {
@@ -7129,20 +7139,28 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             endPos++;
                         }
 
-                        // If we didn't find a closing brace (or hit newline/limit), this is an orphan
+                        // If we didn't find a closing brace, this is an unclosed expression
                         if (braceDepth > 0) {
-                            // Show the FULL scanned text (up to maxScan or newline) so author can see where to add closing characters
                             const orphanText = text.substring(i, endPos);
+                            const preview = orphanText.substring(0, 200);
+
+                            // Calculate line number
+                            const textBeforeError = text.substring(0, i);
+                            const lineNumber = (textBeforeError.match(/\n/g) || []).length + 1;
+
                             orphans.push({
                                 full: orphanText,
                                 expression: orphanText.substring(1), // Remove opening {
                                 index: i,
                                 isSyntaxError: true,
                                 syntaxErrorType: 'missing_closing_brace',
-                                canAutoFix: false, // Orphaned expressions cannot be auto-fixed
-                                hasQuickFix: false // Disable auto-fix UI for orphaned expressions
+                                canAutoFix: false,
+                                hasQuickFix: false,
+                                cannotFixInDebugger: true, // Must fix in main editor
+                                lineNumber: lineNumber,
+                                preview: preview
                             });
-                            console.log(`🔍 Found orphaned expression at position ${i}: "${orphanText.substring(0, 50)}..."`);
+                            console.log(`🔍 Found orphaned expression at line ${lineNumber}, position ${i}: "${preview}..."`);
                         }
                     }
                 }
@@ -7252,7 +7270,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     isLetExpression: isLet,
                     // 🚨 PROGRESSIVE ERROR DISCOVERY: Preserve blocking error flag
                     isBlockingError: expr.isBlockingError || false,
-                    blockingReason: expr.blockingReason || null
+                    blockingReason: expr.blockingReason || null,
+                    // 🔔 UNCLOSED EXPRESSION: Preserve special flags for editor navigation
+                    cannotFixInDebugger: expr.cannotFixInDebugger || false,
+                    lineNumber: expr.lineNumber || null,
+                    preview: expr.preview || null,
+                    canAutoFix: expr.canAutoFix !== undefined ? expr.canAutoFix : true
                 });
             }
             Logger.debug(`✅ Built evalExpressionsArray with ${window.evalExpressionsArray.length} expressions (positions valid for original text)`);
@@ -8228,7 +8251,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             isFixed: false,
                             // 🚨 PROGRESSIVE ERROR DISCOVERY: Preserve blocking error flag from expression detection
                             isBlockingError: failingExpression.isBlockingError || false,
-                            blockingReason: failingExpression.blockingReason || null
+                            blockingReason: failingExpression.blockingReason || null,
+                            // 🔔 UNCLOSED EXPRESSION: Preserve special flags for editor navigation
+                            cannotFixInDebugger: failingExpression.cannotFixInDebugger || false,
+                            lineNumber: failingExpression.lineNumber || null,
+                            preview: failingExpression.preview || null
                         };
 
                         // 🚨 BLOCKING ERROR: JavaScript code outside braces

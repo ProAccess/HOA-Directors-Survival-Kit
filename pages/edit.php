@@ -14144,6 +14144,7 @@ You can test various expressions:
                 // Scroll to first error after panel is updated with HTML
                 const errorCollection = window.templateDebugger;
                 if (errorCollection && errorCollection.errors && errorCollection.errors.length > 0) {
+                    // Normal case: scroll to first error
                     const firstError = errorCollection.errors[0];
                     // Delay to ensure DOM is fully rendered
                     setTimeout(() => {
@@ -15244,6 +15245,69 @@ You can test various expressions:
                 `;
             } else if (state === 'complete') {
                 contentDiv.innerHTML = content;
+                
+                // 🔔 CHECK FIRST ERROR: Cannot fix in debugger?
+                const errorCollection = window.templateDebugger;
+                if (errorCollection && errorCollection.errors && errorCollection.errors.length > 0) {
+                    const firstError = errorCollection.errors[0];
+                    console.log("🔍 FIRST ERROR CHECK (profiler_form display):", {
+                        hasError: !!firstError,
+                        cannotFix: firstError?.cannotFixInDebugger,
+                        errorId: firstError?.id,
+                        lineNumber: firstError?.lineNumber
+                    });
+                    
+                    if (firstError && firstError.cannotFixInDebugger) {
+                        console.log("🚨 First error cannot be fixed in debugger - closing Test & Debug after brief display");
+                        
+                        // 🔍 LOG EVERYTHING ABOUT THE ERROR
+                        console.log("📊 FIRST ERROR DATA:", {
+                            expression_length: firstError.expression?.length,
+                            expression_first_100: firstError.expression?.substring(0, 100),
+                            fullMatch_length: firstError.fullMatch?.length,
+                            fullMatch_first_100: firstError.fullMatch?.substring(0, 100),
+                            preview_length: firstError.preview?.length,
+                            preview: firstError.preview
+                        });
+                        
+                        // Brief delay to show panel, then close and show notification
+                        setTimeout(() => {
+                            // Close the Test & Debug panel
+                            if (typeof hideTestAndDebug === 'function') {
+                                hideTestAndDebug();
+                            }
+                            
+                            // Scroll editor to the error location
+                            const lineNumber = firstError.lineNumber || 1;
+                            if (typeof window.editorInstance !== 'undefined' && window.editorInstance) {
+                                window.editorInstance.scrollIntoView({line: lineNumber - 1, ch: 0}, 100);
+                                window.editorInstance.setCursor(lineNumber - 1, 0);
+                                console.log(`📍 Scrolled editor to line ${lineNumber}`);
+                            }
+                            
+                            // Show floating notification with FULL expression
+                            const fullExpr = firstError.expression || firstError.fullMatch || firstError.preview || 'No preview available';
+                            console.log("🎯 PASSING TO NOTIFICATION:", {
+                                fullExpr_length: fullExpr.length,
+                                fullExpr_first_100: fullExpr.substring(0, 100),
+                                source: firstError.expression ? 'expression' : (firstError.fullMatch ? 'fullMatch' : 'preview')
+                            });
+                            
+                            const errorInfo = {
+                                lineNumber: lineNumber,
+                                fullExpression: fullExpr
+                            };
+                            
+                            if (typeof showUnclosedExpressionNotification === 'function') {
+                                showUnclosedExpressionNotification(errorInfo);
+                            } else {
+                                console.warn("⚠️ showUnclosedExpressionNotification function not available");
+                                alert(`Unclosed expression at line ${lineNumber}\n\nThis expression is too large to fix in Test & Debug.\nPlease fix it in the main editor.\n\nPreview: ${errorInfo.fullExpression.substring(0, 200)}...`);
+                            }
+                        }, 800); // Brief delay to show the panel
+                    }
+                }
+                
                 // Update the fix header UI with current error information (Phase 2)
                 setTimeout(() => {
                     console.log("Updating fix header UI after results complete");
@@ -15282,14 +15346,33 @@ You can test various expressions:
             const errorCollection = window.templateDebugger;
             const errorCount = errorCollection.totalErrors;
 
+            console.log("🔍 BUILD RESULTS:", {
+                errorCount,
+                currentIndex: errorCollection.currentIndex,
+                totalErrors: errorCollection.totalErrors,
+                errorsLength: errorCollection.errors?.length
+            });
+
             // Store the original total for "remaining of X" display
             if (!errorCollection.originalTotal) {
                 errorCollection.originalTotal = errorCount;
             }
 
-            // Auto-select first error if we have errors and none is selected
-            if (errorCount > 0 && errorCollection.currentIndex === -1) {
-                errorCollection.currentIndex = 0;
+            // Auto-select first error if we have errors (check on first display)
+            if (errorCount > 0 && !errorCollection._initialCheckDone) {
+                errorCollection._initialCheckDone = true; // Mark that we've checked
+                errorCollection.currentIndex = 0; // Ensure it's at first error
+                
+                // 🔔 CHECK FIRST ERROR: Cannot fix in debugger?
+                const firstError = errorCollection.currentError;
+                console.log("🔍 FIRST ERROR CHECK:", {
+                    hasError: !!firstError,
+                    cannotFix: firstError?.cannotFixInDebugger,
+                    errorId: firstError?.id,
+                    lineNumber: firstError?.lineNumber
+                });
+                
+                // Note: cannotFixInDebugger notification is handled in displayTemplateTestResults (setTimeout at line ~15291)
                 // Note: Scrolling happens after panel is updated with HTML (see testTemplateExpressions function)
             }
 
@@ -16947,6 +17030,120 @@ You can test various expressions:
             }, 200); // 200ms between each toggle
             
             console.log(`✅ Processed output scrolled to error ${errorId}`);
+        }
+
+        // Show notification for unclosed expression that cannot be fixed in debugger
+        function showUnclosedExpressionNotification(errorInfo) {
+            console.log("�🚨🚨 NOTIFICATION FUNCTION CALLED - FIRST LINE");
+            console.log("🔔 Showing unclosed expression notification:", errorInfo);
+            console.log("🔍 errorInfo properties:", Object.keys(errorInfo));
+            
+            // Use the FULL expression (not truncated preview)
+            const fullExpression = errorInfo.fullExpression || errorInfo.expression || errorInfo.preview || 'No preview available';
+            console.log("📏 EXPRESSION LENGTH IN NOTIFICATION:", fullExpression.length);
+            console.log("📝 FIRST 200 CHARS:", fullExpression.substring(0, 200));
+            
+            const message = `
+                <div style="padding: 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                    <div style="font-size: 18px; font-weight: bold; color: #d32f2f; margin-bottom: 15px;">
+                        ⚠️ Expression Too Large for Test & Debug
+                    </div>
+                    <div style="margin-bottom: 15px; line-height: 1.6;">
+                        This expression is <strong>unclosed</strong> and spans too many lines to display in the Test & Debug panel.
+                    </div>
+                    <div style="margin-bottom: 15px; line-height: 1.6;">
+                        <strong>Click 'Return to Editor' button to fix in main editor.</strong>
+                    </div>
+                    <div style="background: #f5f5f5; padding: 12px; border-radius: 4px; border-left: 3px solid #ff9800; margin-bottom: 15px; max-height: 300px; overflow-y: auto;">
+                        <div style="font-weight: bold; color: #666; margin-bottom: 8px;">Full Expression (${fullExpression.length} characters):</div>
+                        <pre style="font-family: 'Monaco', 'Menlo', 'Consolas', monospace; font-size: 11px; white-space: pre-wrap; word-break: break-word; margin: 0;">${fullExpression}</pre>
+                    </div>
+                    <div style="font-size: 13px; color: #666; font-style: italic;">
+                        💡 Look for an opening brace <code>{</code> without a matching closing brace <code>}</code>
+                    </div>
+                </div>
+            `;
+            
+            // Use showDialog from profiler_form.php to create draggable non-modal dialog
+            showDialog({
+                title: 'Unclosed Expression',
+                dialogMsg: message,
+                rightButtons: [{
+                    text: 'Close',
+                    class: 'btn btn-primary',
+                    onclick: 'closeUnclosedExpressionDialog()'
+                }],
+                width: '650px',
+                isNonModal: true
+            });
+            
+            // Apply centering styles after dialog is created - override all positioning
+            setTimeout(() => {
+                const dialog = document.getElementById('nonModal_dialog');
+                if (dialog) {
+                    console.log("🎨 BEFORE STYLING:", {
+                        position: dialog.style.position,
+                        top: dialog.style.top,
+                        left: dialog.style.left,
+                        right: dialog.style.right,
+                        transform: dialog.style.transform
+                    });
+                    
+                    // Force center positioning and remove right pinning - use !important via setAttribute
+                    dialog.style.setProperty('position', 'fixed', 'important');
+                    dialog.style.setProperty('top', '50%', 'important');
+                    dialog.style.setProperty('left', '50%', 'important');
+                    dialog.style.setProperty('right', 'auto', 'important');
+                    dialog.style.setProperty('bottom', 'auto', 'important');
+                    dialog.style.setProperty('transform', 'translate(-50%, -50%)', 'important');
+                    dialog.style.setProperty('max-width', '700px', 'important');
+                    dialog.style.setProperty('margin', '0', 'important');
+                    
+                    console.log("🎨 AFTER STYLING:", {
+                        position: dialog.style.position,
+                        top: dialog.style.top,
+                        left: dialog.style.left,
+                        right: dialog.style.right,
+                        transform: dialog.style.transform
+                    });
+                    console.log("✅ Dialog centered and unpinned from right");
+                }
+            }, 50);
+            
+            // Create temporary close function
+            window.closeUnclosedExpressionDialog = function() {
+                console.log("🚪 Closing unclosed expression dialog...");
+                
+                // Close the dialog
+                closeDialog();
+                
+                // Also close Test & Debug panel if still visible
+                const resultsPanel = document.querySelector('.test-debug-panel') || 
+                                    document.getElementById('templateTestResults') ||
+                                    document.querySelector('[class*="test"]');
+                                    
+                console.log("🔍 Looking for Test & Debug panel:", {
+                    panel: resultsPanel,
+                    className: resultsPanel?.className,
+                    id: resultsPanel?.id
+                });
+                
+                if (resultsPanel) {
+                    console.log("📍 Removing Test & Debug panel...");
+                    resultsPanel.remove();
+                    console.log("✅ Panel removed");
+                    
+                    // Clean up any related state
+                    if (typeof triggerImmediateTemplateTestCleanup === 'function') {
+                        triggerImmediateTemplateTestCleanup();
+                    }
+                } else {
+                    console.log("ℹ️ Test & Debug panel not found");
+                }
+                
+                // Clean up temporary function
+                delete window.closeUnclosedExpressionDialog;
+            };
         }
 
         // Update the fix header UI with current error information (Phase 3 Optimized)
@@ -19956,15 +20153,22 @@ You can test various expressions:
                 return;
             }
 
-            const fixTextarea = document.getElementById('fixTextarea');
-            if (!fixTextarea || !lastValidationResult || !lastValidationResult.success) {
-                console.warn("Cannot apply fix - no valid expression or validation failed");
-                return;
-            }
-
             const uiCurrentError = uiErrorCollection.errors[uiErrorCollection.currentIndex];
             if (!uiCurrentError) {
                 console.warn("Cannot apply fix - no current error selected");
+                return;
+            }
+
+            // Note: Unclosed expression notification is handled when panel first displays (line ~15291)
+            // If we reach here with cannotFixInDebugger, just prevent the fix
+            if (uiCurrentError.cannotFixInDebugger || uiCurrentError.errorObj?.cannotFixInDebugger) {
+                console.warn("Cannot apply fix - error cannot be fixed in debugger");
+                return;
+            }
+
+            const fixTextarea = document.getElementById('fixTextarea');
+            if (!fixTextarea || !lastValidationResult || !lastValidationResult.success) {
+                console.warn("Cannot apply fix - no valid expression or validation failed");
                 return;
             }
 
