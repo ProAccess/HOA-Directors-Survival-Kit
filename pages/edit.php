@@ -15285,6 +15285,13 @@ You can test various expressions:
                                 console.log(`📍 Scrolled editor to line ${lineNumber}`);
                             }
                             
+                            // Close Test & Debug panel first (it's useless for unclosed expressions)
+                            const resultsPanel = document.getElementById('templateTestResults');
+                            if (resultsPanel) {
+                                resultsPanel.remove();
+                                console.log("✅ Test & Debug panel closed");
+                            }
+                            
                             // Show floating notification with FULL expression
                             const fullExpr = firstError.expression || firstError.fullMatch || firstError.preview || 'No preview available';
                             console.log("🎯 PASSING TO NOTIFICATION:", {
@@ -17052,7 +17059,7 @@ You can test various expressions:
                         This expression is <strong>unclosed</strong> and spans too many lines to display in the Test & Debug panel.
                     </div>
                     <div style="margin-bottom: 15px; line-height: 1.6;">
-                        <strong>Click 'Return to Editor' button to fix in main editor.</strong>
+                        <strong>Please fix it here in the main editor.</strong>
                     </div>
                     <div style="background: #f5f5f5; padding: 12px; border-radius: 4px; border-left: 3px solid #ff9800; margin-bottom: 15px; max-height: 300px; overflow-y: auto;">
                         <div style="font-weight: bold; color: #666; margin-bottom: 8px;">Full Expression (${fullExpression.length} characters):</div>
@@ -17086,17 +17093,19 @@ You can test various expressions:
                         top: dialog.style.top,
                         left: dialog.style.left,
                         right: dialog.style.right,
-                        transform: dialog.style.transform
+                        transform: dialog.style.transform,
+                        width: dialog.style.width
                     });
                     
-                    // Force center positioning and remove right pinning - use !important via setAttribute
+                    // Force center positioning and remove ALL conflicting properties
                     dialog.style.setProperty('position', 'fixed', 'important');
                     dialog.style.setProperty('top', '50%', 'important');
                     dialog.style.setProperty('left', '50%', 'important');
                     dialog.style.setProperty('right', 'auto', 'important');
                     dialog.style.setProperty('bottom', 'auto', 'important');
                     dialog.style.setProperty('transform', 'translate(-50%, -50%)', 'important');
-                    dialog.style.setProperty('max-width', '700px', 'important');
+                    dialog.style.setProperty('width', '700px', 'important'); // Fixed width for dragging
+                    dialog.style.setProperty('max-width', '90vw', 'important');
                     dialog.style.setProperty('margin', '0', 'important');
                     
                     console.log("🎨 AFTER STYLING:", {
@@ -17104,11 +17113,12 @@ You can test various expressions:
                         top: dialog.style.top,
                         left: dialog.style.left,
                         right: dialog.style.right,
-                        transform: dialog.style.transform
+                        transform: dialog.style.transform,
+                        width: dialog.style.width
                     });
                     console.log("✅ Dialog centered and unpinned from right");
                 }
-            }, 50);
+            }, 100); // Increased timeout for full render
             
             // Create temporary close function
             window.closeUnclosedExpressionDialog = function() {
