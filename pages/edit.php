@@ -14129,15 +14129,9 @@ You can test various expressions:
                 // Update with processing results
                 updateResultsPanel(resultsPanel, 'processing', 'Finalizing results...');
 
-                // 🔍 DEBUG: Log error state after processing
-                console.log("🔍 After processTemplateExpressions:");
-                console.log("  - window.templateDebugger.errors.length:", window.templateDebugger?.errors?.length || 0);
-                console.log("  - window.templateDebugger.totalErrors:", window.templateDebugger?.totalErrors || 0);
-                console.log("  - First few errors:", window.templateDebugger?.errors?.slice(0, 3));
-
-                // Check if processedContent is valid
+                // Validate processedContent before building results
                 if (!processedContent && processedContent !== '') {
-                    console.error("❌ processTemplateExpressions returned undefined");
+                    Logger.error("processTemplateExpressions returned undefined");
                     throw new Error("Failed to process template: processedContent is undefined");
                 }
 
@@ -14205,13 +14199,13 @@ You can test various expressions:
                     console.error("Error recording test failure validation status:", validationError);
                 }
 
-                // 🔧 CHECK FOR INCLUDED FILE ERROR FIRST - auto-open instead of showing alert
+                // Check for included file error - auto-open instead of showing alert
                 if (window._erroredIncludeFile) {
                     const fileInfo = window._erroredIncludeFile;
-                    console.log(`📂 Auto-opening included file with errors: ${fileInfo.path}`);
+                    Logger.verbose(`Auto-opening included file with errors: ${fileInfo.filename}`);
                     
                     setTimeout(async () => {
-                        // Track parent file for return
+                        // Track parent file for return after fixing
                         window._parentTemplateFile = fileInfo.parentFile;
                         window._lastIncludedFileForFix = fileInfo.path;
                         
@@ -14219,7 +14213,7 @@ You can test various expressions:
                         const result = await loadFileIntoEditor(assn_ID, fileInfo.path);
                         
                         if (result.success) {
-                            console.log(`✅ Included file loaded, running Test & Debug...`);
+                            Logger.verbose('Included file loaded - running Test & Debug');
                             await new Promise(resolve => setTimeout(resolve, 300));
                             if (typeof previewDocument === 'function') {
                                 await previewDocument();
@@ -15317,25 +15311,20 @@ You can test various expressions:
                                 console.log(`📍 Scrolled editor to line ${lineNumber}`);
                             }
                             
-                            // Close Test & Debug panel first (it's useless for unclosed expressions)
+                            // Close Test & Debug panel (it's useless for unclosed expressions)
                             const resultsPanel = document.getElementById('templateTestResults');
                             if (resultsPanel) {
                                 resultsPanel.remove();
-                                console.log("✅ Test & Debug panel closed");
+                                Logger.verbose("Test & Debug panel closed - unclosed expression detected");
                             }
                             
-                            // 🔄 RESET TIMER: Evaluation interrupted by unclosed expression error
+                            // Reset evaluation timer to prevent false timeout after user interaction
                             if (typeof window.resetEvaluationTimer === 'function') {
                                 window.resetEvaluationTimer();
                             }
                             
-                            // Show floating notification with FULL expression
+                            // Show floating notification with full expression
                             const fullExpr = firstError.expression || firstError.fullMatch || firstError.preview || 'No preview available';
-                            console.log("🎯 PASSING TO NOTIFICATION:", {
-                                fullExpr_length: fullExpr.length,
-                                fullExpr_first_100: fullExpr.substring(0, 100),
-                                source: firstError.expression ? 'expression' : (firstError.fullMatch ? 'fullMatch' : 'preview')
-                            });
                             
                             const errorInfo = {
                                 lineNumber: lineNumber,
@@ -16282,24 +16271,22 @@ You can test various expressions:
                         const validationResult = await validateIncludedFile(fileContent, filePath);
                         
                         if (!validationResult.isValid) {
-                            console.error(`❌ Included file has errors: ${filePath}`);
-                            console.error(`   Error: ${validationResult.errorMessage}`);
+                            Logger.error(`Included file has errors: ${filePath} - ${validationResult.errorMessage}`);
                             
-                            // Close Test & Debug panel (same as unclosed expression - it's useless for include errors)
+                            // Close Test & Debug panel (it's useless for include errors)
                             const resultsPanel = document.getElementById('templateTestResults');
                             if (resultsPanel) {
                                 resultsPanel.remove();
-                                console.log("✅ Test & Debug panel closed");
+                                Logger.verbose("Test & Debug panel closed - included file has errors");
                             }
                             
-                            // 🔄 RESET TIMER: Evaluation interrupted by included file error
+                            // Reset evaluation timer to prevent false timeout after user interaction
                             if (typeof window.resetEvaluationTimer === 'function') {
                                 window.resetEvaluationTimer();
                             }
                             
-                            // Construct the full path for the problematic file
+                            // Construct full path for the problematic file
                             const includeFilePath = currentPathFile.substring(0, currentPathFile.lastIndexOf('/') + 1) + filePath;
-                            console.log(`📂 File with error: ${includeFilePath}`);
                             
                             // Store file info for auto-opening after error is shown
                             window._erroredIncludeFile = {
@@ -16308,11 +16295,11 @@ You can test various expressions:
                                 parentFile: localStorage.getItem("currentPathFile") || ''
                             };
                             
-                            // Throw error to stop processing properly
+                            // Throw error to stop processing
                             throw new Error(`Included file has errors: ${filePath} - ${validationResult.errorMessage}`);
                         }
                         
-                        console.log(`✅ Included file validated: ${filePath}`);
+                        Logger.verbose(`Included file validated: ${filePath}`);
                         
                         currentTextContent = currentTextContent.replace(fullMatch, fileContent);
                         includesProcessed = true;
@@ -16337,18 +16324,18 @@ You can test various expressions:
                     Logger.debug("ℹ️ Phase 1: No includes found to process");
                 }
             } catch (error) {
-                console.error("❌ Error during include processing:", error);
-                // Re-throw the error to stop processing - don't continue if includes failed
+                Logger.error(`Error during include processing: ${error.message}`);
+                // Re-throw error to stop processing
                 throw error;
             }
 
-            // 🔧 NORMALIZE LINE ENDINGS: Convert Windows \r\n to Unix \n AFTER includes are combined
-            // This prevents double-spacing in the output when files have Windows line endings
+            // Normalize line endings: Convert Windows \r\n to Unix \n after includes are combined
+            // This prevents double-spacing when files have Windows line endings
             const beforeLength = currentTextContent.length;
             currentTextContent = currentTextContent.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
             const afterLength = currentTextContent.length;
             if (beforeLength !== afterLength) {
-                console.log(`🔧 Line endings normalized: ${beforeLength} → ${afterLength} chars (removed ${beforeLength - afterLength} \\r characters)`);
+                Logger.debug(`Line endings normalized: ${beforeLength} → ${afterLength} chars (removed ${beforeLength - afterLength} \\r characters)`);
             }
 
             // PHASE 2: Evaluate all expressions in the combined content
