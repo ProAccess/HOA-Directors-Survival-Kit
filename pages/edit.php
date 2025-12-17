@@ -14135,6 +14135,12 @@ You can test various expressions:
                 console.log("  - window.templateDebugger.totalErrors:", window.templateDebugger?.totalErrors || 0);
                 console.log("  - First few errors:", window.templateDebugger?.errors?.slice(0, 3));
 
+                // Check if processedContent is valid
+                if (!processedContent && processedContent !== '') {
+                    console.error("❌ processTemplateExpressions returned undefined");
+                    throw new Error("Failed to process template: processedContent is undefined");
+                }
+
                 // Build final results content
                 const resultsContent = buildTemplateTestResults(processedContent, documentContent);
 
@@ -14199,12 +14205,38 @@ You can test various expressions:
                     console.error("Error recording test failure validation status:", validationError);
                 }
 
-                // Show error in results panel if it exists
-                const existingPanel = document.getElementById('templateTestResults');
-                if (existingPanel) {
-                    updateResultsPanel(existingPanel, 'error', `Error testing template: ${error.message}`);
+                // 🔧 CHECK FOR INCLUDED FILE ERROR FIRST - auto-open instead of showing alert
+                if (window._erroredIncludeFile) {
+                    const fileInfo = window._erroredIncludeFile;
+                    console.log(`📂 Auto-opening included file with errors: ${fileInfo.path}`);
+                    
+                    setTimeout(async () => {
+                        // Track parent file for return
+                        window._parentTemplateFile = fileInfo.parentFile;
+                        window._lastIncludedFileForFix = fileInfo.path;
+                        
+                        const assn_ID = getAssnID();
+                        const result = await loadFileIntoEditor(assn_ID, fileInfo.path);
+                        
+                        if (result.success) {
+                            console.log(`✅ Included file loaded, running Test & Debug...`);
+                            await new Promise(resolve => setTimeout(resolve, 300));
+                            if (typeof previewDocument === 'function') {
+                                await previewDocument();
+                            }
+                        }
+                        
+                        // Clean up
+                        delete window._erroredIncludeFile;
+                    }, 1500);
                 } else {
-                    alert('Failed to test template: ' + error.message);
+                    // Show error in results panel or alert (only if not auto-opening included file)
+                    const existingPanel = document.getElementById('templateTestResults');
+                    if (existingPanel) {
+                        updateResultsPanel(existingPanel, 'error', `Error testing template: ${error.message}`);
+                    } else {
+                        alert('Failed to test template: ' + error.message);
+                    }
                 }
             } finally {
                 // Always clear the flag when template testing completes
@@ -15292,6 +15324,11 @@ You can test various expressions:
                                 console.log("✅ Test & Debug panel closed");
                             }
                             
+                            // 🔄 RESET TIMER: Evaluation interrupted by unclosed expression error
+                            if (typeof window.resetEvaluationTimer === 'function') {
+                                window.resetEvaluationTimer();
+                            }
+                            
                             // Show floating notification with FULL expression
                             const fullExpr = firstError.expression || firstError.fullMatch || firstError.preview || 'No preview available';
                             console.log("🎯 PASSING TO NOTIFICATION:", {
@@ -16217,31 +16254,30 @@ You can test various expressions:
                     const fullMatch = matches[0];
                     let filePath = matches[1].trim().replace(/^['"]|['"]$/g, '');
 
-                    try {
-                        // Construct full URL using template folder path + relative include path
-                        const fullIncludeUrl = templateFolderPath + filePath;
+                    // Construct full URL using template folder path + relative include path
+                    const fullIncludeUrl = templateFolderPath + filePath;
 
-                        // Check for already-included file (for requireOnce/includeOnce)
-                        if (window._includedFiles.has(fullIncludeUrl)) {
-                            console.log(`✓ File already included, skipping (requireOnce/includeOnce): ${filePath}`);
-                            // Replace with empty string - this is expected behavior for requireOnce/includeOnce
-                            currentTextContent = currentTextContent.replace(fullMatch, '');
-                            regex.lastIndex = 0;
-                            continue;
-                        }
+                    // Check for already-included file (for requireOnce/includeOnce)
+                    if (window._includedFiles.has(fullIncludeUrl)) {
+                        console.log(`✓ File already included, skipping (requireOnce/includeOnce): ${filePath}`);
+                        // Replace with empty string - this is expected behavior for requireOnce/includeOnce
+                        currentTextContent = currentTextContent.replace(fullMatch, '');
+                        regex.lastIndex = 0;
+                        continue;
+                    }
 
-                        console.log(`📥 Loading include file (iteration ${iteration}): ${filePath}`);
-                        console.log(`🔗 Full include URL: ${fullIncludeUrl}`);
+                    console.log(`📥 Loading include file (iteration ${iteration}): ${filePath}`);
+                    console.log(`🔗 Full include URL: ${fullIncludeUrl}`);
 
-                        // Mark as included before loading
-                        window._includedFiles.add(fullIncludeUrl);
+                    // Mark as included before loading
+                    window._includedFiles.add(fullIncludeUrl);
 
-                        // Get the file using the same getFile function as genDoc2
-                        const fileContent = await getFile(fullIncludeUrl);
-                        
-                        // 🔍 PRE-VALIDATE INCLUDED FILE: Check for template expression errors before combining
-                        // This allows user to fix errors in included files one at a time
-                        // NOTE: validateIncludedFile now manages its own error state isolation
+                    // Get the file using the same getFile function as genDoc2
+                    const fileContent = await getFile(fullIncludeUrl);
+                    
+                    // 🔍 PRE-VALIDATE INCLUDED FILE: Check for template expression errors before combining
+                    // This allows user to fix errors in included files one at a time
+                    // NOTE: validateIncludedFile now manages its own error state isolation
                         console.log(`🔍 Pre-validating included file: ${filePath}`);
                         const validationResult = await validateIncludedFile(fileContent, filePath);
                         
@@ -16249,83 +16285,31 @@ You can test various expressions:
                             console.error(`❌ Included file has errors: ${filePath}`);
                             console.error(`   Error: ${validationResult.errorMessage}`);
                             
+                            // Close Test & Debug panel (same as unclosed expression - it's useless for include errors)
+                            const resultsPanel = document.getElementById('templateTestResults');
+                            if (resultsPanel) {
+                                resultsPanel.remove();
+                                console.log("✅ Test & Debug panel closed");
+                            }
+                            
+                            // 🔄 RESET TIMER: Evaluation interrupted by included file error
+                            if (typeof window.resetEvaluationTimer === 'function') {
+                                window.resetEvaluationTimer();
+                            }
+                            
                             // Construct the full path for the problematic file
                             const includeFilePath = currentPathFile.substring(0, currentPathFile.lastIndexOf('/') + 1) + filePath;
                             console.log(`📂 File with error: ${includeFilePath}`);
                             
-                            // Create temporary handler functions BEFORE showing dialog
-                            window.handleIncludeFileErrorCancel = function() {
-                                console.log('❌ User declined to fix included file error');
-                                closeDialog();
-                                // Clean up temporary functions
-                                delete window.handleIncludeFileErrorCancel;
-                                delete window.handleIncludeFileErrorOpen;
+                            // Store file info for auto-opening after error is shown
+                            window._erroredIncludeFile = {
+                                path: includeFilePath,
+                                filename: filePath,
+                                parentFile: localStorage.getItem("currentPathFile") || ''
                             };
                             
-                            window.handleIncludeFileErrorOpen = async function() {
-                                console.log(`📂 Opening file for error correction: ${includeFilePath}`);
-                                closeDialog();
-                                
-                                // 🔑 Track the parent FILE so we can return to it after fixing
-                                const currentFile = localStorage.getItem("currentPathFile") || '';
-                                window._parentTemplateFile = currentFile;
-                                window._lastIncludedFileForFix = includeFilePath;
-                                console.log(`📝 Stored parent file for return: ${currentFile}`);
-                                
-                                const assn_ID = getAssnID();
-                                
-                                // Load the file into the editor using existing function
-                                const result = await loadFileIntoEditor(assn_ID, includeFilePath);
-                                
-                                if (result.success) {
-                                    console.log(`✅ File loaded successfully, now running Test & Debug...`);
-                                    
-                                    // Wait a moment for the editor to fully update
-                                    await new Promise(resolve => setTimeout(resolve, 300));
-                                    
-                                    // Trigger Test & Debug on the problematic file by calling previewDocument()
-                                    if (typeof previewDocument === 'function') {
-                                        await previewDocument();
-                                    } else {
-                                        console.warn('⚠️ previewDocument function not found');
-                                    }
-                                } else {
-                                    showAlert({
-                                        message: `Failed to load file: ${result.error}`,
-                                        title: 'File Load Error',
-                                        type: 'error'
-                                    });
-                                }
-                                
-                                // Clean up temporary functions
-                                delete window.handleIncludeFileErrorCancel;
-                                delete window.handleIncludeFileErrorOpen;
-                            };
-                            
-                            // Show error using showDialog (not confirm) - functions already created above
-                            showDialog({
-                                title: '❌ Included File Has Errors',
-                                dialogMsg: `<div style="margin-bottom: 15px;">
-                                    <p><strong>Cannot process template - included file has template expression errors:</strong></p>
-                                    <p><strong>File:</strong> <code>${filePath}</code></p>
-                                    <p><strong>Error:</strong> ${validationResult.errorMessage}</p>
-                                </div>
-                                <p>Would you like to open this file to fix the error?</p>`,
-                                modal: true,
-                                width: '500px',
-                                buttons: [{
-                                    text: 'Cancel',
-                                    class: 'btn-secondary',
-                                    onclick: 'handleIncludeFileErrorCancel()'
-                                }, {
-                                    text: 'Open File & Fix',
-                                    class: 'btn-primary button-default',
-                                    onclick: 'handleIncludeFileErrorOpen()'
-                                }]
-                            });
-                            
-                            // Stop processing - don't throw error, just return
-                            return; // Exit the include processing
+                            // Throw error to stop processing properly
+                            throw new Error(`Included file has errors: ${filePath} - ${validationResult.errorMessage}`);
                         }
                         
                         console.log(`✅ Included file validated: ${filePath}`);
@@ -16335,13 +16319,9 @@ You can test various expressions:
                         regex.lastIndex = 0; // Reset regex index after modification
 
                         Logger.verbose(`✅ Successfully included: ${filePath} (${fileContent.length} chars)`);
-                    } catch (includeError) {
-                        console.error(`❌ Failed to include file: ${filePath}`, includeError);
-                        console.error(`❌ Attempted URL: ${templateFolderPath + filePath}`);
-                        // Replace with error placeholder that will be caught in phase 2
-                        currentTextContent = currentTextContent.replace(fullMatch, `[INCLUDE_ERROR: ${filePath} - ${includeError.message}]`);
-                        regex.lastIndex = 0;
-                    }
+                        
+                        // Note: Errors in included files are thrown and propagate up
+                        // They are not caught here - processing must stop when includes have errors
                 }
 
                 if (includesProcessed) {
@@ -16358,7 +16338,8 @@ You can test various expressions:
                 }
             } catch (error) {
                 console.error("❌ Error during include processing:", error);
-                // Continue to phase 2 even if includes failed
+                // Re-throw the error to stop processing - don't continue if includes failed
+                throw error;
             }
 
             // 🔧 NORMALIZE LINE ENDINGS: Convert Windows \r\n to Unix \n AFTER includes are combined

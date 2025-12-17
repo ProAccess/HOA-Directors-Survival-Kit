@@ -1150,7 +1150,7 @@ An Election Inspector must be an *independent third party,* defined as a member 
 
 #### Election Inspector(s) duties
 
-{ifThen(state === "California", "California Civil Code § 5110 describes the Election Inspector(s) and their duties. To comply we use the following list:\n\n- Determine the number of members entitled to vote and the voting power of each. Preparing a [*Ballots Receipt Log*](#ballots_receipt_log) with names of eligible voters will help to ensure the correct number of ballots are received from each eligible voting interest.
+{ifThen(state === "California", "California Civil Code § 5110 describes the Election Inspector(s) and their duties. To comply we use the following list:\n\n- Determine the number of members entitled to vote and the voting power of each. Preparing a [*Ballots Receipt Log*](#ballots_receipt_log) with names of eligible voters will help to ensure the correct number of ballots are received from each eligible voting interest.")
 
 - Determine when the polls shall close, consistent with our governing documents. Barring unforseen circumstances, this will be at our Annual Meeting as indicated on our Annual Meeting agenda.
 

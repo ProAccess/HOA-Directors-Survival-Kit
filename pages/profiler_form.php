@@ -6879,6 +6879,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             const MAX_EVAL_CALLS = 50; // Maximum evaluations before breaking infinite loop
             const MAX_EVAL_TIME = (window.HOA_CONFIG?.maxDocEvalTimeSecs || 240) * 1000; // Convert seconds to milliseconds
 
+            // 🔄 TIMER RESET FUNCTION: Call this when evaluation is paused (e.g., for error dialogs)
+            // Prevents false timeout errors when scan is interrupted
+            window.resetEvaluationTimer = function() {
+                console.log("🔄 Resetting evaluation timer (was paused for dialog)");
+                window._evalCallStartTime = Date.now();
+                window._evalCallCount = 0;
+            };
+
             if (window._evalCallCount > MAX_EVAL_CALLS) {
                 console.error(`🚨 INFINITE LOOP DETECTED: evalExpressions called ${window._evalCallCount} times!`);
                 console.error(`🚨 Breaking infinite loop. This is likely due to let() expressions triggering re-evaluation.`);
