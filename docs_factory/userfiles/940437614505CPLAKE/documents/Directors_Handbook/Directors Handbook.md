@@ -15,7 +15,7 @@
 
 #### Appoint an editor
 
-Since Cypress Point Lakes has been in operation for only about one year, it may be useful to have a member with business or management and/or previous homeowners association experience serve as the editor. This person would be responsible to submit subsequent drafts for comments and suggestions by the Homeowners Association Board of Directors prior to its approval for publishing.
+Since Cypress Point Lakes has been in operation for forty five years, your collective experience enables you to tune this draft into a superior handbook.
 
-As a new association, you should anticipate amending this handbook after one or two years. The experience you will have gained while operating your association over this period can translate into significant improvements to your handbook. 
+The person chosen as editor probably should be the person most intimate with the affairs, management and history of your association---possibly the President or other senior or retired Board member or other experienced and trusted association member. This editor would be responsible to submit subsequent drafts for comments and suggestions by the Board prior to its approval for publishing.
 

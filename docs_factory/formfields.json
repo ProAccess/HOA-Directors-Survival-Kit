@@ -228,6 +228,7 @@
       "errCheck": ""
     },
     "formal_name": {
+      "starts_new_group": true,
       "placeholder": "Formal name",
       "type": "text",
       "width": "cf_size_larger",
@@ -235,7 +236,6 @@
       "errCheck": "{requireFieldLength(formal_name, 2, \"This is a required field.\")}"
     },
     "assn_name": {
-      "starts_new_group": true,
       "placeholder": "Informal name",
       "type": "text",
       "width": "cf_size_large",
@@ -1564,14 +1564,6 @@
       },
       "hlpMsg": "This box should be checked if {ifThen(valueExists(\"assn_name\"), assn_name, \"your association\")} is incorporated."
     },
-    "num_homes": {
-      "starts_new_group": true,
-      "placeholder": "#Homes",
-      "type": "text",
-      "width": "cf_size_smaller",
-      "hlpMsg": "Number of homes in the association.",
-      "errCheck": "{requireFieldRange(num_homes, 2, 10000, \"This is not within the required range to qualify as a common interest development.\")}"
-    },
     "dwelling_type": {
       "type": "select_smart",
       "placeholder": "Dwelling Type",
@@ -1591,26 +1583,12 @@
       "options": {
         "by_hoa": false
       },
-      "hlpMsg": "Normally, in a Planned Development, each homeowner is responsible for maintaining landscaping on their own property. This checkbox should be selected if your association is a Planned Development but also is responsible for maintaining yards and landscaping of the homeowners' properties.",
+      "hlpMsg": "Normally, in a Planned Development, each homeowner is responsible for maintaining landscaping on their own property. This checkbox should be selected only if your association is a Planned Development but also is responsible for maintaining yards and landscaping of the homeowners' properties.",
       "_enabled": "{!hasText(assn_type, 'planned')}"
-    },
-    "avg_home_value": {
-      "placeholder": "Home val",
-      "type": "number",
-      "width": "cf_size_smaller",
-      "hlpMsg": "The average market value of a home in the development. Accuracy is not critical as this value will be used simply for generating example budget data.",
-      "errCheck": "{requireFieldMin(avg_home_value, 5000, \"Please enter the approximate market value.\")}"
-    },
-    "dues_monthly": {
-      "placeholder": "Avg Dues",
-      "type": "number",
-      "width": "cf_size_smaller",
-      "hlpMsg": "The approximate monthly dues per household, rounded to the nearest dollar. If dues vary from home-to-home, use an average figure. Accuracy is not critical as this value will be used simply for generating example budget data. (Omit the dollar sign.)",
-      "errCheck": "{requireFieldLength(avg_home_value, 2, \"Please enter a rough approximation of the average monthly dues for use in example budget data.\")}"
     },
     "restricted_commons": {
       "starts_new_group": true,
-      "type": "checkbox",
+      "type": "checkbox_h",
       "width": "cf_size_medium",
       "label_width": "100%",
       "label": "Restricted common area:",
@@ -1625,7 +1603,7 @@
       "hlpMsg": "Restricted common space is space belonging to the association but reserved for residents' exclusive use."
     },
     "parking_residents_permitted": {
-      "starts_new_group": false,
+      "starts_new_group": true,
       "width": "cf_size_medium",
       "label": "Where residents must park:",
       "label_width": "150px",
@@ -1901,7 +1879,7 @@
     }
   },
   "ar_Assets_fields": {
-    "section_descrip": "Assets",
+    "section_descrip": "Financial & Assets",
     "section_proof": "{assn_name} has {conditionalPlural('clubhouses', 2, clubhouse_ref, ', ')}{conditionalPlural('pools', 2, 'swimming pool', ', ')}{conditionalPlural('tennis_courts', 2, 'tennis court', ', ')}{conditionalPlural('pickle_ball_courts', 2, 'pickle-ball court', ', ')}{conditionalPlural('hot_tubs', 2, 'hot tub', ', ')}{conditionalPlural('laundry_rooms', 2, 'laundry room', ', ')}{conditionalPlural('streets', 2, 'streets', ', ')}{conditionalPlural('driveways', 2, 'driveway', ', ')}{conditionalPlural('parking_lots', 2, 'parking lot', ', ')}{conditionalPlural('elevators', 2, 'elevator', ', ')} and other amenities and assets.",
     "section_hue": 265,
     "section_appearance": {
@@ -1914,7 +1892,37 @@
       "section_default_label_align": "left",
       "section_default_label_width": "150px"
     },
+    "num_homes": {
+      "starts_new_group": true,
+      "placeholder": "#Homes",
+      "type": "text",
+      "width": "cf_size_smaller",
+      "hlpMsg": "Number of homes in the association.",
+      "errCheck": "{requireFieldRange(num_homes, 2, 10000, \"This is not within the required range to qualify as a common interest development.\")}"
+    },
+    "avg_home_value": {
+      "placeholder": "Home val",
+      "type": "number",
+      "width": "cf_size_small",
+      "hlpMsg": "The average market value of a home in the development. Accuracy is not critical as this value will be used simply for generating example budget data.",
+      "errCheck": "{requireFieldMin(avg_home_value, 5000, \"Please enter the approximate market value.\")}"
+    },
+    "dues_monthly": {
+      "placeholder": "Avg Dues",
+      "type": "number",
+      "width": "cf_size_smaller",
+      "hlpMsg": "The approximate monthly dues per household, rounded to the nearest dollar. If dues vary from home-to-home, use an average figure. Accuracy is not critical as this value will be used simply for generating example budget data. (Omit the dollar sign.)",
+      "errCheck": "{requireFieldLength(avg_home_value, 2, \"Please enter a rough approximation of the average monthly dues, for use in example budget data.\")}"
+    },
+    "budget_annual": {
+      "placeholder": "Annual Budget",
+      "type": "number",
+      "width": "cf_size_small",
+      "hlpMsg": "The approximate current annual budget, rounded to the nearest dollar. Accuracy is not critical as this value will be used simply for generating example budget data. (Omit the dollar sign.)",
+      "errCheck": "{requireFieldLength(avg_home_value, 2, \"Please enter a rough approximation of the current annual expenses, for use in example budget data.\")}"
+    },
     "clubhouses": {
+      "starts_new_group": true,
       "placeholder": "#Meet Rm",
       "type": "text",
       "width": "cf_size_smaller",

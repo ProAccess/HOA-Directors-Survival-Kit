@@ -1,9 +1,7 @@
 {requireOnce("calculated_values.md")}
 
 ## {formal_name}
-{name_first}
-{requireFieldLength(name_first, 2, "First name is a required field.")}
-{requireFieldLength(name_first, 10, "First name is really a required field.")}
+
 ##### You are an author of this handbook
 
 This is a living document. So that we can build upon what we’ve learned rather than keep reinventing the wheel, as a Board member you are encouraged to write-in additions and changes as you learn new lessons. Periodically, please give a copy of your suggested changes to the President or other designated editor for consideration of integrating into an updated version of this document. Text for this handbook is in a computer file so it is easily changed.
@@ -89,7 +87,7 @@ Also very helpful is attending at least one seminar. These are held periodically
 
 ## Our mission
 
-{formal_name} is a business, recognized by the State of {state} as a non-profit {ifThen(state === "California", "mutual benefit corporation", "organization")} *.* As with any business, we have a stated mission. *Our mission is to preserve, protect and enhance our investment.*
+{formal_name} is a business, recognized by the State of {state} as a *Non-Profit {ifThen(state === "California", "Mutual Benefit Corporation", "organization")}.* As with any business, we have a stated mission. *Our mission is to preserve, protect and enhance our investment.*
 
 The value of our investment—the most significant component of which is our *property values* —is determined and impacted by many internal and external factors. We can manage most of the internal factors and can even influence many of the external ones
 
@@ -1150,7 +1148,7 @@ An Election Inspector must be an *independent third party,* defined as a member 
 
 #### Election Inspector(s) duties
 
-{ifThen(state === "California", "California Civil Code § 5110 describes the Election Inspector(s) and their duties. To comply we use the following list:\n\n- Determine the number of members entitled to vote and the voting power of each. Preparing a [*Ballots Receipt Log*](#ballots_receipt_log) with names of eligible voters will help to ensure the correct number of ballots are received from each eligible voting interest.")
+{ifThen(state === "California", "California Civil Code § 5110 describes the Election Inspector(s) and their duties. To comply we use the following list:\n\n- Determine the number of members entitled to vote and the voting power of each. Preparing a [*Ballots Receipt Log*](#ballots_receipt_log) with names of eligible voters will help to ensure the correct number of ballots are received from each eligible voting interest.")}
 
 - Determine when the polls shall close, consistent with our governing documents. Barring unforseen circumstances, this will be at our Annual Meeting as indicated on our Annual Meeting agenda.
 
@@ -1166,7 +1164,7 @@ An Election Inspector must be an *independent third party,* defined as a member 
 
 - Report the tabulated results of the election to the Board of Directors.
 
-- Keep all ballots and ballot receipt and tabulation records until the time allowed by law for challenging the election has expired, {ifThen(state === "California", "which is nine months in California, "}at which time custody shall be transferred to the association.
+- Keep all ballots and ballot receipt and tabulation records until the time allowed by law for challenging the election has expired, {ifThen(state === "California", "which is nine months in California")}at which time custody shall be transferred to the association.
 
 - If a recount or other challenge to the election process is made, upon written request, make the ballots available for inspection and review by an association member or his or her authorized representative. Any recount shall be conducted in a manner that preserves the confidentiality of the vote.
 
@@ -1354,7 +1352,7 @@ In January we passed much-needed amendments to our Bylaws and {docs_abbrev} to c
 
 ## Master Plan
 
-Now, our big project is the Master Plan. It includes our architectural standards for exterior im prove ments and policies relating to the Architec tural Review process at our development. A draft has been com pleted. Once approved, it should help the {arc_name} in administering prudent controls to protect our property values. {IF {assn_type}= “Planned Development” "Providing a copy to the City of {city} Planning Department may help our residents to obtain city approval more easily for those projects that require it." ""}
+Now, our big project is the Master Plan. It includes our architectural standards for exterior im prove ments and policies relating to the Architec tural Review process at our development. A draft has been com pleted. Once approved, it should help the {arc_name} in administering prudent controls to protect our property values. {ifThen(assn_type == "Planned Development", "Providing a copy to the City of " + city + " Planning Department may help our residents to obtain city approval more easily for those projects that require it.")}
 
 ## Socials Successful
 
@@ -1370,7 +1368,7 @@ Recycling is doing very well here. Jeff Dean, Alice Shannon and I have signed up
 
 ## City Projects
 
-We’ve participated jointly with our neighbors at Cypress Point Lakes Association on projects such as car wash noise abatement, initiating a program ad dressing disaster preparedness and water conser va tion, and successfully representing our {no_alliance} collec tive households in the Public Works hearing on clo sure of the Stierlin Road access to Central Expressway.
+We’ve participated jointly with neighboring HOAs on projects such as car wash noise abatement, initiating a program addressing disaster preparedness and water conservation, and successfully representing our collective households in the Public Works hearing on closure of the Rosewood Road access to Central Expressway.
 
 ## Newsletter Inaugurated
 
@@ -1393,19 +1391,19 @@ Corporate books and records, including names and addresses of our current member
 
 Included in the back of this report you will find an income statement and a balance sheet as of the end of the fiscal year and a statement of changes in financial position for the fiscal year.
 
-During new Date().getFullYear() , our Board worked hard to maintain the sound financial position of the Association. As a yearsSince(yr_built) -year-old development, our cash outlays have been primarily to pay for mainte nance, common area utilities and administrative expenses of the Association. However, it is crucial to our long term property val ues that we also continue to accumulate adequate reserves. Over the last yearsSince(yr_assn) years we have steadily added to our re serves so that we will have funds available when needed to replace or make substantial repairs to our common areas. As we close new Date().getFullYear() , we carry for ward substantial assets of over {amount_assets} , key components of which break down as illustrated in figure “Our Assets.”
+During new Date().getFullYear() , our Board worked hard to maintain the sound financial position of the Association. As a yearsSince(yr_built) -year-old development, our cash outlays have been primarily to pay for mainte nance, common area utilities and administrative expenses of the Association. However, it is crucial to our long term property val ues that we also continue to accumulate adequate reserves. Over the last yearsSince(yr_assn) years we have steadily added to our re serves so that we will have funds available when needed to replace or make substantial repairs to our common areas. As we close new Date().getFullYear() , we carry for ward substantial assets, key components of which break down as illustrated in figure “Our Assets.”
 
-In developing the {amount_budget_new} budget for {new Date().getFullYear() + 1} , a copy of which members received in {month_budget_due} , our Board focused upon two principal goals:
+In developing the budget for {new Date().getFullYear() + 1} , a copy of which members received in {month_budget_due} , our Board focused upon two principal goals:
 
 1. Ensure that expenses of the current period are well-considered, giving our Association the best value for the dollar; and
 
 2. Ensure creation of adequate reserves to fund fu ture replacements and repairs of our common areas.
 
-The new budget requires a monthly assessment in crease of $7.50 which is needed primarily as a re serves adjustment to ensure that reserves will be adequate to preserve the value of our common areas.
+The new budget requires a monthly assessment increase of $24 which is needed primarily as a reserves adjustment to ensure that reserves will be adequate to preserve the value of our common areas.
 
 ## Expenses
 
-The budget was prepared using actual cost infor ma tion from the Association’s financial statements through {month_fiscal_end} new Date().getFullYear() . Expenses for {new Date().getFullYear() + 1} are expected to increase by about 3% for each homeowner. The most sig nificant increases are {amount_taxes_inc} to cover state and federal taxes on interest earned on cash balances held in our reserve ac counts, $500 for professional fees and an estimated {amount_insur_inc} increase in insurance costs. These increases, fortunately, are partially offset by a {amount_util_red} reduc tion in utility costs re-esti mated for {new Date().getFullYear() + 1} based on actual new Date().getFullYear() costs which we have been able to hold down to a level significantly below that origi nally budgeted.
+The budget was prepared using actual cost information from the Association’s financial statements through {month_fiscal_end} new Date().getFullYear() . Expenses for {new Date().getFullYear() + 1} are expected to increase by about 3% for each homeowner. The most significant increases are {amount_taxes_inc} to cover state and federal taxes on interest earned on cash balances held in our reserve ac counts, $500 for professional fees and an estimated {amount_insur_inc} increase in insurance costs. These increases, fortunately, are partially offset by a {amount_util_red} reduc tion in utility costs re-esti mated for {new Date().getFullYear() + 1} based on actual new Date().getFullYear() costs which we have been able to hold down to a level significantly below that origi nally budgeted.
 
 ## Reserves
 

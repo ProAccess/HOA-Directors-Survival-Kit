@@ -3723,6 +3723,17 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             </tooltip-item>
                         </span></div> 
 
+                        <!-- Checkbox Horizontal -->
+                        <div v-else-if="fld.type === \'checkbox_h\'" style="position: relative; top: 8px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
+                            <span v-for="(opt,i) in fld.options" :key="opt.name" style="display: inline-flex; align-items: center; white-space: nowrap; padding-bottom:8px;">
+                                <tooltip-item :text="getHelp()">
+                                    <input type="checkbox" :name="\'input_\' + fldname" v-model="fld.options[i]" @change=validate(false) style="margin-right:4px" :value="opt"> 
+                                    <span v-if="Object.keys(fld.options).length === 1"><label for="option" style="margin: 0;">{{fld.placeholder}}</label></span> 
+                                    <span v-else="fld.options.length > 1"><label for="option" style="margin: 0;">{{i}}</label></span>
+                                </tooltip-item>
+                            </span>
+                        </div> 
+
                         <!-- Radio button -->
                         <div v-else-if="fld.type === \'radio\'" style="position: relative; top: 14px"><span v-for="(opt,i) in fld.options" :key="opt.name">
                             <tooltip-item :text="getHelp()">

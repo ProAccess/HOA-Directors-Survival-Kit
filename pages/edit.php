@@ -2837,7 +2837,7 @@ setTimeout(() => {
                     if (textNodes.length > 0) {
                         textNodes[textNodes.length - 1].textContent = 'Test & Debug';
                     }
-                    previewButton.title = "This will scan your template and flag any errors in red for you to correct. Only when this test indicates success with a 'Validated' message will it be ready for sharing.";
+                    previewButton.title = "This will scan your template and flag any errors in red for you to correct. Only when this test indicates success with a 'Validated' message will it be ready for sharing.\n\n💡 Tip: You can test a single expression by selecting it in the editor before clicking this button.";
                     // Style the button with dev color (using existing theme color)
                     previewButton.style.color = '<?php echo $color_dev; ?>';
                     previewButton.style.fontWeight = 'bold';
@@ -17031,7 +17031,7 @@ You can test various expressions:
                     </div>
                     <div style="background: #f5f5f5; padding: 12px; border-radius: 4px; border-left: 3px solid #ff9800; margin-bottom: 15px; max-height: 300px; overflow-y: auto;">
                         <div style="font-weight: bold; color: #666; margin-bottom: 8px;">Full Expression (${fullExpression.length} characters):</div>
-                        <pre style="font-family: 'Monaco', 'Menlo', 'Consolas', monospace; font-size: 11px; white-space: pre-wrap; word-break: break-word; margin: 0;">${fullExpression}</pre>
+                        <pre style="font-family: 'Monaco', 'Menlo', 'Consolas', monospace; font-size: 12px; white-space: pre-wrap; word-break: break-word; margin: 0;">${fullExpression}</pre>
                     </div>
                     <div style="font-size: 13px; color: #666; font-style: italic;">
                         💡 Look for an opening brace <code>{</code> without a matching closing brace <code>}</code>

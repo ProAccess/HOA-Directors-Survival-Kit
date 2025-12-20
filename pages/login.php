@@ -219,6 +219,12 @@ function protect_input($data)
 		<span class="text_column">
 			<section class="section_well_translucent" style="max-width: 800px; margin-left: auto; margin-right: auto">
 				<br>
+
+				<!-- Session expiration message (hidden by default) -->
+				<div id="sessionExpiredMsg" style="display: none; background: #f8d7da; color: #721c24; padding: 15px; margin-bottom: 20px; border-radius: 4px; border-left: 4px solid #dc3545; text-align: center;">
+					<strong>⚠️ Your session has expired.</strong> Please sign in again.
+				</div>
+
 				<h3>Login</h3>
 
 				<?php if (!empty($_SESSION['sMsg'])): ?>
@@ -285,6 +291,19 @@ function protect_input($data)
 			</section>
 		</span>
 	</div>
+
+	<script>
+		// Check if redirected due to session expiration
+		document.addEventListener('DOMContentLoaded', function() {
+			const urlParams = new URLSearchParams(window.location.search);
+			if (urlParams.get('expired') === '1') {
+				const msgDiv = document.getElementById('sessionExpiredMsg');
+				if (msgDiv) {
+					msgDiv.style.display = 'block';
+				}
+			}
+		});
+	</script>
 
 	<script src="../js/jquery-3.5.1.min.js"></script>
 	<script src="../js/bootstrap-4.4.1.js"></script>
