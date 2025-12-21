@@ -1426,22 +1426,10 @@ if (!isset($imageFormats)) {
                         title: "Toggle Side by Side"
                     },
                     'fullscreen',
-                    ...(isCurrentlyInAuthorMode() ? ['|', {
-                        name: "template-var",
-                        action: function(editor) {
-                            // Toggle template variable panel with EasyMDE compatibility
-                            if (typeof toggleTemplateVariablesPanel === 'function') {
-                                toggleTemplateVariablesPanel();
-                            } else if (typeof showTemplateVariablesPanel === 'function') {
-                                showTemplateVariablesPanel();
-                            } else {
-                                alert("Template variable panel is not available");
-                            }
-                        },
-                        className: "template-braces-icon",
-                        title: "Toggle Customizing Template Expression/Variable Panel (Author Mode)"
-                    }, '|'] : []),
+                    '|',
                     'guide'
+                    // NOTE: Template variable button is added dynamically via addOrRemoveEasyMDEVariableButton()
+                    // to ensure proper author mode state management and prevent duplicate buttons
                 ],
                 insertTexts: {
                     image: ["![", "](path/to/image.jpg)"]
@@ -2916,30 +2904,28 @@ setTimeout(() => {
 
         // Function to add or remove the template variable button from EasyMDE toolbar
         function addOrRemoveEasyMDEVariableButton() {
-            // Remove existing template variable buttons (both our dynamic one and the one from initialization)
-            const existingButtons = document.querySelectorAll('.editor-toolbar .template-variable-button, .editor-toolbar [title*="Insert Template"]');
-            existingButtons.forEach(button => {
-                // Also remove adjacent separator if present
-                const nextSibling = button.nextElementSibling;
-                if (nextSibling && nextSibling.textContent.trim() === '|') {
-                    nextSibling.remove();
+            // Use setTimeout to ensure toolbar is ready and avoid race conditions
+            setTimeout(() => {
+                const toolbar = document.querySelector('.editor-toolbar');
+                if (!toolbar) {
+                    return;
                 }
-                button.remove();
-            });
 
-            if (isAuthorModeActive && theEditor) {
-                // Add the template variable button to EasyMDE toolbar
-                setTimeout(() => {
-                    const toolbar = document.querySelector('.editor-toolbar');
-                    if (!toolbar) {
-                        return;
+                // Remove existing template variable buttons
+                const existingButtons = toolbar.querySelectorAll('.template-variable-button');
+                existingButtons.forEach(button => {
+                    // Also remove adjacent separator if present
+                    const nextSibling = button.nextElementSibling;
+                    if (nextSibling && nextSibling.textContent.trim() === '|') {
+                        nextSibling.remove();
                     }
+                    button.remove();
+                });
 
-                    // Check if template variable button already exists (from initialization)
-                    const existingTemplateButton = toolbar.querySelector('[title*="Insert Template"], .template-braces-icon');
-                    if (existingTemplateButton) {
-                        return;
-                    }
+                // Only add button if in author mode
+                if (!isAuthorModeActive || !theEditor) {
+                    return;
+                }
 
                     // Find the guide button (last button) to insert our button before it
                     const guideButton = toolbar.querySelector('[title*="Guide"], [title*="guide"], .fa-question-circle');
@@ -2951,7 +2937,8 @@ setTimeout(() => {
                     templateButton.type = 'button';
                     templateButton.tabIndex = '-1';
                     templateButton.title = 'Insert Template Variable/Expression (Author Mode)';
-                    templateButton.innerHTML = '<span class="template-braces-icon" style="font-size: 0.9em; font-weight: bold; position: relative; top: -2px;">{}</span>';
+                    // Note: The {} braces are added by CSS ::before pseudo-element
+                    templateButton.innerHTML = '<span class="template-braces-icon" style="font-size: 0.9em; font-weight: bold; position: relative; top: -2px;"></span>';
 
                     // Add click handler
                     templateButton.addEventListener('click', function(e) {
@@ -2976,14 +2963,10 @@ setTimeout(() => {
 
                     // Insert before the separator and guide button, or append if not found
                     if (guideButton && separatorBeforeGuide && separatorBeforeGuide.textContent.trim() === '|') {
+                        // A separator already exists before the guide button, just insert our button before it
                         toolbar.insertBefore(templateButton, separatorBeforeGuide);
-
-                        // Add separator after our button
-                        const separator = document.createElement('i');
-                        separator.className = 'separator';
-                        separator.textContent = '|';
-                        toolbar.insertBefore(separator, separatorBeforeGuide);
                     } else if (guideButton) {
+                        // No separator before guide button, so insert our button and add a separator
                         toolbar.insertBefore(templateButton, guideButton);
 
                         // Add separator after our button
@@ -3000,8 +2983,7 @@ setTimeout(() => {
                         toolbar.appendChild(templateButton);
                     }
 
-                }, 100); // Short delay to ensure toolbar is ready
-            }
+            }, 100); // Short delay to ensure toolbar is ready
         }
 
         // Function to add or remove the variable insertion button based on author mode
@@ -3011,95 +2993,9 @@ setTimeout(() => {
                 addOrRemoveEasyMDEVariableButton();
                 return;
             }
-
-            // Fallback: Handle legacy editor.md if still present
-            // Remove existing button if present
-            const existingButton = document.querySelector('.variable-insert-button');
-            if (existingButton) {
-                existingButton.remove();
-            }
-
-            if (isAuthorModeActive && theEditor) {
-                // Find the Link button in the toolbar to insert our button before it
-                setTimeout(() => {
-                    const toolbar = document.querySelector('.editormd-toolbar .editormd-menu');
-                    if (!toolbar) {
-                        return;
-                    }
-
-                    // Find the Link button (it should have fa-link class or similar)
-                    const linkButton = toolbar.querySelector('[title*="Link"], [title*="link"], .fa-link') ||
-                        toolbar.querySelector('li:has([class*="link"])') ||
-                        toolbar.querySelector('li a[title*="Link"]');
-
-                    if (linkButton) {
-                        // Create the variable insertion button
-                        const variableButton = document.createElement('li');
-                        variableButton.className = 'variable-insert-button';
-                        variableButton.innerHTML = `
-                            <a href="javascript:;" 
-                                data-toggle="tooltip" 
-                                data-placement="bottom" 
-                                title="Insert Template Variable (Author Mode)" style="color: <?php echo getThemeColor('medium'); ?>;">
-                                <span style="font-family: monospace; font-weight: bold; font-size: 1.4em; color: <?php echo getThemeColor('medium'); ?>;">{ }</span>
-                            </a>
-                        `;
-
-                        // Add click handler
-                        variableButton.addEventListener('click', function(e) {
-                            e.preventDefault();
-                            e.stopPropagation();
-
-                            // Try different ways to access the function
-                            if (typeof showVariablePicker === 'function') {
-                                showVariablePicker(theEditor);
-                            } else if (typeof window.showVariablePicker === 'function') {
-                                window.showVariablePicker(theEditor);
-                            } else if (typeof parent.showVariablePicker === 'function') {
-                                parent.showVariablePicker(theEditor);
-                            } else {
-                                alert('Variable picker function not available. Please check if author mode is properly enabled.');
-                            }
-                        });
-
-                        // Insert before the link button
-                        const linkButtonParent = linkButton.closest('li') || linkButton;
-                        linkButtonParent.parentNode.insertBefore(variableButton, linkButtonParent);
-
-                    } else {
-
-                        // Fallback: append to end of toolbar
-                        const variableButton = document.createElement('li');
-                        variableButton.className = 'variable-insert-button';
-                        variableButton.innerHTML = `
-                            <a href="javascript:;" 
-                                data-toggle="tooltip" 
-                                data-placement="bottom" 
-                                title="Insert Template Variable (Author Mode)" style="color: <?php echo getThemeColor('medium'); ?>;">
-                                <span style="font-family: monospace; font-weight: bold; font-size: 1.4em; color: <?php echo getThemeColor('medium'); ?>;">{ }</span>
-                            </a>
-                        `;
-
-                        variableButton.addEventListener('click', function(e) {
-                            e.preventDefault();
-                            e.stopPropagation();
-
-                            // Try different ways to access the function
-                            if (typeof showVariablePicker === 'function') {
-                                showVariablePicker(theEditor);
-                            } else if (typeof window.showVariablePicker === 'function') {
-                                window.showVariablePicker(theEditor);
-                            } else if (typeof parent.showVariablePicker === 'function') {
-                                parent.showVariablePicker(theEditor);
-                            } else {
-                                alert('Variable picker function not available. Please check if author mode is properly enabled.');
-                            }
-                        });
-
-                        toolbar.appendChild(variableButton);
-                    }
-                }, 500); // Delay to ensure toolbar is fully rendered
-            }
+            
+            // Note: Legacy editor.md code removed - EasyMDE is the only supported editor
+            console.warn('Editor type not recognized - expected EasyMDE with codemirror property');
         }
 
         // Profile Selection Functions for Template Testing =====================
