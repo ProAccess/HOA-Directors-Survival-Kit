@@ -14,3 +14,7 @@
 {let("mo_awards_committee", mo_annual_meeting - 2)}
 {let("ballot_counters", round(num_homes / 100))}
 {let("home_or_townhome", hasText(dwelling_type, "home"))}
+{let("amount_taxes_inc", budget_annual)}
+{let("amount_insur_inc", budget_annual)}
+{let("amount_util_red", budget_annual)}
+{let("amount_asphalt", budget_annual)}

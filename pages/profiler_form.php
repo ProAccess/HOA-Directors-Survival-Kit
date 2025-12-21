@@ -5163,10 +5163,21 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             return 'profile'; // Safe default
         }
 
-        function activateCollapsible(activity) { // Activate collapsible activity section
+        async function activateCollapsible(activity) { // Activate collapsible activity section
             $('.yaml-input, .yaml-label, .progress-img').tooltip('hide');
 
             console.log(`activateCollapsible called with: "${activity}" (type: ${typeof activity})`);
+
+            // 🔒 SECURITY: Check session validity before allowing tab switch
+            // This prevents users from continuing after long inactivity periods
+            if (typeof window.sessionMonitor !== 'undefined' && window.sessionMonitor) {
+                const sessionValid = await window.sessionMonitor.checkServerSession();
+                if (!sessionValid) {
+                    // Session expired, checkServerSession already redirected to logout
+                    console.log('Session expired, aborting tab switch');
+                    return;
+                }
+            }
 
             // Close info panel when switching tabs
             const infoPanel = document.getElementById('infoPanel');
@@ -6879,7 +6890,33 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         async function evalExpressions(fld, itemBeingChecked, text, live = false) {
             text = text ?? ""; // Ensure text exists
 
-            // 🚨 INFINITE LOOP DETECTOR: Track evaluation calls to detect runaway recursion
+            // � CRITICAL FIX: Protect include patterns from evaluation
+            // Include patterns should be processed by genDoc2's pattern matching, not expression evaluation
+            let includePatterns = [];
+            const hasIncludePatterns = /\{(include|includeOnce|require|requireOnce)\([^)]+\)\}/.test(text);
+
+            if (hasIncludePatterns) {
+                const includeRegex = /\{(include|includeOnce|require|requireOnce)\([^)]+\)\}/g;
+                let match;
+                let placeholderIndex = 0;
+
+                while ((match = includeRegex.exec(text)) !== null) {
+                    const placeholder = `__INCLUDE_PLACEHOLDER_${placeholderIndex}__`;
+                    includePatterns.push({
+                        placeholder,
+                        original: match[0],
+                        index: match.index
+                    });
+                    text = text.replace(match[0], placeholder);
+                    placeholderIndex++;
+                }
+
+                if (includePatterns.length > 0) {
+                    console.log(`🔧 evalExpressions: Protected ${includePatterns.length} include patterns from evaluation`);
+                }
+            }
+
+            // �🚨 INFINITE LOOP DETECTOR: Track evaluation calls to detect runaway recursion
             // ALWAYS reset timer for each new evaluation (prevents stale timestamp)
             if (!window._evalCallCount || window._evalCallCount === 0) {
                 window._evalCallCount = 0;
@@ -7915,6 +7952,29 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // This solves: {ifThen(condition, "text with {num_homes} {dwelling_type}...")} where inner expressions need evaluation
             console.log(`🔄 Starting multi-pass recursive evaluation on result (${result.length} chars)...`);
 
+            // 🔧 CRITICAL FIX: Protect include patterns from multi-pass evaluation
+            // Store them before multi-pass and restore after
+            const multiPassIncludePatterns = [];
+            if (hasIncludePatterns) {
+                const includeRegex = /\{(include|includeOnce|require|requireOnce)\([^)]+\)\}/g;
+                let match;
+                let placeholderIndex = 0;
+
+                while ((match = includeRegex.exec(result)) !== null) {
+                    const placeholder = `__MULTIPASS_INCLUDE_${placeholderIndex}__`;
+                    multiPassIncludePatterns.push({
+                        placeholder,
+                        original: match[0]
+                    });
+                    result = result.replace(match[0], placeholder);
+                    placeholderIndex++;
+                }
+
+                if (multiPassIncludePatterns.length > 0) {
+                    console.log(`🔧 Multi-pass: Protected ${multiPassIncludePatterns.length} include patterns from evaluation`);
+                }
+            }
+
             let processedText = result;
             let passNumber = 1;
             const maxPasses = 10; // Safety limit to prevent infinite loops
@@ -8035,6 +8095,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             console.log(`📏 Final text length: ${processedText.length} chars`);
             console.log(`⚠️  Error count: ${genErrNum}`);
             console.log(`========================================\n\n`);
+
+            // 🔧 CRITICAL FIX: Restore protected include patterns from multi-pass
+            if (multiPassIncludePatterns.length > 0) {
+                for (const item of multiPassIncludePatterns.reverse()) {
+                    processedText = processedText.replace(item.placeholder, item.original);
+                }
+                console.log(`🔧 Multi-pass: Restored ${multiPassIncludePatterns.length} include patterns`);
+            }
 
             return processedText; // Return the fully processed text with all nested expressions evaluated
         }
@@ -10446,26 +10514,31 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         }
 
         function requireOnce(file) { // Include file only once, error if not found
-            const fullPath = sel_pub_folder + file;
+            // 🚨 NOTE: This function should NOT be called during expression evaluation!
+            // genDoc2() handles include processing via pattern matching.
+            // If this gets called, it means includes are being evaluated as expressions
+            // instead of being processed as text patterns by genDoc2.
+            console.warn(`⚠️ requireOnce() called as function - this should be handled by genDoc2 pattern matching!`);
+            console.warn(`   File: ${file}`);
+            console.warn(`   This indicates includes are being evaluated before pattern processing.`);
 
-            // Check if already included
-            if (window._includedFiles.has(fullPath)) {
-                console.log(`📝 requireOnce: File already included, skipping: ${file}`);
-                return ''; // Return empty string
-            }
+            // Return a placeholder that makes the issue visible
+            return `[INCLUDE_NOT_PROCESSED: ${file}]`;
+        }
 
-            // Mark as included before loading to prevent circular dependencies
-            window._includedFiles.add(fullPath);
+        // Make includeOnce, require, and include aliases
+        function includeOnce(file) {
+            return requireOnce(file);
+        }
 
-            try {
-                const result = getFile(fullPath);
-                return result;
-            } catch (error) {
-                const errorMsg = `[ERROR: Required file not found: ${file}]`;
-                console.error(`❌ requireOnce: ${errorMsg}`);
-                window._includedFiles.delete(fullPath); // Remove from registry since it failed
-                return errorMsg; // Return error in output
-            }
+        function require(file) {
+            console.warn(`⚠️ require() called as function - should be pattern-matched by genDoc2!`);
+            return `[INCLUDE_NOT_PROCESSED: ${file}]`;
+        }
+
+        function include(file) {
+            console.warn(`⚠️ include() called as function - should be pattern-matched by genDoc2!`);
+            return `[INCLUDE_NOT_PROCESSED: ${file}]`;
         }
 
         // Helper function to reset the included files registry (called at start of each evaluation)

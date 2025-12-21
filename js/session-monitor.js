@@ -79,11 +79,14 @@ class SessionMonitor {
             if (!result.valid) {
                 console.log('Session expired, redirecting to logout...');
                 this.logout();
+                return false;
             }
+            return true;
         } catch (error) {
             console.error('Session check failed:', error);
             // On error, assume session expired for security
             this.logout();
+            return false;
         }
     }
 

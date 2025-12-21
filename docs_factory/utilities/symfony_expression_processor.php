@@ -248,6 +248,14 @@ function convertToSymfonySyntax($content)
         $expression = str_replace('!==', '!=', $expression);
         $expression = str_replace('===', '==', $expression);
 
+        // 🎯 AUTHOR-FRIENDLY: Convert single = to == for equality comparison
+        // This allows non-coders to use natural comparison syntax: ifThen(state="CA", "California")
+        // Uses negative lookbehind and lookahead to avoid matching operators:
+        // - NOT preceded by !, <, >, = (preserves !=, <=, >=, ==)
+        // - NOT followed by = or > (preserves ==, ===, =>)
+        // This allows: state="CA", state = "CA", (x=5), etc.
+        $expression = preg_replace('/(?<![!<>=])=(?![=>])/', '==', $expression);
+
         // CRITICAL: Smart conversion of + operator
         // - In string contexts: Convert + to ~ (concatenation)
         // - In numeric contexts: Keep + (addition)

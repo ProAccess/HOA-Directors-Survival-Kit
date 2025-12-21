@@ -1403,11 +1403,11 @@ The new budget requires a monthly assessment increase of $24 which is needed pri
 
 ## Expenses
 
-The budget was prepared using actual cost information from the Association’s financial statements through {month_fiscal_end} new Date().getFullYear() . Expenses for {new Date().getFullYear() + 1} are expected to increase by about 3% for each homeowner. The most significant increases are {amount_taxes_inc} to cover state and federal taxes on interest earned on cash balances held in our reserve ac counts, $500 for professional fees and an estimated {amount_insur_inc} increase in insurance costs. These increases, fortunately, are partially offset by a {amount_util_red} reduc tion in utility costs re-esti mated for {new Date().getFullYear() + 1} based on actual new Date().getFullYear() costs which we have been able to hold down to a level significantly below that origi nally budgeted.
+The budget was prepared using actual cost information from the Association’s financial statements through {month_fiscal_end} new Date().getFullYear() . Expenses for {new Date().getFullYear() + 1} are expected to increase by about 4% for each homeowner. The most significant increases are {amount_taxes_inc} to cover state and federal taxes on interest earned on cash balances held in our reserve accounts, $500 for professional fees and an estimated {amount_insur_inc} increase in insurance costs. These increases, fortunately, are partially offset by a {amount_util_red} reduction in utility costs re-estimated for {new Date().getFullYear() + 1} based on actual new Date().getFullYear() costs which we have been able to hold down to a level significantly below that originally budgeted.
 
 ## Reserves
 
-Healthy reserve balances play a crucial role in main taining the property values of a {assn_type} . In addition to maintaining the appearance of our individual {dwelling_type} s, property appraisers and lenders demand careful planning for long term maintenance of common areas and accumulation of adequate funds in reserves to carry out these plans. The Board’s responsibility in managing your funds is to have funds available when needed—without accumulating excessive amounts of members’ money in reserves.
+Healthy reserve balances play a crucial role in main taining the property values of a {assn_type} . In addition to maintaining the appearance of our individual {dwelling_type}s, property appraisers and lenders demand careful planning for long term maintenance of common areas and accumulation of adequate funds in reserves to carry out these plans. The Board’s responsibility in managing your funds is to have funds available when needed—without accumulating excessive amounts of members’ money in reserves.
 
 We use a two-step process in determining the bud get allocation for a particular reserve fund item, such as asphalt or lighting. First, the total amount needed for an item is calculated using the av erage of actual quota tion infor mation pre sented by com panies that repair, replace or service the particular reserve fund item. Next, the incre mental annual budget is de termined by dividing the unfunded bal ance of the re serve needed by the number of years remaining prior to the planned repair, replacement or service.
 
@@ -1556,7 +1556,7 @@ To: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> Re: <u> </u> <u> </u> 
 
 The value of your {dwelling_type} , one of your most important investments, can be affected significantly by the appearance of and activities around other {dwelling_type} s in our neighborhood. That is why the {docs_abbrev} * * ({docs_name} ) of our homeowners association, which you agreed to abide by when purchasing your {dwelling_type} , provides important means for protecting your investment—for preserving the quality of our environment and appearance of property in our neighborhood. It does this by requiring each of us to {ifThen(dwelling_type === "home" || dwelling_type === "townhome", "maintain our homes to certain standards and to ")} comply with our rules and standards—created in a fair and open process in which all members may participate.
 
-Your neighbors would appreciate your attention to the following. Please review your Residents’ Handbook for a description of our {IF {maint_yard_assn}= "FALSE" "maintenance obligations, " ""} rules, architectural standards and approval procedures and take the steps indicated below:
+Your neighbors would appreciate your attention to the following. Please review your Residents’ Handbook for a description of our {ifThen(!maint_yard_assn, "maintenance obligations, ", "")} rules, architectural standards and approval procedures and take the steps indicated below:
 
  **Advisory only** —No violation is being reported. We are using this form simply to inform you about the following. (See below.)
 
@@ -1570,7 +1570,7 @@ Explanation:
 </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u>
 </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u>
 
-Thank you for helping us. For correspondence or answers to questions, please contact us at the address at the top of this form{valueExists(mg_phone>) ? " or call {mg_phone}" ""} .
+Thank you for helping us. For correspondence or answers to questions, please contact us at the address at the top of this form{ifThen(valueExists(mg_phone), " or call " + mg_phone)} .
 
 #### Final notice to correct condition
 Final notice to submit application
@@ -1579,7 +1579,7 @@ We send whichever one of these is appropriate should the previous *Request to co
 
 {formal_name}
 
-{ifThen(hasText(mg_type, "self")), "c/o {mg_co} {mg_address1} {ifThen(valueExists(mg_address2), mg_address2 + ", ")} {mg_city}, {mg_state} {mg_zip}" " {address1} {valueExists(address2), address2}; {city}, {state} "}
+{ifThen(hasText(mg_type, "self"), "℅ " + mg_co + "; " + mg_address1 + ifThen(valueExists(mg_address2), mg_address2 + ", ") + mg_city + ", " + mg_state + " " + mg_zip, address1 + ", " + ifThen(valueExists(address2), address2 + ", ") + city + ", " + state + " " + zip)}
 
 ***Final notice to correct condition*** Notice date: <u> </u> <u> </u> <u> </u> <u> </u>
 
@@ -1587,7 +1587,7 @@ To: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> Re: <u> </u> <u> </u> 
 </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u>
 </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u>
 
-A consequence of living in a high-density {assn_type} is that some of our actions may affect others. Therefore, {state === "California" ? "before purchasing your {dwelling_type} you may have been required by the State, City and your lender to sign a form {IF {assn_type}= "Planned Development" "entitled \“Planned Unit Development Rider,\” FNMA/FHLMC uniform instrument number 3150 " ""}in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the CC&R’s, Bylaws and rules of {formal_name}." "when purchasing your {dwelling_type} you agreed to become bound by and to abide by the CC&R’s, Bylaws and rules of the {formal_name}."} This was intended to protect all parties.
+A consequence of living in a high-density {assn_type} is that some of our actions may affect others. Therefore, {ifThen(state == "California", "before purchasing your " + dwelling_type + ", you may have been required by " + state + ", " + city + ", and your lender to sign a form" + ifThen(assn_type == "Planned Development", "entitled *Planned Unit Development Rider, FNMA/FHLMC uniform instrument number 3150*") + " in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the CC&R’s, Bylaws and rules of " + formal_name + ".", "when purchasing your " + dwelling_type + " you agreed to become bound by and to abide by the CC&R’s, Bylaws and rules of " + formal_name)} This was intended to protect all parties.
 
 We each received a copy of our {docs_abbrev} and Bylaws before purchasing our {dwelling_type} s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents’ Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your {dwelling_type} .
 
@@ -1610,7 +1610,7 @@ Board of Directors
 
 {formal_name}
 
-{ifThen(!hasText(mg_type, "self")), "c/o + mg_co + ", mg_address1 + ", " + ifThen(hasValue(mg_address2), mg_address2 + ", " + mg_city + ", " + mg_state + " " + mg_zip}"
+{ifThen(!hasText(mg_type, "self"), "℅ " + mg_co + ", " + mg_address1 + ", " + ifThen(valueExists(mg_address2), mg_address2 + ", " + mg_city + ", " + mg_state + " " + mg_zip))}"
 
 ***Final notice to submit application*** Notice date: <u> </u> <u> </u> <u> </u> <u> </u>
 
@@ -1618,7 +1618,7 @@ To: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> Re: <u> </u> <u> </u> 
 <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u>
 </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u>
 
-Because of our high-density living environment and our common design elements, our property values may be impacted by exterior changes residents may make to their {dwelling_type} s. Therefore, our lenders, {ifThen(state === "California", "the California Department of Real Estate", "the state of " ~ state)} and the City of {city} required that certain protections against uncontrolled changes be provided, to run with the land as {docs_name} ({docs_abbrev} ). {arc_article} of our {docs_abbrev} prescribes a process through which exterior modifications are reviewed for compatibility with architectural standards approved by our Board of Directors.
+Because of our high-density living environment and our common design elements, our property values may be impacted by exterior changes residents may make to their {dwelling_type} s. Therefore, our lenders, {ifThen(state === "California", "the California Department of Real Estate", "the state of " + state)} and the City of {city} required that certain protections against uncontrolled changes be provided, to run with the land as {docs_name} ({docs_abbrev} ). {arc_article} of our {docs_abbrev} prescribes a process through which exterior modifications are reviewed for compatibility with architectural standards approved by our Board of Directors.
 
 As part of the review process, a member must submit an application for approval of exterior modifications to a {dwelling_type} . In addition to having been informed of this requirement before purchasing your {dwelling_type} , you have since also received additional notices in the form of letters, {arc_abbrev} guidelines, newsletter articles and your Residents’ Handbook. Additionally, before purchasing your {dwelling_type} , you signed a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the {docs_abbrev} , rules, regulations and other Association governing documents. Just as you are legally obligated to abide by our review process, collectively we are obligated to enforce it. We have been trying very hard to meet our obligation to maintain this process but you must also do your part. On <u> </u> <u> </u> <u> </u> we sent you a notice of the requirement to submit an application for approval of an improvement you have made to your {dwelling_type} exterior. We still have not received your completed application.
 
@@ -1642,7 +1642,7 @@ Our Bylaws may have specific requirements for delivery of this notice. We must e
 
 {formal_name}
 
-{ifThen(!hasText(mg_type, "self")), "c/o + mg_co + ", mg_address1 + ", " + ifThen(hasValue(mg_address2), mg_address2 + ", " + mg_city + ", " + mg_state + " " + mg_zip}"
+{ifThen(!hasText(mg_type, "self"), "℅ " + mg_co + ", " + mg_address1 + ", " + ifThen(valueExists(mg_address2), mg_address2 + ", " + mg_city + ", " + mg_state + " " + mg_zip))}"
 
 ***Notice of hearing*** Notice date: <u> </u> <u> </u> <u> </u> <u> </u>
 
@@ -1650,7 +1650,7 @@ To: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> Re: <u> </u> <u> </u> 
 <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u>
 </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u>
 
-A consequence of living in a high-density {assn_type} is that some of our actions may affect others. Therefore, {ifThen(state === "California", "before purchasing your {dwelling_type} you were required by the State, City and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by the CC&R’s, Bylaws and rules of {formal_name}." "when purchasing your {dwelling_type} you agreed to become bound by the CC&R’s, Bylaws and rules of the {formal_name}."} This was intended to protect all parties.
+A consequence of living in a high-density {assn_type} is that some of our actions may affect others. Therefore, {ifThen(state === "California", "before purchasing your " + dwelling_type + ", you were required by the State, City and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by the CC&R’s, Bylaws and rules of " + formal_name + ".", "when purchasing your {dwelling_type} you agreed to become bound by the CC&R’s, Bylaws and rules of " + formal_name + ".")} This was intended to protect all parties.
 
 We each received a copy of our {docs_abbrev} and Bylaws before purchasing our {dwelling_type} s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents’ Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your {dwelling_type} .
 
@@ -1717,7 +1717,7 @@ Administrative insulation for rules enforcement. A {ifThen(!hasText(mg_type, "se
 
 Off-loading the day-to-day administration such as mailing statements, tracking receivables, paying bills, generating financial statements, preparing budget drafts, handling complaints, and other important services. This is particularly important with associations where apathy is a problem. If members don’t volunteer, how can they expect those who *have * volunteered to assume the added burden of day-to-day management in addition to the burden of running a Board and committees with few volunteers? *Wherever there is an association with members reluctant to volunteer, there can be no valid complaint by an apathetic member about assessment of dues to pay for the services of a *{ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")} *.*
 
-### What to expect of {ifThen(!hasText(mg_type, "self"), "our " ~ mg_reference, "an Association Manager")}
+### What to expect of {ifThen(!hasText(mg_type, "self"), "our " + mg_reference, "an Association Manager")}
 
 A common mistake is for Board members to imagine that signing a contract and paying a monthly management fee means we can sit back and expect *flawless* management of our Association, with the burden of all management functions lifted from our backs. That won’t happen.
 
@@ -1729,7 +1729,7 @@ This doesn’t mean we should not have much higher standards or be very particul
 
 **Flexibility** —Subjective standards of performance cannot be in every management contract. Therefore, we should have some flexibility and expect flexibility in return from our {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")}. We should be willing to pay for extras not specified in the contract and for additional time to perform certain tasks to unusually high standards. In return, a good {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} should be willing to go the extra mile for us when we need it. The relationship must serve the interests of both parties.
 
-**Homeowner involvement** —by volunteers who are willing to spend the evenings and weekends necessary to write that newsletter or compose that nice enforcement letter or walk through the neighborhood and make those detailed descriptions of problem areas, or attend that City hearing, or edit that handbook, or spearhead a project, or commit to chair a committee, or do whatever else it takes to effect a quality result. * No one, including *{ifThen(!hasText(mg_type, "self"), "our " ~ mg_reference, "an Association Manager")} *, can represent certain interests of our homeowners better than our homeowners. There is no substitute for homeowner involvement.*
+**Homeowner involvement** —by volunteers who are willing to spend the evenings and weekends necessary to write that newsletter or compose that nice enforcement letter or walk through the neighborhood and make those detailed descriptions of problem areas, or attend that City hearing, or edit that handbook, or spearhead a project, or commit to chair a committee, or do whatever else it takes to effect a quality result. * No one, including *{ifThen(!hasText(mg_type, "self"), "our " + mg_reference, "an Association Manager")} *, can represent certain interests of our homeowners better than our homeowners. There is no substitute for homeowner involvement.*
 
 ### Normal supervision
 
@@ -1737,11 +1737,11 @@ The President is the principal liaison with the {ifThen(!hasText(mg_type, "self"
 
 Effective management requires that the President have regular meetings and/or e-mail or telephone contact with the {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")} to review the status and follow-up of activities. There should be at least one or two such contacts between regular Board meetings—or more if required.
 
-Imagine having a new boss, someone far-less experienced than you but determined to direct or supervise your every action. How would you feel? This is what some {ifThen(!hasText(mg_type, "self"), mg_reference ~ "s", "Association Managers")} have to deal with—board members who, mostly, haven’t been board members for more than a few years, making the same mistakes all of us make in a new field. Of course, the message is that we must be careful not to *micro-manage* the {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} . Give {ifThen(!hasText(mg_type, "self"), "our " ~ mg_ref, "the manager")} some credit for knowing his or her job and leeway to do it. If {ifThen(!hasText(mg_type, "self"), "our " ~ mg_ref, "the manager")} is so incompetent as to require micro-managing then we should get a new {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")} .
+Imagine having a new boss, someone far-less experienced than you but determined to direct or supervise your every action. How would you feel? This is what some {ifThen(!hasText(mg_type, "self"), mg_reference + "s", "Association Managers")} have to deal with—board members who, mostly, haven’t been board members for more than a few years, making the same mistakes all of us make in a new field. Of course, the message is that we must be careful not to *micro-manage* the {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} . Give {ifThen(!hasText(mg_type, "self"), "our " + mg_ref, "the manager")} some credit for knowing his or her job and leeway to do it. If {ifThen(!hasText(mg_type, "self"), "our " + mg_ref, "the manager")} is so incompetent as to require micro-managing then we should get a new {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")} .
 
 {ifThen(!hasText(mg_type, "self"), "our", "the")} {ifThen(!hasText(mg_type, "self"), mg_ref + "'s", "manager's")} supervises {ifThen(!hasText(mg_type, "self"), "our ", "the ")} services contractors. Care must be taken not to undermine the {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")}'s authority with them. Should a Board member present his or her business card when meeting and welcoming a contractor as part of establishing the initial relationship, there must be no doubt that the {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")} is the person with whom the contractor is to interface and take direction.
 
-The primary tool used by the President for supervising {ifThen(!hasText(mg_type, "self"), "our " ~ mg_reference, "the Association Manager")} is the Activity Tracking Report (ATR). (See discussion under *Activity Tracking Report* earlier in this section.) This is a list of tasks and activities assigned to the {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} and to others. The ATR is also distributed to Board members at or before every regular Board meeting and should be reviewed by the Board at *every* regular meeting. *The certainty of public review has a way of getting things done.*
+The primary tool used by the President for supervising {ifThen(!hasText(mg_type, "self"), "our " + mg_reference, "the Association Manager")} is the Activity Tracking Report (ATR). (See discussion under *Activity Tracking Report* earlier in this section.) This is a list of tasks and activities assigned to the {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} and to others. The ATR is also distributed to Board members at or before every regular Board meeting and should be reviewed by the Board at *every* regular meeting. *The certainty of public review has a way of getting things done.*
 
 ### Managing problem performance
 
@@ -1753,7 +1753,7 @@ Because homeowner association boards often have members inexperienced in personn
 
 Good {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}s are hard to find! We cannot simply look in the yellow pages or go down the street to the next management office and expect to find someone who won’t disappoint us after a few months. And firing {ifThen(!hasText(mg_type, "self"), "our " + mg_ref, "the manager")} destroys the continuity asset described above from which it may take years to recover.
 
-A good {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} knows the score and will respond positively to feedback on performance. The President may also learn something that will help him or her and the Board to understand the reason for the lapses and if there was a misunderstanding it will likely be cleared up. Such a meeting almost always results in relief from frustration and a new understanding. Frequent communication is *vital * to maintaining a healthy relationship with {ifThen(!hasText(mg_type, "self"), "our " ~ mg_reference, "the Association Manager")} .
+A good {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} knows the score and will respond positively to feedback on performance. The President may also learn something that will help him or her and the Board to understand the reason for the lapses and if there was a misunderstanding it will likely be cleared up. Such a meeting almost always results in relief from frustration and a new understanding. Frequent communication is *vital * to maintaining a healthy relationship with {ifThen(!hasText(mg_type, "self"), "our " + mg_reference, "the Association Manager")} .
 
 Withholding payment from a {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} for failure to perform to certain standards is *never* acceptable, unless explicitly provided-for in a management contract. Withholding payment may be deemed a significant breach of contract, releasing the contractor from further obligation to perform. and/or compromising our position should a legal contest develop. Specific lapses or failures by a {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} who otherwise has substantially performed other duties does not release us from our primary obligation to pay. Also, it would be a substantial breach of faith from which recovery may be difficult without a Board turnover.
 
@@ -1763,7 +1763,7 @@ If the latter is necessary, a Board should try to conduct its search for a new m
 
 If a management change is warranted, our Board should try to make the transition with the cooperation of the existing {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")}. A smooth transition with the goodwill of the departing {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} intact is in the interest of those we represent and may even be worth some extra expenditure. The alternative could mean expensive audits, situation cleanup and fixes, and a lot of wasted emotional energy—or worse.
 
-This discussion about {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} termination and transition shouldn’t be taken to mean that we should expect it will happen. We should be optimistic and positive in {ifThen(!hasText(mg_type, "self"), "our", "a")} relationship with {ifThen(!hasText(mg_type, "self"), "our " ~ mg_reference, "an Association Manager")} . But should a transition be necessary, it can be nightmarish if the above isn’t taken into account.
+This discussion about {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} termination and transition shouldn’t be taken to mean that we should expect it will happen. We should be optimistic and positive in {ifThen(!hasText(mg_type, "self"), "our", "a")} relationship with {ifThen(!hasText(mg_type, "self"), "our " + mg_reference, "an Association Manager")} . But should a transition be necessary, it can be nightmarish if the above isn’t taken into account.
 
 ### The search for a good {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}
 
@@ -1779,19 +1779,19 @@ Be aware that management companies may find the larger associations to be the mo
 
 Remember, *this is not an exercise to discover which candidate has the lowest fees* . Selecting management talent who may considerably affect the value of the most important investments many of our members will ever make is not an occasion to fall into a trap of false economy. A single action by an inexperienced or incompetent {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} or a failure to act, can cost us *far* more than the apparent savings in management fees. As fiduciaries we must use our best judgment to find the management talent that provides the best *value* — even if that means spending more for the {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")}
 
-### Be good to {ifThen(!hasText(mg_type, "self"), "our " + {mg_ref}, "Manager".)}
+### Be good to {ifThen(!hasText(mg_type, "self"), "our " + mg_ref, "Manager")}
 
 Any long-term relationship must be managed, be it a contract, employment or a marriage. We should never take the relationship we have with our manager for granted.
 
-The President should meet regularly with {ifThen(!hasText(mg_type, "self"), "our " ~ mg_ref, "the manager")} as described above; keep communication lines wide open.
+The President should meet regularly with {ifThen(!hasText(mg_type, "self"), "our " + mg_ref, "the manager")} as described above; keep communication lines wide open.
 
-Treat {ifThen(!hasText(mg_type, "self"), "our " ~ mg_ref, "a manager")} as a partner, not a servant.
+Treat {ifThen(!hasText(mg_type, "self"), "our " + mg_ref, "a manager")} as a partner, not a servant.
 
 Frequently ask the advice of our {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")}. How else can we benefit from his or her experience?
 
 Don't berate our {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")} in public. (Imagine how you would feel if your employer upbraided you in front of those you worked for and with.) The President should discuss any performance problems with our manager privately.
 
-As the *point* person, {ifThen(!hasText(mg_type, "self"), "our " ~ mg_ref, "the manager")} occasionally may be assailed at a meeting by an irate homeowner. If that happens unfairly, support him or her; don’t leave him or her *hanging* .
+As the *point* person, {ifThen(!hasText(mg_type, "self"), "our " + mg_ref, "the manager")} occasionally may be assailed at a meeting by an irate homeowner. If that happens unfairly, support him or her; don’t leave him or her *hanging* .
 
 Be especially good to our {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} on his or her birthday; give him or her a balloon and a stupid hat.
 

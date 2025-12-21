@@ -3017,7 +3017,7 @@
     }
 
     // Main publishing function
-    async function pubDoc(templateName = null, rootMdFile = null, selectedFormat = null) {
+    async function pubDoc(templateName = null, rootMdFile = null, selectedFormat = null, preProcessedContent = null) {
         const errMsgEl = document.getElementById('publish_pubGenErrMsg');
         const assn_ID = fields.assn_ID.value;
         const propsContainer = document.getElementById('yamlEditorControlsContainer');
@@ -3075,12 +3075,30 @@
                 console.log(`🆔 Extracted association ID for template processing: ${testProfileAssociationID}`);
 
                 try {
-                    // Load template content using author ID for file operations
-                    const templateContent = await loadTemplateContent(selectedPublication.markdownFile);
+                    // Load template content (or use pre-processed content from validation)
+                    let templateContent;
+                    if (preProcessedContent) {
+                        console.log(`✅ Using pre-processed content from validation (${preProcessedContent.length} chars) - skipping reload`);
+                        templateContent = preProcessedContent;
+                    } else {
+                        window.Logger.debug(`Loading template content from disk: ${selectedPublication.markdownFile}`);
+                        templateContent = await loadTemplateContent(selectedPublication.markdownFile);
+                    }
                     const templateFolderPath = extractTemplateFolderPath(selectedPublication.markdownFile);
 
-                    console.log(`📄 Template loaded: ${selectedPublication.markdownFile}`);
-                    console.log(`📁 Template folder: ${templateFolderPath}`);
+                    window.Logger.debug(`Template loaded: ${selectedPublication.markdownFile}`);
+
+                    // 🔄 CRITICAL FIX: Reset included files registry before genDoc2() evaluation
+                    // During validation, files were marked as "included" via requireOnce()
+                    // We need to reset this registry so genDoc2() can load them again for the actual conversion
+                    if (typeof resetIncludedFiles === 'function') {
+                        resetIncludedFiles();
+                        console.log('🔄 Reset included files registry before genDoc2() conversion');
+                    } else {
+                        // Fallback: manually reset the registry
+                        window._includedFiles = new Set();
+                        console.log('🔄 Manually reset included files registry (fallback)');
+                    }
 
                     // Use enhanced genDoc2() with author mode options  
                     const genResult = await genDoc2(templateFolderPath, templateContent, null, {
@@ -3322,8 +3340,20 @@
         saveValidationTracking();
         updatePackagePublishTabState();
 
-        // Use targeted refresh for better performance
+        // Use targeted refresh for better performance - refresh main template
         await refreshSpecificTemplateValidation(normalizedPath);
+
+        // 🎯 FIX: Also refresh validation badges for all included files
+        if (includedFiles && includedFiles.length > 0) {
+            console.log(`🔄 Refreshing validation badges for ${includedFiles.length} included files`);
+            for (const includedFile of includedFiles) {
+                let normalizedIncludedPath = includedFile;
+                if (includedFile.startsWith('templates/')) {
+                    normalizedIncludedPath = includedFile.substring('templates/'.length);
+                }
+                await refreshSpecificTemplateValidation(normalizedIncludedPath);
+            }
+        }
 
         console.log(`✅ Template marked as validated: ${normalizedPath}`);
     }
@@ -3831,9 +3861,14 @@
             );
 
             console.log('📊 Validation result:', validationResult);
+            console.log('📏 Validation result processedContent length:', validationResult.processedContent?.length || 0);
+            console.log('📄 Validation result processedContent preview:', validationResult.processedContent?.substring(0, 300));
 
             // Analyze validation results using same logic as before
-            return analyzeValidationResult(validationResult, selectedTemplate);
+            const analyzeResult = await analyzeValidationResult(validationResult, selectedTemplate);
+            console.log('🔍 analyzeValidationResult returned:', analyzeResult);
+            console.log('🔍 analyzeResult.result.processedContent length:', analyzeResult.result?.processedContent?.length || 0);
+            return analyzeResult;
 
         } catch (error) {
             console.error('❌ Template validation failed:', error);
@@ -3863,6 +3898,9 @@
     // 🆕 NEW: Differentiated validation approach adapted from Test & Debug
     async function validateTemplateWithDifferentiatedApproach(templateContent, templateFolderPath, selectedProfile) {
         console.log('🔧 Starting differentiated template validation (primary template first)...');
+        console.log('📏 INITIAL CONTENT LENGTH:', templateContent.length, 'chars');
+        console.log('📄 INITIAL CONTENT PREVIEW (first 500 chars):', templateContent.substring(0, 500));
+        console.log('📄 INITIAL CONTENT PREVIEW (last 500 chars):', templateContent.substring(templateContent.length - 500));
 
         // Initialize validation tracking
         const validationResult = {
@@ -3873,6 +3911,7 @@
             totalErrors: 0,
             processedContent: templateContent
         };
+        console.log('✅ validationResult initialized with processedContent =', validationResult.processedContent.length, 'chars');
 
         // PHASE 0: VALIDATE PRIMARY TEMPLATE FIRST (before includes)
         console.log('🔍 PHASE 0: Validating primary template before include processing...');
@@ -3893,6 +3932,9 @@
             window.genErrors = [];
             console.log('🔄 Reset global error state for fresh validation');
 
+            // 🔧 CRITICAL FIX: Declare includePatterns at function scope so restoration can access it
+            let includePatterns = [];
+
             // Check for expressions in the primary template only (before includes)
             const primaryTemplateHasExpressions = /\{[^}]+\}/.test(templateContent);
             console.log(`🔍 PRIMARY TEMPLATE ANALYSIS:`, {
@@ -3904,11 +3946,30 @@
             if (primaryTemplateHasExpressions) {
                 console.log('🔧 Primary template contains expressions - validating...');
 
+                // 🔧 CRITICAL FIX: Remove include patterns before validation
+                // Include patterns should be processed by genDoc2's pattern matching, not expression evaluation
+                let contentForValidation = templateContent;
+                const includeRegex = /\{(include|includeOnce|require|requireOnce)\([^)]+\)\}/g;
+                let match;
+                let placeholderIndex = 0;
+
+                while ((match = includeRegex.exec(templateContent)) !== null) {
+                    const placeholder = `__INCLUDE_PLACEHOLDER_${placeholderIndex}__`;
+                    includePatterns.push({
+                        placeholder,
+                        original: match[0]
+                    });
+                    contentForValidation = contentForValidation.replace(match[0], placeholder);
+                    placeholderIndex++;
+                }
+
+                if (includePatterns.length > 0) {
+                    window.Logger.debug(`Phase 0: Replaced ${includePatterns.length} include patterns with placeholders for validation`);
+                }
+
                 // Use evalExpressions from profiler_form.php (same as Test & Debug)
                 if (typeof evalExpressions === 'function') {
-                    console.log(`🔧 DEBUG: About to call evalExpressions with primaryTemplate content:`, templateContent.substring(0, 200));
-                    const primaryValidation = await evalExpressions('template', 'primary-template', templateContent);
-                    console.log(`🔧 DEBUG: evalExpressions returned:`, primaryValidation);
+                    const primaryValidation = await evalExpressions('template', 'primary-template', contentForValidation);
 
                     // 🚨 BUG FIX: Check the actual return value from evalExpressions instead of relying on window.templateDebugger
                     // The unified evaluation system may not populate templateDebugger the same way
@@ -4033,6 +4094,8 @@
 
                         // Return immediately - don't process includes if primary template has errors
                         console.log('❌ Stopping validation - primary template has errors');
+                        console.log('🔍 EARLY RETURN - processedContent length:', validationResult.processedContent?.length || 0);
+                        console.log('🔍 EARLY RETURN - processedContent preview:', validationResult.processedContent?.substring(0, 200));
                         return validationResult;
                     } else {
                         console.log('✅ Primary template validation passed - proceeding to includes');
@@ -4042,6 +4105,19 @@
                 }
             } else {
                 console.log('ℹ️ Primary template has no expressions to validate - will still process includes');
+            }
+
+            // 🔧 CRITICAL FIX: Restore protected include patterns before Phase 1
+            // Phase 0 replaced them with placeholders for validation - now restore originals
+            // This must run OUTSIDE the conditionals to ensure it always executes
+            if (includePatterns.length > 0) {
+                for (const item of includePatterns.reverse()) {
+                    templateContent = templateContent.replace(item.placeholder, item.original);
+                }
+                window.Logger.debug(`Phase 0: Restored ${includePatterns.length} include patterns for Phase 1 processing`);
+
+                // Also update validationResult.processedContent so genDoc2 gets the restored content
+                validationResult.processedContent = templateContent;
             }
 
         } catch (primaryError) {
@@ -4057,19 +4133,14 @@
         }
 
         // PHASE 1: Process includes (adapted from Test & Debug)
-        console.log('📁 PHASE 1: Processing include() statements and validating each file...');
+        window.Logger.debug('Phase 1: Processing include statements');
         let currentTextContent = templateContent;
         let includesProcessed = false;
         const includedFiles = []; // Track all included files for validation
 
-        console.log(`📄 DEBUG: Starting includes processing with content:`, templateContent.substring(0, 200) + '...');
-        console.log(`🔍 DEBUG: Content includes "requireOnce":`, templateContent.includes('requireOnce'));
-        console.log(`🔍 DEBUG: Content includes "require":`, templateContent.includes('require'));
-
         try {
             // Support all include variants: include, includeOnce, require, requireOnce
             const regex = /\{(include|includeOnce|require|requireOnce)\(([^)]+)\)\s*\}/g;
-            console.log(`🔍 DEBUG: Testing regex against content...`);
             let matches;
             let matchCount = 0;
 
@@ -4136,11 +4207,13 @@
                     }
 
                     currentTextContent = currentTextContent.replace(fullMatch, fileContent);
+                    console.log(`🔄 AFTER REPLACE - currentTextContent length: ${currentTextContent.length} chars`);
                     includesProcessed = true;
                     includedFiles.push(filePath);
                     regex.lastIndex = 0; // Reset regex index after modification
 
                     console.log(`✅ Successfully included: ${filePath} (${fileContent.length} chars)`);
+                    console.log(`📏 CURRENT MERGED CONTENT LENGTH: ${currentTextContent.length} chars`);
                 } catch (includeError) {
                     console.error(`❌ Failed to include file: ${filePath}`, includeError);
                     validationResult.includeErrors.push({
@@ -4164,9 +4237,9 @@
             }
 
             if (includesProcessed) {
-                console.log(`✅ Phase 1 complete: Processed includes. Content now ${currentTextContent.length} chars`);
+                window.Logger.debug(`Phase 1 complete: Processed ${includedFiles.length} includes, content now ${currentTextContent.length} chars`);
             } else {
-                console.log("ℹ️ Phase 1: No includes found to process");
+                window.Logger.debug("Phase 1: No includes found");
             }
 
         } catch (includeProcessingError) {
@@ -4236,6 +4309,7 @@
                 }
 
                 validationResult.processedContent = currentTextContent;
+                window.Logger.debug('Set validationResult.processedContent, length:', currentTextContent.length, 'chars');
             }
 
         } catch (expressionError) {
@@ -4254,7 +4328,7 @@
             validationResult.success = false;
         }
 
-        console.log(`🏁 Differentiated validation complete: ${validationResult.success ? 'PASSED' : 'FAILED'} (${validationResult.totalErrors} errors)`);
+        window.Logger.debug(`Validation complete: ${validationResult.success ? 'PASSED' : 'FAILED'} (${validationResult.totalErrors} errors)`);
         return validationResult;
     }
 
@@ -8910,6 +8984,8 @@
             // PHASE 1: Template validation (AUTHOR MODE ONLY)
             // Normal-mode users work with pre-validated templates from the library
             // Only authors creating/testing templates need validation
+            let validationResult = null; // Declare outside if block for broader scope
+
             if (isAuthorMode) {
                 showProcessingStatusInTemplateRow(templateId,
                     '<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"> Validating...',
@@ -8922,7 +8998,7 @@
                     formatKey: selectedFormat,
                     bypassCache: true
                 });
-                const validationResult = await validateSelectedTemplate({
+                validationResult = await validateSelectedTemplate({
                     publicationName: templateName,
                     selectedMdFile: selectedMdFile,
                     formatKey: selectedFormat,
@@ -8997,8 +9073,8 @@
                 `<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"> Converting to ${formatDisplayName}...`,
                 '#007bff');
 
-            console.log(`🔄 Calling pubDoc() with template parameters: ${templateName}, ${rootMdFile}, ${selectedFormat}`);
-            await pubDoc(templateName, rootMdFile, selectedFormat);
+            window.Logger.debug(`Calling pubDoc() with template: ${templateName}/${rootMdFile}, format: ${selectedFormat}, processedContent: ${validationResult?.processedContent ? 'provided' : 'will load fresh'}`);
+            await pubDoc(templateName, rootMdFile, selectedFormat, validationResult.result?.processedContent || validationResult.processedContent);
 
             // PHASE 3: Success - Update UI and store file info for template-specific preview
             showProcessingStatusInTemplateRow(templateId, `✅ Converted to ${formatDisplayName}`, '#28a745');
@@ -10200,100 +10276,20 @@
         // Clear the template row status
         clearTemplateRowStatus(templateId);
 
-        // 🆕 AUTO-LOAD FIRST UNVALIDATED INCLUDED FILE
-        // Get template name from templateId
-        const templateRow = document.querySelector(`tr[data-pub-name="${templateId}"]`);
-        if (!templateRow) {
-            console.error('❌ Could not find template row for:', templateId);
-            return;
-        }
-
-        // Get all markdown files for this template
-        const fileEntries = templateRow.querySelectorAll('.markdown-file-entry');
-        const templateName = templateId;
-
-        // Find first unvalidated included file
-        let firstUnvalidatedFile = null;
-        fileEntries.forEach(entry => {
-            const fileText = entry.textContent;
-            const fileName = fileText.split('(')[0].trim(); // Extract filename before file size
-            const filePath = `${templateName}/${fileName}`;
-
-            // Check if this file is included
-            let isIncluded = false;
-            if (window.templateIncludedFiles && window.templateIncludedFiles.has(templateName)) {
-                isIncluded = window.templateIncludedFiles.get(templateName).has(fileName);
+        // � FIX: Always return to the main file that was tested, not included files
+        // The main file is stored in window.currentValidationError from the test that was just run
+        if (window.currentValidationError && window.currentValidationError.selectedTemplate) {
+            console.log('✅ Using stored validation context to return to main file');
+            if (typeof fixTemplateErrors === 'function') {
+                console.log('✅ About to call fixTemplateErrors with stored context...');
+                fixTemplateErrors();
+                console.log('✅ fixTemplateErrors() call completed');
+            } else {
+                console.error('❌ fixTemplateErrors function not found!');
             }
-
-            // Check if it has a yellow warning badge (unvalidated)
-            const hasWarningBadge = entry.innerHTML.includes('background: #ffc107');
-
-            if (isIncluded && hasWarningBadge && !firstUnvalidatedFile) {
-                firstUnvalidatedFile = {
-                    fileName,
-                    filePath
-                };
-                console.log(`📌 Found first unvalidated included file: ${fileName}`);
-            }
-        });
-
-        if (firstUnvalidatedFile) {
-            // Load the first unvalidated included file
-            console.log(`✅ Auto-loading first unvalidated included file: ${firstUnvalidatedFile.fileName}`);
-
-            // Navigate to Create Templates tab
-            activateCollapsible('edit');
-
-            // Load the file and auto-open Test & Debug
-            setTimeout(async () => {
-                console.log(`📂 Loading file: ${firstUnvalidatedFile.filePath}`);
-
-                // Get author ID
-                const authorId = (typeof getAuthorID === 'function') ? getAuthorID() : null;
-                if (!authorId) {
-                    console.error('❌ Author ID not available');
-                    alert('Author ID required to load template file');
-                    return;
-                }
-
-                // Call loadFileIntoEditor to load the file in the editor
-                if (typeof loadFileIntoEditor === 'function') {
-                    try {
-                        await loadFileIntoEditor(authorId, firstUnvalidatedFile.filePath);
-                        console.log(`✅ File loaded: ${firstUnvalidatedFile.fileName}`);
-
-                        // Auto-activate Test & Debug after file loads
-                        setTimeout(() => {
-                            console.log('🎯 Auto-activating Test & Debug for loaded file');
-
-                            // Try direct function call first
-                            if (typeof window.testTemplate === 'function') {
-                                window.testTemplate();
-                            } else if (typeof testTemplate === 'function') {
-                                testTemplate();
-                            } else {
-                                // Fallback to button click
-                                const testDebugBtn = document.querySelector('button[onclick*="testTemplate"]') ||
-                                    document.querySelector('button[onclick*="previewDocument"]');
-                                if (testDebugBtn) {
-                                    testDebugBtn.click();
-                                } else {
-                                    console.warn('⚠️ Could not auto-activate Test & Debug');
-                                }
-                            }
-                        }, 500);
-                    } catch (error) {
-                        console.error('❌ Error loading file:', error);
-                        alert(`Error loading file: ${error.message}`);
-                    }
-                } else {
-                    console.error('❌ loadFileIntoEditor function not available');
-                    alert('Editor file loading function not available. Please refresh and try again.');
-                }
-            }, 300);
         } else {
-            // No unvalidated included files - use original behavior
-            console.log('ℹ️ No unvalidated included files found, using default behavior');
+            // Fallback: No validation context available (shouldn't happen normally)
+            console.warn('⚠️ No validation error context available, using fallback behavior');
             if (typeof fixTemplateErrors === 'function') {
                 console.log('✅ About to call fixTemplateErrors...');
                 fixTemplateErrors();

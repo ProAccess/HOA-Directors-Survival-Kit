@@ -727,8 +727,30 @@
             console.log('🔍 PRE-VALIDATION: Checking base template for errors before include processing...');
 
             try {
+                // 🔧 IMPORTANT: Remove include patterns before validation to prevent them from being evaluated
+                // Include patterns should be processed by genDoc2's pattern matching, not expression evaluation
+                let contentForPreValidation = currentTextContent;
+
+                // Temporarily replace include patterns with safe placeholders
+                const includePatterns = [];
+                const includeRegex = /\{(include|includeOnce|require|requireOnce)\([^)]+\)\}/g;
+                let match;
+                let placeholderIndex = 0;
+
+                while ((match = includeRegex.exec(currentTextContent)) !== null) {
+                    const placeholder = `__INCLUDE_PLACEHOLDER_${placeholderIndex}__`;
+                    includePatterns.push({
+                        placeholder,
+                        original: match[0]
+                    });
+                    contentForPreValidation = contentForPreValidation.replace(match[0], placeholder);
+                    placeholderIndex++;
+                }
+
+                console.log(`🔧 PRE-VALIDATION: Temporarily replaced ${includePatterns.length} include patterns with placeholders`);
+
                 // Use the same expression evaluation system to check base template
-                const preValidationResult = await resolveExpressions(currentTextContent);
+                const preValidationResult = await resolveExpressions(contentForPreValidation);
 
                 // Check if any validation errors were generated during pre-validation
                 if (genErrNum > 0) {
@@ -794,6 +816,17 @@
         while (passNumber <= maxPasses) {
             console.log(`🔄 Processing pass ${passNumber}: checking for includes and expressions`);
             let contentChanged = false;
+
+            // 🔄 CRITICAL FIX: Reset included files registry at start of each pass
+            // This prevents requireOnce() function calls during expression evaluation from
+            // returning empty strings when files have already been marked as included
+            if (typeof resetIncludedFiles === 'function') {
+                resetIncludedFiles();
+                console.log(`🔄 Pass ${passNumber}: Reset included files registry`);
+            } else {
+                window._includedFiles = new Set();
+                console.log(`🔄 Pass ${passNumber}: Manually reset included files registry (fallback)`);
+            }
 
             // --- Pass A: Process File Includes ---
             try {

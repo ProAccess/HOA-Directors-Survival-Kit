@@ -1,6 +1,35 @@
 
 
 
+## ABSOLUTE DISCLAIMER
+ 
+ **THIS SOFTWARE-AS-A-SERVICE (SAS) AND ANY DOCUMENTS DERIVED THEREFROM IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS AND DISTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS OR DISTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.**
+
+**DO NOT PUBLISH OR DISTRIBUTE ANY DOCUMENTS DERIVED THEREFROM WITHOUT THE APPROVAL OF YOUR ASSOCIATION’S ATTORNEY SPECIALIZING IN COMMON INTEREST DEVELOPMENT LAW.**
+
+**LAWS GOVERNING THE OPERATION OF HOMEOWNERS ASSOCIATIONS VARY FROM STATE TO STATE, ARE SUBJECT TO CHANGE AND CIRCUMSTANCES OF EACH HOMEOWNERS ASSOCIATION IS UNIQUE. THEREFORE, THIS EXAMPLE DOCUMENT IS NOT INTENDED TO BE USED WITHOUT FURTHER MODIFICATION AND INSPECTION AND REVIEW BY YOUR ASSOCIATION'S ATTORNEY TO ENSURE THAT IT IS APPROPRIATE FOR YOUR ASSOCIATION AND CONSISTENT WITH YOUR GOVERNING DOCUMENTS, THE LAWS OF CALIFORNIA AND OTHER GOVERNMENTAL AUTHORITIES.**
+
+\newpage
+
+### This is a customized draft of templates
+
+<!-- Testing does not show images with settings like captioning, sizes or positioning -->
+
+![](images-md/Kit case 750 transparent.png)[EVAL: width=40% position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain]
+
+ Because each community is unique, it is impossible to anticipate certain highly specific requirements when developing an intelligent automated document generation scheme. Although information provided about Redwood Acres enabled substantial customizing in the generation process, this material should not be regarded as complete and in final form. Rather, this is a ***starter*** draft---ready for your volunteer association members to review, then further optimize for your association. Your Board may wish to designate an editor to make such changes.
+
+#### Appoint an editor
+
+Since Redwood Acres has been in operation for nineteen years, your collective experience enables you to tune this draft into a superior handbook.
+
+The person chosen as editor probably should be the person most intimate with the affairs, management and history of your association---possibly the President or other senior or retired Board member or other experienced and trusted association member. This editor would be responsible to submit subsequent drafts for comments and suggestions by the Board prior to its approval for publishing.
+
+
+\newpage
+
+
+
 ## Redwood Acres Homeowners Association
 
 ##### You are an author of this handbook
@@ -1420,15 +1449,15 @@ The new budget requires a monthly assessment increase of $24 which is needed pri
 
 ## Expenses
 
-The budget was prepared using actual cost information from the Association’s financial statements through December new Date().getFullYear() . Expenses for 2026 are expected to increase by about 3% for each homeowner. The most significant increases are <span data-error-id="1" id="template-error-1" class="template-error template-error-1" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-1:</strong> [EVAL: amount_taxes_inc]</span> to cover state and federal taxes on interest earned on cash balances held in our reserve ac counts, $500 for professional fees and an estimated <span data-error-id="2" id="template-error-2" class="template-error template-error-2" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-2:</strong> [EVAL: amount_insur_inc]</span> increase in insurance costs. These increases, fortunately, are partially offset by a <span data-error-id="3" id="template-error-3" class="template-error template-error-3" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-3:</strong> [EVAL: amount_util_red]</span> reduc tion in utility costs re-esti mated for 2026 based on actual new Date().getFullYear() costs which we have been able to hold down to a level significantly below that origi nally budgeted.
+The budget was prepared using actual cost information from the Association’s financial statements through December new Date().getFullYear() . Expenses for 2026 are expected to increase by about 4% for each homeowner. The most significant increases are 220000 to cover state and federal taxes on interest earned on cash balances held in our reserve accounts, $500 for professional fees and an estimated 220000 increase in insurance costs. These increases, fortunately, are partially offset by a 220000 reduction in utility costs re-estimated for 2026 based on actual new Date().getFullYear() costs which we have been able to hold down to a level significantly below that originally budgeted.
 
 ## Reserves
 
-Healthy reserve balances play a crucial role in main taining the property values of a Condominium . In addition to maintaining the appearance of our individual condominium unit s, property appraisers and lenders demand careful planning for long term maintenance of common areas and accumulation of adequate funds in reserves to carry out these plans. The Board’s responsibility in managing your funds is to have funds available when needed—without accumulating excessive amounts of members’ money in reserves.
+Healthy reserve balances play a crucial role in main taining the property values of a Condominium . In addition to maintaining the appearance of our individual condominium units, property appraisers and lenders demand careful planning for long term maintenance of common areas and accumulation of adequate funds in reserves to carry out these plans. The Board’s responsibility in managing your funds is to have funds available when needed—without accumulating excessive amounts of members’ money in reserves.
 
 We use a two-step process in determining the bud get allocation for a particular reserve fund item, such as asphalt or lighting. First, the total amount needed for an item is calculated using the av erage of actual quota tion infor mation pre sented by com panies that repair, replace or service the particular reserve fund item. Next, the incre mental annual budget is de termined by dividing the unfunded bal ance of the re serve needed by the number of years remaining prior to the planned repair, replacement or service.
 
-At our Annual Meeting in November , homeowners were presented an overview of the problems we have had with some of our physical as sets and our plans to deal with them. As a part of this plan, our 2026 budget supplements our existing re serve for asphalt slurry seal on a five year cycle with a new reserve for a complete asphalt resurfacing. 2026 funding for the new reserve will be <span data-error-id="4" id="template-error-4" class="template-error template-error-4" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-4:</strong> [EVAL: amount_asphalt]</span> equating to about $6.25 monthly for each homeowner.
+At our Annual Meeting in November , homeowners were presented an overview of the problems we have had with some of our physical as sets and our plans to deal with them. As a part of this plan, our 2026 budget supplements our existing re serve for asphalt slurry seal on a five year cycle with a new reserve for a complete asphalt resurfacing. 2026 funding for the new reserve will be 220000 equating to about $6.25 monthly for each homeowner.
 
 The Board welcomes any and all comments and sug gestions that will help us manage your money more effectively. Please join us at board meetings and make your thoughts known.
 
@@ -1573,7 +1602,7 @@ To: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> Re: <u> </u> <u> </u> 
 
 The value of your condominium unit , one of your most important investments, can be affected significantly by the appearance of and activities around other condominium unit s in our neighborhood. That is why the CC&Rs * * (Covenants, Conditions and Restrictions ) of our homeowners association, which you agreed to abide by when purchasing your condominium unit , provides important means for protecting your investment—for preserving the quality of our environment and appearance of property in our neighborhood. It does this by requiring each of us to  comply with our rules and standards—created in a fair and open process in which all members may participate.
 
-Your neighbors would appreciate your attention to the following. Please review your Residents’ Handbook for a description of our <span data-error-id="5" id="template-error-5" class="template-error template-error-5" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-5:</strong> [EVAL: IF {maint_yard_assn}= &quot;FALSE&quot; &quot;maintenance obligations, &quot; &quot;&quot;]</span> rules, architectural standards and approval procedures and take the steps indicated below:
+Your neighbors would appreciate your attention to the following. Please review your Residents’ Handbook for a description of our maintenance obligations,  rules, architectural standards and approval procedures and take the steps indicated below:
 
  **Advisory only** —No violation is being reported. We are using this form simply to inform you about the following. (See below.)
 
@@ -1587,7 +1616,7 @@ Explanation:
 </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u>
 </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u>
 
-Thank you for helping us. For correspondence or answers to questions, please contact us at the address at the top of this form<span data-error-id="6" id="template-error-6" class="template-error template-error-6" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-6:</strong> [EVAL: valueExists(mg_phone&gt;) ? &quot; or call {mg_phone}&quot; &quot;&quot;]</span> .
+Thank you for helping us. For correspondence or answers to questions, please contact us at the address at the top of this form or call (987)654-3201 .
 
 #### Final notice to correct condition
 Final notice to submit application
@@ -1596,7 +1625,7 @@ We send whichever one of these is appropriate should the previous *Request to co
 
 Redwood Acres Homeowners Association
 
-<span data-error-id="7" id="template-error-7" class="template-error template-error-7" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-7:</strong> [EVAL: ifThen(hasText(mg_type, &quot;self&quot;)), &quot;c/o {mg_co} {mg_address1} {ifThen(valueExists(mg_address2), mg_address2 + &quot;, &quot;)} {mg_city}, {mg_state} {mg_zip}&quot; &quot; {address1} {valueExists(address2), address2}; {city}, {state} &quot;]</span>
+123 Scenic Drive, Mountain View, California 99551
 
 ***Final notice to correct condition*** Notice date: <u> </u> <u> </u> <u> </u> <u> </u>
 
@@ -1604,7 +1633,7 @@ To: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> Re: <u> </u> <u> </u> 
 </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u>
 </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u>
 
-A consequence of living in a high-density Condominium is that some of our actions may affect others. Therefore, <span data-error-id="8" id="template-error-8" class="template-error template-error-8" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-8:</strong> [EVAL: state === &quot;California&quot; ? &quot;before purchasing your {dwelling_type} you may have been required by the State, City and your lender to sign a form {IF {assn_type}= &quot;Planned Development&quot; &quot;entitled \“Planned Unit Development Rider,\” FNMA/FHLMC uniform instrument number 3150 &quot; &quot;&quot;}in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the CC&amp;R’s, Bylaws and rules of {formal_name}.&quot; &quot;when purchasing your {dwelling_type} you agreed to become bound by and to abide by the CC&amp;R’s, Bylaws and rules of the {formal_name}.&quot;]</span> This was intended to protect all parties.
+A consequence of living in a high-density Condominium is that some of our actions may affect others. Therefore, before purchasing your condominium unit, you may have been required by California, Mountain View, and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the CC&R’s, Bylaws and rules of Redwood Acres Homeowners Association. This was intended to protect all parties.
 
 We each received a copy of our CC&Rs and Bylaws before purchasing our condominium unit s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents’ Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your condominium unit .
 
@@ -1627,7 +1656,7 @@ Board of Directors
 
 Redwood Acres Homeowners Association
 
-[EVAL: ifThen(!hasText(mg_type, "self")), "c/o + mg_co + ", mg_address1 + ", " + ifThen(hasValue(mg_address2), mg_address2 + ", {mg_city}, {mg_state} " + mg_zip]"
+℅ Community Management Services, 505 Sixtyseventh St, "
 
 ***Final notice to submit application*** Notice date: <u> </u> <u> </u> <u> </u> <u> </u>
 
@@ -1635,7 +1664,7 @@ To: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> Re: <u> </u> <u> </u> 
 <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u>
 </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u>
 
-Because of our high-density living environment and our common design elements, our property values may be impacted by exterior changes residents may make to their condominium unit s. Therefore, our lenders, <span data-error-id="10" id="template-error-10" class="template-error template-error-10" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-10:</strong> [EVAL: ifThen(state === &quot;California&quot;, &quot;the California Department of Real Estate&quot;, &quot;the state of &quot; ~ state)]</span> and the City of Mountain View required that certain protections against uncontrolled changes be provided, to run with the land as Covenants, Conditions and Restrictions (CC&Rs ). Article 8 of our CC&Rs prescribes a process through which exterior modifications are reviewed for compatibility with architectural standards approved by our Board of Directors.
+Because of our high-density living environment and our common design elements, our property values may be impacted by exterior changes residents may make to their condominium unit s. Therefore, our lenders, the California Department of Real Estate and the City of Mountain View required that certain protections against uncontrolled changes be provided, to run with the land as Covenants, Conditions and Restrictions (CC&Rs ). Article 8 of our CC&Rs prescribes a process through which exterior modifications are reviewed for compatibility with architectural standards approved by our Board of Directors.
 
 As part of the review process, a member must submit an application for approval of exterior modifications to a condominium unit . In addition to having been informed of this requirement before purchasing your condominium unit , you have since also received additional notices in the form of letters, AC guidelines, newsletter articles and your Residents’ Handbook. Additionally, before purchasing your condominium unit , you signed a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the CC&Rs , rules, regulations and other Association governing documents. Just as you are legally obligated to abide by our review process, collectively we are obligated to enforce it. We have been trying very hard to meet our obligation to maintain this process but you must also do your part. On <u> </u> <u> </u> <u> </u> we sent you a notice of the requirement to submit an application for approval of an improvement you have made to your condominium unit exterior. We still have not received your completed application.
 
@@ -1659,7 +1688,7 @@ Our Bylaws may have specific requirements for delivery of this notice. We must e
 
 Redwood Acres Homeowners Association
 
-[EVAL: ifThen(!hasText(mg_type, "self")), "c/o + mg_co + ", mg_address1 + ", " + ifThen(hasValue(mg_address2), mg_address2 + ", {mg_city}, {mg_state} " + mg_zip]"
+℅ Community Management Services, 505 Sixtyseventh St, "
 
 ***Notice of hearing*** Notice date: <u> </u> <u> </u> <u> </u> <u> </u>
 
@@ -1667,7 +1696,7 @@ To: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> Re: <u> </u> <u> </u> 
 <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u>
 </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u>
 
-A consequence of living in a high-density Condominium is that some of our actions may affect others. Therefore, <span data-error-id="12" id="template-error-12" class="template-error template-error-12" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-12:</strong> [EVAL: ifThen(state === &quot;California&quot;, &quot;before purchasing your {dwelling_type} you were required by the State, City and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by the CC&amp;R’s, Bylaws and rules of {formal_name}.&quot; &quot;when purchasing your {dwelling_type} you agreed to become bound by the CC&amp;R’s, Bylaws and rules of the {formal_name}.&quot;]</span> This was intended to protect all parties.
+A consequence of living in a high-density Condominium is that some of our actions may affect others. Therefore, before purchasing your condominium unit, you were required by the State, City and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by the CC&R’s, Bylaws and rules of Redwood Acres Homeowners Association. This was intended to protect all parties.
 
 We each received a copy of our CC&Rs and Bylaws before purchasing our condominium unit s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents’ Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your condominium unit .
 
@@ -1734,7 +1763,7 @@ Administrative insulation for rules enforcement. A Community Manager will do muc
 
 Off-loading the day-to-day administration such as mailing statements, tracking receivables, paying bills, generating financial statements, preparing budget drafts, handling complaints, and other important services. This is particularly important with associations where apathy is a problem. If members don’t volunteer, how can they expect those who *have * volunteered to assume the added burden of day-to-day management in addition to the burden of running a Board and committees with few volunteers? *Wherever there is an association with members reluctant to volunteer, there can be no valid complaint by an apathetic member about assessment of dues to pay for the services of a *Community Manager *.*
 
-### What to expect of <span data-error-id="20" id="template-error-20" class="template-error template-error-20" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-20:</strong> [EVAL: ifThen(!hasText(mg_type, &quot;self&quot;), &quot;our &quot; ~ mg_reference, &quot;an Association Manager&quot;)]</span>
+### What to expect of our Community Manager
 
 A common mistake is for Board members to imagine that signing a contract and paying a monthly management fee means we can sit back and expect *flawless* management of our Association, with the burden of all management functions lifted from our backs. That won’t happen.
 
@@ -1746,7 +1775,7 @@ This doesn’t mean we should not have much higher standards or be very particul
 
 **Flexibility** —Subjective standards of performance cannot be in every management contract. Therefore, we should have some flexibility and expect flexibility in return from our manager. We should be willing to pay for extras not specified in the contract and for additional time to perform certain tasks to unusually high standards. In return, a good manager should be willing to go the extra mile for us when we need it. The relationship must serve the interests of both parties.
 
-**Homeowner involvement** —by volunteers who are willing to spend the evenings and weekends necessary to write that newsletter or compose that nice enforcement letter or walk through the neighborhood and make those detailed descriptions of problem areas, or attend that City hearing, or edit that handbook, or spearhead a project, or commit to chair a committee, or do whatever else it takes to effect a quality result. * No one, including *<span data-error-id="14" id="template-error-14" class="template-error template-error-14" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-14:</strong> [EVAL: ifThen(!hasText(mg_type, &quot;self&quot;), &quot;our &quot; ~ mg_reference, &quot;an Association Manager&quot;)]</span> *, can represent certain interests of our homeowners better than our homeowners. There is no substitute for homeowner involvement.*
+**Homeowner involvement** —by volunteers who are willing to spend the evenings and weekends necessary to write that newsletter or compose that nice enforcement letter or walk through the neighborhood and make those detailed descriptions of problem areas, or attend that City hearing, or edit that handbook, or spearhead a project, or commit to chair a committee, or do whatever else it takes to effect a quality result. * No one, including *our Community Manager *, can represent certain interests of our homeowners better than our homeowners. There is no substitute for homeowner involvement.*
 
 ### Normal supervision
 
@@ -1754,11 +1783,11 @@ The President is the principal liaison with the Community Manager, responsible f
 
 Effective management requires that the President have regular meetings and/or e-mail or telephone contact with the Community Manager to review the status and follow-up of activities. There should be at least one or two such contacts between regular Board meetings—or more if required.
 
-Imagine having a new boss, someone far-less experienced than you but determined to direct or supervise your every action. How would you feel? This is what some <span data-error-id="15" id="template-error-15" class="template-error template-error-15" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-15:</strong> [EVAL: ifThen(!hasText(mg_type, &quot;self&quot;), mg_reference ~ &quot;s&quot;, &quot;Association Managers&quot;)]</span> have to deal with—board members who, mostly, haven’t been board members for more than a few years, making the same mistakes all of us make in a new field. Of course, the message is that we must be careful not to *micro-manage* the manager . Give <span data-error-id="24" id="template-error-24" class="template-error template-error-24" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-24:</strong> [EVAL: ifThen(!hasText(mg_type, &quot;self&quot;), &quot;our &quot; ~ mg_ref, &quot;the manager&quot;)]</span> some credit for knowing his or her job and leeway to do it. If <span data-error-id="22" id="template-error-22" class="template-error template-error-22" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-22:</strong> [EVAL: ifThen(!hasText(mg_type, &quot;self&quot;), &quot;our &quot; ~ mg_ref, &quot;the manager&quot;)]</span> is so incompetent as to require micro-managing then we should get a new Community Manager .
+Imagine having a new boss, someone far-less experienced than you but determined to direct or supervise your every action. How would you feel? This is what some Community Managers have to deal with—board members who, mostly, haven’t been board members for more than a few years, making the same mistakes all of us make in a new field. Of course, the message is that we must be careful not to *micro-manage* the manager . Give our manager some credit for knowing his or her job and leeway to do it. If our manager is so incompetent as to require micro-managing then we should get a new Community Manager .
 
 our manager's supervises our  services contractors. Care must be taken not to undermine the manager's authority with them. Should a Board member present his or her business card when meeting and welcoming a contractor as part of establishing the initial relationship, there must be no doubt that the Community Manager is the person with whom the contractor is to interface and take direction.
 
-The primary tool used by the President for supervising <span data-error-id="19" id="template-error-19" class="template-error template-error-19" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-19:</strong> [EVAL: ifThen(!hasText(mg_type, &quot;self&quot;), &quot;our &quot; ~ mg_reference, &quot;the Association Manager&quot;)]</span> is the Activity Tracking Report (ATR). (See discussion under *Activity Tracking Report* earlier in this section.) This is a list of tasks and activities assigned to the manager and to others. The ATR is also distributed to Board members at or before every regular Board meeting and should be reviewed by the Board at *every* regular meeting. *The certainty of public review has a way of getting things done.*
+The primary tool used by the President for supervising our Community Manager is the Activity Tracking Report (ATR). (See discussion under *Activity Tracking Report* earlier in this section.) This is a list of tasks and activities assigned to the manager and to others. The ATR is also distributed to Board members at or before every regular Board meeting and should be reviewed by the Board at *every* regular meeting. *The certainty of public review has a way of getting things done.*
 
 ### Managing problem performance
 
@@ -1770,7 +1799,7 @@ Because homeowner association boards often have members inexperienced in personn
 
 Good Community Managers are hard to find! We cannot simply look in the yellow pages or go down the street to the next management office and expect to find someone who won’t disappoint us after a few months. And firing our manager destroys the continuity asset described above from which it may take years to recover.
 
-A good manager knows the score and will respond positively to feedback on performance. The President may also learn something that will help him or her and the Board to understand the reason for the lapses and if there was a misunderstanding it will likely be cleared up. Such a meeting almost always results in relief from frustration and a new understanding. Frequent communication is *vital * to maintaining a healthy relationship with <span data-error-id="18" id="template-error-18" class="template-error template-error-18" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-18:</strong> [EVAL: ifThen(!hasText(mg_type, &quot;self&quot;), &quot;our &quot; ~ mg_reference, &quot;the Association Manager&quot;)]</span> .
+A good manager knows the score and will respond positively to feedback on performance. The President may also learn something that will help him or her and the Board to understand the reason for the lapses and if there was a misunderstanding it will likely be cleared up. Such a meeting almost always results in relief from frustration and a new understanding. Frequent communication is *vital * to maintaining a healthy relationship with our Community Manager .
 
 Withholding payment from a manager for failure to perform to certain standards is *never* acceptable, unless explicitly provided-for in a management contract. Withholding payment may be deemed a significant breach of contract, releasing the contractor from further obligation to perform. and/or compromising our position should a legal contest develop. Specific lapses or failures by a manager who otherwise has substantially performed other duties does not release us from our primary obligation to pay. Also, it would be a substantial breach of faith from which recovery may be difficult without a Board turnover.
 
@@ -1780,7 +1809,7 @@ If the latter is necessary, a Board should try to conduct its search for a new m
 
 If a management change is warranted, our Board should try to make the transition with the cooperation of the existing manager. A smooth transition with the goodwill of the departing manager intact is in the interest of those we represent and may even be worth some extra expenditure. The alternative could mean expensive audits, situation cleanup and fixes, and a lot of wasted emotional energy—or worse.
 
-This discussion about manager termination and transition shouldn’t be taken to mean that we should expect it will happen. We should be optimistic and positive in our relationship with <span data-error-id="13" id="template-error-13" class="template-error template-error-13" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-13:</strong> [EVAL: ifThen(!hasText(mg_type, &quot;self&quot;), &quot;our &quot; ~ mg_reference, &quot;an Association Manager&quot;)]</span> . But should a transition be necessary, it can be nightmarish if the above isn’t taken into account.
+This discussion about manager termination and transition shouldn’t be taken to mean that we should expect it will happen. We should be optimistic and positive in our relationship with our Community Manager . But should a transition be necessary, it can be nightmarish if the above isn’t taken into account.
 
 ### The search for a good Community Manager
 
@@ -1796,19 +1825,19 @@ Be aware that management companies may find the larger associations to be the mo
 
 Remember, *this is not an exercise to discover which candidate has the lowest fees* . Selecting management talent who may considerably affect the value of the most important investments many of our members will ever make is not an occasion to fall into a trap of false economy. A single action by an inexperienced or incompetent manager or a failure to act, can cost us *far* more than the apparent savings in management fees. As fiduciaries we must use our best judgment to find the management talent that provides the best *value* — even if that means spending more for the manager
 
-### Be good to <span data-error-id="21" id="template-error-21" class="template-error template-error-21" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-21:</strong> [EVAL: ifThen(!hasText(mg_type, &quot;self&quot;), &quot;our &quot; + {mg_ref}, &quot;Manager&quot;.)]</span>
+### Be good to our manager
 
 Any long-term relationship must be managed, be it a contract, employment or a marriage. We should never take the relationship we have with our manager for granted.
 
-The President should meet regularly with <span data-error-id="16" id="template-error-16" class="template-error template-error-16" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-16:</strong> [EVAL: ifThen(!hasText(mg_type, &quot;self&quot;), &quot;our &quot; ~ mg_ref, &quot;the manager&quot;)]</span> as described above; keep communication lines wide open.
+The President should meet regularly with our manager as described above; keep communication lines wide open.
 
-Treat <span data-error-id="23" id="template-error-23" class="template-error template-error-23" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-23:</strong> [EVAL: ifThen(!hasText(mg_type, &quot;self&quot;), &quot;our &quot; ~ mg_ref, &quot;a manager&quot;)]</span> as a partner, not a servant.
+Treat our manager as a partner, not a servant.
 
 Frequently ask the advice of our manager. How else can we benefit from his or her experience?
 
 Don't berate our Community Manager in public. (Imagine how you would feel if your employer upbraided you in front of those you worked for and with.) The President should discuss any performance problems with our manager privately.
 
-As the *point* person, <span data-error-id="17" id="template-error-17" class="template-error template-error-17" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-17:</strong> [EVAL: ifThen(!hasText(mg_type, &quot;self&quot;), &quot;our &quot; ~ mg_ref, &quot;the manager&quot;)]</span> occasionally may be assailed at a meeting by an irate homeowner. If that happens unfairly, support him or her; don’t leave him or her *hanging* .
+As the *point* person, our manager occasionally may be assailed at a meeting by an irate homeowner. If that happens unfairly, support him or her; don’t leave him or her *hanging* .
 
 Be especially good to our manager on his or her birthday; give him or her a balloon and a stupid hat.
 
