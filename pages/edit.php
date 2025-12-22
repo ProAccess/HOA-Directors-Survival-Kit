@@ -15250,7 +15250,7 @@ You can test various expressions:
         // Update the current expression display during processing
         function updateCurrentExpressionDisplay(expression, index, total) {
             const displayField = document.getElementById('currentExpressionDisplay');
-            console.log(`🔄 updateCurrentExpressionDisplay called - field exists: ${!!displayField}, expr: "${expression.substring(0, 50)}..."`);
+            Logger.debug(`🔄 updateCurrentExpressionDisplay called - field exists: ${!!displayField}, expr: "${expression.substring(0, 50)}..."`);
             if (displayField) {
                 // Truncate long expressions
                 const maxLength = 200; // Increased for 4-line display
@@ -15259,9 +15259,9 @@ You can test various expressions:
                     displayText = expression.substring(0, maxLength) + '...';
                 }
                 displayField.value = `[${index}/${total}] ${displayText}`;
-                console.log(`✅ Updated display field with: "${displayField.value.substring(0, 50)}..."`);
+                Logger.debug(`✅ Updated display field with: "${displayField.value.substring(0, 50)}..."`);
             } else {
-                console.warn(`⚠️ Display field not found - DOM might not be ready`);
+                Logger.debug(`⚠️ Display field not found - function called outside Edit context (e.g., Test Publish)`);
             }
         }
 

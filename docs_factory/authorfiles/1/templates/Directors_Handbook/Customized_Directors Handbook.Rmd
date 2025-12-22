@@ -123,7 +123,7 @@ This is a living document. So that we can build upon what we’ve learned rather
 
 ##### You are responsible for maintaining your Director’s Binder
 
-While serving on the Board, please place final versions of policies and important resolutions into the *Policies* section after they are passed to ensure they become part of our permanent record and observed by future Boards. Please, *do not* file other documents of a transient nature into the binder, such as minutes, agendas or manager’s reports. Our Secretary and Community Manager keep sets of those records.
+While serving on the Board, please place final versions of policies and important resolutions into the *Policies* section after they are passed to ensure they become part of our permanent record and observed by future Boards. Please, *do not* file other documents of a transient nature into the binder, such as minutes, agendas or manager’s reports; our Secretary and Community Manager keep sets of those records.
 
 ##### Please return it when you leave the Board
 
@@ -135,7 +135,7 @@ As with any business, there are many disciplines involved in running a community
 
 However, having access to those many, in-depth reference works now available is important. Many good references have been written for specific aspects of community association management. You can obtain such materials from organizations such as Community Associations Institute (CAI) in Alexandria, Virginia, www.caionline.org, or from similar HOA support organizations in your area. Support such organizations provide are essential for fiduciaries like yourself, obligated for expert oversight encompassing multiple disciplines. Their periodicals will help you to keep apprised of accepted standards and practices of managing homeowners associations and new laws affecting us. (If you do not start receiving such periodicals soon after joining the Board, ask our Community Manager to ensure we remain members and the organization has contact information for our directors.)", "")}
 
-A tabbed section is included in this Director’s Binder for such material, entitled *CID/HOA Industry. *
+A tabbed section is included in this Director’s Binder for such material, entitled *CID/HOA Industry.*
 
 ##### Conflicts in authority
 
@@ -167,7 +167,7 @@ You are about to have a remarkable experience—with opportunities to affect you
 
 If you have never before served in *public office,* after a term on our Board you will view government at every level in a new way. (You may even see politicians in a new light!)
 
-Experiencing the *adventure* with other Board members will evolve relationships with them not unlike that of a family. You will share the mix of successes and conflicts, personal and collective victories and defeats in dealing with a spectrum of issues—some challenging, some trivial and quite humorous. In the end, the best memories will remain with you, as will new acquaintances and friendships you will treasure as long as you live at Redwood Acres .
+Experiencing the *adventure* with other Board members will evolve relationships with them not unlike that of a family. You will share the mix of successes and conflicts, personal and collective victories and defeats in dealing with a spectrum of issues — some challenging, some trivial and quite humorous. In the end, the best memories will remain with you, as will new acquaintances and friendships you will treasure as long as you live at Redwood Acres .
 
 ### Getting started
 
@@ -1439,9 +1439,7 @@ Annual Report
 
 # PRESIDENT’S REPORT
 
-C
-
-ompleting our yearsSince(yr_assn) year as an Association closes a busy period for us. Our most signifi cant accomplish ments for new Date().getFullYear() de scribe what is mostly in volved in restructuring a busi ness—and the product reflects the quality time some of our neighbors have given to make it happen.
+Completing our yearsSince(yr_assn) year as an Association closes a busy period for us. Our most signifi cant accomplish ments for new Date().getFullYear() de scribe what is mostly in volved in restructuring a busi ness—and the product reflects the quality time some of our neighbors have given to make it happen.
 
 ## Our new look
 

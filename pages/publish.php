@@ -3802,12 +3802,12 @@
 
     // Validate the selected template before conversion
     async function validateSelectedTemplate(selectedTemplate) {
-        console.log('🔍 Starting Test Publish template validation...', selectedTemplate);
-        console.log('🔍 DEBUG: validateSelectedTemplate() ENTRY POINT - function called!');
+        Logger.debug('🔍 Starting Test Publish template validation...', selectedTemplate);
+        Logger.debug('🔍 DEBUG: validateSelectedTemplate() ENTRY POINT - function called!');
 
         // 🚀 SIMPLE CACHE BYPASS: If bypassCache is true, clear validation cache first
         if (selectedTemplate.bypassCache) {
-            console.log('🚀 BYPASSING CACHE: Clearing validation cache for Test Publish (always validate)');
+            Logger.debug('🚀 BYPASSING CACHE: Clearing validation cache for Test Publish (always validate)');
             const templatePath = selectedTemplate.selectedMdFile;
             if (window.validatedTemplates && templatePath) {
                 // Clear all possible path formats from cache
@@ -3820,7 +3820,7 @@
                 window.validatedTemplates.delete(normalizedPath);
                 window.validatedTemplates.delete(prefixedPath);
 
-                console.log('🗑️ CACHE CLEARED: Removed cache entries for current template only:', {
+                Logger.debug('🗑️ CACHE CLEARED: Removed cache entries for current template only:', {
                     templatePath,
                     normalizedPath,
                     prefixedPath
@@ -3853,7 +3853,7 @@
             console.log('📁 Template folder path:', templateFolderPath);
 
             // 🆕 DIFFERENTIATED VALIDATION: Use Test & Debug approach with primary template validation first
-            console.log('🔄 Running differentiated template validation (Test & Debug approach)...');
+            Logger.debug('🔄 Running differentiated template validation (Test & Debug approach)...');
             const validationResult = await validateTemplateWithDifferentiatedApproach(
                 templateContent,
                 templateFolderPath,
@@ -3897,10 +3897,10 @@
 
     // 🆕 NEW: Differentiated validation approach adapted from Test & Debug
     async function validateTemplateWithDifferentiatedApproach(templateContent, templateFolderPath, selectedProfile) {
-        console.log('🔧 Starting differentiated template validation (primary template first)...');
-        console.log('📏 INITIAL CONTENT LENGTH:', templateContent.length, 'chars');
-        console.log('📄 INITIAL CONTENT PREVIEW (first 500 chars):', templateContent.substring(0, 500));
-        console.log('📄 INITIAL CONTENT PREVIEW (last 500 chars):', templateContent.substring(templateContent.length - 500));
+        Logger.debug('🔧 Starting differentiated template validation (primary template first)...');
+        Logger.debug('📏 INITIAL CONTENT LENGTH:', templateContent.length, 'chars');
+        Logger.debug('📄 INITIAL CONTENT PREVIEW (first 500 chars):', templateContent.substring(0, 500));
+        Logger.debug('📄 INITIAL CONTENT PREVIEW (last 500 chars):', templateContent.substring(templateContent.length - 500));
 
         // Initialize validation tracking
         const validationResult = {
@@ -3911,10 +3911,10 @@
             totalErrors: 0,
             processedContent: templateContent
         };
-        console.log('✅ validationResult initialized with processedContent =', validationResult.processedContent.length, 'chars');
+        Logger.debug('✅ validationResult initialized with processedContent =', validationResult.processedContent.length, 'chars');
 
         // PHASE 0: VALIDATE PRIMARY TEMPLATE FIRST (before includes)
-        console.log('🔍 PHASE 0: Validating primary template before include processing...');
+        Logger.debug('🔍 PHASE 0: Validating primary template before include processing...');
 
         try {
             // Set up profile data for validation (similar to Test & Debug)
@@ -3930,7 +3930,7 @@
             // 🚨 CRITICAL FIX: Reset global error state (same as Test & Debug does)
             window.genErrNum = 0;
             window.genErrors = [];
-            console.log('🔄 Reset global error state for fresh validation');
+            Logger.debug('🔄 Reset global error state for fresh validation');
 
             // 🔧 CRITICAL FIX: Declare includePatterns at function scope so restoration can access it
             let includePatterns = [];
@@ -3944,7 +3944,7 @@
             });
 
             if (primaryTemplateHasExpressions) {
-                console.log('🔧 Primary template contains expressions - validating...');
+                Logger.debug('🔧 Primary template contains expressions - validating...');
 
                 // 🔧 CRITICAL FIX: Remove include patterns before validation
                 // Include patterns should be processed by genDoc2's pattern matching, not expression evaluation
@@ -4014,7 +4014,7 @@
                     }
 
                     // Debug: Check error detection from multiple sources
-                    console.log(`Primary error count: ${primaryErrors} (genErrNum: ${window.genErrNum || 0})`);
+                    Logger.debug(`Primary error count: ${primaryErrors} (genErrNum: ${window.genErrNum || 0})`);
 
                     if (primaryErrors > 0) {
                         console.log(`Primary template validation failed: ${primaryErrors} errors found`);
@@ -4098,7 +4098,7 @@
                         console.log('🔍 EARLY RETURN - processedContent preview:', validationResult.processedContent?.substring(0, 200));
                         return validationResult;
                     } else {
-                        console.log('✅ Primary template validation passed - proceeding to includes');
+                        Logger.debug('✅ Primary template validation passed - proceeding to includes');
                     }
                 } else {
                     console.warn('⚠️ evalExpressions function not available - skipping primary validation');
@@ -4155,7 +4155,7 @@
                 try {
                     console.log(`📥 Loading ${includeFunction} file: ${filePath}`);
                     const fullIncludeUrl = templateFolderPath + filePath;
-                    console.log(`🔗 Full include URL: ${fullIncludeUrl}`);
+                    Logger.debug(`🔗 Full include URL: ${fullIncludeUrl}`);
 
                     // Extract publication name from templateFolderPath for proper path construction
                     const pubNameMatch = templateFolderPath.match(/templates\/([^\/]+)\//);
@@ -4166,7 +4166,7 @@
                     const fileContent = await getFile(fullIncludeUrl);
 
                     // 🆕 VALIDATE EACH INCLUDED FILE INDIVIDUALLY
-                    console.log(`🔍 Validating included file: ${filePath}...`);
+                    Logger.debug(`🔍 Validating included file: ${filePath}...`);
 
                     // Reset error state for this file
                     window.genErrNum = 0;
@@ -4174,7 +4174,7 @@
 
                     // Check if file has expressions to validate
                     if (/\{[^}]+\}/.test(fileContent)) {
-                        console.log(`  File has expressions - validating...`);
+                        Logger.debug(`  File has expressions - validating...`);
 
                         // Validate this individual file
                         if (typeof evalExpressions === 'function') {
@@ -4198,22 +4198,22 @@
                                 validationResult.totalErrors += window.genErrNum;
                                 validationResult.success = false;
                             } else {
-                                console.log(`  ✅ ${filePath} validated successfully`);
+                                Logger.debug(`  ✅ ${filePath} validated successfully`);
 
                                 // DON'T mark files here - preserve Test & Debug validation data
-                                console.log(`📊 File ${filePath} has no errors - no action needed`);
+                                Logger.debug(`📊 File ${filePath} has no errors - no action needed`);
                             }
                         }
                     }
 
                     currentTextContent = currentTextContent.replace(fullMatch, fileContent);
-                    console.log(`🔄 AFTER REPLACE - currentTextContent length: ${currentTextContent.length} chars`);
+                    Logger.debug(`🔄 AFTER REPLACE - currentTextContent length: ${currentTextContent.length} chars`);
                     includesProcessed = true;
                     includedFiles.push(filePath);
                     regex.lastIndex = 0; // Reset regex index after modification
 
-                    console.log(`✅ Successfully included: ${filePath} (${fileContent.length} chars)`);
-                    console.log(`📏 CURRENT MERGED CONTENT LENGTH: ${currentTextContent.length} chars`);
+                    Logger.debug(`✅ Successfully included: ${filePath} (${fileContent.length} chars)`);
+                    Logger.debug(`📏 CURRENT MERGED CONTENT LENGTH: ${currentTextContent.length} chars`);
                 } catch (includeError) {
                     console.error(`❌ Failed to include file: ${filePath}`, includeError);
                     validationResult.includeErrors.push({
@@ -4334,14 +4334,14 @@
 
     // Helper function to set up profile data for validation (similar to Test & Debug)
     async function setupProfileDataForValidation(selectedProfile, templateFolderPath) {
-        console.log('🔧 Setting up profile data for validation...');
+        Logger.debug('🔧 Setting up profile data for validation...');
 
         try {
             // Load the selected profile data into global fields object
             // This mimics what Test & Debug does with profile data
             if (selectedProfile && selectedProfile.filename) {
                 // The profile should already be loaded, but ensure it's available for validation
-                console.log('📋 Profile data ready for validation:', selectedProfile.filename);
+                Logger.debug('📋 Profile data ready for validation:', selectedProfile.filename);
             }
 
             // Load publication metadata for template expressions (pub_title, pub_author, etc.)
@@ -4360,9 +4360,9 @@
                     // Extract from relative path: "MyPublication/MyFile.md" -> "MyPublication"
                     publicationName = templateFolderPath.split('/')[0];
                 }
-                console.log('📄 Loading publication metadata for:', publicationName);
+                Logger.debug('📄 Loading publication metadata for:', publicationName);
                 await loadPublicationMetadata(publicationName);
-                console.log('✅ Publication metadata loaded and available for template expressions');
+                Logger.debug('✅ Publication metadata loaded and available for template expressions');
             } else {
                 console.warn('⚠️ Cannot load publication metadata - missing templateFolderPath or loadPublicationMetadata function');
                 // Initialize with defaults if function exists
@@ -4987,7 +4987,7 @@
             return null;
         }
 
-        console.log('✅ Found test profile from global selector:', window.currentTestProfile.filename);
+        Logger.debug('✅ Found test profile from global selector:', window.currentTestProfile.filename);
 
         return {
             filename: window.currentTestProfile.filename,
@@ -5025,7 +5025,7 @@
                 adjustedPath = `templates/${markdownFile}`;
             }
 
-            console.log(`📄 Loading template content: ${adjustedPath}`);
+            Logger.debug(`📄 Loading template content: ${adjustedPath}`);
 
             const formData = new FormData();
             formData.append('action', 'openFile');
@@ -5050,7 +5050,7 @@
             }
 
             const responseText = await response.text();
-            console.log(`📄 Raw response text (first 200 chars):`, responseText.substring(0, 200));
+            Logger.debug(`📄 Raw response text (first 200 chars):`, responseText.substring(0, 200));
 
             let result;
             try {
@@ -5060,7 +5060,7 @@
                 throw new Error(`Invalid JSON response: ${parseError.message}. Response: ${responseText.substring(0, 100)}`);
             }
 
-            console.log(`📊 Parsed result:`, result);
+            Logger.debug(`📊 Parsed result:`, result);
 
             // Check for error first - distinguish between file not found and other errors
             if (result.error) {
@@ -5078,14 +5078,14 @@
 
             if (result.content !== undefined) {
                 const content = result.content || '';
-                console.log(`✅ Template loaded successfully, content length: ${content.length}`);
+                Logger.debug(`✅ Template loaded successfully, content length: ${content.length}`);
                 return content;
             }
 
             // Fallback for different response formats
             if (result.success && (result.data !== undefined)) {
                 const content = result.data || '';
-                console.log(`✅ Template loaded successfully (data field), content length: ${content.length}`);
+                Logger.debug(`✅ Template loaded successfully (data field), content length: ${content.length}`);
                 return content;
             }
 
@@ -5800,11 +5800,18 @@
                         <div id="html-preview-container" style="display: none; margin: 35px 0 20px 0; border: 2px solid ${borderColor}; border-radius: 8px; overflow: hidden; background: white; width: 100%;">
                             <div style="background: ${primaryColor}; color: white; padding: 12px; font-weight: bold; display: flex; justify-content: space-between; align-items: center;">
                                 <span>📄 HTML Preview: <span id="html-preview-filename"></span></span>
-                                <button onclick="hideHtmlPreview('unified')" 
+                                <div style="display: flex; gap: 10px;">
+                                    <button onclick="openHtmlInNewWindow()" 
+                                            class="dialog-button"
+                                            style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 6px 12px;">
+                                        🔗 Show in New Window
+                                    </button>
+                                    <button onclick="hideHtmlPreview('unified')" 
                                         class="dialog-button"
                                         style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 6px 12px;">
-                                    ✕ Close
-                                </button>
+                                        <span style="font-size: 1.6em; font-weight: bold;">✕</span><span style="position:relative; top:-2px;"> Close</span>
+                                    </button>
+                                </div>
                             </div>
                             <iframe id="html-preview-iframe" 
                                     style="width: 100%; height: 700px; border: none; background: white;" 
@@ -6078,11 +6085,18 @@
                 <div id="html-preview-container" style="display: none; margin: 35px 0 20px 0; border: 2px solid ${borderColor}; border-radius: 8px; overflow: hidden; background: white; width: 100%;">
                     <div style="background: ${primaryColor}; color: white; padding: 12px; font-weight: bold; display: flex; justify-content: space-between; align-items: center;">
                         <span>📄 HTML Preview: <span id="html-preview-filename"></span></span>
-                        <button onclick="hideHtmlPreview('unified')" 
-                                class="dialog-button"
-                                style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 6px 12px;">
-                            ✕ Close
-                        </button>
+                        <div style="display: flex; gap: 10px;">
+                            <button onclick="openHtmlInNewWindow()" 
+                                    class="dialog-button"
+                                    style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 6px 12px;">
+                                🔗 Show in New Window
+                            </button>
+                            <button onclick="hideHtmlPreview('unified')" 
+                                    class="dialog-button"
+                                    style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 6px 12px;">
+                                <span style="font-size: 1.6em; font-weight: bold;">✕</span><span style="position:relative; top:-2px;"> Close</span>
+                            </button>
+                        </div>
                     </div>
                     <iframe id="html-preview-iframe" 
                             style="width: 100%; height: 700px; border: none; background: white;" 
@@ -6264,6 +6278,11 @@
 
             console.log('🔍 Fixed HTML content with base path:', baseResourcePath);
 
+            // Store the actual HTML file URL for "Show in New Window" feature
+            const htmlFileUrl = `${baseResourcePath}${fileName}`;
+            iframe.setAttribute('data-html-url', htmlFileUrl);
+            console.log('🔗 Stored HTML URL for new window:', htmlFileUrl);
+
             // Set the corrected HTML content in the iframe
             iframe.srcdoc = htmlContent;
 
@@ -6304,6 +6323,34 @@
                     iframe.srcdoc = '';
                 }
             }
+        }
+    }
+
+    /**
+     * Open the current HTML preview in a new detached browser window
+     */
+    function openHtmlInNewWindow() {
+        const iframe = document.getElementById('html-preview-iframe');
+        if (!iframe) {
+            alert('HTML preview iframe not found.');
+            return;
+        }
+
+        // Get the stored HTML file URL from data attribute
+        const htmlUrl = iframe.getAttribute('data-html-url');
+        if (!htmlUrl) {
+            alert('No HTML preview is currently loaded.');
+            return;
+        }
+
+        console.log('🔗 Opening HTML in new window:', htmlUrl);
+
+        // Open in a new window (not a tab) with specific dimensions
+        const windowFeatures = 'width=1200,height=900,menubar=yes,toolbar=yes,location=yes,status=yes,scrollbars=yes,resizable=yes';
+        const newWindow = window.open(htmlUrl, '_blank', windowFeatures);
+
+        if (!newWindow) {
+            alert('Unable to open new window. Please check your popup blocker settings.');
         }
     }
 
@@ -8961,7 +9008,7 @@
                 if (dialog.style) dialog.style.display = 'none';
             });
 
-            console.log('✨ Cleared all previous status messages');
+            Logger.debug('✨ Cleared all previous status messages');
         } catch (clearError) {
             console.warn('Non-critical error clearing status messages:', clearError);
         }
