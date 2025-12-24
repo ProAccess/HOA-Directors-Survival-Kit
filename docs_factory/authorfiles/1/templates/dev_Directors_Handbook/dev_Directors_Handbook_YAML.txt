@@ -96,9 +96,11 @@ author_suffix: ''
 author_position: Founder
 author_organization: HOA Kit
 toc_separate: false
-toc_float: true
+toc_float:
+  collapsed: false
+  smooth_scroll: true
 number_sections: false
-preferred_format: pdf
+preferred_format: html
 author_complete: ''
 
 ---

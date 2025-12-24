@@ -1628,6 +1628,74 @@ if (!isset($imageFormats)) {
 
             // Store references globally for keyboard shortcuts
             window.editorSearchFunctions = {
+                loadSearchDialogPosition: function() {
+                    try {
+                        const raw = localStorage.getItem('hoaSearchDialogPosition');
+                        if (!raw) return null;
+                        const pos = JSON.parse(raw);
+                        if (typeof pos.left === 'number' && typeof pos.top === 'number') {
+                            return pos;
+                        }
+                    } catch (e) {
+                        console.warn('Failed to load search dialog position', e);
+                    }
+                    return null;
+                },
+
+                saveSearchDialogPosition: function(pos) {
+                    try {
+                        localStorage.setItem('hoaSearchDialogPosition', JSON.stringify(pos));
+                    } catch (e) {
+                        console.warn('Failed to save search dialog position', e);
+                    }
+                },
+
+                makeDialogDraggable: function(dialog, handle) {
+                    if (!dialog || !handle) return;
+
+                    let startX = 0;
+                    let startY = 0;
+                    let startLeft = 0;
+                    let startTop = 0;
+                    let dragging = false;
+
+                    const onMouseMove = (e) => {
+                        if (!dragging) return;
+                        e.preventDefault();
+                        const dx = e.clientX - startX;
+                        const dy = e.clientY - startY;
+                        const newLeft = startLeft + dx;
+                        const newTop = startTop + dy;
+                        dialog.style.left = `${newLeft}px`;
+                        dialog.style.top = `${newTop}px`;
+                    };
+
+                    const endDrag = () => {
+                        if (!dragging) return;
+                        dragging = false;
+                        document.removeEventListener('mousemove', onMouseMove);
+                        document.removeEventListener('mouseup', endDrag);
+                        const left = parseInt(dialog.style.left || '0', 10);
+                        const top = parseInt(dialog.style.top || '0', 10);
+                        window.editorSearchFunctions.saveSearchDialogPosition({ left, top });
+                    };
+
+                    handle.addEventListener('mousedown', (e) => {
+                        e.preventDefault();
+                        dragging = true;
+                        startX = e.clientX;
+                        startY = e.clientY;
+                        // Ensure dialog has explicit left/top for calculations
+                        const rect = dialog.getBoundingClientRect();
+                        dialog.style.left = `${rect.left}px`;
+                        dialog.style.top = `${rect.top}px`;
+                        startLeft = rect.left;
+                        startTop = rect.top;
+                        document.addEventListener('mousemove', onMouseMove);
+                        document.addEventListener('mouseup', endDrag);
+                    });
+                },
+
                 // Elegant search function with proper dialog interface
                 customFind: function(cm) {
                     // Temporarily disable side-by-side preview to improve search performance
@@ -1658,6 +1726,7 @@ if (!isset($imageFormats)) {
                     // Create minimal custom dialog instead of using showDialog
                     const dialog = document.createElement('div');
                     dialog.id = 'hoaSearchDialog';
+                    dialog.setAttribute('tabindex', '-1'); // allow key handling on container
                     dialog.innerHTML = `
                         <div class="hoa-search-header">
                             <span>Find${isReplace ? ' & Replace' : ''}</span>
@@ -1683,8 +1752,8 @@ if (!isset($imageFormats)) {
                             </div>
                         </div>
                         <div class="hoa-search-footer">
-                            <button onclick="window.editorSearchFunctions.dialogFindPrev()">↑</button>
-                            <button onclick="window.editorSearchFunctions.dialogFindNext()">↓</button>
+                            <button title="Previous match (Arrow Up)" onclick="window.editorSearchFunctions.dialogFindPrev()">↑</button>
+                            <button title="Next match (Arrow Down)" onclick="window.editorSearchFunctions.dialogFindNext()">↓</button>
                             <button onclick="window.editorSearchFunctions.dialogReplace()" id="replaceBtn" ${!isReplace ? 'style="display: none;"' : ''}>Replace</button>
                             <button onclick="window.editorSearchFunctions.dialogReplaceAll()" id="replaceAllBtn" ${!isReplace ? 'style="display: none;"' : ''}>All</button>
                         </div>
@@ -1730,6 +1799,7 @@ if (!isset($imageFormats)) {
                             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
                             font-size: 11px;
                             z-index: 10000;
+                            cursor: default;
                         }
                         .hoa-search-header {
                             background: ${currentThemeColor};
@@ -1740,6 +1810,7 @@ if (!isset($imageFormats)) {
                             align-items: center;
                             font-size: 12px;
                             font-weight: 600;
+                            cursor: move;
                         }
                         .hoa-close {
                             background: none;
@@ -1857,6 +1928,33 @@ if (!isset($imageFormats)) {
 
                     document.head.appendChild(style);
                     document.body.appendChild(dialog);
+
+                    // Allow arrow keys to trigger navigation even when focus is on buttons/inputs
+                    dialog.addEventListener('keydown', (e) => {
+                        if (e.key === 'ArrowUp') {
+                            e.preventDefault();
+                            window.editorSearchFunctions.dialogFindPrev();
+                        } else if (e.key === 'ArrowDown') {
+                            e.preventDefault();
+                            window.editorSearchFunctions.dialogFindNext();
+                        }
+                    });
+
+                    // Position dialog where it was last placed, or default to top-right
+                    const savedPos = window.editorSearchFunctions.loadSearchDialogPosition();
+                    if (savedPos) {
+                        dialog.style.left = `${savedPos.left}px`;
+                        dialog.style.top = `${savedPos.top}px`;
+                    } else {
+                        // Default placement
+                        const rect = dialog.getBoundingClientRect();
+                        dialog.style.left = `${window.innerWidth - rect.width - 10}px`;
+                        dialog.style.top = `10px`;
+                    }
+
+                    // Enable dragging via header
+                    const headerEl = dialog.querySelector('.hoa-search-header');
+                    window.editorSearchFunctions.makeDialogDraggable(dialog, headerEl);
 
                     // Store references
                     window.searchDialogEditor = cm;
@@ -5517,9 +5615,14 @@ setTimeout(() => {
         }
 
         function startAutoSave() {
+            // Always start the "last saved" display update timer (runs every minute)
+            setInterval(() => {
+                updateLastSavedDisplay();
+            }, 60000); // Update every minute
+            
             // Check if auto-save is enabled (0 = disabled)
             if (autoSaveInterval === 0) {
-                console.log('Auto-save is disabled (config: $auto_save_interval_mins = 0)');
+                console.log('Auto-save is disabled (config: $auto_save_interval_mins = 0) - but "last saved" display will still update');
                 return;
             }
             
@@ -5537,11 +5640,6 @@ setTimeout(() => {
                     console.log("Auto-save skipped - no changes or untitled document");
                 }
             }, autoSaveInterval);
-
-            // Also start a timer to update the "last saved" display every minute
-            setInterval(() => {
-                updateLastSavedDisplay();
-            }, 60000); // Update every minute
         }
 
         // Open Word to Markdown Converter in a dialog
@@ -13984,6 +14082,13 @@ You can test various expressions:
                         to: { line: to.line, ch: to.ch }
                     };
                     
+                    // 🎯 Store selection globally for "Return to Editor" restoration
+                    window._testDebugSelection = {
+                        from: { line: from.line, ch: from.ch },
+                        to: { line: to.line, ch: to.ch },
+                        text: selection
+                    };
+                    
                     console.log("🎯 SNIPPET MODE: Testing selected text:", {
                         lines: `${from.line + 1}-${to.line + 1}`,
                         chars: selection.length,
@@ -13992,6 +14097,8 @@ You can test various expressions:
                 } else {
                     // FULL DOCUMENT MODE: Testing entire document
                     documentContent = theEditor.getMarkdown();
+                    // Clear any previous selection tracking when in full document mode
+                    delete window._testDebugSelection;
                     console.log("📄 FULL DOCUMENT MODE: Processing complete document, length:", documentContent.length);
                 }
 
@@ -14390,6 +14497,42 @@ You can test various expressions:
                     } else {
                         console.error(`❌ loadFileIntoEditor function not found`);
                     }
+                }
+                
+                // 🎯 Restore cursor position and selection if we had selected text
+                if (window._testDebugSelection && window.editorInstance) {
+                    const cm = window.editorInstance;
+                    const savedSelection = window._testDebugSelection;
+                    
+                    // Small delay to ensure editor is ready after panel removal
+                    setTimeout(() => {
+                        try {
+                            // Check if the selection positions are still valid
+                            const docLength = cm.lineCount();
+                            if (savedSelection.from.line < docLength && savedSelection.to.line < docLength) {
+                                // Restore the selection
+                                cm.setSelection(
+                                    { line: savedSelection.from.line, ch: savedSelection.from.ch },
+                                    { line: savedSelection.to.line, ch: savedSelection.to.ch }
+                                );
+                                
+                                // Scroll to show the selection
+                                cm.scrollIntoView({ line: savedSelection.from.line, ch: savedSelection.from.ch }, 100);
+                                
+                                console.log(`✅ Restored selection at lines ${savedSelection.from.line + 1}-${savedSelection.to.line + 1}`);
+                            } else {
+                                // Selection positions no longer valid, just scroll to the start position
+                                cm.setCursor({ line: savedSelection.from.line, ch: savedSelection.from.ch });
+                                cm.scrollIntoView({ line: savedSelection.from.line, ch: savedSelection.from.ch }, 100);
+                                console.log(`⚠️ Selection position changed, scrolled to line ${savedSelection.from.line + 1}`);
+                            }
+                        } catch (error) {
+                            console.error(`❌ Error restoring selection:`, error);
+                        }
+                        
+                        // Clear the tracking variable
+                        delete window._testDebugSelection;
+                    }, 100);
                 }
                 
                 triggerImmediateTemplateTestCleanup();

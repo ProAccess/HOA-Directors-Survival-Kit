@@ -5253,7 +5253,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             const element = document.getElementById(btnId);
             if (element) { // Check if element exists
                 if (act) { // If link should be active
-                    element.onclick = function() {
+                    element.onclick = async function() {
                         // Get the mode-aware activity for this button
                         const targetActivity = getModeAwareActivity(activityBtn, isAuthorMode());
                         console.log(`Button ${activityBtn} clicked in ${isAuthorMode() ? 'author' : 'normal'} mode, routing to: ${targetActivity}`);
@@ -5268,7 +5268,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             return; // Don't navigate
                         }
 
-                        activateCollapsible(targetActivity); // Route to the appropriate activity based on mode
+                        await activateCollapsible(targetActivity); // Route to the appropriate activity based on mode
                     };
                     element.style.cursor = "pointer";
                 } else {
@@ -8091,6 +8091,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     processedText = processedText.replace(item.placeholder, item.original);
                 }
                 console.log(`🔧 Multi-pass: Restored ${multiPassIncludePatterns.length} include patterns`);
+            }
+
+            // Reset evaluation timer so subsequent runs start fresh instead of accumulating elapsed time
+            if (typeof window.resetEvaluationTimer === 'function') {
+                window.resetEvaluationTimer();
             }
 
             return processedText; // Return the fully processed text with all nested expressions evaluated
