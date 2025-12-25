@@ -1178,13 +1178,13 @@ function Image(img)
         end
         if FORMAT:match "html" or FORMAT:match "epub" then
             print("Writing html image")
-            return pandoc.RawInline('html', results) -- html or epub
+            return pandoc.RawInline('html', results .. "\n") -- html or epub
         elseif FORMAT:match "gfm" then
             print("Writing gfm image")
-            return pandoc.RawInline('gfm', results) -- gfm (github flavored markdown)
+            return pandoc.RawInline('gfm', results .. "\n") -- gfm (github flavored markdown)
         elseif FORMAT:match "mark.*" then
             print("Writing markdown image")
-            return pandoc.RawInline('markdown', results) -- markdown
+            return pandoc.RawInline('markdown', results .. "\n") -- markdown
         end
 
         -- *************************************************************************

@@ -6258,33 +6258,19 @@
                 }, 100);
             }
 
-            // Fix relative paths in HTML content for proper resource loading
-            let htmlContent = result.content;
-
-            // baseResourcePath was already calculated above based on current mode
-
-            // Fix image paths - convert relative paths to absolute paths and handle URL encoding
-            htmlContent = htmlContent.replace(/src=['"](?!http|\/)/g, `src="${baseResourcePath}`);
-            htmlContent = htmlContent.replace(/href=['"](?!http|\/)/g, `href="${baseResourcePath}`);
-
-            // Fix URL encoding in image paths (e.g., %20 for spaces)
-            htmlContent = htmlContent.replace(/src=['"]([^'"]*%[0-9A-Fa-f]{2}[^'"]*)['"]/g, function(match, encodedPath) {
-                const decodedPath = decodeURIComponent(encodedPath);
-                return `src="${decodedPath}"`;
-            });
-
-            // Fix CSS and other asset references
-            htmlContent = htmlContent.replace(/url\((?!")(?!http)(?!\/)([^)]+)\)/g, `url(${baseResourcePath}$1)`);
-
-            console.log('🔍 Fixed HTML content with base path:', baseResourcePath);
-
             // Store the actual HTML file URL for "Show in New Window" feature
             const htmlFileUrl = `${baseResourcePath}${fileName}`;
             iframe.setAttribute('data-html-url', htmlFileUrl);
             console.log('🔗 Stored HTML URL for new window:', htmlFileUrl);
 
-            // Set the corrected HTML content in the iframe
-            iframe.srcdoc = htmlContent;
+            // Ensure srcdoc does not override src
+            iframe.removeAttribute('srcdoc');
+
+            // Load the file directly in the iframe so relative resources resolve naturally
+            const cacheBuster = Date.now();
+            iframe.src = `${htmlFileUrl}?cb=${cacheBuster}`;
+
+            console.log('🔍 Loaded iframe src (not srcdoc) with cache buster:', iframe.src);
 
             // Schedule cleanup of the preview content after 5 minutes
             setTimeout(() => {
