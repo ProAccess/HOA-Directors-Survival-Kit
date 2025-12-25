@@ -27,6 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header('Content-Type: application/json');
 
     $response = ['success' => false, 'message' => '', 'output_file' => null, 'debug_output' => []];
+    $conversion_start_time = microtime(true);
 
     // --- Basic Validation ---
     if (!$assn_ID || !$markdownFileRelativePath || !$outputFormatKey) {
@@ -1053,6 +1054,27 @@ $(document).ready(function() {
                         error_log("convert_md.php: Failed to rename " . $hyphenatedOutputPath . " to " . $desiredOutputPath);
                         $actualOutputFileName = $hyphenatedOutputFileName; // Keep the hyphenated version
                         $response['message'] .= ' Note: Output filename contains hyphens instead of spaces.';
+                    }
+                }
+            }
+
+            // Sanitize DOCX XML to escape bare ampersands that can corrupt Word docs
+            if ($outputFileExtension === 'docx') {
+                $docxPath = isset($actualOutputPath) ? $actualOutputPath : (dirname($markdown_path_file) . '/' . $actualOutputFileName);
+                if (file_exists($docxPath)) {
+                    $zip = new ZipArchive();
+                    if ($zip->open($docxPath) === true) {
+                        $xmlParts = ['word/document.xml', 'word/footnotes.xml', 'word/endnotes.xml', 'word/comments.xml'];
+                        foreach ($xmlParts as $part) {
+                            $xml = $zip->getFromName($part);
+                            if ($xml !== false) {
+                                $sanitized = preg_replace('/&(?![a-zA-Z0-9#]+;)/', '&amp;', $xml);
+                                if ($sanitized !== $xml) {
+                                    $zip->addFromString($part, $sanitized);
+                                }
+                            }
+                        }
+                        $zip->close();
                     }
                 }
             }

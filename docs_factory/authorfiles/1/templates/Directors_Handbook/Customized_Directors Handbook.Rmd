@@ -81,7 +81,7 @@ author_complete: ''
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: pdf
+preferred_format: docx
 ---
 
 
@@ -1168,12 +1168,7 @@ This is the largest of the envelopes, for mailing out the annual election compon
 
 ### The Election Inspector(s)
 
-To ensure fair elections, our Board appoints either one or three Election Inspectors(s){ifThen(state == "California", "in accordance with California Civil Code § 5105, which applies to
-
-- board elections.
-- any required voting for assessments.
-- voting required by the governing documents for amendments to the governing documents.
-- voting on granting exclusive use for any common area."}
+To ensure fair elections, our Board appoints either one or three Election Inspectors(s){ifThen(state == "California", "in accordance with California Civil Code § 5105, which applies to\n\n- board elections.\n- any required voting for assessments.\n- voting required by the governing documents for amendments to the governing documents.\n- voting on granting exclusive use for any common area."}
 
 #### Election Inspector(s) must be an independent third party
 

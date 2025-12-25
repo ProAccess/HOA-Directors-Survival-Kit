@@ -81,6 +81,6 @@ author_complete: ''
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: pdf
+preferred_format: docx
 
 ---
