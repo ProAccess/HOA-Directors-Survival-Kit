@@ -1,4 +1,4 @@
- {requireOnce("calculated_values.md")}
+{requireOnce("calculated_values.md")}
 
 ___
 ## {formal_name}
@@ -587,7 +587,7 @@ ___
 
 ### **AGENDA**
 
-![](images-md/Example-sticker-200.jpg){width=300px cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
+![](images-md/Example-sticker-200.png){width=100px position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
 
 **Regular Meeting of Board of Directors — {formal_name}**
 

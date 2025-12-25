@@ -2390,13 +2390,13 @@ function preprocess_images_for_pandoc_php($markdownContent)
             if (count($result) > 0 && trim(end($result)) !== '') {
                 $result[] = '';
             }
-            $currentLine .= '<!-- simulated-Pandoc-blank-line -->';
             while ($i + 1 < $lineCount && trim($lines[$i + 1]) === '') {  // Skip any blank lines after image line
                 $i++;
             }
-            if (!$isFloated) { // If not floated image, we add a blank line after}
-                $result[] = $currentLine . "\n";
-            } else {
+            if (!$isFloated) { // If not floated image, add a blank line after
+                $result[] = $currentLine;
+                $result[] = '';
+            } else { // Floated images should not force a trailing blank line
                 $result[] = $currentLine;
             }
         } else {  // Not an image line, just add it as is          
@@ -2404,8 +2404,6 @@ function preprocess_images_for_pandoc_php($markdownContent)
         }
     }
     $markdownContent = implode("\n", $result); // Reassemble the lines into a single string
-    // If image is before a new title or section, we must follow image and faux blank line with a new blank line to ensure next text is recognized as title or section
-    $markdownContent = str_replace("<!-- simulated-Pandoc-blank-line -->\n#", "<!-- simulated-Pandoc-blank-line -->\n\n#", $markdownContent);
     return $markdownContent;
 }
 

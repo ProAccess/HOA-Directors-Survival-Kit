@@ -1,15 +1,7 @@
 {requireOnce("calculated_values.md")}
 
-Test line 0.
+{requireOnce("Directors Handbook introduction.md")}
 
-![](images-md/Example-doc-label 1.png){width=360px}
+\newpage
 
-Test line 1.
-
-![](images-md/Example-sticker-200.png){width=300px}
-
-Test line 2.
-
-![](images-md/Kit case 750 transparent.png){width=300px }
-
-End
+{requireOnce("Directors Handbook core.md")}
