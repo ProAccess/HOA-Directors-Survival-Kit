@@ -28,11 +28,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $response = ['success' => false, 'message' => '', 'output_file' => null, 'debug_output' => []];
 
-    // DEBUG: Enhanced logging with timing
-    $conversion_start_time = microtime(true);
-    error_log("convert_md.php: [START] Received parameters - assn_ID: $assn_ID, markdownFile: $markdownFileRelativePath, format: $outputFormatKey, isAuthorMode: " . ($isAuthorMode ? 'true' : 'false') . " at " . date('Y-m-d H:i:s.u'));
-    error_log("convert_md.php: [TIMING] Conversion start timestamp: " . $conversion_start_time);
-
     // --- Basic Validation ---
     if (!$assn_ID || !$markdownFileRelativePath || !$outputFormatKey) {
         $response['message'] = 'Missing required parameters.';
@@ -65,28 +60,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Validate input file exists - use mode-aware path resolution
     // Use explicit Author mode parameter passed from client, with session fallback
     if ($isAuthorMode) {
-        // Force Author mode path resolution
         $author_id = $_SESSION['author_id'] ?? $assn_ID;
         $baseUserFilesPath = getAuthorfilesTemplatesPath($author_id);
-        error_log("convert_md.php: Using Author mode path - author_id: $author_id");
     } else {
-        // Check session for Author mode as fallback
         $sessionAuthorMode = session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'];
         if ($sessionAuthorMode) {
             $author_id = $_SESSION['author_id'] ?? $assn_ID;
             $baseUserFilesPath = getAuthorfilesTemplatesPath($author_id);
-            error_log("convert_md.php: Using Author mode path from session - author_id: $author_id");
         } else {
-            // Use normal mode path
             $baseUserFilesPath = $path_userfiles . $assn_ID . '/' . $documents_area_segment;
-            error_log("convert_md.php: Using Normal mode path");
         }
     }
     $markdown_path_file = $baseUserFilesPath . $markdownFileRelativePath;
-
-    // DEBUG: Log the constructed path
-    error_log("convert_md.php: Constructed path: " . $markdown_path_file);
-    error_log("convert_md.php: Input parameters - assn_ID: " . $assn_ID . ", markdownFile: " . $markdownFileRelativePath . ", format: " . $outputFormatKey);
 
     if (!file_exists($markdown_path_file)) {
         error_log("convert_md.php: File not found at constructed path: " . $markdown_path_file);
@@ -98,9 +83,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         echo json_encode($response);
         exit;
     }
-
-    // DEBUG: Log file info
-    error_log("convert_md.php: File found, size: " . filesize($markdown_path_file) . " bytes");
 
     // Parse YAML front matter to determine if we need special handling
     $yamlFrontMatter = null;
@@ -523,6 +505,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $exec_output = [];
     $return_var = -1;
 
+    // Ensure TeX Live binaries (including tlmgr) are on PATH for LaTeX engines
+    $texbin = '/Library/TeX/texbin';
+    if (is_dir($texbin)) {
+        $currentPath = getenv('PATH') ?: '';
+        if (strpos($currentPath, $texbin) === false) {
+            $newPath = $texbin . ':' . $currentPath;
+            putenv("PATH={$newPath}");
+            error_log("convert_md.php: [ENV] Prepending TeX bin to PATH: {$texbin}");
+        }
+    } else {
+        error_log("convert_md.php: [ENV-WARN] TeX bin path not found: {$texbin}");
+    }
+
     // File lock management - prevent concurrent conversions of same file
     $lockFile = dirname($markdown_path_file) . '/.conversion_' . basename($markdown_path_file) . '.lock';
     global $globalLockFile;
@@ -552,6 +547,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $pdf_prep_start = microtime(true);
         error_log("convert_md.php: [PDF-PREP] Starting PDF environment preparation at " . date('Y-m-d H:i:s.u'));
 
+        // Normalize literal \n escapes in the actual R input file (handles temp/html_dependencies variants)
+        $normalizeLiteralNewlines = function ($path) {
+            if (!file_exists($path)) {
+                return false;
+            }
+            $content = file_get_contents($path);
+            if ($content === false) {
+                return false;
+            }
+            $before = $content;
+            $protected = [
+                '\\newpage'   => '__PROTECT_NEWPAGE__',
+                '\\newline'   => '__PROTECT_NEWLINE__',
+                '\\linebreak' => '__PROTECT_LINEBREAK__'
+            ];
+            $content = strtr($content, $protected);
+            $content = preg_replace('/\\\\n/', "\n", $content);
+            $content = strtr($content, array_flip($protected));
+            if ($content !== $before) {
+                file_put_contents($path, $content);
+                error_log("convert_md.php: [NORMALIZE] Replaced literal \\n escapes in: $path");
+                return true;
+            }
+            return false;
+        };
+
+        // Normalize both the render input and the original markdown path
+        $rInputForNormalization = $rInputPath ?? $markdown_path_file;
+        $normalizeLiteralNewlines($rInputForNormalization);
+        if ($rInputForNormalization !== $markdown_path_file) {
+            $normalizeLiteralNewlines($markdown_path_file);
+        }
+
         // Check and fix YAML issues that commonly break PDF conversion
         $content = file_get_contents($markdown_path_file);
         if ($content !== false && preg_match('/^---\s*\n(.*?)\n---\s*\n/s', $content, $matches)) {
@@ -565,6 +593,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $needsFix = true;
                 error_log("convert_md.php: [YAML-FIX] Applied LaTeX dash fix");
             }
+        }
+
+        // Normalize literal \n escapes in the full document to real newlines (protect LaTeX commands)
+        if ($content !== false) {
+            $protected = [
+                '\\newpage'   => '__PROTECT_NEWPAGE__',
+                '\\newline'   => '__PROTECT_NEWLINE__',
+                '\\linebreak' => '__PROTECT_LINEBREAK__'
+            ];
+            $content = strtr($content, $protected);
+            $content = preg_replace('/\\\\n/', "\n", $content);
+            $content = strtr($content, array_flip($protected));
+            file_put_contents($markdown_path_file, $content);
         }
 
         // Allow a longer timeout for PDF conversion
@@ -615,6 +656,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     error_log("convert_md.php: [DELAY] Filesystem delay completed");
 
     $response['debug_output'] = array_merge($response['debug_output'], $exec_output);
+
+    // If the tool reported failure but the output file actually exists, treat as warn-only
+    if ($return_var !== 0) {
+        $expectedPaths = [];
+
+        // Normal expected output next to the markdown/Rmd being processed
+        $expectedPaths[] = dirname($markdown_path_file) . '/' . pathinfo($markdown_path_file, PATHINFO_FILENAME) . '.' . $outputFileExtension;
+
+        // If we created a temporary file, also check the temp-named output
+        if (!empty($needsTemporaryFile) && !empty($temporaryFile)) {
+            $expectedPaths[] = dirname($temporaryFile) . '/' . pathinfo($temporaryFile, PATHINFO_FILENAME) . '.' . $outputFileExtension;
+        }
+
+        $foundOutput = null;
+        foreach ($expectedPaths as $path) {
+            if ($path && file_exists($path)) {
+                $foundOutput = $path;
+                break;
+            }
+        }
+
+        if ($foundOutput) {
+            error_log("convert_md.php: [WARN] Command returned {$return_var} but output file exists: {$foundOutput}; treating as success with warnings");
+            $return_var = 0; // Allow downstream success handling
+        }
+    }
 
     // Add PDF-specific recovery for failed conversions with enhanced diagnostics
     if (($format == "pdf_document" || $outputFileExtension == "pdf") && $return_var !== 0) {
@@ -724,32 +791,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 } elseif (rename($tempOutputPath, $actualOutputPath)) {
                     error_log("convert_md.php: Moved temporary output '$tempOutputPath' to '$actualOutputPath'");
 
-                    // Also rename the companion _files directory if it exists
-                    // NOTE: In Author mode, we preserve the original companion directory name 
-                    // because the HTML file contains hardcoded references that must match
-                    // for the examples folder to work correctly
-                    if (!$isAuthorMode) {
-                        $tempOutputBasename = pathinfo($tempOutputPath, PATHINFO_FILENAME);
-                        $actualOutputBasename = pathinfo($actualOutputPath, PATHINFO_FILENAME);
-                        $tempFilesDir = dirname($tempOutputPath) . '/' . $tempOutputBasename . '_files';
-                        $actualFilesDir = dirname($actualOutputPath) . '/' . $actualOutputBasename . '_files';
+                    // Also rename the companion _files directory if it exists (applies to author mode too)
+                    $tempOutputBasename = pathinfo($tempOutputPath, PATHINFO_FILENAME);
+                    $actualOutputBasename = pathinfo($actualOutputPath, PATHINFO_FILENAME);
+                    $tempFilesDir = dirname($tempOutputPath) . '/' . $tempOutputBasename . '_files';
+                    $actualFilesDir = dirname($actualOutputPath) . '/' . $actualOutputBasename . '_files';
 
-                        if (is_dir($tempFilesDir)) {
-                            // Check if the source and destination directories are the same
-                            if (realpath($tempFilesDir) === realpath($actualFilesDir)) {
-                                error_log("convert_md.php: Companion directory already has correct name, skipping rename: '$actualFilesDir'");
-                            } elseif (!is_dir($actualFilesDir)) {
-                                if (rename($tempFilesDir, $actualFilesDir)) {
-                                    error_log("convert_md.php: Moved companion directory '$tempFilesDir' to '$actualFilesDir'");
-                                } else {
-                                    error_log("convert_md.php: Failed to move companion directory from '$tempFilesDir' to '$actualFilesDir'");
-                                }
+                    if (is_dir($tempFilesDir)) {
+                        // Check if the source and destination directories are the same
+                        if (realpath($tempFilesDir) === realpath($actualFilesDir)) {
+                            error_log("convert_md.php: Companion directory already has correct name, skipping rename: '$actualFilesDir'");
+                        } elseif (!is_dir($actualFilesDir)) {
+                            if (rename($tempFilesDir, $actualFilesDir)) {
+                                error_log("convert_md.php: Moved companion directory '$tempFilesDir' to '$actualFilesDir'");
                             } else {
-                                error_log("convert_md.php: Target companion directory already exists, skipping rename: '$actualFilesDir'");
+                                error_log("convert_md.php: Failed to move companion directory from '$tempFilesDir' to '$actualFilesDir'");
                             }
+                        } else {
+                            error_log("convert_md.php: Target companion directory already exists, skipping rename: '$actualFilesDir'");
                         }
-                    } else {
-                        error_log("convert_md.php: Author mode - preserving original companion directory name for HTML file compatibility");
                     }
                 } else {
                     error_log("convert_md.php: Failed to move temporary output from '$tempOutputPath' to '$actualOutputPath'");

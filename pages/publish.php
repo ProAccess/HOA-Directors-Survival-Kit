@@ -2904,6 +2904,9 @@
                 }, 100);
             } catch (prepError) {
                 console.error("File preparation error:", prepError);
+                if (errMsgEl) {
+                    errMsgEl.innerHTML = `<b>❌ File preparation failed:</b> ${prepError.message}`;
+                }
                 throw new Error(`File preparation failed: ${prepError.message}`);
             }
 
@@ -5164,13 +5167,13 @@
                 selectedPublication.name // Pass template name to suppress global status messages
             );
 
-            console.log(`🔍 convertProcessedTemplate result:`, convertResult);
+            Logger.debug(`convertProcessedTemplate result:`, convertResult);
 
             // If conversion successful, rename output file to use original base name
             let renamingSuccessful = false;
             if (convertResult.success && convertResult.outputFile) {
                 try {
-                    console.log(`🔄 Attempting to rename output file: ${convertResult.outputFile}`);
+                    Logger.debug(`Attempting to rename output file: ${convertResult.outputFile}`);
                     const renamedFile = await renameOutputFileToOriginalBaseName(
                         assn_ID,
                         convertResult.outputFile,
@@ -5182,10 +5185,10 @@
                     // Update the result to reflect the new filename
                     convertResult.outputFile = renamedFile;
                     renamingSuccessful = true;
-                    console.log(`✅ Output file renamed successfully to: ${renamedFile}`);
+                    Logger.verbose(`Output file renamed successfully to: ${renamedFile}`);
                 } catch (renameError) {
-                    console.error('Failed to rename output file to original base name:', renameError.message);
-                    console.warn('⚠️ Keeping temporary output file due to rename failure');
+                    Logger.error('Failed to rename output file to original base name:', renameError.message);
+                    Logger.warn('Keeping temporary output file due to rename failure');
                     // Don't fail the entire operation for rename issues, but log the error
                 }
             }
@@ -5203,13 +5206,13 @@
                         method: 'POST',
                         body: deleteFormData
                     });
-                    console.log(`🧹 Cleaned up temporary file: ${tempFilePath} (original template preserved)`);
+                    Logger.debug(`Cleaned up temporary file: ${tempFilePath} (original template preserved)`);
 
                     // Also clean up any RMarkdown companion files/directories with temporary names
-                    await cleanupRMarkdownArtifacts(assn_ID, fileDetails.dirName, tempFileName, renamingSuccessful);
+                    await cleanupRMarkdownArtifacts(assn_ID, fileDetails.dirName, tempFileName, format, renamingSuccessful);
 
                 } catch (e) {
-                    console.warn('Failed to clean up temporary files:', e.message);
+                    Logger.warn('Failed to clean up temporary files:', e.message);
                 }
             }, 5000); // Clean up after 5 seconds
 
@@ -5234,10 +5237,11 @@
             // In Author Mode, we need to use the author ID for file operations, not the test profile association ID
             const fileOperationID = isAuthorMode ? getAuthorID() : assn_ID;
 
-            console.log(`🔧 File operation mode check:`);
-            console.log(`   Author Mode: ${isAuthorMode}`);
-            console.log(`   Original assn_ID: ${assn_ID}`);
-            console.log(`   File operation ID: ${fileOperationID}`);
+            Logger.debug(`File operation mode check:`, {
+                isAuthorMode,
+                assn_ID,
+                fileOperationID
+            });
 
             // Determine the expected output file extension for this format
             const formatExtensions = {
@@ -5262,14 +5266,15 @@
 
             // Check if the file already has the desired name (no rename needed)
             if (currentFilePath === desiredFilePath) {
-                console.log(`✅ Output file already has correct name, skipping rename: ${desiredFilePath}`);
+                Logger.verbose(`Output file already has correct name, skipping rename: ${desiredFilePath}`);
                 return desiredFileName;
             }
 
-            console.log(`📝 Renaming output file:`);
-            console.log(`   From: ${currentFilePath}`);
-            console.log(`   To: ${desiredFilePath}`);
-            console.log(`   AssociationID: ${assn_ID}`);
+            Logger.debug(`Renaming output file`, {
+                from: currentFilePath,
+                to: desiredFilePath,
+                assn_ID
+            });
 
             // Check if target file already exists and remove it first
             const targetFileName = desiredFilePath.includes('/') ?
@@ -5277,10 +5282,11 @@
             const targetDirPath = desiredFilePath.includes('/') ?
                 desiredFilePath.substring(0, desiredFilePath.lastIndexOf('/')) : '';
 
-            console.log(`🔍 Conflict resolution check:`);
-            console.log(`   targetFileName: "${targetFileName}"`);
-            console.log(`   targetDirPath: "${targetDirPath}"`);
-            console.log(`   targetDirPath truthy: ${!!targetDirPath}`);
+            Logger.debug(`Conflict resolution check`, {
+                targetFileName,
+                targetDirPath,
+                hasTargetDir: !!targetDirPath
+            });
 
             if (targetDirPath) {
                 // Check if target file exists
@@ -5289,10 +5295,11 @@
                 checkFormData.append('assn_ID', fileOperationID);
                 checkFormData.append('pathDir', targetDirPath);
 
-                console.log(`🔍 Sending conflict check request:`);
-                console.log(`   action: getFileList`);
-                console.log(`   assn_ID: ${fileOperationID}`);
-                console.log(`   pathDir: ${targetDirPath}`);
+                Logger.debug(`Sending conflict check request`, {
+                    action: 'getFileList',
+                    assn_ID: fileOperationID,
+                    pathDir: targetDirPath
+                });
 
                 const checkResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
@@ -5300,17 +5307,17 @@
                 });
 
                 const checkResult = await checkResponse.json();
-                console.log(`🔍 File list check result:`, checkResult); // Handle different response scenarios for conflict resolution
+                Logger.debug(`File list check result:`, checkResult); // Handle different response scenarios for conflict resolution
                 if (!checkResult.success && checkResult.error === "Directory does not exist.") {
-                    console.log(`📁 Target directory doesn't exist yet - no conflict possible`);
+                    Logger.debug(`Target directory doesn't exist yet - no conflict possible`);
                 } else if (checkResult.success && checkResult.files) {
-                    console.log(`📁 Files in directory (${checkResult.files.length}):`, checkResult.files.map(f => f.name));
+                    Logger.debug(`Files in directory (${checkResult.files.length})`, checkResult.files.map(f => f.name));
 
                     const targetExists = checkResult.files.some(file => file.name === targetFileName);
-                    console.log(`🎯 Target file "${targetFileName}" exists: ${targetExists}`);
+                    Logger.debug(`Target file "${targetFileName}" exists: ${targetExists}`);
 
                     if (targetExists) {
-                        console.log(`🗑️ Removing existing target file: ${targetFileName}`);
+                        Logger.debug(`Removing existing target file: ${targetFileName}`);
 
                         // Remove existing target file
                         const deleteFormData = new FormData();
@@ -5324,10 +5331,10 @@
                         });
 
                         const deleteResult = await deleteResponse.json();
-                        console.log(`🗑️ Delete operation result:`, deleteResult);
+                        Logger.debug(`Delete operation result:`, deleteResult);
 
                         if (deleteResult.success) {
-                            console.log(`✅ Existing target file removed successfully`);
+                            Logger.debug(`Existing target file removed successfully`);
 
                             // Verify the file was actually deleted by checking again
                             const verifyFormData = new FormData();
@@ -5346,23 +5353,24 @@
                                 verifyResult.files.some(file => file.name === targetFileName);
 
                             if (stillExists) {
-                                console.error(`❌ Target file still exists after delete operation - this may cause move conflict`);
+                                Logger.error(`Target file still exists after delete operation - this may cause move conflict`);
                             } else {
-                                console.log(`✅ Verified target file was successfully deleted`);
+                                Logger.debug(`Verified target file was successfully deleted`);
                             }
                         } else {
-                            console.error(`❌ Failed to remove existing target file:`, deleteResult);
+                            Logger.error(`Failed to remove existing target file:`, deleteResult);
                             throw new Error(`Cannot proceed with rename - target file exists and could not be removed: ${deleteResult.message || deleteResult.error || 'Unknown error'}`);
                         }
                     }
                 } else {
-                    console.log(`📁 Directory check failed but continuing with rename operation:`, checkResult);
+                    Logger.debug(`Directory check failed but continuing with rename operation:`, checkResult);
                 }
 
                 // ADDITIONAL PROTECTION: Always attempt to delete target file using exact move parameters
                 // This handles cases where path mismatches prevent proper conflict detection
-                console.log(`🛡️ Proactive conflict prevention: Attempting to delete target file using move parameters`);
-                console.log(`   Target file path for deletion: ${desiredFilePath}`);
+                Logger.debug(`Proactive conflict prevention: Attempting to delete target file using move parameters`, {
+                    targetFilePath: desiredFilePath
+                });
 
                 const proactiveDeleteFormData = new FormData();
                 proactiveDeleteFormData.append('action', 'deleteFile');
@@ -5376,15 +5384,15 @@
                     });
 
                     const proactiveDeleteResult = await proactiveDeleteResponse.json();
-                    console.log(`🛡️ Proactive delete result:`, proactiveDeleteResult);
+                    Logger.debug(`Proactive delete result:`, proactiveDeleteResult);
 
                     if (proactiveDeleteResult.success) {
-                        console.log(`✅ Target file successfully removed proactively`);
+                        Logger.debug(`Target file successfully removed proactively`);
                     } else {
-                        console.log(`ℹ️ Proactive delete failed (file may not exist):`, proactiveDeleteResult.message || proactiveDeleteResult.error);
+                        Logger.debug(`Proactive delete failed (file may not exist):`, proactiveDeleteResult.message || proactiveDeleteResult.error);
                     }
                 } catch (proactiveError) {
-                    console.log(`ℹ️ Proactive delete encountered error (continuing anyway):`, proactiveError.message);
+                    Logger.debug(`Proactive delete encountered error (continuing anyway):`, proactiveError.message);
                 }
             }
 
@@ -5395,11 +5403,12 @@
             moveFormData.append('pathFile', currentFilePath);
             moveFormData.append('targetPathFile', desiredFilePath);
 
-            console.log(`🔄 Sending move request:`);
-            console.log(`   action: moveFile`);
-            console.log(`   assn_ID: ${fileOperationID}`);
-            console.log(`   pathFile: ${currentFilePath}`);
-            console.log(`   targetPathFile: ${desiredFilePath}`);
+            Logger.debug(`Sending move request`, {
+                action: 'moveFile',
+                assn_ID: fileOperationID,
+                pathFile: currentFilePath,
+                targetPathFile: desiredFilePath
+            });
 
             const moveResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
@@ -5407,18 +5416,18 @@
             });
 
             const moveResult = await moveResponse.json();
-            console.log(`📋 Move operation result:`, moveResult);
+            Logger.debug(`Move operation result:`, moveResult);
 
             if (!moveResult.success) {
                 const errorMsg = moveResult.message || moveResult.error || 'Unknown error from file_functions.php';
                 throw new Error(`Failed to rename output file: ${errorMsg}`);
             }
 
-            console.log(`✅ Output file renamed to original base name: ${desiredFileName}`);
+            Logger.verbose(`Output file renamed to original base name: ${desiredFileName}`);
             return desiredFileName;
 
         } catch (error) {
-            console.error(`Failed to rename output file to original base name:`, error);
+            Logger.error(`Failed to rename output file to original base name:`, error);
             throw error;
         }
     }
@@ -5427,7 +5436,7 @@
      * Clean up RMarkdown companion files and directories that may be generated with temporary names
      * This includes _files directories, _cache directories, and other artifacts
      */
-    async function cleanupRMarkdownArtifacts(assn_ID, dirName, tempFileName, renamingSuccessful = true) {
+    async function cleanupRMarkdownArtifacts(assn_ID, dirName, tempFileName, format, renamingSuccessful = true) {
         try {
             const tempBaseName = tempFileName.replace(/\.[^.]+$/, ''); // Remove extension from temp filename
 
@@ -5443,14 +5452,20 @@
 
             // Only clean up output files if renaming was successful
             if (renamingSuccessful) {
-                artifactPatterns.push(
-                    `${tempBaseName}.html`, // Temporary HTML output file
-                    `${tempBaseName}.pdf`, // Temporary PDF output file
-                    `${tempBaseName}.docx` // Temporary DOCX output file
-                );
-                console.log(`🧹 Cleaning up RMarkdown artifacts for: ${tempBaseName} (including output files)`);
+                // For HTML, keep the companion _files directory and HTML to avoid breaking previews
+                if (format !== 'html') {
+                    artifactPatterns.push(
+                        `${tempBaseName}.html`, // Temporary HTML output file
+                        `${tempBaseName}.pdf`, // Temporary PDF output file
+                        `${tempBaseName}.docx` // Temporary DOCX output file
+                    );
+                } else {
+                    Logger.debug(`HTML mode: preserving ${tempBaseName}.html and ${tempBaseName}_files`);
+                }
+
+                Logger.debug(`Cleaning up RMarkdown artifacts for: ${tempBaseName} (including output files when safe)`);
             } else {
-                console.log(`🧹 Cleaning up RMarkdown artifacts for: ${tempBaseName} (preserving output files due to rename failure)`);
+                Logger.debug(`Cleaning up RMarkdown artifacts for: ${tempBaseName} (preserving output files due to rename failure)`);
             }
 
             for (const artifactName of artifactPatterns) {
@@ -5470,7 +5485,6 @@
 
                     const checkResult = await checkResponse.json();
 
-                    // Look for the artifact in the file list
                     const fileExists = checkResult.success &&
                         checkResult.files &&
                         checkResult.files.some(file => file.name === artifactName);
@@ -5488,28 +5502,17 @@
                         });
 
                         const deleteResult = await deleteResponse.json();
-                        if (deleteResult.success) {
-                            console.log(`🧹 Cleaned up artifact: ${artifactName}`);
-                        } else {
-                            console.warn(`⚠️ Failed to delete existing artifact: ${artifactName} - ${deleteResult.message || 'Unknown error'}`);
+                        if (!deleteResult.success) {
+                            Logger.warn(`Failed to delete existing artifact: ${artifactName} - ${deleteResult.message || 'Unknown error'}`);
                         }
-                    } else {
-                        // File doesn't exist, no need to attempt deletion
-                        console.log(`🧹 Artifact ${artifactName} not found (skipped)`);
                     }
                 } catch (e) {
-                    // Only log actual errors, not expected missing files
-                    console.warn(`⚠️ Error checking/deleting artifact ${artifactName}:`, e.message);
+                    Logger.warn(`Error checking/deleting artifact ${artifactName}:`, e.message);
                 }
             }
 
-            const statusMsg = renamingSuccessful ?
-                `✅ RMarkdown artifact cleanup completed for: ${tempBaseName}` :
-                `✅ RMarkdown artifact cleanup completed for: ${tempBaseName} (output files preserved)`;
-            console.log(statusMsg);
-
         } catch (error) {
-            console.warn('Failed to clean up RMarkdown artifacts:', error.message);
+            Logger.warn('Failed to clean up RMarkdown artifacts:', error.message);
         }
     }
 

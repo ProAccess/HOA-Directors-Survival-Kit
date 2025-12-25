@@ -3607,6 +3607,111 @@ function evaluateExpressionForYaml($expression, $profileData)
     }
 }
 
+// Normalize text for LaTeX/pdflatex safety: strip problematic Unicode and expand literals
+function normalizeRmdTextForLatex($content, $contextLabel = 'content')
+{
+    $original = $content;
+
+    // Toggle individual normalizations for phased testing
+    $normalizeOptions = [
+        'literal_newline_escape' => true,   // convert literal "\n" escapes (not commands) to newlines
+        'unicode_spaces'          => true,   // collapse NBSP and U+2000–U+200B, U+2028/2029 to spaces
+        'care_of_symbol'          => true,   // U+2105 -> c/o
+        'checkbox_glyphs'         => true,   // U+F06F, U+2610, U+2611 -> [ ] / [x]
+        'bullet_glyph'            => true,   // U+2022 -> "- "
+        'collapse_invisible'      => true    // final catchall collapse of invisible separators
+    ];
+
+    // Convert only standalone literal \n escape sequences (not commands like \newpage)
+    if ($normalizeOptions['literal_newline_escape']) {
+        // Protect real LaTeX commands before converting literal \n escapes
+        $protected = [
+            '\\newpage'   => '__PROTECT_NEWPAGE__',
+            '\\newline'   => '__PROTECT_NEWLINE__',
+            '\\linebreak' => '__PROTECT_LINEBREAK__'
+        ];
+        $content = strtr($content, $protected);
+
+        // Convert any literal \n (not just before letters) to actual newlines
+        $content = preg_replace('/\\n/', "\n", $content);
+
+        // Restore protected commands
+        $content = strtr($content, array_flip($protected));
+    }
+
+    // Replace specific problematic glyphs with ASCII-safe equivalents
+    $glyphMap = [];
+    if ($normalizeOptions['unicode_spaces']) {
+        $glyphMap += [
+            "\u{00A0}" => ' ',      // non-breaking space
+            "\u{2000}" => ' ',      // en/em/quads and similar spaces
+            "\u{2001}" => ' ',
+            "\u{2002}" => ' ',
+            "\u{2003}" => ' ',
+            "\u{2004}" => ' ',
+            "\u{2005}" => ' ',
+            "\u{2006}" => ' ',
+            "\u{2007}" => ' ',
+            "\u{2008}" => ' ',
+            "\u{2009}" => ' ',
+            "\u{200A}" => ' ',
+            "\u{200B}" => ' ',
+            "\u{2028}" => ' ',      // line separator
+            "\u{2029}" => ' ',      // paragraph separator
+        ];
+    }
+    if ($normalizeOptions['care_of_symbol']) {
+        $glyphMap["\u{2105}"] = 'c/o';
+    }
+    if ($normalizeOptions['checkbox_glyphs']) {
+        $glyphMap["\u{F06F}"] = '[ ]';    // checkbox glyph (FontAwesome-style)
+        $glyphMap["\u{2610}"] = '[ ]';    // ballot box
+        $glyphMap["\u{2611}"] = '[x]';    // ballot box with check
+    }
+    if ($normalizeOptions['bullet_glyph']) {
+        $glyphMap["\u{2022}"] = '- ';
+    }
+    if (!empty($glyphMap)) {
+        $content = strtr($content, $glyphMap);
+    }
+
+    // Collapse any remaining invisible Unicode separators to spaces
+    if ($normalizeOptions['collapse_invisible']) {
+        $content = preg_replace('/[\x{2000}-\x{200B}\x{2028}\x{2029}]/u', ' ', $content);
+    }
+
+    if ($original !== $content) {
+        error_log("prepareRmdDocument: [NORMALIZE] Sanitized characters in {$contextLabel}");
+    }
+
+    return $content;
+}
+
+// Detect unevaluated template expressions that must not reach Rmd generation
+function detectUnevaluatedTemplateExpressions($content, $contextLabel = 'content')
+{
+    $patterns = [
+        '/\{[^}]*ifThen\s*\(/i',          // Legacy ifThen expressions
+        '/\{[^}]*ifElse\s*\(/i',          // Legacy ifElse expressions
+        '/\{[^}]*evalExpressions?\s*\(/i', // Direct evalExpressions calls
+        '/\{[^\n{}]*\.[^\n{}]*\}/'      // Dot-path template tokens like {profile.name}
+    ];
+
+    $findings = [];
+    foreach ($patterns as $pattern) {
+        if (preg_match($pattern, $content, $match)) {
+            $snippet = isset($match[0]) ? $match[0] : $pattern;
+            // Trim snippet to a reasonable length for UI visibility
+            if (strlen($snippet) > 160) {
+                $snippet = substr($snippet, 0, 157) . '...';
+            }
+            $findings[] = "$contextLabel contains unevaluated template expression: $snippet";
+        }
+    }
+
+    return $findings;
+}
+
 /**
  * Prepares an Rmd file by combining YAML front matter with markdown content
  * 
@@ -3691,6 +3796,21 @@ function prepareRmdDocument($assn_ID, $markdownPath, $yamlPath, $outputRmdPath)
 
         // Preprocess images in the markdown content for Pandoc
         $markdownContent = preprocess_images_for_pandoc_php($markdownContent);
+
+        // Fail fast only for YAML; log warnings for Markdown (evaluation happens later in pipeline)
+        $yamlIssues = detectUnevaluatedTemplateExpressions($yamlContent, 'YAML');
+        if (!empty($yamlIssues)) {
+            throw new Exception("Unevaluated template expressions found before Rmd generation: " . implode('; ', $yamlIssues));
+        }
+
+        $markdownIssues = detectUnevaluatedTemplateExpressions($markdownContent, 'Markdown');
+        if (!empty($markdownIssues)) {
+            error_log("prepareRmdDocument: [WARN] Markdown contains unevaluated template expressions (will be handled in later evaluation): " . implode('; ', $markdownIssues));
+        }
+
+        // Sanitize YAML and markdown to avoid pdflatex-unfriendly glyphs
+        $yamlContent = normalizeRmdTextForLatex($yamlContent, 'YAML');
+        $markdownContent = normalizeRmdTextForLatex($markdownContent, 'Markdown');
 
         // Combine with proper delimiters
         $combinedRmdContent = "---\n" . $yamlContent . "\n---\n\n" . $markdownContent;
