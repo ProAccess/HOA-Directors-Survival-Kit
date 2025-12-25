@@ -32,6 +32,11 @@ if (!isset($imageFormats)) {
     <!-- FontAwesome compatibility fix: removed duplicate editormd.css that conflicts with FA6 -->
     <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
     <style>
+        /* Reserve gutter space so the page scrollbar width stays stable and doesn't overlay the editor */
+        html, body {
+            scrollbar-gutter: stable both-edges;
+        }
+
         /* Template error highlighting - fixed errors show in green */
         .template-error-fixed {
             background-color: #d4edda !important;
@@ -171,6 +176,9 @@ if (!isset($imageFormats)) {
             position: relative !important;
             height: auto !important;
             /* Let content determine height */
+            width: calc(100% - 25px);
+            margin: 0 12.5px;
+            box-sizing: border-box;
         }
 
         /* Fix EasyMDE container */
@@ -1068,7 +1076,7 @@ if (!isset($imageFormats)) {
             <span id='showLastSaved'></span>
         </div>
 
-        <div id="editContainer" style="width:100%; margin: 0px 10px; z-index: 100;">
+        <div id="editContainer" style="width: calc(100% - 25px); margin: 0px 12.5px; z-index: 100;">
             <textarea id="markdown-content" style="display:none;"></textarea>
         </div>
     </div>

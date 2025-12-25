@@ -587,12 +587,14 @@ ___
 
 ### **AGENDA**
 
+![](images-md/Example-sticker-200.jpg){width=300px cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
+
 **Regular Meeting of Board of Directors — {formal_name}**
 
 4/15/{new Date().getFullYear()} - 7:00 PM
 [Address of meeting or meeting site login information]
 
-- Call to Order
+- Call to Order 
 
 - Approval of Minutes
 
@@ -631,6 +633,8 @@ An updated copy of the Activities Tracking Report should be distributed before e
 
 ___
 \newpage
+
+![](images-md/Kit case 750 transparent.png){width=300px position=center cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
 
 ### Activities Tracking Report — {assn_name}
 **3/15/{new Date().getFullYear()}**
