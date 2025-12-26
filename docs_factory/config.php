@@ -8,7 +8,8 @@ define('OUR_AUTHOR_ID', '1');  // Our own author ID for published templates
 $service_email = "service@proaccess.com"; // Service email
 $noreply_email = "no-reply@proaccess.com"; // No reply email
 $admin_email = "georgemarkle@icloud.com"; // Administrator's (super-user's) email.
-$timeout_duration = 2 * 60 * 60; // Logout timeout duration in seconds ( 2 hours )
+$session_timeout = 2 * 60 * 60; // Logout timeout duration in seconds (2 hours)
+$timeout_duration = $session_timeout; // Legacy alias
 $min_password_length = 8; // Minimum password length
 $dlg_width_normal = "600px";    // For nominal messaging
 //$max_file_size_mb = 5; // Maximum file size in bytes (5 MB)
@@ -310,7 +311,7 @@ $publish_config = [
         'validation_retry_delay' => 250,     // Quick retry for validation requests
 
         // Session and authentication timeouts (in seconds)
-        'session_timeout' => 2 * 60 * 60            // 2 hours (matches existing $timeout_duration)
+        'session_timeout' => $session_timeout            // Single source of truth for session timeout
     ],
     'yaml_defaults' => [
         'title' => '',
@@ -395,7 +396,7 @@ if (isset($_SESSION['user_email'])) {
         $inactivity_duration = time() - $_SESSION['last_activity'];
 
         // If the inactivity duration exceeds the timeout duration, log out the user
-        if ($inactivity_duration > $timeout_duration) {
+        if ($inactivity_duration > $session_timeout) {
             // Destroy the session
             session_unset();
             session_destroy();

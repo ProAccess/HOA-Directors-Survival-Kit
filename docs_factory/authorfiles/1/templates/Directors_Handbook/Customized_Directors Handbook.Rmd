@@ -81,7 +81,7 @@ author_complete: ''
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: docx
+preferred_format: html
 ---
 
 
@@ -115,7 +115,15 @@ The person chosen as editor probably should be the person most intimate with the
 
 
 
-___
+Checkbox test
+
+Markdown task lists (- [ ] Item)
+
+<span style="display:inline-block;width:13px;height:13px;border:1.5px solid #000;vertical-align:baseline;"></span> Inline styled box
+<span class="checkbox"></span>class = "checkbox"
+<span class=".checkbox"></span>class = "checkbox"
+<span style="display:inline-block;width:13px;height:13px;border:1.5px solid #000;vertical-align:baseline;"></span> Inline styled box
+
 ## Redwood Acres Homeowners Association
 
 ##### You are an author of this handbook
@@ -710,11 +718,13 @@ ___
 
 ### **AGENDA**
 
-![](images-md/Example-sticker-200.png){width=100px position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
-**Regular Meeting of Board of Directors — Redwood Acres Homeowners Association**
-
-4/15/2025 - 7:00 PM
+![](images-md/Example-sticker-200.png){width=90px position=float-right}
+**Regular Meeting of Board of Directors**
+**Redwood Acres Homeowners Association**
+[Date and Time}
 [Address of meeting or meeting site login information]
+
+<br>
 
 - Call to Order 
 
@@ -756,10 +766,13 @@ An updated copy of the Activities Tracking Report should be distributed before e
 ___
 \newpage
 
-![](images-md/Kit case 750 transparent.png){width=300px position=center cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
+### **Activities Tracking Report**
 
-### Activities Tracking Report — Redwood Acres
-**3/15/2025**
+![](images-md/Example-sticker-200.png){width=70px position=float-right}
+**Redwood Acres**
+[Date here]
+
+<br><br>
 
 | ***#*** | ***Priority*** | ***Orig.*** | ***Target*** | ***Who*** | ***Description*** |
 | :-- | :---: | :----- | :----- | :------ | :--------------- |
@@ -934,9 +947,7 @@ At least 30-days before we mail this announcement, we should send members a noti
 
 California Civil Code 5115 requires that — for an association that conducts elections at its annual meeting — we must mail our Annual Meeting and ballot announcement at least 30-days before the elections.
 
-**Annual Meeting and ballot announcement mailer**{#elections_mailer_illus}
-
-![Annual Meeting and ballot announcement mailer](images-md/Election materials.jpg){width=70% cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
+**Annual Meeting and ballot announcement mailer{#elections_mailer_illus}**
 
 Our Annual Meeting and ballot announcement mailer should include
 
@@ -953,63 +964,63 @@ Our Annual Meeting and ballot announcement mailer should include
 
 #### Example Annual Meeting and ballot announcement mailer components{#annual_meeting_mailer}
 
-Some example mailer components follow.
+![Annual Meeting and ballot announcement mailer](images-md/Election materials.jpg){width=75% cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
 
 ___
 \newpage
 
 #### Example Annual Meeting & Ballot Announcement Letter
 
+![](images-md/Example-sticker-200.png){width=90px position=float-right}
 **Redwood Acres Homeowners Association**
 
 c/o Community Management Services, 505 Sixtyseventh St; Springfield, California 95008
 
-**Re: Our Annual Meeting, Board Elections and Social**
+<br>
 
-November 15, 2025
+Re: Our Annual Meeting, Board Elections and Social
+
+November [day], [year]
+
+<br>
 
 Dear Neighbor:
 
 Our Annual Meeting, Board Elections and Social will be here soon. Please mark your calendar and plan to attend and show our volunteers who have been working for us all year we support them. Even if you haven’t attended regular meetings before, you won’t want to miss this important annual event.
 
-This year, our Redwood Acres Annual Meeting, elections and social will be on November 15, 2025 from 7-to-10 PM. We’ll be meeting at [location]. Those attending online can do so via [meeting login information]
+This year, our Redwood Acres Annual Meeting, elections and social will be on November [day], [year] from [suggested: 7-to-10 PM]. We’ll be meeting at [location]. Those attending online can do so via [meeting login information].
+
  We will be electing [number] Directors to our Board for two-year terms and will briefly review our finances, accomplishments for the year, current issues affecting us such as [most significant issues here], and plans for future projects. We’ll also say “Thanks” to a few of our neighbors who have made notable contributions for us this year. Afterwards we’ll have a social.
 
-**The enclosed secret ballot**
+**Please complete and return enclosed secret ballot**
 
-You may either
-
-- complete your Ballot, seal it in the Secret Ballot envelope and return it to the Election Inspector in the enclosed mailing envelope before the meeting.
-
-**or**
-
-- bring your ballot and both ballot envelopes to the Annual Meeting, and complete and submit your ballot there.
-
-Either way, *your ballot must be received by the closing of the polls at the meeting*.
+Please complete your Ballot, seal it in the Secret Ballot envelope, sign the Secret Ballot envelope, and **return it to the Election Inspector in the enclosed mailing envelope at least five days before the meeting or hand-deliver to the Election Inspector before ballots are counted at the meeting.**
 
 **If you do not vote**
 
-If you do not intend to vote and there is any possibility you will be unable to attend our Annual Meeting, please complete the enclosed proxy form and give it either to another member who will attend **or** return it now in the enclosed envelope to help us to establish a quorum.
+*Please do return your ballot regardless as it helps us to attain quorum* which, historically, has been difficult and failing to meet quorum requires additional time and burden.
 
-We look forward to seeing you there and at our social afterwards! If you would like to add a topic to the agenda, please call me at [President’s telephone number] or send an e-mail to [e-mail address] before [deadline — a few days before the meeting]. Should you have any questions about the enclosed or about the meeting, please contact our Community Manager, Marge Simpson at (987)654-3201, or contact me.
+**Whether you vote or not...**
 
-Thanks, and we look forward to seeing you on [day, date and time]!
+We look forward to seeing you there and at our social afterwards! It's a great time to meet neighbors, learn more about our neighborhood and opportunities to become involved in our community!
 
 Sincerely,
 
-[President’s name], President
+[President’s name],  President
 
 ___
 \newpage
 
 #### AGENDA{#example_agenda}
 
+![](images-md/Example-sticker-200.png){width=90px position=float-right}
 **Annual Meeting — Redwood Acres Homeowners Association**
 November 15, 2025
 
-
 [Address of meeting]
 [Online meeting login information]
+
+<br>
 
 1. Call to Order
 
@@ -1047,6 +1058,7 @@ ___
 
 #### EXAMPLE CANDIDATE STATEMENTS
 
+![](images-md/Example-sticker-200.png){width=90px position=float-right}
 **Statements by Candidates for Board of Directors**
 
 Introductions below are not for campaign purposes.
@@ -1055,11 +1067,13 @@ Introductions below are not for campaign purposes.
 Redwood Acres Homeowners Association
 [Date of Annual Meeting]
 
+<br>
+
 Candidates for this year’s elections include Greg McManus, Linda Olson and Jim Barton. Nominations will also be accepted from the floor on the evening of the meeting.
 
 **Greg McManus** # 220
 
-I bought a condominium unit here at Redwood Acres in 1989 and have very much enjoyed living here. I have served on our Board for the past year and on the Architectural Committee for the two years preceding that. I am keenly interested in the appearance of our neighborhood and in maintaining the quality and uniqueness that attracted me here. As a Board member, I would continue to help the Board protect our property values and represent the interests of our community.
+I bought a condominium unit here at Redwood Acres in 2010 and have very much enjoyed living here. I have served on our Board for the past year and on the Architectural Committee for the two years preceding that. I am keenly interested in the appearance of our neighborhood and in maintaining the quality and uniqueness that attracted me here. As a Board member, I would continue to help the Board protect our property values and represent the interests of our community.
 
 **Linda Olson** # 156
 
@@ -1069,67 +1083,26 @@ I am presently employed as accounting supervisor for a local manufacturing firm,
 
 Jim has lived in Mountain View for eight years and has enjoyed watching Mountain View develop and the downtown area be renovated. He and Jane have two children: Linda, four years old and Janine, 16 months old. He has previously served 4 years on our Board. A registered Professional Engineer, Jim is a project manager for a nearby mechanical engineering and contracting firm. He told us “I would be pleased to fulfill my duty and take my turn helping to manage Redwood Acres.”
 
-\newpage
-
-#### EXAMPLE PROXY
-
-**OPTIONAL AND PERMITTED ONLY IF PROVIDED FOR IN GOVERNING DOCUMENTS**
-
-**Proxy Instructions**
-
-If you intend to mail your completed ballot or submit it at the Annual Meeting, you may ignore this proxy. Otherwise, please
-
-- Check the box allowing our Board to cast your vote **OR** 
-
-1. Check the box giving another member the right to vote for you and provide his or her name **OR** 
-1. Check the box allowing your proxy to be used only to help us to establish a quorum.
-
-- Validate your proxy with the date, your signature, name and property address.
-
-- Either give your proxy to your designated member or return it in the enclosed mailing envelope to *Election Inspector*. Please *do not* place it into the Secret Ballot envelope.
-
-Annual Meeting and Elections
-Redwood Acres Homeowners Association
-[Meeting location]
-[Day, date and time]
-
-**P R O X Y**
-
-Election Inspector: I/We hereby revoke any previous proxies and assign my/our proxy to vote for candidates and all matters that may come before the homeowners at the [year] A nnual Meeting of Redwood Acres Homeowners Association to: (Check only one.)
-
-- [ ] Board of Directors, and direct that my ballot be cast as they shall determine.
-
-- [ ] Another Member (print name) : <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u>
-
-- [ ] Use my proxy only for establishing a quorum.
-
-Date: <u> </u> <u> </u>
-Your signature ( only one signature necessary ): <u> </u>
-
-Your name, printed: <u> </u> <u> </u>
-
-Address at Redwood Acres : <u> </u>
-
-Please either give your proxy to the designated member or return it in the enclosed envelope to the Election Inspector. Please *do not* enclose in the Secret Ballot envelope.
-
+___
 \newpage
 
 #### EXAMPLE SECRET BALLOT
 
+![](images-md/Example-sticker-200.png){width=90px position=float-right}
 **SECRET BALLOT**
+[Ensure your attorney has reviewed to ensure compliance with state law.]
 
 Annual Meeting
 Redwood Acres Homeowners Association
 [Meeting location]
-November 15, 2025
+November [day], [year]
 
-**Instructions** : - Record your vote below. We use a *cumulative* system of voting for candidates. This means each household has a total of [Number of Board openings this election] votes that may be allocated as the homeowner(s) chooses. For example, you may cast one vote for each candidate, or all votes for a single candidate, or any other combination you choose so long as the total number of votes you cast does not exceed the total allowed.
+**Instructions**: - Record your vote below. We use a *cumulative* system of voting for candidates. This means each household has a total of [Number of Board openings this election] votes that may be allocated as the homeowner(s) chooses. For example, you may cast one vote for each candidate, or all votes for a single candidate, or any other combination you choose so long as the total number of votes you cast does not exceed the total allowed.
 
 - Seal your ballot within the envelope marked *Ballot*
-
-- Seal the ballot envelope within the enclosed mailing envelope and sign your name on the mailing envelope.
-
-- Either mail the enclosed mailing envelope or hand-deliver to the Election Inspector at the Annual Meeting. *It must be received before the polls are closed at the Annual Meeting to be counted.*
+- Seal the ballot envelope within the enclosed mailing envelope. Include no identifying information.
+- Enter your name, address and signature on the mailing envelope to qualify your ballot for counting.
+- Either mail the enclosed mailing envelope at least five days before the meeting or hand-deliver to the Election Inspector before ballots are counted at the meeting.
 
 **I/We hereby cast our [Number of openings] votes for Board of Directors candidates as follows:**
 
@@ -1154,6 +1127,8 @@ November 15, 2025
 
 Seal your ballot within the envelope marked *Ballot*. Either return in the enclosed mailing envelope or hand-deliver to the Election Inspector at the Annual Meeting. *It must be received before the polls are closed at the Annual Meeting to be counted.*
 
+\newpage
+
 #### Ballot Envelope
 
 To meet requirements for a *secret* ballot, an envelope must be provided to each member for *sealing* their ballot. This ballot envelope must not contain a return address or any information or markings that would enable identification of the voter. #9-size envelope is suggested.
@@ -1168,7 +1143,12 @@ This is the largest of the envelopes, for mailing out the annual election compon
 
 ### The Election Inspector(s)
 
-To ensure fair elections, our Board appoints either one or three Election Inspectors(s){ifThen(state == "California", "in accordance with California Civil Code § 5105, which applies to\n\n- board elections.\n- any required voting for assessments.\n- voting required by the governing documents for amendments to the governing documents.\n- voting on granting exclusive use for any common area."}
+To ensure fair elections, our Board appoints an Election Inspector in accordance with California Civil Code § 5105, which applies to
+
+- board elections.
+- any required voting for assessments.
+- voting required by the governing documents for amendments to the governing documents.
+- voting on granting exclusive use for any common area.
 
 #### Election Inspector(s) must be an independent third party
 
@@ -1206,14 +1186,17 @@ California Civil Code § 5110 describes the Election Inspector(s) and their duti
 
 - Any report made by the Election Inspector is prima facie evidence of the facts stated in the report.
 
-Markle
-EXAMPLE BALLOTS RECEIPT LOG{#ballots_receipt_log}
+___
+\newpage
+
+#### EXAMPLE BALLOTS RECEIPT LOG{#ballots_receipt_log}
+
+![](images-md/Example-sticker-200.png){width=90px position=float-right}
 Using a prepared list of eligible voters helps to ensure only one vote is received from each eligible voting interest.
 
-**Ballots Receipt Log** **
-** **Annual Meeting Elections for** **
-**Redwood Acres Homeowners Association **
-[Date here]**
+**Ballots Receipt Log**
+**Annual Meeting Elections — Redwood Acres Homeowners Association**
+**November [day], [year]**
 
 | BALLOT RECEIVED | MEMBERS ELIGIBLE TO VOTE | | |
 | --- | --- | --- | --- |
@@ -1252,17 +1235,19 @@ Using a prepared list of eligible voters helps to ensure only one vote is receiv
 | | | | |
 | | | | |
 
-.
+___
+\newpage
 
----
-
-EXAMPLE BALLOTS TABULATION WORKSHEET{#ballot_tab_worksheet}
+![](images-md/Example-sticker-200.png){width=90px position=float-right}
+**EXAMPLE BALLOTS TABULATION WORKSHEET**{#ballot_tab_worksheet}
 Multiple worksheets may be used — one for each pair of ballot counters appointed by the Election Inspector(s) — and consolidated on a master sheet.
 
-**Ballots Tabulation Worksheet ** **
-** **Annual Meeting Elections for** **
+**Ballots Tabulation Worksheet **
+**Annual Meeting Elections for**
 **Redwood Acres Homeowners Association **
-[Date here]**
+**November [day], [year]**
+
+<br>
 
 | **Candidates** Use tick marks in areas below to tally votes, e.g., 12 = | **Total** |
 | --- | --- |
@@ -1280,120 +1265,88 @@ Multiple worksheets may be used — one for each pair of ballot counters appoint
 | Issue 2 | | |
 | Issue 2 | | |
 
+___
 \newpage
 
 ## Annual report
 
 Most work invested by valued Board and committee volunteers is never known about outside of the Board and committees. Distributing an annual report can
 
-provide important visibility into volunteers’ contributions.
-
-enhance the important Board/homeowner relationship, allowing members to know how they have benefited by those contributions.
-
-California
-
-help us to meet state reporting requirements.
-
-California
+- provide important visibility into volunteers’ contributions.
+- enhance the important Board/homeowner relationship, allowing members to know how they have benefited by those contributions.
+- help us to meet state reporting requirements.
 
 Note, California Corporate Code § 8321 specifically requires that an incorporated association, with more than $10,000 in gross revenues or receipts during the fiscal year, prepare an Annual Report not later than 120 days after the close of the corporation’s fiscal year. It requires that the report include
 
-a balance sheet as of the end of the fiscal year.
+- a balance sheet as of the end of the fiscal year.
+- an income statement for the fiscal year.
+- a statement of changes in financial position for the fiscal year.
+- any report by independent accountants or, if there is no report, the certificate of an officer that such statements were prepared without audit from the books and records of the corporation.
+- the address of where the names and addresses of the current members are located.
 
-an income statement for the fiscal year.
-
-a statement of changes in financial position for the fiscal year.
-
-any report by independent accountants or, if there is no report, the certificate of an officer that such statements were prepared without audit from the books and records of the corporation.
-
-the address of where the names and addresses of the current members are located.
-
-### The example annual report
-
-An example annual report follows. We also have it as a word processing file on a computer disk, should a volunteer wish to start with it to use its format in producing an annual report for Redwood Acres. However, *anyone wishing to use the example file should read the following information about it.*
-
-#### About the file
-
-The computer file for the example annual report is on a computer disk that includes files used to generate this Directors’ Handbook, our Committees Handbook and Residents’ Handbook. Therefore, in case you don’t know where the file is, first ask the President, Secretary, or try to find the person or persons who produced this handbook because they had to have the original disk in order to produce what you are reading.
-
-#### If you want to produce an annual report using the file
-
-If you want to use the original file used to produce the example annual report, then you will need to have access to and know how to use the word processor. The example annual report uses features of the word processor that most casual users never use. *Do not attempt to use the file unless you have learned about * ***Sections*** *, * ***Frames*** * and * ***Styles*** *.* Those word processor features are used extensively in the annual report to give it its polished, professional-looking appearance.
-
-While Sections, Frames and Styles are powerful features, they can also cause havoc if you try to edit a file that uses them if you don’t know what you’re doing. For example, simply deleting a Section or Paragraph marker, which contains important layout, frame or style information, may cause surrounding text to completely change its appearance or jump to a different location on the page. And if you don’t know how Sections, Frames and Styles work, you may not know why it happened or how to fix it. (You can always use the *Undo* feature or extract material from the original master file should that happen.)
-
-#### Hints on using the example file
-
-First, learn about Sections, Frames and Styles from your word processor program manual while editing a dummy file.
-
-Do not edit the original file on the original disk. Copy the file containing the material you are reading onto your hard disk and edit the copy. Extract the annual report portion from that copied file.
-
-Make sure you backup your file frequently while you edit, in case you make a mistake — and you *will* make mistakes.
-
-Use the appropriate *View* mode while editing: 1. Select the *View-Normal* mode from the pull-down menu to see where text is actually located in your file and to repair mistakes. 1. Select the *View-Page Layout* mode from the pull-down menu to see how the annual report will finally appear when printed. 1. Select the *Tools-Options-View* mode to display all non-printing characters.
-
+___
 \newpage
 
 ## Redwood Acres Annual Report
 
 ##### new Date().getFullYear()
 
+![](images-md/Example-sticker-200.png){width=90px position=float-right}
 Completing our yearsSince(yr_assn) year as an Association closes a busy period for us. Our most signifi cant accomplish ments for new Date().getFullYear() de scribe what is mostly in volved in restructuring a busi ness — and the product reflects the quality time some of our neighbors have given to make it happen.
 
 ### Our new look
 
-No matter how well run, almost any organ ization can benefit per iodically from taking a fresh look at the way it manages it self. This year we re viewed some manage ment tools developed and used by other asso ci a tions and compared them with our own. Thanks to the talent we’ve been fortunate to have had on previous Boards and committees, we found that our practices and procedures compared very favorably and were far superior to many. Nonetheless, we were determined to undertake a healthy checkup. The result is some new policies and further improvements in the ways we manage our as sociation.
+No matter how well run, almost any organization can benefit periodically by taking a fresh look at the way it manages it self. This year we re viewed some manage ment tools developed and used by other asso ci a tions and compared them with our own. Thanks to the talent we’ve been fortunate to have had on previous Boards and committees, we found that our practices and procedures compared very favorably and were far superior to many. Nonetheless, we were determined to undertake a healthy checkup. The result is some new policies and further improvements in the ways we manage our as sociation.
 
-As part of our organizational refurbishment, we’ve crafted a new Directors’ Handbook. It includes an ori en tation for new Board members, descriptions of directors’ duties, charters for our current commit tees and those we may appoint in the future, management tools, forms and letters, control documents such as our periodic events calendar and activities tracking report, and reference sections for our policies, rules, architectural standards, Bylaws and CC&Rs.
+As part of our organizational refurbishment, we’ve crafted a new Directors’ Handbook. It includes an orientation for new Board members, descriptions of directors’ duties, charters for our current commit tees and those we may appoint in the future, management tools, forms and letters, control documents such as our periodic events calendar and activities tracking report, and reference sections for our policies, rules, architectural standards, Bylaws and CC&Rs.
 
 You may have seen some changes as a result of our efforts. A few of them are described below.
 
-We are especially appreciative to Marge Bates who volunteered as chief editor of our Directors’ Manual. We are also grateful to Gary Kiel for lending his computer and word processing exper tise to our project and for the time he spent inter viewing our committee chairs and revising committee charters.
+We are especially appreciative to Marge Bates who volunteered as chief editor of our Directors’ Handbook. We are also grateful to Gary Kiel for lending his digital expertise to our project and for the time he spent interviewing our committee chairs and revising committee charters.
 
-We have already received healthy returns for our time investment in this project.
+We have already received healthy returns for our time investment in this project!
 
 ### Board Advisory Committee Chartered
 
-Each year, a homeowners association loses Board members as their terms expire or as they retire. Losing a valued Board member after a two year term, perhaps just when making his or her most valuable contributions, is a waste. Last May, we chartered a Board Advisory Committee to which we can appoint outstanding former Board members whose expe ri ence we would regret losing to re tirement. It pro vides standing for their continued participation in meetings and on projects, but with out the burden of an active directorship. Since our appointments of Jeff Dean, JoAnne Minor and Bill Gossett, the value of this commit tee has been proven often.
+Each year, a homeowners association loses Board members as their terms expire or as they retire. Losing a valued director after a two year term, perhaps just when making his or her most valuable contributions, is difficult. Last May, we chartered a Board Advisory Committee to which we can appoint outstanding former Board members whose experience we would regret losing to retirement. It provides standing for their continued participation in meetings and on projects, but without the burden of an active directorship. Since our appointments of Jeff Dean, JoAnne Minor and Bill Gossett, this committee proven invaluable.
 
 ### Volunteers Recognition
 
-We very much depend upon volunteers in our or ga nization. At our new Date().getFullYear() Annual Meeting we inau gurated our annual awards program to recognize volunteers who have made notable contributions of time and talent.
+We very much depend upon volunteers in our organization. At our new Date().getFullYear() Annual Meeting we inaugurated our annual awards program to recognize volunteers who have made notable contributions of time and talent.
 
-### Adopted Guidelines for
-Rules Creation
+### Adopted Guidelines for Rules Creation
 
-In May, we drafted and ap proved a set of guide lines for Rules Creation and Modifi cation. These guide lines ensure for open ness and member partic i pa tion in creating or modifying our rules. Follow ing those guidelines, we drafted, published, held hearings for, and passed a set of rules we feel are fair and should address many of the problems common for a com munity such as ours.
+In May, we drafted and approved a set of guidelines for Rules Creation and Modification. These guidelines ensure for openness and member participa tion in creating or modifying our rules. Following those guidelines, we drafted, published, held hearings for, and passed a set of rules we feel are fair and should address many of the problems common for a community like ours.
 
 ### Amendments to CC&Rs
 
-In January we passed much-needed amendments to our Bylaws and CC&Rs to correct some deficien cies. As a result we have plugged some loopholes, eliminated a couple of unfair provisions and brought it more up to date with California state law as well as contemporary life styles:
+In January we passed much-needed amendments to our Bylaws and CC&Rs. As a result, we have *plugged some loopholes,* eliminated a couple of unfair provisions and brought it more up to date with California state law as well as contemporary life styles:
 
 1. An application for approval by the Architectural Committee now needn’t be mailed to the official address of the Association — one may simply give it directly to the AC chair person or Board President.
 
-1. The provision allowing an individual the power to approve an architectural application has been elimi nated. Now, applications will always be acted upon by the Architectural Committee, better ensur ing balanced and fair consideration of each application.
+2. The provision allowing the chair the power to approve an architectural application has been eliminated. Now, applications will always be acted upon by the Architectural Committee, better ensuring balanced and fair consideration of each application.
 
-1. It is no longer a violation of the CC&Rs for a writer, artist, computer programmer, consultant, or other person whose work is completely unob tru sive — to work at home.
+3. It is no longer a violation of the CC&Rs for a writer, artist, computer programmer, consultant, or other person whose work is completely unobtrusive — to work at home.
 
-1. We may now appoint non-Board members to committees.
+4. We may now appoint non-directors to committees.
 
-1. The loophole allowing residents to park their ve hi cles in guest parking places has been closed, en abling us to greatly improve our parking situation.
+5. The loophole allowing residents to park their vehicles in guest parking places has been closed, enabling us to greatly improve our parking situation.
 
 ### Master Plan
 
-Now, our big project is the Master Plan. It includes our architectural standards for exterior im prove ments and policies relating to the Architec tural Review process at our development. A draft has been com pleted. Once approved, it should help the Architectural Committee in administering prudent controls to protect our property values. 
+Now, our big project is the Master Plan. It includes our architectural standards for exterior improvements and policies relating to our Architectural Review process. A draft has been completed. Once approved, it should help our Architectural Committee in administering prudent controls to protect our property values. 
 
 ### Socials Successful
 
-We had two very enjoyable social get-togethers. Our potluck picnic and barbecue this summer and our social following our Annual Meeting were both a lot of fun. Watch for the next one and don’t miss it.
+We had two very enjoyable social get-togethers. Our potluck picnic and barbecue this summer and our social following our Annual Meeting were both a lot of fun. Watch for the next one and don’t miss it!
 
 ### Signage
 
-We have placed a number of signs: We have four speed limit signs and five “Slow — Children At Play” signs. Reports from members of speeding are way down. “Private Property — No Soliciting” signs have been ordered for each of our entrances.
+We have placed a number of signs: We have new speed limit and five “Slow — Children At Play” signs. Reports from members of speeding are way down. “Private Property — No Soliciting” signs have been ordered for each of our entrances.
 
 ### Recycling
 
-Recycling is doing very well here. Jeff Dean, Alice Shannon and I have signed up as block captains for Mountain View ’s recycling program. If you would like in for mation about recycling, or need burlap bags for your plastic bottles, glass or cans, contact one of us.
+Recycling is doing very well here. Jeff Dean, Alice Shannon and I have signed up as block captains for Mountain View ’s recycling program. If you would like information about recycling, or need containgers for your plastic bottles, glass or cans, contact one of us.
 
 ### City Projects
 
@@ -1401,18 +1354,16 @@ We’ve participated jointly with neighboring HOAs on projects such as car wash 
 
 ### Newsletter Inaugurated
 
-In April we approved a new charter for our newsletter committee. Since then we’ve used our new format to keep everyone informed of events, significant issues, problems and solutions, notice of meetings, alerts to hazards, and our involvement in City matters. Of course, we are always inter ested in contributions to it and in anyone who would like to become involved with the Newsletter Committee.
+In April we approved a new charter for our newsletter committee. Since then we’ve used our new format to keep everyone informed of events, significant issues, problems and solutions, notice of meetings, alerts to hazards, and our involvement in City matters. Of course, we are always interested in contributions and involvement with our Newsletter Committee.
 
 ### The Future
 
-*You* are the future of Redwood Acres. Our future de pends upon your participation. If we are content to as sume others will manage it in our best interest, we may be robbing ourselves. We will always depend upon member participation, upon the initiative of those who will attend Board meetings, serve on commit tees or on the Board, involve themselves di rectly to ensure we are soundly managed, anticipate and minimize problems, engineer sound solutions, plan our finances, provide good communications with our membership and ensure the continued good health of our investments.
+*You* are the future of Redwood Acres. Our future depends upon your participation. If we are content to assume others will manage it in our best interest, we may be robbing ourselves. We will always depend upon member participation, upon the initiative of those who will attend Board meetings, serve on committees or the Board, involve themselves directly to ensure we are soundly managed, anticipate and minimize problems, engineer sound solutions, plan our finances, provide good communications with our membership and ensure the continued good health of our investments.
 
 Karen Mason
 President
 
-### STATEMENT OF RECORDS LOCATION
-
-Corporate books and records, including names and addresses of our current members, are located at Community Management Services, 505 Sixtyseventh St, Springfield, California 95008. They may be examined by members by appointment during normal business hours.
+___
 
 ## TREASURER’S REPORT
 
@@ -1432,15 +1383,15 @@ The new budget requires a monthly assessment increase of $24 which is needed pri
 
 ### Expenses
 
-The budget was prepared using actual cost information from the Association’s financial statements through December new Date().getFullYear(). Expenses for 2026 are expected to increase by about 4% for each homeowner. The most significant increases are 220000 to cover state and federal taxes on interest earned on cash balances held in our reserve accounts, $500 for professional fees and an estimated 220000 increase in insurance costs. These increases, fortunately, are partially offset by a 220000 reduction in utility costs re-estimated for 2026 based on actual new Date().getFullYear() costs which we have been able to hold down to a level significantly below that originally budgeted.
+The budget was prepared using actual cost information from the Association’s financial statements through December new Date().getFullYear(). Expenses for 2026 are expected to increase by about 4% for each homeowner. The most significant increases are 220000 to cover state and federal taxes on interest earned on cash balances held in our reserve accounts, $3,500 for professional fees and an estimated 220000 increase in insurance costs. These increases, fortunately, are partially offset by a 220000 reduction in utility costs re-estimated for 2026 based on actual new Date().getFullYear() costs which we have been able to hold down to a level significantly below that originally budgeted.
 
 ### Reserves
 
 Healthy reserve balances play a crucial role in main taining the property values of a Condominium. In addition to maintaining the appearance of our individual condominium units, property appraisers and lenders demand careful planning for long term maintenance of common areas and accumulation of adequate funds in reserves to carry out these plans. The Board’s responsibility in managing your funds is to have funds available when needed — without accumulating excessive amounts of members’ money in reserves.
 
-We use a two-step process in determining the bud get allocation for a particular reserve fund item, such as asphalt or lighting. First, the total amount needed for an item is calculated using the av erage of actual quota tion infor mation pre sented by com panies that repair, replace or service the particular reserve fund item. Next, the incre mental annual budget is de termined by dividing the unfunded bal ance of the re serve needed by the number of years remaining prior to the planned repair, replacement or service.
+We use a two-step process in determining the budget allocation for a particular reserve fund item, such as asphalt or lighting. First, the total amount needed for an item is calculated using the average of actual quotation information presented by companies that repair, replace or service the particular reserve fund item. Next, the incremental annual budget is determined by dividing the unfunded balance of the reserve needed by the number of years remaining prior to the planned repair, replacement or service.
 
-At our Annual Meeting in November, homeowners were presented an overview of the problems we have had with some of our physical as sets and our plans to deal with them. As a part of this plan, our 2026 budget supplements our existing re serve for asphalt slurry seal on a five year cycle with a new reserve for a complete asphalt resurfacing. 2026 funding for the new reserve will be 220000 equating to about $6.25 monthly for each homeowner.
+At our Annual Meeting in November, homeowners were presented an overview of the problems we have had with some of our physical as sets and our plans to deal with them. As a part of this plan, our 2026 budget supplements our existing reserve for asphalt slurry seal on a five year cycle with a new reserve for a complete asphalt resurfacing. 2026 funding for the new reserve will be 220000 equating to about $6.25 monthly for each homeowner.
 
 The Board welcomes any and all comments and sug gestions that will help us manage your money more effectively. Please join us at board meetings and make your thoughts known.
 
@@ -1449,6 +1400,11 @@ Treasurer
 
 [Here, include income statement and balance sheet as of the end of the fiscal year, and a statement of changes in financial position for the fiscal year. If we received $10,000 or more in gross revenues or receipts during the fiscal year, we must accompany our statements with any report by an independent accountant or, if there is no such report, the certificate of an authorized officer that such statements were prepared without audit from the books and records of the association. ]
 
+### STATEMENT OF RECORDS LOCATION
+
+Corporate books and records, including names and addresses of our current members, are located at Community Management Services, 505 Sixtyseventh St, Springfield, California 95008. They may be examined by members by appointment during normal business hours.
+
+___
 \newpage
 
 ## Rules creation and enforcement
@@ -1458,7 +1414,6 @@ In addition to restrictions specifically described in our CC&Rs, that document a
 We have two general classes of rules passed by our Board:
 
 - Architectural rules that relate to the review process for approval of exterior improvements that members may make to their properties and the *standards* for those improvements, and
-
 - General rules that regulate other behavior.
 
 Both classes of rules are in our Residents’ Handbook, a section of this binder intended also to be copied and distributed to all residents. Below is a discussion of rules creation and enforcement.
@@ -1469,45 +1424,36 @@ Most of us would like to believe that we can live without rules — and we can, 
 
 Most of the value of having rules is in their *prevention* of problems. Knowing what our rules are helps to sensitize us to each others’ rights and interests and helps to prevent problems from occurring in the first place.
 
-Should problems occur, having rules allows us to resolve them. Rules provide objective standards that, under the authority of our CC&Rs and Bylaws and the laws of the state of California, are legally enforceable.
+Should problems occur, having published rules provides a basis for resolution, legally if required. Rules provide objective standards that, under the authority of our CC&Rs and Bylaws and the laws of the state of California, are legally enforceable.
 
 ### Creating rules
 
 In order to ensure fairness, first we must agree on the process for rules creation, consistent with our Bylaws and ensuring member participation. The process we use is described in our policy entitled *Guidelines for Rules Creation/Modification,* located in the *Policies* section of this Directors’ binder. Objectives of the policy are
 
-to ensure openness and member participation.
-
-to subject proposed rules to comments by members to ensure they provide the best protections for our interests and have the support of our community.
-
-to ensure rules are reasonable, that is, they should not be unnecessarily restrictive and there should be a good reason for their existence. This does not mean that we shouldn’t have a rule simply because a member objects to it. A rule may be necessary should there be, in the judgment of the Board, a reasonable possibility for a problem to occur or likelihood that significant damage or hardship could occur for lack of a rule.
-
-to help ensure rules are consistent with laws and local ordinances.
-
-to ensure publicity for new rules. First, to have the benefit of prevention, we must know what the rules are and, second, to be legally enforceable, they must be published. Every member should have a copy of our rules. It also helps to remind members in the newsletter periodically — and on the website — about rules that relate to problems that tend to reoccur.
+- to ensure openness and member participation.
+- to subject proposed rules to comments by members to ensure they provide the best protections for our interests and have the support of our community.
+- to ensure rules are reasonable, that is, they should not be unnecessarily restrictive and there should be a good reason for their existence. This does not mean that we shouldn’t have a rule simply because a member objects to it. A rule may be necessary should there be, in the judgment of the Board, a reasonable possibility for a problem to occur or likelihood that significant damage or hardship could occur for lack of a rule.
+- to help ensure rules are consistent with laws and local ordinances.
+- to ensure publicity for new rules. First, to have the benefit of prevention, we must know what the rules are and, second, to be legally enforceable, they must be published. Every member should have a copy of our rules. It also helps to remind members in the newsletter periodically — and on the website — about rules that relate to problems that tend to reoccur.
 
 ### Enforcing rules
 
 Rules enforcement is one of the most difficult issues faced by new Board members. Most of us have never been in the position of having to enforce laws or rules and most of us find it abhorrent and incompatible with the way we prefer to relate to our neighbors. However, rules creation and enforcement are responsibilities of the Board; as fiduciaries we are required to be diligent and uniform in enforcement of rules in order for us to keep protections afforded by them. Fortunately, it is possible to create rules and to administer them in such a way so as not to interfere significantly with relationships. Methods we use to do this involve
 
-fairness
-
-education
-
-administrative insulation
-
-participation
+- fairness
+- education
+- administrative insulation
+- participation
 
 These methods, part of the *art* of rules enforcement, are discussed earlier in this section in the *Directors’ Orientation* under *Legal Environment.*
 
 #### Rules must be published
 
-Before enforcement can take place, rules must be *published-published-published!* Should enforcement be challenged, the first thing the judge will ask is proof that a rule has been well-published — and the more, the better. That is one reason why descriptions of duties of our association Secretary include archiving every copy of every newsletter and notice mailed to owners. That is also why our procedure requires so many notices to be delivered before a disciplinary hearing can be scheduled. Enforcement takes longer but our position is strengthened considerably.
+Before enforcement can take place, *rules must be published!* Should enforcement be challenged, a judge will require proof that a rule has been well-published — and the more, the better. This is one reason why descriptions of duties of our association Secretary include archiving every copy of every newsletter and notice mailed to owners. That is also why our procedure requires so many notices be delivered before a disciplinary hearing can be scheduled. Enforcement takes longer but enforcement foundation is strengthened considerably.
 
 #### Enforcement must be uniform
 
-We are required to be uniform in administering enforcement. This usually means we cannot treat one resident differently from another — even a Board member. Consistency is a test that may be applied should enforcement be challenged and inconsistency may torpedo the association’s case. That is what is meant when a judge rules that a certain rule or law is not enforceable because the administrative authority was “arbitrary or capricious” in its enforcement.
-
-The requirement for uniformity is the reason we have formalized and documented our enforcement procedure and the reason we put so much emphasis on following it.
+We are required to be uniform in administering enforcement. This usually means we cannot treat one resident differently from another — even a director. Consistency is a test that may be applied should enforcement be challenged and inconsistency may compromise the association’s case. We must not allow ourselves to be in a position wherein a judge rules a certain rule is not enforceable because the administrative authority was “arbitrary or capricious” in its enforcement.
 
 #### Enforcement must be careful and deliberate
 
@@ -1589,11 +1535,11 @@ The value of your condominium unit, one of your most important investments, can 
 
 Your neighbors would appreciate your attention to the following. Please review your Residents’ Handbook for a description of our maintenance obligations,  rules, architectural standards and approval procedures and take the steps indicated below:
 
-[ ] **Advisory only** —No violation is being reported. We are using this form simply to inform you about the following. (See below.)
+☐ **Advisory only** —No violation is being reported. We are using this form simply to inform you about the following. (See below.)
 
-[ ] **Possible condition of non-conformance**  — Activities, objects and/or conditions apparently exist on your property that may not be in conformance with our rules, architectural or maintenance standards. We would very much appreciate your correcting them by <u> </u> <u> </u> <u> </u> <u> </u>. (See below.)
+☐ **Possible condition of non-conformance**  — Activities, objects and/or conditions apparently exist on your property that may not be in conformance with our rules, architectural or maintenance standards. We would very much appreciate your correcting them by <u> </u> <u> </u> <u> </u> <u> </u>. (See below.)
 
-[ ] **Application Required** — A change may have been made to your property that requires approval, but no application has been received. Before making any significant exterior change to property, our CC&Rs require that a homeowner submit an application to the Architectural Committee and obtain approval through the Architectural Review process. (Please see “The Architectural Review Process” in your Residents’ Handbook.) Please complete and submit an application with drawings within two weeks. This is *important*. Making a modification without prior approval may result in changes having to be undone at the homeowner’s expense. Your neighbors on our Architectural Committee look forward to working with you on your project. The exterior change requiring approval is described below.
+☐ **Application Required** — A change may have been made to your property that requires approval, but no application has been received. Before making any significant exterior change to property, our CC&Rs require that a homeowner submit an application to the Architectural Committee and obtain approval through the Architectural Review process. (Please see “The Architectural Review Process” in your Residents’ Handbook.) Please complete and submit an application with drawings within two weeks. This is *important*. Making a modification without prior approval may result in changes having to be undone at the homeowner’s expense. Your neighbors on our Architectural Committee look forward to working with you on your project. The exterior change requiring approval is described below.
 
 Explanation:
 
@@ -1872,11 +1818,11 @@ Specific Questions
 
 In your opinion, is your dues schedule adequate to cover your
 
-Operating and maintenance costs? [ ] Yes [ ] No Reserves for replacement? [ ] Yes [ ] No
+Operating and maintenance costs?  Yes  No Reserves for replacement?  Yes  No
 
-In your opinion, are the grounds and common area maintained in such condition as to enhance the value of your home? [ ] Yes [ ] No
+In your opinion, are the grounds and common area maintained in such condition as to enhance the value of your home?  Yes  No
 
-Would you favor renewal of their contract at the expiration of its current term? [ ] Yes [ ] No
+Would you favor renewal of their contract at the expiration of its current term?  Yes  No
 
 In your opinion, what are the strongest points of the Management Company?
 
@@ -1884,7 +1830,7 @@ In your opinion, what are the weakest points of the Management Company?
 
 Scope of services provided:
 
-Full service [ ] Yes [ ] No Take meeting minutes [ ] Yes [ ] No Full accounting services [ ] Yes [ ] No Landscape maintenance [ ] Yes [ ] No Common area maintenance [ ] Yes [ ] No
+Full service  Yes  No Take meeting minutes  Yes  No Full accounting services  Yes  No Landscape maintenance  Yes  No Common area maintenance  Yes  No
 
 “Thank you very much for taking the time to help us with our survey. If we can ever help you in a similar way, please don’t hesitate to call.”
 

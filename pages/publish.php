@@ -125,25 +125,6 @@
             border-radius: 4px;
         }
 
-        /*         #sectionHdgLabel,
-        #sectionHdgSep,
-        #sectionHdgSize,
-        #sectionHdgStyle {
-            border: 2px solid #666 !important;
-            outline: 1px solid #333;
-            border-radius: 2px;
-        }
-
-        #sectionHdgLabel:disabled,
-        #sectionHdgSep:disabled,
-        #sectionHdgSize:disabled,
-        #sectionHdgStyle:disabled {
-            border: 2px solid #444 !important;
-            outline: 1px solid #222;
-            background-color: #f0f0f0;
-            color: #888;
-        }
- */
         /* Make the separator field editable like a combobox */
         #sectionHdgSep {
             background-color: white;

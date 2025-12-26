@@ -1,4 +1,4 @@
---[[  --  Copyright 2022 George Markle - 22/11/14
+--[[  -- George Markle - 22/11/14
 Excellent code to extract image size by MikuAuahDark
 
 place-image.lua – This filter allows greater control over imgage and caption placement and appearance.

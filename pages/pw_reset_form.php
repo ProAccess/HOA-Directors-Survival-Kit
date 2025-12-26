@@ -16,7 +16,7 @@ $hash = $_REQUEST['hs']; // Get sent hash
 $t_original = $_REQUEST['tm']; // Get timestamp seconds
 $t_now = $t = time(); // Get seconds timestamp
 $t_elapsed = $t_now - $t_original;
-if ($t_elapsed > $timeout_duration) {
+if ($t_elapsed > $session_timeout) {
 	$pwchange_error = "Sorry, that password reset link has expired."; // Set error msg
 	$success = false;
 	$fatal_error = true;

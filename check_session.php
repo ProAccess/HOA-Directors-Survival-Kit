@@ -34,6 +34,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $timeElapsed = time() - $_SESSION['last_activity'];
             if ($timeElapsed > $sessionTimeout) {
                 $isValid = false;
+                // Log session timeout before clearing
+                $userEmail = isset($_SESSION['user_email']) ? $_SESSION['user_email'] : 'unknown';
+                $assnId = isset($_SESSION['assn_ID']) ? $_SESSION['assn_ID'] : 'unknown';
+                error_log("[SESSION-EXPIRED] user_email={$userEmail}; assn_ID={$assnId}; at=" . date('c'));
+
                 // Clear expired session
                 session_unset();
                 session_destroy();

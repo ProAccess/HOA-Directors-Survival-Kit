@@ -93,6 +93,15 @@ h5 {
     display: list-item;
 }
 
+.checkbox {
+    padding-left: 8px;
+    display:inline-block;
+    width:13px;
+    height:13px;
+    border:1.5px solid #000;
+    vertical-align:baseline;
+}
+
 p.dropcap:first-letter {
     font-size: 80px;
     float: left;

@@ -1284,6 +1284,49 @@ if (!isset($imageFormats)) {
         var editorInitialized = false;
         var compatibilityMethodsAdded = false;
 
+        // Persist editor cursor and scroll position per file
+        const EDITOR_VIEW_STATE_PREFIX = 'hoa_editor_view_state:';
+
+        function getEditorViewStateKey() {
+            const fileKey = (typeof currentFile !== 'undefined' && currentFile) ? currentFile : (typeof currentPathFile !== 'undefined' && currentPathFile ? currentPathFile : 'unknown');
+            return EDITOR_VIEW_STATE_PREFIX + fileKey;
+        }
+
+        function rememberEditorViewState() {
+            try {
+                if (!window.theEditor || !window.theEditor.codemirror) return;
+                const cm = window.theEditor.codemirror;
+                const cursor = cm.getCursor();
+                const scrollInfo = cm.getScrollInfo ? cm.getScrollInfo() : { left: 0, top: 0 };
+                const payload = {
+                    cursor,
+                    scroll: { left: scrollInfo.left || 0, top: scrollInfo.top || 0 }
+                };
+                localStorage.setItem(getEditorViewStateKey(), JSON.stringify(payload));
+            } catch (e) {
+                Logger.debug('rememberEditorViewState failed:', e.message);
+            }
+        }
+
+        function restoreEditorViewState() {
+            try {
+                if (!window.theEditor || !window.theEditor.codemirror) return;
+                const cm = window.theEditor.codemirror;
+                const raw = localStorage.getItem(getEditorViewStateKey());
+                if (!raw) return;
+                const state = JSON.parse(raw);
+                if (state.cursor && typeof state.cursor.line === 'number' && typeof state.cursor.ch === 'number') {
+                    cm.setCursor(state.cursor);
+                }
+                if (state.scroll && typeof state.scroll.top === 'number') {
+                    cm.scrollTo(state.scroll.left || 0, state.scroll.top);
+                }
+                cm.focus();
+            } catch (e) {
+                Logger.debug('restoreEditorViewState failed:', e.message);
+            }
+        }
+
         // Add compatibility methods to the theEditor object after it's created
         function addEditorCompatibilityMethods() {
             if (compatibilityMethodsAdded || !window.theEditor) {
@@ -1341,14 +1384,11 @@ if (!isset($imageFormats)) {
                         if (theEditor.resize) {
                             theEditor.resize();
                         }
-                        // Ensure the editor is focused and scrolled to top
-                        if (theEditor.focus) {
-                            theEditor.focus();
-                        }
                         const codeMirror = theEditor.cm; // Correct Editor.md API
                         if (codeMirror) {
-                            codeMirror.setCursor(0, 0);
-                            codeMirror.scrollTo(0, 0);
+                            restoreEditorViewState();
+                        } else if (theEditor.focus) {
+                            theEditor.focus();
                         }
                     }, 100);
                 }
@@ -1471,6 +1511,9 @@ if (!isset($imageFormats)) {
             // Store the CodeMirror instance for compatibility with existing code
             const codeMirror = theEditor.codemirror;
             theEditor.cm = codeMirror; // Create compatibility alias
+
+            // Restore view state (cursor/scroll) if available for this file
+            restoreEditorViewState();
 
             // 🔍 NOTE: EasyMDE prototype overrides are controlled by USE_CUSTOM_SEARCH flag below
             // When USE_CUSTOM_SEARCH = false, native CodeMirror search is used

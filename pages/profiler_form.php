@@ -5179,6 +5179,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 }
             }
 
+            // Persist editor position before leaving the Edit tab
+            if (currentActiveActivity === 'edit' && activity !== 'edit' && typeof rememberEditorViewState === 'function') {
+                rememberEditorViewState();
+            }
+
             // Close info panel when switching tabs
             const infoPanel = document.getElementById('infoPanel');
             if (infoPanel && infoPanel.classList.contains('show')) {

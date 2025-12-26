@@ -38,6 +38,10 @@ sectionator:
   html.hdg_label_style: normal
   docx.numbering: false
   tex.numbering: false
+  section_hdg_label: Section
+  section_hdg_sep: \_--\_
+  section_hdg_size: normal
+  section_hdg_style: normal
 output:
   html_document:
     pandoc_args:
@@ -83,5 +87,12 @@ author_prefix: ''
 author_suffix: ''
 author_position: ''
 author_organization: ''
+author_complete: ''
+toc_separate: false
+toc_float:
+  collapsed: false
+  smooth_scroll: true
+number_sections: false
+preferred_format: html
 
 ---

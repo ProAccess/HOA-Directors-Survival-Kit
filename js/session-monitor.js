@@ -6,6 +6,7 @@
 class SessionMonitor {
     constructor(options = {}) {
         this.checkInterval = options.checkInterval || 60000; // Check every minute
+        this.serverCheckInterval = options.serverCheckInterval || 600000; // Periodic server ping (10 minutes)
         this.logoutUrl = options.logoutUrl || '/pages/logout.php';
         this.warningTime = options.warningTime || 300000; // Warn 5 minutes before expiry
         this.sessionTimeout = options.sessionTimeout || 7200000; // 2 hours in ms
@@ -13,6 +14,7 @@ class SessionMonitor {
         this.lastActivity = Date.now();
         this.warningShown = false;
         this.intervalId = null;
+        this.serverIntervalId = null;
 
         this.init();
     }
@@ -31,6 +33,11 @@ class SessionMonitor {
         this.intervalId = setInterval(() => {
             this.checkSession();
         }, this.checkInterval);
+
+        // Periodic server-side session validation to catch expired sessions even without user clicks
+        this.serverIntervalId = setInterval(() => {
+            this.checkServerSession();
+        }, this.serverCheckInterval);
     }
 
     trackActivity() {
@@ -185,6 +192,9 @@ destroy() {
     if (this.intervalId) {
         clearInterval(this.intervalId);
     }
+        if (this.serverIntervalId) {
+            clearInterval(this.serverIntervalId);
+        }
 }
 }
 
