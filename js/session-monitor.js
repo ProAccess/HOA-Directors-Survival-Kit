@@ -192,9 +192,9 @@ destroy() {
     if (this.intervalId) {
         clearInterval(this.intervalId);
     }
-        if (this.serverIntervalId) {
-            clearInterval(this.serverIntervalId);
-        }
+    if (this.serverIntervalId) {
+        clearInterval(this.serverIntervalId);
+    }
 }
 }
 

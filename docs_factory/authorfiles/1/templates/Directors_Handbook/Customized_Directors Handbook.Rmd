@@ -120,8 +120,8 @@ Checkbox test
 Markdown task lists (- [ ] Item)
 
 <span style="display:inline-block;width:13px;height:13px;border:1.5px solid #000;vertical-align:baseline;"></span> Inline styled box
-<span class="checkbox"></span>class = "checkbox"
-<span class=".checkbox"></span>class = "checkbox"
+<span class="checkbox">- [ ] </span> Using class assignment
+<span class="checkbox"></span> Using class assignment
 <span style="display:inline-block;width:13px;height:13px;border:1.5px solid #000;vertical-align:baseline;"></span> Inline styled box
 
 ## Redwood Acres Homeowners Association
