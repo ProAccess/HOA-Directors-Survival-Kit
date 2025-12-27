@@ -1,14 +1,5 @@
 {requireOnce("calculated_values.md")}
 
-Checkbox test
-
-Markdown task lists (- [ ] Item)
-
-<span style="display:inline-block;width:13px;height:13px;border:1.5px solid #000;vertical-align:baseline;"></span> Inline styled box
-<span class="checkbox"></span> Using class assignment
-<span class="checkbox"></span> Using class assignment
-<span style="display:inline-block;width:13px;height:13px;border:1.5px solid #000;vertical-align:baseline;"></span> Inline styled box
-
 ## {formal_name}
 
 ##### You are an author of this handbook
@@ -834,7 +825,7 @@ Our Annual Meeting and ballot announcement mailer should include
 - A letter announcing the meeting and elections and encouraging members to attend.
 - Agenda.
 - Statements by candidates running for the Board. Ensure you coordinate with the Nominating Committee to have their list in time for the mailing, and include statements from other candidates as well. All candidates — including those not nominated by the committee — must be allowed the same opportunity to include such statements. We may set a limit on the length of such statements, e.g., 200 words.
-- Proxy form (if permitted by your governing documents), which allows one to transfer his or her voting right to another person or to the Board.
+- Proxy form (if permitted by your governing documents), which allows one to transfer their voting right to another person or to the Board.
 - A secret ballot for electing Board members and any pending issues votes. It must meet requirements for a mailed secret ballot:
   - It must be on a separate sheet or detachable from any other page containing ballot instructions or member ID.
   - It must not contain any marks that would enable the voter to be identified.
@@ -1688,28 +1679,33 @@ Survey taken by: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> Date: <u> </u> <u>
 
 Specific Questions
 
-In your opinion, is your dues schedule adequate to cover your
+In your opinion, is your dues schedule adequate to cover your...
 
-Operating and maintenance costs?  Yes  No Reserves for replacement?  Yes  No
+Operating and maintenance costs? &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/Checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp; Reserves for replacement? &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/Checkbox-24.png){width=12px .inline-icon} No
 
-In your opinion, are the grounds and common area maintained in such condition as to enhance the value of your home?  Yes  No
+In your opinion, are the grounds and common area maintained in such condition as to enhance the value of your home?  &nbsp;&nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} No
 
-Would you favor renewal of their contract at the expiration of its current term?  Yes  No
+Would you favor renewal of their contract at the expiration of its current term?  &nbsp;&nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} No
 
-In your opinion, what are the strongest points of the Management Company?
+In your opinion, what are the strongest points of the Management Company?  
+<br><br>
 
-In your opinion, what are the weakest points of the Management Company?
+In your opinion, what are the weakest points of the Management Company?  
+<br><br>
 
-Scope of services provided:
+Scope of services provided:  
+<br><br>
 
-Full service  Yes  No Take meeting minutes  Yes  No Full accounting services  Yes  No Landscape maintenance  Yes  No Common area maintenance  Yes  No
+Full service &nbsp;&nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp;  Take meeting minutes &nbsp;&nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp;  Full accounting services &nbsp;&nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp;  Landscape maintenance &nbsp;&nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp;  Common area maintenance &nbsp;&nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp; 
 
-“Thank you very much for taking the time to help us with our survey. If we can ever help you in a similar way, please don’t hesitate to call.”
+“Thank you very much for taking the time to help us with our survey. If we can ever help you in a similar way, please don’t hesitate to contact me.”
 
-Interviewer’s overall impression of responder:
+Interviewer’s overall impression of responder:  
+<br><br>
 
-Other notes:
+Other notes:  
+<br><br>
 
 [Marker_DirTopics]
 
-This is the end of our Director’s Handbook. Remember, this is intended to be updated and refined as we learn new lessons. Annotate this or write your ideas onto a separate sheet of paper as they occur to you and give to the President or designated editor. Periodically, the master word processor file should be updated and the handbook republished.
+This is the end of our Director’s Handbook. Remember, this is intended to be updated and refined as we learn new lessons. Annotate this or write your ideas as they occur to you and give to the President or designated editor. Periodically, the master file should be updated and the handbook republished.

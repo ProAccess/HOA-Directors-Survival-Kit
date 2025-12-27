@@ -402,6 +402,12 @@ function Image(img)
     local err = ""
     local pos_center -- Horizontal center of image
     local float -- Float status; true or false
+
+    -- Allow tiny inline icons to bypass all figure/block handling
+    if img.classes and img.classes:includes('inline-icon') then
+        return img
+    end
+
     cap_text = stringify(img.caption)
     image_id = img.label
 
