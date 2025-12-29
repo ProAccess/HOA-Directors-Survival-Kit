@@ -24,10 +24,6 @@ As with any business, there are many disciplines involved in running a community
 
 ### Keeping up with industry developments
 
-{let("logo_file", {ifThen(valueExists(edu_org_abbrev), "images-md/logo-" + edu_org_abbrev + ".png"))}!
-
-[This is important.]({logo_file})
-
 Membership in an organization serving our common interest development industry is very important. Without that, you and other directors may never be aware of changing legal and HOA industry landscape. Such membership includes a subscription to articles, invitations to seminars and events, and access to a spectrum of publications on specific aspects of community association management. Examples of such organizations include the highly respected {ifThen(zip >= 94000 && zip <= 95500, "ECHO (Educational Community of Homeowners)", "Community Associations Institute (CAI) in Alexandria, Virginia, www.caionline.org")}; there may be other, similar organizations in your area. 
 
 Support such organizations provide are essential for fiduciaries like yourself, obligated for expert oversight encompassing multiple disciplines. Their periodicals will help you to keep apprised of accepted standards and practices of managing homeowners associations and new laws affecting us. (If you do not start receiving such periodicals soon after joining the Board, ask our {ifThen(!hasText(mg_type, "self"), mg_reference, "Secretary") + " to ensure we remain members and the organization has contact information for our directors.)"}

@@ -93,7 +93,7 @@ preferred_format: html
 
 **DO NOT PUBLISH OR DISTRIBUTE ANY DOCUMENTS DERIVED THEREFROM WITHOUT THE APPROVAL OF YOUR ASSOCIATION’S ATTORNEY SPECIALIZING IN COMMON INTEREST DEVELOPMENT LAW.**
 
-**LAWS GOVERNING THE OPERATION OF HOMEOWNERS ASSOCIATIONS VARY FROM STATE TO STATE, ARE SUBJECT TO CHANGE AND CIRCUMSTANCES OF EACH HOMEOWNERS ASSOCIATION IS UNIQUE. THEREFORE, THIS EXAMPLE DOCUMENT IS NOT INTENDED TO BE USED WITHOUT FURTHER MODIFICATION AND INSPECTION AND REVIEW BY YOUR ASSOCIATION'S ATTORNEY TO ENSURE THAT IT IS APPROPRIATE FOR YOUR ASSOCIATION AND CONSISTENT WITH YOUR GOVERNING DOCUMENTS, THE LAWS OF CALIFORNIA AND OTHER GOVERNMENTAL AUTHORITIES.**
+**LAWS GOVERNING THE OPERATION OF HOMEOWNERS ASSOCIATIONS VARY FROM STATE TO STATE, ARE SUBJECT TO CHANGE AND CIRCUMSTANCES OF EACH HOMEOWNERS ASSOCIATION ARE UNIQUE. THEREFORE, THIS EXAMPLE DOCUMENT IS NOT INTENDED TO BE USED WITHOUT FURTHER MODIFICATION AND INSPECTION AND REVIEW BY YOUR ASSOCIATION'S ATTORNEY TO ENSURE THAT IT IS APPROPRIATE FOR YOUR ASSOCIATION AND CONSISTENT WITH YOUR GOVERNING DOCUMENTS, THE LAWS OF CALIFORNIA AND OTHER GOVERNMENTAL AUTHORITIES.**
 
 ___
 \newpage
@@ -110,7 +110,7 @@ ___
 
 Since Redwood Acres has been in operation for nineteen years, your collective experience enables you to tune this draft into a superior handbook.
 
-The person chosen as editor probably should be the person most intimate with the affairs, management and history of your association---possibly the President or other senior or retired Board member or other experienced and trusted association member. This editor would be responsible to submit subsequent drafts for comments and suggestions by the Board prior to its approval for publishing.
+Ideally, the person chosen as editor should be the person most intimate with the affairs, management and history of your association---possibly the President or other senior or retired Board member or other experienced and trusted association member. This editor would be responsible to submit subsequent drafts for comments and suggestions by the Board prior to its approval for publishing.
 
 ![](images-md/divider-decoration-600.png){width=100px}
 
@@ -174,7 +174,7 @@ Written by George Markle, [include names of additional contributors from your co
 
 You are about to have a remarkable experience — with opportunities to affect your community in important ways and substantially influence the quality of life at Redwood Acres. And you will learn many new things about managing a business, bookkeeping and financial statements, construction, painting, roofing, plumbing, lighting, horticulture, diplomacy, negotiating, dispute resolution, publicity, organizing, delegating, motivating, problem solving, facilitating, …take a breath, there’s more! …regulations, statutes, case law, bits of administrative law relating to common interest developments, local ordinances and how they affect our neighborhood, working with City of Mountain View officials and, perhaps, other neighborhood associations, projects tracking, planning and management techniques and a host of other areas. It’ll be an adventure you will never forget.
 
-![You may even see politicians in a new light!](images-md/politician.png){width=2.5in position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
+![You may even see politicians in a new light!](images-md/politician.png){width=1.75in position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
 If you have never before served in *public office,* after a term on our Board you will view government at every level in a new way. (You may even see politicians in a new light!)
 
 Experiencing the *adventure* with other Board members will evolve relationships with them not unlike that of a family. You will share the mix of successes and conflicts, personal and collective victories and defeats in dealing with a spectrum of issues — some challenging, some trivial and quite humorous. In the end, the best memories will remain with you, as will new acquaintances and friendships you will treasure as long as you live at Redwood Acres.

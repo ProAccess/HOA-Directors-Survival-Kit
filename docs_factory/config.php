@@ -12,8 +12,9 @@ $session_timeout = 2 * 60 * 60; // Logout timeout duration in seconds (2 hours)
 $timeout_duration = $session_timeout; // Legacy alias
 $min_password_length = 8; // Minimum password length
 $dlg_width_normal = "600px";    // For nominal messaging
-//$max_file_size_mb = 5; // Maximum file size in bytes (5 MB)
-define('MAX_FILE_SIZE_MB', 5);
+// Side-by-side editor/preview slows performance on large files; limit size for side-by-side
+$side_by_side_size_limit = 50; // Max file size in KB for side-by-side editor/preview;
+define('MAX_FILE_SIZE_MB', 5); // Maximum file size in bytes (5 MB)
 $max_file_size_bytes = constant('MAX_FILE_SIZE_MB') * 1024 * 1024; // Maximum file size in bytes (5 MB)
 $max_expression_size = 1000; // Maximum size of expressions in characters
 $max_doc_eval_time_secs = 240; // Maximum time to evaluate document expressions in seconds (4 minutes)

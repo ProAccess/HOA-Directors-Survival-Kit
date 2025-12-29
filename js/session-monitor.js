@@ -167,43 +167,43 @@ class SessionMonitor {
                     }
                 ]
             });
-    } else {
-    // Fallback to alert
-    const continueWorking = confirm(`Your session will expire in approximately ${mins} minute(s). Click OK to continue working, or Cancel to logout now.`);
-    if (continueWorking) {
-        this.lastActivity = Date.now();
-        this.warningShown = false;
-    } else {
-        this.logout();
-    }
-}
-    }
-
-logout() {
-    // Clear monitoring
-    if (this.intervalId) {
-        clearInterval(this.intervalId);
+        } else {
+            // Fallback to alert
+            const continueWorking = confirm(`Your session will expire in approximately ${mins} minute(s). Click OK to continue working, or Cancel to logout now.`);
+            if (continueWorking) {
+                this.lastActivity = Date.now();
+                this.warningShown = false;
+            } else {
+                this.logout();
+            }
+        }
     }
 
-    console.log('Redirecting to logout page...');
-    window.location.href = this.logoutUrl;
-}
+    logout() {
+        // Clear monitoring
+        if (this.intervalId) {
+            clearInterval(this.intervalId);
+        }
 
-getCookie(name) {
-    const value = `; ${document.cookie}`;
-    const parts = value.split(`; ${name}=`);
-    if (parts.length === 2) return parts.pop().split(';').shift();
-    return null;
-}
+        console.log('Redirecting to logout page...');
+        window.location.href = this.logoutUrl;
+    }
 
-destroy() {
-    if (this.intervalId) {
-        clearInterval(this.intervalId);
+    getCookie(name) {
+        const value = `; ${document.cookie}`;
+        const parts = value.split(`; ${name}=`);
+        if (parts.length === 2) return parts.pop().split(';').shift();
+        return null;
     }
-    if (this.serverIntervalId) {
-        clearInterval(this.serverIntervalId);
+
+    destroy() {
+        if (this.intervalId) {
+            clearInterval(this.intervalId);
+        }
+        if (this.serverIntervalId) {
+            clearInterval(this.serverIntervalId);
+        }
     }
-}
 }
 
 // Auto-initialize when DOM is ready
