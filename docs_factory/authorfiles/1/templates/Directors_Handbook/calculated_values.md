@@ -18,3 +18,4 @@
 {let("amount_insur_inc", budget_annual)}
 {let("amount_util_red", budget_annual)}
 {let("amount_asphalt", budget_annual)}
+{let("edu_org_logo", ifThen(valueExists(edu_org_abbrev), "images-md/logo-" + edu_org_abbrev + ".png", ""))}

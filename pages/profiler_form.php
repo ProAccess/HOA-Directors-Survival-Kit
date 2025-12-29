@@ -13308,8 +13308,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                     // Calculate centered position
                     const dialogWidthNum = parseInt(dialogWidth); // Convert "800px" to 800
-                    const newLeft = ((windowWidth - dialogWidthNum) / 2);
-                    const newTop = ((windowHeight - dialogHeight) / 2);
+                    const newLeft = ((windowWidth - dialogWidthNum) / 2) + window.scrollX;
+                    const newTop = Math.max(5, ((windowHeight - dialogHeight) / 2) + window.scrollY);
 
                     // Now set the final dimensions and position
                     dlg.style.setProperty('max-height', maxDialogHeight + 'px', 'important');

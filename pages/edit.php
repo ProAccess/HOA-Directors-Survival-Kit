@@ -5189,15 +5189,15 @@ setTimeout(() => {
 
                 // Build the dialog HTML
                 let dialogHTML = `
-                    <div style="margin: 20px;">
-                        <div style="margin-bottom: 15px; font-style: italic; color: <?php echo $color_inactive; ?>;">
+                    <div style="margin: 5px 20px 20px 20px;">
+                        <div style="margin-bottom: 10px; font-style: italic; color: <?php echo $color_inactive; ?>;">
                             If desired image is not listed, click "Upload Image".
                         </div>
                 `;
 
                 if (imageFiles.length > 0) {
                     dialogHTML += `
-                        <div style="border: 1px solid #ccc; border-radius: 4px; max-height: 300px; overflow-y: auto; padding: 10px;">
+                        <div id="imageThumbContainer" style="border: 1px solid #ccc; border-radius: 4px; overflow-y: auto; overflow-x: hidden; padding: 10px; width: 100%;">
                             <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px;">
                     `;
 
@@ -5253,7 +5253,45 @@ setTimeout(() => {
                         class: "dialog-button button-default",
                         text: "Upload Image",
                         onClick: "handleImageUploadFromSelection(event)"
-                    }]
+                    }],
+                    onOpen: () => {
+                        // Ensure dialog body scrolls independently of the page
+                        const dlg = document.getElementById('nonModal_dialog');
+                        const resizeThumbs = () => {
+                            if (!dlg) return;
+                            const body = dlg.querySelector('.dialog-body');
+                            const header = dlg.querySelector('.dialog-header');
+                            const footer = dlg.querySelector('.dialog-footer');
+                            const dlgRect = dlg.getBoundingClientRect();
+                            const headerH = header ? header.offsetHeight : 0;
+                            const footerH = footer ? footer.offsetHeight : 0;
+                            const bodyAvailable = Math.max(240, dlgRect.height - headerH - footerH);
+
+                            if (body) {
+                                // Fix the body height so the inner pane can size reliably
+                                body.style.setProperty('height', bodyAvailable + 'px', 'important');
+                                body.style.setProperty('max-height', bodyAvailable + 'px', 'important');
+                                body.style.setProperty('overflow', 'hidden', 'important');
+                            }
+
+                            const thumb = dlg.querySelector('#imageThumbContainer');
+                            if (body && thumb) {
+                                const padding = 80; // Approximate padding and margins
+                                const thumbAvailable = Math.max(200, bodyAvailable - padding);
+                                thumb.style.setProperty('height', thumbAvailable + 'px', 'important');
+                                thumb.style.setProperty('max-height', thumbAvailable + 'px', 'important');
+                                thumb.style.setProperty('overflow-y', 'auto', 'important');
+                                thumb.style.setProperty('overflow-x', 'hidden', 'important');
+                            }
+                        };
+                        resizeThumbs();
+                        // Attach a simple observer to resize thumbnails when the dialog size changes
+                        if (window.ResizeObserver) {
+                            const ro = new ResizeObserver(() => resizeThumbs());
+                            ro.observe(dlg);
+                            dlg._thumbResizeObserver = ro;
+                        }
+                    }
                 });
 
             } catch (error) {
