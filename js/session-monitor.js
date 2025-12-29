@@ -26,6 +26,16 @@ class SessionMonitor {
         // Track user activity
         this.trackActivity();
 
+        // Resume checks when the tab gains focus or becomes visible after sleep
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                this.checkServerSession();
+            }
+        });
+        window.addEventListener('focus', () => {
+            this.checkServerSession();
+        });
+
         console.log('Session monitor initialized with', this.sessionTimeout / 1000 / 60, 'minute timeout');
     }
 
@@ -154,8 +164,6 @@ class SessionMonitor {
                         text: 'Logout Now',
                         class: 'btn-secondary',
                         onclick: 'sessionWarningLogout()'
-                            self.logout();
-                    }
                     }
                 ]
             });

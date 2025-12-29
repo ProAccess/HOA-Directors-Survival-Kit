@@ -2843,6 +2843,19 @@
       "width": "cf_size_small",
       "hlpMsg": "The Zip or postal code from the management company's mailing address.",
       "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_reference) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
+    },
+    "edu_org": {
+      "starts_new_group": true,
+      "placeholder": "Educational Organization",
+      "type": "text",
+      "width": "cf_size_large",
+      "hlpMsg": "The name of the HOA industry educational organization likely subscribed to in this area. If unknown, 'Community Associations Institute' (CAI) is suggested as it includes chapters in every state and some other countries."
+    },
+    "edu_org_abbrev": {
+      "placeholder": "Org. abbrev.",
+      "type": "text",
+      "width": "cf_size_small",
+      "hlpMsg": "Abbreviation of the HOA industry educational organization likely subscribed to in this area. If unknown, 'CAI' (Community Associations Institute) is suggested as it includes chapters in every state and some other countries."
     }
   }
 }

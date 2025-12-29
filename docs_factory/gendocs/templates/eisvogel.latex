@@ -8,6 +8,7 @@
 % Added 'light-gray' definition for xcolor package to enable text color
 % Added 'linkcolor definition for xcolor package to enable text color
 % Added \renewcommand\thesection{\arabic{section}}, etc. to link counters to section levels
+% Widened title/text
 
 % Added \usepackage{listings} to enable backcolor for code blocks
 % Added \usepackage{needspace} to enable heading orphan protection
@@ -902,9 +903,11 @@ $else$
 $if(titlepage)$
 \begin{titlepage}
 $if(titlepage-background)$
-\newgeometry{top=2cm, right=4cm, bottom=3cm, left=4cm}
+%\newgeometry{top=2cm, right=4cm, bottom=3cm, left=4cm}
+\newgeometry{top=2cm, right=1.5cm, bottom=3cm, left=2.5cm}.
 $else$
-\newgeometry{left=6cm}
+%\newgeometry{left=6cm}
+\newgeometry{left=4cm, right=2.5cm}
 $endif$
 $if(titlepage-color)$
 \definecolor{titlepage-color}{HTML}{$titlepage-color$}

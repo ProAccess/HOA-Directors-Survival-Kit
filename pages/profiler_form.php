@@ -75,6 +75,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
     </script>
 
     <script src="../js/jquery-3.5.1.min.js"></script> <!-- Still required -->
+    <script src="/js/ed-org-capture.js"></script> <!-- Capture educational org params -->
     <script src="/js/session-monitor.js"></script> <!-- Session timeout monitoring -->
     <script src="../js/popper.min.js"></script> <!-- Must be loaded before bootstrap.min.js -->
     <script src="../js/bootstrap-4.4.1.js"></script> <!-- Bootstrap-Vue requires bootstrap -->
@@ -10067,7 +10068,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             ['{requireFieldMin(fieldname, minimum_value, "error message")}', 'Validation function that returns an error message if the numeric field value is below the minimum. Returns empty string if valid. Used in errCheck field. Pass the field value directly (no quotes). E.g., {requireFieldMin(num_directors, 3, "A minimum of 3 directors is required.")}'],
             ['{requireFieldRange(fieldname, min_value, max_value, "error message")}', 'Validation function that returns an error message if the numeric field value is outside the range. Returns empty string if valid. Used in errCheck field. Pass the field value directly (no quotes). E.g., {requireFieldRange(num_homes, 2, 10000, "Not within required range.")}'],
             ['{commafy(number)}', 'Formats a number with thousand separators. E.g., {commafy(1170000)} displays as "1,170,000". Useful for financial values.'],
-            ['{monthify(n, true)}', 'Normalizes a number to a valid month (1-12) using modulo arithmetic, with optional spelling. Default returns month number; pass true to get month name spelled out. Handles negatives and overflow. E.g., {monthify(14)} returns 2 (February as number), {monthify(14, true)} returns "February", {monthify(-2)} returns 10 (October as number).'],
+            ['{monthify(n, true)}', 'Normalizes a number to a valid month (1-12) using modulo arithmetic, with optional spelling. Default returns month number; pass true to get month name spelled out. Handles negatives and overflow. E.g., {monthify(14)} returns 2 (February as number), {monthify(mo_fiscal_start + 2, true)} returns "March" if fiscal year starts in January, {monthify(mo_annual_meeting - 2)} returns 9 (September as number) if annual meeting is held in November.'],
             ['{monthNum("month")}', 'Converts a month name to its corresponding number (1-12). Case-insensitive. E.g., {monthNum("June")} returns 6, {monthNum("december")} returns 12. Returns 0 if month name is invalid.'],
             ['{number(value)}', 'Explicitly converts a value to a number for mathematical operations. E.g., {annual_budget / number(total_units)} ensures division works correctly.'],
             ['{valueExists(variable_name)}', "Returns true if a field has a legitimate value. Pass the field value directly (no quotes)."],
@@ -11943,6 +11944,15 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 }
             }
             console.log('assignFields: Completed field assignment');
+
+            // Auto-apply captured educational org params if fields are empty
+            if (window.hoaEdOrgCapture && typeof window.hoaEdOrgCapture.applyToFields === 'function') {
+                try {
+                    window.hoaEdOrgCapture.applyToFields(fields);
+                } catch (err) {
+                    console.warn('assignFields: ed-org apply failed', err);
+                }
+            }
         }
 
         //=============== Test Profile Management for Author Mode ===============

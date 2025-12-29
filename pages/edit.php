@@ -8722,6 +8722,8 @@ setTimeout(() => {
             if (folderName.toLowerCase().endsWith('.md')) {
                 folderName = folderName.slice(0, -3);
             }
+            // Normalize folder name: replace spaces with underscores for filesystem safety
+            folderName = folderName.replace(/\s+/g, '_');
 
             try {
                 // Create the main publication folder
@@ -8779,6 +8781,15 @@ setTimeout(() => {
                             );
 
                             if (markdownResult.success) {
+                                // Also create a blank document named after the publication (underscores removed)
+                                const blankResult = await createBlankPublicationFile(
+                                    assn_ID,
+                                    folderName
+                                );
+                                if (!blankResult.success) {
+                                    console.warn('Blank publication file creation failed:', blankResult.error || 'Unknown error');
+                                }
+
                                 closeDialog();
 
                                 // Set the new publication folder as the globally accessible default folder
@@ -8879,6 +8890,40 @@ setTimeout(() => {
                     success: false,
                     error: error.message
                 };
+            }
+        }
+
+        // Create a blank markdown file named after the publication with underscores removed
+        async function createBlankPublicationFile(assnID, folderName) {
+            try {
+                const baseName = folderName.replace(/_/g, ' ');
+                const blankFileName = `${baseName}.md`;
+                const blankFilePath = `documents/${folderName}/${blankFileName}`;
+
+                const formData = new FormData();
+                formData.append('action', 'saveAs');
+                formData.append('assn_ID', assnID);
+                formData.append('pathFile', blankFilePath);
+                formData.append('content', '');
+
+                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Server error: ${response.status} ${response.statusText}`);
+                }
+
+                const result = await response.json();
+                if (result.success) {
+                    console.log(`Blank publication file created: ${blankFilePath}`);
+                    return { success: true };
+                }
+
+                return { success: false, error: result.error || 'Unknown save error' };
+            } catch (error) {
+                return { success: false, error: error.message };
             }
         }
 
@@ -14113,6 +14158,12 @@ You can test various expressions:
 
                 // 🆕 MODE DETECTION: Check if user has text selected (snippet mode) or testing full document
                 const codeMirror = theEditor.codemirror;
+                if (codeMirror && typeof codeMirror.getScrollInfo === 'function') {
+                    const si = codeMirror.getScrollInfo();
+                    window._testDebugScroll = { left: si.left, top: si.top };
+                } else {
+                    delete window._testDebugScroll;
+                }
                 const hasSelection = codeMirror && codeMirror.somethingSelected();
                 let documentContent;
                 let snippetMode = false;
@@ -14550,41 +14601,63 @@ You can test various expressions:
                     }
                 }
                 
-                // 🎯 Restore cursor position and selection if we had selected text
-                if (window._testDebugSelection && window.editorInstance) {
-                    const cm = window.editorInstance;
-                    const savedSelection = window._testDebugSelection;
-                    
-                    // Small delay to ensure editor is ready after panel removal
-                    setTimeout(() => {
-                        try {
-                            // Check if the selection positions are still valid
-                            const docLength = cm.lineCount();
-                            if (savedSelection.from.line < docLength && savedSelection.to.line < docLength) {
-                                // Restore the selection
-                                cm.setSelection(
-                                    { line: savedSelection.from.line, ch: savedSelection.from.ch },
-                                    { line: savedSelection.to.line, ch: savedSelection.to.ch }
-                                );
-                                
-                                // Scroll to show the selection
-                                cm.scrollIntoView({ line: savedSelection.from.line, ch: savedSelection.from.ch }, 100);
-                                
-                                console.log(`✅ Restored selection at lines ${savedSelection.from.line + 1}-${savedSelection.to.line + 1}`);
-                            } else {
-                                // Selection positions no longer valid, just scroll to the start position
-                                cm.setCursor({ line: savedSelection.from.line, ch: savedSelection.from.ch });
-                                cm.scrollIntoView({ line: savedSelection.from.line, ch: savedSelection.from.ch }, 100);
-                                console.log(`⚠️ Selection position changed, scrolled to line ${savedSelection.from.line + 1}`);
+                // 🎯 Restore cursor/selection/scroll to where the user was fixing errors (with retries)
+                // Prefer existing editorInstance, but fall back to the active CodeMirror
+                const activeCM = window.editorInstance || (window.theEditor ? window.theEditor.codemirror : null) || (window.easyMDEInstance ? window.easyMDEInstance.codemirror : null);
+
+                const restoreWithRetry = (attempt = 0) => {
+                    const maxAttempts = 5;
+                    const delay = 150;
+
+                    if (!activeCM) {
+                        console.warn('⚠️ No active CodeMirror instance available for restoration');
+                        return;
+                    }
+
+                    try {
+                        if (window._testDebugSelection) {
+                            const sel = window._testDebugSelection;
+                            const docLength = activeCM.lineCount();
+                            if (sel.from.line < docLength && sel.to.line < docLength) {
+                                activeCM.setSelection({ line: sel.from.line, ch: sel.from.ch }, { line: sel.to.line, ch: sel.to.ch });
+                                activeCM.scrollIntoView({ line: sel.from.line, ch: sel.from.ch }, 100);
+                                activeCM.focus();
+                                delete window._testDebugSelection;
+                                delete window._testDebugErrorPos;
+                                delete window._testDebugScroll;
+                                return;
                             }
-                        } catch (error) {
-                            console.error(`❌ Error restoring selection:`, error);
                         }
-                        
-                        // Clear the tracking variable
-                        delete window._testDebugSelection;
-                    }, 100);
-                }
+
+                        if (window._testDebugErrorPos) {
+                            const pos = window._testDebugErrorPos;
+                            activeCM.setCursor(pos);
+                            activeCM.scrollIntoView(pos, 100);
+                            activeCM.focus();
+                            delete window._testDebugErrorPos;
+                            delete window._testDebugScroll;
+                            return;
+                        }
+
+                        if (window._testDebugScroll && typeof activeCM.scrollTo === 'function') {
+                            const { left, top } = window._testDebugScroll;
+                            activeCM.scrollTo(left || 0, top || 0);
+                            activeCM.focus();
+                            delete window._testDebugScroll;
+                            return;
+                        }
+
+                        // Nothing to restore in this attempt
+                    } catch (err) {
+                        console.error('❌ Error during restoration attempt', attempt + 1, err);
+                    }
+
+                    if (attempt + 1 < maxAttempts) {
+                        setTimeout(() => restoreWithRetry(attempt + 1), delay);
+                    }
+                };
+
+                setTimeout(() => restoreWithRetry(0), 120);
                 
                 triggerImmediateTemplateTestCleanup();
                 resultsPanel.remove();
@@ -16980,14 +17053,26 @@ You can test various expressions:
             let charCount = 0;
             
             const lines = content.split('\n');
-            for (let i = 0; i < lines.length; i++) {
-                const lineLength = lines[i].length + 1; // +1 for newline
-                if (charCount + lineLength > error.startPosition) {
-                    line = i;
-                    ch = error.startPosition - charCount;
-                    break;
+
+            if (error.startPosition < 0) {
+                console.warn('⚠️ startPosition negative, clamping to start');
+            } else if (error.startPosition >= content.length) {
+                console.warn('⚠️ startPosition beyond content length, clamping to end', {
+                    startPosition: error.startPosition,
+                    contentLength: content.length
+                });
+                line = Math.max(0, lines.length - 1);
+                ch = lines[line] ? lines[line].length : 0;
+            } else {
+                for (let i = 0; i < lines.length; i++) {
+                    const lineLength = lines[i].length + 1; // +1 for newline
+                    if (charCount + lineLength > error.startPosition) {
+                        line = i;
+                        ch = error.startPosition - charCount;
+                        break;
+                    }
+                    charCount += lineLength;
                 }
-                charCount += lineLength;
             }
             
             console.log(`📍 Scrolling to error at line ${line}, ch ${ch} (position ${error.startPosition})`);
@@ -16995,6 +17080,9 @@ You can test various expressions:
             // Set cursor at error position and scroll into view
             const pos = {line: line, ch: ch};
             cm.setCursor(pos);
+
+            // Remember this error position for Return to Editor
+            window._testDebugErrorPos = pos;
             
             // Try multiple scroll methods to ensure it works
             cm.scrollIntoView(pos, 100); // 100px margin

@@ -1,50 +1,64 @@
 {requireOnce("calculated_values.md")}
 
+<hr>
+
+\newpage
+
 ## {formal_name}
 
-##### You are an author of this handbook
+### You are an author of this handbook
 
-This is a living document. So that we can build upon what we’ve learned rather than keep reinventing the wheel, as a Board member you are encouraged to write-in additions and changes as you learn new lessons. Periodically, please give a copy of your suggested changes to the President or other designated editor for consideration of integrating into an updated version of this document. Text for this handbook is in a computer file so it is easily changed.
+This is a living document. So that we can build upon what we’ve learned rather than keep reinventing the wheel, as a Board member you are encouraged to write-in additions and changes as you learn new lessons. Periodically, please give a copy of your suggested changes to the President or other designated editor for consideration of integrating into an updated version of this document. Text for this handbook is in a computer file so is easily changed.
 
-##### You are responsible for maintaining your Director’s Binder
+### You are responsible for maintaining your Director’s Binder
 
 While serving on the Board, please place final versions of policies and important resolutions into the *Policies* section after they are passed to ensure they become part of our permanent record and observed by future Boards. Please, *do not* file other documents of a transient nature into the binder, such as minutes, agendas or manager’s reports; our {ifThen(!hasText(mg_type, "self"), "Secretary and " + mg_reference + " keep", "Secretary keeps")} sets of those records.
 
-##### Please return it when you leave the Board
+### Please return it when you leave the Board
 
-Please keep your Director’s binder in good order and return it to the President or Secretary when you retire from the Board for use by a future Board member.
+Please keep your Director’s binder in good order and return it to the President or Secretary when you retire from the Board for use by a future director.
 
-##### Why it’s important that you read this
+### Why it’s important that you read this
 
-As with any business, there are many disciplines involved in running a community association, including project management, accounting, construction, horticulture, pest control, government and law. A spectrum of skills is needed — in planning, problem-solving, facilitating, organizing, delegating and motivating, diplomacy, human resources, negotiating and many others. Therefore, this Directors’ Handbook is not intended to be a comprehensive, *everything you need to know* source for successfully managing an association. What it *does* do is provide a cursory, practical orientation for directors and a framework for applying required disciplines and skills. An objective in its design was to keep it relatively brief to better ensure its chances of *being read.*
+As with any business, there are many disciplines involved in running a community association, including project management, accounting, construction, horticulture, pest control, government and law. A spectrum of skills is needed — in planning, problem-solving, facilitating, organizing, delegating and motivating, diplomacy, human resources, negotiating and many others. Therefore, this Directors’ Handbook is not intended to be a comprehensive, *everything you need to know* source for successfully managing an association. What it *does* do is provide a cursory, practical orientation for directors and a framework for applying required disciplines and skills.
 
-However, having access to those many, in-depth reference works now available is important. Many good references have been written for specific aspects of community association management. You can obtain such materials from organizations such as {ifThen(zip >= 94000 && zip <= 95500, "ECHO (Educational Community of Homeowners)", "Community Associations Institute (CAI) in Alexandria, Virginia, www.caionline.org")}, or from similar HOA support organizations in your area. Support such organizations provide are essential for fiduciaries like yourself, obligated for expert oversight encompassing multiple disciplines. Their periodicals will help you to keep apprised of accepted standards and practices of managing homeowners associations and new laws affecting us. (If you do not start receiving such periodicals soon after joining the Board, ask our {ifThen(!hasText(mg_type, "self"), mg_reference, "Secretary") + " to ensure we remain members and the organization has contact information for our directors.)"}
+### Keeping up with industry developments
+
+{let("logo_file", {ifThen(valueExists(edu_org_abbrev), "images-md/logo-" + edu_org_abbrev + ".png"))}!
+
+[This is important.]({logo_file})
+
+Membership in an organization serving our common interest development industry is very important. Without that, you and other directors may never be aware of changing legal and HOA industry landscape. Such membership includes a subscription to articles, invitations to seminars and events, and access to a spectrum of publications on specific aspects of community association management. Examples of such organizations include the highly respected {ifThen(zip >= 94000 && zip <= 95500, "ECHO (Educational Community of Homeowners)", "Community Associations Institute (CAI) in Alexandria, Virginia, www.caionline.org")}; there may be other, similar organizations in your area. 
+
+Support such organizations provide are essential for fiduciaries like yourself, obligated for expert oversight encompassing multiple disciplines. Their periodicals will help you to keep apprised of accepted standards and practices of managing homeowners associations and new laws affecting us. (If you do not start receiving such periodicals soon after joining the Board, ask our {ifThen(!hasText(mg_type, "self"), mg_reference, "Secretary") + " to ensure we remain members and the organization has contact information for our directors.)"}
 
 A tabbed section is included in this Director’s Binder for such material, entitled *CID/HOA Industry.*
 
-##### Conflicts in authority
+### Conflicts in authority
 
 The contents of this document are subordinate to the {docs_abbrev} ({docs_name} ), Bylaws and other governing documents of {formal_name} and codes and ordinances of the City of {city} and laws of the State of {state}. Any inconsistencies between this document and those authorities defer to the latter. Because applicable laws may change, we should have this handbook reviewed annually by our attorney or whenever we plan a substantive change.
 
-##### Important notice of reliance
+### Important notice of reliance
 
-This handbook and these materials are intended to provide benefits of experience of current and former Board and committee members of {assn_name} and other organizations, as lay participants in community association management. No lay contributor has acted in a legal, accounting, or other professional capacity in providing material. Such professionals should be consulted in the normal course of operating our association and we were advised to do so before publishing this handbook.
+This handbook and these materials are intended to provide benefits of experience of current and former Board and committee members of {assn_name} and other organizations, as lay participants in community association management. No such contributor has acted in a legal, accounting, or other professional capacity in providing material. Such professionals should be consulted in the normal course of operating our association and we were advised to do so before publishing this handbook.
 
-##### Acknowledgments
+### Acknowledgments
 
 This document was the product of countless hours of meetings, research, writing and review by people with many years of experience in common interest management, including some of your neighbors.
 
 Written by George Markle, [include names of additional contributors from your community here.]
 
-___
-\newpage
+![](images-md/divider-decoration-600.png){width=100px}
 
-# Directors’ Orientation
+<hr>
+
+\newpage
 
 ## Welcome to our Board of Directors
 
-You are about to have a remarkable experience — with opportunities to affect your community in important ways and substantially influence the quality of life at {assn_name}. And you will learn many new things about managing a business, bookkeeping and financial statements, construction, painting, roofing, plumbing, lighting, horticulture, diplomacy, negotiating, dispute resolution, publicity, organizing, delegating, motivating, problem solving, facilitating, …take a breath, there’s more! …regulations, bits of administrative law, case law and statutes relating to common interest developments, local ordinances and how they affect our neighborhood, working with City of {city} officials and, perhaps, other neighborhood associations, projects tracking, planning and management techniques and a host of other areas. It’ll be an adventure you will never forget.
+You are about to have a remarkable experience — with opportunities to affect your community in important ways and substantially influence the quality of life at {assn_name}. And you will learn many new things about managing a business, bookkeeping and financial statements, construction, painting, roofing, plumbing, lighting, horticulture, diplomacy, negotiating, dispute resolution, publicity, organizing, delegating, motivating, problem solving, facilitating, …take a breath, there’s more! …regulations, statutes, case law, bits of administrative law relating to common interest developments, local ordinances and how they affect our neighborhood, working with City of {city} officials and, perhaps, other neighborhood associations, projects tracking, planning and management techniques and a host of other areas. It’ll be an adventure you will never forget.
 
+![You may even see politicians in a new light!](images-md/politician.png){width=1.75in position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
 If you have never before served in *public office,* after a term on our Board you will view government at every level in a new way. (You may even see politicians in a new light!)
 
 Experiencing the *adventure* with other Board members will evolve relationships with them not unlike that of a family. You will share the mix of successes and conflicts, personal and collective victories and defeats in dealing with a spectrum of issues — some challenging, some trivial and quite humorous. In the end, the best memories will remain with you, as will new acquaintances and friendships you will treasure as long as you live at {assn_name}.
@@ -53,15 +67,15 @@ Experiencing the *adventure* with other Board members will evolve relationships 
 
 Shortly after becoming a Board member you received this Director’s Binder containing these sections:
 
-- **Directors’ Handbook**  —  This contains a *Directors’ Orientation* (what you are now reading — information that every director *must* know) and *Directors’ Topics* (discussions of important topics you likely will deal with as a director).
+- **Directors’ Handbook**  —  This contains a *Directors’ Orientation* (what you are now reading — information that every director *must* know) and *Directors’ Topics* (discussions on important topics you likely will deal with).
 
-- **Committees’ Handbook** — containing charters of each of our committees and those we may appoint from time to time, their objectives, suggested activities and other helpful information. It also includes discussion about getting and keeping committee volunteers.
+- **Committees’ Handbook** — containing charters of each of our committees and those we may appoint from time to time, their objectives, suggested activities and other helpful information. It also includes discussion about recruiting and keeping committee volunteers.
 
 - **Residents’ Handbook**  — containing information every {assn_name} resident should know. We distribute a copy of this document to every resident, both homeowners and renters.
 
 - **Periodic Activities Calendar** — important deadlines and schedules for recurring activities.
 
-- **Policies** — important policies and resolutions that determine how we deal with certain issues. While serving on our Board, when an important new policy or resolution is created, don’t forget to place a copy of it into this section for future reference by you and those who will serve on our Board after you who will use this binder.
+- **Policies** — important policies and resolutions governing how we deal with certain issues. While serving on our Board, when an important new policy or resolution is created, don’t forget to place a copy of it into this section for future reference by you and those who will serve on our Board after you.
 
 - **Articles of Incorporation and Bylaws** — documenting our recognition by the State of {state} as a Non-Profit {ifThen(state === "California", "Mutual Benefit Corporation ", "organization ")} and describing requirements for our meetings, notices and procedures. *Directors should read and be familiar with the Bylaws by the end of their first year on the Board.*
 
@@ -347,7 +361,10 @@ Every Director should be aware of this wealth of management assets — written t
 
 *Let’s build upon what we have rather than keep reinventing the wheel — to keep {assn_name} moving forward rather than in circles. Let’s make constructive use of our written management tools and experience resources.*
 
-___
+![](images-md/divider-decoration-600.png){width=100px}
+
+<hr>
+
 \newpage
 
 # Directors’ Topics{#directors_topics}
@@ -1633,7 +1650,7 @@ Don't berate our {ifThen(!hasText(mg_type, "self"), mg_reference, "Association M
 
 As the *point* person, {ifThen(!hasText(mg_type, "self"), "our " + mg_ref, "the manager")} occasionally may be assailed at a meeting by an irate homeowner. If that happens unfairly, support him or her; don’t leave him or her *hanging*.
 
-Be especially good to our {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} on his or her birthday; give him or her a balloon and a stupid hat.
+Be especially good to our {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} on his or her birthday; give him or her a balloon and a silly hat.
 
 ### Prospective association management company rating form
 
@@ -1641,16 +1658,22 @@ Below is a form that has been used successfully by other homeowners associations
 
 ---
 
-Prospective Association Management Rating Survey
-{formal_name}
+#### Prospective Association Management Rating Survey{.unlisted}  
 
-Management company: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u>
-Association: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u>
-Contact name: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> Phone: <u> </u> <u> </u> <u> </u>
-Survey taken by: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> Date: <u> </u> <u> </u> <u> </u> <u> </u>
+**{formal_name}**
 
-| ** Please rate the following from 1 to 5** | ** Unsatisf** | ** Poor** | ** Average** | **Above Average** | ** Excellent** |
-| --- | --- | --- | --- | --- | --- |
+Date: ![](images-md/line_1px.png){width=150px height=1px style="vertical-align:baseline" .inline-icon}
+
+Management company: ![](images-md/line_1px.png){width=400px height=1px style="vertical-align:baseline" .inline-icon}
+
+Association: ![](images-md/line_1px.png){width=400px height=1px style="vertical-align:baseline" .inline-icon}
+
+Contact name: ![](images-md/line_1px.png){width=400px height=1px style="vertical-align:baseline" .inline-icon}
+
+Survey taken by: ![](images-md/line_1px.png){width=400px height=1px style="vertical-align:baseline" .inline-icon}
+
+| **Please rate the following from 1 to 5** | **Failed** | **Poor** | **Average** | **Above Average** | **Excellent** |
+| :----------- | :--: | :--: | :--: | :--: | :--: |
 | **GENERAL:** | | | | | |
 | Relationship with Board of Directors and members | 1 | 2 | 3 | 4 | 5 |
 | Complaint handling, maintenance | 1 | 2 | 3 | 4 | 5 |
@@ -1673,11 +1696,11 @@ Survey taken by: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> Date: <u> </u> <u>
 | Overall opinion of management company | 1 | 2 | 3 | 4 | 5 |
 | | | | | | |
 | TOTALS: | | | | | |
-| TOTALS: | | | | | |
+| | | | | **GRAND TOTAL:** | |
 
 ---
 
-Specific Questions
+#### Specific Questions{.unlisted}
 
 In your opinion, is your dues schedule adequate to cover your...
 
@@ -1703,7 +1726,7 @@ Full service &nbsp;&nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon
 Interviewer’s overall impression of responder:  
 <br><br>
 
-Other notes:  
+#### Other notes:{.unlisted} 
 <br><br>
 
 [Marker_DirTopics]
