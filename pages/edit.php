@@ -9000,6 +9000,32 @@ setTimeout(() => {
             }
         }
 
+        function estimateSizeKB(content) {
+            if (!content) return 0;
+            try {
+                return Math.round(new TextEncoder().encode(content).length / 1024);
+            } catch (e) {
+                return Math.round(String(content).length / 1024);
+            }
+        }
+
+        function isSideBySideCurrentlyActive(editor) {
+            if (!editor) return false;
+            if (editor.isSideBySideActive && typeof editor.isSideBySideActive === 'function') {
+                try {
+                    return !!editor.isSideBySideActive();
+                } catch (e) {
+                    // fall through to DOM checks
+                }
+            }
+            // DOM fallbacks
+            const toolbar = document.querySelector('.editor-toolbar');
+            if (toolbar && toolbar.classList.contains('side-by-side')) return true;
+            if (document.querySelector('.editor-preview-side')) return true;
+            if (document.querySelector('.editor-preview-active-side')) return true;
+            return false;
+        }
+
         // Load file into editor (similar to how files are opened from file browser)
         async function loadFileIntoEditor(assnID, pathFile) {
             try {
@@ -9046,6 +9072,42 @@ setTimeout(() => {
                     }
 
                     theEditor.setValue(result.content || "");
+
+                    // If file is large, temporarily disable side-by-side to avoid performance issues
+                    const limitKB = parseInt(window.HOA_CONFIG?.sideBySideSizeLimitKB || 50, 10);
+                    const fileSizeKB = result.sizeBytes ? Math.round(result.sizeBytes / 1024) : estimateSizeKB(result.content || "");
+
+                    Logger.debug('Side-by-side size check', {
+                        limitKB,
+                        fileSizeKB,
+                        sizeBytes: result.sizeBytes ?? null,
+                        contentLength: (result.content || "").length
+                    });
+
+                    if (fileSizeKB > limitKB) {
+                        const wasActive = isSideBySideCurrentlyActive(theEditor);
+                        if (typeof Logger !== 'undefined' && Logger.warn) {
+                            Logger.warn('Side-by-side disabled for large file', { limitKB, fileSizeKB, wasActive });
+                        }
+                        if (wasActive && typeof theEditor.toggleSideBySide === 'function') {
+                            theEditor.toggleSideBySide();
+                        }
+
+                        // Persist preference off; user can re-enable manually
+                        localStorage.setItem('editorSideBySide', 'false');
+
+                        if (wasActive) {
+                            if (typeof showAlert === 'function') {
+                                showAlert({
+                                    title: 'Side-by-Side Disabled for Large File',
+                                    message: `Showing the side-by-side appearance pane for files larger than ${limitKB} K can substantially slow performance. This file is approximately ${fileSizeKB} K. Therefore, that pane has been temporarily disabled. While not recommended, you can enable it again by clicking the Side-by-Side toolbar icon.`,
+                                    type: 'warning'
+                                });
+                            } else if (typeof Logger !== 'undefined' && Logger.warn) {
+                                Logger.warn('Side-by-side disabled for large file (no showAlert available)', { limitKB, fileSizeKB });
+                            }
+                        }
+                    }
 
                     // Re-attach change listener
                     if (editorChangeListener) {
@@ -12965,25 +13027,57 @@ setTimeout(() => {
                 // Update file state consistently across all storage locations
                 updateFileState(newCurrentPath, newCurrentFile, newCurrentPathFile);
 
-                // Load content into the editor
-                if (theEditor) {
+                    // Load content into the editor
+                    if (theEditor) {
                     // Detach the listener temporarily
                     if (editorChangeListener) {
                         theEditor.off("change", editorChangeListener);
-                        console.log("Detached change listener.");
+                            Logger.debug("Detached change listener.");
                     } else {
-                        console.warn("editorChangeListener not found for detaching.");
+                            Logger.warn("editorChangeListener not found for detaching.");
                     }
 
                     // Set the image path for relative image URLs
                     theEditor.settings.imagePath = directoryPath;
                     localStorage.setItem("userArea", "docs_factory/userfiles/" + assn_ID + "/"); // Persist user area
-                    console.log(`Set editor image path to: ${directoryPath}`);
+                    Logger.debug(`Set editor image path to: ${directoryPath}`);
 
                     // Apply base path to preview container
                     setEditorBasePath(theEditor, directoryPath);
 
                     theEditor.setValue(result.content || "");
+
+                    // Size-based side-by-side throttle
+                    const limitKB = parseInt(window.HOA_CONFIG?.sideBySideSizeLimitKB || 50, 10);
+                    const fileSizeKB = result.sizeBytes ? Math.round(result.sizeBytes / 1024) : estimateSizeKB(result.content || "");
+                    Logger.debug('Side-by-side size check (openSelectedFile)', {
+                        limitKB,
+                        fileSizeKB,
+                        sizeBytes: result.sizeBytes ?? null,
+                        contentLength: (result.content || "").length
+                    });
+
+                    if (fileSizeKB > limitKB) {
+                        const wasActive = isSideBySideCurrentlyActive(theEditor);
+                        if (typeof Logger !== 'undefined' && Logger.warn) {
+                            Logger.warn('Side-by-side disabled for large file', { limitKB, fileSizeKB, wasActive });
+                        }
+                        if (wasActive && typeof theEditor.toggleSideBySide === 'function') {
+                            theEditor.toggleSideBySide();
+                        }
+                        localStorage.setItem('editorSideBySide', 'false');
+                        if (wasActive) {
+                            if (typeof showAlert === 'function') {
+                                showAlert({
+                                    title: 'Side-by-Side Disabled for Large File',
+                                    message: `Showing the side-by-side appearance pane for files larger than ${limitKB} K can substantially slow performance. This file is approximately ${fileSizeKB} K. Therefore, that pane has been temporarily disabled. While not recommended, you can enable it again by clicking the Side-by-Side toolbar icon.`,
+                                    type: 'warning'
+                                });
+                            } else if (typeof Logger !== 'undefined' && Logger.warn) {
+                                Logger.warn('Side-by-side disabled for large file (no showAlert available)', { limitKB, fileSizeKB });
+                            }
+                        }
+                    }
 
                     // Update DOM display
                     document.getElementById("showCurrentFile").innerHTML = currentFile;

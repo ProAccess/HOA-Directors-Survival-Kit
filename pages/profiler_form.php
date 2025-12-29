@@ -137,6 +137,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             url_path_file_utils: "<?php echo $url_path_file_utils; ?>",
             imageFormats: <?php echo json_encode($imageFormats); ?>,
             editableFormats: <?php echo json_encode($editableFormats); ?>, // Formats that can be edited in the editor
+            sideBySideSizeLimitKB: <?php echo (int)$side_by_side_size_limit; ?>, // Max file size (KB) before auto-disabling side-by-side preview
             // Logging configuration
             debug: <?php echo json_encode($debug); ?>,
             verbose: <?php echo json_encode($verbose ?? false); ?>,

@@ -153,7 +153,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 //chdir($filePath); // Change directory to the file's directory
                 // Return content within a JSON structure
-                echo json_encode(['content' => $content, 'error' => null]);
+                $fileSizeBytes = @filesize($filePath);
+                echo json_encode([
+                    'content' => $content,
+                    'error' => null,
+                    'sizeBytes' => $fileSizeBytes !== false ? $fileSizeBytes : null
+                ]);
             }
         } else {
             http_response_code(404); // Not Found
