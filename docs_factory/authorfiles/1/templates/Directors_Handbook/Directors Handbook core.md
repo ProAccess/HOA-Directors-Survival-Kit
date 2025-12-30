@@ -20,12 +20,16 @@ Please keep your Director’s binder in good order and return it to the Presiden
 
 ### Why it’s important that you read this
 
+![](images-md/Kit case 750 transparent.png){width=40% position=float-right cap_text_style=italic}
+
+Every successful business has documented policies, guidelines, rules and procedures. Without them, it's chaos. Then decline. Then failure. You may regard this handbook and other key documents as your community association *Directors' Survival Kit*.
+
 As with any business, there are many disciplines involved in running a community association, including project management, accounting, construction, horticulture, pest control, government and law. A spectrum of skills is needed — in planning, problem-solving, facilitating, organizing, delegating and motivating, diplomacy, human resources, negotiating and many others. Therefore, this Directors’ Handbook is not intended to be a comprehensive, *everything you need to know* source for successfully managing an association. What it *does* do is provide a cursory, practical orientation for directors and a framework for applying required disciplines and skills.
 
 ### Keeping up with industry developments
 
-![Keeping apprised of developments in the industry via membership in a CID educational organization like this is essential for director fiduciaries.]({edu_org_logo}){position=float-right}
-Membership in an organization serving our common interest development industry is very important. Without that, you and other directors may never be aware of changing legal and HOA industry landscape. Such membership includes a subscription to articles, invitations to seminars and events, and access to a spectrum of publications on specific aspects of community association management. Examples of such organizations include the highly respected {ifThen(zip >= 94000 && zip <= 95500, "ECHO (Educational Community of Homeowners)", "Community Associations Institute (CAI) in Alexandria, Virginia, www.caionline.org")}; there may be other, similar organizations in your area. 
+![Keeping apprised of developments in the industry via membership in a CID educational organization like this is essential for director fiduciaries.]({edu_org_logo}){position=float-right width=35% cap_text_style=italic}
+Membership in an educational organization serving our common interest development industry is essential. Without that, you and other directors may never be aware of changing legal and HOA industry landscape. Such membership includes a subscription to articles, invitations to seminars and events, and access to a spectrum of publications on specific aspects of community association management. {ifThen(valueExists(edu_org_abbrev), "Examples of such organizations include the highly respected " + edu_org_abbrev + ", (" + edu_org + "). There may be other, similar organizations in your area."} 
 
 Support such organizations provide are essential for fiduciaries like yourself, obligated for expert oversight encompassing multiple disciplines. Their periodicals will help you to keep apprised of accepted standards and practices of managing homeowners associations and new laws affecting us. (If you do not start receiving such periodicals soon after joining the Board, ask our {ifThen(!hasText(mg_type, "self"), mg_reference, "Secretary") + " to ensure we remain members and the organization has contact information for our directors.)"}
 
@@ -33,7 +37,7 @@ A tabbed section is included in this Director’s Binder for such material, enti
 
 ### Conflicts in authority
 
-The contents of this document are subordinate to the {docs_abbrev} ({docs_name} ), Bylaws and other governing documents of {formal_name} and codes and ordinances of the City of {city} and laws of the State of {state}. Any inconsistencies between this document and those authorities defer to the latter. Because applicable laws may change, we should have this handbook reviewed annually by our attorney or whenever we plan a substantive change.
+The contents of this document are subordinate to the {docs_abbrev} ({docs_name} ), Bylaws and other governing documents of {formal_name} and codes and ordinances of the City of {city} and laws of the State of {state}. Any inconsistencies between this document and those authorities defer to the latter. Because laws may change, we should have this handbook reviewed every two-to-four years by our attorney or whenever we plan a substantive change.
 
 ### Important notice of reliance
 
@@ -43,7 +47,7 @@ This handbook and these materials are intended to provide benefits of experience
 
 This document was the product of countless hours of meetings, research, writing and review by people with many years of experience in common interest management, including some of your neighbors.
 
-Written by George Markle, [include names of additional contributors from your community here.]
+Written by George Markle, [include names of additional contributors from your community here].
 
 ![](images-md/divider-decoration-600.png){width=100px}
 
@@ -55,7 +59,7 @@ Written by George Markle, [include names of additional contributors from your co
 
 You are about to have a remarkable experience — with opportunities to affect your community in important ways and substantially influence the quality of life at {assn_name}. And you will learn many new things about managing a business, bookkeeping and financial statements, construction, painting, roofing, plumbing, lighting, horticulture, diplomacy, negotiating, dispute resolution, publicity, organizing, delegating, motivating, problem solving, facilitating, …take a breath, there’s more! …regulations, statutes, case law, bits of administrative law relating to common interest developments, local ordinances and how they affect our neighborhood, working with City of {city} officials and, perhaps, other neighborhood associations, projects tracking, planning and management techniques and a host of other areas. It’ll be an adventure you will never forget.
 
-![You may even see politicians in a new light!](images-md/politician.png){width=1.75in position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
+![You may even see politicians in a new light!](images-md/politician.png){width=1.75in position=float-right cap_text_style=italic}
 If you have never before served in *public office,* after a term on our Board you will view government at every level in a new way. (You may even see politicians in a new light!)
 
 Experiencing the *adventure* with other Board members will evolve relationships with them not unlike that of a family. You will share the mix of successes and conflicts, personal and collective victories and defeats in dealing with a spectrum of issues — some challenging, some trivial and quite humorous. In the end, the best memories will remain with you, as will new acquaintances and friendships you will treasure as long as you live at {assn_name}.
@@ -107,7 +111,9 @@ We spend most of our time managing the internal factors: our assets and living e
 
 Our assets include physical assets like {ifThen(valueExists(streets), pluralize(streets, "street") + ", ")} {ifThen(valueExists(streets), " curbs, ") + "sidewalks, "}{conditionalPlural(driveways, 2, "driveway", ", ")}{conditionalPlural(parking_lots, 2, "parking area", ", ")}{ifThen(assn_type !== "Planned Development", "buildings, ")}{conditionalPlural(pools, 2, "pool", ", ")}{conditionalPlural(tennis_courts, 2, "tennis court", ", ")}{conditionalPlural(hot_tubs, 2, "hot tub", ", ")}{conditionalPlural(clubhouses > 0, 2, clubhouse_ref, ", ")}exterior lighting, children’s play equipment, trees and landscaping and other physical assets. Assets also include operating and reserve funds in bank savings and checking accounts and in Certificates of Deposit (CD’s).
 
-To help us to *keep score* in managing our assets, we use a budget to track income and expenses, assets and liabilities. We develop our budget beginning in {month_budget_start}, and approve and mail it to homeowners in {month_budget_due}. In preparing the budget, we estimate next year’s expenses. We also estimate remaining life for our physical assets and update our projections of their eventual replacement costs. This helps us to determine how much money must be set aside that year for reserves for future repair and replacement. Once we’ve estimated next year’s expenses and contributions to reserves, we can calculate dues.
+![](images-md/hoa-finances-homes-piggybank.jpg){width=45% position=float-left cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=italic cap_label_style=plain}
+
+To help us *keep score* in managing our assets, we use a budget to track income and expenses, assets and liabilities. We develop our budget beginning in {month_budget_start}, and approve and mail it to homeowners in {month_budget_due}. In preparing the budget, we estimate next year’s expenses. We also estimate remaining life for our physical assets and update our projections of their eventual replacement costs. This helps us to determine how much money must be set aside that year for reserves for future repair and replacement. Once we’ve estimated next year’s expenses and contributions to reserves, we can calculate dues.
 
 At each Board meeting, we make decisions affecting maintenance of physical assets such as painting, sealing, cleaning, repairs and landscape maintenance. We also decide about funds transfers and CD investments and terms. To help us to stay on track, we review our financial condition; we look at our latest income statement, which describes our income and expenses, and our balance sheet, which describes the state of our assets and liabilities. Our treasurer {ifThen(!hasText(mg_type, "self"), "or " + mg_reference, "")} reports on our condition described in those financial documents relative to our budget.
 
@@ -119,6 +125,7 @@ We create and enforce rules to protect members’ interests and rights to quiet 
 
 We have a class of rules relating to architectural control that protect us from the impact that uncontrolled exterior changes could have on our property values. Our {arc_name} oversees the process by which homeowners wishing to construct improvements apply to that committee for approval. The Board may be involved should it be asked to grant a variance (exception) for an application that has been rejected by the committee or when considering an amendment to our architectural standards.
 
+![Neighborhood events provide numerous benefits!](images-md/neighborhood-picnic.png){position=float-right width=45%}
 Occasional social events, such as a summer picnic, holiday social, and the social we have following our Annual Meeting, provide a number of dividends. Homeowners tend to feel more responsible to neighbors they have met and know personally. This may mean fewer conflicts and more cooperation — neighbor-to-neighbor and neighbor-to-association. Knowing each other also helps us to be aware of good candidates to tap for future Boards, committees and special projects.
 
 ### Managing external factors
@@ -133,14 +140,15 @@ As a member of our Board of Directors you will operate in a complex and interest
 
 ### The business environment
 
-Let’s face it — few Board and Committee members are experienced business managers. Sometimes there is a tendency for new Board and Committee members to manage our collective affairs as they manage their personal affairs. But the variety and complexity and nature of issues are different and the liability environment and fiduciary responsibilities require a different approach.
+Let’s face it — few Board and Committee members are experienced business managers. Sometimes there is a tendency for new Board and Committee members to manage our collective affairs as they manage their personal affairs. But the variety and complexity and nature of issues are different and the liability environment and fiduciary responsibilities require a very different approach.
 
-As a business, we are expected to apply generally accepted business practices and to comply with accepted standards and practices of the common interest community association management field. Trying to ensure that we have at least one or more members with business management experience and demonstrated skills on our Board of Directors can help greatly. Learning about managing a homeowners association by reading your {ifThen(zip >= 94000 && zip <= 95500, "ECHO newsletters", "CAI newsletters and magazine")} will also help you to fulfill your obligations.
+As a business, we are expected to apply generally accepted business practices and to comply with accepted standards and practices of the common interest community association management field. Trying to ensure that we have at least one or more members with business management experience and demonstrated skills on our Board of Directors can help greatly. Learning about managing a homeowners association by reading your {ifThen(valueExists(edu_org_abbrev),  edu_org_abbrev, "HOA industry")} magazines will also help you to fulfill your due diligence obligations.
 
 ### The legal environment
 
 #### We are not a neighborhood club
 
+![HOAs are highly regulated.](images-md/hammer-and-gavel-600.jpg){width=35% position=float-left cap_text_style=italic}
 As you probably already have learned, our Board is not simply a group of neighbors getting together to make decisions about their neighborhood as neighbors sometimes do in a social context. A homeowners association is a legal construct and almost everything we do as a Board is driven by or affected by our Bylaws, {docs_abbrev}, rules, policies, {state} statutes, case law and recognized standards and practices of the common interest community association management industry.
 
 Inherent in our roles as directors is the reconciling of the familiar social context of friendships with neighbors, with the less familiar requirements of our duties to uniformly apply rules, standards and prescribed procedures that affect our neighbors. Some methods we use to do this are described below under *The Social Environment*.
@@ -149,6 +157,7 @@ Inherent in our roles as directors is the reconciling of the familiar social con
 
 Though we strive to apply proven standards and practices of prudent business management, there are important differences between how we may operate vs. the way many other types of businesses may operate.
 
+![We are a hybrid of a corporation and a government.](images-md/Law book collection.png){width=35%  position=float-right cap_text_style=italic}
 {ifThen(state === "California", "Although we are a Non-Profit, Mutual-Benefit *Corporation*, it is imperative we understand the legislature intended we be operated as a *mini-government*. A California Appeals Court and the California Supreme Court have determined homeowners associations are *quasi-governments,* like small, democratic, municipal governments with mandated transparency and freedom of speech.\n\nThis is very different from most *businesses* and the legislature provided separate Corporations Code and Civil Code to ensure this difference. For example, some policies frequently employed by businesses that tightly control information to protect the Board’s and organization’s *image* to its stockholders and public would be illegal for us. Should a homeowners association Board impose some such restrictions, it may, in effect, inhibit the valid exercise of the constitutional rights of freedom of speech in connection with a public issue and violate provisions of the Davis Sterling Act mandating openness and transparency. Should the Board make decisions by e-mail or otherwise deliberate on issues without a proper meeting with notice, this too may violate the Open Meeting Act other businesses aren’t subject to.", "Although we are a Non-Profit business, it is imperative we understand we are also a *mini-government*, like a small, democratic, municipal government with mandated transparency and freedom of speech.\n\nThis is very different from most corporations and the legislature has passed laws to ensure this difference. For example, some policies frequently employed by businesses that tightly control information to protect the Board’s and organization’s *image* to its stockholders and public would be illegal for us. Should a homeowners association Board impose some such restrictions, it may, in effect, inhibit the valid exercise of the constitutional rights of freedom of speech in connection with a public issue and violate statutes mandating openness and transparency. Should the Board make decisions by e-mail or otherwise deliberate on issues without a proper meeting with notice, this too may violate transparency laws.")}
 
 Our business/government hybrid manifests a complex environment, making a relationship with an attorney specializing in common interest law particularly important.
@@ -212,8 +221,9 @@ Yes, the association does have considerable powers to make decisions and to enfo
 
 We can educate our members about rights and obligations with emphasis on the *why’s* rather than simply on the *what’s.* By helping our members to understand that our Bylaws and {docs_abbrev} are tools to balance individual and collective interests — that help us and protect us, rather than unnecessarily burden, restrict and control us — we can often gain their cooperation.
 
-We can educate through
-our newsletter.
+We can educate our members through
+
+- our newsletter.
 - our website.
 - our Residents’ Handbook.
 - notices and letters.
@@ -245,6 +255,7 @@ Recognition and Thanks are the only currencies we have. *Ensure plenty is paid.*
 Although makeup of our Board and committees may change somewhat after every year’s {month_annual_meeting} election, our Association’s business is ongoing. Projects are in various stages of progress. New directors should be prepared to take up business initiated by previous participants and departing Board members must plan for continuity when they themselves leave.
 
 For one to be a productive Board member from the outset, one should
+
 - attend *at least* a few Board meetings *before * being seated to become oriented to the issues being dealt with and how we operate.
 - review the Board minutes for the previous year.
 - attend at least a couple of neighborhood walk-throughs. (Ask the President about the schedule of walk-throughs.) You will learn more about the physical assets that you will be responsible for managing.

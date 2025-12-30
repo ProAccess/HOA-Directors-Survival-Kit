@@ -11,10 +11,6 @@ ___
 
 ### This is a customized draft of {pub_title}
 
-<!-- Note, 'Test & Debug' shows only images, without effects of captioning, sizes or positioning -->
-
-![](images-md/Kit case 750 transparent.png){width=40% position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
-
  Because each community is unique, it is impossible to anticipate certain highly specific requirements when developing an intelligent automated document generation scheme. Although information provided about {assn_name} enabled substantial customizing in the generation process, this material should not be regarded as complete and in final form. Rather, this is a ***starter*** draft---ready for your volunteer association members to review, then further optimize for your association. Your Board may wish to designate an editor to make such changes.
 
 #### Appoint an editor
