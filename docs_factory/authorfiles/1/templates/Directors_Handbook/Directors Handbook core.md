@@ -29,7 +29,7 @@ As with any business, there are many disciplines involved in running a community
 ### Keeping up with industry developments
 
 ![Keeping apprised of developments in the industry via membership in a CID educational organization like this is essential for director fiduciaries.]({edu_org_logo}){position=float-right width=35% cap_text_style=italic}
-Membership in an educational organization serving our common interest development industry is essential. Without that, you and other directors may never be aware of changing legal and HOA industry landscape. Such membership includes a subscription to articles, invitations to seminars and events, and access to a spectrum of publications on specific aspects of community association management. {ifThen(valueExists(edu_org_abbrev), "Examples of such organizations include the highly respected " + edu_org_abbrev + ", (" + edu_org + "). There may be other, similar organizations in your area."} 
+Membership in an educational organization serving our common interest development industry is essential. Without that, you and other directors may never be aware of changing legal and HOA industry landscape. Such membership includes a subscription to articles, invitations to seminars and events, and access to a spectrum of publications on specific aspects of community association management. {ifThen(valueExists(edu_org_abbrev), "Examples of such organizations include the highly respected " + edu_org_abbrev + ", (" + edu_org + "). There may be other, similar organizations in your area.")} 
 
 Support such organizations provide are essential for fiduciaries like yourself, obligated for expert oversight encompassing multiple disciplines. Their periodicals will help you to keep apprised of accepted standards and practices of managing homeowners associations and new laws affecting us. (If you do not start receiving such periodicals soon after joining the Board, ask our {ifThen(!hasText(mg_type, "self"), mg_reference, "Secretary") + " to ensure we remain members and the organization has contact information for our directors.)"}
 
@@ -132,30 +132,30 @@ Occasional social events, such as a summer picnic, holiday social, and the socia
 
 As a Board member, please keep your eyes and ears open for issues outside of our development that may affect our property values and alert other Board members so that we can consider participation. Occasionally, we even ally ourselves with one or more neighboring homeowners associations to combine our numbers and amplify our influence with the City or other authority. Keep an eye on city council agenda items that might affect your association.
 
-Another major common interest we can affect is the legal environment we operate in. By supporting associations such as {ifThen(zip >= 94000 && zip <= 95500, "the Executive Council of Home Owners (ECHO), based in San Jose, California", "Community Associations Institute, (CAI) in Alexandria Virginia")}, we can influence laws that are passed affecting us. Interested volunteers can work with other members in writing letters to elected representatives in government and contacting other members or preparing testimony for state legislature hearings.
+We can also affect our legal environment. By supporting HOA educational organizations {ifThen(valueExists(edu_org_abbrev),  "such as " + edu_org_abbrev + " (" + edu_org + ")", "in our area,")}, we can influence laws affecting us. And interested volunteers may contact our elected representatives.
 
 ## The environment
 
-As a member of our Board of Directors you will operate in a complex and interesting environment with business, legal and social aspects.
+As a member of our Board of Directors you will operate in a complex and interesting environment with business, legal, political and social aspects.
 
 ### The business environment
 
-Let’s face it — few Board and Committee members are experienced business managers. Sometimes there is a tendency for new Board and Committee members to manage our collective affairs as they manage their personal affairs. But the variety and complexity and nature of issues are different and the liability environment and fiduciary responsibilities require a very different approach.
+Unlike most other businesses, few HOA Board and Committee members are experienced business managers. Therefore, there can be a tendency for new directors to manage our collective affairs as they manage their personal affairs. But the variety and complexity and nature of issues are different and the legal environment and fiduciary responsibilities require a very different approach.
 
-As a business, we are expected to apply generally accepted business practices and to comply with accepted standards and practices of the common interest community association management field. Trying to ensure that we have at least one or more members with business management experience and demonstrated skills on our Board of Directors can help greatly. Learning about managing a homeowners association by reading your {ifThen(valueExists(edu_org_abbrev),  edu_org_abbrev, "HOA industry")} magazines will also help you to fulfill your due diligence obligations.
+As a business, we are expected to apply generally accepted business practices and to comply with accepted standards and practices of the common interest community association management field. Having at least one or more members with business management experience and demonstrated skills on our Board can help greatly. Learning about managing a homeowners association by reading your {ifThen(valueExists(edu_org_abbrev),  edu_org_abbrev, "HOA industry")} periodicals will also be of great help.
 
 ### The legal environment
 
-#### We are not a neighborhood club
+#### We are not a *neighborhood club*
 
 ![HOAs are highly regulated.](images-md/hammer-and-gavel-600.jpg){width=35% position=float-left cap_text_style=italic}
-As you probably already have learned, our Board is not simply a group of neighbors getting together to make decisions about their neighborhood as neighbors sometimes do in a social context. A homeowners association is a legal construct and almost everything we do as a Board is driven by or affected by our Bylaws, {docs_abbrev}, rules, policies, {state} statutes, case law and recognized standards and practices of the common interest community association management industry.
+Our Board is not simply a group of neighbors getting together to make decisions about their neighborhood as neighbors sometimes do in a social context. A homeowners association is a legal construct and almost everything we do as a Board is driven by or affected by our Bylaws, {docs_abbrev}, rules, policies, {state} statutes, case law and recognized standards and practices of the common interest community association management industry.
 
 Inherent in our roles as directors is the reconciling of the familiar social context of friendships with neighbors, with the less familiar requirements of our duties to uniformly apply rules, standards and prescribed procedures that affect our neighbors. Some methods we use to do this are described below under *The Social Environment*.
 
 #### We’re a hybrid of both a *Government* and a *Corporation*
 
-Though we strive to apply proven standards and practices of prudent business management, there are important differences between how we may operate vs. the way many other types of businesses may operate.
+There are important differences between how we may operate vs. the way many other types of businesses may operate.
 
 ![We are a hybrid of a corporation and a government.](images-md/Law book collection.png){width=35%  position=float-right cap_text_style=italic}
 {ifThen(state === "California", "Although we are a Non-Profit, Mutual-Benefit *Corporation*, it is imperative we understand the legislature intended we be operated as a *mini-government*. A California Appeals Court and the California Supreme Court have determined homeowners associations are *quasi-governments,* like small, democratic, municipal governments with mandated transparency and freedom of speech.\n\nThis is very different from most *businesses* and the legislature provided separate Corporations Code and Civil Code to ensure this difference. For example, some policies frequently employed by businesses that tightly control information to protect the Board’s and organization’s *image* to its stockholders and public would be illegal for us. Should a homeowners association Board impose some such restrictions, it may, in effect, inhibit the valid exercise of the constitutional rights of freedom of speech in connection with a public issue and violate provisions of the Davis Sterling Act mandating openness and transparency. Should the Board make decisions by e-mail or otherwise deliberate on issues without a proper meeting with notice, this too may violate the Open Meeting Act other businesses aren’t subject to.", "Although we are a Non-Profit business, it is imperative we understand we are also a *mini-government*, like a small, democratic, municipal government with mandated transparency and freedom of speech.\n\nThis is very different from most corporations and the legislature has passed laws to ensure this difference. For example, some policies frequently employed by businesses that tightly control information to protect the Board’s and organization’s *image* to its stockholders and public would be illegal for us. Should a homeowners association Board impose some such restrictions, it may, in effect, inhibit the valid exercise of the constitutional rights of freedom of speech in connection with a public issue and violate statutes mandating openness and transparency. Should the Board make decisions by e-mail or otherwise deliberate on issues without a proper meeting with notice, this too may violate transparency laws.")}
@@ -1002,12 +1002,14 @@ Annual Meeting
 - Enter your name, address and signature on the mailing envelope to qualify your ballot for counting.
 - Either mail the enclosed mailing envelope at least five days before the meeting or hand-deliver to the Election Inspector before ballots are counted at the meeting.
 
+
+
 **I/We hereby cast our [Number of openings] votes for Board of Directors candidates as follows:**
 
 | | **Number of votes** | | **Candidate** |
-| --- | --- | --- | --- |
+| :--- | ---- | --- | ---------------------- |
 | | | | |
-| | | | [ Pre-announced candidate name ] |
+| | | | [ <ul>Pre-announced candidate name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</ul> ] |
 | | | | [Pre-announced candidate name] |
 | | | | [Pre-announced candidate name] |
 | | | | Write-in: |
@@ -1015,13 +1017,15 @@ Annual Meeting
 | | | | Write-in: |
 | **Total** | | | Total must not be more than [number of Board openings this election] |
 | **Total** | | | Total must not be more than [number of Board openings this election] |
+
+___
 
 **I/We hereby cast our votes for issues as follows:**
 
 | **Issues** | | |
-| --- | --- | --- |
-| [Issue 1 description ] | Yes | No |
-| [Issue 1 description ] | Yes | No |
+| ------------ | --- | --- |
+| [Issue 1 description ] |  ![](images-md/Checkbox-24.png) Yes |  ![](images-md/Checkbox-24.png) No |
+| [Issue 1 description ] |  ![](images-md/Checkbox-24.png) Yes |  ![](images-md/Checkbox-24.png) No |
 
 Seal your ballot within the envelope marked *Ballot*. Either return in the enclosed mailing envelope or hand-deliver to the Election Inspector at the Annual Meeting. *It must be received before the polls are closed at the Annual Meeting to be counted.*
 
@@ -1712,11 +1716,11 @@ Survey taken by: ![](images-md/line_1px.png){width=400px height=1px style="verti
 
 In your opinion, is your dues schedule adequate to cover your...
 
-Operating and maintenance costs? &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/Checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp; Reserves for replacement? &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/Checkbox-24.png){width=12px .inline-icon} No
+Operating and maintenance costs? &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp; Reserves for replacement? &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/checkbox-24.png){width=12px .inline-icon} No
 
-In your opinion, are the grounds and common area maintained in such condition as to enhance the value of your home?  &nbsp;&nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} No
+In your opinion, are the grounds and common area maintained in such condition as to enhance the value of your home?  &nbsp;&nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No
 
-Would you favor renewal of their contract at the expiration of its current term?  &nbsp;&nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} No
+Would you favor renewal of their contract at the expiration of its current term?  &nbsp;&nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No
 
 In your opinion, what are the strongest points of the Management Company?  
 <br><br>
@@ -1727,7 +1731,7 @@ In your opinion, what are the weakest points of the Management Company?
 Scope of services provided:  
 <br><br>
 
-Full service &nbsp;&nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp;  Take meeting minutes &nbsp;&nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp;  Full accounting services &nbsp;&nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp;  Landscape maintenance &nbsp;&nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp;  Common area maintenance &nbsp;&nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp; 
+Full service &nbsp;&nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp;  Take meeting minutes &nbsp;&nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp;  Full accounting services &nbsp;&nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp;  Landscape maintenance &nbsp;&nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp;  Common area maintenance &nbsp;&nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp; 
 
 “Thank you very much for taking the time to help us with our survey. If we can ever help you in a similar way, please don’t hesitate to contact me.”
 

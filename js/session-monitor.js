@@ -46,6 +46,7 @@ class SessionMonitor {
 
         // Periodic server-side session validation to catch expired sessions even without user clicks
         this.serverIntervalId = setInterval(() => {
+            this.lastKeepAlive = Date.now();
             this.checkServerSession();
         }, this.serverCheckInterval);
     }
@@ -58,6 +59,11 @@ class SessionMonitor {
             document.addEventListener(event, () => {
                 this.lastActivity = Date.now();
                 this.warningShown = false;
+                // Opportunistic keep-alive: if it has been a while since last server ping, refresh
+                if (!this.lastKeepAlive || (Date.now() - this.lastKeepAlive) > this.serverCheckInterval) {
+                    this.lastKeepAlive = Date.now();
+                    this.checkServerSession();
+                }
             }, true);
         });
     }
@@ -98,11 +104,19 @@ class SessionMonitor {
                 this.logout();
                 return false;
             }
+            // Successful ping counts as activity; reset timer and warning state
+            this.lastActivity = Date.now();
+            this.warningShown = false;
             return true;
         } catch (error) {
-            console.error('Session check failed:', error);
-            // On error, assume session expired for security
-            this.logout();
+            console.warn('Session check failed, will retry soon:', error?.message || error);
+            // Gracefully retry instead of logging out immediately on transient errors
+            if (!this.retryTimer) {
+                this.retryTimer = setTimeout(() => {
+                    this.retryTimer = null;
+                    this.checkServerSession();
+                }, 30000); // retry in 30s
+            }
             return false;
         }
     }

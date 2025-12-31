@@ -1313,7 +1313,7 @@ if (!isset($imageFormats)) {
                 if (!window.theEditor || !window.theEditor.codemirror) return;
                 const cm = window.theEditor.codemirror;
                 const raw = localStorage.getItem(getEditorViewStateKey());
-                if (!raw) return;
+                if (!raw) return false;
                 const state = JSON.parse(raw);
                 if (state.cursor && typeof state.cursor.line === 'number' && typeof state.cursor.ch === 'number') {
                     cm.setCursor(state.cursor);
@@ -1322,8 +1322,10 @@ if (!isset($imageFormats)) {
                     cm.scrollTo(state.scroll.left || 0, state.scroll.top);
                 }
                 cm.focus();
+                return true;
             } catch (e) {
                 Logger.debug('restoreEditorViewState failed:', e.message);
+                return false;
             }
         }
 
@@ -2815,8 +2817,13 @@ codeMirror.on("change", editorChangeListener);
 
                 updateMainDropdownMenuItems();
 
-                // Ensure cursor is at the top of the document and editor is properly focused
-                if (theEditor && theEditor.codemirror) {
+                // Prefer restoring previous view state; fallback to top if none
+                let restoredView = false;
+                if (typeof restoreEditorViewState === 'function') {
+                    restoredView = restoreEditorViewState() === true;
+                }
+
+                if (!restoredView && theEditor && theEditor.codemirror) {
                     const cm = theEditor.codemirror;
                     cm.setCursor(0, 0);
                     cm.scrollTo(0, 0);
@@ -4891,6 +4898,19 @@ setTimeout(() => {
                 newFile: newFile,
                 newPathFile: newPathFile
             });
+
+            // Normalize path to always include area segment (templates/ or documents/)
+            try {
+                const segment = getCurrentAreaSegment();
+                if (newPath && !newPath.startsWith(segment)) {
+                    newPath = segment + (newPath.startsWith('/') ? newPath.substring(1) : newPath);
+                }
+                if (newPathFile && !newPathFile.startsWith(segment)) {
+                    newPathFile = segment + (newPathFile.startsWith('/') ? newPathFile.substring(1) : newPathFile);
+                }
+            } catch (e) {
+                Logger.debug('Path normalization skipped:', e.message);
+            }
 
             try {
                 // Update global variables
@@ -10415,19 +10435,25 @@ setTimeout(() => {
             // 2. Last browsed directory from localStorage
             // 3. Current area segment as fallback
             let initialPath = '';
+            const areaSegment = getCurrentAreaSegment();
             
             if (currentPathFile && currentPathFile.includes('/')) {
                 // If we have a current file open, use its directory
                 const fileDirectory = currentPathFile.substring(0, currentPathFile.lastIndexOf('/') + 1);
-                if (fileDirectory.startsWith(getCurrentAreaSegment())) {
+                if (fileDirectory.startsWith(areaSegment)) {
                     initialPath = fileDirectory;
-                    Logger.debug('Using current file directory for file browser:', initialPath);
+                } else {
+                    initialPath = areaSegment + (fileDirectory.startsWith('/') ? fileDirectory.substring(1) : fileDirectory);
                 }
+                Logger.debug('Using current file directory for file browser:', initialPath);
             }
             
             // If no file is open, use last browsed directory from localStorage
             if (!initialPath) {
-                initialPath = localStorage.getItem("currentPath") || getCurrentAreaSegment();
+                initialPath = localStorage.getItem("currentPath") || areaSegment;
+                if (initialPath && !initialPath.startsWith(areaSegment)) {
+                    initialPath = areaSegment + (initialPath.startsWith('/') ? initialPath.substring(1) : initialPath);
+                }
                 Logger.debug('Using last browsed directory for file browser:', initialPath);
             }
             
@@ -21055,6 +21081,19 @@ You can test various expressions:
                                 console.log("✅ Test & Debug panel removed");
                             } else {
                                 console.warn("⚠️ Test & Debug panel not found - may already be removed");
+                            }
+
+                            // Restore editor scroll position to where user initiated Test & Debug
+                            try {
+                                const cm = window.theEditor && window.theEditor.codemirror;
+                                if (cm && window._testDebugScroll && typeof cm.scrollTo === 'function') {
+                                    const { left, top } = window._testDebugScroll;
+                                    cm.scrollTo(left || 0, top || 0);
+                                    cm.focus();
+                                }
+                                delete window._testDebugScroll;
+                            } catch (restoreErr) {
+                                console.warn('⚠️ Unable to restore editor scroll after Apply Fix completion:', restoreErr);
                             }
                             
                             // Cleanup template test files

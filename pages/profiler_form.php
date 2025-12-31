@@ -5245,6 +5245,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 }, 100); // Small delay to ensure DOM is ready and visible
             }
 
+            // Restore editor scroll/cursor when returning to Edit tab
+            if (activity === 'edit' && typeof restoreEditorViewState === 'function') {
+                setTimeout(() => {
+                    restoreEditorViewState();
+                }, 250);
+            }
+
             if (activity === 'publish' && typeof onPublishTabActivated === 'function') {
                 onPublishTabActivated();
             }

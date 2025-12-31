@@ -81,7 +81,7 @@ author_complete: ''
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: html
+preferred_format: pdf
 ---
 
 
@@ -138,14 +138,14 @@ Please keep your Director’s binder in good order and return it to the Presiden
 ### Why it’s important that you read this
 
 ![](images-md/Kit case 750 transparent.png){width=40% position=float-right cap_text_style=italic}
-Every successful business has documented policies, guidelines, rules and procedures. Without them, it's chaos. You may regard this handbook and other key documents as your community association *Directors' Survival Kit*.
+Every successful business has documented policies, guidelines, rules and procedures. Without them, it's chaos. Then decline. Then failure. You may regard this handbook and other key documents as your community association *Directors' Survival Kit*.
 
 As with any business, there are many disciplines involved in running a community association, including project management, accounting, construction, horticulture, pest control, government and law. A spectrum of skills is needed — in planning, problem-solving, facilitating, organizing, delegating and motivating, diplomacy, human resources, negotiating and many others. Therefore, this Directors’ Handbook is not intended to be a comprehensive, *everything you need to know* source for successfully managing an association. What it *does* do is provide a cursory, practical orientation for directors and a framework for applying required disciplines and skills.
 
 ### Keeping up with industry developments
 
 ![Keeping apprised of developments in the industry via membership in a CID educational organization like this is essential for director fiduciaries.](images-md/logo-CAI.png){position=float-right width=35% cap_text_style=italic}
-Membership in an organization serving our common interest development industry is very important. Without that, you and other directors may never be aware of changing legal and HOA industry landscape. Such membership includes a subscription to articles, invitations to seminars and events, and access to a spectrum of publications on specific aspects of community association management. Examples of such organizations include the highly respected Community Associations Institute (CAI) in Alexandria, Virginia, www.caionline.org; there may be other, similar organizations in your area. 
+Membership in an educational organization serving our common interest development industry is essential. Without that, you and other directors may never be aware of changing legal and HOA industry landscape. Such membership includes a subscription to articles, invitations to seminars and events, and access to a spectrum of publications on specific aspects of community association management. Examples of such organizations include the highly respected CAI, (Community Associations Institute). There may be other, similar organizations in your area. 
 
 Support such organizations provide are essential for fiduciaries like yourself, obligated for expert oversight encompassing multiple disciplines. Their periodicals will help you to keep apprised of accepted standards and practices of managing homeowners associations and new laws affecting us. (If you do not start receiving such periodicals soon after joining the Board, ask our Community Manager to ensure we remain members and the organization has contact information for our directors.)
 
@@ -153,7 +153,7 @@ A tabbed section is included in this Director’s Binder for such material, enti
 
 ### Conflicts in authority
 
-The contents of this document are subordinate to the CC&Rs (Covenants, Conditions and Restrictions ), Bylaws and other governing documents of Redwood Acres Homeowners Association and codes and ordinances of the City of Mountain View and laws of the State of California. Any inconsistencies between this document and those authorities defer to the latter. Because applicable laws may change, we should have this handbook reviewed annually by our attorney or whenever we plan a substantive change.
+The contents of this document are subordinate to the CC&Rs (Covenants, Conditions and Restrictions ), Bylaws and other governing documents of Redwood Acres Homeowners Association and codes and ordinances of the City of Mountain View and laws of the State of California. Any inconsistencies between this document and those authorities defer to the latter. Because laws may change, we should have this handbook reviewed every two-to-four years by our attorney or whenever we plan a substantive change.
 
 ### Important notice of reliance
 
@@ -163,7 +163,7 @@ This handbook and these materials are intended to provide benefits of experience
 
 This document was the product of countless hours of meetings, research, writing and review by people with many years of experience in common interest management, including some of your neighbors.
 
-Written by George Markle, [include names of additional contributors from your community here.]
+Written by George Markle, [include names of additional contributors from your community here].
 
 ![](images-md/divider-decoration-600.png){width=100px}
 
@@ -227,8 +227,8 @@ We spend most of our time managing the internal factors: our assets and living e
 
 Our assets include physical assets like street,   curbs, sidewalks, buildings, exterior lighting, children’s play equipment, trees and landscaping and other physical assets. Assets also include operating and reserve funds in bank savings and checking accounts and in Certificates of Deposit (CD’s).
 
-![](images-md/hoa-finances-homes-piggybank.jpg){width=35% position=float-left cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=italic cap_label_style=plain}
-To help us to *keep score* in managing our assets, we use a budget to track income and expenses, assets and liabilities. We develop our budget beginning in September, and approve and mail it to homeowners in November. In preparing the budget, we estimate next year’s expenses. We also estimate remaining life for our physical assets and update our projections of their eventual replacement costs. This helps us to determine how much money must be set aside that year for reserves for future repair and replacement. Once we’ve estimated next year’s expenses and contributions to reserves, we can calculate dues.
+![](images-md/hoa-finances-homes-piggybank.jpg){width=45% position=float-left cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=italic cap_label_style=plain}
+To help us *keep score* in managing our assets, we use a budget to track income and expenses, assets and liabilities. We develop our budget beginning in September, and approve and mail it to homeowners in November. In preparing the budget, we estimate next year’s expenses. We also estimate remaining life for our physical assets and update our projections of their eventual replacement costs. This helps us to determine how much money must be set aside that year for reserves for future repair and replacement. Once we’ve estimated next year’s expenses and contributions to reserves, we can calculate dues.
 
 At each Board meeting, we make decisions affecting maintenance of physical assets such as painting, sealing, cleaning, repairs and landscape maintenance. We also decide about funds transfers and CD investments and terms. To help us to stay on track, we review our financial condition; we look at our latest income statement, which describes our income and expenses, and our balance sheet, which describes the state of our assets and liabilities. Our treasurer or Community Manager reports on our condition described in those financial documents relative to our budget.
 
@@ -240,37 +240,37 @@ We create and enforce rules to protect members’ interests and rights to quiet 
 
 We have a class of rules relating to architectural control that protect us from the impact that uncontrolled exterior changes could have on our property values. Our Architectural Committee oversees the process by which homeowners wishing to construct improvements apply to that committee for approval. The Board may be involved should it be asked to grant a variance (exception) for an application that has been rejected by the committee or when considering an amendment to our architectural standards.
 
-![Neighborhood events provide numerous benefits!](images-md/neighborhood-picnic.png){position=float-left width=35%}
+![Neighborhood events provide numerous benefits!](images-md/neighborhood-picnic.png){position=float-right width=45%}
 Occasional social events, such as a summer picnic, holiday social, and the social we have following our Annual Meeting, provide a number of dividends. Homeowners tend to feel more responsible to neighbors they have met and know personally. This may mean fewer conflicts and more cooperation — neighbor-to-neighbor and neighbor-to-association. Knowing each other also helps us to be aware of good candidates to tap for future Boards, committees and special projects.
 
 ### Managing external factors
 
 As a Board member, please keep your eyes and ears open for issues outside of our development that may affect our property values and alert other Board members so that we can consider participation. Occasionally, we even ally ourselves with one or more neighboring homeowners associations to combine our numbers and amplify our influence with the City or other authority. Keep an eye on city council agenda items that might affect your association.
 
-Another major common interest we can affect is the legal environment we operate in. By supporting associations such as Community Associations Institute, (CAI) in Alexandria Virginia, we can influence laws that are passed affecting us. Interested volunteers can work with other members in writing letters to elected representatives in government and contacting other members or preparing testimony for state legislature hearings.
+We can also affect our legal environment. By supporting HOA educational organizations such as CAI (Community Associations Institute), we can influence laws affecting us. And interested volunteers may contact our elected representatives.
 
 ## The environment
 
-As a member of our Board of Directors you will operate in a complex and interesting environment with business, legal and social aspects.
+As a member of our Board of Directors you will operate in a complex and interesting environment with business, legal, political and social aspects.
 
 ### The business environment
 
-Let’s face it — few Board and Committee members are experienced business managers. Sometimes there is a tendency for new Board and Committee members to manage our collective affairs as they manage their personal affairs. But the variety and complexity and nature of issues are different and the liability environment and fiduciary responsibilities require a very different approach.
+Unlike most other businesses, few HOA Board and Committee members are experienced business managers. Therefore, there can be a tendency for new directors to manage our collective affairs as they manage their personal affairs. But the variety and complexity and nature of issues are different and the legal environment and fiduciary responsibilities require a very different approach.
 
-As a business, we are expected to apply generally accepted business practices and to comply with accepted standards and practices of the common interest community association management field. Trying to ensure that we have at least one or more members with business management experience and demonstrated skills on our Board of Directors can help greatly. Learning about managing a homeowners association by reading your CAI magazines will also help you to fulfill your due diligence obligations.
+As a business, we are expected to apply generally accepted business practices and to comply with accepted standards and practices of the common interest community association management field. Having at least one or more members with business management experience and demonstrated skills on our Board can help greatly. Learning about managing a homeowners association by reading your CAI periodicals will also be of great help.
 
 ### The legal environment
 
-#### We are not a neighborhood club
+#### We are not a *neighborhood club*
 
 ![HOAs are highly regulated.](images-md/hammer-and-gavel-600.jpg){width=35% position=float-left cap_text_style=italic}
-As you probably already have learned, our Board is not simply a group of neighbors getting together to make decisions about their neighborhood as neighbors sometimes do in a social context. A homeowners association is a legal construct and almost everything we do as a Board is driven by or affected by our Bylaws, CC&Rs, rules, policies, California statutes, case law and recognized standards and practices of the common interest community association management industry.
+Our Board is not simply a group of neighbors getting together to make decisions about their neighborhood as neighbors sometimes do in a social context. A homeowners association is a legal construct and almost everything we do as a Board is driven by or affected by our Bylaws, CC&Rs, rules, policies, California statutes, case law and recognized standards and practices of the common interest community association management industry.
 
 Inherent in our roles as directors is the reconciling of the familiar social context of friendships with neighbors, with the less familiar requirements of our duties to uniformly apply rules, standards and prescribed procedures that affect our neighbors. Some methods we use to do this are described below under *The Social Environment*.
 
 #### We’re a hybrid of both a *Government* and a *Corporation*
 
-Though we strive to apply proven standards and practices of prudent business management, there are important differences between how we may operate vs. the way many other types of businesses may operate.
+There are important differences between how we may operate vs. the way many other types of businesses may operate.
 
 ![We are a hybrid of a corporation and a government.](images-md/Law book collection.png){width=35%  position=float-right cap_text_style=italic}
 Although we are a Non-Profit, Mutual-Benefit *Corporation*, it is imperative we understand the legislature intended we be operated as a *mini-government*. A California Appeals Court and the California Supreme Court have determined homeowners associations are *quasi-governments,* like small, democratic, municipal governments with mandated transparency and freedom of speech.
@@ -1120,10 +1120,12 @@ November [day], [year]
 - Enter your name, address and signature on the mailing envelope to qualify your ballot for counting.
 - Either mail the enclosed mailing envelope at least five days before the meeting or hand-deliver to the Election Inspector before ballots are counted at the meeting.
 
+___
+
 **I/We hereby cast our [Number of openings] votes for Board of Directors candidates as follows:**
 
 | | **Number of votes** | | **Candidate** |
-| --- | --- | --- | --- |
+| ---- | ---- | --- | ---------------------- |
 | | | | |
 | | | | [ Pre-announced candidate name ] |
 | | | | [Pre-announced candidate name] |
@@ -1134,12 +1136,201 @@ November [day], [year]
 | **Total** | | | Total must not be more than [number of Board openings this election] |
 | **Total** | | | Total must not be more than [number of Board openings this election] |
 
+___
+
 **I/We hereby cast our votes for issues as follows:**
 
 | **Issues** | | |
-| --- | --- | --- |
-| [Issue 1 description ] | Yes | No |
-| [Issue 1 description ] | Yes | No |
+| ------------ | --- | --- |
+| [Issue 1 description ] |  ![](images-md/Checkbox-24.png) Yes |  ![](images-md/Checkbox-24.png) No |
+| [Issue 1 description ] |  ![](images-md/Checkbox-24.png) Yes |  ![](images-md/Checkbox-24.png) No |
+
+
+
+<div style='border:solid windowtext 1.0pt;padding:3.0pt 3.0pt 3.0pt 3.0pt;
+margin-left:9.0pt;margin-right:2.75in'>
+
+<p class=Notehidden style='margin-top:3.0pt;margin-right:0in;margin-bottom:
+0in;margin-left:0in;margin-bottom:.0001pt'>&nbsp;</p>
+
+</div>
+
+<table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0
+ style='border-collapse:collapse'>
+ <tr>
+  <td width=114 valign=top style='width:85.5pt;padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt><b>&nbsp;</b></p>
+  </td>
+  <td width=77 valign=top style='width:58.0pt;border:none;border-bottom:double windowtext 2.25pt;
+  padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-10pt align=center style='text-align:center'><b>Number of
+  votes</b></p>
+  </td>
+  <td width=24 valign=top style='width:.25in;padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt><b>&nbsp;</b></p>
+  </td>
+  <td width=348 valign=top style='width:261.0pt;border:none;border-bottom:double windowtext 2.25pt;
+  padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-10pt><br>
+  <b>Candidate</b></p>
+  </td>
+ </tr>
+ <tr>
+  <td width=114 valign=top style='width:85.5pt;padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt>&nbsp;</p>
+  </td>
+  <td width=77 valign=top style='width:58.0pt;border:none;padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt>&nbsp;</p>
+  </td>
+  <td width=24 valign=top style='width:.25in;padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt>&nbsp;</p>
+  </td>
+  <td width=348 valign=top style='width:261.0pt;border:none;padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt>&nbsp;</p>
+  </td>
+ </tr>
+ <tr>
+  <td width=114 valign=top style='width:85.5pt;border:none;border-right:solid windowtext 1.0pt;
+  padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt>&nbsp;</p>
+  </td>
+  <td width=77 valign=top style='width:58.0pt;border:solid windowtext 1.0pt;
+  border-left:none;padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt>&nbsp;</p>
+  </td>
+  <td width=24 valign=top style='width:.25in;border:none;padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt>&nbsp;</p>
+  </td>
+  <td width=348 valign=top style='width:261.0pt;border:none;border-bottom:solid windowtext 1.0pt;
+  padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-10pt>[Pre-announced candidate name]</p>
+  </td>
+ </tr>
+ <tr>
+  <td width=114 valign=top style='width:85.5pt;border:none;border-right:solid windowtext 1.0pt;
+  padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt>&nbsp;</p>
+  </td>
+  <td width=77 valign=top style='width:58.0pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt>&nbsp;</p>
+  </td>
+  <td width=24 valign=top style='width:.25in;border:none;padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt>&nbsp;</p>
+  </td>
+  <td width=348 valign=top style='width:261.0pt;border:none;border-bottom:solid windowtext 1.0pt;
+  padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-10pt>[Pre-announced candidate name]</p>
+  </td>
+ </tr>
+ <tr>
+  <td width=114 valign=top style='width:85.5pt;border:none;border-right:solid windowtext 1.0pt;
+  padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt>&nbsp;</p>
+  </td>
+  <td width=77 valign=top style='width:58.0pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt>&nbsp;</p>
+  </td>
+  <td width=24 valign=top style='width:.25in;border:none;padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt>&nbsp;</p>
+  </td>
+  <td width=348 valign=top style='width:261.0pt;border:none;border-bottom:solid windowtext 1.0pt;
+  padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-10pt>[Pre-announced candidate name]</p>
+  </td>
+ </tr>
+ <tr>
+  <td width=114 valign=top style='width:85.5pt;border:none;border-right:solid windowtext 1.0pt;
+  padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt>&nbsp;</p>
+  </td>
+  <td width=77 valign=top style='width:58.0pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt>&nbsp;</p>
+  </td>
+  <td width=24 valign=top style='width:.25in;border:none;padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt>&nbsp;</p>
+  </td>
+  <td width=348 valign=top style='width:261.0pt;border:none;border-bottom:solid windowtext 1.0pt;
+  padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-7pt>Write-in:</p>
+  </td>
+ </tr>
+ <tr>
+  <td width=114 valign=top style='width:85.5pt;border:none;border-right:solid windowtext 1.0pt;
+  padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt>&nbsp;</p>
+  </td>
+  <td width=77 valign=top style='width:58.0pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt>&nbsp;</p>
+  </td>
+  <td width=24 valign=top style='width:.25in;border:none;padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt>&nbsp;</p>
+  </td>
+  <td width=348 valign=top style='width:261.0pt;border:none;border-bottom:solid windowtext 1.0pt;
+  padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-7pt>Write-in:</p>
+  </td>
+ </tr>
+ <tr>
+  <td width=114 valign=top style='width:85.5pt;border:none;border-right:solid windowtext 1.0pt;
+  padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt>&nbsp;</p>
+  </td>
+  <td width=77 valign=top style='width:58.0pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
+  padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt>&nbsp;</p>
+  </td>
+  <td width=24 valign=top style='width:.25in;border:none;padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt>&nbsp;</p>
+  </td>
+  <td width=348 valign=top style='width:261.0pt;border:none;border-bottom:solid windowtext 1.0pt;
+  padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-7pt>Write-in:</p>
+  </td>
+ </tr>
+ <tr>
+  <td width=114 valign=top style='width:85.5pt;border:none;border-right:solid windowtext 1.5pt;
+  padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-10pt align=right style='text-align:right'><b>Total</b></p>
+  </td>
+  <td width=77 valign=top style='width:58.0pt;border-top:none;border-left:none;
+  border-bottom:solid windowtext 1.5pt;border-right:solid windowtext 1.5pt;
+  padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt>&nbsp;</p>
+  </td>
+  <td width=24 valign=top style='width:.25in;padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-10pt><span style='font-family:Wingdings'>ß</span></p>
+  </td>
+  <td width=348 valign=top style='width:261.0pt;padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-9pt>Total must not be more than [number of Board openings
+  this election]</p>
+  </td>
+ </tr>
+ <tr>
+  <td width=114 valign=top style='width:85.5pt;padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-7pt><b>&nbsp;</b></p>
+  </td>
+  <td width=77 valign=top style='width:58.0pt;padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt>&nbsp;</p>
+  </td>
+  <td width=24 valign=top style='width:.25in;padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt>&nbsp;</p>
+  </td>
+  <td width=348 valign=top style='width:261.0pt;padding:0in 4.0pt 0in 4.0pt'>
+  <p class=Form-LJ-12pt>&nbsp;</p>
+  </td>
+ </tr>
+</table>
+
+
 
 Seal your ballot within the envelope marked *Ballot*. Either return in the enclosed mailing envelope or hand-deliver to the Election Inspector at the Annual Meeting. *It must be received before the polls are closed at the Annual Meeting to be counted.*
 
@@ -1840,11 +2031,11 @@ Survey taken by: ![](images-md/line_1px.png){width=400px height=1px style="verti
 
 In your opinion, is your dues schedule adequate to cover your...
 
-Operating and maintenance costs? &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/Checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp; Reserves for replacement? &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/Checkbox-24.png){width=12px .inline-icon} No
+Operating and maintenance costs? &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp; Reserves for replacement? &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/checkbox-24.png){width=12px .inline-icon} No
 
-In your opinion, are the grounds and common area maintained in such condition as to enhance the value of your home?  &nbsp;&nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} No
+In your opinion, are the grounds and common area maintained in such condition as to enhance the value of your home?  &nbsp;&nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No
 
-Would you favor renewal of their contract at the expiration of its current term?  &nbsp;&nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} No
+Would you favor renewal of their contract at the expiration of its current term?  &nbsp;&nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No
 
 In your opinion, what are the strongest points of the Management Company?  
 <br><br>
@@ -1855,7 +2046,7 @@ In your opinion, what are the weakest points of the Management Company?
 Scope of services provided:  
 <br><br>
 
-Full service &nbsp;&nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp;  Take meeting minutes &nbsp;&nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp;  Full accounting services &nbsp;&nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp;  Landscape maintenance &nbsp;&nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp;  Common area maintenance &nbsp;&nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/Checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp; 
+Full service &nbsp;&nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp;  Take meeting minutes &nbsp;&nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp;  Full accounting services &nbsp;&nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp;  Landscape maintenance &nbsp;&nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp;  Common area maintenance &nbsp;&nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp; 
 
 “Thank you very much for taking the time to help us with our survey. If we can ever help you in a similar way, please don’t hesitate to contact me.”
 
