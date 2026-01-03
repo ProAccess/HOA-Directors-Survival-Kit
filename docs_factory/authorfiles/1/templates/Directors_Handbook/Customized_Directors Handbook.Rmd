@@ -18,6 +18,7 @@ colorlinks: 'yes'
 linkcolor: blue
 urlcolor: blue
 citecolor: blue
+heading-color: 5B8FC4
 imageplacement:
   cap_label: ''
   cap_text_style: italic
@@ -55,6 +56,8 @@ output:
     toc_depth: 3
     keep_tex: false
     template: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/templates/eisvogel.latex
+    includes:
+      in_header: css-md/pdf.tex
   word_document:
     pandoc_args:
       - '--lua-filter=/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/place-image.lua'
@@ -69,6 +72,10 @@ output:
     toc: true
     toc_depth: 3
     template: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/templates/eisvogel.latex
+    includes:
+      in_header: css-md/pdf.tex
+header-includes:
+  - \usepackage{fontawesome5}
 editor_options:
   markdown:
     wrap: 90
@@ -81,7 +88,7 @@ author_complete: ''
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: pdf
+preferred_format: html
 ---
 
 
@@ -105,7 +112,7 @@ ___
 #### Appoint an editor
 
 
-Since Redwood Acres has been in operation for nineteen years, your collective experience enables you to tune this draft into a superior handbook.
+Since Redwood Acres has been in operation for twenty years, your collective experience enables you to tune this draft into a superior handbook.
 
 Ideally, the person chosen as editor should be the person most intimate with the affairs, management and history of your association---possibly the President or other senior or retired Board member or other experienced and trusted association member. This editor would be responsible to submit subsequent drafts for comments and suggestions by the Board prior to its approval for publishing.
 
@@ -117,7 +124,7 @@ Ideally, the person chosen as editor should be the person most intimate with the
 
 
 
-<hr>
+<hr> 
 
 \newpage
 
@@ -138,7 +145,7 @@ Please keep your Director’s binder in good order and return it to the Presiden
 ### Why it’s important that you read this
 
 ![](images-md/Kit case 750 transparent.png){width=40% position=float-right cap_text_style=italic}
-Every successful business has documented policies, guidelines, rules and procedures. Without them, it's chaos. Then decline. Then failure. You may regard this handbook and other key documents as your community association *Directors' Survival Kit*.
+Every successful business has documented policies, guidelines, rules and procedures. Without them, it's chaos. Then decline. Then failure. You may regard this handbook and other key documents as your homeowners association *Directors' Survival Kit*.
 
 As with any business, there are many disciplines involved in running a community association, including project management, accounting, construction, horticulture, pest control, government and law. A spectrum of skills is needed — in planning, problem-solving, facilitating, organizing, delegating and motivating, diplomacy, human resources, negotiating and many others. Therefore, this Directors’ Handbook is not intended to be a comprehensive, *everything you need to know* source for successfully managing an association. What it *does* do is provide a cursory, practical orientation for directors and a framework for applying required disciplines and skills.
 
@@ -184,7 +191,7 @@ Experiencing the *adventure* with other Board members will evolve relationships 
 
 Shortly after becoming a Board member you received this Director’s Binder containing these sections:
 
-- **Directors’ Handbook**  —  This contains a *Directors’ Orientation* (what you are now reading — information that every director *must* know) and *Directors’ Topics* (discussions on important topics you likely will deal with).
+- **Directors’ Handbook**  —  This contains a *Directors’ Orientation* (what you are now reading — information that every director *must* know) and [Directors’ Topics](#directors_topics) (discussions on important topics you likely will deal with).
 
 - **Committees’ Handbook** — containing charters of each of our committees and those we may appoint from time to time, their objectives, suggested activities and other helpful information. It also includes discussion about recruiting and keeping committee volunteers.
 
@@ -446,7 +453,7 @@ These are all important management *assets.* Discarding or ignoring them would b
 Maintaining these assets means using them, periodically reevaluating them and revising them if necessary.
 
 - **Directors’ Handbook** — This is the document you are reading. It is a distillation of the *must-know* information for Board members.
-- **Activity Tracking Report** — This is a very important control document used to ensure that tasks assigned to volunteers and management are accomplished and objectives and projects are followed-up on. It is a list that includes maintenance items, projects assigned to individuals and committees, and management tasks to be completed. It includes the status for each activity such as priority, who’s responsible for completing, date entered onto the list, and objective completion date, if appropriate. Items on the list are marked-off as completed. Completed items are moved under a “Completed” heading, until the following update, as positive feedback on our progress down the list. An example Activity Tracking Report can be found under *Directors’ Topics* later in this section.
+- **Activity Tracking Report** — This is a very important control document used to ensure that tasks assigned to volunteers and management are accomplished and objectives and projects are followed-up on. It is a list that includes maintenance items, projects assigned to individuals and committees, and management tasks to be completed. It includes the status for each activity such as priority, who’s responsible for completing, date entered onto the list, and objective completion date, if appropriate. Items on the list are marked-off as completed. Completed items are moved under a “Completed” heading, until the following update, as positive feedback on our progress down the list. An example Activity Tracking Report can be found under [*Directors’ Topics*](#directors_topics) later in this section.
 - **Periodic Events Calendar** — This is a list that helps to ensure we don’t forget activities that should happen on a regular basis, such as beginning our annual budget preparation or appointing our Nominating Committee. The [Periodic Events Calendar]{#example_calendar} is located in its own section of this Directors’ Binder. If you think of any such activity that isn’t yet on the Periodic Events Calendar, write it in.
 - **Residents’ Handbook** — This is our primary orientation tool for all members about their Association. It includes an orientation, general information about who to call for what, answers to frequently asked questions, rules, architectural standards and other useful information.
 - **Newsletter** — This is the primary tool for communicating regularly with membership. For many, this is the *face* of our association. It includes notices, announcements, contact information and articles to educate our members about our association and how it works. (See the charter for the Newsletter & Website Committee.)
@@ -456,7 +463,7 @@ Maintaining these assets means using them, periodically reevaluating them and re
 
 - **Reserves Funding Analysis** — Our Reserves Funding Analysis helps us to track remaining life for our common assets physical components, giving us visibility into future funding requirements and helping us to properly allocate to reserves accounts when preparing our annual budget.
 - **Preventive Maintenance Plan** — This is a plan, prepared and overseen by our Grounds and Maintenance Committee, for maintaining our common physical assets. This may include preparing an inventory of the major physical components and development of checklists describing maintenance tasks and required attention frequencies, to be used by our maintenance contractors. Periodically, we may engage outside professionals to study our physical assets and to assist in the development of such a plan.
-- **Various forms and letter templates** — These include the set of Architectural Committee forms, *Courtesy Reminder* and *Vehicle Violation* notices, the *Request to correct condition*, and various letter and notice templates. Most all of these are available in computer files for easy modification and maintenance. Examples of some of these appear under *Directors’* *Topics* toward the back of this section. Although the content of a form or letter template may not *appear* to be particularly important, many were very carefully crafted to include information that we learned was necessary. Some include very subtle, yet important language or information that protects us legally. If you change a letter or form, keep this in mind.
+- **Various forms and letter templates** — These include the set of Architectural Committee forms, *Courtesy Reminder* and *Vehicle Violation* notices, the *Request to correct condition*, and various letter and notice templates. Most all of these are available in computer files for easy modification and maintenance. Examples of some of these appear under [*Directors’ Topics*](#directors_topics) toward the back of this section. Although the content of a form or letter template may not *appear* to be particularly important, many were very carefully crafted to include information that we learned was necessary. Some include very subtle, yet important language or information that protects us legally. If you change a letter or form, keep this in mind.
 
 ### Our experience resources
 
@@ -732,12 +739,12 @@ We may wish to include on the agenda, either regularly or occasionally, a remind
 ___
 \newpage
 
-### **AGENDA**
+### Agenda
 
 ![](images-md/Example-sticker-200.png){width=90px position=float-right}
-**Regular Meeting of Board of Directors**
-**Redwood Acres Homeowners Association**
-[Date and Time}
+**Regular Meeting of Board of Directors\
+Redwood Acres Homeowners Association**\
+[Date and Time}\
 [Address of meeting or meeting site login information]
 
 <br>
@@ -794,24 +801,24 @@ ___
 | :-- | :---: | :----- | :----- | :------ | :--------------- |
 | | 1=high 10=low | | | | |
 | | | | | | ***Current*** |
-| 1 | 3 | 5/13/2025 | 6/15/2025 | Sarah | Have exterior light fixtures and electrical boxes painted |
-| 2 | 3 | 5/13/2025 | 6/15/2025 | Jim & Kevin | Locate source of replacement mailboxes to fit current mailbox standards. |
-| 3 | 3 | 3/3/2025 | 5/31/2025 | Sarah | Tom still has not received yellow copies of homeowner “condition-correction” notices from last walk-through of March 3rd. Please re-verify conditions and send. |
-| 4 | 4 | 5/13/2025 | 5/22/2025 | Sarah | Send "Final notice to correct condition" to 417 |
-| 5 | 4 | 5/13/2025 | 7/8/2025 | Sarah | Establish new reserves accounts for: mailbox standard staining & replacement, mailbox painting & replacement, lamp post & electrical box painting, financial review every 4 years. |
-| 6 | 4 | 5/13/2025 | 7/8/2025 | Sarah | Establish budget expense account for CAI seminars and publications. |
-| 7 | 4 | 5/13/2025 | 6/15/2025 | Tom | Research authority and restrictions for special assessments. |
-| 8 | 5 | | 9 /8/2025 | Sarah | First budget draft due at Board meeting. |
-| 9 | 5 | 4/8/2025 | 7/8/2025 | Sarah | Need architectural app. from 143 for rear sunscreen. |
-| 10 | 5 | 2/11/2025 | 5/31/2025 | Sarah | Tom still has not received yellow copy of notice to 236 requested at Feb. Board meeting regarding maintenance problems. |
-| 11 | 5 | 2/12/2025 | 7/8/2025 | Sarah | Need architectural app. from 196 for approval of window covering on west side of house and of new tree on east side. |
-| 12 | 5 | 3/11/2025 | 8/15/2025 | Tom | Work with Dave on irrigation pipes repairs. |
-| 13 | 5 | 4/8/2025 | 7/8/2025 | AC | Need AC application from 202 for new picket fence. |
-| 14 | 6 | 5/13/2025 | 9/9/2025 | Sarah | Prep for reserves study from DRE-registered assets inventory. |
-| 15 | 6 | 5/14/2025 | 5/17/2025 | Sarah | Light #34 out. Replace bulb. |
-| 16 | 7 | 11/23/2025 | 6/1/2025 | AC | Ensure 430 deck and concrete have been trimmed back to be in compliance with architectural standards. |
-| 17 | 7 | 5/13/2025 | 7/1/2025 | Tom | Complete draft #2 of Directors' Handbook. |
-| 18 | 8 | 4/8/2025 | 5/31/2025 | AC | 266 notified to bring property within compliance (regarding misc. storage on doorstep) by May 31. Follow-up then. |
+| 1 | 3 | 5/13/2026 | 6/15/2026 | Sarah | Have exterior light fixtures and electrical boxes painted |
+| 2 | 3 | 5/13/2026 | 6/15/2026 | Jim & Kevin | Locate source of replacement mailboxes to fit current mailbox standards. |
+| 3 | 3 | 3/3/2026 | 5/31/2026 | Sarah | Tom still has not received yellow copies of homeowner “condition-correction” notices from last walk-through of March 3rd. Please re-verify conditions and send. |
+| 4 | 4 | 5/13/2026 | 5/22/2026 | Sarah | Send "Final notice to correct condition" to 417 |
+| 5 | 4 | 5/13/2026 | 7/8/2026 | Sarah | Establish new reserves accounts for: mailbox standard staining & replacement, mailbox painting & replacement, lamp post & electrical box painting, financial review every 4 years. |
+| 6 | 4 | 5/13/2026 | 7/8/2026 | Sarah | Establish budget expense account for CAI seminars and publications. |
+| 7 | 4 | 5/13/2026 | 6/15/2026 | Tom | Research authority and restrictions for special assessments. |
+| 8 | 5 | | 9 /8/2026 | Sarah | First budget draft due at Board meeting. |
+| 9 | 5 | 4/8/2026 | 7/8/2026 | Sarah | Need architectural app. from 143 for rear sunscreen. |
+| 10 | 5 | 2/11/2026 | 5/31/2026 | Sarah | Tom still has not received yellow copy of notice to 236 requested at Feb. Board meeting regarding maintenance problems. |
+| 11 | 5 | 2/12/2026 | 7/8/2026 | Sarah | Need architectural app. from 196 for approval of window covering on west side of house and of new tree on east side. |
+| 12 | 5 | 3/11/2026 | 8/15/2026 | Tom | Work with Dave on irrigation pipes repairs. |
+| 13 | 5 | 4/8/2026 | 7/8/2026 | AC | Need AC application from 202 for new picket fence. |
+| 14 | 6 | 5/13/2026 | 9/9/2026 | Sarah | Prep for reserves study from DRE-registered assets inventory. |
+| 15 | 6 | 5/14/2026 | 5/17/2026 | Sarah | Light #34 out. Replace bulb. |
+| 16 | 7 | 11/23/2026 | 6/1/2026 | AC | Ensure 430 deck and concrete have been trimmed back to be in compliance with architectural standards. |
+| 17 | 7 | 5/13/2026 | 7/1/2026 | Tom | Complete draft #2 of Directors' Handbook. |
+| 18 | 8 | 4/8/2026 | 5/31/2026 | AC | 266 notified to bring property within compliance (regarding misc. storage on doorstep) by May 31. Follow-up then. |
 | | | | | | |
 | | | | | | ***Standing*** |
 | 19 | 3 | | 1 wk prior to ea. mtg. | Sarah | Need to deliver board packets by weekend prior to meetings. |
@@ -820,9 +827,9 @@ ___
 | | | | | | |
 | | | | | | ***Completed*** |
 | 22 | 5 | | | Sarah | Deck constructed without AC application. Get AC application from 340. |
-| 23 | 5 | | 3/10/2025 | Sarah | Lamps 28, 29, 34 out. Replace bulbs. |
-| 24 | 3 | | 5/1/2025 | Sarah | Dead plants at 147 still not removed or replaced. Send notice if not corrected by 5/31. |
-| 24 | 3 | | 5/1/2025 | Sarah | Dead plants at 147 still not removed or replaced. Send notice if not corrected by 5/31. |
+| 23 | 5 | | 3/10/2026 | Sarah | Lamps 28, 29, 34 out. Replace bulbs. |
+| 24 | 3 | | 5/1/2026 | Sarah | Dead plants at 147 still not removed or replaced. Send notice if not corrected by 5/31. |
+| 24 | 3 | | 5/1/2026 | Sarah | Dead plants at 147 still not removed or replaced. Send notice if not corrected by 5/31. |
 
 ___
 \newpage
@@ -853,7 +860,7 @@ About the same time we appoint 2 or so pairs of ballot counters (a reader and a 
 
 #### At least forty-five days before the meeting{#page_election_inspectors}
 
-The Nominating committee completes its nominations and forwards any nominee statements it has received to our manager for preparing our [Annual Meeting and ballot announcement mailer](#annual_meeting_mailer).
+The Nominating committee completes its nominations and forwards any nominee statements it has received to our manager for preparing our [Annual Meeting and ballot announcement mailer](#elections_mailer_illus).
 
 #### At least thirty days before the meeting
 
@@ -963,7 +970,7 @@ At least 30-days before we mail this announcement, we should send members a noti
 
 California Civil Code 5115 requires that — for an association that conducts elections at its annual meeting — we must mail our Annual Meeting and ballot announcement at least 30-days before the elections.
 
-**Annual Meeting and ballot announcement mailer{#elections_mailer_illus}**
+#### Annual Meeting and ballot announcement mailer{#elections_mailer_illus}
 
 Our Annual Meeting and ballot announcement mailer should include
 
@@ -978,24 +985,22 @@ Our Annual Meeting and ballot announcement mailer should include
   - A separate [ballot envelope](#elections_mailer_illus) must be included for the voter to enclose and seal the ballot. Such envelope must not contain any information that would allow identification of the voter.
   - A [return envelope](#elections_mailer_illus) must be provided for mailing the sealed ballot envelope back to the designated Election Inspector(s).
 
-#### Example Annual Meeting and ballot announcement mailer components{#annual_meeting_mailer}
-
 ![Annual Meeting and ballot announcement mailer](images-md/Election materials.jpg){width=75% cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
 
 ___
 \newpage
 
-#### Example Annual Meeting & Ballot Announcement Letter
+#### Annual Meeting & Ballot Announcement
 
-![](images-md/Example-sticker-200.png){width=90px position=float-right}
-**Redwood Acres Homeowners Association**
+\
 
-c/o Community Management Services, 505 Sixtyseventh St; Springfield, California 95008
+![](images-md/Example-sticker-200.png){width=90px position=float-right adjust_frame_ht=2}
+Redwood Acres Homeowners Association\
+c/o Community Management Services, 505 Sixtyseventh St; Springfield, California 95008\
 
 <br>
 
-Re: Our Annual Meeting, Board Elections and Social
-
+Re: Our Annual Meeting, Board Elections and Social\
 November [day], [year]
 
 <br>
@@ -1024,16 +1029,16 @@ Sincerely,
 
 [President’s name],  President
 
-___
 \newpage
 
-#### AGENDA{#example_agenda}
+#### Agenda{#example_agenda}
+
+\
 
 ![](images-md/Example-sticker-200.png){width=90px position=float-right}
-**Annual Meeting — Redwood Acres Homeowners Association**
-November 15, 2025
-
-[Address of meeting]
+Annual Meeting — Redwood Acres Homeowners Association\
+November 15, 2026\
+[Address of meeting]\
 [Online meeting login information]
 
 <br>
@@ -1042,8 +1047,8 @@ November 15, 2025
 
 2. Final candidate nominations from the floor
 
-3. Statements from candidates and issues advocates
-(Candidate limit 3 min., Issues advocates 2 min.)
+3. Statements from candidates and issues advocates  
+(3 minute limit)
 
 1. Submission of remaining ballots, closing of polls
 
@@ -1072,16 +1077,18 @@ November 15, 2025
 ___
 \newpage
 
-#### EXAMPLE CANDIDATE STATEMENTS
+#### Statements by Candidates for Board of Directors
+
+\
 
 ![](images-md/Example-sticker-200.png){width=90px position=float-right}
-**Statements by Candidates for Board of Directors**
+Annual Meeting and Elections\
+Redwood Acres Homeowners Association\
+[Date of Annual Meeting]
+
+<br>
 
 Introductions below are not for campaign purposes.
-
-**Annual Meeting and Elections**
-Redwood Acres Homeowners Association
-[Date of Annual Meeting]
 
 <br>
 
@@ -1102,238 +1109,49 @@ Jim has lived in Mountain View for eight years and has enjoyed watching Mountain
 ___
 \newpage
 
-#### EXAMPLE SECRET BALLOT
+#### SECRET BALLOT
 
-![](images-md/Example-sticker-200.png){width=90px position=float-right}
-**SECRET BALLOT**
-[Ensure your attorney has reviewed to ensure compliance with state law.]
+\
 
-Annual Meeting
-Redwood Acres Homeowners Association
-[Meeting location]
-November [day], [year]
+![](images-md/Example-sticker-200.png){width=90px position=float-right adjust_frame_ht=2}
+**Annual Meeting — Redwood Acres Homeowners Association\
+November [day], [year]\
+[Meeting location]**
 
-**Instructions**: - Record your vote below. We use a *cumulative* system of voting for candidates. This means each household has a total of [Number of Board openings this election] votes that may be allocated as the homeowner(s) chooses. For example, you may cast one vote for each candidate, or all votes for a single candidate, or any other combination you choose so long as the total number of votes you cast does not exceed the total allowed.
+**Instructions**: Record your vote below. We use a *cumulative* system of voting for candidates. This means each household has a total of [Number of Board openings this election] votes that may be allocated as the homeowner(s) chooses. For example, you may cast one vote for each candidate, or all votes for a single candidate, or any other combination you choose so long as the total number of votes you cast does not exceed the total allowed.
 
 - Seal your ballot within the envelope marked *Ballot*
 - Seal the ballot envelope within the enclosed mailing envelope. Include no identifying information.
 - Enter your name, address and signature on the mailing envelope to qualify your ballot for counting.
 - Either mail the enclosed mailing envelope at least five days before the meeting or hand-deliver to the Election Inspector before ballots are counted at the meeting.
 
-___
-
 **I/We hereby cast our [Number of openings] votes for Board of Directors candidates as follows:**
 
-| | **Number of votes** | | **Candidate** |
-| ---- | ---- | --- | ---------------------- |
-| | | | |
-| | | | [ Pre-announced candidate name ] |
-| | | | [Pre-announced candidate name] |
-| | | | [Pre-announced candidate name] |
-| | | | Write-in: |
-| | | | Write-in: |
-| | | | Write-in: |
-| **Total** | | | Total must not be more than [number of Board openings this election] |
-| **Total** | | | Total must not be more than [number of Board openings this election] |
+|  | **Number <br>of votes** |  | **Candidate** |
+| :--- | :--: | --: | :--------------------- |
+| | ____ | | [ Pre-announced candidate name ] |
+| | ____ | | [Pre-announced candidate name] |
+| | ____ | | [Pre-announced candidate name] |
+| | ____ | | Write-in: |
+| | ____ | | Write-in: |
+| | ____ | | Write-in: |
+| **Total** | ____ | <span style='font-size:14px;'>&#8592;</span>| Total must not be more than [number of Board openings] |
 
 ___
+<hr>
 
-**I/We hereby cast our votes for issues as follows:**
+**I/We hereby cast my/our votes for issues as follows:**
 
 | **Issues** | | |
-| ------------ | --- | --- |
-| [Issue 1 description ] |  ![](images-md/Checkbox-24.png) Yes |  ![](images-md/Checkbox-24.png) No |
-| [Issue 1 description ] |  ![](images-md/Checkbox-24.png) Yes |  ![](images-md/Checkbox-24.png) No |
+| :------------------- | --- | --- |
+| [Issue 1 description ] |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} No |
+| [Issue 2 description ] |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} No |
 
-
-
-<div style='border:solid windowtext 1.0pt;padding:3.0pt 3.0pt 3.0pt 3.0pt;
-margin-left:9.0pt;margin-right:2.75in'>
-
-<p class=Notehidden style='margin-top:3.0pt;margin-right:0in;margin-bottom:
-0in;margin-left:0in;margin-bottom:.0001pt'>&nbsp;</p>
-
-</div>
-
-<table class=MsoNormalTable border=0 cellspacing=0 cellpadding=0
- style='border-collapse:collapse'>
- <tr>
-  <td width=114 valign=top style='width:85.5pt;padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt><b>&nbsp;</b></p>
-  </td>
-  <td width=77 valign=top style='width:58.0pt;border:none;border-bottom:double windowtext 2.25pt;
-  padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-10pt align=center style='text-align:center'><b>Number of
-  votes</b></p>
-  </td>
-  <td width=24 valign=top style='width:.25in;padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt><b>&nbsp;</b></p>
-  </td>
-  <td width=348 valign=top style='width:261.0pt;border:none;border-bottom:double windowtext 2.25pt;
-  padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-10pt><br>
-  <b>Candidate</b></p>
-  </td>
- </tr>
- <tr>
-  <td width=114 valign=top style='width:85.5pt;padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt>&nbsp;</p>
-  </td>
-  <td width=77 valign=top style='width:58.0pt;border:none;padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt>&nbsp;</p>
-  </td>
-  <td width=24 valign=top style='width:.25in;padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt>&nbsp;</p>
-  </td>
-  <td width=348 valign=top style='width:261.0pt;border:none;padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt>&nbsp;</p>
-  </td>
- </tr>
- <tr>
-  <td width=114 valign=top style='width:85.5pt;border:none;border-right:solid windowtext 1.0pt;
-  padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt>&nbsp;</p>
-  </td>
-  <td width=77 valign=top style='width:58.0pt;border:solid windowtext 1.0pt;
-  border-left:none;padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt>&nbsp;</p>
-  </td>
-  <td width=24 valign=top style='width:.25in;border:none;padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt>&nbsp;</p>
-  </td>
-  <td width=348 valign=top style='width:261.0pt;border:none;border-bottom:solid windowtext 1.0pt;
-  padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-10pt>[Pre-announced candidate name]</p>
-  </td>
- </tr>
- <tr>
-  <td width=114 valign=top style='width:85.5pt;border:none;border-right:solid windowtext 1.0pt;
-  padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt>&nbsp;</p>
-  </td>
-  <td width=77 valign=top style='width:58.0pt;border-top:none;border-left:none;
-  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
-  padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt>&nbsp;</p>
-  </td>
-  <td width=24 valign=top style='width:.25in;border:none;padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt>&nbsp;</p>
-  </td>
-  <td width=348 valign=top style='width:261.0pt;border:none;border-bottom:solid windowtext 1.0pt;
-  padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-10pt>[Pre-announced candidate name]</p>
-  </td>
- </tr>
- <tr>
-  <td width=114 valign=top style='width:85.5pt;border:none;border-right:solid windowtext 1.0pt;
-  padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt>&nbsp;</p>
-  </td>
-  <td width=77 valign=top style='width:58.0pt;border-top:none;border-left:none;
-  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
-  padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt>&nbsp;</p>
-  </td>
-  <td width=24 valign=top style='width:.25in;border:none;padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt>&nbsp;</p>
-  </td>
-  <td width=348 valign=top style='width:261.0pt;border:none;border-bottom:solid windowtext 1.0pt;
-  padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-10pt>[Pre-announced candidate name]</p>
-  </td>
- </tr>
- <tr>
-  <td width=114 valign=top style='width:85.5pt;border:none;border-right:solid windowtext 1.0pt;
-  padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt>&nbsp;</p>
-  </td>
-  <td width=77 valign=top style='width:58.0pt;border-top:none;border-left:none;
-  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
-  padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt>&nbsp;</p>
-  </td>
-  <td width=24 valign=top style='width:.25in;border:none;padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt>&nbsp;</p>
-  </td>
-  <td width=348 valign=top style='width:261.0pt;border:none;border-bottom:solid windowtext 1.0pt;
-  padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-7pt>Write-in:</p>
-  </td>
- </tr>
- <tr>
-  <td width=114 valign=top style='width:85.5pt;border:none;border-right:solid windowtext 1.0pt;
-  padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt>&nbsp;</p>
-  </td>
-  <td width=77 valign=top style='width:58.0pt;border-top:none;border-left:none;
-  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
-  padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt>&nbsp;</p>
-  </td>
-  <td width=24 valign=top style='width:.25in;border:none;padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt>&nbsp;</p>
-  </td>
-  <td width=348 valign=top style='width:261.0pt;border:none;border-bottom:solid windowtext 1.0pt;
-  padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-7pt>Write-in:</p>
-  </td>
- </tr>
- <tr>
-  <td width=114 valign=top style='width:85.5pt;border:none;border-right:solid windowtext 1.0pt;
-  padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt>&nbsp;</p>
-  </td>
-  <td width=77 valign=top style='width:58.0pt;border-top:none;border-left:none;
-  border-bottom:solid windowtext 1.0pt;border-right:solid windowtext 1.0pt;
-  padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt>&nbsp;</p>
-  </td>
-  <td width=24 valign=top style='width:.25in;border:none;padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt>&nbsp;</p>
-  </td>
-  <td width=348 valign=top style='width:261.0pt;border:none;border-bottom:solid windowtext 1.0pt;
-  padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-7pt>Write-in:</p>
-  </td>
- </tr>
- <tr>
-  <td width=114 valign=top style='width:85.5pt;border:none;border-right:solid windowtext 1.5pt;
-  padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-10pt align=right style='text-align:right'><b>Total</b></p>
-  </td>
-  <td width=77 valign=top style='width:58.0pt;border-top:none;border-left:none;
-  border-bottom:solid windowtext 1.5pt;border-right:solid windowtext 1.5pt;
-  padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt>&nbsp;</p>
-  </td>
-  <td width=24 valign=top style='width:.25in;padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-10pt><span style='font-family:Wingdings'>ß</span></p>
-  </td>
-  <td width=348 valign=top style='width:261.0pt;padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-9pt>Total must not be more than [number of Board openings
-  this election]</p>
-  </td>
- </tr>
- <tr>
-  <td width=114 valign=top style='width:85.5pt;padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-7pt><b>&nbsp;</b></p>
-  </td>
-  <td width=77 valign=top style='width:58.0pt;padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt>&nbsp;</p>
-  </td>
-  <td width=24 valign=top style='width:.25in;padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt>&nbsp;</p>
-  </td>
-  <td width=348 valign=top style='width:261.0pt;padding:0in 4.0pt 0in 4.0pt'>
-  <p class=Form-LJ-12pt>&nbsp;</p>
-  </td>
- </tr>
-</table>
-
-
+<hr>
 
 Seal your ballot within the envelope marked *Ballot*. Either return in the enclosed mailing envelope or hand-deliver to the Election Inspector at the Annual Meeting. *It must be received before the polls are closed at the Annual Meeting to be counted.*
 
+___
 \newpage
 
 #### Ballot Envelope
@@ -1396,81 +1214,71 @@ California Civil Code § 5110 describes the Election Inspector(s) and their duti
 ___
 \newpage
 
-#### EXAMPLE BALLOTS RECEIPT LOG{#ballots_receipt_log}
+#### BALLOTS RECEIPT LOG{#ballots_receipt_log}
 
-![](images-md/Example-sticker-200.png){width=90px position=float-right}
+\
+
+![](images-md/Example-sticker-200.png){width=90px position=float-right adjust_frame_ht=3}
+**Annual Meeting Elections — Redwood Acres Homeowners Association\
+November [day], [year]**
+
 Using a prepared list of eligible voters helps to ensure only one vote is received from each eligible voting interest.
 
-**Ballots Receipt Log**
-**Annual Meeting Elections — Redwood Acres Homeowners Association**
-**November [day], [year]**
+&nbsp;
 
-| BALLOT RECEIVED | MEMBERS ELIGIBLE TO VOTE | | |
-| --- | --- | --- | --- |
-| Date (if before meeting) | Rcvd at Annual Meeting | Name — Last, First | Property address |
-| | | [Populate this list with our eligible members] | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
+| Date Received (before meeting) | Rcvd at Annual Meeting (checkmark) | Eligible Members | Property Address |
+| ---------- | ---------- | -------------------------- | ------------------------- |
+| | | [Pre-populate this list with our eligible members and addresses] | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
 
 ___
 \newpage
 
-![](images-md/Example-sticker-200.png){width=90px position=float-right}
-**EXAMPLE BALLOTS TABULATION WORKSHEET**{#ballot_tab_worksheet}
-Multiple worksheets may be used — one for each pair of ballot counters appointed by the Election Inspector(s) — and consolidated on a master sheet.
+#### BALLOTS TABULATION WORKSHEET{#ballot_tab_worksheet}
 
-**Ballots Tabulation Worksheet **
-**Annual Meeting Elections for**
-**Redwood Acres Homeowners Association **
+\
+
+![](images-md/Example-sticker-200.png){width=90px position=float-right adjust_frame_ht=2}
+**Annual Meeting Elections for Redwood Acres Homeowners Association **
 **November [day], [year]**
 
-<br>
+&nbsp;
 
-| **Candidates** Use tick marks in areas below to tally votes, e.g., 12 = | **Total** |
-| --- | --- |
-| [Pre-announced candidate name] | |
-| [Pre-announced candidate name] | |
-| [Pre-announced candidate name] | |
+Hint: To expedite counting, use tick marks to tally votes, e.g., 12 = ![](images-md/tally-marks-12.png){height=13px class="inline-icon"}
+
+| **Candidates** | **Votes** |
+| :----------------------- | :-------------------------------------------------: |
+| [Pre-announced candidate] | |
+| [Pre-announced candidate] | |
+| [Pre-announced candidate] | |
 | Write-in: | |
 | Write-in: | |
 | Write-in: | |
+
+&nbsp;
 
 | **Issues** (if any) | Yes | No |
-| --- | --- | --- |
-| Issue 1 | | |
-| Totals | | |
+| :--------------------- | :----------------------------: | :----------------------------: |
+| Issue 1  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; |
 | Issue 2 | | |
-| Issue 2 | | |
+| Issue 3 | | |
+| **Totals** | | |
 
 ___
 \newpage
@@ -1494,14 +1302,14 @@ Note, California Corporate Code § 8321 specifically requires that an incorporat
 ___
 \newpage
 
-## Redwood Acres Annual Report
+### Redwood Acres 2026 Annual Report
 
-##### new Date().getFullYear()
+\
 
 ![](images-md/Example-sticker-200.png){width=90px position=float-right}
 Completing our yearsSince(yr_assn) year as an Association closes a busy period for us. Our most signifi cant accomplish ments for new Date().getFullYear() de scribe what is mostly in volved in restructuring a busi ness — and the product reflects the quality time some of our neighbors have given to make it happen.
 
-### Our new look
+#### Our new look
 
 No matter how well run, almost any organization can benefit periodically by taking a fresh look at the way it manages it self. This year we re viewed some manage ment tools developed and used by other asso ci a tions and compared them with our own. Thanks to the talent we’ve been fortunate to have had on previous Boards and committees, we found that our practices and procedures compared very favorably and were far superior to many. Nonetheless, we were determined to undertake a healthy checkup. The result is some new policies and further improvements in the ways we manage our as sociation.
 
@@ -1513,19 +1321,19 @@ We are especially appreciative to Marge Bates who volunteered as chief editor of
 
 We have already received healthy returns for our time investment in this project!
 
-### Board Advisory Committee Chartered
+#### Board Advisory Committee Chartered
 
 Each year, a homeowners association loses Board members as their terms expire or as they retire. Losing a valued director after a two year term, perhaps just when making his or her most valuable contributions, is difficult. Last May, we chartered a Board Advisory Committee to which we can appoint outstanding former Board members whose experience we would regret losing to retirement. It provides standing for their continued participation in meetings and on projects, but without the burden of an active directorship. Since our appointments of Jeff Dean, JoAnne Minor and Bill Gossett, this committee proven invaluable.
 
-### Volunteers Recognition
+#### Volunteers Recognition
 
 We very much depend upon volunteers in our organization. At our new Date().getFullYear() Annual Meeting we inaugurated our annual awards program to recognize volunteers who have made notable contributions of time and talent.
 
-### Adopted Guidelines for Rules Creation
+#### Adopted Guidelines for Rules Creation
 
 In May, we drafted and approved a set of guidelines for Rules Creation and Modification. These guidelines ensure for openness and member participa tion in creating or modifying our rules. Following those guidelines, we drafted, published, held hearings for, and passed a set of rules we feel are fair and should address many of the problems common for a community like ours.
 
-### Amendments to CC&Rs
+#### Amendments to CC&Rs
 
 In January we passed much-needed amendments to our Bylaws and CC&Rs. As a result, we have *plugged some loopholes,* eliminated a couple of unfair provisions and brought it more up to date with California state law as well as contemporary life styles:
 
@@ -1539,31 +1347,31 @@ In January we passed much-needed amendments to our Bylaws and CC&Rs. As a result
 
 5. The loophole allowing residents to park their vehicles in guest parking places has been closed, enabling us to greatly improve our parking situation.
 
-### Master Plan
+#### Master Plan
 
 Now, our big project is the Master Plan. It includes our architectural standards for exterior improvements and policies relating to our Architectural Review process. A draft has been completed. Once approved, it should help our Architectural Committee in administering prudent controls to protect our property values. 
 
-### Socials Successful
+#### Socials Great Success!
 
 We had two very enjoyable social get-togethers. Our potluck picnic and barbecue this summer and our social following our Annual Meeting were both a lot of fun. Watch for the next one and don’t miss it!
 
-### Signage
+#### Signage
 
 We have placed a number of signs: We have new speed limit and five “Slow — Children At Play” signs. Reports from members of speeding are way down. “Private Property — No Soliciting” signs have been ordered for each of our entrances.
 
-### Recycling
+#### Recycling
 
 Recycling is doing very well here. Jeff Dean, Alice Shannon and I have signed up as block captains for Mountain View ’s recycling program. If you would like information about recycling, or need containgers for your plastic bottles, glass or cans, contact one of us.
 
-### City Projects
+#### City Projects
 
 We’ve participated jointly with neighboring HOAs on projects such as car wash noise abatement, initiating a program addressing disaster preparedness and water conservation, and successfully representing our collective households in the Public Works hearing on closure of the Rosewood Road access to Central Expressway.
 
-### Newsletter Inaugurated
+#### Newsletter Inaugurated
 
 In April we approved a new charter for our newsletter committee. Since then we’ve used our new format to keep everyone informed of events, significant issues, problems and solutions, notice of meetings, alerts to hazards, and our involvement in City matters. Of course, we are always interested in contributions and involvement with our Newsletter Committee.
 
-### The Future
+#### The Future
 
 *You* are the future of Redwood Acres. Our future depends upon your participation. If we are content to assume others will manage it in our best interest, we may be robbing ourselves. We will always depend upon member participation, upon the initiative of those who will attend Board meetings, serve on committees or the Board, involve themselves directly to ensure we are soundly managed, anticipate and minimize problems, engineer sound solutions, plan our finances, provide good communications with our membership and ensure the continued good health of our investments.
 
@@ -1572,15 +1380,15 @@ President
 
 ___
 
-## TREASURER’S REPORT
+### Treasurer's Report
 
-### Closing Out new Date().getFullYear()
+#### Closing Out 2026
 
 Included in the back of this report you will find an income statement and a balance sheet as of the end of the fiscal year and a statement of changes in financial position for the fiscal year.
 
 During new Date().getFullYear(), our Board worked hard to maintain the sound financial position of the Association. As a yearsSince(yr_built) -year-old development, our cash outlays have been primarily to pay for mainte nance, common area utilities and administrative expenses of the Association. However, it is crucial to our long term property val ues that we also continue to accumulate adequate reserves. Over the last yearsSince(yr_assn) years we have steadily added to our re serves so that we will have funds available when needed to replace or make substantial repairs to our common areas. As we close new Date().getFullYear(), we carry for ward substantial assets, key components of which break down as illustrated in figure “Our Assets.”
 
-In developing the budget for 2026, a copy of which members received in November, our Board focused upon two principal goals:
+In developing the budget for 2027, a copy of which members received in November, our Board focused upon two principal goals:
 
 1. Ensure that expenses of the current period are well-considered, giving our Association the best value for the dollar; and
 
@@ -1588,17 +1396,17 @@ In developing the budget for 2026, a copy of which members received in November,
 
 The new budget requires a monthly assessment increase of $24 which is needed primarily as a reserves adjustment to ensure that reserves will be adequate to preserve the value of our common areas.
 
-### Expenses
+#### Expenses
 
-The budget was prepared using actual cost information from the Association’s financial statements through December new Date().getFullYear(). Expenses for 2026 are expected to increase by about 4% for each homeowner. The most significant increases are 220000 to cover state and federal taxes on interest earned on cash balances held in our reserve accounts, $3,500 for professional fees and an estimated 220000 increase in insurance costs. These increases, fortunately, are partially offset by a 220000 reduction in utility costs re-estimated for 2026 based on actual new Date().getFullYear() costs which we have been able to hold down to a level significantly below that originally budgeted.
+The budget was prepared using actual cost information from the Association’s financial statements through December new Date().getFullYear(). Expenses for 2027 are expected to increase by about 4% for each homeowner. The most significant increases are 220000 to cover state and federal taxes on interest earned on cash balances held in our reserve accounts, $3,500 for professional fees and an estimated 220000 increase in insurance costs. These increases, fortunately, are partially offset by a 220000 reduction in utility costs re-estimated for 2027 based on actual new Date().getFullYear() costs which we have been able to hold down to a level significantly below that originally budgeted.
 
-### Reserves
+#### Reserves
 
 Healthy reserve balances play a crucial role in main taining the property values of a Condominium. In addition to maintaining the appearance of our individual condominium units, property appraisers and lenders demand careful planning for long term maintenance of common areas and accumulation of adequate funds in reserves to carry out these plans. The Board’s responsibility in managing your funds is to have funds available when needed — without accumulating excessive amounts of members’ money in reserves.
 
 We use a two-step process in determining the budget allocation for a particular reserve fund item, such as asphalt or lighting. First, the total amount needed for an item is calculated using the average of actual quotation information presented by companies that repair, replace or service the particular reserve fund item. Next, the incremental annual budget is determined by dividing the unfunded balance of the reserve needed by the number of years remaining prior to the planned repair, replacement or service.
 
-At our Annual Meeting in November, homeowners were presented an overview of the problems we have had with some of our physical as sets and our plans to deal with them. As a part of this plan, our 2026 budget supplements our existing reserve for asphalt slurry seal on a five year cycle with a new reserve for a complete asphalt resurfacing. 2026 funding for the new reserve will be 220000 equating to about $6.25 monthly for each homeowner.
+At our Annual Meeting in November, homeowners were presented an overview of the problems we have had with some of our physical as sets and our plans to deal with them. As a part of this plan, our 2027 budget supplements our existing reserve for asphalt slurry seal on a five year cycle with a new reserve for a complete asphalt resurfacing. 2027 funding for the new reserve will be 220000 equating to about $6.25 monthly for each homeowner.
 
 The Board welcomes any and all comments and sug gestions that will help us manage your money more effectively. Please join us at board meetings and make your thoughts known.
 
@@ -1607,7 +1415,9 @@ Treasurer
 
 [Here, include income statement and balance sheet as of the end of the fiscal year, and a statement of changes in financial position for the fiscal year. If we received $10,000 or more in gross revenues or receipts during the fiscal year, we must accompany our statements with any report by an independent accountant or, if there is no such report, the certificate of an authorized officer that such statements were prepared without audit from the books and records of the association. ]
 
-### STATEMENT OF RECORDS LOCATION
+___
+
+#### STATEMENT OF RECORDS LOCATION
 
 Corporate books and records, including names and addresses of our current members, are located at Community Management Services, 505 Sixtyseventh St, Springfield, California 95008. They may be examined by members by appointment during normal business hours.
 
@@ -2056,6 +1866,4 @@ Interviewer’s overall impression of responder:
 #### Other notes:{.unlisted} 
 <br><br>
 
-[Marker_DirTopics]
-
-This is the end of our Director’s Handbook. Remember, this is intended to be updated and refined as we learn new lessons. Annotate this or write your ideas as they occur to you and give to the President or designated editor. Periodically, the master file should be updated and the handbook republished.
+This is the end of our Director’s Handbook. Remember, this is intended to be updated and refined as we learn new lessons. Annotate this or write your ideas as they occur to you and give to the President or designated editor so our master file can be updated and republished periodically.

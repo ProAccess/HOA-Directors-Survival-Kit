@@ -287,7 +287,7 @@ $endif$
 \definecolor{default-citecolor}{HTML}{4077C0}
 \definecolor{default-urlcolor}{HTML}{4077C0}
 \definecolor{linkcolor}{HTML}{114A70}	% For internal link color in pdf docs
-\definecolor{heading-color}{HTML}{114A70}	% For heading color in pdf docs
+\definecolor{heading-color}{HTML}{5B8FC4}	% For heading color in pdf docs
 \definecolor{light-gray}{gray}{0.95}	% For code block background
 
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
@@ -648,7 +648,7 @@ $endif$
 %
 % heading color
 %
-\definecolor{heading-color}{RGB}{40,40,40}
+\definecolor{heading-color}{RGB}{91,143,196}
 $if(beamer)$
 $else$
 \addtokomafont{section}{\color{heading-color}}

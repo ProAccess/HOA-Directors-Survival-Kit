@@ -1,6 +1,6 @@
 {requireOnce("calculated_values.md")}
 
-<hr>
+<hr> 
 
 \newpage
 
@@ -22,7 +22,7 @@ Please keep your Director’s binder in good order and return it to the Presiden
 
 ![](images-md/Kit case 750 transparent.png){width=40% position=float-right cap_text_style=italic}
 
-Every successful business has documented policies, guidelines, rules and procedures. Without them, it's chaos. Then decline. Then failure. You may regard this handbook and other key documents as your community association *Directors' Survival Kit*.
+Every successful business has documented policies, guidelines, rules and procedures. Without them, it's chaos. Then decline. Then failure. You may regard this handbook and other key documents as your homeowners association *Directors' Survival Kit*.
 
 As with any business, there are many disciplines involved in running a community association, including project management, accounting, construction, horticulture, pest control, government and law. A spectrum of skills is needed — in planning, problem-solving, facilitating, organizing, delegating and motivating, diplomacy, human resources, negotiating and many others. Therefore, this Directors’ Handbook is not intended to be a comprehensive, *everything you need to know* source for successfully managing an association. What it *does* do is provide a cursory, practical orientation for directors and a framework for applying required disciplines and skills.
 
@@ -68,7 +68,7 @@ Experiencing the *adventure* with other Board members will evolve relationships 
 
 Shortly after becoming a Board member you received this Director’s Binder containing these sections:
 
-- **Directors’ Handbook**  —  This contains a *Directors’ Orientation* (what you are now reading — information that every director *must* know) and *Directors’ Topics* (discussions on important topics you likely will deal with).
+- **Directors’ Handbook**  —  This contains a *Directors’ Orientation* (what you are now reading — information that every director *must* know) and [Directors’ Topics](#directors_topics) (discussions on important topics you likely will deal with).
 
 - **Committees’ Handbook** — containing charters of each of our committees and those we may appoint from time to time, their objectives, suggested activities and other helpful information. It also includes discussion about recruiting and keeping committee volunteers.
 
@@ -93,7 +93,7 @@ There are several things you should do, as a minimum, to prepare yourself to ser
 
 - **Become familiar with our Bylaws and {docs_abbrev}.** It may not be realistic to expect new Directors to be intimate with every page of these documents right away, but at least you should scan them to get a sense of content and learn to reference them easily. As a director, you are responsible to see they are followed. *Directors should read and be familiar with these documents by the end of their first year on the Board.*
 
-Review each issue of {ifThen(zip >= 94000 && zip <= 95500, "the ECHO periodical. ECHO is the *Educational Community of Homeowners,*", "the CAI periodical. CAI is the *Community Associations Institute,* ")} an organization of HOAs, management companies, attorneys and other HOA services providers who share essential information about HOA oversight. Its periodicals will help you to keep apprised of accepted standards and practices and new laws affecting us. (If you don't start receiving these publications soon after joining the Board, ask our {ifThen(!hasText(mg_type, "self"), mg_reference, "Secretary")}.)
+Review each issue of the {ifThen(valueExists(edu_org_abbrev), edu_org_abbrev + " periodical. " + edu_org_abbrev + " is *" + edu_org + "*, an organization of HOAs, management companies, attorneys and other HOA services providers who share essential information about HOA oversight. Its periodicals contain many helpful *how to* articles and will help you to keep apprised of accepted standards and practices and new laws affecting us. (If you don't start receiving these publications soon after joining the Board, ask our " + acting_secretary + ".)", "directors' educational publications kept by the president.")}
 
 Also very helpful is attending at least one program or seminar. These are held periodically and announced via their website and publication. Attending one will really open your eyes to the complexity of good HOA management. Even the most experienced Board members will be impressed with the volume of information they still don’t know. You will get a lot of practical *how-to* knowledge you can immediately apply to our management.
 
@@ -327,17 +327,17 @@ These are all important management *assets.* Discarding or ignoring them would b
 Maintaining these assets means using them, periodically reevaluating them and revising them if necessary.
 
 - **Directors’ Handbook** — This is the document you are reading. It is a distillation of the *must-know* information for Board members.
-- **Activity Tracking Report** — This is a very important control document used to ensure that tasks assigned to volunteers and management are accomplished and objectives and projects are followed-up on. It is a list that includes maintenance items, projects assigned to individuals and committees, and management tasks to be completed. It includes the status for each activity such as priority, who’s responsible for completing, date entered onto the list, and objective completion date, if appropriate. Items on the list are marked-off as completed. Completed items are moved under a “Completed” heading, until the following update, as positive feedback on our progress down the list. An example Activity Tracking Report can be found under *Directors’ Topics* later in this section.
+- **Activity Tracking Report** — This is a very important [control document](#activities_tracking_rep) used to ensure that tasks assigned to volunteers and management are accomplished and objectives and projects are followed-up on. It is a list that includes maintenance items, projects assigned to individuals and committees, and management tasks to be completed. It includes the status for each activity such as priority, who’s responsible for completing, date entered onto the list, and objective completion date, if appropriate. Items on the list are marked-off as completed. Completed items are moved under a “Completed” heading, until the following update, as positive feedback on our progress down the list. An example [Activity Tracking Report](#activities_tracking_rep) can be found under [*Directors’ Topics*](#directors_topics) later in this section.
 - **Periodic Events Calendar** — This is a list that helps to ensure we don’t forget activities that should happen on a regular basis, such as beginning our annual budget preparation or appointing our Nominating Committee. The [Periodic Events Calendar]{#example_calendar} is located in its own section of this Directors’ Binder. If you think of any such activity that isn’t yet on the Periodic Events Calendar, write it in.
 - **Residents’ Handbook** — This is our primary orientation tool for all members about their Association. It includes an orientation, general information about who to call for what, answers to frequently asked questions, rules, architectural standards and other useful information.
 - **Newsletter** — This is the primary tool for communicating regularly with membership. For many, this is the *face* of our association. It includes notices, announcements, contact information and articles to educate our members about our association and how it works. (See the charter for the Newsletter & Website Committee.)
 - **Website** — This, also, is the *face* of our association. In addition to duplicating some of the newsletter functions, it lets us provide convenient access to forms, policies, architectural standards, our governing documents and other resources. (See the charter for the Newsletter & Website Committee.)
 - **Written policies** — Written policies allow us to establish and uniformly apply the standards and manner in which we regulate our affairs. Having *written and published* policies helps to ensure consistency, fairness and make our actions more legally defensible.
 - **Committee Handbook and Charters** — Located within this Directors’ Binder, committee charters define and describe the purpose of each committee. *Every* significant committee should have a charter. A charter may also suggest activities; this can be very helpful when a new committee is formed and to orient new committee members who may find example activities helpful.
-{ifThen(zip >= 94000 && zip <= 95500, "- **ECHO newsletters and Guide for Officers and Directors** — The Executive Council of Home Owners newsletters contain interesting, valuable articles on managing a homeowners association. The ECHO *Guide for Officers and Directors* is a collection of the best articles from past ECHO newsletters and seminar documents. You are encouraged to borrow it from the President when you're ready to look at it.\n\n")}
+{ifThen(valueExists(edu_org_abbrev), "- **" + edu_org_abbrev + " periodicals and directors' guides** — The Executive Council of Home Owners newsletters contain interesting, valuable articles on managing a homeowners association. You are encouraged to borrow it from the Secretary or President when you're ready.\n\n")}
 - **Reserves Funding Analysis** — Our Reserves Funding Analysis helps us to track remaining life for our common assets physical components, giving us visibility into future funding requirements and helping us to properly allocate to reserves accounts when preparing our annual budget.
 - **Preventive Maintenance Plan** — This is a plan, prepared and overseen by our Grounds and Maintenance Committee, for maintaining our common physical assets. This may include preparing an inventory of the major physical components and development of checklists describing maintenance tasks and required attention frequencies, to be used by our maintenance contractors. Periodically, we may engage outside professionals to study our physical assets and to assist in the development of such a plan.
-- **Various forms and letter templates** — These include the set of {arc_name} forms, *Courtesy Reminder* and *Vehicle Violation* notices, the *Request to correct condition*, and various letter and notice templates. Most all of these are available in computer files for easy modification and maintenance. Examples of some of these appear under *Directors’* *Topics* toward the back of this section. Although the content of a form or letter template may not *appear* to be particularly important, many were very carefully crafted to include information that we learned was necessary. Some include very subtle, yet important language or information that protects us legally. If you change a letter or form, keep this in mind.
+- **Various forms and letter templates** — These include the set of {arc_name} forms, *Courtesy Reminder* and *Vehicle Violation* notices, the *Request to correct condition*, and various letter and notice templates. Most all of these are available in computer files for easy modification and maintenance. Examples of some of these appear under [*Directors’ Topics*](#directors_topics) toward the back of this section. Although the content of a form or letter template may not *appear* to be particularly important, many were very carefully crafted to include information that we learned was necessary. Some include very subtle, yet important language or information that protects us legally. If you change a letter or form, keep this in mind.
 
 ### Our experience resources
 
@@ -453,8 +453,8 @@ Below is a month-by-month description of activities usually requiring particular
 The following items should be transferred from an outgoing President to an incoming one:
 
 - Records: {ifThen(!hasText(mg_type, "self"), "Our " + mg_reference + " is responsible for maintaining a complete set of Association records off site. For backup as well as for convenience for on-site access and analysis, our president is responsible for maintaining a set of records as well.", "The President is responsible for maintaining a complete set of Association financial records.")} The President will probably compile a large number of document files while in office, including correspondence, financial statements, reports, etc. To work effectively, he or she must have these records at hand, thus, many of these won’t be transferred to the Secretary while issues they relate to are still active. When a new President takes over, some of the outgoing President’s active records may be transferred to the new President and the inactive records transferred to the Secretary for archiving.
-{ifThen(zip >= 94000 && zip <= 95500, "- ECHO *Guide for Officers and Directors*. This Executive Council of Homeowners manual is a collection of many useful articles from past ECHO newsletters and seminar documents. Although any Director may borrow it, the President is likely to refer to it most often and, therefore, is the keeper of it.")}
-{ifThen(zip >= 94000 && zip <= 95500, "- ECHO *Guide for Officers and Directors*. This Executive Council of Homeowners manual is a collection of many useful articles from past ECHO newsletters and seminar documents. Although any Director may borrow it, the President is likely to refer to it most often and, therefore, is the keeper of it.\n\nECHO *Guide for Officers and Directors*. This Executive Council of Homeowners manual is a collection of many useful articles from past ECHO newsletters and seminar documents. Although any Director may borrow it, the President is likely to refer to it most often and, therefore, is the keeper of it.")}
+{ifThen(valueExists(edu_org_abbrev), edu_org_abbrev + " periodicals and directors' guides. While any Director may borrow it, the President is likely to refer to it most often and, therefore, is the keeper of it.\n\n")}
+- Master key ring with keys to all common area facilities.
 - Key to irrigation control box.
 - Key to padlocks on the common area breaker boxes.
 
@@ -512,7 +512,7 @@ Monthly, you will receive {ifThen(!hasText(mg_type, "self"), "from our {mg_ref} 
 
 - Take notes and produce meeting minutes for meetings in the absence of the property manger.
 - Be responsible for recording and archiving all important association documents such as rules, policies, resolutions and ballots.
-- You may be asked by the President to maintain the Activity Tracking Report.
+- You may be asked by the President to maintain the [Activity Tracking Report](#activities_tracking_rep).
 {ifThen(has_seal, "- Be the keeper of our " + formal_name + " corporate seal.")}
 
 As a Board member, the Secretary should also expect to volunteer for other tasks and projects as they come up. Distributing the load among all Board members and other volunteers helps to keep tasks manageable for everyone.
@@ -523,7 +523,7 @@ Ensure that copies of each of the following and other important documents are pl
 
 - regular meeting minutes
 {ifThen(!hasText(mg_type, "self"), "- " + mg_ref + "'s reports\n\n", "")}
-- the current activity tracking reports
+- the current [activity tracking reports](#activities_tracking_rep)
 - resolutions
 - policies
 - copies of all newsletters. (We should have a copy of every newsletter we’ve ever published.)
@@ -609,13 +609,13 @@ We may wish to include on the agenda, either regularly or occasionally, a remind
 ___
 \newpage
 
-### **AGENDA**
+### Agenda
 
 ![](images-md/Example-sticker-200.png){width=90px position=float-right}
 
-**Regular Meeting of Board of Directors**
-**{formal_name}**
-[Date and Time}
+**Regular Meeting of Board of Directors\
+{formal_name}**\
+[Date and Time}\
 [Address of meeting or meeting site login information]
 
 <br>
@@ -645,7 +645,7 @@ ___
 ___
 \newpage
 
-## Activities Tracking Report
+## Activities Tracking Report{#activities_tracking_rep}
 
 This very important control document is used to ensure tasks assigned to volunteers and management are accomplished and objectives and projects are followed-up on.
 
@@ -660,7 +660,7 @@ An updated copy of the Activities Tracking Report should be distributed before e
 ___
 \newpage
 
-### **Activities Tracking Report**
+### Activities Tracking Report
 
 ![](images-md/Example-sticker-200.png){width=70px position=float-right}
 
@@ -678,7 +678,7 @@ ___
 | 3 | 3 | 3/3/{new Date().getFullYear()} | 5/31/{new Date().getFullYear()} | Sarah | Tom still has not received yellow copies of homeowner “condition-correction” notices from last walk-through of March 3rd. Please re-verify conditions and send. |
 | 4 | 4 | 5/13/{new Date().getFullYear()} | 5/22/{new Date().getFullYear()} | Sarah | Send "Final notice to correct condition" to 417{ifThen(home_or_townhome === true, " Windmill Lane", "")} |
 | 5 | 4 | 5/13/{new Date().getFullYear()} | 7/8/{new Date().getFullYear()} | Sarah | Establish new reserves accounts for: mailbox standard staining & replacement, mailbox painting & replacement, lamp post & electrical box painting, financial review every 4 years. |
-| 6 | 4 | 5/13/{new Date().getFullYear()} | 7/8/{new Date().getFullYear()} | Sarah | Establish budget expense account for {ifThen(zip >= 94000 && zip <= 95500, "ECHO", "CAI")} seminars and publications. |
+| 6 | 4 | 5/13/{new Date().getFullYear()} | 7/8/{new Date().getFullYear()} | Sarah | Establish budget expense account for {ifThen(valueExists(edu_org_abbrev), edu_org_abbrev + " membership dues plus nominal amounts for educational events and publications.", "directors' educational publications and events attendance.)} |
 | 7 | 4 | 5/13/{new Date().getFullYear()} | 6/15/{new Date().getFullYear()} | Tom | Research authority and restrictions for special assessments. |
 | 8 | 5 | | {mo_budget_start} /8/{new Date().getFullYear()} | Sarah | First budget draft due at Board meeting. |
 | 9 | 5 | 4/8/{new Date().getFullYear()} | 7/8/{new Date().getFullYear()} | Sarah | Need architectural app. from 143{ifThen(home_or_townhome === "true", " Wildflower Lane", "")} for rear sunscreen. |
@@ -732,7 +732,7 @@ Either one or three Election Inspectors must be appointed to oversee fairness of
 
 #### At least forty-five days before the meeting{#page_election_inspectors}
 
-The Nominating committee completes its nominations and forwards any nominee statements it has received to our {ifThen(!hasText(mg_type, "self"), mg_ref, "secretary")} for preparing our [Annual Meeting and ballot announcement mailer](#annual_meeting_mailer).
+The Nominating committee completes its nominations and forwards any nominee statements it has received to our {ifThen(!hasText(mg_type, "self"), mg_ref, "secretary")} for preparing our [Annual Meeting and ballot announcement mailer](#elections_mailer_illus).
 
 #### At least thirty days before the meeting
 
@@ -842,7 +842,7 @@ At least 30-days before we mail this announcement, we should send members a noti
 
 {ifThen(state === "California", "California Civil Code 5115 requires that — for an association that conducts elections at its annual meeting — we must mail our Annual Meeting and ballot announcement at least 30-days before the elections.", "Our Bylaws lists specific requirements for mailing the meeting notice. In any event, to give our members sufficient notice to attend, we should try to mail it at least 30-days before the meeting.")}
 
-**Annual Meeting and ballot announcement mailer{#elections_mailer_illus}**
+#### Annual Meeting and ballot announcement mailer{#elections_mailer_illus}
 
 Our Annual Meeting and ballot announcement mailer should include
 
@@ -857,24 +857,22 @@ Our Annual Meeting and ballot announcement mailer should include
   - A separate [ballot envelope](#elections_mailer_illus) must be included for the voter to enclose and seal the ballot. Such envelope must not contain any information that would allow identification of the voter.
   - A [return envelope](#elections_mailer_illus) must be provided for mailing the sealed ballot envelope back to the designated Election Inspector(s).
 
-#### Example Annual Meeting and ballot announcement mailer components{#annual_meeting_mailer}
-
 ![Annual Meeting and ballot announcement mailer](images-md/Election materials.jpg){width=75% cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
 ___
 \newpage
 
-#### Example Annual Meeting & Ballot Announcement Letter
+#### Annual Meeting & Ballot Announcement
 
-![](images-md/Example-sticker-200.png){width=90px position=float-right}
+\
 
-**{formal_name}**
+![](images-md/Example-sticker-200.png){width=90px position=float-right adjust_frame_ht=2}
 
-{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + ", " + mg_address1 + ifThen(valueExists(mg_address2), ", " + mg_address2) + "; " + mg_city + ", " + mg_state + " " + mg_zip, address1 + " " + ifThen(valueExists(address2), ", " + address2) + "; " + city + ", " + state + " " + zip)}
+{formal_name}\
+{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + ", " + mg_address1 + ifThen(valueExists(mg_address2), ", " + mg_address2) + "; " + mg_city + ", " + mg_state + " " + mg_zip, address1 + " " + ifThen(valueExists(address2), ", " + address2) + "; " + city + ", " + state + " " + zip)}\
 
 <br>
 
-Re: Our Annual Meeting, Board Elections and Social
-
+Re: Our Annual Meeting, Board Elections and Social\
 {month_annual_meeting} [day], [year]
 
 <br>
@@ -903,17 +901,17 @@ Sincerely,
 
 [President’s name],  President
 
-___
 \newpage
 
-#### AGENDA{#example_agenda}
+#### Agenda{#example_agenda}
+
+\
 
 ![](images-md/Example-sticker-200.png){width=90px position=float-right}
 
-**Annual Meeting — {formal_name}**
-{month_annual_meeting} 15, {new Date().getFullYear()}
-
-[Address of meeting]
+Annual Meeting — {formal_name}\
+{month_annual_meeting} 15, {new Date().getFullYear()}\
+[Address of meeting]\
 [Online meeting login information]
 
 <br>
@@ -922,8 +920,8 @@ ___
 
 2. Final candidate nominations from the floor
 
-3. Statements from candidates and issues advocates
-(Candidate limit 3 min., Issues advocates 2 min.)
+3. Statements from candidates and issues advocates  
+(3 minute limit)
 
 1. Submission of remaining ballots, closing of polls
 
@@ -952,17 +950,19 @@ ___
 ___
 \newpage
 
-#### EXAMPLE CANDIDATE STATEMENTS
+#### Statements by Candidates for Board of Directors
+
+\
 
 ![](images-md/Example-sticker-200.png){width=90px position=float-right}
 
-**Statements by Candidates for Board of Directors**
+Annual Meeting and Elections\
+{formal_name}\
+[Date of Annual Meeting]
+
+<br>
 
 Introductions below are not for campaign purposes.
-
-**Annual Meeting and Elections**
-{formal_name}
-[Date of Annual Meeting]
 
 <br>
 
@@ -983,52 +983,49 @@ Jim has lived in {city} for eight years and has enjoyed watching {city} develop 
 ___
 \newpage
 
-#### EXAMPLE SECRET BALLOT
+#### SECRET BALLOT
 
-![](images-md/Example-sticker-200.png){width=90px position=float-right}
+\
 
-**SECRET BALLOT**
-[Ensure your attorney has reviewed to ensure compliance with state law.]
+![](images-md/Example-sticker-200.png){width=90px position=float-right adjust_frame_ht=2}
 
-Annual Meeting
-{formal_name}
-[Meeting location]
-{month_annual_meeting} [day], [year]
+**Annual Meeting — {formal_name}\
+{month_annual_meeting} [day], [year]\
+[Meeting location]**
 
-**Instructions**: - Record your vote below. We use a *cumulative* system of voting for candidates. This means each household has a total of [Number of Board openings this election] votes that may be allocated as the homeowner(s) chooses. For example, you may cast one vote for each candidate, or all votes for a single candidate, or any other combination you choose so long as the total number of votes you cast does not exceed the total allowed.
+**Instructions**: Record your vote below. We use a *cumulative* system of voting for candidates. This means each household has a total of [Number of Board openings this election] votes that may be allocated as the homeowner(s) chooses. For example, you may cast one vote for each candidate, or all votes for a single candidate, or any other combination you choose so long as the total number of votes you cast does not exceed the total allowed.
 
 - Seal your ballot within the envelope marked *Ballot*
 - Seal the ballot envelope within the enclosed mailing envelope. Include no identifying information.
 - Enter your name, address and signature on the mailing envelope to qualify your ballot for counting.
 - Either mail the enclosed mailing envelope at least five days before the meeting or hand-deliver to the Election Inspector before ballots are counted at the meeting.
 
-
-
 **I/We hereby cast our [Number of openings] votes for Board of Directors candidates as follows:**
 
-| | **Number of votes** | | **Candidate** |
-| :--- | ---- | --- | ---------------------- |
-| | | | |
-| | | | [ <ul>Pre-announced candidate name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</ul> ] |
-| | | | [Pre-announced candidate name] |
-| | | | [Pre-announced candidate name] |
-| | | | Write-in: |
-| | | | Write-in: |
-| | | | Write-in: |
-| **Total** | | | Total must not be more than [number of Board openings this election] |
-| **Total** | | | Total must not be more than [number of Board openings this election] |
+|  | **Number <br>of votes** |  | **Candidate** |
+| :--- | :--: | --: | :--------------------- |
+| | ____ | | [ Pre-announced candidate name ] |
+| | ____ | | [Pre-announced candidate name] |
+| | ____ | | [Pre-announced candidate name] |
+| | ____ | | Write-in: |
+| | ____ | | Write-in: |
+| | ____ | | Write-in: |
+| **Total** | ____ | <span style='font-size:14px;'>&#8592;</span>| Total must not be more than [number of Board openings] |
 
 ___
 
-**I/We hereby cast our votes for issues as follows:**
+**I/We hereby cast my/our votes for issues as follows:**
 
 | **Issues** | | |
-| ------------ | --- | --- |
-| [Issue 1 description ] |  ![](images-md/Checkbox-24.png) Yes |  ![](images-md/Checkbox-24.png) No |
-| [Issue 1 description ] |  ![](images-md/Checkbox-24.png) Yes |  ![](images-md/Checkbox-24.png) No |
+| :------------------- | --- | --- |
+| [Issue 1 description ] |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} No |
+| [Issue 2 description ] |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} No |
+
+<hr>
 
 Seal your ballot within the envelope marked *Ballot*. Either return in the enclosed mailing envelope or hand-deliver to the Election Inspector at the Annual Meeting. *It must be received before the polls are closed at the Annual Meeting to be counted.*
 
+___
 \newpage
 
 #### Ballot Envelope
@@ -1084,83 +1081,73 @@ An Election Inspector must be an *independent third party,* defined as a member 
 ___
 \newpage
 
-#### EXAMPLE BALLOTS RECEIPT LOG{#ballots_receipt_log}
+#### BALLOTS RECEIPT LOG{#ballots_receipt_log}
 
-![](images-md/Example-sticker-200.png){width=90px position=float-right}
+\
+
+![](images-md/Example-sticker-200.png){width=90px position=float-right adjust_frame_ht=3}
+
+**Annual Meeting Elections — {formal_name}\
+{month_annual_meeting} [day], [year]**
 
 Using a prepared list of eligible voters helps to ensure only one vote is received from each eligible voting interest.
 
-**Ballots Receipt Log**
-**Annual Meeting Elections — {formal_name}**
-**{month_annual_meeting} [day], [year]**
+&nbsp;
 
-| BALLOT RECEIVED | MEMBERS ELIGIBLE TO VOTE | | |
-| --- | --- | --- | --- |
-| Date (if before meeting) | Rcvd at Annual Meeting | Name — Last, First | Property address |
-| | | [Populate this list with our eligible members] | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
+| Date Received (before meeting) | Rcvd at Annual Meeting (checkmark) | Eligible Members | Property Address |
+| ---------- | ---------- | -------------------------- | ------------------------- |
+| | | [Pre-populate this list with our eligible members and addresses] | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
+| &nbsp; | | | |
 
 ___
 \newpage
 
-![](images-md/Example-sticker-200.png){width=90px position=float-right}
+#### BALLOTS TABULATION WORKSHEET{#ballot_tab_worksheet}
 
-**EXAMPLE BALLOTS TABULATION WORKSHEET**{#ballot_tab_worksheet}
-{ifThen(ballot_counters > 1, "Multiple worksheets may be used — one for each pair of ballot counters appointed by the Election Inspector(s) — and consolidated on a master sheet.", "")}
+\
 
-**Ballots Tabulation Worksheet **
-**Annual Meeting Elections for**
-**{formal_name} **
+![](images-md/Example-sticker-200.png){width=90px position=float-right adjust_frame_ht=2}
+
+**Annual Meeting Elections for {formal_name} **
 **{month_annual_meeting} [day], [year]**
 
-<br>
+&nbsp;
 
-| **Candidates** Use tick marks in areas below to tally votes, e.g., 12 = | **Total** |
-| --- | --- |
-| [Pre-announced candidate name] | |
-| [Pre-announced candidate name] | |
-| [Pre-announced candidate name] | |
+Hint: To expedite counting, use tick marks to tally votes, e.g., 12 = ![](images-md/tally-marks-12.png){height=13px class="inline-icon"}
+
+| **Candidates** | **Votes** |
+| :----------------------- | :-------------------------------------------------: |
+| [Pre-announced candidate] | |
+| [Pre-announced candidate] | |
+| [Pre-announced candidate] | |
 | Write-in: | |
 | Write-in: | |
 | Write-in: | |
+
+&nbsp;
 
 | **Issues** (if any) | Yes | No |
-| --- | --- | --- |
-| Issue 1 | | |
-| Totals | | |
+| :--------------------- | :----------------------------: | :----------------------------: |
+| Issue 1  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; |
 | Issue 2 | | |
-| Issue 2 | | |
+| Issue 3 | | |
+| **Totals** | | |
 
 ___
 \newpage
@@ -1178,15 +1165,15 @@ Most work invested by valued Board and committee volunteers is never known about
 ___
 \newpage
 
-## {assn_name} Annual Report
+### {assn_name} {new Date().getFullYear()} Annual Report
 
-##### new Date().getFullYear()
+\
 
 ![](images-md/Example-sticker-200.png){width=90px position=float-right}
 
 Completing our yearsSince(yr_assn) year as an Association closes a busy period for us. Our most signifi cant accomplish ments for new Date().getFullYear() de scribe what is mostly in volved in restructuring a busi ness — and the product reflects the quality time some of our neighbors have given to make it happen.
 
-### Our new look
+#### Our new look
 
 No matter how well run, almost any organization can benefit periodically by taking a fresh look at the way it manages it self. This year we re viewed some manage ment tools developed and used by other asso ci a tions and compared them with our own. Thanks to the talent we’ve been fortunate to have had on previous Boards and committees, we found that our practices and procedures compared very favorably and were far superior to many. Nonetheless, we were determined to undertake a healthy checkup. The result is some new policies and further improvements in the ways we manage our as sociation.
 
@@ -1198,19 +1185,19 @@ We are especially appreciative to Marge Bates who volunteered as chief editor of
 
 We have already received healthy returns for our time investment in this project!
 
-### Board Advisory Committee Chartered
+#### Board Advisory Committee Chartered
 
 Each year, a homeowners association loses Board members as their terms expire or as they retire. Losing a valued director after a two year term, perhaps just when making his or her most valuable contributions, is difficult. Last May, we chartered a Board Advisory Committee to which we can appoint outstanding former Board members whose experience we would regret losing to retirement. It provides standing for their continued participation in meetings and on projects, but without the burden of an active directorship. Since our appointments of Jeff Dean, JoAnne Minor and Bill Gossett, this committee proven invaluable.
 
-### Volunteers Recognition
+#### Volunteers Recognition
 
 We very much depend upon volunteers in our organization. At our new Date().getFullYear() Annual Meeting we inaugurated our annual awards program to recognize volunteers who have made notable contributions of time and talent.
 
-### Adopted Guidelines for Rules Creation
+#### Adopted Guidelines for Rules Creation
 
 In May, we drafted and approved a set of guidelines for Rules Creation and Modification. These guidelines ensure for openness and member participa tion in creating or modifying our rules. Following those guidelines, we drafted, published, held hearings for, and passed a set of rules we feel are fair and should address many of the problems common for a community like ours.
 
-### Amendments to {docs_abbrev}
+#### Amendments to {docs_abbrev}
 
 In January we passed much-needed amendments to our Bylaws and {docs_abbrev}. As a result, we have *plugged some loopholes,* eliminated a couple of unfair provisions and brought it more up to date with {state} state law as well as contemporary life styles:
 
@@ -1224,31 +1211,31 @@ In January we passed much-needed amendments to our Bylaws and {docs_abbrev}. As 
 
 5. The loophole allowing residents to park their vehicles in guest parking places has been closed, enabling us to greatly improve our parking situation.
 
-### Master Plan
+#### Master Plan
 
 Now, our big project is the Master Plan. It includes our architectural standards for exterior improvements and policies relating to our Architectural Review process. A draft has been completed. Once approved, it should help our {arc_name} in administering prudent controls to protect our property values. {ifThen(assn_type == "Planned Development", "Providing a copy to the City of " + city + " Planning Department may help our residents to obtain city approval more easily for those projects that require it.")}
 
-### Socials Successful
+#### Socials Great Success!
 
 We had two very enjoyable social get-togethers. Our potluck picnic and barbecue this summer and our social following our Annual Meeting were both a lot of fun. Watch for the next one and don’t miss it!
 
-### Signage
+#### Signage
 
 We have placed a number of signs: We have new speed limit and five “Slow — Children At Play” signs. Reports from members of speeding are way down. “Private Property — No Soliciting” signs have been ordered for each of our entrances.
 
-### Recycling
+#### Recycling
 
 Recycling is doing very well here. Jeff Dean, Alice Shannon and I have signed up as block captains for {city} ’s recycling program. If you would like information about recycling, or need containgers for your plastic bottles, glass or cans, contact one of us.
 
-### City Projects
+#### City Projects
 
 We’ve participated jointly with neighboring HOAs on projects such as car wash noise abatement, initiating a program addressing disaster preparedness and water conservation, and successfully representing our collective households in the Public Works hearing on closure of the Rosewood Road access to Central Expressway.
 
-### Newsletter Inaugurated
+#### Newsletter Inaugurated
 
 In April we approved a new charter for our newsletter committee. Since then we’ve used our new format to keep everyone informed of events, significant issues, problems and solutions, notice of meetings, alerts to hazards, and our involvement in City matters. Of course, we are always interested in contributions and involvement with our Newsletter Committee.
 
-### The Future
+#### The Future
 
 *You* are the future of {assn_name}. Our future depends upon your participation. If we are content to assume others will manage it in our best interest, we may be robbing ourselves. We will always depend upon member participation, upon the initiative of those who will attend Board meetings, serve on committees or the Board, involve themselves directly to ensure we are soundly managed, anticipate and minimize problems, engineer sound solutions, plan our finances, provide good communications with our membership and ensure the continued good health of our investments.
 
@@ -1257,9 +1244,9 @@ President
 
 ___
 
-## TREASURER’S REPORT
+### Treasurer's Report
 
-### Closing Out new Date().getFullYear()
+#### Closing Out {new Date().getFullYear()}
 
 Included in the back of this report you will find an income statement and a balance sheet as of the end of the fiscal year and a statement of changes in financial position for the fiscal year.
 
@@ -1273,11 +1260,11 @@ In developing the budget for {new Date().getFullYear() + 1}, a copy of which mem
 
 The new budget requires a monthly assessment increase of $24 which is needed primarily as a reserves adjustment to ensure that reserves will be adequate to preserve the value of our common areas.
 
-### Expenses
+#### Expenses
 
 The budget was prepared using actual cost information from the Association’s financial statements through {month_fiscal_end} new Date().getFullYear(). Expenses for {new Date().getFullYear() + 1} are expected to increase by about 4% for each homeowner. The most significant increases are {amount_taxes_inc} to cover state and federal taxes on interest earned on cash balances held in our reserve accounts, $3,500 for professional fees and an estimated {amount_insur_inc} increase in insurance costs. These increases, fortunately, are partially offset by a {amount_util_red} reduction in utility costs re-estimated for {new Date().getFullYear() + 1} based on actual new Date().getFullYear() costs which we have been able to hold down to a level significantly below that originally budgeted.
 
-### Reserves
+#### Reserves
 
 Healthy reserve balances play a crucial role in main taining the property values of a {assn_type}. In addition to maintaining the appearance of our individual {dwelling_type}s, property appraisers and lenders demand careful planning for long term maintenance of common areas and accumulation of adequate funds in reserves to carry out these plans. The Board’s responsibility in managing your funds is to have funds available when needed — without accumulating excessive amounts of members’ money in reserves.
 
@@ -1292,7 +1279,9 @@ Treasurer
 
 [Here, include income statement and balance sheet as of the end of the fiscal year, and a statement of changes in financial position for the fiscal year.{ifThen(state === "California", " If we received $10,000 or more in gross revenues or receipts during the fiscal year, we must accompany our statements with any report by an independent accountant or, if there is no such report, the certificate of an authorized officer that such statements were prepared without audit from the books and records of the association.", "")} ]
 
-### STATEMENT OF RECORDS LOCATION
+___
+
+#### STATEMENT OF RECORDS LOCATION
 
 Corporate books and records, including names and addresses of our current members, are located at {ifThen(!hasText(mg_type, "self"), mg_co + ", " + mg_address1 + ifThen(valueExists(mg_address2), ", " + mg_address2, "") + ", " + mg_city + ", " + mg_state + " " + mg_zip, address1 + ifThen(valueExists(address2), ", " + address2, "") + ", " + city + ", " + state + " " + zip)}. They may be examined by members by appointment during normal business hours.
 
@@ -1383,6 +1372,9 @@ Our enforcement flowchart refers to the following tools we use to enforce our ru
 
 **Notice of hearing**  — to notify violators who have not complied or responded to earlier notices to attend a disciplinary hearing.
 
+___
+\newpage
+
 #### Courtesy Reminder and Vehicle Violation forms
 
 Parking and vehicle violations are among the most common types of rules violations that we experience. Because they are so common and because of the need to notify violators quickly, we have these two notices for posting on windshields of offending vehicles.
@@ -1404,6 +1396,9 @@ The reason for the towing notice on the Courtesy Reminder and Vehicle Violation 
 If a vehicle is parked in a fire lane, and the car owner is either not known or cannot easily be located, towing may be justified inasmuch as the vehicle may represent a threat to property or safety. If a vehicle is parked in an inappropriate space, but not where it is a threat to property or safety, or should some other vehicle violation occur, then implementation of our rules enforcement process involving notices and fines is more appropriate.
 
 Our Courtesy Reminder and Vehicle Violation forms are located with the charter for the Parking and Vehicles Committee in the Committees Handbook.
+
+___
+\newpage
 
 #### Request to Correct Condition
 
@@ -1441,6 +1436,9 @@ Explanation:
 
 Thank you for helping us. For correspondence or answers to questions, please contact us at the address at the top of this form{ifThen(valueExists(mg_phone), " or call " + mg_phone)}.
 
+___
+\newpage
+
 #### Final notice to correct condition
 Final notice to submit application
 
@@ -1477,6 +1475,9 @@ Sincerely,
 
 Board of Directors
 
+___
+\newpage
+
 {formal_name}
 
 {ifThen(!hasText(mg_type, "self"), "℅ " + mg_co + ", " + mg_address1 + ", " + ifThen(valueExists(mg_address2), mg_address2 + ", " + mg_city + ", " + mg_state + " " + mg_zip))}"
@@ -1499,7 +1500,8 @@ Sincerely,
 
 Board of Directors
 
-
+___
+\newpage
 
 #### Notice of hearing
 
@@ -1542,6 +1544,9 @@ The effective date of any determined penalties will be either 15 days from the d
 Sincerely,
 Board of Directors
 
+___
+\newpage
+
 #### The disciplinary hearing
 
 Once we have determined that a property owner has not complied or responded satisfactorily to notices described in the enforcement procedure, we send the *Notice of hearing*. The hearing may be scheduled either separately or, for the convenience of the Board, at the same time as a regular Board meeting. In either case, scheduling must be consistent with due process as described in our Bylaws and applicable {state} state law.
@@ -1565,6 +1570,9 @@ If, after having been given notice of a hearing, an owner asks that another hear
 An owner given notice may decide not to appear at a hearing. However, absence of the owner is not a valid reason to cancel the hearing. We should continue with the hearing, consider any facts known to us that support that owner’s interests and make our best objective assessment as to whether a violation occurred and what, if any, fine or other disciplinary action is appropriate. Unless there are clear extenuating circumstances, failing to assess a penalty may compromise future enforcement. If a rule has been violated, disciplinary action should be taken consistent with our policies on fines. (See the Policies section of this Directors’ binder.)
 
 Should penalties be assessed, our {ifThen(!hasText(mg_type, "self"), " {mg_reference} or ")} Secretary should write a letter informing the owner, pursuant to our Bylaws requirements for such notice. The assessment should be levied, payments tracked and interest charges added as provided by our Bylaws.
+
+___
+\newpage
 
 ## Our {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}
 
@@ -1610,7 +1618,7 @@ Imagine having a new boss, someone far-less experienced than you but determined 
 
 {ifThen(!hasText(mg_type, "self"), "our", "the")} {ifThen(!hasText(mg_type, "self"), mg_ref + "'s", "manager's")} supervises {ifThen(!hasText(mg_type, "self"), "our ", "the ")} services contractors. Care must be taken not to undermine the {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")}'s authority with them. Should a Board member present his or her business card when meeting and welcoming a contractor as part of establishing the initial relationship, there must be no doubt that the {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")} is the person with whom the contractor is to interface and take direction.
 
-The primary tool used by the President for supervising {ifThen(!hasText(mg_type, "self"), "our " + mg_reference, "the Association Manager")} is the Activity Tracking Report (ATR). (See discussion under *Activity Tracking Report* earlier in this section.) This is a list of tasks and activities assigned to the {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} and to others. The ATR is also distributed to Board members at or before every regular Board meeting and should be reviewed by the Board at *every* regular meeting. *The certainty of public review has a way of getting things done.*
+The primary tool used by the President for supervising {ifThen(!hasText(mg_type, "self"), "our " + mg_reference, "the Association Manager")} is the Activity Tracking Report (ATR). (See discussion under [*Activity Tracking Report*](#activities_tracking_rep} earlier in this section.) This is a list of tasks and activities assigned to the {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} and to others. The ATR is also distributed to Board members at or before every regular Board meeting and should be reviewed by the Board at *every* regular meeting. *The certainty of public review has a way of getting things done.*
 
 ### Managing problem performance
 
@@ -1741,6 +1749,7 @@ Interviewer’s overall impression of responder:
 #### Other notes:{.unlisted} 
 <br><br>
 
-[Marker_DirTopics]
+This is the end of our Director’s Handbook. Remember, this is intended to be updated and refined as we learn new lessons. Annotate this or write your ideas as they occur to you and give to the President or designated editor so our master file can be updated and republished periodically.
 
-This is the end of our Director’s Handbook. Remember, this is intended to be updated and refined as we learn new lessons. Annotate this or write your ideas as they occur to you and give to the President or designated editor. Periodically, the master file should be updated and the handbook republished.
+
+![](images-md/divider-decoration-600.png){width=100px}

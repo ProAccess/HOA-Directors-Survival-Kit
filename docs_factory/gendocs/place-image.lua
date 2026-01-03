@@ -1641,8 +1641,10 @@ function dimToInches(val) -- Convert any dimension value into inches
                     err = "Bad dimension ('" .. val .. "') specified "
                 end
             else
-                err = "No dimension ('" .. val .. "') indicated "
+--[[                 err = "No dimension ('" .. val .. "') indicated "
                 val_in = 0
+ ]]
+                val_in = tonumber(val_num) / pixels_per_in -- Default to pixels
             end
         end
     else

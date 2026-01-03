@@ -2831,7 +2831,7 @@ codeMirror.on("change", editorChangeListener);
                         cm.focus();
                     }, 50);
                 }
-            }, 100);
+            }, 300);
 
             // Our side-by-side-simple.js script handles the layout properly
 
@@ -4495,8 +4495,19 @@ setTimeout(() => {
                     }
                 }
 
+                // Persist a robust author-mode flag
+                let savedMode = localStorage.getItem('isAuthorMode');
+                if (savedMode === null) {
+                    savedMode = document.body.classList.contains('author-mode') ? 'true' : 'false';
+                }
+                // Fallback: infer author mode from current path
+                if (savedMode !== 'true' && typeof currentPathFile === 'string' && (currentPathFile.startsWith('templates/') || currentPathFile.includes('/authorfiles/'))) {
+                    savedMode = 'true';
+                }
+                localStorage.setItem('isAuthorMode', savedMode);
+
                 console.log("💾 Restoration state saved:", {
-                    mode: localStorage.getItem('isAuthorMode'), // From existing system
+                    mode: savedMode,
                     profile: sessionStorage.getItem("savedProfile"),
                     profileType: sessionStorage.getItem("savedProfileType"),
                     loggedIn: isLoggedIn
@@ -4515,7 +4526,10 @@ setTimeout(() => {
                 const savedPathFile = localStorage.getItem("currentPathFile");
 
                 // 🆕 ENHANCED: Check for existing mode and profile restoration data
-                const savedMode = localStorage.getItem('isAuthorMode'); // Use existing system
+                let savedMode = localStorage.getItem('isAuthorMode'); // Use existing system
+                if (savedMode === null && savedPathFile && (savedPathFile.startsWith('templates/') || savedPathFile.includes('/authorfiles/'))) {
+                    savedMode = 'true'; // Infer author mode from path if missing
+                }
                 const savedProfile = sessionStorage.getItem("savedProfile");
                 const savedProfileType = sessionStorage.getItem("savedProfileType"); // 'author' or 'association'
 
@@ -4569,6 +4583,16 @@ setTimeout(() => {
                     // Check if the file still exists
                     const assn_ID = getAssnID();
                     try {
+                        // 🟠 Ensure author mode is active before restoring an author file
+                        if (wasInAuthorMode && isCurrentlyLoggedIn && hasAuthorAccess) {
+                            if (typeof window.activateAuthorMode === 'function') {
+                                console.log('🔄 Restoration: awaiting activateAuthorMode before opening file');
+                                await window.activateAuthorMode();
+                            } else {
+                                console.warn('🔄 Restoration: activateAuthorMode not available');
+                            }
+                        }
+
                         const formData = new FormData();
                         formData.append("action", "openFile");
                         formData.append("assn_ID", assn_ID);
@@ -13255,6 +13279,12 @@ setTimeout(() => {
                             console.log(`🔄 Validation status removed for modified file: ${normalizedPath}`);
                         }
                     }
+
+                    // 🔄 Ensure Test Publish reloads fresh content (invalidate publish template cache)
+                    if (typeof invalidateTemplateCache === 'function') {
+                        console.log('🧹 Clearing publish template cache after save');
+                        invalidateTemplateCache();
+                    }
                     
                     return true; // Indicate success
                 } else {
@@ -13408,6 +13438,13 @@ setTimeout(() => {
                             if (modalOverlay) modalOverlay.style.display = 'none';
                         }
                     }
+
+                    // 🔄 Ensure Test Publish reloads fresh content (invalidate publish template cache)
+                    if (typeof invalidateTemplateCache === 'function') {
+                        console.log('🧹 Clearing publish template cache after Save As');
+                        invalidateTemplateCache();
+                    }
+
                     return true; // Indicate success
 
                 } else {
@@ -16551,6 +16588,22 @@ You can test various expressions:
                     console.log(`📂 Constructed template folder path: ${templateFolderPath}`);
                 } else {
                     console.warn("⚠️ No currentPathFile available for include processing");
+                }
+
+                // 🧮 Prepend calculated_values.md so let() variables are available before evaluation
+                try {
+                    if (templateFolderPath) {
+                        const calcUrl = templateFolderPath + 'calculated_values.md';
+                        const calcContent = await getFile(calcUrl);
+                        if (calcContent && calcContent.trim().length > 0) {
+                            currentTextContent = `${calcContent}\n\n${currentTextContent}`;
+                            console.log('✅ Loaded calculated_values.md for Test & Debug evaluation');
+                        } else {
+                            console.log('ℹ️ calculated_values.md is empty - skipping prepend');
+                        }
+                    }
+                } catch (calcErr) {
+                    console.log('ℹ️ No calculated_values.md found (or not accessible) - proceeding without prepend');
                 }
 
                 while ((matches = regex.exec(currentTextContent)) !== null) {

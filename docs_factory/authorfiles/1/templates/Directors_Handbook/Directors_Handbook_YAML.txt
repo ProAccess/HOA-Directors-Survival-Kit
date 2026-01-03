@@ -18,6 +18,7 @@ colorlinks: 'yes'
 linkcolor: blue
 urlcolor: blue
 citecolor: blue
+heading-color: 5B8FC4
 imageplacement:
   cap_label: ''
   cap_text_style: italic
@@ -55,6 +56,8 @@ output:
     toc_depth: 3
     keep_tex: false
     template: ../../../../gendocs/templates/eisvogel.latex
+    includes:
+      in_header: css-md/pdf.tex
   word_document:
     pandoc_args:
       - '--lua-filter=../../../../gendocs/place-image.lua'
@@ -69,6 +72,10 @@ output:
     toc: true
     toc_depth: 3
     template: ../../../../gendocs/templates/eisvogel.latex
+    includes:
+      in_header: css-md/pdf.tex
+header-includes:
+  - \usepackage{fontawesome5}
 editor_options:
   markdown:
     wrap: 90
@@ -81,6 +88,6 @@ author_complete: ''
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: pdf
+preferred_format: html
 
 ---

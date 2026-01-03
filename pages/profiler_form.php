@@ -63,7 +63,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!--<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">-->
+    <script src="https://kit.fontawesome.com/49f8125f74.js" crossorigin="anonymous"></script>
 
     <link type="text/css" rel="stylesheet" href="/css/bootstrap.min.css" />
     <link type="text/css" rel="stylesheet" href="/css/bootstrap-vue.css" />
@@ -1344,6 +1345,46 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         }
 
         /**
+         * Programmatically activate Author Mode (used by restoration flows)
+         */
+        async function activateAuthorMode() {
+            const toggle = document.getElementById('authorModeToggle');
+
+            // Respect disabled toggle (non-author users)
+            if (toggle && toggle.disabled) {
+                console.warn('activateAuthorMode: toggle disabled; cannot enable Author Mode');
+                return false;
+            }
+
+            // Persist state
+            localStorage.setItem('isAuthorMode', 'true');
+            localStorage.setItem('authorModeTimestamp', new Date().toISOString());
+
+            // Reflect UI
+            if (toggle) {
+                toggle.checked = true;
+            }
+            updateAuthorModeVisuals(true);
+            notifyAuthorModeChange(true);
+
+            // Sync with server session; non-blocking
+            if (typeof syncAuthorModeWithServer === 'function') {
+                try {
+                    await syncAuthorModeWithServer(true);
+                } catch (e) {
+                    console.warn('activateAuthorMode: syncAuthorModeWithServer failed:', e);
+                }
+            }
+
+            // Ensure author templates folder exists (optional safety)
+            if (typeof createTemplatesFolder === 'function') {
+                createTemplatesFolder();
+            }
+
+            return true;
+        }
+
+        /**
          * Synchronize Author Mode state with server session
          */
         async function syncAuthorModeWithServer(isAuthorMode) {
@@ -1626,6 +1667,28 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         .dev-mode-toggle input[type="checkbox"]:checked+span {
             color: <?php echo $color_dark_dev; ?> !important;
             font-weight: bold !important;
+        }
+
+        .session-activity-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-right: 12px;
+            font-size: 0.85em;
+            color: <?php echo $color_dark_norm; ?>;
+            white-space: nowrap;
+        }
+
+        .session-activity-indicator .session-activity-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: <?php echo $color_success; ?>;
+            flex-shrink: 0;
+        }
+
+        .session-activity-indicator .session-activity-text {
+            line-height: 1;
         }
 
         /* Profile context indicators */
@@ -2603,7 +2666,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             </div>
         </div>
 
-        <!-- Author Mode Toggle - floated right -->
+        <!-- Author Mode Toggle and Session Activity Indicator - floated right -->
         <?php
         // Check if user is logged in and has author_ID (simplified - no need for separate is_author flag)
         $isLoggedIn = isset($_SESSION['login']) && $_SESSION['login'] == true; // Use == to handle both boolean true and integer 1
@@ -2626,10 +2689,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             $checkboxStyle = "transform: scale(1.2); cursor: not-allowed; opacity: 0.5;";
         }
         ?>
-        <div class="dev-mode-toggle" style="float: right; margin-top: 5px; margin-right: 30px; padding: 0px 12px;"
+        <div class="dev-mode-toggle" style="float: right; margin-top: 5px; margin-right: 30px; padding: 0px 12px; display: flex; align-items: center; gap: 8px;"
             data-toggle="tooltip"
             data-placement="bottom"
             title="<?php echo $tooltipText; ?>">
+            <span id="sessionActivityTimestamp" class="session-activity-indicator" aria-live="polite" title="Last time the session monitor refreshed activity">
+                <span class="session-activity-dot" aria-hidden="true"></span>
+                <span class="session-activity-text">Session refreshed: --</span>
+            </span>
             <label for="authorModeToggle" id="authorModeLabel" style="<?php echo $labelStyle; ?>">Author Mode</label>
             <input type="checkbox" id="authorModeToggle" onchange="toggleAuthorMode(this)" style="<?php echo $checkboxStyle; ?>" <?php echo $disabledAttr; ?>>
         </div>
@@ -2662,7 +2729,55 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             if (typeof activateCollapsible === 'function') { // If already defined
                 activateCollapsible("profile"); // Activate screen for Create Profile
             }
+
+            // Safety: ensure Author Mode toggle and activity indicator exist even if markup failed to render
+            ensureAuthorModeToggleExists();
         });
+
+        function ensureAuthorModeToggleExists() {
+            const container = document.querySelector('.dev-mode-toggle');
+            if (!container) {
+                console.error('dev-mode-toggle container missing; cannot render Author Mode toggle or session indicator');
+                return;
+            }
+
+            // Ensure session activity indicator exists
+            let activity = container.querySelector('#sessionActivityTimestamp');
+            if (!activity) {
+                activity = document.createElement('span');
+                activity.id = 'sessionActivityTimestamp';
+                activity.className = 'session-activity-indicator';
+                activity.setAttribute('aria-live', 'polite');
+                activity.title = 'Last time the session monitor refreshed activity';
+                activity.innerHTML = '<span class="session-activity-dot" aria-hidden="true"></span><span class="session-activity-text">Session refreshed: --</span>';
+                container.insertBefore(activity, container.firstChild);
+            }
+
+            // Ensure Author Mode label exists
+            let label = container.querySelector('#authorModeLabel');
+            if (!label) {
+                label = document.createElement('label');
+                label.id = 'authorModeLabel';
+                label.setAttribute('for', 'authorModeToggle');
+                label.textContent = 'Author Mode';
+                label.style.marginRight = '8px';
+                container.appendChild(label);
+            }
+
+            // Ensure checkbox exists
+            let checkbox = container.querySelector('#authorModeToggle');
+            if (!checkbox) {
+                checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.id = 'authorModeToggle';
+                checkbox.style.transform = 'scale(1.2)';
+                checkbox.style.cursor = 'pointer';
+                checkbox.onchange = function() {
+                    toggleAuthorMode(this);
+                };
+                container.appendChild(checkbox);
+            }
+        }
     </script>
 
     <!-- ==========================  Profile Creation Form ============================== -->

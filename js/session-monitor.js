@@ -10,6 +10,7 @@ class SessionMonitor {
         this.logoutUrl = options.logoutUrl || '/pages/logout.php';
         this.warningTime = options.warningTime || 300000; // Warn 5 minutes before expiry
         this.sessionTimeout = options.sessionTimeout || 7200000; // 2 hours in ms
+        this.onActivityReset = typeof options.onActivityReset === 'function' ? options.onActivityReset : null;
 
         this.lastActivity = Date.now();
         this.warningShown = false;
@@ -37,6 +38,25 @@ class SessionMonitor {
         });
 
         console.log('Session monitor initialized with', this.sessionTimeout / 1000 / 60, 'minute timeout');
+
+        // Seed any listeners with the initial timestamp
+        this.invokeActivityCallback(new Date(this.lastActivity), 'init');
+    }
+
+    invokeActivityCallback(timestamp, source = 'activity') {
+        if (typeof this.onActivityReset === 'function') {
+            try {
+                this.onActivityReset(timestamp, source);
+            } catch (error) {
+                console.warn('Session activity callback failed:', error?.message || error);
+            }
+        }
+    }
+
+    handleActivityReset(source = 'activity') {
+        this.lastActivity = Date.now();
+        this.warningShown = false;
+        this.invokeActivityCallback(new Date(this.lastActivity), source);
     }
 
     startMonitoring() {
@@ -57,8 +77,7 @@ class SessionMonitor {
 
         events.forEach(event => {
             document.addEventListener(event, () => {
-                this.lastActivity = Date.now();
-                this.warningShown = false;
+                this.handleActivityReset('user');
                 // Opportunistic keep-alive: if it has been a while since last server ping, refresh
                 if (!this.lastKeepAlive || (Date.now() - this.lastKeepAlive) > this.serverCheckInterval) {
                     this.lastKeepAlive = Date.now();
@@ -105,8 +124,7 @@ class SessionMonitor {
                 return false;
             }
             // Successful ping counts as activity; reset timer and warning state
-            this.lastActivity = Date.now();
-            this.warningShown = false;
+            this.handleActivityReset('server');
             return true;
         } catch (error) {
             console.warn('Session check failed, will retry soon:', error?.message || error);
@@ -132,8 +150,7 @@ class SessionMonitor {
         if (typeof showDialog === 'function') {
             // Create temporary global functions for button handlers
             window.sessionWarningContinue = function () {
-                self.lastActivity = Date.now();
-                self.warningShown = false;
+                self.handleActivityReset('warning-continue');
                 if (typeof closeDialog === 'function') {
                     closeDialog();
                 }
@@ -185,8 +202,7 @@ class SessionMonitor {
             // Fallback to alert
             const continueWorking = confirm(`Your session will expire in approximately ${mins} minute(s). Click OK to continue working, or Cancel to logout now.`);
             if (continueWorking) {
-                this.lastActivity = Date.now();
-                this.warningShown = false;
+                this.handleActivityReset('warning-continue');
             } else {
                 this.logout();
             }
@@ -224,9 +240,27 @@ class SessionMonitor {
 document.addEventListener('DOMContentLoaded', function () {
     // Only initialize if user is logged in
     if (typeof HOA_CONFIG !== 'undefined' && HOA_CONFIG.session && HOA_CONFIG.session.isLoggedIn) {
+        const activityIndicator = document.getElementById('sessionActivityTimestamp');
+        const updateActivityIndicator = activityIndicator ? (timestamp, source) => {
+            const label = source === 'server' ? 'Server ping' : 'Activity';
+            const formattedTime = timestamp instanceof Date ? timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '';
+            const textNode = activityIndicator.querySelector('.session-activity-text');
+
+            if (textNode) {
+                textNode.textContent = formattedTime ? `${label}: ${formattedTime}` : `${label}`;
+            } else {
+                activityIndicator.textContent = formattedTime ? `${label}: ${formattedTime}` : `${label}`;
+            }
+        } : null;
+
         window.sessionMonitor = new SessionMonitor({
             sessionTimeout: (HOA_CONFIG.timeouts?.session_timeout || 7200) * 1000, // Convert to ms
-            logoutUrl: '/pages/logout.php'
+            logoutUrl: '/pages/logout.php',
+            onActivityReset: updateActivityIndicator
         });
+
+        if (updateActivityIndicator) {
+            updateActivityIndicator(new Date(), 'init');
+        }
     }
 });

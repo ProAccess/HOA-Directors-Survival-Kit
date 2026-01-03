@@ -5,7 +5,7 @@ title: "templates"
 subtitle: ""
 author: ""
 author_id: "1"
-date: "November 22, 2025"
+date: "January 1, 2026"
 titlepage: "no"
 titlepage-background: "../../../../publications/images-common/title-page-plain.pdf"
 titlepage-rule-color: "1b75bb"
@@ -53,6 +53,8 @@ output:
     toc_depth: 3
     keep_tex: false
     template: "../../../../gendocs/templates/eisvogel.latex"
+    includes:
+      in_header: css-md/pdf.tex
   word_document:
     pandoc_args:
       - "--lua-filter=../../../../gendocs/place-image.lua"
@@ -67,6 +69,10 @@ output:
     toc: true
     toc_depth: 3
     template: "../../../../gendocs/templates/eisvogel.latex"
+    includes:
+      in_header: css-md/pdf.tex
+header-includes:
+  - \usepackage{fontawesome}
 editor_options: 
   markdown: 
     wrap: 90
