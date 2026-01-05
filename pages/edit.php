@@ -1126,6 +1126,19 @@ if (!isset($imageFormats)) {
                 }
             });
 
+            // Attach listener to global test profile selector for deselect sync
+            const globalProfileDropdown = document.getElementById('globalTestProfileSelect');
+            if (globalProfileDropdown) {
+                globalProfileDropdown.addEventListener('change', () => {
+                    if (!globalProfileDropdown.value) {
+                        clearTestProfileSelection('global dropdown deselected');
+                    } else {
+                        localStorage.setItem('lastSelectedTestProfile', globalProfileDropdown.value);
+                        syncTestProfileDropdowns(globalProfileDropdown.value);
+                    }
+                });
+            }
+
             window.addEventListener('resize', () => { // Add resize listener with debounce
                 // Clear the previous timeout if it exists
                 clearTimeout(resizeTimeout);
@@ -2981,7 +2994,6 @@ setTimeout(() => {
                     previewButton.style.fontWeight = 'bold';
 
                     // REMOVED: Profile selector dropdown (now using global selector bar)
-                    // addProfileSelectorDropdown(previewButton);
                 } else {
                     // Find the text node inside the button (after the icon)
                     const textNodes = Array.from(previewButton.childNodes).filter(node => node.nodeType === Node.TEXT_NODE);
@@ -3153,6 +3165,19 @@ setTimeout(() => {
         // Global variable to store selected profile data
         var selectedTemplateProfile = null;
 
+        function syncTestProfileDropdowns(value) {
+            const globalDropdown = document.getElementById('globalTestProfileSelect');
+            if (globalDropdown) globalDropdown.value = value || '';
+        }
+
+        function clearTestProfileSelection(reason) {
+            console.log('🔁 Clearing test profile selection', { reason });
+            syncTestProfileDropdowns('');
+            selectedTemplateProfile = null;
+            delete window.currentlyLoadedProfileFilename;
+            localStorage.removeItem('lastSelectedTestProfile');
+        }
+
         // Add profile selector dropdown next to Test Template button
         function addProfileSelectorDropdown(previewButton) {
             // Check if dropdown already exists
@@ -3222,6 +3247,7 @@ setTimeout(() => {
                 dropdown.style.borderColor = '#ccc';
                 dropdown.style.boxShadow = 'none';
             });
+
 
             // Add change event listener
             dropdown.addEventListener('change', handleProfileSelection);
@@ -14224,7 +14250,6 @@ setTimeout(() => {
                 console.log("Template test already in progress, skipping duplicate request");
                 return;
             }
-            window.templateTestInProgress = true;
 
             console.log("=== TEMPLATE AUTHOR MODE ACTIVATED ===");
 
@@ -14301,37 +14326,78 @@ You can test various expressions:
                 }
             }
 
-            // 🆕 ENHANCED: Check if profile data is available before proceeding
-            const profileDropdown = document.getElementById('templateProfileSelector');
-            if (profileDropdown && profileDropdown.value) {
-                // Profile is selected in dropdown, check if data is loaded
-                if (!selectedTemplateProfile) {
-                    console.log('🔄 Profile selected but data not loaded yet. Attempting to load with retry logic...');
+            // 🆕 ENHANCED: Require a Test Profile selection before proceeding (single global selector)
+            const profileDropdown = document.getElementById('globalTestProfileSelect');
+            const dropdownValue = profileDropdown ? profileDropdown.value : null;
+            const dropdownText = (profileDropdown && profileDropdown.selectedIndex >= 0)
+                ? profileDropdown.options[profileDropdown.selectedIndex].text
+                : null;
+            const hasDropdownSelection = !!dropdownValue;
+            const hasLoadedProfile = !!selectedTemplateProfile;
+
+            console.log('🔎 Test Profile precheck:', {
+                hasGlobalDropdown: !!profileDropdown,
+                dropdownValue,
+                dropdownText,
+                hasLoadedProfile,
+                loadedProfileName: selectedTemplateProfile ? selectedTemplateProfile.assn_name : null,
+                loadedProfileFilename: selectedTemplateProfile ? selectedTemplateProfile.filename : null
+            });
+
+            // Fallback: if no dropdown selection but we have a last saved profile, try to load it automatically
+            if (!hasDropdownSelection && !hasLoadedProfile) {
+                const lastSavedProfile = localStorage.getItem('lastSelectedTestProfile');
+                if (lastSavedProfile) {
+                    console.log('🔄 Attempting to auto-load last saved test profile:', lastSavedProfile);
                     try {
-                        // Try to load the profile data with retry mechanism
-                        await loadProfileData(profileDropdown.value);
-
-                        // Wait a bit for the data to be processed
+                        await loadProfileData(lastSavedProfile);
                         await new Promise(resolve => setTimeout(resolve, 100));
+                    } catch (e) {
+                        console.warn('⚠️ Auto-load of last saved test profile failed:', e);
+                    }
+                }
+            }
 
-                        // Verify it loaded successfully
-                        if (!selectedTemplateProfile) {
-                            console.error('❌ Failed to load profile data after retries for:', profileDropdown.value);
-                            alert(`Failed to load profile data for "${profileDropdown.options[profileDropdown.selectedIndex].text}". This might be a temporary server issue. Please try again in a moment or check if the profile file exists.`);
-                            return;
-                        }
-                        console.log('✅ Profile data loaded successfully after retry:', selectedTemplateProfile.assn_name);
-                    } catch (error) {
-                        console.error('❌ Error loading profile data after retries:', error);
-                        alert(`Error loading profile data: ${error.message}. This appears to be a server connectivity issue. Please try again in a moment.`);
+            // Re-evaluate after possible auto-load
+            const hasLoadedProfileAfterAuto = !!selectedTemplateProfile;
+            const hasDropdownSelectionAfterAuto = (profileDropdown && profileDropdown.value) || hasDropdownSelection;
+
+            if (!hasDropdownSelectionAfterAuto && !hasLoadedProfileAfterAuto) {
+                if (typeof showAlert === 'function') {
+                    showAlert({
+                        title: 'Test Profile Required',
+                        message: 'Please select a Test Profile before running Test & Debug.',
+                        type: 'warning',
+                        width: '60vw'
+                    });
+                } else {
+                    alert('Please select a Test Profile before running Test & Debug.');
+                }
+                return;
+            }
+
+            if (hasDropdownSelectionAfterAuto && !hasLoadedProfileAfterAuto) {
+                console.log('🔄 Profile selected but data not loaded yet. Attempting to load with retry logic...');
+                try {
+                    await loadProfileData(profileDropdown.value);
+                    await new Promise(resolve => setTimeout(resolve, 100));
+                    if (!selectedTemplateProfile) {
+                        console.error('❌ Failed to load profile data after retries for:', profileDropdown.value);
+                        alert(`Failed to load profile data for "${profileDropdown.options[profileDropdown.selectedIndex].text}". This might be a temporary server issue. Please try again in a moment or check if the profile file exists.`);
                         return;
                     }
-                } else {
-                    console.log('✅ Profile data already available:', selectedTemplateProfile.assn_name);
+                    console.log('✅ Profile data loaded successfully after retry:', selectedTemplateProfile.assn_name);
+                } catch (error) {
+                    console.error('❌ Error loading profile data after retries:', error);
+                    alert(`Error loading profile data: ${error.message}. This appears to be a server connectivity issue. Please try again in a moment.`);
+                    return;
                 }
-            } else {
-                console.log('ℹ️ No profile selected - will use fields data');
+            } else if (hasLoadedProfile) {
+                console.log('✅ Profile data already available:', selectedTemplateProfile.assn_name);
             }
+
+            // All prechecks passed; mark in-progress here (after profile validation) to ensure dialog opens only when ready
+            window.templateTestInProgress = true;
 
             // Set the global flag for template testing
             isTemplateTest = true;
@@ -17265,7 +17331,17 @@ You can test various expressions:
             } else {
                 // No profile data available - show error to user
                 console.error("❌ NO PROFILE DATA - cannot run template test without a profile");
-                alert("No Profile Loaded\n\nPlease load a profile from the 'Create Profile' tab or select a test profile before running Test & Debug.");
+                if (typeof showAlert === 'function') {
+                    showAlert({
+                        title: 'No Profile Loaded',
+                        message: "Please load a profile from the 'Create Profile' tab or select a test profile before running Test & Debug.",
+                        type: 'warning',
+                        width: '60vw'
+                    });
+                } else {
+                    alert("No Profile Loaded\n\nPlease load a profile from the 'Create Profile' tab or select a test profile before running Test & Debug.");
+                }
+                window.templateTestInProgress = false;
                 return; // Stop the test
             }
 

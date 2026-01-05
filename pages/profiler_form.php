@@ -744,7 +744,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
          * @param {string} type - Alert type: 'error', 'warning', 'success', 'info' (optional if using options object)
          */
         function showAlert(messageOrOptions, title = 'Alert', type = 'info') {
-            let message, alertTitle, alertType, callback;
+            let message, alertTitle, alertType, callback, alertWidth;
 
             // Handle both string and object parameters for flexibility
             if (typeof messageOrOptions === 'object') {
@@ -752,11 +752,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 alertTitle = messageOrOptions.title || title;
                 alertType = messageOrOptions.type || type;
                 callback = messageOrOptions.callback; // Extract callback if provided
+                alertWidth = messageOrOptions.width; // Optional width override
             } else {
                 message = messageOrOptions;
                 alertTitle = title;
                 alertType = type;
                 callback = null;
+                alertWidth = undefined;
             }
 
             console.log('showAlert called with:', {
@@ -812,6 +814,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 title: alertTitle,
                 dialogMsg: alertContent,
                 modal: true,
+                width: alertWidth || 'auto',
                 buttons: [{
                     text: 'OK',
                     class: 'btn btn-primary',
