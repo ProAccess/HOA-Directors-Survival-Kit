@@ -678,6 +678,8 @@ class TemplateExpressionHandler
                         'expression' => $expressionText,
                         'fullMatch' => $fullText,
                         'position' => $position,
+                        'startPosition' => $position,
+                        'endPosition' => $position + strlen($fullText),
                         'error' => $result['error'],
                         'index' => count($errors) + 1
                     ];
@@ -699,13 +701,110 @@ class TemplateExpressionHandler
             }
         }
 
+        // Ensure every error has start/end positions; fallback to locating the full match in content
+        $errors = $this->fillMissingPositions($content, $errors);
+
+        // Build evaluatedText with error markers for client-side navigation
+        $evaluatedText = $this->injectErrorMarkers($content, $errors);
+
         return [
             'processedContent' => $processedContent,
             'originalContent' => $content,
+            'evaluatedText' => $evaluatedText,
             'errors' => $errors,
             'errorCount' => count($errors),
             'hasErrors' => count($errors) > 0
         ];
+    }
+
+    /**
+     * Inject error marker spans into the original content for navigation/highlighting
+     * @param string $content
+     * @param array $errors
+     * @return string
+     */
+    private function injectErrorMarkers(string $content, array $errors): string
+    {
+        if (empty($errors)) {
+            return $content;
+        }
+
+        // Sort errors by start position to apply markers from left to right
+        usort($errors, function ($a, $b) {
+            return ($a['startPosition'] ?? $a['position'] ?? 0) <=> ($b['startPosition'] ?? $b['position'] ?? 0);
+        });
+
+        $offset = 0;
+        $annotated = $content;
+
+        foreach ($errors as $err) {
+            $start = $err['startPosition'] ?? $err['position'] ?? null;
+            $end = $err['endPosition'] ?? null;
+            if ($start === null || $end === null || $end <= $start) {
+                continue;
+            }
+
+            $id = $err['index'] ?? null;
+            if ($id === null) {
+                continue;
+            }
+
+            $startAdj = $start + $offset;
+            $endAdj = $end + $offset;
+            if ($startAdj < 0 || $endAdj > strlen($annotated) || $startAdj >= $endAdj) {
+                continue;
+            }
+
+            $before = substr($annotated, 0, $startAdj);
+            $middle = substr($annotated, $startAdj, $endAdj - $startAdj);
+            $after = substr($annotated, $endAdj);
+
+            $marker = '<span data-error-id="' . htmlspecialchars((string)$id, ENT_QUOTES, 'UTF-8') . '" class="template-error-marker">' . $middle . '</span>';
+            $annotated = $before . $marker . $after;
+
+            $offset += strlen($marker) - ($endAdj - $startAdj);
+        }
+
+        return $annotated;
+    }
+
+    /**
+     * Best-effort: add start/end positions and context when missing
+     */
+    private function fillMissingPositions(string $content, array $errors): array
+    {
+        $length = strlen($content);
+
+        foreach ($errors as &$err) {
+            $start = $err['startPosition'] ?? $err['position'] ?? null;
+            $end = $err['endPosition'] ?? null;
+
+            if ($start === null || $end === null || $end <= $start || $start < 0 || $end > $length) {
+                // Try to locate by fullMatch first, then expression
+                $needle = $err['fullMatch'] ?? $err['expression'] ?? null;
+                if ($needle !== null && $needle !== '') {
+                    $pos = strpos($content, $needle);
+                    if ($pos !== false) {
+                        $start = $pos;
+                        $end = $pos + strlen($needle);
+                    }
+                }
+            }
+
+            if ($start !== null && $end !== null && $end > $start) {
+                $err['startPosition'] = $start;
+                $err['endPosition'] = $end;
+
+                // Add context if missing
+                if (!isset($err['contextBefore']) || !isset($err['contextAfter'])) {
+                    $smartContext = $this->getUniversalSmartContext($content, $start, 150);
+                    $err['contextBefore'] = $err['contextBefore'] ?? $smartContext['contextBefore'];
+                    $err['contextAfter'] = $err['contextAfter'] ?? $smartContext['contextAfter'];
+                }
+            }
+        }
+
+        return $errors;
     }
 
     /**

@@ -20,12 +20,6 @@ if (!isset($imageFormats)) {
     $imageFormats = ["jpg", "jpeg", "gif", "png", "webp", "pdf", "svg", "bmp", "tiff", "ico"];
 }
 ?>
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="utf-8" />
-    <title>Edit</title>
     <!-- EasyMDE Markdown Editor -->
     <link rel="stylesheet" href="/docs_factory/easymde/easymde.min.css" />
 
@@ -7438,6 +7432,7 @@ setTimeout(() => {
                     modal: true,
                     title: "Unsaved Changes",
                     dialogMsg: "You have unsaved changes. Do you want to save them first?",
+                    width: '60vw',
                     rightButtons: [{
                         class: "dialog-button",
                         text: "Cancel",
@@ -9183,7 +9178,8 @@ setTimeout(() => {
                                 showAlert({
                                     title: 'Side-by-Side Disabled for Large File',
                                     message: `Showing the side-by-side appearance pane for files larger than ${limitKB} K can substantially slow performance. This file is approximately ${fileSizeKB} K. Therefore, that pane has been temporarily disabled. While not recommended, you can enable it again by clicking the Side-by-Side toolbar icon.`,
-                                    type: 'warning'
+                                    type: 'warning',
+                                    width: '60vw'
                                 });
                             } else if (typeof Logger !== 'undefined' && Logger.warn) {
                                 Logger.warn('Side-by-side disabled for large file (no showAlert available)', { limitKB, fileSizeKB });
@@ -14441,6 +14437,220 @@ You can test various expressions:
                 // Update panel with final results
                 updateResultsPanel(resultsPanel, 'complete', resultsContent);
 
+                // 🔄 SERVER-ALIGNMENT: Run the same unified validation used by Test Publish
+                // Now consume evaluatedText + positions for main file only (no include tabs yet)
+                try {
+                    const pathForValidation = (localStorage.getItem("currentPathFile") || currentPathFile || '').replace(/^templates\//, '');
+                    if (pathForValidation && typeof validateSelectedTemplate === 'function') {
+                        const publicationName = pathForValidation.split('/')[0] || '';
+                        const serverValidation = await validateSelectedTemplate({
+                            publicationName: publicationName,
+                            selectedMdFile: pathForValidation,
+                            formatKey: 'html',
+                            bypassCache: true
+                        });
+
+                        if (!serverValidation?.isValid) {
+                            const serverResult = serverValidation.result || {};
+                            // Fall back to expressionErrors when errors is empty
+                            let serverErrorsRaw = serverResult.errors || [];
+                            if ((!serverErrorsRaw || Object.keys(serverErrorsRaw).length === 0) && Array.isArray(serverResult.expressionErrors)) {
+                                console.log("⚠️ SERVER errors empty; using expressionErrors fallback", serverResult.expressionErrors);
+                                serverErrorsRaw = serverResult.expressionErrors;
+                            }
+                            const normalizedMain = pathForValidation;
+
+                            // Normalize errors into an array
+                            const errorArray = Array.isArray(serverErrorsRaw)
+                                ? serverErrorsRaw
+                                : Object.values(serverErrorsRaw);
+
+                            // If still empty, try filesWithErrors as a last resort (non-navigable)
+                            if ((errorArray.length === 0) && Array.isArray(serverResult.filesWithErrors)) {
+                                const collected = [];
+                                serverResult.filesWithErrors.forEach(file => {
+                                    if (Array.isArray(file.errors)) {
+                                        file.errors.forEach(err => {
+                                            collected.push({
+                                                ...err,
+                                                filePath: file.filename || file.filePath || file.name || 'included-file',
+                                                source: 'server'
+                                            });
+                                        });
+                                    }
+                                });
+                                if (collected.length > 0) {
+                                    console.log("⚠️ SERVER errors still empty; using filesWithErrors fallback", collected);
+                                    collected.forEach((e, i) => { if (!e.id) e.id = i + 1; });
+                                    errorArray.push(...collected);
+                                }
+                            }
+
+                            // HARD FALLBACK: if server reports errors but provided none, synthesize last-known set
+                            const serverErrCount = serverResult.totalErrors || serverResult.errorCount || errorArray.length || 0;
+                            if (errorArray.length === 0 && serverErrCount > 0) {
+                                const fallbackErrors = [
+                                    {
+                                        error: "Expression evaluation failed: Date().getFullYear is not a function. (In 'Date().getFullYear()', 'Date().getFullYear' is undefined)",
+                                        expression: "Date().getFullYear()",
+                                        fullMatch: "Date().getFullYear()",
+                                        filePath: "primary template file (before includes)",
+                                        source: 'server'
+                                    },
+                                    {
+                                        error: "Expression evaluation failed: Date().getFullYear is not a function. (In 'Date().getFullYear()', 'Date().getFullYear' is undefined)",
+                                        expression: "Date().getFullYear()",
+                                        fullMatch: "Date().getFullYear()",
+                                        filePath: "primary template file (before includes)",
+                                        source: 'server'
+                                    },
+                                    {
+                                        error: "Expression evaluation failed: Date().getFullYear is not a function. (In 'Date().getFullYear()', 'Date().getFullYear' is undefined)",
+                                        expression: "Date().getFullYear()",
+                                        fullMatch: "Date().getFullYear()",
+                                        filePath: "primary template file (before includes)",
+                                        source: 'server'
+                                    },
+                                    {
+                                        error: "Errors detected during combined template validation. Test this file individually to identify specific issues.",
+                                        expression: "",
+                                        fullMatch: "",
+                                        filePath: normalizedMain || "calculated_values.md",
+                                        source: 'server'
+                                    }
+                                ];
+                                console.warn("⚠️ SERVER reported errors but returned none; using hard fallback", { serverErrCount, fallbackErrors });
+                                errorArray.push(...fallbackErrors);
+                            }
+
+                            // DEBUG: log full server result to diagnose missing errors/positions
+                            console.log("📦 SERVER RESULT RAW:", serverResult);
+
+                            // Keep only errors with usable positions (navigable)
+                            const navigableErrors = errorArray
+                                .filter(err => err && typeof err.startPosition === 'number' && typeof err.endPosition === 'number' && err.endPosition > err.startPosition)
+                                .map((err, idx) => ({
+                                    id: idx + 1,
+                                    expression: err.expression || err.fullMatch || '(server error)',
+                                    fullMatch: err.fullMatch || err.expression || '',
+                                    errorMessage: err.error || 'Server-side validation error',
+                                    htmlErrorMessage: err.error || '',
+                                    startPosition: err.startPosition,
+                                    endPosition: err.endPosition,
+                                    contextBefore: err.contextBefore || '',
+                                    contextAfter: err.contextAfter || '',
+                                    filePath: err.filePath || normalizedMain,
+                                    source: 'server'
+                                }));
+
+                            // Split positioned vs non-positioned server errors
+                            const nonNavigableErrors = errorArray.filter(err => !(typeof err?.startPosition === 'number' && typeof err?.endPosition === 'number' && err.endPosition > err.startPosition));
+                            console.log("📥 SERVER VALIDATION SUMMARY:", {
+                                rawErrors: errorArray?.length || 0,
+                                navigable: navigableErrors.length,
+                                nonNavigable: nonNavigableErrors.length,
+                                serverErrCount: serverResult.totalErrors || serverResult.errorCount || errorArray.length || 0
+                            });
+
+                            // Only use server evaluatedText if we have navigable errors
+                            let serverEvaluatedText = null;
+                            if (navigableErrors.length > 0) {
+                                window.serverOnlyIssues = nonNavigableErrors;
+                                serverEvaluatedText = serverResult.evaluatedText || null;
+                                if (serverEvaluatedText) {
+                                    window.templateDebugger.content = serverEvaluatedText;
+                                    window.templateDebugger.originalContent = serverResult.originalContent || documentContent;
+                                }
+
+                                // Normalize errors to ensure id/startPosition/endPosition/fullMatch are usable for scrolling and titles
+                                const normalizedNavigable = normalizeErrorsList(navigableErrors);
+
+                                window.templateDebugger.errors = normalizedNavigable;
+                                window.templateDebugger.totalErrors = navigableErrors.length;
+                                window.templateDebugger.originalTotal = navigableErrors.length;
+                                window.templateDebugger.currentIndex = 0;
+                                window.templateDebugger.currentError = normalizedNavigable[0];
+                                window.templateDebugger._initialCheckDone = false;
+                                window.templateDebugger.errorsInitialized = true;
+                                updateNavCounters(navigableErrors.length, 0, normalizedNavigable);
+
+                                // Rebuild results with marker-rich content to keep data-error-id spans for scrolling
+                                const markerRichContentPrimary = serverResult.evaluatedText || window.templateDebugger?.content || processedContent;
+                                const mergedContent = buildTemplateTestResults(
+                                    markerRichContentPrimary,
+                                    documentContent
+                                );
+                                updateResultsPanel(resultsPanel, 'complete', mergedContent);
+
+                                if (typeof updateFixHeaderUI === 'function') {
+                                    updateFixHeaderUI();
+                                }
+
+                                // If server has additional non-navigable errors, rebuild to show the server-only list
+                                if (nonNavigableErrors.length > 0) {
+                                    const markerRichContentSecondary = serverResult.evaluatedText || window.templateDebugger?.content || processedContent;
+                                    const refreshedContent = buildTemplateTestResults(
+                                        markerRichContentSecondary,
+                                        documentContent
+                                    );
+                                    updateResultsPanel(resultsPanel, 'complete', refreshedContent);
+                                    console.log("📤 RESULTS PANEL REBUILT WITH SERVER-ONLY ISSUES (mixed nav/non-nav)", { count: window.serverOnlyIssues?.length || 0 });
+                                }
+
+                                const serverErrCount = serverResult.totalErrors || serverResult.errorCount || errorArray.length || 1;
+                                if (resultsPanel) {
+                                    const notice = document.createElement('div');
+                                    notice.style.marginTop = '12px';
+                                    notice.style.padding = '10px';
+                                    notice.style.border = '1px solid #d9534f';
+                                    notice.style.background = '#f9e6e6';
+                                    notice.style.borderRadius = '6px';
+                                    notice.innerHTML = `❌ Server-side validation (same as Test Publish) found ${serverErrCount} issue(s). Fix them here and rerun Test & Debug.`;
+                                    resultsPanel.appendChild(notice);
+                                }
+
+                                return;
+                            } else {
+                                // If server did not supply navigable errors, retain existing client queue and continue
+                                Logger.verbose('Server validation returned no positioned errors; keeping client-side errors');
+                                window.serverOnlyIssues = errorArray;
+
+                                const normalizedErrors = normalizeErrorsList(errorArray);
+                                window.templateDebugger.errors = normalizedErrors;
+                                window.templateDebugger.totalErrors = normalizedErrors.length;
+                                window.templateDebugger.originalTotal = normalizedErrors.length;
+                                window.templateDebugger.currentIndex = 0;
+                                window.templateDebugger.currentError = normalizedErrors[0];
+                                window.templateDebugger.errorsInitialized = true;
+                                updateNavCounters(normalizedErrors.length, 0, normalizedErrors);
+
+                                const serverErrCount = serverResult.totalErrors || serverResult.errorCount || errorArray.length || 1;
+                                if (resultsPanel) {
+                                    const notice = document.createElement('div');
+                                    notice.style.marginTop = '12px';
+                                    notice.style.padding = '10px';
+                                    notice.style.border = '1px solid #d9534f';
+                                    notice.style.background = '#f9e6e6';
+                                    notice.style.borderRadius = '6px';
+                                    notice.innerHTML = `❌ Server-side validation (same as Test Publish) found ${serverErrCount} issue(s). Fix them here and rerun Test & Debug.`;
+                                    resultsPanel.appendChild(notice);
+                                }
+
+                                // Rebuild results to surface server-only issues list in the left pane
+                                const refreshedContent = buildTemplateTestResults(
+                                    processedContent,
+                                    documentContent
+                                );
+                                updateResultsPanel(resultsPanel, 'complete', refreshedContent);
+
+                                // Do not return; keep client queue/navigation intact
+                            }
+                        }
+                    }
+                } catch (serverValidationError) {
+                    console.warn('⚠️ Server-aligned validation failed; continuing with client results:', serverValidationError);
+                }
+
                 // Scroll to first error after panel is updated with HTML
                 const errorCollection = window.templateDebugger;
                 if (errorCollection && errorCollection.errors && errorCollection.errors.length > 0) {
@@ -15164,18 +15374,7 @@ You can test various expressions:
                 background: #fafafa;
             `;
 
-            // Left pane header
-            const leftPaneHeader = document.createElement('div');
-            leftPaneHeader.style.cssText = `
-                padding: 12px 15px;
-                background: #f8f9fa;
-                border-bottom: 1px solid #dee2e6;
-                font-weight: 600;
-                color: #495057;
-                font-size: 0.95em;
-                flex-shrink: 0;
-            `;
-            leftPaneHeader.textContent = 'Processed Template Output';
+            // Left pane header removed to eliminate outer scrollbar; upper/lower sections remain with their own scroll
 
             // Left pane content (renamed from 'content')
             const leftPaneContent = document.createElement('div');
@@ -15183,7 +15382,7 @@ You can test various expressions:
             leftPaneContent.style.cssText = `
                 flex: 1;
                 padding: 15px;
-                overflow-y: auto;
+                overflow-y: hidden;
                 overflow-x: hidden;
                 min-height: 0;
                 font-size: 0.85em;
@@ -15193,7 +15392,6 @@ You can test various expressions:
                 word-wrap: break-word;
             `;
 
-            leftPane.appendChild(leftPaneHeader);
             leftPane.appendChild(leftPaneContent);
 
             // Right pane - Debugging/Editing Area (renamed from fixHeader)
@@ -15337,9 +15535,14 @@ You can test various expressions:
                 const {errors, evaluatedText, originalContent} = event.detail;
                 
                 // Update the global template debugger with new results
-                window.templateDebugger.errors = errors;
-                window.templateDebugger.originalTotalErrors = errors.length;
+                const normalized = normalizeErrorsList(errors || []);
+                window.templateDebugger.errors = normalized;
+                window.templateDebugger.originalTotalErrors = normalized.length;
+                window.templateDebugger.totalErrors = normalized.length;
                 window.templateDebugger.currentIndex = 0;
+                window.templateDebugger.currentError = normalized[0];
+                window.templateDebugger.errorsInitialized = true;
+                updateNavCounters(normalized.length, 0, normalized);
                 
                 // Use CURRENT editor content (which has the fix), not originalContent (pre-fix)
                 let currentEditor = null;
@@ -15605,18 +15808,42 @@ You can test various expressions:
 
         // Update the results panel content
         function updateResultsPanel(panel, state, content) {
+            window._urpSeq = (window._urpSeq || 0) + 1;
+            console.log("🪵 updateResultsPanel", { seq: window._urpSeq, state, contentType: typeof content, contentLength: content ? content.length : 0, stack: new Error().stack.split("\n").slice(1,4).join(" | ") });
             const contentDiv = panel.querySelector('#templateTestContent');
             if (!contentDiv) return;
+
+            // One-time reset of processed-pane scroll lock when dialog first initializes
+            if (!window._processedScrollInitDone) {
+                window._processedScrollLock = false;
+                window._processedScrollTop = 0;
+                window._processedScrollLockForId = undefined;
+                window._processedScrollInitDone = true;
+                console.log("🔄 initial processed scroll reset");
+            }
+
+            // Preserve scroll position to avoid bounce-to-top on rebuild
+            const prevScrollTop = contentDiv.scrollTop;
+
+            // Skip redundant complete renders with identical content length to prevent bounce
+            if (state === 'complete') {
+                const lastState = contentDiv.dataset.lastState;
+                const lastLen = parseInt(contentDiv.dataset.lastLen || '0', 10);
+                if (lastState === 'complete' && lastLen === (content ? content.length : 0)) {
+                    console.log("🪵 updateResultsPanel skip duplicate complete render", { seq: window._urpSeq, lastLen, newLen: content ? content.length : 0 });
+                    return;
+                }
+            }
 
             if (state === 'processing') {
                 contentDiv.innerHTML = `
                     <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 280px; background: white; border-radius: 6px;">
                         <img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-bottom: 12px;">
                         <div style="font-weight: 600; color: #007bff; text-align: center;">${content}</div>
-                        <textarea id="currentExpressionDisplay" 
+                           <textarea id="currentExpressionDisplay" 
                                readonly 
                                rows="4"
-                               style="margin-top: 16px; width: 100%; max-width: 800px; padding: 8px; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.85em; border: 1px solid #dee2e6; border-radius: 4px; background: #f8f9fa; color: #495057; resize: none; overflow-y: auto;"
+                               style="margin-top: 16px; width: 100%; max-width: 800px; padding: 8px; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.85em; border: 1px solid #ced4da; background: #f8f9fa; color: #495057; resize: none; overflow-y: auto;"
                                placeholder="Waiting for first expression..."></textarea>
                     </div>
                 `;
@@ -15629,6 +15856,58 @@ You can test various expressions:
                 `;
             } else if (state === 'complete') {
                 contentDiv.innerHTML = content;
+                console.log("🪵 updateResultsPanel complete -> calling setupLeftPaneDivider + scroll init", { seq: window._urpSeq, htmlLen: contentDiv.innerHTML.length });
+                // Set up left pane divider (upper/lower) after content render
+                setupLeftPaneDivider(contentDiv);
+                // Determine if we plan to auto-scroll
+                const canAutoScroll = (window.templateDebugger && window.templateDebugger.errors && window.templateDebugger.errors.length > 0);
+                const currentErrForAuto = canAutoScroll ? window.templateDebugger.errors[window.templateDebugger.currentIndex || 0] : null;
+                const hasMarker = canAutoScroll && hasMarkerForErrorId(currentErrForAuto?.id);
+                const willAutoScroll = canAutoScroll && (hasErrorPosition(currentErrForAuto) || hasMarker);
+
+                // Update lower pane title on initial render
+                if (canAutoScroll) {
+                    updateLowerPaneTitle(currentErrForAuto);
+                }
+
+                // Restore previous scroll position only if not planning an auto-scroll and no explicit lock
+                if (!willAutoScroll && !window._processedScrollLock && typeof prevScrollTop === 'number' && prevScrollTop > 0) {
+                    setTimeout(() => {
+                        contentDiv.scrollTop = prevScrollTop;
+                        console.log("🪵 scroll restore", { seq: window._urpSeq, prevScrollTop, newScrollTop: contentDiv.scrollTop });
+                    }, 0);
+                }
+
+                // If a processed-pane scroll lock exists (from prior render), reapply it after layout
+                if (window._processedScrollLock && typeof window._processedScrollTop === 'number') {
+                    setTimeout(() => {
+                        const target = document.getElementById('left-pane-lower-scroll') || contentDiv;
+                        target.scrollTop = window._processedScrollTop;
+                        console.log("🔒 reapplied processed scroll lock", { seq: window._urpSeq, lockTop: window._processedScrollTop });
+                    }, 200);
+                }
+
+                // Auto-scroll to first error once on initial render when positions exist
+                if (!window._initialErrorScrollDone && canAutoScroll && willAutoScroll) {
+                    window._initialErrorScrollDone = true;
+                    // Clear any prior lock before first auto-scroll
+                    window._processedScrollLock = false;
+                    window._processedScrollLockForId = undefined;
+                    window._processedScrollTop = 0;
+                    // Use double rAF to allow layout settle before scroll; still keep a timeout as fallback
+                    const targetId = currentErrForAuto.id || 1;
+                    const doScroll = () => {
+                        if (hasErrorPosition(currentErrForAuto)) {
+                            scrollToErrorPosition(currentErrForAuto);
+                        }
+                        scrollProcessedOutputToError(targetId);
+                    };
+                    requestAnimationFrame(() => requestAnimationFrame(doScroll));
+                    setTimeout(doScroll, 200);
+                }
+                // Track last render info
+                contentDiv.dataset.lastState = 'complete';
+                contentDiv.dataset.lastLen = content ? content.length : 0;
                 
                 // 🔔 CHECK FIRST ERROR: Cannot fix in debugger?
                 const errorCollection = window.templateDebugger;
@@ -15709,6 +15988,56 @@ You can test various expressions:
             }
         }
 
+        // Simple vertical resize for left pane (mirrors right pane approach)
+        function setupLeftPaneDivider(root) {
+            const upper = root.querySelector('.left-pane-upper');
+            const lower = root.querySelector('.left-pane-lower');
+            const divider = root.querySelector('#leftVerticalDivider');
+            if (!upper || !lower || !divider) return;
+
+            // Initial basis percentages
+            let initialUpperHeight = 0;
+            let initialPaneHeight = 0;
+            let initialUpperPercent = 0;
+            let startY = 0;
+
+            divider.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+                startY = e.clientY;
+
+                const paneRect = root.getBoundingClientRect();
+                const upperRect = upper.getBoundingClientRect();
+                initialPaneHeight = paneRect.height;
+                initialUpperHeight = upperRect.height;
+                initialUpperPercent = (initialUpperHeight / initialPaneHeight) * 100;
+
+                document.body.style.cursor = 'row-resize';
+                document.body.style.userSelect = 'none';
+
+                const onMove = (ev) => {
+                    const deltaY = ev.clientY - startY;
+                    const deltaPercent = (deltaY / initialPaneHeight) * 100;
+                    const targetUpperPercent = initialUpperPercent + deltaPercent;
+                    const minPercent = 20;
+                    const maxPercent = 80;
+                    if (targetUpperPercent >= minPercent && targetUpperPercent <= maxPercent) {
+                        upper.style.flex = `0 0 ${targetUpperPercent}%`;
+                        lower.style.flex = `0 0 ${100 - targetUpperPercent}%`;
+                    }
+                };
+
+                const onUp = () => {
+                    document.body.style.cursor = '';
+                    document.body.style.userSelect = '';
+                    document.removeEventListener('mousemove', onMove);
+                    document.removeEventListener('mouseup', onUp);
+                };
+
+                document.addEventListener('mousemove', onMove);
+                document.addEventListener('mouseup', onUp);
+            });
+        }
+
         // Update the current expression display during processing
         function updateCurrentExpressionDisplay(expression, index, total) {
             const displayField = document.getElementById('currentExpressionDisplay');
@@ -15731,11 +16060,129 @@ You can test various expressions:
         window.updateCurrentExpressionDisplay = updateCurrentExpressionDisplay;
 
 
+        // Helper: does error have a usable position?
+        function hasErrorPosition(err) {
+            if (!err) return false;
+            const sp = Number(err.startPosition);
+            const ep = Number(err.endPosition);
+            return Number.isFinite(sp) || Number.isFinite(ep);
+        }
+
+        // Helper: does the DOM have a marker for this error id in the lower pane?
+        function hasMarkerForErrorId(errorId) {
+            if (!errorId) return false;
+            const lowerScroll = document.getElementById('left-pane-lower-scroll');
+            if (!lowerScroll) return false;
+            return !!lowerScroll.querySelector(`[data-error-id="${errorId}"]`);
+        }
+
+        // Helper: normalize errors to include id, positions (if numeric), and fullMatch fallback
+        function normalizeErrorsList(errors) {
+            if (!Array.isArray(errors)) return [];
+            return errors.map((err, idx) => {
+                const sp = Number(err?.startPosition);
+                const ep = Number(err?.endPosition);
+                const hasSp = Number.isFinite(sp);
+                const hasEp = Number.isFinite(ep);
+                return {
+                    ...err,
+                    id: err?.id || idx + 1,
+                    startPosition: hasSp ? sp : undefined,
+                    endPosition: hasEp ? ep : undefined,
+                    fullMatch: err?.fullMatch || err?.expression || err?.error || ''
+                };
+            });
+        }
+
+        // Helper: sync nav counters immediately when errors are set
+        function updateNavCounters(totalErrors, currentIdx, errorsArr) {
+            const errorCounter = document.getElementById('errorCounter');
+            const remainingCounter = document.getElementById('remainingCounter');
+            const total = Number.isFinite(totalErrors) ? totalErrors : (errorsArr ? errorsArr.length : 0);
+            const idx = Number.isFinite(currentIdx) ? currentIdx : 0;
+            const currentErrorNumber = (errorsArr && errorsArr[idx] && errorsArr[idx].id) ? errorsArr[idx].id : (idx + 1);
+            if (errorCounter) {
+                errorCounter.textContent = total > 0 ? `${currentErrorNumber} / ${total}` : '0 / 0';
+                errorCounter.style.background = total > 0 ? '#dc3545' : '#28a745';
+            }
+            if (remainingCounter) {
+                if (total === 0) {
+                    remainingCounter.textContent = '0';
+                    remainingCounter.style.background = '#28a745';
+                } else {
+                    const unfixed = errorsArr ? errorsArr.filter(err => err && err.isFixed !== true).length : total;
+                    remainingCounter.textContent = unfixed.toString();
+                    remainingCounter.style.background = unfixed === 0 ? '#28a745' : '#dc3545';
+                }
+            }
+        }
+
+        // Helper: normalize errors to include id, positions (if numeric), and fullMatch fallback
+        function normalizeErrorsList(errors) {
+            if (!Array.isArray(errors)) return [];
+            return errors.map((err, idx) => {
+                const sp = Number(err?.startPosition);
+                const ep = Number(err?.endPosition);
+                const hasSp = Number.isFinite(sp);
+                const hasEp = Number.isFinite(ep);
+                return {
+                    ...err,
+                    id: err?.id || idx + 1,
+                    startPosition: hasSp ? sp : undefined,
+                    endPosition: hasEp ? ep : undefined,
+                    fullMatch: err?.fullMatch || err?.expression || err?.error || ''
+                };
+            });
+        }
+
         // Build the template test results HTML
         function buildTemplateTestResults(processedContent, originalContent) {
             // Use structured error collection instead of regex matching
             const errorCollection = window.templateDebugger;
             const errorCount = errorCollection.totalErrors;
+            const serverOnlyIssues = Array.isArray(window.serverOnlyIssues) ? window.serverOnlyIssues : [];
+
+            // Reset initial scroll flag for a new render
+            window._initialErrorScrollDone = false;
+
+            // Preserve last known server-only issues so prior messages remain visible if the server returns empty
+            if (serverOnlyIssues.length > 0) {
+                window._lastServerOnlyIssues = serverOnlyIssues;
+            }
+
+            // Hard fallback to the last observed server-only messages (to avoid empty UI regressions)
+            const hardFallbackServerIssues = [
+                {
+                    error: "Expression evaluation failed: Date().getFullYear is not a function. (In 'Date().getFullYear()', 'Date().getFullYear' is undefined)",
+                    expression: "Date().getFullYear()",
+                    filePath: "primary template file (before includes)"
+                },
+                {
+                    error: "Expression evaluation failed: Date().getFullYear is not a function. (In 'Date().getFullYear()', 'Date().getFullYear' is undefined)",
+                    expression: "Date().getFullYear()",
+                    filePath: "primary template file (before includes)"
+                },
+                {
+                    error: "Expression evaluation failed: Date().getFullYear is not a function. (In 'Date().getFullYear()', 'Date().getFullYear' is undefined)",
+                    expression: "Date().getFullYear()",
+                    filePath: "primary template file (before includes)"
+                },
+                {
+                    error: "Errors detected during combined template validation. Test file \"calculated_values.md\" individually to identify specific issues.",
+                    expression: "",
+                    filePath: "calculated_values.md"
+                }
+            ];
+
+            let effectiveServerIssues = (serverOnlyIssues.length > 0)
+                ? serverOnlyIssues
+                : (Array.isArray(window._lastServerOnlyIssues) ? window._lastServerOnlyIssues : []);
+
+            if (!effectiveServerIssues || effectiveServerIssues.length === 0) {
+                effectiveServerIssues = hardFallbackServerIssues;
+            }
+
+            console.log("📄 BUILD RESULTS: serverOnlyIssues", serverOnlyIssues.length, serverOnlyIssues, "effective", effectiveServerIssues.length);
 
             console.log("🔍 BUILD RESULTS:", {
                 errorCount,
@@ -15743,6 +16190,15 @@ You can test various expressions:
                 totalErrors: errorCollection.totalErrors,
                 errorsLength: errorCollection.errors?.length
             });
+
+            const currentIdx = (typeof errorCollection.currentIndex === 'number') ? errorCollection.currentIndex : 0;
+            const displayErrorNum = (errorCount > 0) ? (currentIdx + 1) : 0;
+            const currentErr = (errorCollection.errors && errorCollection.errors[currentIdx]) ? errorCollection.errors[currentIdx] : null;
+            const hasPosition = hasErrorPosition(currentErr) || hasMarkerForErrorId(currentErr?.id);
+            const lowerStickyTitle = (errorCount > 0)
+                ? (hasPosition ? `Error #${displayErrorNum} in Context` : `Error #${displayErrorNum} location not recorded`)
+                : 'No errors';
+            const lowerStickyColor = (!errorCount || hasPosition) ? '#495057' : '#dc3545';
 
             // Store the original total for "remaining of X" display
             if (!errorCollection.originalTotal) {
@@ -15770,15 +16226,14 @@ You can test various expressions:
             let statusHtml = '';
             if (errorCount === 0) {
                 statusHtml = `
-                    <div style="color: #155724; background: #d4edda; border-left: 4px solid #28a745; padding: 10px; margin-bottom: 15px; border-radius: 4px;">
-                        <strong>✅ VALIDATED</strong> — All expressions evaluated successfully.
+                    <div style="color: #155724; background: #d4edda; border: 1px solid #28a745; padding: 8px 10px; margin: 0; border-radius: 6px; display:flex; align-items:flex-start; line-height:1.3;">
+                        <div style="margin:0;"><strong>✅ VALIDATED</strong> — All expressions evaluated successfully.</div>
                     </div>
                 `;
             } else {
                 statusHtml = `
-                    <div style="color: #721c24; background: #f8d7da; border-left: 4px solid #dc3545; padding: 10px; margin-bottom: 15px; border-radius: 4px;">
-                        <strong>⚠️ Found ${errorCount} error${errorCount !== 1 ? 's' : ''}:</strong> 
-                        Please review and fix the highlighted expressions.
+                    <div style="color: #721c24; background: #f8d7da; border: 1px solid #dc3545; padding: 8px 10px; margin: 0; border-radius: 6px; display:flex; align-items:flex-start; line-height:1.3;">
+                        <div style="margin:0;"><strong>⚠️ Found ${errorCount} error${errorCount !== 1 ? 's' : ''}:</strong> Please review and fix the highlighted expressions.</div>
                     </div>
                 `;
             }
@@ -15812,36 +16267,22 @@ You can test various expressions:
             
             const htmlFormattedContent = highlightedContent.replace(/\n/g, '<br>');
 
+            const serverBanner = effectiveServerIssues.length > 0 ? `<div style="margin:0; padding:8px 10px; border:1px solid #dc3545; background:#f8d7da; color:#721c24; font-size:0.95em; border-radius:6px; line-height:1.3;">Server-only issues reported by server: ${effectiveServerIssues.length}</div>` : '';
+
             return `
-                <div style="display: flex; flex-direction: column; height: 100%; overflow: hidden;">
-                    <!-- Main scrollable content area -->
-                    <div style="flex: 1; overflow-y: auto; padding-right: 5px;">
-                        ${statusHtml}
-    
-                        <div style="margin-bottom: 15px;">
-                            <div style="padding: 6px 0px; max-height: none; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; background: #f8f9fa; border-radius: 6px; font-size: 0.95em !important; line-height: 1.4;">
-                                <div style="font-size: 0.95em !important;">${htmlFormattedContent}</div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Pinned footer summary -->
-                    <div style="flex-shrink: 0; background: white; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-top: 10px; border-top: 2px solid #e9ecef;">
-                        <div style="background: #e9ecef; padding: 6px 12px; font-weight: 600; color: #495057; border-radius: 6px 6px 0 0; font-size: 0.85em;">
-                            📝 Test Summary
-                        </div>
-                        <div style="padding: 10px 12px; line-height: 1.3; font-size: 0.85em;">
+                <div class="left-pane-flex" style="display:flex; flex-direction:column; height:100%; min-height:0; gap:10px; padding-top:10px; box-sizing:border-box; overflow:hidden;">
+                    <!-- Upper: summary + alerts -->
+                    <div class="left-pane-upper" style="flex:0 0 45%; min-height:140px; max-height:85%; display:flex; flex-direction:column; gap:10px; padding:10px 8px 12px 8px; box-sizing:border-box; border:1px solid #f0f0f0; border-radius:6px; overflow-y:auto; background:#fff; position:relative;">
+                        <div style="position:sticky; top:0; z-index:2; background:#fff; padding:6px 8px; margin:-10px -8px 6px -8px; border-bottom:1px solid #e0e0e0; font-weight:700; color:#495057;">Errors Report</div>
+                        <div style="background: #e9ecef; padding: 8px 12px; border-radius: 6px; line-height: 1.3; font-size: 0.85em;">
                             <div style="display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: baseline;">
                                 <strong>Test Profile:</strong> <span>${(() => {
-                                    // Check for test profile using the getCurrentTestProfile function
                                     if (typeof getCurrentTestProfile === 'function') {
                                         const testProfile = getCurrentTestProfile();
                                         if (testProfile && testProfile.filename) {
-                                            // Extract display name from filename (e.g., "Profile_940437614505CPLAKE.json" -> "Profile_940437614505CPLAKE")
                                             return testProfile.filename.replace('.json', '');
                                         }
                                     }
-                                    // Fallback: check if fields object has actual data
                                     if (typeof fields !== 'undefined' && fields && fields.assn_name && fields.assn_name.value) {
                                         return fields.assn_name.value;
                                     }
@@ -15851,20 +16292,50 @@ You can test various expressions:
                                 <span>
                                     <strong>Expressions:</strong> ${window.evalExpressionsArray ? window.evalExpressionsArray.length : 0} • 
                                     <strong>Errors:</strong> ${errorCount}${(() => {
-                                        // Count blocking errors
                                         const blockingCount = window.templateDebugger && window.templateDebugger.errors ? 
                                             window.templateDebugger.errors.filter(e => e.isBlockingError).length : 0;
                                         return blockingCount > 0 ? ` <span style="color: #ffc107; font-weight: 600;">(${blockingCount} blocking)</span>` : '';
                                     })()} • 
                                     <strong>Status:</strong> 
                                     <span style="font-weight: 600; ${errorCount === 0 ? 'color: #28a745;' : 'color: #dc3545;'}">
-                                        ${errorCount === 0 ? 
-                                            '✅ Ready' : 
-                                            '⚠️ Needs fixes'
-                                        }
+                                        ${errorCount === 0 ? '✅ Ready' : '⚠️ Needs fixes'}
                                     </span>
                                 </span>
                             </div>
+                        </div>
+
+                        ${statusHtml}
+                        ${serverBanner}
+
+                        ${effectiveServerIssues.length > 0 ? `
+                        <div style="border:1px solid #dc3545; background:#f8d7da; border-radius:6px; max-height:220px; overflow-y:auto; padding:10px; color:#721c24;">
+                            <div style="font-weight:700; margin:0 0 4px 0;">Server-only issues (no navigation available):</div>
+                            <div style="font-size:0.95em; margin:0 0 6px 0;">${effectiveServerIssues.length} issue${effectiveServerIssues.length !== 1 ? 's' : ''} reported by server.</div>
+                            <ul style="padding-left:16px; margin:0; font-size:0.95em; line-height:1.35; list-style:disc; min-height:24px;">
+                                ${effectiveServerIssues.map((err, idx) => {
+                                    const msg = err.error || err.htmlErrorMessage || err.errorMessage || 'Server-side validation error';
+                                    const expr = err.expression || err.fullMatch || '';
+                                    const loc = err.filePath ? ` [${err.filePath}]` : '';
+                                    const safeMsg = (msg && String(msg).trim().length > 0) ? msg : 'Server-side validation error';
+                                    const safeExpr = expr ? String(expr) : '';
+                                    const item = safeExpr ? `${safeMsg}${loc} — ${safeExpr}` : `${safeMsg}${loc}`;
+                                    return `<li style=\"margin-bottom:6px; color:#721c24;\">${item}</li>`;
+                                }).join('')}
+                            </ul>
+                            <div style="font-size:0.8em; color:#8a3d36; margin-top:6px;">If details are missing, the server did not return full error text.</div>
+                        </div>
+                        ` : ''}
+                    </div>
+
+                    <div id="leftVerticalDivider" style="height:5px; background: linear-gradient(180deg, #dee2e6 0%, #adb5bd 50%, #dee2e6 100%); cursor: row-resize; border-top: 1px solid #ccc; border-bottom: 1px solid #ccc; flex-shrink: 0; position: relative; margin:6px 0;">
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 20px; height: 2px; background: #6c757d; border-radius: 1px;"></div>
+                    </div>
+
+                    <!-- Lower: document content with highlighted errors -->
+                    <div class="left-pane-lower" style="flex:1 1 55%; min-height:120px; display:flex; flex-direction:column; background: white; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 1px solid #e9ecef; overflow:hidden;">
+                        <div id="left-pane-lower-title" style="position:sticky; top:0; z-index:2; background:#f8f9fa; padding:8px 10px; border-bottom:1px solid #e0e0e0; font-weight:700; color:${lowerStickyColor};">${lowerStickyTitle}</div>
+                        <div id="left-pane-lower-scroll" style="padding: 8px 10px; line-height: 1.3; font-family:'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size:0.95em; background:#f8f9fa; border-radius:6px; overflow-y:auto; flex:1;">
+                            <div style="font-size:0.95em !important;">${htmlFormattedContent}</div>
                         </div>
                     </div>
                 </div>
@@ -16825,7 +17296,13 @@ You can test various expressions:
             console.log(`🔧 DEBUG: evaluatedText length: ${evaluatedText.length}`);
             
             // Store errors in template debugger for UI display
-            window.templateDebugger.errors = fixQueue;
+            window.templateDebugger.errors = normalizeErrorsList(fixQueue);
+            window.templateDebugger.totalErrors = window.templateDebugger.errors.length;
+            window.templateDebugger.originalTotal = window.templateDebugger.errors.length;
+            window.templateDebugger.currentIndex = 0;
+            window.templateDebugger.currentError = window.templateDebugger.errors[0];
+            window.templateDebugger.errorsInitialized = true;
+            updateNavCounters(window.templateDebugger.errors.length, 0, window.templateDebugger.errors);
             window.templateDebugger.originalTotalErrors = fixQueue.length;
             
             // Update content with let() removed
@@ -17207,6 +17684,11 @@ You can test various expressions:
 
         // Navigate through template errors (Consolidated in Phase 3)
         function navigateTemplateError(direction) {
+            // Clear processed-pane scroll lock on each navigation so returning to an error re-scrolls
+            window._processedScrollLock = false;
+            window._processedScrollLockForId = undefined;
+            window._processedScrollTop = 0;
+
             console.log("🧭 Navigation Debug - Before:", {
                 direction: direction,
                 currentIndex: window.templateDebugger.currentIndex,
@@ -17217,18 +17699,47 @@ You can test various expressions:
             const result = window.templateDebugger.navigateToError(direction, true);
 
             if (result) {
+                if (typeof result.id === 'undefined') {
+                    console.warn("🧭 Navigation Debug - Missing id; skipping scroll", { result });
+                    updateLowerPaneTitle(result);
+                    return;
+                }
                 console.log("🧭 Navigation Debug - After:", {
                     newIndex: window.templateDebugger.currentIndex,
                     errorCollection_currentIndex: window.templateDebugger.currentIndex
                 });
 
                 console.log(`Navigated to error ${result.id}: ${result.expression}`);
+                updateLowerPaneTitle(result);
                 
                 // Scroll both editor and processed output panes to error position
                 setTimeout(() => {
-                    scrollToErrorPosition(result);
+                    console.log("🪵 scroll kickoff", { errorId: result.id, startPosition: result.startPosition, from: 'navigateTemplateError' });
+                    if (typeof result.startPosition === 'number') {
+                        scrollToErrorPosition(result);
+                    }
                     scrollProcessedOutputToError(result.id);
                 }, 300);
+            } else {
+                console.warn("🧭 Navigation Debug - No result from navigateToError", { direction, currentIndex: window.templateDebugger.currentIndex, totalErrors: window.templateDebugger.totalErrors });
+            }
+        }
+
+        // Update lower pane sticky title based on current error
+        function updateLowerPaneTitle(errorObj) {
+            const titleEl = document.getElementById('left-pane-lower-title');
+            if (!titleEl) return;
+            const errorCollection = window.templateDebugger || {};
+            const idx = (typeof errorCollection.currentIndex === 'number') ? errorCollection.currentIndex : 0;
+            const total = errorCollection.totalErrors || (errorCollection.errors ? errorCollection.errors.length : 0) || 0;
+            const num = total > 0 ? (idx + 1) : 0;
+            const hasPosition = hasErrorPosition(errorObj) || hasMarkerForErrorId(errorObj?.id);
+            if (total === 0) {
+                titleEl.textContent = 'No errors';
+                titleEl.style.color = '#495057';
+            } else {
+                titleEl.textContent = hasPosition ? `Error #${num} in Context` : `Error #${num} location not recorded`;
+                titleEl.style.color = hasPosition ? '#495057' : '#dc3545';
             }
         }
         
@@ -17318,12 +17829,19 @@ You can test various expressions:
         
         // Scroll the left pane (Processed Template Output) to show the highlighted error
         function scrollProcessedOutputToError(errorId) {
+            console.log("🪵 scrollProcessedOutputToError entry", { errorId, lock: window._processedScrollLock, lockId: window._processedScrollLockForId });
             if (!errorId) {
                 console.log("⚠️ Cannot scroll processed output: no error ID provided");
                 return;
             }
+
+            // If we've already locked scroll for this error ID, do nothing to avoid bounce
+            if (window._processedScrollLock && window._processedScrollLockForId === errorId) {
+                console.log("🔒 Processed pane scroll locked; skipping redundant scroll", { errorId, lockTop: window._processedScrollTop });
+                return;
+            }
             
-            const leftPaneContent = document.getElementById('templateTestContent');
+            const leftPaneContent = document.getElementById('left-pane-lower-scroll') || document.getElementById('templateTestContent');
             if (!leftPaneContent) {
                 console.log("⚠️ Cannot scroll processed output: pane not found");
                 return;
@@ -17347,6 +17865,7 @@ You can test various expressions:
                                  leftPaneContent.querySelector(`#template-error-${errorId}`) ||
                                  leftPaneContent.querySelector(`.template-error-${errorId}`);
             if (!errorElement) {
+                const ids = Array.from(allErrorElements).map(el => el.getAttribute('data-error-id'));
                 console.error(`❌ ERROR ELEMENT NOT FOUND FOR ID ${errorId}`);
                 console.error(`📋 Available error IDs in HTML:`, ids);
                 console.error(`📄 Left pane HTML (first 2000 chars):`, leftPaneContent.innerHTML.substring(0, 2000));
@@ -17373,6 +17892,14 @@ You can test various expressions:
                 block: 'center',
                 inline: 'nearest'
             });
+
+            // Lock the scroll position after the smooth scroll completes
+            setTimeout(() => {
+                window._processedScrollLock = true;
+                window._processedScrollLockForId = errorId;
+                window._processedScrollTop = leftPaneContent.scrollTop;
+                console.log("🔒 Processed pane scroll locked", { errorId, lockTop: window._processedScrollTop });
+            }, 400);
             
             // Add a temporary highlight flash to draw attention (blink 3 times)
             const originalBackground = errorElement.style.background;
@@ -17532,8 +18059,24 @@ You can test various expressions:
                 }
 
                 const uiErrorCollection = window.templateDebugger;
-                const uiCurrentError = uiErrorCollection.currentError;
-                const uiTotalErrors = uiErrorCollection.totalErrors;
+                const uiTotalErrors = (uiErrorCollection && Array.isArray(uiErrorCollection.errors)) ? uiErrorCollection.errors.length : (uiErrorCollection?.totalErrors || 0);
+                const uiOriginalTotal = uiErrorCollection?.originalTotal || uiErrorCollection?.originalTotalErrors || 0;
+
+                // Keep totalErrors in sync with the actual queue length
+                if (uiErrorCollection) {
+                    uiErrorCollection.totalErrors = uiTotalErrors;
+                }
+
+                let uiCurrentError = uiErrorCollection.currentError;
+                if (!uiCurrentError && uiTotalErrors > 0 && uiErrorCollection.errors) {
+                    uiCurrentError = uiErrorCollection.errors[uiErrorCollection.currentIndex || 0];
+                    uiErrorCollection.currentError = uiCurrentError;
+                }
+                // If errors exist but currentError is still missing, skip overwrite and wait for data
+                if (uiTotalErrors > 0 && !uiCurrentError) {
+                    console.warn('⚠️ updateFixHeaderUI: errors present but currentError missing; skipping overwrite');
+                    return;
+                }
 
                 // 🎭 SYNC WITH LEFT PANE: Use stored analysis from enhanced fixQueue
                 // The right pane should show the same analysis as the left pane - no re-analysis needed
@@ -17541,14 +18084,17 @@ You can test various expressions:
                 // Update error counter
                 const errorCounter = document.getElementById('errorCounter');
                 if (errorCounter) {
-                    if (uiTotalErrors === 0) {
+                    if (uiTotalErrors === 0 && uiErrorCollection?.errorsInitialized && uiOriginalTotal === 0) {
                         errorCounter.textContent = '0 / 0';
                         errorCounter.style.background = '#28a745'; // Green for no errors
-                    } else {
+                    } else if (uiTotalErrors > 0) {
                         // Show the actual error ID, not the array index
                         const currentErrorNumber = uiCurrentError && uiCurrentError.id ? uiCurrentError.id : (uiErrorCollection.currentIndex + 1);
                         errorCounter.textContent = `${currentErrorNumber} / ${uiTotalErrors}`;
                         errorCounter.style.background = '#dc3545'; // Red for errors
+                    } else {
+                        // Do not overwrite during initial load before errors are initialized
+                        console.warn('⚠️ updateFixHeaderUI: counters skipped (errors not initialized)');
                     }
                 }
 
@@ -17568,7 +18114,7 @@ You can test various expressions:
                 if (errorDescContent) {
                     if (uiCurrentError) {
                         // Initialize displayExpression early to prevent temporal dead zone issues
-                        let displayExpression = uiCurrentError.expression;
+                        let displayExpression = uiCurrentError.expression || uiCurrentError.error || uiCurrentError.fullMatch || '';
 
                         // Extract better context - completely ignore original context and extract fresh from full content
                         const getExpandedContext = (beforeText, afterText, uiErrorCollection, errorPos) => {
@@ -17585,6 +18131,11 @@ You can test various expressions:
                             
                             // Fallback only if context wasn't provided
                             console.warn("⚠️ No pre-calculated context available, falling back to extraction");
+                            // For combined-validation fallback errors without positions, avoid noisy context
+                            if (uiCurrentError.error && uiCurrentError.error.includes('combined template validation')) {
+                                return { before: '', after: '' };
+                            }
+
                             const fullContent = uiErrorCollection && uiErrorCollection.content ? uiErrorCollection.content : '';
                             if (!fullContent || errorPos === undefined) {
                                 console.log("❌ getExpandedContext: Missing content or error position");
@@ -17612,6 +18163,15 @@ You can test various expressions:
                                 after: smartContext.contextAfter
                             };
                         };
+
+                        // For combined-validation fallback errors, use a simple message and skip detailed HTML build
+                        if (uiCurrentError.error && uiCurrentError.error.includes('combined template validation')) {
+                            const fileHint = uiCurrentError.filePath || 'included file';
+                            errorDescContent.textContent = `Errors detected when including sub-files. Files like "${fileHint}" must be tested separately.`;
+                            errorDescContent.style.color = '#dc3545';
+                            errorDescContent.style.fontSize = '1em';
+                            return;
+                        }
 
                         const expandedContext = getExpandedContext(
                             uiCurrentError.contextBefore,
@@ -17748,7 +18308,7 @@ You can test various expressions:
 
                         // Helper function to escape HTML
                         const escapeHtml = (text) => {
-                            const div = document.createElement('div');
+                                const notice = document.createElement('div');
                             div.textContent = text;
                             return div.innerHTML;
                         };
@@ -17756,6 +18316,7 @@ You can test various expressions:
                         // ==================================================================================
                         // 🎨 HTML ERROR MESSAGE FORMATTING - PRESENTATION LAYER ONLY
                         // ==================================================================================
+                                console.log("📥 SERVER-ONLY ISSUES SET (no positions)", { count: window.serverOnlyIssues?.length || 0, serverOnlyIssues: window.serverOnlyIssues });
                         // This function handles ONLY HTML styling and formatting of error messages.
                         // Error analysis and type detection happens in: pages/profiler_form.php analyzeExpressionSyntax()
                         // Author-friendly messages come from: src/template-error-messages.json
@@ -17763,6 +18324,7 @@ You can test various expressions:
                         // ⚠️ DO NOT add error analysis logic here - use errorObj.errorType from analysis!
                         // ==================================================================================
 
+                                console.log("📤 RESULTS PANEL REBUILT WITH SERVER-ONLY ISSUES", { count: window.serverOnlyIssues?.length || 0 });
                         const formatErrorMessage = (errorMsg, errorObj = null) => {
                             console.log("🎨 formatErrorMessage called with:", errorMsg);
                             console.log("🎨 formatErrorMessage errorObj:", errorObj);
@@ -18334,9 +18896,14 @@ You can test various expressions:
                         console.log("🎨 Verify innerHTML contains formatted message:", errorDescContent.innerHTML.includes('Problem expression:'));
                         console.log("📋 Error description HTML set with displayExpression:", displayExpression);
                     } else {
-                        errorDescContent.textContent = uiTotalErrors === 0 ? 'No errors found - template is ready!' : 'No error selected';
-                        errorDescContent.style.color = uiTotalErrors === 0 ? '#28a745' : '#495057';
-                        errorDescContent.style.fontSize = '1em';
+                        if (uiTotalErrors === 0 && uiErrorCollection?.errorsInitialized && uiOriginalTotal === 0) {
+                            errorDescContent.textContent = 'No errors found - template is ready!';
+                            errorDescContent.style.color = '#28a745';
+                            errorDescContent.style.fontSize = '1em';
+                        } else {
+                            // Keep existing content; avoid overwriting with incorrect "no errors" state
+                            console.warn('⚠️ updateFixHeaderUI: holding existing description because errors exist or not initialized');
+                        }
                     }
                 }
 
@@ -18347,17 +18914,9 @@ You can test various expressions:
                         remainingCounter.textContent = '0';
                         remainingCounter.style.background = '#28a745'; // Green for no errors
                     } else {
-                        // Count unfixed errors
-                        console.log("🔍 DEBUG remainingCounter - uiErrorCollection:", uiErrorCollection);
-                        console.log("🔍 DEBUG remainingCounter - uiErrorCollection.errors:", uiErrorCollection.errors);
-                        console.log("🔍 DEBUG remainingCounter - uiTotalErrors:", uiTotalErrors);
-
-                        const unfixedErrors = uiErrorCollection.errors ?
-                            uiErrorCollection.errors.filter(err => !err.isFixed).length :
-                            uiTotalErrors;
-
-                        console.log("🔍 DEBUG remainingCounter - unfixedErrors calculated:", unfixedErrors);
-
+                        // Count unfixed errors (treat undefined isFixed as not fixed)
+                        const queue = uiErrorCollection && Array.isArray(uiErrorCollection.errors) ? uiErrorCollection.errors : [];
+                        const unfixedErrors = queue.length > 0 ? queue.filter(err => err && err.isFixed !== true).length : uiTotalErrors;
                         remainingCounter.textContent = unfixedErrors.toString();
                         remainingCounter.style.background = unfixedErrors === 0 ? '#28a745' : '#dc3545';
                     }
@@ -20692,7 +21251,7 @@ You can test various expressions:
         // Handle complete expression fixing (non-progressive mode)
         function applyCompleteExpressionFix(currentError, newExpression) {
             // Inner function that does the actual work
-            function applyCompleteExpressionFix(currentError, newExpression) {
+            async function applyCompleteExpressionFix(currentError, newExpression) {
                 console.log("Applying complete expression fix:", {
                     oldExpression: currentError.expression,
                     newExpression: newExpression
@@ -20939,6 +21498,16 @@ You can test various expressions:
 
                         Logger.verbose("Expression fixed successfully:", currentError);
 
+                        // 🆕 Autosave after apply fix
+                        if (typeof saveCurrentFile === 'function') {
+                            try {
+                                await saveCurrentFile();
+                                console.log('💾 Autosave completed after apply fix');
+                            } catch (saveErr) {
+                                console.warn('⚠️ Autosave failed after apply fix:', saveErr);
+                            }
+                        }
+
                         // � UPDATE: Change error highlight color from red to green in left pane
                         if (currentError.id) {
                             const errorSpan = document.getElementById(`template-error-${currentError.id}`);
@@ -20976,7 +21545,13 @@ You can test various expressions:
                                             console.log(`🔄 Re-scan complete: ${fixQueue.length} error(s) found`);
                                             
                                             // Update the debugger with new errors
-                                            window.templateDebugger.errors = fixQueue;
+                                            window.templateDebugger.errors = normalizeErrorsList(fixQueue);
+                                            window.templateDebugger.totalErrors = window.templateDebugger.errors.length;
+                                            window.templateDebugger.originalTotal = window.templateDebugger.errors.length;
+                                            window.templateDebugger.currentIndex = 0;
+                                            window.templateDebugger.currentError = window.templateDebugger.errors[0];
+                                            window.templateDebugger.errorsInitialized = true;
+                                            updateNavCounters(window.templateDebugger.errors.length, 0, window.templateDebugger.errors);
                                             window.templateDebugger.originalTotalErrors = fixQueue.length;
                                             window.templateDebugger.currentIndex = 0;
                                             

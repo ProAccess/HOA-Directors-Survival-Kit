@@ -103,7 +103,7 @@ try {
         // Convert back to display format if needed
         $processedContent = $result['processedContent'];
 
-        // Format errors for JavaScript compatibility
+        // Format errors for JavaScript compatibility (force numeric array and mirror into expressionErrors)
         $formattedErrors = [];
         if ($result['hasErrors']) {
             foreach ($result['errors'] as $index => $error) {
@@ -113,6 +113,8 @@ try {
                     'fullMatch' => $error['fullMatch'],
                     'error' => $error['error'],
                     'position' => $error['position'],
+                    'startPosition' => $error['startPosition'] ?? $error['position'] ?? null,
+                    'endPosition' => $error['endPosition'] ?? null,
                     'itemBeingChecked' => $context['itemBeingChecked'] ?? 'template',
                     'fieldContext' => $context['fieldContext'] ?? null,
                     'isSymfonyError' => true,
@@ -129,16 +131,18 @@ try {
                     $errorData['contextAfter'] = $error['contextAfter'];
                 }
 
-                $formattedErrors[$index + 1] = $errorData;
+                $formattedErrors[] = $errorData; // numeric array
             }
         }
 
         $response = [
-            'success' => true,
+            'success' => !$result['hasErrors'],
             'processedContent' => $processedContent,
+            'evaluatedText' => $result['evaluatedText'] ?? null,
             'originalContent' => $content,
             'errorCount' => $result['errorCount'],
             'errors' => $formattedErrors,
+            'expressionErrors' => $formattedErrors, // mirror for consumers expecting expressionErrors
             'hasErrors' => $result['hasErrors'],
             'runtimeVariables' => $updatedRuntimeVariables, // Return updated runtime variables
             'usingSymfony' => true

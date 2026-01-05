@@ -13259,13 +13259,15 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 btns += '</div>';
             }
             dlg = document.createElement('div');
+            const dialogWidth = width || 'auto';
+            const dialogMaxWidth = width || '90vw';
             if (!!modal) {
                 dlg.id = 'modal_dialog';
                 dlg.classList.add("modal");
                 dlg.setAttribute('tabindex', '0'); // Changed from -1 to 0 to allow programmatic focus
 
                 dlg.innerHTML = `
-            <div class="modal-dialog" style="overflow: auto">
+            <div class="modal-dialog" style="overflow: auto; width: ${dialogWidth}; max-width: ${dialogMaxWidth}; min-width: 320px;">
                 <div class="modal-content">
                     <div class="modal-header">
                         <h4 class="modal-title">${title}</h4>

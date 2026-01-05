@@ -216,7 +216,7 @@ There are several things you should do, as a minimum, to prepare yourself to ser
 
 - **Become familiar with our Bylaws and CC&Rs.** It may not be realistic to expect new Directors to be intimate with every page of these documents right away, but at least you should scan them to get a sense of content and learn to reference them easily. As a director, you are responsible to see they are followed. *Directors should read and be familiar with these documents by the end of their first year on the Board.*
 
-Review each issue of the CAI periodical. CAI is the *Community Associations Institute,*  an organization of HOAs, management companies, attorneys and other HOA services providers who share essential information about HOA oversight. Its periodicals will help you to keep apprised of accepted standards and practices and new laws affecting us. (If you don't start receiving these publications soon after joining the Board, ask our Community Manager.)
+Review each issue of the CAI periodical. CAI is *Community Associations Institute*, an organization of HOAs, management companies, attorneys and other HOA services providers who share essential information about HOA oversight. Its periodicals contain many helpful *how to* articles and will help you to keep apprised of accepted standards and practices and new laws affecting us. (If you don't start receiving these publications soon after joining the Board, ask our Community Manager.)
 
 Also very helpful is attending at least one program or seminar. These are held periodically and announced via their website and publication. Attending one will really open your eyes to the complexity of good HOA management. Even the most experienced Board members will be impressed with the volume of information they still don’t know. You will get a lot of practical *how-to* knowledge you can immediately apply to our management.
 
@@ -453,13 +453,15 @@ These are all important management *assets.* Discarding or ignoring them would b
 Maintaining these assets means using them, periodically reevaluating them and revising them if necessary.
 
 - **Directors’ Handbook** — This is the document you are reading. It is a distillation of the *must-know* information for Board members.
-- **Activity Tracking Report** — This is a very important control document used to ensure that tasks assigned to volunteers and management are accomplished and objectives and projects are followed-up on. It is a list that includes maintenance items, projects assigned to individuals and committees, and management tasks to be completed. It includes the status for each activity such as priority, who’s responsible for completing, date entered onto the list, and objective completion date, if appropriate. Items on the list are marked-off as completed. Completed items are moved under a “Completed” heading, until the following update, as positive feedback on our progress down the list. An example Activity Tracking Report can be found under [*Directors’ Topics*](#directors_topics) later in this section.
+- **Activity Tracking Report** — This is a very important [control document](#activities_tracking_rep) used to ensure that tasks assigned to volunteers and management are accomplished and objectives and projects are followed-up on. It is a list that includes maintenance items, projects assigned to individuals and committees, and management tasks to be completed. It includes the status for each activity such as priority, who’s responsible for completing, date entered onto the list, and objective completion date, if appropriate. Items on the list are marked-off as completed. Completed items are moved under a “Completed” heading, until the following update, as positive feedback on our progress down the list. An example [Activity Tracking Report](#activities_tracking_rep) can be found under [*Directors’ Topics*](#directors_topics) later in this section.
 - **Periodic Events Calendar** — This is a list that helps to ensure we don’t forget activities that should happen on a regular basis, such as beginning our annual budget preparation or appointing our Nominating Committee. The [Periodic Events Calendar]{#example_calendar} is located in its own section of this Directors’ Binder. If you think of any such activity that isn’t yet on the Periodic Events Calendar, write it in.
 - **Residents’ Handbook** — This is our primary orientation tool for all members about their Association. It includes an orientation, general information about who to call for what, answers to frequently asked questions, rules, architectural standards and other useful information.
 - **Newsletter** — This is the primary tool for communicating regularly with membership. For many, this is the *face* of our association. It includes notices, announcements, contact information and articles to educate our members about our association and how it works. (See the charter for the Newsletter & Website Committee.)
 - **Website** — This, also, is the *face* of our association. In addition to duplicating some of the newsletter functions, it lets us provide convenient access to forms, policies, architectural standards, our governing documents and other resources. (See the charter for the Newsletter & Website Committee.)
 - **Written policies** — Written policies allow us to establish and uniformly apply the standards and manner in which we regulate our affairs. Having *written and published* policies helps to ensure consistency, fairness and make our actions more legally defensible.
 - **Committee Handbook and Charters** — Located within this Directors’ Binder, committee charters define and describe the purpose of each committee. *Every* significant committee should have a charter. A charter may also suggest activities; this can be very helpful when a new committee is formed and to orient new committee members who may find example activities helpful.
+- **CAI periodicals and directors' guides** — The Executive Council of Home Owners newsletters contain interesting, valuable articles on managing a homeowners association. You are encouraged to borrow it from the Secretary or President when you're ready.
+
 
 - **Reserves Funding Analysis** — Our Reserves Funding Analysis helps us to track remaining life for our common assets physical components, giving us visibility into future funding requirements and helping us to properly allocate to reserves accounts when preparing our annual budget.
 - **Preventive Maintenance Plan** — This is a plan, prepared and overseen by our Grounds and Maintenance Committee, for maintaining our common physical assets. This may include preparing an inventory of the major physical components and development of checklists describing maintenance tasks and required attention frequencies, to be used by our maintenance contractors. Periodically, we may engage outside professionals to study our physical assets and to assist in the development of such a plan.
@@ -581,8 +583,10 @@ Below is a month-by-month description of activities usually requiring particular
 The following items should be transferred from an outgoing President to an incoming one:
 
 - Records: Our Community Manager is responsible for maintaining a complete set of Association records off site. For backup as well as for convenience for on-site access and analysis, our president is responsible for maintaining a set of records as well. The President will probably compile a large number of document files while in office, including correspondence, financial statements, reports, etc. To work effectively, he or she must have these records at hand, thus, many of these won’t be transferred to the Secretary while issues they relate to are still active. When a new President takes over, some of the outgoing President’s active records may be transferred to the new President and the inactive records transferred to the Secretary for archiving.
+CAI periodicals and directors' guides. While any Director may borrow it, the President is likely to refer to it most often and, therefore, is the keeper of it.
 
 
+- Master key ring with keys to all common area facilities.
 - Key to irrigation control box.
 - Key to padlocks on the common area breaker boxes.
 
@@ -640,7 +644,7 @@ Monthly, you will receive from our manager the latest journals,  statements and 
 
 - Take notes and produce meeting minutes for meetings in the absence of the property manger.
 - Be responsible for recording and archiving all important association documents such as rules, policies, resolutions and ballots.
-- You may be asked by the President to maintain the Activity Tracking Report.
+- You may be asked by the President to maintain the [Activity Tracking Report](#activities_tracking_rep).
 
 
 As a Board member, the Secretary should also expect to volunteer for other tasks and projects as they come up. Distributing the load among all Board members and other volunteers helps to keep tasks manageable for everyone.
@@ -653,7 +657,7 @@ Ensure that copies of each of the following and other important documents are pl
 - manager's reports
 
 
-- the current activity tracking reports
+- the current [activity tracking reports](#activities_tracking_rep)
 - resolutions
 - policies
 - copies of all newsletters. (We should have a copy of every newsletter we’ve ever published.)
@@ -774,7 +778,7 @@ Redwood Acres Homeowners Association**\
 ___
 \newpage
 
-## Activities Tracking Report
+## Activities Tracking Report{#activities_tracking_rep}
 
 This very important control document is used to ensure tasks assigned to volunteers and management are accomplished and objectives and projects are followed-up on.
 
@@ -789,7 +793,7 @@ An updated copy of the Activities Tracking Report should be distributed before e
 ___
 \newpage
 
-### **Activities Tracking Report**
+### Activities Tracking Report
 
 ![](images-md/Example-sticker-200.png){width=70px position=float-right}
 **Redwood Acres**
@@ -806,7 +810,7 @@ ___
 | 3 | 3 | 3/3/2026 | 5/31/2026 | Sarah | Tom still has not received yellow copies of homeowner “condition-correction” notices from last walk-through of March 3rd. Please re-verify conditions and send. |
 | 4 | 4 | 5/13/2026 | 5/22/2026 | Sarah | Send "Final notice to correct condition" to 417 |
 | 5 | 4 | 5/13/2026 | 7/8/2026 | Sarah | Establish new reserves accounts for: mailbox standard staining & replacement, mailbox painting & replacement, lamp post & electrical box painting, financial review every 4 years. |
-| 6 | 4 | 5/13/2026 | 7/8/2026 | Sarah | Establish budget expense account for CAI seminars and publications. |
+| 6 | 4 | 5/13/2026 | 7/8/2026 | Sarah | Establish budget expense account for CAI membership dues plus nominal amounts for educational events and publications. |
 | 7 | 4 | 5/13/2026 | 6/15/2026 | Tom | Research authority and restrictions for special assessments. |
 | 8 | 5 | | 9 /8/2026 | Sarah | First budget draft due at Board meeting. |
 | 9 | 5 | 4/8/2026 | 7/8/2026 | Sarah | Need architectural app. from 143 for rear sunscreen. |
@@ -1138,7 +1142,6 @@ November [day], [year]\
 | **Total** | ____ | <span style='font-size:14px;'>&#8592;</span>| Total must not be more than [number of Board openings] |
 
 ___
-<hr>
 
 **I/We hereby cast my/our votes for issues as follows:**
 
@@ -1508,6 +1511,9 @@ Our enforcement flowchart refers to the following tools we use to enforce our ru
 
 **Notice of hearing**  — to notify violators who have not complied or responded to earlier notices to attend a disciplinary hearing.
 
+___
+\newpage
+
 #### Courtesy Reminder and Vehicle Violation forms
 
 Parking and vehicle violations are among the most common types of rules violations that we experience. Because they are so common and because of the need to notify violators quickly, we have these two notices for posting on windshields of offending vehicles.
@@ -1529,6 +1535,9 @@ The reason for the towing notice on the Courtesy Reminder and Vehicle Violation 
 If a vehicle is parked in a fire lane, and the car owner is either not known or cannot easily be located, towing may be justified inasmuch as the vehicle may represent a threat to property or safety. If a vehicle is parked in an inappropriate space, but not where it is a threat to property or safety, or should some other vehicle violation occur, then implementation of our rules enforcement process involving notices and fines is more appropriate.
 
 Our Courtesy Reminder and Vehicle Violation forms are located with the charter for the Parking and Vehicles Committee in the Committees Handbook.
+
+___
+\newpage
 
 #### Request to Correct Condition
 
@@ -1566,6 +1575,9 @@ Explanation:
 
 Thank you for helping us. For correspondence or answers to questions, please contact us at the address at the top of this form or call (987)654-3201.
 
+___
+\newpage
+
 #### Final notice to correct condition
 Final notice to submit application
 
@@ -1602,6 +1614,9 @@ Sincerely,
 
 Board of Directors
 
+___
+\newpage
+
 Redwood Acres Homeowners Association
 
 c/o Community Management Services, 505 Sixtyseventh St, "
@@ -1624,7 +1639,8 @@ Sincerely,
 
 Board of Directors
 
-
+___
+\newpage
 
 #### Notice of hearing
 
@@ -1667,6 +1683,9 @@ The effective date of any determined penalties will be either 15 days from the d
 Sincerely,
 Board of Directors
 
+___
+\newpage
+
 #### The disciplinary hearing
 
 Once we have determined that a property owner has not complied or responded satisfactorily to notices described in the enforcement procedure, we send the *Notice of hearing*. The hearing may be scheduled either separately or, for the convenience of the Board, at the same time as a regular Board meeting. In either case, scheduling must be consistent with due process as described in our Bylaws and applicable California state law.
@@ -1690,6 +1709,9 @@ If, after having been given notice of a hearing, an owner asks that another hear
 An owner given notice may decide not to appear at a hearing. However, absence of the owner is not a valid reason to cancel the hearing. We should continue with the hearing, consider any facts known to us that support that owner’s interests and make our best objective assessment as to whether a violation occurred and what, if any, fine or other disciplinary action is appropriate. Unless there are clear extenuating circumstances, failing to assess a penalty may compromise future enforcement. If a rule has been violated, disciplinary action should be taken consistent with our policies on fines. (See the Policies section of this Directors’ binder.)
 
 Should penalties be assessed, our  Community Manager or  Secretary should write a letter informing the owner, pursuant to our Bylaws requirements for such notice. The assessment should be levied, payments tracked and interest charges added as provided by our Bylaws.
+
+___
+\newpage
 
 ## Our Community Manager
 
@@ -1735,7 +1757,7 @@ Imagine having a new boss, someone far-less experienced than you but determined 
 
 our manager's supervises our  services contractors. Care must be taken not to undermine the manager's authority with them. Should a Board member present his or her business card when meeting and welcoming a contractor as part of establishing the initial relationship, there must be no doubt that the Community Manager is the person with whom the contractor is to interface and take direction.
 
-The primary tool used by the President for supervising our Community Manager is the Activity Tracking Report (ATR). (See discussion under *Activity Tracking Report* earlier in this section.) This is a list of tasks and activities assigned to the manager and to others. The ATR is also distributed to Board members at or before every regular Board meeting and should be reviewed by the Board at *every* regular meeting. *The certainty of public review has a way of getting things done.*
+The primary tool used by the President for supervising our Community Manager is the Activity Tracking Report (ATR). (See discussion under [*Activity Tracking Report*](#activities_tracking_rep} earlier in this section.) This is a list of tasks and activities assigned to the manager and to others. The ATR is also distributed to Board members at or before every regular Board meeting and should be reviewed by the Board at *every* regular meeting. *The certainty of public review has a way of getting things done.*
 
 ### Managing problem performance
 
@@ -1867,3 +1889,6 @@ Interviewer’s overall impression of responder:
 <br><br>
 
 This is the end of our Director’s Handbook. Remember, this is intended to be updated and refined as we learn new lessons. Annotate this or write your ideas as they occur to you and give to the President or designated editor so our master file can be updated and republished periodically.
+
+
+![](images-md/divider-decoration-600.png){width=100px}

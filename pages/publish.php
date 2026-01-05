@@ -4390,6 +4390,58 @@
             'result.errors keys': result.errors ? Object.keys(result.errors) : 'null/undefined'
         });
 
+        // Normalize server errors so clients (Test & Debug) always receive a populated errors array
+        const combinedErrors = [];
+
+        // Existing errors array
+        if (Array.isArray(result.errors)) {
+            combinedErrors.push(...result.errors);
+        } else if (result.errors && typeof result.errors === 'object' && Array.isArray(result.errors.errors)) {
+            combinedErrors.push(...result.errors.errors);
+        }
+
+        // Expression errors (no positions, but preserve message/expression/file)
+        if (Array.isArray(result.expressionErrors)) {
+            result.expressionErrors.forEach((err, idx) => {
+                combinedErrors.push({
+                    id: combinedErrors.length + 1,
+                    error: err.error || err.message || 'Server-side validation error',
+                    expression: err.expression || err.fullMatch || '',
+                    fullMatch: err.fullMatch || err.expression || '',
+                    filePath: err.filePath || err.location || selectedTemplate?.selectedMdFile || 'main-file',
+                    phase: err.phase || 'expression-errors',
+                    source: 'server'
+                });
+            });
+        }
+
+        // Files with errors (include files)
+        if (Array.isArray(result.filesWithErrors)) {
+            result.filesWithErrors.forEach(file => {
+                if (Array.isArray(file.errors)) {
+                    file.errors.forEach((err, idx) => {
+                        combinedErrors.push({
+                            id: combinedErrors.length + 1,
+                            error: err.error || err.message || 'Server-side validation error',
+                            expression: err.expression || err.fullMatch || '',
+                            fullMatch: err.fullMatch || err.expression || '',
+                            filePath: file.filename || file.filePath || file.name || 'included-file',
+                            phase: 'include-file',
+                            source: 'server'
+                        });
+                    });
+                }
+            });
+        }
+
+        // If we synthesized errors, attach them and update totals
+        if (combinedErrors.length > 0) {
+            result.errors = combinedErrors;
+            if (!result.totalErrors || result.totalErrors < combinedErrors.length) {
+                result.totalErrors = combinedErrors.length;
+            }
+        }
+
         // ========================================================================
         // 🎯 VALIDATION MARKING - SAME SYSTEM AS TEST & DEBUG
         // ========================================================================

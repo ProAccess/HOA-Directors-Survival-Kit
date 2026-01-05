@@ -1,5 +1,5 @@
 {requireOnce("calculated_values.md")}
-
+ 
 <hr> 
 
 \newpage
@@ -132,7 +132,7 @@ Occasional social events, such as a summer picnic, holiday social, and the socia
 
 As a Board member, please keep your eyes and ears open for issues outside of our development that may affect our property values and alert other Board members so that we can consider participation. Occasionally, we even ally ourselves with one or more neighboring homeowners associations to combine our numbers and amplify our influence with the City or other authority. Keep an eye on city council agenda items that might affect your association.
 
-We can also affect our legal environment. By supporting HOA educational organizations {ifThen(valueExists(edu_org_abbrev),  "such as " + edu_org_abbrev + " (" + edu_org + ")", "in our area,")}, we can influence laws affecting us. And interested volunteers may contact our elected representatives.
+We can also affect our legal environment. By supporting HOA educational organizations {ifThen(valueExists(edu_org_abbrev),  "such as " + edu_org_abbrev + " (" + edu_org + ")", "in our area,")}, we can influence laws affecting us. And interested volunteers may contact our elected representatives about pending legislation that would us.
 
 ## The environment
 
@@ -286,7 +286,7 @@ It is okay to be an animated advocate and meetings may have some lively debate, 
 
 - **know what you are talking about.** If you don’t, then educate yourself about the issue being discussed or listen to someone who does know. Sometimes making a decision at a meeting, especially when contingencies are significant, should be deferred to allow time for such reasonable inquiry. Our obligation for *due diligence* requires taking the time to gather information to enable *informed* decisions.
 
-- **are a *responsible* advocate.** In fairness to other directors, try to be conscious of the coherency of your arguments relative to theirs. Understand that having a vote on our Board means being *responsible* for your vote. That means each of us must be willing to have our proposal or position scrutinized for soundness by others — without taking it personally.
+- **advocate responsibly** In fairness to other directors, try to be conscious of the coherency of your arguments.  Understand that having a vote on our Board means being *responsible* for your vote. That means each of us must be willing to have our proposal or position scrutinized for soundness by others — without taking it personally.
 
 - **participate in the spirit of cooperation.** Ultimately, we’re all on the same side. The objective is to come out on top collectively, not individually.
 
@@ -594,7 +594,7 @@ Included below is an example agenda. Parts of it include
 
 **Other committee reports** — This is where other committees report on their activities. Identify each reporting committee on the agenda by name. We try to give their participants visibility, thank them and validate their contributions.
 
-**Activities Tracking report** — Sometimes referred to as an Action List, this is the very important control document used to ensure that tasks assigned to volunteers {ifThen(!hasText(mg_type, "self"), "and our {mg_ref}")}} are accomplished and objectives and projects are followed-up on. It ensures that no important tasks drop through the cracks. It is a list that includes maintenance items, projects assigned to individuals and committees, and management tasks to be completed. It includes the status for each activity such as priority, who’s responsible for completing, date put on list, and objective completion date, if appropriate. Items on the list are marked-off as completed. Ensuring the Activities Tracking Report remains on the written agenda ensures the report will always be reviewed at every meeting. The certainty of public review has a way of getting things done.
+**Activities Tracking report** — Sometimes referred to as an Action List, this is the very important [control document](#activities_tracking_rep) used to ensure that tasks assigned to volunteers {ifThen(!hasText(mg_type, "self"), "and our {mg_ref}")}} are accomplished and objectives and projects are followed-up on. It ensures that no important tasks drop through the cracks. It is a list that includes maintenance items, projects assigned to individuals and committees, and management tasks to be completed. It includes the status for each activity such as priority, who’s responsible for completing, date put on list, and objective completion date, if appropriate. Items on the list are marked-off as completed. Ensuring the Activities Tracking Report remains on the written agenda ensures the report will always be reviewed at every meeting. The certainty of public review has a way of getting things done.
 
 **Unfinished business** — Historically this has been referred to as *Old* business. Much unfinished business may already have been addressed under {ifThen(!hasText(mg_type, "self"), mg_reference + "s and ", "")} other committee reports earlier. Remaining unfinished business items may be discussed at this point.
 
@@ -602,7 +602,7 @@ Included below is an example agenda. Parts of it include
 
 **Adjournment**
 
-**Policy of member participation at Board meetings** — It helps to have our policy explicitly stated for the benefit of attending members, as in the example that follows. This should help prevent misunderstandings and bad feelings about limits on homeowner participation at Board meetings that sometimes may be necessary{ifThen(num_homes > 150, " for an association of " + num_homes + " " + dwelling_type + "s")}. {ifThen(num_homes < 75, "Since we have only " + num_homes + " " + dwelling_type + "s, and particularly f", "F")} or meetings with few attending homeowners, our President may use discretion to allow some homeowners to introduce items not already on the agenda under New Business, with the understanding that the Board should not be expected to make decisions on the same evening that a matter is first introduced. It may be a good idea to publish our Board meeting member participation policy on our website and in our newsletter from time to time.
+**Policy of member participation at Board meetings** — It helps to have our policy explicitly stated for the benefit of attending members, as in the example that follows. This should help prevent misunderstandings about limits on homeowner participation at Board meetings that sometimes may be necessary{ifThen(num_homes > 150, " for an association of " + num_homes + " " + dwelling_type + "s")}. {ifThen(num_homes < 75, "Since we have only " + num_homes + " " + dwelling_type + "s, and particularly for meetings with few attending homeowners, o", "O")}ur President may use discretion to allow some homeowners to discuss items not already on the agenda, with the understanding that the Board may not make decisions on the same evening a matter is first introduced. It may be a good idea to publish our Board meeting member participation policy on our website and in our newsletter from time to time.
 
 We may wish to include on the agenda, either regularly or occasionally, a reminder of refreshments after the meeting. (See charter for our Social Committee.) This provides an opportunity for attending members to visit with us and other neighbors afterwards in a more relaxed, social setting.
 
@@ -613,8 +613,8 @@ ___
 
 ![](images-md/Example-sticker-200.png){width=90px position=float-right}
 
-**Regular Meeting of Board of Directors\
-{formal_name}**\
+**Regular Meeting of Board of Directors**\
+{formal_name}\
 [Date and Time}\
 [Address of meeting or meeting site login information]
 
@@ -664,7 +664,7 @@ ___
 
 ![](images-md/Example-sticker-200.png){width=70px position=float-right}
 
-**{assn_name}**
+**{assn_name}**\
 [Date here]
 
 <br><br>
@@ -678,7 +678,7 @@ ___
 | 3 | 3 | 3/3/{new Date().getFullYear()} | 5/31/{new Date().getFullYear()} | Sarah | Tom still has not received yellow copies of homeowner “condition-correction” notices from last walk-through of March 3rd. Please re-verify conditions and send. |
 | 4 | 4 | 5/13/{new Date().getFullYear()} | 5/22/{new Date().getFullYear()} | Sarah | Send "Final notice to correct condition" to 417{ifThen(home_or_townhome === true, " Windmill Lane", "")} |
 | 5 | 4 | 5/13/{new Date().getFullYear()} | 7/8/{new Date().getFullYear()} | Sarah | Establish new reserves accounts for: mailbox standard staining & replacement, mailbox painting & replacement, lamp post & electrical box painting, financial review every 4 years. |
-| 6 | 4 | 5/13/{new Date().getFullYear()} | 7/8/{new Date().getFullYear()} | Sarah | Establish budget expense account for {ifThen(valueExists(edu_org_abbrev), edu_org_abbrev + " membership dues plus nominal amounts for educational events and publications.", "directors' educational publications and events attendance.)} |
+| 6 | 4 | 5/13/{new Date().getFullYear()} | 7/8/{new Date().getFullYear()} | Sarah | Establish budget expense account for {ifThen(valueExists(edu_org_abbrev), edu_org_abbrev + " membership dues plus nominal amounts for educational events and publications.", "directors' educational publications and events attendance.")} |
 | 7 | 4 | 5/13/{new Date().getFullYear()} | 6/15/{new Date().getFullYear()} | Tom | Research authority and restrictions for special assessments. |
 | 8 | 5 | | {mo_budget_start} /8/{new Date().getFullYear()} | Sarah | First budget draft due at Board meeting. |
 | 9 | 5 | 4/8/{new Date().getFullYear()} | 7/8/{new Date().getFullYear()} | Sarah | Need architectural app. from 143{ifThen(home_or_townhome === "true", " Wildflower Lane", "")} for rear sunscreen. |
@@ -730,7 +730,7 @@ Either one or three Election Inspectors must be appointed to oversee fairness of
 
 {ifThen(ballot_counters > 1, "About the same time we appoint " + ballot_counters + " or so pairs of ballot counters (a reader and a tally marker in each pair) to assist the Election Inspectors(s) in counting ballots. They, too, should be independent third parties, unrelated to candidates or Board members and not employed by the Association.", "")}
 
-#### At least forty-five days before the meeting{#page_election_inspectors}
+#### At least forty-five days before the meeting
 
 The Nominating committee completes its nominations and forwards any nominee statements it has received to our {ifThen(!hasText(mg_type, "self"), mg_ref, "secretary")} for preparing our [Annual Meeting and ballot announcement mailer](#elections_mailer_illus).
 
@@ -901,6 +901,7 @@ Sincerely,
 
 [President’s name],  President
 
+___
 \newpage
 
 #### Agenda{#example_agenda}
@@ -1040,7 +1041,7 @@ An envelope must be enclosed to enable members to return the Ballot Envelope or 
 
 This is the largest of the envelopes, for mailing out the annual election components. #11-size envelope is suggested.
 
-### The Election Inspector(s)
+### The Election Inspector(s){#page_election_inspectors}
 
 To ensure fair elections, our Board appoints an Election Inspector{ifThen(state == "California", " in accordance with California Civil Code § 5105, which applies to\n\n- board elections.\n- any required voting for assessments.\n- voting required by the governing documents for amendments to the governing documents.\n- voting on granting exclusive use for any common area.", ".")}
 
@@ -1171,11 +1172,11 @@ ___
 
 ![](images-md/Example-sticker-200.png){width=90px position=float-right}
 
-Completing our yearsSince(yr_assn) year as an Association closes a busy period for us. Our most signifi cant accomplish ments for new Date().getFullYear() de scribe what is mostly in volved in restructuring a busi ness — and the product reflects the quality time some of our neighbors have given to make it happen.
+Completing our yearsSince(yr_assn) year as an Association closes a busy period for us. Our most significant accomplish ments for {new Date().getFullYear()} describe what is mostly involved in restructuring a business — and the product reflects the quality time some of our neighbors have given to make it happen.
 
 #### Our new look
 
-No matter how well run, almost any organization can benefit periodically by taking a fresh look at the way it manages it self. This year we re viewed some manage ment tools developed and used by other asso ci a tions and compared them with our own. Thanks to the talent we’ve been fortunate to have had on previous Boards and committees, we found that our practices and procedures compared very favorably and were far superior to many. Nonetheless, we were determined to undertake a healthy checkup. The result is some new policies and further improvements in the ways we manage our as sociation.
+No matter how well run, almost any organization can benefit periodically by taking a fresh look at the way it manages itself. This year we reviewed some management tools developed and used by other associations and compared them with our own. Thanks to the talent we’ve been fortunate to have had on previous Boards and committees, we found our practices and procedures compared quite favorably and were far superior to many. Nonetheless, we were determined to undertake a healthy checkup. The result is some new policies and further improvements in the ways we manage our as sociation.
 
 As part of our organizational refurbishment, we’ve crafted a new Directors’ Handbook. It includes an orientation for new Board members, descriptions of directors’ duties, charters for our current commit tees and those we may appoint in the future, management tools, forms and letters, control documents such as our periodic events calendar and activities tracking report, and reference sections for our policies, rules, architectural standards, Bylaws and {docs_abbrev}.
 
@@ -1191,7 +1192,7 @@ Each year, a homeowners association loses Board members as their terms expire or
 
 #### Volunteers Recognition
 
-We very much depend upon volunteers in our organization. At our new Date().getFullYear() Annual Meeting we inaugurated our annual awards program to recognize volunteers who have made notable contributions of time and talent.
+We very much depend upon volunteers in our organization. At our {new Date().getFullYear()} Annual Meeting we inaugurated our annual awards program to recognize volunteers who have made notable contributions of time and talent.
 
 #### Adopted Guidelines for Rules Creation
 
@@ -1250,23 +1251,23 @@ ___
 
 Included in the back of this report you will find an income statement and a balance sheet as of the end of the fiscal year and a statement of changes in financial position for the fiscal year.
 
-During new Date().getFullYear(), our Board worked hard to maintain the sound financial position of the Association. As a yearsSince(yr_built) -year-old development, our cash outlays have been primarily to pay for mainte nance, common area utilities and administrative expenses of the Association. However, it is crucial to our long term property val ues that we also continue to accumulate adequate reserves. Over the last yearsSince(yr_assn) years we have steadily added to our re serves so that we will have funds available when needed to replace or make substantial repairs to our common areas. As we close new Date().getFullYear(), we carry for ward substantial assets, key components of which break down as illustrated in figure “Our Assets.”
+During {new Date().getFullYear()}, our Board worked hard to maintain the sound financial position of the Association. As a {numberToWords(yearsSince(yr_built))}-year-old development, our cash outlays have been primarily to pay for maintenance, common area utilities and administrative expenses of the Association. However, it is crucial to our long term property values that we also continue to accumulate adequate reserves. Over the last {numberToWords(yearsSince(yr_built))} years we have steadily added to our reserves so we will have funds available when needed to replace or make substantial repairs to our common areas. As we close new {Date().getFullYear()}, we carry forward substantial assets, key components of which break down as illustrated in figure “Our Assets.”
 
 In developing the budget for {new Date().getFullYear() + 1}, a copy of which members received in {month_budget_due}, our Board focused upon two principal goals:
 
 1. Ensure that expenses of the current period are well-considered, giving our Association the best value for the dollar; and
 
-2. Ensure creation of adequate reserves to fund fu ture replacements and repairs of our common areas.
+2. Ensure creation of adequate reserves to fund future replacements and repairs of our common areas.
 
 The new budget requires a monthly assessment increase of $24 which is needed primarily as a reserves adjustment to ensure that reserves will be adequate to preserve the value of our common areas.
 
 #### Expenses
 
-The budget was prepared using actual cost information from the Association’s financial statements through {month_fiscal_end} new Date().getFullYear(). Expenses for {new Date().getFullYear() + 1} are expected to increase by about 4% for each homeowner. The most significant increases are {amount_taxes_inc} to cover state and federal taxes on interest earned on cash balances held in our reserve accounts, $3,500 for professional fees and an estimated {amount_insur_inc} increase in insurance costs. These increases, fortunately, are partially offset by a {amount_util_red} reduction in utility costs re-estimated for {new Date().getFullYear() + 1} based on actual new Date().getFullYear() costs which we have been able to hold down to a level significantly below that originally budgeted.
+The budget was prepared using actual cost information from the Association’s financial statements through {month_fiscal_end}, {new Date().getFullYear()}. Expenses for {new Date().getFullYear() + 1} are expected to increase by about 4% for each homeowner. The most significant increases are {amount_taxes_inc} to cover state and federal taxes on interest earned on cash balances held in our reserve accounts, $3,500 for professional fees and an estimated {amount_insur_inc} increase in insurance costs. These increases, fortunately, are partially offset by a {amount_util_red} reduction in utility costs re-estimated for {new Date().getFullYear() + 1} based on actual {new Date().getFullYear()} costs which we have been able to hold down to a level significantly below that originally budgeted.
 
 #### Reserves
 
-Healthy reserve balances play a crucial role in main taining the property values of a {assn_type}. In addition to maintaining the appearance of our individual {dwelling_type}s, property appraisers and lenders demand careful planning for long term maintenance of common areas and accumulation of adequate funds in reserves to carry out these plans. The Board’s responsibility in managing your funds is to have funds available when needed — without accumulating excessive amounts of members’ money in reserves.
+Healthy reserve balances play a crucial role in maintaining the property values of a {assn_type}. In addition to maintaining the appearance of our individual {dwelling_type}s, property appraisers and lenders demand careful planning for long term maintenance of common areas and accumulation of adequate funds in reserves to carry out these plans. The Board’s responsibility in managing your funds is to have funds available when needed — without accumulating excessive amounts of members’ money in reserves.
 
 We use a two-step process in determining the budget allocation for a particular reserve fund item, such as asphalt or lighting. First, the total amount needed for an item is calculated using the average of actual quotation information presented by companies that repair, replace or service the particular reserve fund item. Next, the incremental annual budget is determined by dividing the unfunded balance of the reserve needed by the number of years remaining prior to the planned repair, replacement or service.
 
