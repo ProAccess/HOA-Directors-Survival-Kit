@@ -9,7 +9,7 @@
 ## Error 2: Orphaned Expression (BLOCKING)
 
 This expression is missing a closing brace:
-{ifThen(assn_name == "Test", "This will block evaluation"
+{ifThen(assn_name == "Test", "This will block evaluation")}
 
 ## Error 3: Wrong Number of Arguments
 

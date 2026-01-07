@@ -54,96 +54,6 @@ if (!isset($imageFormats)) {
             min-height: 400px;
         }
 
-        /* Only apply fixed height when NOT in fullscreen mode */
-        .EasyMDEContainer:not(.fullscreen) .CodeMirror:not(.CodeMirror-fullscreen) {
-            height: calc(100vh - 190px) !important;
-            position: relative !important;
-            /* Ensure normal positioning when not in fullscreen */
-        }
-
-        /* Template braces icon styling */
-        .template-braces-icon {
-            font-size: 0.9em !important;
-            font-weight: bold !important;
-            font-family: monospace !important;
-            position: relative !important;
-            top: -2px !important;
-        }
-
-        /* EasyMDE toolbar button with custom icon */
-        .editor-toolbar .template-braces-icon {
-            color: #333;
-            font-family: 'Courier New', monospace;
-            font-weight: bold;
-            font-size: 16px;
-        }
-
-        .editor-toolbar .template-braces-icon:hover {
-            color: #2c3e50;
-        }
-
-        .editor-toolbar .template-braces-icon::before {
-            content: "{}";
-            font-family: 'Courier New', monospace;
-            font-weight: bold;
-            font-size: 1.1em;
-        }
-
-        .editor-preview,
-        .editor-preview-side {
-            background: white;
-            border: 1px solid #ddd;
-            height: calc(100vh - 190px) !important;
-        }
-
-        /* Simple CSS for side-by-side mode */
-        .editor-preview-side {
-            position: relative !important;
-            top: 0 !important;
-            right: auto !important;
-            left: auto !important;
-            height: calc(100vh - 190px) !important;
-            border-left: 1px solid #ddd !important;
-            vertical-align: top !important;
-            overflow-y: auto !important;
-            background-color: white !important;
-        }
-
-        /* Fix fullscreen mode */
-        .EasyMDEContainer.fullscreen .editor-preview-side {
-            height: calc(100% - 50px) !important;
-        }
-
-        /* Native EasyMDE fullscreen toolbar behavior - enhanced specificity */
-        .editor-toolbar.fullscreen {
-            width: 100% !important;
-            height: 50px !important;
-            padding-top: 10px !important;
-            padding-bottom: 10px !important;
-            box-sizing: border-box !important;
-            background: #fff !important;
-            border: 0 !important;
-            position: fixed !important;
-            top: 0 !important;
-            left: 0 !important;
-            right: 0 !important;
-            opacity: 1 !important;
-            z-index: 1000 !important;
-            /* Higher z-index to ensure it's above everything */
-        }
-
-        /* Ensure fullscreen toolbar has proper gradient background like native */
-        .editor-toolbar.fullscreen::before {
-            content: "";
-            width: 20px;
-            height: 50px;
-            background: linear-gradient(to right, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 100%);
-            position: absolute;
-            top: 0;
-            right: 0;
-            pointer-events: none;
-        }
-
         /* Native EasyMDE fullscreen behavior */
         .EasyMDEContainer .CodeMirror-fullscreen {
             background: #fff;
@@ -3164,6 +3074,100 @@ setTimeout(() => {
 
         // Global variable to store selected profile data
         var selectedTemplateProfile = null;
+
+        function logDebug(message, data) {
+            if (typeof Logger !== 'undefined' && Logger.debug) {
+                Logger.debug(message, data);
+            } else {
+                console.log(message, data);
+            }
+        }
+
+        function syncTestProfileDropdowns(value) {
+            const globalDropdown = document.getElementById('globalTestProfileSelect');
+            if (globalDropdown) globalDropdown.value = value || '';
+        }
+
+        function clearTestProfileSelection(reason) {
+            logDebug('🔁 Clearing test profile selection', { reason });
+            syncTestProfileDropdowns('');
+            selectedTemplateProfile = null;
+            delete window.currentlyLoadedProfileFilename;
+            localStorage.removeItem('lastSelectedTestProfile');
+        }
+
+        // Phase tracking for Test & Debug
+        window._phaseCounts = { blocking: 0, expression: 0 };
+
+        function setPhaseCounts(counts) {
+            if (!counts) return;
+            window._phaseCounts = {
+                blocking: typeof counts.blocking === 'number' ? counts.blocking : (window._phaseCounts.blocking || 0),
+                expression: typeof counts.expression === 'number' ? counts.expression : (window._phaseCounts.expression || 0)
+            };
+            updatePhaseIndicator();
+        }
+
+        function setTestDebugPhase(phase, label, detail) {
+            window.testDebugPhase = {
+                phase: phase || 'unknown',
+                label: label || phase || 'unknown',
+                detail: detail || '',
+                ts: Date.now()
+            };
+            logDebug('🔎 Test&Debug phase set:', window.testDebugPhase);
+            updatePhaseIndicator();
+        }
+
+        function updatePhaseIndicator() {
+            const container = document.getElementById('phaseIndicatorContainer');
+            if (!container) return;
+            const phase = window.testDebugPhase || { phase: 'none', label: 'Not started', detail: '' };
+            const counts = window._phaseCounts || { blocking: 0, expression: 0 };
+            const blockingEl = document.getElementById('phaseIndicatorBlocking');
+            const semanticEl = document.getElementById('phaseIndicatorSemantic');
+
+            const activeBlocking = phase.phase === 'blocking';
+            const activeSemantic = phase.phase === 'semantic';
+
+            const baseColor = '<?php echo $color_medium_dev; ?>';
+            const activeColor = '<?php echo $color_lightest_dev; ?>';
+            const textColor = '<?php echo $color_dark_dev; ?>';
+            const borderBase = '#dee2e6';
+
+            if (blockingEl) {
+                blockingEl.style.background = activeBlocking ? activeColor : baseColor;
+                blockingEl.style.color = textColor;
+                blockingEl.style.border = activeBlocking ? `2px solid ${textColor}` : `1px solid ${borderBase}`;
+                blockingEl.querySelector('.phase-title').textContent = 'Phase 1';
+                blockingEl.querySelector('.phase-detail').textContent = `${counts.blocking || 0} Priority Errors`;
+                blockingEl.title = 'This lets you repair high-priority errors that can hide other errors. Priority errors include unmatched braces/parens/quotes and orphaned/missing file includes. After these have been resolved you may proceed to Phase 2.';
+                refreshTooltip(blockingEl);
+            }
+
+            if (semanticEl) {
+                const expressionLabel = (counts.expression === null || typeof counts.expression === 'undefined')
+                    ? '— Expression Errors'
+                    : `${counts.expression || 0} Expression Errors`;
+                semanticEl.style.background = activeSemantic ? activeColor : baseColor;
+                semanticEl.style.color = textColor;
+                semanticEl.style.border = activeSemantic ? `2px solid ${textColor}` : `1px solid ${borderBase}`;
+                semanticEl.querySelector('.phase-title').textContent = 'Phase 2';
+                semanticEl.querySelector('.phase-detail').textContent = expressionLabel;
+                semanticEl.title = 'After you resolve Phase 1 error(s), run Phase 2, which looks for function/variable issues, bad argument counts and expression syntax errors.';
+                refreshTooltip(semanticEl);
+            }
+        }
+
+        function refreshTooltip(el) {
+            if (!el) return;
+            el.setAttribute('data-toggle', 'tooltip');
+            el.setAttribute('data-placement', 'bottom');
+            if (window.$ && $.fn.tooltip) {
+                $(el).tooltip('dispose');
+                $(el).tooltip({ container: 'body' });
+            }
+        }
 
         function syncTestProfileDropdowns(value) {
             const globalDropdown = document.getElementById('globalTestProfileSelect');
@@ -14344,6 +14348,9 @@ You can test various expressions:
                 loadedProfileFilename: selectedTemplateProfile ? selectedTemplateProfile.filename : null
             });
 
+            // Start with blocking phase indicator
+            setTestDebugPhase('blocking', 'Phase 1: Blocking checks', 'Running structural and include validation');
+
             // Fallback: if no dropdown selection but we have a last saved profile, try to load it automatically
             if (!hasDropdownSelection && !hasLoadedProfile) {
                 const lastSavedProfile = localStorage.getItem('lastSelectedTestProfile');
@@ -14467,8 +14474,18 @@ You can test various expressions:
                 // Show initial processing state
                 updateResultsPanel(resultsPanel, 'processing', 'Processing template expressions...');
 
-                // Small delay to ensure DOM is fully rendered before evaluation starts
-                await new Promise(resolve => setTimeout(resolve, 100));
+                // Wait until the panel is actually in the DOM and visible before starting evaluation
+                const waitForPanelVisible = async (panel, maxAttempts = 12, delayMs = 50) => {
+                    for (let attempt = 0; attempt < maxAttempts; attempt++) {
+                        if (panel && document.body.contains(panel) && panel.offsetParent !== null) {
+                            return true;
+                        }
+                        await new Promise(resolve => setTimeout(resolve, delayMs));
+                    }
+                    return false;
+                };
+
+                await waitForPanelVisible(resultsPanel);
 
                 console.log("Document content being processed:", documentContent.substring(0, 200) + "...");
 
@@ -14553,7 +14570,7 @@ You can test various expressions:
                             }
 
                             // HARD FALLBACK: if server reports errors but provided none, synthesize last-known set
-                            const serverErrCount = serverResult.totalErrors || serverResult.errorCount || errorArray.length || 0;
+                            let serverErrCount = serverResult.totalErrors || serverResult.errorCount || errorArray.length || 0;
                             if (errorArray.length === 0 && serverErrCount > 0) {
                                 const fallbackErrors = [
                                     {
@@ -14618,99 +14635,24 @@ You can test various expressions:
                                 serverErrCount: serverResult.totalErrors || serverResult.errorCount || errorArray.length || 0
                             });
 
-                            // Only use server evaluatedText if we have navigable errors
-                            let serverEvaluatedText = null;
-                            if (navigableErrors.length > 0) {
-                                window.serverOnlyIssues = nonNavigableErrors;
-                                serverEvaluatedText = serverResult.evaluatedText || null;
-                                if (serverEvaluatedText) {
-                                    window.templateDebugger.content = serverEvaluatedText;
-                                    window.templateDebugger.originalContent = serverResult.originalContent || documentContent;
-                                }
+                            // Only use server output as banner; keep client error list intact
+                            window.serverOnlyIssues = errorArray;
 
-                                // Normalize errors to ensure id/startPosition/endPosition/fullMatch are usable for scrolling and titles
-                                const normalizedNavigable = normalizeErrorsList(navigableErrors);
-
-                                window.templateDebugger.errors = normalizedNavigable;
-                                window.templateDebugger.totalErrors = navigableErrors.length;
-                                window.templateDebugger.originalTotal = navigableErrors.length;
-                                window.templateDebugger.currentIndex = 0;
-                                window.templateDebugger.currentError = normalizedNavigable[0];
-                                window.templateDebugger._initialCheckDone = false;
-                                window.templateDebugger.errorsInitialized = true;
-                                updateNavCounters(navigableErrors.length, 0, normalizedNavigable);
-
-                                // Rebuild results with marker-rich content to keep data-error-id spans for scrolling
-                                const markerRichContentPrimary = serverResult.evaluatedText || window.templateDebugger?.content || processedContent;
-                                const mergedContent = buildTemplateTestResults(
-                                    markerRichContentPrimary,
-                                    documentContent
-                                );
-                                updateResultsPanel(resultsPanel, 'complete', mergedContent);
-
-                                if (typeof updateFixHeaderUI === 'function') {
-                                    updateFixHeaderUI();
-                                }
-
-                                // If server has additional non-navigable errors, rebuild to show the server-only list
-                                if (nonNavigableErrors.length > 0) {
-                                    const markerRichContentSecondary = serverResult.evaluatedText || window.templateDebugger?.content || processedContent;
-                                    const refreshedContent = buildTemplateTestResults(
-                                        markerRichContentSecondary,
-                                        documentContent
-                                    );
-                                    updateResultsPanel(resultsPanel, 'complete', refreshedContent);
-                                    console.log("📤 RESULTS PANEL REBUILT WITH SERVER-ONLY ISSUES (mixed nav/non-nav)", { count: window.serverOnlyIssues?.length || 0 });
-                                }
-
-                                const serverErrCount = serverResult.totalErrors || serverResult.errorCount || errorArray.length || 1;
-                                if (resultsPanel) {
-                                    const notice = document.createElement('div');
-                                    notice.style.marginTop = '12px';
-                                    notice.style.padding = '10px';
-                                    notice.style.border = '1px solid #d9534f';
-                                    notice.style.background = '#f9e6e6';
-                                    notice.style.borderRadius = '6px';
-                                    notice.innerHTML = `❌ Server-side validation (same as Test Publish) found ${serverErrCount} issue(s). Fix them here and rerun Test & Debug.`;
-                                    resultsPanel.appendChild(notice);
-                                }
-
-                                return;
-                            } else {
-                                // If server did not supply navigable errors, retain existing client queue and continue
-                                Logger.verbose('Server validation returned no positioned errors; keeping client-side errors');
-                                window.serverOnlyIssues = errorArray;
-
-                                const normalizedErrors = normalizeErrorsList(errorArray);
-                                window.templateDebugger.errors = normalizedErrors;
-                                window.templateDebugger.totalErrors = normalizedErrors.length;
-                                window.templateDebugger.originalTotal = normalizedErrors.length;
-                                window.templateDebugger.currentIndex = 0;
-                                window.templateDebugger.currentError = normalizedErrors[0];
-                                window.templateDebugger.errorsInitialized = true;
-                                updateNavCounters(normalizedErrors.length, 0, normalizedErrors);
-
-                                const serverErrCount = serverResult.totalErrors || serverResult.errorCount || errorArray.length || 1;
-                                if (resultsPanel) {
-                                    const notice = document.createElement('div');
-                                    notice.style.marginTop = '12px';
-                                    notice.style.padding = '10px';
-                                    notice.style.border = '1px solid #d9534f';
-                                    notice.style.background = '#f9e6e6';
-                                    notice.style.borderRadius = '6px';
-                                    notice.innerHTML = `❌ Server-side validation (same as Test Publish) found ${serverErrCount} issue(s). Fix them here and rerun Test & Debug.`;
-                                    resultsPanel.appendChild(notice);
-                                }
-
-                                // Rebuild results to surface server-only issues list in the left pane
-                                const refreshedContent = buildTemplateTestResults(
-                                    processedContent,
-                                    documentContent
-                                );
-                                updateResultsPanel(resultsPanel, 'complete', refreshedContent);
-
-                                // Do not return; keep client queue/navigation intact
+                            serverErrCount = serverResult.totalErrors || serverResult.errorCount || errorArray.length || 1;
+                            if (resultsPanel) {
+                                const notice = document.createElement('div');
+                                notice.style.marginTop = '12px';
+                                notice.style.padding = '10px';
+                                notice.style.border = '1px solid #d9534f';
+                                notice.style.background = '#f9e6e6';
+                                notice.style.borderRadius = '6px';
+                                notice.innerHTML = `❌ Server-side validation (same as Test Publish) found ${serverErrCount} issue(s). Fix them here and rerun Test & Debug.`;
+                                resultsPanel.appendChild(notice);
                             }
+
+                            // Debug logging removed (kept banner-only behavior)
+
+                            // Do not modify templateDebugger.errors; keep client-side list and markers
                         }
                     }
                 } catch (serverValidationError) {
@@ -14719,6 +14661,23 @@ You can test various expressions:
 
                 // Scroll to first error after panel is updated with HTML
                 const errorCollection = window.templateDebugger;
+
+                // Guard: if errors were overwritten with non-navigable items, restore from allErrors navigable subset
+                if (errorCollection && Array.isArray(errorCollection.allErrors)) {
+                    const navigableFromAll = errorCollection.allErrors.filter(err => Number.isFinite(err.startPosition) && Number.isFinite(err.endPosition) && err.endPosition > err.startPosition);
+                    const navFallback = navigableFromAll.length > 0 ? navigableFromAll : errorCollection.allErrors;
+                    const hasPositions = errorCollection.errors && errorCollection.errors.some(e => Number.isFinite(e.startPosition) && Number.isFinite(e.endPosition) && e.endPosition > e.startPosition);
+                    const lengthsMismatch = (errorCollection.errors?.length || 0) !== navFallback.length;
+                    if ((!hasPositions || lengthsMismatch) && navFallback.length > 0) {
+                        errorCollection.errors = navFallback;
+                        errorCollection.totalErrors = navFallback.length;
+                        errorCollection.originalTotalErrors = navFallback.length;
+                        errorCollection.originalTotal = navFallback.length;
+                        errorCollection.currentIndex = 0;
+                        errorCollection.currentError = navFallback[0];
+                        updateNavCounters(navFallback.length, 0, navFallback);
+                    }
+                }
                 if (errorCollection && errorCollection.errors && errorCollection.errors.length > 0) {
                     // Normal case: scroll to first error
                     const firstError = errorCollection.errors[0];
@@ -15024,12 +14983,18 @@ You can test various expressions:
                 // Use processTemplateExpressions to handle includes properly
                 try {
                     const processedContent = await processTemplateExpressions(currentContent);
-                    
+
+                    // Collect fresh evaluation artifacts after re-run
+                    const errors = Array.isArray(window.templateDebugger?.errors)
+                        ? window.templateDebugger.errors
+                        : [];
+                    const evaluatedText = window.templateDebugger?.processedContent || processedContent;
+
                     // Dispatch rescan event to update dialog with the processed content
                     const rescandEvent = new CustomEvent('templateRescan', {
                         detail: {
-                            errors: window.templateDebugger.errors || [],
-                            evaluatedText: processedContent,
+                            errors,
+                            evaluatedText,
                             originalContent: currentContent
                         }
                     });
@@ -15599,16 +15564,24 @@ You can test various expressions:
             // Define the handler function
             window.templateRescanHandler = function(event) {
                 const {errors, evaluatedText, originalContent} = event.detail;
-                
+
                 // Update the global template debugger with new results
                 const normalized = normalizeErrorsList(errors || []);
-                window.templateDebugger.errors = normalized;
-                window.templateDebugger.originalTotalErrors = normalized.length;
-                window.templateDebugger.totalErrors = normalized.length;
+                const navigable = normalized.filter(err => Number.isFinite(err.startPosition) && Number.isFinite(err.endPosition) && err.endPosition > err.startPosition);
+                const navReady = navigable.length > 0 ? navigable : normalized;
+                window.templateDebugger.errors = navReady;
+                window.templateDebugger.originalTotalErrors = navReady.length;
+                window.templateDebugger.totalErrors = navReady.length;
                 window.templateDebugger.currentIndex = 0;
-                window.templateDebugger.currentError = normalized[0];
+                window.templateDebugger.currentError = navReady[0];
+                window.templateDebugger.allErrors = normalized;
                 window.templateDebugger.errorsInitialized = true;
-                updateNavCounters(normalized.length, 0, normalized);
+                updateNavCounters(navReady.length, 0, navReady);
+
+                // Refresh phase indicators after rescan (uses window._phaseCounts set during evaluation)
+                if (typeof updatePhaseIndicator === 'function') {
+                    updatePhaseIndicator();
+                }
                 
                 // Use CURRENT editor content (which has the fix), not originalContent (pre-fix)
                 let currentEditor = null;
@@ -15618,6 +15591,7 @@ You can test various expressions:
                     // Editor reference not available, will use fallback
                 }
                 
+                const evaluated = evaluatedText || window.templateDebugger.processedContent || '';
                 if (currentEditor && currentEditor.getValue) {
                     window.templateDebugger.originalContent = currentEditor.getValue();
                 } else {
@@ -15629,10 +15603,10 @@ You can test various expressions:
                 if (errors.length > 0) {
                     // Update the left pane with the evaluated text (which has error markers)
                     const leftPaneContent = document.getElementById('templateTestContent');
-                    if (leftPaneContent && evaluatedText) {
+                    if (leftPaneContent && evaluated) {
                         leftPaneContent.style.whiteSpace = 'pre-wrap';
                         leftPaneContent.style.wordWrap = 'break-word';
-                        leftPaneContent.innerHTML = evaluatedText;
+                        leftPaneContent.innerHTML = evaluated;
                     }
                     
                     // Set index to -1 so that navigating "next" goes to index 0
@@ -15879,6 +15853,66 @@ You can test various expressions:
             const contentDiv = panel.querySelector('#templateTestContent');
             if (!contentDiv) return;
 
+            // Ensure a phase indicator exists above the content (two tabs)
+            let phaseContainer = document.getElementById('phaseIndicatorContainer');
+            if (!phaseContainer) {
+                phaseContainer = document.createElement('div');
+                phaseContainer.id = 'phaseIndicatorContainer';
+                phaseContainer.style.cssText = 'display:flex; gap:8px; margin-bottom:8px;';
+
+                const makeTile = (id) => {
+                    const el = document.createElement('div');
+                    el.id = id;
+                    el.style.cssText = 'flex:1; padding:6px 8px; border:1px solid #dee2e6; border-radius:6px; font-weight:700; color:<?php echo $color_dark_dev; ?>; background:<?php echo $color_medium_dev; ?>; min-height:48px; text-align:center; display:flex; flex-direction:column; justify-content:center; align-items:center;';
+                    el.setAttribute('data-toggle', 'tooltip');
+                    el.setAttribute('data-placement', 'bottom');
+
+                    const title = document.createElement('div');
+                    title.className = 'phase-title';
+                    title.style.cssText = 'font-size:0.9em;';
+
+                    const hr = document.createElement('hr');
+                    hr.style.cssText = 'margin:3px 0;';
+                    const detail = document.createElement('div');
+                    detail.className = 'phase-detail';
+                    detail.style.cssText = 'font-size:0.85em;';
+                    el.appendChild(title);
+                    el.appendChild(hr);
+                    el.appendChild(detail);
+                    return el;
+                };
+
+                const blockingTile = makeTile('phaseIndicatorBlocking');
+                const semanticTile = makeTile('phaseIndicatorSemantic');
+
+                phaseContainer.appendChild(blockingTile);
+                phaseContainer.appendChild(semanticTile);
+
+                contentDiv.parentNode.insertBefore(phaseContainer, contentDiv);
+                // Initialize tooltips if available
+                refreshTooltip(blockingTile);
+                refreshTooltip(semanticTile);
+            }
+            updatePhaseIndicator();
+
+            // Inject blocking-phase banner if needed
+            const blockingCount = window._phaseCounts?.blocking || 0;
+            const bannerId = 'phaseBlockingBanner';
+            let banner = document.getElementById(bannerId);
+            if (blockingCount > 0) {
+                if (!banner) {
+                    banner = document.createElement('div');
+                    banner.id = bannerId;
+                    banner.style.cssText = 'margin-bottom:10px; padding:10px; border:1px solid #e0a800; border-radius:6px; background:#fff3cd; color:#856404; font-weight:600;';
+                    banner.innerHTML = '<div>Blocking issues detected. Fix these first, then rescan.</div><div style="font-weight:500; font-size:0.92em; margin-top:4px;">Expression checks will run after Phase 1 is clear.</div>';
+                    contentDiv.parentNode.insertBefore(banner, contentDiv);
+                } else {
+                    banner.style.display = 'block';
+                }
+            } else if (banner) {
+                banner.style.display = 'none';
+            }
+
             // One-time reset of processed-pane scroll lock when dialog first initializes
             if (!window._processedScrollInitDone) {
                 window._processedScrollLock = false;
@@ -15999,48 +16033,63 @@ You can test various expressions:
                             preview: firstError.preview
                         });
                         
-                        // Brief delay to show panel, then close and show notification
-                        setTimeout(() => {
-                            // Close the Test & Debug panel
-                            if (typeof hideTestAndDebug === 'function') {
-                                hideTestAndDebug();
-                            }
-                            
-                            // Scroll editor to the error location
-                            const lineNumber = firstError.lineNumber || 1;
-                            if (typeof window.editorInstance !== 'undefined' && window.editorInstance) {
-                                window.editorInstance.scrollIntoView({line: lineNumber - 1, ch: 0}, 100);
-                                window.editorInstance.setCursor(lineNumber - 1, 0);
-                                console.log(`📍 Scrolled editor to line ${lineNumber}`);
-                            }
-                            
-                            // Close Test & Debug panel (it's useless for unclosed expressions)
+                        // Show the Test & Debug panel first, then surface the unclosed-expression dialog
+                        const scheduleUnclosedDialog = (attempt = 0) => {
+                            const maxAttempts = 10;
+                            const delayMs = 150;
+
                             const resultsPanel = document.getElementById('templateTestResults');
-                            if (resultsPanel) {
-                                resultsPanel.remove();
-                                Logger.verbose("Test & Debug panel closed - unclosed expression detected");
+                            if (!resultsPanel && attempt < maxAttempts) {
+                                setTimeout(() => scheduleUnclosedDialog(attempt + 1), delayMs);
+                                return;
                             }
-                            
-                            // Reset evaluation timer to prevent false timeout after user interaction
-                            if (typeof window.resetEvaluationTimer === 'function') {
-                                window.resetEvaluationTimer();
-                            }
-                            
-                            // Show floating notification with full expression
-                            const fullExpr = firstError.expression || firstError.fullMatch || firstError.preview || 'No preview available';
-                            
-                            const errorInfo = {
-                                lineNumber: lineNumber,
-                                fullExpression: fullExpr
-                            };
-                            
-                            if (typeof showUnclosedExpressionNotification === 'function') {
-                                showUnclosedExpressionNotification(errorInfo);
-                            } else {
-                                console.warn("⚠️ showUnclosedExpressionNotification function not available");
-                                alert(`Unclosed expression at line ${lineNumber}\n\nThis expression is too large to fix in Test & Debug.\nPlease fix it in the main editor.\n\nPreview: ${errorInfo.fullExpression.substring(0, 200)}...`);
-                            }
-                        }, 800); // Brief delay to show the panel
+
+                            // Give the panel one more frame to paint if it just appeared
+                            requestAnimationFrame(() => {
+                                // Return focus to the editor and close Test & Debug for unclosed expressions
+                                if (typeof hideTestAndDebug === 'function') {
+                                    hideTestAndDebug();
+                                }
+
+                                // Scroll editor to the error location
+                                const lineNumber = firstError.lineNumber || 1;
+                                if (typeof window.editorInstance !== 'undefined' && window.editorInstance) {
+                                    window.editorInstance.scrollIntoView({line: lineNumber - 1, ch: 0}, 100);
+                                    window.editorInstance.setCursor(lineNumber - 1, 0);
+                                    console.log(`📍 Scrolled editor to line ${lineNumber}`);
+                                }
+
+                                // Close Test & Debug panel (unusable for unclosed expressions)
+                                const panel = document.getElementById('templateTestResults');
+                                if (panel) {
+                                    panel.remove();
+                                    Logger.verbose("Test & Debug panel closed - unclosed expression detected");
+                                }
+
+                                // Reset evaluation timer to prevent false timeout after user interaction
+                                if (typeof window.resetEvaluationTimer === 'function') {
+                                    window.resetEvaluationTimer();
+                                }
+
+                                // Show floating notification with full expression
+                                const fullExpr = firstError.expression || firstError.fullMatch || firstError.preview || 'No preview available';
+
+                                const errorInfo = {
+                                    lineNumber: lineNumber,
+                                    fullExpression: fullExpr
+                                };
+
+                                if (typeof showUnclosedExpressionNotification === 'function') {
+                                    showUnclosedExpressionNotification(errorInfo);
+                                } else {
+                                    console.warn("⚠️ showUnclosedExpressionNotification function not available");
+                                    alert(`Unclosed expression at line ${lineNumber}\n\nThis expression is too large to fix in Test & Debug.\nPlease fix it in the main editor.\n\nPreview: ${errorInfo.fullExpression.substring(0, 200)}...`);
+                                }
+                            });
+                        };
+
+                        // Start after a short delay to allow initial render
+                        setTimeout(() => scheduleUnclosedDialog(0), 300);
                     }
                 }
                 
@@ -16206,6 +16255,28 @@ You can test various expressions:
             // Use structured error collection instead of regex matching
             const errorCollection = window.templateDebugger;
             const errorCount = errorCollection.totalErrors;
+
+            // Derive blocking vs expression counts from error types
+            const blockingTypes = new Set([
+                'nested_braces',
+                'incomplete_conditional',
+                'missing_closing_brace',
+                'missing_closing_paren',
+                'missing_closing_quote',
+                'unmatched_parentheses',
+                'unmatched_braces',
+                'unmatched_quotes',
+                'syntax_error',
+                'orphaned_include',
+                'include_missing'
+            ]);
+
+                const errorsArray = Array.isArray(errorCollection.errors) ? errorCollection.errors : [];
+                const blockingErrors = errorsArray.filter(e => blockingTypes.has(e.errorType) || e?.isBlockingError);
+                const blockingCount = blockingErrors.length;
+                const nonBlockingCount = errorsArray.filter(e => !(blockingTypes.has(e.errorType) || e?.isBlockingError)).length;
+                const expressionCount = blockingCount > 0 ? null : nonBlockingCount;
+                setPhaseCounts({ blocking: blockingCount, expression: expressionCount });
             const serverOnlyIssues = Array.isArray(window.serverOnlyIssues) ? window.serverOnlyIssues : [];
 
             // Reset initial scroll flag for a new render
@@ -17019,6 +17090,9 @@ You can test various expressions:
             // Reset progressive mode state for new template test
             resetProgressiveMode();
 
+            // Phase A start marker
+            setTestDebugPhase('blocking', 'Phase 1: Blocking checks', 'Structural and include validation');
+
             // 📄 LOAD PUBLICATION METADATA for template expressions
             // Extract publication name from current file path and load YAML metadata
             try {
@@ -17370,16 +17444,51 @@ You can test various expressions:
             
             console.log(`🔧 DEBUG: fixQueue has ${fixQueue.length} errors`);
             console.log(`🔧 DEBUG: evaluatedText length: ${evaluatedText.length}`);
-            
-            // Store errors in template debugger for UI display
-            window.templateDebugger.errors = normalizeErrorsList(fixQueue);
-            window.templateDebugger.totalErrors = window.templateDebugger.errors.length;
-            window.templateDebugger.originalTotal = window.templateDebugger.errors.length;
+
+            // After evaluation, recompute counts and gate Phase 2 if blocking errors exist
+            const blockingTypes = new Set([
+                'nested_braces',
+                'incomplete_conditional',
+                'missing_closing_brace',
+                'missing_closing_paren',
+                'missing_closing_quote',
+                'unmatched_parentheses',
+                'unmatched_braces',
+                'unmatched_quotes',
+                'syntax_error',
+                'orphaned_include',
+                'include_missing'
+            ]);
+
+            const blockingOnly = fixQueue.filter(e => blockingTypes.has(e.errorType) || e?.isBlockingError);
+            const blockingCount = blockingOnly.length;
+            const nonBlocking = fixQueue.filter(e => !(blockingTypes.has(e.errorType) || e?.isBlockingError));
+            const expressionCount = blockingCount > 0 ? null : nonBlocking.length;
+            setPhaseCounts({ blocking: blockingCount, expression: expressionCount });
+
+            // Phase routing: show only blocking in Phase 1; use non-blocking list for Phase 2
+            const displayQueue = blockingCount > 0 ? blockingOnly : nonBlocking;
+
+            if (blockingCount > 0) {
+                setTestDebugPhase('blocking', 'Phase 1: Blocking checks', 'Resolve blocking errors, then rescan');
+            } else {
+                setTestDebugPhase('semantic', 'Phase 2: Expression evaluation', 'Expression and include evaluation completed');
+            }
+
+            // Reset Phase 2 state to non-blocking list only
+            window.serverOnlyIssues = [];
+            const normalizedDisplay = normalizeErrorsList(displayQueue);
+            const navigableDisplay = normalizedDisplay.filter(err => Number.isFinite(err.startPosition) && Number.isFinite(err.endPosition) && err.endPosition > err.startPosition);
+            const navReadyErrors = navigableDisplay.length > 0 ? navigableDisplay : normalizedDisplay;
+            window.templateDebugger.errors = navReadyErrors;
+            window.templateDebugger.totalErrors = navReadyErrors.length;
+            window.templateDebugger.originalTotal = navReadyErrors.length;
             window.templateDebugger.currentIndex = 0;
-            window.templateDebugger.currentError = window.templateDebugger.errors[0];
+            window.templateDebugger.currentError = navReadyErrors[0];
             window.templateDebugger.errorsInitialized = true;
-            updateNavCounters(window.templateDebugger.errors.length, 0, window.templateDebugger.errors);
-            window.templateDebugger.originalTotalErrors = fixQueue.length;
+            updateNavCounters(navReadyErrors.length, 0, navReadyErrors);
+            window.templateDebugger.originalTotalErrors = navReadyErrors.length;
+            window.templateDebugger.allErrors = normalizedDisplay;
             
             // Update content with let() removed
             if (fixQueueResult.evaluatedText) {
@@ -17395,7 +17504,7 @@ You can test various expressions:
             }
 
             console.log(`🔧 DEBUG: About to call processTemplateResults with ${fixQueue.length} errors...`);
-            return processTemplateResults(fixQueue, evaluatedText, templateData);
+            return processTemplateResults(displayQueue, evaluatedText, templateData);
         }
 
         // Helper function: Calculate unique sub-expression count to match MERGED ANALYZER
@@ -18011,22 +18120,20 @@ You can test various expressions:
             console.log("📝 FIRST 200 CHARS:", fullExpression.substring(0, 200));
             
             const message = `
-                <div style="padding: 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-                    <div style="font-size: 18px; font-weight: bold; color: #d32f2f; margin-bottom: 15px;">
-                        ⚠️ Expression Too Large for Test & Debug
+                <div style="padding: 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                    <div style="font-size: 18px; font-weight: bold; color: #d32f2f; margin-bottom: 12px;">
+                        ⚠️ Expression Missing Boundaries — Repair in Editor
                     </div>
-                    <div style="margin-bottom: 15px; line-height: 1.6;">
-                        This expression is <strong>unclosed</strong> and spans too many lines to display in the Test & Debug panel.
+                    <div style="margin-bottom: 12px; line-height: 1.55;">
+                        This expression contains one or more parentheses, quotes, braces, etc., with no complementary closing character (e.g., "(" without ")", "{" without "}").
+                        Because its end cannot be determined, it cannot be corrected inside the Test & Debug box. We are returning you to the editor at the error location.
                     </div>
-                    <div style="margin-bottom: 15px; line-height: 1.6;">
-                        <strong>Please fix it here in the main editor.</strong>
+                    <div style="margin-bottom: 12px; line-height: 1.55;">
+                        Please locate the expression below in the editor and repair it so all braces, quotes, and parens have matching closing characters. Then click "Test & Debug" to test again.
                     </div>
-                    <div style="background: #f5f5f5; padding: 12px; border-radius: 4px; border-left: 3px solid #ff9800; margin-bottom: 15px; max-height: 300px; overflow-y: auto;">
-                        <div style="font-weight: bold; color: #666; margin-bottom: 8px;">Full Expression (${fullExpression.length} characters):</div>
+                    <div style="background: #f5f5f5; padding: 12px; border-radius: 4px; border-left: 3px solid #ff9800; margin-bottom: 10px; max-height: 260px; overflow-y: auto;">
+                        <div style="font-weight: bold; color: #666; margin-bottom: 6px;">Expression Starts (${fullExpression.length} characters):</div>
                         <pre style="font-family: 'Monaco', 'Menlo', 'Consolas', monospace; font-size: 12px; white-space: pre-wrap; word-break: break-word; margin: 0;">${fullExpression}</pre>
-                    </div>
-                    <div style="font-size: 13px; color: #666; font-style: italic;">
-                        💡 Look for an opening brace <code>{</code> without a matching closing brace <code>}</code>
                     </div>
                 </div>
             `;
@@ -18040,7 +18147,8 @@ You can test various expressions:
                     class: 'btn btn-primary',
                     onclick: 'closeUnclosedExpressionDialog()'
                 }],
-                width: '650px',
+                width: '520px',
+                height: '570px',
                 isNonModal: true
             });
             
@@ -18059,14 +18167,18 @@ You can test various expressions:
                     
                     // Force center positioning and remove ALL conflicting properties
                     dialog.style.setProperty('position', 'fixed', 'important');
-                    dialog.style.setProperty('top', '50%', 'important');
-                    dialog.style.setProperty('left', '50%', 'important');
-                    dialog.style.setProperty('right', 'auto', 'important');
+                    dialog.style.setProperty('top', '72px', 'important');
+                    dialog.style.setProperty('right', '16px', 'important');
+                    dialog.style.setProperty('left', 'auto', 'important');
                     dialog.style.setProperty('bottom', 'auto', 'important');
-                    dialog.style.setProperty('transform', 'translate(-50%, -50%)', 'important');
-                    dialog.style.setProperty('width', '700px', 'important'); // Fixed width for dragging
+                    dialog.style.setProperty('transform', 'none', 'important');
+                    dialog.style.setProperty('width', '520px', 'important'); // Smaller, draggable
                     dialog.style.setProperty('max-width', '90vw', 'important');
+                    dialog.style.setProperty('height', '570px', 'important');
+                    dialog.style.setProperty('max-height', '92vh', 'important');
                     dialog.style.setProperty('margin', '0', 'important');
+                    dialog.style.setProperty('box-shadow', '0 8px 24px rgba(0, 0, 0, 0.18)', 'important');
+                    dialog.style.setProperty('overflow', 'auto', 'important');
                     
                     console.log("🎨 AFTER STYLING:", {
                         position: dialog.style.position,
@@ -21620,22 +21732,46 @@ You can test various expressions:
                                             
                                             console.log(`🔄 Re-scan complete: ${fixQueue.length} error(s) found`);
                                             
-                                            // Update the debugger with new errors
-                                            window.templateDebugger.errors = normalizeErrorsList(fixQueue);
-                                            window.templateDebugger.totalErrors = window.templateDebugger.errors.length;
-                                            window.templateDebugger.originalTotal = window.templateDebugger.errors.length;
+                                            // Filter to non-blocking for Phase 2 UI
+                                            const blockingTypes = new Set([
+                                                'nested_braces',
+                                                'incomplete_conditional',
+                                                'missing_closing_brace',
+                                                'missing_closing_paren',
+                                                'missing_closing_quote',
+                                                'unmatched_parentheses',
+                                                'unmatched_braces',
+                                                'unmatched_quotes',
+                                                'syntax_error',
+                                                'orphaned_include',
+                                                'include_missing'
+                                            ]);
+
+                                            const blockingOnly = fixQueue.filter(e => blockingTypes.has(e.errorType) || e?.isBlockingError);
+                                            const nonBlocking = fixQueue.filter(e => !(blockingTypes.has(e.errorType) || e?.isBlockingError));
+                                            const displayQueue = blockingOnly.length > 0 ? blockingOnly : nonBlocking;
+
+                                            // Update the debugger with filtered errors (favor navigable)
+                                            const normalizedRescan = normalizeErrorsList(displayQueue);
+                                            const navigableRescan = normalizedRescan.filter(err => Number.isFinite(err.startPosition) && Number.isFinite(err.endPosition) && err.endPosition > err.startPosition);
+                                            const navReadyRescan = navigableRescan.length > 0 ? navigableRescan : normalizedRescan;
+                                            window.templateDebugger.errors = navReadyRescan;
+                                            window.templateDebugger.totalErrors = navReadyRescan.length;
+                                            window.templateDebugger.originalTotal = navReadyRescan.length;
                                             window.templateDebugger.currentIndex = 0;
-                                            window.templateDebugger.currentError = window.templateDebugger.errors[0];
+                                            window.templateDebugger.currentError = navReadyRescan[0];
                                             window.templateDebugger.errorsInitialized = true;
-                                            updateNavCounters(window.templateDebugger.errors.length, 0, window.templateDebugger.errors);
-                                            window.templateDebugger.originalTotalErrors = fixQueue.length;
+                                            updateNavCounters(navReadyRescan.length, 0, navReadyRescan);
+                                            window.templateDebugger.originalTotalErrors = navReadyRescan.length;
                                             window.templateDebugger.currentIndex = 0;
+                                            window.templateDebugger.allErrors = normalizedRescan;
+                                            // Debug logging removed (kept filtering logic)
                                             
                                             // Dispatch event to update the dialog - always dispatch, let the listener handle it
                                             console.log("🔄 Dispatching templateRescan event...");
                                             const rescandEvent = new CustomEvent('templateRescan', {
                                                 detail: {
-                                                    errors: fixQueue,
+                                                    errors: displayQueue,
                                                     evaluatedText: evaluatedText,
                                                     originalContent: currentContent
                                                 }
