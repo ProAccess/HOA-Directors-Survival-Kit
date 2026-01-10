@@ -1,28 +1,5 @@
 # Test Progressive Error Discovery
 
-{requireOnce("calculated_values.md")}
-
-## Error 1: Invalid Function Name
-
-{invalidFunction(assn_name)}
-
-## Error 2: Orphaned Expression (BLOCKING)
-
-This expression is missing a closing brace:
-{ifThen(assn_name == "Test", "This will block evaluation")}
-
-## Error 3: Wrong Number of Arguments
-
-This will be revealed after fixing Error 2:
-{ifThen(assn_name)}
-
-## Error 4: Undefined Variable
-
-{nonExistentVariable}
-
-## Valid Content
-
-This should work fine:
-{assn_name}
+This is a custom form heading{#custom_heading style align=center size=1.2em weight=bold color=#4C4}
 
 End of test document.

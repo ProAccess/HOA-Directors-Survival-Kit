@@ -623,11 +623,19 @@ class TemplateExpressionHandler
             if ($debug) {
                 error_log("🚨 SYMFONY ERROR FULL: " . print_r($e, true));
             }
+
+            // Try to extract the position from the Symfony error message (1-based index)
+            $errorOffset = null;
+            if (preg_match('/around position (\d+)/i', $e->getMessage(), $m)) {
+                $errorOffset = max(1, (int)$m[1]);
+            }
+
             return [
                 'success' => false,
                 'result' => null,
                 'expression' => $expression,
-                'error' => $this->formatErrorForAuthors($e, $expression, $this->availableVariables)
+                'error' => $this->formatErrorForAuthors($e, $expression, $this->availableVariables),
+                'errorOffset' => $errorOffset // 1-based offset within the expression text
             ];
         } catch (\Exception $e) {
             return [
@@ -638,6 +646,33 @@ class TemplateExpressionHandler
             ];
         }
     }
+
+    /**
+     * Detect Facelift style markers (Pandoc attribute blocks) so we skip Symfony evaluation.
+     */
+    private function isFaceliftStyleMarker(string $expressionText): bool
+    {
+        $expr = trim($expressionText);
+        if ($expr === '') {
+            return false;
+        }
+
+        // Attribute blocks that start with # or . and include style keywords are display-only
+        $first = $expr[0];
+        if (($first === '#' || $first === '.') && stripos($expr, 'style') !== false) {
+            return true;
+        }
+
+        // If it contains the style keyword and no obvious code operators/parens, treat as facelift-only
+        if (stripos($expr, 'style') !== false) {
+            if (!preg_match('/[(){}<>?+*\\\/]/', $expr)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
 
     /**
      * Process template content with expressions (replaces your current evalExpressions)
@@ -663,6 +698,11 @@ class TemplateExpressionHandler
                 // Use $this->availableVariables which includes let() created variables
                 error_log("🔍 EVALUATE: About to evaluate expression: " . $expressionText);
                 error_log("🔍 EVALUATE: Available variables count: " . count($this->availableVariables));
+
+                if ($this->isFaceliftStyleMarker($expressionText)) {
+                    error_log("INFO PROCESS TEMPLATE: Skipping facelift style marker: " . substr($expressionText, 0, 80));
+                    continue;
+                }
                 $result = $this->evaluate($expressionText, $this->availableVariables);
 
                 if ($result['success']) {
@@ -674,14 +714,25 @@ class TemplateExpressionHandler
                     error_log("🚨 PROCESS TEMPLATE: Error: " . $result['error']);
 
                     // Keep original expression and record error
+                    // Derive precise character position when available from Symfony syntax errors
+                    $errorOffset = $result['errorOffset'] ?? null; // 1-based offset within expression text
+                    $absoluteStart = $position;
+                    $absoluteEnd = $position + strlen($fullText);
+                    if (is_int($errorOffset) && $errorOffset > 0) {
+                        $relativeZeroBased = max(0, $errorOffset - 1);
+                        $absoluteStart = $position + $relativeZeroBased;
+                        $absoluteEnd = $absoluteStart + 1;
+                    }
+
                     $errorData = [
                         'expression' => $expressionText,
                         'fullMatch' => $fullText,
                         'position' => $position,
-                        'startPosition' => $position,
-                        'endPosition' => $position + strlen($fullText),
+                        'startPosition' => $absoluteStart,
+                        'endPosition' => $absoluteEnd,
                         'error' => $result['error'],
-                        'index' => count($errors) + 1
+                        'index' => count($errors) + 1,
+                        'errorOffset' => $errorOffset
                     ];
 
                     // � UNIVERSAL SMART CONTEXT: Add enhanced context for ALL error types

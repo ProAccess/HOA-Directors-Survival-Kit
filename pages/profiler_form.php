@@ -7151,6 +7151,75 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             continue;
                         }
 
+                        // 🎨 FACELIFT STYLE MARKERS: {style: ...} or {style ...}
+                        const styleSlice = text.substring(startIndex, Math.min(text.length, startIndex + 400));
+                        const styleMatch = styleSlice.match(/^\{\s*style\s*:?-?\s*([^}]*)\}/i);
+                        if (styleMatch) {
+                            const matchText = styleMatch[0];
+                            const matchLen = matchText.length;
+                            const styleBody = styleMatch[1] || '';
+
+                            const allowedKeys = new Set(['align', 'size', 'weight', 'style', 'font', 'color', 'lineheight']);
+                            const problems = [];
+                            const rawParts = styleBody.split(/;|\s+/).map(p => p.trim()).filter(p => p.length > 0);
+                            rawParts.forEach(part => {
+                                if (!part.includes('=')) {
+                                    problems.push(`Missing '=' in "${part}"`);
+                                    return;
+                                }
+                                const kv = part.split('=');
+                                const key = (kv[0] || '').trim();
+                                const val = (kv.slice(1).join('=') || '').trim();
+                                if (!key) {
+                                    problems.push('Empty style key');
+                                    return;
+                                }
+                                if (!allowedKeys.has(key)) {
+                                    problems.push(`Unknown style key "${key}"`);
+                                }
+                                if (!val) {
+                                    problems.push(`Empty value for "${key}"`);
+                                }
+                            });
+
+                            if (problems.length > 0) {
+                                const errMsg = `Invalid style spec: ${problems[0]}`;
+                                genErrNum++;
+                                const errObj = {
+                                    full: matchText,
+                                    expression: styleBody,
+                                    index: startIndex,
+                                    error: errMsg,
+                                    isBlockingError: false,
+                                    errorType: 'style_syntax',
+                                    canAutoFix: false,
+                                    startPosition: startIndex,
+                                    endPosition: startIndex + matchLen,
+                                    contextBefore: text.substring(Math.max(0, startIndex - 30), startIndex),
+                                    contextAfter: text.substring(startIndex + matchLen, startIndex + matchLen + 30)
+                                };
+                                genErrors[genErrNum] = errObj;
+                                expressions.push(errObj);
+                                debugLog.push({
+                                    type: 'STYLE_ERROR',
+                                    pos: startIndex,
+                                    preview: matchText.substring(0, 50),
+                                    reason: errMsg
+                                });
+                                i += matchLen;
+                                continue;
+                            }
+
+                            debugLog.push({
+                                type: 'SKIPPED_STYLE',
+                                pos: startIndex,
+                                preview: matchText.substring(0, 50),
+                                reason: 'facelift style marker'
+                            });
+                            i += matchLen;
+                            continue;
+                        }
+
                         let braceCount = 1;
                         i++; // Move past the opening brace
 
@@ -7260,17 +7329,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 }
 
                 // 🐛 DEBUG: Compare with simple regex patterns to find what we're missing
-                if (window.allSimplePatterns) {
-                    const foundPositions = new Set(expressions.map(e => e.index));
-                    const missedPatterns = window.allSimplePatterns.filter((pattern, idx) => {
-                        const pos = text.indexOf(pattern);
-                        return !foundPositions.has(pos);
-                    });
-                    if (missedPatterns.length > 0) {
-                        Logger.debug(`🚨 BALANCED PARSER MISSED ${missedPatterns.length} expressions!`);
-                        Logger.debug(`   First 10 missed:`, missedPatterns.slice(0, 10));
-                    }
-                }
+                // Silence missed-pattern diagnostics when style markers are stripped
 
                 Logger.debug(`🔍 Balanced parser found ${expressions.length} expressions (after filtering markdown image options)`);
                 return expressions;

@@ -3,6 +3,9 @@
 $app_version = "1.0.0"; // Version of the site
 $debug = true;   // Detailed technical debugging (Developer Mode)
 $verbose = true; // User-friendly status messages
+$fix_validation_debounce_ms = 300; // Debounce for live fix validation (ms)
+$enable_live_fix_validation = true; // Enable live validation while editing expressions
+$refresh_badges_on_apply_fix = true; // Refresh validation badges only after Apply Fix succeeds
 $site_name = "Directors' Survival Kit"; // Name of site
 define('OUR_AUTHOR_ID', '1');  // Our own author ID for published templates
 $service_email = "service@proaccess.com"; // Service email

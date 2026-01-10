@@ -4,6 +4,8 @@
 
 \newpage
 
+This is a custom form heading{#custom_heading style align=center size=1.2em weight=bold color=#4C4}
+
 ## {formal_name}
 
 ### You are an author of this handbook
@@ -1251,7 +1253,7 @@ ___
 
 Included in the back of this report you will find an income statement and a balance sheet as of the end of the fiscal year and a statement of changes in financial position for the fiscal year.
 
-During {new Date().getFullYear()}, our Board worked hard to maintain the sound financial position of the Association. As a {numberToWords(yearsSince(yr_built))}-year-old development, our cash outlays have been primarily to pay for maintenance, common area utilities and administrative expenses of the Association. However, it is crucial to our long term property values that we also continue to accumulate adequate reserves. Over the last {numberToWords(yearsSince(yr_built))} years we have steadily added to our reserves so we will have funds available when needed to replace or make substantial repairs to our common areas. As we close new {Date().getFullYear()}, we carry forward substantial assets, key components of which break down as illustrated in figure “Our Assets.”
+During {new Date().getFullYear()}, our Board worked hard to maintain the sound financial position of the Association. As a {numberToWords(yearsSince(yr_built))}-year-old development, our cash outlays have been primarily to pay for maintenance, common area utilities and administrative expenses of the Association. However, it is crucial to our long term property values that we also continue to accumulate adequate reserves. Over the last {numberToWords(yearsSince(yr_built))} years we have steadily added to our reserves so we will have funds available when needed to replace or make substantial repairs to our common areas. As we close new {new Date().getFullYear()}, we carry forward substantial assets, key components of which break down as illustrated in figure “Our Assets.”
 
 In developing the budget for {new Date().getFullYear() + 1}, a copy of which members received in {month_budget_due}, our Board focused upon two principal goals:
 

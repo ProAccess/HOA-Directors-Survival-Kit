@@ -1126,6 +1126,11 @@ if (!isset($imageFormats)) {
         var autoSaveInterval = <?php echo $auto_save_interval_mins; ?> * 60 * 1000; // From config.php (0 = disabled)
         var autoSaveTimerId = null; // To store the interval ID
 
+        // Live fix validation configuration (from config.php)
+        const FIX_VALIDATION_DEBOUNCE_MS = <?php echo isset($fix_validation_debounce_ms) ? (int)$fix_validation_debounce_ms : 300; ?>;
+        const ENABLE_LIVE_FIX_VALIDATION = <?php echo (isset($enable_live_fix_validation) && $enable_live_fix_validation) ? 'true' : 'false'; ?>;
+        const ENABLE_BADGE_REFRESH_ON_FIX = <?php echo (isset($refresh_badges_on_apply_fix) && $refresh_badges_on_apply_fix) ? 'true' : 'false'; ?>;
+
         // Global variable for selected file path in browser
         var selectedFilePathForOpen = null;
 
@@ -9207,7 +9212,7 @@ setTimeout(() => {
                             if (typeof showAlert === 'function') {
                                 showAlert({
                                     title: 'Side-by-Side Disabled for Large File',
-                                    message: `Showing the side-by-side appearance pane for files larger than ${limitKB} K can substantially slow performance. This file is approximately ${fileSizeKB} K. Therefore, that pane has been temporarily disabled. While not recommended, you can enable it again by clicking the Side-by-Side toolbar icon.`,
+                                    message: `Showing the side-by-side appearance pane for files larger than ${limitKB}KB can substantially slow performance. This file is approximately ${fileSizeKB} K. Therefore, that pane has been temporarily disabled. While not recommended, you can enable it again by clicking the Side-by-Side toolbar icon.`,
                                     type: 'warning',
                                     width: '60vw'
                                 });
@@ -13184,7 +13189,7 @@ setTimeout(() => {
                             if (typeof showAlert === 'function') {
                                 showAlert({
                                     title: 'Side-by-Side Disabled for Large File',
-                                    message: `Showing the side-by-side appearance pane for files larger than ${limitKB} K can substantially slow performance. This file is approximately ${fileSizeKB} K. Therefore, that pane has been temporarily disabled. While not recommended, you can enable it again by clicking the Side-by-Side toolbar icon.`,
+                                    message: `Showing the side-by-side appearance pane for files larger than ${limitKB}KB can substantially slow performance. This file is approximately ${fileSizeKB} K. Therefore, that pane has been temporarily disabled. While not recommended, you can enable it again by clicking the Side-by-Side toolbar icon.`,
                                     type: 'warning'
                                 });
                             } else if (typeof Logger !== 'undefined' && Logger.warn) {
@@ -16287,37 +16292,9 @@ You can test various expressions:
                 window._lastServerOnlyIssues = serverOnlyIssues;
             }
 
-            // Hard fallback to the last observed server-only messages (to avoid empty UI regressions)
-            const hardFallbackServerIssues = [
-                {
-                    error: "Expression evaluation failed: Date().getFullYear is not a function. (In 'Date().getFullYear()', 'Date().getFullYear' is undefined)",
-                    expression: "Date().getFullYear()",
-                    filePath: "primary template file (before includes)"
-                },
-                {
-                    error: "Expression evaluation failed: Date().getFullYear is not a function. (In 'Date().getFullYear()', 'Date().getFullYear' is undefined)",
-                    expression: "Date().getFullYear()",
-                    filePath: "primary template file (before includes)"
-                },
-                {
-                    error: "Expression evaluation failed: Date().getFullYear is not a function. (In 'Date().getFullYear()', 'Date().getFullYear' is undefined)",
-                    expression: "Date().getFullYear()",
-                    filePath: "primary template file (before includes)"
-                },
-                {
-                    error: "Errors detected during combined template validation. Test file \"calculated_values.md\" individually to identify specific issues.",
-                    expression: "",
-                    filePath: "calculated_values.md"
-                }
-            ];
-
             let effectiveServerIssues = (serverOnlyIssues.length > 0)
                 ? serverOnlyIssues
                 : (Array.isArray(window._lastServerOnlyIssues) ? window._lastServerOnlyIssues : []);
-
-            if (!effectiveServerIssues || effectiveServerIssues.length === 0) {
-                effectiveServerIssues = hardFallbackServerIssues;
-            }
 
             console.log("📄 BUILD RESULTS: serverOnlyIssues", serverOnlyIssues.length, serverOnlyIssues, "effective", effectiveServerIssues.length);
 
@@ -17608,13 +17585,28 @@ You can test various expressions:
 
             // Use the same findBalancedExpressions function as the evaluation system
             const expressions = findBalancedExpressions(content);
-            console.log(`📋 Balanced parser found ${expressions.length} expressions`);
+            const filteredExpressions = expressions.filter(expr => {
+                const t = expr.innerExpression.trim();
+                if (t.includes("style") && (t.startsWith("#") || t.startsWith("."))) {
+                    console.log("⏭️ Filtering facelift style marker (JS parse):", t);
+                    return false;
+                }
+                return true;
+            });
+
+            console.log(`📋 Balanced parser found  expressions; filtered to `);
 
             // Log comparison between balanced parser and stored expressions
             console.log(`📊 Balanced parser: ${expressions.length} expressions, evalExpressionsArray: ${storedExpressions.length} expressions`);
 
             // Process expressions in reverse order to maintain positions
-            expressions.reverse().forEach(expr => {
+            filteredExpressions.reverse().forEach(expr => {
+                const trimmedExpr = expr.innerExpression.trim();
+                if (trimmedExpr.includes("style") && (trimmedExpr.startsWith("#") || trimmedExpr.startsWith("."))) {
+                    console.log("⏭️ Skipping facelift style marker (JS post-process):", trimmedExpr);
+                    return;
+                }
+
                 // 🔧 CRITICAL: Reset error state at start of each iteration
                 // This prevents errors from previous expressions contaminating current one
                 let errorEntry = null;
@@ -17851,8 +17843,7 @@ You can test various expressions:
                 }
             });
 
-            // Store the processed content
-            window.templateDebugger.processedContent = processedContent;
+            // Store the processed content                window.templateDebugger.processedContent = processedContent;
 
             console.log("✅ Template results processed using unified system (no re-evaluation needed)");
 
@@ -18247,8 +18238,21 @@ You can test various expressions:
                 }
 
                 const uiErrorCollection = window.templateDebugger;
-                const uiTotalErrors = (uiErrorCollection && Array.isArray(uiErrorCollection.errors)) ? uiErrorCollection.errors.length : (uiErrorCollection?.totalErrors || 0);
+                let uiTotalErrors = (uiErrorCollection && Array.isArray(uiErrorCollection.errors)) ? uiErrorCollection.errors.length : (uiErrorCollection?.totalErrors || 0);
                 const uiOriginalTotal = uiErrorCollection?.originalTotal || uiErrorCollection?.originalTotalErrors || 0;
+
+                // If errors dropped to 0 but allErrors has entries, restore navigable subset
+                if (uiTotalErrors === 0 && Array.isArray(uiErrorCollection?.allErrors) && uiErrorCollection.allErrors.length > 0) {
+                    const navigableFromAll = uiErrorCollection.allErrors.filter(err => Number.isFinite(err.startPosition) && Number.isFinite(err.endPosition) && err.endPosition > err.startPosition);
+                    const navFallback = navigableFromAll.length > 0 ? navigableFromAll : uiErrorCollection.allErrors;
+                    uiErrorCollection.errors = navFallback;
+                    uiErrorCollection.totalErrors = navFallback.length;
+                    uiErrorCollection.originalTotalErrors = navFallback.length;
+                    uiErrorCollection.originalTotal = navFallback.length;
+                    uiErrorCollection.currentIndex = 0;
+                    uiErrorCollection.currentError = navFallback[0];
+                    uiTotalErrors = navFallback.length;
+                }
 
                 // Keep totalErrors in sync with the actual queue length
                 if (uiErrorCollection) {
@@ -18256,14 +18260,24 @@ You can test various expressions:
                 }
 
                 let uiCurrentError = uiErrorCollection.currentError;
-                if (!uiCurrentError && uiTotalErrors > 0 && uiErrorCollection.errors) {
-                    uiCurrentError = uiErrorCollection.errors[uiErrorCollection.currentIndex || 0];
+                if (uiTotalErrors > 0 && uiErrorCollection.errors) {
+                    if (!Number.isFinite(uiErrorCollection.currentIndex) || uiErrorCollection.currentIndex < 0 || uiErrorCollection.currentIndex >= uiErrorCollection.errors.length) {
+                        uiErrorCollection.currentIndex = 0;
+                    }
+                    if (!uiCurrentError) {
+                        uiCurrentError = uiErrorCollection.errors[uiErrorCollection.currentIndex];
+                        uiErrorCollection.currentError = uiCurrentError;
+                    }
+                }
+                // If errors exist but currentError is still missing, force to first and continue
+                if (uiTotalErrors > 0 && !uiCurrentError && uiErrorCollection.errors && uiErrorCollection.errors.length > 0) {
+                    uiCurrentError = uiErrorCollection.errors[0];
+                    uiErrorCollection.currentIndex = 0;
                     uiErrorCollection.currentError = uiCurrentError;
                 }
-                // If errors exist but currentError is still missing, skip overwrite and wait for data
-                if (uiTotalErrors > 0 && !uiCurrentError) {
-                    console.warn('⚠️ updateFixHeaderUI: errors present but currentError missing; skipping overwrite');
-                    return;
+                // If still no error and none expected, fall back to no-error UI; otherwise continue
+                if (uiTotalErrors === 0 && !uiCurrentError) {
+                    // fall through to no-error branch
                 }
 
                 // 🎭 SYNC WITH LEFT PANE: Use stored analysis from enhanced fixQueue
@@ -20081,8 +20095,13 @@ You can test various expressions:
         }
 
         function setupLiveValidation(textarea, currentError) {
-            // Clear any existing validation
+            // Clear any existing validation and mark editing active
             cleanupLiveValidation(textarea);
+            window.fixingExpression = true;
+
+            if (!ENABLE_LIVE_FIX_VALIDATION) {
+                return;
+            }
 
             // Detect if this error is in an included template
             const originalContent = window.templateDebugger?.originalContent || '';
@@ -20233,7 +20252,7 @@ You can test various expressions:
                         strategy: validationStrategy,
                         rawInput: rawUserInput
                     });
-                }, 500); // 500ms debounce for both validation and re-analysis
+                }, FIX_VALIDATION_DEBOUNCE_MS || 300); // Debounce for validation and re-analysis
             };
 
             textarea.addEventListener('input', validateExpression);
@@ -20256,6 +20275,52 @@ You can test various expressions:
                 delete textarea._cleanupValidation;
             }
             clearTimeout(validationTimeout);
+            window.fixingExpression = false;
+        }
+
+        // Refresh validation badges after a successful Apply Fix (targeted to current template)
+        function refreshValidationBadgesAfterFix() {
+            try {
+                if (!ENABLE_BADGE_REFRESH_ON_FIX) {
+                    return;
+                }
+
+                // Determine current template path (normalized)
+                let validationFilePath = typeof currentPathFile !== 'undefined' ? currentPathFile : null;
+                if (!validationFilePath && typeof currentPath !== 'undefined' && typeof currentFile !== 'undefined' && currentPath && currentFile) {
+                    validationFilePath = currentPath + "/" + currentFile;
+                } else if (!validationFilePath && typeof currentFile !== 'undefined') {
+                    validationFilePath = currentFile;
+                }
+
+                if (!validationFilePath) {
+                    return;
+                }
+
+                // Skip untitled
+                if (validationFilePath.includes('<?php echo $untitledName; ?>') || validationFilePath === '<?php echo $untitledName; ?>') {
+                    return;
+                }
+
+                // Normalize: strip leading templates/
+                if (validationFilePath.startsWith('templates/')) {
+                    validationFilePath = validationFilePath.substring('templates/'.length);
+                }
+
+                const templateName = validationFilePath.split('/')[0] || '';
+                if (!templateName) {
+                    return;
+                }
+
+                // Prefer targeted refresh functions if present
+                if (typeof refreshValidationBadgesWithTargetedUpdates === 'function') {
+                    refreshValidationBadgesWithTargetedUpdates(templateName);
+                } else if (typeof updateTemplateValidationBadge === 'function') {
+                    updateTemplateValidationBadge(templateName);
+                }
+            } catch (badgeErr) {
+                console.warn('Badge refresh skipped:', badgeErr);
+            }
         }
 
         // Highlight error position in textarea using cursor selection
@@ -21635,6 +21700,9 @@ You can test various expressions:
 
                         showFixFeedback(`✅ Fixed: ${searchPattern} → ${correctedExpression}`, false);
 
+                        // Refresh validation badges after successful fix
+                        refreshValidationBadgesAfterFix();
+
                         // Auto-navigate to next error after brief delay
                         setTimeout(() => {
                             console.log("⏭️ Auto-navigating to next error");
@@ -21656,6 +21724,9 @@ You can test various expressions:
 
                         // Show informative message to user
                         showFixFeedback(`✅ Fixed: {${currentError.expression}} → ${correctedExpression}\n\n📋 This error is in an included file. The corrected expression is shown for reference. Please update the original template file that contains this expression.`, false);
+
+                        // Refresh validation badges after successful fix
+                        refreshValidationBadgesAfterFix();
 
                         // Auto-navigate to next error after brief delay
                         setTimeout(() => {
@@ -21695,6 +21766,9 @@ You can test various expressions:
                                 console.warn('⚠️ Autosave failed after apply fix:', saveErr);
                             }
                         }
+
+                        // Refresh validation badges after successful fix
+                        refreshValidationBadgesAfterFix();
 
                         // � UPDATE: Change error highlight color from red to green in left pane
                         if (currentError.id) {
