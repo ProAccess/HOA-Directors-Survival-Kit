@@ -38,7 +38,7 @@ output:
   html_document:
     pandoc_args:
       - '--lua-filter=../../../../gendocs/place-image.lua'
-      - "--lua-filter=../../../../gendocs/facelift.lua"
+      - '--lua-filter=../../../../gendocs/facelift.lua'
       - '--lua-filter=../../../../gendocs/sectionator.lua'
     toc: true
     toc_depth: 3
@@ -51,7 +51,7 @@ output:
   pdf_document:
     pandoc_args:
       - '--lua-filter=../../../../gendocs/place-image.lua'
-      - "--lua-filter=../../../../gendocs/facelift.lua"
+      - '--lua-filter=../../../../gendocs/facelift.lua'
       - '--lua-filter=../../../../gendocs/sectionator.lua'
     toc: true
     toc_depth: 3
@@ -62,7 +62,7 @@ output:
   word_document:
     pandoc_args:
       - '--lua-filter=../../../../gendocs/place-image.lua'
-      - "--lua-filter=../../../../gendocs/facelift.lua"
+      - '--lua-filter=../../../../gendocs/facelift.lua'
       - '--lua-filter=../../../../gendocs/sectionator.lua'
     reference_docx: ../../../../gendocs/templates/reference_template.dotx
     toc: true
@@ -70,7 +70,7 @@ output:
   latex_document:
     pandoc_args:
       - '--lua-filter=../../../../gendocs/place-image.lua'
-      - "--lua-filter=../../../../gendocs/facelift.lua"
+      - '--lua-filter=../../../../gendocs/facelift.lua'
       - '--lua-filter=../../../../gendocs/sectionator.lua'
     toc: true
     toc_depth: 3

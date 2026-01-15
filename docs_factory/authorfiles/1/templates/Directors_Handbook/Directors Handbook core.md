@@ -4,8 +4,6 @@
 
 \newpage
 
-This is a custom form heading{#custom_heading style align=center size=1.2em weight=bold color=#4C4}
-
 ## {formal_name}
 
 ### You are an author of this handbook
@@ -615,9 +613,9 @@ ___
 
 ![](images-md/Example-sticker-200.png){width=90px position=float-right}
 
-**Regular Meeting of Board of Directors**\
-{formal_name}\
-[Date and Time}\
+**Agenda — Regular Meeting of Board of Directors**{#agenda_reg_mtg style align=center size=1.2em}\
+{formal_name}{style align=center size=1em}\
+[Date and Time]\
 [Address of meeting or meeting site login information]
 
 <br>
@@ -666,8 +664,8 @@ ___
 
 ![](images-md/Example-sticker-200.png){width=70px position=float-right}
 
-**{assn_name}**\
-[Date here]
+**{assn_name} Activities Tracking Report**{style align=center}\
+[Date here]{style align=center}
 
 <br><br>
 

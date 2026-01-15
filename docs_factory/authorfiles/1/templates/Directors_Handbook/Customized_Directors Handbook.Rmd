@@ -39,7 +39,7 @@ output:
   html_document:
     pandoc_args:
       - '--lua-filter=/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/place-image.lua'
-      - "--lua-filter=/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/facelift.lua"
+      - '--lua-filter=/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/facelift.lua'
       - '--lua-filter=/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/sectionator.lua'
     toc: true
     toc_depth: 3
@@ -52,7 +52,7 @@ output:
   pdf_document:
     pandoc_args:
       - '--lua-filter=/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/place-image.lua'
-      - "--lua-filter=/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/facelift.lua"
+      - '--lua-filter=/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/facelift.lua'
       - '--lua-filter=/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/sectionator.lua'
     toc: true
     toc_depth: 3
@@ -63,7 +63,7 @@ output:
   word_document:
     pandoc_args:
       - '--lua-filter=/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/place-image.lua'
-      - "--lua-filter=/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/facelift.lua"
+      - '--lua-filter=/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/facelift.lua'
       - '--lua-filter=/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/sectionator.lua'
     reference_docx: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/templates/reference_template.dotx
     toc: true
@@ -71,7 +71,7 @@ output:
   latex_document:
     pandoc_args:
       - '--lua-filter=/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/place-image.lua'
-      - "--lua-filter=/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/facelift.lua"
+      - '--lua-filter=/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/facelift.lua'
       - '--lua-filter=/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/sectionator.lua'
     toc: true
     toc_depth: 3
@@ -131,8 +131,6 @@ Ideally, the person chosen as editor should be the person most intimate with the
 <hr> 
 
 \newpage
-
-This is a custom form heading{#custom_heading style align=center size=1.2em weight=bold color=#4C4}
 
 ## Redwood Acres Homeowners Association
 
@@ -752,9 +750,9 @@ ___
 ### Agenda
 
 ![](images-md/Example-sticker-200.png){width=90px position=float-right}
-**Regular Meeting of Board of Directors**\
-Redwood Acres Homeowners Association\
-[Date and Time}\
+**Agenda — Regular Meeting of Board of Directors**{#agenda_reg_mtg style align=center size=1.2em}\
+Redwood Acres Homeowners Association{style align=center size=1em}\
+[Date and Time]\
 [Address of meeting or meeting site login information]
 
 <br>
@@ -802,8 +800,8 @@ ___
 ### Activities Tracking Report
 
 ![](images-md/Example-sticker-200.png){width=70px position=float-right}
-**Redwood Acres**\
-[Date here]
+**Redwood Acres Activities Tracking Report**{style align=center}\
+[Date here]{style align=center}
 
 <br><br>
 

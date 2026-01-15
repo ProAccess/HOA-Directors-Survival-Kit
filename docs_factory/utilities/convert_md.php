@@ -299,6 +299,67 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $tempContent
             );
 
+            // Pattern 5: includes/in_header (resolve pdf.tex and similar resources)
+            $tempContent = preg_replace_callback(
+                '/(in_header:\s*)([\.\/]+[^\s\n]+)/',
+                function ($matches) use ($path_gendocs_abs, $originalDir) {
+                    $prefix = $matches[1];
+                    $relativePath = $matches[2];
+
+                    // Establish gendocs base with fallback
+                    $gendocsBase = $path_gendocs_abs;
+                    if (!$gendocsBase || !is_dir($gendocsBase)) {
+                        $maybe = realpath(__DIR__ . '/../gendocs/');
+                        if ($maybe) {
+                            $gendocsBase = rtrim($maybe, '/') . '/';
+                        }
+                    }
+
+                    if (preg_match('/^(\.\.\/)*gendocs\/(.+)$/', $relativePath, $pathMatches)) {
+                        $incPath = $pathMatches[2];
+                        $absolutePath = $gendocsBase . $incPath;
+                        if ($absolutePath && file_exists($absolutePath)) {
+                            error_log("convert_md.php: Resolved in_header path: $relativePath -> $absolutePath");
+                            return $prefix . $absolutePath;
+                        }
+                    } else {
+                        $testPath = $originalDir . '/' . $relativePath;
+                        $absolutePath = realpath($testPath);
+                        if ($absolutePath && file_exists($absolutePath)) {
+                            error_log("convert_md.php: Resolved in_header path: $relativePath -> $absolutePath");
+                            return $prefix . $absolutePath;
+                        }
+                    }
+
+                    // If unresolved, fallback to gendocs/css-md/pdf.tex when available
+                    if ($gendocsBase && file_exists($gendocsBase . 'css-md/pdf.tex')) {
+                        $fallbackPdf = $gendocsBase . 'css-md/pdf.tex';
+                        error_log("convert_md.php: Fallback in_header to gendocs pdf.tex for: $relativePath");
+                        return $prefix . $fallbackPdf;
+                    }
+
+                    error_log("convert_md.php: Skipping unresolved in_header path: $relativePath (from $originalDir)");
+                    return '';
+                },
+                $tempContent
+            );
+
+            // Hard fallback replacement for common pdf.tex include when still unresolved
+            if (strpos($tempContent, 'in_header: css-md/pdf.tex') !== false) {
+                $gendocsBase = $path_gendocs_abs;
+                if (!$gendocsBase || !is_dir($gendocsBase)) {
+                    $maybe = realpath(__DIR__ . '/../gendocs/');
+                    if ($maybe) {
+                        $gendocsBase = rtrim($maybe, '/') . '/';
+                    }
+                }
+                if ($gendocsBase && file_exists($gendocsBase . 'css-md/pdf.tex')) {
+                    $absPdf = $gendocsBase . 'css-md/pdf.tex';
+                    $tempContent = str_replace('in_header: css-md/pdf.tex', 'in_header: ' . $absPdf, $tempContent);
+                    error_log("convert_md.php: Applied hard fallback to absolute pdf.tex include: $absPdf");
+                }
+            }
+
             // Write the modified content back
             if (file_put_contents($temporaryFile, $tempContent) === false) {
                 error_log("convert_md.php: Warning - Failed to update temporary file with absolute paths");
