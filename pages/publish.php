@@ -547,9 +547,17 @@
             formData.append('publicationSubtitle', currentRow?.dataset.pubSubtitle || '');
             formData.append('publicationAuthor', currentRow?.dataset.pubAuthor || '');
 
+            // Cache-bust to ensure the latest template content is always fetched
+            formData.append('cacheBust', Date.now());
+
             const response = await fetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
-                body: formData
+                body: formData,
+                cache: 'no-store',
+                headers: {
+                    'Cache-Control': 'no-cache',
+                    'Pragma': 'no-cache'
+                }
             });
             const result = await response.json();
 
@@ -1105,9 +1113,17 @@
                 formData.append('isAuthorMode', 'false');
             }
 
+            // Cache-bust to ensure the latest template content is always fetched (prevent stale Test Publish inputs)
+            formData.append('cacheBust', Date.now());
+
             const response = await fetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
-                body: formData
+                body: formData,
+                cache: 'no-store',
+                headers: {
+                    'Cache-Control': 'no-cache',
+                    'Pragma': 'no-cache'
+                }
             });
 
             if (!response.ok) {
@@ -5068,9 +5084,17 @@
             formData.append('assn_ID', assn_ID);
             formData.append('pathFile', adjustedPath);
 
+            // Cache-bust to avoid stale template content during Test Publish
+            formData.append('cacheBust', Date.now());
+
             const response = await fetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
-                body: formData
+                body: formData,
+                cache: 'no-store',
+                headers: {
+                    'Cache-Control': 'no-cache',
+                    'Pragma': 'no-cache'
+                }
             });
 
             console.log(`📡 Response status: ${response.status} ${response.statusText}`);
@@ -5607,9 +5631,17 @@
             formData.append('markdown_file', markdownFile);
             formData.append('overwrite_existing', 'true'); // Allow overwriting existing packages
 
+            // Cache-bust preview fetch to avoid stale HTML reads
+            formData.append('cacheBust', Date.now());
+
             const response = await fetch('/docs_factory/utilities/file_functions.php', {
                 method: 'POST',
-                body: formData
+                body: formData,
+                cache: 'no-store',
+                headers: {
+                    'Cache-Control': 'no-cache',
+                    'Pragma': 'no-cache'
+                }
             });
 
             const result = await response.json();
@@ -6262,9 +6294,17 @@
                 currentMode: currentMode
             });
 
+            // Cache-bust preview fetch to avoid stale HTML reads
+            formData.append('cacheBust', Date.now());
+
             const response = await fetch('/docs_factory/utilities/file_functions.php', {
                 method: 'POST',
-                body: formData
+                body: formData,
+                cache: 'no-store',
+                headers: {
+                    'Cache-Control': 'no-cache',
+                    'Pragma': 'no-cache'
+                }
             });
 
             const result = await response.json();

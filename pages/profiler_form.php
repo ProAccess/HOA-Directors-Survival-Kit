@@ -139,6 +139,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             imageFormats: <?php echo json_encode($imageFormats); ?>,
             editableFormats: <?php echo json_encode($editableFormats); ?>, // Formats that can be edited in the editor
             sideBySideSizeLimitKB: <?php echo (int)$side_by_side_size_limit; ?>, // Max file size (KB) before auto-disabling side-by-side preview
+            search_highlight_limit: <?php echo (int)$search_highlight_limit; ?>, // Max file size (KB) before disabling mass search highlights
+            color_dark_dev: "<?php echo $color_dark_dev; ?>", // Dark accent color for alerts/messages
             // Logging configuration
             debug: <?php echo json_encode($debug); ?>,
             verbose: <?php echo json_encode($verbose ?? false); ?>,
@@ -1617,7 +1619,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         editPaneHeight = window.innerHeight; // Set height of iframe for document editing
         document.addEventListener("DOMContentLoaded", function() {
-            document.getElementById("editContainer").style.height = editPaneHeight + "px"; // Set height of iframe for document editing
+            const editContainerEl = document.getElementById("editContainer");
+            if (editContainerEl) {
+                editContainerEl.style.height = editPaneHeight + "px"; // Set height of iframe for document editing
+            } else {
+                console.warn('editContainer not found; skipping height set');
+            }
 
             // Listen for custom event to activate edit page from document restoration
             document.addEventListener('activateEditPage', function(event) {
@@ -2719,13 +2726,19 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         const TEMPLATE_HOAINFO_LONG = <?php echo json_encode($template_hoainfo); ?>;
 
         var formsdata = {}; // Global for profile data
-        document.addEventListener('DOMContentLoaded', function() {
-            // Get references to elements once the DOM is ready
-            var progress_profile_img = document.getElementById('progress_profile_img');
-            var progress_create_img = document.getElementById('progress_create_img');
-            var progress_edit_img = document.getElementById('progress_edit_img');
-            var progress_publish_img = document.getElementById('progress_publish_img');
-            // Ensure activateActivityLink is defined before calling it.
+        document.addEventListener("DOMContentLoaded", function() {
+            let attempts = 0;
+            const maxAttempts = 10;
+            const trySetHeight = () => {
+                const editContainerEl = document.getElementById("editContainer");
+                if (editContainerEl) {
+                    editContainerEl.style.height = editPaneHeight + "px"; // Set height of iframe for document editing
+                } else if (attempts < maxAttempts) {
+                    attempts += 1;
+                    setTimeout(trySetHeight, 150);
+                }
+            };
+            trySetHeight();
             if (typeof activateActivityLink === 'function') { // If already defined
                 activateActivityLink("profile", true);
             }
@@ -7104,6 +7117,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             function parseBalancedExpressions(text) {
                 const expressions = [];
                 const debugLog = []; // Track all { } patterns found
+                const nonEvaluatedMarkers = ['formline']; // Markers consumed by downstream formatting (facelift) and must bypass expression evaluation
                 let i = 0;
                 let totalBracesFound = 0;
 
@@ -7239,6 +7253,18 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             // Found a complete balanced expression (not a markdown image option)
                             const fullMatch = text.substring(startIndex, i);
                             const expression = text.substring(startIndex + 1, i - 1);
+
+                            // 🚫 NON-EVAL MARKERS (e.g., {formline ...}) – keep in document but skip evaluation
+                            const exprTrim = expression.trim().toLowerCase();
+                            if (nonEvaluatedMarkers.some(k => exprTrim.startsWith(k))) {
+                                debugLog.push({
+                                    type: 'SKIPPED_NON_EVAL',
+                                    pos: startIndex,
+                                    preview: fullMatch.substring(0, 80),
+                                    reason: 'non-evaluated marker'
+                                });
+                                continue;
+                            }
 
                             debugLog.push({
                                 type: 'KEPT',

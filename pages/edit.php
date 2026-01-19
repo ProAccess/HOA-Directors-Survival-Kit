@@ -1603,6 +1603,7 @@ if (!isset($imageFormats)) {
 
             // Store references globally for keyboard shortcuts
             window.editorSearchFunctions = {
+                liveSearchDebounceTimer: null,
                 loadSearchDialogPosition: function() {
                     try {
                         const raw = localStorage.getItem('hoaSearchDialogPosition');
@@ -2145,16 +2146,67 @@ if (!isset($imageFormats)) {
                         return;
                     }
 
+                    // For large files, avoid full-document scan/marking to keep typing responsive
+                    const highlightKBLimit = (window.HOA_CONFIG && window.HOA_CONFIG.search_highlight_limit)
+                        ? Number(window.HOA_CONFIG.search_highlight_limit)
+                        : Number("<?php echo isset($search_highlight_limit) ? (int)$search_highlight_limit : 250; ?>"); // fallback uses PHP config
+                    const docLen = cm.getValue().length;
+                    const docKB = Math.round(docLen / 1024);
+                    const MAX_HIGHLIGHTS = 300; // cap highlights for responsiveness
+                    const WINDOW_BYTES = 100 * 1024; // highlight window around cursor for large files
+                    const LARGE_DEBOUNCE_MS = 200; // debounce for large files
+
+                    // Build search options from UI
+                    const caseSensitive = document.getElementById('caseSensitive')?.checked;
+                    const wholeWord = document.getElementById('wholeWord')?.checked;
+
                     // Store search query
                     window.lastSearchQuery = query;
 
                     // Clear previous highlights
                     window.editorSearchFunctions.clearSearchHighlights(cm);
 
-                    // Build search options
-                    const caseSensitive = document.getElementById('caseSensitive')?.checked;
-                    const wholeWord = document.getElementById('wholeWord')?.checked;
+                    // Debounce for large files
+                    if (docKB > highlightKBLimit) {
+                        if (window.editorSearchFunctions.liveSearchDebounceTimer) {
+                            clearTimeout(window.editorSearchFunctions.liveSearchDebounceTimer);
+                        }
+                        window.editorSearchFunctions.liveSearchDebounceTimer = setTimeout(() => {
+                            window.editorSearchFunctions.performLiveSearchInner({
+                                cm,
+                                query,
+                                caseSensitive,
+                                wholeWord,
+                                docKB,
+                                docLen,
+                                highlightKBLimit,
+                                MAX_HIGHLIGHTS,
+                                WINDOW_BYTES,
+                                resultsSpan
+                            });
+                        }, LARGE_DEBOUNCE_MS);
+                        return;
+                    }
 
+                    // Small/normal files: execute immediately
+                    window.editorSearchFunctions.performLiveSearchInner({
+                        cm,
+                        query,
+                        caseSensitive,
+                        wholeWord,
+                        docKB,
+                        docLen,
+                        highlightKBLimit,
+                        MAX_HIGHLIGHTS,
+                        WINDOW_BYTES,
+                        resultsSpan
+                    });
+                },
+
+                performLiveSearchInner: function({ cm, query, caseSensitive, wholeWord, docKB, docLen, highlightKBLimit, MAX_HIGHLIGHTS, WINDOW_BYTES, resultsSpan }) {
+                    const cursorPos = cm.getCursor();
+
+                    // Build search options
                     let searchRegex;
                     try {
                         // Always escape special regex characters for literal string search
@@ -2171,10 +2223,23 @@ if (!isset($imageFormats)) {
                         return;
                     }
 
-                    // Find all matches
+                    // Find matches
                     const matches = [];
                     const cursor = cm.getSearchCursor(searchRegex);
+                    const currentIndex = cm.indexFromPos(cursorPos);
+                    const windowStart = Math.max(0, currentIndex - Math.floor(WINDOW_BYTES / 2));
+                    const windowEnd = currentIndex + Math.floor(WINDOW_BYTES / 2);
+
+                    let totalMatches = 0;
                     while (cursor.findNext()) {
+                        totalMatches++;
+                        const fromIdx = cm.indexFromPos(cursor.from());
+                        if (docKB > highlightKBLimit) {
+                            // Only keep matches within the window for large files
+                            if (fromIdx < windowStart || fromIdx > windowEnd) {
+                                continue;
+                            }
+                        }
                         const matchText = cm.getRange(cursor.from(), cursor.to());
                         matches.push({
                             from: cursor.from(),
@@ -2191,16 +2256,27 @@ if (!isset($imageFormats)) {
                         return;
                     }
 
-                    // Highlight all matches
-                    matches.forEach((match, index) => {
+                    // Highlight matches (capped for responsiveness)
+                    const capped = matches.slice(0, MAX_HIGHLIGHTS);
+                    capped.forEach((match) => {
                         cm.markText(match.from, match.to, {
                             className: 'search-match',
                             clearOnEnter: true
                         });
                     });
 
+                    // Messaging
+                    if (docKB > highlightKBLimit) {
+                        resultsSpan.textContent = `${totalMatches} matches (showing ${capped.length} near cursor; ~${Math.round(WINDOW_BYTES / 1024)} KB window)`;
+                        resultsSpan.className = '';
+                        resultsSpan.style.color = window.HOA_CONFIG?.color_dark_dev || '#5a2f00';
+                        resultsSpan.style.fontWeight = '700';
+                    } else if (matches.length > MAX_HIGHLIGHTS) {
+                        resultsSpan.textContent = `${matches.length} matches (showing ${MAX_HIGHLIGHTS} highlights)`;
+                        resultsSpan.className = 'text-warning';
+                    }
+
                     // Find closest match to current cursor position
-                    const cursorPos = cm.getCursor();
                     let closestIndex = 0;
                     let minDistance = Infinity;
 
@@ -5062,37 +5138,30 @@ setTimeout(() => {
             console.log("🎧 Restoration state listeners setup - relying on profile loading hooks");
         }
 
-        // Helper function to create both images-md and css-md directories with CSS file
-        async function createPublicationDirectories(assn_ID, projectPath) {
-            console.log("Creating publication directories (images-md and css-md) at:", projectPath);
-            
+        // Helper function to create both images-md and css-md directories with CSS and pdf template (edit.php scoped)
+        async function editCreatePublicationAssets(assn_ID, projectPath) {
+            console.log("Creating publication assets (images-md and css-md) at:", projectPath);
             try {
-                // Create images-md directory
-                const imagesResult = await createFolder(assn_ID, projectPath, 'images-md');
+                const imagesResult = await editCreateFolder(assn_ID, projectPath, 'images-md');
                 if (!imagesResult || !imagesResult.success) {
                     throw new Error("Failed to create 'images-md' directory: " + (imagesResult?.error || "Unknown error"));
                 }
-                console.log("✅ images-md directory created successfully");
 
-                // Create css-md directory
-                const cssResult = await createFolder(assn_ID, projectPath, 'css-md');
+                const cssResult = await editCreateFolder(assn_ID, projectPath, 'css-md');
                 if (!cssResult || !cssResult.success) {
                     throw new Error("Failed to create 'css-md' directory: " + (cssResult?.error || "Unknown error"));
                 }
-                console.log("✅ css-md directory created successfully");
 
-                // Copy mdstyles.css to the css-md directory
-                await copyMdStylesCSS(assn_ID, projectPath + 'css-md/');
-                console.log("✅ mdstyles.css copied to css-md directory");
-
+                await editCopyMdStylesCSS(assn_ID, projectPath + 'css-md/');
+                await editCopyPdfTexTemplate(assn_ID, projectPath + 'css-md/');
             } catch (error) {
-                console.error("Error creating publication directories:", error);
+                console.error("Error creating publication assets:", error);
                 throw error;
             }
         }
 
-        // Helper function to create a folder using file_functions.php API
-        async function createFolder(assn_ID, parentDirectory, folderName) {
+        // Helper function to create a folder using file_functions.php API (edit.php scoped)
+        async function editCreateFolder(assn_ID, parentDirectory, folderName) {
             const formData = new FormData();
             formData.append('action', 'createFolder');
             formData.append('assn_ID', assn_ID);
@@ -5108,12 +5177,12 @@ setTimeout(() => {
             return result;
         }
 
-        // Helper function to copy mdstyles.css from gendocs to css-md directory
-        async function copyMdStylesCSS(assn_ID, cssDestinationPath) {
+        // Helper function to copy mdstyles.css from gendocs to css-md directory (edit.php scoped)
+        async function editCopyMdStylesCSS(assn_ID, cssDestinationPath) {
             const formData = new FormData();
-            formData.append('action', 'copyFile');
+            formData.append('action', 'copyGlobalResource');
             formData.append('assn_ID', assn_ID);
-            formData.append('sourceFile', '../../../../gendocs/css-md/mdstyles.css');
+            formData.append('resourceType', 'mdstyles.css');
             formData.append('targetFile', cssDestinationPath + 'mdstyles.css');
 
             const response = await fetch("<?php echo $url_path_file_utils; ?>", {
@@ -5126,6 +5195,27 @@ setTimeout(() => {
                 throw new Error("Failed to copy mdstyles.css: " + (result.message || result.error || "Unknown error"));
             }
             
+            return result;
+        }
+
+        // Helper function to copy pdf.tex from gendocs to css-md directory (edit.php scoped)
+        async function editCopyPdfTexTemplate(assn_ID, cssDestinationPath) {
+            const formData = new FormData();
+            formData.append('action', 'copyGlobalResource');
+            formData.append('assn_ID', assn_ID);
+            formData.append('resourceType', 'pdf.tex');
+            formData.append('targetFile', cssDestinationPath + 'pdf.tex');
+
+            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                method: 'POST',
+                body: formData
+            });
+
+            const result = await response.json();
+            if (!result.success) {
+                throw new Error("Failed to copy pdf.tex: " + (result.message || result.error || "Unknown error"));
+            }
+
             return result;
         }
 
@@ -5241,11 +5331,11 @@ setTimeout(() => {
                 } catch (error) {
                     console.log("images-md directory doesn't exist, creating it...");
 
-                    // Create both images-md and css-md directories with CSS file
+                    // Create both images-md and css-md directories with CSS/PDF templates
                     // Extract project path from imagesPath for directory creation
                     const projectPath = imagesPath.replace(/images-md\/?$/, '');
                     try {
-                        await createPublicationDirectories(assn_ID, projectPath);
+                        await editCreatePublicationAssets(assn_ID, projectPath);
                         // Now try to get the file list again
                         fileList = await getFileList(assn_ID, imagesPath);
                     } catch (createError) {
@@ -8847,7 +8937,7 @@ setTimeout(() => {
                     body: new URLSearchParams({
                         action: 'createFolder',
                         assn_ID: assn_ID,
-                        parentDirectory: '',
+                        parentDirectory: getCurrentAreaSegment(),
                         folderName: folderName
                     })
                 });
@@ -8855,83 +8945,73 @@ setTimeout(() => {
                 const result = await response.json();
 
                 if (result.success) {
-                    // Create the images-md subfolder
-                    const imagesResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/x-www-form-urlencoded'
-                        },
-                        body: new URLSearchParams({
-                            action: 'createFolder',
-                            assn_ID: assn_ID,
-                            parentDirectory: folderName + '/',
-                            folderName: 'images-md'
-                        })
-                    });
+                    // Create required subfolders and templates (images-md, css-md, mdstyles.css, pdf.tex)
+                    try {
+                        // Use area-segment-aware path so file_functions validation passes
+                        const projectPath = getCurrentAreaSegment() + folderName + '/';
+                        await editCreatePublicationAssets(assn_ID, projectPath);
+                    } catch (createErr) {
+                        alert('Failed to create publication subfolders/files: ' + (createErr.message || 'Unknown error'));
+                        return;
+                    }
 
-                    const imagesResult = await imagesResponse.json();
+                    // Create the YAML file using the template
+                    const yamlResult = await createPublicationYamlFile(
+                        assn_ID,
+                        folderName,
+                        publicationTitle,
+                        publicationSubtitle,
+                        publicationAuthor
+                    );
 
-                    if (imagesResult.success) {
-                        // Create the YAML file using the template
-                        const yamlResult = await createPublicationYamlFile(
+                    if (yamlResult.success) {
+                        // Create the main markdown document
+                        const markdownResult = await createPublicationMarkdownFile(
                             assn_ID,
                             folderName,
+                            markdownFileName,
                             publicationTitle,
                             publicationSubtitle,
                             publicationAuthor
                         );
 
-                        if (yamlResult.success) {
-                            // Create the main markdown document
-                            const markdownResult = await createPublicationMarkdownFile(
+                        if (markdownResult.success) {
+                            // Also create a blank document named after the publication (underscores removed)
+                            const blankResult = await createBlankPublicationFile(
                                 assn_ID,
-                                folderName,
-                                markdownFileName,
-                                publicationTitle,
-                                publicationSubtitle,
-                                publicationAuthor
+                                folderName
                             );
-
-                            if (markdownResult.success) {
-                                // Also create a blank document named after the publication (underscores removed)
-                                const blankResult = await createBlankPublicationFile(
-                                    assn_ID,
-                                    folderName
-                                );
-                                if (!blankResult.success) {
-                                    console.warn('Blank publication file creation failed:', blankResult.error || 'Unknown error');
-                                }
-
-                                closeDialog();
-
-                                // Set the new publication folder as the globally accessible default folder
-                                const newPublicationPath = folderName + '/';
-                                const fullPublicationPath = getCurrentAreaSegment() + newPublicationPath;
-
-                                // Update session storage to remember this as the current path
-                                localStorage.setItem("currentPath", fullPublicationPath);
-                                localStorage.setItem("currentPathFile", fullPublicationPath + markdownFileName);
-
-                                // Update global currentPath variable
-                                currentPath = fullPublicationPath;
-                                currentPathFile = fullPublicationPath + markdownFileName;
-                                currentFile = markdownFileName;
-
-                                // Update the displayed file name
-                                document.getElementById("showCurrentFile").innerHTML = currentFile;
-
-                                showAlert(`Publication "${folderName}" created successfully!`, 'Success', 'success');
-
-                                // Load the new markdown file into the editor
-                                await loadFileIntoEditor(assn_ID, fullPublicationPath + markdownFileName);
-                            } else {
-                                alert('Publication folder, images-md, and properties created, but failed to create markdown document: ' + (markdownResult.error || 'Unknown error'));
+                            if (!blankResult.success) {
+                                console.warn('Blank publication file creation failed:', blankResult.error || 'Unknown error');
                             }
+
+                            closeDialog();
+
+                            // Set the new publication folder as the globally accessible default folder
+                            const newPublicationPath = folderName + '/';
+                            const fullPublicationPath = getCurrentAreaSegment() + newPublicationPath;
+
+                            // Update session storage to remember this as the current path
+                            localStorage.setItem("currentPath", fullPublicationPath);
+                            localStorage.setItem("currentPathFile", fullPublicationPath + markdownFileName);
+
+                            // Update global currentPath variable
+                            currentPath = fullPublicationPath;
+                            currentPathFile = fullPublicationPath + markdownFileName;
+                            currentFile = markdownFileName;
+
+                            // Update the displayed file name
+                            document.getElementById("showCurrentFile").innerHTML = currentFile;
+
+                            showAlert(`Publication "${folderName}" created successfully!`, 'Success', 'success');
+
+                            // Load the new markdown file into the editor
+                            await loadFileIntoEditor(assn_ID, fullPublicationPath + markdownFileName);
                         } else {
-                            alert('Publication folder and images-md created, but failed to create publication properties: ' + (yamlResult.error || 'Unknown error'));
+                            alert('Publication folder and assets created, but failed to create markdown document: ' + (markdownResult.error || 'Unknown error'));
                         }
                     } else {
-                        alert('Publication folder created, but failed to create images-md subfolder: ' + (imagesResult.error || 'Unknown error'));
+                        alert('Publication folder and assets created, but failed to create publication properties: ' + (yamlResult.error || 'Unknown error'));
                     }
                 } else {
                     alert('Failed to create publication folder: ' + (result.error || 'Unknown error'));
@@ -8955,7 +9035,7 @@ setTimeout(() => {
 
                 // Create the YAML file path - ensure proper path format
                 const yamlFileName = `${publicationName}_YAML.txt`;
-                const yamlFilePath = `documents/${publicationName}/${yamlFileName}`;
+                const yamlFilePath = `${getCurrentAreaSegment()}${publicationName}/${yamlFileName}`;
 
                 console.log('YAML file path:', yamlFilePath);
 
@@ -9010,7 +9090,7 @@ setTimeout(() => {
             try {
                 const baseName = folderName.replace(/_/g, ' ');
                 const blankFileName = `${baseName}.md`;
-                const blankFilePath = `documents/${folderName}/${blankFileName}`;
+                const blankFilePath = `${getCurrentAreaSegment()}${folderName}/${blankFileName}`;
 
                 const formData = new FormData();
                 formData.append('action', 'saveAs');
@@ -9066,7 +9146,7 @@ setTimeout(() => {
                 markdownContent += `## Introduction\n\n`;
                 markdownContent += `Your content goes here...\n\n`;
 
-                const markdownFilePath = `documents/${folderName}/${markdownFileName}`;
+                const markdownFilePath = `${getCurrentAreaSegment()}${folderName}/${markdownFileName}`;
 
                 console.log('Creating markdown file at:', markdownFilePath);
 
@@ -13190,7 +13270,8 @@ setTimeout(() => {
                                 showAlert({
                                     title: 'Side-by-Side Disabled for Large File',
                                     message: `Showing the side-by-side appearance pane for files larger than ${limitKB}KB can substantially slow performance. This file is approximately ${fileSizeKB} K. Therefore, that pane has been temporarily disabled. While not recommended, you can enable it again by clicking the Side-by-Side toolbar icon.`,
-                                    type: 'warning'
+                                    type: 'warning',
+                                    width: '60vw'
                                 });
                             } else if (typeof Logger !== 'undefined' && Logger.warn) {
                                 Logger.warn('Side-by-side disabled for large file (no showAlert available)', { limitKB, fileSizeKB });

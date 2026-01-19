@@ -92,7 +92,7 @@ author_complete: ''
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: html
+preferred_format: docx
 ---
 
 
@@ -128,7 +128,7 @@ Ideally, the person chosen as editor should be the person most intimate with the
 
 
  
-<hr> 
+<hr>
 
 \newpage
 
@@ -749,9 +749,11 @@ ___
 
 ### Agenda
 
-![](images-md/Example-sticker-200.png){width=90px position=float-right}
-**Agenda — Regular Meeting of Board of Directors**{#agenda_reg_mtg style align=center size=1.2em}\
-Redwood Acres Homeowners Association{style align=center size=1em}\
+![](images-md/Example-sticker-200.png){width=80px position=float-right}\  
+
+**Agenda — Regular Meeting of Board of Directors**{#agenda_reg_mtg style align=center size=1.2em}
+
+Redwood Acres Homeowners Association{style align=center}\
 [Date and Time]\
 [Address of meeting or meeting site login information]
 
@@ -797,11 +799,11 @@ An updated copy of the Activities Tracking Report should be distributed before e
 ___
 \newpage
 
-### Activities Tracking Report
+### Example Activities Tracking Report
 
-![](images-md/Example-sticker-200.png){width=70px position=float-right}
-**Redwood Acres Activities Tracking Report**{style align=center}\
-[Date here]{style align=center}
+![](images-md/Example-sticker-200.png){width=70px position=float-right}\  
+
+**Redwood Acres Activities Tracking Report — [Date]**{style align=center}\
 
 <br><br>
 
@@ -831,7 +833,7 @@ ___
 | | | | | | ***Standing*** |
 | 19 | 3 | | 1 wk prior to ea. mtg. | Sarah | Need to deliver board packets by weekend prior to meetings. |
 | 20 | 5 | | as needed | Sarah | Follow-up on at least 60-day basis for all unanswered demand/request letters. |
-| 21 | 5 | | monthly | Sarah + G&M Comtee. | Walk-through inspection of neighborhood |
+| 21 | 5 | | monthly | Sarah + G&M Cmtee. | Walk-through inspection of neighborhood |
 | | | | | | |
 | | | | | | ***Completed*** |
 | 22 | 5 | | | Sarah | Deck constructed without AC application. Get AC application from 340. |
@@ -1000,16 +1002,16 @@ ___
 
 #### Annual Meeting & Ballot Announcement
 
-\
+![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=2}\  
 
-![](images-md/Example-sticker-200.png){width=90px position=float-right adjust_frame_ht=2}
-Redwood Acres Homeowners Association\
+**Redwood Acres Homeowners Association**{style align=center size=1.2em}
+
 c/o Community Management Services, 505 Sixtyseventh St; Springfield, California 95008\
 
 <br>
 
-Re: Our Annual Meeting, Board Elections and Social\
-November [day], [year]
+**Re: Our Annual Meeting, Board Elections and Social\
+November [day], [year]**
 
 <br>
 
@@ -1027,7 +1029,7 @@ Please complete your Ballot, seal it in the Secret Ballot envelope, sign the Sec
 
 **If you do not vote**
 
-*Please do return your ballot regardless as it helps us to attain quorum* which, historically, has been difficult and failing to meet quorum requires additional time and burden.
+*Please do return your ballot regardless as it helps us to attain quorum* which, historically, has been difficult and failing to meet quorum requires additional time and burden on your neighbors.
 
 **Whether you vote or not...**
 
@@ -1044,9 +1046,12 @@ ___
 
 \
 
-![](images-md/Example-sticker-200.png){width=90px position=float-right}
-Annual Meeting — Redwood Acres Homeowners Association\
-November 15, 2026\
+![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=2}\  
+
+**Agenda**{style align=center size=1.2em}
+
+Annual Meeting — Redwood Acres Homeowners Association{style align=center}\
+November [day], [year]\
 [Address of meeting]\
 [Online meeting login information]
 
@@ -1090,10 +1095,13 @@ ___
 
 \
 
-![](images-md/Example-sticker-200.png){width=90px position=float-right}
-Annual Meeting and Elections\
+![](images-md/Example-sticker-200.png){width=80px position=float-right}\  
+
+**Statements by Candidates for Board of Directors**{style align=center size=1.2em}
+
+Annual Meeting and Elections{style align=center}\
 Redwood Acres Homeowners Association\
-[Date of Annual Meeting]
+November [day], [year]
 
 <br>
 
@@ -1118,14 +1126,15 @@ Jim has lived in Mountain View for eight years and has enjoyed watching Mountain
 ___
 \newpage
 
-#### SECRET BALLOT
+#### Secret Ballot
 
-\
+![](images-md/Example-sticker-200.png){width=80px position=float-right adjust_frame_ht=3}\  
 
-![](images-md/Example-sticker-200.png){width=90px position=float-right adjust_frame_ht=2}
-**Annual Meeting — Redwood Acres Homeowners Association\
+**Secret Ballot**{style align=center size=1.2em}
+
+Annual Meeting — Redwood Acres Homeowners Association{style align=center}\
 November [day], [year]\
-[Meeting location]**
+[Meeting location]
 
 **Instructions**: Record your vote below. We use a *cumulative* system of voting for candidates. This means each household has a total of [Number of Board openings this election] votes that may be allocated as the homeowner(s) chooses. For example, you may cast one vote for each candidate, or all votes for a single candidate, or any other combination you choose so long as the total number of votes you cast does not exceed the total allowed.
 
@@ -1222,13 +1231,16 @@ California Civil Code § 5110 describes the Election Inspector(s) and their duti
 ___
 \newpage
 
-#### BALLOTS RECEIPT LOG{#ballots_receipt_log}
+#### Ballots Receipt Log{#ballots_receipt_log}
 
 \
 
-![](images-md/Example-sticker-200.png){width=90px position=float-right adjust_frame_ht=3}
-**Annual Meeting Elections — Redwood Acres Homeowners Association\
-November [day], [year]**
+![](images-md/Example-sticker-200.png){width=80px position=float-right adjust_frame_ht=3}\  
+
+**Ballots Receipt Log**{style align=center size=1.2em}
+
+Annual Meeting Elections — Redwood Acres Homeowners Association{style align=center}\
+November [day], [year]
 
 Using a prepared list of eligible voters helps to ensure only one vote is received from each eligible voting interest.
 
@@ -1253,25 +1265,25 @@ Using a prepared list of eligible voters helps to ensure only one vote is receiv
 | &nbsp; | | | |
 | &nbsp; | | | |
 | &nbsp; | | | |
-| &nbsp; | | | |
 
 ___
 \newpage
 
-#### BALLOTS TABULATION WORKSHEET{#ballot_tab_worksheet}
+#### Ballots Tabulation Worksheet{#ballot_tab_worksheet}
 
-\
+![](images-md/Example-sticker-200.png){width=80px position=float-right adjust_frame_ht=3}\  
 
-![](images-md/Example-sticker-200.png){width=90px position=float-right adjust_frame_ht=2}
-**Annual Meeting Elections for Redwood Acres Homeowners Association **
-**November [day], [year]**
+**Ballots Tabulation Worksheet**{style align=center size=1.2em}
+
+Annual Meeting Elections for Redwood Acres Homeowners Association{style align=center}\
+November [day], [year]
 
 &nbsp;
 
 Hint: To expedite counting, use tick marks to tally votes, e.g., 12 = ![](images-md/tally-marks-12.png){height=13px class="inline-icon"}
 
-| **Candidates** | **Votes** |
-| :----------------------- | :-------------------------------------------------: |
+| **Candidates** | **Votes** | **Total**
+| :----------------------- | :-------------------------------------------------: | :--: |
 | [Pre-announced candidate] | |
 | [Pre-announced candidate] | |
 | [Pre-announced candidate] | |
@@ -1314,8 +1326,8 @@ ___
 
 \
 
-![](images-md/Example-sticker-200.png){width=90px position=float-right}
-Completing our yearsSince(yr_assn) year as an Association closes a busy period for us. Our most significant accomplish ments for 2026 describe what is mostly involved in restructuring a business — and the product reflects the quality time some of our neighbors have given to make it happen.
+![](images-md/Example-sticker-200.png){width=80px position=float-right}
+Completing our 20 year as an Association closes a busy period for us. Our most significant accomplish ments for 2026 describe what is mostly involved in restructuring a business — and the product reflects the quality time some of our neighbors have given to make it happen.
 
 #### Our new look
 
@@ -1369,7 +1381,7 @@ We have placed a number of signs: We have new speed limit and five “Slow — C
 
 #### Recycling
 
-Recycling is doing very well here. Jeff Dean, Alice Shannon and I have signed up as block captains for Mountain View ’s recycling program. If you would like information about recycling, or need containgers for your plastic bottles, glass or cans, contact one of us.
+Recycling is doing very well here. Jeff Dean, Alice Shannon and I have signed up as block captains for Mountain View ’s recycling program. If you would like information about recycling, or need containers for your plastic bottles, glass or cans, contact one of us.
 
 #### City Projects
 
@@ -1425,7 +1437,7 @@ Treasurer
 
 ___
 
-#### STATEMENT OF RECORDS LOCATION
+#### Statement of Records Location
 
 Corporate books and records, including names and addresses of our current members, are located at Community Management Services, 505 Sixtyseventh St, Springfield, California 95008. They may be examined by members by appointment during normal business hours.
 
@@ -1445,7 +1457,7 @@ Both classes of rules are in our Residents’ Handbook, a section of this binder
 
 ### Why have rules?
 
-Most of us would like to believe that we can live without rules — and we can, *mostly*. However, over time it becomes apparent that a high-density living environment like ours is vulnerable to certain kinds of problems, some of which could seriously affect the quality of life and the value of our investments. A carefully crafted set of rules, tuned to the needs of our community and without being overly burdensome, is necessary to prevent problems as well as to resolve them.
+Most of us would like to believe that we can live without rules — and we can, *mostly*. However, over time it becomes apparent a high-density living environment like ours is vulnerable to certain kinds of problems, some of which can seriously affect the quality of life and the value of our investments. A carefully crafted set of rules, created in an open, transparent process, tuned to the needs of our community and without being overly burdensome, is necessary to prevent problems as well as to resolve them.
 
 Most of the value of having rules is in their *prevention* of problems. Knowing what our rules are helps to sensitize us to each others’ rights and interests and helps to prevent problems from occurring in the first place.
 
@@ -1453,17 +1465,16 @@ Should problems occur, having published rules provides a basis for resolution, l
 
 ### Creating rules
 
-In order to ensure fairness, first we must agree on the process for rules creation, consistent with our Bylaws and ensuring member participation. The process we use is described in our policy entitled *Guidelines for Rules Creation/Modification,* located in the *Policies* section of this Directors’ binder. Objectives of the policy are
+In order to ensure fairness, first we must agree on the process for rules creation, consistent with our Bylaws and ensuring member participation and state requirements. The process we use is described in our policy entitled *Guidelines for Rules Creation/Modification,* located in the *Policies* section of this Directors’ binder. Objectives of the policy are
 
-- to ensure openness and member participation.
-- to subject proposed rules to comments by members to ensure they provide the best protections for our interests and have the support of our community.
-- to ensure rules are reasonable, that is, they should not be unnecessarily restrictive and there should be a good reason for their existence. This does not mean that we shouldn’t have a rule simply because a member objects to it. A rule may be necessary should there be, in the judgment of the Board, a reasonable possibility for a problem to occur or likelihood that significant damage or hardship could occur for lack of a rule.
-- to help ensure rules are consistent with laws and local ordinances.
-- to ensure publicity for new rules. First, to have the benefit of prevention, we must know what the rules are and, second, to be legally enforceable, they must be published. Every member should have a copy of our rules. It also helps to remind members in the newsletter periodically — and on the website — about rules that relate to problems that tend to reoccur.
+- to ensure transparency and ability of members to review and comment during the process.
+- to ensure rules are reasonable; they should not be unnecessarily restrictive and there should be a good reason for their existence.
+- to ensure rules are consistent with laws and local ordinances.
+- to ensure publicity for new rules. Members and residents must know what the rules are and, to be legally enforceable, they must be published and we must be able to document timely notification of them. It may be especially useful to remind members on our website and in the newsletter about those rules pertaining to frequently recurring issues.
 
 ### Enforcing rules
 
-Rules enforcement is one of the most difficult issues faced by new Board members. Most of us have never been in the position of having to enforce laws or rules and most of us find it abhorrent and incompatible with the way we prefer to relate to our neighbors. However, rules creation and enforcement are responsibilities of the Board; as fiduciaries we are required to be diligent and uniform in enforcement of rules in order for us to keep protections afforded by them. Fortunately, it is possible to create rules and to administer them in such a way so as not to interfere significantly with relationships. Methods we use to do this involve
+Rules enforcement is one of the most difficult issues faced by new directors, most of whom have never been in the position of having to enforce rules and may initially find the notion of doing so abhorrent. However, this hurdle can and must be overcome through understanding enforcement is a process completely divorced and insulated  from personal relationships, without *fear or favor* in its administration. Objective, uniform enforcement of rules by the board is mandated in order to keep protections afforded by them. A board may be sued for failure to enforce. Fortunately, it is possible to create rules and to administer them in such a way so as not to interfere significantly with relationships. Methods we use to do this involve
 
 - fairness
 - education
@@ -1478,23 +1489,23 @@ Before enforcement can take place, *rules must be published!* Should enforcement
 
 #### Enforcement must be uniform
 
-We are required to be uniform in administering enforcement. This usually means we cannot treat one resident differently from another — even a director. Consistency is a test that may be applied should enforcement be challenged and inconsistency may compromise the association’s case. We must not allow ourselves to be in a position wherein a judge rules a certain rule is not enforceable because the administrative authority was “arbitrary or capricious” in its enforcement.
+We are required to be uniform in administering enforcement. This usually means we cannot treat one member differently from another — even a director. Consistency is a test that may be applied should enforcement be challenged and inconsistency may compromise the association’s case. We must not allow ourselves to be in a position wherein a judge rules a certain rule is not enforceable because the administrative authority was *arbitrary or capricious* in its enforcement.
 
 #### Enforcement must be careful and deliberate
 
-Just as occasionally we may need to remind ourselves that enforcement is our obligation, we also must be careful in not allowing our emotions to influence us in being too aggressive in enforcement. Sometimes aggressive enforcement is necessary, such as when there is imminent threat to property or safety. However, pursuing a patient, deliberate schedule, to include repeated warnings before action, has these advantages:
+Just as occasionally we may need to remind ourselves that enforcement is our obligation, we also must be careful in not allowing emotions to influence enforcement. Sometimes aggressive enforcement is necessary, as for an imminent threat to property or safety. However, pursuing a patient, deliberate schedule involving repeated warnings before action, has these advantages:
 
-Most violators will come into compliance once given notice — and a little leeway. None of us wants to feel as though we’re living in a neighborhood where our association is waiting to pounce upon us for the slightest infraction. Most of us are responsible people who may step over a line occasionally, usually by accident although sometimes, perhaps, testing limits a little. Gentle reminders that provide the benefit of the doubt usually solve the problem while keeping the important Board/Homeowner relationship intact. And gentle reminders that are ignored will be followed by less-gentle notices.
+Most violators will come into compliance once given notice. None of us wants to feel as though we’re living in a neighborhood where our association is waiting to pounce upon us for the slightest infraction. Most of us are responsible people who may step over a line occasionally, whether by accident or, perhaps, testing limits a little. Gentle reminders that provide the benefit of the doubt usually resolve the problem without disturbing the important Board/Homeowner relationship. And gentle reminders that are ignored will be followed by more direct language.
 
-A deliberate enforcement schedule is, administratively, more realistic. It is easier both for the Community Manager and for us as Board Members,  making it more likely to be followed consistently and uniformly.
+An established enforcement schedule is, administratively, more realistic. It is easier both for the Community Manager and for us as Board Members,  making it more likely to be followed consistently and uniformly.
 
-If you’ve been the Board member chosen to defend the Association in a court room pursuant to a contested enforcement action, you know how much time, expense and emotional drain that can be caused by neglecting the smallest enforcement detail — such as the inability to produce sufficient evidence of a rule’s notice or publication, or alleged failure by the Association to properly deliver a notice, or inability to provide evidence of consistent enforcement. Many judges have a bias in favor of the *little guy* and against a bureaucracy like a homeowners association. The thoroughness of our enforcement procedure may seem unnecessary at first, and some members may think the Board too lenient in not immediately towing a vehicle or assessing a fine, but you will be thankful that we observed the procedure should you find yourself at the defendant’s table when being sued for unfair enforcement. For example, in the case of a parking violation, a violator may be able to sell a judge excuses for one or two violations, but almost any judge should be impressed with our patience and diligence in issuing *three* Courtesy Reminder notices before a fine was levied. (See below.)
+If you’ve been the director chosen to defend the Association in a court room pursuant to a contested enforcement action, you know how much time, expense and emotional drain that can be caused by neglecting the smallest enforcement detail — such as the inability to produce sufficient evidence of a rule’s notice or publication, or failure by the Association to properly deliver a notice, or inability to provide evidence of consistent enforcement. Many judges have a bias in favor of the *little guy* and against a bureaucracy like a *homeowners association* whose directors are frequently ignorant of defensible rules creation or enforcement. The thoroughness of our enforcement procedure may seem unnecessary at first, and some members may think the Board too lenient in not towing a vehicle or assessing a fine, but you will be thankful that we observed the procedure should you find yourself at the defendant’s table being sued for unfair enforcement. (You will find examples of enforcement notices intended to bolster enforcement standing below under *Enforcement tools.*)
 
 #### Our enforcement procedure
 
 The Redwood Acres Bylaws and CC&Rs describe requirements for due process and rules enforcement. Due process may also be regulated by state law. We have designed a procedure to implement those requirements with practical, *how-to-do-it* steps. That enforcement procedure is described below in our flowchart entitled *Guidelines for Rules Enforcement.*
 
-Having a flowchart provides a concise, graphically illus trated, easily copied and distributed, convenient reference to our procedure. A pro cedure easily referenced is more likely to be followed, consistent with the requirement that our enforcement be uniform.
+Having a flowchart provides a concise, graphically illustrated, easily copied and distributed, convenient reference to our procedure. A procedure easily referenced is more likely to be followed, consistent with the requirement that our enforcement be uniform.
 
 Further discussion about our procedure follows the flowchart in descriptions of our *Enforcement tools,* documents referred to in the chart (see below).
 
@@ -1527,11 +1538,16 @@ Copies of the Courtesy Reminder and Vehicle Violation notices are located in the
 
 The two notices are our *Courtesy Reminder* and our *Vehicle Violation* forms:
 
-**Courtesy Reminder**  — for use by residents as well as Board members and management, this form has at least three important benefits: 1. It provides a courteous way to inform a visitor or the first-time or infrequent offender about what our rules are. This usually resolves the problem. 1. Residents may get extremely frustrated with certain types of vehicle rules violations, such as vehicles parked where they shouldn’t be. Providing residents with Courtesy Reminder forms has the benefit both of relieving frustration by allowing residents to take positive steps themselves with the support of the association, as well as the benefit of educating offenders about our rules. 1. Enforcement proceedings may be handled only by our Board. However, because Courtesy Reminders are simply notices about what our rules are, rather than real *tickets* with real fines, we can provide them to anyone for use. 1. Because the two-part NCR forms produce copies for our records, those copies will serve to document the offenses and strengthen our position should enforcement be necessary.
+**Courtesy Reminder**  — for use by residents as well as directors and management, this form has at least three important benefits: 
 
-Vehicle Violation — for use only by Board members and management, or others specifically authorized by the Board, such as a Parking and Vehicles Committee. (See charter for that committee.) We use this form under these circumstances: 1. Typically, we will use it for all vehicle violations occurring after we have collected three Courtesy Reminders documenting vehicle violations by the same offender. Should the offense happen a fourth time (or more), a member of the Parking and Vehicles Committee, a Board member or the Community Manager  or other party specifically authorized by the Board may be contacted either to place a Vehicle Violation notice upon a windshield or to send it to the responsible property owner, if known. 1. This form may be used without previous Courtesy Reminder notices only for blatant violations of well-known city vehicle ordinances or state vehicle code or association rules where there is risk to property or safety, for example, parking in a fire lane.
+1. It provides a courteous way to inform a visitor or first-time or infrequent offender about what our rules are. This usually resolves the problem. 
+2. Residents may get extremely frustrated with certain types of vehicle rules violations, such as vehicles parked where they shouldn’t be. Providing residents with Courtesy Reminder forms has the benefit both of relieving frustration by allowing residents to take positive steps themselves by leaving such a notice with the support of the association, as well as the benefit of educating offenders about our rules. Because they are simply notices about what our rules are, rather than real *tickets* with real fines, any member may post them. 
+3. Enforcement proceedings may be handled only by our Board. However, 
+4. Because the two-part NCR forms produce copies for our records, those copies will serve to document the offenses and strengthen our position should enforcement be necessary.
 
-After a Vehicle Violation notice has been issued, another form entitled *Notice of hearing* should also be sent to the property owner, pursuant to our Bylaws requirements for such notice, notifying the owner of a hearing for consideration of levying a fine. (That form and the disciplinary hearing are discussed later in this section.) The form also provides the option that the violator may elect not to contest the violation and not to attend the hearing by paying a fine as listed under *Fine Schedules * in the Policies section of the Directors’ Binder. This has the benefit of allowing uncontested violations to be resolved easily and without a hearing while informing the alleged violator of the right to a hearing.
+**Vehicle Violation** — for use only by Board members and management, or others specifically authorized by the Board, such as a Parking and Vehicles Committee. (See charter for that committee.) We use this form under these circumstances: 1. Typically, we will use it for all vehicle violations occurring after we have collected three Courtesy Reminders documenting vehicle violations by the same offender. Should the offense happen a fourth time (or more), a member of the Parking and Vehicles Committee, a Board member or the Community Manager  or other party specifically authorized by the Board may be contacted either to place a Vehicle Violation notice upon a windshield or to send it to the responsible property owner, if known. 1. This form may be used without previous Courtesy Reminder notices for blatant violations of well-known city vehicle ordinances or state vehicle code or association rules where there is risk to property or safety, for example, parking in a fire lane.
+
+After a Vehicle Violation notice has been issued, another form entitled *Notice of hearing* should also be sent to the property owner, pursuant to our Bylaws and Rules Enforcement Policy requirements for such notice, notifying the owner of a hearing for consideration of levying a fine. (That form and the disciplinary hearing are discussed later in this section.) The form also provides the option that the violator may elect not to contest the violation and not to attend the hearing by paying a fine as listed under *Fine Schedules * in the Policies section of the Directors’ Binder. This has the benefit of allowing uncontested violations to be resolved easily and without a hearing while informing the alleged violator of the right to a hearing.
 
 A common misconception is that vehicles in violation of *any* vehicle rule may be towed. For example, as a director, a resident may ask you to have a vehicle towed simply because it has been parked in the wrong place. Towing may not be used as a *penalty* for a vehicle violation. It may only be used to *remedy* a hazardous or obstructive or prolonged nuisance condition and then only in accordance with state law and local ordinances where no other recourse is practical or available. For example, a vehicle may be towed if parked in a fire lane, parked in a handicapped space without a proper permit, is blocking an access or parked within fifteen feet of a fire hydrant, in accordance with California Vehicle Code 22658.
 
@@ -1550,68 +1566,105 @@ We use this form to notify homeowners about apparent violations of all other typ
 
 As described on the enforcement flowchart, if this form is ignored or if an owner still does not comply after receiving it, we send it out a second time. When used as the second notice, we mark the notice (anywhere) as “2nd notice” as a reminder that the matter will be followed-through. We don’t have a “second notice” check-off box on the form because we don’t wish to telegraph to the recipient with the first notice that he or she needn’t comply quickly because yet another notice will follow.
 
-Redwood Acres Homeowners Association
+___  
 
-c/o Community Management Services; 505 Sixtyseventh St
+![](images-md/Example-sticker-200.png){width=80px position=float-right adjust_frame_ht=4}\  
 
-***Request to correct condition*** Notice date : <u> </u> <u> </u> <u> </u> <u> </u>
+**Redwood Acres Homeowners Association**{style align=center size=1.2em}
 
-To: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> Re: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u>
-<u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u>
-</u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u>
+c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008
+margesimpson@communitymanagementsvcs.com{style align=center}
 
-**Dear Neighbor:**
+***Request to correct condition*** 
 
-The value of your condominium unit, one of your most important investments, can be affected significantly by the appearance of and activities around other condominium unit s in our neighborhood. That is why the CC&Rs * * (Covenants, Conditions and Restrictions ) of our homeowners association, which you agreed to abide by when purchasing your condominium unit, provides important means for protecting your investment — for preserving the quality of our environment and appearance of property in our neighborhood. It does this by requiring each of us to  comply with our rules and standards — created in a fair and open process in which all members may participate.
+Notice date: [date of notice]
+
+To: [owner of condominium unit]
+Re: [alleged violation]
+
+Dear [owner of record:]
+
+The value of your condominium unit, one of your most important investments, can be affected significantly by the appearance of and activities around other condominium units in our neighborhood. That is why our CC&Rs (Covenants, Conditions and Restrictions ), which you agreed to abide by when purchasing your condominium unit, provides important means for protecting your investment — for preserving the quality of our environment and appearance of our neighborhood. It does this by requiring each of us to  comply with our rules and standards — created in a fair and open process in which all members may participate.
 
 Your neighbors would appreciate your attention to the following. Please review your Residents’ Handbook for a description of our maintenance obligations,  rules, architectural standards and approval procedures and take the steps indicated below:
 
-[ ] **Advisory only** —No violation is being reported. We are using this form simply to inform you about the following. (See below.)
+![](images-md/checkbox-24.png){width=12px .inline-icon} **Advisory only** —No violation is being reported. We are using this form simply to inform you about the following. (See below.)
 
-[ ] **Possible condition of non-conformance**  — Activities, objects and/or conditions apparently exist on your property that may not be in conformance with our rules, architectural or maintenance standards. We would very much appreciate your correcting them by <u> </u> <u> </u> <u> </u> <u> </u>. (See below.)
+![](images-md/checkbox-24.png){width=12px .inline-icon} **Condition of non-conformance**  — Activities, objects and/or conditions exist on your property not in conformance with our rules, architectural or maintenance standards. We would very much appreciate your correcting them within ![](images-md/line_1px.png){width=50px height=1px style="vertical-align:baseline" .inline-icon} days of the date at the top of this notice.
 
-[ ] **Application Required** — A change may have been made to your property that requires approval, but no application has been received. Before making any significant exterior change to property, our CC&Rs require that a homeowner submit an application to the Architectural Committee and obtain approval through the Architectural Review process. (Please see “The Architectural Review Process” in your Residents’ Handbook.) Please complete and submit an application with drawings within two weeks. This is *important*. Making a modification without prior approval may result in changes having to be undone at the homeowner’s expense. Your neighbors on our Architectural Committee look forward to working with you on your project. The exterior change requiring approval is described below.
+![](images-md/checkbox-24.png){width=12px .inline-icon} **Application Required** — A change may have been made to your property that requires approval, but no application has been received. Before making any significant exterior change to property, our CC&Rs require that a homeowner submit an application to the Architectural Committee and obtain approval through the Architectural Review process. (Please see “The Architectural Review Process” in your Residents’ Handbook.) Please complete and submit an application with drawings within two weeks of the date at the top of this notice. This is *important*. Making a modification without prior approval may result in changes having to be undone at the homeowner’s expense. Your neighbors on our Architectural Committee look forward to working with you on your project. The exterior change requiring approval is described below.
 
-Explanation:
+**Explanation:**
 
-<u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u>
-</u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u>
-</u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u>
+{formline width=100% thickness=1px color=#ccc}
 
-Thank you for helping us. For correspondence or answers to questions, please contact us at the address at the top of this form or call (987)654-3201.
+{formline width=100% thickness=1px color=#ccc}
 
-___
+{formline width=100% thickness=1px color=#ccc}
+
+{formline width=100% thickness=1px color=#ccc}
+
+{formline width=100% thickness=1px color=#ccc}
+
+{formline width=100% thickness=1px color=#ccc}
+
+{formline width=100% thickness=1px color=#ccc}
+
+{formline width=100% thickness=1px color=#ccc}
+
+{formline width=100% thickness=1px color=#ccc}
+
+{formline width=100% thickness=1px color=#ccc}
+
+{formline width=100% thickness=1px color=#ccc}
+
+{formline width=100% thickness=1px color=#ccc}
+
+Thank you for helping us. For correspondence or answers to questions, please contact us using contact information at the top of this form.
+
+![](images-md/divider-decoration-600.png){width=60px}
+
 \newpage
 
 #### Final notice to correct condition
-Final notice to submit application
 
 We send whichever one of these is appropriate should the previous *Request to correct condition* notices be ignored. We send the *Final notice to submit application* if the infraction is the construction of an exterior improvement without approval by the Architectural Committee. Otherwise, we send the *Final notice to correct condition.* These notices clearly indicate that we are on the course for enforcement action if necessary to elicit compliance.
 
-Redwood Acres Homeowners Association
+___
 
-123 Scenic Drive, Mountain View, California 99551
+![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
 
-***Final notice to correct condition*** Notice date: <u> </u> <u> </u> <u> </u> <u> </u>
+**Redwood Acres Homeowners Association**{style align=center size=1.2em}
 
-To: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> Re: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u>
-</u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u>
-</u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u>
+c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008
+margesimpson@communitymanagementsvcs.com{style align=center}
+
+***Final notice to correct condition*** 
+
+Notice date: [date of notice]
+
+To: [owner of condominium unit]
+Re: [alleged violation]
 
 A consequence of living in a high-density Condominium is that some of our actions may affect others. Therefore, before purchasing your condominium unit, you may have been required by California, Mountain View, and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the CC&R’s, Bylaws and rules of Redwood Acres Homeowners Association. This was intended to protect all parties.
 
 We each received a copy of our CC&Rs and Bylaws before purchasing our condominium unit s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents’ Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your condominium unit.
 
-Just as each of us is legally obligated to abide by our rules, collectively we are obligated to enforce them. We have been trying very hard to meet our obligations but you must also do your part. On <u> </u> <u> </u> <u> </u> <u> </u> we requested that you correct the problem described below. However, the violation remains uncorrected.
+Just as each of us is legally obligated to abide by our rules, collectively we are obligated to enforce them. We have been trying very hard to meet our obligations but you must also do your part. On [date(s) previous notice(s) sent] we requested that you correct the problem described below. However, the violation remains uncorrected.
 
 **IMPORTANT NOTICE:** Any or all of the following may be put into effect if the following condition is not corrected within 15 days of the date at the top of this letter, or as of any other date indicated below: Pursuant to our Bylaws and established policies, fines may be levied against your property up to $200 for *each* violation or month or partial month during which your property is in violation, and other penalties may be imposed as described in our Bylaws and CC&Rs including, but not limited to, suspension of voting rights, restrictions on use of common facilities, recovery of any damages and/or injunctive relief sought through the court. You may bear the costs for any of these enforcement actions.
 
 The violation is described as:
 
-<u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u>
-</u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u>
-</u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u>
-</u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u>
+{formline width=100% thickness=1px color=#ccc}
+
+{formline width=100% thickness=1px color=#ccc}
+
+{formline width=100% thickness=1px color=#ccc}
+
+{formline width=100% thickness=1px color=#ccc}
+
+{formline width=100% thickness=1px color=#ccc}
 
 Thank you for your prompt attention to this. Your neighbors have always welcomed and encouraged your attendance at Board and committee meetings. We have found that our *openness* policy has been very effective in preventing problems and misunderstandings. As always, we again invite your attendance that you might learn more about your homeowners association.
 
@@ -1619,22 +1672,27 @@ Sincerely,
 
 Board of Directors
 
-___
+![](images-md/divider-decoration-600.png){width=60px}
+
 \newpage
 
-Redwood Acres Homeowners Association
+![](images-md/Example-sticker-200.png){width=80px position=float-right adjust_frame_ht=4}\  
 
-c/o Community Management Services, 505 Sixtyseventh St, "
+**Redwood Acres Homeowners Association**{style align=center size=1.2em}
 
-***Final notice to submit application*** Notice date: <u> </u> <u> </u> <u> </u> <u> </u>
+c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008
+margesimpson@communitymanagementsvcs.com{style align=center  size=1.0em}
 
-To: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> Re: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u>
-<u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u>
-</u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u>
+***Final notice to submit application***
+
+Notice date: [date of notice]
+
+To: [owner of condominium unit]
+Re: [alleged violation]
 
 Because of our high-density living environment and our common design elements, our property values may be impacted by exterior changes residents may make to their condominium unit s. Therefore, our lenders, the California Department of Real Estate and the City of Mountain View required that certain protections against uncontrolled changes be provided, to run with the land as Covenants, Conditions and Restrictions (CC&Rs ). Article 8 of our CC&Rs prescribes a process through which exterior modifications are reviewed for compatibility with architectural standards approved by our Board of Directors.
 
-As part of the review process, a member must submit an application for approval of exterior modifications to a condominium unit. In addition to having been informed of this requirement before purchasing your condominium unit, you have since also received additional notices in the form of letters, AC guidelines, newsletter articles and your Residents’ Handbook. Additionally, before purchasing your condominium unit, you signed a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the CC&Rs, rules, regulations and other Association governing documents. Just as you are legally obligated to abide by our review process, collectively we are obligated to enforce it. We have been trying very hard to meet our obligation to maintain this process but you must also do your part. On <u> </u> <u> </u> <u> </u> we sent you a notice of the requirement to submit an application for approval of an improvement you have made to your condominium unit exterior. We still have not received your completed application.
+As part of the review process, a member must submit an application for approval of exterior modifications to a condominium unit. In addition to having been informed of this requirement before purchasing your condominium unit, you have since also received additional notices in the form of letters, AC guidelines, newsletter articles and your Residents’ Handbook. Additionally, before purchasing your condominium unit, you signed a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the CC&Rs, rules, regulations and other Association governing documents. Just as you are legally obligated to abide by our review process, collectively we are obligated to enforce it. We have been trying very hard to meet our obligation to maintain this process but you must also do your part. On [date(s) previous notice(s) sent] we sent you a notice of the requirement to submit an application for approval of an improvement you have made to your condominium unit exterior. We still have not received your completed application.
 
 **IMPORTANT NOTICE:** Any or all of the following may be put into effect if we have not received your completed application within 15 days of the date at the top of this letter: Fines may be levied for each month for which an application has not been received: $40 1st mo., $80 2nd mo., $120 3rd mo., $160 4th mo. and $200 each month thereafter. A notice of non-compliance may be filed with the County Recorder against your property, possibly affecting its marketability. Injunctive relief may be sought through the court, forcing removal of modifications. As provided in the CC&Rs, you may bear the costs for any or all of these enforcement actions.
 
@@ -1644,7 +1702,8 @@ Sincerely,
 
 Board of Directors
 
-___
+![](images-md/divider-decoration-600.png){width=60px}
+
 \newpage
 
 #### Notice of hearing
@@ -1655,15 +1714,20 @@ This notice also provides the option  —  appropriate for many common violation
 
 Our Bylaws may have specific requirements for delivery of this notice. We must ensure we comply with them.
 
-Redwood Acres Homeowners Association
+___
 
-c/o Community Management Services, 505 Sixtyseventh St, "
+![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
 
-***Notice of hearing*** Notice date: <u> </u> <u> </u> <u> </u> <u> </u>
+**Redwood Acres Homeowners Association**{style align=center size=1.2em}
 
-To: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> Re: <u> </u> <u> </u> <u> </u> <u> </u> <u> </u>
-<u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u>
-</u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u>
+c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008
+margesimpson@communitymanagementsvcs.com{style align=center}
+
+***Notice of hearing*** 
+Notice date: [date of notice]
+
+To: [owner of condominium unit]
+Re: [alleged violation]
 
 A consequence of living in a high-density Condominium is that some of our actions may affect others. Therefore, before purchasing your condominium unit, you were required by the State, City and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by the CC&R’s, Bylaws and rules of Redwood Acres Homeowners Association. This was intended to protect all parties.
 
@@ -1671,24 +1735,24 @@ We each received a copy of our CC&Rs and Bylaws before purchasing our condominiu
 
 Just as each of us is legally obligated to abide by our rules, collectively we are obligated to enforce them. We have been trying very hard to meet our obligations but you must also do your part. Although we have sent you notices to correct the problem described below, the violation remains uncorrected.
 
-**An Association rule or a provision of our governing documents may have been violated that relates to your **condominium unit **. You are requested to attend a hearing before the **Redwood Acres Homeowners Association ** Board of Directors to show why a fine should not be levied against your property or other penalties imposed for a violation described as**
+**An Association rule or a provision of our governing documents may have been violated that relates to your condominium unit. You are requested to attend a hearing before the **Redwood Acres Homeowners Association ** Board of Directors to show why a fine should not be levied against your property or other penalties imposed for a violation described as follows:**
 
-<u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u>
-</u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u>
-</u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u>
+[description of alleged violation(s)]
 
-Your hearing is scheduled for: (time) <u> </u> <u> </u> <u> </u> on (date) <u> </u> <u> </u> <u> </u> <u> </u>
+Your hearing is scheduled for: [time] on [date]
+at [location].
 
-at (location) <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u> <u> </u>
+If this coincides with a meeting of the board of directors wherein other matters are being deliberated, the time of your hearing may not be precise but best efforts will be made to accommodate your presence.
 
 The effective date of any determined penalties will be either 15 days from the date at the top of this notice, or 5 days after the date of the hearing, whichever is later.
 
-**<u>IMPORTANT NOTICE</u>** **: : ** ** If this box is checked, you may elect not to contest this violation and not to attend this hearing by paying a fine of $** **<u> </u>** **<u> </u>** **, sending it to the address at the top of this form** **. Otherwise, it is very important that you attend this hearing. Pursuant to our Bylaws **Article 4 **and established policies, fines may be levied against your property up to $200 for ** ***each*** ** violation or month or partial month during which your property is in violation, and other penalties may be imposed as described in our Bylaws and **CC&Rs **, including, but not limited to, suspension of voting rights, restrictions on use of common facilities, recovery of any damages and/or injunctive relief sought through the court. You may bear the costs for any of these enforcement actions.**
+**IMPORTANT NOTICE:&nbsp;** ![](images-md/checkbox-24.png){width=12px .inline-icon} If this box is checked, you may elect not to contest this violation and not to attend this hearing by paying a fine of $ ![](images-md/line_1px.png){width=100px height=1px style="vertical-align:baseline" .inline-icon}. Otherwise, it is very important that you attend this hearing. Pursuant to our Bylaws and Rules Enforcement Policy, fines may be levied against your property up to $100 for *each* violation or month or partial month during which your property is in violation, and other penalties may be imposed including, but not limited to, suspension of voting rights, restrictions on use of common facilities, recovery of any damages and/or injunctive relief sought through the court. You may bear the costs for any of these enforcement actions.
 
 Sincerely,
 Board of Directors
 
-___
+![](images-md/divider-decoration-600.png){width=60px}
+
 \newpage
 
 #### The disciplinary hearing
@@ -1697,13 +1761,13 @@ Once we have determined that a property owner has not complied or responded sati
 
 Remember, we *must* be able to demonstrate that we provided due process as part of our disciplinary procedure. This means that
 
-the notification procedure previously described must be observed.
+- the notification procedure previously described must be observed.
 
-the subject must be informed of all basic complaints for which action is being considered, that is, he or she must not be surprised at the hearing by complaints previously undisclosed and for which a defense could not be adequately prepared.
+- the subject must be informed of all basic complaints for which action is being considered, that is, he or she must not be surprised at the hearing by complaints previously undisclosed and for which a defense could not be adequately prepared.
 
-the subject must be given the opportunity to examine evidence.
+- the subject must be given the opportunity to examine evidence.
 
-witnesses must be present at the hearing so that the individual may cross-examine them. Names of complaining witnesses may not be withheld without risk that the hearing may be subject to later challenge.
+- witnesses must be present at the hearing so that the individual may cross-examine them. Names of complaining witnesses may not be withheld without risk that the hearing may be subject to later challenge.
 
 Every effort should be made to hear all relevant facts at the hearing in order to avoid a continuance that could prolong the process. Therefore, before the hearing care should be taken to prepare arguments on behalf of the association and to compile all documents that are material to the violation. *All* documents, evidence and witnesses should be ready and available at the hearing.
 
@@ -1724,19 +1788,19 @@ Some associations manage themselves without engaging the services of a Community
 
 Hiring a management company can provide these benefits:
 
-Continuity. A Community Manager carries an intimate knowledge of the association, its members, governing documents and physical assets year after year and from one Board to the next. This continuity is important in a homeowners association where there is frequent director turnover.
+- Continuity. A Community Manager carries an intimate knowledge of the association, its members, governing documents and physical assets year after year and from one Board to the next. This continuity is important in a homeowners association where there is frequent director turnover.
 
-Helping to keep us legal and current. Although the Community Manager isn't an attorney, a good manager should alert us to important news circulating within the field of HOA management such as court decisions and new statutes affecting homeowners associations. The manager also can alert us to other news and resources that can be of value to us.
+- Helping to keep us legal and current. Although the Community Manager isn't an attorney, a good manager should alert us to important news circulating within the field of HOA management such as court decisions and new statutes affecting homeowners associations. The manager also can alert us to other news and resources that can be of value to us.
 
-Shared resources. Having a Community Manager automatically provides copying, publishing, mailing, accounting, clerical and other necessary services. We share the overhead for these services with other associations.
+- Shared resources. Having a Community Manager automatically provides copying, publishing, mailing, accounting, clerical and other necessary services. We share the overhead for these services with other associations.
 
-Experience. A good Community Manager will have much more experience with homeowner association issues than most of our directors will ever have — experience in working with boards of other associations and dealing with a spectrum of problems and issues similar to those we will face. That’s invaluable.
+- Experience. A good Community Manager will have much more experience with homeowner association issues than most of our directors will ever have — experience in working with boards of other associations and dealing with a spectrum of problems and issues similar to those we will face. That’s invaluable.
 
-Knowledge of services vendors. When getting bids for us, a Community Manager may already know the best companies to contact and also (very importantly) whom *not* to contact.
+- Knowledge of services vendors. When getting bids for us, a Community Manager may already know the best companies to contact and also (very importantly) whom *not* to contact.
 
-Administrative insulation for rules enforcement. A Community Manager will do much of the routine *dirty work* of rules enforcement, insulating Board members from the wrath of unenlightened violators. A good Community Manager also will have a talent for resolving many problems tactfully and diplomatically, without need for formal enforcement proceedings.
+- Administrative insulation for rules enforcement. A Community Manager will do much of the routine *dirty work* of rules enforcement, insulating Board members from the wrath of unenlightened violators. A good Community Manager also will have a talent for resolving many problems tactfully and diplomatically, without need for formal enforcement proceedings.
 
-Off-loading the day-to-day administration such as mailing statements, tracking receivables, paying bills, generating financial statements, preparing budget drafts, handling complaints, and other important services. This is particularly important with associations where apathy is a problem. If members don’t volunteer, how can they expect those who *have * volunteered to assume the added burden of day-to-day management in addition to the burden of running a Board and committees with few volunteers? *Wherever there is an association with members reluctant to volunteer, there can be no valid complaint by an apathetic member about assessment of dues to pay for the services of a *Community Manager *.*
+- Off-loading the day-to-day administration such as mailing statements, tracking receivables, paying bills, generating financial statements, preparing budget drafts, handling complaints, and other important services. This is particularly important with associations where apathy is a problem. If members don’t volunteer, how can they expect those who *have * volunteered to assume the added burden of day-to-day management in addition to the burden of running a Board and committees with few volunteers? *Wherever there is an association with members reluctant to volunteer, there can be no valid complaint by an apathetic member about assessment of dues to pay for the services of a *Community Manager *.*
 
 ### What to expect of our Community Manager
 
@@ -1758,7 +1822,7 @@ The President is the principal liaison with the Community Manager, responsible f
 
 Effective management requires that the President have regular meetings and/or e-mail or telephone contact with the Community Manager to review the status and follow-up of activities. There should be at least one or two such contacts between regular Board meetings — or more if required.
 
-Imagine having a new boss, someone far-less experienced than you but determined to direct or supervise your every action. How would you feel? This is what some Community Managers have to deal with — board members who, mostly, haven’t been board members for more than a few years, making the same mistakes all of us make in a new field. Of course, the message is that we must be careful not to *micro-manage* the manager. Give our manager some credit for knowing his or her job and leeway to do it. If our manager is so incompetent as to require micro-managing then we should get a new Community Manager.
+Imagine having a new boss, someone far-less experienced than you but determined to direct or supervise your every action. How would you feel? This is what some Community Managers have to deal with — board members who, mostly, haven’t been directors for more than a few years, making the same mistakes all of us make in a new field. Of course, the message is that we must be careful not to *micro-manage* the manager. Give our manager some credit for knowing his or her job and leeway to do it. If our manager is so incompetent as to require micro-managing then we should get a new Community Manager.
 
 our manager's supervises our  services contractors. Care must be taken not to undermine the manager's authority with them. Should a Board member present his or her business card when meeting and welcoming a contractor as part of establishing the initial relationship, there must be no doubt that the Community Manager is the person with whom the contractor is to interface and take direction.
 
@@ -1806,7 +1870,7 @@ Any long-term relationship must be managed, be it a contract, employment or a ma
 
 The President should meet regularly with our manager as described above; keep communication lines wide open.
 
-Treat our manager as a partner, not a servant.
+Treat our manager as a partner service provider, not a servant.
 
 Frequently ask the advice of our manager. How else can we benefit from his or her experience?
 
@@ -1822,7 +1886,7 @@ Below is a form that has been used successfully by other homeowners associations
 
 ---
 
-#### Prospective Association Management Rating Survey{.unlisted}  
+#### Prospective Association Management Rating Survey{.unlisted}
 
 **Redwood Acres Homeowners Association**
 

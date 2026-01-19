@@ -27,6 +27,7 @@ local dims = {"%", "in", "inches", "px", "pixels", "cm", "mm"}
 local valid_img_attr_names =
     { -- Names of valid parameters. Each parameter and its value separated by "="
         "width", -- Image width
+        "height", -- Image height (inline icons, lines)
         "columns", -- Divisor by which width will be divided to fit within one of multiple table column cells
         "position", -- horizontal position on page (left, center, right)
         "h_padding", "v_padding", -- padding between image, caption and surrounding text.
@@ -178,6 +179,7 @@ local ltx_cap_text_alignment = { -- Caption text alignment
 local doctypes = {"html", "epub", "docx", "pdf", "latex", "gfm", "markdown"}
 local doctype_overrides = {} -- Will contain any document-type-specific overrides
 local doctype = string.match(FORMAT, "[%a]+")
+local real_doctype = doctype
 -- if doctype == "pdf" then doctype = "latex" end -- Pdf is produced via latex
 print("Format: " .. doctype)
 
@@ -201,6 +203,7 @@ function Meta(meta)
     -- Specify param value defaults
     image_params = {
         ["width"] = {"50%", nil, nil},
+        ["height"] = {nil, nil, nil},
         ["columns"] = {"1", nil, nil},
         ["position"] = {"center", nil, nil},
         ["v_padding"] = {".15in", nil, nil},
@@ -403,9 +406,9 @@ function Image(img)
     local pos_center -- Horizontal center of image
     local float -- Float status; true or false
 
-    -- Allow tiny inline icons to bypass all figure/block handling
+    local inline_icon = false
     if img.classes and img.classes:includes('inline-icon') then
-        return img
+        inline_icon = true
     end
 
     cap_text = stringify(img.caption)
@@ -1172,6 +1175,15 @@ function Image(img)
             cap_label_docx_style = '<w:rStyle w:val="Caption-text" />' -- Use Word template custom caption style
         end
     end -- End if
+
+    -- Inline icon handling: honor sizing then return raw image (no block wrappers)
+    if inline_icon then
+        -- Apply width/height overrides to the inline image
+        if width_entered then img.attributes.width = width_entered end
+        local h_val = getParam("height")
+        if h_val then img.attributes.height = h_val end
+        return img
+    end
 
     -- *************************************************************************
     -- HTML/Epub/markdown doc format COMPOSITION

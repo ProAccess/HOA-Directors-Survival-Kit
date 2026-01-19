@@ -17,6 +17,7 @@ $min_password_length = 8; // Minimum password length
 $dlg_width_normal = "600px";    // For nominal messaging
 // Side-by-side editor/preview slows performance on large files; limit size for side-by-side
 $side_by_side_size_limit = 50; // Max file size in KB for side-by-side editor/preview;
+$search_highlight_limit = 100; // Max file size in KB for search highlighting; (larger files may be slow)
 define('MAX_FILE_SIZE_MB', 5); // Maximum file size in bytes (5 MB)
 $max_file_size_bytes = constant('MAX_FILE_SIZE_MB') * 1024 * 1024; // Maximum file size in bytes (5 MB)
 $max_expression_size = 1000; // Maximum size of expressions in characters

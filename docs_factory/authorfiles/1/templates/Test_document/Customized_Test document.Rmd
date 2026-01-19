@@ -91,11 +91,9 @@ author_complete: ''
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: html
+preferred_format: docx
 ---
 
-# Test Progressive Error Discovery
+**Redwood Acres Homeowners Association**{style align=center size=1.2em}
 
-This is a custom form heading{#custom_heading style align=center size=1.2em weight=bold color=#383}
-
-End of test document.
+Start of line. {formline width=80% thickness=1px color=#aaa} End of line.

@@ -601,9 +601,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header('Content-Type: application/json');
 
         // Validate resource type
-        if ($resourceType !== 'mdstyles.css') {
+        $allowedResources = ['mdstyles.css', 'pdf.tex'];
+        if (!in_array($resourceType, $allowedResources, true)) {
             http_response_code(400);
-            echo json_encode(['error' => 'Invalid resource type. Only mdstyles.css is currently supported.']);
+            echo json_encode(['error' => 'Invalid resource type. Supported: mdstyles.css, pdf.tex']);
             exit;
         }
 
@@ -621,6 +622,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         global $path_css_folder_abs;
         if ($resourceType === 'mdstyles.css') {
             $fullSourcePath = $path_css_folder_abs . 'mdstyles.css';
+        } elseif ($resourceType === 'pdf.tex') {
+            $fullSourcePath = $path_css_folder_abs . 'pdf.tex';
         }
 
         $fullTargetPath = $rel_pages_base_dir . $targetPathRelative;
