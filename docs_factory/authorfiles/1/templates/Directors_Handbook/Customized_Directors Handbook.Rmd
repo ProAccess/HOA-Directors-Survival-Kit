@@ -92,7 +92,7 @@ author_complete: ''
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: docx
+preferred_format: html
 ---
 
 
@@ -1566,14 +1566,15 @@ We use this form to notify homeowners about apparent violations of all other typ
 
 As described on the enforcement flowchart, if this form is ignored or if an owner still does not comply after receiving it, we send it out a second time. When used as the second notice, we mark the notice (anywhere) as “2nd notice” as a reminder that the matter will be followed-through. We don’t have a “second notice” check-off box on the form because we don’t wish to telegraph to the recipient with the first notice that he or she needn’t comply quickly because yet another notice will follow.
 
-___  
+___
 
-![](images-md/Example-sticker-200.png){width=80px position=float-right adjust_frame_ht=4}\  
+![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
 
-**Redwood Acres Homeowners Association**{style align=center size=1.2em}
+**Redwood Acres Homeowners Association** {style align=center size=1.2em color=#1e3a5f}
 
-c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008
-margesimpson@communitymanagementsvcs.com{style align=center}
+c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008{style  color=#1e3a5f size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+
+<br>
 
 ***Request to correct condition*** 
 

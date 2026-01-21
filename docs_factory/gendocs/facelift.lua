@@ -3,724 +3,1979 @@
 --   {style align=center size=1.2em weight=bold style=italic font="Georgia" color="#333"}
 -- Markers are stripped; remaining content keeps inline markdown formatting.
 -- HTML: inline styles on a Div wrapper. LaTeX: environments/macros. DOCX: OpenXML paragraph/run.
-
-local stringify = (require "pandoc.utils").stringify
+local stringify =
+    (require "pandoc.utils").stringify
 
 local DEFAULT_FONT_PT = 11 -- matches rmarkdown default body size
 
 local function trim(s)
-  return (s:gsub('^%s+', ''):gsub('%s+$', ''))
+    return (s:gsub('^%s+', '')
+        :gsub('%s+$', ''))
+end
+
+-- Convert offsets (allow signed values). Must be declared before any use.
+local function offset_to_pt(len)
+    if not len then
+        return nil
+    end
+    local num, unit =
+        len:match(
+            '^([%-]?%d+%.?%d*)([a-zA-Z]+)$')
+    if not num then
+        return nil
+    end
+    local n = tonumber(num)
+    unit = unit:lower()
+    if unit == 'px' then
+        return n * 0.75
+    elseif unit == 'pt' then
+        return n
+    elseif unit == 'in' then
+        return n * 72.0
+    elseif unit == 'cm' then
+        return n * 28.3465
+    elseif unit == 'mm' then
+        return n * 2.83465
+    else
+        return nil
+    end
+    -- close offset_to_pt
 end
 
 local function parse_style(str)
-  local out = {}
-  local cleaned = trim(str)
-  cleaned = cleaned:gsub('%f[%w][sS][tT][yY][lL][eE]%f[%W]', '')
-  cleaned = cleaned:gsub('^[#.][%w_-]+%s*', '')
-  cleaned = cleaned:gsub('%s+[#.][%w_-]+', '')
-    for k, v in cleaned:gmatch('([%w_.-]+)%s*=%s*"([^"]-)"') do out[k] = trim(v) end
-  for k, v in cleaned:gmatch("([%w_.-]+)%s*=%s*'([^']-)'") do out[k] = trim(v) end
-  for k, v in cleaned:gmatch('([%w_.-]+)%s*=%s*([%w%._#%%-]+)') do if not out[k] then out[k] = trim(v) end end
-  return out
+    local out = {}
+    local cleaned = trim(str)
+    cleaned = cleaned:gsub(
+        '%f[%w][sS][tT][yY][lL][eE]%f[%W]',
+        '')
+    cleaned = cleaned:gsub(
+        '^[#.][%w_-]+%s*', '')
+    cleaned = cleaned:gsub(
+        '%s+[#.][%w_-]+', '')
+    for k, v in cleaned:gmatch(
+        '([%w_.-]+)%s*=%s*"([^"]-)"') do
+        out[k] = trim(v)
+    end
+    for k, v in cleaned:gmatch(
+        "([%w_.-]+)%s*=%s*'([^']-)'") do
+        out[k] = trim(v)
+    end
+    -- Allow signed unquoted numeric/unit values (e.g., offset=-15pt)
+    for k, v in cleaned:gmatch(
+        '([%w_.-]+)%s*=%s*([-+]?%d[^%s}]*)') do
+        if not out[k] then
+            out[k] = trim(v)
+        end
+    end
+    for k, v in cleaned:gmatch(
+        '([%w_.-]+)%s*=%s*([%w%._#%%-]+)') do
+        if not out[k] then
+            out[k] = trim(v)
+        end
+    end
+    return out
 end
 
-local function normalize_color_hex(color)
-  if not color then return nil end
-  local hex = color:gsub('#', ''):gsub('%s+', '')
-  if not hex:match('^[%x]+$') then return nil end
-  if #hex == 3 then
-    hex = hex:sub(1,1):rep(2) .. hex:sub(2,2):rep(2) .. hex:sub(3,3):rep(2)
-  elseif #hex ~= 6 then
+local function normalize_color_hex(
+    color)
+    if not color then
+        return nil
+    end
+    local hex = color:gsub('#', '')
+        :gsub('%s+', '')
+    if not hex:match('^[%x]+$') then
+        return nil
+    end
+    if #hex == 3 then
+        hex =
+            hex:sub(1, 1):rep(2) ..
+                hex:sub(2, 2)
+                    :rep(2) ..
+                hex:sub(3, 3)
+                    :rep(2)
+    elseif #hex ~= 6 then
+        return nil
+    end
+    return hex:upper()
+end
+
+local function lineheight_factor(
+    spec)
+    if not spec or
+        not spec.lineheight then
+        return 1.0
+    end
+    local pct =
+        spec.lineheight:match(
+            '^(%d+%.?%d*)%%$')
+    local factor = pct and
+                       (tonumber(
+            pct) / 100) or
+                       tonumber(
+            spec.lineheight)
+    if not factor or factor <= 0 then
+        return 1.0
+    end
+    return factor
+end
+
+-- Approximate font size in pt from a size string
+local function size_to_pt(sizeStr)
+    if not sizeStr then
+        return DEFAULT_FONT_PT
+    end
+    local percent =
+        sizeStr:match(
+            '^(%d+%.?%d*)%%$')
+    if percent then
+        return DEFAULT_FONT_PT *
+                   (tonumber(
+                percent) / 100)
+    end
+    local factor =
+        tonumber(sizeStr)
+    if factor then
+        return DEFAULT_FONT_PT *
+                   factor
+    end
+    local num, unit =
+        sizeStr:match(
+            '^(%d+%.?%d*)([a-zA-Z]+)$')
+    if num and unit then
+        local n = tonumber(num)
+        local u = unit:lower()
+        if u == 'pt' then
+            return n
+        end
+        if u == 'em' then
+            return
+                DEFAULT_FONT_PT * n
+        end
+        if u == 'px' then
+            return n * 0.75
+        end
+        if u == 'cm' then
+            return n * 28.3465
+        end
+        if u == 'mm' then
+            return n * 2.83465
+        end
+        if u == 'in' then
+            return n * 72.0
+        end
+    end
+    return DEFAULT_FONT_PT
+end
+
+local function effective_offset_scale(
+    spec)
+    spec = spec or {}
+    local sizePt =
+        size_to_pt(spec.size)
+    local sizeScale =
+        sizePt / DEFAULT_FONT_PT
+    local lhScale =
+        lineheight_factor(spec)
+    return sizeScale * lhScale
+end
+
+local function format_specific_offset(
+    spec)
+    if not spec then
+        return nil
+    end
+    if FORMAT:match('latex') or
+        FORMAT:match('pdf') then
+        return
+            spec['pdf.offset'] or
+                spec.offset
+    elseif FORMAT:match('docx') then
+        return
+            spec['docx.offset'] or
+                spec.offset
+    elseif FORMAT:match('html') then
+        return
+            spec['html.offset'] or
+                spec.offset
+    else
+        return spec.offset
+    end
+end
+
+-- Format-specific lookup with fallback
+local function format_specific(
+    spec, key)
+    if not spec then
+        return nil
+    end
+    if FORMAT:match('latex') or
+        FORMAT:match('pdf') then
+        return
+            spec['pdf.' .. key] or
+                spec[key]
+    elseif FORMAT:match('docx') then
+        return
+            spec['docx.' .. key] or
+                spec[key]
+    elseif FORMAT:match('html') then
+        return
+            spec['html.' .. key] or
+                spec[key]
+    else
+        return spec[key]
+    end
+end
+
+local function wrap_inline_latex(
+    inlines, pre, post)
+    local out = {pandoc.RawInline(
+        'latex', pre)}
+    for _, inline in
+        ipairs(inlines) do
+        table.insert(out, inline)
+    end
+    if post and #post > 0 then
+        table.insert(out,
+            pandoc.RawInline(
+                'latex', post))
+    end
+    return out
+end
+
+local function raisebox_inline(
+    inlines, offsetPt)
+    if not offsetPt or offsetPt ==
+        0 then
+        return inlines
+    end
+    -- In TeX, positive lifts go up; user supplies negative to move up. Invert sign and scale to match HTML translateY.
+    local lift = -offsetPt * 1.6 -- user negative -> raise up; scale to match HTML
+    return wrap_inline_latex(
+        inlines, string.format(
+            '\\smash{\\raisebox{%+.3fpt}{\\strut ',
+            lift), '}}')
+end
+
+local function latex_size_wrappers(
+    sizeStr)
+    if not sizeStr then
+        return nil, nil
+    end
+    local map = {small='\\small ',
+        normal='\\normalsize ',
+        large='\\large ',
+        larger='\\Large ',
+        huge='\\huge '}
+    if map[sizeStr] then
+        return map[sizeStr], ''
+    end
+    local function mk(pt)
+        local leading = pt * 1.2
+        return string.format(
+            '\\begingroup\\fontsize{%.2fpt}{%.2fpt}\\selectfont ',
+            pt, leading),
+            '\\endgroup'
+    end
+    local percent =
+        sizeStr:match(
+            '^(%d+%.?%d*)%%$')
+    if percent then
+        return mk(
+            DEFAULT_FONT_PT *
+                (tonumber(percent) /
+                    100))
+    end
+    local factor =
+        tonumber(sizeStr)
+    if factor then
+        return mk(
+            DEFAULT_FONT_PT *
+                factor)
+    end
+    local num, unit =
+        sizeStr:match(
+            '^(%d+%.?%d*)([a-zA-Z]+)$')
+    if num and unit then
+        local n = tonumber(num);
+        local u = unit:lower()
+        if u == 'pt' then
+            return mk(n)
+        end
+        if u == 'em' then
+            return mk(
+                DEFAULT_FONT_PT * n)
+        end
+        if u == 'px' then
+            return mk(n * 0.75)
+        end
+        if u == 'cm' then
+            return mk(n * 28.3465)
+        end
+        if u == 'mm' then
+            return mk(n * 2.83465)
+        end
+        if u == 'in' then
+            return mk(n * 72.0)
+        end
+        local leading = n * 1.2
+        return string.format(
+            '\\begingroup\\fontsize{%s%s}{%.2f%s}\\selectfont ',
+            num, unit, leading,
+            unit), '\\endgroup'
+    end
+    return nil, nil
+end
+
+local function latex_lineheight_wrappers(
+    lineheightStr)
+    if not lineheightStr then
+        return nil, nil
+    end
+    local factor
+    local pct =
+        lineheightStr:match(
+            '^(%d+%.?%d*)%%$')
+    if pct then
+        factor = tonumber(pct) /
+                     100
+    else
+        factor = tonumber(
+            lineheightStr)
+    end
+    if not factor or factor <= 0 then
+        return nil, nil
+    end
+    -- linespread multiplies the baseline skip; wrap locally
+    local pre = string.format(
+        '\\begingroup\\linespread{%.4f}\\selectfont ',
+        factor)
+    local post = '\\endgroup'
+    return pre, post
+end
+
+local function to_half_points(
+    sizeStr)
+    if not sizeStr then
+        return nil
+    end
+    local percent =
+        sizeStr:match(
+            '^(%d+%.?%d*)%%$')
+    if percent then
+        return math.floor(
+            DEFAULT_FONT_PT *
+                (tonumber(percent) /
+                    100) * 2 + 0.5)
+    end
+    local factor =
+        tonumber(sizeStr)
+    if factor then
+        return math.floor(
+            DEFAULT_FONT_PT *
+                factor * 2 + 0.5)
+    end
+    local num, unit =
+        sizeStr:match(
+            '^(%d+%.?%d*)([a-zA-Z]+)$')
+    if num and unit then
+        local n = tonumber(num)
+        if unit == 'pt' then
+            return
+                math.floor(n * 2 +
+                               0.5)
+        end
+        if unit == 'em' then
+            return
+                math.floor(
+                    DEFAULT_FONT_PT *
+                        n * 2 + 0.5)
+        end
+        if unit == 'px' then
+            return
+                math.floor((n *
+                               0.75) *
+                               2 +
+                               0.5)
+        end
+    end
     return nil
-  end
-  return hex:upper()
-end
-
-local function wrap_inline_latex(inlines, pre, post)
-  local out = { pandoc.RawInline('latex', pre) }
-  for _, inline in ipairs(inlines) do table.insert(out, inline) end
-  if post and #post > 0 then table.insert(out, pandoc.RawInline('latex', post)) end
-  return out
-end
-
-local function latex_size_wrappers(sizeStr)
-  if not sizeStr then return nil, nil end
-  local map = { small='\\small ', normal='\\normalsize ', large='\\large ', larger='\\Large ', huge='\\huge ' }
-  if map[sizeStr] then return map[sizeStr], '' end
-  local function mk(pt)
-    local leading = pt * 1.2
-    return string.format('\\begingroup\\fontsize{%.2fpt}{%.2fpt}\\selectfont ', pt, leading), '\\endgroup'
-  end
-  local percent = sizeStr:match('^(%d+%.?%d*)%%$')
-  if percent then return mk(DEFAULT_FONT_PT * (tonumber(percent)/100)) end
-  local factor = tonumber(sizeStr)
-  if factor then return mk(DEFAULT_FONT_PT * factor) end
-  local num, unit = sizeStr:match('^(%d+%.?%d*)([a-zA-Z]+)$')
-  if num and unit then
-    local n = tonumber(num); local u = unit:lower()
-    if u=='pt' then return mk(n) end
-    if u=='em' then return mk(DEFAULT_FONT_PT * n) end
-    if u=='px' then return mk(n*0.75) end
-    if u=='cm' then return mk(n*28.3465) end
-    if u=='mm' then return mk(n*2.83465) end
-    if u=='in' then return mk(n*72.0) end
-    local leading = n*1.2
-    return string.format('\\begingroup\\fontsize{%s%s}{%.2f%s}\\selectfont ', num, unit, leading, unit), '\\endgroup'
-  end
-  return nil, nil
-end
-
-local function latex_lineheight_wrappers(lineheightStr)
-  if not lineheightStr then return nil, nil end
-  local factor
-  local pct = lineheightStr:match('^(%d+%.?%d*)%%$')
-  if pct then
-    factor = tonumber(pct) / 100
-  else
-    factor = tonumber(lineheightStr)
-  end
-  if not factor or factor <= 0 then return nil, nil end
-  -- linespread multiplies the baseline skip; wrap locally
-  local pre = string.format('\\begingroup\\linespread{%.4f}\\selectfont ', factor)
-  local post = '\\endgroup'
-  return pre, post
-end
-
-local function to_half_points(sizeStr)
-  if not sizeStr then return nil end
-  local percent = sizeStr:match('^(%d+%.?%d*)%%$')
-  if percent then return math.floor(DEFAULT_FONT_PT * (tonumber(percent)/100) * 2 + 0.5) end
-  local factor = tonumber(sizeStr)
-  if factor then return math.floor(DEFAULT_FONT_PT * factor * 2 + 0.5) end
-  local num, unit = sizeStr:match('^(%d+%.?%d*)([a-zA-Z]+)$')
-  if num and unit then
-    local n = tonumber(num)
-    if unit=='pt' then return math.floor(n*2+0.5) end
-    if unit=='em' then return math.floor(DEFAULT_FONT_PT*n*2+0.5) end
-    if unit=='px' then return math.floor((n*0.75)*2+0.5) end
-  end
-  return nil
 end
 
 local function escape_xml(text)
-  return text:gsub('&','&amp;'):gsub('<','&lt;'):gsub('>','&gt;'):gsub('"','&quot;'):gsub("'",'&apos;')
+    return text:gsub('&', '&amp;')
+        :gsub('<', '&lt;'):gsub(
+            '>', '&gt;'):gsub('"',
+            '&quot;'):gsub("'",
+            '&apos;')
 end
 
-local function build_html_style(spec)
-  local parts = {}
-  if spec.align then table.insert(parts, 'text-align:'..spec.align) end
-  if spec.size then table.insert(parts, 'font-size:'..spec.size) end
-  if spec.weight then table.insert(parts, 'font-weight:'..spec.weight) end
-  if spec.style then table.insert(parts, 'font-style:'..spec.style) end
-  if spec.font then table.insert(parts, 'font-family:'..spec.font) end
-  if spec.color then table.insert(parts, 'color:'..spec.color) end
-  if spec.lineheight then table.insert(parts, 'line-height:'..spec.lineheight) end
-  return table.concat(parts, ';')
-end
-
-local function docx_line_spacing(spec)
-  -- Returns spacing fragment for w:pPr if lineheight is provided
-  if not spec.lineheight then return nil end
-  local factor
-  local pct = spec.lineheight:match('^(%d+%.?%d*)%%$')
-  if pct then
-    factor = tonumber(pct) / 100
-  else
-    factor = tonumber(spec.lineheight)
-  end
-  if not factor or factor <= 0 then return nil end
-  local lineTwips = math.floor(DEFAULT_FONT_PT * factor * 20 + 0.5) -- 1 pt = 20 twips
-  if lineTwips < 120 then lineTwips = 120 end -- avoid collapsing
-  return string.format('<w:spacing w:line="%d" w:lineRule="auto"/>', lineTwips)
-end
-
-local function lineheight_factor(spec)
-  if not spec or not spec.lineheight then return 1.0 end
-  local pct = spec.lineheight:match('^(%d+%.?%d*)%%$')
-  local factor = pct and (tonumber(pct) / 100) or tonumber(spec.lineheight)
-  if not factor or factor <= 0 then return 1.0 end
-  return factor
-end
-
-local function strip_markers_from_inlines(inlines, markers)
-  local out = {}
-  local buffering = false
-  local buffer = {}
-  local bufferText = ''
-
-  local function flush_buffer(keep)
-    if keep and #buffer > 0 then
-      for _, itm in ipairs(buffer) do table.insert(out, itm) end
+local function build_html_style(
+    spec)
+    local parts = {}
+    if spec.align then
+        table.insert(parts,
+            'text-align:' ..
+                spec.align)
     end
-    buffering = false
-    buffer = {}
-    bufferText = ''
-  end
-
-  local function inline_text(itm)
-    if itm.t == 'Str' then return itm.text or '' end
-    if itm.t == 'Space' then return ' ' end
-    if itm.t == 'SoftBreak' or itm.t == 'LineBreak' then return '\n' end
-    if itm.t == 'Code' then return itm.text or '' end
-    if itm.t == 'Emph' or itm.t == 'Strong' then
-      local parts = {}
-      for _, c in ipairs(itm.content or itm.c or {}) do
-        table.insert(parts, inline_text(c))
-      end
-      return table.concat(parts)
+    if spec.size then
+        table.insert(parts,
+            'font-size:' ..
+                spec.size)
     end
-    return ''
-  end
-
-  local function maybe_start_buffer(itm)
-    local txt = inline_text(itm)
-    if txt:find('{', 1, true) then
-      buffering = true
-      -- Preserve any prefix before the first '{'
-      local startPos = txt:find('{', 1, true)
-      if startPos and startPos > 1 then
-        table.insert(out, pandoc.Str(txt:sub(1, startPos - 1)))
-        bufferText = bufferText .. txt:sub(startPos)
-      else
-        bufferText = bufferText .. txt
-      end
-      table.insert(buffer, itm)
-      if txt:find('}', 1, true) then
-        local keep = not bufferText:match('style')
-        flush_buffer(keep)
-      end
-      return true
+    if spec.weight then
+        table.insert(parts,
+            'font-weight:' ..
+                spec.weight)
     end
-    return false
-  end
+    if spec.style then
+        table.insert(parts,
+            'font-style:' ..
+                spec.style)
+    end
+    if spec.font then
+        table.insert(parts,
+            'font-family:' ..
+                spec.font)
+    end
+    if spec.color then
+        table.insert(parts,
+            'color:' .. spec.color)
+    end
+    if spec.lineheight then
+        table.insert(parts,
+            'line-height:' ..
+                spec.lineheight)
+    end
+    local offsetPt =
+        offset_to_pt(
+            format_specific_offset(
+                spec))
+    if offsetPt then
+        local scale =
+            effective_offset_scale(
+                spec)
+        table.insert(parts,
+            string.format(
+                'transform:translateY(%.3fpt)',
+                offsetPt * scale))
+    end
+    return table.concat(parts, ';')
+end
 
-  for _, inline in ipairs(inlines) do
-    if buffering then
-      bufferText = bufferText .. inline_text(inline)
-      table.insert(buffer, inline)
-      if bufferText:find('}', 1, true) then
-        local keep = not bufferText:match('style')
-        flush_buffer(keep)
-      end
-    else
-      if inline.t == 'Str' then
-        -- If this token starts a brace, begin buffering
-        if maybe_start_buffer(inline) then
-          -- already handled buffering and possibly flushed
+local function docx_line_spacing(
+    spec, beforeTwips, afterTwips)
+    -- Returns spacing fragment for w:pPr if lineheight and/or before/after are provided
+    local attrs = {}
+    local lhVal =
+        format_specific(spec,
+            'lineheight')
+    if lhVal then
+        local factor
+        local pct =
+            lhVal:match(
+                '^(%d+%.?%d*)%%$')
+        if pct then
+            factor =
+                tonumber(pct) / 100
         else
-          local txt = inline.text
-          -- strip any complete { ... } with style inside this token
-          txt = txt:gsub('%b{}', function(m)
-            if m:match('style') then return '' end
-            return m
-          end)
-          if markers then
-            for _, m in ipairs(markers) do
-              txt = txt:gsub(m, '')
+            factor =
+                tonumber(lhVal)
+        end
+        if factor and factor > 0 then
+            local lineTwips =
+                math.floor(
+                    DEFAULT_FONT_PT *
+                        factor * 20 +
+                        0.5)
+            if lineTwips < 120 then
+                lineTwips = 120
+            end -- avoid collapsing
+            table.insert(attrs,
+                string.format(
+                    'w:line="%d"',
+                    lineTwips))
+            table.insert(attrs,
+                'w:lineRule="auto"')
+        end
+    end
+
+    if beforeTwips ~= nil then
+        table.insert(attrs,
+            string.format(
+                'w:before="%d"',
+                beforeTwips))
+        table.insert(attrs,
+            'w:beforeAutospacing="0"')
+    end
+    if afterTwips ~= nil then
+        table.insert(attrs,
+            string.format(
+                'w:after="%d"',
+                afterTwips))
+        table.insert(attrs,
+            'w:afterAutospacing="0"')
+    end
+
+    if #attrs == 0 then
+        return nil
+    end
+    return '<w:spacing ' ..
+               table.concat(attrs,
+            ' ') .. '/>'
+end
+
+local function strip_markers_from_inlines(
+    inlines, markers)
+    local out = {}
+    local buffering = false
+    local buffer = {}
+    local bufferText = ''
+
+    local function flush_buffer(
+        keep)
+        if keep and #buffer > 0 then
+            for _, itm in ipairs(
+                buffer) do
+                table.insert(out,
+                    itm)
             end
-          end
-          if txt ~= '' then table.insert(out, pandoc.Str(txt)) end
         end
-      else
-        -- Non-Str: still may start buffering (e.g., marker split oddly)
-        if maybe_start_buffer(inline) then
-          -- handled
-        else
-          table.insert(out, inline)
-        end
-      end
+        buffering = false
+        buffer = {}
+        bufferText = ''
     end
-  end
 
-  -- If buffering at end and marker had no closing brace, keep buffer only if no style
-  if buffering and bufferText ~= '' then
-    local keep = not bufferText:match('style')
-    flush_buffer(keep)
-  end
+    local function inline_text(itm)
+        if itm.t == 'Str' then
+            return itm.text or ''
+        end
+        if itm.t == 'Space' then
+            return ' '
+        end
+        if itm.t == 'SoftBreak' or
+            itm.t == 'LineBreak' then
+            return '\n'
+        end
+        if itm.t == 'Code' then
+            return itm.text or ''
+        end
+        if itm.t == 'Emph' or itm.t ==
+            'Strong' then
+            local parts = {}
+            for _, c in ipairs(
+                itm.content or
+                    itm.c or {}) do
+                table.insert(parts,
+                    inline_text(c))
+            end
+            return
+                table.concat(parts)
+        end
+        return ''
+    end
 
-  return out
+    local function maybe_start_buffer(
+        itm)
+        local txt =
+            inline_text(itm)
+        if txt:find('{', 1, true) then
+            buffering = true
+            -- Preserve any prefix before the first '{'
+            local startPos =
+                txt:find('{', 1,
+                    true)
+            if startPos and
+                startPos > 1 then
+                table.insert(out,
+                    pandoc.Str(
+                        txt:sub(1,
+                            startPos -
+                                1)))
+                bufferText =
+                    bufferText ..
+                        txt:sub(
+                            startPos)
+            else
+                bufferText =
+                    bufferText ..
+                        txt
+            end
+            table.insert(buffer,
+                itm)
+            if txt:find('}', 1,
+                true) then
+                local keep =
+                    not bufferText:match(
+                        'style')
+                flush_buffer(keep)
+            end
+            return true
+        end
+        return false
+    end
+
+    for _, inline in
+        ipairs(inlines) do
+        if buffering then
+            bufferText =
+                bufferText ..
+                    inline_text(
+                        inline)
+            table.insert(buffer,
+                inline)
+            if bufferText:find('}',
+                1, true) then
+                local keep =
+                    not bufferText:match(
+                        'style')
+                flush_buffer(keep)
+            end
+        else
+            if inline.t == 'Str' then
+                -- If this token starts a brace, begin buffering
+                if maybe_start_buffer(
+                    inline) then
+                    -- already handled buffering and possibly flushed
+                else
+                    local txt =
+                        inline.text
+                    -- strip any complete { ... } with style inside this token
+                    txt =
+                        txt:gsub(
+                            '%b{}',
+                            function(
+                                m)
+                                if m:match(
+                                    'style') then
+                                    return
+                                        ''
+                                end
+                                return
+                                    m
+                            end)
+                    if markers then
+                        for _, m in
+                            ipairs(
+                                markers) do
+                            txt =
+                                txt:gsub(
+                                    m,
+                                    '')
+                        end
+                    end
+                    if txt ~= '' then
+                        table.insert(
+                            out,
+                            pandoc.Str(
+                                txt))
+                    end
+                end
+            else
+                -- Non-Str: still may start buffering (e.g., marker split oddly)
+                if maybe_start_buffer(
+                    inline) then
+                    -- handled
+                else
+                    table.insert(
+                        out, inline)
+                end
+            end
+        end
+    end
+
+    -- If buffering at end and marker had no closing brace, keep buffer only if no style
+    if buffering and bufferText ~=
+        '' then
+        local keep =
+            not bufferText:match(
+                'style')
+        flush_buffer(keep)
+    end
+
+    return out
 end
 
 -- ==================== Formline helpers ====================
 
 local function len_to_pt(len)
-  if not len then return nil end
-  local num, unit = len:match('^(%d+%.?%d*)([a-zA-Z%%]+)$')
-  if not num then return nil end
-  local n = tonumber(num)
-  unit = unit:lower()
-  if unit == 'px' then return n * 0.75 end
-  if unit == 'pt' then return n end
-  if unit == 'in' then return n * 72.0 end
-  if unit == 'cm' then return n * 28.3465 end
-  if unit == 'mm' then return n * 2.83465 end
-  if unit == '%' then return nil, n end -- percentage
-  return nil
-end
-
-local function formline_spec_from_marker(markerStr, parentStyle)
-  -- markerStr may include leading/trailing text; extract the first {formline ...}
-  local body = markerStr:match('{%s*formline[^}]*}') or markerStr
-  local cleaned = body:gsub('^%s*{%s*formline', ''):gsub('%s*}%s*$', '')
-  local spec = parse_style(cleaned)
-  spec.width = spec.extend_to or spec.width or '100%'
-  spec.thickness = spec.thickness or spec.height or '1px'
-  spec.color = spec.color or '#000000'
-  if parentStyle and parentStyle.lineheight and not spec.lineheight then
-    spec.lineheight = parentStyle.lineheight
-  end
-  return spec
-end
-
-local function format_specific(spec, key)
-  if FORMAT:match('latex') or FORMAT:match('pdf') then
-    return spec['pdf.' .. key] or spec[key]
-  elseif FORMAT:match('docx') then
-    return spec['docx.' .. key] or spec[key]
-  elseif FORMAT:match('html') then
-    return spec['html.' .. key] or spec[key]
-  else
-    return spec[key]
-  end
-end
-
-local function formline_html(spec)
-  local widthAttr = format_specific(spec, 'width') or '100%'
-  local stroke = spec.color or '#000'
-  local thick = format_specific(spec, 'thickness') or spec.height or '1px'
-  local lh = lineheight_factor(spec)
-  local marginEm = string.format('%.3fem', 0.35 * lh)
-  local minH = string.format('%.3fem', 1.0 * lh)
-  local html = string.format('<div style="display:block;width:%s;border-bottom:%s solid %s;margin:%s 0;line-height:%s;min-height:%s;padding:0;">&nbsp;</div>',
-    widthAttr, thick, stroke, marginEm, lh, minH)
-  return pandoc.RawInline('html', html)
-end
-
-local function formline_latex(spec)
-  local widthSpec = format_specific(spec, 'width') or '100%'
-  local thickSpec = format_specific(spec, 'thickness') or spec.height or '1px'
-  local color = normalize_color_hex(spec.color) or '000000'
-  local lh = lineheight_factor(spec)
-  local vspaceEm = 0.5 * lh   -- expand breathing room to show lineheight effect
-  local strutEm = 1.4 * lh    -- taller strut scales with lineheight
-
-  -- Explicit percent and length handling (avoid over-wide rules)
-  local widthTex
-  local pctVal = widthSpec and widthSpec:match('^%s*([0-9]+%.?[0-9]*)%%%s*$')
-  if pctVal then
-    local pct = tonumber(pctVal) or 100
-    if pct > 100 then pct = 100 end
-    if pct < 1 then pct = pct / 100.0 end -- allow e.g. 0.2%
-    widthTex = string.format('%.4f\\linewidth', pct/100)
-  else
-    local ptWidth, pctWidth = len_to_pt(widthSpec)
-    if pctWidth then
-      widthTex = string.format('%.4f\\linewidth', pctWidth/100)
-    elseif ptWidth then
-      widthTex = string.format('%.3fpt', ptWidth)
-    else
-      widthTex = '\\linewidth'
+    if not len then
+        return nil
     end
-  end
-
-  local ptThick = len_to_pt(thickSpec) or 1.0
-  local rule = string.format('\\vspace{%.3fem}\\rule{0pt}{%.3fem}\\makebox[%s][l]{\\textcolor[HTML]{%s}{\\rule[%s]{%s}{%.3fpt}}}\\rule{0pt}{%.3fem}\\vspace{%.3fem}',
-    vspaceEm, strutEm, widthTex, color, '0pt', widthTex, ptThick, strutEm, vspaceEm)
-  return pandoc.RawInline('latex', rule)
+    local num, unit =
+        len:match(
+            '^(%d+%.?%d*)([a-zA-Z%%]+)$')
+    if not num then
+        return nil
+    end
+    local n = tonumber(num)
+    unit = unit:lower()
+    if unit == 'px' then
+        return n * 0.75
+    end
+    if unit == 'pt' then
+        return n
+    end
+    if unit == 'in' then
+        return n * 72.0
+    end
+    if unit == 'cm' then
+        return n * 28.3465
+    end
+    if unit == 'mm' then
+        return n * 2.83465
+    end
+    if unit == '%' then
+        return nil, n
+    end -- percentage
+    return nil
 end
 
-local function formline_docx(spec)
-  local widthSpec = format_specific(spec, 'width') or '100%'
-  local thickSpec = format_specific(spec, 'thickness') or spec.height or '1px'
-  local color = normalize_color_hex(spec.color) or '000000'
-
-  local ptWidth, pctWidth = len_to_pt(widthSpec)
-
-  -- Inline run: monospace, underlined underscores, scaled by width
-  local function run_for_width(pt, pct)
-    local chars
-    if pct then
-      --chars = math.floor((pct / 100) * 800 + 0.5) -- 800 chars for 100% (docx renders short)
-      chars = math.floor((pct / 100) * 780 + 0.5) -- 780 chars for 100% (docx renders short)
-    elseif pt then
-      chars = math.floor(pt / 0.5 + 0.5) -- denser for pt
-    else
-      chars = 340
+local function formline_spec_from_marker(
+    markerStr, parentStyle)
+    -- markerStr may include leading/trailing text; extract the first {formline ...}
+    local body = markerStr:match(
+        '{%s*formline[^}]*}') or
+                     markerStr
+    local cleaned =
+        body:gsub(
+            '^%s*{%s*formline', '')
+            :gsub('%s*}%s*$', '')
+    local spec = parse_style(
+        cleaned)
+    spec.width = spec.width or
+                     '100%'
+    spec.thickness =
+        spec.thickness or
+            spec.height or '1px'
+    spec.color = spec.color or
+                     '#000000'
+    if parentStyle and
+        parentStyle.lineheight and
+        not spec.lineheight then
+        spec.lineheight =
+            parentStyle.lineheight
     end
-    if chars < 5 then chars = 5 end
-    if chars > 1100 then chars = 1100 end
-    return string.rep('_', chars), chars
-  end
-
-  local runTxt, charCount = run_for_width(ptWidth, pctWidth)
-  local hp = to_half_points(thickSpec) or nil
-
-  local rPrParts = {}
-  table.insert(rPrParts, '<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>')
-  if hp then
-    table.insert(rPrParts, string.format('<w:sz w:val="%d"/><w:szCs w:val="%d"/>', hp, hp))
-  end
-  table.insert(rPrParts, string.format('<w:color w:val="%s"/>', color))
-  table.insert(rPrParts, '<w:u w:val="single"/>')
-  local rPr = '<w:rPr>' .. table.concat(rPrParts) .. '</w:rPr>'
-
-  local xml = table.concat({
-    '<w:br/>',
-    string.format('<w:r>%s<w:t xml:space="preserve">%s</w:t></w:r>', rPr, escape_xml(runTxt)),
-    -- spacer to preserve baseline height
-    '<w:r><w:t xml:space="preserve"> </w:t></w:r>',
-    '<w:br/>'
-  })
-
-  return pandoc.RawInline('openxml', xml)
+    return spec
 end
 
-local function replace_formline_inlines(inlines, parentStyle)
-  local out = {}
-  local changed = false
-
-  local function emit_formline(spec)
-    if FORMAT:match('html') then
-      table.insert(out, formline_html(spec))
-    elseif FORMAT:match('latex') or FORMAT:match('pdf') then
-      table.insert(out, formline_latex(spec))
-    elseif FORMAT:match('docx') then
-      table.insert(out, formline_docx(spec))
-    else
-      table.insert(out, pandoc.Str(string.rep('—', 6)))
+local function formline_html(spec,
+    opts)
+    opts = opts or {}
+    local widthAttr =
+        format_specific(spec,
+            'width') or '100%'
+    local stroke =
+        spec.color or '#000'
+    local thick =
+        format_specific(spec,
+            'thickness') or
+            spec.height or '1px'
+    local lh = lineheight_factor(
+        spec)
+    local marginEm =
+        string.format('%.3fem',
+            0.35 * lh)
+    local minH = string.format(
+        '%.3fem', 1.0 * lh)
+    local offsetPt =
+        offset_to_pt(
+            format_specific_offset(
+                spec))
+    if offsetPt then
+        local scale =
+            effective_offset_scale(
+                spec)
+        offsetPt = offsetPt * scale
     end
-  end
+    local resolvedOffset =
+        format_specific_offset(spec)
+    local offsetPt =
+        resolvedOffset and
+            offset_to_pt(
+                resolvedOffset) or
+            nil
+    if offsetPt then
+        offsetPt =
+            offsetPt *
+                effective_offset_scale(
+                    spec)
+    end
+    local offsetHp =
+        offsetPt and
+            math.floor(
+                offsetPt * 2 + 0.5) or
+            nil
+    if offsetCss then
+        common = 'transform:' ..
+                     offsetCss ..
+                     ';' .. common
+    end
+    if opts.inline then
+        local html =
+            string.format(
+                '<span style="display:inline-block;%s margin:0 %s;vertical-align:middle;">&nbsp;</span>',
+                common, marginEm)
+        return pandoc.RawInline(
+            'html', html)
+    else
+        local html =
+            string.format(
+                '<div style="display:block;%s margin:%s 0;">&nbsp;</div>',
+                common, marginEm)
+        return pandoc.RawInline(
+            'html', html)
+    end
+end
 
-  for _, el in ipairs(inlines) do
-    if el.t == 'Str' or el.t == 'RawInline' then
-      local text = el.text or el.c or ''
-      local pos = 1
-      while true do
-        local s, e = text:find('%b{}', pos)
-        if not s then
-          local tail = text:sub(pos)
-          if tail ~= '' then table.insert(out, pandoc.Str(tail)) end
-          break
+local function formline_latex(spec,
+    opts)
+    opts = opts or {}
+    local widthSpec =
+        format_specific(spec,
+            'width') or '100%'
+    local thickSpec =
+        format_specific(spec,
+            'thickness') or
+            spec.height or '1px'
+    local color =
+        normalize_color_hex(
+            spec.color) or '000000'
+    local lh = lineheight_factor(
+        spec)
+    local vspaceEm = 0.5 * lh -- expand breathing room to show lineheight effect
+    local strutEm = 1.4 * lh -- taller strut scales with lineheight
+    local offsetPt =
+        offset_to_pt(
+            format_specific_offset(
+                spec))
+    if offsetPt then
+        offsetPt =
+            offsetPt *
+                effective_offset_scale(
+                    spec)
+    end
+
+    -- Explicit percent and length handling (avoid over-wide rules)
+    local widthTex
+    local pctVal =
+        widthSpec and
+            widthSpec:match(
+                '^%s*([0-9]+%.?[0-9]*)%%%s*$')
+    if pctVal then
+        local pct =
+            tonumber(pctVal) or 100
+        if pct > 100 then
+            pct = 100
         end
-
-        -- text before the marker
-        local prefix = text:sub(pos, s - 1)
-        if prefix ~= '' then table.insert(out, pandoc.Str(prefix)) end
-
-        local body = text:sub(s, e)
-        local inner = body:sub(2, -2)
-        if inner:match('^%s*formline') then
-          local spec = formline_spec_from_marker(body, parentStyle)
-          emit_formline(spec)
-          changed = true
+        if pct < 1 then
+            pct = pct / 100.0
+        end -- allow e.g. 0.2%
+        widthTex =
+            string.format(
+                '%.4f\\linewidth',
+                pct / 100)
+    else
+        local ptWidth, pctWidth =
+            len_to_pt(widthSpec)
+        if pctWidth then
+            widthTex =
+                string.format(
+                    '%.4f\\linewidth',
+                    pctWidth / 100)
+        elseif ptWidth then
+            widthTex =
+                string.format(
+                    '%.3fpt',
+                    ptWidth)
         else
-          table.insert(out, pandoc.Str(body))
+            widthTex =
+                '\\linewidth'
         end
+    end
 
-        pos = e + 1
-      end
-      -- If this was a RawInline and we didn't touch it, preserve it
-      if not changed and el.t == 'RawInline' and (not text:find('{%s*formline')) then
-        table.insert(out, el)
-      end
+    local ptThick =
+        len_to_pt(thickSpec) or 1.0
+    local function inline_rule()
+        local body =
+            string.format(
+                '\\rule{0pt}{%.3fem}\\makebox[%s][l]{\\textcolor[HTML]{%s}{\\rule[%s]{%s}{%.3fpt}}}\\rule{0pt}{%.3fem}',
+                strutEm, widthTex,
+                color, '0pt',
+                widthTex, ptThick,
+                strutEm)
+        if offsetPt then
+            local lift =
+                -offsetPt * 1.6 -- user negative -> raise up; scale to match HTML
+            return
+                string.format(
+                    '\\raisebox{%.3fpt}{%s}',
+                    lift, body)
+        end
+        return body
+    end
+    local function block_rule()
+        local body =
+            string.format(
+                '\\rule{0pt}{%.3fem}\\makebox[%s][l]{\\textcolor[HTML]{%s}{\\rule[%s]{%s}{%.3fpt}}}\\rule{0pt}{%.3fem}',
+                strutEm, widthTex,
+                color, '0pt',
+                widthTex, ptThick,
+                strutEm)
+        if offsetPt then
+            local lift =
+                -offsetPt * 1.6 -- user negative -> raise up; scale to match HTML
+            body =
+                string.format(
+                    '\\raisebox{%.3fpt}{%s}',
+                    lift, body)
+        end
+        return string.format(
+            '\\vspace{%.3fem}%s\\vspace{%.3fem}',
+            vspaceEm, body,
+            vspaceEm)
+    end
+    local rule = opts.inline and
+                     inline_rule() or
+                     block_rule()
+    return pandoc.RawInline(
+        'latex', rule)
+end
+
+local function formline_docx(spec,
+    opts)
+    opts = opts or {}
+    local widthSpec =
+        format_specific(spec,
+            'width') or '100%'
+    local thickSpec =
+        format_specific(spec,
+            'thickness') or
+            spec.height or '1px'
+    local color =
+        normalize_color_hex(
+            spec.color) or '000000'
+
+    local ptWidth, pctWidth =
+        len_to_pt(widthSpec)
+
+    -- Inline run: monospace, underlined underscores, scaled by width
+    local function run_for_width(
+        pt, pct)
+        local chars
+        if pct then
+            -- chars = math.floor((pct / 100) * 800 + 0.5) -- 800 chars for 100% (docx renders short)
+            chars =
+                math.floor((pct /
+                               100) *
+                               780 +
+                               0.5) -- 780 chars for 100% (docx renders short)
+        elseif pt then
+            chars =
+                math.floor(pt / 0.5 +
+                               0.5) -- denser for pt
+        else
+            chars = 340
+        end
+        if chars < 5 then
+            chars = 5
+        end
+        if chars > 1100 then
+            chars = 1100
+        end
+        return string.rep('_',
+            chars), chars
+    end
+
+    local runTxt, charCount =
+        run_for_width(ptWidth,
+            pctWidth)
+    local hp = to_half_points(
+        thickSpec) or nil
+    local offsetPt =
+        offset_to_pt(
+            format_specific_offset(
+                spec))
+    if offsetPt then
+        local scale =
+            effective_offset_scale(
+                spec)
+        offsetPt = offsetPt * scale
+    end
+    local offsetHp =
+        offsetPt and
+            math.floor(
+                (offsetPt * 2) +
+                    0.5) or nil -- direct mapping; negative offset raises if Word treats negative as up
+
+    local rPrParts = {}
+    table.insert(rPrParts,
+        '<w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>')
+    if hp then
+        table.insert(rPrParts,
+            string.format(
+                '<w:sz w:val="%d"/><w:szCs w:val="%d"/>',
+                hp, hp))
+    end
+    if offsetHp then
+        table.insert(rPrParts,
+            string.format(
+                '<w:position w:val="%d"/>',
+                offsetHp))
+    end
+    table.insert(rPrParts,
+        string.format(
+            '<w:color w:val="%s"/>',
+            color))
+    table.insert(rPrParts,
+        '<w:u w:val="single"/>')
+    local rPr = '<w:rPr>' ..
+                    table.concat(
+            rPrParts) .. '</w:rPr>'
+
+    local xml
+    if opts.inline then
+        xml = string.format(
+            '<w:r>%s<w:t xml:space="preserve">%s</w:t></w:r>',
+            rPr, escape_xml(runTxt))
     else
-      table.insert(out, el)
+        xml = table.concat(
+            {'<w:br/>',
+                string.format(
+                    '<w:r>%s<w:t xml:space="preserve">%s</w:t></w:r>',
+                    rPr,
+                    escape_xml(
+                        runTxt)),
+                -- spacer to preserve baseline height
+                '<w:r><w:t xml:space="preserve"> </w:t></w:r>',
+                '<w:br/>'})
     end
-  end
 
-  return out, changed
+    return pandoc.RawInline(
+        'openxml', xml)
 end
 
-local function handle_formline_inline(el)
-  local out, changed = replace_formline_inlines({ el }, nil)
-  if changed then return out end
-  return nil
-end
+local function replace_formline_inlines(
+    inlines, parentStyle, opts)
+    local out = {}
+    local changed = false
+    opts = opts or {}
 
-function Pandoc(doc)
-  return doc
-end
-
-local function wrap_latex(inlines, spec)
-  local blocks, before, after = {}, {}, {}
-  if spec.align == 'center' then
-    table.insert(before, pandoc.RawBlock('latex', '\n\\begin{center}'))
-    table.insert(after, pandoc.RawBlock('latex', '\n\\end{center}'))
-  elseif spec.align == 'right' then
-    table.insert(before, pandoc.RawBlock('latex', '\n\\begin{flushright}'))
-    table.insert(after, pandoc.RawBlock('latex', '\n\\end{flushright}'))
-  elseif spec.align == 'justify' then
-    table.insert(before, pandoc.RawBlock('latex', '\n\\begin{justify}'))
-    table.insert(after, pandoc.RawBlock('latex', '\n\\end{justify}'))
-  end
-  local applied = pandoc.Plain(inlines).content
-  local sizePre, sizePost = latex_size_wrappers(spec.size)
-  if sizePre then applied = wrap_inline_latex(applied, sizePre, sizePost) end
-  local lhPre, lhPost = latex_lineheight_wrappers(spec.lineheight)
-  if lhPre then applied = wrap_inline_latex(applied, lhPre, lhPost) end
-  local colorHex = normalize_color_hex(spec.color)
-  if colorHex then applied = wrap_inline_latex(applied, '\\textcolor[HTML]{'..colorHex..'}{', '}') end
-  if spec.weight == 'bold' then applied = wrap_inline_latex(applied, '\\textbf{', '}') end
-  if spec.style == 'italic' then applied = wrap_inline_latex(applied, '\\textit{', '}') end
-  table.insert(blocks, pandoc.Para(applied))
-  if #after > 0 then
-    local all = {}
-    for _, b in ipairs(before) do table.insert(all, b) end
-    for _, b in ipairs(blocks) do table.insert(all, b) end
-    for _, b in ipairs(after) do table.insert(all, b) end
-    return all
-  else
-    return blocks
-  end
-end
-
-local function wrap_docx(inlines, spec, markers)
-  local alignMap = { center = 'center', right = 'right', justify = 'both', left = 'left' }
-  local jc = alignMap[spec.align]
-
-  local spacing = docx_line_spacing(spec)
-
-  local rProps = {}
-  local hp = to_half_points(spec.size)
-  if spec.font then
-    local f = escape_xml(spec.font)
-    table.insert(rProps, string.format('<w:rFonts w:ascii="%s" w:hAnsi="%s"/>', f, f))
-  end
-  if hp then
-    table.insert(rProps, string.format('<w:sz w:val="%d"/>', hp))
-    table.insert(rProps, string.format('<w:szCs w:val="%d"/>', hp))
-  end
-  local colorHex = normalize_color_hex(spec.color)
-  if colorHex then table.insert(rProps, string.format('<w:color w:val="%s"/>', colorHex)) end
-  if spec.weight == 'bold' then table.insert(rProps, '<w:b/>') end
-  if spec.style == 'italic' then table.insert(rProps, '<w:i/>') end
-
-  local pPrParts = {}
-  if jc then table.insert(pPrParts, string.format('<w:jc w:val="%s"/>', jc)) end
-  if spacing then table.insert(pPrParts, spacing) end
-  local pPr = (#pPrParts > 0) and ('<w:pPr>' .. table.concat(pPrParts) .. '</w:pPr>') or ''
-  local baseRPr = #rProps > 0 and ('<w:rPr>' .. table.concat(rProps) .. '</w:rPr>') or ''
-
-  local function build_rpr(addBold, addItalic)
-    if baseRPr == '' and not addBold and not addItalic then return '' end
-    local props = {}
-    if baseRPr ~= '' then table.insert(props, baseRPr:match('<w:rPr>(.*)</w:rPr>') or '') end
-    if addBold and not baseRPr:match('<w:b') then table.insert(props, '<w:b/>') end
-    if addItalic and not baseRPr:match('<w:i') then table.insert(props, '<w:i/>') end
-    return '<w:rPr>' .. table.concat(props) .. '</w:rPr>'
-  end
-
-  local function render_inlines(list, bold, italic)
-    local pieces = {}
-    for _, itm in ipairs(list) do
-      if itm.t == 'Str' then
-        local t = itm.text
-        if t and #t > 0 then
-          local rpr = build_rpr(bold, italic)
-          table.insert(pieces, string.format('<w:r>%s<w:t xml:space="preserve">%s</w:t></w:r>', rpr, escape_xml(t)))
+    local function emit_formline(
+        spec)
+        if FORMAT:match('html') then
+            table.insert(out,
+                formline_html(spec,
+                    {inline=opts.inline}))
+        elseif FORMAT:match('latex') or
+            FORMAT:match('pdf') then
+            table.insert(out,
+                formline_latex(
+                    spec,
+                    {inline=opts.inline}))
+        elseif FORMAT:match('docx') then
+            table.insert(out,
+                formline_docx(spec,
+                    {inline=opts.inline}))
+        else
+            table.insert(out,
+                pandoc.Str(
+                    string.rep(
+                        '—', 6)))
         end
-      elseif itm.t == 'Space' then
-        local rpr = build_rpr(bold, italic)
-        table.insert(pieces, string.format('<w:r>%s<w:t xml:space="preserve">%s</w:t></w:r>', rpr, ' '))
-      elseif itm.t == 'SoftBreak' or itm.t == 'LineBreak' then
-        table.insert(pieces, '<w:br/>')
-      elseif itm.t == 'Emph' then
-        table.insert(pieces, render_inlines(itm.content or itm.c or {}, bold, true))
-      elseif itm.t == 'Strong' then
-        table.insert(pieces, render_inlines(itm.content or itm.c or {}, true, italic))
-      elseif itm.t == 'Code' then
-        local rpr = build_rpr(bold, italic)
-        table.insert(pieces, string.format('<w:r>%s<w:t xml:space="preserve">%s</w:t></w:r>', rpr, escape_xml(itm.text or '')))
-      elseif itm.t == 'RawInline' and itm.format and itm.format:match('openxml') then
-        table.insert(pieces, itm.text or itm.c or '')
-      end
     end
-    return table.concat(pieces)
-  end
 
-  local runXml = render_inlines(inlines, false, false)
+    for _, el in ipairs(inlines) do
+        if el.t == 'Str' or el.t ==
+            'RawInline' then
+            local text =
+                el.text or el.c or
+                    ''
+            local pos = 1
+            while true do
+                local s, e =
+                    text:find(
+                        '%b{}', pos)
+                if not s then
+                    local tail =
+                        text:sub(
+                            pos)
+                    if tail ~= '' then
+                        table.insert(
+                            out,
+                            pandoc.Str(
+                                tail))
+                    end
+                    break
+                end
 
-  local blocks = {}
-  if rPr ~= '' or pPr ~= '' then
-    local raw = string.format('<w:p>%s<w:r>%s%s</w:r></w:p>', pPr, rPr, runXml)
-    table.insert(blocks, pandoc.RawBlock('openxml', raw))
-  else
-    table.insert(blocks, pandoc.Para(inlines))
-  end
+                -- text before the marker
+                local prefix =
+                    text:sub(pos,
+                        s - 1)
+                if prefix ~= '' then
+                    table.insert(
+                        out,
+                        pandoc.Str(
+                            prefix))
+                end
 
-  if #blocks == 1 then return blocks[1] else return blocks end
+                local body =
+                    text:sub(s, e)
+                local inner =
+                    body:sub(2, -2)
+                if inner:match(
+                    '^%s*formline') then
+                    local spec =
+                        formline_spec_from_marker(
+                            body,
+                            parentStyle)
+                    emit_formline(
+                        spec)
+                    changed = true
+                else
+                    table.insert(
+                        out,
+                        pandoc.Str(
+                            body))
+                end
+
+                pos = e + 1
+            end
+            -- If this was a RawInline and we didn't touch it, preserve it
+            if not changed and el.t ==
+                'RawInline' and
+                (not text:find(
+                    '{%s*formline')) then
+                table.insert(out,
+                    el)
+            end
+        else
+            table.insert(out, el)
+        end
+    end
+
+    return out, changed
 end
 
-local function apply_facelift_to_para(para)
-  -- Pre-parse style marker (if any) to propagate lineheight to formlines
-  local paraTextInitial = stringify(para)
-  local firstStyleMarker = paraTextInitial:match('%{[^}]*style[^}]*%}')
-  local parentStyle = firstStyleMarker and parse_style(firstStyleMarker:gsub('^%{',''):gsub('%}$','')) or nil
-  -- Helpers to detect images and float wrappers
-  local function inline_has_image(inlines)
-    for _, el in ipairs(inlines) do
-      if el.t == 'Image' then return true end
-      if el.content and inline_has_image(el.content) then return true end
-    end
-    return false
-  end
-  local function has_float_raw(blocks)
-    local function is_floatish(raw)
-      if not raw.text then return false end
-      return raw.text:match('wrapfigure') or raw.text:match('w:framePr')
-    end
-    for _, el in ipairs(blocks) do
-      if el.t == 'RawBlock' and (el.format:match('latex') or el.format:match('tex') or el.format:match('openxml')) and is_floatish(el) then
-        return true
-      end
-      if el.t == 'RawInline' and (el.format:match('latex') or el.format:match('tex') or el.format:match('openxml')) and is_floatish(el) then
-        return true
-      end
-    end
-    return false
-  end
-
-  if #para.content == 0 then return nil end
-
-  -- Handle formline markers in-place before styling
-  local newInlines, formlineChanged = replace_formline_inlines(para.content, parentStyle)
-  para.content = newInlines
-
-  -- Fallback: if no inline replacement, try string-level split to catch fragmented tokens
-  if not formlineChanged then
-    local txt = stringify(para)
-    local s, e, body = txt:find('{%s*formline([^}]*)}')
-    if s then
-      local before = txt:sub(1, s - 1)
-      local after = txt:sub(e + 1)
-      local spec = formline_spec_from_marker('{formline' .. (body or '') .. '}', parentStyle)
-
-      local rebuilt = {}
-      if #before > 0 then table.insert(rebuilt, pandoc.Str(before)) end
-      local emitted
-      if FORMAT:match('html') then emitted = formline_html(spec)
-      elseif FORMAT:match('latex') or FORMAT:match('pdf') then emitted = formline_latex(spec)
-      elseif FORMAT:match('docx') then emitted = formline_docx(spec)
-      else emitted = pandoc.Str(string.rep('—', 6)) end
-      table.insert(rebuilt, emitted)
-      if #after > 0 then table.insert(rebuilt, pandoc.Str(after)) end
-      para.content = rebuilt
-      newInlines = rebuilt
-      formlineChanged = true
-    end
-  end
-
-  local paraText = stringify(para)
-  local markers = {}
-  for m in paraText:gmatch('%{[^}]*style[^}]*%}') do table.insert(markers, m) end
-
-  -- If no markers, but we injected a formline, return the modified Para
-  if #markers == 0 then
-    if formlineChanged then
-      return pandoc.Para(para.content)
+local function handle_formline_inline(
+    el)
+    local out, changed =
+        replace_formline_inlines(
+            {el}, nil,
+            {inline=true})
+    if changed then
+        return out
     end
     return nil
-  end
-
-  local parsed = parse_style(markers[1]:gsub('^%{',''):gsub('%}$',''))
-  local newInlines = strip_markers_from_inlines(para.content, markers)
-  if #newInlines == 0 then return pandoc.Null() end
-
-  -- If image or float wrapper present, strip markers but do not style
-  if inline_has_image(para.content) or has_float_raw(para.content) then
-    return pandoc.Para(newInlines)
-  end
-
-  if not parsed or not next(parsed) then return pandoc.Para(newInlines) end
-
-  if FORMAT:match('html') then
-    local style = build_html_style(parsed)
-    local attr = pandoc.Attr('', {}, {})
-    if #style > 0 then attr.attributes['style'] = style end
-    return pandoc.Div({ pandoc.Para(newInlines) }, attr)
-  elseif FORMAT:match('latex') then
-    return wrap_latex(newInlines, parsed)
-  elseif FORMAT:match('docx') then
-    return wrap_docx(newInlines, parsed, markers)
-  else
-    return pandoc.Para(newInlines)
-  end
 end
 
-local function apply_facelift_to_header(header)
-  local textInitial = stringify(header)
-  local firstStyleMarker = textInitial:match('%{[^}]*style[^}]*%}')
-  local parentStyle = firstStyleMarker and parse_style(firstStyleMarker:gsub('^%{',''):gsub('%}$','')) or nil
-  -- Skip headers containing images; still strip markers
-  local function inline_has_image(inlines)
-    for _, el in ipairs(inlines) do
-      if el.t == 'Image' then return true end
-      if el.content and inline_has_image(el.content) then return true end
+function Pandoc(doc) return doc end
+
+local function wrap_latex(inlines,
+    spec)
+    local blocks, before, after =
+        {}, {}, {}
+    if spec.align == 'center' then
+        table.insert(before,
+            pandoc.RawBlock(
+                'latex',
+                '\n\\begin{center}'))
+        table.insert(after,
+            pandoc.RawBlock(
+                'latex',
+                '\n\\end{center}'))
+    elseif spec.align == 'right' then
+        table.insert(before,
+            pandoc.RawBlock(
+                'latex',
+                '\n\\begin{flushright}'))
+        table.insert(after,
+            pandoc.RawBlock(
+                'latex',
+                '\n\\end{flushright}'))
+    elseif spec.align == 'justify' then
+        table.insert(before,
+            pandoc.RawBlock(
+                'latex',
+                '\n\\begin{justify}'))
+        table.insert(after,
+            pandoc.RawBlock(
+                'latex',
+                '\n\\end{justify}'))
     end
-    return false
-  end
-
-  if #header.content == 0 then return nil end
-
-  -- Handle formline markers inside headers too
-  local newInlinesH, formlineChangedH = replace_formline_inlines(header.content, parentStyle)
-  header.content = newInlinesH
-
-  local text = stringify(header)
-  local markers = {}
-  for m in text:gmatch('%{[^}]*style[^}]*%}') do table.insert(markers, m) end
-  if #markers == 0 then
-    if formlineChangedH then
-      return pandoc.Header(header.level, newInlinesH, header.attr)
+    local applied =
+        pandoc.Plain(inlines)
+            .content
+    local sizePre, sizePost =
+        latex_size_wrappers(
+            spec.size)
+    if sizePre then
+        applied =
+            wrap_inline_latex(
+                applied, sizePre,
+                sizePost)
     end
-    return nil
-  end
-  local parsed = parse_style(markers[1]:gsub('^%{',''):gsub('%}$',''))
-  local newInlines = strip_markers_from_inlines(header.content, markers)
-  if #newInlines == 0 then return pandoc.Null() end
+    local lhPre, lhPost =
+        latex_lineheight_wrappers(
+            spec.lineheight)
+    if lhPre then
+        applied =
+            wrap_inline_latex(
+                applied, lhPre,
+                lhPost)
+    end
+    local colorHex =
+        normalize_color_hex(
+            spec.color)
+    if colorHex then
+        applied =
+            wrap_inline_latex(
+                applied,
+                '\\textcolor[HTML]{' ..
+                    colorHex ..
+                    '}{', '}')
+    end
+    if spec.weight == 'bold' then
+        applied =
+            wrap_inline_latex(
+                applied,
+                '\\textbf{', '}')
+    end
+    if spec.style == 'italic' then
+        applied =
+            wrap_inline_latex(
+                applied,
+                '\\textit{', '}')
+    end
+    local offsetPt =
+        offset_to_pt(
+            format_specific_offset(
+                spec))
+    if offsetPt then
+        offsetPt =
+            offsetPt *
+                effective_offset_scale(
+                    spec)
+    end
+    applied = raisebox_inline(
+        applied, offsetPt)
+    table.insert(blocks,
+        pandoc.Para(applied))
+    if #after > 0 then
+        local all = {}
+        for _, b in ipairs(before) do
+            table.insert(all, b)
+        end
+        for _, b in ipairs(blocks) do
+            table.insert(all, b)
+        end
+        for _, b in ipairs(after) do
+            table.insert(all, b)
+        end
+        return all
+    else
+        return blocks
+    end
+end
 
-  if inline_has_image(header.content) then
-    return pandoc.Header(header.level, newInlines, header.attr)
-  end
+local function wrap_docx(inlines,
+    spec, markers)
+    local alignMap =
+        {center='center',
+            right='right',
+            justify='both',
+            left='left'}
+    local jc = alignMap[spec.align]
 
-  if not parsed or not next(parsed) then return pandoc.Header(header.level, newInlines, header.attr) end
-  local markerId = markers[1]:match('#([%w_-]+)')
-  if markerId and (not header.identifier or header.identifier == '') then header.identifier = markerId end
+    local resolvedOffset =
+        format_specific_offset(spec)
+    local offsetPt =
+        resolvedOffset and
+            offset_to_pt(
+                resolvedOffset) or
+            nil
+    if offsetPt then
+        offsetPt =
+            offsetPt *
+                effective_offset_scale(
+                    spec)
+    end
 
-  if FORMAT:match('html') then
-    local style = build_html_style(parsed)
-    local attr = header.attr
-    if style and #style > 0 then attr.attributes['style'] = style end
-    return pandoc.Header(header.level, newInlines, attr)
-  elseif FORMAT:match('latex') then
-    local applied = newInlines
-    local sizePre, sizePost = latex_size_wrappers(parsed.size)
-    if sizePre then applied = wrap_inline_latex(applied, sizePre, sizePost) end
-    local colorHex = normalize_color_hex(parsed.color)
-    if colorHex then applied = wrap_inline_latex(applied, '\\textcolor[HTML]{'..colorHex..'}{', '}') end
-    if parsed.weight == 'bold' then applied = wrap_inline_latex(applied, '\\textbf{', '}') end
-    if parsed.style == 'italic' then applied = wrap_inline_latex(applied, '\\textit{', '}') end
-    return pandoc.Header(header.level, applied, header.attr)
-  elseif FORMAT:match('docx') then
-    return pandoc.Header(header.level, newInlines, header.attr)
-  else
-    return pandoc.Header(header.level, newInlines, header.attr)
-  end
+    local beforeTwips, afterTwips =
+        nil, nil
+
+    -- Compute run-level offset first so we can reuse the magnitude for spacing fallbacks
+    local offsetHp =
+        offsetPt and
+            math.floor(
+                (-offsetPt * 2) +
+                    0.5) or nil -- negative raises
+
+    if offsetPt then
+        if offsetPt < 0 then
+            -- Raise: attempt to spend paragraph top spacing by forcing w:before=0 (max lift limited by style’s existing before)
+            beforeTwips = 0
+        elseif offsetPt > 0 then
+            -- Lower: add before spacing to push the line down (larger scale for visibility)
+            beforeTwips =
+                math.floor(
+                    offsetPt * 40 +
+                        0.5)
+        end
+    end
+
+    local spacing =
+        docx_line_spacing(spec,
+            beforeTwips, afterTwips)
+
+    -- Fallback: if spacing is still nil but we computed a run offset, add before/after from offsetHp magnitude
+    if (not spacing) and offsetHp and
+        offsetHp ~= 0 then
+        local tw =
+            math.floor(
+                math.abs(offsetHp) *
+                    10 + 0.5) -- half-points to twips
+        local fb, fa = nil, nil
+        if offsetHp > 0 then
+            fb = tw -- offsetHp>0 means raise; add before to lift relative to following content
+        else
+            fa = tw -- negative offsetHp lowers
+        end
+        spacing =
+            docx_line_spacing(spec,
+                fb, fa) or spacing
+    end
+
+    local rProps = {}
+    local hp = to_half_points(
+        spec.size)
+    if spec.font then
+        local f =
+            escape_xml(spec.font)
+        table.insert(rProps,
+            string.format(
+                '<w:rFonts w:ascii="%s" w:hAnsi="%s"/>',
+                f, f))
+    end
+    if hp then
+        table.insert(rProps,
+            string.format(
+                '<w:sz w:val="%d"/>',
+                hp))
+        table.insert(rProps,
+            string.format(
+                '<w:szCs w:val="%d"/>',
+                hp))
+    end
+    if offsetHp then
+        table.insert(rProps,
+            string.format(
+                '<w:position w:val="%d"/>',
+                offsetHp))
+    end
+    local colorHex =
+        normalize_color_hex(
+            spec.color)
+    if colorHex then
+        table.insert(rProps,
+            string.format(
+                '<w:color w:val="%s"/>',
+                colorHex))
+    end
+    if spec.weight == 'bold' then
+        table.insert(rProps,
+            '<w:b/>')
+    end
+    if spec.style == 'italic' then
+        table.insert(rProps,
+            '<w:i/>')
+    end
+
+    local pPrParts = {}
+    if jc then
+        table.insert(pPrParts,
+            string.format(
+                '<w:jc w:val="%s"/>',
+                jc))
+    end
+    if spacing then
+        table.insert(pPrParts,
+            spacing)
+    end
+    local pPr = (#pPrParts > 0) and
+                    ('<w:pPr>' ..
+                        table.concat(
+                pPrParts) ..
+                        '</w:pPr>') or
+                    ''
+    local baseRPr =
+        #rProps > 0 and
+            ('<w:rPr>' ..
+                table.concat(rProps) ..
+                '</w:rPr>') or ''
+
+    local function build_rpr(
+        addBold, addItalic)
+        if baseRPr == '' and
+            not addBold and
+            not addItalic then
+            return ''
+        end
+        local props = {}
+        if baseRPr ~= '' then
+            table.insert(props,
+                baseRPr:match(
+                    '<w:rPr>(.*)</w:rPr>') or
+                    '')
+        end
+        if addBold and
+            not baseRPr:match(
+                '<w:b') then
+            table.insert(props,
+                '<w:b/>')
+        end
+        if addItalic and
+            not baseRPr:match(
+                '<w:i') then
+            table.insert(props,
+                '<w:i/>')
+        end
+        return '<w:rPr>' ..
+                   table.concat(
+                props) ..
+                   '</w:rPr>'
+    end
+
+    local function render_inlines(
+        list, bold, italic)
+        local pieces = {}
+        for _, itm in ipairs(list) do
+            if itm.t == 'Str' then
+                local t = itm.text
+                if t and #t > 0 then
+                    local rpr =
+                        build_rpr(
+                            bold,
+                            italic) or
+                            ''
+                    table.insert(
+                        pieces,
+                        string.format(
+                            '<w:r>%s<w:t xml:space="preserve">%s</w:t></w:r>',
+                            rpr or
+                                '',
+                            escape_xml(
+                                t)))
+                end
+            elseif itm.t == 'Space' then
+                local rpr =
+                    build_rpr(bold,
+                        italic) or
+                        ''
+                table.insert(
+                    pieces,
+                    string.format(
+                        '<w:r>%s<w:t xml:space="preserve">%s</w:t></w:r>',
+                        rpr or '',
+                        ' '))
+            elseif itm.t ==
+                'SoftBreak' or
+                itm.t ==
+                'LineBreak' then
+                table.insert(
+                    pieces,
+                    '<w:br/>')
+            elseif itm.t == 'Emph' then
+                table.insert(
+                    pieces,
+                    render_inlines(
+                        itm.content or
+                            itm.c or
+                            {},
+                        bold, true))
+            elseif itm.t ==
+                'Strong' then
+                table.insert(
+                    pieces,
+                    render_inlines(
+                        itm.content or
+                            itm.c or
+                            {},
+                        true,
+                        italic))
+            elseif itm.t == 'Code' then
+                local rpr =
+                    build_rpr(bold,
+                        italic) or
+                        ''
+                table.insert(
+                    pieces,
+                    string.format(
+                        '<w:r>%s<w:t xml:space="preserve">%s</w:t></w:r>',
+                        rpr or '',
+                        escape_xml(
+                            itm.text or
+                                '')))
+            elseif itm.t ==
+                'RawInline' and
+                itm.format and
+                itm.format:match(
+                    'openxml') then
+                table.insert(
+                    pieces,
+                    itm.text or
+                        itm.c or '')
+            end
+        end
+        return table.concat(pieces)
+    end
+
+    local runXml =
+        render_inlines(inlines,
+            false, false)
+
+    local blocks = {}
+    if rPr ~= '' or pPr ~= '' then
+        local raw =
+            string.format(
+                '<w:p>%s%s</w:p>',
+                pPr, runXml)
+        table.insert(blocks,
+            pandoc.RawBlock(
+                'openxml', raw))
+    else
+        table.insert(blocks,
+            pandoc.Para(inlines))
+    end
+
+    if #blocks == 1 then
+        return blocks[1]
+    else
+        return blocks
+    end
+end
+
+local function is_standalone_formline(
+    txt)
+    if not txt then
+        return false
+    end
+    local stripped =
+        txt:gsub('%s+', '')
+    return stripped:match(
+        '^{formline[^}]*}$') ~= nil
+end
+
+local function apply_facelift_to_para(
+    para)
+    -- Pre-parse style marker (if any) to propagate lineheight to formlines
+    local paraTextInitial =
+        stringify(para)
+    local firstStyleMarker =
+        paraTextInitial:match(
+            '%{[^}]*style[^}]*%}')
+    local parentStyle =
+        firstStyleMarker and
+            parse_style(
+                firstStyleMarker:gsub(
+                    '^%{', '')
+                    :gsub('%}$', '')) or
+            nil
+    local standaloneFormline =
+        is_standalone_formline(
+            paraTextInitial)
+    -- Helpers to detect images and float wrappers
+    local function inline_has_image(
+        inlines)
+        for _, el in
+            ipairs(inlines) do
+            if el.t == 'Image' then
+                return true
+            end
+            if el.content and
+                inline_has_image(
+                    el.content) then
+                return true
+            end
+        end
+        return false
+    end
+    local function has_float_raw(
+        blocks)
+        local function is_floatish(
+            raw)
+            if not raw.text then
+                return false
+            end
+            return
+                raw.text:match(
+                    'wrapfigure') or
+                    raw.text:match(
+                        'w:framePr')
+        end
+        for _, el in ipairs(blocks) do
+            if el.t == 'RawBlock' and
+                (el.format:match(
+                    'latex') or
+                    el.format:match(
+                        'tex') or
+                    el.format:match(
+                        'openxml')) and
+                is_floatish(el) then
+                return true
+            end
+            if el.t == 'RawInline' and
+                (el.format:match(
+                    'latex') or
+                    el.format:match(
+                        'tex') or
+                    el.format:match(
+                        'openxml')) and
+                is_floatish(el) then
+                return true
+            end
+        end
+        return false
+    end
+
+    if #para.content == 0 then
+        return nil
+    end
+
+    -- Handle formline markers in-place before styling
+    local newInlines,
+        formlineChanged =
+        replace_formline_inlines(
+            para.content,
+            parentStyle,
+            {inline=not standaloneFormline})
+    para.content = newInlines
+
+    -- Fallback: if no inline replacement, try string-level split to catch fragmented tokens
+    if not formlineChanged then
+        local txt = stringify(para)
+        local s, e, body =
+            txt:find(
+                '{%s*formline([^}]*)}')
+        if s then
+            local before =
+                txt:sub(1, s - 1)
+            local after =
+                txt:sub(e + 1)
+            local spec =
+                formline_spec_from_marker(
+                    '{formline' ..
+                        (body or '') ..
+                        '}',
+                    parentStyle)
+
+            local rebuilt = {}
+            if #before > 0 then
+                table.insert(
+                    rebuilt,
+                    pandoc.Str(
+                        before))
+            end
+            local emitted
+            if FORMAT:match('html') then
+                emitted =
+                    formline_html(
+                        spec,
+                        {inline=not standaloneFormline})
+            elseif FORMAT:match(
+                'latex') or
+                FORMAT:match('pdf') then
+                emitted =
+                    formline_latex(
+                        spec,
+                        {inline=not standaloneFormline})
+            elseif FORMAT:match(
+                'docx') then
+                emitted =
+                    formline_docx(
+                        spec,
+                        {inline=not standaloneFormline})
+            else
+                emitted =
+                    pandoc.Str(
+                        string.rep(
+                            '—',
+                            6))
+            end
+            table.insert(rebuilt,
+                emitted)
+            if #after > 0 then
+                table.insert(
+                    rebuilt,
+                    pandoc.Str(
+                        after))
+            end
+            para.content = rebuilt
+            newInlines = rebuilt
+            formlineChanged = true
+        end
+    end
+
+    local paraText =
+        stringify(para)
+    local markers = {}
+    for m in paraText:gmatch(
+        '%{[^}]*style[^}]*%}') do
+        table.insert(markers, m)
+    end
+
+    -- If no markers, but we injected a formline, return the modified Para
+    if #markers == 0 then
+        if formlineChanged then
+            return
+                pandoc.Para(
+                    para.content)
+        end
+        return nil
+    end
+
+    local parsed =
+        parse_style(
+            markers[1]:gsub('^%{',
+                ''):gsub('%}$', ''))
+    local newInlines =
+        strip_markers_from_inlines(
+            para.content, markers)
+    if #newInlines == 0 then
+        return pandoc.Null()
+    end
+
+    -- If image or float wrapper present, strip markers but do not style
+    if inline_has_image(
+        para.content) or
+        has_float_raw(para.content) then
+        return pandoc.Para(
+            newInlines)
+    end
+
+    if not parsed or
+        not next(parsed) then
+        return pandoc.Para(
+            newInlines)
+    end
+
+    if FORMAT:match('html') then
+        local style =
+            build_html_style(parsed)
+        local attr =
+            pandoc.Attr('', {}, {})
+        if #style > 0 then
+            attr.attributes['style'] =
+                style
+        end
+        return pandoc.Div(
+            {pandoc.Para(newInlines)},
+            attr)
+    elseif FORMAT:match('latex') then
+        return wrap_latex(
+            newInlines, parsed)
+    elseif FORMAT:match('docx') then
+        return wrap_docx(
+            newInlines, parsed,
+            markers)
+    else
+        return pandoc.Para(
+            newInlines)
+    end
+end
+
+local function apply_facelift_to_header(
+    header)
+    local textInitial =
+        stringify(header)
+    local firstStyleMarker =
+        textInitial:match(
+            '%{[^}]*style[^}]*%}')
+    local parentStyle =
+        firstStyleMarker and
+            parse_style(
+                firstStyleMarker:gsub(
+                    '^%{', '')
+                    :gsub('%}$', '')) or
+            nil
+    local standaloneFormline =
+        is_standalone_formline(
+            textInitial)
+    -- Skip headers containing images; still strip markers
+    local function inline_has_image(
+        inlines)
+        for _, el in
+            ipairs(inlines) do
+            if el.t == 'Image' then
+                return true
+            end
+            if el.content and
+                inline_has_image(
+                    el.content) then
+                return true
+            end
+        end
+        return false
+    end
+
+    if #header.content == 0 then
+        return nil
+    end
+
+    -- Handle formline markers inside headers too
+    local newInlinesH,
+        formlineChangedH =
+        replace_formline_inlines(
+            header.content,
+            parentStyle,
+            {inline=not standaloneFormline})
+    header.content = newInlinesH
+
+    local text = stringify(header)
+    local markers = {}
+    for m in text:gmatch(
+        '%{[^}]*style[^}]*%}') do
+        table.insert(markers, m)
+    end
+    if #markers == 0 then
+        if formlineChangedH then
+            return
+                pandoc.Header(
+                    header.level,
+                    newInlinesH,
+                    header.attr)
+        end
+        return nil
+    end
+    local parsed =
+        parse_style(
+            markers[1]:gsub('^%{',
+                ''):gsub('%}$', ''))
+    local newInlines =
+        strip_markers_from_inlines(
+            header.content, markers)
+    if #newInlines == 0 then
+        return pandoc.Null()
+    end
+
+    if inline_has_image(
+        header.content) then
+        return pandoc.Header(
+            header.level,
+            newInlines, header.attr)
+    end
+
+    if not parsed or
+        not next(parsed) then
+        return pandoc.Header(
+            header.level,
+            newInlines, header.attr)
+    end
+    local markerId =
+        markers[1]:match(
+            '#([%w_-]+)')
+    if markerId and
+        (not header.identifier or
+            header.identifier == '') then
+        header.identifier =
+            markerId
+    end
+
+    if FORMAT:match('html') then
+        local style =
+            build_html_style(parsed)
+        local attr = header.attr
+        if style and #style > 0 then
+            attr.attributes['style'] =
+                style
+        end
+        return pandoc.Header(
+            header.level,
+            newInlines, attr)
+    elseif FORMAT:match('latex') then
+        local applied = newInlines
+        local sizePre, sizePost =
+            latex_size_wrappers(
+                parsed.size)
+        if sizePre then
+            applied =
+                wrap_inline_latex(
+                    applied,
+                    sizePre,
+                    sizePost)
+        end
+        local colorHex =
+            normalize_color_hex(
+                parsed.color)
+        if colorHex then
+            applied =
+                wrap_inline_latex(
+                    applied,
+                    '\\textcolor[HTML]{' ..
+                        colorHex ..
+                        '}{', '}')
+        end
+        if parsed.weight == 'bold' then
+            applied =
+                wrap_inline_latex(
+                    applied,
+                    '\\textbf{',
+                    '}')
+        end
+        if parsed.style == 'italic' then
+            applied =
+                wrap_inline_latex(
+                    applied,
+                    '\\textit{',
+                    '}')
+        end
+        local offsetPt =
+            offset_to_pt(
+                parsed.offset)
+        if offsetPt then
+            offsetPt =
+                offsetPt *
+                    effective_offset_scale(
+                        parsed)
+        end
+        applied =
+            raisebox_inline(
+                applied, offsetPt)
+        return pandoc.Header(
+            header.level, applied,
+            header.attr)
+    elseif FORMAT:match('docx') then
+        return pandoc.Header(
+            header.level,
+            newInlines, header.attr)
+    else
+        return pandoc.Header(
+            header.level,
+            newInlines, header.attr)
+    end
 end
 
 function Para(para)
-  local styled = apply_facelift_to_para(para)
-  if styled then return styled end
-  return nil
+    local styled =
+        apply_facelift_to_para(para)
+    if styled then
+        return styled
+    end
+    return nil
 end
 
 function Plain(el)
-  local styled = apply_facelift_to_para(pandoc.Para(el.content))
-  if styled then return styled end
-  return nil
+    local styled =
+        apply_facelift_to_para(
+            pandoc.Para(el.content))
+    if styled then
+        return styled
+    end
+    return nil
 end
 
-return {
-  { Para = Para, Plain = Plain, Header = apply_facelift_to_header, Str = handle_formline_inline, RawInline = handle_formline_inline }
-}
+return {{Para=Para, Plain=Plain,
+    Header=apply_facelift_to_header,
+    Str=handle_formline_inline,
+    RawInline=handle_formline_inline}}
 

@@ -7173,7 +7173,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             const matchLen = matchText.length;
                             const styleBody = styleMatch[1] || '';
 
-                            const allowedKeys = new Set(['align', 'size', 'weight', 'style', 'font', 'color', 'lineheight']);
+                            const allowedKeys = new Set(['align', 'size', 'weight', 'style', 'font', 'color', 'lineheight', 'offset']);
+                            const isFormatOverride = (k) => /^(html|pdf|docx)\.(align|size|weight|style|font|color|lineheight|offset)$/.test(k);
                             const problems = [];
                             const rawParts = styleBody.split(/;|\s+/).map(p => p.trim()).filter(p => p.length > 0);
                             rawParts.forEach(part => {
@@ -7188,7 +7189,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                     problems.push('Empty style key');
                                     return;
                                 }
-                                if (!allowedKeys.has(key)) {
+                                if (!allowedKeys.has(key) && !isFormatOverride(key)) {
                                     problems.push(`Unknown style key "${key}"`);
                                 }
                                 if (!val) {

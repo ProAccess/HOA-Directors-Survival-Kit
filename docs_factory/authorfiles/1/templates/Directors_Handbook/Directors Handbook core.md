@@ -1415,13 +1415,15 @@ We use this form to notify homeowners about apparent violations of all other typ
 
 As described on the enforcement flowchart, if this form is ignored or if an owner still does not comply after receiving it, we send it out a second time. When used as the second notice, we mark the notice (anywhere) as “2nd notice” as a reminder that the matter will be followed-through. We don’t have a “second notice” check-off box on the form because we don’t wish to telegraph to the recipient with the first notice that he or she needn’t comply quickly because yet another notice will follow.
 
-___  
+___
 
-![](images-md/Example-sticker-200.png){width=80px position=float-right adjust_frame_ht=4}\  
+![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
 
-**{formal_name}**{style align=center size=1.2em}
+**{formal_name}** {style align=center size=1.2em color=#1e3a5f}
 
-{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + "; " + mg_address1 + "; " + ifThen(valueExists(mg_address2), mg_address2 + "; ") + mg_city + ", " + mg_state + " " + mg_zip + "\n" + mg_email, address1 + "; " + ifThen(valueExists(address2), address2 + "; " + city + ", " + state + " " + zip))}{style align=center}
+{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + "; " + mg_address1 + "; " + ifThen(valueExists(mg_address2), mg_address2 + "; ") + mg_city + ", " + mg_state + " " + mg_zip, address1 + "; " + ifThen(valueExists(address2), address2 + "; " + city + ", " + state + " " + zip))}{style  color=#1e3a5f size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+
+<br>
 
 ***Request to correct condition*** 
 
