@@ -896,6 +896,33 @@ $endif$
 % Heading color support (use heading-color from YAML if provided)
 $if(heading-color)$
 \definecolor{headingcolor}{HTML}{$heading-color$}
+\colorlet{link-color}{headingcolor}
+\colorlet{url-color}{headingcolor}
+\colorlet{cite-color}{headingcolor!85!black}
+\colorlet{listing-keyword}{headingcolor}
+\colorlet{listing-keyword-2}{headingcolor!85!black}
+\colorlet{listing-keyword-3}{headingcolor!70!black}
+\colorlet{listing-string}{headingcolor!50!black}
+\colorlet{listing-comment}{headingcolor!35!black}
+\colorlet{blockquote-border}{headingcolor}
+\colorlet{blockquote-text}{headingcolor!40!black}
+\addtokomafont{section}{\color{headingcolor}}
+\addtokomafont{subsection}{\color{headingcolor}}
+\addtokomafont{subsubsection}{\color{headingcolor}}
+\renewcommand{\contentsname}{\textcolor{headingcolor}{Contents}}
+\renewcommand{\cftsecfont}{\color{headingcolor}\bfseries}
+\renewcommand{\cftsecpagefont}{\color{headingcolor}}
+\renewcommand{\cfttoctitlefont}{\color{headingcolor}\Huge\bfseries}
+\renewcommand{\cftfigfont}{\color{headingcolor}}
+\renewcommand{\cftfigpagefont}{\color{headingcolor}}
+\renewcommand{\cfttabfont}{\color{headingcolor}}
+\renewcommand{\cfttabpagefont}{\color{headingcolor}}
+\hypersetup{linkcolor=link-color,urlcolor=url-color,citecolor=cite-color}
+$endif$
+
+% Heading color support (use heading-color from YAML if provided)
+$if(heading-color)$
+\definecolor{headingcolor}{HTML}{$heading-color$}
 \addtokomafont{section}{\color{headingcolor}}
 \addtokomafont{subsection}{\color{headingcolor}}
 \addtokomafont{subsubsection}{\color{headingcolor}}
@@ -1008,7 +1035,11 @@ $include-before$
 $endfor$
 $if(toc)$
 $if(toc-title)$
+$if(heading-color)$
+\renewcommand*\contentsname{\textcolor{headingcolor}{$toc-title$}}
+$else$
 \renewcommand*\contentsname{$toc-title$}
+$endif$
 $endif$
 $if(beamer)$
 \begin{frame}[allowframebreaks]

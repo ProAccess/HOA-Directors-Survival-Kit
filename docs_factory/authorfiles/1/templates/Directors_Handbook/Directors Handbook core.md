@@ -4,21 +4,21 @@
 
 \newpage
 
-## {formal_name}
+# {formal_name}
 
-### You are an author of this handbook
+## You are an author of this handbook
 
 This is a living document. So that we can build upon what we’ve learned rather than keep reinventing the wheel, as a Board member you are encouraged to write-in additions and changes as you learn new lessons. Periodically, please give a copy of your suggested changes to the President or other designated editor for consideration of integrating into an updated version of this document. Text for this handbook is in a computer file so is easily changed.
 
-### You are responsible for maintaining your Director’s Binder
+## You are responsible for maintaining your Director’s Binder
 
 While serving on the Board, please place final versions of policies and important resolutions into the *Policies* section after they are passed to ensure they become part of our permanent record and observed by future Boards. Please, *do not* file other documents of a transient nature into the binder, such as minutes, agendas or manager’s reports; our {ifThen(!hasText(mg_type, "self"), "Secretary and " + mg_reference + " keep", "Secretary keeps")} sets of those records.
 
-### Please return it when you leave the Board
+## Please return it when you leave the Board
 
 Please keep your Director’s binder in good order and return it to the President or Secretary when you retire from the Board for use by a future director.
 
-### Why it’s important that you read this
+## Why it’s important that you read this
 
 ![](images-md/Kit case 750 transparent.png){width=40% position=float-right cap_text_style=italic}
 
@@ -26,7 +26,7 @@ Every successful business has documented policies, guidelines, rules and procedu
 
 As with any business, there are many disciplines involved in running a community association, including project management, accounting, construction, horticulture, pest control, government and law. A spectrum of skills is needed — in planning, problem-solving, facilitating, organizing, delegating and motivating, diplomacy, human resources, negotiating and many others. Therefore, this Directors’ Handbook is not intended to be a comprehensive, *everything you need to know* source for successfully managing an association. What it *does* do is provide a cursory, practical orientation for directors and a framework for applying required disciplines and skills.
 
-### Keeping up with industry developments
+## Keeping up with industry developments
 
 ![Keeping apprised of developments in the industry via membership in a CID educational organization like this is essential for director fiduciaries.]({edu_org_logo}){position=float-right width=35% cap_text_style=italic}
 Membership in an educational organization serving our common interest development industry is essential. Without that, you and other directors may never be aware of changing legal and HOA industry landscape. Such membership includes a subscription to articles, invitations to seminars and events, and access to a spectrum of publications on specific aspects of community association management. {ifThen(valueExists(edu_org_abbrev), "Examples of such organizations include the highly respected " + edu_org_abbrev + ", (" + edu_org + "). There may be other, similar organizations in your area.")} 
@@ -35,15 +35,15 @@ Support such organizations provide are essential for fiduciaries like yourself, 
 
 A tabbed section is included in this Director’s Binder for such material, entitled *CID/HOA Industry.*
 
-### Conflicts in authority
+## Conflicts in authority
 
 The contents of this document are subordinate to the {docs_abbrev} ({docs_name} ), Bylaws and other governing documents of {formal_name} and codes and ordinances of the City of {city} and laws of the State of {state}. Any inconsistencies between this document and those authorities defer to the latter. Because laws may change, we should have this handbook reviewed every two-to-four years by our attorney or whenever we plan a substantive change.
 
-### Important notice of reliance
+## Important notice of reliance
 
 This handbook and these materials are intended to provide benefits of experience of current and former Board and committee members of {assn_name} and other organizations, as lay participants in community association management. No such contributor has acted in a legal, accounting, or other professional capacity in providing material. Such professionals should be consulted in the normal course of operating our association and we were advised to do so before publishing this handbook.
 
-### Acknowledgments
+## Acknowledgments
 
 This document was the product of countless hours of meetings, research, writing and review by people with many years of experience in common interest management, including some of your neighbors.
 
@@ -55,7 +55,7 @@ Written by George Markle, [include names of additional contributors from your co
 
 \newpage
 
-## Welcome to our Board of Directors
+# Welcome to our Board of Directors
 
 You are about to have a remarkable experience — with opportunities to affect your community in important ways and substantially influence the quality of life at {assn_name}. And you will learn many new things about managing a business, bookkeeping and financial statements, construction, painting, roofing, plumbing, lighting, horticulture, diplomacy, negotiating, dispute resolution, publicity, organizing, delegating, motivating, problem solving, facilitating, …take a breath, there’s more! …regulations, statutes, case law, bits of administrative law relating to common interest developments, local ordinances and how they affect our neighborhood, working with City of {city} officials and, perhaps, other neighborhood associations, projects tracking, planning and management techniques and a host of other areas. It’ll be an adventure you will never forget.
 
@@ -64,7 +64,7 @@ If you have never before served in *public office,* after a term on our Board yo
 
 Experiencing the *adventure* with other Board members will evolve relationships with them not unlike that of a family. You will share the mix of successes and conflicts, personal and collective victories and defeats in dealing with a spectrum of issues — some challenging, some trivial and quite humorous. In the end, the best memories will remain with you, as will new acquaintances and friendships you will treasure as long as you live at {assn_name}.
 
-### Getting started
+## Getting started
 
 Shortly after becoming a Board member you received this Director’s Binder containing these sections:
 
@@ -97,17 +97,17 @@ Review each issue of the {ifThen(valueExists(edu_org_abbrev), edu_org_abbrev + "
 
 Also very helpful is attending at least one program or seminar. These are held periodically and announced via their website and publication. Attending one will really open your eyes to the complexity of good HOA management. Even the most experienced Board members will be impressed with the volume of information they still don’t know. You will get a lot of practical *how-to* knowledge you can immediately apply to our management.
 
-## Our mission
+# Our mission
 
 {formal_name} is a business, recognized by the State of {state} as a *Non-Profit {ifThen(state === "California", "Mutual Benefit Corporation", "organization")}.* As with any business, we have a stated mission: *to preserve, protect and enhance our investment.*
 
 The value of our investment — the most significant component of which is our *property values*  — is determined and impacted by many internal and external factors. We can manage most of the internal factors and can even influence many of the external ones.
 
-### Managing internal factors
+## Managing internal factors
 
 We spend most of our time managing the internal factors: our assets and living environment.
 
-#### Managing our assets
+### Managing our assets
 
 Our assets include physical assets like {ifThen(valueExists(streets), pluralize(streets, "street") + ", ")} {ifThen(valueExists(streets), " curbs, ") + "sidewalks, "}{conditionalPlural(driveways, 2, "driveway", ", ")}{conditionalPlural(parking_lots, 2, "parking area", ", ")}{ifThen(assn_type !== "Planned Development", "buildings, ")}{conditionalPlural(pools, 2, "pool", ", ")}{conditionalPlural(tennis_courts, 2, "tennis court", ", ")}{conditionalPlural(hot_tubs, 2, "hot tub", ", ")}{conditionalPlural(clubhouses > 0, 2, clubhouse_ref, ", ")}exterior lighting, children’s play equipment, trees and landscaping and other physical assets. Assets also include operating and reserve funds in bank savings and checking accounts and in Certificates of Deposit (CD’s).
 
@@ -117,7 +117,7 @@ To help us *keep score* in managing our assets, we use a budget to track income 
 
 At each Board meeting, we make decisions affecting maintenance of physical assets such as painting, sealing, cleaning, repairs and landscape maintenance. We also decide about funds transfers and CD investments and terms. To help us to stay on track, we review our financial condition; we look at our latest income statement, which describes our income and expenses, and our balance sheet, which describes the state of our assets and liabilities. Our treasurer {ifThen(!hasText(mg_type, "self"), "or " + mg_reference, "")} reports on our condition described in those financial documents relative to our budget.
 
-#### Managing our living environment
+### Managing our living environment
 
 At meetings we also manage issues relating to our living environment, such as rules, architectural controls, and social events.
 
@@ -128,32 +128,32 @@ We have a class of rules relating to architectural control that protect us from 
 ![Neighborhood events provide numerous benefits!](images-md/neighborhood-picnic.png){position=float-right width=45%}
 Occasional social events, such as a summer picnic, holiday social, and the social we have following our Annual Meeting, provide a number of dividends. Homeowners tend to feel more responsible to neighbors they have met and know personally. This may mean fewer conflicts and more cooperation — neighbor-to-neighbor and neighbor-to-association. Knowing each other also helps us to be aware of good candidates to tap for future Boards, committees and special projects.
 
-### Managing external factors
+## Managing external factors
 
 As a Board member, please keep your eyes and ears open for issues outside of our development that may affect our property values and alert other Board members so that we can consider participation. Occasionally, we even ally ourselves with one or more neighboring homeowners associations to combine our numbers and amplify our influence with the City or other authority. Keep an eye on city council agenda items that might affect your association.
 
 We can also affect our legal environment. By supporting HOA educational organizations {ifThen(valueExists(edu_org_abbrev),  "such as " + edu_org_abbrev + " (" + edu_org + ")", "in our area,")}, we can influence laws affecting us. And interested volunteers may contact our elected representatives about pending legislation that would us.
 
-## The environment
+# The environment
 
 As a member of our Board of Directors you will operate in a complex and interesting environment with business, legal, political and social aspects.
 
-### The business environment
+## The business environment
 
 Unlike most other businesses, few HOA Board and Committee members are experienced business managers. Therefore, there can be a tendency for new directors to manage our collective affairs as they manage their personal affairs. But the variety and complexity and nature of issues are different and the legal environment and fiduciary responsibilities require a very different approach.
 
 As a business, we are expected to apply generally accepted business practices and to comply with accepted standards and practices of the common interest community association management field. Having at least one or more members with business management experience and demonstrated skills on our Board can help greatly. Learning about managing a homeowners association by reading your {ifThen(valueExists(edu_org_abbrev),  edu_org_abbrev, "HOA industry")} periodicals will also be of great help.
 
-### The legal environment
+## The legal environment
 
-#### We are not a *neighborhood club*
+### We are not a *neighborhood club*
 
 ![HOAs are highly regulated.](images-md/hammer-and-gavel-600.jpg){width=35% position=float-left cap_text_style=italic}
 Our Board is not simply a group of neighbors getting together to make decisions about their neighborhood as neighbors sometimes do in a social context. A homeowners association is a legal construct and almost everything we do as a Board is driven by or affected by our Bylaws, {docs_abbrev}, rules, policies, {state} statutes, case law and recognized standards and practices of the common interest community association management industry.
 
 Inherent in our roles as directors is the reconciling of the familiar social context of friendships with neighbors, with the less familiar requirements of our duties to uniformly apply rules, standards and prescribed procedures that affect our neighbors. Some methods we use to do this are described below under *The Social Environment*.
 
-#### We’re a hybrid of both a *Government* and a *Corporation*
+### We’re a hybrid of both a *Government* and a *Corporation*
 
 There are important differences between how we may operate vs. the way many other types of businesses may operate.
 
@@ -162,7 +162,7 @@ There are important differences between how we may operate vs. the way many othe
 
 Our business/government hybrid manifests a complex environment, making a relationship with an attorney specializing in common interest law particularly important.
 
-#### You are now a fiduciary
+### You are now a fiduciary
 
 When we become Board members, we acquire the responsibilities described in {ifThen(state === "California", "California Corporations Code for directors of a non-profit mutual benefit corporation.", state + " Corporations Code for directors.")} This means that we are obligated to duties it imposes as well as those of our {docs_abbrev} and Bylaws and rules and architectural controls—or incur liabilities if we do not. If we’ve been too casual about adherence or enforcement, we may find ourselves on the losing end of a lawsuit—or barred from enforcement through estoppel (by previous neglect of proper enforcement). And if we lose enforcement remedies we are charged with protecting, we could be sued for that too.
 
@@ -172,13 +172,13 @@ Being fiduciaries means we must remain focused on serving the interests of all h
 
 As fiduciaries, we also have a duty to exercise *due diligence* in the conduct of our members’ business. This means we are not allowed to treat our collective business as casually as some of us may conduct our personal business. We must exercise good care, as a reasonable person would in protecting others’ interests, applying generally accepted standards and practices of prudent business management.
 
-#### You are obligated to study and investigate to ensure decisions are informed
+### You are obligated to study and investigate to ensure decisions are informed
 
 Making important decisions based simply upon impressions, intuition or personal sensibilities or values is insufficient. {ifThen(state == "California", "California Corporations Code Section 7231 mandates d", "D")}irectors must demonstrate *due diligence* through reasonable investigation in their decision making. Failure to do so may expose a director to personal liability.
 
 When dealing with an issue we are unfamiliar with, we may find among our own members those with particular education or experience in business management, accounting, construction, employee supervision or other relevant discipline. We can demonstrate exercise of due diligence by relying upon advice from a committee comprised of such individuals or by consulting with an appropriate professional, such as an attorney, accountant or construction expert.
 
-#### You are obligated to inform yourself of our documents and applicable laws
+### You are obligated to inform yourself of our documents and applicable laws
 
 Failure to meet any of our obligations may get us into trouble. Lawsuits are not uncommon in homeowners associations, particularly if poorly run or neglected. We do carry liability insurance for board members but a suit may impact premiums and be quite costly in other ways, and there are exclusions in our policy.
 
@@ -188,9 +188,9 @@ Occasionally, there may be uncertainty about the treatment of a significant lega
 
 The Board should ensure it has money budgeted for such conferences. It may be listed in the budget as *Legal Services* or simply as *Professional Services*.
 
-### The social environment
+## The social environment
 
-#### The mini-government dilemma
+### The mini-government dilemma
 
 As discussed above, some homeowners may imagine the Board to be simply neighbors meeting somewhat informally to resolve problems and deal with common issues, arriving at a consensus of what seems fair in our customary democratic style. Unfortunately, this misconception sometimes results in misunderstandings between Boards and homeowners regarding directors’ obligations for uniform enforcement. So enforcing rules compliance by neighbors and friends can seem extremely awkward. We have these means of dealing with this:
 
@@ -199,7 +199,7 @@ As discussed above, some homeowners may imagine the Board to be simply neighbors
 {ifThen(!hasText(mg_type, "self"), "- administrative insulation")}
 - participation
 
-#### Fairness
+### Fairness
 
 Board members must always remain sensitive to issues of fairness — in a legal sense, political sense and social sense.
 
@@ -213,7 +213,7 @@ Our homeowners had to prove a track record of responsibility in order to purchas
 
 *Socially*, as Board members we should create rules, procedures and policies that we, personally, can accept as being fair — as shaping the kind of environment in which we would choose to live as individuals while remaining true to our collective obligations.
 
-#### Education
+### Education
 
 Every Board occasionally encounters a resident who became very upset with Board members about a Board decision or notice to abide by a rule, imagining that his or her rights are being violated. The individual’s wrath may be expressed at a meeting or in a threatening letter, perhaps one written by an attorney. It can be frustrating trying to deal constructively with homeowners uninformed of their rights and obligations, or a renter who believes the Association has neither the duty nor right to do what it is doing.
 
@@ -235,7 +235,7 @@ Our newsletter and our website are our principal means for this. They are the fa
 
 {ifThen(!hasText(mg_type, "self"), "#### Administrative insulation\n\nWe have some degree of insulation through our professional " + mg_reference + ". Having a " + mg_ref + ", the Board can concentrate objectively on the rules, standards and policies, while the " + mg_ref + " has the administrative duties, sending notices and contacting homeowners for most violations. A good " + mg_reference + " will also have diplomatic skills to resolve problems amicably and without further involvement by the Board.")}
 
-#### Participation
+### Participation
 
 - Getting members to participate means getting them to attend meetings, to volunteer for projects, to join a committee or run for the Board. Homeowner participation has many benefits:
 - By becoming involved and being recognized and reinforced for that participation, a homeowner will feel more a part of the association. Seeing first-hand how and why our association operates as it does makes misunderstandings less likely.
@@ -248,9 +248,9 @@ As a director, and even after your term is over, it is important to keep promoti
 
 Recognition and Thanks are the only currencies we have. *Ensure plenty is paid.* Traditionally, at our Annual Meeting we have presented a modest award, perhaps a plaque or framed certificate of appreciation or gift certificate to a nice restaurant to retiring Board or committee members and to volunteers with notable contributions. Such tangible reminders memorialize individuals’ contributions (upon which we greatly depend) and may encourage future participation as well.
 
-## Learning the Board
+# Learning the Board
 
-### Preparing to serve on the Board
+## Preparing to serve on the Board
 
 Although makeup of our Board and committees may change somewhat after every year’s {month_annual_meeting} election, our Association’s business is ongoing. Projects are in various stages of progress. New directors should be prepared to take up business initiated by previous participants and departing Board members must plan for continuity when they themselves leave.
 
@@ -260,9 +260,9 @@ For one to be a productive Board member from the outset, one should
 - review the Board minutes for the previous year.
 - attend at least a couple of neighborhood walk-throughs. (Ask the President about the schedule of walk-throughs.) You will learn more about the physical assets that you will be responsible for managing.
 
-### Board meetings
+## Board meetings
 
-#### Prepare
+### Prepare
 
 Before coming to a meeting, review any information you’ve received since the previous meeting. You should be ready to approve minutes of previous meetings and to vote on pending issues. And if you have important questions that must be answered before you vote on an issue, if possible, try to conduct your research and get them answered before the meeting.
 
@@ -270,15 +270,15 @@ If you have a topic you would like to discuss at the meeting, contact the Presid
 
 Such preparation helps to keep meetings shorter and more productive.
 
-#### Attend!
+### Attend!
 
 Once you’re on the Board, please try to attend all Board meetings. Occasionally you may have to miss one but missing Board meetings does handicap us, limits your effectiveness, and may preclude a quorum and, thus, nullify a Board meeting. It isn’t fair to other Board members or to the membership at large.
 
-#### At the meeting
+### At the meeting
 
-Keep to the agenda. We cannot not act on any matter not placed onto the agenda.
+Keep to the agenda. We cannot act on any matter not placed onto the agenda.
 
-We do manage to keep a healthy sense of humor while conducting business meetings. But you should remember this *is* a business meeting of directors — not a club meeting. Working with neighbors in a social, non-business setting, many new, uninitiated directors have a tendency to make whatever compromises are necessary to satisfy all participants and ensure no one’s feelings are hurt. But we should remember that we are in a business setting with obligations as fiduciaries to protect the investments and serve the best interests of our members. *Sometimes a bad idea is a bad idea*. Don’t second a motion you think is not in the best interest of our members because you’re afraid otherwise someone’s feelings might be hurt. First, ensure you understand what is being proposed. Then, in your most diplomatic and constructive way, explain why you disagree and why another idea may be better. If you feel compromise would be too detrimental, call for a vote. That is what voting is for.
+We maintain a colegial environment — including a healthy sense of humor — while conducting business meetings. But you should remember this *is* a business meeting of directors — not a club meeting. Working with neighbors in a social, non-business setting, many new, uninitiated directors have a tendency to make whatever compromises are necessary to satisfy all participants and ensure no one’s feelings are hurt. But we should remember that we are in a business setting with obligations as fiduciaries to protect the investments and serve the best interests of our members. *Sometimes a bad idea is a bad idea*. Don’t second a motion you think is not in the best interest of our members because you’re afraid otherwise someone’s feelings might be hurt. First, ensure you understand what is being proposed. Then, in your most diplomatic and constructive way, explain why you disagree and why another idea may be better. If you feel compromise would be too detrimental, call for a vote. That is what voting is for.
 
 After the final gavel, consider having a few friendly words for anyone with whom your position appeared to be in conflict — to assure that person that any disagreements were purely on a business level. And if you feel that someone intended something personally against you in the *heat of the debate*, ensure you talk about your concerns with that person. Particularly for those relatively inexperienced in serving on a Board and not yet able to discriminate advocacy for a business position from personal attack, failing to resolve conflicts and misunderstandings can translate into serious damage to our ability to conduct business objectively. Communicate!
 
@@ -292,7 +292,7 @@ It is okay to be an animated advocate and meetings may have some lively debate, 
 
 - **listen.** Each directors tends to have areas of focus and specialty and can provide insightful contributions. However, we can’t all be experts in everything and, hopefully, some strengths will complement others. Listen to the ideas of others carefully. With the President as facilitator, we should be able to weave the best ideas together for some spectacular results.
 
-#### Meetings must be *open* and our business *transparent*
+### Meetings must be *open* and our business *transparent*
 
 *Light of Day* and *Open Meeting* laws require that no meeting may be held by directors to discuss or conduct association business without notice to members as specified in our Bylaws. {ifThen(state === "California", "California Civil Code 4935", "State laws")} and our Bylaws may permit certain kinds of issues to be discussed in closed executive session. However, general descriptions of topics discussed must be published.
 
@@ -300,7 +300,7 @@ Directors are *not* free to decide what issues will be confined to such closed e
 
 Minutes of *all* open meetings must be recorded and, except for closed executive sessions, must be available for inspection by any member as described in our Bylaws.
 
-#### Support each other
+### Support each other
 
 Supporting, encouraging and commending each other for work well-done helps us to sustain our energy and productivity.
 
@@ -310,7 +310,7 @@ Support and encourage other Board and committee members when facing other challe
 
 Expressing a deserved commendation costs you nothing and yet can be so effective in sustaining the energy level and prolonging a volunteer’s service upon which we depend so much. *Look for those opportunities to congratulate and to thank.*
 
-#### Electing officers
+### Electing officers
 
 Normally, Board officers will be decided following announcement of Board election results. However, it also is a good idea to consider having officer elections any time there has been a significant change to the Board’s makeup, as when directors come and go. To illustrate why this may be desirable, consider a situation where the Treasurer’s position has just been vacated. Perhaps directors feel that the person serving as secretary would make the best new Treasurer. If that is so, it would make more sense to elect that person as Treasurer, rather than to choose another director simply because he or she wasn’t yet an officer. And, with the former Secretary now being the Treasurer, someone else may be elected as Secretary, which may result in yet another vacancy, and so on. Though perhaps not appropriate in all cases, whenever there has been a significant change, the Board should consider opening all officers’ positions for reelection in order to optimize director roles.
 
@@ -339,7 +339,7 @@ Maintaining these assets means using them, periodically reevaluating them and re
 - **Preventive Maintenance Plan** — This is a plan, prepared and overseen by our Grounds and Maintenance Committee, for maintaining our common physical assets. This may include preparing an inventory of the major physical components and development of checklists describing maintenance tasks and required attention frequencies, to be used by our maintenance contractors. Periodically, we may engage outside professionals to study our physical assets and to assist in the development of such a plan.
 - **Various forms and letter templates** — These include the set of {arc_name} forms, *Courtesy Reminder* and *Vehicle Violation* notices, the *Request to correct condition*, and various letter and notice templates. Most all of these are available in computer files for easy modification and maintenance. Examples of some of these appear under [*Directors’ Topics*](#directors_topics) toward the back of this section. Although the content of a form or letter template may not *appear* to be particularly important, many were very carefully crafted to include information that we learned was necessary. Some include very subtle, yet important language or information that protects us legally. If you change a letter or form, keep this in mind.
 
-### Our experience resources
+### Our experience resources — institutional knowledge
 
 #### Former Directors
 
@@ -347,7 +347,7 @@ We also have a wealth of experience in our former Board and committee members. T
 
 #### {ifThen(!hasText(mg_type, "self"), "Our " + mg_reference + "\n\nOne of our foremost experience resources is our " + mg_reference + ". A primary reason we contract with a " + mg_ref + " is for the continuity their knowledge provides — Board-to-Board, year after year. Failing to draw upon the experience of a professional whose business is to know how to manage homeowner association affairs, who may have managed the Association longer than anyone has been on the Board, and who has worked through many more issues and solutions in this and other associations than any of our Board members will ever see, is a waste. Ask the opinion of our " + mg_ref + " often.")}
 
-### Our committee resources
+#### Our committee resources
 
 With our {num_homes} {dwelling_type}s, {assn_name} has much talent we can draw upon for special projects and committees. As Board members, we should be alert for such talent and not be afraid to knock on doors to tap this resource.
 

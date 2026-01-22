@@ -423,9 +423,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $rInputPath = $markdown_path_file;
     }
 
-    // For PDF outputs, ensure eisvogel heading-color follows accent palette
+    // For PDF outputs, ensure eisvogel heading-color follows accent palette and map titlepage colors
     if (($format === 'pdf_document' || $outputFileExtension === 'pdf') && !empty($palette['accent'])) {
         $headingColorHex = ltrim($palette['accent'], '#');
+        $titleTextHex = !empty($palette['accent-dark']) ? ltrim($palette['accent-dark'], '#') : null;
+        $titleRuleHex = !empty($palette['accent']) ? ltrim($palette['accent'], '#') : null;
         $patchPath = $rInputPath;
         if (!$needsTemporaryFile) {
             $needsTemporaryFile = true;
@@ -444,13 +446,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $content = file_get_contents($patchPath);
             if ($content !== false) {
                 $patched = false;
-                if (preg_match('/^heading-color\s*:\s*.+$/m', $content)) {
-                    $content = preg_replace('/^heading-color\s*:\s*.+$/m', 'heading-color: ' . $headingColorHex, $content);
-                    $patched = true;
-                } elseif (preg_match('/^(---\s*\r?\n)/', $content)) {
-                    $content = preg_replace('/^(---\s*\r?\n)/', "\\1heading-color: {$headingColorHex}\n", $content, 1);
-                    $patched = true;
-                }
+
+                $applyYamlKey = function ($content, $key, $value) use (&$patched) {
+                    if (!$value) {
+                        return $content;
+                    }
+                    if (preg_match('/^' . preg_quote($key, '/') . '\s*:\s*.+$/m', $content)) {
+                        $content = preg_replace('/^' . preg_quote($key, '/') . '\s*:\s*.+$/m', $key . ': ' . $value, $content);
+                        $patched = true;
+                    } elseif (preg_match('/^(---\s*\r?\n)/', $content)) {
+                        $content = preg_replace('/^(---\s*\r?\n)/', "\\1{$key}: {$value}\n", $content, 1);
+                        $patched = true;
+                    }
+                    return $content;
+                };
+
+                $content = $applyYamlKey($content, 'heading-color', $headingColorHex);
+                // Leave titlepage-color at template default (white) intentionally
+                $content = $applyYamlKey($content, 'titlepage-text-color', $titleTextHex);
+                $content = $applyYamlKey($content, 'titlepage-rule-color', $titleRuleHex);
 
                 if ($patched) {
                     file_put_contents($patchPath, $content);
