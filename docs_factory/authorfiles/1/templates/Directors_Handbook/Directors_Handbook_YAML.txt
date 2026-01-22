@@ -92,6 +92,14 @@ author_complete: ''
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: html
+preferred_format: pdf
+accent_color: '#669c35'
+accent_palette:
+  accent-darker: '#518026'
+  accent-dark: '#71b336'
+  accent-medium: '#81cc3d'
+  accent: '#669c35'
+  accent-light: '#a9e673'
+  accent-lighter: '#e4ffcc'
 
 ---

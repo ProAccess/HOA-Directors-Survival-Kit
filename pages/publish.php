@@ -7873,6 +7873,30 @@
         }
     }
 
+    const ACCENT_DEFAULT = '#1e3a5f';
+    const ACCENT_LEVEL_CONFIG = {
+        darker: {
+            s: <?php echo $accent_darker_saturation ?? 0.7; ?>,
+            v: <?php echo $accent_darker_brightness ?? 0.30; ?>
+        },
+        dark: {
+            s: <?php echo $accent_dark_saturation ?? 0.7; ?>,
+            v: <?php echo $accent_dark_brightness ?? 0.50; ?>
+        },
+        medium: {
+            s: <?php echo $accent_medium_saturation ?? 0.7; ?>,
+            v: <?php echo $accent_medium_brightness ?? 0.70; ?>
+        },
+        light: {
+            s: <?php echo $accent_light_saturation ?? 0.7; ?>,
+            v: <?php echo $accent_light_brightness ?? 0.80; ?>
+        },
+        lighter: {
+            s: <?php echo $accent_lighter_saturation ?? 0.7; ?>,
+            v: <?php echo $accent_lighter_brightness ?? 0.80; ?>
+        }
+    };
+
     // Store the original YAML data when modal opens
     let originalYamlDataForModal = null; // Extracted fields for form
     let fullYamlObjectForModal = null; // Complete YAML structure from file
@@ -8030,6 +8054,8 @@
             yamlData.author_organization = getElementValue('modal_yamlAuthorOrganization').trim();
             yamlData.author_complete = getElementValue('modal_yamlAuthorPreview').trim(); // Computed author display
             yamlData.date = getElementValue('modal_yamlDate').trim();
+            yamlData.accent_color = getElementValue('modal_accentColor').trim();
+            yamlData.accent_palette = buildAccentPalette(yamlData.accent_color || ACCENT_DEFAULT);
             yamlData.toc = getCheckboxValue('modal_yamlToc');
             yamlData.toc_separate = getCheckboxValue('modal_yamlTocSeparate');
             yamlData.toc_depth = parseInt(getElementValue('modal_yamlTocLevels', '3'), 10) || 3;
@@ -8224,6 +8250,39 @@
                                title="Publication date, e.g., June 15, 20XX"
                                >
                     </div>
+                    <div>
+                        <label for="modal_accentColor" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Accent Color:</label>
+                        <input type="color" id="modal_accentColor"
+                               style="width: 100%; height: 38px; padding: 2px; border: 1px solid #ccc; border-radius: 4px;"
+                               data-toggle="tooltip"
+                               data-placement="top"
+                               title="Primary accent color for headings, SVG fills, and derived shades"
+                               oninput="updateAccentSwatches()" onchange="updateAccentSwatches()">
+                        <table id="modal_accentSwatches" style="width:100%; margin-top:6px; font-size:0.8em; color:#444; border-collapse:separate; border-spacing:6px 4px;">
+                            <thead>
+                                <tr style="text-align:center; vertical-align:bottom;">
+                                    <th class="accent-swatch-label" data-key="accent-darker">accent darker</th>
+                                    <th class="accent-swatch-label" data-key="accent-dark">accent dark</th>
+                                    <th class="accent-swatch-label" data-key="accent-medium">accent medium</th>
+                                    <th class="accent-swatch-label" data-key="accent">accent</th>
+                                    <th class="accent-swatch-label" data-key="accent-light">accent light</th>
+                                    <th class="accent-swatch-label" data-key="accent-lighter">accent lighter</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="text-align:center;">
+                                    <td class="accent-swatch" data-key="accent-darker"></td>
+                                    <td class="accent-swatch" data-key="accent-dark"></td>
+                                    <td class="accent-swatch" data-key="accent-medium"></td>
+                                    <td class="accent-swatch" data-key="accent"></td>
+                                    <td class="accent-swatch" data-key="accent-light"></td>
+                                    <td class="accent-swatch" data-key="accent-lighter"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div id="modal_accentPaletteInspector" style="margin-top:8px; font-size:0.78em; color:#444;"></div>
+                        <small style="color:#666;">Used for headings and SVG fills (accent, accent-*- variants).</small>
+                    </div>
                 </div>
                 <hr style="margin: 20px 0;">
                 <p style="margin-top: 15px; margin-bottom: 10px;">
@@ -8383,6 +8442,10 @@
                 modalId: 'modal_yamlDate'
             },
             {
+                yamlKey: 'accent_color',
+                modalId: 'modal_accentColor'
+            },
+            {
                 yamlKey: 'sectionHdgLabel',
                 modalId: 'modal_sectionHdgLabel'
             },
@@ -8392,13 +8455,26 @@
             }
         ];
 
+        // Prefer values from full YAML object if accent_color missing in the extracted subset
+        if ((!yamlData.accent_color || yamlData.accent_color === '') && fullYamlObjectForModal && fullYamlObjectForModal.accent_color) {
+            yamlData.accent_color = fullYamlObjectForModal.accent_color;
+        }
+
         textFields.forEach(mapping => {
             const fieldElement = document.getElementById(mapping.modalId);
-            if (fieldElement && yamlData[mapping.yamlKey] !== undefined && yamlData[mapping.yamlKey] !== null) {
+            if (fieldElement && yamlData[mapping.yamlKey] !== undefined && yamlData[mapping.yamlKey] !== null && yamlData[mapping.yamlKey] !== '') {
                 fieldElement.value = yamlData[mapping.yamlKey];
                 console.log(`📝 Set ${mapping.modalId} = "${yamlData[mapping.yamlKey]}"`);
             }
         });
+
+        // Refresh accent swatches after fields are set
+        updateAccentSwatches();
+
+        // Show saved palette from YAML if present
+        if (fullYamlObjectForModal && fullYamlObjectForModal.accent_palette) {
+            renderPaletteInspector('modal_accentPaletteInspector', fullYamlObjectForModal.accent_palette, 'Palette saved in YAML');
+        }
 
         // Handle checkboxes
         const checkboxFields = [{
@@ -8559,6 +8635,146 @@
         authorPreview.value = preview;
     }
 
+    // Accent swatch helpers
+    function hexToRgb(hex) {
+        if (!hex) return null;
+        let h = hex.replace('#', '');
+        if (h.length === 3) {
+            h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+        }
+        if (h.length !== 6) return null;
+        const r = parseInt(h.slice(0, 2), 16);
+        const g = parseInt(h.slice(2, 4), 16);
+        const b = parseInt(h.slice(4, 6), 16);
+        if ([r, g, b].some(v => Number.isNaN(v))) return null;
+        return {
+            r,
+            g,
+            b
+        };
+    }
+
+    function rgbToHex(r, g, b) {
+        const clamp = (x) => Math.max(0, Math.min(255, Math.round(x)));
+        return '#' + [clamp(r), clamp(g), clamp(b)].map(v => v.toString(16).padStart(2, '0')).join('');
+    }
+
+    function rgbToHsv(r, g, b) {
+        r /= 255;
+        g /= 255;
+        b /= 255;
+        const max = Math.max(r, g, b),
+            min = Math.min(r, g, b);
+        const d = max - min;
+        let h = 0;
+        if (d !== 0) {
+            if (max === r) h = ((g - b) / d) % 6;
+            else if (max === g) h = (b - r) / d + 2;
+            else h = (r - g) / d + 4;
+            h *= 60;
+            if (h < 0) h += 360;
+        }
+        const s = max === 0 ? 0 : d / max;
+        const v = max;
+        return {
+            h,
+            s,
+            v
+        };
+    }
+
+    function hsvToHex(h, s, v) {
+        const c = v * s;
+        const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+        const m = v - c;
+        let r1 = 0,
+            g1 = 0,
+            b1 = 0;
+        if (h >= 0 && h < 60) {
+            r1 = c;
+            g1 = x;
+            b1 = 0;
+        } else if (h < 120) {
+            r1 = x;
+            g1 = c;
+            b1 = 0;
+        } else if (h < 180) {
+            r1 = 0;
+            g1 = c;
+            b1 = x;
+        } else if (h < 240) {
+            r1 = 0;
+            g1 = x;
+            b1 = c;
+        } else if (h < 300) {
+            r1 = x;
+            g1 = 0;
+            b1 = c;
+        } else {
+            r1 = c;
+            g1 = 0;
+            b1 = x;
+        }
+        return rgbToHex((r1 + m) * 255, (g1 + m) * 255, (b1 + m) * 255);
+    }
+
+    function buildAccentPalette(baseHex) {
+        const hsv = rgbToHsv(...Object.values(hexToRgb(baseHex) || {}));
+        if (!hsv || Number.isNaN(hsv.h)) return {};
+        const levels = {
+            'accent-darker': ACCENT_LEVEL_CONFIG.darker,
+            'accent-dark': ACCENT_LEVEL_CONFIG.dark,
+            'accent-medium': ACCENT_LEVEL_CONFIG.medium,
+            'accent': null, // actual selected color
+            'accent-light': ACCENT_LEVEL_CONFIG.light,
+            'accent-lighter': ACCENT_LEVEL_CONFIG.lighter
+        };
+        const palette = {};
+        Object.keys(levels).forEach(key => {
+            const lvl = levels[key];
+            if (!lvl) {
+                palette[key] = baseHex;
+            } else {
+                palette[key] = hsvToHex(hsv.h, lvl.s, lvl.v);
+            }
+        });
+        return palette;
+    }
+
+    function renderPaletteInspector(targetId, palette, label) {
+        const container = document.getElementById(targetId);
+        if (!container) return;
+        const keys = ['accent-darker', 'accent-dark', 'accent-medium', 'accent', 'accent-light', 'accent-lighter'];
+        const rows = keys.map(k => {
+            const val = palette?.[k] || '';
+            const swatch = val ? `<span style="display:inline-block; width:36px; height:14px; border:1px solid #ccc; border-radius:3px; background:${val}; margin-right:6px;"></span>` : '';
+            return `<tr><td style="padding:2px 6px;">${k}</td><td style="padding:2px 6px;">${swatch}<span style="font-family:monospace;">${val}</span></td></tr>`;
+        }).join('');
+        container.innerHTML = `
+            <div style="margin-top:4px; font-weight:600;">${label || 'Palette'}</div>
+            <table style="width:100%; border-collapse:collapse;">
+                <tbody>${rows}</tbody>
+            </table>
+        `;
+    }
+
+    function updateAccentSwatches() {
+        const input = document.getElementById('modal_accentColor');
+        if (!input) return;
+        const base = input.value || ACCENT_DEFAULT;
+        const palette = buildAccentPalette(base);
+
+        document.querySelectorAll('#modal_accentSwatches .accent-swatch').forEach(el => {
+            const key = el.getAttribute('data-key');
+            const color = palette[key];
+            if (!color) return;
+            el.innerHTML = `<div style="margin:0 auto; width:100%; max-width:96px; height:20px; border:1px solid #ccc; border-radius:4px; background:${color};"></div>`;
+        });
+
+        // Show computed palette (will be saved)
+        renderPaletteInspector('modal_accentPaletteInspector', palette, 'Palette that will be saved');
+    }
+
     /**
      * Save individual YAML field from modal form
      */
@@ -8601,6 +8817,7 @@
                 authorPosition: document.getElementById('modal_yamlAuthorPosition')?.value || '',
                 authorOrganization: document.getElementById('modal_yamlAuthorOrganization')?.value || '',
                 date: document.getElementById('modal_yamlDate')?.value || '',
+                accent_color: document.getElementById('modal_accentColor')?.value || ACCENT_DEFAULT,
                 toc: document.getElementById('modal_yamlToc')?.checked || false,
                 tocSeparate: document.getElementById('modal_yamlTocSeparate')?.checked || false,
                 tocLevels: document.getElementById('modal_yamlTocLevels')?.value || '3',
@@ -8611,6 +8828,8 @@
                 sectionHdgSize: document.getElementById('modal_sectionHdgSize')?.value || 'normal',
                 sectionHdgStyle: document.getElementById('modal_sectionHdgStyle')?.value || 'normal'
             };
+
+            formData.accent_palette = buildAccentPalette(formData.accent_color || ACCENT_DEFAULT);
 
             // Save all data at once
             await saveAllYamlData(assn_ID, templateName, formData);
@@ -8937,6 +9156,11 @@
             fullYamlObj.author_organization = yamlData.authorOrganization || '';
             fullYamlObj.author_complete = yamlData.author_complete || ''; // Computed author display string
             fullYamlObj.date = yamlData.date || '';
+            fullYamlObj.accent_color = yamlData.accent_color || fullYamlObj.accent_color || '';
+            const palette = yamlData.accent_palette || (fullYamlObj.accent_color ? buildAccentPalette(fullYamlObj.accent_color) : null);
+            if (palette && Object.keys(palette).length > 0) {
+                fullYamlObj.accent_palette = palette;
+            }
             fullYamlObj.toc = yamlData.toc || false;
             fullYamlObj.toc_separate = yamlData.tocSeparate || false;
             fullYamlObj.toc_depth = yamlData.tocLevels || '3';

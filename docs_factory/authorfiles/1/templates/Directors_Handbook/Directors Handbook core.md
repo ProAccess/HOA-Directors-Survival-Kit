@@ -1419,9 +1419,9 @@ ___
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
 
-**{formal_name}** {style align=center size=1.2em color=#1e3a5f}
+**{formal_name}**{style align=center color=accent size=1.2em}
 
-{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + "; " + mg_address1 + "; " + ifThen(valueExists(mg_address2), mg_address2 + "; ") + mg_city + ", " + mg_state + " " + mg_zip, address1 + "; " + ifThen(valueExists(address2), address2 + "; " + city + ", " + state + " " + zip))}{style  color=#1e3a5f size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + "; " + mg_address1 + "; " + ifThen(valueExists(mg_address2), mg_address2 + "; ") + mg_city + ", " + mg_state + " " + mg_zip, address1 + "; " + ifThen(valueExists(address2), address2 + "; " + city + ", " + state + " " + zip))}{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 <br>
 
@@ -1472,7 +1472,7 @@ Your neighbors would appreciate your attention to the following. Please review y
 
 Thank you for helping us. For correspondence or answers to questions, please contact us using contact information at the top of this form.
 
-![](images-md/divider-decoration-600.png){width=60px}
+![](images-md/divider-decoration.svg){width=60px fill=accent-dark}
 
 \newpage
 

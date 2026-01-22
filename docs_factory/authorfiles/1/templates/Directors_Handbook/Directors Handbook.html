@@ -70,9 +70,16 @@
     <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
   <![endif]-->
 <style>
+:root {
+  --accent: #669c35;
+  --accent-darker: #518026;
+  --accent-dark: #71b336;
+  --accent-medium: #81cc3d;
+  --accent-light: #a9e673;
+  --accent-lighter: #e4ffcc;
+}
 @charset "UTF-8";
-/* Rev. 11/14/22 George Markle
-*/
+/* Rev. 11/14/22 George Markle */
 
 body {
     max-width: 800px;
@@ -81,6 +88,37 @@ body {
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     /* font-size: 1.1em;*/
     font-size: 12pt;
+}
+
+/* Map color=accent tokens to CSS variables when authors use style="color:accent" inline */
+[style*="color:accent"],
+[style*="color: accent"] {
+    color: var(--accent) !important;
+}
+
+[style*="color:accent-darker"],
+[style*="color: accent-darker"] {
+    color: var(--accent-darker) !important;
+}
+
+[style*="color:accent-dark"],
+[style*="color: accent-dark"] {
+    color: var(--accent-dark) !important;
+}
+
+[style*="color:accent-medium"],
+[style*="color: accent-medium"] {
+    color: var(--accent-medium) !important;
+}
+
+[style*="color:accent-light"],
+[style*="color: accent-light"] {
+    color: var(--accent-light) !important;
+}
+
+[style*="color:accent-lighter"],
+[style*="color: accent-lighter"] {
+    color: var(--accent-lighter) !important;
 }
 
 blockquote {
@@ -125,9 +163,10 @@ h1,
 h2,
 h3,
 h4,
-h5 {
+h5,
+h6 {
     font-weight: 300;
-    color: #3069A6;
+    color: var(--accent);
     padding-top: .2em;
     /* color:#666; */
 }
@@ -168,7 +207,7 @@ h5 {
 p.dropcap:first-letter {
     font-size: 80px;
     float: left;
-    color: #3069A6;
+    color: var(--accent);
     line-height: 68px;
     padding-top: 0px;
     padding-right: 4px;
@@ -178,7 +217,7 @@ p.dropcap:first-letter {
 .dropcap-2:first-letter {
     font-size: 54px;
     float: left;
-    color: #3069A6;
+    color: var(--accent);
     line-height: 49px;
     padding-top: 0px;
     padding-right: 3px;
@@ -225,7 +264,7 @@ p.dropcap:first-letter {
 /* Navigation */
 header {
     width: 100%;
-    background-color: #3069A6;
+    background-color: var(--accent);
 }
 
 header h1 {
@@ -3994,11 +4033,11 @@ operating Redwood Acres</p>
     <hr />
     <p><div id='fig_26' style='float:right; margin-right:0px; margin-left:auto; padding: 14.4px 0px 14.4px 19.2px ; width:80px; '><img src='images-md/Example-sticker-200.png' width='100%'/></div>
      </p>
-    <div style="text-align:center;font-size:1.2em;color:#1e3a5f">
-    <p><strong>Redwood Acres Homeowners Association</strong> </p>
+    <div style="text-align:center;font-size:1.2em;color:accent">
+    <p><strong>Redwood Acres Homeowners Association</strong></p>
     </div>
     <div
-    style="text-align:center;font-size:0.8em;color:#1e3a5f;line-height:1.1;transform:translateY(-7.040pt)">
+    style="text-align:center;font-size:0.8em;color:accent;line-height:1.1;transform:translateY(-7.040pt)">
     <p>c/o Community Management Services; 505 Sixtyseventh St;
     Springfield, California 95008</p>
     </div>
@@ -4064,7 +4103,7 @@ operating Redwood Acres</p>
     <p>Thank you for helping us. For correspondence or answers to
     questions, please contact us using contact information at the top of
     this form.</p>
-    <p><div id='fig_31' style='margin-right:auto; margin-left:auto; padding: 14.4px 0px 14.4px 0px ; width:60px; '><img src='images-md/divider-decoration-600.png' width='100%'/></div>
+    <p><div id='fig_31' style='margin-right:auto; margin-left:auto; padding: 14.4px 0px 14.4px 0px ; width:60px; '><img src='images-md/divider-decoration__fill-518026.svg' width='100%'/></div>
     </p>
     <div style="page-break-after: always;"></div>
     </div>

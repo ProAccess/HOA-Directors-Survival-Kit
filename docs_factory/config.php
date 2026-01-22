@@ -323,6 +323,7 @@ $publish_config = [
         'subtitle' => '',
         'author' => '',
         'date' => '',
+        'accent_color' => '#1e3a5f',
         'titlepage' => 'yes',
         'toc' => '',
         'toc_depth' => '',
@@ -431,6 +432,20 @@ if (!isset($_SESSION['homepage'])) { // If homepage not yet determined
 // HSB-BASED COLOR THEMING SYSTEM
 // ==============================
 
+// DOCUMENT THEME COLOR DEFINITIONS
+$accent_darker_brightness = 0.5; // Darker brightness for accent colors
+$accent_dark_brightness = 0.7;   // Dark brightness for accent colors
+$accent_medium_brightness = 0.8;  // Base brightness for accent colors
+$accent_light_brightness = 0.9;  // Light brightness for accent colors
+$accent_lighter_brightness = 1; // Lighter brightness for accent
+
+$accent_darker_saturation = 0.7; // Darker brightness for accent colors
+$accent_dark_saturation = 0.7;   // Dark saturation for accent colors
+$accent_medium_saturation = 0.7;  // Base saturation for accent colors
+$accent_light_saturation = 0.5;  // Light saturation for accent colors
+$accent_lighter_saturation = 0.2; // Lighter saturation for accent colors
+
+// SCREEN THEME COLORS
 $color_inactive = "#999"; // Color for inactive files
 $color_dev = "#884f00"; // Color indicating development-related files
 

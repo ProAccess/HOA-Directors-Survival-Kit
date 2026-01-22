@@ -142,6 +142,55 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $temporaryFile = null;
     $originalInputPath = $markdown_path_file;
 
+    // --- Palette extraction (front matter + companion YAML) for downstream use ---
+    $palette = [
+        'accent' => null,
+        'accent-darker' => null,
+        'accent-dark' => null,
+        'accent-medium' => null,
+        'accent-light' => null,
+        'accent-lighter' => null
+    ];
+
+    $paletteSections = [];
+    if (preg_match('/^---\s*\r?\n(.*?)\r?\n---/s', $markdownContent, $mYaml)) {
+        $paletteSections[] = $mYaml[1];
+    }
+    $yamlCandidates = glob(dirname($markdown_path_file) . '/*_YAML.txt');
+    if ($yamlCandidates) {
+        foreach ($yamlCandidates as $yc) {
+            $content = file_get_contents($yc);
+            if ($content !== false) {
+                $paletteSections[] = $content;
+            }
+        }
+    }
+
+    foreach ($paletteSections as $section) {
+        foreach ($palette as $k => $_) {
+            if (empty($palette[$k]) && preg_match('/^\s*' . preg_quote($k, '/') . '\s*:\s*["\']?([#A-Fa-f0-9]{3,9})["\']?/m', $section, $mVal)) {
+                $palette[$k] = $mVal[1];
+            }
+        }
+        if (empty($palette['accent']) && preg_match('/^\s*accent_color\s*:\s*["\']?([#A-Fa-f0-9]{3,9})["\']?/m', $section, $mAccent)) {
+            $palette['accent'] = $mAccent[1];
+        }
+    }
+
+    $paletteDefaults = [
+        'accent' => '#3069A6',
+        'accent-darker' => '#25527f',
+        'accent-dark' => '#2a5f93',
+        'accent-medium' => '#3069A6',
+        'accent-light' => '#5a8dc2',
+        'accent-lighter' => '#8bb2d8'
+    ];
+    foreach ($paletteDefaults as $k => $v) {
+        if (empty($palette[$k])) {
+            $palette[$k] = $v;
+        }
+    }
+
     // Check if filename contains characters that R's rmarkdown::render() doesn't support
     $basename = basename($markdown_path_file);
     if (preg_match('/[ <>()|\\\\:&;#?*\']/', $basename)) {
@@ -372,6 +421,42 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         error_log("convert_md.php: Created temporary file '$temporaryFile' for '$markdown_path_file'");
     } else {
         $rInputPath = $markdown_path_file;
+    }
+
+    // For PDF outputs, ensure eisvogel heading-color follows accent palette
+    if (($format === 'pdf_document' || $outputFileExtension === 'pdf') && !empty($palette['accent'])) {
+        $headingColorHex = ltrim($palette['accent'], '#');
+        $patchPath = $rInputPath;
+        if (!$needsTemporaryFile) {
+            $needsTemporaryFile = true;
+            $safeBasename = preg_replace('/[ <>()|\\:&;#?*"]/', '_', basename($markdown_path_file));
+            $temporaryFile = dirname($markdown_path_file) . '/' . 'palette_' . $safeBasename;
+            if (!copy($rInputPath, $temporaryFile)) {
+                error_log("convert_md.php: Failed to create palette temporary file: $temporaryFile");
+            } else {
+                $patchPath = $temporaryFile;
+                $rInputPath = $temporaryFile;
+                $originalInputPath = $markdown_path_file; // ensure rename logic uses original name
+            }
+        }
+
+        if ($patchPath && file_exists($patchPath)) {
+            $content = file_get_contents($patchPath);
+            if ($content !== false) {
+                $patched = false;
+                if (preg_match('/^heading-color\s*:\s*.+$/m', $content)) {
+                    $content = preg_replace('/^heading-color\s*:\s*.+$/m', 'heading-color: ' . $headingColorHex, $content);
+                    $patched = true;
+                } elseif (preg_match('/^(---\s*\r?\n)/', $content)) {
+                    $content = preg_replace('/^(---\s*\r?\n)/', "\\1heading-color: {$headingColorHex}\n", $content, 1);
+                    $patched = true;
+                }
+
+                if ($patched) {
+                    file_put_contents($patchPath, $content);
+                }
+            }
+        }
     }
 
     // Define preprocessing function before using it
@@ -914,6 +999,67 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if ($htmlContent !== false && $cssContent !== false) {
                         error_log("convert_md.php: Successfully read HTML and CSS files");
 
+                        // Extract accent palette from YAML (best-effort, non-fatal)
+                        $palette = [
+                            'accent' => null,
+                            'accent-darker' => null,
+                            'accent-dark' => null,
+                            'accent-medium' => null,
+                            'accent-light' => null,
+                            'accent-lighter' => null
+                        ];
+
+                        // Collect possible palette sources: markdown front matter + companion *_YAML.txt
+                        $paletteSections = [];
+                        if (preg_match('/^---\s*\r?\n(.*?)\r?\n---/s', $markdownContent, $mYaml)) {
+                            $paletteSections[] = $mYaml[1];
+                        }
+
+                        $yamlCandidates = glob(dirname($markdown_path_file) . '/*_YAML.txt');
+                        if ($yamlCandidates) {
+                            foreach ($yamlCandidates as $yc) {
+                                $content = file_get_contents($yc);
+                                if ($content !== false) {
+                                    $paletteSections[] = $content;
+                                }
+                            }
+                        }
+
+                        foreach ($paletteSections as $section) {
+                            foreach ($palette as $k => $_) {
+                                if (empty($palette[$k]) && preg_match('/^\s*' . preg_quote($k, '/') . '\s*:\s*["\']?([#A-Fa-f0-9]{3,9})["\']?/m', $section, $mVal)) {
+                                    $palette[$k] = $mVal[1];
+                                }
+                            }
+                            if (empty($palette['accent']) && preg_match('/^\s*accent_color\s*:\s*["\']?([#A-Fa-f0-9]{3,9})["\']?/m', $section, $mAccent)) {
+                                $palette['accent'] = $mAccent[1];
+                            }
+                        }
+
+                        // Fallback to defaults if missing
+                        $paletteDefaults = [
+                            'accent' => '#3069A6',
+                            'accent-darker' => '#25527f',
+                            'accent-dark' => '#2a5f93',
+                            'accent-medium' => '#3069A6',
+                            'accent-light' => '#5a8dc2',
+                            'accent-lighter' => '#8bb2d8'
+                        ];
+                        foreach ($paletteDefaults as $k => $v) {
+                            if (empty($palette[$k])) {
+                                $palette[$k] = $v;
+                            }
+                        }
+
+                        $cssVars = ":root {\n" .
+                            "  --accent: {$palette['accent']};\n" .
+                            "  --accent-darker: {$palette['accent-darker']};\n" .
+                            "  --accent-dark: {$palette['accent-dark']};\n" .
+                            "  --accent-medium: {$palette['accent-medium']};\n" .
+                            "  --accent-light: {$palette['accent-light']};\n" .
+                            "  --accent-lighter: {$palette['accent-lighter']};\n" .
+                            "}\n";
+
                         // Create the return button HTML
                         $returnButtonHTML = '';
                         if ($isProof) {
@@ -951,7 +1097,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     border-radius: 3px !important;
 }
 ";
-                        $styleTag = "<style>\n" . $cssContent . "\n" . $enhancedTocCss . "\n</style>";
+                        $styleTag = "<style>\n" . $cssVars . $cssContent . "\n" . $enhancedTocCss . "\n</style>";
 
                         // Find where to insert content - only add return button if it exists
                         if ($returnButtonHTML && strpos($htmlContent, '<body') !== false) {

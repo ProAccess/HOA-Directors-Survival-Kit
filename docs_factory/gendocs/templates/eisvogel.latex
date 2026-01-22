@@ -893,6 +893,14 @@ $endif$
 \lstdefinestyle{codestyle}{backgroundcolor=\color{light-gray}, breakatwhitespace=true, breaklines=true}
 \renewcommand{\cftsecfont}{\bfseries} % Make TOC section level bold-face
 
+% Heading color support (use heading-color from YAML if provided)
+$if(heading-color)$
+\definecolor{headingcolor}{HTML}{$heading-color$}
+\addtokomafont{section}{\color{headingcolor}}
+\addtokomafont{subsection}{\color{headingcolor}}
+\addtokomafont{subsubsection}{\color{headingcolor}}
+$endif$
+
 \begin{document}
 
 %%
