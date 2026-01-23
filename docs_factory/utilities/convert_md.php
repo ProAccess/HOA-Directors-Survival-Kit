@@ -144,12 +144,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // --- Palette extraction (front matter + companion YAML) for downstream use ---
     $palette = [
-        'accent' => null,
+        'accent-darkest' => null,
         'accent-darker' => null,
         'accent-dark' => null,
         'accent-medium' => null,
+        'accent' => null,
         'accent-light' => null,
-        'accent-lighter' => null
+        'accent-lighter' => null,
+        'accent-lightest' => null
     ];
 
     $paletteSections = [];
@@ -178,12 +180,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $paletteDefaults = [
-        'accent' => '#3069A6',
+        'accent-darkest' => '#1e3a5f',
         'accent-darker' => '#25527f',
         'accent-dark' => '#2a5f93',
         'accent-medium' => '#3069A6',
+        'accent' => '#3069A6',
         'accent-light' => '#5a8dc2',
-        'accent-lighter' => '#8bb2d8'
+        'accent-lighter' => '#8bb2d8',
+        'accent-lightest' => '#e8f2ff'
     ];
     foreach ($paletteDefaults as $k => $v) {
         if (empty($palette[$k])) {
@@ -576,9 +580,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $rInputPath            // For rendering - properly quoted for R
             );
         } else {
-            // For HTML with special YAML configuration (like toc_float), use YAML front matter
-            if ($format === 'html_document' && ($yamlFrontMatter && isset($yamlFrontMatter['output']['html_document']) || $isProof)) {
-                // For Proof mode, force toc_float behavior even if not in YAML
+            // DOCX via RMarkdown: apply reference palette/template through reference_docx
+            if ($format === 'word_document' || $outputFileExtension === 'docx') {
+                $gendocsBase = rtrim($path_gendocs_abs ?? '', '/');
+                $paletteRef = $gendocsBase ? $gendocsBase . '/templates/reference_palette.dotx' : null;
+                $fallbackRef = $gendocsBase ? $gendocsBase . '/templates/reference_template.dotx' : null;
+
+                $selectedRef = null;
+                if ($paletteRef && file_exists($paletteRef)) {
+                    $selectedRef = $paletteRef;
+                } elseif ($fallbackRef && file_exists($fallbackRef)) {
+                    $selectedRef = $fallbackRef;
+                }
+
+                if ($selectedRef) {
+                    error_log("convert_md.php: Using DOCX reference_docx: " . $selectedRef);
+                    $rExpression = sprintf(
+                        "tryCatch({\n                rmarkdown::render('%s', output_format = rmarkdown::word_document(reference_docx = '%s'))\n            }, error = function(e) {\n                tryCatch({\n                    err_msg <- if(is.character(e$message)) e$message else paste('Error:', as.character(e))\n                    cat('CONVERSION ERROR:', err_msg, '\\n')\n                }, error = function(nested_error) {\n                    cat('CONVERSION ERROR: Failed to process document. Check YAML structure.\\n')\n                })\n                quit(status = 1)\n            })",
+                        $rInputPath,
+                        $selectedRef
+                    );
+                } else {
+                    error_log("convert_md.php: No DOCX reference template found; rendering without reference_docx");
+                    $rExpression = sprintf(
+                        "tryCatch({\n                rmarkdown::render('%s', output_format = '%s')\n            }, error = function(e) {\n                tryCatch({\n                    err_msg <- if(is.character(e$message)) e$message else paste('Error:', as.character(e))\n                    cat('CONVERSION ERROR:', err_msg, '\\n')\n                }, error = function(nested_error) {\n                    cat('CONVERSION ERROR: Failed to process document. Check YAML structure.\\n')\n                })\n                quit(status = 1)\n            })",
+                        $rInputPath,
+                        $format
+                    );
+                }
+            } elseif ($format === 'html_document' && ($yamlFrontMatter && isset($yamlFrontMatter['output']['html_document']) || $isProof)) {
+                // For HTML with special YAML configuration (like toc_float), use YAML front matter
                 if ($isProof) {
                     $rExpression = sprintf(
                         "tryCatch({
@@ -1015,12 +1046,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                         // Extract accent palette from YAML (best-effort, non-fatal)
                         $palette = [
-                            'accent' => null,
+                            'accent-darkest' => null,
                             'accent-darker' => null,
                             'accent-dark' => null,
                             'accent-medium' => null,
+                            'accent' => null,
                             'accent-light' => null,
-                            'accent-lighter' => null
+                            'accent-lighter' => null,
+                            'accent-lightest' => null
                         ];
 
                         // Collect possible palette sources: markdown front matter + companion *_YAML.txt
@@ -1052,12 +1085,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                         // Fallback to defaults if missing
                         $paletteDefaults = [
-                            'accent' => '#3069A6',
+                            'accent-darkest' => '#1e3a5f',
                             'accent-darker' => '#25527f',
                             'accent-dark' => '#2a5f93',
                             'accent-medium' => '#3069A6',
+                            'accent' => '#3069A6',
                             'accent-light' => '#5a8dc2',
-                            'accent-lighter' => '#8bb2d8'
+                            'accent-lighter' => '#8bb2d8',
+                            'accent-lightest' => '#e8f2ff'
                         ];
                         foreach ($paletteDefaults as $k => $v) {
                             if (empty($palette[$k])) {
@@ -1066,12 +1101,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         }
 
                         $cssVars = ":root {\n" .
-                            "  --accent: {$palette['accent']};\n" .
+                            "  --accent-darkest: {$palette['accent-darkest']};\n" .
                             "  --accent-darker: {$palette['accent-darker']};\n" .
                             "  --accent-dark: {$palette['accent-dark']};\n" .
                             "  --accent-medium: {$palette['accent-medium']};\n" .
+                            "  --accent: {$palette['accent']};\n" .
                             "  --accent-light: {$palette['accent-light']};\n" .
                             "  --accent-lighter: {$palette['accent-lighter']};\n" .
+                            "  --accent-lightest: {$palette['accent-lightest']};\n" .
                             "}\n";
 
                         // Create the return button HTML

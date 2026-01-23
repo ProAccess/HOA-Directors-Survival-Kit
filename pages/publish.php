@@ -7875,9 +7875,13 @@
 
     const ACCENT_DEFAULT = '#1e3a5f';
     const ACCENT_LEVEL_CONFIG = {
+        darkest: {
+            s: <?php echo $accent_darker_saturation ?? 0.7; ?>,
+            v: <?php echo $accent_darkest_brightness ?? 0.30; ?>
+        },
         darker: {
             s: <?php echo $accent_darker_saturation ?? 0.7; ?>,
-            v: <?php echo $accent_darker_brightness ?? 0.30; ?>
+            v: <?php echo $accent_darker_brightness ?? 0.50; ?>
         },
         dark: {
             s: <?php echo $accent_dark_saturation ?? 0.7; ?>,
@@ -7894,6 +7898,10 @@
         lighter: {
             s: <?php echo $accent_lighter_saturation ?? 0.7; ?>,
             v: <?php echo $accent_lighter_brightness ?? 0.80; ?>
+        },
+        lightest: {
+            s: <?php echo $accent_lightest_saturation ?? 0.1; ?>,
+            v: <?php echo $accent_lightest_brightness ?? 1.00; ?>
         }
     };
 
@@ -8261,22 +8269,26 @@
                         <table id="modal_accentSwatches" style="width:100%; margin-top:6px; font-size:0.8em; color:#444; border-collapse:separate; border-spacing:6px 4px;">
                             <thead>
                                 <tr style="text-align:center; vertical-align:bottom;">
+                                    <th class="accent-swatch-label" data-key="accent-darkest">accent darkest</th>
                                     <th class="accent-swatch-label" data-key="accent-darker">accent darker</th>
                                     <th class="accent-swatch-label" data-key="accent-dark">accent dark</th>
                                     <th class="accent-swatch-label" data-key="accent-medium">accent medium</th>
                                     <th class="accent-swatch-label" data-key="accent">accent</th>
                                     <th class="accent-swatch-label" data-key="accent-light">accent light</th>
                                     <th class="accent-swatch-label" data-key="accent-lighter">accent lighter</th>
+                                    <th class="accent-swatch-label" data-key="accent-lightest">accent lightest</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr style="text-align:center;">
+                                    <td class="accent-swatch" data-key="accent-darkest"></td>
                                     <td class="accent-swatch" data-key="accent-darker"></td>
                                     <td class="accent-swatch" data-key="accent-dark"></td>
                                     <td class="accent-swatch" data-key="accent-medium"></td>
                                     <td class="accent-swatch" data-key="accent"></td>
                                     <td class="accent-swatch" data-key="accent-light"></td>
                                     <td class="accent-swatch" data-key="accent-lighter"></td>
+                                    <td class="accent-swatch" data-key="accent-lightest"></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -8722,12 +8734,14 @@
         const hsv = rgbToHsv(...Object.values(hexToRgb(baseHex) || {}));
         if (!hsv || Number.isNaN(hsv.h)) return {};
         const levels = {
+            'accent-darkest': ACCENT_LEVEL_CONFIG.darkest,
             'accent-darker': ACCENT_LEVEL_CONFIG.darker,
             'accent-dark': ACCENT_LEVEL_CONFIG.dark,
             'accent-medium': ACCENT_LEVEL_CONFIG.medium,
             'accent': null, // actual selected color
             'accent-light': ACCENT_LEVEL_CONFIG.light,
-            'accent-lighter': ACCENT_LEVEL_CONFIG.lighter
+            'accent-lighter': ACCENT_LEVEL_CONFIG.lighter,
+            'accent-lightest': ACCENT_LEVEL_CONFIG.lightest
         };
         const palette = {};
         Object.keys(levels).forEach(key => {
@@ -8744,7 +8758,7 @@
     function renderPaletteInspector(targetId, palette, label) {
         const container = document.getElementById(targetId);
         if (!container) return;
-        const keys = ['accent-darker', 'accent-dark', 'accent-medium', 'accent', 'accent-light', 'accent-lighter'];
+        const keys = ['accent-darkest', 'accent-darker', 'accent-dark', 'accent-medium', 'accent', 'accent-light', 'accent-lighter', 'accent-lightest'];
         const rows = keys.map(k => {
             const val = palette?.[k] || '';
             const swatch = val ? `<span style="display:inline-block; width:36px; height:14px; border:1px solid #ccc; border-radius:3px; background:${val}; margin-right:6px;"></span>` : '';

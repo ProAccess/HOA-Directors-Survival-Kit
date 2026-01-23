@@ -88,19 +88,21 @@ author_prefix: ''
 author_suffix: ''
 author_position: Founder
 author_organization: HOA Directors Survival Kit
-author_complete: ''
+author_complete: George Markle, Founder, HOA Directors Survival Kit
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: pdf
-accent_color: '#669c35'
+preferred_format: html
+accent_color: '#5cac34'
 accent_palette:
-  accent-darker: '#518026'
-  accent-dark: '#71b336'
-  accent-medium: '#81cc3d'
-  accent: '#669c35'
-  accent-light: '#a9e673'
-  accent-lighter: '#e4ffcc'
+  accent-darkest: '#294d17'
+  accent-darker: '#448026'
+  accent-dark: '#5fb336'
+  accent-medium: '#6dcc3d'
+  accent: '#5cac34'
+  accent-light: '#99e673'
+  accent-lighter: '#d2f2c2'
+  accent-lightest: '#eeffe6'
 ---
 
 
