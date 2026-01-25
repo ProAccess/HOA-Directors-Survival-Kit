@@ -91,7 +91,7 @@ author_complete: ''
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: docx
+preferred_format: pdf
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'
@@ -129,7 +129,7 @@ Since Redwood Acres has been in operation for twenty years, your collective expe
 
 Ideally, the person chosen as editor should be the person most intimate with the affairs, management and history of your association---possibly the President or other senior or retired Board member or other experienced and trusted association member. This editor would be responsible to submit subsequent drafts for comments and suggestions by the Board prior to its approval for publishing.
 
-![](images-md/divider-decoration-600.png){width=100px}
+![](images-md/divider-decoration.svg){width=100px fill=accent-dark}
 
 \newpage
 
@@ -185,7 +185,7 @@ This document was the product of countless hours of meetings, research, writing 
 
 Written by George Markle, [include names of additional contributors from your community here].
 
-![](images-md/divider-decoration-600.png){width=100px}
+![](images-md/divider-decoration.svg){width=100px fill=accent-dark}
 
 <hr>
 
@@ -512,7 +512,7 @@ Every Director should be aware of this wealth of management assets — written t
 
 *Let’s build upon what we have rather than keep reinventing the wheel — to keep Redwood Acres moving forward rather than in circles. Let’s make constructive use of our written management tools and experience resources.*
 
-![](images-md/divider-decoration-600.png){width=100px}
+![](images-md/divider-decoration.svg){width=100px fill=accent-dark}
 
 <hr>
 
@@ -1646,10 +1646,9 @@ ___
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
 
-**Redwood Acres Homeowners Association**{style align=center size=1.2em}
+**Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
 
-c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008
-margesimpson@communitymanagementsvcs.com{style align=center}
+c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 ***Final notice to correct condition*** 
 
@@ -1684,16 +1683,15 @@ Sincerely,
 
 Board of Directors
 
-![](images-md/divider-decoration-600.png){width=60px}
+![](images-md/divider-decoration.svg){width=60px fill=accent-dark}
 
 \newpage
 
 ![](images-md/Example-sticker-200.png){width=80px position=float-right adjust_frame_ht=4}\  
 
-**Redwood Acres Homeowners Association**{style align=center size=1.2em}
+**Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
 
-c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008
-margesimpson@communitymanagementsvcs.com{style align=center  size=1.0em}
+c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 ***Final notice to submit application***
 
@@ -1714,7 +1712,7 @@ Sincerely,
 
 Board of Directors
 
-![](images-md/divider-decoration-600.png){width=60px}
+![](images-md/divider-decoration.svg){width=60px fill=accent-dark}
 
 \newpage
 
@@ -1730,10 +1728,9 @@ ___
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
 
-**Redwood Acres Homeowners Association**{style align=center size=1.2em}
+**Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
 
-c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008
-margesimpson@communitymanagementsvcs.com{style align=center}
+c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 ***Notice of hearing*** 
 Notice date: [date of notice]
@@ -1763,7 +1760,7 @@ The effective date of any determined penalties will be either 15 days from the d
 Sincerely,
 Board of Directors
 
-![](images-md/divider-decoration-600.png){width=60px}
+![](images-md/divider-decoration.svg){width=60px fill=accent-dark}
 
 \newpage
 
@@ -1972,4 +1969,4 @@ Interviewer’s overall impression of responder:
 This is the end of our Director’s Handbook. Remember, this is intended to be updated and refined as we learn new lessons. Annotate this or write your ideas as they occur to you and give to the President or designated editor so our master file can be updated and republished periodically.
 
 
-![](images-md/divider-decoration-600.png){width=100px}
+![](images-md/divider-decoration.svg){width=100px fill=accent-dark}

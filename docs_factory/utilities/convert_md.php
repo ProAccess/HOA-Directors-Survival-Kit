@@ -742,7 +742,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         return [$svgRel, $svgAbs]; // may be null
                     };
 
-                    $find_precolored_png = function ($svgRel, $attrs) use ($originalDir, $normalize_hex, $palette) {
+                    $parse_width_px = function ($attrs) {
+                        if (empty($attrs['width'])) return null;
+                        if (!preg_match('/^(\d+)(px)?$/i', trim($attrs['width']), $m)) return null;
+                        return (int)$m[1];
+                    };
+
+                    $normalize_size = function ($attrs) {
+                        $sizeTag = null;
+                        $widthForCmd = null;
+                        if (!empty($attrs['width'])) {
+                            $w = $attrs['width'];
+                            if (preg_match('/([0-9]+(?:\.[0-9]+)?)/', $w, $m)) {
+                                $widthForCmd = (int)round((float)$m[1]);
+                                $sizeTag = $widthForCmd . 'px';
+                            }
+                        }
+                        return [$sizeTag, $widthForCmd];
+                    };
+
+                    $find_precolored_png = function ($svgRel, $attrs, $targetWidthPx = null) use ($originalDir, $normalize_hex, $palette, $parse_width_px) {
                         $svgPathInfo = pathinfo($svgRel);
                         $base = $svgPathInfo['filename'];
                         $dir = $svgPathInfo['dirname'] === '.' ? '' : $svgPathInfo['dirname'] . '/';
@@ -756,27 +775,75 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 $fillHex = $normalize_hex($val);
                             }
                         }
+                        $fillTag = $fillHex ? strtoupper(ltrim($normalize_hex($fillHex), '#')) : null;
 
-                        $candidateGlob = $originalDir . '/' . $dir . $base . '__fill-*.png';
-                        $matches = glob($candidateGlob);
-                        if (!$matches) {
-                            return null;
-                        }
-                        if ($fillHex) {
-                            $desired = strtoupper(ltrim($normalize_hex($fillHex), '#'));
+                        $requested = $targetWidthPx ?: $parse_width_px($attrs) ?: 0;
+                        $bestPath = null;
+                        $bestSize = null;
+
+                        if ($fillTag) {
+                            $glob = $originalDir . '/' . $dir . $base . '__fill-' . $fillTag . '__max-*.png';
+                            $matches = glob($glob);
                             foreach ($matches as $m) {
-                                if (stripos($m, '__fill-' . $desired . '.png') !== false) {
-                                    return $dir . basename($m);
+                                if (preg_match('/__max-(\d+)px\.png$/i', $m, $mm)) {
+                                    $sz = (int)$mm[1];
+                                    if ($sz >= $requested && ($bestSize === null || $sz < $bestSize)) {
+                                        $bestPath = $m;
+                                        $bestSize = $sz;
+                                    }
                                 }
                             }
+                            if ($bestPath) {
+                                return [$dir . basename($bestPath), $bestSize];
+                            }
                         }
-                        return $dir . basename($matches[0]);
+
+                        $candidateGlobFallback = $originalDir . '/' . $dir . $base . '__fill-*.png';
+                        $matches = glob($candidateGlobFallback);
+                        if ($matches) {
+                            if ($fillTag) {
+                                foreach ($matches as $m) {
+                                    if (stripos($m, '__fill-' . $fillTag . '.png') !== false) {
+                                        return [$dir . basename($m), null];
+                                    }
+                                }
+                            }
+                            return [$dir . basename($matches[0]), null];
+                        }
+
+                        return [null, null];
+                    };
+
+                    $select_png_target_name = function ($svgRelUse, $attrs) use ($originalDir, $normalize_hex, $palette, $parse_width_px) {
+                        $pathInfo = pathinfo($svgRelUse);
+                        $base = $pathInfo['filename'];
+                        $dir = $pathInfo['dirname'] === '.' ? '' : $pathInfo['dirname'] . '/';
+
+                        $fillHex = null;
+                        if (!empty($attrs['fill'])) {
+                            $val = $attrs['fill'];
+                            if (isset($palette[$val])) {
+                                $fillHex = $palette[$val];
+                            } else {
+                                $fillHex = $normalize_hex($val);
+                            }
+                        }
+                        $fillTag = $fillHex ? strtoupper(ltrim($normalize_hex($fillHex), '#')) : null;
+                        $widthPx = $parse_width_px($attrs);
+
+                        if ($fillTag && $widthPx) {
+                            return [$dir . $base . '__fill-' . $fillTag . '__max-' . $widthPx . 'px.png', $widthPx];
+                        }
+                        if ($fillTag) {
+                            return [$dir . $base . '__fill-' . $fillTag . '.png', $widthPx];
+                        }
+                        return [preg_replace('/\.svg$/i', '.png', $svgRelUse), $widthPx];
                     };
 
                     // Convert markdown image links ![alt](path.svg)
                     $contentForDocx = preg_replace_callback(
                         '/!\[[^\]]*\]\(([^)]+\.svg)(#[^)]+)?\)\s*(\{[^}]*\})?/i',
-                        function ($m) use ($originalDir, &$svgMap, &$convertedAny, $rsvgBinary, $select_svg_source, $parse_attr_string, $find_precolored_png, $palette) {
+                        function ($m) use ($originalDir, &$svgMap, &$convertedAny, $rsvgBinary, $select_svg_source, $parse_attr_string, $find_precolored_png, $select_png_target_name) {
                             $svgRel = $m[1];
                             $anchor = $m[2] ?? '';
                             $attrStr = $m[3] ?? '';
@@ -786,64 +853,66 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 log_verbose_msg("SVG not found for DOCX conversion: {$svgRel}");
                                 return $m[0];
                             }
-                            // Build target hex from attrs fill if present
-                            $targetHex = null;
-                            if (!empty($attrs['fill'])) {
-                                $val = $attrs['fill'];
-                                if (isset($palette[$val])) {
-                                    $targetHex = $palette[$val];
+                            [$targetPngRel, $targetWidth] = $select_png_target_name($svgRelUse, $attrs);
+
+                            // Prefer cached PNGs (size-aware), else generate larger if needed
+                            [$prePng, $preSize] = $find_precolored_png($svgRelUse, $attrs, $targetWidth);
+                            $pngRel = null;
+                            $needGenerate = false;
+                            $genWidth = $targetWidth ?: null;
+
+                            if ($prePng) {
+                                if ($targetWidth && $preSize && $preSize < $targetWidth) {
+                                    $needGenerate = true; // too small; regenerate larger
+                                    log_verbose_msg("Regenerating PNG larger for docx markdown image: requested {$targetWidth}px, cached {$preSize}px");
                                 } else {
-                                    $targetHex = $val;
+                                    $pngRel = $prePng;
+                                }
+                            } else {
+                                $needGenerate = true;
+                                if ($targetWidth) {
+                                    log_verbose_msg("No cached PNG found for docx markdown image at {$targetWidth}px; generating");
                                 }
                             }
 
-                            $targetHex = $targetHex ? ltrim((string)$targetHex, '#') : null;
-                            $targetHex = $targetHex ? strtoupper($targetHex) : null;
+                            if ($needGenerate) {
+                                if (!$targetPngRel) {
+                                    $targetPngRel = preg_replace('/\.svg$/i', '.png', $svgRelUse);
+                                }
+                                $pngRel = $targetPngRel;
+                                $pngAbs = $originalDir . '/' . $pngRel;
 
-                            $targetPngRel = null;
-                            if ($targetHex) {
-                                $pathInfo = pathinfo($svgRelUse);
-                                $base = $pathInfo['filename'];
-                                $dir = $pathInfo['dirname'] === '.' ? '' : $pathInfo['dirname'] . '/';
-                                $targetPngRel = $dir . $base . '__fill-' . $targetHex . '.png';
-                            }
+                                // Generate at 3x requested width (or default to requested if unknown)
+                                if ($genWidth) {
+                                    $genWidth = max($genWidth, (int)ceil($genWidth * 3));
+                                }
 
-                            // Prefer exact target PNG if it exists
-                            if ($targetPngRel && is_file($originalDir . '/' . $targetPngRel)) {
-                                $svgMap[$svgAbs] = $targetPngRel;
-                                $replacement = '![](' . $targetPngRel . $anchor . ')';
-                            } else {
-                                // Otherwise try any pre-colored PNG (first match)
-                                $prePng = $find_precolored_png($svgRelUse, $attrs);
-                                if ($prePng) {
-                                    $svgMap[$svgAbs] = $prePng;
-                                    $replacement = '![](' . $prePng . $anchor . ')';
-                                } else {
-                                    // Generate target PNG if we have a converter
-                                    $pngRel = $targetPngRel ?: preg_replace('/\.svg$/i', '.png', $svgRelUse);
-                                    $pngAbs = $originalDir . '/' . $pngRel;
-
-                                    if (!isset($svgMap[$svgAbs])) {
-                                        if ($rsvgBinary) {
-                                            $cmd = escapeshellarg($rsvgBinary) . ' ' . escapeshellarg($svgAbs) . ' -o ' . escapeshellarg($pngAbs);
-                                            exec($cmd, $out, $ret);
-                                            if ($ret === 0 && file_exists($pngAbs)) {
-                                                $svgMap[$svgAbs] = $pngRel;
-                                                $convertedAny = true;
-                                                log_debug_msg("Converted SVG to PNG for DOCX: {$svgRel} -> {$pngRel}");
-                                            } else {
-                                                log_verbose_msg("Failed to convert SVG for DOCX: {$svgRel} (cmd exit {$ret})");
-                                                $svgMap[$svgAbs] = $svgRel; // fallback keep svg
-                                            }
+                                if (!isset($svgMap[$svgAbs])) {
+                                    if ($rsvgBinary) {
+                                        $cmd = escapeshellarg($rsvgBinary) . ' ' . escapeshellarg($svgAbs);
+                                        if ($genWidth) {
+                                            $cmd .= ' -w ' . (int)$genWidth;
+                                        }
+                                        $cmd .= ' -o ' . escapeshellarg($pngAbs);
+                                        exec($cmd, $out, $ret);
+                                        if ($ret === 0 && file_exists($pngAbs)) {
+                                            $svgMap[$svgAbs] = $pngRel;
+                                            $convertedAny = true;
+                                            log_debug_msg("Converted SVG to PNG for DOCX: {$svgRel} -> {$pngRel}" . ($genWidth ? " at width {$genWidth}px" : ""));
                                         } else {
-                                            log_verbose_msg("DOCX prepass could not find or create PNG for {$svgRel}, leaving SVG reference");
+                                            log_verbose_msg("Failed to convert SVG for DOCX: {$svgRel} (cmd exit {$ret})");
                                             $svgMap[$svgAbs] = $svgRel; // fallback keep svg
                                         }
+                                    } else {
+                                        log_verbose_msg("DOCX prepass could not find or create PNG for {$svgRel}, leaving SVG reference");
+                                        $svgMap[$svgAbs] = $svgRel; // fallback keep svg
                                     }
-
-                                    $replacement = '![](' . $svgMap[$svgAbs] . $anchor . ')';
                                 }
+                            } else {
+                                $svgMap[$svgAbs] = $pngRel;
                             }
+
+                            $replacement = '![](' . $svgMap[$svgAbs] . $anchor . ')';
                             // Preserve alt text if present
                             if (preg_match('/^!\[([^\]]*)\]/', $m[0], $am)) {
                                 $replacement = '![' . ($am[1] ?? '') . '](' . $svgMap[$svgAbs] . $anchor . ')';
@@ -866,7 +935,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     // Convert <img src="...svg">
                     $contentForDocx = preg_replace_callback(
                         '/<img\s+([^>]*?)src=["\"]([^"\"]+\.svg)([^>]*)>/i',
-                        function ($m) use ($originalDir, &$svgMap, &$convertedAny, $rsvgBinary, $select_svg_source, $parse_attr_string, $find_precolored_png, $palette) {
+                        function ($m) use ($originalDir, &$svgMap, &$convertedAny, $rsvgBinary, $select_svg_source, $parse_attr_string, $find_precolored_png, $select_png_target_name) {
                             $beforeAttrs = $m[1] ?? '';
                             $svgRel = $m[2];
                             $tailAttrs = $m[3] ?? '';
@@ -876,60 +945,61 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 log_verbose_msg("SVG not found for DOCX conversion: {$svgRel}");
                                 return $m[0];
                             }
-                            // Build target hex from attrs fill if present
-                            $targetHex = null;
-                            if (!empty($attrs['fill'])) {
-                                $val = $attrs['fill'];
-                                if (isset($palette[$val])) {
-                                    $targetHex = $palette[$val];
+                            [$targetPngRel, $targetWidth] = $select_png_target_name($svgRelUse, $attrs);
+
+                            [$prePng, $preSize] = $find_precolored_png($svgRelUse, $attrs, $targetWidth);
+                            $pngRel = null;
+                            $needGenerate = false;
+                            $genWidth = $targetWidth ?: null;
+
+                            if ($prePng) {
+                                if ($targetWidth && $preSize && $preSize < $targetWidth) {
+                                    $needGenerate = true;
+                                    log_verbose_msg("Regenerating PNG larger for docx <img>: requested {$targetWidth}px, cached {$preSize}px");
                                 } else {
-                                    $targetHex = $val;
+                                    $pngRel = $prePng;
+                                }
+                            } else {
+                                $needGenerate = true;
+                                if ($targetWidth) {
+                                    log_verbose_msg("No cached PNG found for docx <img> at {$targetWidth}px; generating");
                                 }
                             }
 
-                            $targetHex = $targetHex ? ltrim((string)$targetHex, '#') : null;
-                            $targetHex = $targetHex ? strtoupper($targetHex) : null;
+                            if ($needGenerate) {
+                                if (!$targetPngRel) {
+                                    $targetPngRel = preg_replace('/\.svg$/i', '.png', $svgRelUse);
+                                }
+                                $pngRel = $targetPngRel;
+                                $pngAbs = $originalDir . '/' . $pngRel;
 
-                            $targetPngRel = null;
-                            if ($targetHex) {
-                                $pathInfo = pathinfo($svgRelUse);
-                                $base = $pathInfo['filename'];
-                                $dir = $pathInfo['dirname'] === '.' ? '' : $pathInfo['dirname'] . '/';
-                                $targetPngRel = $dir . $base . '__fill-' . $targetHex . '.png';
-                            }
+                                if ($genWidth) {
+                                    $genWidth = max($genWidth, (int)ceil($genWidth * 3));
+                                }
 
-                            // Prefer exact target PNG if it exists
-                            if ($targetPngRel && is_file($originalDir . '/' . $targetPngRel)) {
-                                $svgMap[$svgAbs] = $targetPngRel;
-                                return '<img ' . $beforeAttrs . 'src="' . $targetPngRel . '"' . $tailAttrs . '>';
-                            }
-
-                            // Otherwise try any pre-colored PNG (first match)
-                            $prePng = $find_precolored_png($svgRelUse, $attrs);
-                            if ($prePng) {
-                                $svgMap[$svgAbs] = $prePng;
-                                return '<img ' . $beforeAttrs . 'src="' . $prePng . '"' . $tailAttrs . '>';
-                            }
-
-                            $pngRel = $targetPngRel ?: preg_replace('/\.svg$/i', '.png', $svgRelUse);
-                            $pngAbs = $originalDir . '/' . $pngRel;
-
-                            if (!isset($svgMap[$svgAbs])) {
-                                if ($rsvgBinary) {
-                                    $cmd = escapeshellarg($rsvgBinary) . ' ' . escapeshellarg($svgAbs) . ' -o ' . escapeshellarg($pngAbs);
-                                    exec($cmd, $out, $ret);
-                                    if ($ret === 0 && file_exists($pngAbs)) {
-                                        $svgMap[$svgAbs] = $pngRel;
-                                        $convertedAny = true;
-                                        log_debug_msg("Converted SVG to PNG for DOCX <img>: {$svgRel} -> {$pngRel}");
+                                if (!isset($svgMap[$svgAbs])) {
+                                    if ($rsvgBinary) {
+                                        $cmd = escapeshellarg($rsvgBinary) . ' ' . escapeshellarg($svgAbs);
+                                        if ($genWidth) {
+                                            $cmd .= ' -w ' . (int)$genWidth;
+                                        }
+                                        $cmd .= ' -o ' . escapeshellarg($pngAbs);
+                                        exec($cmd, $out, $ret);
+                                        if ($ret === 0 && file_exists($pngAbs)) {
+                                            $svgMap[$svgAbs] = $pngRel;
+                                            $convertedAny = true;
+                                            log_debug_msg("Converted SVG to PNG for DOCX <img>: {$svgRel} -> {$pngRel}" . ($genWidth ? " at width {$genWidth}px" : ""));
+                                        } else {
+                                            log_verbose_msg("Failed to convert SVG for DOCX <img>: {$svgRel} (cmd exit {$ret})");
+                                            $svgMap[$svgAbs] = $svgRel;
+                                        }
                                     } else {
-                                        log_verbose_msg("Failed to convert SVG for DOCX <img>: {$svgRel} (cmd exit {$ret})");
+                                        log_verbose_msg("DOCX prepass could not find or create PNG for {$svgRel}, leaving SVG reference");
                                         $svgMap[$svgAbs] = $svgRel;
                                     }
-                                } else {
-                                    log_verbose_msg("DOCX prepass could not find or create PNG for {$svgRel}, leaving SVG reference");
-                                    $svgMap[$svgAbs] = $svgRel;
                                 }
+                            } else {
+                                $svgMap[$svgAbs] = $pngRel;
                             }
 
                             return '<img src="' . $svgMap[$svgAbs] . '"' . $tailAttrs . '>';

@@ -49,7 +49,7 @@ This document was the product of countless hours of meetings, research, writing 
 
 Written by George Markle, [include names of additional contributors from your community here].
 
-![](images-md/divider-decoration-600.png){width=100px}
+![](images-md/divider-decoration.svg){width=100px fill=accent-dark}
 
 <hr>
 
@@ -369,7 +369,7 @@ Every Director should be aware of this wealth of management assets — written t
 
 *Let’s build upon what we have rather than keep reinventing the wheel — to keep {assn_name} moving forward rather than in circles. Let’s make constructive use of our written management tools and experience resources.*
 
-![](images-md/divider-decoration-600.png){width=100px}
+![](images-md/divider-decoration.svg){width=100px fill=accent-dark}
 
 <hr>
 
@@ -1486,9 +1486,9 @@ ___
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
 
-**{formal_name}**{style align=center size=1.2em}
+**{formal_name}**{style align=center color=accent size=1.2em}
 
-{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + "; " + mg_address1 + "; " + ifThen(valueExists(mg_address2), mg_address2 + "; ") + mg_city + ", " + mg_state + " " + mg_zip + "\n" + mg_email, address1 + "; " + ifThen(valueExists(address2), address2 + "; " + city + ", " + state + " " + zip))}{style align=center}
+{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + "; " + mg_address1 + "; " + ifThen(valueExists(mg_address2), mg_address2 + "; ") + mg_city + ", " + mg_state + " " + mg_zip, address1 + "; " + ifThen(valueExists(address2), address2 + "; " + city + ", " + state + " " + zip))}{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 ***Final notice to correct condition*** 
 
@@ -1523,15 +1523,15 @@ Sincerely,
 
 Board of Directors
 
-![](images-md/divider-decoration-600.png){width=60px}
+![](images-md/divider-decoration.svg){width=60px fill=accent-dark}
 
 \newpage
 
 ![](images-md/Example-sticker-200.png){width=80px position=float-right adjust_frame_ht=4}\  
 
-**{formal_name}**{style align=center size=1.2em}
+**{formal_name}**{style align=center color=accent size=1.2em}
 
-{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + "; " + mg_address1 + "; " + ifThen(valueExists(mg_address2), mg_address2 + "; ") + mg_city + ", " + mg_state + " " + mg_zip + "\n" + mg_email, address1 + "; " + ifThen(valueExists(address2), address2 + "; " + city + ", " + state + " " + zip))}{style align=center  size=1.0em}
+{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + "; " + mg_address1 + "; " + ifThen(valueExists(mg_address2), mg_address2 + "; ") + mg_city + ", " + mg_state + " " + mg_zip, address1 + "; " + ifThen(valueExists(address2), address2 + "; " + city + ", " + state + " " + zip))}{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 ***Final notice to submit application***
 
@@ -1552,7 +1552,7 @@ Sincerely,
 
 Board of Directors
 
-![](images-md/divider-decoration-600.png){width=60px}
+![](images-md/divider-decoration.svg){width=60px fill=accent-dark}
 
 \newpage
 
@@ -1568,9 +1568,9 @@ ___
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
 
-**{formal_name}**{style align=center size=1.2em}
+**{formal_name}**{style align=center color=accent size=1.2em}
 
-{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + "; " + mg_address1 + "; " + ifThen(valueExists(mg_address2), mg_address2 + "; ") + mg_city + ", " + mg_state + " " + mg_zip + "\n" + mg_email, address1 + "; " + ifThen(valueExists(address2), address2 + "; " + city + ", " + state + " " + zip))}{style align=center}
+{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + "; " + mg_address1 + "; " + ifThen(valueExists(mg_address2), mg_address2 + "; ") + mg_city + ", " + mg_state + " " + mg_zip, address1 + "; " + ifThen(valueExists(address2), address2 + "; " + city + ", " + state + " " + zip))}{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 ***Notice of hearing*** 
 Notice date: [date of notice]
@@ -1600,7 +1600,7 @@ The effective date of any determined penalties will be either 15 days from the d
 Sincerely,
 Board of Directors
 
-![](images-md/divider-decoration-600.png){width=60px}
+![](images-md/divider-decoration.svg){width=60px fill=accent-dark}
 
 \newpage
 
@@ -1809,4 +1809,4 @@ Interviewer’s overall impression of responder:
 This is the end of our Director’s Handbook. Remember, this is intended to be updated and refined as we learn new lessons. Annotate this or write your ideas as they occur to you and give to the President or designated editor so our master file can be updated and republished periodically.
 
 
-![](images-md/divider-decoration-600.png){width=100px}
+![](images-md/divider-decoration.svg){width=100px fill=accent-dark}
