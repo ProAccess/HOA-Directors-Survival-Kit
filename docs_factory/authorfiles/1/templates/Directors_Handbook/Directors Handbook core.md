@@ -710,6 +710,8 @@ ___
 
 Our Annual Meeting and Elections is *the big one*. For many of our homeowners, their impression of how well our Board is managing our business is shaped at this important meeting, which our Bylaws require we hold in {month_annual_meeting}. It may be the only meeting many homeowners will ever attend.
 
+Regarding the elections component, some larger community associations may wish to consider engaging an *elections service*, that can prepare and distribute ballots and required notifications, execute duties of an *Elections Inspector,* and conduct your elections, saving time and burden. If you choose to do this, contact such a service *at least* 4-6 months before an election; the earlier the better.
+
 ### Preparation checklist for our Annual Meeting and Elections
 
 Preparation begins a couple of months before the meeting, as documented in the Periodic Calendar section of our Directors’ Binders. Preparation activities also are scheduled in the discussion of [Directors Duties](#directors_duties).
@@ -718,7 +720,7 @@ Preparation involves the following:
 
 #### At least three months before the meeting
 
-A Nominating Committee is appointed to develop a list of qualified candidates — one for each opening. (See the Nominating Committee charter described in our Committees’ Handbook.)
+An ad hoc Nominating Committee is appointed to develop a list of qualified candidates — one for each opening. (See the Nominating Committee charter described in our Committees’ Handbook.)
 
 A notice is sent to our members announcing Board openings and requesting that any interested members submit their names and a brief biographical and/or campaign statement of up to (for example) 200 words.
 

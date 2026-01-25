@@ -1,6 +1,5 @@
 @charset "UTF-8";
-/* Rev. 11/14/22 George Markle
-*/
+/* Rev. 11/14/22 George Markle */
 
 body {
     max-width: 800px;
@@ -9,6 +8,37 @@ body {
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     /* font-size: 1.1em;*/
     font-size: 12pt;
+}
+
+/* Map color=accent tokens to CSS variables when authors use style="color:accent" inline */
+[style*="color:accent"],
+[style*="color: accent"] {
+    color: var(--accent) !important;
+}
+
+[style*="color:accent-darker"],
+[style*="color: accent-darker"] {
+    color: var(--accent-darker) !important;
+}
+
+[style*="color:accent-dark"],
+[style*="color: accent-dark"] {
+    color: var(--accent-dark) !important;
+}
+
+[style*="color:accent-medium"],
+[style*="color: accent-medium"] {
+    color: var(--accent-medium) !important;
+}
+
+[style*="color:accent-light"],
+[style*="color: accent-light"] {
+    color: var(--accent-light) !important;
+}
+
+[style*="color:accent-lighter"],
+[style*="color: accent-lighter"] {
+    color: var(--accent-lighter) !important;
 }
 
 blockquote {
@@ -53,9 +83,10 @@ h1,
 h2,
 h3,
 h4,
-h5 {
+h5,
+h6 {
     font-weight: 300;
-    color: #3069A6;
+    color: var(--accent);
     padding-top: .2em;
     /* color:#666; */
 }
@@ -96,7 +127,7 @@ h5 {
 p.dropcap:first-letter {
     font-size: 80px;
     float: left;
-    color: #3069A6;
+    color: var(--accent);
     line-height: 68px;
     padding-top: 0px;
     padding-right: 4px;
@@ -106,7 +137,7 @@ p.dropcap:first-letter {
 .dropcap-2:first-letter {
     font-size: 54px;
     float: left;
-    color: #3069A6;
+    color: var(--accent);
     line-height: 49px;
     padding-top: 0px;
     padding-right: 3px;
@@ -153,7 +184,7 @@ p.dropcap:first-letter {
 /* Navigation */
 header {
     width: 100%;
-    background-color: #3069A6;
+    background-color: var(--accent);
 }
 
 header h1 {

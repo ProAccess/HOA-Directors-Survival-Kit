@@ -4,6 +4,31 @@ error_reporting(E_ERROR | E_PARSE); // Suppress notices/warnings that could corr
 ini_set('display_errors', 0);
 include_once("../config.php"); // Include globals
 
+// Lightweight logging helpers honoring config flags
+function log_debug_msg($msg)
+{
+    global $debug;
+    if (!empty($debug)) {
+        error_log("convert_md.php: [DEBUG] " . $msg);
+    }
+}
+
+function log_verbose_msg($msg)
+{
+    global $verbose;
+    if (!empty($verbose)) {
+        error_log("convert_md.php: [INFO] " . $msg);
+    }
+}
+
+function add_debug_output(array &$response, $msg)
+{
+    global $debug;
+    if (!empty($debug)) {
+        $response['debug_output'][] = $msg;
+    }
+}
+
 // Global lock file variable for cleanup
 $globalLockFile = null;
 
@@ -12,7 +37,7 @@ register_shutdown_function(function () {
     global $globalLockFile;
     if ($globalLockFile && file_exists($globalLockFile)) {
         unlink($globalLockFile);
-        error_log("convert_md.php: [SHUTDOWN-CLEANUP] Lock file cleaned up on exit: " . basename($globalLockFile));
+        log_debug_msg("[SHUTDOWN-CLEANUP] Lock file cleaned up on exit: " . basename($globalLockFile));
     }
 });
 
@@ -75,7 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $markdown_path_file = $baseUserFilesPath . $markdownFileRelativePath;
 
     if (!file_exists($markdown_path_file)) {
-        error_log("convert_md.php: File not found at constructed path: " . $markdown_path_file);
+        log_verbose_msg("File not found at constructed path: " . $markdown_path_file);
         $response['message'] = "Input file not found: $markdownFileRelativePath (full path: $markdown_path_file)";
         if (ob_get_length()) {
             ob_clean();
@@ -101,7 +126,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         ]
                     ]
                 ];
-                error_log("convert_md.php: toc_float detected in YAML");
+                log_verbose_msg("toc_float detected in YAML");
             }
         } catch (Exception $e) {
             error_log("convert_md.php: Error parsing YAML front matter: " . $e->getMessage());
@@ -117,7 +142,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ]
             ]
         ];
-        error_log("convert_md.php: Proof mode - forcing toc_float");
+        log_verbose_msg("Proof mode - forcing toc_float");
     }
 
     // --- Resource Management & Environment Setup ---
@@ -179,15 +204,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
+    // Default palette for conversions (aligns to green docx theme)
     $paletteDefaults = [
-        'accent-darkest' => '#1e3a5f',
-        'accent-darker' => '#25527f',
-        'accent-dark' => '#2a5f93',
-        'accent-medium' => '#3069A6',
-        'accent' => '#3069A6',
-        'accent-light' => '#5a8dc2',
-        'accent-lighter' => '#8bb2d8',
-        'accent-lightest' => '#e8f2ff'
+        'accent-darkest' => '#294d17',
+        'accent-darker' => '#448026',
+        'accent-dark' => '#5fb336',
+        'accent-medium' => '#6dcc3d',
+        'accent' => '#5cac34',
+        'accent-light' => '#99e673',
+        'accent-lighter' => '#d2f2c2',
+        'accent-lightest' => '#eeffe6'
     ];
     foreach ($paletteDefaults as $k => $v) {
         if (empty($palette[$k])) {
@@ -239,13 +265,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $absolutePath = $path_gendocs_abs . $templatePath;
 
                         if (file_exists($absolutePath)) {
-                            error_log("convert_md.php: Resolved template path: $relativePath -> $absolutePath");
+                            log_debug_msg("Resolved template path: $relativePath -> $absolutePath");
                             return $prefix . $absolutePath;
                         } else {
-                            error_log("convert_md.php: Template file not found: $absolutePath (from $relativePath)");
+                            log_debug_msg("Template file not found: $absolutePath (from $relativePath)");
                         }
                     } else {
-                        error_log("convert_md.php: Template path does not match expected gendocs pattern: $relativePath");
+                        log_debug_msg("Template path does not match expected gendocs pattern: $relativePath");
                     }
 
                     return $matches[0]; // Keep original if resolution fails
@@ -264,7 +290,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $absolutePath = realpath($testPath);
 
                     if ($absolutePath && file_exists($absolutePath)) {
-                        error_log("convert_md.php: Resolved titlepage path: $relativePath -> $absolutePath");
+                        log_verbose_msg("Resolved titlepage path: $relativePath -> $absolutePath");
                         return 'titlepage-background: ' . $absolutePath;
                     }
 
@@ -275,12 +301,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $absolutePath = realpath($testPath);
 
                         if ($absolutePath && file_exists($absolutePath)) {
-                            error_log("convert_md.php: Corrected titlepage path: $relativePath -> $correctedPath -> $absolutePath");
+                            log_debug_msg("Corrected titlepage path: $relativePath -> $correctedPath -> $absolutePath");
                             return 'titlepage-background: ' . $absolutePath;
                         }
                     }
 
-                    error_log("convert_md.php: Could not resolve titlepage path: $relativePath (from $originalDir)");
+                    log_debug_msg("Could not resolve titlepage path: $relativePath (from $originalDir)");
                     return $matches[0]; // Keep original if resolution fails
                 },
                 $tempContent
@@ -293,13 +319,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $prefix = $matches[1];
                     $relativePath = $matches[2];
 
+                    // Absolute path passthrough when it already exists
+                    if (substr($relativePath, 0, 1) === '/' && file_exists($relativePath)) {
+                        log_verbose_msg("Using absolute Lua filter path: $relativePath");
+                        return $prefix . $relativePath;
+                    }
+
                     // Handle gendocs paths specially using config.php paths
                     if (preg_match('/^(\.\.\/)*gendocs\/(.+)$/', $relativePath, $pathMatches)) {
                         $luaPath = $pathMatches[2]; // e.g., "place-image.lua"
                         $absolutePath = $path_gendocs_abs . $luaPath;
 
                         if (file_exists($absolutePath)) {
-                            error_log("convert_md.php: Resolved Lua filter path: $relativePath -> $absolutePath");
+                            log_debug_msg("Resolved Lua filter path: $relativePath -> $absolutePath");
                             return $prefix . $absolutePath;
                         }
                     } else {
@@ -308,12 +340,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $absolutePath = realpath($testPath);
 
                         if ($absolutePath && file_exists($absolutePath)) {
-                            error_log("convert_md.php: Resolved Lua filter path: $relativePath -> $absolutePath");
+                            log_debug_msg("Resolved Lua filter path: $relativePath -> $absolutePath");
                             return $prefix . $absolutePath;
                         }
                     }
 
-                    error_log("convert_md.php: Could not resolve Lua filter path: $relativePath (from $originalDir)");
+                    log_debug_msg("Could not resolve Lua filter path: $relativePath (from $originalDir)");
                     return $matches[0]; // Keep original if resolution fails
                 },
                 $tempContent
@@ -332,7 +364,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $absolutePath = $path_gendocs_abs . $cssPath;
 
                         if (file_exists($absolutePath)) {
-                            error_log("convert_md.php: Resolved CSS path: $relativePath -> $absolutePath");
+                            log_debug_msg("Resolved CSS path: $relativePath -> $absolutePath");
                             return $prefix . $absolutePath;
                         }
                     } else {
@@ -341,12 +373,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $absolutePath = realpath($testPath);
 
                         if ($absolutePath && file_exists($absolutePath)) {
-                            error_log("convert_md.php: Resolved CSS path: $relativePath -> $absolutePath");
+                            log_debug_msg("Resolved CSS path: $relativePath -> $absolutePath");
                             return $prefix . $absolutePath;
                         }
                     }
 
-                    error_log("convert_md.php: Could not resolve CSS path: $relativePath (from $originalDir)");
+                    log_debug_msg("Could not resolve CSS path: $relativePath (from $originalDir)");
                     return $matches[0]; // Keep original if resolution fails
                 },
                 $tempContent
@@ -372,14 +404,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $incPath = $pathMatches[2];
                         $absolutePath = $gendocsBase . $incPath;
                         if ($absolutePath && file_exists($absolutePath)) {
-                            error_log("convert_md.php: Resolved in_header path: $relativePath -> $absolutePath");
+                            log_debug_msg("Resolved in_header path: $relativePath -> $absolutePath");
                             return $prefix . $absolutePath;
                         }
                     } else {
                         $testPath = $originalDir . '/' . $relativePath;
                         $absolutePath = realpath($testPath);
                         if ($absolutePath && file_exists($absolutePath)) {
-                            error_log("convert_md.php: Resolved in_header path: $relativePath -> $absolutePath");
+                            log_debug_msg("Resolved in_header path: $relativePath -> $absolutePath");
                             return $prefix . $absolutePath;
                         }
                     }
@@ -387,11 +419,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     // If unresolved, fallback to gendocs/css-md/pdf.tex when available
                     if ($gendocsBase && file_exists($gendocsBase . 'css-md/pdf.tex')) {
                         $fallbackPdf = $gendocsBase . 'css-md/pdf.tex';
-                        error_log("convert_md.php: Fallback in_header to gendocs pdf.tex for: $relativePath");
+                        log_debug_msg("Fallback in_header to gendocs pdf.tex for: $relativePath");
                         return $prefix . $fallbackPdf;
                     }
 
-                    error_log("convert_md.php: Skipping unresolved in_header path: $relativePath (from $originalDir)");
+                    log_debug_msg("Skipping unresolved in_header path: $relativePath (from $originalDir)");
                     return '';
                 },
                 $tempContent
@@ -409,20 +441,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if ($gendocsBase && file_exists($gendocsBase . 'css-md/pdf.tex')) {
                     $absPdf = $gendocsBase . 'css-md/pdf.tex';
                     $tempContent = str_replace('in_header: css-md/pdf.tex', 'in_header: ' . $absPdf, $tempContent);
-                    error_log("convert_md.php: Applied hard fallback to absolute pdf.tex include: $absPdf");
+                    log_debug_msg("Applied hard fallback to absolute pdf.tex include: $absPdf");
                 }
             }
 
             // Write the modified content back
             if (file_put_contents($temporaryFile, $tempContent) === false) {
-                error_log("convert_md.php: Warning - Failed to update temporary file with absolute paths");
+                log_debug_msg("Warning - Failed to update temporary file with absolute paths");
             } else {
-                error_log("convert_md.php: Updated temporary file with absolute image paths");
+                log_debug_msg("Updated temporary file with absolute image paths");
             }
         }
 
         $rInputPath = $temporaryFile;
-        error_log("convert_md.php: Created temporary file '$temporaryFile' for '$markdown_path_file'");
+        log_debug_msg("Created temporary file '$temporaryFile' for '$markdown_path_file'");
     } else {
         $rInputPath = $markdown_path_file;
     }
@@ -512,7 +544,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             echo json_encode($response);
             exit;
         }
-        error_log("convert_md.php: [ENV-OK] RSTUDIO_PANDOC validated: $pandocEnv");
+        log_verbose_msg("[ENV-OK] RSTUDIO_PANDOC validated: $pandocEnv");
 
         // Adjust R expression based on format
         if ($format == "pdf_document" || $outputFileExtension == "pdf") {
@@ -582,30 +614,516 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             // DOCX via RMarkdown: apply reference palette/template through reference_docx
             if ($format === 'word_document' || $outputFileExtension === 'docx') {
+                // Ensure rsvg-convert is discoverable so Pandoc can rasterize SVGs for DOCX
+                $rsvgCandidates = [
+                    '/opt/homebrew/bin/rsvg-convert',
+                    '/usr/local/bin/rsvg-convert',
+                    '/usr/bin/rsvg-convert'
+                ];
+                $rsvgBinary = null;
+                foreach ($rsvgCandidates as $rsvg) {
+                    if (is_executable($rsvg)) {
+                        $rsvgBinary = $rsvg;
+                        $currentPath = getenv('PATH') ?: '';
+                        if (strpos($currentPath, dirname($rsvg)) === false) {
+                            putenv('PATH=' . dirname($rsvg) . ':' . $currentPath);
+                        }
+                        log_verbose_msg("rsvg-convert found: {$rsvg}");
+                        break;
+                    }
+                }
+                if (!$rsvgBinary) {
+                    log_verbose_msg('rsvg-convert not found on PATH; DOCX SVGs may not render correctly');
+                    // Hard-fail docx early so caller sees a clear message
+                    $response = [
+                        'success' => false,
+                        'message' => 'rsvg-convert not available on server; install librsvg (rsvg-convert) so DOCX SVGs rasterize correctly.'
+                    ];
+                    echo json_encode($response);
+                    return;
+                }
+
+                // DOCX-only prepass: convert referenced SVGs to PNG and rewrite links to avoid Pandoc fallbacks
+                $contentForDocx = file_get_contents($rInputPath);
+                if ($contentForDocx !== false) {
+                    $originalDir = dirname($originalInputPath);
+                    $svgMap = [];
+                    $convertedAny = false;
+
+                    $normalize_hex = function ($val) {
+                        if (!$val) return null;
+                        $val = trim($val);
+                        if ($val[0] !== '#') {
+                            $val = '#' . $val;
+                        }
+                        $hex = strtoupper(ltrim($val, '#'));
+                        if (!preg_match('/^[0-9A-F]{3}([0-9A-F]{3})?$/i', $hex)) {
+                            return null;
+                        }
+                        if (strlen($hex) === 3) {
+                            $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+                        }
+                        return '#' . $hex;
+                    };
+
+                    $parse_attr_string = function ($attrStr) {
+                        $out = [];
+                        if (!is_string($attrStr)) return $out;
+                        if (preg_match_all('/([\w_-]+)\s*=\s*("([^"]*)"|\'([^\']*)\'|([^\s}]+))/', $attrStr, $m, PREG_SET_ORDER)) {
+                            foreach ($m as $g) {
+                                $key = strtolower($g[1]);
+                                $val = $g[3] !== '' ? $g[3] : ($g[4] !== '' ? $g[4] : $g[5]);
+                                $out[$key] = $val;
+                            }
+                        }
+                        return $out;
+                    };
+
+                    $apply_fill_overlay = function ($svgAbs, $fillColorHex) use (&$normalize_hex) {
+                        $norm = $normalize_hex($fillColorHex);
+                        if (!$norm) {
+                            return $svgAbs;
+                        }
+                        $content = file_get_contents($svgAbs);
+                        if ($content === false) return $svgAbs;
+                        // Decide whether to touch stroke: only if original has a stroke declaration
+                        $hasStroke = (strpos($content, 'stroke=') !== false) || preg_match('/stroke\s*:/i', $content);
+                        $style = '<style>* { fill: ' . $norm . ' !important;' . ($hasStroke ? (' stroke: ' . $norm . ' !important;') : '') . ' }</style>';
+                        if (strpos($content, '<svg') === false) return $svgAbs;
+                        $updated = preg_replace('/<svg([^>]*)>/', '<svg$1>' . $style, $content, 1);
+                        if ($updated === null) return $svgAbs;
+                        $tmp = tempnam(sys_get_temp_dir(), 'svg_fill_');
+                        if ($tmp === false) return $svgAbs;
+                        $tmpSvg = $tmp . '.svg';
+                        @unlink($tmpSvg);
+                        if (file_put_contents($tmpSvg, $updated) === false) {
+                            return $svgAbs;
+                        }
+                        return $tmpSvg;
+                    };
+
+                    $select_svg_source = function ($svgRel, $attrs) use ($originalDir, $palette, $apply_fill_overlay, $normalize_hex) {
+                        $svgAbs = realpath($originalDir . '/' . $svgRel);
+                        $fillColor = null;
+                        if (!empty($attrs['fill'])) {
+                            $val = $attrs['fill'];
+                            if (isset($palette[$val])) {
+                                $fillColor = $palette[$val];
+                            } else {
+                                $fillColor = $normalize_hex($val);
+                            }
+                        }
+
+                        if ($fillColor && $svgAbs && is_file($svgAbs)) {
+                            $colored = $apply_fill_overlay($svgAbs, $fillColor);
+                            if ($colored && is_file($colored)) {
+                                return [$svgRel, $colored];
+                            }
+                        }
+
+                        if ($svgAbs && is_file($svgAbs)) {
+                            return [$svgRel, $svgAbs];
+                        }
+
+                        // Palette-colored sibling variants
+                        $accentKeys = ['accent', 'accent-dark', 'accent-medium', 'accent-darker', 'accent-darkest'];
+                        foreach ($accentKeys as $k) {
+                            if (!empty($palette[$k])) {
+                                $hex = strtoupper(ltrim((string)$palette[$k], '#'));
+                                $candRel = preg_replace('/\.svg$/i', '__fill-' . $hex . '.svg', $svgRel);
+                                $candAbs = realpath($originalDir . '/' . $candRel);
+                                if ($candAbs && is_file($candAbs)) {
+                                    log_debug_msg("Using palette-colored SVG variant for DOCX: {$candRel}");
+                                    return [$candRel, $candAbs];
+                                }
+                            }
+                        }
+
+                        return [$svgRel, $svgAbs]; // may be null
+                    };
+
+                    $find_precolored_png = function ($svgRel, $attrs) use ($originalDir, $normalize_hex, $palette) {
+                        $svgPathInfo = pathinfo($svgRel);
+                        $base = $svgPathInfo['filename'];
+                        $dir = $svgPathInfo['dirname'] === '.' ? '' : $svgPathInfo['dirname'] . '/';
+
+                        $fillHex = null;
+                        if (!empty($attrs['fill'])) {
+                            $val = $attrs['fill'];
+                            if (isset($palette[$val])) {
+                                $fillHex = $palette[$val];
+                            } else {
+                                $fillHex = $normalize_hex($val);
+                            }
+                        }
+
+                        $candidateGlob = $originalDir . '/' . $dir . $base . '__fill-*.png';
+                        $matches = glob($candidateGlob);
+                        if (!$matches) {
+                            return null;
+                        }
+                        if ($fillHex) {
+                            $desired = strtoupper(ltrim($normalize_hex($fillHex), '#'));
+                            foreach ($matches as $m) {
+                                if (stripos($m, '__fill-' . $desired . '.png') !== false) {
+                                    return $dir . basename($m);
+                                }
+                            }
+                        }
+                        return $dir . basename($matches[0]);
+                    };
+
+                    // Convert markdown image links ![alt](path.svg)
+                    $contentForDocx = preg_replace_callback(
+                        '/!\[[^\]]*\]\(([^)]+\.svg)(#[^)]+)?\)\s*(\{[^}]*\})?/i',
+                        function ($m) use ($originalDir, &$svgMap, &$convertedAny, $rsvgBinary, $select_svg_source, $parse_attr_string, $find_precolored_png, $palette) {
+                            $svgRel = $m[1];
+                            $anchor = $m[2] ?? '';
+                            $attrStr = $m[3] ?? '';
+                            $attrs = $parse_attr_string(trim($attrStr, '{} '));
+                            [$svgRelUse, $svgAbs] = $select_svg_source($svgRel, $attrs);
+                            if (!$svgAbs || !is_file($svgAbs)) {
+                                log_verbose_msg("SVG not found for DOCX conversion: {$svgRel}");
+                                return $m[0];
+                            }
+                            // Build target hex from attrs fill if present
+                            $targetHex = null;
+                            if (!empty($attrs['fill'])) {
+                                $val = $attrs['fill'];
+                                if (isset($palette[$val])) {
+                                    $targetHex = $palette[$val];
+                                } else {
+                                    $targetHex = $val;
+                                }
+                            }
+
+                            $targetHex = $targetHex ? ltrim((string)$targetHex, '#') : null;
+                            $targetHex = $targetHex ? strtoupper($targetHex) : null;
+
+                            $targetPngRel = null;
+                            if ($targetHex) {
+                                $pathInfo = pathinfo($svgRelUse);
+                                $base = $pathInfo['filename'];
+                                $dir = $pathInfo['dirname'] === '.' ? '' : $pathInfo['dirname'] . '/';
+                                $targetPngRel = $dir . $base . '__fill-' . $targetHex . '.png';
+                            }
+
+                            // Prefer exact target PNG if it exists
+                            if ($targetPngRel && is_file($originalDir . '/' . $targetPngRel)) {
+                                $svgMap[$svgAbs] = $targetPngRel;
+                                $replacement = '![](' . $targetPngRel . $anchor . ')';
+                            } else {
+                                // Otherwise try any pre-colored PNG (first match)
+                                $prePng = $find_precolored_png($svgRelUse, $attrs);
+                                if ($prePng) {
+                                    $svgMap[$svgAbs] = $prePng;
+                                    $replacement = '![](' . $prePng . $anchor . ')';
+                                } else {
+                                    // Generate target PNG if we have a converter
+                                    $pngRel = $targetPngRel ?: preg_replace('/\.svg$/i', '.png', $svgRelUse);
+                                    $pngAbs = $originalDir . '/' . $pngRel;
+
+                                    if (!isset($svgMap[$svgAbs])) {
+                                        if ($rsvgBinary) {
+                                            $cmd = escapeshellarg($rsvgBinary) . ' ' . escapeshellarg($svgAbs) . ' -o ' . escapeshellarg($pngAbs);
+                                            exec($cmd, $out, $ret);
+                                            if ($ret === 0 && file_exists($pngAbs)) {
+                                                $svgMap[$svgAbs] = $pngRel;
+                                                $convertedAny = true;
+                                                log_debug_msg("Converted SVG to PNG for DOCX: {$svgRel} -> {$pngRel}");
+                                            } else {
+                                                log_verbose_msg("Failed to convert SVG for DOCX: {$svgRel} (cmd exit {$ret})");
+                                                $svgMap[$svgAbs] = $svgRel; // fallback keep svg
+                                            }
+                                        } else {
+                                            log_verbose_msg("DOCX prepass could not find or create PNG for {$svgRel}, leaving SVG reference");
+                                            $svgMap[$svgAbs] = $svgRel; // fallback keep svg
+                                        }
+                                    }
+
+                                    $replacement = '![](' . $svgMap[$svgAbs] . $anchor . ')';
+                                }
+                            }
+                            // Preserve alt text if present
+                            if (preg_match('/^!\[([^\]]*)\]/', $m[0], $am)) {
+                                $replacement = '![' . ($am[1] ?? '') . '](' . $svgMap[$svgAbs] . $anchor . ')';
+                            }
+                            // Re-append attrs if present (other attrs like width)
+                            if (!empty($attrs)) {
+                                $attrsStr = [];
+                                foreach ($attrs as $k => $v) {
+                                    $attrsStr[] = $k . '=' . $v;
+                                }
+                                if ($attrsStr) {
+                                    $replacement .= '{' . implode(' ', $attrsStr) . '}';
+                                }
+                            }
+                            return $replacement;
+                        },
+                        $contentForDocx
+                    );
+
+                    // Convert <img src="...svg">
+                    $contentForDocx = preg_replace_callback(
+                        '/<img\s+([^>]*?)src=["\"]([^"\"]+\.svg)([^>]*)>/i',
+                        function ($m) use ($originalDir, &$svgMap, &$convertedAny, $rsvgBinary, $select_svg_source, $parse_attr_string, $find_precolored_png, $palette) {
+                            $beforeAttrs = $m[1] ?? '';
+                            $svgRel = $m[2];
+                            $tailAttrs = $m[3] ?? '';
+                            $attrs = $parse_attr_string($beforeAttrs . ' ' . $tailAttrs);
+                            [$svgRelUse, $svgAbs] = $select_svg_source($svgRel, $attrs);
+                            if (!$svgAbs || !is_file($svgAbs)) {
+                                log_verbose_msg("SVG not found for DOCX conversion: {$svgRel}");
+                                return $m[0];
+                            }
+                            // Build target hex from attrs fill if present
+                            $targetHex = null;
+                            if (!empty($attrs['fill'])) {
+                                $val = $attrs['fill'];
+                                if (isset($palette[$val])) {
+                                    $targetHex = $palette[$val];
+                                } else {
+                                    $targetHex = $val;
+                                }
+                            }
+
+                            $targetHex = $targetHex ? ltrim((string)$targetHex, '#') : null;
+                            $targetHex = $targetHex ? strtoupper($targetHex) : null;
+
+                            $targetPngRel = null;
+                            if ($targetHex) {
+                                $pathInfo = pathinfo($svgRelUse);
+                                $base = $pathInfo['filename'];
+                                $dir = $pathInfo['dirname'] === '.' ? '' : $pathInfo['dirname'] . '/';
+                                $targetPngRel = $dir . $base . '__fill-' . $targetHex . '.png';
+                            }
+
+                            // Prefer exact target PNG if it exists
+                            if ($targetPngRel && is_file($originalDir . '/' . $targetPngRel)) {
+                                $svgMap[$svgAbs] = $targetPngRel;
+                                return '<img ' . $beforeAttrs . 'src="' . $targetPngRel . '"' . $tailAttrs . '>';
+                            }
+
+                            // Otherwise try any pre-colored PNG (first match)
+                            $prePng = $find_precolored_png($svgRelUse, $attrs);
+                            if ($prePng) {
+                                $svgMap[$svgAbs] = $prePng;
+                                return '<img ' . $beforeAttrs . 'src="' . $prePng . '"' . $tailAttrs . '>';
+                            }
+
+                            $pngRel = $targetPngRel ?: preg_replace('/\.svg$/i', '.png', $svgRelUse);
+                            $pngAbs = $originalDir . '/' . $pngRel;
+
+                            if (!isset($svgMap[$svgAbs])) {
+                                if ($rsvgBinary) {
+                                    $cmd = escapeshellarg($rsvgBinary) . ' ' . escapeshellarg($svgAbs) . ' -o ' . escapeshellarg($pngAbs);
+                                    exec($cmd, $out, $ret);
+                                    if ($ret === 0 && file_exists($pngAbs)) {
+                                        $svgMap[$svgAbs] = $pngRel;
+                                        $convertedAny = true;
+                                        log_debug_msg("Converted SVG to PNG for DOCX <img>: {$svgRel} -> {$pngRel}");
+                                    } else {
+                                        log_verbose_msg("Failed to convert SVG for DOCX <img>: {$svgRel} (cmd exit {$ret})");
+                                        $svgMap[$svgAbs] = $svgRel;
+                                    }
+                                } else {
+                                    log_verbose_msg("DOCX prepass could not find or create PNG for {$svgRel}, leaving SVG reference");
+                                    $svgMap[$svgAbs] = $svgRel;
+                                }
+                            }
+
+                            return '<img src="' . $svgMap[$svgAbs] . '"' . $tailAttrs . '>';
+                        },
+                        $contentForDocx
+                    );
+
+                    if ($convertedAny) {
+                        // Ensure we write to a temporary file so original remains untouched
+                        if (!$needsTemporaryFile) {
+                            $needsTemporaryFile = true;
+                            $safeBasename = preg_replace('/[ <>()|\\:&;#?*"]/', '_', basename($markdown_path_file));
+                            $temporaryFile = dirname($markdown_path_file) . '/' . 'docx_svg_' . $safeBasename;
+                            if (!copy($rInputPath, $temporaryFile)) {
+                                log_verbose_msg("Failed to create DOCX SVG temp file: {$temporaryFile}");
+                                $temporaryFile = $rInputPath; // fallback
+                            } else {
+                                $rInputPath = $temporaryFile;
+                            }
+                        }
+                        if (file_put_contents($rInputPath, $contentForDocx) !== false) {
+                            log_verbose_msg("Docx SVG prepass rewrote markdown to use PNG fallbacks");
+                        } else {
+                            log_verbose_msg("Docx SVG prepass failed to write updated markdown");
+                        }
+                    }
+                }
                 $gendocsBase = rtrim($path_gendocs_abs ?? '', '/');
                 $paletteRef = $gendocsBase ? $gendocsBase . '/templates/reference_palette.dotx' : null;
                 $fallbackRef = $gendocsBase ? $gendocsBase . '/templates/reference_template.dotx' : null;
 
+                // Ensure lua filters are passed even when overriding output_format
+                $luaFilters = [];
+                if ($gendocsBase && is_dir($gendocsBase)) {
+                    $cand = [
+                        $gendocsBase . '/place-image.lua',
+                        $gendocsBase . '/facelift.lua',
+                        $gendocsBase . '/sectionator.lua'
+                    ];
+                    foreach ($cand as $lf) {
+                        if (file_exists($lf)) {
+                            $luaFilters[] = "--lua-filter=" . $lf;
+                        }
+                    }
+                }
+                $pandocArgs = $luaFilters;
+
                 $selectedRef = null;
                 if ($paletteRef && file_exists($paletteRef)) {
                     $selectedRef = $paletteRef;
+                    add_debug_output($response, "DOCX reference_palette.dotx mtime=" . @filemtime($paletteRef));
                 } elseif ($fallbackRef && file_exists($fallbackRef)) {
                     $selectedRef = $fallbackRef;
+                    add_debug_output($response, "DOCX reference_template.dotx mtime=" . @filemtime($fallbackRef));
+                } else {
+                    add_debug_output($response, "DOCX reference template not found (checked palette and fallback)");
+                }
+
+                // If we have a selected reference and a palette, create a temp reference with patched theme colors
+                $patchedRef = null;
+                if ($selectedRef && !empty($palette['accent'])) {
+                    $applyDocxPalette = function ($sourceDocx, $paletteVals, &$response) {
+                        if (!file_exists($sourceDocx)) {
+                            return null;
+                        }
+
+                        // Normalize hex values (strip #, uppercase)
+                        $norm = function ($val) {
+                            return strtoupper(ltrim((string)$val, '#'));
+                        };
+
+                        $map = [
+                            'lt2'      => $paletteVals['accent-lightest'] ?? null,
+                            'dk2'      => $paletteVals['accent'] ?? null,
+                            'accent1'  => $paletteVals['accent-darkest'] ?? null,
+                            'accent2'  => $paletteVals['accent-darker'] ?? null,
+                            'accent3'  => $paletteVals['accent-dark'] ?? null,
+                            'accent4'  => $paletteVals['accent-medium'] ?? null,
+                            'accent5'  => $paletteVals['accent-light'] ?? null,
+                            'accent6'  => $paletteVals['accent-lighter'] ?? null,
+                            'hlink'    => $paletteVals['accent-dark'] ?? null,
+                            'folHlink' => $paletteVals['accent-light'] ?? null
+                        ];
+
+                        // Log the palette being applied for debugging
+                        add_debug_output(
+                            $response,
+                            'DOCX palette apply: ' . json_encode($map)
+                        );
+                        log_debug_msg('DOCX palette apply map=' . json_encode($map));
+
+                        $tmp = tempnam(sys_get_temp_dir(), 'docx_palette_');
+                        if ($tmp === false) {
+                            return null;
+                        }
+                        $tmpPath = $tmp . '.dotx';
+                        @unlink($tmpPath);
+                        if (!copy($sourceDocx, $tmpPath)) {
+                            return null;
+                        }
+
+                        $zip = new ZipArchive();
+                        if ($zip->open($tmpPath) !== true) {
+                            return null;
+                        }
+
+                        $themeXml = $zip->getFromName('word/theme/theme1.xml');
+                        if ($themeXml === false) {
+                            $zip->close();
+                            return null;
+                        }
+
+                        $replacementCounts = [];
+
+                        foreach ($map as $tag => $hex) {
+                            if (empty($hex)) {
+                                continue;
+                            }
+                            $hex = $norm($hex);
+                            $count = 0;
+                            // Replace <a:accentX><a:srgbClr val="..."/></a:accentX> allowing whitespace/newlines
+                            $themeXml = preg_replace(
+                                '/<a:' . $tag . '>\s*<a:srgbClr val="[A-Fa-f0-9]+"\/>\s*<\/a:' . $tag . '>/is',
+                                '<a:' . $tag . '><a:srgbClr val="' . $hex . '"/></a:' . $tag . '>',
+                                $themeXml,
+                                1,
+                                $count
+                            );
+                            $replacementCounts[$tag] = $count;
+                        }
+
+                        add_debug_output(
+                            $response,
+                            'DOCX palette replacements: ' . json_encode($replacementCounts)
+                        );
+                        log_debug_msg('DOCX palette replacements=' . json_encode($replacementCounts));
+
+                        // Also patch common hardcoded legacy blue fallbacks in styles.xml to the new palette
+                        $stylesXml = $zip->getFromName('word/styles.xml');
+                        if ($stylesXml !== false) {
+                            $styleReplaceMap = [
+                                '2A5F93' => $norm($paletteVals['accent3'] ?? $paletteVals['accent'] ?? '2A5F93'),
+                                '3069A6' => $norm($paletteVals['accent4'] ?? $paletteVals['accent'] ?? '3069A6'),
+                                '162B46' => $norm($paletteVals['accent1'] ?? $paletteVals['accent'] ?? '162B46'),
+                                '598DC2' => $norm($paletteVals['accent5'] ?? $paletteVals['accent'] ?? '598DC2'),
+                            ];
+                            $styleCounts = [];
+                            foreach ($styleReplaceMap as $oldHex => $newHex) {
+                                $count = 0;
+                                $stylesXml = preg_replace(
+                                    '/\b' . $oldHex . '\b/i',
+                                    $newHex,
+                                    $stylesXml,
+                                    -1,
+                                    $count
+                                );
+                                $styleCounts[$oldHex] = $count;
+                            }
+                            $zip->addFromString('word/styles.xml', $stylesXml);
+                            add_debug_output($response, 'DOCX styles fallback replacements: ' . json_encode($styleCounts));
+                            log_debug_msg('DOCX styles fallback replacements=' . json_encode($styleCounts));
+                        }
+
+                        $zip->addFromString('word/theme/theme1.xml', $themeXml);
+                        $zip->close();
+                        add_debug_output($response, "DOCX patched reference_docx created: " . basename($tmpPath));
+                        return $tmpPath;
+                    };
+
+                    $patchedRef = $applyDocxPalette($selectedRef, $palette, $response);
+                }
+
+                if ($patchedRef) {
+                    $selectedRef = $patchedRef;
                 }
 
                 if ($selectedRef) {
-                    error_log("convert_md.php: Using DOCX reference_docx: " . $selectedRef);
+                    log_verbose_msg("Using DOCX reference_docx: " . $selectedRef);
+                    add_debug_output($response, "DOCX using reference_docx=" . $selectedRef);
+                    $pandocArgsList = $pandocArgs ? ("c('" . implode("','", array_map("addslashes", $pandocArgs)) . "')") : "NULL";
                     $rExpression = sprintf(
-                        "tryCatch({\n                rmarkdown::render('%s', output_format = rmarkdown::word_document(reference_docx = '%s'))\n            }, error = function(e) {\n                tryCatch({\n                    err_msg <- if(is.character(e$message)) e$message else paste('Error:', as.character(e))\n                    cat('CONVERSION ERROR:', err_msg, '\\n')\n                }, error = function(nested_error) {\n                    cat('CONVERSION ERROR: Failed to process document. Check YAML structure.\\n')\n                })\n                quit(status = 1)\n            })",
+                        "tryCatch({\n                rmarkdown::render('%s', output_format = rmarkdown::word_document(reference_docx = '%s', pandoc_args = %s))\n            }, error = function(e) {\n                tryCatch({\n                    err_msg <- if(is.character(e$message)) e$message else paste('Error:', as.character(e))\n                    cat('CONVERSION ERROR:', err_msg, '\\n')\n                }, error = function(nested_error) {\n                    cat('CONVERSION ERROR: Failed to process document. Check YAML structure.\\n')\n                })\n                quit(status = 1)\n            })",
                         $rInputPath,
-                        $selectedRef
+                        $selectedRef,
+                        $pandocArgsList
                     );
                 } else {
-                    error_log("convert_md.php: No DOCX reference template found; rendering without reference_docx");
+                    log_verbose_msg("No DOCX reference template found; rendering without reference_docx");
+                    $response['debug_output'][] = "DOCX rendering without reference_docx";
+                    $pandocArgsList = $pandocArgs ? ("c('" . implode("','", array_map("addslashes", $pandocArgs)) . "')") : "NULL";
                     $rExpression = sprintf(
-                        "tryCatch({\n                rmarkdown::render('%s', output_format = '%s')\n            }, error = function(e) {\n                tryCatch({\n                    err_msg <- if(is.character(e$message)) e$message else paste('Error:', as.character(e))\n                    cat('CONVERSION ERROR:', err_msg, '\\n')\n                }, error = function(nested_error) {\n                    cat('CONVERSION ERROR: Failed to process document. Check YAML structure.\\n')\n                })\n                quit(status = 1)\n            })",
+                        "tryCatch({\n                rmarkdown::render('%s', output_format = rmarkdown::word_document(pandoc_args = %s))\n            }, error = function(e) {\n                tryCatch({\n                    err_msg <- if(is.character(e$message)) e$message else paste('Error:', as.character(e))\n                    cat('CONVERSION ERROR:', err_msg, '\\n')\n                }, error = function(nested_error) {\n                    cat('CONVERSION ERROR: Failed to process document. Check YAML structure.\\n')\n                })\n                quit(status = 1)\n            })",
                         $rInputPath,
-                        $format
+                        $pandocArgsList
                     );
                 }
             } elseif ($format === 'html_document' && ($yamlFrontMatter && isset($yamlFrontMatter['output']['html_document']) || $isProof)) {
@@ -692,7 +1210,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    error_log("convert_md.php: Command to execute: " . $command); // For debugging
+    log_verbose_msg("Command to execute: " . $command);
 
     $exec_output = [];
     $return_var = -1;
@@ -704,10 +1222,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (strpos($currentPath, $texbin) === false) {
             $newPath = $texbin . ':' . $currentPath;
             putenv("PATH={$newPath}");
-            error_log("convert_md.php: [ENV] Prepending TeX bin to PATH: {$texbin}");
+            log_debug_msg("[ENV] Prepending TeX bin to PATH: {$texbin}");
         }
     } else {
-        error_log("convert_md.php: [ENV-WARN] TeX bin path not found: {$texbin}");
+        log_verbose_msg("[ENV-WARN] TeX bin path not found: {$texbin}");
     }
 
     // File lock management - prevent concurrent conversions of same file
@@ -719,17 +1237,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $lockAge = time() - filemtime($lockFile);
         if ($lockAge > 60) { // 1 minute - cleanup stale locks (reduced from 5 minutes for faster retry)
             unlink($lockFile);
-            error_log("convert_md.php: Removed stale lock file (age: ${lockAge}s)");
+            log_verbose_msg("Removed stale lock file (age: {$lockAge}s)");
         } else {
             $response['status'] = 'error';
             $response['message'] = 'Document conversion already in progress. Please try again in a moment.';
-            error_log("convert_md.php: Active lock detected, conversion blocked (age: ${lockAge}s)");
+            log_verbose_msg("Active lock detected, conversion blocked (age: {$lockAge}s)");
             echo json_encode($response);
             exit;
         }
     }
     file_put_contents($lockFile, time());
-    error_log("convert_md.php: Lock file created: " . basename($lockFile));
+    log_debug_msg("Lock file created: " . basename($lockFile));
 
     // Change to the directory of the input file so relative paths work
     $original_dir = getcwd();
@@ -737,7 +1255,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Prepare environment for PDF conversion if needed
     if ($format == "pdf_document" || $outputFileExtension == "pdf") {
         $pdf_prep_start = microtime(true);
-        error_log("convert_md.php: [PDF-PREP] Starting PDF environment preparation at " . date('Y-m-d H:i:s.u'));
+        log_debug_msg("[PDF-PREP] Starting PDF environment preparation at " . date('Y-m-d H:i:s.u'));
 
         // Normalize literal \n escapes in the actual R input file (handles temp/html_dependencies variants)
         $normalizeLiteralNewlines = function ($path) {
@@ -759,7 +1277,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $content = strtr($content, array_flip($protected));
             if ($content !== $before) {
                 file_put_contents($path, $content);
-                error_log("convert_md.php: [NORMALIZE] Replaced literal \\n escapes in: $path");
+                log_debug_msg("[NORMALIZE] Replaced literal \\n escapes in: $path");
                 return true;
             }
             return false;
@@ -775,7 +1293,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Check and fix YAML issues that commonly break PDF conversion
         $content = file_get_contents($markdown_path_file);
         if ($content !== false && preg_match('/^---\s*\n(.*?)\n---\s*\n/s', $content, $matches)) {
-            error_log("convert_md.php: [YAML-CHECK] Checking YAML for PDF compatibility");
+            log_debug_msg("[YAML-CHECK] Checking YAML for PDF compatibility");
             $yaml = $matches[1];
             $needsFix = false;
 
@@ -783,7 +1301,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (strpos($yaml, '\_--\_') !== false) {
                 $yaml = str_replace('\_--\_', '\\textendash{}', $yaml);
                 $needsFix = true;
-                error_log("convert_md.php: [YAML-FIX] Applied LaTeX dash fix");
+                log_debug_msg("[YAML-FIX] Applied LaTeX dash fix");
             }
         }
 
@@ -804,48 +1322,55 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         global $publish_config;
         $pdf_timeout = $publish_config['timeout_config']['pdf_conversion_timeout'] ?? 180;
         set_time_limit($pdf_timeout);
-        error_log("convert_md.php: [TIMEOUT] Set PDF timeout to {$pdf_timeout} seconds");
+        log_debug_msg("[TIMEOUT] Set PDF timeout to {$pdf_timeout} seconds");
 
         // File stability delay before conversion
         $pre_delay = $publish_config['timeout_config']['file_stability_delay_pre'] ?? 500000;
-        error_log("convert_md.php: [DELAY] Starting file stability delay ({$pre_delay} μs)");
+        log_debug_msg("[DELAY] Starting file stability delay ({$pre_delay} μs)");
         usleep($pre_delay);
 
         $pdf_prep_end = microtime(true);
         $pdf_prep_duration = ($pdf_prep_end - $pdf_prep_start) * 1000;
-        error_log("convert_md.php: [PDF-PREP] Completed in {$pdf_prep_duration}ms");
+        log_debug_msg("[PDF-PREP] Completed in {$pdf_prep_duration}ms");
     }
 
     // Set timeout for all conversions (not just PDF) - template processing can be time-intensive
     global $publish_config;
     $conversion_timeout = $publish_config['timeout_config']['template_conversion_timeout'] ?? 90;
     set_time_limit($conversion_timeout);
-    error_log("convert_md.php: [TIMEOUT] Set conversion timeout to {$conversion_timeout} seconds for {$outputFormatKey} format");
+    log_debug_msg("[TIMEOUT] Set conversion timeout to {$conversion_timeout} seconds for {$outputFormatKey} format");
 
     // Execute the command with enhanced timing
     $exec_start = microtime(true);
-    error_log("convert_md.php: [EXEC-START] Executing command at " . date('Y-m-d H:i:s.u') . ": " . $command);
+    log_verbose_msg("[EXEC-START] Executing command at " . date('Y-m-d H:i:s.u') . ": " . $command);
 
     exec($command . ' 2>&1', $exec_output, $return_var);
     chdir($original_dir);
+
+    // Log full exec output when debugging to capture pandoc/lua-filter stderr
+    if (!empty($debug) && !empty($exec_output)) {
+        foreach ($exec_output as $line) {
+            log_debug_msg("[EXEC-OUTPUT] " . $line);
+        }
+    }
 
     // Cleanup lock file immediately after execution
     if (isset($lockFile) && file_exists($lockFile)) {
         unlink($lockFile);
         global $globalLockFile;
         $globalLockFile = null; // Clear global to prevent double cleanup
-        error_log("convert_md.php: Lock file cleaned up after execution");
+        log_debug_msg("Lock file cleaned up after execution");
     }
 
     $exec_end = microtime(true);
     $exec_duration = ($exec_end - $exec_start) * 1000;
-    error_log("convert_md.php: [EXEC-END] Command completed in {$exec_duration}ms with return code: $return_var");
+    log_verbose_msg("[EXEC-END] Command completed in {$exec_duration}ms with return code: $return_var");
 
     // Post-conversion filesystem stability delay
     $post_delay = $publish_config['timeout_config']['file_stability_delay_post'] ?? 1000000;
-    error_log("convert_md.php: [DELAY] Starting filesystem stability delay ({$post_delay} μs)");
+    log_debug_msg("[DELAY] Starting filesystem stability delay ({$post_delay} μs)");
     usleep($post_delay);
-    error_log("convert_md.php: [DELAY] Filesystem delay completed");
+    log_debug_msg("[DELAY] Filesystem delay completed");
 
     $response['debug_output'] = array_merge($response['debug_output'], $exec_output);
 
@@ -870,7 +1395,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if ($foundOutput) {
-            error_log("convert_md.php: [WARN] Command returned {$return_var} but output file exists: {$foundOutput}; treating as success with warnings");
+            log_verbose_msg("[WARN] Command returned {$return_var} but output file exists: {$foundOutput}; treating as success with warnings");
             $return_var = 0; // Allow downstream success handling
         }
     }
@@ -878,7 +1403,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Add PDF-specific recovery for failed conversions with enhanced diagnostics
     if (($format == "pdf_document" || $outputFileExtension == "pdf") && $return_var !== 0) {
         $recovery_start = microtime(true);
-        error_log("convert_md.php: [RECOVERY-START] PDF conversion failed (code: $return_var), analyzing error and attempting recovery");
+        log_verbose_msg("[RECOVERY-START] PDF conversion failed (code: $return_var), analyzing error and attempting recovery");
 
         // Look for specific errors in output
         $errorMessage = implode("\n", $exec_output);
@@ -893,17 +1418,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             strpos($errorMessage, "pdflatex") !== false
         ) {
             $latex_error = true;
-            error_log("convert_md.php: [ERROR-TYPE] Detected LaTeX engine error");
+            log_verbose_msg("[ERROR-TYPE] Detected LaTeX engine error");
         }
 
         if (strpos($errorMessage, "YAML") !== false || strpos($errorMessage, "yaml") !== false) {
             $yaml_error = true;
-            error_log("convert_md.php: [ERROR-TYPE] Detected YAML parsing error");
+            log_verbose_msg("[ERROR-TYPE] Detected YAML parsing error");
         }
 
         // Try alternate LaTeX engine as recovery strategy
         if ($latex_error || $yaml_error) {
-            error_log("convert_md.php: [RECOVERY-ATTEMPT] Starting XeLaTeX engine recovery");
+            log_verbose_msg("[RECOVERY-ATTEMPT] Starting XeLaTeX engine recovery");
 
             // Create a recovery R expression using XeLaTeX with proper working directory
             $recoveryExpression = sprintf(
@@ -933,7 +1458,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $recovery_status = -1;
             $recovery_exec_start = microtime(true);
 
-            error_log("convert_md.php: [RECOVERY-EXEC] Executing XeLaTeX recovery at " . date('Y-m-d H:i:s.u') . ": " . $recoveryCommand);
+            log_verbose_msg("[RECOVERY-EXEC] Executing XeLaTeX recovery at " . date('Y-m-d H:i:s.u') . ": " . $recoveryCommand);
             // Note: Working directory is handled within R expression for recovery as well
             exec($recoveryCommand . ' 2>&1', $recovery_output, $recovery_status);
 
@@ -944,14 +1469,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($recovery_status === 0) {
                 $recovery_end = microtime(true);
                 $total_recovery_duration = ($recovery_end - $recovery_start) * 1000;
-                error_log("convert_md.php: [RECOVERY-SUCCESS] XeLaTeX recovery successful in {$recovery_exec_duration}ms (total recovery: {$total_recovery_duration}ms)");
+                log_verbose_msg("[RECOVERY-SUCCESS] XeLaTeX recovery successful in {$recovery_exec_duration}ms (total recovery: {$total_recovery_duration}ms)");
                 $return_var = 0; // Consider the operation successful
                 $exec_output = array_merge($exec_output, ["[RECOVERY: Successfully converted using XeLaTeX engine in {$recovery_exec_duration}ms]"]);
                 $response['message'] = "PDF generated using XeLaTeX (recovery mode in {$total_recovery_duration}ms).";
             } else {
                 $recovery_end = microtime(true);
                 $total_recovery_duration = ($recovery_end - $recovery_start) * 1000;
-                error_log("convert_md.php: [RECOVERY-FAILED] XeLaTeX recovery failed in {$recovery_exec_duration}ms (total recovery: {$total_recovery_duration}ms) with code: $recovery_status");
+                log_verbose_msg("[RECOVERY-FAILED] XeLaTeX recovery failed in {$recovery_exec_duration}ms (total recovery: {$total_recovery_duration}ms) with code: $recovery_status");
                 $exec_output = array_merge($exec_output, $recovery_output);
                 $exec_output[] = "[RECOVERY: Failed with XeLaTeX engine as well - duration: {$total_recovery_duration}ms]";
                 $response['message'] = "PDF conversion failed with both pdfLaTeX and XeLaTeX engines (recovery attempted for {$total_recovery_duration}ms).";
@@ -979,9 +1504,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (file_exists($tempOutputPath)) {
                 // Check if the source and destination are the same (avoid unnecessary rename)
                 if (realpath($tempOutputPath) === realpath($actualOutputPath)) {
-                    error_log("convert_md.php: Output file already has correct name, skipping rename: '$actualOutputPath'");
+                    log_debug_msg("Output file already has correct name, skipping rename: '$actualOutputPath'");
                 } elseif (rename($tempOutputPath, $actualOutputPath)) {
-                    error_log("convert_md.php: Moved temporary output '$tempOutputPath' to '$actualOutputPath'");
+                    log_verbose_msg("Moved temporary output '$tempOutputPath' to '$actualOutputPath'");
 
                     // Also rename the companion _files directory if it exists (applies to author mode too)
                     $tempOutputBasename = pathinfo($tempOutputPath, PATHINFO_FILENAME);
@@ -992,22 +1517,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if (is_dir($tempFilesDir)) {
                         // Check if the source and destination directories are the same
                         if (realpath($tempFilesDir) === realpath($actualFilesDir)) {
-                            error_log("convert_md.php: Companion directory already has correct name, skipping rename: '$actualFilesDir'");
+                            log_verbose_msg("Companion directory already has correct name, skipping rename: '$actualFilesDir'");
                         } elseif (!is_dir($actualFilesDir)) {
                             if (rename($tempFilesDir, $actualFilesDir)) {
-                                error_log("convert_md.php: Moved companion directory '$tempFilesDir' to '$actualFilesDir'");
+                                log_verbose_msg("Moved companion directory '$tempFilesDir' to '$actualFilesDir'");
                             } else {
-                                error_log("convert_md.php: Failed to move companion directory from '$tempFilesDir' to '$actualFilesDir'");
+                                log_debug_msg("Failed to move companion directory from '$tempFilesDir' to '$actualFilesDir'");
                             }
                         } else {
-                            error_log("convert_md.php: Target companion directory already exists, skipping rename: '$actualFilesDir'");
+                            log_debug_msg("Target companion directory already exists, skipping rename: '$actualFilesDir'");
                         }
                     }
                 } else {
-                    error_log("convert_md.php: Failed to move temporary output from '$tempOutputPath' to '$actualOutputPath'");
+                    log_debug_msg("Failed to move temporary output from '$tempOutputPath' to '$actualOutputPath'");
                 }
             } else {
-                error_log("convert_md.php: Expected temporary output file not found: $tempOutputPath");
+                log_debug_msg("Expected temporary output file not found: $tempOutputPath");
             }
         } else {
             // Normal case - construct the expected output file name (what RMarkdown actually creates)
@@ -1032,8 +1557,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $cssFilePath = $path_css_folder_abs . "mdstyles.css";
 
 
-                error_log("convert_md.php: Adding CSS to HTML file: " . $htmlFilePath);
-                error_log("convert_md.php: CSS file path: " . $cssFilePath);
+                log_debug_msg("Adding CSS to HTML file: " . $htmlFilePath);
+                log_debug_msg("CSS file path: " . $cssFilePath);
 
                 if (file_exists($htmlFilePath) && file_exists($cssFilePath)) {
                     // Read the HTML content
@@ -1042,7 +1567,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $cssContent = file_get_contents($cssFilePath);
 
                     if ($htmlContent !== false && $cssContent !== false) {
-                        error_log("convert_md.php: Successfully read HTML and CSS files");
+                        log_debug_msg("Successfully read HTML and CSS files");
 
                         // Extract accent palette from YAML (best-effort, non-fatal)
                         $palette = [
@@ -1167,7 +1692,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 $isProof
                             ) {
 
-                                error_log("convert_md.php: Starting floating TOC injection" . ($isProof ? " (Proof mode)" : ""));
+                                log_debug_msg("Starting floating TOC injection" . ($isProof ? " (Proof mode)" : ""));
 
                                 $tocFloatScript = "
 <script>
@@ -1243,19 +1768,19 @@ $(document).ready(function() {
                                 // Insert the floating TOC script before </body>
                                 if (strpos($htmlContent, '</body>') !== false) {
                                     $htmlContent = str_replace('</body>', $tocFloatScript . '</body>', $htmlContent);
-                                    error_log("convert_md.php: Floating TOC script injected successfully");
+                                    log_debug_msg("Floating TOC script injected successfully");
                                 } else {
-                                    error_log("convert_md.php: No </body> tag found for TOC injection");
+                                    log_verbose_msg("No </body> tag found for TOC injection");
                                 }
                             } else {
-                                error_log("convert_md.php: TOC injection skipped - toc_float not detected");
+                                log_verbose_msg("TOC injection skipped - toc_float not detected");
                             }
 
                             usleep($publish_config['timeout_config']['file_stability_delay_post'] ?? 500000); // File settling delay
 
                             // Write the modified content back to the file
                             if (file_put_contents($htmlFilePath, $htmlContent) !== false) {
-                                error_log("convert_md.php: Successfully embedded CSS and Return button in HTML file");
+                                log_debug_msg("Successfully embedded CSS and Return button in HTML file");
 
                                 // Verify the file was written correctly
                                 if (file_exists($htmlFilePath)) {
@@ -1300,16 +1825,16 @@ $(document).ready(function() {
                 $hyphenatedOutputPath = dirname($markdown_path_file) . '/' . $hyphenatedOutputFileName;
                 $desiredOutputPath = dirname($markdown_path_file) . '/' . $baseNameWithSpaces . '.' . $outputFileExtension;
 
-                error_log("convert_md.php: Checking for hyphenated file: " . $hyphenatedOutputPath);
+                log_debug_msg("Checking for hyphenated file: " . $hyphenatedOutputPath);
 
                 if (file_exists($hyphenatedOutputPath)) {
                     // Rename the file to restore spaces
                     if (rename($hyphenatedOutputPath, $desiredOutputPath)) {
-                        error_log("convert_md.php: Successfully renamed " . $hyphenatedOutputFileName . " to " . basename($desiredOutputPath));
+                        log_verbose_msg("Successfully renamed " . $hyphenatedOutputFileName . " to " . basename($desiredOutputPath));
                         $actualOutputFileName = $baseNameWithSpaces . '.' . $outputFileExtension;
                         $response['message'] .= ' Output filename restored to preserve spaces.';
                     } else {
-                        error_log("convert_md.php: Failed to rename " . $hyphenatedOutputPath . " to " . $desiredOutputPath);
+                        log_debug_msg("Failed to rename " . $hyphenatedOutputPath . " to " . $desiredOutputPath);
                         $actualOutputFileName = $hyphenatedOutputFileName; // Keep the hyphenated version
                         $response['message'] .= ' Note: Output filename contains hyphens instead of spaces.';
                     }
@@ -1349,10 +1874,11 @@ $(document).ready(function() {
         }
     }
 
-    // Clean up temporary file if one was created
-    if ($needsTemporaryFile && $temporaryFile && file_exists($temporaryFile)) {
+    // Clean up temporary file if one was created (honor auto_cleanup_enabled flag)
+    $autoCleanupEnabled = $publish_config['cleanup_config']['auto_cleanup_enabled'] ?? true;
+    if ($autoCleanupEnabled && $needsTemporaryFile && $temporaryFile && file_exists($temporaryFile)) {
         if (unlink($temporaryFile)) {
-            error_log("convert_md.php: Cleaned up temporary file: $temporaryFile");
+            log_debug_msg("Cleaned up temporary file: $temporaryFile");
         } else {
             error_log("convert_md.php: WARNING - Failed to clean up temporary file: $temporaryFile");
         }
@@ -1362,8 +1888,8 @@ $(document).ready(function() {
     $conversion_end_time = microtime(true);
     $total_conversion_duration = ($conversion_end_time - $conversion_start_time) * 1000;
 
-    error_log("convert_md.php: [COMPLETION] Total conversion duration: {$total_conversion_duration}ms");
-    error_log("convert_md.php: [RESPONSE] Preparing JSON response - success: " . ($response['success'] ? 'true' : 'false') . ", message: " . substr($response['message'], 0, 100));
+    log_verbose_msg("[COMPLETION] Total conversion duration: {$total_conversion_duration}ms");
+    log_verbose_msg("[RESPONSE] Preparing JSON response - success: " . ($response['success'] ? 'true' : 'false') . ", message: " . substr($response['message'], 0, 100));
 
     // Add timing to response for frontend analysis
     $response['timing'] = [
@@ -1377,13 +1903,13 @@ $(document).ready(function() {
         unlink($lockFile);
         global $globalLockFile;
         $globalLockFile = null; // Clear global to prevent double cleanup
-        error_log("convert_md.php: Final lock cleanup completed");
+        log_debug_msg("Final lock cleanup completed");
     }
 
     header('Content-Type: application/json');   // Set the content type to JSON
     ob_clean(); // Clear any previous output
     echo json_encode($response);
-    error_log("convert_md.php: [COMPLETE] JSON response sent successfully - total operation: {$total_conversion_duration}ms");
+    log_verbose_msg("[COMPLETE] JSON response sent successfully - total operation: {$total_conversion_duration}ms");
 
     // Final stability delay before exit
     usleep($publish_config['timeout_config']['file_stability_delay_post'] ?? 500000);

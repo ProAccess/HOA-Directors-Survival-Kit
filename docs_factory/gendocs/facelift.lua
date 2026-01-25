@@ -7,6 +7,64 @@ local stringify =
     (require "pandoc.utils").stringify
 
 local DEFAULT_FONT_PT = 11 -- matches rmarkdown default body size
+-- Palette table must be declared before debug helpers so the upvalue is valid
+local accent_palette = {}
+local palette_loaded = false
+-- Logging: default on to honor app-level debugging; disable by setting FACELIFT_DEBUG=0
+local debug_env =
+    os.getenv('FACELIFT_DEBUG')
+local DEBUG = (debug_env ~= nil and
+                  debug_env ~= '' and
+                  debug_env ~= '0')
+
+local function debug_log(...)
+    if not DEBUG then
+        return
+    end
+    local parts = {}
+    for i = 1, select('#', ...) do
+        parts[#parts + 1] =
+            tostring(select(i, ...))
+    end
+    io.stderr:write(
+        '[facelift] ' ..
+            table.concat(parts, ' ') ..
+            '\n')
+end
+
+local function debug_palette(label)
+    if not DEBUG then
+        return
+    end
+    debug_log(label, 'accent',
+        accent_palette.accent or
+            'nil', 'dark',
+        accent_palette['accent-dark'] or
+            'nil', 'light',
+        accent_palette['accent-light'] or
+            'nil', 'medium',
+        accent_palette['accent-medium'] or
+            'nil')
+end
+-- Default palette aligns to the green docx palette (dk2/accent3 stack)
+local DEFAULT_PALETTE =
+    {['accent-darkest']='#294d17',
+        ['accent-darker']='#448026',
+        ['accent-dark']='#5fb336',
+        ['accent-medium']='#6dcc3d',
+        ['accent']='#5cac34',
+        ['accent-light']='#99e673',
+        ['accent-lighter']='#d2f2c2',
+        ['accent-lightest']='#eeffe6'}
+
+local function reset_accent_palette()
+    for k, v in pairs(
+        DEFAULT_PALETTE) do
+        accent_palette[k] = v
+    end
+end
+
+reset_accent_palette()
 
 local function trim(s)
     return (s:gsub('^%s+', '')
@@ -97,6 +155,180 @@ local function normalize_color_hex(
         return nil
     end
     return hex:upper()
+end
+
+local function normalize_hex_with_hash(
+    val)
+    if not val then
+        return nil
+    end
+    local hex =
+        normalize_color_hex(val)
+    if not hex then
+        return nil
+    end
+    return '#' .. hex
+end
+
+local function merge_palette_values(
+    values)
+    if not values then
+        return 0
+    end
+    local mapped = 0
+    for k, _ in pairs(
+        accent_palette) do
+        local v = values[k]
+        if v ~= nil then
+            local norm =
+                normalize_hex_with_hash(
+                    stringify(v))
+            if norm then
+                accent_palette[k] =
+                    norm
+                mapped = mapped + 1
+            end
+        end
+    end
+    if values.accent and
+        accent_palette.accent ==
+        DEFAULT_PALETTE.accent then
+        local norm =
+            normalize_hex_with_hash(
+                stringify(
+                    values.accent))
+        if norm then
+            accent_palette.accent =
+                norm
+            mapped = mapped + 1
+        end
+    end
+    return mapped
+end
+
+local function load_palette_from_meta(
+    meta)
+    palette_loaded = true
+    reset_accent_palette()
+    if not meta then
+        debug_log(
+            'palette: no meta; using defaults')
+        return
+    end
+    local function meta_to_plain(
+        val)
+        if type(val) ~= 'table' then
+            return val
+        end
+        if val.t == 'MetaMap' then
+            local out = {}
+            for k, v in pairs(val) do
+                out[k] =
+                    meta_to_plain(v)
+            end
+            return out
+        elseif val.t == 'MetaList' then
+            return stringify(val)
+        elseif val.t and
+            val.t:match('^Meta') then
+            return stringify(val)
+        end
+        return val
+    end
+
+    -- Prefer nested accent_palette map if provided
+    local pal =
+        meta.accent_palette and
+            meta_to_plain(
+                meta.accent_palette) or
+            nil
+    if pal and type(pal) == 'table' then
+        merge_palette_values(pal)
+    end
+
+    -- Fallback: top-level palette keys in YAML
+    for k, _ in pairs(
+        DEFAULT_PALETTE) do
+        local mv = meta[k]
+        if mv then
+            local norm =
+                normalize_hex_with_hash(
+                    stringify(mv))
+            if norm then
+                accent_palette[k] =
+                    norm
+            end
+        end
+    end
+
+    -- Fallback accent base
+    local accent_val =
+        meta.accent_color or
+            meta.accent or
+            meta.accentColor
+    if accent_val then
+        local norm =
+            normalize_hex_with_hash(
+                stringify(
+                    accent_val))
+        if norm then
+            accent_palette.accent =
+                norm
+        end
+    end
+
+    debug_log('palette: loaded',
+        'accent',
+        accent_palette.accent or
+            'nil', 'dark',
+        accent_palette['accent-dark'] or
+            'nil', 'light',
+        accent_palette['accent-light'] or
+            'nil')
+end
+
+local function resolve_color(val)
+    if not val then
+        return nil
+    end
+    if accent_palette[val] then
+        local resolved =
+            accent_palette[val]
+        debug_log(
+            'resolve_color accent key',
+            val, '->', resolved)
+        return resolved
+    end
+    local norm =
+        normalize_hex_with_hash(val)
+    if norm then
+        debug_log(
+            'resolve_color norm',
+            val, '->', norm)
+        return norm
+    end
+    debug_log(
+        'resolve_color passthrough',
+        val)
+    return val
+end
+
+local function strip_style_braces_text(
+    txt)
+    if not txt then
+        return txt, false
+    end
+    local removed = false
+    local cleaned =
+        txt:gsub('%b{}',
+            function(m)
+                if m:match('style') then
+                    removed = true
+                    return ''
+                end
+                return m
+            end)
+    return cleaned, removed
 end
 
 local function lineheight_factor(
@@ -412,6 +644,11 @@ end
 local function build_html_style(
     spec)
     local parts = {}
+    if spec.color then
+        spec.color =
+            resolve_color(
+                spec.color)
+    end
     if spec.align then
         table.insert(parts,
             'text-align:' ..
@@ -761,6 +998,8 @@ end
 local function formline_html(spec,
     opts)
     opts = opts or {}
+    spec.color = resolve_color(
+        spec.color or '#000')
     local widthAttr =
         format_specific(spec,
             'width') or '100%'
@@ -830,6 +1069,9 @@ end
 local function formline_latex(spec,
     opts)
     opts = opts or {}
+    local resolvedColor =
+        resolve_color(spec.color) or
+            '#000'
     local widthSpec =
         format_specific(spec,
             'width') or '100%'
@@ -839,7 +1081,8 @@ local function formline_latex(spec,
             spec.height or '1px'
     local color =
         normalize_color_hex(
-            spec.color) or '000000'
+            resolvedColor) or
+            '000000'
     local lh = lineheight_factor(
         spec)
     local vspaceEm = 0.5 * lh -- expand breathing room to show lineheight effect
@@ -944,6 +1187,8 @@ end
 local function formline_docx(spec,
     opts)
     opts = opts or {}
+    spec.color = resolve_color(
+        spec.color or '#000')
     local widthSpec =
         format_specific(spec,
             'width') or '100%'
@@ -1159,6 +1404,8 @@ end
 
 local function handle_formline_inline(
     el)
+    -- Do not strip style markers for docx; downstream handlers need them to resolve colors
+
     local out, changed =
         replace_formline_inlines(
             {el}, nil,
@@ -1169,10 +1416,44 @@ local function handle_formline_inline(
     return nil
 end
 
-function Pandoc(doc) return doc end
+function Pandoc(doc)
+    -- Unconditional trace to confirm filter execution in logs
+    io.stderr:write(
+        '[facelift] run format=' ..
+            tostring(FORMAT) ..
+            '\n')
+    debug_log(
+        'facelift: entry FORMAT',
+        tostring(FORMAT), 'DEBUG',
+        tostring(DEBUG))
+    if not palette_loaded then
+        load_palette_from_meta(
+            doc.meta)
+        debug_palette(
+            'facelift: palette after load')
+    end
+
+    -- For docx we must keep style markers intact so paragraph/header handlers can parse them for colors.
+    -- They will strip markers after applying styles, so avoid pre-stripping here.
+
+    return doc
+end
+
+function Meta(meta)
+    -- Load palette early so all handlers see the customized colors before rendering
+    load_palette_from_meta(meta)
+    debug_palette(
+        'facelift: palette after Meta load')
+    return meta
+end
 
 local function wrap_latex(inlines,
     spec)
+    if spec.color then
+        spec.color =
+            resolve_color(
+                spec.color)
+    end
     local blocks, before, after =
         {}, {}, {}
     if spec.align == 'center' then
@@ -1280,6 +1561,14 @@ end
 
 local function wrap_docx(inlines,
     spec, markers)
+    if spec.color then
+        spec.color =
+            resolve_color(
+                spec.color)
+        debug_log(
+            'docx wrap color',
+            spec.color)
+    end
     local alignMap =
         {center='center',
             right='right',
@@ -1906,7 +2195,8 @@ local function apply_facelift_to_header(
         end
         local colorHex =
             normalize_color_hex(
-                parsed.color)
+                resolve_color(
+                    parsed.color))
         if colorHex then
             applied =
                 wrap_inline_latex(
@@ -1977,5 +2267,6 @@ end
 return {{Para=Para, Plain=Plain,
     Header=apply_facelift_to_header,
     Str=handle_formline_inline,
-    RawInline=handle_formline_inline}}
+    RawInline=handle_formline_inline,
+    Pandoc=Pandoc}}
 

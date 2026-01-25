@@ -18,7 +18,6 @@ colorlinks: 'yes'
 linkcolor: blue
 urlcolor: blue
 citecolor: blue
-heading-color: 5B8FC4
 imageplacement:
   cap_label: ''
   cap_text_style: italic
@@ -88,11 +87,11 @@ author_prefix: ''
 author_suffix: ''
 author_position: Founder
 author_organization: HOA Directors Survival Kit
-author_complete: George Markle, Founder, HOA Directors Survival Kit
+author_complete: ''
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: html
+preferred_format: docx
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'
