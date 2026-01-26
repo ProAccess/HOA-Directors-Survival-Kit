@@ -956,7 +956,6 @@ $endif$
 \noindent
 \\[-1em]
 \color[HTML]{$if(titlepage-text-color)$$titlepage-text-color$$else$5F5F5F$endif$}
-\makebox[0pt][l]{\colorRule[$if(titlepage-rule-color)$$titlepage-rule-color$$else$435488$endif$]{1.3\textwidth}{$if(titlepage-rule-height)$$titlepage-rule-height$$else$4$endif$pt}}
 \par
 \noindent
 
@@ -965,7 +964,8 @@ $if(titlepage-background)$
 {
   \setstretch{2}
   \vfill
-  \vskip -8em
+  % Shift title block upward to make room for customized cover artwork (raise ~7.5 inches)
+  \vspace*{-7.5in}
   \noindent {\Huge \textbf{\textsf{$title$}}}
   $if(subtitle)$
   \vskip .9em

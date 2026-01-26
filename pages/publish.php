@@ -8009,6 +8009,17 @@
                     ]
                 });
 
+                // Prevent Enter/Return from closing the modal; users must click Save explicitly
+                const dlgEl = document.getElementById('modal_dialog');
+                if (dlgEl) {
+                    dlgEl.addEventListener('keydown', (evt) => {
+                        if (evt.key === 'Enter') {
+                            evt.preventDefault();
+                            evt.stopPropagation();
+                        }
+                    }, true);
+                }
+
                 // Initialize form elements after modal is shown
                 setTimeout(() => {
                     initializePublicationPropertiesForm(yamlData);
@@ -8159,21 +8170,19 @@
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
                     <div>
                         <label for="modal_yamlTitle" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Title:</label>
-                        <input type="text" id="modal_yamlTitle" 
-                               style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;"
-                               data-toggle="tooltip"
-                               data-placement="top"
-                               title="The main title that will appear on the document"
-                               >
+                       <textarea id="modal_yamlTitle" rows="2"
+                           style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; resize: vertical;"
+                           data-toggle="tooltip"
+                           data-placement="top"
+                           title="The main title that will appear on the document"></textarea>
                     </div>
                     <div>
                         <label for="modal_yamlSubtitle" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Subtitle:</label>
-                        <input type="text" id="modal_yamlSubtitle" 
-                               style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;"
-                               data-toggle="tooltip"
-                               data-placement="top"
-                               title="Optional subtitle that appears below the main title" 
-                               >
+                       <textarea id="modal_yamlSubtitle" rows="2"
+                           style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; resize: vertical;"
+                           data-toggle="tooltip"
+                           data-placement="top"
+                           title="Optional subtitle that appears below the main title"></textarea>
                     </div>
                 </div>
                 

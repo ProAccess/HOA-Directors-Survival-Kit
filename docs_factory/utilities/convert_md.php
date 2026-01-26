@@ -459,27 +459,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $rInputPath = $markdown_path_file;
     }
 
-    // For PDF outputs, ensure eisvogel heading-color follows accent palette and map titlepage colors
+    // For PDF outputs, ensure eisvogel heading-color follows accent palette and map titlepage colors.
+    // Always work on a fresh palette-patched copy so the first PDF run gets the correct colors.
     if (($format === 'pdf_document' || $outputFileExtension === 'pdf') && !empty($palette['accent'])) {
         $headingColorHex = ltrim($palette['accent'], '#');
         $titleTextHex = !empty($palette['accent-dark']) ? ltrim($palette['accent-dark'], '#') : null;
         $titleRuleHex = !empty($palette['accent']) ? ltrim($palette['accent'], '#') : null;
-        $patchPath = $rInputPath;
-        if (!$needsTemporaryFile) {
-            $needsTemporaryFile = true;
-            $safeBasename = preg_replace('/[ <>()|\\:&;#?*"]/', '_', basename($markdown_path_file));
-            $temporaryFile = dirname($markdown_path_file) . '/' . 'palette_' . $safeBasename;
-            if (!copy($rInputPath, $temporaryFile)) {
-                error_log("convert_md.php: Failed to create palette temporary file: $temporaryFile");
-            } else {
-                $patchPath = $temporaryFile;
-                $rInputPath = $temporaryFile;
-                $originalInputPath = $markdown_path_file; // ensure rename logic uses original name
-            }
-        }
 
-        if ($patchPath && file_exists($patchPath)) {
-            $content = file_get_contents($patchPath);
+        // Always create/overwrite a palette-patched temp file to avoid stale copies
+        $safeBasename = preg_replace('/[ <>()|\\:&;#?*"]/', '_', basename($markdown_path_file));
+        $paletteTemp = dirname($markdown_path_file) . '/' . 'palette_' . $safeBasename;
+        if (!copy($rInputPath, $paletteTemp)) {
+            error_log("convert_md.php: Failed to create palette temporary file: $paletteTemp");
+        } else {
+            $needsTemporaryFile = true;
+            $rInputPath = $paletteTemp;
+            $originalInputPath = $markdown_path_file; // ensure rename logic uses original name
+
+            $content = file_get_contents($paletteTemp);
             if ($content !== false) {
                 $patched = false;
 
@@ -503,7 +500,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $content = $applyYamlKey($content, 'titlepage-rule-color', $titleRuleHex);
 
                 if ($patched) {
-                    file_put_contents($patchPath, $content);
+                    file_put_contents($paletteTemp, $content);
                 }
             }
         }
