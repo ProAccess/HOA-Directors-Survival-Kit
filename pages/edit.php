@@ -9034,7 +9034,7 @@ setTimeout(() => {
                 });
 
                 // Create the YAML file path - ensure proper path format
-                const yamlFileName = `${publicationName}_YAML.txt`;
+                const yamlFileName = `${publicationName}_YAML.yaml`;
                 const yamlFilePath = `${getCurrentAreaSegment()}${publicationName}/${yamlFileName}`;
 
                 console.log('YAML file path:', yamlFilePath);
@@ -14048,7 +14048,7 @@ setTimeout(() => {
                 const baseName = fileName.substring(0, fileName.lastIndexOf('.'));
 
                 // Use the directory name to identify the corresponding YAML file
-                const yamlFilePath = `${pubDirectory}/${pubDirectory}_YAML.txt`;
+                const yamlFilePath = `${pubDirectory}/${pubDirectory}_YAML.yaml`;
 
                 // Generate a temporary Rmd path (same format as publish.php)
                 const tempRmdPath = `${pubDirectory}/temp_${baseName}.Rmd`;
@@ -23312,7 +23312,7 @@ You can test various expressions:
             const baseName = fileName.substring(0, fileName.lastIndexOf('.'));
 
             // Use the directory name to identify the corresponding YAML file
-            const yamlFilePath = `${pubDirectory}/${pubDirectory}_YAML.txt`;
+            const yamlFilePath = `${pubDirectory}/${pubDirectory}_YAML.yaml`;
 
             // Generate a temporary Rmd path
             const tempRmdPath = `${pubDirectory}/temp_${baseName}.Rmd`;

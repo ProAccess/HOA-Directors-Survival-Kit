@@ -525,16 +525,16 @@
             // Show form immediately, then populate
             yamlFormContainer.classList.add('yaml-form-visible');
 
-            // Determine which YAML to load: from the RMD file or a separate _YAML.txt file.
+            // Determine which YAML to load: from the RMD file or a separate _YAML.yaml file.
             const isRmd = isMarkdownFile(specificSelectedFileRelativePath);
             const fileDetails = getFileDetails(specificSelectedFileRelativePath);
             const rmdBaseName = fileDetails.baseName.replace(/\.(rmd|md)$/, '');
-            const yamlFileName = `${publicationName}_YAML.txt`;
+            const yamlFileName = `${publicationName}_YAML.yaml`;
             const yamlPathToFetch = `${publicationName}/${yamlFileName}`;
 
             yamlFormContainer.dataset.currentPubName = publicationName;
             yamlFormContainer.dataset.currentYamlFile = yamlPathToFetch;
-            yamlDataSourceInfo = isRmd ? `RMD front matter for ${publicationName}` : `shared _YAML.txt for ${publicationName}`;
+            yamlDataSourceInfo = isRmd ? `RMD front matter for ${publicationName}` : `shared _YAML.yaml for ${publicationName}`;
 
             // Fetch YAML data from server (which creates it from template if it doesn't exist)
             const formData = new FormData();
@@ -2355,7 +2355,7 @@
             console.log('🔍 DEBUG: Generated YAML string includes author_complete:', yamlStringToSend.includes('author_complete'));
             console.log('🔍 DEBUG: First 1000 chars of YAML:', yamlStringToSend.substring(0, 1000));
 
-            // Save the string to the _YAML.txt file
+            // Save the string to the _YAML.yaml file
             const saveFormData = new FormData();
             saveFormData.append('action', 'saveYamlString');
             saveFormData.append('assn_ID', assn_ID);
@@ -2395,7 +2395,7 @@
     }
 
     async function ensureYamlExists(assn_ID, publicationName) {
-        const yamlPathToFetch = `${publicationName}/${publicationName}_YAML.txt`;
+        const yamlPathToFetch = `${publicationName}/${publicationName}_YAML.yaml`;
 
         // Check if the YAML file exists and create it if it doesn't
         const formData = new FormData();
@@ -2430,7 +2430,7 @@
         const publicationName = fileDetails.dirName;
 
         // Always use the shared YAML file for consistency
-        const sharedYamlFileForMdSource = `${publicationName}/${publicationName}_YAML.txt`;
+        const sharedYamlFileForMdSource = `${publicationName}/${publicationName}_YAML.yaml`;
         const generatedRmdOutputPath = `${fileDetails.dirName}/${fileDetails.baseName}${PUBLISH_CONFIG.temp_suffixes.generated}`;
 
         // Call the shared utility to prepare the file
@@ -5159,7 +5159,7 @@
 
     function extractTemplateFolderPath(markdownFile) {
         // Extract the folder path from markdownFile and ensure it matches genDoc2's expectations
-        // genDoc2 expects a path that can be used for include() processing
+        // Builds the base URL dynamically (no hardcoded host) so includes work in any env
 
         let basePath = markdownFile;
 
@@ -5169,16 +5169,16 @@
         }
 
         const lastSlashIndex = basePath.lastIndexOf('/');
-        if (lastSlashIndex !== -1) {
-            const folderName = basePath.substring(0, lastSlashIndex + 1);
+        const folderName = lastSlashIndex !== -1 ? basePath.substring(0, lastSlashIndex + 1) : '';
 
-            // Return the full author template path for genDoc2's include processing
-            // This should match the path structure used in edit.php Test & Debug
-            return `https://hoadirectorssurvivalkit:8890/docs_factory/authorfiles/${getAuthorID()}/templates/${folderName}`;
-        }
+        // Derive base URL from runtime configuration or current origin to avoid DNS failures
+        const rawBase = (window.HOA_CONFIG && HOA_CONFIG.url_base) ? HOA_CONFIG.url_base : window.location.origin + '/';
+        const normalizedBase = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 
-        // Fallback to base author template path
-        return `https://hoadirectorssurvivalkit:8890/docs_factory/authorfiles/${getAuthorID()}/templates/`;
+        const authorId = (typeof getAuthorID === 'function') ? getAuthorID() : (window.HOA_CONFIG?.session?.authorId || '');
+
+        // Full author template path for include processing (matches Test & Debug behavior)
+        return `${normalizedBase}docs_factory/authorfiles/${authorId}/templates/${folderName}`;
     }
 
     async function convertProcessedTemplate(processedContent, selectedPublication, assn_ID, errMsgEl) {
@@ -6523,15 +6523,18 @@
             // For PDFs, construct proper HTTP URL since browsers need web-accessible paths
             console.log('🔍 Loading PDF preview:', filePath);
 
-            // Convert internal file path to proper HTTP URL
+            // Convert internal file path to proper HTTP URL using current origin (avoids host mismatches)
+            const origin = window.location.origin || `${location.protocol}//${location.host}`;
             let pdfUrl;
             if (filePath.startsWith('/docs_factory/')) {
-                // Convert internal path to web-accessible URL (works for both authorfiles and userfiles)
-                pdfUrl = `https://hoadirectorssurvivalkit:8890${filePath}`;
+                pdfUrl = origin + filePath;
             } else {
                 // Fallback: assume it's already a proper URL
                 pdfUrl = filePath;
             }
+
+            // Encode spaces/specials without disturbing slashes
+            pdfUrl = encodeURI(pdfUrl);
 
             console.log('🔍 Using PDF URL:', pdfUrl);
 
@@ -7914,7 +7917,7 @@
      */
     async function loadFullYamlObject(assn_ID, publicationName) {
         try {
-            const yamlFileName = `${publicationName}_YAML.txt`;
+            const yamlFileName = `${publicationName}_YAML.yaml`;
             const yamlPathToFetch = `${publicationName}/${yamlFileName}`;
 
             const formData = new FormData();
@@ -8104,7 +8107,7 @@
             console.log('🔍 DEBUG: YAML includes author_complete:', yamlString.includes('author_complete'));
 
             // Save directly using saveYamlString action
-            const yamlFileName = `${lastSelection.publicationName}_YAML.txt`;
+            const yamlFileName = `${lastSelection.publicationName}_YAML.yaml`;
             const yamlPathToSave = `${lastSelection.publicationName}/${yamlFileName}`;
 
             const saveFormData = new FormData();
@@ -8934,7 +8937,7 @@
      */
     async function loadYamlData(assn_ID, publicationName, specificSelectedFileRelativePath) {
         try {
-            const yamlFileName = `${publicationName}_YAML.txt`;
+            const yamlFileName = `${publicationName}_YAML.yaml`;
             const yamlPathToFetch = `${publicationName}/${yamlFileName}`;
 
             console.log(`📄 Loading YAML data for modal: ${yamlPathToFetch}`);
@@ -9050,7 +9053,7 @@
      */
     async function saveIndividualYamlField(assn_ID, publicationName, fieldName, value) {
         try {
-            const yamlFileName = `${publicationName}_YAML.txt`;
+            const yamlFileName = `${publicationName}_YAML.yaml`;
             const yamlPathToFetch = `${publicationName}/${yamlFileName}`;
 
             // Map JavaScript field names to YAML field names
@@ -9125,7 +9128,7 @@
      */
     async function saveAllYamlData(assn_ID, publicationName, yamlData) {
         try {
-            const yamlFileName = `${publicationName}_YAML.txt`;
+            const yamlFileName = `${publicationName}_YAML.yaml`;
             const yamlPathToFetch = `${publicationName}/${yamlFileName}`;
 
             // 🎯 CRITICAL FIX: Load the full YAML file to preserve structure (especially output: section)

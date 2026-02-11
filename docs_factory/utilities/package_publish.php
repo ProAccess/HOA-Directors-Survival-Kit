@@ -211,8 +211,8 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
                     $package_info['md_files'][] = $item;
                     error_log("Packaging: Including MD file: " . $item);
                 }
-                // Copy YAML files ending in "_YAML.txt"
-                elseif (str_ends_with($item, '_YAML.txt')) {
+                // Copy YAML files ending in "_YAML.yaml" (or legacy _YAML.txt)
+                elseif (str_ends_with($item, '_YAML.yaml') || str_ends_with($item, '_YAML.txt')) {
                     $should_copy = true;
                     $destination = $package_path . "/" . $item;
                     $package_info['yaml_file'] = $item;

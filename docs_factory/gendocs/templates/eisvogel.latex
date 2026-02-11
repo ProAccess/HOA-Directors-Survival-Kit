@@ -287,7 +287,10 @@ $endif$
 \definecolor{default-citecolor}{HTML}{4077C0}
 \definecolor{default-urlcolor}{HTML}{4077C0}
 \definecolor{linkcolor}{HTML}{114A70}	% For internal link color in pdf docs
-\definecolor{heading-color}{HTML}{5B8FC4}	% For heading color in pdf docs
+% Heading color default (overridden by YAML heading-color when provided)
+\definecolor{headingcolor-default}{HTML}{5B8FC4}
+\colorlet{headingcolor}{headingcolor-default}
+\IfFileExists{xstring.sty}{\usepackage{xstring}}{}
 \definecolor{light-gray}{gray}{0.95}	% For code block background
 
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
@@ -646,16 +649,15 @@ $endif$
 \fi
 
 %
-% heading color
+% heading color (uses headingcolor colorlet; default set above, overridden by YAML)
 %
-\definecolor{heading-color}{RGB}{91,143,196}
 $if(beamer)$
 $else$
-\addtokomafont{section}{\color{heading-color}}
+\addtokomafont{section}{\color{headingcolor}}
 $endif$
 % When using the classes report, scrreprt, book,
 % scrbook or memoir, uncomment the following line.
-\addtokomafont{chapter}{\color{heading-color}}
+\addtokomafont{chapter}{\color{headingcolor}}
 
 %
 % variables for title, author and date
@@ -893,9 +895,23 @@ $endif$
 \lstdefinestyle{codestyle}{backgroundcolor=\color{light-gray}, breakatwhitespace=true, breaklines=true}
 \renewcommand{\cftsecfont}{\bfseries} % Make TOC section level bold-face
 
-% Heading color support (use heading-color from YAML if provided)
+% Heading color support (single source of truth). Priority: YAML heading-color, else accent_color, else default.
+\makeatletter
+% start with default hex
+\def\headingcolorhex{5B8FC4}
 $if(heading-color)$
-\definecolor{headingcolor}{HTML}{$heading-color$}
+\def\headingcolorhex{$heading-color$}
+$else$
+$if(accent_color)$
+\def\headingcolorhex{$accent_color$}
+% strip leading '#' if present (without requiring xstring)
+\edef\headingcolorhex{\if\headingcolorhex#\expandafter\@gobble\headingcolorhex\else\headingcolorhex\fi}
+$endif$
+$endif$
+\definecolor{headingcolor}{HTML}{\headingcolorhex}
+\colorlet{headingcolor}{headingcolor}
+\makeatother
+
 \colorlet{link-color}{headingcolor}
 \colorlet{url-color}{headingcolor}
 \colorlet{cite-color}{headingcolor!85!black}
@@ -906,9 +922,9 @@ $if(heading-color)$
 \colorlet{listing-comment}{headingcolor!35!black}
 \colorlet{blockquote-border}{headingcolor}
 \colorlet{blockquote-text}{headingcolor!40!black}
-\addtokomafont{section}{\color{headingcolor}}
-\addtokomafont{subsection}{\color{headingcolor}}
-\addtokomafont{subsubsection}{\color{headingcolor}}
+\setkomafont{section}{\color{headingcolor}}
+\setkomafont{subsection}{\color{headingcolor}}
+\setkomafont{subsubsection}{\color{headingcolor}}
 \renewcommand{\contentsname}{\textcolor{headingcolor}{Contents}}
 \renewcommand{\cftsecfont}{\color{headingcolor}\bfseries}
 \renewcommand{\cftsecpagefont}{\color{headingcolor}}
@@ -918,15 +934,6 @@ $if(heading-color)$
 \renewcommand{\cfttabfont}{\color{headingcolor}}
 \renewcommand{\cfttabpagefont}{\color{headingcolor}}
 \hypersetup{linkcolor=link-color,urlcolor=url-color,citecolor=cite-color}
-$endif$
-
-% Heading color support (use heading-color from YAML if provided)
-$if(heading-color)$
-\definecolor{headingcolor}{HTML}{$heading-color$}
-\addtokomafont{section}{\color{headingcolor}}
-\addtokomafont{subsection}{\color{headingcolor}}
-\addtokomafont{subsubsection}{\color{headingcolor}}
-$endif$
 
 \begin{document}
 
@@ -951,7 +958,6 @@ $endif$
 $if(titlepage-background)$
 \tikz[remember picture,overlay] \node[inner sep=0pt] at (current page.center){\includegraphics[width=\paperwidth,height=\paperheight]{$titlepage-background$}};
 $endif$
-\newcommand{\colorRule}[3][black]{\textcolor[HTML]{#1}{\rule{#2}{#3}}}
 \begin{flushleft}
 \noindent
 \\[-1em]

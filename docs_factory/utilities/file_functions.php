@@ -1098,6 +1098,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         header('Content-Type: application/json');
 
+        // Normalize to .yaml
+        if ($destinationFileRelativePath && str_ends_with($destinationFileRelativePath, '_YAML.txt')) {
+            $destinationFileRelativePath = preg_replace('/_YAML\.txt$/', '_YAML.yaml', $destinationFileRelativePath);
+        }
+
         if (!$assn_ID || !$destinationFileRelativePath || !$publicationFolderPath) {
             echo json_encode(['success' => false, 'message' => 'Missing parameters for createYamlFromTemplate.']);
             exit;
@@ -1154,6 +1159,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         if ($destinationFileRelativePath) {
             $destinationFileRelativePath = str_replace($area_segment, "", $destinationFileRelativePath);
+        }
+
+        // Normalize YAML targets to .yaml
+        if ($sourceFileRelativePath && str_ends_with($sourceFileRelativePath, '_YAML.txt')) {
+            $sourceFileRelativePath = preg_replace('/_YAML\.txt$/', '_YAML.yaml', $sourceFileRelativePath);
+        }
+        if ($destinationFileRelativePath && str_ends_with($destinationFileRelativePath, '_YAML.txt')) {
+            $destinationFileRelativePath = preg_replace('/_YAML\.txt$/', '_YAML.yaml', $destinationFileRelativePath);
         }
 
         // Get YAML metadata values from POST
@@ -1315,6 +1328,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Remove any leading area segment from the path (same fix as other actions)
         if ($yamlFileRelativePath) {
             $yamlFileRelativePath = str_replace($area_segment, "", $yamlFileRelativePath);
+            if (str_ends_with($yamlFileRelativePath, '_YAML.txt')) {
+                $yamlFileRelativePath = preg_replace('/_YAML\.txt$/', '_YAML.yaml', $yamlFileRelativePath);
+            }
         }
 
         header('Content-Type: application/json');
@@ -1338,6 +1354,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // Convert format:parameter to format.parameter
             //$yamlContent = convert_format_indicators($yamlContent);
+        } else if (str_ends_with($yamlFileRelativePath, '_YAML.yaml')) {
+            // Backward compatibility: fall back to legacy .txt if .yaml missing
+            $legacyPath = $rel_pages_base_dir . validatePath(str_replace('_YAML.yaml', '_YAML.txt', $yamlFileRelativePath));
+            if (file_exists($legacyPath)) {
+                $yamlContent = file_get_contents($legacyPath);
+                if ($yamlContent === false) {
+                    echo json_encode(['success' => false, 'message' => 'Could not read legacy YAML file.']);
+                    exit;
+                }
+            }
         } else {
             // File doesn't exist, create it from the template
             if (!file_exists($templatePath)) {
@@ -1410,7 +1436,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             echo json_encode(['success' => false, 'message' => 'Access Denied: YAML path outside allowed directory.']);
             exit;
         }
-        if (!is_dir($yamlDir)) { // Should exist if _YAML.txt was created, but good check
+        if (!is_dir($yamlDir)) { // Should exist if _YAML.yaml was created, but good check
             mkdir($yamlDir, 0777, true);
         }
 
@@ -1428,6 +1454,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Remove any leading area segment from the path (same fix as other actions)
         if ($yamlFileRelativePath) {
             $yamlFileRelativePath = str_replace($area_segment, "", $yamlFileRelativePath);
+            if (str_ends_with($yamlFileRelativePath, '_YAML.txt')) {
+                $yamlFileRelativePath = preg_replace('/_YAML\.txt$/', '_YAML.yaml', $yamlFileRelativePath);
+            }
         }
 
         header('Content-Type: application/json');
@@ -1476,6 +1505,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$assn_ID || !$markdownFileRelativePath || !$yamlFileRelativePath || !$outputRmdFileRelativePath) {
             echo json_encode(['success' => false, 'message' => 'Missing parameters for prepareRmdFile.']);
             exit;
+        }
+
+        // Normalize YAML path to prefer .yaml over legacy .txt
+        if (str_ends_with($yamlFileRelativePath, '_YAML.txt')) {
+            $yamlFileRelativePath = preg_replace('/_YAML\.txt$/', '_YAML.yaml', $yamlFileRelativePath);
         }
 
         // Call the YAML processing function (defined in this file)
@@ -3754,22 +3788,110 @@ function prepareRmdDocument($assn_ID, $markdownPath, $yamlPath, $outputRmdPath)
         }
         $markdownContent = file_get_contents($fullMarkdownPath);
 
-        // Read the YAML file content
+        // Read the YAML file content (auto-create from R_header.yaml if missing and path matches *_YAML.yaml)
         if (!file_exists($fullYamlPath)) {
-            throw new Exception("YAML file not found: $yamlPath (full path: $fullYamlPath)");
+            $autoYamlCreated = false;
+            if (str_ends_with($yamlPath, '_YAML.yaml')) {
+                global $path_gendocs_abs;
+                $templatePath = $path_gendocs_abs . 'R_header.yaml';
+                if (file_exists($templatePath)) {
+                    $templateContent = file_get_contents($templatePath);
+                    if ($templateContent !== false) {
+                        // Try to pull defaults from the markdown front matter
+                        $yamlTitle = '';
+                        $yamlSubtitle = '';
+                        $yamlAuthor = '';
+                        $yamlDate = date('F j, Y');
+                        $markdownFront = '';
+                        if (file_exists($fullMarkdownPath)) {
+                            $markdownFront = file_get_contents($fullMarkdownPath);
+                        }
+                        if ($markdownFront && preg_match('/^---\s*\n(.*?)\n---/s', $markdownFront, $mFront)) {
+                            $front = $mFront[1];
+                            if (preg_match('/^title:\s*(.+)$/mi', $front, $mt)) {
+                                $yamlTitle = trim($mt[1]);
+                            }
+                            if (preg_match('/^subtitle:\s*(.+)$/mi', $front, $msub)) {
+                                $yamlSubtitle = trim($msub[1]);
+                            }
+                            if (preg_match('/^author:\s*(.+)$/mi', $front, $ma)) {
+                                $yamlAuthor = trim($ma[1]);
+                            }
+                            if (preg_match('/^date:\s*(.+)$/mi', $front, $md)) {
+                                $yamlDate = trim($md[1]);
+                            }
+                        }
+
+                        $author_id = $_SESSION['author_id'] ?? '';
+                        $processedTemplate = str_replace(
+                            ['${title}', '${subtitle}', '${author}', '${author_id}', '${date}', '${targetPathFile}'],
+                            [$yamlTitle, $yamlSubtitle, $yamlAuthor, $author_id, $yamlDate, dirname($markdownPath)],
+                            $templateContent
+                        );
+                        $yamlDir = dirname($fullYamlPath);
+                        if (!is_dir($yamlDir)) {
+                            mkdir($yamlDir, 0777, true);
+                        }
+                        if (file_put_contents($fullYamlPath, $processedTemplate) !== false) {
+                            $autoYamlCreated = true;
+                            error_log("prepareRmdDocument: Auto-created YAML from R_header.yaml at $fullYamlPath");
+                        }
+                    }
+                }
+            }
+            if (!$autoYamlCreated) {
+                throw new Exception("YAML file not found: $yamlPath (full path: $fullYamlPath)");
+            }
         }
         $yamlContent = file_get_contents($fullYamlPath);
+
+        // If YAML exists but is missing expected sections (e.g., output block), regenerate from template once
+        if ($yamlContent !== false && strpos($yamlContent, 'output:') === false && str_ends_with($yamlPath, '_YAML.yaml')) {
+            global $path_gendocs_abs;
+            $templatePath = $path_gendocs_abs . 'R_header.yaml';
+            if (file_exists($templatePath)) {
+                $templateContent = file_get_contents($templatePath);
+                if ($templateContent !== false) {
+                    $yamlTitle = '';
+                    $yamlSubtitle = '';
+                    $yamlAuthor = '';
+                    $yamlDate = date('F j, Y');
+                    $markdownFront = '';
+                    if (file_exists($fullMarkdownPath)) {
+                        $markdownFront = file_get_contents($fullMarkdownPath);
+                    }
+                    if ($markdownFront && preg_match('/^---\s*\n(.*?)\n---/s', $markdownFront, $mFront)) {
+                        $front = $mFront[1];
+                        if (preg_match('/^title:\s*(.+)$/mi', $front, $mt)) {
+                            $yamlTitle = trim($mt[1]);
+                        }
+                        if (preg_match('/^subtitle:\s*(.+)$/mi', $front, $msub)) {
+                            $yamlSubtitle = trim($msub[1]);
+                        }
+                        if (preg_match('/^author:\s*(.+)$/mi', $front, $ma)) {
+                            $yamlAuthor = trim($ma[1]);
+                        }
+                        if (preg_match('/^date:\s*(.+)$/mi', $front, $md)) {
+                            $yamlDate = trim($md[1]);
+                        }
+                    }
+                    $author_id = $_SESSION['author_id'] ?? '';
+                    $regenerated = str_replace(
+                        ['${title}', '${subtitle}', '${author}', '${author_id}', '${date}', '${targetPathFile}'],
+                        [$yamlTitle, $yamlSubtitle, $yamlAuthor, $author_id, $yamlDate, dirname($markdownPath)],
+                        $templateContent
+                    );
+                    if (file_put_contents($fullYamlPath, $regenerated) !== false) {
+                        $yamlContent = $regenerated;
+                        error_log("prepareRmdDocument: Regenerated YAML from template because output block missing: $fullYamlPath");
+                    }
+                }
+            }
+        }
 
         // NEW: Process template expressions in YAML content using existing unified evaluation system
         $yamlContent = processYamlTemplateExpressions($yamlContent, $assn_ID);
 
-        // Get the proper gendocs path from config.php
-        global $path_gendocs_abs;
-        $yamlContent = str_replace(
-            '../../../../gendocs/',
-            $path_gendocs_abs, // Use config.php path variable for clean absolute path
-            $yamlContent // Fix relative paths in YAML
-        );
         // Convert format indicators if needed
         //$yamlContent = convert_format_indicators($yamlContent);
 
@@ -3904,16 +4026,28 @@ function convertRmdToFormat($assn_ID, $rmdPath, $format)
 
 function cleanupTempFiles()
 {
-    // Get cleanup configuration from config.php
-    global $publish_config;
-    $maxAge = $publish_config['cleanup_config']['temp_file_max_age'] ?? 1800; // Default 30 minutes
+    global $publish_config, $debug;
+
+    // Honor cleanup toggles from config.php
+    $cleanupConfig = $publish_config['cleanup_config'] ?? [];
+    $autoCleanupEnabled = $cleanupConfig['auto_cleanup_enabled'] ?? true;
+    $preserveDebugFiles = $cleanupConfig['preserve_debug_files'] ?? false;
+
+    if (!$autoCleanupEnabled) {
+        return;
+    }
+    if ($preserveDebugFiles && $debug) {
+        return;
+    }
+
+    $maxAge = $cleanupConfig['temp_file_max_age'] ?? 1800; // Default 30 minutes
     $currentTime = time();
+
     // Check if there are any temp files to delete
     if (isset($_SESSION['temp_files_to_delete']) && is_array($_SESSION['temp_files_to_delete'])) {
         $filesToKeep = [];
 
         foreach ($_SESSION['temp_files_to_delete'] as $fileInfo) {
-            // Skip invalid entries
             if (!is_array($fileInfo) || !isset($fileInfo['path']) || !isset($fileInfo['created'])) {
                 continue;
             }
@@ -3922,7 +4056,6 @@ function cleanupTempFiles()
             $created = $fileInfo['created'];
             $fileAge = $currentTime - $created;
 
-            // Delete files older than maxAge
             if ($fileAge > $maxAge && file_exists($path)) {
                 if (isset($fileInfo['type']) && $fileInfo['type'] === 'directory') {
                     deleteDirectory($path);
@@ -3932,34 +4065,26 @@ function cleanupTempFiles()
                     error_log("Deleted old temporary file: $path (age: {$fileAge}s)");
                 }
             } else if (file_exists($path)) {
-                // Keep track of files that still exist but aren't old enough
                 $filesToKeep[] = $fileInfo;
             }
         }
 
-        // Update the session with only the files we're keeping
         $_SESSION['temp_files_to_delete'] = $filesToKeep;
     }
 
     // Clean up empty temp directories
     global $rel_pages_base_dir;
     $tempParentDir = $rel_pages_base_dir . '/temp';
-
     if (is_dir($tempParentDir)) {
-        // Scan for subdirectories that might be empty
         $subdirs = glob($tempParentDir . '/*', GLOB_ONLYDIR);
         foreach ($subdirs as $subdir) {
-            // Get all files in the directory except . and ..
             $files = array_diff(scandir($subdir), array('.', '..'));
-
-            // If the directory is empty, remove it
             if (count($files) === 0) {
                 rmdir($subdir);
                 error_log("Removed empty temp subdirectory: $subdir");
             }
         }
 
-        // Check if the parent temp dir is empty and can be removed
         $remainingItems = array_diff(scandir($tempParentDir), array('.', '..'));
         if (count($remainingItems) === 0) {
             rmdir($tempParentDir);

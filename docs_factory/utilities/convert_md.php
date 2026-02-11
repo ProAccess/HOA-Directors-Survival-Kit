@@ -183,7 +183,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (preg_match('/^---\s*\r?\n(.*?)\r?\n---/s', $markdownContent, $mYaml)) {
         $paletteSections[] = $mYaml[1];
     }
-    $yamlCandidates = glob(dirname($markdown_path_file) . '/*_YAML.txt');
+    $yamlCandidates = array_merge(
+        glob(dirname($markdown_path_file) . '/*_YAML.yaml'),
+        glob(dirname($markdown_path_file) . '/*_YAML.txt')
+    );
     if ($yamlCandidates) {
         foreach ($yamlCandidates as $yc) {
             $content = file_get_contents($yc);
@@ -223,7 +226,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Check if filename contains characters that R's rmarkdown::render() doesn't support
     $basename = basename($markdown_path_file);
-    if (preg_match('/[ <>()|\\\\:&;#?*\']/', $basename)) {
+    // Disable html_dependencies temp copy to avoid YAML/path corruption; rely on original file
+    if (false && preg_match('/[ <>()|\\:&;#?*\']/', $basename)) {
         $needsTemporaryFile = true;
 
         // Create a safe temporary filename with descriptive prefix for HTML dependencies
@@ -543,11 +547,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         log_verbose_msg("[ENV-OK] RSTUDIO_PANDOC validated: $pandocEnv");
 
+        // Decide whether to keep intermediate .tex (when cleanup is disabled or debug preservation is on)
+        $cleanupConfig = $publish_config['cleanup_config'] ?? [];
+        $autoCleanupEnabled = $cleanupConfig['auto_cleanup_enabled'] ?? true;
+        $preserveDebugFiles = $cleanupConfig['preserve_debug_files'] ?? false;
+        $keepTexFlag = (!$autoCleanupEnabled) || ($preserveDebugFiles ?? false) || (!empty($debug));
+        $keepTexR = $keepTexFlag ? 'TRUE' : 'FALSE';
+
         // Adjust R expression based on format
         if ($format == "pdf_document" || $outputFileExtension == "pdf") {
             // Enhanced PDF-specific expression with better debugging and LaTeX error handling
             // CRITICAL: Use original document directory for working directory to preserve relative paths
             $workingDirectory = dirname($originalInputPath);
+            $templatePath = "../../../../gendocs/templates/eisvogel.latex";
+            $pdfHeaderInclude = "css-md/pdf.tex";
+            $luaFilters = "c('--lua-filter=../../../../gendocs/place-image.lua', '--lua-filter=../../../../gendocs/facelift.lua', '--lua-filter=../../../../gendocs/sectionator.lua')";
 
             $rExpression = sprintf(
                 "tryCatch({
@@ -587,7 +601,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
                 
                 # Use YAML front matter configuration (including eisvogel template and Lua filters)
-                rmarkdown::render('%s', output_format = 'pdf_document')
+                rmarkdown::render('%s', output_format = rmarkdown::pdf_document(
+                                     keep_tex = %s,
+                                     template = '%s',
+                                     includes = rmarkdown::includes(in_header = '%s'),
+                                     pandoc_args = %s
+                                 ))
 
             }, error = function(e) {
                 # Specialized error handling for PDF
@@ -606,7 +625,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $workingDirectory,     // Working directory - ORIGINAL document location
                 $rInputPath,           // File being processed (may be temporary)
                 $rInputPath,           // For YAML check - properly quoted for R
-                $rInputPath            // For rendering - properly quoted for R
+                $rInputPath,           // For rendering - properly quoted for R
+                $keepTexR,             // keep_tex flag derived from cleanup/debug config
+                $templatePath,
+                $pdfHeaderInclude,
+                $luaFilters
             );
         } else {
             // DOCX via RMarkdown: apply reference palette/template through reference_docx
@@ -676,16 +699,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         return $out;
                     };
 
-                    $apply_fill_overlay = function ($svgAbs, $fillColorHex) use (&$normalize_hex) {
-                        $norm = $normalize_hex($fillColorHex);
-                        if (!$norm) {
+                    $apply_fill_overlay = function ($svgAbs, $fillColorHex, $strokeColorHex = null, $strokeWidth = null) use (&$normalize_hex) {
+                        $fillNorm = $normalize_hex($fillColorHex);
+                        $strokeNorm = $normalize_hex($strokeColorHex);
+                        if (!$fillNorm && !$strokeNorm) {
                             return $svgAbs;
                         }
                         $content = file_get_contents($svgAbs);
                         if ($content === false) return $svgAbs;
-                        // Decide whether to touch stroke: only if original has a stroke declaration
+                        // Decide whether to touch stroke when no explicit strokeColor provided
                         $hasStroke = (strpos($content, 'stroke=') !== false) || preg_match('/stroke\s*:/i', $content);
-                        $style = '<style>* { fill: ' . $norm . ' !important;' . ($hasStroke ? (' stroke: ' . $norm . ' !important;') : '') . ' }</style>';
+                        $parts = [];
+                        if ($fillNorm) {
+                            $parts[] = 'fill: ' . $fillNorm . ' !important;';
+                        }
+                        if ($strokeNorm || $hasStroke) {
+                            $parts[] = 'stroke: ' . ($strokeNorm ?: $fillNorm) . ' !important;';
+                        }
+                        if ($strokeWidth) {
+                            $parts[] = 'stroke-width: ' . $strokeWidth . ' !important;';
+                        }
+                        if (!$parts) {
+                            return $svgAbs;
+                        }
+                        $style = '<style>* { ' . implode(' ', $parts) . ' }</style>';
                         if (strpos($content, '<svg') === false) return $svgAbs;
                         $updated = preg_replace('/<svg([^>]*)>/', '<svg$1>' . $style, $content, 1);
                         if ($updated === null) return $svgAbs;
@@ -702,6 +739,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $select_svg_source = function ($svgRel, $attrs) use ($originalDir, $palette, $apply_fill_overlay, $normalize_hex) {
                         $svgAbs = realpath($originalDir . '/' . $svgRel);
                         $fillColor = null;
+                        $strokeColor = null;
+                        $strokeWidth = null;
                         if (!empty($attrs['fill'])) {
                             $val = $attrs['fill'];
                             if (isset($palette[$val])) {
@@ -710,9 +749,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 $fillColor = $normalize_hex($val);
                             }
                         }
+                        if (!empty($attrs['stroke_color'])) {
+                            $val = $attrs['stroke_color'];
+                            if (isset($palette[$val])) {
+                                $strokeColor = $palette[$val];
+                            } else {
+                                $strokeColor = $normalize_hex($val);
+                            }
+                        }
+                        if (!empty($attrs['stroke_width'])) {
+                            $strokeWidth = $attrs['stroke_width'];
+                        }
+                        if (!$fillColor && !empty($palette['accent-dark'])) {
+                            $fillColor = $palette['accent-dark'];
+                        }
 
-                        if ($fillColor && $svgAbs && is_file($svgAbs)) {
-                            $colored = $apply_fill_overlay($svgAbs, $fillColor);
+                        if (($fillColor || $strokeColor) && $svgAbs && is_file($svgAbs)) {
+                            $colored = $apply_fill_overlay($svgAbs, $fillColor, $strokeColor, $strokeWidth);
                             if ($colored && is_file($colored)) {
                                 return [$svgRel, $colored];
                             }
@@ -759,55 +812,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     };
 
                     $find_precolored_png = function ($svgRel, $attrs, $targetWidthPx = null) use ($originalDir, $normalize_hex, $palette, $parse_width_px) {
-                        $svgPathInfo = pathinfo($svgRel);
-                        $base = $svgPathInfo['filename'];
-                        $dir = $svgPathInfo['dirname'] === '.' ? '' : $svgPathInfo['dirname'] . '/';
-
-                        $fillHex = null;
-                        if (!empty($attrs['fill'])) {
-                            $val = $attrs['fill'];
-                            if (isset($palette[$val])) {
-                                $fillHex = $palette[$val];
-                            } else {
-                                $fillHex = $normalize_hex($val);
-                            }
-                        }
-                        $fillTag = $fillHex ? strtoupper(ltrim($normalize_hex($fillHex), '#')) : null;
-
-                        $requested = $targetWidthPx ?: $parse_width_px($attrs) ?: 0;
-                        $bestPath = null;
-                        $bestSize = null;
-
-                        if ($fillTag) {
-                            $glob = $originalDir . '/' . $dir . $base . '__fill-' . $fillTag . '__max-*.png';
-                            $matches = glob($glob);
-                            foreach ($matches as $m) {
-                                if (preg_match('/__max-(\d+)px\.png$/i', $m, $mm)) {
-                                    $sz = (int)$mm[1];
-                                    if ($sz >= $requested && ($bestSize === null || $sz < $bestSize)) {
-                                        $bestPath = $m;
-                                        $bestSize = $sz;
-                                    }
-                                }
-                            }
-                            if ($bestPath) {
-                                return [$dir . basename($bestPath), $bestSize];
-                            }
-                        }
-
-                        $candidateGlobFallback = $originalDir . '/' . $dir . $base . '__fill-*.png';
-                        $matches = glob($candidateGlobFallback);
-                        if ($matches) {
-                            if ($fillTag) {
-                                foreach ($matches as $m) {
-                                    if (stripos($m, '__fill-' . $fillTag . '.png') !== false) {
-                                        return [$dir . basename($m), null];
-                                    }
-                                }
-                            }
-                            return [$dir . basename($matches[0]), null];
-                        }
-
+                        // Force regeneration of recolored PNGs; ignore any cached __fill-* variants
                         return [null, null];
                     };
 
@@ -1506,15 +1511,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 
                 rmarkdown::render('%s', 
                                  output_format = rmarkdown::pdf_document(
+                                     keep_tex = %s,
+                                     template = '%s',
+                                     includes = rmarkdown::includes(in_header = '%s'),
                                      latex_engine = 'xelatex',
-                                     pandoc_args = c('--pdf-engine-opt=-shell-escape')
+                                     pandoc_args = c('--pdf-engine-opt=-shell-escape', '--lua-filter=../../../../gendocs/place-image.lua', '--lua-filter=../../../../gendocs/facelift.lua', '--lua-filter=../../../../gendocs/sectionator.lua')
                                  ))
             }, error = function(e) {
                 cat('RECOVERY ERROR:', e$message, '\\n')
                 quit(status = 1)
             })",
                 $workingDirectory,  // Use same working directory as main conversion
-                $rInputPath
+                $rInputPath,
+                $keepTexR,
+                $templatePath,
+                $pdfHeaderInclude
             );
 
             $escapedRecoveryExpression = escapeshellarg($recoveryExpression);
@@ -1619,6 +1630,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($format == "html_document" || $outputFileExtension == "html") {
                 // Full path to the actual output file
                 $htmlFilePath = dirname($markdown_path_file) . '/' . $actualOutputFileName;
+                // RMarkdown may have written with hyphens instead of spaces
+                $hyphenHtmlPath = dirname($markdown_path_file) . '/' . $baseNameWithHyphens . '.' . $outputFileExtension;
+                if (!file_exists($htmlFilePath) && file_exists($hyphenHtmlPath)) {
+                    $htmlFilePath = $hyphenHtmlPath;
+                    $actualOutputFileName = basename($hyphenHtmlPath);
+                }
                 // Path to the CSS file using config variable
                 global $path_css_folder_abs;
                 $cssFilePath = $path_css_folder_abs . "mdstyles.css";
@@ -1654,7 +1671,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             $paletteSections[] = $mYaml[1];
                         }
 
-                        $yamlCandidates = glob(dirname($markdown_path_file) . '/*_YAML.txt');
+                        $yamlCandidates = array_merge(
+                            glob(dirname($markdown_path_file) . '/*_YAML.yaml'),
+                            glob(dirname($markdown_path_file) . '/*_YAML.txt')
+                        );
                         if ($yamlCandidates) {
                             foreach ($yamlCandidates as $yc) {
                                 $content = file_get_contents($yc);
@@ -1886,11 +1906,47 @@ $(document).ready(function() {
                 }
             }
 
+            $desiredOutputPath = dirname($markdown_path_file) . '/' . $baseNameWithSpaces . '.' . $outputFileExtension;
+
+            // Handle palette_-prefixed outputs first (created during palette patching for PDF)
+            $paletteOutputPathSpaces = dirname($markdown_path_file) . '/palette_' . $baseNameWithSpaces . '.' . $outputFileExtension;
+            $paletteOutputPathHyphens = dirname($markdown_path_file) . '/palette_' . $baseNameWithHyphens . '.' . $outputFileExtension;
+            $paletteRenamed = false;
+            if (file_exists($paletteOutputPathSpaces)) {
+                if (rename($paletteOutputPathSpaces, $desiredOutputPath)) {
+                    log_verbose_msg("Renamed palette-prefixed output to " . basename($desiredOutputPath));
+                    $actualOutputFileName = basename($desiredOutputPath);
+                    $paletteRenamed = true;
+                } else {
+                    log_debug_msg("Failed to rename palette output " . $paletteOutputPathSpaces . " to " . $desiredOutputPath);
+                }
+            } elseif (file_exists($paletteOutputPathHyphens)) {
+                if (rename($paletteOutputPathHyphens, $desiredOutputPath)) {
+                    log_verbose_msg("Renamed hyphenated palette output to " . basename($desiredOutputPath));
+                    $actualOutputFileName = basename($desiredOutputPath);
+                    $paletteRenamed = true;
+                } else {
+                    log_debug_msg("Failed to rename palette output " . $paletteOutputPathHyphens . " to " . $desiredOutputPath);
+                }
+            } else {
+                // Fallback: glob any palette_*.<ext> in the directory and rename the first found
+                $paletteGlob = glob(dirname($markdown_path_file) . '/palette_*.' . $outputFileExtension);
+                if (!empty($paletteGlob)) {
+                    $found = $paletteGlob[0];
+                    if (rename($found, $desiredOutputPath)) {
+                        log_verbose_msg("Renamed palette output (fallback) " . basename($found) . " to " . basename($desiredOutputPath));
+                        $actualOutputFileName = basename($desiredOutputPath);
+                        $paletteRenamed = true;
+                    } else {
+                        log_debug_msg("Failed to rename palette output (fallback) " . $found . " to " . $desiredOutputPath);
+                    }
+                }
+            }
+
+            // Handle hyphenated outputs (spaces -> hyphens) as before
             if ($baseNameWithSpaces !== $baseNameWithHyphens) {
-                // There were spaces that got converted to hyphens
                 $hyphenatedOutputFileName = $baseNameWithHyphens . '.' . $outputFileExtension;
                 $hyphenatedOutputPath = dirname($markdown_path_file) . '/' . $hyphenatedOutputFileName;
-                $desiredOutputPath = dirname($markdown_path_file) . '/' . $baseNameWithSpaces . '.' . $outputFileExtension;
 
                 log_debug_msg("Checking for hyphenated file: " . $hyphenatedOutputPath);
 

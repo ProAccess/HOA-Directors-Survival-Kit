@@ -1,4 +1,4 @@
---[[  -- George Markle - 22/11/14
+--[[  -- George Markle - 2/9/2026
 Excellent code to extract image size by MikuAuahDark
 
 place-image.lua – This filter allows greater control over imgage and caption placement and appearance.
@@ -113,20 +113,25 @@ local dims = {"%", "in", "inches",
 
 local function append_header_include(
     meta, block)
+    -- Pandoc >= 3 expects MetaBlocks for header-includes; wrap raw blocks accordingly
+    local metaBlock =
+        pandoc.MetaBlocks({block})
     local hi =
         meta["header-includes"]
+
     if hi == nil then
         meta["header-includes"] =
-            pandoc.List {block}
+            pandoc.List {metaBlock}
     elseif type(hi) == "table" and
         hi.insert then
-        hi:insert(block)
+        hi:insert(metaBlock)
         meta["header-includes"] =
             hi
     else
         -- Single item, wrap into list
         meta["header-includes"] =
-            pandoc.List {hi, block}
+            pandoc.List {hi,
+                metaBlock}
     end
 end
 
@@ -137,7 +142,9 @@ local valid_img_attr_names =
     "columns", -- Divisor by which width will be divided to fit within one of multiple table column cells
     "position", -- horizontal position on page (left, center, right)
     "h_padding", "v_padding", -- padding between image, caption and surrounding text.
-    "fill", -- SVG-only: recolor fill/stroke
+    "fill", -- SVG-only: recolor fill
+    "stroke_color", -- SVG-only: recolor stroke (single-element SVGs)
+    "stroke_width", -- SVG-only: stroke width override (single-element SVGs)
     "cap_width", -- Width of caption text. If expressed as percent, will be relative to image width.
     "cap_space", -- Space between caption and image
     "cap_position", -- above or below. Default is above.
@@ -329,6 +336,10 @@ function Meta(meta)
             ["h_padding"]={".15in",
                 nil, nil},
             ["fill"]={nil, nil, nil},
+            ["stroke_color"]={nil,
+                nil, nil},
+            ["stroke_width"]={nil,
+                nil, nil},
             ["cap_width"]={"90%",
                 nil, nil},
             ["cap_space"]={".15in",
@@ -713,11 +724,35 @@ local function file_exists(p)
 end
 
 local function inject_fill_style(
-    svg_text, color)
+    svg_text, fill_color,
+    stroke_color, stroke_width)
+    local rules = {}
+    if fill_color then
+        table.insert(rules,
+            string.format(
+                'fill: %s !important;',
+                fill_color))
+    end
+    if stroke_color then
+        table.insert(rules,
+            string.format(
+                'stroke: %s !important;',
+                stroke_color))
+        if stroke_width then
+            table.insert(rules,
+                string.format(
+                    'stroke-width: %s !important;',
+                    stroke_width))
+        end
+    else
+        -- If no stroke override requested, suppress stroke to avoid unintended outlines
+        table.insert(rules,
+            'stroke: none !important;')
+    end
     local style =
-        string.format(
-            '<style>svg,svg * { fill: %s !important; stroke: %s !important; }</style>',
-            color, color)
+        '<style>svg,svg * { ' ..
+            table.concat(rules, " ") ..
+            ' }</style>'
     local updated, count =
         svg_text:gsub(
             "(<svg[^>]*>)",
@@ -729,7 +764,8 @@ local function inject_fill_style(
 end
 
 local function recolor_svg_copy(
-    src_path, fill)
+    src_path, fill, stroke_color,
+    stroke_width)
     if not src_path or not fill then
         return nil
     end
@@ -772,10 +808,26 @@ local function recolor_svg_copy(
         fill:gsub("^#", "")
             :gsub("[^%w%-]", "-")
             :lower()
+    local stroke_token =
+        stroke_color and
+            stroke_color:gsub("^#",
+                ""):gsub("[^%w%-]",
+                "-"):lower() or
+            "none"
+    local stroke_w_token =
+        stroke_width and
+            stroke_width:gsub(
+                "[^%w%.-]", "-") or
+            ""
     local target_name =
         string.format(
-            "%s__fill-%s.svg",
-            stem, fill_token)
+            "%s__fill-%s__stroke-%s%s.svg",
+            stem, fill_token,
+            stroke_token,
+            stroke_w_token ~= "" and
+                ("__sw-" ..
+                    stroke_w_token) or
+                "")
     local target_abs =
         path.join(
             {target_dir,
@@ -797,7 +849,8 @@ local function recolor_svg_copy(
     end
 
     local out = inject_fill_style(
-        svg_text, fill)
+        svg_text, fill,
+        stroke_color, stroke_width)
     local fw = io.open(target_abs,
         "w")
     if not fw then
@@ -860,6 +913,46 @@ local function convert_svg_to_png(
     log_info(
         "SVG→PNG failed (no converter found or write failed)")
     return nil
+end
+
+local function get_svg_dimensions(
+    svg_path)
+    local fh = io.open(svg_path,
+        "r")
+    if not fh then
+        return nil, nil, nil
+    end
+    local content =
+        fh:read(8000) or ""
+    fh:close()
+
+    -- Prefer viewBox if present
+    local minx, miny, vbw, vbh =
+        content:match(
+            "view[Bb]ox%s*=%s*\"([%d%.-]+)%s+([%d%.-]+)%s+([%d%.-]+)%s+([%d%.-]+)\"")
+    if vbw and vbh and
+        tonumber(vbw) and
+        tonumber(vbh) and
+        tonumber(vbw) > 0 and
+        tonumber(vbh) > 0 then
+        local w = tonumber(vbw)
+        local h = tonumber(vbh)
+        return w, h, h / w
+    end
+
+    -- Fallback to width/height attributes
+    local w = content:match(
+        "width%s*=%s*\"([%d%.-]+)")
+    local h = content:match(
+        "height%s*=%s*\"([%d%.-]+)")
+    if w and h and tonumber(w) and
+        tonumber(h) and tonumber(w) >
+        0 and tonumber(h) > 0 then
+        w = tonumber(w)
+        h = tonumber(h)
+        return w, h, h / w
+    end
+    return nil, nil, nil
 end
 
 local function hex_to_rgb(hex)
@@ -1109,9 +1202,15 @@ function Image(img)
     -- print("\nFor image " .. src) -- New line
 
     if src:lower():match("%.svg$") then
-        -- SVGs often lack intrinsic size; use a safe default ratio
-        img_wd, img_ht, img_ratio =
-            1, 1, 1
+        local sw, sh, sratio =
+            get_svg_dimensions(src)
+        if sw and sh and sratio then
+            img_wd, img_ht, img_ratio =
+                sw, sh, sratio
+        else
+            img_wd, img_ht, img_ratio =
+                1, 1, 1
+        end
     elseif not string.match(src,
         ".pdf") then -- Doesn't work with pdf images
         img_wd, img_ht =
@@ -1158,6 +1257,10 @@ function Image(img)
     -- SVG fill recolor: write/reuse a recolored copy in images-md/ (or alongside source)
     local fill_val =
         getParam("fill")
+    local stroke_val =
+        getParam("stroke_color")
+    local stroke_width =
+        getParam("stroke_width")
     if fill_val and
         src:lower():match("%.svg$") then
         -- If requested shade is missing, rebuild palette from current accent
@@ -1184,9 +1287,46 @@ function Image(img)
                     accent_palette.accent
             end
         end
+        -- Ensure fill is a hex color; fallback to base accent
+        if not (fill_val and
+            tostring(fill_val):match(
+                "^#%x%x?%x?%x?%x?%x?$")) then
+            if accent_palette.accent then
+                fill_val =
+                    accent_palette.accent
+            end
+        end
+        -- Map stroke color through palette tokens if provided
+        if stroke_val then
+            if not accent_palette[stroke_val] and
+                accent_palette.accent then
+                build_accent_palette(
+                    accent_palette.accent)
+            end
+            if accent_palette[stroke_val] then
+                stroke_val =
+                    accent_palette[stroke_val]
+            elseif stroke_val:match(
+                "^accent") then
+                if not accent_palette.accent then
+                    build_accent_palette(
+                        DEFAULT_ACCENT)
+                end
+                if accent_palette[stroke_val] then
+                    stroke_val =
+                        accent_palette[stroke_val]
+                elseif accent_palette.accent then
+                    stroke_val =
+                        accent_palette.accent
+                end
+            end
+        end
+
         local recolored =
             recolor_svg_copy(src,
-                fill_val)
+                fill_val,
+                stroke_val,
+                stroke_width)
         if recolored then
             src = recolored
             img.src = recolored
@@ -1247,6 +1387,38 @@ function Image(img)
         err_msg = err_msg .. err
         width_entered =
             image_params["width"][default_i] -- Enter default
+    end
+
+    -- If height not specified, derive it from width and intrinsic ratio to preserve aspect
+    local height_specified =
+        getParam("height")
+    if (not height_specified or
+        height_specified == "") and
+        width_in and img_ratio and
+        img_ratio > 0 then
+        local derived_height_in =
+            width_in * img_ratio
+        -- update image attributes so pandoc sets both width/height; units in inches
+        local attrs = {}
+        for _, pair in ipairs(
+            img.attributes) do
+            if pair[1] ~= "height" and
+                pair[1] ~= "width" then
+                table.insert(attrs,
+                    pair)
+            end
+        end
+        table.insert(attrs,
+            {"width",
+                string.format(
+                    "%.4fin",
+                    width_in)})
+        table.insert(attrs,
+            {"height",
+                string.format(
+                    "%.4fin",
+                    derived_height_in)})
+        img.attributes = attrs
     end
 
     -- Frame position relative to left and right margins
@@ -2634,6 +2806,24 @@ function Image(img)
                 '" /><w:jc w:val="' ..
                 frame_pos ..
                 '"/></w:pPr>'
+
+        -- Preserve aspect ratio for DOCX by setting height when we know the intrinsic ratio
+        if img_ratio and img_ratio >
+            0 then
+            local px_width =
+                inchesToPixels(
+                    width_in /
+                        columns) -
+                    padding_h * 2
+            local px_height =
+                math.max(1,
+                    math.floor(
+                        px_width *
+                            img_ratio +
+                            0.5))
+            img.attributes.height =
+                px_height
+        end
         docx_new_par =
             '</w:p><w:p>'
         if not float then -- If caption not floated 

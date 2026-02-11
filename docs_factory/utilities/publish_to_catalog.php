@@ -5,7 +5,7 @@
  * 
  * Processes a packaged template for publication by:
  * 1. Copying the unzipped folder to the publications directory
- * 2. Parsing the _YAML.txt file for metadata
+ * 2. Parsing the _YAML.yaml file for metadata (legacy .txt supported)
  * 3. Inserting/updating the publications database table
  * 4. Setting pub_enable based on validation results
  */
@@ -84,7 +84,10 @@ if ($action === 'checkExistingPublication') {
         $destBasePath = $path_publications . 'authors/' . $authorId . '/templates/';
         $destPath = $destBasePath . $templateName; // Just the template name, no prefix
 
-        $yamlFilePath = $sourcePath . '/' . $templateName . '_YAML.txt';
+        $yamlFilePath = $sourcePath . '/' . $templateName . '_YAML.yaml';
+        if (!file_exists($yamlFilePath)) {
+            $yamlFilePath = $sourcePath . '/' . $templateName . '_YAML.txt'; // legacy
+        }
 
         error_log("📚 Source path: $sourcePath");
         error_log("📚 Destination path: $destPath");
@@ -137,7 +140,7 @@ if ($action === 'checkExistingPublication') {
         // 3. Parse YAML file for metadata
         error_log("📚 Step 2: Parsing YAML metadata...");
 
-        $yamlFileInDest = $destPath . '/' . $templateName . '_YAML.txt';
+        $yamlFileInDest = $destPath . '/' . $templateName . '_YAML.yaml';
 
         if (!file_exists($yamlFileInDest)) {
             error_log("❌ YAML file not found: $yamlFileInDest");

@@ -30,7 +30,7 @@ $template_hoainfo = "{formal_name}{incorporated ? ', a ' + state + ' corporation
 
 $untitledName = "untitled.md"; // Default name for new document
 $miscArea = "miscFiles/"; // Name of folder for user to create/edit files not established by publications
-$customYAMLfileEnding = "_YAML.txt"; // Name of custom YAML file
+$customYAMLfileEnding = "_YAML.yaml"; // Name of custom YAML file (new default)
 
 // Activity configuration - single source of truth
 // Enhanced structure with enabling conditions and mode-specific rules
@@ -86,7 +86,7 @@ $app_activities = [
 // Backward compatibility: Extract simple array for existing code
 $app_activities_simple = ["profile", "create", "edit", "publish", "package-publish"];
 
-define('APP_ROOT', dirname(__DIR__)); // This would be /Users/gbmarkle/Sites/HOADirectorsSurvivalKit/website
+define('APP_ROOT', dirname(__DIR__)); // This is app root, one level up from docs_factory
 // Other paths based on APP_ROOT
 $docs_factory_segment = "docs_factory/";
 $userfiles_segment = $docs_factory_segment . "userfiles/";
@@ -266,7 +266,7 @@ $publish_config = [
         'method' => 'selective_inclusion',  // Use selective inclusion instead of exclusion
         'include_root_files' => [          // File types to include from template root
             'md' => 'all',                 // ALL .md files (templates may use include() function)
-            'yaml' => '_YAML.txt'          // YAML configuration files ending in _YAML.txt
+            'yaml' => '_YAML.yaml'         // YAML configuration files ending in _YAML.yaml
         ],
         'include_folders' => [             // Specific folders to include entirely
             'images-md',                   // Include entire images-md/ folder and contents

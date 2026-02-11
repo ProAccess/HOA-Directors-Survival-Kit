@@ -10331,7 +10331,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             try {
                 const assn_ID = fields.assn_ID.value;
-                const yamlFileName = `${publicationName}_YAML.txt`;
+                const yamlFileName = `${publicationName}_YAML.yaml`;
                 const yamlPathToFetch = `${publicationName}/${yamlFileName}`;
 
                 // Fetch YAML data from server
