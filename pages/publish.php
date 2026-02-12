@@ -8259,7 +8259,7 @@
                            title="Preview of how the author information will appear in the published document">
                 </div>
                 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                <div style="display: grid; grid-template-columns: 1fr; gap: 15px; margin-bottom: 15px; max-width: 320px;">
                     <div>
                         <label for="modal_yamlDate" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Date:</label>
                         <input type="text" id="modal_yamlDate" 
@@ -8269,43 +8269,6 @@
                                data-placement="top"
                                title="Publication date, e.g., June 15, 20XX"
                                >
-                    </div>
-                    <div>
-                        <label for="modal_accentColor" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Accent Color:</label>
-                        <input type="color" id="modal_accentColor"
-                               style="width: 100%; height: 38px; padding: 2px; border: 1px solid #ccc; border-radius: 4px;"
-                               data-toggle="tooltip"
-                               data-placement="top"
-                               title="Primary accent color for headings, SVG fills, and derived shades"
-                               oninput="updateAccentSwatches()" onchange="updateAccentSwatches()">
-                        <table id="modal_accentSwatches" style="width:100%; margin-top:6px; font-size:0.8em; color:#444; border-collapse:separate; border-spacing:6px 4px;">
-                            <thead>
-                                <tr style="text-align:center; vertical-align:bottom;">
-                                    <th class="accent-swatch-label" data-key="accent-darkest">accent darkest</th>
-                                    <th class="accent-swatch-label" data-key="accent-darker">accent darker</th>
-                                    <th class="accent-swatch-label" data-key="accent-dark">accent dark</th>
-                                    <th class="accent-swatch-label" data-key="accent-medium">accent medium</th>
-                                    <th class="accent-swatch-label" data-key="accent">accent</th>
-                                    <th class="accent-swatch-label" data-key="accent-light">accent light</th>
-                                    <th class="accent-swatch-label" data-key="accent-lighter">accent lighter</th>
-                                    <th class="accent-swatch-label" data-key="accent-lightest">accent lightest</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr style="text-align:center;">
-                                    <td class="accent-swatch" data-key="accent-darkest"></td>
-                                    <td class="accent-swatch" data-key="accent-darker"></td>
-                                    <td class="accent-swatch" data-key="accent-dark"></td>
-                                    <td class="accent-swatch" data-key="accent-medium"></td>
-                                    <td class="accent-swatch" data-key="accent"></td>
-                                    <td class="accent-swatch" data-key="accent-light"></td>
-                                    <td class="accent-swatch" data-key="accent-lighter"></td>
-                                    <td class="accent-swatch" data-key="accent-lightest"></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <div id="modal_accentPaletteInspector" style="margin-top:8px; font-size:0.78em; color:#444;"></div>
-                        <small style="color:#666;">Used for headings and SVG fills (accent, accent-*- variants).</small>
                     </div>
                 </div>
                 <hr style="margin: 20px 0;">
@@ -8416,6 +8379,46 @@
                         </select>
                     </div>
                  </div>
+                <hr style="margin: 20px 0;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                    <div>
+                        <label for="modal_accentColor" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Accent Color:</label>
+                        <input type="color" id="modal_accentColor"
+                               style="width: 100%; height: 38px; padding: 2px; border: 1px solid #ccc; border-radius: 4px;"
+                               data-toggle="tooltip"
+                               data-placement="top"
+                               title="Primary accent color for headings, SVG fills, and derived shades"
+                               oninput="updateAccentSwatches()" onchange="updateAccentSwatches()">
+                        <table id="modal_accentSwatches" style="width:100%; margin-top:6px; font-size:0.8em; color:#444; border-collapse:separate; border-spacing:6px 4px;">
+                            <thead>
+                                <tr style="text-align:center; vertical-align:bottom;">
+                                    <th class="accent-swatch-label" data-key="accent-darkest">accent darkest</th>
+                                    <th class="accent-swatch-label" data-key="accent-darker">accent darker</th>
+                                    <th class="accent-swatch-label" data-key="accent-dark">accent dark</th>
+                                    <th class="accent-swatch-label" data-key="accent-medium">accent medium</th>
+                                    <th class="accent-swatch-label" data-key="accent">accent</th>
+                                    <th class="accent-swatch-label" data-key="accent-light">accent light</th>
+                                    <th class="accent-swatch-label" data-key="accent-lighter">accent lighter</th>
+                                    <th class="accent-swatch-label" data-key="accent-lightest">accent lightest</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="text-align:center;">
+                                    <td class="accent-swatch" data-key="accent-darkest"></td>
+                                    <td class="accent-swatch" data-key="accent-darker"></td>
+                                    <td class="accent-swatch" data-key="accent-dark"></td>
+                                    <td class="accent-swatch" data-key="accent-medium"></td>
+                                    <td class="accent-swatch" data-key="accent"></td>
+                                    <td class="accent-swatch" data-key="accent-light"></td>
+                                    <td class="accent-swatch" data-key="accent-lighter"></td>
+                                    <td class="accent-swatch" data-key="accent-lightest"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div id="modal_accentPaletteInspector" style="margin-top:8px; font-size:0.78em; color:#444;"></div>
+                        <small style="color:#666;">Used for headings and SVG fills (accent, accent-*- variants).</small>
+                    </div>
+                </div>
             </div>
         `;
     }

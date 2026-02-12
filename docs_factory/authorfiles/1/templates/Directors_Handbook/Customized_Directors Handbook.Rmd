@@ -7,7 +7,7 @@ author: George Markle
 author_id: '1'
 date: November 18, 2025
 titlepage: 'no'
-titlepage-background: ../../../../publications/images-common/title-page-plain.pdf
+titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
 titlepage-rule-height: '3'
 toc: true
@@ -813,39 +813,39 @@ ___
 
 <br><br>
 
-| ***#*** | ***Priority*** | ***Orig.*** | ***Target*** | ***Who*** | ***Description*** |
-| :-- | :---: | :----- | :----- | :------ | :--------------- |
-| | 1=high 10=low | | | | |
-| | | | | | ***Current*** |
-| 1 | 3 | 5/13/2026 | 6/15/2026 | Sarah | Have exterior light fixtures and electrical boxes painted |
-| 2 | 3 | 5/13/2026 | 6/15/2026 | Jim & Kevin | Locate source of replacement mailboxes to fit current mailbox standards. |
-| 3 | 3 | 3/3/2026 | 5/31/2026 | Sarah | Tom still has not received yellow copies of homeowner “condition-correction” notices from last walk-through of March 3rd. Please re-verify conditions and send. |
-| 4 | 4 | 5/13/2026 | 5/22/2026 | Sarah | Send "Final notice to correct condition" to 417 |
-| 5 | 4 | 5/13/2026 | 7/8/2026 | Sarah | Establish new reserves accounts for: mailbox standard staining & replacement, mailbox painting & replacement, lamp post & electrical box painting, financial review every 4 years. |
-| 6 | 4 | 5/13/2026 | 7/8/2026 | Sarah | Establish budget expense account for CAI membership dues plus nominal amounts for educational events and publications. |
-| 7 | 4 | 5/13/2026 | 6/15/2026 | Tom | Research authority and restrictions for special assessments. |
-| 8 | 5 | | 9 /8/2026 | Sarah | First budget draft due at Board meeting. |
-| 9 | 5 | 4/8/2026 | 7/8/2026 | Sarah | Need architectural app. from 143 for rear sunscreen. |
-| 10 | 5 | 2/11/2026 | 5/31/2026 | Sarah | Tom still has not received yellow copy of notice to 236 requested at Feb. Board meeting regarding maintenance problems. |
-| 11 | 5 | 2/12/2026 | 7/8/2026 | Sarah | Need architectural app. from 196 for approval of window covering on west side of house and of new tree on east side. |
-| 12 | 5 | 3/11/2026 | 8/15/2026 | Tom | Work with Dave on irrigation pipes repairs. |
-| 13 | 5 | 4/8/2026 | 7/8/2026 | AC | Need AC application from 202 for new picket fence. |
-| 14 | 6 | 5/13/2026 | 9/9/2026 | Sarah | Prep for reserves study from DRE-registered assets inventory. |
-| 15 | 6 | 5/14/2026 | 5/17/2026 | Sarah | Light #34 out. Replace bulb. |
-| 16 | 7 | 11/23/2026 | 6/1/2026 | AC | Ensure 430 deck and concrete have been trimmed back to be in compliance with architectural standards. |
-| 17 | 7 | 5/13/2026 | 7/1/2026 | Tom | Complete draft #2 of Directors' Handbook. |
-| 18 | 8 | 4/8/2026 | 5/31/2026 | AC | 266 notified to bring property within compliance (regarding misc. storage on doorstep) by May 31. Follow-up then. |
-| | | | | | |
-| | | | | | ***Standing*** |
-| 19 | 3 | | 1 wk prior to ea. mtg. | Sarah | Need to deliver board packets by weekend prior to meetings. |
-| 20 | 5 | | as needed | Sarah | Follow-up on at least 60-day basis for all unanswered demand/request letters. |
-| 21 | 5 | | monthly | Sarah + G&M Cmtee. | Walk-through inspection of neighborhood |
-| | | | | | |
-| | | | | | ***Completed*** |
-| 22 | 5 | | | Sarah | Deck constructed without AC application. Get AC application from 340. |
-| 23 | 5 | | 3/10/2026 | Sarah | Lamps 28, 29, 34 out. Replace bulbs. |
-| 24 | 3 | | 5/1/2026 | Sarah | Dead plants at 147 still not removed or replaced. Send notice if not corrected by 5/31. |
-| 24 | 3 | | 5/1/2026 | Sarah | Dead plants at 147 still not removed or replaced. Send notice if not corrected by 5/31. |
+| ***#*** | ***Priority*** | ***Orig.*** | ***Target***           | ***Who***          | ***Description***                                                                                                                                                                  |
+| :------ | :------------: | :---------- | :--------------------- | :----------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|         | 1=high 10=low  |             |                        |                    |                                                                                                                                                                                    |
+|         |                |             |                        |                    | ***Current***                                                                                                                                                                      |
+| 1       |       3        | 5/13/2026   | 6/15/2026              | Sarah              | Have exterior light fixtures and electrical boxes painted                                                                                                                          |
+| 2       |       3        | 5/13/2026   | 6/15/2026              | Jim & Kevin        | Locate source of replacement mailboxes to fit current mailbox standards.                                                                                                           |
+| 3       |       3        | 3/3/2026    | 5/31/2026              | Sarah              | Tom still has not received yellow copies of homeowner “condition-correction” notices from last walk-through of March 3rd. Please re-verify conditions and send.                    |
+| 4       |       4        | 5/13/2026   | 5/22/2026              | Sarah              | Send "Final notice to correct condition" to 417                                                                                                                                    |
+| 5       |       4        | 5/13/2026   | 7/8/2026               | Sarah              | Establish new reserves accounts for: mailbox standard staining & replacement, mailbox painting & replacement, lamp post & electrical box painting, financial review every 4 years. |
+| 6       |       4        | 5/13/2026   | 7/8/2026               | Sarah              | Establish budget expense account for CAI membership dues plus nominal amounts for educational events and publications.                                                             |
+| 7       |       4        | 5/13/2026   | 6/15/2026              | Tom                | Research authority and restrictions for special assessments.                                                                                                                       |
+| 8       |       5        |             | 9 /8/2026              | Sarah              | First budget draft due at Board meeting.                                                                                                                                           |
+| 9       |       5        | 4/8/2026    | 7/8/2026               | Sarah              | Need architectural app. from 143 for rear sunscreen.                                                                                                                               |
+| 10      |       5        | 2/11/2026   | 5/31/2026              | Sarah              | Tom still has not received yellow copy of notice to 236 requested at Feb. Board meeting regarding maintenance problems.                                                            |
+| 11      |       5        | 2/12/2026   | 7/8/2026               | Sarah              | Need architectural app. from 196 for approval of window covering on west side of house and of new tree on east side.                                                               |
+| 12      |       5        | 3/11/2026   | 8/15/2026              | Tom                | Work with Dave on irrigation pipes repairs.                                                                                                                                        |
+| 13      |       5        | 4/8/2026    | 7/8/2026               | AC                 | Need AC application from 202 for new picket fence.                                                                                                                                 |
+| 14      |       6        | 5/13/2026   | 9/9/2026               | Sarah              | Prep for reserves study from DRE-registered assets inventory.                                                                                                                      |
+| 15      |       6        | 5/14/2026   | 5/17/2026              | Sarah              | Light #34 out. Replace bulb.                                                                                                                                                       |
+| 16      |       7        | 11/23/2026  | 6/1/2026               | AC                 | Ensure 430 deck and concrete have been trimmed back to be in compliance with architectural standards.                                                                              |
+| 17      |       7        | 5/13/2026   | 7/1/2026               | Tom                | Complete draft #2 of Directors' Handbook.                                                                                                                                          |
+| 18      |       8        | 4/8/2026    | 5/31/2026              | AC                 | 266 notified to bring property within compliance (regarding misc. storage on doorstep) by May 31. Follow-up then.                                                                  |
+|         |                |             |                        |                    |                                                                                                                                                                                    |
+|         |                |             |                        |                    | ***Standing***                                                                                                                                                                     |
+| 19      |       3        |             | 1 wk prior to ea. mtg. | Sarah              | Need to deliver board packets by weekend prior to meetings.                                                                                                                        |
+| 20      |       5        |             | as needed              | Sarah              | Follow-up on at least 60-day basis for all unanswered demand/request letters.                                                                                                      |
+| 21      |       5        |             | monthly                | Sarah + G&M Cmtee. | Walk-through inspection of neighborhood                                                                                                                                            |
+|         |                |             |                        |                    |                                                                                                                                                                                    |
+|         |                |             |                        |                    | ***Completed***                                                                                                                                                                    |
+| 22      |       5        |             |                        | Sarah              | Deck constructed without AC application. Get AC application from 340.                                                                                                              |
+| 23      |       5        |             | 3/10/2026              | Sarah              | Lamps 28, 29, 34 out. Replace bulbs.                                                                                                                                               |
+| 24      |       3        |             | 5/1/2026               | Sarah              | Dead plants at 147 still not removed or replaced. Send notice if not corrected by 5/31.                                                                                            |
+| 24      |       3        |             | 5/1/2026               | Sarah              | Dead plants at 147 still not removed or replaced. Send notice if not corrected by 5/31.                                                                                            |
 
 ___
 \newpage
@@ -1153,24 +1153,24 @@ November [day], [year]\
 
 **I/We hereby cast our [Number of openings] votes for Board of Directors candidates as follows:**
 
-|  | **Number <br>of votes** |  | **Candidate** |
-| :--- | :--: | --: | :--------------------- |
-| | ____ | | [ Pre-announced candidate name ] |
-| | ____ | | [Pre-announced candidate name] |
-| | ____ | | [Pre-announced candidate name] |
-| | ____ | | Write-in: |
-| | ____ | | Write-in: |
-| | ____ | | Write-in: |
-| **Total** | ____ | <span style='font-size:14px;'>&#8592;</span>| Total must not be more than [number of Board openings] |
+|           | **Number <br>of votes** |                                              | **Candidate**                                          |
+| :-------- | :---------------------: | -------------------------------------------: | :----------------------------------------------------- |
+|           |          ____           |                                              | [ Pre-announced candidate name ]                       |
+|           |          ____           |                                              | [Pre-announced candidate name]                         |
+|           |          ____           |                                              | [Pre-announced candidate name]                         |
+|           |          ____           |                                              | Write-in:                                              |
+|           |          ____           |                                              | Write-in:                                              |
+|           |          ____           |                                              | Write-in:                                              |
+| **Total** |          ____           | <span style='font-size:14px;'>&#8592;</span> | Total must not be more than [number of Board openings] |
 
 ___
 
 **I/We hereby cast my/our votes for issues as follows:**
 
-| **Issues** | | |
-| :------------------- | --- | --- |
-| [Issue 1 description ] |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} No |
-| [Issue 2 description ] |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} No |
+| **Issues**             |                                                                    |                                                                   |
+| :--------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| [Issue 1 description ] | ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes | ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} No |
+| [Issue 2 description ] | ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes | ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} No |
 
 <hr>
 
@@ -1254,25 +1254,25 @@ Using a prepared list of eligible voters helps to ensure only one vote is receiv
 
 &nbsp;
 
-| Date Received (before meeting) | Rcvd at Annual Meeting (checkmark) | Eligible Members | Property Address |
-| ---------- | ---------- | -------------------------- | ------------------------- |
-| | | [Pre-populate this list with our eligible members and addresses] | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
+| Date Received (before meeting) | Rcvd at Annual Meeting (checkmark) | Eligible Members                                                 | Property Address |
+| ------------------------------ | ---------------------------------- | ---------------------------------------------------------------- | ---------------- |
+|                                |                                    | [Pre-populate this list with our eligible members and addresses] |                  |
+| &nbsp;                         |                                    |                                                                  |                  |
+| &nbsp;                         |                                    |                                                                  |                  |
+| &nbsp;                         |                                    |                                                                  |                  |
+| &nbsp;                         |                                    |                                                                  |                  |
+| &nbsp;                         |                                    |                                                                  |                  |
+| &nbsp;                         |                                    |                                                                  |                  |
+| &nbsp;                         |                                    |                                                                  |                  |
+| &nbsp;                         |                                    |                                                                  |                  |
+| &nbsp;                         |                                    |                                                                  |                  |
+| &nbsp;                         |                                    |                                                                  |                  |
+| &nbsp;                         |                                    |                                                                  |                  |
+| &nbsp;                         |                                    |                                                                  |                  |
+| &nbsp;                         |                                    |                                                                  |                  |
+| &nbsp;                         |                                    |                                                                  |                  |
+| &nbsp;                         |                                    |                                                                  |                  |
+| &nbsp;                         |                                    |                                                                  |                  |
 
 ___
 \newpage
@@ -1290,23 +1290,23 @@ November [day], [year]
 
 Hint: To expedite counting, use tick marks to tally votes, e.g., 12 = ![](images-md/tally-marks-12.png){height=13px class="inline-icon"}
 
-| **Candidates** | **Votes** | **Total**
-| :----------------------- | :-------------------------------------------------: | :--: |
-| [Pre-announced candidate] | |
-| [Pre-announced candidate] | |
-| [Pre-announced candidate] | |
-| Write-in: | |
-| Write-in: | |
-| Write-in: | |
+| **Candidates**            | **Votes** | **Total** |
+| :------------------------ | :-------: | :-------: |
+| [Pre-announced candidate] |           |
+| [Pre-announced candidate] |           |
+| [Pre-announced candidate] |           |
+| Write-in:                 |           |
+| Write-in:                 |           |
+| Write-in:                 |           |
 
 &nbsp;
 
-| **Issues** (if any) | Yes | No |
-| :--------------------- | :----------------------------: | :----------------------------: |
+| **Issues** (if any)                                                                   |                    Yes                    |                    No                     |
+| :------------------------------------------------------------------------------------ | :---------------------------------------: | :---------------------------------------: |
 | Issue 1  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; |
-| Issue 2 | | |
-| Issue 3 | | |
-| **Totals** | | |
+| Issue 2                                                                               |                                           |                                           |
+| Issue 3                                                                               |                                           |                                           |
+| **Totals**                                                                            |                                           |                                           |
 
 ___
 \newpage
@@ -1906,31 +1906,31 @@ Contact name: ![](images-md/line_1px.png){width=400px height=1px style="vertical
 
 Survey taken by: ![](images-md/line_1px.png){width=400px height=1px style="vertical-align:baseline" .inline-icon}
 
-| **Please rate the following from 1 to 5** | **Failed** | **Poor** | **Average** | **Above Average** | **Excellent** |
-| :----------- | :--: | :--: | :--: | :--: | :--: |
-| **GENERAL:** | | | | | |
-| Relationship with Board of Directors and members | 1 | 2 | 3 | 4 | 5 |
-| Complaint handling, maintenance | 1 | 2 | 3 | 4 | 5 |
-| Administration of contractors and employees | 1 | 2 | 3 | 4 | 5 |
-| Obtaining bidding for maintenance, painting, common area repairs, landscape maintenance, etc. | 1 | 2 | 3 | 4 | 5 |
-| Response to emergencies | 1 | 2 | 3 | 4 | 5 |
-| Response and handling of problems with renters, CC&Rs and AC violations | 1 | 2 | 3 | 4 | 5 |
-| **FISCAL AND ACCOUNTING SERVICES:** | | | | | |
-| Assistance with budget preparation | 1 | 2 | 3 | 4 | 5 |
-| Monthly financials — accuracy, completeness, timeliness | 1 | 2 | 3 | 4 | 5 |
-| Handling of delinquencies, liens and collections | 1 | 2 | 3 | 4 | 5 |
-| Assistance and advice for investing reserve funds, etc. | 1 | 2 | 3 | 4 | 5 |
-| Follow-up regarding claims for losses, subcontractor billings, damage claims, etc. | 1 | 2 | 3 | 4 | 5 |
-| Billing for services in excess of estimate provided | 1 | 2 | 3 | 4 | 5 |
-| **BOARD OF DIRECTORS:** | | | | | |
-| Attendance at meetings, annual meetings and special meetings | 1 | 2 | 3 | 4 | 5 |
-| Timeliness of meeting agendas, minutes, manager’s reports, special reports, etc. | 1 | 2 | 3 | 4 | 5 |
-| Quality of records management related to correspondence, file maintenance, ownership, etc. | 1 | 2 | 3 | 4 | 5 |
-| Quality of advice and knowledge regarding city and state laws affecting Board actions | 1 | 2 | 3 | 4 | 5 |
-| Overall opinion of management company | 1 | 2 | 3 | 4 | 5 |
-| | | | | | |
-| TOTALS: | | | | | |
-| | | | | **GRAND TOTAL:** | |
+| **Please rate the following from 1 to 5**                                                     | **Failed** | **Poor** | **Average** | **Above Average** | **Excellent** |
+| :-------------------------------------------------------------------------------------------- | :--------: | :------: | :---------: | :---------------: | :-----------: |
+| **GENERAL:**                                                                                  |            |          |             |                   |               |
+| Relationship with Board of Directors and members                                              |     1      |    2     |      3      |         4         |       5       |
+| Complaint handling, maintenance                                                               |     1      |    2     |      3      |         4         |       5       |
+| Administration of contractors and employees                                                   |     1      |    2     |      3      |         4         |       5       |
+| Obtaining bidding for maintenance, painting, common area repairs, landscape maintenance, etc. |     1      |    2     |      3      |         4         |       5       |
+| Response to emergencies                                                                       |     1      |    2     |      3      |         4         |       5       |
+| Response and handling of problems with renters, CC&Rs and AC violations                       |     1      |    2     |      3      |         4         |       5       |
+| **FISCAL AND ACCOUNTING SERVICES:**                                                           |            |          |             |                   |               |
+| Assistance with budget preparation                                                            |     1      |    2     |      3      |         4         |       5       |
+| Monthly financials — accuracy, completeness, timeliness                                       |     1      |    2     |      3      |         4         |       5       |
+| Handling of delinquencies, liens and collections                                              |     1      |    2     |      3      |         4         |       5       |
+| Assistance and advice for investing reserve funds, etc.                                       |     1      |    2     |      3      |         4         |       5       |
+| Follow-up regarding claims for losses, subcontractor billings, damage claims, etc.            |     1      |    2     |      3      |         4         |       5       |
+| Billing for services in excess of estimate provided                                           |     1      |    2     |      3      |         4         |       5       |
+| **BOARD OF DIRECTORS:**                                                                       |            |          |             |                   |               |
+| Attendance at meetings, annual meetings and special meetings                                  |     1      |    2     |      3      |         4         |       5       |
+| Timeliness of meeting agendas, minutes, manager’s reports, special reports, etc.              |     1      |    2     |      3      |         4         |       5       |
+| Quality of records management related to correspondence, file maintenance, ownership, etc.    |     1      |    2     |      3      |         4         |       5       |
+| Quality of advice and knowledge regarding city and state laws affecting Board actions         |     1      |    2     |      3      |         4         |       5       |
+| Overall opinion of management company                                                         |     1      |    2     |      3      |         4         |       5       |
+|                                                                                               |            |          |             |                   |               |
+| TOTALS:                                                                                       |            |          |             |                   |               |
+|                                                                                               |            |          |             | **GRAND TOTAL:**  |               |
 
 ---
 

@@ -2678,15 +2678,21 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         <!-- Author Mode Toggle and Session Activity Indicator - floated right -->
         <?php
-        // Check if user is logged in and has author_ID (simplified - no need for separate is_author flag)
+        // Check if user is logged in and has author access (requires author_id AND enable_author_mode via is_author)
         $isLoggedIn = isset($_SESSION['login']) && $_SESSION['login'] == true; // Use == to handle both boolean true and integer 1
-        $hasAuthorID = $isLoggedIn && isset($_SESSION['author_id']) && !empty($_SESSION['author_id']);
+        $hasAuthorId = $isLoggedIn && isset($_SESSION['author_id']) && !empty($_SESSION['author_id']);
+        $hasAuthorAccess = $hasAuthorId && isset($_SESSION['is_author']) && $_SESSION['is_author'];
 
-        if ($hasAuthorID) {
+        if ($hasAuthorAccess) {
             $tooltipText = "Author Mode is for use by authors developing markdown document templates for use with this app. You are registered as an author.";
             $disabledAttr = "";
             $labelStyle = "margin-right: 8px; color: " . $color_dark_dev . "; padding-top: 8px; font-size: 0.9em; cursor: pointer;";
             $checkboxStyle = "transform: scale(1.2); cursor: pointer;";
+        } elseif ($isLoggedIn && $hasAuthorId) {
+            $tooltipText = "Author Mode is available only to logged-in registered authors. You can register as an author by editing your account information and checking the 'Enable Author Mode' checkbox.";
+            $disabledAttr = "disabled";
+            $labelStyle = "margin-right: 8px; color: #ccc; padding-top: 8px; font-size: 0.9em; cursor: not-allowed;";
+            $checkboxStyle = "transform: scale(1.2); cursor: not-allowed; opacity: 0.5;";
         } elseif ($isLoggedIn) {
             $tooltipText = "Author Mode is available only to logged-in registered authors. You can register as an author by editing your account information and checking the 'Enable Author Mode' checkbox.";
             $disabledAttr = "disabled";

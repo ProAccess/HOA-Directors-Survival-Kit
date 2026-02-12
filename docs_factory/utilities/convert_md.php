@@ -579,7 +579,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 log_debug(paste0('Processing file: ', '%s'))
                 
                 # Check if image paths resolve correctly
-                image_path <- '../../../../publications/images-common/title-page-plain.pdf'
+                image_path <- '../../../../publications/images-common/title-page.pdf'
                 if (file.exists(image_path)) {
                     log_debug(paste0('Image path FOUND: ', normalizePath(image_path)))
                 } else {

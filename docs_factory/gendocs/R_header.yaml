@@ -7,7 +7,7 @@ author: "${author}"
 author_id: "${author_id}"
 date: "${date}"
 titlepage: 'no'
-titlepage-background: ../../../../publications/images-common/title-page-plain.pdf
+titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
 titlepage-rule-height: '3'
 toc: true

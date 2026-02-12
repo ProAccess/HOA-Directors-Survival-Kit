@@ -426,6 +426,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") { // If form submitted
         if ($result_users && $result_user_info) {
             error_log("Success path: Starting success processing");
             $update_success = true;
+            // Keep session in sync with author capability toggle
+            $_SESSION['is_author'] = $enable_author_mode ? 1 : 0;
+            if ($enable_author_mode) {
+                $_SESSION['author_id'] = $_SESSION['uid'] ?? null; // Author ID mirrors uid
+            } else {
+                unset($_SESSION['author_id']);
+                $_SESSION['is_author_mode'] = false; // Force Author Mode off when capability is removed
+            }
             $_SESSION['user_name_first'] = $name_first; // Update session
             if ($enable_author_mode && !empty($final_author_id)) {
                 $_SESSION['sMsg'] = "Account information updated successfully! Your Author ID is: " . $final_author_id;

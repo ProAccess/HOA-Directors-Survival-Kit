@@ -37,6 +37,15 @@ try {
     // Determine user_id based on current mode
     $is_author_mode = isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'];
 
+    if ($is_author_mode && (!isset($_SESSION['is_author']) || !$_SESSION['is_author'])) {
+        // Session says author mode but user is not marked author; if client supplied an assn_ID, downgrade to normal mode
+        if (!empty($user_id)) {
+            $is_author_mode = false;
+        } else {
+            throw new Exception('User is not authorized for Author mode');
+        }
+    }
+
     if ($is_author_mode) {
         // In Author mode, use author_id from session if assn_ID not provided
         if (empty($user_id)) {
@@ -44,11 +53,6 @@ try {
             if (empty($user_id)) {
                 throw new Exception('Author ID not found in session - Author mode requires valid author_id');
             }
-        }
-
-        // Additional validation for author mode
-        if (!isset($_SESSION['is_author']) || !$_SESSION['is_author']) {
-            throw new Exception('User is not authorized for Author mode');
         }
     } else {
         // In Normal mode, require assn_ID as request parameter
@@ -72,6 +76,12 @@ try {
     // Get the current project directory from session storage data if provided
     $project_subdir = '';
 
+    $base_has_documents_prefix = false;
+    $base_path_trimmed = rtrim($base_path, '/');
+    if (str_ends_with($base_path_trimmed, '/documents')) {
+        $base_has_documents_prefix = true;
+    }
+
     if (isset($_GET['current_path'])) {
         $current_path = $_GET['current_path'];
 
@@ -94,15 +104,22 @@ try {
                 throw new Exception('Invalid path format for Author mode');
             }
         } else {
-            // In Normal mode, ensure documents/ prefix is present
-            if (strpos($current_path, 'documents/') !== 0 && !empty($current_path)) {
-                // If path doesn't start with documents/, prepend it
+            // In Normal mode, align with base path to avoid duplicate documents/ segments
+            if ($base_has_documents_prefix && strpos($current_path, 'documents/') === 0) {
+                // Strip leading documents/ because base_path already includes it
+                $current_path = substr($current_path, strlen('documents/'));
+            }
+            if (!$base_has_documents_prefix && strpos($current_path, 'documents/') !== 0 && !empty($current_path)) {
+                // If base path has no documents/ suffix, prepend it when missing
                 $current_path = 'documents/' . $current_path;
             }
 
             // Additional validation for normal mode paths
-            if (!empty($current_path) && !preg_match('/^documents\/[a-zA-Z0-9_\-\/\.]*$/', $current_path)) {
-                throw new Exception('Invalid path format for Normal mode');
+            if (!empty($current_path)) {
+                $pattern = $base_has_documents_prefix ? '/^[a-zA-Z0-9_\-\/\.]*$/' : '/^documents\/[a-zA-Z0-9_\-\/\.]*$/';
+                if (!preg_match($pattern, $current_path)) {
+                    throw new Exception('Invalid path format for Normal mode');
+                }
             }
         }
 
