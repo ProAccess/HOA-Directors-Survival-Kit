@@ -6544,7 +6544,7 @@
             }
 
             // Encode spaces/specials without disturbing slashes
-            pdfUrl = encodeURI(pdfUrl);
+            pdfUrl = encodeURI(pdfUrl);            extension=imagick.so
 
             console.log('🔍 Using PDF URL:', pdfUrl);
 
