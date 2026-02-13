@@ -106,5 +106,6 @@ accent_palette:
   accent-light: '#99e673'
   accent-lighter: '#d2f2c2'
   accent-lightest: '#eeffe6'
+cover_template: ''
 
 ---

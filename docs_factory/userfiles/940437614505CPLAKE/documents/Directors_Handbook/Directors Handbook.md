@@ -6,7 +6,7 @@
 
 **LAWS GOVERNING THE OPERATION OF HOMEOWNERS ASSOCIATIONS VARY FROM STATE TO STATE, ARE SUBJECT TO CHANGE AND CIRCUMSTANCES OF EACH HOMEOWNERS ASSOCIATION IS UNIQUE. THEREFORE, THIS EXAMPLE DOCUMENT IS NOT INTENDED TO BE USED WITHOUT FURTHER MODIFICATION AND INSPECTION AND REVIEW BY YOUR ASSOCIATION'S ATTORNEY TO ENSURE THAT IT IS APPROPRIATE FOR YOUR ASSOCIATION AND CONSISTENT WITH YOUR GOVERNING DOCUMENTS, THE LAWS OF CALIFORNIA AND OTHER GOVERNMENTAL AUTHORITIES.**
 
-### This is a customized draft of Cypress Point Lakes Directors Handbook
+### This is a customized draft of {pub_title}
 
 <!-- Testing does not show images with settings like captioning, sizes or positioning -->
 
@@ -15,7 +15,7 @@
 
 #### Appoint an editor
 
-Since Cypress Point Lakes has been in operation for forty five years, your collective experience enables you to tune this draft into a superior handbook.
+Since Cypress Point Lakes has been in operation for forty six years, your collective experience enables you to tune this draft into a superior handbook.
 
 The person chosen as editor probably should be the person most intimate with the affairs, management and history of your association---possibly the President or other senior or retired Board member or other experienced and trusted association member. This editor would be responsible to submit subsequent drafts for comments and suggestions by the Board prior to its approval for publishing.
 

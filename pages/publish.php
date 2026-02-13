@@ -327,6 +327,16 @@
     const THEME_COLOR_DARK = '<?php echo $color_dark_norm; ?>';
     const THEME_COLOR_DARK_DEV = '<?php echo $color_dark_dev; ?>';
 
+    // Cover template resources
+    const COVER_TEMPLATES_API = '<?php echo $url_base . $utilities_segment; ?>list_cover_templates.php';
+    const COVER_TEMPLATES_BASE_URL = '<?php echo $url_base . $gendocs_segment; ?>publications/cover_templates/';
+    const COVER_UPLOAD_API = '<?php echo $url_base . $utilities_segment; ?>upload_cover_template.php';
+    const COVER_AUTHOR_SEGMENT = '<?php echo $authorfiles_segment; ?>';
+    const COVER_USER_SEGMENT = '<?php echo $userfiles_segment; ?>';
+    const COVER_SESSION_AUTHOR_ID = <?php echo json_encode($_SESSION['author_id'] ?? null); ?>;
+    const COVER_SESSION_USER_ID = <?php echo json_encode($_SESSION['uid'] ?? null); ?>;
+    const COVER_IS_AUTHOR_MODE = <?php echo json_encode(isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode']); ?>;
+
     // Add fallback values if temp_suffixes are missing
     if (!PUBLISH_CONFIG.temp_suffixes) {
         PUBLISH_CONFIG.temp_suffixes = {
@@ -8083,6 +8093,7 @@
             yamlData.toc_depth = parseInt(getElementValue('modal_yamlTocLevels', '3'), 10) || 3;
             yamlData.toc_float = getCheckboxValue('modal_yamlTocFloat');
             yamlData.number_sections = getCheckboxValue('modal_yamlSectionNumbering');
+            yamlData.cover_template = currentCoverTemplate || '';
 
             // Sectionator settings
             if (!yamlData.sectionator) {
@@ -8145,6 +8156,9 @@
             document.getElementById('finalizeCheckmark').style.visibility = 'visible';
         }
     }
+
+    // Track selected cover template for the modal session
+    let currentCoverTemplate = '';
 
     /**
      * Create the HTML content for the Publication Properties modal
@@ -8380,43 +8394,48 @@
                     </div>
                  </div>
                 <hr style="margin: 20px 0;">
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                <div style="display: flex; flex-direction: column; gap: 15px; margin-bottom: 15px;">
                     <div>
                         <label for="modal_accentColor" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Accent Color:</label>
-                        <input type="color" id="modal_accentColor"
-                               style="width: 100%; height: 38px; padding: 2px; border: 1px solid #ccc; border-radius: 4px;"
+                           <input type="color" id="modal_accentColor"
+                               style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;"
                                data-toggle="tooltip"
                                data-placement="top"
                                title="Primary accent color for headings, SVG fills, and derived shades"
                                oninput="updateAccentSwatches()" onchange="updateAccentSwatches()">
-                        <table id="modal_accentSwatches" style="width:100%; margin-top:6px; font-size:0.8em; color:#444; border-collapse:separate; border-spacing:6px 4px;">
-                            <thead>
-                                <tr style="text-align:center; vertical-align:bottom;">
-                                    <th class="accent-swatch-label" data-key="accent-darkest">accent darkest</th>
-                                    <th class="accent-swatch-label" data-key="accent-darker">accent darker</th>
-                                    <th class="accent-swatch-label" data-key="accent-dark">accent dark</th>
-                                    <th class="accent-swatch-label" data-key="accent-medium">accent medium</th>
-                                    <th class="accent-swatch-label" data-key="accent">accent</th>
-                                    <th class="accent-swatch-label" data-key="accent-light">accent light</th>
-                                    <th class="accent-swatch-label" data-key="accent-lighter">accent lighter</th>
-                                    <th class="accent-swatch-label" data-key="accent-lightest">accent lightest</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr style="text-align:center;">
-                                    <td class="accent-swatch" data-key="accent-darkest"></td>
-                                    <td class="accent-swatch" data-key="accent-darker"></td>
-                                    <td class="accent-swatch" data-key="accent-dark"></td>
-                                    <td class="accent-swatch" data-key="accent-medium"></td>
-                                    <td class="accent-swatch" data-key="accent"></td>
-                                    <td class="accent-swatch" data-key="accent-light"></td>
-                                    <td class="accent-swatch" data-key="accent-lighter"></td>
-                                    <td class="accent-swatch" data-key="accent-lightest"></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <div id="modal_accentPaletteInspector" style="margin-top:8px; font-size:0.78em; color:#444;"></div>
-                        <small style="color:#666;">Used for headings and SVG fills (accent, accent-*- variants).</small>
+                        <div id="modal_accentSwatches" style="display:flex; flex-wrap:nowrap; gap:12px; align-items:flex-start; justify-content:center; margin-top:8px; font-size:0.8em; color:#444; overflow-x:auto; padding-bottom:4px;">
+                            <div class="accent-swatch" data-key="accent" data-label="Select" data-strong="true" data-size="large" style="text-align:center; min-width:88px; cursor:pointer; display:block;"></div>
+                            <div aria-hidden="true" style="align-self:center; color:#aaa; font-size:0.9em;">|</div>
+                            <div class="accent-swatch" data-key="accent-darkest" data-label="accent-darkest" style="text-align:center; min-width:72px;"></div>
+                            <div class="accent-swatch" data-key="accent-darker" data-label="accent-darker" style="text-align:center; min-width:72px;"></div>
+                            <div class="accent-swatch" data-key="accent-dark" data-label="accent-dark" style="text-align:center; min-width:72px;"></div>
+                            <div class="accent-swatch" data-key="accent" data-label="accent" style="text-align:center; min-width:72px;"></div>
+                            <div class="accent-swatch" data-key="accent-medium" data-label="accent-medium" style="text-align:center; min-width:72px;"></div>
+                            <div class="accent-swatch" data-key="accent-light" data-label="accent-light" style="text-align:center; min-width:72px;"></div>
+                            <div class="accent-swatch" data-key="accent-lighter" data-label="accent-lighter" style="text-align:center; min-width:72px;"></div>
+                            <div class="accent-swatch" data-key="accent-lightest" data-label="accent-lightest" style="text-align:center; min-width:72px;"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <label style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Cover:</label>
+                        <div id="modal_coverPickerContainer" style="display:none; margin-bottom:10px; border:1px solid #ddd; border-radius:6px; padding:10px; max-height:420px; overflow-y:auto; background:#fff;"></div>
+                        <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+                            <button id="modal_coverTemplateBtn" class="btn btn-secondary btn-sm" style="flex: 1;"
+                                    onclick="openCoverTemplateBrowser()"
+                                    title="Choose a PDF cover template (single-page)">
+                                Select Cover Template
+                            </button>
+                            <button id="modal_coverTemplateClear" class="btn btn-light btn-sm" style="flex: 0 0 auto;"
+                                    onclick="clearCoverTemplateSelection()"
+                                    title="Remove cover selection">
+                                Clear
+                            </button>
+                        </div>
+                        <div id="modal_coverTemplateName" style="font-size:0.85em; color:#444; margin-bottom:6px;">No cover selected</div>
+                        <div id="modal_coverTemplatePreview" style="border: 1px solid #ddd; border-radius: 4px; padding: 6px; background: #fafafa; aspect-ratio: 8.5 / 11; width: 100%; max-height: 70vh; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                            <span style="color:#888; font-size:0.9em;">Select a cover template to preview</span>
+                        </div>
+                        <small style="color:#666; display:block; margin-top:6px;">Covers are applied to PDF output today; future HTML/DOCX support is planned.</small>
                     </div>
                 </div>
             </div>
@@ -8494,6 +8513,10 @@
                 console.log(`📝 Set ${mapping.modalId} = "${yamlData[mapping.yamlKey]}"`);
             }
         });
+
+        // Cover template (stored separately, not a simple text field)
+        currentCoverTemplate = (yamlData.cover_template || (fullYamlObjectForModal && fullYamlObjectForModal.cover_template) || '').trim();
+        updateCoverTemplatePreview();
 
         // Refresh accent swatches after fields are set
         updateAccentSwatches();
@@ -8787,6 +8810,13 @@
         `;
     }
 
+    function syncAccentPicker(val) {
+        const input = document.getElementById('modal_accentColor');
+        if (!input) return;
+        input.value = val;
+        updateAccentSwatches();
+    }
+
     function updateAccentSwatches() {
         const input = document.getElementById('modal_accentColor');
         if (!input) return;
@@ -8795,13 +8825,234 @@
 
         document.querySelectorAll('#modal_accentSwatches .accent-swatch').forEach(el => {
             const key = el.getAttribute('data-key');
+            const label = el.getAttribute('data-label') || key;
+            const isStrong = el.getAttribute('data-strong') === 'true';
+            const isLarge = el.getAttribute('data-size') === 'large';
+            const isSelect = label.toLowerCase() === 'select';
             const color = palette[key];
             if (!color) return;
-            el.innerHTML = `<div style="margin:0 auto; width:100%; max-width:96px; height:20px; border:1px solid #ccc; border-radius:4px; background:${color};"></div>`;
+            const width = isLarge ? 78 : 64;
+            const height = isLarge ? 28 : 22;
+            const borderColor = isLarge ? '#888' : '#ccc';
+            const labelStyle = isSelect ?
+                'font-size:0.9em; margin-bottom:3px; color:#555; font-weight:700;' :
+                `font-size:0.75em; margin-bottom:3px; color:#555;${isStrong ? ' font-weight:600;' : ''}`;
+            const labelText = `<div style="${labelStyle}">${label}</div>`;
+            const hexLabel = `<div style="font-size:0.72em; margin-top:3px; color:${isLarge ? '#222' : '#555'};">${color}</div>`;
+
+            if (isSelect) {
+                const selectInput = `<input type="color" aria-label="Select accent color" value="${color}"
+                        oninput="syncAccentPicker(this.value)" onchange="syncAccentPicker(this.value)"
+                        style="position:absolute; inset:0; width:100%; height:100%; opacity:1; cursor:pointer; border:0; padding:0; margin:0; background:transparent; -webkit-appearance:auto; appearance:auto;">
+                    `;
+                const swatchBoxSelect = `<div style="margin:0 auto; width:${width}px; height:${height}px; border:1px solid ${borderColor}; border-radius:4px; position:relative; overflow:hidden; background:${color};">${selectInput}</div>`;
+                el.style.position = 'relative';
+                el.innerHTML = labelText + swatchBoxSelect + hexLabel;
+            } else {
+                const swatchBox = `<div style="margin:0 auto; width:${width}px; height:${height}px; border:1px solid ${borderColor}; border-radius:4px; background:${color};"></div>`;
+                el.innerHTML = labelText + swatchBox + hexLabel;
+            }
         });
 
-        // Show computed palette (will be saved)
-        renderPaletteInspector('modal_accentPaletteInspector', palette, 'Palette that will be saved');
+    }
+
+    // Cover template helpers
+    function updateCoverTemplatePreview() {
+        const nameEl = document.getElementById('modal_coverTemplateName');
+        const previewEl = document.getElementById('modal_coverTemplatePreview');
+        if (!nameEl || !previewEl) return;
+
+        if (!currentCoverTemplate) {
+            nameEl.textContent = 'No cover selected';
+            previewEl.innerHTML = '<span style="color:#888; font-size:0.9em;">Select a cover template to preview</span>';
+            return;
+        }
+
+        const filename = currentCoverTemplate.split('/').pop();
+        nameEl.textContent = filename;
+
+        // Encourage fit-to-page in embedded PDF viewers
+        const pdfUrl = currentCoverTemplate.includes('#') ? currentCoverTemplate : `${currentCoverTemplate}#zoom=page-fit`;
+
+        previewEl.innerHTML = `<object data="${pdfUrl}" type="application/pdf" style="width:100%; height:100%; border:0; border-radius:4px;" aria-label="Cover preview"><span style="color:#888;">Preview not available</span></object>`;
+    }
+
+    async function openCoverTemplateBrowser() {
+        const container = document.getElementById('modal_coverPickerContainer');
+        if (!container) return;
+        container.style.display = 'block';
+        container.innerHTML = '<div style="padding:8px;">Loading cover templates...</div>';
+
+        try {
+            const resp = await fetch(COVER_TEMPLATES_API, {
+                credentials: 'same-origin'
+            });
+            if (!resp.ok) {
+                throw new Error(`HTTP ${resp.status} while loading cover templates`);
+            }
+            const data = await resp.json();
+
+            if (!data.success) {
+                throw new Error(data.error || 'Unable to load cover templates');
+            }
+
+            const templates = Array.isArray(data.templates) ? data.templates : [];
+
+            const cards = templates.map(t => {
+                const safeName = t.name || 'Cover';
+                const previewUrl = t.url;
+                const safeLabel = safeName.replace(/"/g, '&quot;');
+                const sourceLabel = t.source ? ` (${t.source})` : '';
+                return `
+                    <div style="border:1px solid #ddd; border-radius:6px; padding:10px; background:#fafafa; display:flex; flex-direction:column; gap:8px;">
+                        <div style="font-weight:600; font-size:0.95em; color:#333;">${safeName}${sourceLabel}</div>
+                        <button class="btn btn-primary btn-sm" data-url="${previewUrl}" data-name="${safeLabel}" onclick="selectCoverTemplateFromButton(this)">Use this cover</button>
+                        <div style="width:100%; height:320px; border:1px solid #ccc; border-radius:4px; overflow:hidden; background:#fff; display:flex; align-items:center; justify-content:center;">
+                            <object data="${previewUrl}" type="application/pdf" style="width:100%; height:100%; border:0;" aria-label="${safeName} preview">
+                                <div style="color:#888; text-align:center; padding:20px;">Preview not available</div>
+                            </object>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const emptyState = `
+                <div style="padding:12px; color:#666;">
+                    No cover templates found.
+                    <div style="margin-top:8px;">
+                        <button class="btn btn-primary btn-sm" onclick="uploadCoverTemplate()">Upload cover (PDF)</button>
+                    </div>
+                    <div style="margin-top:10px; font-size:12px; color:#777;">
+                        Author mode: docs_factory/authorfiles/{author_id}/cover_templates/<br>
+                        Normal mode: docs_factory/userfiles/{user_id}/cover_templates/<br>
+                        Shared fallback: docs_factory/gendocs/publications/cover_templates/
+                    </div>
+                </div>`;
+
+            container.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <div style="font-weight:600;">Select Cover Template</div>
+                    <button class="btn btn-light btn-sm" onclick="hideCoverTemplateBrowser()">Close</button>
+                </div>
+                <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:12px;">${cards || emptyState}</div>
+            `;
+
+
+            window.selectCoverTemplateFromButton = function(btn) {
+                const url = btn.getAttribute('data-url');
+                currentCoverTemplate = url || '';
+                updateCoverTemplatePreview();
+                hideCoverTemplateBrowser();
+                delete window.selectCoverTemplateFromButton;
+            };
+
+        } catch (err) {
+            console.error('Cover template load failed:', err);
+            // Show inline error with upload option, keeping the main dialog intact
+            container.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <div style="font-weight:600;">Select Cover Template</div>
+                    <button class="btn btn-light btn-sm" onclick="hideCoverTemplateBrowser()">Close</button>
+                </div>
+                <div style="padding:12px; color:#b00; border:1px solid #e0b4b4; border-radius:6px; background:#fff8f8; margin-bottom:8px;">
+                    Unable to load cover templates: ${err.message}
+                </div>
+                <div style="padding:12px; color:#666;">
+                    Try uploading a cover PDF now:
+                    <div style="margin-top:8px;"><button class="btn btn-primary btn-sm" onclick="uploadCoverTemplate()">Upload cover (PDF)</button></div>
+                </div>
+            `;
+        }
+    }
+
+    function hideCoverTemplateBrowser() {
+        const container = document.getElementById('modal_coverPickerContainer');
+        if (container) {
+            container.style.display = 'none';
+        }
+    }
+
+    function clearCoverTemplateSelection() {
+        currentCoverTemplate = '';
+        updateCoverTemplatePreview();
+    }
+
+    function getCoverUploadTarget() {
+        if (COVER_IS_AUTHOR_MODE && COVER_SESSION_AUTHOR_ID) {
+            return {
+                path: `${COVER_AUTHOR_SEGMENT}${COVER_SESSION_AUTHOR_ID}/cover_templates/`,
+                assn: COVER_SESSION_AUTHOR_ID,
+                label: 'author cover templates'
+            };
+        }
+        if (!COVER_IS_AUTHOR_MODE && COVER_SESSION_USER_ID) {
+            return {
+                path: `${COVER_USER_SEGMENT}${COVER_SESSION_USER_ID}/cover_templates/`,
+                assn: COVER_SESSION_USER_ID,
+                label: 'your cover templates'
+            };
+        }
+        return null;
+    }
+
+    async function uploadCoverTemplate() {
+        const target = getCoverUploadTarget();
+
+        const fileInput = document.createElement('input');
+        fileInput.type = 'file';
+        fileInput.accept = 'application/pdf';
+        fileInput.onchange = async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (!file.name.toLowerCase().endsWith('.pdf')) {
+                showAlert && showAlert({
+                    title: 'Cover Templates',
+                    message: 'Please select a PDF file (single page).',
+                    type: 'warning'
+                });
+                return;
+            }
+            try {
+                const fd = new FormData();
+                fd.append('fileToUpload', file);
+                const resp = await fetch(COVER_UPLOAD_API, {
+                    method: 'POST',
+                    body: fd,
+                    credentials: 'same-origin'
+                });
+                const result = await resp.json();
+                if (!resp.ok || !result.success) {
+                    throw new Error(result.error || `HTTP ${resp.status}`);
+                }
+                const locationLabel = result.location || (target ? target.label : 'cover templates');
+
+                // Inline success message inside the picker to avoid closing the Publication Properties modal
+                const picker = document.getElementById('modal_coverPickerContainer');
+                if (picker) {
+                    picker.style.display = 'block';
+                    picker.innerHTML = `
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                            <div style="font-weight:600;">Select Cover Template</div>
+                            <button class="btn btn-light btn-sm" onclick="hideCoverTemplateBrowser()">Close</button>
+                        </div>
+                        <div class="alert alert-success" role="alert" style="margin-bottom:8px;">
+                            Uploaded ${file.name} to ${locationLabel}.
+                        </div>
+                    `;
+                }
+
+                // Refresh list after upload
+                openCoverTemplateBrowser();
+            } catch (err) {
+                console.error('Cover upload failed:', err);
+                showAlert && showAlert({
+                    title: 'Cover Templates',
+                    message: `Upload failed: ${err.message}`,
+                    type: 'error'
+                });
+            }
+        };
+        fileInput.click();
     }
 
     /**
@@ -8855,7 +9106,8 @@
                 sectionHdgLabel: document.getElementById('modal_sectionHdgLabel')?.value || 'Section',
                 sectionHdgSep: document.getElementById('modal_sectionHdgSep')?.value || '\\_--\\_',
                 sectionHdgSize: document.getElementById('modal_sectionHdgSize')?.value || 'normal',
-                sectionHdgStyle: document.getElementById('modal_sectionHdgStyle')?.value || 'normal'
+                sectionHdgStyle: document.getElementById('modal_sectionHdgStyle')?.value || 'normal',
+                cover_template: currentCoverTemplate || ''
             };
 
             formData.accent_palette = buildAccentPalette(formData.accent_color || ACCENT_DEFAULT);
