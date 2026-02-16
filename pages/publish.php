@@ -331,6 +331,8 @@
     // Theme colors from config.php
     const THEME_COLOR_DARK = '<?php echo $color_dark_norm; ?>';
     const THEME_COLOR_DARK_DEV = '<?php echo $color_dark_dev; ?>';
+    const THEME_COLOR_LIGHT = '<?php echo $color_light_norm; ?>';
+    const THEME_COLOR_LIGHT_DEV = '<?php echo $color_light_dev; ?>';
 
     // Cover template resources
     const COVER_TEMPLATES_API = '<?php echo $url_base . $utilities_segment; ?>list_cover_templates.php';
@@ -8064,6 +8066,16 @@
                     }
                 });
 
+                // Refresh color swatches on accent change
+                const accentInput = document.getElementById('modal_accentColor');
+                if (accentInput) {
+                    accentInput.addEventListener('input', () => {
+                        renderCoverColorSwatches();
+                    });
+                }
+
+                renderCoverColorSwatches();
+
                 // Initialize form elements after modal is shown
                 setTimeout(() => {
                     initializePublicationPropertiesForm(yamlData);
@@ -8232,6 +8244,8 @@
     let coverAspectLocked = true;
     let coverHistory = [];
     let coverHistoryIndex = -1;
+    let coverTemplateSource = null; // shared | author | user
+    let coverColorsAdjusted = false;
     let coverSeededFromSvg = false;
     let coverBuilderState = {
         outputPng: '',
@@ -8671,13 +8685,13 @@
                                                 <input id="coverInputZ" type="number" class="form-control form-control-sm" onchange="updateCoverElementField('z', this.value)">
                                             </div>
                                         </div>
-                                        <div style="display:grid; grid-template-columns:1fr auto 1fr 1fr; gap:6px; align-items:end;">
+                                        <div style="display:grid; grid-template-columns:1.25fr auto 1.25fr 1.15fr; gap:2px; align-items:end;">
                                             <div>
                                                 <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Width</label>
                                                 <input id="coverInputW" type="number" class="form-control form-control-sm" onchange="updateCoverElementField('width', this.value)">
                                             </div>
                                             <div style="display:flex; align-items:center; justify-content:center; margin-top:20px;">
-                                                <button id="coverAspectToggle" class="btn btn-light btn-sm" type="button" onclick="toggleCoverAspectLock()" title="Toggle aspect ratio lock" style="padding:4px 6px; min-width:44px;">
+                                                <button id="coverAspectToggle" class="btn btn-light btn-sm" type="button" onclick="toggleCoverAspectLock()" title="Toggle aspect ratio lock" style="padding:4px 2px; min-width:32px;">
                                                     <span id="coverAspectIcon">🔗</span>
                                                 </button>
                                             </div>
@@ -8690,14 +8704,21 @@
                                                 <input id="coverInputScale" type="number" step="0.05" min="0.01" class="form-control form-control-sm" onchange="updateCoverElementField('scale', this.value)">
                                             </div>
                                         </div>
-                                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                                        <div style="display:flex; flex-direction:column; gap:6px;">
                                             <div>
                                                 <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Color</label>
-                                                <input id="coverInputColor" type="color" class="form-control form-control-sm" onchange="updateCoverElementField('color', this.value)">
+                                                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                                                    <input id="coverInputColor" type="color" class="form-control form-control-sm" style="width:60px; padding:0;" onchange="updateCoverElementField('color', this.value)">
+                                                    <div id="coverColorSwatches" style="display:flex; gap:4px; flex-wrap:wrap; flex:1 1 auto;"></div>
+                                                </div>
                                             </div>
-                                            <div>
-                                                <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Opacity</label>
-                                                <input id="coverInputOpacity" type="range" min="0" max="1" step="0.05" class="form-control-range" onchange="updateCoverElementField('opacity', this.value)">
+                                            <div style="display:grid; grid-template-columns:auto 1fr auto; gap:6px; align-items:center;">
+                                                <span style="font-weight:bold; font-size:0.8em;">Opacity</span>
+                                                <input id="coverInputOpacity" type="range" min="0" max="100" step="1" class="form-control-range" onchange="updateCoverElementField('opacity', this.value)">
+                                                <div style="display:flex; align-items:center; gap:4px;">
+                                                    <input id="coverInputOpacityNumber" type="number" min="0" max="100" step="1" class="form-control form-control-sm" style="width:70px;" onchange="updateCoverElementField('opacity', this.value)">
+                                                    <span style="font-weight:bold; font-size:0.8em;">%</span>
+                                                </div>
                                             </div>
                                         </div>
                                         <div style="display:grid; grid-template-columns:2fr 1fr; gap:6px;">
@@ -9236,6 +9257,9 @@
         // Load background raster for live overlay preview
         const bg = await loadCoverTemplateBackground(currentCoverTemplate);
         coverBuilderState.background = bg;
+        const tplInfo = parseCoverTemplateLocation(currentCoverTemplate || bg?.sourceUrl || '');
+        coverTemplateSource = tplInfo.source;
+        coverColorsAdjusted = false;
         if (bg && Array.isArray(bg.fontFamilies)) {
             coverBuilderState.fontFamilies = bg.fontFamilies;
             populateFontFamilyOptions(bg.fontFamilies);
@@ -9596,6 +9620,123 @@
         window.addEventListener('pointercancel', endCoverDrag);
     }
 
+    function normalizeHexColor(hex) {
+        if (!hex) return null;
+        let h = hex.trim();
+        if (!h.startsWith('#')) h = '#' + h;
+        if (h.length === 4) {
+            h = '#' + h[1] + h[1] + h[2] + h[2] + h[3] + h[3];
+        }
+        if (!/^#[0-9a-fA-F]{6}$/.test(h)) return null;
+        return h.toLowerCase();
+    }
+
+    function cssColorToHex(val) {
+        if (!val) return null;
+        const v = val.trim().toLowerCase();
+        if (!v) return null;
+        if (v === 'black') return '#000000';
+        if (v === 'white') return '#ffffff';
+        if (v === 'gray' || v === 'grey') return '#808080';
+        const rgbMatch = v.match(/^rgba?\(([^)]+)\)/);
+        if (rgbMatch) {
+            const parts = rgbMatch[1].split(',').map(p => parseFloat(p.trim()));
+            if (parts.length >= 3 && parts.every(n => Number.isFinite(n))) {
+                return rgbToHex(parts[0], parts[1], parts[2]);
+            }
+        }
+        const hex = normalizeHexColor(v);
+        if (hex) return hex;
+        return null;
+    }
+
+    function colorBrightness(hex) {
+        const rgb = hexToRgb(hex);
+        if (!rgb) return null;
+        return (rgb.r + rgb.g + rgb.b) / (255 * 3); // 0..1 simple average
+    }
+
+    function isNeutralHex(hex) {
+        const rgb = hexToRgb(hex);
+        if (!rgb) return false;
+        const max = Math.max(rgb.r, rgb.g, rgb.b);
+        const min = Math.min(rgb.r, rgb.g, rgb.b);
+        return (max - min) <= 2; // treat near-equal channels as gray
+    }
+
+    function colorInPalette(hex, palette) {
+        if (!palette) return false;
+        const norm = normalizeHexColor(hex);
+        return Object.values(palette).some(c => normalizeHexColor(c) === norm);
+    }
+
+    function closestPaletteByBrightness(hex, palette) {
+        const norm = normalizeHexColor(hex);
+        if (!norm || !palette) return null;
+        const targetB = colorBrightness(norm);
+        if (targetB === null) return null;
+        let best = null;
+        let bestDiff = Infinity;
+        Object.values(palette).forEach(val => {
+            const b = colorBrightness(val);
+            if (b === null) return;
+            const diff = Math.abs(b - targetB);
+            if (diff < bestDiff) {
+                bestDiff = diff;
+                best = val;
+            }
+        });
+        return best;
+    }
+
+    async function maybeApplyAccentPaletteToElements() {
+        if (coverColorsAdjusted) return;
+        if (coverTemplateSource === 'user') return;
+        const base = getElementValue('modal_accentColor') || ACCENT_DEFAULT;
+        const palette = buildAccentPalette(base);
+        if (!palette || !palette.accent) return;
+        const accentDark = palette['accent-dark'] || palette.accent;
+        const paletteVals = palette ? Object.values(palette).map(normalizeHexColor) : [];
+        const applyPalette = (el) => {
+            if (!el) return;
+            // Skip neutral or palette colors
+            const applyColor = (hex, isFont = false) => {
+                const norm = normalizeHexColor(hex);
+                if (!norm) return hex;
+                if (isNeutralHex(norm)) return hex;
+                if (paletteVals.includes(norm)) return hex;
+                if (isFont) return accentDark;
+                const mapped = closestPaletteByBrightness(norm, palette);
+                return mapped || hex;
+            };
+
+            if (el.type === 'text') {
+                const raw = el.color || '';
+                const norm = normalizeHexColor(raw) || cssColorToHex(raw);
+                if (!norm) {
+                    el.color = palette.accent;
+                } else if (norm === '#000000') {
+                    el.color = palette.accent;
+                } else if (paletteVals.includes(norm)) {
+                    el.color = raw;
+                } else {
+                    // leave white/other colors unchanged
+                    el.color = raw;
+                }
+                return;
+            }
+            if (el.type === 'shape') {
+                el.color = applyColor(el.color || '#000000', false);
+            }
+        };
+
+        coverBuilderState.elements = (coverBuilderState.elements || []).map(el => {
+            applyPalette(el);
+            return el;
+        });
+        coverColorsAdjusted = true;
+    }
+
     async function evaluateCoverExpression(rawText) {
         const text = (rawText || '').toString();
         if (!text.includes('{')) return text;
@@ -9633,6 +9774,58 @@
                 el.text = map[key];
             }
         });
+    }
+
+    function renderCoverColorSwatches() {
+        const wrap = document.getElementById('coverColorSwatches');
+        if (!wrap) return;
+        const palette = buildAccentPalette(getElementValue('modal_accentColor') || ACCENT_DEFAULT);
+        const primaryId = Array.isArray(coverBuilderState.selectedIds) ? coverBuilderState.selectedIds[0] : coverBuilderState.selectedId;
+        const selEl = coverBuilderState.elements?.find(e => e.id === primaryId);
+        const currentColorRaw = selEl?.color || '';
+        const currentColor = normalizeHexColor(currentColorRaw) || cssColorToHex(currentColorRaw);
+        const currentIsNone = !currentColorRaw || ['transparent', 'none'].includes((currentColorRaw || '').toLowerCase());
+        const keys = ['accent-darkest', 'accent-darker', 'accent-dark', 'accent-medium', 'accent', 'accent-light', 'accent-lighter', 'accent-lightest'];
+        const swatchHtml = keys.map(k => {
+            const val = palette?.[k] || '';
+            const title = k.replace('accent-', '').replace('-', ' ');
+            const norm = normalizeHexColor(val);
+            const isSelected = norm && currentColor && norm === currentColor;
+            const border = isSelected ? '2px solid #222' : '1px solid #ccc';
+            const shadow = isSelected ? '0 0 0 2px #ddd' : 'none';
+            return `<button type="button" class="btn btn-light btn-sm" style="width:22px; height:22px; padding:0; border:${border}; box-shadow:${shadow}; background:${val};" title="${title}" onclick="selectCoverColorSwatch('${val}')"></button>`;
+        });
+        const noneBorder = currentIsNone ? '2px solid #222' : '1px solid #ccc';
+        const noneShadow = currentIsNone ? '0 0 0 2px #ddd' : 'none';
+        const noFill = `<button type="button" class="btn btn-light btn-sm" style="width:22px; height:22px; padding:0; border:${noneBorder}; box-shadow:${noneShadow}; background:#fff; background-image:linear-gradient(135deg, transparent 45%, #d00 45%, #d00 55%, transparent 55%);" title="No fill" onclick="selectCoverColorSwatch('transparent', true)"></button>`;
+        wrap.innerHTML = [...swatchHtml, noFill].join('');
+    }
+
+    function selectCoverColorSwatch(val, isNone = false) {
+        const targetVal = isNone ? 'transparent' : val;
+        const inp = document.getElementById('coverInputColor');
+        if (inp) {
+            if (isNone) {
+                inp.value = '#ffffff';
+            } else if (val) {
+                inp.value = val;
+            }
+        }
+        updateCoverElementField('color', targetVal);
+    }
+
+    function clearCoverSelection() {
+        coverBuilderState.selectedIds = [];
+        coverBuilderState.selectedId = '';
+        syncCoverElementControls();
+        renderCoverOverlay(coverBuilderState.background);
+    }
+
+    function handleCoverBackgroundClick(evt) {
+        // Ignore clicks that bubbled from shapes/handles (they stop propagation), only clear when target is the svg background
+        if (!evt || evt.target?.id === 'coverBuilderOverlaySvg') {
+            clearCoverSelection();
+        }
     }
 
     async function loadCoverTemplateBackground(url) {
@@ -10018,7 +10211,7 @@
         container.innerHTML = `
             <div style="position:relative; width:100%; height:100%;">
                 <object data="${bg.dataUrl}" type="image/svg+xml" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;" onload="this.style.background='transparent';"></object>
-                <svg id="coverBuilderOverlaySvg" viewBox="0 0 ${bg.width || 1000} ${bg.height || 1300}" preserveAspectRatio="xMidYMid meet" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:auto;">
+                <svg id="coverBuilderOverlaySvg" viewBox="0 0 ${bg.width || 1000} ${bg.height || 1300}" preserveAspectRatio="xMidYMid meet" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:auto;" onclick="handleCoverBackgroundClick(event)">
                     ${svgShapes}
                 </svg>
             </div>
@@ -10096,11 +10289,16 @@
     function updateAspectLockUI() {
         const icon = document.getElementById('coverAspectIcon');
         const btn = document.getElementById('coverAspectToggle');
-        if (icon) icon.textContent = coverAspectLocked ? '🔗' : '⇆';
+        if (icon) {
+            icon.textContent = coverAspectLocked ? '🔗' : '⇆';
+            icon.style.color = '';
+        }
         if (btn) {
-            btn.classList.toggle('btn-primary', coverAspectLocked);
-            btn.classList.toggle('btn-light', !coverAspectLocked);
+            btn.classList.remove('btn-primary');
+            btn.classList.add('btn-light');
             btn.title = coverAspectLocked ? 'Aspect ratio locked (click to unlock)' : 'Aspect ratio free (click to lock)';
+            btn.style.backgroundColor = '';
+            btn.style.borderColor = '';
         }
     }
 
@@ -10140,7 +10338,8 @@
             setVal('coverInputScale', '');
             setVal('coverInputFontSize', '');
             setVal('coverInputColor', '#000000');
-            setVal('coverInputOpacity', 1);
+            setVal('coverInputOpacity', 100);
+            setVal('coverInputOpacityNumber', 100);
             setVal('coverInputText', '');
             setVal('coverInputZ', '');
             setVal('coverInputFontFamily', '');
@@ -10157,7 +10356,9 @@
         setVal('coverInputScale', (el.scale || 1).toFixed(2));
         setVal('coverInputFontSize', el.font?.size || 16);
         setVal('coverInputColor', el.color || '#000000');
-        setVal('coverInputOpacity', el.opacity !== undefined ? el.opacity : 1);
+        const opVal = el.opacity !== undefined ? el.opacity : 1;
+        setVal('coverInputOpacity', Math.round(opVal * 100));
+        setVal('coverInputOpacityNumber', Math.round(opVal * 100));
         setVal('coverInputText', el.text || '');
         setVal('coverInputZ', el.z || 0);
         setVal('coverInputFontFamily', el.font?.family || '');
@@ -10169,6 +10370,7 @@
         } else {
             populateFontFamilyOptions([]); // default common list
         }
+        renderCoverColorSwatches();
     }
 
     function ensureCoverElementBases(el) {
@@ -10273,7 +10475,14 @@
         applyTo.forEach(el => {
             ensureCoverElementBases(el);
             if (field === 'opacity') {
-                el.opacity = Math.max(0, Math.min(1, parseFloat(value)));
+                const raw = parseFloat(value);
+                const op = Math.max(0, Math.min(100, isNaN(raw) ? 0 : raw));
+                const frac = op / 100;
+                el.opacity = frac;
+                const num = document.getElementById('coverInputOpacityNumber');
+                const rng = document.getElementById('coverInputOpacity');
+                if (num) num.value = op;
+                if (rng && rng.value != op) rng.value = op;
             } else if (field === 'text') {
                 el.text = value;
             } else if (field === 'imagePath') {
@@ -10464,9 +10673,10 @@
             ensureCoverElementBases(textEl);
             elems.push(textEl);
         };
-        addText('Title', 'Title', '#333333', 36);
-        addText('Subtitle', 'Subtitle', '#333333', 24);
-        addText('Date', 'Date', '#444444', 18);
+        // Use empty default fills so dialog accent recoloring can apply when no explicit fill is present
+        addText('Title', 'Title', '', 36);
+        addText('Subtitle', 'Subtitle', '', 24);
+        addText('Date', 'Date', '', 18);
 
         // Skip auto-seeding the photo image; background renders it from SVG
 
@@ -10563,6 +10773,7 @@
                 coverBuilderState.fontFamilies = Array.from(fontCandidates);
             }
             await applyCoverTextFromDialog();
+            await maybeApplyAccentPaletteToElements();
             pushCoverHistory();
         }
     }
