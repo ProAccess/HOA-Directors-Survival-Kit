@@ -317,8 +317,13 @@
   */
     </style>
 </head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
 <script>
     console.log('🔧 Publish.php script starting to load...');
+    if (window.pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
 
     // Load configuration from PHP
     const PUBLISH_CONFIG = <?php echo json_encode($publish_config); ?>;
@@ -329,8 +334,11 @@
 
     // Cover template resources
     const COVER_TEMPLATES_API = '<?php echo $url_base . $utilities_segment; ?>list_cover_templates.php';
-    const COVER_TEMPLATES_BASE_URL = '<?php echo $url_base . $gendocs_segment; ?>publications/cover_templates/';
+    const COVER_TEMPLATES_BASE_URL = '<?php echo $url_cover_templates_global; ?>';
     const COVER_UPLOAD_API = '<?php echo $url_base . $utilities_segment; ?>upload_cover_template.php';
+    const COVER_COMPOSE_API = '<?php echo $url_base . $utilities_segment; ?>compose_cover.php';
+    const COVER_SAVE_SVG_API = '<?php echo $url_base . $utilities_segment; ?>save_cover_svg.php';
+    const COVER_DELETE_API = '<?php echo $url_base . $utilities_segment; ?>delete_cover_template.php';
     const COVER_AUTHOR_SEGMENT = '<?php echo $authorfiles_segment; ?>';
     const COVER_USER_SEGMENT = '<?php echo $userfiles_segment; ?>';
     const COVER_SESSION_AUTHOR_ID = <?php echo json_encode($_SESSION['author_id'] ?? null); ?>;
@@ -6544,7 +6552,8 @@
             }
 
             // Encode spaces/specials without disturbing slashes
-            pdfUrl = encodeURI(pdfUrl);            extension=imagick.so
+            pdfUrl = encodeURI(pdfUrl);
+            extension = imagick.so
 
             console.log('🔍 Using PDF URL:', pdfUrl);
 
@@ -7956,7 +7965,14 @@
                     yamlObj = jsyaml.load(cleanYaml);
                 }
 
-                return yamlObj || {};
+                const obj = yamlObj || {};
+                // Track last saved cover (preferring output_svg, then cover_template)
+                if (obj.cover && obj.cover.output_svg) {
+                    lastSavedCoverTemplate = obj.cover.output_svg;
+                } else if (obj.cover_template) {
+                    lastSavedCoverTemplate = obj.cover_template;
+                }
+                return obj;
             }
             return {};
         } catch (error) {
@@ -7997,6 +8013,9 @@
 
             // Also load and store the complete YAML object for saving
             fullYamlObjectForModal = await loadFullYamlObject(assn_ID, templateName);
+            if (fullYamlObjectForModal && fullYamlObjectForModal.cover_template) {
+                lastSavedCoverTemplate = fullYamlObjectForModal.cover_template;
+            }
 
             // Create the modal content with the Publication Properties form
             const modalContent = createPublicationPropertiesModalContent(templateName, selectedFormat, yamlData);
@@ -8008,7 +8027,7 @@
                     dialogMsg: modalContent,
                     modal: true,
                     width: '800px',
-                    height: 'calc(100vh - 80px)',
+                    height: 'calc(100vh - 10px)',
                     buttons: [{
                             text: 'Cancel',
                             class: 'btn btn-secondary',
@@ -8036,6 +8055,7 @@
                 // Initialize form elements after modal is shown
                 setTimeout(() => {
                     initializePublicationPropertiesForm(yamlData);
+                    attachCoverUndoListeners();
                 }, 100);
 
                 console.log(`✅ Publication properties modal opened for template: ${templateName}`);
@@ -8095,6 +8115,31 @@
             yamlData.number_sections = getCheckboxValue('modal_yamlSectionNumbering');
             yamlData.cover_template = currentCoverTemplate || '';
 
+            // Cover builder state persistence
+            if (!yamlData.cover) yamlData.cover = {};
+            // Persist edited SVG (if applicable) before final YAML save
+            const svgPersistResult = await persistCoverSvgIfNeeded();
+            if (svgPersistResult && svgPersistResult.url) {
+                currentCoverTemplate = svgPersistResult.url;
+                fullYamlObjectForModal.cover_template = svgPersistResult.url;
+                lastSavedCoverTemplate = svgPersistResult.url;
+            }
+
+            const hasElements = Array.isArray(coverBuilderState.elements) && coverBuilderState.elements.length > 0;
+            if (coverBuilderState.outputPng || svgPersistResult || hasElements) {
+                const tpl = parseCoverTemplateLocation(currentCoverTemplate || svgPersistResult?.url || '');
+                yamlData.cover.template = tpl.name || yamlData.cover.template || '';
+                yamlData.cover.template_source = tpl.source || yamlData.cover.template_source || '';
+                if (coverBuilderState.outputPng) {
+                    yamlData.cover.output_png = coverBuilderState.outputPng;
+                    yamlData.cover.output_path = coverBuilderState.outputPath || yamlData.cover.output_path || '';
+                }
+                yamlData.cover.elements = coverBuilderState.elements || yamlData.cover.elements || [];
+                if (svgPersistResult && svgPersistResult.url) {
+                    yamlData.cover.output_svg = svgPersistResult.url;
+                }
+            }
+
             // Sectionator settings
             if (!yamlData.sectionator) {
                 yamlData.sectionator = {};
@@ -8138,6 +8183,16 @@
                 throw new Error(saveResult.message || 'Failed to save YAML');
             }
 
+            // Keep in-memory YAML in sync so reopening the modal shows the saved cover/template
+            fullYamlObjectForModal = yamlData;
+            currentCoverTemplate = yamlData.cover_template || currentCoverTemplate;
+            lastSavedCoverTemplate = currentCoverTemplate || lastSavedCoverTemplate;
+            if (yamlData.cover) {
+                coverBuilderState.outputPng = yamlData.cover.output_png || yamlData.cover.png || coverBuilderState.outputPng;
+                coverBuilderState.outputPath = yamlData.cover.output_path || coverBuilderState.outputPath;
+                coverBuilderState.elements = Array.isArray(yamlData.cover.elements) ? yamlData.cover.elements : coverBuilderState.elements;
+            }
+
             console.log('✅ All publication properties saved successfully');
         } catch (error) {
             console.error('❌ Error saving publication properties:', error);
@@ -8157,8 +8212,144 @@
         }
     }
 
-    // Track selected cover template for the modal session
+    // Track selected cover template and builder state for the modal session
     let currentCoverTemplate = '';
+    let lastSavedCoverTemplate = '';
+    let coverPreviewCleared = false;
+    let coverElementListCollapsed = true; // start collapsed like a dropdown
+    let coverAspectLocked = true;
+    let coverHistory = [];
+    let coverHistoryIndex = -1;
+    let coverBuilderState = {
+        outputPng: '',
+        outputPath: '',
+        elements: [],
+        selectedIds: [],
+        aspectLocked: true
+    };
+
+    function resetCoverHistory() {
+        coverHistory = [];
+        coverHistoryIndex = -1;
+    }
+
+    function captureCoverState() {
+        return {
+            elements: JSON.parse(JSON.stringify(coverBuilderState.elements || [])),
+            selectedIds: Array.isArray(coverBuilderState.selectedIds) ? [...coverBuilderState.selectedIds] : [],
+            selectedId: coverBuilderState.selectedId || '',
+            background: coverBuilderState.background || null,
+            aspectLocked: coverAspectLocked,
+            currentCoverTemplate,
+            lastSavedCoverTemplate
+        };
+    }
+
+    function coverStatesEqual(a, b) {
+        if (!a || !b) return false;
+        return JSON.stringify(a) === JSON.stringify(b);
+    }
+
+    function pushCoverHistory() {
+        const snap = captureCoverState();
+        // Drop redo stack beyond current index
+        if (coverHistoryIndex < coverHistory.length - 1) {
+            coverHistory = coverHistory.slice(0, coverHistoryIndex + 1);
+        }
+        const last = coverHistory[coverHistory.length - 1];
+        if (last && coverStatesEqual(last, snap)) {
+            // Skip duplicate consecutive snapshots
+            coverHistoryIndex = coverHistory.length - 1;
+            console.log('coverHistory: skip duplicate snapshot', {
+                len: coverHistory.length,
+                idx: coverHistoryIndex
+            });
+            return;
+        }
+        coverHistory.push(snap);
+        // Limit history to 50 entries
+        if (coverHistory.length > 50) {
+            coverHistory.shift();
+        }
+        coverHistoryIndex = coverHistory.length - 1;
+        console.log('coverHistory: push', {
+            len: coverHistory.length,
+            idx: coverHistoryIndex
+        });
+    }
+
+    function restoreCoverState(targetIndex) {
+        if (targetIndex < 0 || targetIndex >= coverHistory.length) return;
+        coverHistoryIndex = targetIndex;
+        const snap = coverHistory[coverHistoryIndex];
+        coverBuilderState.elements = JSON.parse(JSON.stringify(snap.elements || []));
+        coverBuilderState.selectedIds = snap.selectedIds || [];
+        coverBuilderState.selectedId = snap.selectedId || (snap.selectedIds ? snap.selectedIds[0] : '');
+        coverBuilderState.background = snap.background || coverBuilderState.background || null;
+        coverAspectLocked = !!snap.aspectLocked;
+        coverBuilderState.aspectLocked = coverAspectLocked;
+        currentCoverTemplate = snap.currentCoverTemplate || currentCoverTemplate;
+        lastSavedCoverTemplate = snap.lastSavedCoverTemplate || lastSavedCoverTemplate;
+        renderCoverElementList();
+        if (coverBuilderState.background) {
+            renderCoverOverlay(coverBuilderState.background);
+        }
+        updateAspectLockUI();
+        console.log('coverHistory: restore', {
+            len: coverHistory.length,
+            idx: coverHistoryIndex
+        });
+    }
+
+    function undoCoverChange() {
+        if (coverHistoryIndex > 0) {
+            restoreCoverState(coverHistoryIndex - 1);
+        } else {
+            console.log('coverHistory: undo at oldest', {
+                len: coverHistory.length,
+                idx: coverHistoryIndex
+            });
+        }
+    }
+
+    function redoCoverChange() {
+        if (coverHistoryIndex < coverHistory.length - 1) {
+            restoreCoverState(coverHistoryIndex + 1);
+        } else {
+            console.log('coverHistory: redo at newest', {
+                len: coverHistory.length,
+                idx: coverHistoryIndex
+            });
+        }
+    }
+
+    function attachCoverUndoListeners() {
+        const dlg = document.getElementById('modal_dialog');
+        if (!dlg) return;
+        console.log('coverHistory: attach key listeners');
+        dlg.addEventListener('keydown', (evt) => {
+            const isMac = navigator.platform && navigator.platform.toLowerCase().includes('mac');
+            const mod = isMac ? evt.metaKey : evt.ctrlKey;
+            if (!mod) return;
+            const key = (evt.key || '').toLowerCase();
+            const isRedo = (key === 'z' && evt.shiftKey) || key === 'y';
+            if (key === 'z' || isRedo) {
+                evt.preventDefault();
+                evt.stopPropagation();
+                console.log('coverHistory: key', {
+                    key: evt.key,
+                    shift: evt.shiftKey,
+                    meta: evt.metaKey,
+                    ctrl: evt.ctrlKey
+                });
+                if (isRedo) {
+                    redoCoverChange();
+                } else {
+                    undoCoverChange();
+                }
+            }
+        }, true);
+    }
 
     /**
      * Create the HTML content for the Publication Properties modal
@@ -8169,10 +8360,6 @@
         return `
             <div style="height: 100%; overflow-y: auto; padding: 10px;">
                 <div style="margin-bottom: 15px;">
-                    <p style="font-size: 0.9em; color: #666; margin-bottom: 10px;">
-                        Configure publication properties for <strong>${displayName}</strong>.
-                        Click <strong>Save</strong> to commit your changes or <strong>Cancel</strong> to discard them.
-                    </p>
                     <div style="padding: 10px; border-radius: 4px; margin-bottom: 15px;">
                         <button id="modal_autofillButton" class="dialog-button"
                                 style="float: right; padding: 5px 10px; font-size: 14px;"
@@ -8420,22 +8607,142 @@
                         <label style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Cover:</label>
                         <div id="modal_coverPickerContainer" style="display:none; margin-bottom:10px; border:1px solid #ddd; border-radius:6px; padding:10px; max-height:420px; overflow-y:auto; background:#fff;"></div>
                         <div style="display: flex; gap: 8px; margin-bottom: 8px;">
-                            <button id="modal_coverTemplateBtn" class="btn btn-secondary btn-sm" style="flex: 1;"
+                            <button id="modal_coverTemplateBtn" class="dialog-button" style="flex: 1; padding:5px 10px; font-size:14px;"
                                     onclick="openCoverTemplateBrowser()"
                                     title="Choose a PDF cover template (single-page)">
                                 Select Cover Template
                             </button>
-                            <button id="modal_coverTemplateClear" class="btn btn-light btn-sm" style="flex: 0 0 auto;"
+                            <button id="modal_coverTemplateClear" class="dialog-button" style="flex: 0 0 auto; padding:5px 10px; font-size:14px;"
                                     onclick="clearCoverTemplateSelection()"
                                     title="Remove cover selection">
                                 Clear
                             </button>
                         </div>
-                        <div id="modal_coverTemplateName" style="font-size:0.85em; color:#444; margin-bottom:6px;">No cover selected</div>
-                        <div id="modal_coverTemplatePreview" style="border: 1px solid #ddd; border-radius: 4px; padding: 6px; background: #fafafa; aspect-ratio: 8.5 / 11; width: 100%; max-height: 70vh; overflow: hidden; display: flex; align-items: center; justify-content: center;">
-                            <span style="color:#888; font-size:0.9em;">Select a cover template to preview</span>
-                        </div>
                         <small style="color:#666; display:block; margin-top:6px;">Covers are applied to PDF output today; future HTML/DOCX support is planned.</small>
+
+                        <div id="modal_coverBuilder" style="margin-top:14px; border:1px solid #ddd; border-radius:6px; padding:10px; background:#fff;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
+                                <div style="font-weight:600;">Cover Builder</div>
+                            </div>
+                            <div style="display:grid; grid-template-columns: minmax(280px, 1fr) 1fr; gap:12px; align-items:start;">
+                                <div id="coverBuilderControls" style="border:1px dashed #ccc; border-radius:4px; padding:10px; background:#f9f9f9;">
+                                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+                                        <div style="font-weight:600;">Element Controls</div>
+                                    </div>
+                                    <div style="display:flex; flex-direction:column; gap:8px; font-size:0.85em; color:#555;">
+                                        <div style="display:flex; gap:6px; align-items:center;">
+                                            <label style="font-weight:600; margin:0;">Element</label>
+                                            <button class="btn btn-light btn-sm" style="white-space:nowrap;" onclick="addCoverImageElement()">Add Image</button>
+                                        </div>
+                                        <div id="coverElementListRow" style="display:block; position:relative;">
+                                            <div id="coverElementSelectShell" style="border:1px solid #ced4da; border-radius:4px; overflow:hidden; position:relative; transition:max-height 0.15s ease;">
+                                                <select id="coverElementSelect" class="form-control form-control-sm" multiple size="6" onchange="selectCoverElement(this)" onclick="expandCoverElementList()" onfocus="expandCoverElementList()" style="border:0; box-shadow:none;">
+                                                </select>
+                                                <div id="coverElementSelectOverlay" onclick="toggleCoverElementList()" style="position:absolute; top:0; right:0; bottom:0; width:44px; display:flex; align-items:center; justify-content:center; pointer-events:auto; cursor:pointer; background:linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.9) 40%, #fff 100%); z-index:2;">
+                                                    <span aria-hidden="true" id="coverElementInlineChevron" style="font-size:42px; line-height:1;">▾</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;">
+                                            <div>
+                                                <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">X</label>
+                                                <input id="coverInputX" type="number" class="form-control form-control-sm" onchange="updateCoverElementField('x', this.value)">
+                                            </div>
+                                            <div>
+                                                <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Y</label>
+                                                <input id="coverInputY" type="number" class="form-control form-control-sm" onchange="updateCoverElementField('y', this.value)">
+                                            </div>
+                                            <div>
+                                                <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Z-Order</label>
+                                                <input id="coverInputZ" type="number" class="form-control form-control-sm" onchange="updateCoverElementField('z', this.value)">
+                                            </div>
+                                        </div>
+                                        <div style="display:grid; grid-template-columns:1fr auto 1fr 1fr; gap:6px; align-items:end;">
+                                            <div>
+                                                <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Width</label>
+                                                <input id="coverInputW" type="number" class="form-control form-control-sm" onchange="updateCoverElementField('width', this.value)">
+                                            </div>
+                                            <div style="display:flex; align-items:center; justify-content:center; margin-top:20px;">
+                                                <button id="coverAspectToggle" class="btn btn-light btn-sm" type="button" onclick="toggleCoverAspectLock()" title="Toggle aspect ratio lock" style="padding:4px 6px; min-width:44px;">
+                                                    <span id="coverAspectIcon">🔗</span>
+                                                </button>
+                                            </div>
+                                            <div>
+                                                <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Height</label>
+                                                <input id="coverInputH" type="number" class="form-control form-control-sm" onchange="updateCoverElementField('height', this.value)">
+                                            </div>
+                                            <div>
+                                                <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Scale</label>
+                                                <input id="coverInputScale" type="number" step="0.05" min="0.01" class="form-control form-control-sm" onchange="updateCoverElementField('scale', this.value)">
+                                            </div>
+                                        </div>
+                                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                                            <div>
+                                                <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Color</label>
+                                                <input id="coverInputColor" type="color" class="form-control form-control-sm" onchange="updateCoverElementField('color', this.value)">
+                                            </div>
+                                            <div>
+                                                <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Opacity</label>
+                                                <input id="coverInputOpacity" type="range" min="0" max="1" step="0.05" class="form-control-range" onchange="updateCoverElementField('opacity', this.value)">
+                                            </div>
+                                        </div>
+                                        <div style="display:grid; grid-template-columns:2fr 1fr; gap:6px;">
+                                            <div>
+                                                <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Font Family</label>
+                                                <select id="coverInputFontFamily" class="form-control form-control-sm" onchange="updateCoverElementFont('family', this.value)"></select>
+                                            </div>
+                        
+                                            <div>
+                                                <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Font Size</label>
+                                                <input id="coverInputFontSize" type="number" class="form-control form-control-sm" onchange="updateCoverElementFont('size', this.value)">
+                                            </div>
+                                        </div>
+                                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                                            <div>
+                                                <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Font Weight</label>
+                                                <select id="coverInputFontWeight" class="form-control form-control-sm" onchange="updateCoverElementFont('weight', this.value)">
+                                                    <option value="normal">normal</option>
+                                                    <option value="bold">bold</option>
+                                                    <option value="600">600</option>
+                                                    <option value="700">700</option>
+                                                </select>
+                                            </div>
+                                            <div>
+                                                <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Font Style</label>
+                                                <select id="coverInputFontStyle" class="form-control form-control-sm" onchange="updateCoverElementFont('style', this.value)">
+                                                    <option value="normal">normal</option>
+                                                    <option value="italic">italic</option>
+                                                    <option value="oblique">oblique</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                                            <button class="btn btn-light btn-sm" onclick="nudgeCoverZ(1)">Bring Forward</button>
+                                            <button class="btn btn-light btn-sm" onclick="nudgeCoverZ(-1)">Send Backward</button>
+                                        </div>
+                                        <div>
+                                            <label style="font-weight:600;">Text (read-only for defaults)</label>
+                                            <textarea id="coverInputText" rows="2" class="form-control form-control-sm" onchange="updateCoverElementField('text', this.value)"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="display:flex; flex-direction:column; gap:10px;">
+                                    <div id="coverBuilderPreview" style="border:1px solid #ddd; border-radius:4px; background:#fafafa; min-height:220px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;">
+                                        <span style="color:#888; font-size:0.9em;">Preview will render after a cover template is selected.</span>
+                                    </div>
+                                    <div id="coverBuilderProof" style="border:1px solid #ccc; border-radius:4px; background:#fff; min-height:680px; aspect-ratio: 8.5 / 11; display:flex; flex-direction:column;">
+                                        <div style="font-weight:600; font-size:0.9em; padding:8px 10px; border-bottom:1px solid #eee;">Proof</div>
+                                        <div id="coverBuilderProofBody" style="flex:1; display:flex; align-items:center; justify-content:center; padding:0; background:#fafafa;">
+                                            <span style="color:#888; font-size:0.9em; padding:8px;">Select a cover template to view proof.</span>
+                                        </div>
+                                    </div>
+                                    <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
+                                        <button class="btn btn-light btn-sm" onclick="refreshCoverBuilderPreview()">Refresh Preview</button>
+                                        <button class="btn btn-primary btn-sm" onclick="composeCoverNow()">Apply & Save Cover</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -8514,8 +8821,32 @@
             }
         });
 
-        // Cover template (stored separately, not a simple text field)
-        currentCoverTemplate = (yamlData.cover_template || (fullYamlObjectForModal && fullYamlObjectForModal.cover_template) || '').trim();
+        // Cover template (stored separately, not a simple text field). Use last saved as fallback.
+        currentCoverTemplate = (
+            yamlData.cover_output_svg ||
+            yamlData.cover_template ||
+            (yamlData.cover && (yamlData.cover.output_svg || yamlData.cover.output_png)) ||
+            (fullYamlObjectForModal && fullYamlObjectForModal.cover && (fullYamlObjectForModal.cover.output_svg || fullYamlObjectForModal.cover.output_png)) ||
+            (fullYamlObjectForModal && fullYamlObjectForModal.cover_template) ||
+            lastSavedCoverTemplate ||
+            (coverBuilderState.savedSvgUrl || '')
+        ).trim();
+        if (!lastSavedCoverTemplate && currentCoverTemplate) {
+            lastSavedCoverTemplate = currentCoverTemplate;
+        }
+        coverPreviewCleared = false;
+
+        // Cover builder state (if present in YAML)
+        if (fullYamlObjectForModal && fullYamlObjectForModal.cover) {
+            coverBuilderState.outputPng = fullYamlObjectForModal.cover.output_png || fullYamlObjectForModal.cover.png || '';
+            coverBuilderState.outputPath = fullYamlObjectForModal.cover.output_path || '';
+            coverBuilderState.elements = Array.isArray(fullYamlObjectForModal.cover.elements) ? fullYamlObjectForModal.cover.elements : [];
+        } else {
+            coverBuilderState.outputPng = '';
+            coverBuilderState.outputPath = '';
+            coverBuilderState.elements = [];
+        }
+
         updateCoverTemplatePreview();
 
         // Refresh accent swatches after fields are set
@@ -8857,24 +9188,49 @@
     }
 
     // Cover template helpers
-    function updateCoverTemplatePreview() {
-        const nameEl = document.getElementById('modal_coverTemplateName');
-        const previewEl = document.getElementById('modal_coverTemplatePreview');
-        if (!nameEl || !previewEl) return;
+    async function updateCoverTemplatePreview() {
+        const proofBody = document.getElementById('coverBuilderProofBody');
+        if (!proofBody) return;
 
-        if (!currentCoverTemplate) {
-            nameEl.textContent = 'No cover selected';
-            previewEl.innerHTML = '<span style="color:#888; font-size:0.9em;">Select a cover template to preview</span>';
+        if (!currentCoverTemplate && !coverPreviewCleared && lastSavedCoverTemplate) {
+            currentCoverTemplate = lastSavedCoverTemplate;
+        }
+
+        if (coverPreviewCleared && !currentCoverTemplate) {
+            proofBody.innerHTML = '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#888;font-size:0.9em;">No cover selected</div>';
+            coverBuilderState.background = null;
+            renderCoverOverlay(null);
+            renderCoverElementList();
             return;
         }
 
-        const filename = currentCoverTemplate.split('/').pop();
-        nameEl.textContent = filename;
+        if (!currentCoverTemplate) {
+            proofBody.innerHTML = '<span style="color:#888; font-size:0.9em;">Select a cover template to view proof.</span>';
+            coverBuilderState.background = null;
+            renderCoverOverlay(null);
+            return;
+        }
 
-        // Encourage fit-to-page in embedded PDF viewers
-        const pdfUrl = currentCoverTemplate.includes('#') ? currentCoverTemplate : `${currentCoverTemplate}#zoom=page-fit`;
+        const isSvg = currentCoverTemplate.toLowerCase().endsWith('.svg');
+        if (isSvg) {
+            proofBody.innerHTML = `<img src="${currentCoverTemplate}" alt="Cover proof" style="width:100%; height:100%; object-fit:contain;">`;
+        } else {
+            const pdfUrl = currentCoverTemplate.includes('#') ? currentCoverTemplate : `${currentCoverTemplate}#zoom=page-fit`;
+            proofBody.innerHTML = `<object data="${pdfUrl}" type="application/pdf" style="width:100%; height:100%; border:0;" aria-label="Cover proof"><span style="color:#888;">Preview not available</span></object>`;
+        }
 
-        previewEl.innerHTML = `<object data="${pdfUrl}" type="application/pdf" style="width:100%; height:100%; border:0; border-radius:4px;" aria-label="Cover preview"><span style="color:#888;">Preview not available</span></object>`;
+        // Load background raster for live overlay preview
+        const bg = await loadCoverTemplateBackground(currentCoverTemplate);
+        coverBuilderState.background = bg;
+        if (bg && Array.isArray(bg.fontFamilies)) {
+            coverBuilderState.fontFamilies = bg.fontFamilies;
+            populateFontFamilyOptions(bg.fontFamilies);
+        }
+        if (bg && bg.svgDoc) {
+            seedElementsFromSvg(bg.svgDoc, bg.width, bg.height);
+        }
+        renderCoverOverlay(bg);
+        renderCoverElementList();
     }
 
     async function openCoverTemplateBrowser() {
@@ -8896,54 +9252,98 @@
                 throw new Error(data.error || 'Unable to load cover templates');
             }
 
-            const templates = Array.isArray(data.templates) ? data.templates : [];
+            const groups = Array.isArray(data.groups) ? data.groups : [];
+            const canWriteGlobal = !!data.can_write_global;
 
-            const cards = templates.map(t => {
-                const safeName = t.name || 'Cover';
-                const previewUrl = t.url;
-                const safeLabel = safeName.replace(/"/g, '&quot;');
-                const sourceLabel = t.source ? ` (${t.source})` : '';
-                return `
-                    <div style="border:1px solid #ddd; border-radius:6px; padding:10px; background:#fafafa; display:flex; flex-direction:column; gap:8px;">
-                        <div style="font-weight:600; font-size:0.95em; color:#333;">${safeName}${sourceLabel}</div>
-                        <button class="btn btn-primary btn-sm" data-url="${previewUrl}" data-name="${safeLabel}" onclick="selectCoverTemplateFromButton(this)">Use this cover</button>
-                        <div style="width:100%; height:320px; border:1px solid #ccc; border-radius:4px; overflow:hidden; background:#fff; display:flex; align-items:center; justify-content:center;">
-                            <object data="${previewUrl}" type="application/pdf" style="width:100%; height:100%; border:0;" aria-label="${safeName} preview">
-                                <div style="color:#888; text-align:center; padding:20px;">Preview not available</div>
-                            </object>
+            const sections = groups.map(group => {
+                const templates = Array.isArray(group.templates) ? group.templates : [];
+                const cards = templates.map(t => {
+                    const safeName = t.name || 'Cover';
+                    const previewUrl = t.url;
+                    const safeLabel = safeName.replace(/"/g, '&quot;');
+                    const isSvg = (t.name || '').toLowerCase().endsWith('.svg');
+                    const pagesLabel = t.pages && t.pages > 1 ? '<div style="color:#b00; font-size:0.8em;">Multi-page PDF not allowed</div>' : '';
+                    const canDelete = group.source === 'author' || group.source === 'user';
+                    const deleteBtn = canDelete ? `
+                        <button class="btn btn-sm btn-danger" title="Delete this template" style="position:absolute; right:8px; bottom:8px; padding:2px 8px; font-size:12px; line-height:1;"
+                                onclick="event.stopPropagation(); confirmDeleteCoverTemplate('${safeLabel}', '${group.source}')">
+                            X
+                        </button>
+                    ` : '';
+                    return `
+                        <div style="position:relative; border:1px solid #ddd; border-radius:6px; padding:10px; background:#fafafa; display:flex; flex-direction:column; gap:8px; cursor:pointer;" data-url="${previewUrl}" data-name="${safeLabel}" data-source="${group.source}" onclick="selectCoverTemplateFromCard(this)" ${t.pages && t.pages > 1 ? 'aria-disabled="true" style="opacity:0.6; cursor:not-allowed;"' : ''}>
+                            <div style="font-weight:600; font-size:0.8em; color:#333;">${safeName}</div>
+                            ${pagesLabel}
+                            <div style="width:100%; height:320px; border:1px solid #ccc; border-radius:4px; overflow:hidden; background:#fff; display:flex; align-items:center; justify-content:center;">
+                                ${isSvg ?
+                                    `<object data="${previewUrl}" type="image/svg+xml" style="width:100%; height:100%; border:0; pointer-events:none;" aria-label="${safeName} preview"><div style="color:#888; text-align:center; padding:20px;">Preview not available</div></object>` :
+                                    `<object data="${previewUrl}" type="application/pdf" style="width:100%; height:100%; border:0; pointer-events:none;" aria-label="${safeName} preview"><div style="color:#888; text-align:center; padding:20px;">Preview not available</div></object>`
+                                }
+                            </div>
+                            ${deleteBtn}
                         </div>
+                    `;
+                }).join('');
+
+                const emptyState = `
+                    <div style="padding:12px; color:#666;">
+                        No cover templates found.
+                        <div style="margin-top:8px;">
+                            <button class="btn btn-primary btn-sm" onclick="uploadCoverTemplate()">Upload cover (PDF)</button>
+                            ${canWriteGlobal ? '<button class="btn btn-outline-primary btn-sm" style="margin-left:6px;" onclick="uploadCoverTemplate(true)">Save to Global Covers</button>' : ''}
+                        </div>
+                        <div style="margin-top:10px; font-size:12px; color:#777;">
+                            Author mode: docs_factory/authorfiles/{author_id}/cover_templates/<br>
+                            Normal mode: docs_factory/userfiles/{user_id}/cover_templates/<br>
+                            Shared fallback: docs_factory/gendocs/publications/cover_templates/
+                        </div>
+                    </div>`;
+
+                return `
+                    <div style="margin-bottom:12px;">
+                        <div style="font-weight:600; margin-bottom:6px; font-size:0.85em;">${group.label || 'Templates'}</div>
+                        <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:12px;">${cards || emptyState}</div>
                     </div>
                 `;
             }).join('');
 
-            const emptyState = `
-                <div style="padding:12px; color:#666;">
-                    No cover templates found.
-                    <div style="margin-top:8px;">
-                        <button class="btn btn-primary btn-sm" onclick="uploadCoverTemplate()">Upload cover (PDF)</button>
-                    </div>
-                    <div style="margin-top:10px; font-size:12px; color:#777;">
-                        Author mode: docs_factory/authorfiles/{author_id}/cover_templates/<br>
-                        Normal mode: docs_factory/userfiles/{user_id}/cover_templates/<br>
-                        Shared fallback: docs_factory/gendocs/publications/cover_templates/
-                    </div>
-                </div>`;
+            const fallbackEmpty = `<div style="padding:12px; color:#666; font-size:0.85em;">No cover templates available.</div>`;
 
             container.innerHTML = `
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
                     <div style="font-weight:600;">Select Cover Template</div>
-                    <button class="btn btn-light btn-sm" onclick="hideCoverTemplateBrowser()">Close</button>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        <button class="btn btn-primary btn-sm" onclick="uploadCoverTemplate()">Upload cover (PDF)</button>
+                        ${canWriteGlobal ? '<button class="btn btn-outline-primary btn-sm" onclick="uploadCoverTemplate(true)">Save to Global Covers</button>' : ''}
+                        <button class="btn btn-light btn-sm" onclick="hideCoverTemplateBrowser()">Close</button>
+                    </div>
                 </div>
-                <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:12px;">${cards || emptyState}</div>
+                <div>${sections || fallbackEmpty}</div>
             `;
 
 
-            window.selectCoverTemplateFromButton = function(btn) {
-                const url = btn.getAttribute('data-url');
+            window.selectCoverTemplateFromCard = function(card) {
+                if (card.getAttribute('aria-disabled') === 'true') return;
+                const url = card.getAttribute('data-url');
                 currentCoverTemplate = url || '';
+                coverPreviewCleared = false;
                 updateCoverTemplatePreview();
                 hideCoverTemplateBrowser();
-                delete window.selectCoverTemplateFromButton;
+                delete window.selectCoverTemplateFromCard;
+            };
+
+            window.confirmDeleteCoverTemplate = async function(name, source) {
+                if (!name || !source) return;
+                const confirmed = window.confirm(`Are you sure you want to delete the template "${name}"?`);
+                if (!confirmed) return;
+                try {
+                    await deleteCoverTemplate(name, source);
+                    // Reload list after delete
+                    openCoverTemplateBrowser();
+                } catch (err) {
+                    console.error('Delete cover template failed:', err);
+                    alert(err.message || 'Delete failed');
+                }
             };
 
         } catch (err) {
@@ -8965,6 +9365,26 @@
         }
     }
 
+    async function deleteCoverTemplate(name, source) {
+        const payload = {
+            template_name: name,
+            source: source
+        };
+        const resp = await fetch(COVER_DELETE_API, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            credentials: 'same-origin',
+            body: JSON.stringify(payload)
+        });
+        const data = await resp.json();
+        if (!resp.ok || !data.success) {
+            throw new Error(data.error || `HTTP ${resp.status}`);
+        }
+        return data;
+    }
+
     function hideCoverTemplateBrowser() {
         const container = document.getElementById('modal_coverPickerContainer');
         if (container) {
@@ -8974,7 +9394,1414 @@
 
     function clearCoverTemplateSelection() {
         currentCoverTemplate = '';
+        coverPreviewCleared = true;
+        coverAspectLocked = true;
+        coverBuilderState = {
+            outputPng: '',
+            outputPath: '',
+            elements: [],
+            background: null,
+            selectedIds: [],
+            aspectLocked: true
+        };
+        resetCoverHistory();
+        renderCoverElementList();
+        renderCoverOverlay(null);
         updateCoverTemplatePreview();
+        updateAspectLockUI();
+    }
+
+    // Cached backgrounds for templates (data URL + dimensions)
+    const coverTemplateCache = new Map();
+    const coverSvgCache = new Map();
+    const coverDragState = {
+        active: false,
+        id: null,
+        mode: 'move',
+        startX: 0,
+        startY: 0,
+        origX: 0,
+        origY: 0,
+        origW: 0,
+        origH: 0
+    };
+    let injectedFontFaces = new Set();
+    let injectedFallbackFonts = false;
+
+    function hideOriginalTemplateText(doc) {
+        try {
+            if (!doc) return;
+            const targets = ['title', 'subtitle', 'date'];
+
+            // Hide by id match
+            targets.forEach(id => {
+                const node = doc.getElementById(id.charAt(0).toUpperCase() + id.slice(1)) || doc.getElementById(id);
+                if (node) applyHideInline(node);
+            });
+
+            // Hide by text content match (case-insensitive)
+            const texts = Array.from(doc.querySelectorAll('text'));
+            texts.forEach(t => {
+                const content = (t.textContent || '').trim().toLowerCase();
+                if (targets.includes(content)) {
+                    applyHideInline(t);
+                }
+            });
+        } catch (_e) {
+            // fail silent; preview fallback will still render overlays
+        }
+    }
+
+    function removeTemplateTextNodes(doc) {
+        try {
+            if (!doc) return;
+            const targets = ['title', 'subtitle', 'date'];
+            const toRemove = [];
+            targets.forEach(id => {
+                const node = doc.getElementById(id.charAt(0).toUpperCase() + id.slice(1)) || doc.getElementById(id);
+                if (node && node.parentNode) toRemove.push(node);
+            });
+            const texts = Array.from(doc.querySelectorAll('text'));
+            texts.forEach(t => {
+                const content = (t.textContent || '').trim().toLowerCase();
+                if (targets.includes(content) && t.parentNode) {
+                    toRemove.push(t);
+                }
+            });
+            toRemove.forEach(n => {
+                if (n.parentNode) n.parentNode.removeChild(n);
+            });
+        } catch (_e) {
+            // fail silent
+        }
+    }
+
+    function applyHideInline(node) {
+        node.setAttribute('visibility', 'hidden');
+        node.setAttribute('fill', 'transparent');
+        node.setAttribute('stroke', 'transparent');
+        node.setAttribute('opacity', '0');
+        node.setAttribute('fill-opacity', '0');
+        node.setAttribute('stroke-opacity', '0');
+        // Also clear any inline style that could override
+        const existing = node.getAttribute('style') || '';
+        const extra = 'visibility:hidden;fill:transparent;stroke:transparent;opacity:0;fill-opacity:0;stroke-opacity:0;';
+        node.setAttribute('style', existing + extra);
+    }
+
+    function extractFontFaces(doc) {
+        const faces = [];
+        try {
+            const styles = Array.from(doc.querySelectorAll('style'));
+            styles.forEach(s => {
+                const txt = s.textContent || '';
+                const matches = txt.match(/@font-face[^}]*}\s*/gmi);
+                if (matches) {
+                    matches.forEach(m => faces.push(m.trim()));
+                }
+            });
+        } catch (_e) {}
+        return faces;
+    }
+
+    function collectFontFamilies(doc) {
+        const set = new Set();
+        try {
+            const styles = Array.from(doc.querySelectorAll('style'));
+            styles.forEach(s => {
+                const txt = s.textContent || '';
+                const re = /font-family\s*:\s*([^;\}\n]+)/gi;
+                let m;
+                while ((m = re.exec(txt)) !== null) {
+                    const fam = normalizeFontFamilyName((m[1] || '').replace(/['"]/g, '').trim());
+                    if (fam) set.add(fam);
+                }
+            });
+            const texts = Array.from(doc.querySelectorAll('text'));
+            texts.forEach(t => {
+                const fam = normalizeFontFamilyName((t.getAttribute('font-family') || '').replace(/['"]/g, '').trim());
+                if (fam) set.add(fam);
+            });
+        } catch (_e) {}
+        return Array.from(set);
+    }
+
+    function ensureFontFacesInjected(key, faces) {
+        if (!faces || !faces.length) return;
+        if (injectedFontFaces.has(key)) return;
+        const style = document.createElement('style');
+        style.setAttribute('data-cover-fontfaces', key);
+        style.textContent = faces.join('\n');
+        document.head.appendChild(style);
+        injectedFontFaces.add(key);
+    }
+
+    function normalizeFontFamilyName(fam) {
+        if (!fam) return '';
+        const f = fam.replace(/['"]/g, '').trim();
+        if (!f) return '';
+        const lower = f.toLowerCase();
+        if (lower.includes('opensans') || lower === 'open sans') return 'Open Sans';
+        return f;
+    }
+
+    function ensureFallbackFontsFromFamilies(families) {
+        if (injectedFallbackFonts) return;
+        const fams = Array.isArray(families) ? families.map(f => (f || '').toLowerCase()) : [];
+        const needsOpenSans = fams.some(f => f.includes('opensans') || f.includes('open sans'));
+        if (needsOpenSans) {
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap';
+            document.head.appendChild(link);
+            injectedFallbackFonts = true;
+        }
+    }
+
+    function ensureCoverDragListeners() {
+        if (coverDragState.bound) return;
+        coverDragState.bound = true;
+        window.addEventListener('pointermove', handleCoverPointerMove);
+        window.addEventListener('pointerup', endCoverDrag);
+        window.addEventListener('pointercancel', endCoverDrag);
+    }
+
+    async function loadCoverTemplateBackground(url) {
+        if (!url) return null;
+        const isSvg = url.toLowerCase().endsWith('.svg');
+        if (!isSvg && coverTemplateCache.has(url)) return coverTemplateCache.get(url);
+        // For SVG, skip cache to avoid stale rendering issues
+
+        if (isSvg) {
+            try {
+                const resp = await fetch(url, {
+                    credentials: 'same-origin'
+                });
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                const text = await resp.text();
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(text, 'image/svg+xml');
+                const svgEl = doc.documentElement;
+                const vb = svgEl.getAttribute('viewBox');
+                let width = parseFloat(svgEl.getAttribute('width')) || 1000;
+                let height = parseFloat(svgEl.getAttribute('height')) || 1300;
+                if (vb) {
+                    const parts = vb.split(/\s+/).map(parseFloat);
+                    if (parts.length === 4) {
+                        width = parts[2];
+                        height = parts[3];
+                    }
+                }
+                // Normalize linked image hrefs to absolute URLs so previews render reliably
+                const baseForSvg = url;
+                const imageNodes = Array.from(doc.querySelectorAll('image'));
+                imageNodes.forEach(img => {
+                    const href = img.getAttribute('href') || img.getAttribute('xlink:href');
+                    if (href && !href.startsWith('data:')) {
+                        try {
+                            const abs = new URL(href, baseForSvg).toString();
+                            img.setAttribute('href', abs);
+                            img.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', abs);
+                        } catch (_e) {
+                            // leave as-is
+                        }
+                    }
+                });
+                // Preserve base for relative refs and ensure xlink namespace is present
+                if (!svgEl.getAttribute('xml:base')) {
+                    svgEl.setAttribute('xml:base', baseForSvg.substring(0, baseForSvg.lastIndexOf('/') + 1));
+                }
+                if (!svgEl.getAttribute('xmlns:xlink')) {
+                    svgEl.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
+                }
+                const fontFaces = extractFontFaces(doc);
+                if (fontFaces && fontFaces.length) {
+                    ensureFontFacesInjected(url, fontFaces);
+                }
+                const fontFamilies = collectFontFamilies(doc);
+                ensureFallbackFontsFromFamilies(fontFamilies);
+
+                // Render from a clone with hidden template text so seeding can still read originals
+                const renderDoc = doc.cloneNode(true);
+                hideOriginalTemplateText(renderDoc);
+
+                const serializer = new XMLSerializer();
+                const normalizedSvg = serializer.serializeToString(renderDoc);
+                const svgBlob = new Blob([normalizedSvg], {
+                    type: 'image/svg+xml'
+                });
+                const dataUrl = URL.createObjectURL(svgBlob);
+                const bg = {
+                    dataUrl,
+                    sourceUrl: url,
+                    width,
+                    height,
+                    svgText: normalizedSvg,
+                    svgDoc: doc,
+                    fontFamilies: fontFamilies
+                };
+                return bg;
+            } catch (err) {
+                console.error('Failed to load SVG cover template', err);
+                return null;
+            }
+        }
+
+        if (typeof pdfjsLib === 'undefined') {
+            console.warn('pdf.js not available; cannot rasterize cover template');
+            return null;
+        }
+        try {
+            const loadingTask = pdfjsLib.getDocument(url);
+            const pdf = await loadingTask.promise;
+            const page = await pdf.getPage(1);
+            const viewport = page.getViewport({
+                scale: 1.5
+            });
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            await page.render({
+                canvasContext: ctx,
+                viewport
+            }).promise;
+            const dataUrl = canvas.toDataURL('image/png');
+            const bg = {
+                dataUrl,
+                width: viewport.width,
+                height: viewport.height
+            };
+            coverTemplateCache.set(url, bg);
+            return bg;
+        } catch (err) {
+            console.error('Failed to rasterize cover template', err);
+            return null;
+        }
+    }
+
+    function renderCoverHandles(el) {
+        if (!el) return '';
+        const size = 12;
+        const x = Number(el.x) || 0;
+        const y = Number(el.y) || 0;
+        const w = Number(el.width) || 0;
+        const h = Number(el.height) || 0;
+        const handles = [{
+                k: 'nw',
+                cx: x,
+                cy: y
+            },
+            {
+                k: 'ne',
+                cx: x + w,
+                cy: y
+            },
+            {
+                k: 'sw',
+                cx: x,
+                cy: y + h
+            },
+            {
+                k: 'se',
+                cx: x + w,
+                cy: y + h
+            }
+        ];
+        return handles.map(hd => `<rect x="${hd.cx - size/2}" y="${hd.cy - size/2}" width="${size}" height="${size}" fill="#fff" stroke="#007bff" stroke-width="2" rx="2" ry="2" cursor="nwse-resize" onpointerdown="startCoverDrag(event,'${el.id}','${hd.k}')"></rect>`).join('');
+    }
+
+    function renderCoverElementSvg(el) {
+        if (!el) return '';
+        const x = Number(el.x) || 0;
+        const y = Number(el.y) || 0;
+        const w = Number(el.width) || 0;
+        const h = Number(el.height) || 0;
+        const color = el.color || '#000000';
+        const opacity = el.opacity !== undefined ? el.opacity : 1;
+        const isSelected = Array.isArray(coverBuilderState.selectedIds) ? coverBuilderState.selectedIds.includes(el.id) : coverBuilderState.selectedId === el.id;
+        const selStroke = isSelected ? 'stroke="#007bff" stroke-width="2"' : '';
+        const click = el.id ? `onclick="handleCoverElementClick(event,'${el.id}')"` : '';
+        const drag = el.id ? `onpointerdown="startCoverDrag(event,'${el.id}','move')"` : '';
+        let handles = isSelected ? renderCoverHandles(el) : '';
+        let outline = isSelected ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#007bff" stroke-width="2" stroke-dasharray="4 3" pointer-events="none"></rect>` : '';
+        if (el.type === 'text') {
+            const fs = el.font?.size || 16;
+            const ff = el.font?.family || '';
+            const fw = el.font?.weight === 'bold' ? 'bold' : (el.font?.weight || 'normal');
+            const fst = el.font?.style === 'italic' ? 'italic' : (el.font?.style || 'normal');
+            const lineH = h || fs * 1.2;
+            const asc = fs * 0.8; // approximate ascender to align outline and handles with glyphs
+            if (isSelected) {
+                const outlineY = y - asc;
+                outline = `<rect x="${x}" y="${outlineY}" width="${w}" height="${lineH}" fill="none" stroke="#007bff" stroke-width="2" stroke-dasharray="4 3" pointer-events="none"></rect>`;
+                handles = renderCoverHandles({
+                    x,
+                    y: outlineY,
+                    width: w,
+                    height: lineH
+                });
+            }
+            const normFam = normalizeFontFamilyName(ff);
+            const familyAttr = normFam ? ` font-family="${normFam.replace(/"/g, '&quot;')}"` : '';
+            return `<g ${drag} ${click} cursor="move">${outline}<text x="${x}" y="${y}" font-size="${fs}" font-weight="${fw}" font-style="${fst}"${familyAttr} fill="${color}" fill-opacity="${opacity}">${(el.text || '').replace(/</g,'&lt;')}</text>${handles}</g>`;
+        }
+        if (el.type === 'image' && el.imagePath) {
+            return `<g ${drag} ${click} cursor="move">${outline}<image href="${el.imagePath}" x="${x}" y="${y}" width="${w}" height="${h}" opacity="${opacity}" ${selStroke}></image>${handles}</g>`;
+        }
+        if (el.type === 'shape') {
+            const kind = el.shape || 'rect';
+            if (kind === 'ellipse') {
+                return `<g ${drag} ${click} cursor="move">${outline}<ellipse cx="${x + w/2}" cy="${y + h/2}" rx="${w/2}" ry="${h/2}" fill="${color}" fill-opacity="${opacity}" ${selStroke}></ellipse>${handles}</g>`;
+            }
+            return `<g ${drag} ${click} cursor="move">${outline}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${color}" fill-opacity="${opacity}" ${selStroke}></rect>${handles}</g>`;
+        }
+        return '';
+    }
+
+    function handleCoverElementClick(evt, id) {
+        if (!id) return;
+        const multi = evt && (evt.metaKey || evt.ctrlKey || evt.shiftKey);
+        const ids = Array.isArray(coverBuilderState.selectedIds) ? [...coverBuilderState.selectedIds] : [];
+        if (multi) {
+            if (ids.includes(id)) {
+                // toggle off
+                const next = ids.filter(x => x !== id);
+                coverBuilderState.selectedIds = next.length ? next : [id];
+            } else {
+                ids.push(id);
+                coverBuilderState.selectedIds = ids;
+            }
+        } else {
+            coverBuilderState.selectedIds = [id];
+        }
+        coverBuilderState.selectedId = coverBuilderState.selectedIds[0];
+        renderCoverElementList();
+        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+    }
+
+    function getCoverPointerCoords(evt) {
+        const svg = document.getElementById('coverBuilderOverlaySvg');
+        if (!svg || !svg.viewBox) return null;
+        const rect = svg.getBoundingClientRect();
+        const vb = svg.viewBox.baseVal;
+        const x = ((evt.clientX - rect.left) / rect.width) * vb.width;
+        const y = ((evt.clientY - rect.top) / rect.height) * vb.height;
+        return {
+            x,
+            y
+        };
+    }
+
+    function startCoverDrag(evt, id, mode = 'move') {
+        const el = coverBuilderState.elements.find(e => e.id === id);
+        if (!el) return;
+        const pos = getCoverPointerCoords(evt);
+        if (!pos) return;
+        // Capture pre-drag state to allow multiple undo steps
+        pushCoverHistory();
+        coverBuilderState.selectedIds = [id];
+        coverBuilderState.selectedId = id;
+        coverDragState.active = true;
+        coverDragState.id = id;
+        coverDragState.mode = mode;
+        coverDragState.startX = pos.x;
+        coverDragState.startY = pos.y;
+        coverDragState.origX = Number(el.x) || 0;
+        coverDragState.origY = Number(el.y) || 0;
+        coverDragState.origW = Number(el.width) || 0;
+        coverDragState.origH = Number(el.height) || 0;
+        evt.stopPropagation();
+        evt.preventDefault();
+    }
+
+    function handleCoverPointerMove(evt) {
+        if (!coverDragState.active) return;
+        const el = coverBuilderState.elements.find(e => e.id === coverDragState.id);
+        if (!el) return;
+        ensureCoverElementBases(el);
+        const pos = getCoverPointerCoords(evt);
+        if (!pos) return;
+        const dx = pos.x - coverDragState.startX;
+        const dy = pos.y - coverDragState.startY;
+        const lockAspect = coverAspectLocked || (evt && evt.shiftKey);
+        const baseW = el.baseWidth || coverDragState.origW || 1;
+        const baseH = el.baseHeight || coverDragState.origH || 1;
+        if (coverDragState.mode === 'move') {
+            el.x = coverDragState.origX + dx;
+            el.y = coverDragState.origY + dy;
+        } else {
+            // resize with optional aspect lock (shift enforces lock)
+            const mode = coverDragState.mode;
+            let newX = coverDragState.origX;
+            let newY = coverDragState.origY;
+            let newW = coverDragState.origW;
+            let newH = coverDragState.origH;
+
+            if (lockAspect) {
+                const sx = mode.includes('e') ? (coverDragState.origW + dx) / baseW : (mode.includes('w') ? (coverDragState.origW - dx) / baseW : null);
+                const sy = mode.includes('s') ? (coverDragState.origH + dy) / baseH : (mode.includes('n') ? (coverDragState.origH - dy) / baseH : null);
+                let targetScale = 1;
+                if (sx !== null && sy !== null) {
+                    targetScale = Math.max(sx, sy);
+                } else {
+                    targetScale = (sx !== null ? sx : (sy !== null ? sy : 1));
+                }
+                targetScale = Math.max(0.05, targetScale);
+                newW = Math.max(10, baseW * targetScale);
+                newH = Math.max(10, baseH * targetScale);
+                if (mode.includes('w')) {
+                    newX = coverDragState.origX + (coverDragState.origW - newW);
+                }
+                if (mode.includes('n')) {
+                    newY = coverDragState.origY + (coverDragState.origH - newH);
+                }
+                el.scale = targetScale;
+            } else {
+                if (mode.includes('e')) {
+                    newW = Math.max(10, coverDragState.origW + dx);
+                }
+                if (mode.includes('s')) {
+                    newH = Math.max(10, coverDragState.origH + dy);
+                }
+                if (mode.includes('w')) {
+                    newW = Math.max(10, coverDragState.origW - dx);
+                    newX = coverDragState.origX + dx;
+                }
+                if (mode.includes('n')) {
+                    newH = Math.max(10, coverDragState.origH - dy);
+                    newY = coverDragState.origY + dy;
+                }
+                const scaleW = newW / (baseW || 1);
+                const scaleH = newH / (baseH || 1);
+                el.scale = Math.max(scaleW, scaleH);
+            }
+            el.x = newX;
+            el.y = newY;
+            el.width = newW;
+            el.height = newH;
+        }
+        syncCoverElementControls();
+        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+        evt.preventDefault();
+    }
+
+    function endCoverDrag() {
+        if (!coverDragState.active) return;
+        coverDragState.active = false;
+        coverDragState.id = null;
+        pushCoverHistory();
+    }
+
+    function renderCoverOverlay(bg) {
+        const container = document.getElementById('coverBuilderPreview');
+        if (!container) return;
+        if (!bg || !bg.dataUrl) {
+            container.innerHTML = '<span style="color:#888; font-size:0.9em;">Select a cover template first.</span>';
+            return;
+        }
+        const aspect = bg.width && bg.height ? `${bg.width}/${bg.height}` : '8.5/11';
+        container.style.aspectRatio = aspect;
+        const elements = Array.isArray(coverBuilderState.elements) ? coverBuilderState.elements : [];
+        const renderOrdered = [...elements].sort((a, b) => (a.z || 0) - (b.z || 0));
+        const svgShapes = renderOrdered.map(renderCoverElementSvg).join('');
+        container.innerHTML = `
+            <div style="position:relative; width:100%; height:100%;">
+                <object data="${bg.dataUrl}" type="image/svg+xml" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;" onload="this.style.background='transparent';"></object>
+                <svg id="coverBuilderOverlaySvg" viewBox="0 0 ${bg.width || 1000} ${bg.height || 1300}" preserveAspectRatio="xMidYMid meet" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:auto;">
+                    ${svgShapes}
+                </svg>
+            </div>
+        `;
+        ensureCoverDragListeners();
+    }
+
+    function renderCoverElementList() {
+        const select = document.getElementById('coverElementSelect');
+        if (!select) return;
+        const elements = Array.isArray(coverBuilderState.elements) ? coverBuilderState.elements : [];
+        updateCoverZFromOrder(elements);
+        const options = elements.map(el => `<option value="${el.id}">${el.displayId || el.id || el.type}</option>`).join('');
+        select.innerHTML = options;
+        if (!Array.isArray(coverBuilderState.selectedIds)) {
+            coverBuilderState.selectedIds = [];
+        }
+        if (!coverBuilderState.selectedIds.length && elements.length) {
+            coverBuilderState.selectedIds = [elements[0].id];
+        }
+        Array.from(select.options).forEach(opt => {
+            opt.selected = coverBuilderState.selectedIds.includes(opt.value);
+        });
+        coverBuilderState.selectedId = coverBuilderState.selectedIds[0] || '';
+        syncCoverElementControls();
+        updateAspectLockUI();
+        applyCoverElementListCollapseState();
+    }
+
+    function toggleCoverElementList() {
+        const block = document.getElementById('coverElementListRow');
+        if (!block) return;
+        coverElementListCollapsed = !coverElementListCollapsed;
+        applyCoverElementListCollapseState();
+    }
+
+    function expandCoverElementList() {
+        if (coverElementListCollapsed) {
+            coverElementListCollapsed = false;
+            applyCoverElementListCollapseState();
+        }
+    }
+
+    function applyCoverElementListCollapseState() {
+        const block = document.getElementById('coverElementListRow');
+        const select = document.getElementById('coverElementSelect');
+        const shell = document.getElementById('coverElementSelectShell');
+        const inlineChevron = document.getElementById('coverElementInlineChevron');
+        if (!block || !select || !shell) return;
+        if (coverElementListCollapsed) {
+            shell.style.maxHeight = '46px';
+            select.size = 1;
+            select.style.overflow = 'hidden';
+            select.style.height = '44px';
+            select.style.paddingRight = '44px';
+            block.style.display = 'block';
+            if (inlineChevron) inlineChevron.textContent = '▾';
+        } else {
+            shell.style.maxHeight = '200px';
+            select.size = 6;
+            select.style.overflow = 'auto';
+            select.style.height = '';
+            select.style.paddingRight = '';
+            block.style.display = 'block';
+            if (inlineChevron) inlineChevron.textContent = '▴';
+        }
+    }
+
+    function toggleCoverAspectLock() {
+        coverAspectLocked = !coverAspectLocked;
+        coverBuilderState.aspectLocked = coverAspectLocked;
+        updateAspectLockUI();
+    }
+
+    function updateAspectLockUI() {
+        const icon = document.getElementById('coverAspectIcon');
+        const btn = document.getElementById('coverAspectToggle');
+        if (icon) icon.textContent = coverAspectLocked ? '🔗' : '⇆';
+        if (btn) {
+            btn.classList.toggle('btn-primary', coverAspectLocked);
+            btn.classList.toggle('btn-light', !coverAspectLocked);
+            btn.title = coverAspectLocked ? 'Aspect ratio locked (click to unlock)' : 'Aspect ratio free (click to lock)';
+        }
+    }
+
+    function updateCoverZFromOrder(elements) {
+        if (!Array.isArray(elements)) return;
+        const total = elements.length;
+        elements.forEach((el, idx) => {
+            el.z = total - idx; // first in list gets highest z
+        });
+    }
+
+    function selectCoverElement(selectEl) {
+        if (!selectEl) return;
+        const ids = Array.from(selectEl.selectedOptions || []).map(o => o.value).filter(Boolean);
+        if (!ids.length && selectEl.value) ids.push(selectEl.value);
+        coverBuilderState.selectedIds = ids;
+        coverBuilderState.selectedId = ids[0] || '';
+        syncCoverElementControls();
+        if (coverBuilderState.background) {
+            renderCoverOverlay(coverBuilderState.background);
+        }
+    }
+
+    function syncCoverElementControls() {
+        const primaryId = Array.isArray(coverBuilderState.selectedIds) ? coverBuilderState.selectedIds[0] : coverBuilderState.selectedId;
+        coverBuilderState.selectedId = primaryId || coverBuilderState.selectedId;
+        const el = coverBuilderState.elements.find(e => e.id === primaryId);
+        const setVal = (id, val) => {
+            const node = document.getElementById(id);
+            if (node) node.value = val !== undefined && val !== null ? val : '';
+        };
+        if (!el) {
+            setVal('coverInputX', '');
+            setVal('coverInputY', '');
+            setVal('coverInputW', '');
+            setVal('coverInputH', '');
+            setVal('coverInputScale', '');
+            setVal('coverInputFontSize', '');
+            setVal('coverInputColor', '#000000');
+            setVal('coverInputOpacity', 1);
+            setVal('coverInputText', '');
+            setVal('coverInputZ', '');
+            setVal('coverInputFontFamily', '');
+            setVal('coverInputFontWeight', 'normal');
+            setVal('coverInputFontStyle', 'normal');
+            updateAspectLockUI();
+            return;
+        }
+        ensureCoverElementBases(el);
+        setVal('coverInputX', el.x || 0);
+        setVal('coverInputY', el.y || 0);
+        setVal('coverInputW', el.width || 0);
+        setVal('coverInputH', el.height || 0);
+        setVal('coverInputScale', (el.scale || 1).toFixed(2));
+        setVal('coverInputFontSize', el.font?.size || 16);
+        setVal('coverInputColor', el.color || '#000000');
+        setVal('coverInputOpacity', el.opacity !== undefined ? el.opacity : 1);
+        setVal('coverInputText', el.text || '');
+        setVal('coverInputZ', el.z || 0);
+        setVal('coverInputFontFamily', el.font?.family || '');
+        setVal('coverInputFontWeight', el.font?.weight || 'normal');
+        setVal('coverInputFontStyle', el.font?.style || 'normal');
+        updateAspectLockUI();
+        if (Array.isArray(coverBuilderState.fontFamilies) && coverBuilderState.fontFamilies.length) {
+            populateFontFamilyOptions(coverBuilderState.fontFamilies);
+        } else {
+            populateFontFamilyOptions([]); // default common list
+        }
+    }
+
+    function ensureCoverElementBases(el) {
+        if (!el) return;
+        if (!Number.isFinite(el.baseWidth) || el.baseWidth <= 0) el.baseWidth = Number(el.width) || 1;
+        if (!Number.isFinite(el.baseHeight) || el.baseHeight <= 0) el.baseHeight = Number(el.height) || 1;
+        if (!Number.isFinite(el.scale) || el.scale <= 0) {
+            const bw = el.baseWidth || 1;
+            el.scale = (Number(el.width) || bw) / bw;
+            if (!Number.isFinite(el.scale) || el.scale <= 0) el.scale = 1;
+        }
+    }
+
+    function applyScaleToElement(el, scale) {
+        ensureCoverElementBases(el);
+        const safeScale = Math.max(0.01, scale);
+        const bw = el.baseWidth || 1;
+        const bh = el.baseHeight || 1;
+        const cx = (Number(el.x) || 0) + (Number(el.width) || 0) / 2;
+        const cy = (Number(el.y) || 0) + (Number(el.height) || 0) / 2;
+        const newW = Math.max(1, bw * safeScale);
+        const newH = Math.max(1, bh * safeScale);
+        el.width = newW;
+        el.height = newH;
+        el.x = cx - newW / 2;
+        el.y = cy - newH / 2;
+        el.scale = safeScale;
+    }
+
+    function updateCoverElementField(field, value) {
+        const ids = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds : (coverBuilderState.selectedId ? [coverBuilderState.selectedId] : []);
+        if (!ids.length) return;
+        pushCoverHistory();
+        const applyTo = coverBuilderState.elements.filter(e => ids.includes(e.id));
+        applyTo.forEach(el => {
+            ensureCoverElementBases(el);
+            if (field === 'opacity') {
+                el.opacity = Math.max(0, Math.min(1, parseFloat(value)));
+            } else if (field === 'text') {
+                el.text = value;
+            } else if (field === 'imagePath') {
+                el.imagePath = value;
+            } else if (field === 'color') {
+                el.color = value || '#000000';
+            } else if (field === 'width') {
+                const newW = Math.max(1, parseFloat(value) || 0);
+                if (coverAspectLocked) {
+                    const scale = newW / (el.baseWidth || newW || 1);
+                    applyScaleToElement(el, scale);
+                } else {
+                    el.width = newW;
+                    el.scale = newW / (el.baseWidth || newW || 1);
+                }
+            } else if (field === 'height') {
+                const newH = Math.max(1, parseFloat(value) || 0);
+                if (coverAspectLocked) {
+                    const scale = newH / (el.baseHeight || newH || 1);
+                    applyScaleToElement(el, scale);
+                } else {
+                    el.height = newH;
+                    el.scale = newH / (el.baseHeight || newH || 1);
+                }
+            } else if (field === 'scale') {
+                const s = Math.max(0.01, parseFloat(value) || 1);
+                applyScaleToElement(el, s);
+            } else {
+                el[field] = parseFloat(value) || 0;
+            }
+        });
+        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+        pushCoverHistory();
+    }
+
+    function updateCoverElementFont(subField, value) {
+        const ids = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds : (coverBuilderState.selectedId ? [coverBuilderState.selectedId] : []);
+        if (!ids.length) return;
+        pushCoverHistory();
+        const applyTo = coverBuilderState.elements.filter(e => ids.includes(e.id));
+        applyTo.forEach(el => {
+            el.font = el.font || {};
+            if (subField === 'size') {
+                el.font[subField] = parseFloat(value) || 0;
+            } else {
+                el.font[subField] = value || '';
+            }
+        });
+        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+        pushCoverHistory();
+    }
+
+    function seedElementsFromSvg(svgDoc, viewW, viewH) {
+        if (!svgDoc) return;
+        // Minimal CSS parser for class styles in <style> blocks
+        const styleMap = (() => {
+            const map = {};
+            const styles = Array.from(svgDoc.querySelectorAll('style'));
+            const parseBlock = (txt) => {
+                const re = /\.([a-zA-Z0-9_-]+)\s*\{([^}]+)\}/g;
+                let m;
+                while ((m = re.exec(txt)) !== null) {
+                    const cls = m[1];
+                    const body = m[2];
+                    const props = {};
+                    body.split(';').forEach(p => {
+                        const [k, v] = p.split(':').map(s => s && s.trim());
+                        if (!k || !v) return;
+                        const key = k.toLowerCase();
+                        if (key === 'fill') props.fill = v;
+                        if (key === 'opacity') props.opacity = parseFloat(v);
+                        if (key === 'font-size') props.fontSize = parseFloat(v);
+                        if (key === 'font-family') props.fontFamily = v.replace(/['"]/g, '');
+                        if (key === 'font-style') props.fontStyle = v;
+                        if (key === 'font-weight') props.fontWeight = v;
+                    });
+                    map[cls] = props;
+                }
+            };
+            styles.forEach(s => parseBlock(s.textContent || ''));
+            return map;
+        })();
+        const classStyle = (node) => {
+            const cls = (node.getAttribute('class') || '').split(/\s+/).filter(Boolean);
+            return cls.reduce((acc, c) => Object.assign(acc, styleMap[c] || {}), {});
+        };
+        const pickText = (id, fallbackId) => svgDoc.getElementById(id) || (fallbackId ? svgDoc.getElementById(fallbackId) : null);
+        const allTexts = Array.from(svgDoc.querySelectorAll('text'));
+        const toNum = (v, def = 0) => {
+            const n = parseFloat(v);
+            return Number.isFinite(n) ? n : def;
+        };
+        const parseTransformOffset = (node) => {
+            const t = (node.getAttribute('transform') || '').trim();
+            if (!t) return {
+                tx: 0,
+                ty: 0
+            };
+            // matrix(a b c d e f)
+            const m = t.match(/matrix\s*\(\s*([\d.+-eE]+)\s+([\d.+-eE]+)\s+([\d.+-eE]+)\s+([\d.+-eE]+)\s+([\d.+-eE]+)\s+([\d.+-eE]+)\s*\)/);
+            if (m) {
+                const tx = parseFloat(m[5]) || 0;
+                const ty = parseFloat(m[6]) || 0;
+                return {
+                    tx,
+                    ty
+                };
+            }
+            const tr = t.match(/translate\s*\(\s*([\d.+-eE]+)(?:[\s,]+([\d.+-eE]+))?\s*\)/);
+            if (tr) {
+                const tx = parseFloat(tr[1]) || 0;
+                const ty = parseFloat(tr[2]) || 0;
+                return {
+                    tx,
+                    ty
+                };
+            }
+            return {
+                tx: 0,
+                ty: 0
+            };
+        };
+        const findTextNodeByIdOrLabel = (id, label) => {
+            const byId = pickText(id);
+            if (byId) return byId;
+            const target = (label || id || '').trim().toLowerCase();
+            return allTexts.find(t => (t.textContent || '').trim().toLowerCase() === target) || null;
+        };
+
+        const elems = [];
+        let zCounter = 0;
+        const addText = (id, label, fillDefault, sizeDefault) => {
+            const node = findTextNodeByIdOrLabel(id, label);
+            if (!node) return;
+            const {
+                tx,
+                ty
+            } = parseTransformOffset(node);
+            const cls = classStyle(node);
+            const fsAttr = toNum(node.getAttribute('font-size'), NaN);
+            const fsClass = Number.isFinite(cls.fontSize) ? cls.fontSize : NaN;
+            let fs = Number.isFinite(fsAttr) ? fsAttr : (Number.isFinite(fsClass) ? fsClass : sizeDefault);
+            const hasAttrX = node.hasAttribute('x');
+            const hasAttrY = node.hasAttribute('y');
+            let x = (hasAttrX ? toNum(node.getAttribute('x'), 180) : 180) + tx;
+            let y = (hasAttrY ? toNum(node.getAttribute('y'), 180) : 180) + ty;
+            const fill = node.getAttribute('fill') || cls.fill || fillDefault;
+            // Use bbox when available to better position text; if no explicit y, add baseline offset
+            try {
+                const bb = node.getBBox();
+                if (bb) {
+                    if (!hasAttrX) x = bb.x + tx;
+                    if (!hasAttrY) {
+                        const h = bb.height || fs;
+                        y = bb.y + ty + h * 0.05; // minimal baseline offset to stay near bbox top
+                    }
+                    if (!Number.isFinite(fsAttr) && !Number.isFinite(fsClass) && bb.height) {
+                        fs = Math.max(fs, Math.round(bb.height));
+                    }
+                }
+            } catch (_e) {}
+            const text = (node.textContent || '').trim();
+            const familyAttr = normalizeFontFamilyName(node.getAttribute('font-family'));
+            if (familyAttr) {
+                addFontFamilyCandidate(familyAttr);
+            }
+            const textEl = {
+                id: id.toLowerCase(),
+                displayId: label || id,
+                type: 'text',
+                x,
+                y,
+                width: viewW * 0.8,
+                height: fs * 1.2,
+                color: fill,
+                opacity: 1,
+                font: {
+                    size: fs,
+                    weight: cls.fontWeight || 'normal',
+                    style: cls.fontStyle || 'normal',
+                    family: familyAttr || normalizeFontFamilyName(cls.fontFamily) || ''
+                },
+                text,
+                z: zCounter++
+            };
+            ensureCoverElementBases(textEl);
+            elems.push(textEl);
+        };
+        addText('Title', 'Title', '#333333', 36);
+        addText('Subtitle', 'Subtitle', '#333333', 24);
+        addText('Date', 'Date', '#444444', 18);
+
+        // Skip auto-seeding the photo image; background renders it from SVG
+
+        // Named shapes
+        const pointsBBox = (pts) => {
+            const pairs = pts.trim().split(/\s+/).map(p => p.split(/[,\s]/).filter(Boolean).map(Number)).filter(a => a.length === 2 && a.every(n => Number.isFinite(n)));
+            if (!pairs.length) return null;
+            const xs = pairs.map(p => p[0]);
+            const ys = pairs.map(p => p[1]);
+            const minX = Math.min(...xs);
+            const maxX = Math.max(...xs);
+            const minY = Math.min(...ys);
+            const maxY = Math.max(...ys);
+            return {
+                x: minX,
+                y: minY,
+                width: maxX - minX,
+                height: maxY - minY
+            };
+        };
+
+        const pushShape = (id, fallback) => {
+            const node = svgDoc.getElementById(id) || (fallback ? svgDoc.getElementById(fallback) : null);
+            if (!node) return;
+            const {
+                tx,
+                ty
+            } = parseTransformOffset(node);
+            let x = toNum(node.getAttribute('x'), 0) + tx;
+            let y = toNum(node.getAttribute('y'), 0) + ty;
+            let w = toNum(node.getAttribute('width'), 100);
+            let h = toNum(node.getAttribute('height'), 100);
+            const tag = (node.tagName || '').toLowerCase();
+            if (tag === 'polygon' && node.getAttribute('points')) {
+                const bb = pointsBBox(node.getAttribute('points'));
+                if (bb) {
+                    x = bb.x + tx;
+                    y = bb.y + ty;
+                    w = bb.width;
+                    h = bb.height;
+                }
+            }
+            // If still missing dimensions, try getBBox
+            if (!w || !h) {
+                try {
+                    const bb = node.getBBox();
+                    if (bb) {
+                        x = bb.x + tx;
+                        y = bb.y + ty;
+                        w = bb.width;
+                        h = bb.height;
+                    }
+                } catch (_e) {}
+            }
+            const cls = classStyle(node);
+            const fill = node.getAttribute('fill') || cls.fill || '#cccccc';
+            const opacity = toNum(node.getAttribute('opacity'), Number.isFinite(cls.opacity) ? cls.opacity : 1);
+            const shapeEl = {
+                id: id.toLowerCase(),
+                displayId: id,
+                type: 'shape',
+                shape: 'rect',
+                x,
+                y,
+                width: w,
+                height: h,
+                color: fill,
+                opacity: opacity,
+                z: zCounter++
+            };
+            ensureCoverElementBases(shapeEl);
+            elems.push(shapeEl);
+        };
+        pushShape('element_1', 'element_x5F_1');
+        pushShape('element_2', 'element_x5F_2');
+        pushShape('element_3', 'element_x5F_3');
+
+        if (elems.length) {
+            coverBuilderState.elements = elems;
+            coverBuilderState.selectedIds = [elems[0].id];
+            coverBuilderState.selectedId = elems[0].id;
+            if (fontCandidates.size) {
+                coverBuilderState.fontFamilies = Array.from(fontCandidates);
+            }
+        }
+    }
+
+    // Gather font families from the SVG document for dropdown suggestions
+    const fontCandidates = new Set();
+
+    function addFontFamilyCandidate(fam) {
+        const f = normalizeFontFamilyName((fam || '').trim());
+        if (!f) return;
+        fontCandidates.add(f.replace(/['"]/g, ''));
+    }
+
+    function nudgeCoverZ(delta) {
+        const ids = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds : (coverBuilderState.selectedId ? [coverBuilderState.selectedId] : []);
+        if (!ids.length) return;
+        pushCoverHistory();
+        const targets = coverBuilderState.elements.filter(e => ids.includes(e.id));
+        targets.forEach(el => {
+            el.z = (el.z || 0) + delta;
+        });
+        renderCoverElementList();
+        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+        pushCoverHistory();
+    }
+
+    function addCoverImageElement() {
+        const id = 'image_' + Date.now();
+        const newEl = {
+            id,
+            displayId: id,
+            type: 'image',
+            x: 200,
+            y: 200,
+            width: 400,
+            height: 300,
+            opacity: 1,
+            z: (coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 0),
+            imagePath: '',
+            baseWidth: 400,
+            baseHeight: 300,
+            scale: 1
+        };
+        coverBuilderState.elements.push(newEl);
+        coverBuilderState.selectedIds = [id];
+        coverBuilderState.selectedId = id;
+        renderCoverElementList();
+        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+        openCoverImageBrowser(id);
+        pushCoverHistory();
+    }
+
+    function openCoverImageBrowser(targetId) {
+        if (!targetId) return;
+        if (typeof showImageSelectionDialog !== 'function') {
+            alert('Image picker is unavailable. Please upload/select images from the images-md folder via the editor and try again.');
+            return;
+        }
+
+        const assnId = (fields && fields.assn_ID && fields.assn_ID.value) ? fields.assn_ID.value : (typeof getAssnID === 'function' ? getAssnID() : '');
+        const fileUtilsUrl = (window.HOA_CONFIG && window.HOA_CONFIG.url_path_file_utils) ? window.HOA_CONFIG.url_path_file_utils : '<?php echo $url_path_file_utils; ?>';
+
+        window.imagePickerOverride = ({
+            relativePath,
+            fileName,
+            absolutePath
+        }) => {
+            const el = coverBuilderState.elements.find(e => e.id === targetId);
+            if (!el) return true;
+            const absPath = absolutePath || relativePath;
+            const href = `${fileUtilsUrl}?action=getFile&assn_ID=${encodeURIComponent(assnId)}&path=${encodeURIComponent(absPath)}`;
+            el.imagePath = href;
+            renderCoverOverlay(coverBuilderState.background);
+            renderCoverElementList();
+            pushCoverHistory();
+            window.imagePickerOverride = null;
+            return true;
+        };
+
+        // Prevent double dialogs
+        if (typeof imageDialogInProgress !== 'undefined') {
+            imageDialogInProgress = true;
+        }
+        showImageSelectionDialog();
+    }
+
+    function populateFontFamilyOptions(families) {
+        const sel = document.getElementById('coverInputFontFamily');
+        if (!sel) return;
+        const common = [
+            // Common web/Google
+            'Open Sans', 'Roboto', 'Lato', 'Montserrat', 'Source Sans Pro', 'Noto Sans', 'Inter', 'Poppins', 'Nunito',
+            // Windows
+            'Segoe UI', 'Calibri', 'Cambria', 'Candara', 'Consolas', 'Corbel', 'Tahoma', 'Trebuchet MS', 'Impact',
+            // macOS
+            'SF Pro Text', 'SF Pro Display', 'SF UI Text', 'SF UI Display', 'San Francisco', 'Helvetica Neue', 'Menlo', 'Monaco', 'Avenir', 'Avenir Next', 'Futura', 'Gill Sans', 'Palatino', 'Baskerville',
+            // Cross-platform basics
+            'Arial', 'Helvetica', 'Times New Roman', 'Georgia', 'Garamond', 'Courier New', 'Verdana'
+        ];
+        const seen = new Set();
+        const entries = [];
+        (Array.isArray(families) ? families : []).forEach(f => {
+            const v = normalizeFontFamilyName(f || '');
+            if (!v) return;
+            const key = v.toLowerCase();
+            if (seen.has(key)) return;
+            seen.add(key);
+            entries.push(v);
+        });
+        common.forEach(f => {
+            const v = normalizeFontFamilyName(f);
+            if (!v) return;
+            const key = v.toLowerCase();
+            if (!seen.has(key)) {
+                seen.add(key);
+                entries.push(v);
+            }
+        });
+        const current = sel.value;
+        sel.innerHTML = entries.map(f => `<option value="${f.replace(/"/g, '&quot;')}">${f}</option>`).join('');
+        if (current && seen.has(current.toLowerCase())) {
+            sel.value = current;
+        }
+    }
+
+    async function persistCoverSvgIfNeeded() {
+        try {
+            const bg = coverBuilderState.background;
+            if (!bg || !bg.svgDoc) return null; // only SVG templates can be persisted
+            const elements = Array.isArray(coverBuilderState.elements) ? coverBuilderState.elements : [];
+            if (!elements.length) return null;
+
+            const sourceUrl = (coverBuilderState.background && coverBuilderState.background.sourceUrl) || currentCoverTemplate;
+            const mergedSvg = buildMergedSvg(bg, elements, true);
+            if (!mergedSvg) return null;
+
+            const baseName = (sourceUrl || currentCoverTemplate || '').split('/').pop() || 'cover';
+            const sanitizedBase = baseName.replace(/\.svg$/i, '') || 'cover';
+            const outputName = `${sanitizedBase}-edited.svg`;
+
+            const resp = await fetch(COVER_SAVE_SVG_API, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'same-origin',
+                body: JSON.stringify({
+                    svg_content: mergedSvg,
+                    output_name: outputName
+                })
+            });
+            const data = await resp.json();
+            if (!resp.ok || !data.success) {
+                throw new Error(data.error || `HTTP ${resp.status}`);
+            }
+            // Update state so subsequent operations reference the saved SVG
+            coverBuilderState.savedSvgUrl = data.url;
+            coverBuilderState.savedSvgPath = data.path;
+            return {
+                url: data.url,
+                path: data.path
+            };
+        } catch (err) {
+            console.error('Persist SVG failed:', err);
+            return null;
+        }
+    }
+
+    function buildMergedSvg(bg, elements, stripTemplateText = false) {
+        try {
+            if (!bg || !bg.svgDoc) return null;
+            const svgNS = 'http://www.w3.org/2000/svg';
+            const doc = bg.svgDoc.cloneNode(true);
+            const root = doc.documentElement;
+
+            // Remove any prior injected overlays
+            const old = doc.getElementById('hoakit-overlays');
+            if (old && old.parentNode) old.parentNode.removeChild(old);
+
+            if (stripTemplateText) {
+                removeTemplateTextNodes(doc);
+            }
+
+            const overlayGroup = doc.createElementNS(svgNS, 'g');
+            overlayGroup.setAttribute('id', 'hoakit-overlays');
+
+            const ordered = [...elements].sort((a, b) => (a.z || 0) - (b.z || 0));
+
+            ordered.forEach(el => {
+                if (!el) return;
+                const type = el.type || 'text';
+                const x = Number(el.x) || 0;
+                const y = Number(el.y) || 0;
+                const w = Number(el.width) || 0;
+                const h = Number(el.height) || 0;
+                const color = el.color || '#000000';
+                const opacity = el.opacity !== undefined ? el.opacity : 1;
+                if (type === 'text') {
+                    const t = doc.createElementNS(svgNS, 'text');
+                    t.setAttribute('x', x);
+                    t.setAttribute('y', y);
+                    t.setAttribute('fill', color);
+                    t.setAttribute('fill-opacity', opacity);
+                    const fs = el.font?.size || 16;
+                    t.setAttribute('font-size', fs);
+                    if (el.font?.weight) t.setAttribute('font-weight', el.font.weight);
+                    if (el.font?.style) t.setAttribute('font-style', el.font.style);
+                    if (el.font?.family) t.setAttribute('font-family', normalizeFontFamilyName(el.font.family));
+                    t.textContent = el.text || '';
+                    overlayGroup.appendChild(t);
+                } else if (type === 'image' && el.imagePath) {
+                    const img = doc.createElementNS(svgNS, 'image');
+                    img.setAttribute('href', el.imagePath);
+                    img.setAttribute('x', x);
+                    img.setAttribute('y', y);
+                    if (w) img.setAttribute('width', w);
+                    if (h) img.setAttribute('height', h);
+                    img.setAttribute('opacity', opacity);
+                    overlayGroup.appendChild(img);
+                } else if (type === 'shape') {
+                    if ((el.shape || 'rect') === 'ellipse') {
+                        const ell = doc.createElementNS(svgNS, 'ellipse');
+                        ell.setAttribute('cx', x + w / 2);
+                        ell.setAttribute('cy', y + h / 2);
+                        ell.setAttribute('rx', w / 2);
+                        ell.setAttribute('ry', h / 2);
+                        ell.setAttribute('fill', color);
+                        ell.setAttribute('fill-opacity', opacity);
+                        overlayGroup.appendChild(ell);
+                    } else {
+                        const r = doc.createElementNS(svgNS, 'rect');
+                        r.setAttribute('x', x);
+                        r.setAttribute('y', y);
+                        r.setAttribute('width', w);
+                        r.setAttribute('height', h);
+                        r.setAttribute('fill', color);
+                        r.setAttribute('fill-opacity', opacity);
+                        overlayGroup.appendChild(r);
+                    }
+                }
+            });
+
+            root.appendChild(overlayGroup);
+            const serializer = new XMLSerializer();
+            return serializer.serializeToString(doc);
+        } catch (err) {
+            console.error('buildMergedSvg failed:', err);
+            return null;
+        }
+    }
+
+    function parseCoverTemplateLocation(url) {
+        if (!url) return {
+            source: null,
+            name: null
+        };
+        const name = url.split('/').pop();
+        if (url.includes('/publications/cover_templates/')) return {
+            source: 'shared',
+            name
+        };
+        if (url.includes('/authorfiles/')) return {
+            source: 'author',
+            name
+        };
+        if (url.includes('/userfiles/')) return {
+            source: 'user',
+            name
+        };
+        return {
+            source: COVER_IS_AUTHOR_MODE ? 'author' : 'user',
+            name
+        };
+    }
+
+    function buildCoverElementsFromDialog() {
+        const title = getElementValue('modal_yamlTitle').trim();
+        const subtitle = getElementValue('modal_yamlSubtitle').trim();
+        const date = getElementValue('modal_yamlDate').trim();
+        const accent = getElementValue('modal_accentColor') || ACCENT_DEFAULT;
+
+        // Simple defaults; coordinates are absolute pixels and may be adjusted later via UI
+        const baseX = 180;
+        const baseW = 1400;
+        const lineH = 80;
+        const startY = 360;
+
+        const elements = [];
+        if (title) {
+            elements.push({
+                id: 'title',
+                displayId: 'Title',
+                type: 'text',
+                x: baseX,
+                y: startY,
+                width: baseW,
+                height: lineH,
+                color: accent,
+                opacity: 1,
+                font: {
+                    family: '',
+                    size: 36,
+                    weight: 'bold',
+                    style: 'normal'
+                },
+                text: title
+            });
+        }
+        if (subtitle) {
+            elements.push({
+                id: 'subtitle',
+                displayId: 'Subtitle',
+                type: 'text',
+                x: baseX,
+                y: startY + 90,
+                width: baseW,
+                height: lineH,
+                color: '#333333',
+                opacity: 1,
+                font: {
+                    family: '',
+                    size: 24,
+                    weight: 'normal',
+                    style: 'normal'
+                },
+                text: subtitle
+            });
+        }
+        if (date) {
+            elements.push({
+                id: 'date',
+                displayId: 'Date',
+                type: 'text',
+                x: baseX,
+                y: startY + 180,
+                width: baseW,
+                height: lineH,
+                color: '#444444',
+                opacity: 1,
+                font: {
+                    family: '',
+                    size: 18,
+                    weight: 'normal',
+                    style: 'normal'
+                },
+                text: date
+            });
+        }
+        return elements;
+    }
+
+    function refreshCoverBuilderPreview() {
+        const preview = document.getElementById('coverBuilderPreview');
+        if (!preview) return;
+        if (coverBuilderState.outputPng) {
+            preview.innerHTML = `<img src="${coverBuilderState.outputPng}" alt="Composed cover" style="max-width:100%; height:auto; display:block; margin:0 auto;">`;
+            return;
+        }
+        if (!currentCoverTemplate) {
+            preview.innerHTML = '<span style="color:#888; font-size:0.9em;">Select a cover template first.</span>';
+            return;
+        }
+        if (coverBuilderState.background) {
+            renderCoverOverlay(coverBuilderState.background);
+        } else {
+            preview.innerHTML = '<span style="color:#555; font-size:0.9em;">Preview will display after composition.</span>';
+        }
+    }
+
+    async function composeCoverNow() {
+        if (!currentCoverTemplate) {
+            showAlert && showAlert({
+                title: 'Cover Builder',
+                message: 'Select a cover template before composing.',
+                type: 'warning'
+            });
+            return;
+        }
+        const tplSourceUrl = (coverBuilderState.background && coverBuilderState.background.sourceUrl) || currentCoverTemplate;
+        const tpl = parseCoverTemplateLocation(tplSourceUrl);
+        const elements = coverBuilderState.elements && coverBuilderState.elements.length ? coverBuilderState.elements : buildCoverElementsFromDialog();
+        coverBuilderState.elements = elements;
+        const payload = {
+            template_source: tpl.source,
+            template_name: tpl.name,
+            elements: elements,
+            output_name: 'cover_composed.png'
+        };
+        try {
+            const resp = await fetch(COVER_COMPOSE_API, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'same-origin',
+                body: JSON.stringify(payload)
+            });
+            const data = await resp.json();
+            if (!resp.ok || !data.success) {
+                throw new Error(data.error || `HTTP ${resp.status}`);
+            }
+            coverBuilderState.outputPng = data.png;
+            coverBuilderState.outputPath = data.path;
+            const preview = document.getElementById('coverBuilderPreview');
+            if (preview && coverBuilderState.background) {
+                renderCoverOverlay(coverBuilderState.background);
+            }
+            // Update proof with latest composed PNG (higher quality look than vector dialog)
+            const proofBody = document.getElementById('coverBuilderProofBody');
+            if (proofBody) {
+                proofBody.innerHTML = `<img src="${data.png}" alt="Cover proof" style="max-width:100%; height:auto; display:block; margin:0 auto;">`;
+            }
+            // Persist into fullYamlObjectForModal so Save will capture it
+            if (!fullYamlObjectForModal) fullYamlObjectForModal = {};
+            fullYamlObjectForModal.cover = fullYamlObjectForModal.cover || {};
+            fullYamlObjectForModal.cover.template = tpl.name;
+            fullYamlObjectForModal.cover.template_source = tpl.source;
+            fullYamlObjectForModal.cover.output_png = data.png;
+            fullYamlObjectForModal.cover.output_path = data.path;
+            fullYamlObjectForModal.cover.elements = elements;
+            if (currentCoverTemplate) {
+                fullYamlObjectForModal.cover_template = currentCoverTemplate;
+            }
+        } catch (err) {
+            console.error('Compose cover failed:', err);
+            showAlert && showAlert({
+                title: 'Cover Builder',
+                message: `Compose failed: ${err.message}`,
+                type: 'danger'
+            });
+        }
     }
 
     function getCoverUploadTarget() {
@@ -8995,7 +10822,7 @@
         return null;
     }
 
-    async function uploadCoverTemplate() {
+    async function uploadCoverTemplate(saveToGlobal = false) {
         const target = getCoverUploadTarget();
 
         const fileInput = document.createElement('input');
@@ -9015,6 +10842,9 @@
             try {
                 const fd = new FormData();
                 fd.append('fileToUpload', file);
+                if (saveToGlobal) {
+                    fd.append('target', 'global');
+                }
                 const resp = await fetch(COVER_UPLOAD_API, {
                     method: 'POST',
                     body: fd,
@@ -9091,11 +10921,11 @@
                 title: document.getElementById('modal_yamlTitle')?.value || '',
                 subtitle: document.getElementById('modal_yamlSubtitle')?.value || '',
                 description: document.getElementById('modal_yamlDescription')?.value || '',
-                author: document.getElementById('modal_yamlAuthor')?.value || '',
-                authorPrefix: document.getElementById('modal_yamlAuthorPrefix')?.value || '',
-                authorSuffix: document.getElementById('modal_yamlAuthorSuffix')?.value || '',
-                authorPosition: document.getElementById('modal_yamlAuthorPosition')?.value || '',
-                authorOrganization: document.getElementById('modal_yamlAuthorOrganization')?.value || '',
+                author: '',
+                authorPrefix: '',
+                authorSuffix: '',
+                authorPosition: '',
+                authorOrganization: '',
                 date: document.getElementById('modal_yamlDate')?.value || '',
                 accent_color: document.getElementById('modal_accentColor')?.value || ACCENT_DEFAULT,
                 toc: document.getElementById('modal_yamlToc')?.checked || false,
@@ -9111,6 +10941,17 @@
             };
 
             formData.accent_palette = buildAccentPalette(formData.accent_color || ACCENT_DEFAULT);
+
+            // Cover builder state
+            if (!formData.cover) formData.cover = {};
+            if (coverBuilderState.outputPng) {
+                const tpl = parseCoverTemplateLocation(currentCoverTemplate || '');
+                formData.cover.template = tpl.name || formData.cover.template || '';
+                formData.cover.template_source = tpl.source || formData.cover.template_source || '';
+                formData.cover.output_png = coverBuilderState.outputPng;
+                formData.cover.output_path = coverBuilderState.outputPath || formData.cover.output_path || '';
+                formData.cover.elements = coverBuilderState.elements || formData.cover.elements || [];
+            }
 
             // Save all data at once
             await saveAllYamlData(assn_ID, templateName, formData);
@@ -9270,8 +11111,14 @@
                         sectionHdgSize: getYamlValue(yamlObj, selectedFormatKey, 'sectionator.section_hdg_size', 'normal'),
                         // Include preferred_format from top-level YAML (not format-specific)
                         preferred_format: yamlObj.preferred_format || null,
-                        sectionHdgStyle: getYamlValue(yamlObj, selectedFormatKey, 'sectionator.section_hdg_style', 'normal')
+                        sectionHdgStyle: getYamlValue(yamlObj, selectedFormatKey, 'sectionator.section_hdg_style', 'normal'),
+                        cover_template: yamlObj.cover_template || null,
+                        cover_output_svg: (yamlObj.cover && yamlObj.cover.output_svg) || null,
+                        cover_output_png: (yamlObj.cover && yamlObj.cover.output_png) || null
                     };
+
+                    // Surface cover template in the extracted subset for easier reuse
+                    extractedData.cover_template = yamlObj.cover_template || null;
 
                     // 🎯 SMART DEFAULTS: If title is empty, suggest a default based on template name
                     console.log(`🔍 Smart defaults check: title="${extractedData.title}", publicationName="${publicationName}"`);
@@ -9430,12 +11277,13 @@
             fullYamlObj.title = yamlData.title || '';
             fullYamlObj.subtitle = yamlData.subtitle || '';
             fullYamlObj.description = yamlData.description || '';
-            fullYamlObj.author = yamlData.author || '';
-            fullYamlObj.author_prefix = yamlData.authorPrefix || '';
-            fullYamlObj.author_suffix = yamlData.authorSuffix || '';
-            fullYamlObj.author_position = yamlData.authorPosition || '';
-            fullYamlObj.author_organization = yamlData.authorOrganization || '';
-            fullYamlObj.author_complete = yamlData.author_complete || ''; // Computed author display string
+            // Author fields removed
+            fullYamlObj.author = '';
+            fullYamlObj.author_prefix = '';
+            fullYamlObj.author_suffix = '';
+            fullYamlObj.author_position = '';
+            fullYamlObj.author_organization = '';
+            fullYamlObj.author_complete = '';
             fullYamlObj.date = yamlData.date || '';
             fullYamlObj.accent_color = yamlData.accent_color || fullYamlObj.accent_color || '';
             const palette = yamlData.accent_palette || (fullYamlObj.accent_color ? buildAccentPalette(fullYamlObj.accent_color) : null);
@@ -9447,6 +11295,17 @@
             fullYamlObj.toc_depth = yamlData.tocLevels || '3';
             fullYamlObj.toc_float = yamlData.tocFloat || false;
             fullYamlObj.number_sections = yamlData.sectionNumbering || false;
+
+            // Cover persistence
+            fullYamlObj.cover_template = yamlData.cover_template || fullYamlObj.cover_template || '';
+            if (yamlData.cover) {
+                fullYamlObj.cover = fullYamlObj.cover || {};
+                fullYamlObj.cover.template = yamlData.cover.template || fullYamlObj.cover.template || '';
+                fullYamlObj.cover.template_source = yamlData.cover.template_source || fullYamlObj.cover.template_source || '';
+                if (yamlData.cover.output_png) fullYamlObj.cover.output_png = yamlData.cover.output_png;
+                if (yamlData.cover.output_path) fullYamlObj.cover.output_path = yamlData.cover.output_path;
+                if (Array.isArray(yamlData.cover.elements)) fullYamlObj.cover.elements = yamlData.cover.elements;
+            }
 
             // Preferred format persistence
             if (yamlData.preferred_format) {

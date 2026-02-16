@@ -108,6 +108,93 @@ accent_palette:
   accent-light: '#99e673'
   accent-lighter: '#d2f2c2'
   accent-lightest: '#eeffe6'
+cover_template: https://proaccess:8890/docs_factory/publications/cover_templates/cover-example-1.svg
+cover:
+  template: cover-example-1-edited.svg
+  template_source: author
+  elements:
+    - id: title
+      displayId: Title
+      type: text
+      x: 21.955303113148965
+      'y': 56.46578020748936
+      width: 476.24
+      height: 36
+      color: '#b51a00'
+      opacity: 1
+      font:
+        size: 30
+        weight: normal
+        style: normal
+        family: Calibri
+      text: Title
+      z: 6
+    - id: subtitle
+      displayId: Subtitle
+      type: text
+      x: 65.1799
+      'y': 195.0557
+      width: 476.24
+      height: 21.599999999999998
+      color: '#333333'
+      opacity: 1
+      font:
+        size: 18
+        weight: normal
+        style: normal
+        family: Calibri
+      text: Subtitle
+      z: 5
+    - id: date
+      displayId: Date
+      type: text
+      x: 24.1844
+      'y': 734.4687
+      width: 476.24
+      height: 16.8
+      color: '#FFFFFF'
+      opacity: 1
+      font:
+        size: 14
+        weight: normal
+        style: normal
+        family: Open Sans
+      text: Date
+      z: 4
+    - id: element_1
+      displayId: element_1
+      type: shape
+      shape: rect
+      x: 65.2
+      'y': 720.2
+      width: 261.3
+      height: 121.69999999999993
+      color: '#76ACD6'
+      opacity: 0.5
+      z: 3
+    - id: element_2
+      displayId: element_2
+      type: shape
+      shape: rect
+      x: 0
+      'y': 612.9
+      width: 152.9
+      height: 229
+      color: '#4991C9'
+      opacity: 1
+      z: 2
+    - id: element_3
+      displayId: element_3
+      type: shape
+      shape: rect
+      x: 65.2
+      'y': 106.6
+      width: 530.0999999999999
+      height: 735.3
+      color: '#EDF4F9'
+      opacity: 0.5
+      z: 1
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited.svg
 ---
 
 

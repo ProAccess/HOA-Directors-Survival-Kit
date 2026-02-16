@@ -16,56 +16,112 @@ if (!isset($_SESSION['login']) || !$_SESSION['login']) {
 $isAuthorMode = !empty($_SESSION['is_author_mode']);
 $authorId = $_SESSION['author_id'] ?? null;
 $userId = $_SESSION['uid'] ?? null;
+$authorIdInt = $authorId !== null ? (int) $authorId : null;
+$canWriteGlobal = $isAuthorMode && $authorIdInt !== null && $authorIdInt > 0 && $authorIdInt < 10;
 
-// Helper to collect templates from a directory
-function collect_cover_templates($dir, $baseUrl, $source)
+// Helper to collect templates from a directory; optionally ensure it exists and filter to single-page PDFs.
+function collect_cover_templates($dir, $baseUrl, $source, $ensureDir = false)
 {
-    if (!$dir || !$baseUrl || !is_dir($dir)) {
+    if (!$dir || !$baseUrl) {
         return [];
     }
-    $files = glob(rtrim($dir, '/\\') . '/*.pdf');
+
+    if (!is_dir($dir)) {
+        if ($ensureDir) {
+            @mkdir($dir, 0777, true);
+        }
+        if (!is_dir($dir)) {
+            return [];
+        }
+    }
+
+    $files = array_merge(
+        glob(rtrim($dir, '/\\') . '/*.pdf') ?: [],
+        glob(rtrim($dir, '/\\') . '/*.svg') ?: []
+    );
     $templates = [];
     foreach ($files as $filePath) {
         $filename = basename($filePath);
+        $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
+
+        // Skip multi-page PDFs when possible
+        $pageCount = null;
+        if ($ext === 'pdf' && class_exists('Imagick')) {
+            try {
+                $img = new Imagick($filePath);
+                $pageCount = $img->getNumberImages();
+                $img->clear();
+                $img->destroy();
+                if ($pageCount > 1) {
+                    continue;
+                }
+            } catch (Exception $e) {
+                // If probing fails, continue without blocking the listing
+            }
+        }
+
+        $jsonPath = preg_replace('/\.(pdf|svg)$/i', '.json', $filePath);
+        $hasJson = file_exists($jsonPath);
+
         $templates[] = [
             'name' => $filename,
             'url' => $baseUrl . rawurlencode($filename),
-            'source' => $source
+            'jsonUrl' => $hasJson ? $baseUrl . rawurlencode(basename($jsonPath)) : null,
+            'source' => $source,
+            'pages' => $pageCount
         ];
     }
     return $templates;
 }
 
-// Build source list (author/user specific first, then shared fallback)
-$sources = [];
+// Build grouped sources (my templates first, then global)
+$groups = [];
+$flat = [];
 
 if ($isAuthorMode && $authorId) {
-    $sources[] = [
-        'dir' => rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/cover_templates/',
-        'url' => $url_base . $authorfiles_segment . $authorId . '/cover_templates/',
-        'source' => 'author'
+    $authorTemplates = collect_cover_templates(
+        rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/cover_templates/',
+        $url_base . $authorfiles_segment . $authorId . '/cover_templates/',
+        'author',
+        true
+    );
+    $groups[] = [
+        'label' => 'My Templates',
+        'source' => 'author',
+        'templates' => $authorTemplates
     ];
+    $flat = array_merge($flat, $authorTemplates);
 } elseif (!$isAuthorMode && $userId) {
-    $sources[] = [
-        'dir' => rtrim($path_userfiles, '/\\') . $userId . '/cover_templates/',
-        'url' => $url_base . $userfiles_segment . $userId . '/cover_templates/',
-        'source' => 'user'
+    $userTemplates = collect_cover_templates(
+        rtrim($path_userfiles, '/\\') . $userId . '/cover_templates/',
+        $url_base . $userfiles_segment . $userId . '/cover_templates/',
+        'user',
+        true
+    );
+    $groups[] = [
+        'label' => 'My Templates',
+        'source' => 'user',
+        'templates' => $userTemplates
     ];
+    $flat = array_merge($flat, $userTemplates);
 }
 
-// Shared fallback (available to all)
-$sources[] = [
-    'dir' => rtrim($path_gendocs_abs, '/\\') . '/publications/cover_templates/',
-    'url' => $url_base . $gendocs_segment . 'publications/cover_templates/',
-    'source' => 'shared'
+$sharedTemplates = collect_cover_templates(
+    rtrim($path_cover_templates_global, '/\\') . '/',
+    $url_cover_templates_global,
+    'shared',
+    false
+);
+$groups[] = [
+    'label' => 'Global Templates',
+    'source' => 'shared',
+    'templates' => $sharedTemplates
 ];
-
-$templates = [];
-foreach ($sources as $src) {
-    $templates = array_merge($templates, collect_cover_templates($src['dir'], $src['url'], $src['source']));
-}
+$flat = array_merge($flat, $sharedTemplates);
 
 echo json_encode([
     'success' => true,
-    'templates' => $templates
+    'groups' => $groups,
+    'templates' => $flat,
+    'can_write_global' => $canWriteGlobal
 ]);

@@ -23,7 +23,15 @@ $baseDir = null;
 $baseUrl = null;
 $locationLabel = null;
 
-if ($isAuthorMode && $authorId) {
+$target = $_POST['target'] ?? null;
+$authorIdInt = $authorId !== null ? (int) $authorId : null;
+$allowGlobalWrite = $isAuthorMode && $authorIdInt !== null && $authorIdInt > 0 && $authorIdInt < 10;
+
+if ($target === 'global' && $allowGlobalWrite) {
+    $baseDir = rtrim($path_cover_templates_global, '/\\') . '/';
+    $baseUrl = $url_cover_templates_global;
+    $locationLabel = 'global cover templates';
+} elseif ($isAuthorMode && $authorId) {
     $baseDir = rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/cover_templates/';
     $baseUrl = $url_base . $authorfiles_segment . $authorId . '/cover_templates/';
     $locationLabel = 'author cover templates';
@@ -47,10 +55,27 @@ if (!isset($_FILES['fileToUpload']) || $_FILES['fileToUpload']['error'] !== UPLO
 $file = $_FILES['fileToUpload'];
 $origName = $file['name'] ?? 'upload.pdf';
 $ext = strtolower(pathinfo($origName, PATHINFO_EXTENSION));
-if ($ext !== 'pdf') {
+if (!in_array($ext, ['pdf', 'svg'], true)) {
     http_response_code(400);
-    echo json_encode(['success' => false, 'error' => 'Only PDF files are allowed']);
+    echo json_encode(['success' => false, 'error' => 'Only PDF or SVG files are allowed']);
     exit;
+}
+
+// Validate single-page for PDF if Imagick is available
+if ($ext === 'pdf' && class_exists('Imagick')) {
+    try {
+        $probe = new Imagick($file['tmp_name']);
+        $pageCount = $probe->getNumberImages();
+        $probe->clear();
+        $probe->destroy();
+        if ($pageCount > 1) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'Please upload a single-page PDF']);
+            exit;
+        }
+    } catch (Exception $e) {
+        // If probing fails, continue; compose can reject later if needed
+    }
 }
 
 // Sanitize filename (ASCII only, remove dangerous chars)

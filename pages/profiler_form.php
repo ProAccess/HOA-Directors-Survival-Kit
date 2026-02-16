@@ -13429,10 +13429,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 // Center the modal dialog with larger dimensions
                 const modalDialog = dlg.querySelector('.modal-dialog');
                 if (modalDialog) {
-                    modalDialog.style.margin = '2.5vh auto';
+                    modalDialog.style.margin = '4px auto';
                     modalDialog.style.maxWidth = '90vw';
                     modalDialog.style.width = '800px'; // Good width for two-column layout
-                    modalDialog.style.maxHeight = '95vh';
+                    modalDialog.style.maxHeight = '99vh';
                     modalDialog.style.position = 'relative';
                 }
             } else {
@@ -13455,12 +13455,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 if (modalDialog) {
                     modalDialog.style.setProperty('height', height, 'important');
                     modalDialog.style.setProperty('max-height', height, 'important');
-                    modalDialog.style.setProperty('margin', '40px auto', 'important');
+                    modalDialog.style.setProperty('margin', '4px auto', 'important');
+                    modalDialog.style.setProperty('max-height', '99vh', 'important');
                 }
                 if (modalContent) {
                     modalContent.style.setProperty('height', '100%', 'important');
                     modalContent.style.setProperty('display', 'flex', 'important');
                     modalContent.style.setProperty('flex-direction', 'column', 'important');
+                    modalContent.style.setProperty('max-height', '100%', 'important');
                 }
                 if (modalBody) {
                     modalBody.style.setProperty('flex', '1', 'important');

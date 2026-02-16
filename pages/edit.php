@@ -5320,6 +5320,7 @@ setTimeout(() => {
 
                 // assn_ID already declared above
                 const imagesPath = pathData.images_path;
+                window.lastImagesPath = imagesPath;
 
                 console.log("✅ Using reliable server path:", imagesPath);
 
@@ -5478,6 +5479,23 @@ setTimeout(() => {
             // Store selected image path
             window.selectedImagePath = relativePath;
             window.selectedImageName = fileName;
+
+            // If a custom picker override is set (e.g., cover builder), hand off the selection
+            if (typeof window.imagePickerOverride === 'function') {
+                try {
+                    window.imagePickerOverride({
+                        relativePath,
+                        fileName,
+                        absolutePath: (window.lastImagesPath || '') + fileName
+                    });
+                } catch (err) {
+                    console.error('imagePickerOverride error:', err);
+                }
+                window.imagePickerOverride = null;
+                imageDialogInProgress = false;
+                closeDialog();
+                return;
+            }
 
             // Insert the image immediately
             insertSelectedImage();

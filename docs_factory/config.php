@@ -98,6 +98,7 @@ $publications_segment = $docs_factory_segment . "publications/";
 $pub_authors_segment = $publications_segment . "authors/";  // Contains author templates approved for sharing
 $authorfiles_segment = $docs_factory_segment . "authorfiles/";  // Contains author templates in ddevelopment
 $gendocs_segment = $docs_factory_segment . "gendocs/";
+$cover_templates_segment = $publications_segment . "cover_templates/"; // Global cover templates
 $css_folder_segment = $gendocs_segment . "css-md/"; // CSS folder
 $pub_images_common_segment = $publications_segment . "images-common/";
 $utilities_file = "file_functions.php"; // Name of utilities file
@@ -111,6 +112,7 @@ $path_pub_authors = APP_ROOT . '/' . $pub_authors_segment;
 $path_authorfiles = APP_ROOT . '/' . $authorfiles_segment;
 $path_pub_images_common = APP_ROOT . '/' . $pub_images_common_segment;
 $path_gendocs_abs = APP_ROOT . '/' . $gendocs_segment; // For server-side use
+$path_cover_templates_global = APP_ROOT . '/' . $cover_templates_segment;
 $path_css_folder_abs = APP_ROOT . '/' . $css_folder_segment; // CSS folder absolute path
 
 $path_file_utils = $path_utilities . $utilities_file; // This is an ABSOLUTE file system path
@@ -131,6 +133,7 @@ $url_kit_images_relative = $kit_images_segment;
 
 $url_path_file_utils = $url_base . $url_utilities_relative . $utilities_file;
 $url_path_kit_images = $url_base . $url_kit_images_relative; // Used by publications.php
+$url_cover_templates_global = $url_base . $cover_templates_segment;
 $convert_util = $url_base . $url_utilities_relative . "convert_md.php";
 $url_load_json_profile = $url_base . $url_utilities_relative . "load_json_profile.php";
 $url_save_json_profile = $url_base . $url_utilities_relative . "save_json_profile.php";
