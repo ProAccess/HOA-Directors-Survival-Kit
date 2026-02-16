@@ -8052,6 +8052,18 @@
                     }, true);
                 }
 
+                // Update cover text when dialog fields change
+                const textFields = ['modal_yamlTitle', 'modal_yamlSubtitle', 'modal_yamlDate'];
+                textFields.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.addEventListener('input', async () => {
+                            await applyCoverTextFromDialog();
+                            renderCoverOverlay(coverBuilderState.background);
+                        });
+                    }
+                });
+
                 // Initialize form elements after modal is shown
                 setTimeout(() => {
                     initializePublicationPropertiesForm(yamlData);
@@ -8220,12 +8232,14 @@
     let coverAspectLocked = true;
     let coverHistory = [];
     let coverHistoryIndex = -1;
+    let coverSeededFromSvg = false;
     let coverBuilderState = {
         outputPng: '',
         outputPath: '',
         elements: [],
         selectedIds: [],
-        aspectLocked: true
+        aspectLocked: true,
+        seededFromSvg: false
     };
 
     function resetCoverHistory() {
@@ -9227,7 +9241,7 @@
             populateFontFamilyOptions(bg.fontFamilies);
         }
         if (bg && bg.svgDoc) {
-            seedElementsFromSvg(bg.svgDoc, bg.width, bg.height);
+            await seedElementsFromSvg(bg.svgDoc, bg.width, bg.height);
         }
         renderCoverOverlay(bg);
         renderCoverElementList();
@@ -9402,7 +9416,8 @@
             elements: [],
             background: null,
             selectedIds: [],
-            aspectLocked: true
+            aspectLocked: true,
+            seededFromSvg: false
         };
         resetCoverHistory();
         renderCoverElementList();
@@ -9449,6 +9464,21 @@
             });
         } catch (_e) {
             // fail silent; preview fallback will still render overlays
+        }
+    }
+
+    function hideOriginalTemplateShapes(doc) {
+        try {
+            if (!doc) return;
+            const ids = ['element_1', 'element_2', 'element_3', 'element_x5F_1', 'element_x5F_2', 'element_x5F_3'];
+            ids.forEach(id => {
+                const node = doc.getElementById(id);
+                if (node) applyHideInline(node);
+            });
+            // Also hide any element_* nodes generically
+            Array.from(doc.querySelectorAll('[id^="element_"]')).forEach(node => applyHideInline(node));
+        } catch (_e) {
+            // fail silent
         }
     }
 
@@ -9566,6 +9596,45 @@
         window.addEventListener('pointercancel', endCoverDrag);
     }
 
+    async function evaluateCoverExpression(rawText) {
+        const text = (rawText || '').toString();
+        if (!text.includes('{')) return text;
+        try {
+            if (typeof evalExpressions === 'function') {
+                const result = await evalExpressions(null, 'cover dialog text', text, true);
+                return result ?? text;
+            }
+            if (typeof evalExpressionsSync === 'function') {
+                return evalExpressionsSync(null, 'cover dialog text', text) ?? text;
+            }
+        } catch (err) {
+            console.warn('cover text evaluation failed', err);
+        }
+        return text;
+    }
+
+    async function applyCoverTextFromDialog() {
+        const rawTitle = getElementValue('modal_yamlTitle').trim();
+        const rawSubtitle = getElementValue('modal_yamlSubtitle').trim();
+        const rawDate = getElementValue('modal_yamlDate').trim();
+        const [title, subtitle, date] = await Promise.all([
+            evaluateCoverExpression(rawTitle),
+            evaluateCoverExpression(rawSubtitle),
+            evaluateCoverExpression(rawDate)
+        ]);
+        const map = {
+            title,
+            subtitle,
+            date
+        };
+        coverBuilderState.elements.forEach(el => {
+            const key = (el.id || el.displayId || '').toLowerCase();
+            if (el.type === 'text' && map[key]) {
+                el.text = map[key];
+            }
+        });
+    }
+
     async function loadCoverTemplateBackground(url) {
         if (!url) return null;
         const isSvg = url.toLowerCase().endsWith('.svg');
@@ -9624,6 +9693,7 @@
                 // Render from a clone with hidden template text so seeding can still read originals
                 const renderDoc = doc.cloneNode(true);
                 hideOriginalTemplateText(renderDoc);
+                hideOriginalTemplateShapes(renderDoc);
 
                 const serializer = new XMLSerializer();
                 const normalizedSvg = serializer.serializeToString(renderDoc);
@@ -9730,21 +9800,15 @@
             const ff = el.font?.family || '';
             const fw = el.font?.weight === 'bold' ? 'bold' : (el.font?.weight || 'normal');
             const fst = el.font?.style === 'italic' ? 'italic' : (el.font?.style || 'normal');
-            const lineH = h || fs * 1.2;
-            const asc = fs * 0.8; // approximate ascender to align outline and handles with glyphs
-            if (isSelected) {
-                const outlineY = y - asc;
-                outline = `<rect x="${x}" y="${outlineY}" width="${w}" height="${lineH}" fill="none" stroke="#007bff" stroke-width="2" stroke-dasharray="4 3" pointer-events="none"></rect>`;
-                handles = renderCoverHandles({
-                    x,
-                    y: outlineY,
-                    width: w,
-                    height: lineH
-                });
-            }
+            const lineH = h || fs * 1.3;
             const normFam = normalizeFontFamilyName(ff);
-            const familyAttr = normFam ? ` font-family="${normFam.replace(/"/g, '&quot;')}"` : '';
-            return `<g ${drag} ${click} cursor="move">${outline}<text x="${x}" y="${y}" font-size="${fs}" font-weight="${fw}" font-style="${fst}"${familyAttr} fill="${color}" fill-opacity="${opacity}">${(el.text || '').replace(/</g,'&lt;')}</text>${handles}</g>`;
+            const familyCSS = normFam ? `font-family:${normFam};` : '';
+            const style = `font-size:${fs}px;font-weight:${fw};font-style:${fst};${familyCSS}color:${color};line-height:1.2;white-space:pre-wrap;word-break:break-word;overflow:hidden;width:100%;height:100%;`;
+            const safeText = (el.text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+            const hitbox = `<rect x="${x}" y="${y}" width="${w}" height="${lineH}" fill="transparent" opacity="0" ${drag} ${click} style="pointer-events:auto;"></rect>`;
+            return `<g cursor="move">${outline}${hitbox}<foreignObject x="${x}" y="${y}" width="${w}" height="${lineH}" style="pointer-events:none;">
+                <div xmlns="http://www.w3.org/1999/xhtml" style="${style} pointer-events:none;">${safeText}</div>
+            </foreignObject>${handles}</g>`;
         }
         if (el.type === 'image' && el.imagePath) {
             return `<g ${drag} ${click} cursor="move">${outline}<image href="${el.imagePath}" x="${x}" y="${y}" width="${w}" height="${h}" opacity="${opacity}" ${selStroke}></image>${handles}</g>`;
@@ -9753,6 +9817,10 @@
             const kind = el.shape || 'rect';
             if (kind === 'ellipse') {
                 return `<g ${drag} ${click} cursor="move">${outline}<ellipse cx="${x + w/2}" cy="${y + h/2}" rx="${w/2}" ry="${h/2}" fill="${color}" fill-opacity="${opacity}" ${selStroke}></ellipse>${handles}</g>`;
+            }
+            if (kind === 'polygon' && Array.isArray(el.points)) {
+                const pts = el.points.map(p => `${p.x},${p.y}`).join(' ');
+                return `<g ${drag} ${click} cursor="move">${outline}<polygon points="${pts}" fill="${color}" fill-opacity="${opacity}" ${selStroke}></polygon>${handles}</g>`;
             }
             return `<g ${drag} ${click} cursor="move">${outline}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${color}" fill-opacity="${opacity}" ${selStroke}></rect>${handles}</g>`;
         }
@@ -9811,6 +9879,10 @@
         coverDragState.origY = Number(el.y) || 0;
         coverDragState.origW = Number(el.width) || 0;
         coverDragState.origH = Number(el.height) || 0;
+        coverDragState.origPoints = Array.isArray(el.points) ? el.points.map(p => ({
+            x: Number(p.x) || 0,
+            y: Number(p.y) || 0
+        })) : null;
         evt.stopPropagation();
         evt.preventDefault();
     }
@@ -9824,12 +9896,23 @@
         if (!pos) return;
         const dx = pos.x - coverDragState.startX;
         const dy = pos.y - coverDragState.startY;
-        const lockAspect = coverAspectLocked || (evt && evt.shiftKey);
+        // For text elements, allow free resize regardless of aspect lock
+        const lockAspect = (el.type === 'text') ? false : (coverAspectLocked || (evt && evt.shiftKey));
         const baseW = el.baseWidth || coverDragState.origW || 1;
         const baseH = el.baseHeight || coverDragState.origH || 1;
         if (coverDragState.mode === 'move') {
             el.x = coverDragState.origX + dx;
             el.y = coverDragState.origY + dy;
+            if (el.shape === 'polygon' && Array.isArray(coverDragState.origPoints)) {
+                el.points = translatePolygon(coverDragState.origPoints, dx, dy);
+                const bb = getPolygonBBox(el.points);
+                if (bb) {
+                    el.x = bb.x;
+                    el.y = bb.y;
+                    el.width = bb.width;
+                    el.height = bb.height;
+                }
+            }
         } else {
             // resize with optional aspect lock (shift enforces lock)
             const mode = coverDragState.mode;
@@ -9876,10 +9959,37 @@
                 const scaleH = newH / (baseH || 1);
                 el.scale = Math.max(scaleW, scaleH);
             }
-            el.x = newX;
-            el.y = newY;
-            el.width = newW;
-            el.height = newH;
+            if (el.shape === 'polygon' && Array.isArray(coverDragState.origPoints)) {
+                const origBB = getPolygonBBox(coverDragState.origPoints) || {
+                    x: coverDragState.origX,
+                    y: coverDragState.origY,
+                    width: coverDragState.origW,
+                    height: coverDragState.origH
+                };
+                const originX = mode.includes('w') ? (origBB.x + origBB.width) : origBB.x;
+                const originY = mode.includes('n') ? (origBB.y + origBB.height) : origBB.y;
+                const sx = lockAspect ? (newW / (origBB.width || 1)) : (newW / (origBB.width || 1));
+                const sy = lockAspect ? (newH / (origBB.height || 1)) : (newH / (origBB.height || 1));
+                const pts = scalePolygon(coverDragState.origPoints, sx, sy, originX, originY);
+                el.points = pts;
+                const bb = getPolygonBBox(pts);
+                if (bb) {
+                    el.x = bb.x;
+                    el.y = bb.y;
+                    el.width = bb.width;
+                    el.height = bb.height;
+                } else {
+                    el.x = newX;
+                    el.y = newY;
+                    el.width = newW;
+                    el.height = newH;
+                }
+            } else {
+                el.x = newX;
+                el.y = newY;
+                el.width = newW;
+                el.height = newH;
+            }
         }
         syncCoverElementControls();
         if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
@@ -10065,6 +10175,19 @@
         if (!el) return;
         if (!Number.isFinite(el.baseWidth) || el.baseWidth <= 0) el.baseWidth = Number(el.width) || 1;
         if (!Number.isFinite(el.baseHeight) || el.baseHeight <= 0) el.baseHeight = Number(el.height) || 1;
+        if (el.shape === 'polygon' && Array.isArray(el.points)) {
+            if (!el.basePoints) {
+                el.basePoints = el.points.map(p => ({
+                    x: Number(p.x) || 0,
+                    y: Number(p.y) || 0
+                }));
+            }
+            const bb = getPolygonBBox(el.points);
+            if (bb) {
+                el.baseWidth = el.baseWidth || bb.width || 1;
+                el.baseHeight = el.baseHeight || bb.height || 1;
+            }
+        }
         if (!Number.isFinite(el.scale) || el.scale <= 0) {
             const bw = el.baseWidth || 1;
             el.scale = (Number(el.width) || bw) / bw;
@@ -10079,13 +10202,67 @@
         const bh = el.baseHeight || 1;
         const cx = (Number(el.x) || 0) + (Number(el.width) || 0) / 2;
         const cy = (Number(el.y) || 0) + (Number(el.height) || 0) / 2;
-        const newW = Math.max(1, bw * safeScale);
-        const newH = Math.max(1, bh * safeScale);
-        el.width = newW;
-        el.height = newH;
-        el.x = cx - newW / 2;
-        el.y = cy - newH / 2;
+        if (el.shape === 'polygon' && Array.isArray(el.points) && Array.isArray(el.basePoints)) {
+            const bbBase = getPolygonBBox(el.basePoints) || {
+                cx,
+                cy
+            };
+            const newPts = scalePolygon(el.basePoints, safeScale, safeScale, bbBase.cx ?? cx, bbBase.cy ?? cy);
+            const bb = getPolygonBBox(newPts);
+            if (bb) {
+                el.points = newPts;
+                el.x = bb.x;
+                el.y = bb.y;
+                el.width = bb.width;
+                el.height = bb.height;
+            }
+        } else {
+            const newW = Math.max(1, bw * safeScale);
+            const newH = Math.max(1, bh * safeScale);
+            el.width = newW;
+            el.height = newH;
+            el.x = cx - newW / 2;
+            el.y = cy - newH / 2;
+        }
         el.scale = safeScale;
+    }
+
+    function getPolygonBBox(points) {
+        if (!Array.isArray(points) || !points.length) return null;
+        const xs = points.map(p => Number(p.x) || 0);
+        const ys = points.map(p => Number(p.y) || 0);
+        const minX = Math.min(...xs);
+        const maxX = Math.max(...xs);
+        const minY = Math.min(...ys);
+        const maxY = Math.max(...ys);
+        return {
+            x: minX,
+            y: minY,
+            width: maxX - minX,
+            height: maxY - minY,
+            cx: (minX + maxX) / 2,
+            cy: (minY + maxY) / 2
+        };
+    }
+
+    function translatePolygon(points, dx, dy) {
+        return (points || []).map(p => ({
+            x: (Number(p.x) || 0) + dx,
+            y: (Number(p.y) || 0) + dy
+        }));
+    }
+
+    function scalePolygon(points, sx, sy, ox, oy) {
+        const originX = Number(ox) || 0;
+        const originY = Number(oy) || 0;
+        return (points || []).map(p => {
+            const px = Number(p.x) || 0;
+            const py = Number(p.y) || 0;
+            return {
+                x: originX + (px - originX) * sx,
+                y: originY + (py - originY) * sy
+            };
+        });
     }
 
     function updateCoverElementField(field, value) {
@@ -10105,7 +10282,8 @@
                 el.color = value || '#000000';
             } else if (field === 'width') {
                 const newW = Math.max(1, parseFloat(value) || 0);
-                if (coverAspectLocked) {
+                const forceFree = el.type === 'text';
+                if (coverAspectLocked && !forceFree) {
                     const scale = newW / (el.baseWidth || newW || 1);
                     applyScaleToElement(el, scale);
                 } else {
@@ -10114,7 +10292,8 @@
                 }
             } else if (field === 'height') {
                 const newH = Math.max(1, parseFloat(value) || 0);
-                if (coverAspectLocked) {
+                const forceFree = el.type === 'text';
+                if (coverAspectLocked && !forceFree) {
                     const scale = newH / (el.baseHeight || newH || 1);
                     applyScaleToElement(el, scale);
                 } else {
@@ -10149,7 +10328,7 @@
         pushCoverHistory();
     }
 
-    function seedElementsFromSvg(svgDoc, viewW, viewH) {
+    async function seedElementsFromSvg(svgDoc, viewW, viewH) {
         if (!svgDoc) return;
         // Minimal CSS parser for class styles in <style> blocks
         const styleMap = (() => {
@@ -10309,6 +10488,14 @@
             };
         };
 
+        const parsePolygonPoints = (pts) => {
+            const pairs = pts.trim().split(/\s+/).map(p => p.split(/[\s,]/).filter(Boolean).map(Number)).filter(a => a.length === 2 && a.every(n => Number.isFinite(n)));
+            return pairs.map(p => ({
+                x: p[0],
+                y: p[1]
+            }));
+        };
+
         const pushShape = (id, fallback) => {
             const node = svgDoc.getElementById(id) || (fallback ? svgDoc.getElementById(fallback) : null);
             if (!node) return;
@@ -10321,6 +10508,7 @@
             let w = toNum(node.getAttribute('width'), 100);
             let h = toNum(node.getAttribute('height'), 100);
             const tag = (node.tagName || '').toLowerCase();
+            let points = null;
             if (tag === 'polygon' && node.getAttribute('points')) {
                 const bb = pointsBBox(node.getAttribute('points'));
                 if (bb) {
@@ -10329,6 +10517,7 @@
                     w = bb.width;
                     h = bb.height;
                 }
+                points = parsePolygonPoints(node.getAttribute('points'));
             }
             // If still missing dimensions, try getBBox
             if (!w || !h) {
@@ -10349,7 +10538,8 @@
                 id: id.toLowerCase(),
                 displayId: id,
                 type: 'shape',
-                shape: 'rect',
+                shape: points ? 'polygon' : (tag === 'ellipse' ? 'ellipse' : 'rect'),
+                points: points || undefined,
                 x,
                 y,
                 width: w,
@@ -10372,6 +10562,8 @@
             if (fontCandidates.size) {
                 coverBuilderState.fontFamilies = Array.from(fontCandidates);
             }
+            await applyCoverTextFromDialog();
+            pushCoverHistory();
         }
     }
 
