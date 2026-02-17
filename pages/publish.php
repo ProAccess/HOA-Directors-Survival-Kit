@@ -8214,7 +8214,7 @@
             if (yamlData.cover) {
                 coverBuilderState.outputPng = yamlData.cover.output_png || yamlData.cover.png || coverBuilderState.outputPng;
                 coverBuilderState.outputPath = yamlData.cover.output_path || coverBuilderState.outputPath;
-                coverBuilderState.elements = Array.isArray(yamlData.cover.elements) ? yamlData.cover.elements : coverBuilderState.elements;
+                coverBuilderState.elements = normalizeCoverElements(Array.isArray(yamlData.cover.elements) ? yamlData.cover.elements : coverBuilderState.elements);
             }
 
             console.log('✅ All publication properties saved successfully');
@@ -8255,6 +8255,32 @@
         aspectLocked: true,
         seededFromSvg: false
     };
+
+    function normalizeCoverElements(elements) {
+        if (!Array.isArray(elements)) return [];
+        return elements.map(el => {
+            const next = Object.assign({}, el);
+            next.visible = el && typeof el.visible === 'boolean' ? el.visible : true;
+            next.parentId = el && el.parentId ? el.parentId : null;
+            return next;
+        });
+    }
+
+    function buildCoverElementTree(elements) {
+        const byId = new Map();
+        elements.forEach(el => byId.set(el.id, Object.assign({}, el, { children: [] })));
+        const roots = [];
+        elements.forEach(el => {
+            const node = byId.get(el.id);
+            if (node && node.parentId && byId.has(node.parentId)) {
+                byId.get(node.parentId).children.push(node);
+            } else if (node) {
+                roots.push(node);
+            }
+        });
+        // preserve order by existing array order
+        return roots;
+    }
 
     function resetCoverHistory() {
         coverHistory = [];
@@ -8310,7 +8336,7 @@
         if (targetIndex < 0 || targetIndex >= coverHistory.length) return;
         coverHistoryIndex = targetIndex;
         const snap = coverHistory[coverHistoryIndex];
-        coverBuilderState.elements = JSON.parse(JSON.stringify(snap.elements || []));
+        coverBuilderState.elements = normalizeCoverElements(JSON.parse(JSON.stringify(snap.elements || [])));
         coverBuilderState.selectedIds = snap.selectedIds || [];
         coverBuilderState.selectedId = snap.selectedId || (snap.selectedIds ? snap.selectedIds[0] : '');
         coverBuilderState.background = snap.background || coverBuilderState.background || null;
@@ -8663,11 +8689,11 @@
                                             <button class="btn btn-light btn-sm" style="white-space:nowrap;" onclick="addCoverImageElement()">Add Image</button>
                                         </div>
                                         <div id="coverElementListRow" style="display:block; position:relative;">
-                                            <div id="coverElementSelectShell" style="border:1px solid #ced4da; border-radius:4px; overflow:hidden; position:relative; transition:max-height 0.15s ease;">
-                                                <select id="coverElementSelect" class="form-control form-control-sm" multiple size="6" onchange="selectCoverElement(this)" onclick="expandCoverElementList()" onfocus="expandCoverElementList()" style="border:0; box-shadow:none;">
-                                                </select>
-                                                <div id="coverElementSelectOverlay" onclick="toggleCoverElementList()" style="position:absolute; top:0; right:0; bottom:0; width:44px; display:flex; align-items:center; justify-content:center; pointer-events:auto; cursor:pointer; background:linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.9) 40%, #fff 100%); z-index:2;">
-                                                    <span aria-hidden="true" id="coverElementInlineChevron" style="font-size:42px; line-height:1;">▾</span>
+                                            <div id="coverElementTreeShell" style="border:1px solid #ced4da; border-radius:4px; overflow:hidden; position:relative; transition:max-height 0.15s ease;">
+                                                <div id="coverElementTree" style="max-height:200px; overflow:auto; padding:4px 40px 4px 4px; font-size:0.9em;">
+                                                </div>
+                                                <div id="coverElementSelectOverlay" onclick="toggleCoverElementList()" style="position:absolute; top:0; right:0; bottom:0; width:28px; display:flex; align-items:center; justify-content:center; pointer-events:auto; cursor:pointer; background:linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.9) 50%, #fff 100%); z-index:2;">
+                                                    <span aria-hidden="true" id="coverElementInlineChevron" style="font-size:24px; line-height:1;">▾</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -8875,7 +8901,7 @@
         if (fullYamlObjectForModal && fullYamlObjectForModal.cover) {
             coverBuilderState.outputPng = fullYamlObjectForModal.cover.output_png || fullYamlObjectForModal.cover.png || '';
             coverBuilderState.outputPath = fullYamlObjectForModal.cover.output_path || '';
-            coverBuilderState.elements = Array.isArray(fullYamlObjectForModal.cover.elements) ? fullYamlObjectForModal.cover.elements : [];
+            coverBuilderState.elements = normalizeCoverElements(Array.isArray(fullYamlObjectForModal.cover.elements) ? fullYamlObjectForModal.cover.elements : []);
         } else {
             coverBuilderState.outputPng = '';
             coverBuilderState.outputPath = '';
@@ -9812,6 +9838,7 @@
             }
         }
         updateCoverElementField('color', targetVal);
+        renderCoverColorSwatches();
     }
 
     function clearCoverSelection() {
@@ -10206,7 +10233,7 @@
         const aspect = bg.width && bg.height ? `${bg.width}/${bg.height}` : '8.5/11';
         container.style.aspectRatio = aspect;
         const elements = Array.isArray(coverBuilderState.elements) ? coverBuilderState.elements : [];
-        const renderOrdered = [...elements].sort((a, b) => (a.z || 0) - (b.z || 0));
+        const renderOrdered = [...elements].filter(el => el.visible !== false).sort((a, b) => (a.z || 0) - (b.z || 0));
         const svgShapes = renderOrdered.map(renderCoverElementSvg).join('');
         container.innerHTML = `
             <div style="position:relative; width:100%; height:100%;">
@@ -10220,22 +10247,54 @@
     }
 
     function renderCoverElementList() {
-        const select = document.getElementById('coverElementSelect');
-        if (!select) return;
+        const treeContainer = document.getElementById('coverElementTree');
+        if (!treeContainer) return;
+        coverBuilderState.elements = normalizeCoverElements(coverBuilderState.elements || []);
         const elements = Array.isArray(coverBuilderState.elements) ? coverBuilderState.elements : [];
         updateCoverZFromOrder(elements);
-        const options = elements.map(el => `<option value="${el.id}">${el.displayId || el.id || el.type}</option>`).join('');
-        select.innerHTML = options;
         if (!Array.isArray(coverBuilderState.selectedIds)) {
             coverBuilderState.selectedIds = [];
         }
         if (!coverBuilderState.selectedIds.length && elements.length) {
             coverBuilderState.selectedIds = [elements[0].id];
         }
-        Array.from(select.options).forEach(opt => {
-            opt.selected = coverBuilderState.selectedIds.includes(opt.value);
-        });
         coverBuilderState.selectedId = coverBuilderState.selectedIds[0] || '';
+        const selectedSet = new Set(coverBuilderState.selectedIds);
+        const tree = buildCoverElementTree(elements);
+
+        const renderNode = (node, depth = 0) => {
+            const isSelected = selectedSet.has(node.id);
+            const eye = node.visible === false ? '👁' : '👁';
+            const eyeOpacity = node.visible === false ? 0.45 : 1;
+            const indent = depth * 14;
+            const rowBg = isSelected ? '#eef2ff' : 'transparent';
+            const rowBorder = isSelected ? '1px solid #cdd7ff' : '1px solid transparent';
+            const label = node.displayId || node.id || node.type || 'element';
+            const typeBadge = node.type ? `<span style="font-size:0.75em; color:#666;">${node.type}</span>` : '';
+            const childHtml = (node.children || []).map(child => renderNode(child, depth + 1)).join('');
+            return `
+                <div class="cover-tree-row" data-id="${node.id}" onclick="selectCoverElementById('${node.id}', event)" style="display:flex; align-items:center; gap:6px; padding:4px 6px; margin:1px 0; cursor:pointer; background:${rowBg}; border-radius:4px; border:${rowBorder};">
+                    <button type="button" aria-label="Toggle visibility" onclick="return handleCoverVisibilityClick(event, '${node.id}')" class="btn btn-light btn-sm" style="width:26px; height:22px; padding:0; min-width:0; line-height:1;">
+                        <span style="opacity:${eyeOpacity}; display:inline-block; transform: translateY(-1px);">${eye}</span>
+                    </button>
+                    <div style="flex:1; display:flex; align-items:center; gap:6px; margin-left:${indent}px;">
+                        <span style="font-weight:${isSelected ? '600' : '500'}; color:#333;">${label}</span>
+                        ${typeBadge}
+                    </div>
+                    <button type="button" aria-label="Delete element" onclick="return handleCoverDeleteClick(event, '${node.id}')" class="btn btn-light btn-sm" style="width:18px; height:18px; padding:0; min-width:0; line-height:1; margin-left:auto; font-size:12px; display:flex; align-items:center; justify-content:center;">
+                        🗑
+                    </button>
+                </div>
+                ${childHtml}
+            `;
+        };
+
+        if (!tree.length) {
+            treeContainer.innerHTML = '<div style="color:#777; padding:4px 0;">No elements loaded.</div>';
+        } else {
+            treeContainer.innerHTML = tree.map(n => renderNode(n, 0)).join('');
+        }
+
         syncCoverElementControls();
         updateAspectLockUI();
         applyCoverElementListCollapseState();
@@ -10257,24 +10316,18 @@
 
     function applyCoverElementListCollapseState() {
         const block = document.getElementById('coverElementListRow');
-        const select = document.getElementById('coverElementSelect');
-        const shell = document.getElementById('coverElementSelectShell');
+        const treeShell = document.getElementById('coverElementTreeShell');
+        const tree = document.getElementById('coverElementTree');
         const inlineChevron = document.getElementById('coverElementInlineChevron');
-        if (!block || !select || !shell) return;
+        if (!block || !treeShell || !tree) return;
         if (coverElementListCollapsed) {
-            shell.style.maxHeight = '46px';
-            select.size = 1;
-            select.style.overflow = 'hidden';
-            select.style.height = '44px';
-            select.style.paddingRight = '44px';
+            treeShell.style.maxHeight = '46px';
+            tree.style.maxHeight = '44px';
             block.style.display = 'block';
             if (inlineChevron) inlineChevron.textContent = '▾';
         } else {
-            shell.style.maxHeight = '200px';
-            select.size = 6;
-            select.style.overflow = 'auto';
-            select.style.height = '';
-            select.style.paddingRight = '';
+            treeShell.style.maxHeight = '220px';
+            tree.style.maxHeight = '200px';
             block.style.display = 'block';
             if (inlineChevron) inlineChevron.textContent = '▴';
         }
@@ -10311,15 +10364,100 @@
     }
 
     function selectCoverElement(selectEl) {
+        // Backward compatibility: allow string id or event target
         if (!selectEl) return;
+        if (typeof selectEl === 'string') {
+            selectCoverElementById(selectEl);
+            return;
+        }
         const ids = Array.from(selectEl.selectedOptions || []).map(o => o.value).filter(Boolean);
         if (!ids.length && selectEl.value) ids.push(selectEl.value);
+        selectCoverElementById(ids[0] || '', null, ids);
+    }
+
+    function selectCoverElementById(id, evt = null, multiIds = null) {
+        if (!id) return;
+        if (evt) evt.stopPropagation();
+        const ids = Array.isArray(multiIds) && multiIds.length ? multiIds : [id];
         coverBuilderState.selectedIds = ids;
         coverBuilderState.selectedId = ids[0] || '';
         syncCoverElementControls();
         if (coverBuilderState.background) {
             renderCoverOverlay(coverBuilderState.background);
         }
+        renderCoverElementList();
+        renderCoverColorSwatches();
+    }
+
+    function toggleCoverElementVisibility(id, evt) {
+        if (evt) {
+            evt.stopPropagation();
+            evt.preventDefault();
+        }
+        if (!id) return;
+        const el = coverBuilderState.elements.find(e => e.id === id);
+        if (!el) return;
+        pushCoverHistory();
+        const currentVisible = !((el.visible === false) || (el.visible === 'false') || (el.visible === 0) || (el.visible === '0'));
+        const nextVisible = !currentVisible;
+        console.log('cover toggle visibility', { id, currentVisible, nextVisible, before: el.visible });
+        const idLower = (id || '').toLowerCase();
+        coverBuilderState.elements = coverBuilderState.elements.map(e => {
+            if ((e.id || '').toLowerCase() === idLower) {
+                return Object.assign({}, e, { visible: nextVisible });
+            }
+            return e;
+        });
+        renderCoverElementList();
+        if (coverBuilderState.background) {
+            renderCoverOverlay(coverBuilderState.background);
+        }
+        renderCoverColorSwatches();
+        pushCoverHistory();
+        return false;
+    }
+
+    function handleCoverVisibilityClick(evt, id) {
+        console.log('cover visibility click', { id, target: evt?.target?.className });
+        return toggleCoverElementVisibility(id, evt);
+    }
+
+    function deleteCoverElementById(id) {
+        if (!id) return;
+        const toRemove = new Set();
+        const walk = (targetId) => {
+            toRemove.add(targetId.toLowerCase());
+            (coverBuilderState.elements || []).forEach(el => {
+                if ((el.parentId || '').toLowerCase() === targetId.toLowerCase()) {
+                    walk(el.id);
+                }
+            });
+        };
+        walk(id);
+        coverBuilderState.elements = (coverBuilderState.elements || []).filter(el => !toRemove.has((el.id || '').toLowerCase()));
+        // Clean selection
+        coverBuilderState.selectedIds = (coverBuilderState.selectedIds || []).filter(sel => !toRemove.has((sel || '').toLowerCase()));
+        if (coverBuilderState.selectedIds.length === 0 && coverBuilderState.elements.length) {
+            coverBuilderState.selectedIds = [coverBuilderState.elements[0].id];
+        }
+        coverBuilderState.selectedId = coverBuilderState.selectedIds[0] || '';
+    }
+
+    function handleCoverDeleteClick(evt, id) {
+        if (evt) {
+            evt.stopPropagation();
+            evt.preventDefault();
+        }
+        if (!id) return false;
+        pushCoverHistory();
+        deleteCoverElementById(id);
+        renderCoverElementList();
+        if (coverBuilderState.background) {
+            renderCoverOverlay(coverBuilderState.background);
+        }
+        renderCoverColorSwatches();
+        pushCoverHistory();
+        return false;
     }
 
     function syncCoverElementControls() {
@@ -10539,6 +10677,63 @@
 
     async function seedElementsFromSvg(svgDoc, viewW, viewH) {
         if (!svgDoc) return;
+        const existingIds = new Set();
+        const autoCounters = {
+            group: 1,
+            text: 1,
+            image: 1,
+            shape: 1,
+            clip: 1
+        };
+        const ensureId = (typeHint, rawId) => {
+            let base = (rawId || '').trim();
+            if (!base) {
+                base = `${typeHint || 'element'}_${autoCounters[typeHint] || 1}`;
+                autoCounters[typeHint] = (autoCounters[typeHint] || 1) + 1;
+            }
+            let finalId = base;
+            let bump = 1;
+            while (existingIds.has(finalId.toLowerCase())) {
+                finalId = `${base}_${bump++}`;
+            }
+            return finalId;
+        };
+        const nodeVisible = (node) => {
+            const disp = (node.getAttribute('display') || '').toLowerCase();
+            const vis = (node.getAttribute('visibility') || '').toLowerCase();
+            const op = parseFloat(node.getAttribute('opacity'));
+            if (disp === 'none' || vis === 'hidden') return false;
+            if (Number.isFinite(op) && op === 0) return false;
+            return true;
+        };
+        const findParentId = (node) => {
+            let p = node ? node.parentNode : null;
+            while (p && p.nodeType === 1) {
+                const pid = p.getAttribute && p.getAttribute('id');
+                if (pid) return pid.toLowerCase();
+                p = p.parentNode;
+            }
+            return null;
+        };
+        const idPrefixType = (id) => {
+            if (!id) return null;
+            const low = id.toLowerCase();
+            if (low.startsWith('group_')) return 'group';
+            if (low.startsWith('text_')) return 'text';
+            if (low.startsWith('photo_') || low.startsWith('image_')) return 'image';
+            if (low.startsWith('clip_')) return 'clip';
+            if (low.startsWith('element_')) return 'shape';
+            return null;
+        };
+        const tagType = (tag) => {
+            const t = (tag || '').toLowerCase();
+            if (t === 'g') return 'group';
+            if (t === 'text') return 'text';
+            if (t === 'image') return 'image';
+            if (t === 'clippath') return 'clip';
+            if (['rect', 'ellipse', 'polygon', 'path'].includes(t)) return 'shape';
+            return null;
+        };
         // Minimal CSS parser for class styles in <style> blocks
         const styleMap = (() => {
             const map = {};
@@ -10556,6 +10751,7 @@
                         const key = k.toLowerCase();
                         if (key === 'fill') props.fill = v;
                         if (key === 'opacity') props.opacity = parseFloat(v);
+                        if (key === 'fill-opacity') props.fillOpacity = parseFloat(v);
                         if (key === 'font-size') props.fontSize = parseFloat(v);
                         if (key === 'font-family') props.fontFamily = v.replace(/['"]/g, '');
                         if (key === 'font-style') props.fontStyle = v;
@@ -10571,11 +10767,40 @@
             const cls = (node.getAttribute('class') || '').split(/\s+/).filter(Boolean);
             return cls.reduce((acc, c) => Object.assign(acc, styleMap[c] || {}), {});
         };
+        const inlineStyle = (node) => {
+            const styleTxt = (node && node.getAttribute('style')) || '';
+            if (!styleTxt) return {};
+            const out = {};
+            styleTxt.split(';').forEach(p => {
+                const [k, v] = p.split(':').map(s => s && s.trim());
+                if (!k || !v) return;
+                const key = k.toLowerCase();
+                if (key === 'fill') out.fill = v;
+                if (key === 'fill-opacity') out.fillOpacity = parseFloat(v);
+                if (key === 'opacity') out.opacity = parseFloat(v);
+                if (key === 'stroke') out.stroke = v;
+                if (key === 'stroke-width') out.strokeWidth = parseFloat(v);
+                if (key === 'font-size') out.fontSize = parseFloat(v);
+                if (key === 'font-family') out.fontFamily = v.replace(/['"]/g, '');
+                if (key === 'font-style') out.fontStyle = v;
+                if (key === 'font-weight') out.fontWeight = v;
+            });
+            return out;
+        };
+        const mergedStyle = (node) => Object.assign({}, classStyle(node), inlineStyle(node));
         const pickText = (id, fallbackId) => svgDoc.getElementById(id) || (fallbackId ? svgDoc.getElementById(fallbackId) : null);
         const allTexts = Array.from(svgDoc.querySelectorAll('text'));
         const toNum = (v, def = 0) => {
             const n = parseFloat(v);
             return Number.isFinite(n) ? n : def;
+        };
+        const getOpacity = (node, cls, fallback = 1) => {
+            const opAttr = toNum(node.getAttribute('opacity'), NaN);
+            const fillOpAttr = toNum(node.getAttribute('fill-opacity'), NaN);
+            const clsOp = Number.isFinite(cls.opacity) ? cls.opacity : NaN;
+            const clsFillOp = Number.isFinite(cls.fillOpacity) ? cls.fillOpacity : NaN;
+            const val = [opAttr, fillOpAttr, clsOp, clsFillOp].find(v => Number.isFinite(v));
+            return Number.isFinite(val) ? val : fallback;
         };
         const parseTransformOffset = (node) => {
             const t = (node.getAttribute('transform') || '').trim();
@@ -10616,22 +10841,48 @@
 
         const elems = [];
         let zCounter = 0;
+
+        // First, seed all groups so hierarchy parents exist before children attach
+        const seedAllGroups = () => {
+            const groups = Array.from(svgDoc.querySelectorAll('g'));
+            groups.forEach(g => {
+                const rawId = g.getAttribute('id') || '';
+                const nodeId = ensureId('group', rawId);
+                const nodeIdLower = nodeId.toLowerCase();
+                if (existingIds.has(nodeIdLower)) return;
+                const vis = nodeVisible(g);
+                const baseEl = {
+                    id: nodeIdLower,
+                    displayId: rawId || nodeId,
+                    type: 'group',
+                    parentId: findParentId(g),
+                    visible: vis,
+                    z: zCounter++
+                };
+                elems.push(baseEl);
+                existingIds.add(nodeIdLower);
+            });
+        };
+
+        seedAllGroups();
         const addText = (id, label, fillDefault, sizeDefault) => {
             const node = findTextNodeByIdOrLabel(id, label);
             if (!node) return;
+            const nodeId = ensureId('text', id);
             const {
                 tx,
                 ty
             } = parseTransformOffset(node);
-            const cls = classStyle(node);
+            const cls = mergedStyle(node);
             const fsAttr = toNum(node.getAttribute('font-size'), NaN);
-            const fsClass = Number.isFinite(cls.fontSize) ? cls.fontSize : NaN;
+            const fsInline = Number.isFinite(cls.fontSize) ? cls.fontSize : NaN;
+            const fsClass = Number.isFinite(classStyle(node).fontSize) ? classStyle(node).fontSize : NaN;
             let fs = Number.isFinite(fsAttr) ? fsAttr : (Number.isFinite(fsClass) ? fsClass : sizeDefault);
             const hasAttrX = node.hasAttribute('x');
             const hasAttrY = node.hasAttribute('y');
             let x = (hasAttrX ? toNum(node.getAttribute('x'), 180) : 180) + tx;
             let y = (hasAttrY ? toNum(node.getAttribute('y'), 180) : 180) + ty;
-            const fill = node.getAttribute('fill') || cls.fill || fillDefault;
+            const fill = inlineStyle(node).fill || node.getAttribute('fill') || cls.fill || fillDefault;
             // Use bbox when available to better position text; if no explicit y, add baseline offset
             try {
                 const bb = node.getBBox();
@@ -10652,15 +10903,16 @@
                 addFontFamilyCandidate(familyAttr);
             }
             const textEl = {
-                id: id.toLowerCase(),
+                id: nodeId.toLowerCase(),
                 displayId: label || id,
                 type: 'text',
+                parentId: findParentId(node),
                 x,
                 y,
                 width: viewW * 0.8,
                 height: fs * 1.2,
                 color: fill,
-                opacity: 1,
+                opacity: getOpacity(node, cls, 1),
                 font: {
                     size: fs,
                     weight: cls.fontWeight || 'normal',
@@ -10672,6 +10924,7 @@
             };
             ensureCoverElementBases(textEl);
             elems.push(textEl);
+            existingIds.add(textEl.id);
         };
         // Use empty default fills so dialog accent recoloring can apply when no explicit fill is present
         addText('Title', 'Title', '', 36);
@@ -10709,6 +10962,7 @@
         const pushShape = (id, fallback) => {
             const node = svgDoc.getElementById(id) || (fallback ? svgDoc.getElementById(fallback) : null);
             if (!node) return;
+            const nodeId = ensureId('shape', id); // This line is unchanged
             const {
                 tx,
                 ty
@@ -10741,14 +10995,15 @@
                     }
                 } catch (_e) {}
             }
-            const cls = classStyle(node);
-            const fill = node.getAttribute('fill') || cls.fill || '#cccccc';
-            const opacity = toNum(node.getAttribute('opacity'), Number.isFinite(cls.opacity) ? cls.opacity : 1);
+            const cls = mergedStyle(node);
+            const fill = inlineStyle(node).fill || node.getAttribute('fill') || cls.fill || '#cccccc';
+            const opacity = getOpacity(node, cls, 1);
             const shapeEl = {
-                id: id.toLowerCase(),
+                id: nodeId.toLowerCase(),
                 displayId: id,
                 type: 'shape',
                 shape: points ? 'polygon' : (tag === 'ellipse' ? 'ellipse' : 'rect'),
+                parentId: findParentId(node),
                 points: points || undefined,
                 x,
                 y,
@@ -10760,13 +11015,171 @@
             };
             ensureCoverElementBases(shapeEl);
             elems.push(shapeEl);
+            existingIds.add(shapeEl.id);
         };
         pushShape('element_1', 'element_x5F_1');
         pushShape('element_2', 'element_x5F_2');
         pushShape('element_3', 'element_x5F_3');
 
+        // Generic traversal to capture remaining nodes (including groups) with hierarchy
+        const addGenericNode = (node, parentId = null) => {
+            if (!node || node.nodeType !== 1) return;
+            const tag = (node.tagName || '').toLowerCase();
+            const rawId = node.getAttribute('id') || '';
+            const typeFromTag = tagType(tag);
+            const typeFromPrefix = idPrefixType(rawId);
+            const resolvedType = typeFromTag || typeFromPrefix;
+            if (!resolvedType) return;
+            const nodeId = ensureId(resolvedType, rawId);
+            const nodeIdLower = nodeId.toLowerCase();
+            if (!existingIds.has(nodeIdLower)) {
+                const vis = nodeVisible(node);
+                const baseEl = {
+                    id: nodeIdLower,
+                    displayId: rawId || nodeId,
+                    type: resolvedType,
+                    parentId: parentId || findParentId(node),
+                    visible: vis,
+                    z: zCounter++
+                };
+                if (resolvedType === 'group') {
+                    elems.push(baseEl);
+                    existingIds.add(baseEl.id);
+                } else if (resolvedType === 'text') {
+                    // Fallback text: bbox-based sizing
+                    const { tx, ty } = parseTransformOffset(node);
+                    let x = toNum(node.getAttribute('x'), 0) + tx;
+                    let y = toNum(node.getAttribute('y'), 0) + ty;
+                    let w = viewW * 0.8;
+                    let h = 24;
+                    const cls = mergedStyle(node);
+                    let fs = toNum(node.getAttribute('font-size'), Number.isFinite(cls.fontSize) ? cls.fontSize : 24);
+                    try {
+                        const bb = node.getBBox();
+                        if (bb) {
+                            x = bb.x + tx;
+                            y = bb.y + ty;
+                            w = bb.width || w;
+                            h = bb.height || h;
+                            fs = Math.max(fs, bb.height || fs);
+                        }
+                    } catch (_e) {}
+                    const fill = inlineStyle(node).fill || node.getAttribute('fill') || cls.fill || '#000000';
+                    const text = (node.textContent || '').trim();
+                    const fam = normalizeFontFamilyName(node.getAttribute('font-family')) || normalizeFontFamilyName(cls.fontFamily) || '';
+                    const textEl = Object.assign(baseEl, {
+                        x,
+                        y,
+                        width: w,
+                        height: h || fs * 1.2,
+                        color: fill,
+                        opacity: getOpacity(node, cls, 1),
+                        font: {
+                            size: fs,
+                            weight: cls.fontWeight || 'normal',
+                            style: cls.fontStyle || 'normal',
+                            family: fam
+                        },
+                        text
+                    });
+                    ensureCoverElementBases(textEl);
+                    elems.push(textEl);
+                    existingIds.add(textEl.id);
+                } else if (resolvedType === 'image') {
+                    const { tx, ty } = parseTransformOffset(node);
+                    let x = toNum(node.getAttribute('x'), 0) + tx;
+                    let y = toNum(node.getAttribute('y'), 0) + ty;
+                    let w = toNum(node.getAttribute('width'), 100);
+                    let h = toNum(node.getAttribute('height'), 100);
+                    try {
+                        const bb = node.getBBox();
+                        if (bb) {
+                            if (!w) w = bb.width;
+                            if (!h) h = bb.height;
+                            if (!x) x = bb.x + tx;
+                            if (!y) y = bb.y + ty;
+                        }
+                    } catch (_e) {}
+                    const href = node.getAttribute('href') || node.getAttribute('xlink:href') || '';
+                    const imgEl = Object.assign(baseEl, {
+                        type: 'image',
+                        x,
+                        y,
+                        width: w,
+                        height: h,
+                        opacity: getOpacity(node, cls, 1),
+                        imagePath: href || '',
+                        baseWidth: w,
+                        baseHeight: h,
+                        scale: 1
+                    });
+                    ensureCoverElementBases(imgEl);
+                    elems.push(imgEl);
+                    existingIds.add(imgEl.id);
+                } else if (resolvedType === 'shape' || resolvedType === 'clip') {
+                    const { tx, ty } = parseTransformOffset(node);
+                    let x = toNum(node.getAttribute('x'), 0) + tx;
+                    let y = toNum(node.getAttribute('y'), 0) + ty;
+                    let w = toNum(node.getAttribute('width'), 100);
+                    let h = toNum(node.getAttribute('height'), 100);
+                    let points = null;
+                    if (tag === 'polygon' && node.getAttribute('points')) {
+                        const bb = (() => {
+                            const pairs = node.getAttribute('points').trim().split(/\s+/).map(p => p.split(/[\s,]/).filter(Boolean).map(Number)).filter(a => a.length === 2 && a.every(n => Number.isFinite(n)));
+                            if (!pairs.length) return null;
+                            const xs = pairs.map(p => p[0]);
+                            const ys = pairs.map(p => p[1]);
+                            return { x: Math.min(...xs), y: Math.min(...ys), width: Math.max(...xs) - Math.min(...xs), height: Math.max(...ys) - Math.min(...ys) };
+                        })();
+                        if (bb) {
+                            x = bb.x + tx;
+                            y = bb.y + ty;
+                            w = bb.width;
+                            h = bb.height;
+                        }
+                        points = node.getAttribute('points').trim().split(/\s+/).map(p => p.split(/[\s,]/).filter(Boolean).map(Number)).filter(a => a.length === 2 && a.every(n => Number.isFinite(n))).map(p => ({ x: p[0], y: p[1] }));
+                    }
+                    if (!w || !h) {
+                        try {
+                            const bb = node.getBBox();
+                            if (bb) {
+                                x = bb.x + tx;
+                                y = bb.y + ty;
+                                w = bb.width;
+                                h = bb.height;
+                            }
+                        } catch (_e) {}
+                    }
+                    const cls = mergedStyle(node);
+                    const fill = node.getAttribute('fill') || cls.fill || '#cccccc';
+                    const opacity = getOpacity(node, cls, 1);
+                    const shapeEl = Object.assign(baseEl, {
+                        type: resolvedType === 'clip' ? 'clip' : 'shape',
+                        shape: points ? 'polygon' : (tag === 'ellipse' ? 'ellipse' : (tag === 'path' ? 'path' : 'rect')),
+                        points: points || undefined,
+                        x,
+                        y,
+                        width: w,
+                        height: h,
+                        color: fill,
+                        opacity: opacity
+                    });
+                    ensureCoverElementBases(shapeEl);
+                    elems.push(shapeEl);
+                    existingIds.add(shapeEl.id);
+                }
+            }
+            // Ensure the parent id we pass is stable (the id we resolved for this node)
+            const nextParentId = nodeIdLower;
+            // Recurse children
+            Array.from(node.children || []).forEach(child => addGenericNode(child, nextParentId));
+        };
+
+        const svgRoot = svgDoc.documentElement;
+        Array.from(svgRoot.children || []).forEach(child => addGenericNode(child, null));
+
         if (elems.length) {
-            coverBuilderState.elements = elems;
+            coverBuilderState.elements = normalizeCoverElements(elems);
             coverBuilderState.selectedIds = [elems[0].id];
             coverBuilderState.selectedId = elems[0].id;
             if (fontCandidates.size) {
@@ -10815,7 +11228,8 @@
             imagePath: '',
             baseWidth: 400,
             baseHeight: 300,
-            scale: 1
+            scale: 1,
+            visible: true
         };
         coverBuilderState.elements.push(newEl);
         coverBuilderState.selectedIds = [id];
@@ -11155,7 +11569,7 @@
         const tplSourceUrl = (coverBuilderState.background && coverBuilderState.background.sourceUrl) || currentCoverTemplate;
         const tpl = parseCoverTemplateLocation(tplSourceUrl);
         const elements = coverBuilderState.elements && coverBuilderState.elements.length ? coverBuilderState.elements : buildCoverElementsFromDialog();
-        coverBuilderState.elements = elements;
+        coverBuilderState.elements = normalizeCoverElements(elements);
         const payload = {
             template_source: tpl.source,
             template_name: tpl.name,
