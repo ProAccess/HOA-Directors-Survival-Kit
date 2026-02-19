@@ -8268,7 +8268,9 @@
 
     function buildCoverElementTree(elements) {
         const byId = new Map();
-        elements.forEach(el => byId.set(el.id, Object.assign({}, el, { children: [] })));
+        elements.forEach(el => byId.set(el.id, Object.assign({}, el, {
+            children: []
+        })));
         const roots = [];
         elements.forEach(el => {
             const node = byId.get(el.id);
@@ -8637,7 +8639,7 @@
                 <hr style="margin: 20px 0;">
                 <div style="display: flex; flex-direction: column; gap: 15px; margin-bottom: 15px;">
                     <div>
-                        <label for="modal_accentColor" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Accent Color:</label>
+                        <label for="modal_accentColor" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Accent Color <span style="margin-left:10px; color:#888; font-weight:400;">(For title, headings and cover accents)</span></label>
                            <input type="color" id="modal_accentColor"
                                style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;"
                                data-toggle="tooltip"
@@ -8881,6 +8883,12 @@
                 console.log(`📝 Set ${mapping.modalId} = "${yamlData[mapping.yamlKey]}"`);
             }
         });
+
+        // Ensure accent color input is initialized (use saved value or default)
+        const accentEl = document.getElementById('modal_accentColor');
+        if (accentEl && (!accentEl.value || accentEl.value.trim() === '')) {
+            accentEl.value = yamlData.accent_color || ACCENT_DEFAULT;
+        }
 
         // Cover template (stored separately, not a simple text field). Use last saved as fallback.
         currentCoverTemplate = (
@@ -10008,6 +10016,8 @@
         const w = Number(el.width) || 0;
         const h = Number(el.height) || 0;
         const color = el.color || '#000000';
+        const fill = el.fill || color;
+        const stroke = el.stroke || 'none';
         const opacity = el.opacity !== undefined ? el.opacity : 1;
         const isSelected = Array.isArray(coverBuilderState.selectedIds) ? coverBuilderState.selectedIds.includes(el.id) : coverBuilderState.selectedId === el.id;
         const selStroke = isSelected ? 'stroke="#007bff" stroke-width="2"' : '';
@@ -10031,18 +10041,29 @@
             </foreignObject>${handles}</g>`;
         }
         if (el.type === 'image' && el.imagePath) {
-            return `<g ${drag} ${click} cursor="move">${outline}<image href="${el.imagePath}" x="${x}" y="${y}" width="${w}" height="${h}" opacity="${opacity}" ${selStroke}></image>${handles}</g>`;
+            const href = el.tintedImagePath || el.imagePath;
+            maybeTintSvgImage(el, color, opacity);
+            return `<g ${drag} ${click} cursor="move">${outline}<image href="${href}" x="${x}" y="${y}" width="${w}" height="${h}" opacity="${opacity}" ${selStroke}></image>${handles}</g>`;
         }
         if (el.type === 'shape') {
             const kind = el.shape || 'rect';
             if (kind === 'ellipse') {
-                return `<g ${drag} ${click} cursor="move">${outline}<ellipse cx="${x + w/2}" cy="${y + h/2}" rx="${w/2}" ry="${h/2}" fill="${color}" fill-opacity="${opacity}" ${selStroke}></ellipse>${handles}</g>`;
+                return `<g ${drag} ${click} cursor="move">${outline}<ellipse cx="${x + w/2}" cy="${y + h/2}" rx="${w/2}" ry="${h/2}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" style="fill:${fill};fill-opacity:${opacity};stroke:${stroke};" ${selStroke}></ellipse>${handles}</g>`;
             }
             if (kind === 'polygon' && Array.isArray(el.points)) {
                 const pts = el.points.map(p => `${p.x},${p.y}`).join(' ');
-                return `<g ${drag} ${click} cursor="move">${outline}<polygon points="${pts}" fill="${color}" fill-opacity="${opacity}" ${selStroke}></polygon>${handles}</g>`;
+                return `<g ${drag} ${click} cursor="move">${outline}<polygon points="${pts}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" style="fill:${fill};fill-opacity:${opacity};stroke:${stroke};" ${selStroke}></polygon>${handles}</g>`;
             }
-            return `<g ${drag} ${click} cursor="move">${outline}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${color}" fill-opacity="${opacity}" ${selStroke}></rect>${handles}</g>`;
+            if (kind === 'path' && el.pathData) {
+                const viewW = Number(el.pathViewW) || Number(el.baseWidth) || w || 1;
+                const viewH = Number(el.pathViewH) || Number(el.baseHeight) || h || 1;
+                const targetW = w || Number(el.baseWidth) || viewW;
+                const targetH = h || Number(el.baseHeight) || viewH;
+                const scaleX = targetW / viewW;
+                const scaleY = targetH / viewH;
+                return `<g ${drag} ${click} cursor="move">${outline}<g transform="translate(${x},${y}) scale(${scaleX},${scaleY})"><path d="${el.pathData}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" style="fill:${fill};fill-opacity:${opacity};stroke:${stroke};" ${selStroke}></path></g>${handles}</g>`;
+            }
+            return `<g ${drag} ${click} cursor="move">${outline}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" style="fill:${fill};fill-opacity:${opacity};stroke:${stroke};" ${selStroke}></rect>${handles}</g>`;
         }
         return '';
     }
@@ -10097,8 +10118,8 @@
         coverDragState.startY = pos.y;
         coverDragState.origX = Number(el.x) || 0;
         coverDragState.origY = Number(el.y) || 0;
-        coverDragState.origW = Number(el.width) || 0;
-        coverDragState.origH = Number(el.height) || 0;
+        coverDragState.origW = Number(el.width) || Number(el.baseWidth) || Number(el.pathViewW) || 0;
+        coverDragState.origH = Number(el.height) || Number(el.baseHeight) || Number(el.pathViewH) || 0;
         coverDragState.origPoints = Array.isArray(el.points) ? el.points.map(p => ({
             x: Number(p.x) || 0,
             y: Number(p.y) || 0
@@ -10151,8 +10172,21 @@
                     targetScale = (sx !== null ? sx : (sy !== null ? sy : 1));
                 }
                 targetScale = Math.max(0.05, targetScale);
+
+                // Preserve aspect using best-known ratios
+                const ratio = (() => {
+                    if (Number.isFinite(el.aspectRatio) && el.aspectRatio > 0) return el.aspectRatio;
+                    const bw = Number(el.baseWidth) || Number(el.pathViewW) || baseW;
+                    const bh = Number(el.baseHeight) || Number(el.pathViewH) || baseH;
+                    if (bw && bh) return bh / bw;
+                    return baseH && baseW ? baseH / baseW : 1;
+                })();
+
                 newW = Math.max(10, baseW * targetScale);
                 newH = Math.max(10, baseH * targetScale);
+                if (Number.isFinite(ratio) && ratio > 0) {
+                    newH = newW * ratio;
+                }
                 if (mode.includes('w')) {
                     newX = coverDragState.origX + (coverDragState.origW - newW);
                 }
@@ -10400,11 +10434,18 @@
         pushCoverHistory();
         const currentVisible = !((el.visible === false) || (el.visible === 'false') || (el.visible === 0) || (el.visible === '0'));
         const nextVisible = !currentVisible;
-        console.log('cover toggle visibility', { id, currentVisible, nextVisible, before: el.visible });
+        console.log('cover toggle visibility', {
+            id,
+            currentVisible,
+            nextVisible,
+            before: el.visible
+        });
         const idLower = (id || '').toLowerCase();
         coverBuilderState.elements = coverBuilderState.elements.map(e => {
             if ((e.id || '').toLowerCase() === idLower) {
-                return Object.assign({}, e, { visible: nextVisible });
+                return Object.assign({}, e, {
+                    visible: nextVisible
+                });
             }
             return e;
         });
@@ -10418,7 +10459,10 @@
     }
 
     function handleCoverVisibilityClick(evt, id) {
-        console.log('cover visibility click', { id, target: evt?.target?.className });
+        console.log('cover visibility click', {
+            id,
+            target: evt?.target?.className
+        });
         return toggleCoverElementVisibility(id, evt);
     }
 
@@ -10528,6 +10572,23 @@
                 el.baseHeight = el.baseHeight || bb.height || 1;
             }
         }
+        if (el.shape === 'path') {
+            if (!Number.isFinite(el.baseWidth) || el.baseWidth <= 0) {
+                el.baseWidth = Number(el.pathViewW) || Number(el.width) || 1;
+            }
+            if (!Number.isFinite(el.baseHeight) || el.baseHeight <= 0) {
+                el.baseHeight = Number(el.pathViewH) || Number(el.height) || 1;
+            }
+            if (!Number.isFinite(el.width) || el.width <= 0) {
+                el.width = el.baseWidth;
+            }
+            if (!Number.isFinite(el.height) || el.height <= 0) {
+                el.height = el.baseHeight;
+            }
+            if (!Number.isFinite(el.aspectRatio) || el.aspectRatio <= 0) {
+                el.aspectRatio = el.baseWidth ? (el.baseHeight / el.baseWidth) : null;
+            }
+        }
         if (!Number.isFinite(el.scale) || el.scale <= 0) {
             const bw = el.baseWidth || 1;
             el.scale = (Number(el.width) || bw) / bw;
@@ -10626,7 +10687,11 @@
             } else if (field === 'imagePath') {
                 el.imagePath = value;
             } else if (field === 'color') {
-                el.color = value || '#000000';
+                const next = value || '#000000';
+                el.color = next;
+                el.fill = next;
+                el.stroke = el.stroke === undefined ? 'none' : el.stroke;
+                console.log('cover element color set', { id: el.id, type: el.type, shape: el.shape, fill: el.fill, stroke: el.stroke, pathDataLen: (el.pathData || '').length });
             } else if (field === 'width') {
                 const newW = Math.max(1, parseFloat(value) || 0);
                 const forceFree = el.type === 'text';
@@ -10673,6 +10738,58 @@
         });
         if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
         pushCoverHistory();
+    }
+
+    const tintedSvgCache = new Map();
+
+    function maybeTintSvgImage(el, color, opacity) {
+        if (!el || !el.imagePath || !el.imagePath.toLowerCase().endsWith('.svg')) return;
+        const key = `${el.imagePath}__${color}__${opacity}`;
+        if (tintedSvgCache.has(key)) {
+            const cached = tintedSvgCache.get(key);
+            if (cached && cached !== el.tintedImagePath) {
+                el.tintedImagePath = cached;
+                if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+            }
+            return;
+        }
+        // async fetch and tint
+        fetch(el.imagePath, { credentials: 'same-origin' }).then(resp => resp.text()).then(txt => {
+            // Replace fills and class fills with chosen color
+            let patched = txt;
+            const hex = (color || '').trim();
+            if (hex) {
+                patched = patched.replace(/fill\s*:\s*#[0-9a-fA-F]{3,8}/g, `fill:${hex}`);
+                patched = patched.replace(/fill\s*=\s*"#[0-9a-fA-F]{3,8}"/g, `fill="${hex}"`);
+                patched = patched.replace(/fill\s*=\s*'#[0-9a-fA-F]{3,8}'/g, `fill='${hex}'`);
+                // For paths lacking fill, inject via style on path elements
+                patched = patched.replace(/<path([^>]*?)(?=>)/g, (m, attrs) => {
+                    if (/fill\s*=/.test(attrs)) return `<path${attrs}`;
+                    const styleMatch = attrs.match(/style\s*=\s*"([^"]*)"/);
+                    if (styleMatch) {
+                        const newStyle = `${styleMatch[1]};fill:${hex};`;
+                        return `<path${attrs.replace(styleMatch[0], `style="${newStyle}"`)}>`;
+                    }
+                    return `<path${attrs} style="fill:${hex};">`;
+                });
+            }
+            // Apply opacity if provided
+            if (opacity !== undefined) {
+                const op = Number(opacity);
+                if (Number.isFinite(op)) {
+                    patched = patched.replace(/fill-opacity\s*:\s*[0-9.]+/g, `fill-opacity:${op}`);
+                    patched = patched.replace(/fill-opacity\s*=\s*"[0-9.]+"/g, `fill-opacity="${op}"`);
+                    patched = patched.replace(/fill-opacity\s*=\s*'[0-9.]+'/g, `fill-opacity='${op}'`);
+                }
+            }
+            const blob = new Blob([patched], { type: 'image/svg+xml' });
+            const url = URL.createObjectURL(blob);
+            tintedSvgCache.set(key, url);
+            el.tintedImagePath = url;
+            if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+        }).catch(() => {
+            tintedSvgCache.set(key, el.imagePath);
+        });
     }
 
     async function seedElementsFromSvg(svgDoc, viewW, viewH) {
@@ -10973,6 +11090,7 @@
             let h = toNum(node.getAttribute('height'), 100);
             const tag = (node.tagName || '').toLowerCase();
             let points = null;
+            let pathData = '';
             if (tag === 'polygon' && node.getAttribute('points')) {
                 const bb = pointsBBox(node.getAttribute('points'));
                 if (bb) {
@@ -10982,6 +11100,19 @@
                     h = bb.height;
                 }
                 points = parsePolygonPoints(node.getAttribute('points'));
+            }
+            if (tag === 'path') {
+                pathData = node.getAttribute('d') || '';
+                // best-effort bbox for path
+                try {
+                    const bb = node.getBBox();
+                    if (bb) {
+                        x = bb.x + tx;
+                        y = bb.y + ty;
+                        w = bb.width;
+                        h = bb.height;
+                    }
+                } catch (_e) {}
             }
             // If still missing dimensions, try getBBox
             if (!w || !h) {
@@ -11002,9 +11133,10 @@
                 id: nodeId.toLowerCase(),
                 displayId: id,
                 type: 'shape',
-                shape: points ? 'polygon' : (tag === 'ellipse' ? 'ellipse' : 'rect'),
+                shape: points ? 'polygon' : (tag === 'ellipse' ? 'ellipse' : (tag === 'path' ? 'path' : 'rect')),
                 parentId: findParentId(node),
                 points: points || undefined,
+                pathData: pathData || undefined,
                 x,
                 y,
                 width: w,
@@ -11047,7 +11179,10 @@
                     existingIds.add(baseEl.id);
                 } else if (resolvedType === 'text') {
                     // Fallback text: bbox-based sizing
-                    const { tx, ty } = parseTransformOffset(node);
+                    const {
+                        tx,
+                        ty
+                    } = parseTransformOffset(node);
                     let x = toNum(node.getAttribute('x'), 0) + tx;
                     let y = toNum(node.getAttribute('y'), 0) + ty;
                     let w = viewW * 0.8;
@@ -11086,7 +11221,10 @@
                     elems.push(textEl);
                     existingIds.add(textEl.id);
                 } else if (resolvedType === 'image') {
-                    const { tx, ty } = parseTransformOffset(node);
+                    const {
+                        tx,
+                        ty
+                    } = parseTransformOffset(node);
                     let x = toNum(node.getAttribute('x'), 0) + tx;
                     let y = toNum(node.getAttribute('y'), 0) + ty;
                     let w = toNum(node.getAttribute('width'), 100);
@@ -11117,19 +11255,28 @@
                     elems.push(imgEl);
                     existingIds.add(imgEl.id);
                 } else if (resolvedType === 'shape' || resolvedType === 'clip') {
-                    const { tx, ty } = parseTransformOffset(node);
+                    const {
+                        tx,
+                        ty
+                    } = parseTransformOffset(node);
                     let x = toNum(node.getAttribute('x'), 0) + tx;
                     let y = toNum(node.getAttribute('y'), 0) + ty;
                     let w = toNum(node.getAttribute('width'), 100);
                     let h = toNum(node.getAttribute('height'), 100);
                     let points = null;
+                    let pathData = '';
                     if (tag === 'polygon' && node.getAttribute('points')) {
                         const bb = (() => {
                             const pairs = node.getAttribute('points').trim().split(/\s+/).map(p => p.split(/[\s,]/).filter(Boolean).map(Number)).filter(a => a.length === 2 && a.every(n => Number.isFinite(n)));
                             if (!pairs.length) return null;
                             const xs = pairs.map(p => p[0]);
                             const ys = pairs.map(p => p[1]);
-                            return { x: Math.min(...xs), y: Math.min(...ys), width: Math.max(...xs) - Math.min(...xs), height: Math.max(...ys) - Math.min(...ys) };
+                            return {
+                                x: Math.min(...xs),
+                                y: Math.min(...ys),
+                                width: Math.max(...xs) - Math.min(...xs),
+                                height: Math.max(...ys) - Math.min(...ys)
+                            };
                         })();
                         if (bb) {
                             x = bb.x + tx;
@@ -11137,7 +11284,22 @@
                             w = bb.width;
                             h = bb.height;
                         }
-                        points = node.getAttribute('points').trim().split(/\s+/).map(p => p.split(/[\s,]/).filter(Boolean).map(Number)).filter(a => a.length === 2 && a.every(n => Number.isFinite(n))).map(p => ({ x: p[0], y: p[1] }));
+                        points = node.getAttribute('points').trim().split(/\s+/).map(p => p.split(/[\s,]/).filter(Boolean).map(Number)).filter(a => a.length === 2 && a.every(n => Number.isFinite(n))).map(p => ({
+                            x: p[0],
+                            y: p[1]
+                        }));
+                    }
+                    if (tag === 'path') {
+                        pathData = node.getAttribute('d') || '';
+                        try {
+                            const bb = node.getBBox();
+                            if (bb) {
+                                x = bb.x + tx;
+                                y = bb.y + ty;
+                                w = bb.width;
+                                h = bb.height;
+                            }
+                        } catch (_e) {}
                     }
                     if (!w || !h) {
                         try {
@@ -11157,6 +11319,7 @@
                         type: resolvedType === 'clip' ? 'clip' : 'shape',
                         shape: points ? 'polygon' : (tag === 'ellipse' ? 'ellipse' : (tag === 'path' ? 'path' : 'rect')),
                         points: points || undefined,
+                        pathData: pathData || undefined,
                         x,
                         y,
                         width: w,
@@ -11240,6 +11403,60 @@
         pushCoverHistory();
     }
 
+    async function convertSvgImageToShape(el, svgUrl) {
+        if (!el || !svgUrl || !svgUrl.toLowerCase().endsWith('.svg')) return false;
+        try {
+            const resp = await fetch(svgUrl, { credentials: 'same-origin' });
+            if (!resp.ok) return false;
+            const text = await resp.text();
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(text, 'image/svg+xml');
+            const pathNode = doc.querySelector('path');
+            if (!pathNode) return false;
+
+            // Clone into a live SVG to compute bbox
+            const tmpSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            tmpSvg.setAttribute('style', 'position:absolute; visibility:hidden; width:0; height:0;');
+            const imported = document.importNode(pathNode, true);
+            tmpSvg.appendChild(imported);
+            document.body.appendChild(tmpSvg);
+            let bb = null;
+            try {
+                bb = imported.getBBox();
+            } catch (_e) {}
+            document.body.removeChild(tmpSvg);
+
+            const d = imported.getAttribute('d') || pathNode.getAttribute('d') || '';
+            if (!d) return false;
+            const fillAttr = imported.getAttribute('fill') || pathNode.getAttribute('fill');
+            const fill = (fillAttr && fillAttr.toLowerCase() === 'none') ? '#1c75bc' : (fillAttr || '#1c75bc');
+            const vbParts = (doc.documentElement.getAttribute('viewBox') || '').split(/\s+/).map(Number);
+            const vbW = vbParts.length === 4 ? vbParts[2] : null;
+            const vbH = vbParts.length === 4 ? vbParts[3] : null;
+            const width = vbW || bb?.width || Number(el.width) || 100;
+            const height = vbH || bb?.height || Number(el.height) || 100;
+
+            el.type = 'shape';
+            el.shape = 'path';
+            el.pathData = d;
+            el.imagePath = '';
+            el.color = el.fill || fill || '#000000';
+            el.fill = el.color;
+            el.stroke = 'none';
+            el.width = width;
+            el.height = height;
+            el.pathViewW = vbW || bb?.width || width || 1;
+            el.pathViewH = vbH || bb?.height || height || 1;
+            el.aspectRatio = (el.pathViewW && el.pathViewH) ? (el.pathViewH / el.pathViewW) : (height && width ? (height / width) : null);
+            el.baseWidth = el.baseWidth && el.baseWidth > 0 ? el.baseWidth : el.pathViewW;
+            el.baseHeight = el.baseHeight && el.baseHeight > 0 ? el.baseHeight : el.pathViewH;
+            return true;
+        } catch (err) {
+            console.warn('convertSvgImageToShape failed', err);
+            return false;
+        }
+    }
+
     function openCoverImageBrowser(targetId) {
         if (!targetId) return;
         if (typeof showImageSelectionDialog !== 'function') {
@@ -11250,7 +11467,7 @@
         const assnId = (fields && fields.assn_ID && fields.assn_ID.value) ? fields.assn_ID.value : (typeof getAssnID === 'function' ? getAssnID() : '');
         const fileUtilsUrl = (window.HOA_CONFIG && window.HOA_CONFIG.url_path_file_utils) ? window.HOA_CONFIG.url_path_file_utils : '<?php echo $url_path_file_utils; ?>';
 
-        window.imagePickerOverride = ({
+        window.imagePickerOverride = async ({
             relativePath,
             fileName,
             absolutePath
@@ -11259,7 +11476,16 @@
             if (!el) return true;
             const absPath = absolutePath || relativePath;
             const href = `${fileUtilsUrl}?action=getFile&assn_ID=${encodeURIComponent(assnId)}&path=${encodeURIComponent(absPath)}`;
-            el.imagePath = href;
+            const lower = href.toLowerCase();
+            if (lower.endsWith('.svg')) {
+                const converted = await convertSvgImageToShape(el, href);
+                if (!converted) {
+                    // fallback to normal image if conversion fails
+                    el.imagePath = href;
+                }
+            } else {
+                el.imagePath = href;
+            }
             renderCoverOverlay(coverBuilderState.background);
             renderCoverElementList();
             pushCoverHistory();

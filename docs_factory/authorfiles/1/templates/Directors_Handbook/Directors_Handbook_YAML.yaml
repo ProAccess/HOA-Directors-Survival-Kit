@@ -106,92 +106,205 @@ accent_palette:
   accent-light: '#99e673'
   accent-lighter: '#d2f2c2'
   accent-lightest: '#eeffe6'
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited.svg
+cover_template: https://proaccess:8890/docs_factory/publications/cover_templates/cover-example-1.svg
 cover:
-  template: cover-example-1-edited-edited.svg
+  template: cover-example-1-edited.svg
   template_source: author
   elements:
+    - id: group_1
+      displayId: group_1
+      type: group
+      parentId: elements
+      visible: true
+      z: 10
+      baseWidth: 1
+      baseHeight: 1
+      scale: 1
+    - id: group_x5f_1
+      displayId: group_x5F_1
+      type: group
+      parentId: elements
+      visible: true
+      z: 9
+    - id: group_2
+      displayId: group_2
+      type: group
+      parentId: group_x5f_1
+      visible: true
+      z: 8
     - id: title
       displayId: Title
       type: text
-      x: 25.415936306865
-      'y': 60.9941591833925
+      parentId: elements
+      x: 65.1799
+      'y': 159.26579999999998
       width: 476.24
-      height: 36
-      color: '#669c35'
+      height: 28.799999999999997
+      color: '#5cac34'
       opacity: 1
       font:
-        size: 30
+        size: 24
         weight: normal
         style: normal
-        family: Calibri
-      text: Title
-      z: 6
+        family: Open Sans
+      text: Redwood Acres Directors Handbook
+      z: 7
+      baseWidth: 476.24
+      baseHeight: 28.799999999999997
+      scale: 1
+      visible: true
     - id: subtitle
       displayId: Subtitle
       type: text
+      parentId: elements
       x: 65.1799
-      'y': 195.0557
+      'y': 193.4362
       width: 476.24
-      height: 21.599999999999998
-      color: '#333333'
+      height: 19.2
+      color: '#5cac34'
       opacity: 1
       font:
-        size: 18
+        size: 16
         weight: normal
         style: normal
         family: Open Sans
-      text: Subtitle
-      z: 5
+      text: An orientation and guide for operating Redwood Acres
+      z: 6
+      baseWidth: 476.24
+      baseHeight: 19.2
+      scale: 1
+      visible: true
     - id: date
       displayId: Date
       type: text
-      x: 24.1844
-      'y': 734.4687
+      parentId: elements
+      x: 17.3882
+      'y': 732.8491
       width: 476.24
-      height: 16.8
+      height: 14.399999999999999
       color: '#FFFFFF'
       opacity: 1
       font:
-        size: 14
+        size: 12
         weight: normal
         style: normal
         family: Open Sans
-      text: Date
-      z: 4
+      text: November 18, 2025
+      z: 5
+      baseWidth: 476.24
+      baseHeight: 14.399999999999999
+      scale: 1
+      visible: true
     - id: element_1
       displayId: element_1
       type: shape
-      shape: rect
+      shape: polygon
+      parentId: elements
+      points:
+        - x: 152.9
+          'y': 720.2
+        - x: 65.2
+          'y': 841.9
+        - x: 326.5
+          'y': 841.9
       x: 65.2
       'y': 720.2
       width: 261.3
       height: 121.69999999999993
-      color: '#76ACD6'
+      color: '#99e673'
       opacity: 0.5
-      z: 3
+      z: 4
+      baseWidth: 261.3
+      baseHeight: 121.69999999999993
+      basePoints:
+        - x: 152.9
+          'y': 720.2
+        - x: 65.2
+          'y': 841.9
+        - x: 326.5
+          'y': 841.9
+      scale: 1
+      visible: true
     - id: element_2
       displayId: element_2
       type: shape
-      shape: rect
+      shape: polygon
+      parentId: elements
+      points:
+        - x: 0
+          'y': 612.9
+        - x: 0
+          'y': 841.9
+        - x: 65.2
+          'y': 841.9
+        - x: 152.9
+          'y': 720.2
       x: 0
       'y': 612.9
       width: 152.9
       height: 229
-      color: '#4991C9'
+      color: '#448026'
       opacity: 1
-      z: 2
+      z: 3
+      baseWidth: 152.9
+      baseHeight: 229
+      basePoints:
+        - x: 0
+          'y': 612.9
+        - x: 0
+          'y': 841.9
+        - x: 65.2
+          'y': 841.9
+        - x: 152.9
+          'y': 720.2
+      scale: 1
+      visible: true
     - id: element_3
       displayId: element_3
       type: shape
-      shape: rect
+      shape: polygon
+      parentId: group_x5f_1
+      points:
+        - x: 595.1
+          'y': 106.6
+        - x: 65.2
+          'y': 841.9
+        - x: 595.3
+          'y': 841.9
       x: 65.2
       'y': 106.6
       width: 530.0999999999999
       height: 735.3
-      color: '#EDF4F9'
+      color: '#eeffe6'
       opacity: 0.5
+      z: 2
+      baseWidth: 530.0999999999999
+      baseHeight: 735.3
+      basePoints:
+        - x: 595.1
+          'y': 106.6
+        - x: 65.2
+          'y': 841.9
+        - x: 595.3
+          'y': 841.9
+      scale: 1
+      visible: true
+    - id: image_1771455753055
+      displayId: image_1771455753055
+      type: image
+      x: 57.261097371900235
+      'y': 111.26313540319714
+      width: 400
+      height: 300
+      opacity: 1
       z: 1
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited-edited.svg
+      imagePath: https://proaccess:8890/docs_factory/utilities/file_functions.php?action=getFile&assn_ID=940437866123REDWOO&path=templates%2FDirectors_Handbook%2Fimages-md%2Fdivider-decoration__fill-264d80__stroke-none.svg
+      baseWidth: 400
+      baseHeight: 300
+      scale: 1
+      visible: true
+      parentId: null
+      color: '#5fb336'
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited.svg
 
 ---
