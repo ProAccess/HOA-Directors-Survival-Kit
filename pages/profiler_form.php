@@ -13362,7 +13362,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 dlg.setAttribute('tabindex', '0'); // Changed from -1 to 0 to allow programmatic focus
 
                 dlg.innerHTML = `
-            <div class="modal-dialog" style="overflow: auto; width: ${dialogWidth}; max-width: ${dialogMaxWidth}; min-width: 320px;">
+            <div class="modal-dialog" style="overflow: auto; width: ${dialogWidth}; max-width: ${dialogMaxWidth}; min-width: 800px;">
                 <div class="modal-content">
                     <div class="modal-header">
                         <h4 class="modal-title">${title}</h4>

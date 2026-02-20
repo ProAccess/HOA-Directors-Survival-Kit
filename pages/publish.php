@@ -8028,7 +8028,7 @@
                     title: `📝 Publication Properties - ${templateName.replace(/_/g, ' ')}`,
                     dialogMsg: modalContent,
                     modal: true,
-                    width: '800px',
+                    width: '90vw',
                     height: 'calc(100vh - 10px)',
                     buttons: [{
                             text: 'Cancel',
@@ -8253,7 +8253,8 @@
         elements: [],
         selectedIds: [],
         aspectLocked: true,
-        seededFromSvg: false
+        seededFromSvg: false,
+        colorMode: 'fill'
     };
 
     function normalizeCoverElements(elements) {
@@ -8297,7 +8298,8 @@
             background: coverBuilderState.background || null,
             aspectLocked: coverAspectLocked,
             currentCoverTemplate,
-            lastSavedCoverTemplate
+            lastSavedCoverTemplate,
+            colorMode: coverBuilderState.colorMode || 'fill'
         };
     }
 
@@ -8342,6 +8344,7 @@
         coverBuilderState.selectedIds = snap.selectedIds || [];
         coverBuilderState.selectedId = snap.selectedId || (snap.selectedIds ? snap.selectedIds[0] : '');
         coverBuilderState.background = snap.background || coverBuilderState.background || null;
+        coverBuilderState.colorMode = snap.colorMode || 'fill';
         coverAspectLocked = !!snap.aspectLocked;
         coverBuilderState.aspectLocked = coverAspectLocked;
         currentCoverTemplate = snap.currentCoverTemplate || currentCoverTemplate;
@@ -8350,6 +8353,7 @@
         if (coverBuilderState.background) {
             renderCoverOverlay(coverBuilderState.background);
         }
+        updateCoverColorModeUI();
         updateAspectLockUI();
         console.log('coverHistory: restore', {
             len: coverHistory.length,
@@ -8402,6 +8406,18 @@
                     redoCoverChange();
                 } else {
                     undoCoverChange();
+                }
+            }
+        }, true);
+
+        // Delete selected element with Delete key (avoid interfering with text inputs)
+        dlg.addEventListener('keydown', (evt) => {
+            const tag = (evt.target && evt.target.tagName || '').toLowerCase();
+            if (tag === 'input' || tag === 'textarea' || tag === 'select' || evt.target?.isContentEditable) return;
+            if (evt.key === 'Delete') {
+                const primaryId = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds[0] : coverBuilderState.selectedId;
+                if (primaryId) {
+                    handleCoverDeleteClick(evt, primaryId);
                 }
             }
         }, true);
@@ -8658,12 +8674,15 @@
                             <div class="accent-swatch" data-key="accent-lighter" data-label="accent-lighter" style="text-align:center; min-width:72px;"></div>
                             <div class="accent-swatch" data-key="accent-lightest" data-label="accent-lightest" style="text-align:center; min-width:72px;"></div>
                         </div>
+                        <hr style="margin:8px 0;">
                     </div>
                     <div>
                         <label style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Cover:</label>
+                        <small style="color:#666; display:block; margin-bottom:6px;">Covers are applied to PDF output today; future HTML/DOCX support is planned.</small>
                         <div id="modal_coverPickerContainer" style="display:none; margin-bottom:10px; border:1px solid #ddd; border-radius:6px; padding:10px; max-height:420px; overflow-y:auto; background:#fff;"></div>
+                        <hr style="margin:8px 0;">
                         <div style="display: flex; gap: 8px; margin-bottom: 8px;">
-                            <button id="modal_coverTemplateBtn" class="dialog-button" style="flex: 1; padding:5px 10px; font-size:14px;"
+                            <button id="modal_coverTemplateBtn" class="dialog-button" style="flex: 0 0 auto; padding:5px 10px; font-size:14px; min-width:120px;"
                                     onclick="openCoverTemplateBrowser()"
                                     title="Choose a PDF cover template (single-page)">
                                 Select Cover Template
@@ -8674,28 +8693,36 @@
                                 Clear
                             </button>
                         </div>
-                        <small style="color:#666; display:block; margin-top:6px;">Covers are applied to PDF output today; future HTML/DOCX support is planned.</small>
 
                         <div id="modal_coverBuilder" style="margin-top:14px; border:1px solid #ddd; border-radius:6px; padding:10px; background:#fff;">
                             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
                                 <div style="font-weight:600;">Cover Builder</div>
                             </div>
-                            <div style="display:grid; grid-template-columns: minmax(280px, 1fr) 1fr; gap:12px; align-items:start;">
+                            <div style="display:grid; grid-template-columns: 340px 1fr; gap:12px; align-items:start;">
                                 <div id="coverBuilderControls" style="border:1px dashed #ccc; border-radius:4px; padding:10px; background:#f9f9f9;">
                                     <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
                                         <div style="font-weight:600;">Element Controls</div>
                                     </div>
                                     <div style="display:flex; flex-direction:column; gap:8px; font-size:0.85em; color:#555;">
-                                        <div style="display:flex; gap:6px; align-items:center;">
-                                            <label style="font-weight:600; margin:0;">Element</label>
-                                            <button class="btn btn-light btn-sm" style="white-space:nowrap;" onclick="addCoverImageElement()">Add Image</button>
+                                        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                                            <select id="coverAddElementSelect" class="form-control form-control-sm" style="width:140px; min-width:120px;">
+                                                <option value="image">image</option>
+                                                <option value="line">line</option>
+                                                <option value="rect">rectangle</option>
+                                                <option value="triangle">triangle</option>
+                                            </select>
+                                            <button id="coverAddElementBtn" class="btn btn-primary btn-sm" style="padding:4px 10px;" onclick="addSelectedCoverElement()" disabled>Add</button>
+                                            <span style="font-weight:600;">Transform</span>
+                                            <button class="btn btn-light btn-sm" style="width:28px; height:28px; padding:0; display:flex; align-items:center; justify-content:center;" title="Flip horizontally" onclick="flipCoverElement('x')"><span class="material-icons" aria-hidden="true" style="font-size:18px; line-height:1;">flip</span></button>
+                                            <button class="btn btn-light btn-sm" style="width:28px; height:28px; padding:0; display:flex; align-items:center; justify-content:center;" title="Flip vertically" onclick="flipCoverElement('y')"><span class="material-icons" aria-hidden="true" style="font-size:18px; line-height:1; display:inline-block; transform: rotate(90deg);">flip</span></button>
+                                            <button class="btn btn-light btn-sm" style="width:28px; height:28px; padding:0; display:flex; align-items:center; justify-content:center;" title="Rotate 90° clockwise" onclick="rotateCoverElement()"><span class="material-icons" aria-hidden="true" style="font-size:18px; line-height:1;">rotate_right</span></button>
                                         </div>
                                         <div id="coverElementListRow" style="display:block; position:relative;">
                                             <div id="coverElementTreeShell" style="border:1px solid #ced4da; border-radius:4px; overflow:hidden; position:relative; transition:max-height 0.15s ease;">
                                                 <div id="coverElementTree" style="max-height:200px; overflow:auto; padding:4px 40px 4px 4px; font-size:0.9em;">
                                                 </div>
-                                                <div id="coverElementSelectOverlay" onclick="toggleCoverElementList()" style="position:absolute; top:0; right:0; bottom:0; width:28px; display:flex; align-items:center; justify-content:center; pointer-events:auto; cursor:pointer; background:linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.9) 50%, #fff 100%); z-index:2;">
-                                                    <span aria-hidden="true" id="coverElementInlineChevron" style="font-size:24px; line-height:1;">▾</span>
+                                                <div id="coverElementSelectOverlay" onclick="toggleCoverElementList()" style="position:absolute; top:0; right:0; bottom:0; width:28px; display:flex; align-items:center; justify-content:center; pointer-events:auto; cursor:pointer; background:#d9d9d9; z-index:2;">
+                                                    <span aria-hidden="true" id="coverElementInlineChevron" style="font-size:24px; line-height:1; color:#666;">▾</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -8736,8 +8763,18 @@
                                             <div>
                                                 <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Color</label>
                                                 <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-                                                    <input id="coverInputColor" type="color" class="form-control form-control-sm" style="width:60px; padding:0;" onchange="updateCoverElementField('color', this.value)">
-                                                    <div id="coverColorSwatches" style="display:flex; gap:4px; flex-wrap:wrap; flex:1 1 auto;"></div>
+                                                    <div style="display:flex; gap:4px; align-items:center;">
+                                                        <button id="coverColorModeFill" type="button" class="btn btn-light btn-sm" style="width:32px; height:32px; padding:0; display:flex; align-items:center; justify-content:center; background:#f8f9fa;" title="Fill color" onclick="setCoverColorMode('fill')"><i class="fas fa-fill-drip" style="color:#222; font-size:16px;"></i></button>
+                                                        <button id="coverColorModeStroke" type="button" class="btn btn-light btn-sm" style="width:32px; height:32px; padding:0; display:flex; align-items:center; justify-content:center; background:#f8f9fa;" title="Stroke color" onclick="setCoverColorMode('stroke')"><i class="far fa-square" style="color:#222; font-size:19px;"></i></button>
+                                                    </div>
+                                                    <input id="coverInputColor" type="color" class="form-control form-control-sm" style="width:60px; padding:0;" onchange="handleCoverColorInputChange(this.value)">
+                                                    <div style="display:flex; align-items:center; gap:6px; flex:1 1 auto; flex-wrap:wrap;">
+                                                        <div id="coverColorSwatches" style="display:flex; gap:4px; flex-wrap:wrap; flex:1 1 auto;"></div>
+                                                        <div style="display:flex; align-items:center; gap:4px; min-width:140px;">
+                                                            <label style="margin:0; font-weight:bold; font-size:0.8em;">Stroke Width</label>
+                                                            <input id="coverInputStrokeWidth" type="number" min="0" step="0.5" class="form-control form-control-sm" style="width:70px;" onchange="updateCoverElementField('strokeWidth', this.value)">
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                             <div style="display:grid; grid-template-columns:auto 1fr auto; gap:6px; align-items:center;">
@@ -8789,13 +8826,13 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div style="display:flex; flex-direction:column; gap:10px;">
-                                    <div id="coverBuilderPreview" style="border:1px solid #ddd; border-radius:4px; background:#fafafa; min-height:220px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;">
+                                <div style="display:flex; flex-direction:column; gap:10px; width:100%; overflow:hidden;">
+                                    <div id="coverBuilderPreview" style="width:100%; max-width:100%; border:1px solid #ddd; border-radius:4px; background:#fafafa; min-height:220px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; box-sizing:border-box;">
                                         <span style="color:#888; font-size:0.9em;">Preview will render after a cover template is selected.</span>
                                     </div>
-                                    <div id="coverBuilderProof" style="border:1px solid #ccc; border-radius:4px; background:#fff; min-height:680px; aspect-ratio: 8.5 / 11; display:flex; flex-direction:column;">
+                                    <div id="coverBuilderProof" style="width:100%; max-width:100%; border:1px solid #ccc; border-radius:4px; background:#fff; min-height:680px; aspect-ratio: 8.5 / 11; display:flex; flex-direction:column; overflow:hidden; box-sizing:border-box;">
                                         <div style="font-weight:600; font-size:0.9em; padding:8px 10px; border-bottom:1px solid #eee;">Proof</div>
-                                        <div id="coverBuilderProofBody" style="flex:1; display:flex; align-items:center; justify-content:center; padding:0; background:#fafafa;">
+                                        <div id="coverBuilderProofBody" style="flex:1; display:flex; align-items:center; justify-content:center; padding:0; background:#fafafa; overflow:auto; box-sizing:border-box;">
                                             <span style="color:#888; font-size:0.9em; padding:8px;">Select a cover template to view proof.</span>
                                         </div>
                                     </div>
@@ -9270,6 +9307,7 @@
             coverBuilderState.background = null;
             renderCoverOverlay(null);
             renderCoverElementList();
+            updateAddElementAvailability();
             return;
         }
 
@@ -9277,6 +9315,7 @@
             proofBody.innerHTML = '<span style="color:#888; font-size:0.9em;">Select a cover template to view proof.</span>';
             coverBuilderState.background = null;
             renderCoverOverlay(null);
+            updateAddElementAvailability();
             return;
         }
 
@@ -9303,6 +9342,7 @@
         }
         renderCoverOverlay(bg);
         renderCoverElementList();
+        updateAddElementAvailability();
     }
 
     async function openCoverTemplateBrowser() {
@@ -9816,9 +9856,10 @@
         const palette = buildAccentPalette(getElementValue('modal_accentColor') || ACCENT_DEFAULT);
         const primaryId = Array.isArray(coverBuilderState.selectedIds) ? coverBuilderState.selectedIds[0] : coverBuilderState.selectedId;
         const selEl = coverBuilderState.elements?.find(e => e.id === primaryId);
-        const currentColorRaw = selEl?.color || '';
-        const currentColor = normalizeHexColor(currentColorRaw) || cssColorToHex(currentColorRaw);
-        const currentIsNone = !currentColorRaw || ['transparent', 'none'].includes((currentColorRaw || '').toLowerCase());
+        const mode = (coverBuilderState.colorMode === 'stroke') ? 'stroke' : 'fill';
+        const currentRaw = mode === 'stroke' ? (selEl?.stroke ?? '') : (selEl?.color ?? '');
+        const currentColor = normalizeHexColor(currentRaw) || cssColorToHex(currentRaw);
+        const currentIsNone = !currentRaw || ['transparent', 'none'].includes((currentRaw || '').toLowerCase());
         const keys = ['accent-darkest', 'accent-darker', 'accent-dark', 'accent-medium', 'accent', 'accent-light', 'accent-lighter', 'accent-lightest'];
         const swatchHtml = keys.map(k => {
             const val = palette?.[k] || '';
@@ -9836,6 +9877,7 @@
     }
 
     function selectCoverColorSwatch(val, isNone = false) {
+        const mode = (coverBuilderState.colorMode === 'stroke') ? 'stroke' : 'fill';
         const targetVal = isNone ? 'transparent' : val;
         const inp = document.getElementById('coverInputColor');
         if (inp) {
@@ -9845,8 +9887,35 @@
                 inp.value = val;
             }
         }
-        updateCoverElementField('color', targetVal);
+        updateCoverElementField(mode === 'stroke' ? 'stroke' : 'color', targetVal);
         renderCoverColorSwatches();
+    }
+
+    function handleCoverColorInputChange(val) {
+        const mode = (coverBuilderState.colorMode === 'stroke') ? 'stroke' : 'fill';
+        updateCoverElementField(mode === 'stroke' ? 'stroke' : 'color', val);
+        renderCoverColorSwatches();
+    }
+
+    function setCoverColorMode(mode) {
+        const next = mode === 'stroke' ? 'stroke' : 'fill';
+        coverBuilderState.colorMode = next;
+        updateCoverColorModeUI();
+        syncCoverElementControls();
+    }
+
+    function updateCoverColorModeUI() {
+        const mode = (coverBuilderState.colorMode === 'stroke') ? 'stroke' : 'fill';
+        const fillBtn = document.getElementById('coverColorModeFill');
+        const strokeBtn = document.getElementById('coverColorModeStroke');
+        if (fillBtn) {
+            fillBtn.classList.toggle('btn-primary', mode === 'fill');
+            fillBtn.classList.toggle('btn-light', mode !== 'fill');
+        }
+        if (strokeBtn) {
+            strokeBtn.classList.toggle('btn-primary', mode === 'stroke');
+            strokeBtn.classList.toggle('btn-light', mode !== 'stroke');
+        }
     }
 
     function clearCoverSelection() {
@@ -10009,6 +10078,32 @@
         return handles.map(hd => `<rect x="${hd.cx - size/2}" y="${hd.cy - size/2}" width="${size}" height="${size}" fill="#fff" stroke="#007bff" stroke-width="2" rx="2" ry="2" cursor="nwse-resize" onpointerdown="startCoverDrag(event,'${el.id}','${hd.k}')"></rect>`).join('');
     }
 
+    function renderCoverHandlesAtOrigin(w, h, id = '') {
+        const size = 12;
+        const handles = [{
+                k: 'nw',
+                cx: 0,
+                cy: 0
+            },
+            {
+                k: 'ne',
+                cx: w,
+                cy: 0
+            },
+            {
+                k: 'sw',
+                cx: 0,
+                cy: h
+            },
+            {
+                k: 'se',
+                cx: w,
+                cy: h
+            }
+        ];
+        return handles.map(hd => `<rect x="${hd.cx - size/2}" y="${hd.cy - size/2}" width="${size}" height="${size}" fill="#fff" stroke="#007bff" stroke-width="2" rx="2" ry="2" cursor="nwse-resize" onpointerdown="startCoverDrag(event,'${id}','${hd.k}')"></rect>`).join('');
+    }
+
     function renderCoverElementSvg(el) {
         if (!el) return '';
         const x = Number(el.x) || 0;
@@ -10018,13 +10113,17 @@
         const color = el.color || '#000000';
         const fill = el.fill || color;
         const stroke = el.stroke || 'none';
+        const strokeWidth = Number(el.strokeWidth) || 1;
+        const rotation = Number(el.rotation) || 0;
         const opacity = el.opacity !== undefined ? el.opacity : 1;
         const isSelected = Array.isArray(coverBuilderState.selectedIds) ? coverBuilderState.selectedIds.includes(el.id) : coverBuilderState.selectedId === el.id;
         const selStroke = isSelected ? 'stroke="#007bff" stroke-width="2"' : '';
         const click = el.id ? `onclick="handleCoverElementClick(event,'${el.id}')"` : '';
         const drag = el.id ? `onpointerdown="startCoverDrag(event,'${el.id}','move')"` : '';
-        let handles = isSelected ? renderCoverHandles(el) : '';
-        let outline = isSelected ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#007bff" stroke-width="2" stroke-dasharray="4 3" pointer-events="none"></rect>` : '';
+        const outline = isSelected ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#007bff" stroke-width="2" stroke-dasharray="4 3" pointer-events="none"></rect>` : '';
+        const handles = isSelected ? renderCoverHandles(el) : '';
+        const selOutline = `<rect x="0" y="0" width="${w}" height="${h}" fill="none" stroke="#007bff" stroke-width="2" stroke-dasharray="4 3" pointer-events="none"></rect>`;
+        const selHandles = renderCoverHandlesAtOrigin(w, h, el.id || '');
         if (el.type === 'text') {
             const fs = el.font?.size || 16;
             const ff = el.font?.family || '';
@@ -10047,23 +10146,66 @@
         }
         if (el.type === 'shape') {
             const kind = el.shape || 'rect';
+            const opacityVal = opacity;
+            const flipX = el.flipX ? -1 : 1;
+            const flipY = el.flipY ? -1 : 1;
+            const cx = x + w / 2;
+            const cy = y + h / 2;
+            const needTransform = (flipX !== 1 || flipY !== 1 || rotation !== 0);
+            const transform = needTransform ? `transform="translate(${cx},${cy}) rotate(${rotation}) scale(${flipX},${flipY}) translate(-${cx},-${cy})"` : '';
+            const selectionGroup = isSelected ? `<g transform="translate(${x},${y}) ${needTransform ? `translate(${w/2},${h/2}) rotate(${rotation}) scale(${flipX},${flipY}) translate(${-w/2},${-h/2})` : ''}">${selOutline}${selHandles}</g>` : '';
             if (kind === 'ellipse') {
-                return `<g ${drag} ${click} cursor="move">${outline}<ellipse cx="${x + w/2}" cy="${y + h/2}" rx="${w/2}" ry="${h/2}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" style="fill:${fill};fill-opacity:${opacity};stroke:${stroke};" ${selStroke}></ellipse>${handles}</g>`;
+                return `<g ${drag} ${click} cursor="move">${selectionGroup}<ellipse cx="${x + w/2}" cy="${y + h/2}" rx="${w/2}" ry="${h/2}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" stroke-width="${strokeWidth}" style="fill:${fill};fill-opacity:${opacity};stroke:${stroke};" ${selStroke} ${transform}></ellipse></g>`;
             }
             if (kind === 'polygon' && Array.isArray(el.points)) {
                 const pts = el.points.map(p => `${p.x},${p.y}`).join(' ');
-                return `<g ${drag} ${click} cursor="move">${outline}<polygon points="${pts}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" style="fill:${fill};fill-opacity:${opacity};stroke:${stroke};" ${selStroke}></polygon>${handles}</g>`;
+                return `<g ${drag} ${click} cursor="move">${selectionGroup}<polygon points="${pts}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" stroke-width="${strokeWidth}" style="fill:${fill};fill-opacity:${opacity};stroke:${stroke};" ${selStroke} ${transform}></polygon></g>`;
             }
             if (kind === 'path' && el.pathData) {
-                const viewW = Number(el.pathViewW) || Number(el.baseWidth) || w || 1;
-                const viewH = Number(el.pathViewH) || Number(el.baseHeight) || h || 1;
-                const targetW = w || Number(el.baseWidth) || viewW;
-                const targetH = h || Number(el.baseHeight) || viewH;
+                const viewW = Math.max(1, Number(el.pathViewW) || Number(el.baseWidth) || w || 1);
+                const viewH = Math.max(1, Number(el.pathViewH) || Number(el.baseHeight) || h || 1);
+                const targetW = Math.max(1, w || Number(el.baseWidth) || viewW);
+                const targetH = Math.max(1, h || Number(el.baseHeight) || viewH);
                 const scaleX = targetW / viewW;
                 const scaleY = targetH / viewH;
-                return `<g ${drag} ${click} cursor="move">${outline}<g transform="translate(${x},${y}) scale(${scaleX},${scaleY})"><path d="${el.pathData}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" style="fill:${fill};fill-opacity:${opacity};stroke:${stroke};" ${selStroke}></path></g>${handles}</g>`;
+                const fx = el.flipX ? -1 : 1;
+                const fy = el.flipY ? -1 : 1;
+                const rot = Number(el.rotation) || 0;
+                const centerX = targetW / 2;
+                const centerY = targetH / 2;
+                const offX = Number(el.pathOffsetX) || 0;
+                const offY = Number(el.pathOffsetY) || 0;
+                if (window?.HOA_CONFIG?.debug) {
+                    console.debug('cover path render', {
+                        id: el.id,
+                        viewW,
+                        viewH,
+                        targetW,
+                        targetH,
+                        scaleX,
+                        scaleY,
+                        flipX: !!el.flipX,
+                        flipY: !!el.flipY,
+                        rotation: rot,
+                        offX,
+                        offY,
+                        x,
+                        y
+                    });
+                }
+                const pathTransform = `translate(${x},${y}) translate(${centerX},${centerY}) rotate(${rot}) translate(${-centerX},${-centerY}) scale(${scaleX * fx},${scaleY * fy}) translate(${-offX},${-offY})`;
+                // Keep selection aligned to final size without re-scaling: translate+rotate only
+                const selTransform = rot !== 0 ? `translate(${x},${y}) translate(${targetW/2},${targetH/2}) rotate(${rot}) translate(-${targetW/2},-${targetH/2})` : `translate(${x},${y})`;
+                const selectionGroup = isSelected ? `<g transform="${selTransform}">${selOutline}${selHandles}</g>` : '';
+                // Render anchored to element top-left: translate to (x,y), rotate around element center, then scale path from its bbox origin
+                return `<g ${drag} ${click} cursor="move">${selectionGroup}<g transform="${pathTransform}"><path d="${el.pathData}" fill="${fill}" fill-opacity="${opacityVal}" stroke="${stroke}" stroke-width="${strokeWidth}" style="fill:${fill};fill-opacity:${opacityVal};stroke:${stroke};" ${selStroke}></path></g></g>`;
             }
-            return `<g ${drag} ${click} cursor="move">${outline}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" style="fill:${fill};fill-opacity:${opacity};stroke:${stroke};" ${selStroke}></rect>${handles}</g>`;
+            if (kind === 'line') {
+                const x2 = x + w;
+                const y2 = y + h;
+                return `<g ${drag} ${click} cursor="move">${selectionGroup}<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${strokeWidth}" ${selStroke} ${transform} stroke-linecap="round" fill="none"></line></g>`;
+            }
+            return `<g ${drag} ${click} cursor="move">${selectionGroup}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" stroke-width="${strokeWidth}" style="fill:${fill};fill-opacity:${opacity};stroke:${stroke};" ${selStroke} ${transform}></rect></g>`;
         }
         return '';
     }
@@ -10262,6 +10404,7 @@
         if (!container) return;
         if (!bg || !bg.dataUrl) {
             container.innerHTML = '<span style="color:#888; font-size:0.9em;">Select a cover template first.</span>';
+            updateAddElementAvailability();
             return;
         }
         const aspect = bg.width && bg.height ? `${bg.width}/${bg.height}` : '8.5/11';
@@ -10278,6 +10421,7 @@
             </div>
         `;
         ensureCoverDragListeners();
+        updateAddElementAvailability();
     }
 
     function renderCoverElementList() {
@@ -10288,6 +10432,24 @@
         updateCoverZFromOrder(elements);
         if (!Array.isArray(coverBuilderState.selectedIds)) {
             coverBuilderState.selectedIds = [];
+            if (window?.HOA_CONFIG?.debug) {
+                console.debug('cover path render', {
+                    id: el.id,
+                    viewW,
+                    viewH,
+                    targetW,
+                    targetH,
+                    scaleX,
+                    scaleY,
+                    flipX: !!el.flipX,
+                    flipY: !!el.flipY,
+                    rotation: rot,
+                    offX,
+                    offY,
+                    x,
+                    y
+                });
+            }
         }
         if (!coverBuilderState.selectedIds.length && elements.length) {
             coverBuilderState.selectedIds = [elements[0].id];
@@ -10332,6 +10494,15 @@
         syncCoverElementControls();
         updateAspectLockUI();
         applyCoverElementListCollapseState();
+        updateAddElementAvailability();
+    }
+
+    function updateAddElementAvailability() {
+        const btn = document.getElementById('coverAddElementBtn');
+        const sel = document.getElementById('coverAddElementSelect');
+        const enabled = !!(coverBuilderState && coverBuilderState.background && coverBuilderState.background.dataUrl);
+        if (btn) btn.disabled = !enabled;
+        if (sel) sel.disabled = !enabled;
     }
 
     function toggleCoverElementList() {
@@ -10487,6 +10658,46 @@
         coverBuilderState.selectedId = coverBuilderState.selectedIds[0] || '';
     }
 
+    function flipCoverElement(axis) {
+        const ids = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds : (coverBuilderState.selectedId ? [coverBuilderState.selectedId] : []);
+        if (!ids.length) return;
+        pushCoverHistory();
+        coverBuilderState.elements = coverBuilderState.elements.map(el => {
+            if (ids.includes(el.id)) {
+                const next = Object.assign({}, el);
+                if (axis === 'x') next.flipX = !next.flipX;
+                if (axis === 'y') next.flipY = !next.flipY;
+                return next;
+            }
+            return el;
+        });
+        renderCoverElementList();
+        if (coverBuilderState.background) {
+            renderCoverOverlay(coverBuilderState.background);
+        }
+        pushCoverHistory();
+    }
+
+    function rotateCoverElement() {
+        const ids = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds : (coverBuilderState.selectedId ? [coverBuilderState.selectedId] : []);
+        if (!ids.length) return;
+        pushCoverHistory();
+        coverBuilderState.elements = coverBuilderState.elements.map(el => {
+            if (ids.includes(el.id)) {
+                const next = Object.assign({}, el);
+                const rot = Number(next.rotation) || 0;
+                next.rotation = (rot + 90) % 360;
+                return next;
+            }
+            return el;
+        });
+        renderCoverElementList();
+        if (coverBuilderState.background) {
+            renderCoverOverlay(coverBuilderState.background);
+        }
+        pushCoverHistory();
+    }
+
     function handleCoverDeleteClick(evt, id) {
         if (evt) {
             evt.stopPropagation();
@@ -10520,6 +10731,7 @@
             setVal('coverInputScale', '');
             setVal('coverInputFontSize', '');
             setVal('coverInputColor', '#000000');
+            setVal('coverInputStrokeWidth', 1);
             setVal('coverInputOpacity', 100);
             setVal('coverInputOpacityNumber', 100);
             setVal('coverInputText', '');
@@ -10528,6 +10740,8 @@
             setVal('coverInputFontWeight', 'normal');
             setVal('coverInputFontStyle', 'normal');
             updateAspectLockUI();
+            updateCoverColorModeUI();
+            renderCoverColorSwatches();
             return;
         }
         ensureCoverElementBases(el);
@@ -10537,7 +10751,10 @@
         setVal('coverInputH', el.height || 0);
         setVal('coverInputScale', (el.scale || 1).toFixed(2));
         setVal('coverInputFontSize', el.font?.size || 16);
-        setVal('coverInputColor', el.color || '#000000');
+        const mode = (coverBuilderState.colorMode === 'stroke') ? 'stroke' : 'fill';
+        const currentColorVal = mode === 'stroke' ? (el.stroke || '#333333') : (el.color || '#000000');
+        setVal('coverInputColor', currentColorVal);
+        setVal('coverInputStrokeWidth', el.strokeWidth !== undefined ? el.strokeWidth : 1);
         const opVal = el.opacity !== undefined ? el.opacity : 1;
         setVal('coverInputOpacity', Math.round(opVal * 100));
         setVal('coverInputOpacityNumber', Math.round(opVal * 100));
@@ -10552,6 +10769,7 @@
         } else {
             populateFontFamilyOptions([]); // default common list
         }
+        updateCoverColorModeUI();
         renderCoverColorSwatches();
     }
 
@@ -10573,11 +10791,20 @@
             }
         }
         if (el.shape === 'path') {
-            if (!Number.isFinite(el.baseWidth) || el.baseWidth <= 0) {
-                el.baseWidth = Number(el.pathViewW) || Number(el.width) || 1;
+            // Always anchor base dims to the path's own viewBox/bbox so scaling matches intrinsic size
+            const pvw = Number(el.pathViewW) || Number(el.width) || 1;
+            const pvh = Number(el.pathViewH) || Number(el.height) || 1;
+            el.baseWidth = Math.max(1, pvw);
+            el.baseHeight = Math.max(1, pvh);
+            // Guard against tiny or zero dimensions from malformed SVGs
+            el.baseWidth = Math.max(1, el.baseWidth);
+            el.baseHeight = Math.max(1, el.baseHeight);
+            // Keep viewBox dimensions aligned with base dimensions to avoid runaway scale factors
+            if (!Number.isFinite(el.pathViewW) || el.pathViewW <= 0) {
+                el.pathViewW = el.baseWidth;
             }
-            if (!Number.isFinite(el.baseHeight) || el.baseHeight <= 0) {
-                el.baseHeight = Number(el.pathViewH) || Number(el.height) || 1;
+            if (!Number.isFinite(el.pathViewH) || el.pathViewH <= 0) {
+                el.pathViewH = el.baseHeight;
             }
             if (!Number.isFinite(el.width) || el.width <= 0) {
                 el.width = el.baseWidth;
@@ -10585,10 +10812,16 @@
             if (!Number.isFinite(el.height) || el.height <= 0) {
                 el.height = el.baseHeight;
             }
+            el.width = Math.max(1, el.width);
+            el.height = Math.max(1, el.height);
             if (!Number.isFinite(el.aspectRatio) || el.aspectRatio <= 0) {
                 el.aspectRatio = el.baseWidth ? (el.baseHeight / el.baseWidth) : null;
             }
+            // Keep captured offsets; rendering will normalize by translating -offset to anchor scaling
+            if (!Number.isFinite(el.pathOffsetX)) el.pathOffsetX = 0;
+            if (!Number.isFinite(el.pathOffsetY)) el.pathOffsetY = 0;
         }
+        if (!Number.isFinite(el.rotation)) el.rotation = 0;
         if (!Number.isFinite(el.scale) || el.scale <= 0) {
             const bw = el.baseWidth || 1;
             el.scale = (Number(el.width) || bw) / bw;
@@ -10599,8 +10832,8 @@
     function applyScaleToElement(el, scale) {
         ensureCoverElementBases(el);
         const safeScale = Math.max(0.01, scale);
-        const bw = el.baseWidth || 1;
-        const bh = el.baseHeight || 1;
+        const bw = Math.max(1, el.baseWidth || 1);
+        const bh = Math.max(1, el.baseHeight || 1);
         const cx = (Number(el.x) || 0) + (Number(el.width) || 0) / 2;
         const cy = (Number(el.y) || 0) + (Number(el.height) || 0) / 2;
         if (el.shape === 'polygon' && Array.isArray(el.points) && Array.isArray(el.basePoints)) {
@@ -10626,6 +10859,19 @@
             el.y = cy - newH / 2;
         }
         el.scale = safeScale;
+        if (window?.HOA_CONFIG?.debug) {
+            console.debug('cover scale apply', {
+                id: el.id,
+                type: el.type,
+                safeScale,
+                baseWidth: bw,
+                baseHeight: bh,
+                width: el.width,
+                height: el.height,
+                x: el.x,
+                y: el.y
+            });
+        }
     }
 
     function getPolygonBBox(points) {
@@ -10691,7 +10937,19 @@
                 el.color = next;
                 el.fill = next;
                 el.stroke = el.stroke === undefined ? 'none' : el.stroke;
-                console.log('cover element color set', { id: el.id, type: el.type, shape: el.shape, fill: el.fill, stroke: el.stroke, pathDataLen: (el.pathData || '').length });
+                console.log('cover element color set', {
+                    id: el.id,
+                    type: el.type,
+                    shape: el.shape,
+                    fill: el.fill,
+                    stroke: el.stroke,
+                    pathDataLen: (el.pathData || '').length
+                });
+            } else if (field === 'stroke') {
+                el.stroke = value || '#333333';
+            } else if (field === 'strokeWidth') {
+                const w = parseFloat(value);
+                el.strokeWidth = Number.isFinite(w) ? Math.max(0, w) : el.strokeWidth;
             } else if (field === 'width') {
                 const newW = Math.max(1, parseFloat(value) || 0);
                 const forceFree = el.type === 'text';
@@ -10754,7 +11012,9 @@
             return;
         }
         // async fetch and tint
-        fetch(el.imagePath, { credentials: 'same-origin' }).then(resp => resp.text()).then(txt => {
+        fetch(el.imagePath, {
+            credentials: 'same-origin'
+        }).then(resp => resp.text()).then(txt => {
             // Replace fills and class fills with chosen color
             let patched = txt;
             const hex = (color || '').trim();
@@ -10782,7 +11042,9 @@
                     patched = patched.replace(/fill-opacity\s*=\s*'[0-9.]+'/g, `fill-opacity='${op}'`);
                 }
             }
-            const blob = new Blob([patched], { type: 'image/svg+xml' });
+            const blob = new Blob([patched], {
+                type: 'image/svg+xml'
+            });
             const url = URL.createObjectURL(blob);
             tintedSvgCache.set(key, url);
             el.tintedImagePath = url;
@@ -11091,6 +11353,10 @@
             const tag = (node.tagName || '').toLowerCase();
             let points = null;
             let pathData = '';
+            let shapeOffsetX = 0;
+            let shapeOffsetY = 0;
+            let shapeViewW = w;
+            let shapeViewH = h;
             if (tag === 'polygon' && node.getAttribute('points')) {
                 const bb = pointsBBox(node.getAttribute('points'));
                 if (bb) {
@@ -11111,6 +11377,23 @@
                         y = bb.y + ty;
                         w = bb.width;
                         h = bb.height;
+                        // Capture offsets so rendering can normalize path origin
+                        shapeOffsetX = bb.x;
+                        shapeOffsetY = bb.y;
+                        shapeViewW = bb.width;
+                        shapeViewH = bb.height;
+                        if (window?.HOA_CONFIG?.debug) {
+                            console.debug('cover path seed bbox', {
+                                id,
+                                rawId: node.getAttribute('id'),
+                                bbx: bb.x,
+                                bby: bb.y,
+                                bbw: bb.width,
+                                bbh: bb.height,
+                                tx,
+                                ty
+                            });
+                        }
                     }
                 } catch (_e) {}
             }
@@ -11123,6 +11406,24 @@
                         y = bb.y + ty;
                         w = bb.width;
                         h = bb.height;
+                        if (tag === 'path') {
+                            shapeOffsetX = shapeOffsetX ?? bb.x;
+                            shapeOffsetY = shapeOffsetY ?? bb.y;
+                            shapeViewW = shapeViewW ?? bb.width;
+                            shapeViewH = shapeViewH ?? bb.height;
+                            if (window?.HOA_CONFIG?.debug) {
+                                console.debug('cover path seed bbox (fallback)', {
+                                    id,
+                                    rawId: node.getAttribute('id'),
+                                    bbx: bb.x,
+                                    bby: bb.y,
+                                    bbw: bb.width,
+                                    bbh: bb.height,
+                                    tx,
+                                    ty
+                                });
+                            }
+                        }
                     }
                 } catch (_e) {}
             }
@@ -11141,10 +11442,30 @@
                 y,
                 width: w,
                 height: h,
+                pathOffsetX: typeof shapeOffsetX === 'number' ? shapeOffsetX : 0,
+                pathOffsetY: typeof shapeOffsetY === 'number' ? shapeOffsetY : 0,
+                pathViewW: typeof shapeViewW === 'number' ? shapeViewW : w,
+                pathViewH: typeof shapeViewH === 'number' ? shapeViewH : h,
                 color: fill,
                 opacity: opacity,
                 z: zCounter++
             };
+            if (window?.HOA_CONFIG?.debug && shapeEl.shape === 'path') {
+                console.debug('cover path seed final', {
+                    id: shapeEl.id,
+                    displayId: shapeEl.displayId,
+                    x: shapeEl.x,
+                    y: shapeEl.y,
+                    width: shapeEl.width,
+                    height: shapeEl.height,
+                    pathOffsetX: shapeEl.pathOffsetX,
+                    pathOffsetY: shapeEl.pathOffsetY,
+                    pathViewW: shapeEl.pathViewW,
+                    pathViewH: shapeEl.pathViewH,
+                    baseWidth: shapeEl.baseWidth,
+                    baseHeight: shapeEl.baseHeight
+                });
+            }
             ensureCoverElementBases(shapeEl);
             elems.push(shapeEl);
             existingIds.add(shapeEl.id);
@@ -11376,8 +11697,21 @@
         pushCoverHistory();
     }
 
+    function nextElementId(prefix) {
+        const existing = (coverBuilderState.elements || []).map(e => e.id || '');
+        let maxN = 0;
+        existing.forEach(id => {
+            const m = id.match(new RegExp('^' + prefix + '_(\\d+)$'));
+            if (m) {
+                const n = parseInt(m[1], 10);
+                if (Number.isFinite(n) && n > maxN) maxN = n;
+            }
+        });
+        return `${prefix}_${maxN + 1}`;
+    }
+
     function addCoverImageElement() {
-        const id = 'image_' + Date.now();
+        const id = nextElementId('image');
         const newEl = {
             id,
             displayId: id,
@@ -11403,10 +11737,129 @@
         pushCoverHistory();
     }
 
+    function addCoverRectElement() {
+        const id = nextElementId('rect');
+        const newEl = {
+            id,
+            displayId: id,
+            type: 'shape',
+            shape: 'rect',
+            x: 140,
+            y: 140,
+            width: 180,
+            height: 120,
+            baseWidth: 180,
+            baseHeight: 120,
+            color: getElementValue('modal_accentColor') || ACCENT_DEFAULT,
+            fill: getElementValue('modal_accentColor') || ACCENT_DEFAULT,
+            stroke: '#333333',
+            strokeWidth: 1,
+            opacity: 1,
+            visible: true,
+            rotation: 0,
+            z: (coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 1)
+        };
+        coverBuilderState.elements.push(newEl);
+        coverBuilderState.selectedIds = [id];
+        coverBuilderState.selectedId = id;
+        renderCoverElementList();
+        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+        pushCoverHistory();
+    }
+
+    function addCoverLineElement() {
+        const id = nextElementId('line');
+        const newEl = {
+            id,
+            displayId: id,
+            type: 'shape',
+            shape: 'line',
+            x: 160,
+            y: 200,
+            width: 240,
+            height: 2,
+            baseWidth: 240,
+            baseHeight: 2,
+            color: 'transparent',
+            fill: 'transparent',
+            stroke: '#333333',
+            strokeWidth: 2,
+            opacity: 1,
+            visible: true,
+            rotation: 0,
+            z: (coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 1)
+        };
+        coverBuilderState.elements.push(newEl);
+        coverBuilderState.selectedIds = [id];
+        coverBuilderState.selectedId = id;
+        renderCoverElementList();
+        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+        pushCoverHistory();
+    }
+
+    function addCoverRightTriangleElement() {
+        const id = nextElementId('triangle');
+        const w = 180;
+        const h = 140;
+        const x = 180;
+        const y = 180;
+        const pts = [{
+            x: x,
+            y: y + h
+        }, {
+            x: x,
+            y: y
+        }, {
+            x: x + w,
+            y: y + h
+        }];
+        const newEl = {
+            id,
+            displayId: id,
+            type: 'shape',
+            shape: 'polygon',
+            points: pts,
+            basePoints: pts.map(p => ({
+                ...p
+            })),
+            x,
+            y,
+            width: w,
+            height: h,
+            baseWidth: w,
+            baseHeight: h,
+            color: getElementValue('modal_accentColor') || ACCENT_DEFAULT,
+            fill: getElementValue('modal_accentColor') || ACCENT_DEFAULT,
+            stroke: '#333333',
+            strokeWidth: 1,
+            opacity: 1,
+            visible: true,
+            rotation: 0,
+            z: (coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 1)
+        };
+        coverBuilderState.elements.push(newEl);
+        coverBuilderState.selectedIds = [id];
+        coverBuilderState.selectedId = id;
+        renderCoverElementList();
+        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+        pushCoverHistory();
+    }
+
+    function addSelectedCoverElement() {
+        const select = document.getElementById('coverAddElementSelect');
+        const val = (select && select.value) || 'image';
+        if (val === 'image') return addCoverImageElement();
+        if (val === 'line') return addCoverLineElement();
+        if (val === 'rect') return addCoverRectElement();
+        if (val === 'triangle') return addCoverRightTriangleElement();
+    }
+
     async function convertSvgImageToShape(el, svgUrl) {
         if (!el || !svgUrl || !svgUrl.toLowerCase().endsWith('.svg')) return false;
         try {
-            const resp = await fetch(svgUrl, { credentials: 'same-origin' });
+            const resp = await fetch(svgUrl, {
+                credentials: 'same-origin'
+            });
             if (!resp.ok) return false;
             const text = await resp.text();
             const parser = new DOMParser();
