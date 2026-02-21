@@ -8706,16 +8706,13 @@
                                     <div style="display:flex; flex-direction:column; gap:8px; font-size:0.85em; color:#555;">
                                         <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
                                             <select id="coverAddElementSelect" class="form-control form-control-sm" style="width:140px; min-width:120px;">
+                                                <option value="text">text</option>
                                                 <option value="image">image</option>
                                                 <option value="line">line</option>
                                                 <option value="rect">rectangle</option>
                                                 <option value="triangle">triangle</option>
                                             </select>
                                             <button id="coverAddElementBtn" class="btn btn-primary btn-sm" style="padding:4px 10px;" onclick="addSelectedCoverElement()" disabled>Add</button>
-                                            <span style="font-weight:600;">Transform</span>
-                                            <button class="btn btn-light btn-sm" style="width:28px; height:28px; padding:0; display:flex; align-items:center; justify-content:center;" title="Flip horizontally" onclick="flipCoverElement('x')"><span class="material-icons" aria-hidden="true" style="font-size:18px; line-height:1;">flip</span></button>
-                                            <button class="btn btn-light btn-sm" style="width:28px; height:28px; padding:0; display:flex; align-items:center; justify-content:center;" title="Flip vertically" onclick="flipCoverElement('y')"><span class="material-icons" aria-hidden="true" style="font-size:18px; line-height:1; display:inline-block; transform: rotate(90deg);">flip</span></button>
-                                            <button class="btn btn-light btn-sm" style="width:28px; height:28px; padding:0; display:flex; align-items:center; justify-content:center;" title="Rotate 90° clockwise" onclick="rotateCoverElement()"><span class="material-icons" aria-hidden="true" style="font-size:18px; line-height:1;">rotate_right</span></button>
                                         </div>
                                         <div id="coverElementListRow" style="display:block; position:relative;">
                                             <div id="coverElementTreeShell" style="border:1px solid #ced4da; border-radius:4px; overflow:hidden; position:relative; transition:max-height 0.15s ease;">
@@ -8736,7 +8733,7 @@
                                                 <input id="coverInputY" type="number" class="form-control form-control-sm" onchange="updateCoverElementField('y', this.value)">
                                             </div>
                                             <div>
-                                                <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Z-Order</label>
+                                                <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Z-layer</label>
                                                 <input id="coverInputZ" type="number" class="form-control form-control-sm" onchange="updateCoverElementField('z', this.value)">
                                             </div>
                                         </div>
@@ -8758,6 +8755,12 @@
                                                 <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Scale</label>
                                                 <input id="coverInputScale" type="number" step="0.05" min="0.01" class="form-control form-control-sm" onchange="updateCoverElementField('scale', this.value)">
                                             </div>
+                                        </div>
+                                        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                                            <span style="font-weight:600;">Transform</span>
+                                            <button class="btn btn-light btn-sm" style="width:28px; height:28px; padding:0; display:flex; align-items:center; justify-content:center;" title="Flip horizontally" onclick="flipCoverElement('x')"><span class="material-icons" aria-hidden="true" style="font-size:18px; line-height:1;">flip</span></button>
+                                            <button class="btn btn-light btn-sm" style="width:28px; height:28px; padding:0; display:flex; align-items:center; justify-content:center;" title="Flip vertically" onclick="flipCoverElement('y')"><span class="material-icons" aria-hidden="true" style="font-size:18px; line-height:1; display:inline-block; transform: rotate(90deg);">flip</span></button>
+                                            <button class="btn btn-light btn-sm" style="width:28px; height:28px; padding:0; display:flex; align-items:center; justify-content:center;" title="Rotate 90° clockwise" onclick="rotateCoverElement()"><span class="material-icons" aria-hidden="true" style="font-size:18px; line-height:1;">rotate_right</span></button>
                                         </div>
                                         <div style="display:flex; flex-direction:column; gap:6px;">
                                             <div>
@@ -8816,10 +8819,7 @@
                                                 </select>
                                             </div>
                                         </div>
-                                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                                            <button class="btn btn-light btn-sm" onclick="nudgeCoverZ(1)">Bring Forward</button>
-                                            <button class="btn btn-light btn-sm" onclick="nudgeCoverZ(-1)">Send Backward</button>
-                                        </div>
+                                        <div style="display:flex; gap:6px; flex-wrap:wrap;"></div>
                                         <div>
                                             <label style="font-weight:600;">Text (read-only for defaults)</label>
                                             <textarea id="coverInputText" rows="2" class="form-control form-control-sm" onchange="updateCoverElementField('text', this.value)"></textarea>
@@ -8957,6 +8957,7 @@
 
         // Refresh accent swatches after fields are set
         updateAccentSwatches();
+        renderCoverColorSwatches();
 
         // Show saved palette from YAML if present
         if (fullYamlObjectForModal && fullYamlObjectForModal.accent_palette) {
@@ -9539,7 +9540,7 @@
         origH: 0
     };
     let injectedFontFaces = new Set();
-    let injectedFallbackFonts = false;
+    const injectedWebFontLinks = new Set();
 
     function hideOriginalTemplateText(doc) {
         try {
@@ -9673,16 +9674,66 @@
         return f;
     }
 
+    const GOOGLE_FONT_MAP = {
+        'open sans': 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap',
+        'roboto': 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap',
+        'lato': 'https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&display=swap',
+        'montserrat': 'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap',
+        'source sans pro': 'https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;500;600;700&display=swap',
+        'noto sans': 'https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap',
+        'inter': 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',
+        'poppins': 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap',
+        'nunito': 'https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap'
+    };
+
     function ensureFallbackFontsFromFamilies(families) {
-        if (injectedFallbackFonts) return;
-        const fams = Array.isArray(families) ? families.map(f => (f || '').toLowerCase()) : [];
-        const needsOpenSans = fams.some(f => f.includes('opensans') || f.includes('open sans'));
-        if (needsOpenSans) {
+        const fams = Array.isArray(families) ? families.map(f => normalizeFontFamilyName(f || '').toLowerCase()) : [];
+        if (!fams.length) return;
+        fams.forEach(f => {
+            const href = GOOGLE_FONT_MAP[f];
+            if (!href) return;
+            if (injectedWebFontLinks.has(href)) return;
             const link = document.createElement('link');
             link.rel = 'stylesheet';
-            link.href = 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap';
+            link.href = href;
             document.head.appendChild(link);
-            injectedFallbackFonts = true;
+            injectedWebFontLinks.add(href);
+        });
+    }
+
+    function normalizeFontWeightValue(val) {
+        if (!val && val !== 0) return '400';
+        const raw = String(val).trim();
+        if (/^\d+$/.test(raw)) return raw;
+        const lower = raw.toLowerCase();
+        if (lower.includes('extra') && lower.includes('light')) return '200';
+        if (lower.includes('light')) return '300';
+        if (lower.includes('medium')) return '500';
+        if (lower.includes('semi') || lower.includes('demi')) return '600';
+        if (lower.includes('black') || lower.includes('heavy') || lower.includes('extra bold')) return '800';
+        if (lower.includes('bold')) return '700';
+        return '400';
+    }
+
+    function fontWeightLabel(weightStr) {
+        const w = String(weightStr);
+        switch (w) {
+            case '200':
+                return 'Extra Light (200)';
+            case '300':
+                return 'Light (300)';
+            case '400':
+                return 'Regular (400)';
+            case '500':
+                return 'Medium (500)';
+            case '600':
+                return 'Semibold (600)';
+            case '700':
+                return 'Bold (700)';
+            case '800':
+                return 'Black (800)';
+            default:
+                return `Weight ${w}`;
         }
     }
 
@@ -9873,7 +9924,14 @@
         const noneBorder = currentIsNone ? '2px solid #222' : '1px solid #ccc';
         const noneShadow = currentIsNone ? '0 0 0 2px #ddd' : 'none';
         const noFill = `<button type="button" class="btn btn-light btn-sm" style="width:22px; height:22px; padding:0; border:${noneBorder}; box-shadow:${noneShadow}; background:#fff; background-image:linear-gradient(135deg, transparent 45%, #d00 45%, #d00 55%, transparent 55%);" title="No fill" onclick="selectCoverColorSwatch('transparent', true)"></button>`;
-        wrap.innerHTML = [...swatchHtml, noFill].join('');
+        const blackNorm = normalizeHexColor('#000000');
+        const whiteNorm = normalizeHexColor('#ffffff');
+        const blackSelected = blackNorm && currentColor && blackNorm === currentColor;
+        const whiteSelected = whiteNorm && currentColor && whiteNorm === currentColor;
+        const blackBtn = `<button type="button" class="btn btn-light btn-sm" style="width:22px; height:22px; padding:0; border:${blackSelected ? '2px solid #222' : '1px solid #ccc'}; box-shadow:${blackSelected ? '0 0 0 2px #ddd' : 'none'}; background:#000;" title="black" onclick="selectCoverColorSwatch('#000000')"></button>`;
+        const whiteBtn = `<button type="button" class="btn btn-light btn-sm" style="width:22px; height:22px; padding:0; border:${whiteSelected ? '2px solid #222' : '1px solid #ccc'}; box-shadow:${whiteSelected ? '0 0 0 2px #ddd' : 'none'}; background:#fff;" title="white" onclick="selectCoverColorSwatch('#ffffff')"></button>`;
+        const divider = `<div style="width:1px; height:22px; background:#ccc; margin:0 4px;"></div>`;
+        wrap.innerHTML = [blackBtn, whiteBtn, noFill, divider, ...swatchHtml].join('');
     }
 
     function selectCoverColorSwatch(val, isNone = false) {
@@ -10761,6 +10819,7 @@
         setVal('coverInputText', el.text || '');
         setVal('coverInputZ', el.z || 0);
         setVal('coverInputFontFamily', el.font?.family || '');
+        updateFontWeightOptionsForFamily(el.font?.family || '', el.font?.weight || '400');
         setVal('coverInputFontWeight', el.font?.weight || 'normal');
         setVal('coverInputFontStyle', el.font?.style || 'normal');
         updateAspectLockUI();
@@ -10984,18 +11043,40 @@
     function updateCoverElementFont(subField, value) {
         const ids = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds : (coverBuilderState.selectedId ? [coverBuilderState.selectedId] : []);
         if (!ids.length) return;
+        let normalizedVal = value;
+        if (subField === 'family' && value) {
+            ensureFallbackFontsFromFamilies([value]);
+            updateFontWeightOptionsForFamily(value, document.getElementById('coverInputFontWeight')?.value || '400');
+        }
+        if (subField === 'weight') {
+            normalizedVal = normalizeFontWeightValue(value);
+        }
         pushCoverHistory();
         const applyTo = coverBuilderState.elements.filter(e => ids.includes(e.id));
         applyTo.forEach(el => {
             el.font = el.font || {};
             if (subField === 'size') {
-                el.font[subField] = parseFloat(value) || 0;
+                el.font[subField] = parseFloat(normalizedVal) || 0;
             } else {
-                el.font[subField] = value || '';
+                el.font[subField] = normalizedVal || '';
             }
         });
         if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
         pushCoverHistory();
+    }
+
+    function updateFontWeightOptionsForFamily(family, currentWeight) {
+        const weightSel = document.getElementById('coverInputFontWeight');
+        if (!weightSel) return;
+        const fam = (family || '').toLowerCase();
+        let weights = ['400', '600', '700'];
+        if (fam && GOOGLE_FONT_MAP[fam]) {
+            weights = ['300', '400', '500', '600', '700', '800'];
+        }
+        const unique = Array.from(new Set(weights));
+        weightSel.innerHTML = unique.map(w => `<option value="${w}">${fontWeightLabel(w)}</option>`).join('');
+        const desired = currentWeight && unique.includes(currentWeight) ? currentWeight : '400';
+        weightSel.value = desired;
     }
 
     const tintedSvgCache = new Map();
@@ -11737,6 +11818,44 @@
         pushCoverHistory();
     }
 
+    function addCoverTextElement(inheritCurrentFont = false) {
+        const id = nextElementId('text');
+        const fontFam = inheritCurrentFont ? (document.getElementById('coverInputFontFamily')?.value || '') : '';
+        const fontWeightVal = inheritCurrentFont ? (document.getElementById('coverInputFontWeight')?.value || '400') : '400';
+        const fontStyleVal = inheritCurrentFont ? (document.getElementById('coverInputFontStyle')?.value || 'normal') : 'normal';
+        const newEl = {
+            id,
+            displayId: id,
+            type: 'text',
+            text: 'New Text',
+            x: 160,
+            y: 160,
+            width: 200,
+            height: 40,
+            baseWidth: 200,
+            baseHeight: 40,
+            color: getElementValue('modal_accentColor') || ACCENT_DEFAULT,
+            opacity: 1,
+            z: (coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 1),
+            font: {
+                family: fontFam,
+                weight: normalizeFontWeightValue(fontWeightVal),
+                style: fontStyleVal,
+                size: 24
+            },
+            visible: true
+        };
+        if (fontFam) {
+            ensureFallbackFontsFromFamilies([fontFam]);
+        }
+        coverBuilderState.elements.push(newEl);
+        coverBuilderState.selectedIds = [id];
+        coverBuilderState.selectedId = id;
+        renderCoverElementList();
+        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+        pushCoverHistory();
+    }
+
     function addCoverRectElement() {
         const id = nextElementId('rect');
         const newEl = {
@@ -11848,6 +11967,9 @@
     function addSelectedCoverElement() {
         const select = document.getElementById('coverAddElementSelect');
         const val = (select && select.value) || 'image';
+        if (val === 'text') {
+            return addCoverTextElement(true);
+        }
         if (val === 'image') return addCoverImageElement();
         if (val === 'line') return addCoverLineElement();
         if (val === 'rect') return addCoverRectElement();
@@ -11953,19 +12075,25 @@
         showImageSelectionDialog();
     }
 
+    function isMacPlatform() {
+        const ua = (navigator.userAgent || '').toLowerCase();
+        const plat = (navigator.platform || '').toLowerCase();
+        return ua.includes('mac') || plat.includes('mac');
+    }
+
+    function isWindowsPlatform() {
+        const ua = (navigator.userAgent || '').toLowerCase();
+        const plat = (navigator.platform || '').toLowerCase();
+        return ua.includes('win') || plat.includes('win');
+    }
+
     function populateFontFamilyOptions(families) {
         const sel = document.getElementById('coverInputFontFamily');
         if (!sel) return;
-        const common = [
-            // Common web/Google
-            'Open Sans', 'Roboto', 'Lato', 'Montserrat', 'Source Sans Pro', 'Noto Sans', 'Inter', 'Poppins', 'Nunito',
-            // Windows
-            'Segoe UI', 'Calibri', 'Cambria', 'Candara', 'Consolas', 'Corbel', 'Tahoma', 'Trebuchet MS', 'Impact',
-            // macOS
-            'SF Pro Text', 'SF Pro Display', 'SF UI Text', 'SF UI Display', 'San Francisco', 'Helvetica Neue', 'Menlo', 'Monaco', 'Avenir', 'Avenir Next', 'Futura', 'Gill Sans', 'Palatino', 'Baskerville',
-            // Cross-platform basics
-            'Arial', 'Helvetica', 'Times New Roman', 'Georgia', 'Garamond', 'Courier New', 'Verdana'
-        ];
+        const googleFamilies = ['Open Sans', 'Roboto', 'Lato', 'Montserrat', 'Source Sans Pro', 'Noto Sans', 'Inter', 'Poppins', 'Nunito'];
+        const macFamilies = ['SF Pro Text', 'SF Pro Display', 'SF UI Text', 'SF UI Display', 'San Francisco', 'Helvetica Neue', 'Menlo', 'Monaco', 'Avenir', 'Avenir Next', 'Futura', 'Gill Sans', 'Palatino', 'Baskerville'];
+        const winFamilies = ['Segoe UI', 'Calibri', 'Cambria', 'Candara', 'Consolas', 'Corbel', 'Tahoma', 'Trebuchet MS', 'Impact'];
+        const crossPlatformBasics = ['Arial', 'Helvetica', 'Times New Roman', 'Georgia', 'Garamond', 'Courier New', 'Verdana'];
         const seen = new Set();
         const entries = [];
         (Array.isArray(families) ? families : []).forEach(f => {
@@ -11976,7 +12104,38 @@
             seen.add(key);
             entries.push(v);
         });
-        common.forEach(f => {
+        googleFamilies.forEach(f => {
+            const v = normalizeFontFamilyName(f);
+            if (!v) return;
+            const key = v.toLowerCase();
+            if (!seen.has(key)) {
+                seen.add(key);
+                entries.push(v);
+            }
+        });
+        if (isMacPlatform()) {
+            macFamilies.forEach(f => {
+                const v = normalizeFontFamilyName(f);
+                if (!v) return;
+                const key = v.toLowerCase();
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    entries.push(v);
+                }
+            });
+        }
+        if (isWindowsPlatform()) {
+            winFamilies.forEach(f => {
+                const v = normalizeFontFamilyName(f);
+                if (!v) return;
+                const key = v.toLowerCase();
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    entries.push(v);
+                }
+            });
+        }
+        crossPlatformBasics.forEach(f => {
             const v = normalizeFontFamilyName(f);
             if (!v) return;
             const key = v.toLowerCase();
@@ -11986,6 +12145,9 @@
             }
         });
         const current = sel.value;
+        entries.sort((a, b) => a.localeCompare(b, undefined, {
+            sensitivity: 'base'
+        }));
         sel.innerHTML = entries.map(f => `<option value="${f.replace(/"/g, '&quot;')}">${f}</option>`).join('');
         if (current && seen.has(current.toLowerCase())) {
             sel.value = current;
