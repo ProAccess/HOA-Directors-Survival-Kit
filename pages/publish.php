@@ -10589,8 +10589,8 @@
             block.style.display = 'block';
             if (inlineChevron) inlineChevron.textContent = '▾';
         } else {
-            treeShell.style.maxHeight = '520px';
-            tree.style.maxHeight = '500px';
+            treeShell.style.maxHeight = 'calc(100vh - 280px)';
+            tree.style.maxHeight = 'calc(100vh - 300px)';
             block.style.display = 'block';
             if (inlineChevron) inlineChevron.textContent = '▴';
         }
