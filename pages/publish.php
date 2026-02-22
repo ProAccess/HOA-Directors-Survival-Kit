@@ -10589,8 +10589,8 @@
             block.style.display = 'block';
             if (inlineChevron) inlineChevron.textContent = '▾';
         } else {
-            treeShell.style.maxHeight = '220px';
-            tree.style.maxHeight = '200px';
+            treeShell.style.maxHeight = '520px';
+            tree.style.maxHeight = '500px';
             block.style.display = 'block';
             if (inlineChevron) inlineChevron.textContent = '▴';
         }
@@ -11640,6 +11640,7 @@
                             if (!y) y = bb.y + ty;
                         }
                     } catch (_e) {}
+                    const cls = mergedStyle(node);
                     const href = node.getAttribute('href') || node.getAttribute('xlink:href') || '';
                     const imgEl = Object.assign(baseEl, {
                         type: 'image',
