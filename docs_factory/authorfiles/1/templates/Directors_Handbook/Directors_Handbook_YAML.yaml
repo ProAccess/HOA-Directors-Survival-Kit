@@ -1,9 +1,9 @@
 ---
 title: '{assn_name} Directors Handbook'
 subtitle: An orientation and guide for operating {assn_name}
-author: George Markle
+author: ''
 author_id: '1'
-date: November 18, 2025
+date: February 23, 2026
 titlepage: 'no'
 titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
@@ -89,9 +89,9 @@ editor_options:
 description: As a new director, where do you start? The Directors' Handbook explores key concepts as well as practical &ldquo;how to&rdquo; information in a well-organized orientation. Existing material can easily be integrated to provide a customized reference for future directors. This will become key document infrastructure, evolving as your compendium of invaluable <em>institutional knowledge essential for any successful business.</em>
 author_prefix: ''
 author_suffix: ''
-author_position: Author
-author_organization: HOA Directors Survival Kit
-author_complete: George Markle, Author, HOA Directors Survival Kit
+author_position: ''
+author_organization: ''
+author_complete: ''
 toc_separate: false
 toc_float: true
 number_sections: false

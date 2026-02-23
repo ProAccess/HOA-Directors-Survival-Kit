@@ -8761,6 +8761,11 @@
                                             <button class="btn btn-light btn-sm" style="width:28px; height:28px; padding:0; display:flex; align-items:center; justify-content:center;" title="Flip horizontally" onclick="flipCoverElement('x')"><span class="material-icons" aria-hidden="true" style="font-size:18px; line-height:1;">flip</span></button>
                                             <button class="btn btn-light btn-sm" style="width:28px; height:28px; padding:0; display:flex; align-items:center; justify-content:center;" title="Flip vertically" onclick="flipCoverElement('y')"><span class="material-icons" aria-hidden="true" style="font-size:18px; line-height:1; display:inline-block; transform: rotate(90deg);">flip</span></button>
                                             <button class="btn btn-light btn-sm" style="width:28px; height:28px; padding:0; display:flex; align-items:center; justify-content:center;" title="Rotate 90° clockwise" onclick="rotateCoverElement()"><span class="material-icons" aria-hidden="true" style="font-size:18px; line-height:1;">rotate_right</span></button>
+                                            <span style="display:inline-block; width:1px; height:22px; background:#ccc; margin:0 6px;"></span>
+                                            <button class="btn btn-outline-primary btn-sm" style="height:28px; padding:0 8px; display:flex; align-items:center; gap:4px;" title="Replace cover photo" onclick="changeCoverPhoto()">
+                                                <i class="far fa-image" aria-hidden="true"></i>
+                                                <span style="font-size:12px;">Change Photo</span>
+                                            </button>
                                         </div>
                                         <div style="display:flex; flex-direction:column; gap:6px;">
                                             <div>
@@ -10052,6 +10057,14 @@
 
                 const serializer = new XMLSerializer();
                 const normalizedSvg = serializer.serializeToString(renderDoc);
+                window._coverOriginalSvgText = normalizedSvg; // cache raw template SVG for photo swapping
+                if (window?.HOA_CONFIG?.debug) {
+                    console.debug('cover template cached svg', {
+                        hasText: !!window._coverOriginalSvgText,
+                        length: window._coverOriginalSvgText?.length || 0,
+                        sourceUrl: url
+                    });
+                }
                 const svgBlob = new Blob([normalizedSvg], {
                     type: 'image/svg+xml'
                 });
@@ -10168,6 +10181,14 @@
         const y = Number(el.y) || 0;
         const w = Number(el.width) || 0;
         const h = Number(el.height) || 0;
+        // Background proxy: don't render the actual image to avoid double-visuals; show selection/handles only
+        if (el.isBackgroundProxy) {
+            const isSelected = Array.isArray(coverBuilderState.selectedIds) ? coverBuilderState.selectedIds.includes(el.id) : coverBuilderState.selectedId === el.id;
+            const outline = `<rect x="${x}" y="${y}" width="${Math.max(w,1)}" height="${Math.max(h,1)}" fill="none" stroke="#007bff" stroke-width="2" stroke-dasharray="4 3" pointer-events="none"></rect>`;
+            const handles = isSelected ? renderCoverHandles(el) : '';
+            const hitbox = `<rect x="${x}" y="${y}" width="${Math.max(w,1)}" height="${Math.max(h,1)}" fill="transparent" opacity="0" onpointerdown="startCoverDrag(event,'${el.id}','move')" onclick="handleCoverElementClick(event,'${el.id}')" style="pointer-events:auto;"></rect>`;
+            return `<g>${hitbox}${outline}${handles}</g>`;
+        }
         const color = el.color || '#000000';
         const fill = el.fill || color;
         const stroke = el.stroke || 'none';
@@ -10453,8 +10474,12 @@
     function endCoverDrag() {
         if (!coverDragState.active) return;
         coverDragState.active = false;
+        const finishedId = coverDragState.id;
         coverDragState.id = null;
         pushCoverHistory();
+        if (finishedId) {
+            applyProxyToBackgroundById(finishedId);
+        }
     }
 
     function renderCoverOverlay(bg) {
@@ -10525,6 +10550,7 @@
             const rowBorder = isSelected ? '1px solid #cdd7ff' : '1px solid transparent';
             const label = node.displayId || node.id || node.type || 'element';
             const typeBadge = node.type ? `<span style="font-size:0.75em; color:#666;">${node.type}</span>` : '';
+            const extraBadge = node.isBackgroundProxy ? `<span style="font-size:0.75em; color:#0a58ca;">(background)</span>` : '';
             const childHtml = (node.children || []).map(child => renderNode(child, depth + 1)).join('');
             return `
                 <div class="cover-tree-row" data-id="${node.id}" onclick="selectCoverElementById('${node.id}', event)" style="display:flex; align-items:center; gap:6px; padding:4px 6px; margin:1px 0; cursor:pointer; background:${rowBg}; border-radius:4px; border:${rowBorder};">
@@ -10533,7 +10559,7 @@
                     </button>
                     <div style="flex:1; display:flex; align-items:center; gap:6px; margin-left:${indent}px;">
                         <span style="font-weight:${isSelected ? '600' : '500'}; color:#333;">${label}</span>
-                        ${typeBadge}
+                        ${typeBadge}${extraBadge}
                     </div>
                     <button type="button" aria-label="Delete element" onclick="return handleCoverDeleteClick(event, '${node.id}')" class="btn btn-light btn-sm" style="width:18px; height:18px; padding:0; min-width:0; line-height:1; margin-left:auto; font-size:12px; display:flex; align-items:center; justify-content:center;">
                         🗑
@@ -10663,15 +10689,26 @@
         pushCoverHistory();
         const currentVisible = !((el.visible === false) || (el.visible === 'false') || (el.visible === 0) || (el.visible === '0'));
         const nextVisible = !currentVisible;
-        console.log('cover toggle visibility', {
-            id,
-            currentVisible,
-            nextVisible,
-            before: el.visible
-        });
         const idLower = (id || '').toLowerCase();
+        const childrenByParent = new Map();
+        (coverBuilderState.elements || []).forEach(e => {
+            const p = (e.parentId || '').toLowerCase();
+            if (!childrenByParent.has(p)) childrenByParent.set(p, []);
+            childrenByParent.get(p).push(e);
+        });
+
+        const cascadeIds = new Set();
+        const stack = [idLower];
+        while (stack.length) {
+            const cur = stack.pop();
+            cascadeIds.add(cur);
+            const kids = childrenByParent.get(cur) || [];
+            kids.forEach(k => stack.push((k.id || '').toLowerCase()));
+        }
+
         coverBuilderState.elements = coverBuilderState.elements.map(e => {
-            if ((e.id || '').toLowerCase() === idLower) {
+            const key = (e.id || '').toLowerCase();
+            if (cascadeIds.has(key)) {
                 return Object.assign({}, e, {
                     visible: nextVisible
                 });
@@ -10762,6 +10799,11 @@
             evt.preventDefault();
         }
         if (!id) return false;
+        const el = coverBuilderState.elements.find(e => e.id === id);
+        if (el && el.isBackgroundProxy) {
+            alert('The background photo control cannot be deleted.');
+            return false;
+        }
         pushCoverHistory();
         deleteCoverElementById(id);
         renderCoverElementList();
@@ -11006,6 +11048,11 @@
                 });
             } else if (field === 'stroke') {
                 el.stroke = value || '#333333';
+        // If any background proxy was edited, push changes to background photo
+        const proxy = applyTo.find(e => e.isBackgroundProxy);
+        if (proxy) {
+            coverRebuildBackgroundSvg(coverBuilderState.photoHref || proxy.imagePath || '', proxy);
+        }
             } else if (field === 'strokeWidth') {
                 const w = parseFloat(value);
                 el.strokeWidth = Number.isFinite(w) ? Math.max(0, w) : el.strokeWidth;
@@ -11036,6 +11083,13 @@
                 el[field] = parseFloat(value) || 0;
             }
         });
+        // If any background proxy was edited, push changes to background photo and ensure base dims are sane
+        const proxy = applyTo.find(e => e.isBackgroundProxy);
+        if (proxy) {
+            if (!Number.isFinite(proxy.baseWidth) || proxy.baseWidth <= 0) proxy.baseWidth = proxy.width || coverBuilderState.photoFrame?.width || 400;
+            if (!Number.isFinite(proxy.baseHeight) || proxy.baseHeight <= 0) proxy.baseHeight = proxy.height || coverBuilderState.photoFrame?.height || 300;
+            coverRebuildBackgroundSvg(coverBuilderState.photoHref || proxy.imagePath || '', proxy);
+        }
         if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
         pushCoverHistory();
     }
@@ -11049,6 +11103,12 @@
             updateFontWeightOptionsForFamily(value, document.getElementById('coverInputFontWeight')?.value || '400');
         }
         if (subField === 'weight') {
+
+    function applyProxyToBackgroundById(id) {
+        const proxy = coverBuilderState.elements.find(e => e.id === id && e.isBackgroundProxy);
+        if (!proxy) return;
+        coverRebuildBackgroundSvg(coverBuilderState.photoHref || proxy.imagePath || '', proxy);
+    }
             normalizedVal = normalizeFontWeightValue(value);
         }
         pushCoverHistory();
@@ -11392,6 +11452,30 @@
         addText('Date', 'Date', '', 18);
 
         // Skip auto-seeding the photo image; background renders it from SVG
+        let backgroundPhotoFrame = null;
+        let backgroundPhotoId = null;
+        const photoNode = svgDoc.getElementById('photo_1') || svgDoc.getElementById('photo_x5F_1');
+        if (photoNode) {
+            try {
+                const bb = photoNode.getBBox();
+                backgroundPhotoFrame = {
+                    x: bb.x,
+                    y: bb.y,
+                    width: bb.width,
+                    height: bb.height,
+                    parentId: findParentId(photoNode),
+                    originalTransform: photoNode.getAttribute('transform') || ''
+                };
+                backgroundPhotoId = photoNode.getAttribute('id') || null;
+                // Capture intrinsic dimensions if present
+                backgroundPhotoFrame.intrinsicWidth = parseFloat(photoNode.getAttribute('width')) || bb.width || null;
+                backgroundPhotoFrame.intrinsicHeight = parseFloat(photoNode.getAttribute('height')) || bb.height || null;
+                const hrefRaw = photoNode.getAttribute('href') || photoNode.getAttribute('xlink:href') || '';
+                if (hrefRaw) {
+                    coverBuilderState.photoHref = hrefRaw;
+                }
+            } catch (_e) {}
+        }
 
         // Named shapes
         const pointsBBox = (pts) => {
@@ -11744,6 +11828,22 @@
         const svgRoot = svgDoc.documentElement;
         Array.from(svgRoot.children || []).forEach(child => addGenericNode(child, null));
 
+        coverBuilderState.photoFrame = backgroundPhotoFrame;
+        coverBuilderState.photoId = backgroundPhotoId;
+
+        // Drop empty groups that have no children to avoid listing inert containers
+        const childrenByParent = new Map();
+        elems.forEach(el => {
+            const p = (el.parentId || '').toLowerCase();
+            if (!p) return;
+            if (!childrenByParent.has(p)) childrenByParent.set(p, []);
+            childrenByParent.get(p).push(el.id);
+        });
+        const hasChildren = (id) => (childrenByParent.get(id) || []).length > 0;
+        const filtered = elems.filter(el => (el.type || '').toLowerCase() !== 'group' || hasChildren(el.id));
+        elems.length = 0;
+        filtered.forEach(el => elems.push(el));
+
         if (elems.length) {
             coverBuilderState.elements = normalizeCoverElements(elems);
             coverBuilderState.selectedIds = [elems[0].id];
@@ -11817,6 +11917,47 @@
         if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
         openCoverImageBrowser(id);
         pushCoverHistory();
+    }
+
+    function ensureUserPhotoElement() {
+        const existing = coverBuilderState.elements.find(e => e.id === 'photo_user');
+        if (existing) return existing.id;
+        const frame = coverBuilderState.photoFrame;
+        if (!frame || !Number.isFinite(frame.width) || !Number.isFinite(frame.height)) {
+            alert('This cover template does not define a replaceable photo frame.');
+            return null;
+        }
+        const zTop = coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 0;
+        const imgEl = {
+            id: 'photo_user',
+            displayId: 'photo_1 (background)',
+            type: 'image',
+            x: frame.x,
+            y: frame.y,
+            width: frame.width || frame.intrinsicWidth || 400,
+            height: frame.height || frame.intrinsicHeight || 300,
+            baseWidth: frame.width || frame.intrinsicWidth || 400,
+            baseHeight: frame.height || frame.intrinsicHeight || 300,
+            opacity: 1,
+            z: zTop,
+            imagePath: coverBuilderState.photoHref || '',
+            scale: 1,
+            parentId: frame.parentId || null,
+            visible: true,
+            isBackgroundProxy: true,
+            targetPhotoId: coverBuilderState.photoId || 'photo_x5F_1'
+        };
+        coverBuilderState.elements.push(imgEl);
+        ensureCoverElementBases(imgEl);
+        coverBuilderState.selectedIds = ['photo_user'];
+        coverBuilderState.selectedId = 'photo_user';
+        return 'photo_user';
+    }
+
+    function changeCoverPhoto() {
+        const targetId = ensureUserPhotoElement();
+        if (!targetId) return;
+        openCoverImageBrowser(targetId);
     }
 
     function addCoverTextElement(inheritCurrentFont = false) {
@@ -12033,6 +12174,93 @@
         }
     }
 
+    function coverRebuildBackgroundSvg(newPhotoHref, proxyEl = null) {
+        if (!window._coverOriginalSvgText) {
+            console.log('cover photo swap aborted: no cached svg');
+            return;
+        }
+        const activeHref = newPhotoHref || coverBuilderState.photoHref || '';
+        coverBuilderState.photoHref = activeHref || coverBuilderState.photoHref;
+        // Debug logging can be noisy; keep it concise
+        console.debug('cover photo swap start', {
+            href: activeHref
+        });
+        const doc = new DOMParser().parseFromString(window._coverOriginalSvgText, 'image/svg+xml');
+
+        // Remove template placeholder text so only evaluated overlays show
+        ['Title', 'Subtitle', 'Date'].forEach(id => {
+            const n = doc.getElementById(id);
+            if (n && n.parentNode) n.parentNode.removeChild(n);
+        });
+        doc.querySelectorAll('text').forEach(n => {
+            const t = (n.textContent || '').trim();
+            if (t === 'Title' || t === 'Subtitle' || t === 'Date') {
+                if (n.parentNode) n.parentNode.removeChild(n);
+            }
+        });
+
+        // Swap photo href on known ids
+        const targetId = coverBuilderState.photoId || 'photo_x5F_1';
+        const photoNodes = doc.querySelectorAll(`image[id="${targetId}"]`);
+        photoNodes.forEach(img => {
+            img.setAttributeNS('http://www.w3.org/1999/xlink', 'href', activeHref);
+            img.setAttribute('href', activeHref);
+            if (img.hasAttribute('xlink:href')) {
+                img.setAttribute('xlink:href', activeHref);
+            }
+            if ((img.getAttribute('href') || '').startsWith('data:')) {
+                img.setAttribute('href', activeHref);
+            }
+
+            // If a proxy element is provided, map its position/size to the background photo
+            if (proxyEl) {
+                const px = Number(proxyEl.x) || 0;
+                const py = Number(proxyEl.y) || 0;
+                let pw = Number(proxyEl.width) || (coverBuilderState.photoFrame?.width) || (coverBuilderState.photoFrame?.intrinsicWidth) || 400;
+                let ph = Number(proxyEl.height) || (coverBuilderState.photoFrame?.height) || (coverBuilderState.photoFrame?.intrinsicHeight) || 300;
+                if (!Number.isFinite(proxyEl.baseWidth) || proxyEl.baseWidth <= 0) proxyEl.baseWidth = pw;
+                if (!Number.isFinite(proxyEl.baseHeight) || proxyEl.baseHeight <= 0) proxyEl.baseHeight = ph;
+                if (pw > 0 && ph > 0) {
+                    img.setAttribute('width', pw);
+                    img.setAttribute('height', ph);
+                    img.setAttribute('x', px);
+                    img.setAttribute('y', py);
+                    img.removeAttribute('transform');
+
+                    // Keep proxy in sync with what we applied
+                    proxyEl.width = pw;
+                    proxyEl.height = ph;
+                    proxyEl.x = px;
+                    proxyEl.y = py;
+                }
+            }
+        });
+
+        const svgString = new XMLSerializer().serializeToString(doc.documentElement);
+        const dataUrl = 'data:image/svg+xml;utf8,' + encodeURIComponent(svgString);
+
+        // Keep background state in sync so overlay uses the updated photo
+        if (coverBuilderState.background) {
+            coverBuilderState.background = Object.assign({}, coverBuilderState.background, {
+                dataUrl
+            });
+        }
+
+        if (window.coverCanvas) {
+            window.coverCanvas.setBackgroundImage(
+                dataUrl,
+                () => {
+                    window.coverCanvas.renderAll();
+                }, {
+                    crossOrigin: 'anonymous',
+                    originX: 'left',
+                    originY: 'top'
+                }
+            );
+        }
+        console.debug('cover photo swap done');
+    }
+
     function openCoverImageBrowser(targetId) {
         if (!targetId) return;
         if (typeof showImageSelectionDialog !== 'function') {
@@ -12040,8 +12268,29 @@
             return;
         }
 
-        const assnId = (fields && fields.assn_ID && fields.assn_ID.value) ? fields.assn_ID.value : (typeof getAssnID === 'function' ? getAssnID() : '');
         const fileUtilsUrl = (window.HOA_CONFIG && window.HOA_CONFIG.url_path_file_utils) ? window.HOA_CONFIG.url_path_file_utils : '<?php echo $url_path_file_utils; ?>';
+
+        // Mode-aware ids and picker path
+        const isAuthorMode = (localStorage.getItem('isAuthorMode') || '').toLowerCase() === 'true';
+        const selection = typeof getLastPublicationSelection === 'function' ? getLastPublicationSelection() : null;
+        const pubFolder = selection?.publicationName || null;
+        const authorId = window.HOA_CONFIG?.session?.authorId || window.HOA_CONFIG?.session?.uid || (typeof getAuthorID === 'function' ? getAuthorID() : null) || (typeof COVER_SESSION_USER_ID !== 'undefined' ? COVER_SESSION_USER_ID : null);
+        const assnId = (fields && fields.assn_ID && fields.assn_ID.value) ? fields.assn_ID.value : (typeof getAssnID === 'function' ? getAssnID() : '');
+        const userId = isAuthorMode ? authorId : assnId;
+
+        const imagesFolder = 'images-md';
+        if (userId && pubFolder) {
+            // Use project-relative path so get_image_path can resolve against base path
+            window.coverPhotoPickerPath = `${pubFolder}/${imagesFolder}/`;
+        }
+
+        const desiredPath = window.coverPhotoPickerPath || null;
+        const prevPath = desiredPath ? localStorage.getItem('currentPath') : null;
+        const prevPathFile = desiredPath ? localStorage.getItem('currentPathFile') : null;
+        if (desiredPath) {
+            localStorage.setItem('currentPath', desiredPath);
+            localStorage.setItem('currentPathFile', desiredPath);
+        }
 
         window.imagePickerOverride = async ({
             relativePath,
@@ -12049,9 +12298,18 @@
             absolutePath
         }) => {
             const el = coverBuilderState.elements.find(e => e.id === targetId);
-            if (!el) return true;
+            if (!el) {
+                if (desiredPath) {
+                    if (prevPath !== null) localStorage.setItem('currentPath', prevPath);
+                    else localStorage.removeItem('currentPath');
+                    if (prevPathFile !== null) localStorage.setItem('currentPathFile', prevPathFile);
+                    else localStorage.removeItem('currentPathFile');
+                }
+                return true;
+            }
             const absPath = absolutePath || relativePath;
-            const href = `${fileUtilsUrl}?action=getFile&assn_ID=${encodeURIComponent(assnId)}&path=${encodeURIComponent(absPath)}`;
+            const href = `${fileUtilsUrl}?action=getFile&assn_ID=${encodeURIComponent(userId || '')}&path=${encodeURIComponent(absPath)}`;
+            const photoUrlForBg = href; // use served URL so author/userfile paths resolve correctly
             const lower = href.toLowerCase();
             if (lower.endsWith('.svg')) {
                 const converted = await convertSvgImageToShape(el, href);
@@ -12062,10 +12320,26 @@
             } else {
                 el.imagePath = href;
             }
+            if (window?.HOA_CONFIG?.debug) {
+                console.debug('cover photo picker selected', {
+                    href,
+                    absPath,
+                    photoUrlForBg
+                });
+            }
+            // If this is the photo swap path, rebuild background directly (serve URL used here)
+            coverRebuildBackgroundSvg(href, el);
             renderCoverOverlay(coverBuilderState.background);
             renderCoverElementList();
             pushCoverHistory();
+            if (desiredPath) {
+                if (prevPath !== null) localStorage.setItem('currentPath', prevPath);
+                else localStorage.removeItem('currentPath');
+                if (prevPathFile !== null) localStorage.setItem('currentPathFile', prevPathFile);
+                else localStorage.removeItem('currentPathFile');
+            }
             window.imagePickerOverride = null;
+            window.coverPhotoPickerPath = null;
             return true;
         };
 
