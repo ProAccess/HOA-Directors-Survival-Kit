@@ -1,7 +1,7 @@
 ---
 title: '{assn_name} Directors Handbook'
 subtitle: An orientation and guide for operating {assn_name}
-author: ''
+author: George Markle
 author_id: '1'
 date: February 23, 2026
 titlepage: 'no'
@@ -89,9 +89,9 @@ editor_options:
 description: As a new director, where do you start? The Directors' Handbook explores key concepts as well as practical &ldquo;how to&rdquo; information in a well-organized orientation. Existing material can easily be integrated to provide a customized reference for future directors. This will become key document infrastructure, evolving as your compendium of invaluable <em>institutional knowledge essential for any successful business.</em>
 author_prefix: ''
 author_suffix: ''
-author_position: ''
-author_organization: ''
-author_complete: ''
+author_position: Author
+author_organization: HOA Directors Survival Kit
+author_complete: George Markle, Author, HOA Directors Survival Kit
 toc_separate: false
 toc_float: true
 number_sections: false
@@ -106,32 +106,21 @@ accent_palette:
   accent-light: '#99e673'
   accent-lighter: '#d2f2c2'
   accent-lightest: '#eeffe6'
-cover_template: https://proaccess:8890/docs_factory/publications/cover_templates/cover-example-1.svg
+cover_template: ''
 cover:
-  template: cover-example-1-edited.svg
-  template_source: author
+  template: cover-example-1.svg
+  template_source: shared
   elements:
-    - id: group_1
-      displayId: group_1
-      type: group
-      parentId: elements
-      visible: true
-      z: 10
-      baseWidth: 1
-      baseHeight: 1
-      scale: 1
     - id: group_x5f_1
       displayId: group_x5F_1
       type: group
       parentId: elements
       visible: true
-      z: 9
-    - id: group_2
-      displayId: group_2
-      type: group
-      parentId: group_x5f_1
-      visible: true
-      z: 8
+      z: 7
+      baseWidth: 1
+      baseHeight: 1
+      rotation: 0
+      scale: 1
     - id: title
       displayId: Title
       type: text
@@ -148,9 +137,10 @@ cover:
         style: normal
         family: Open Sans
       text: Redwood Acres Directors Handbook
-      z: 7
+      z: 6
       baseWidth: 476.24
       baseHeight: 28.799999999999997
+      rotation: 0
       scale: 1
       visible: true
     - id: subtitle
@@ -169,9 +159,10 @@ cover:
         style: normal
         family: Open Sans
       text: An orientation and guide for operating Redwood Acres
-      z: 6
+      z: 5
       baseWidth: 476.24
       baseHeight: 19.2
+      rotation: 0
       scale: 1
       visible: true
     - id: date
@@ -179,20 +170,21 @@ cover:
       type: text
       parentId: elements
       x: 17.3882
-      'y': 732.8491
+      'y': 732.0388999999999
       width: 476.24
-      height: 14.399999999999999
+      height: 13.2
       color: '#FFFFFF'
       opacity: 1
       font:
-        size: 12
+        size: 11
         weight: normal
         style: normal
         family: Open Sans
-      text: November 18, 2025
-      z: 5
+      text: February 23, 2026
+      z: 4
       baseWidth: 476.24
-      baseHeight: 14.399999999999999
+      baseHeight: 13.2
+      rotation: 0
       scale: 1
       visible: true
     - id: element_1
@@ -211,9 +203,13 @@ cover:
       'y': 720.2
       width: 261.3
       height: 121.69999999999993
+      pathOffsetX: 0
+      pathOffsetY: 0
+      pathViewW: 100
+      pathViewH: 100
       color: '#99e673'
       opacity: 0.5
-      z: 4
+      z: 3
       baseWidth: 261.3
       baseHeight: 121.69999999999993
       basePoints:
@@ -223,6 +219,7 @@ cover:
           'y': 841.9
         - x: 326.5
           'y': 841.9
+      rotation: 0
       scale: 1
       visible: true
     - id: element_2
@@ -243,9 +240,13 @@ cover:
       'y': 612.9
       width: 152.9
       height: 229
+      pathOffsetX: 0
+      pathOffsetY: 0
+      pathViewW: 100
+      pathViewH: 100
       color: '#448026'
       opacity: 1
-      z: 3
+      z: 2
       baseWidth: 152.9
       baseHeight: 229
       basePoints:
@@ -257,6 +258,7 @@ cover:
           'y': 841.9
         - x: 152.9
           'y': 720.2
+      rotation: 0
       scale: 1
       visible: true
     - id: element_3
@@ -275,9 +277,13 @@ cover:
       'y': 106.6
       width: 530.0999999999999
       height: 735.3
+      pathOffsetX: 0
+      pathOffsetY: 0
+      pathViewW: 100
+      pathViewH: 100
       color: '#eeffe6'
       opacity: 0.5
-      z: 2
+      z: 1
       baseWidth: 530.0999999999999
       baseHeight: 735.3
       basePoints:
@@ -287,24 +293,11 @@ cover:
           'y': 841.9
         - x: 595.3
           'y': 841.9
+      rotation: 0
       scale: 1
       visible: true
-    - id: image_1771455753055
-      displayId: image_1771455753055
-      type: image
-      x: 57.261097371900235
-      'y': 111.26313540319714
-      width: 400
-      height: 300
-      opacity: 1
-      z: 1
-      imagePath: https://proaccess:8890/docs_factory/utilities/file_functions.php?action=getFile&assn_ID=940437866123REDWOO&path=templates%2FDirectors_Handbook%2Fimages-md%2Fdivider-decoration__fill-264d80__stroke-none.svg
-      baseWidth: 400
-      baseHeight: 300
-      scale: 1
-      visible: true
-      parentId: null
-      color: '#5fb336'
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited.svg
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited-edited.svg
+  output_png: https://proaccess:8890/docs_factory/authorfiles/1/images-md/cover_composed.png
+  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/images-md/cover_composed.png
 
 ---

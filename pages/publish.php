@@ -8835,9 +8835,9 @@
                                     <div id="coverBuilderPreview" style="width:100%; max-width:100%; border:1px solid #ddd; border-radius:4px; background:#fafafa; min-height:220px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; box-sizing:border-box;">
                                         <span style="color:#888; font-size:0.9em;">Preview will render after a cover template is selected.</span>
                                     </div>
-                                    <div id="coverBuilderProof" style="width:100%; max-width:100%; border:1px solid #ccc; border-radius:4px; background:#fff; min-height:680px; aspect-ratio: 8.5 / 11; display:flex; flex-direction:column; overflow:hidden; box-sizing:border-box;">
+                                    <div id="coverBuilderProof" style="width:100%; max-width:100%; border:1px solid #ccc; border-radius:4px; background:#fff; min-height:520px; aspect-ratio: 8.5 / 11; display:flex; flex-direction:column; overflow:hidden; box-sizing:border-box;">
                                         <div style="font-weight:600; font-size:0.9em; padding:8px 10px; border-bottom:1px solid #eee;">Proof</div>
-                                        <div id="coverBuilderProofBody" style="flex:1; display:flex; align-items:center; justify-content:center; padding:0; background:#fafafa; overflow:auto; box-sizing:border-box;">
+                                        <div id="coverBuilderProofBody" style="flex:1; width:100%; height:100%; display:grid; place-items:center; padding:0; background:#fafafa; overflow:hidden; box-sizing:border-box; aspect-ratio: 8.5 / 11;">
                                             <span style="color:#888; font-size:0.9em; padding:8px;">Select a cover template to view proof.</span>
                                         </div>
                                     </div>
@@ -10603,6 +10603,13 @@
         }
     }
 
+    // Keep background photo proxies in sync when their overlay element moves or changes
+    function applyProxyToBackgroundById(id) {
+        const proxy = coverBuilderState.elements.find(e => e.id === id && e.isBackgroundProxy);
+        if (!proxy) return;
+        coverRebuildBackgroundSvg(coverBuilderState.photoHref || proxy.imagePath || '', proxy);
+    }
+
     function applyCoverElementListCollapseState() {
         const block = document.getElementById('coverElementListRow');
         const treeShell = document.getElementById('coverElementTreeShell');
@@ -11048,11 +11055,11 @@
                 });
             } else if (field === 'stroke') {
                 el.stroke = value || '#333333';
-        // If any background proxy was edited, push changes to background photo
-        const proxy = applyTo.find(e => e.isBackgroundProxy);
-        if (proxy) {
-            coverRebuildBackgroundSvg(coverBuilderState.photoHref || proxy.imagePath || '', proxy);
-        }
+                // If any background proxy was edited, push changes to background photo
+                const proxy = applyTo.find(e => e.isBackgroundProxy);
+                if (proxy) {
+                    coverRebuildBackgroundSvg(coverBuilderState.photoHref || proxy.imagePath || '', proxy);
+                }
             } else if (field === 'strokeWidth') {
                 const w = parseFloat(value);
                 el.strokeWidth = Number.isFinite(w) ? Math.max(0, w) : el.strokeWidth;
@@ -11103,12 +11110,6 @@
             updateFontWeightOptionsForFamily(value, document.getElementById('coverInputFontWeight')?.value || '400');
         }
         if (subField === 'weight') {
-
-    function applyProxyToBackgroundById(id) {
-        const proxy = coverBuilderState.elements.find(e => e.id === id && e.isBackgroundProxy);
-        if (!proxy) return;
-        coverRebuildBackgroundSvg(coverBuilderState.photoHref || proxy.imagePath || '', proxy);
-    }
             normalizedVal = normalizeFontWeightValue(value);
         }
         pushCoverHistory();
@@ -12320,6 +12321,9 @@
             } else {
                 el.imagePath = href;
             }
+            // Remember local path for compose_cover to resolve without file_utils
+            coverBuilderState.photoHref = href;
+            coverBuilderState.photoLocalPath = absPath;
             if (window?.HOA_CONFIG?.debug) {
                 console.debug('cover photo picker selected', {
                     href,
@@ -12560,16 +12564,18 @@
             source: null,
             name: null
         };
-        const name = url.split('/').pop();
-        if (url.includes('/publications/cover_templates/')) return {
+        // Strip query/hash to avoid invalid filenames
+        const cleaned = url.split('#')[0].split('?')[0];
+        const name = cleaned.split('/').pop();
+        if (cleaned.includes('/publications/cover_templates/')) return {
             source: 'shared',
             name
         };
-        if (url.includes('/authorfiles/')) return {
+        if (cleaned.includes('/authorfiles/')) return {
             source: 'author',
             name
         };
-        if (url.includes('/userfiles/')) return {
+        if (cleaned.includes('/userfiles/')) return {
             source: 'user',
             name
         };
@@ -12686,13 +12692,54 @@
         const tpl = parseCoverTemplateLocation(tplSourceUrl);
         const elements = coverBuilderState.elements && coverBuilderState.elements.length ? coverBuilderState.elements : buildCoverElementsFromDialog();
         coverBuilderState.elements = normalizeCoverElements(elements);
+
+        const normalizeImagePathForServer = (p) => {
+            if (!p) return p;
+            try {
+                const urlObj = new URL(p, window.location.origin);
+                if (urlObj.searchParams.has('path')) {
+                    return decodeURIComponent(urlObj.searchParams.get('path'));
+                }
+            } catch (_e) {}
+            // If it already starts with authorfiles/userfiles/publications, treat as relative path
+            if (/^(?:docs_factory\/)?(?:authorfiles|userfiles|publications)\//i.test(p)) {
+                return p;
+            }
+            // If it’s an absolute URL into authorfiles/userfiles, strip origin
+            if (/\/(authorfiles|userfiles|publications)\//i.test(p)) {
+                const parts = p.split(/\/(authorfiles|userfiles|publications)\//i);
+                if (parts.length >= 3) {
+                    return parts[1] + '/' + parts[2];
+                }
+            }
+            return p;
+        };
+
+        const elementsForServer = elements.map(el => {
+            const clone = {
+                ...el
+            };
+            if (clone.isBackgroundProxy) {
+                const localPath = coverBuilderState.photoLocalPath || normalizeImagePathForServer(clone.imagePath) || coverBuilderState.photoHref;
+                clone.imagePath = localPath;
+            } else if (clone.type === 'image') {
+                clone.imagePath = normalizeImagePathForServer(clone.imagePath);
+            }
+            delete clone.isBackgroundProxy;
+            delete clone.targetPhotoId;
+            return clone;
+        });
+
         const payload = {
             template_source: tpl.source,
             template_name: tpl.name,
-            elements: elements,
+            elements: elementsForServer,
             output_name: 'cover_composed.png'
         };
         try {
+            if (window?.HOA_CONFIG?.debug) {
+                console.debug('compose payload', payload);
+            }
             const resp = await fetch(COVER_COMPOSE_API, {
                 method: 'POST',
                 headers: {
@@ -12701,9 +12748,21 @@
                 credentials: 'same-origin',
                 body: JSON.stringify(payload)
             });
-            const data = await resp.json();
-            if (!resp.ok || !data.success) {
-                throw new Error(data.error || `HTTP ${resp.status}`);
+            const text = await resp.text();
+            let data = null;
+            try {
+                data = text ? JSON.parse(text) : null;
+            } catch (parseErr) {
+                throw new Error(`Invalid JSON response (${resp.status}): ${text?.slice(0, 200) || ''}`);
+            }
+            if (!resp.ok || !data || !data.success) {
+                throw new Error((data && data.error) || `HTTP ${resp.status}`);
+            }
+            if (window?.HOA_CONFIG?.debug) {
+                console.debug('compose response', {
+                    width: data.width,
+                    height: data.height
+                });
             }
             coverBuilderState.outputPng = data.png;
             coverBuilderState.outputPath = data.path;
@@ -12714,7 +12773,35 @@
             // Update proof with latest composed PNG (higher quality look than vector dialog)
             const proofBody = document.getElementById('coverBuilderProofBody');
             if (proofBody) {
-                proofBody.innerHTML = `<img src="${data.png}" alt="Cover proof" style="max-width:100%; height:auto; display:block; margin:0 auto;">`;
+                proofBody.innerHTML = '';
+                const wrapper = document.createElement('div');
+                wrapper.style.width = '100%';
+                wrapper.style.height = '100%';
+                wrapper.style.display = 'grid';
+                wrapper.style.placeItems = 'center';
+
+                const img = document.createElement('img');
+                img.src = data.png;
+                img.alt = 'Cover proof';
+                img.style.width = '100%';
+                img.style.height = '100%';
+                img.style.objectFit = 'contain';
+                img.style.display = 'block';
+
+                img.addEventListener('load', () => {
+                    const pb = proofBody.getBoundingClientRect();
+                    if (window?.HOA_CONFIG?.debug) {
+                        console.debug('proof image loaded', {
+                            naturalWidth: img.naturalWidth,
+                            naturalHeight: img.naturalHeight,
+                            proofBodyWidth: pb.width,
+                            proofBodyHeight: pb.height
+                        });
+                    }
+                });
+
+                wrapper.appendChild(img);
+                proofBody.appendChild(wrapper);
             }
             // Persist into fullYamlObjectForModal so Save will capture it
             if (!fullYamlObjectForModal) fullYamlObjectForModal = {};
