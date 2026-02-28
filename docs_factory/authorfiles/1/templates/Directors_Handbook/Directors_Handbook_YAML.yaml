@@ -8,7 +8,7 @@ titlepage: 'no'
 titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
 titlepage-rule-height: '3'
-toc: true
+toc: false
 toc_depth: 3
 toc-own-page: 'no'
 book: 'no'
@@ -91,9 +91,9 @@ author_prefix: ''
 author_suffix: ''
 author_position: Author
 author_organization: HOA Directors Survival Kit
-author_complete: George Markle, Author, HOA Directors Survival Kit
+author_complete: ''
 toc_separate: false
-toc_float: true
+toc_float: false
 number_sections: false
 preferred_format: pdf
 accent_color: '#5cac34'
@@ -125,10 +125,10 @@ cover:
       displayId: Title
       type: text
       parentId: elements
-      x: 62.86954229197724
-      'y': 300.0376661098234
-      width: 265.8469153481599
-      height: 105.16279933013685
+      x: 27.002856638428767
+      'y': 408.5513622808391
+      width: 253.65624887401123
+      height: 65.7707580393445
       color: '#5cac34'
       opacity: 1
       font:
@@ -141,16 +141,16 @@ cover:
       baseWidth: 476.24
       baseHeight: 28.799999999999997
       rotation: 0
-      scale: 3.6514860878519744
+      scale: 2.2837068763661286
       visible: true
     - id: subtitle
       displayId: Subtitle
       type: text
       parentId: elements
-      x: 65.1799
-      'y': 193.4362
-      width: 476.24
-      height: 19.2
+      x: 29.49167968952142
+      'y': 477.090510519343
+      width: 230.79461664832223
+      height: 66.17294431948763
       color: '#5cac34'
       opacity: 1
       font:
@@ -163,17 +163,17 @@ cover:
       baseWidth: 476.24
       baseHeight: 19.2
       rotation: 0
-      scale: 1
+      scale: 3.4465075166399806
       visible: true
     - id: date
       displayId: Date
       type: text
       parentId: elements
-      x: 17.3882
-      'y': 732.0388999999999
+      x: 35.04145357404561
+      'y': 590.9827568909732
       width: 476.24
       height: 13.2
-      color: '#FFFFFF'
+      color: '#5fb336'
       opacity: 1
       font:
         size: 11
@@ -187,6 +187,8 @@ cover:
       rotation: 0
       scale: 1
       visible: true
+      fill: '#5fb336'
+      stroke: none
     - id: element_1
       displayId: element_1
       type: shape
@@ -299,5 +301,9 @@ cover:
   output_svg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited.svg
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/cover_composed.png
   output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/cover_composed.png
+  photo_path: docs_factory/publications/cover_templates/photo-example-1.jpg
+  photo_href: https://proaccess:8890/docs_factory/publications/cover_templates/photo-example-1.jpg
+  photo_id: photo_x5F_1
+  photo_local_path: docs_factory/publications/cover_templates/photo-example-1.jpg
 
 ---

@@ -8150,7 +8150,20 @@
             }
 
             const hasElements = Array.isArray(coverBuilderState.elements) && coverBuilderState.elements.length > 0;
-            if (coverBuilderState.outputPng || svgPersistResult || hasElements) {
+            const relativizePhotoPath = (href) => {
+                if (!href) return '';
+                try {
+                    const urlObj = new URL(href, window.location.origin);
+                    if (urlObj.searchParams.has('path')) {
+                        return decodeURIComponent(urlObj.searchParams.get('path'));
+                    }
+                    const path = (urlObj.pathname || '').replace(/^\//, '');
+                    if (path.startsWith('docs_factory/')) return path;
+                } catch (_e) {}
+                return href;
+            };
+
+            if (coverBuilderState.outputPng || svgPersistResult || hasElements || coverBuilderState.photoHref || coverBuilderState.photoLocalPath) {
                 const tpl = parseCoverTemplateLocation(currentCoverTemplate || svgPersistResult?.url || '');
                 yamlData.cover.template = tpl.name || yamlData.cover.template || '';
                 yamlData.cover.template_source = tpl.source || yamlData.cover.template_source || '';
@@ -8161,6 +8174,20 @@
                 yamlData.cover.elements = coverBuilderState.elements || yamlData.cover.elements || [];
                 if (svgPersistResult && svgPersistResult.url) {
                     yamlData.cover.output_svg = svgPersistResult.url;
+                }
+                const photoPathRaw = coverBuilderState.photoLocalPath || coverBuilderState.photoHref || '';
+                const photoPathRel = relativizePhotoPath(photoPathRaw);
+                if (photoPathRel) {
+                    yamlData.cover.photo_path = photoPathRel;
+                }
+                if (coverBuilderState.photoHref) {
+                    yamlData.cover.photo_href = coverBuilderState.photoHref; // backward compat
+                }
+                if (coverBuilderState.photoLocalPath) {
+                    yamlData.cover.photo_local_path = coverBuilderState.photoLocalPath; // backward compat
+                }
+                if (coverBuilderState.photoId) {
+                    yamlData.cover.photo_id = coverBuilderState.photoId;
                 }
             }
 
@@ -8254,8 +8281,48 @@
         selectedIds: [],
         aspectLocked: true,
         seededFromSvg: false,
-        colorMode: 'fill'
+        colorMode: 'fill',
+        photoHref: '',
+        photoLocalPath: '',
+        photoId: ''
     };
+
+    // Global key handler (capture) to keep undo/redo/save from falling through when cover modal is open
+    if (!window._coverGlobalKeyHandler) {
+        window._coverGlobalKeyHandler = function(evt) {
+            const modalOpen = !!document.getElementById('modal_dialog');
+            if (!modalOpen) return;
+            const tag = (evt.target && evt.target.tagName || '').toLowerCase();
+            if (tag === 'input' || tag === 'textarea' || tag === 'select' || evt.target?.isContentEditable) return;
+            const isMac = navigator.platform && navigator.platform.toLowerCase().includes('mac');
+            const mod = isMac ? evt.metaKey : evt.ctrlKey;
+            if (!mod) return;
+            const keyRaw = (evt.key || evt.code || evt.keyCode || '').toString();
+            const key = keyRaw.toLowerCase();
+            const isRedo = (key === 'z' && evt.shiftKey) || key === 'y';
+
+            if (key === 's') {
+                evt.preventDefault();
+                evt.stopPropagation();
+                evt.stopImmediatePropagation();
+                return;
+            }
+
+            if (key === 'z' || isRedo) {
+                evt.preventDefault();
+                evt.stopPropagation();
+                evt.stopImmediatePropagation();
+                ensureCoverHistoryInitialized();
+                if (isRedo) {
+                    redoCoverChange();
+                } else {
+                    undoCoverChange();
+                }
+            }
+        };
+        window.addEventListener('keydown', window._coverGlobalKeyHandler, true);
+        document.addEventListener('keydown', window._coverGlobalKeyHandler, true);
+    }
 
     function normalizeCoverElements(elements) {
         if (!Array.isArray(elements)) return [];
@@ -8290,6 +8357,12 @@
         coverHistoryIndex = -1;
     }
 
+    function ensureCoverHistoryInitialized() {
+        if (coverHistory.length === 0) {
+            pushCoverHistory();
+        }
+    }
+
     function captureCoverState() {
         return {
             elements: JSON.parse(JSON.stringify(coverBuilderState.elements || [])),
@@ -8318,10 +8391,6 @@
         if (last && coverStatesEqual(last, snap)) {
             // Skip duplicate consecutive snapshots
             coverHistoryIndex = coverHistory.length - 1;
-            console.log('coverHistory: skip duplicate snapshot', {
-                len: coverHistory.length,
-                idx: coverHistoryIndex
-            });
             return;
         }
         coverHistory.push(snap);
@@ -8330,10 +8399,6 @@
             coverHistory.shift();
         }
         coverHistoryIndex = coverHistory.length - 1;
-        console.log('coverHistory: push', {
-            len: coverHistory.length,
-            idx: coverHistoryIndex
-        });
     }
 
     function restoreCoverState(targetIndex) {
@@ -8355,60 +8420,63 @@
         }
         updateCoverColorModeUI();
         updateAspectLockUI();
-        console.log('coverHistory: restore', {
-            len: coverHistory.length,
-            idx: coverHistoryIndex
-        });
     }
 
     function undoCoverChange() {
+        ensureCoverHistoryInitialized();
         if (coverHistoryIndex > 0) {
             restoreCoverState(coverHistoryIndex - 1);
-        } else {
-            console.log('coverHistory: undo at oldest', {
-                len: coverHistory.length,
-                idx: coverHistoryIndex
-            });
         }
     }
 
     function redoCoverChange() {
+        ensureCoverHistoryInitialized();
         if (coverHistoryIndex < coverHistory.length - 1) {
             restoreCoverState(coverHistoryIndex + 1);
-        } else {
-            console.log('coverHistory: redo at newest', {
-                len: coverHistory.length,
-                idx: coverHistoryIndex
-            });
         }
     }
 
     function attachCoverUndoListeners() {
         const dlg = document.getElementById('modal_dialog');
         if (!dlg) return;
-        console.log('coverHistory: attach key listeners');
-        dlg.addEventListener('keydown', (evt) => {
+        const coverKeyHandler = (evt) => {
+            if (!document.getElementById('modal_dialog')) return; // only when modal open
+            const tag = (evt.target && evt.target.tagName || '').toLowerCase();
+            if (tag === 'input' || tag === 'textarea' || tag === 'select' || evt.target?.isContentEditable) return;
             const isMac = navigator.platform && navigator.platform.toLowerCase().includes('mac');
             const mod = isMac ? evt.metaKey : evt.ctrlKey;
             if (!mod) return;
-            const key = (evt.key || '').toLowerCase();
+            const keyRaw = (evt.key || evt.code || evt.keyCode || '').toString();
+            const key = keyRaw.toLowerCase();
             const isRedo = (key === 'z' && evt.shiftKey) || key === 'y';
             if (key === 'z' || isRedo) {
                 evt.preventDefault();
                 evt.stopPropagation();
-                console.log('coverHistory: key', {
-                    key: evt.key,
-                    shift: evt.shiftKey,
-                    meta: evt.metaKey,
-                    ctrl: evt.ctrlKey
-                });
+                evt.stopImmediatePropagation();
+                ensureCoverHistoryInitialized();
                 if (isRedo) {
                     redoCoverChange();
                 } else {
                     undoCoverChange();
                 }
             }
-        }, true);
+            if (key === 's') {
+                // Prevent browser save dialog when focused in cover builder
+                evt.preventDefault();
+                evt.stopPropagation();
+                evt.stopImmediatePropagation();
+            }
+        };
+
+        dlg.addEventListener('keydown', coverKeyHandler, true);
+        if (!window._coverKeyListener) {
+            window._coverKeyListener = (evt) => coverKeyHandler(evt);
+            window.addEventListener('keydown', window._coverKeyListener, true);
+        }
+        if (!window._coverKeyDocListener) {
+            window._coverKeyDocListener = (evt) => coverKeyHandler(evt);
+            document.addEventListener('keydown', window._coverKeyDocListener, true);
+        }
 
         // Delete selected element with Delete key (avoid interfering with text inputs)
         dlg.addEventListener('keydown', (evt) => {
@@ -8838,9 +8906,9 @@
                                         <span style="color:#888; font-size:0.9em;">Preview will render after a cover template is selected.</span>
                                         </div>
                                     </div>
-                                    <div id="coverBuilderProof" style="width:100%; max-width:100%; border:1px solid #ccc; border-radius:4px; background:#fff; min-height:520px; aspect-ratio: 8.5 / 11; display:flex; flex-direction:column; overflow:hidden; box-sizing:border-box;">
+                                    <div id="coverBuilderProof" style="width:100%; max-width:100%; border:1px solid #ccc; border-radius:4px; background:#fff; min-height:520px; aspect-ratio: 8.5 / 11; display:flex; flex-direction:column; overflow:visible; box-sizing:border-box;">
                                         <div style="font-weight:600; font-size:0.9em; padding:8px 10px; border-bottom:1px solid #eee;">Proof</div>
-                                        <div id="coverBuilderProofBody" style="flex:1; width:100%; height:100%; display:grid; place-items:center; padding:0; background:#fafafa; overflow:hidden; box-sizing:border-box; aspect-ratio: 8.5 / 11;">
+                                        <div id="coverBuilderProofBody" style="flex:1; width:100%; height:100%; display:flex; align-items:center; justify-content:center; padding:0; background:#fafafa; overflow:auto; box-sizing:border-box; aspect-ratio: 8.5 / 11;">
                                             <span style="color:#888; font-size:0.9em; padding:8px;">Select a cover template to view proof.</span>
                                         </div>
                                     </div>
@@ -8937,11 +9005,12 @@
         }
 
         // Cover template (stored separately, not a simple text field). Use last saved as fallback.
+        // Prefer the actual template or saved SVG, never the output PNG (proof only).
         currentCoverTemplate = (
-            yamlData.cover_output_svg ||
             yamlData.cover_template ||
-            (yamlData.cover && (yamlData.cover.output_svg || yamlData.cover.output_png)) ||
-            (fullYamlObjectForModal && fullYamlObjectForModal.cover && (fullYamlObjectForModal.cover.output_svg || fullYamlObjectForModal.cover.output_png)) ||
+            (yamlData.cover && yamlData.cover.output_svg) ||
+            yamlData.cover_output_svg ||
+            (fullYamlObjectForModal && fullYamlObjectForModal.cover && fullYamlObjectForModal.cover.output_svg) ||
             (fullYamlObjectForModal && fullYamlObjectForModal.cover_template) ||
             lastSavedCoverTemplate ||
             (coverBuilderState.savedSvgUrl || '')
@@ -8952,17 +9021,37 @@
         coverPreviewCleared = false;
 
         // Cover builder state (if present in YAML)
+        const buildServedPhotoUrl = (path) => {
+            if (!path) return '';
+            if (/^https?:/i.test(path) || path.startsWith('data:')) return path;
+            const isAuthorMode = !!(window.HOA_CONFIG?.session?.authorMode || COVER_IS_AUTHOR_MODE);
+            const authorId = window.HOA_CONFIG?.session?.authorId || getAuthorID() || '';
+            const assnId = window.HOA_CONFIG?.session?.uid || COVER_SESSION_USER_ID || '';
+            const userId = isAuthorMode ? authorId : assnId;
+            return `${fileUtilsUrl}?action=getFile&assn_ID=${encodeURIComponent(userId || '')}&path=${encodeURIComponent(path)}`;
+        };
+
         if (fullYamlObjectForModal && fullYamlObjectForModal.cover) {
             coverBuilderState.outputPng = fullYamlObjectForModal.cover.output_png || fullYamlObjectForModal.cover.png || '';
             coverBuilderState.outputPath = fullYamlObjectForModal.cover.output_path || '';
             coverBuilderState.elements = normalizeCoverElements(Array.isArray(fullYamlObjectForModal.cover.elements) ? fullYamlObjectForModal.cover.elements : []);
+            const storedPath = fullYamlObjectForModal.cover.photo_path || fullYamlObjectForModal.cover.photo_href || fullYamlObjectForModal.cover.photo_local_path || '';
+            coverBuilderState.photoLocalPath = storedPath || '';
+            coverBuilderState.photoHref = storedPath ? buildServedPhotoUrl(storedPath) : (fullYamlObjectForModal.cover.photo_href || '');
+            coverBuilderState.photoId = fullYamlObjectForModal.cover.photo_id || '';
         } else {
             coverBuilderState.outputPng = '';
             coverBuilderState.outputPath = '';
             coverBuilderState.elements = [];
+            coverBuilderState.photoHref = '';
+            coverBuilderState.photoLocalPath = '';
+            coverBuilderState.photoId = '';
         }
 
         updateCoverTemplatePreview();
+
+        // Seed undo/redo history for cover builder after template load
+        ensureCoverHistoryInitialized();
 
         // Refresh accent swatches after fields are set
         updateAccentSwatches();
@@ -9329,15 +9418,17 @@
             return;
         }
 
-        const isSvg = currentCoverTemplate.toLowerCase().endsWith('.svg');
-        if (isSvg) {
-            proofBody.innerHTML = `<img src="${currentCoverTemplate}" alt="Cover proof" style="width:100%; height:100%; object-fit:contain;">`;
+        // Proof should show the composed PNG if available; edit background should always use the template/SVG
+        const proofUrl = coverBuilderState.outputPng || currentCoverTemplate;
+        const isProofSvg = proofUrl.toLowerCase().endsWith('.svg');
+        if (isProofSvg) {
+            proofBody.innerHTML = `<img src="${proofUrl}" alt="Cover proof" style="width:100%; height:100%; object-fit:contain;">`;
         } else {
-            const pdfUrl = currentCoverTemplate.includes('#') ? currentCoverTemplate : `${currentCoverTemplate}#zoom=page-fit`;
+            const pdfUrl = proofUrl.includes('#') ? proofUrl : `${proofUrl}#zoom=page-fit`;
             proofBody.innerHTML = `<object data="${pdfUrl}" type="application/pdf" style="width:100%; height:100%; border:0;" aria-label="Cover proof"><span style="color:#888;">Preview not available</span></object>`;
         }
 
-        // Load background raster for live overlay preview
+        // Load background raster for live overlay preview from the template (not the proof PNG)
         const bg = await loadCoverTemplateBackground(currentCoverTemplate);
         coverBuilderState.background = bg;
         const tplInfo = parseCoverTemplateLocation(currentCoverTemplate || bg?.sourceUrl || '');
@@ -9347,11 +9438,37 @@
             coverBuilderState.fontFamilies = bg.fontFamilies;
             populateFontFamilyOptions(bg.fontFamilies);
         }
-        if (bg && bg.svgDoc) {
+        const hasSavedElements = Array.isArray(coverBuilderState.elements) && coverBuilderState.elements.length > 0;
+        if (bg && bg.svgDoc && !hasSavedElements) {
             await seedElementsFromSvg(bg.svgDoc, bg.width, bg.height);
+        }
+        // Reapply persisted photo swap if available and file exists
+        if ((coverBuilderState.photoHref || coverBuilderState.photoLocalPath) && coverBuilderState.background) {
+            const persistedHref = coverBuilderState.photoHref || coverBuilderState.photoLocalPath;
+            try {
+                const resp = await fetch(persistedHref, {
+                    method: 'HEAD',
+                    credentials: 'same-origin'
+                });
+                if (resp.ok) {
+                    coverRebuildBackgroundSvg(persistedHref, null);
+                } else if (window?.HOA_CONFIG?.debug) {
+                    console.debug('persisted photo missing, skipping swap', {
+                        href: persistedHref,
+                        status: resp.status
+                    });
+                }
+            } catch (_e) {
+                if (window?.HOA_CONFIG?.debug) {
+                    console.debug('persisted photo check failed, skipping swap', {
+                        href: persistedHref
+                    });
+                }
+            }
         }
         renderCoverOverlay(bg);
         renderCoverElementList();
+        ensureCoverHistoryInitialized();
         updateAddElementAvailability();
     }
 
@@ -10545,6 +10662,15 @@
             updateAddElementAvailability();
             return;
         }
+        container.setAttribute('tabindex', '0');
+        container.addEventListener('mousedown', () => {
+            try {
+                container.focus();
+            } catch (_e) {}
+        }, {
+            once: true,
+            capture: true
+        });
         const aspect = bg.width && bg.height ? `${bg.width}/${bg.height}` : '8.5/11';
         container.style.aspectRatio = aspect;
         const elements = Array.isArray(coverBuilderState.elements) ? coverBuilderState.elements : [];
