@@ -1862,7 +1862,7 @@
 
                 const actionButtonsHTML = `
                     <div style="display: flex; flex-direction: column; gap: 8px;">
-                        <button class="dialog-button author-mode-text" style="padding: 8px; font-size: 13px; width: 100%; box-sizing: border-box; margin: 0; border: 1px solid transparent;" 
+                        <button class="dialog-button" style="padding: 8px; font-size: 13px; width: 100%; box-sizing: border-box; margin: 0; border: 1px solid transparent;" 
                                 onclick="openPublicationInfoModal('${pubName}', '${rootMdFile}')" 
                                 id="pubInfo_${templateId}">
                             📝 Enter Publication Info
@@ -8699,7 +8699,7 @@
                                 <div style="font-weight:600;">Cover Builder</div>
                             </div>
                             <div style="display:grid; grid-template-columns: 340px 1fr; gap:12px; align-items:start;">
-                                <div id="coverBuilderControls" style="border:1px dashed #ccc; border-radius:4px; padding:10px; background:#f9f9f9;">
+                                <div id="coverBuilderControls" style="border:1px solid #ccc; border-radius:4px; padding:10px; background:#f9f9f9;">
                                     <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
                                         <div style="font-weight:600;">Element Controls</div>
                                     </div>
@@ -8832,8 +8832,11 @@
                                     </div>
                                 </div>
                                 <div style="display:flex; flex-direction:column; gap:10px; width:100%; overflow:hidden;">
-                                    <div id="coverBuilderPreview" style="width:100%; max-width:100%; border:1px solid #ddd; border-radius:4px; background:#fafafa; min-height:220px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; box-sizing:border-box;">
+                                    <div style="width:100%; max-width:100%; border:1px solid #ccc; border-radius:4px; background:#fff; display:flex; flex-direction:column; overflow:hidden; box-sizing:border-box;">
+                                        <div style="font-weight:600; font-size:0.9em; padding:8px 10px; border-bottom:1px solid #eee; background:#fff;">Edit Cover</div>
+                                        <div id="coverBuilderPreview" style="width:100%; max-width:100%; background:#fafafa; min-height:220px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; box-sizing:border-box;">
                                         <span style="color:#888; font-size:0.9em;">Preview will render after a cover template is selected.</span>
+                                        </div>
                                     </div>
                                     <div id="coverBuilderProof" style="width:100%; max-width:100%; border:1px solid #ccc; border-radius:4px; background:#fff; min-height:520px; aspect-ratio: 8.5 / 11; display:flex; flex-direction:column; overflow:hidden; box-sizing:border-box;">
                                         <div style="font-weight:600; font-size:0.9em; padding:8px 10px; border-bottom:1px solid #eee;">Proof</div>
@@ -8841,7 +8844,8 @@
                                             <span style="color:#888; font-size:0.9em; padding:8px;">Select a cover template to view proof.</span>
                                         </div>
                                     </div>
-                                    <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
+                                    <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; align-items:center;">
+                                        <img id="coverComposeSpinner" src="<?php echo $url_path_kit_images; ?>processing.gif" alt="Processing" style="display:none; width:27px; height:27px;" />
                                         <button class="btn btn-light btn-sm" onclick="refreshCoverBuilderPreview()">Refresh Preview</button>
                                         <button class="btn btn-primary btn-sm" onclick="composeCoverNow()">Apply & Save Cover</button>
                                     </div>
@@ -9577,10 +9581,12 @@
             const ids = ['element_1', 'element_2', 'element_3', 'element_x5F_1', 'element_x5F_2', 'element_x5F_3'];
             ids.forEach(id => {
                 const node = doc.getElementById(id);
-                if (node) applyHideInline(node);
+                if (node && node.tagName.toLowerCase() !== 'image') applyHideInline(node);
             });
-            // Also hide any element_* nodes generically
-            Array.from(doc.querySelectorAll('[id^="element_"]')).forEach(node => applyHideInline(node));
+            // Also hide any element_* nodes generically, but do not hide images (keep template photos)
+            Array.from(doc.querySelectorAll('[id^="element_"]')).forEach(node => {
+                if (node.tagName.toLowerCase() !== 'image') applyHideInline(node);
+            });
         } catch (_e) {
             // fail silent
         }
@@ -10023,19 +10029,52 @@
                 }
                 // Normalize linked image hrefs to absolute URLs so previews render reliably
                 const baseForSvg = url;
-                const imageNodes = Array.from(doc.querySelectorAll('image'));
-                imageNodes.forEach(img => {
-                    const href = img.getAttribute('href') || img.getAttribute('xlink:href');
+                const imageNodes = Array.from(doc.querySelectorAll('image, image[xlink\\:href], image[*|href]'));
+                let firstImageDataUrl = null;
+                let firstImageAbsHref = null;
+                if (window?.HOA_CONFIG?.debug) {
+                    console.debug('cover template images found', {
+                        count: imageNodes.length,
+                        hrefs: imageNodes.slice(0, 3).map(img => ({
+                            href: img.getAttribute('href'),
+                            xlink: img.getAttribute('xlink:href'),
+                            ns: img.getAttributeNS('http://www.w3.org/1999/xlink', 'href')
+                        }))
+                    });
+                }
+
+                for (const img of imageNodes) {
+                    const href = img.getAttribute('href') || img.getAttribute('xlink:href') || img.getAttributeNS('http://www.w3.org/1999/xlink', 'href');
                     if (href && !href.startsWith('data:')) {
                         try {
                             const abs = new URL(href, baseForSvg).toString();
                             img.setAttribute('href', abs);
                             img.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', abs);
+                            if (!firstImageAbsHref) firstImageAbsHref = abs;
+                            if (!firstImageDataUrl) {
+                                try {
+                                    firstImageDataUrl = await toDataUrl(abs);
+                                } catch (_e2) {
+                                    firstImageDataUrl = null;
+                                }
+                            }
                         } catch (_e) {
                             // leave as-is
                         }
+                    } else if (href && href.startsWith('data:') && !firstImageDataUrl) {
+                        firstImageDataUrl = href;
+                        firstImageAbsHref = href;
                     }
-                });
+                }
+
+                // If we still didn't inline the first image, try once more using the resolved absolute href
+                if (!firstImageDataUrl && firstImageAbsHref) {
+                    try {
+                        firstImageDataUrl = await toDataUrl(firstImageAbsHref);
+                    } catch (_e3) {
+                        firstImageDataUrl = null;
+                    }
+                }
                 // Preserve base for relative refs and ensure xlink namespace is present
                 if (!svgEl.getAttribute('xml:base')) {
                     svgEl.setAttribute('xml:base', baseForSvg.substring(0, baseForSvg.lastIndexOf('/') + 1));
@@ -10076,6 +10115,8 @@
                     height,
                     svgText: normalizedSvg,
                     svgDoc: doc,
+                    imageDataUrl: firstImageDataUrl || null,
+                    imageAbsHref: firstImageAbsHref || null,
                     fontFamilies: fontFamilies
                 };
                 return bg;
@@ -10292,6 +10333,20 @@
     function handleCoverElementClick(evt, id) {
         if (!id) return;
         const multi = evt && (evt.metaKey || evt.ctrlKey || evt.shiftKey);
+
+        async function toDataUrl(href) {
+            const resp = await fetch(href, {
+                credentials: 'same-origin'
+            });
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            const blob = await resp.blob();
+            return await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('FileReader error'));
+                reader.onload = () => resolve(reader.result);
+                reader.readAsDataURL(blob);
+            });
+        }
         const ids = Array.isArray(coverBuilderState.selectedIds) ? [...coverBuilderState.selectedIds] : [];
         if (multi) {
             if (ids.includes(id)) {
@@ -12243,7 +12298,10 @@
         // Keep background state in sync so overlay uses the updated photo
         if (coverBuilderState.background) {
             coverBuilderState.background = Object.assign({}, coverBuilderState.background, {
-                dataUrl
+                dataUrl,
+                svgDoc: doc,
+                imageAbsHref: activeHref || coverBuilderState.background.imageAbsHref || null,
+                imageDataUrl: null // will be (re)inlined during merge
             });
         }
 
@@ -12441,7 +12499,7 @@
             if (!elements.length) return null;
 
             const sourceUrl = (coverBuilderState.background && coverBuilderState.background.sourceUrl) || currentCoverTemplate;
-            const mergedSvg = buildMergedSvg(bg, elements, true);
+            const mergedSvg = await buildMergedSvg(bg, elements, true);
             if (!mergedSvg) return null;
 
             const baseName = (sourceUrl || currentCoverTemplate || '').split('/').pop() || 'cover';
@@ -12476,12 +12534,135 @@
         }
     }
 
-    function buildMergedSvg(bg, elements, stripTemplateText = false) {
+    async function buildMergedSvg(bg, elements, stripTemplateText = false) {
         try {
-            if (!bg || !bg.svgDoc) return null;
             const svgNS = 'http://www.w3.org/2000/svg';
-            const doc = bg.svgDoc.cloneNode(true);
+            const width = Number(bg?.width) || 0;
+            const height = Number(bg?.height) || 0;
+            if (!width || !height) return null;
+
+            let doc;
+            if (bg?.svgDoc) {
+                doc = bg.svgDoc.cloneNode(true);
+            } else if (bg?.dataUrl) {
+                // Build a fresh SVG using the raster background
+                doc = document.implementation.createDocument(svgNS, 'svg');
+                const root = doc.documentElement;
+                root.setAttribute('xmlns', svgNS);
+                root.setAttribute('width', width);
+                root.setAttribute('height', height);
+                root.setAttribute('viewBox', `0 0 ${width} ${height}`);
+                const img = doc.createElementNS(svgNS, 'image');
+                img.setAttribute('href', bg.dataUrl);
+                img.setAttribute('x', 0);
+                img.setAttribute('y', 0);
+                img.setAttribute('width', width);
+                img.setAttribute('height', height);
+                img.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+                root.appendChild(img);
+            } else {
+                return null;
+            }
+
             const root = doc.documentElement;
+
+            // Ensure we have a visible background image: prefer inlined data URL, else absolute href; avoid blob/object URLs
+            // Normalize hrefs that may be missing a slash after cover_templates/
+            const normalizeImgHref = (href) => {
+                if (!href) return href;
+                if (/^https?:/i.test(href) || href.startsWith('data:')) return href;
+                return href.replace(/(cover_templates)([^/])/i, '$1/$2');
+            };
+
+            const toAbsolute = (href) => {
+                if (!href) return href;
+                if (/^https?:/i.test(href) || href.startsWith('data:')) return href;
+                try {
+                    return new URL(href.replace(/^\/*/, '/'), window.location.origin).toString();
+                } catch (_e) {
+                    return href;
+                }
+            };
+
+            const candidateHref = (() => {
+                if (coverBuilderState?.photoHref) return coverBuilderState.photoHref;
+                if (coverBuilderState?.photoLocalPath) return coverBuilderState.photoLocalPath;
+                if (bg?.imageAbsHref) return bg.imageAbsHref;
+                return null;
+            })();
+
+            // Try to inline the selected photo if not already provided as data URL
+            let inlineHref = bg?.imageDataUrl || null;
+            if (!inlineHref && candidateHref) {
+                const raw = candidateHref;
+                const abs = normalizeImgHref(toAbsolute(raw));
+                try {
+                    if (abs.startsWith('data:')) {
+                        inlineHref = abs;
+                    } else {
+                        const resp = await fetch(abs, {
+                            credentials: 'same-origin'
+                        });
+                        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                        const blob = await resp.blob();
+                        inlineHref = await new Promise((resolve, reject) => {
+                            const reader = new FileReader();
+                            reader.onerror = () => reject(new Error('FileReader error'));
+                            reader.onload = () => resolve(reader.result);
+                            reader.readAsDataURL(blob);
+                        });
+                    }
+                } catch (eInline) {
+                    inlineHref = null;
+                    if (window?.HOA_CONFIG?.debug) {
+                        console.debug('cover merge inline image failed', {
+                            href: abs,
+                            error: eInline?.message || eInline
+                        });
+                    }
+                }
+            }
+
+            if (window?.HOA_CONFIG?.debug) {
+                console.debug('cover merge img hrefs', {
+                    imageDataUrl: inlineHref ? (inlineHref.slice(0, 120) + '...') : null,
+                    imageAbsHref: bg?.imageAbsHref || null,
+                    dataUrlLen: bg?.dataUrl ? bg.dataUrl.length : 0,
+                    elementsCount: Array.isArray(elements) ? elements.length : 0,
+                    templateUrl: bg?.sourceUrl || null
+                });
+            }
+
+            const bgHref = normalizeImgHref(inlineHref || candidateHref || bg?.imageAbsHref || null);
+            const targetId = coverBuilderState?.photoId || 'photo_x5F_1';
+            const images = Array.from(root.querySelectorAll('image'));
+            if (bgHref && images.length) {
+                let applied = false;
+                images.forEach((img, idx) => {
+                    if (img.id === targetId || idx === 0) {
+                        img.setAttribute('href', bgHref);
+                        img.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', bgHref);
+                        img.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+                        applied = true;
+                    }
+                });
+                // If none matched target, apply to first as fallback
+                if (!images.find(i => i.id === targetId) && images[0]) {
+                    images[0].setAttribute('href', bgHref);
+                    images[0].setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', bgHref);
+                    images[0].setAttribute('preserveAspectRatio', 'xMidYMid meet');
+                }
+            } else if (bgHref && width && height) {
+                const baseImg = doc.createElementNS(svgNS, 'image');
+                baseImg.setAttribute('href', bgHref);
+                baseImg.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', bgHref);
+                baseImg.setAttribute('x', 0);
+                baseImg.setAttribute('y', 0);
+                baseImg.setAttribute('width', width);
+                baseImg.setAttribute('height', height);
+                baseImg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+                root.insertBefore(baseImg, root.firstChild);
+            }
 
             // Remove any prior injected overlays
             const old = doc.getElementById('hoakit-overlays');
@@ -12489,6 +12670,7 @@
 
             if (stripTemplateText) {
                 removeTemplateTextNodes(doc);
+                hideOriginalTemplateShapes(doc);
             }
 
             const overlayGroup = doc.createElementNS(svgNS, 'g');
@@ -12505,18 +12687,65 @@
                 const h = Number(el.height) || 0;
                 const color = el.color || '#000000';
                 const opacity = el.opacity !== undefined ? el.opacity : 1;
+                const fs = el.font?.size || 16;
                 if (type === 'text') {
+                    // Use tspans (Imagick-friendly) with measured word-wrap to mirror Preview
+                    const fw = el.font?.weight === 'bold' ? 'bold' : (el.font?.weight || 'normal');
+                    const fst = el.font?.style === 'italic' ? 'italic' : (el.font?.style || 'normal');
+                    const fam = el.font?.family ? normalizeFontFamilyName(el.font.family) : '';
+                    const lineHeight = fs * 1.2;
+                    const maxWidth = w > 0 ? w : 9999;
+
+                    const ctx = (function() {
+                        if (!buildMergedSvg._wrapCtx) {
+                            const c = document.createElement('canvas');
+                            buildMergedSvg._wrapCtx = c.getContext('2d');
+                        }
+                        return buildMergedSvg._wrapCtx;
+                    })();
+                    const fontFace = `${fw} ${fst} ${fs}px ${fam || 'sans-serif'}`.replace(/\s+/g, ' ').trim();
+                    ctx.font = fontFace;
+
+                    const wrapLines = (text) => {
+                        const words = (text || '').split(/\s+/);
+                        const out = [];
+                        let cur = '';
+                        for (const word of words) {
+                            const candidate = cur ? cur + ' ' + word : word;
+                            const widthCandidate = ctx.measureText(candidate).width;
+                            const widthCur = cur ? ctx.measureText(cur).width : 0;
+                            if (widthCandidate > maxWidth && cur) {
+                                out.push(cur);
+                                cur = word;
+                            } else if (!cur && widthCandidate > maxWidth) {
+                                // single word too long, hard-break
+                                out.push(candidate);
+                                cur = '';
+                            } else {
+                                cur = candidate;
+                            }
+                        }
+                        if (cur) out.push(cur);
+                        return out;
+                    };
+
+                    const rawLines = (el.text || '').split(/\r?\n/);
+                    const wrapped = rawLines.flatMap(line => wrapLines(line));
+
                     const t = doc.createElementNS(svgNS, 'text');
-                    t.setAttribute('x', x);
-                    t.setAttribute('y', y);
                     t.setAttribute('fill', color);
                     t.setAttribute('fill-opacity', opacity);
-                    const fs = el.font?.size || 16;
                     t.setAttribute('font-size', fs);
-                    if (el.font?.weight) t.setAttribute('font-weight', el.font.weight);
-                    if (el.font?.style) t.setAttribute('font-style', el.font.style);
-                    if (el.font?.family) t.setAttribute('font-family', normalizeFontFamilyName(el.font.family));
-                    t.textContent = el.text || '';
+                    t.setAttribute('font-weight', fw);
+                    t.setAttribute('font-style', fst);
+                    if (fam) t.setAttribute('font-family', fam);
+                    wrapped.forEach((ln, idx) => {
+                        const span = doc.createElementNS(svgNS, 'tspan');
+                        span.setAttribute('x', x);
+                        span.setAttribute('y', y + idx * lineHeight);
+                        span.textContent = ln;
+                        t.appendChild(span);
+                    });
                     overlayGroup.appendChild(t);
                 } else if (type === 'image' && el.imagePath) {
                     const img = doc.createElementNS(svgNS, 'image');
@@ -12528,23 +12757,105 @@
                     img.setAttribute('opacity', opacity);
                     overlayGroup.appendChild(img);
                 } else if (type === 'shape') {
-                    if ((el.shape || 'rect') === 'ellipse') {
+                    const fill = el.fill || color;
+                    const stroke = el.stroke || 'none';
+                    const strokeWidth = el.strokeWidth != null ? Number(el.strokeWidth) : 0;
+                    const rotation = Number(el.rotation) || 0;
+                    const flipX = el.flipX ? -1 : 1;
+                    const flipY = el.flipY ? -1 : 1;
+                    const kind = el.shape || 'rect';
+
+                    const makeTransform = (extra = '') => {
+                        const cx = x + w / 2;
+                        const cy = y + h / 2;
+                        const pieces = [
+                            `translate(${cx},${cy})`,
+                            `rotate(${rotation})`,
+                            `scale(${flipX},${flipY})`,
+                            `translate(${-cx},${-cy})`
+                        ];
+                        if (extra) pieces.push(extra);
+                        return pieces.join(' ');
+                    };
+
+                    if (kind === 'ellipse') {
                         const ell = doc.createElementNS(svgNS, 'ellipse');
                         ell.setAttribute('cx', x + w / 2);
                         ell.setAttribute('cy', y + h / 2);
                         ell.setAttribute('rx', w / 2);
                         ell.setAttribute('ry', h / 2);
-                        ell.setAttribute('fill', color);
+                        ell.setAttribute('fill', fill);
                         ell.setAttribute('fill-opacity', opacity);
+                        if (stroke !== 'none' && strokeWidth > 0) {
+                            ell.setAttribute('stroke', stroke);
+                            ell.setAttribute('stroke-width', strokeWidth);
+                        }
+                        if (rotation || flipX !== 1 || flipY !== 1) {
+                            ell.setAttribute('transform', makeTransform());
+                        }
                         overlayGroup.appendChild(ell);
+                    } else if (kind === 'polygon' && Array.isArray(el.points)) {
+                        const poly = doc.createElementNS(svgNS, 'polygon');
+                        const pts = el.points.map(p => `${Number(p.x) || 0},${Number(p.y) || 0}`).join(' ');
+                        poly.setAttribute('points', pts);
+                        poly.setAttribute('fill', fill);
+                        poly.setAttribute('fill-opacity', opacity);
+                        if (stroke !== 'none' && strokeWidth > 0) {
+                            poly.setAttribute('stroke', stroke);
+                            poly.setAttribute('stroke-width', strokeWidth);
+                        }
+                        if (rotation || flipX !== 1 || flipY !== 1) {
+                            poly.setAttribute('transform', makeTransform());
+                        }
+                        overlayGroup.appendChild(poly);
+                    } else if (kind === 'path' && el.pathData) {
+                        const viewW = Math.max(1, Number(el.pathViewW) || Number(el.baseWidth) || w || 1);
+                        const viewH = Math.max(1, Number(el.pathViewH) || Number(el.baseHeight) || h || 1);
+                        const targetW = Math.max(1, w || Number(el.baseWidth) || viewW);
+                        const targetH = Math.max(1, h || Number(el.baseHeight) || viewH);
+                        const scaleX = targetW / viewW;
+                        const scaleY = targetH / viewH;
+                        const offX = Number(el.pathOffsetX) || 0;
+                        const offY = Number(el.pathOffsetY) || 0;
+                        const transform = `translate(${x},${y}) translate(${targetW/2},${targetH/2}) rotate(${rotation}) translate(${-targetW/2},${-targetH/2}) scale(${scaleX * flipX},${scaleY * flipY}) translate(${-offX},${-offY})`;
+
+                        const path = doc.createElementNS(svgNS, 'path');
+                        path.setAttribute('d', el.pathData);
+                        path.setAttribute('fill', fill);
+                        path.setAttribute('fill-opacity', opacity);
+                        if (stroke !== 'none' && strokeWidth > 0) {
+                            path.setAttribute('stroke', stroke);
+                            path.setAttribute('stroke-width', strokeWidth);
+                        }
+                        path.setAttribute('transform', transform);
+                        overlayGroup.appendChild(path);
+                    } else if (kind === 'line') {
+                        const line = doc.createElementNS(svgNS, 'line');
+                        line.setAttribute('x1', x);
+                        line.setAttribute('y1', y);
+                        line.setAttribute('x2', x + w);
+                        line.setAttribute('y2', y + h);
+                        line.setAttribute('stroke', stroke !== 'none' ? stroke : fill);
+                        line.setAttribute('stroke-width', strokeWidth || 1);
+                        if (rotation || flipX !== 1 || flipY !== 1) {
+                            line.setAttribute('transform', makeTransform());
+                        }
+                        overlayGroup.appendChild(line);
                     } else {
                         const r = doc.createElementNS(svgNS, 'rect');
                         r.setAttribute('x', x);
                         r.setAttribute('y', y);
                         r.setAttribute('width', w);
                         r.setAttribute('height', h);
-                        r.setAttribute('fill', color);
+                        r.setAttribute('fill', fill);
                         r.setAttribute('fill-opacity', opacity);
+                        if (stroke !== 'none' && strokeWidth > 0) {
+                            r.setAttribute('stroke', stroke);
+                            r.setAttribute('stroke-width', strokeWidth);
+                        }
+                        if (rotation || flipX !== 1 || flipY !== 1) {
+                            r.setAttribute('transform', makeTransform());
+                        }
                         overlayGroup.appendChild(r);
                     }
                 }
@@ -12662,36 +12973,37 @@
     }
 
     function refreshCoverBuilderPreview() {
-        const preview = document.getElementById('coverBuilderPreview');
-        if (!preview) return;
-        if (coverBuilderState.outputPng) {
-            preview.innerHTML = `<img src="${coverBuilderState.outputPng}" alt="Composed cover" style="max-width:100%; height:auto; display:block; margin:0 auto;">`;
+        setCoverComposeSpinner(true);
+        try {
+            // Do nothing to the edit pane; proof refresh happens elsewhere
             return;
-        }
-        if (!currentCoverTemplate) {
-            preview.innerHTML = '<span style="color:#888; font-size:0.9em;">Select a cover template first.</span>';
-            return;
-        }
-        if (coverBuilderState.background) {
-            renderCoverOverlay(coverBuilderState.background);
-        } else {
-            preview.innerHTML = '<span style="color:#555; font-size:0.9em;">Preview will display after composition.</span>';
+        } finally {
+            setCoverComposeSpinner(false);
         }
     }
 
+    function setCoverComposeSpinner(visible) {
+        const sp = document.getElementById('coverComposeSpinner');
+        if (!sp) return;
+        sp.style.display = visible ? 'inline-block' : 'none';
+    }
+
     async function composeCoverNow() {
-        if (!currentCoverTemplate) {
+        if (!currentCoverTemplate || !coverBuilderState.background || !coverBuilderState.background.dataUrl) {
             showAlert && showAlert({
                 title: 'Cover Builder',
-                message: 'Select a cover template before composing.',
+                message: 'Select and load a cover template before composing.',
                 type: 'warning'
             });
             return;
         }
+        setCoverComposeSpinner(true);
         const tplSourceUrl = (coverBuilderState.background && coverBuilderState.background.sourceUrl) || currentCoverTemplate;
         const tpl = parseCoverTemplateLocation(tplSourceUrl);
         const elements = coverBuilderState.elements && coverBuilderState.elements.length ? coverBuilderState.elements : buildCoverElementsFromDialog();
         coverBuilderState.elements = normalizeCoverElements(elements);
+        const lastSelection = getLastPublicationSelection();
+        const publicationName = lastSelection?.publicationName || null;
 
         const normalizeImagePathForServer = (p) => {
             if (!p) return p;
@@ -12730,11 +13042,25 @@
             return clone;
         });
 
+        // Build a merged SVG so server rasterization matches the on-screen preview
+        const mergedSvg = await buildMergedSvg(coverBuilderState.background, elements, true);
+        if (!mergedSvg) {
+            setCoverComposeSpinner(false);
+            showAlert && showAlert({
+                title: 'Cover Builder',
+                message: 'Preview merge failed. Please reload the cover template and try again.',
+                type: 'warning'
+            });
+            return;
+        }
+
         const payload = {
             template_source: tpl.source,
             template_name: tpl.name,
             elements: elementsForServer,
-            output_name: 'cover_composed.png'
+            output_name: 'cover_composed.png',
+            publication: publicationName,
+            merged_svg: mergedSvg || null
         };
         try {
             if (window?.HOA_CONFIG?.debug) {
@@ -12766,6 +13092,7 @@
             }
             coverBuilderState.outputPng = data.png;
             coverBuilderState.outputPath = data.path;
+            const cacheBustSrc = data.png + (data.png.includes('?') ? '&' : '?') + 'v=' + Date.now();
             const preview = document.getElementById('coverBuilderPreview');
             if (preview && coverBuilderState.background) {
                 renderCoverOverlay(coverBuilderState.background);
@@ -12781,7 +13108,7 @@
                 wrapper.style.placeItems = 'center';
 
                 const img = document.createElement('img');
-                img.src = data.png;
+                img.src = cacheBustSrc;
                 img.alt = 'Cover proof';
                 img.style.width = '100%';
                 img.style.height = '100%';
@@ -12821,6 +13148,8 @@
                 message: `Compose failed: ${err.message}`,
                 type: 'danger'
             });
+        } finally {
+            setCoverComposeSpinner(false);
         }
     }
 

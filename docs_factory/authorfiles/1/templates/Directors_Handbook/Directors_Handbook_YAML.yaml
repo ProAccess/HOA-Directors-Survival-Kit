@@ -106,10 +106,10 @@ accent_palette:
   accent-light: '#99e673'
   accent-lighter: '#d2f2c2'
   accent-lightest: '#eeffe6'
-cover_template: ''
+cover_template: https://proaccess:8890/docs_factory/publications/cover_templates/cover-example-1.svg
 cover:
-  template: cover-example-1.svg
-  template_source: shared
+  template: cover-example-1-edited.svg
+  template_source: author
   elements:
     - id: group_x5f_1
       displayId: group_x5F_1
@@ -125,10 +125,10 @@ cover:
       displayId: Title
       type: text
       parentId: elements
-      x: 65.1799
-      'y': 159.26579999999998
-      width: 476.24
-      height: 28.799999999999997
+      x: 62.86954229197724
+      'y': 300.0376661098234
+      width: 265.8469153481599
+      height: 105.16279933013685
       color: '#5cac34'
       opacity: 1
       font:
@@ -141,7 +141,7 @@ cover:
       baseWidth: 476.24
       baseHeight: 28.799999999999997
       rotation: 0
-      scale: 1
+      scale: 3.6514860878519744
       visible: true
     - id: subtitle
       displayId: Subtitle
@@ -296,8 +296,8 @@ cover:
       rotation: 0
       scale: 1
       visible: true
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited-edited.svg
-  output_png: https://proaccess:8890/docs_factory/authorfiles/1/images-md/cover_composed.png
-  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/images-md/cover_composed.png
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited.svg
+  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/cover_composed.png
+  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/cover_composed.png
 
 ---

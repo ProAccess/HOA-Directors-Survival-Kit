@@ -37,9 +37,16 @@ if (!is_array($payload)) {
 
 $templateSource = $payload['template_source'] ?? null; // shared|author|user
 $templateName = $payload['template_name'] ?? null;
+$publication = $payload['publication'] ?? null; // current document/template folder
+$mergedSvg = $payload['merged_svg'] ?? null;
 $templateExt = strtolower(pathinfo($templateName, PATHINFO_EXTENSION));
 $elements = isset($payload['elements']) && is_array($payload['elements']) ? $payload['elements'] : [];
 $outputName = $payload['output_name'] ?? ('cover_' . uniqid() . '.png');
+
+// When a merged SVG is provided, it already contains background + elements; avoid double-drawing overlays
+if ($mergedSvg) {
+    $elements = [];
+}
 
 if (!$templateSource || !$templateName) {
     http_response_code(400);
@@ -47,77 +54,99 @@ if (!$templateSource || !$templateName) {
     exit;
 }
 
-// Resolve template path/url pairs safely
+// Resolve template path/url pairs safely (or use merged SVG when provided)
 $sourceDir = null;
 $sourceUrl = null;
+$templatePath = null;
 
-if ($templateSource === 'shared') {
-    $sourceDir = rtrim($path_cover_templates_global, '/\\') . '/';
-    $sourceUrl = $url_cover_templates_global;
-} elseif ($templateSource === 'author' && $authorId) {
-    $sourceDir = rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/cover_templates/';
-    $sourceUrl = $url_base . $authorfiles_segment . $authorId . '/cover_templates/';
-} elseif ($templateSource === 'user' && $userId) {
-    $sourceDir = rtrim($path_userfiles, '/\\') . $userId . '/cover_templates/';
-    $sourceUrl = $url_base . $userfiles_segment . $userId . '/cover_templates/';
+if ($mergedSvg) {
+    $tmpSvg = tempnam(sys_get_temp_dir(), 'cover_merged_') . '.svg';
+    file_put_contents($tmpSvg, $mergedSvg);
+    $templatePath = $tmpSvg;
+    $templateExt = 'svg';
 } else {
-    http_response_code(403);
-    echo json_encode(['success' => false, 'error' => 'No template access context available']);
-    exit;
-}
+    if ($templateSource === 'shared') {
+        $sourceDir = rtrim($path_cover_templates_global, '/\\') . '/';
+        $sourceUrl = $url_cover_templates_global;
+    } elseif ($templateSource === 'author' && $authorId) {
+        $sourceDir = rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/cover_templates/';
+        $sourceUrl = $url_base . $authorfiles_segment . $authorId . '/cover_templates/';
+    } elseif ($templateSource === 'user' && $userId) {
+        $sourceDir = rtrim($path_userfiles, '/\\') . $userId . '/cover_templates/';
+        $sourceUrl = $url_base . $userfiles_segment . $userId . '/cover_templates/';
+    } else {
+        http_response_code(403);
+        echo json_encode(['success' => false, 'error' => 'No template access context available']);
+        exit;
+    }
 
-$templatePath = realpath($sourceDir . $templateName);
-if (!$templatePath || !is_file($templatePath)) {
-    http_response_code(404);
-    echo json_encode(['success' => false, 'error' => 'Template not found']);
-    exit;
-}
+    $templatePath = realpath($sourceDir . $templateName);
+    if (!$templatePath || !is_file($templatePath)) {
+        http_response_code(404);
+        echo json_encode(['success' => false, 'error' => 'Template not found']);
+        exit;
+    }
 
-// Ensure path is inside the expected directory
-if (strpos($templatePath, realpath($sourceDir)) !== 0) {
-    http_response_code(403);
-    echo json_encode(['success' => false, 'error' => 'Template path is invalid']);
-    exit;
-}
+    // Ensure path is inside the expected directory
+    if (strpos($templatePath, realpath($sourceDir)) !== 0) {
+        http_response_code(403);
+        echo json_encode(['success' => false, 'error' => 'Template path is invalid']);
+        exit;
+    }
 
-// Validate template type and single-page for PDF
-if (!in_array($templateExt, ['pdf', 'svg'], true)) {
-    http_response_code(400);
-    echo json_encode(['success' => false, 'error' => 'Unsupported template type']);
-    exit;
-}
+    // Validate template type and single-page for PDF
+    if (!in_array($templateExt, ['pdf', 'svg'], true)) {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'error' => 'Unsupported template type']);
+        exit;
+    }
 
-if ($templateExt === 'pdf') {
-    try {
-        $probe = new Imagick($templatePath);
-        $pageCount = $probe->getNumberImages();
-        $probe->clear();
-        $probe->destroy();
-        if ($pageCount > 1) {
+    if ($templateExt === 'pdf') {
+        try {
+            $probe = new Imagick($templatePath);
+            $pageCount = $probe->getNumberImages();
+            $probe->clear();
+            $probe->destroy();
+            if ($pageCount > 1) {
+                http_response_code(400);
+                echo json_encode(['success' => false, 'error' => 'Template must be a single-page PDF']);
+                exit;
+            }
+        } catch (Exception $e) {
             http_response_code(400);
-            echo json_encode(['success' => false, 'error' => 'Template must be a single-page PDF']);
+            echo json_encode(['success' => false, 'error' => 'Unable to read template PDF']);
             exit;
         }
-    } catch (Exception $e) {
-        http_response_code(400);
-        echo json_encode(['success' => false, 'error' => 'Unable to read template PDF']);
-        exit;
     }
 }
 
-// Resolve output directory (images-md) based on mode
+// Resolve output directory (images-md) based on mode and current publication
+// Prefer writing inside the current document/template images-md folder; fallback to legacy root images-md
 $outputDir = null;
 $outputUrlBase = null;
-if ($isAuthorMode && $authorId) {
-    $outputDir = rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/images-md/';
-    $outputUrlBase = $url_base . $authorfiles_segment . $authorId . '/images-md/';
-} elseif (!$isAuthorMode && $userId) {
-    $outputDir = rtrim($path_userfiles, '/\\') . $userId . '/images-md/';
-    $outputUrlBase = $url_base . $userfiles_segment . $userId . '/images-md/';
-} else {
-    http_response_code(403);
-    echo json_encode(['success' => false, 'error' => 'No output context available']);
-    exit;
+$safePub = $publication ? basename($publication) : null;
+
+if ($safePub && $isAuthorMode && $authorId) {
+    $outputDir = rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/' . $templates_area_segment . $safePub . '/images-md/';
+    $outputUrlBase = $url_base . $authorfiles_segment . $authorId . '/' . $templates_area_segment . $safePub . '/images-md/';
+} elseif ($safePub && !$isAuthorMode && $userId) {
+    $outputDir = rtrim($path_userfiles, '/\\') . $userId . '/' . $documents_area_segment . $safePub . '/images-md/';
+    $outputUrlBase = $url_base . $userfiles_segment . $userId . '/' . $documents_area_segment . $safePub . '/images-md/';
+}
+
+// Fallback to legacy root images-md if publication not provided or resolution failed
+if (!$outputDir || !$outputUrlBase) {
+    if ($isAuthorMode && $authorId) {
+        $outputDir = rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/images-md/';
+        $outputUrlBase = $url_base . $authorfiles_segment . $authorId . '/images-md/';
+    } elseif (!$isAuthorMode && $userId) {
+        $outputDir = rtrim($path_userfiles, '/\\') . $userId . '/images-md/';
+        $outputUrlBase = $url_base . $userfiles_segment . $userId . '/images-md/';
+    } else {
+        http_response_code(403);
+        echo json_encode(['success' => false, 'error' => 'No output context available']);
+        exit;
+    }
 }
 
 if (!is_dir($outputDir) && !mkdir($outputDir, 0777, true)) {
@@ -378,26 +407,29 @@ try {
 
     $img->setImageAlphaChannel(Imagick::ALPHACHANNEL_ACTIVATE);
 
-    // Center artwork by trimming white margins with fuzz, then re-extend to original canvas
-    $origWidth = $img->getImageWidth();
-    $origHeight = $img->getImageHeight();
-    $trimmed = clone $img;
-    $trimmed->setImageBackgroundColor(new ImagickPixel('white'));
-    $trimmed->setImageAlphaChannel(Imagick::ALPHACHANNEL_DEACTIVATE);
-    $trimmed->trimImage(15); // allow fuzz for near-white background
-    $trimmed->setImagePage(0, 0, 0, 0);
-    $trimW = $trimmed->getImageWidth();
-    $trimH = $trimmed->getImageHeight();
-    if ($trimW > 50 && $trimH > 50 && $trimW <= $origWidth && $trimH <= $origHeight) {
-        $xOff = (int) max(0, ($origWidth - $trimW) / 2);
-        $yOff = (int) max(0, ($origHeight - $trimH) / 2);
-        $trimmed->extentImage($origWidth, $origHeight, $xOff, $yOff);
-        $img->clear();
-        $img->destroy();
-        $img = $trimmed;
-    } else {
-        $trimmed->clear();
-        $trimmed->destroy();
+    // For merged SVGs (already fully composed), skip trimming to avoid shifting overlays
+    if (!$mergedSvg) {
+        // Center artwork by trimming white margins with fuzz, then re-extend to original canvas
+        $origWidth = $img->getImageWidth();
+        $origHeight = $img->getImageHeight();
+        $trimmed = clone $img;
+        $trimmed->setImageBackgroundColor(new ImagickPixel('white'));
+        $trimmed->setImageAlphaChannel(Imagick::ALPHACHANNEL_DEACTIVATE);
+        $trimmed->trimImage(15); // allow fuzz for near-white background
+        $trimmed->setImagePage(0, 0, 0, 0);
+        $trimW = $trimmed->getImageWidth();
+        $trimH = $trimmed->getImageHeight();
+        if ($trimW > 50 && $trimH > 50 && $trimW <= $origWidth && $trimH <= $origHeight) {
+            $xOff = (int) max(0, ($origWidth - $trimW) / 2);
+            $yOff = (int) max(0, ($origHeight - $trimH) / 2);
+            $trimmed->extentImage($origWidth, $origHeight, $xOff, $yOff);
+            $img->clear();
+            $img->destroy();
+            $img = $trimmed;
+        } else {
+            $trimmed->clear();
+            $trimmed->destroy();
+        }
     }
 
     // Flatten on white to avoid transparent background
@@ -487,15 +519,102 @@ try {
             }
         } elseif ($type === 'shape') {
             $shapeKind = $el['shape'] ?? 'rect';
+            $fill = $el['fill'] ?? $color;
+            $stroke = $el['stroke'] ?? 'none';
+            $strokeWidth = isset($el['strokeWidth']) ? (float) $el['strokeWidth'] : 0;
+            $rotation = isset($el['rotation']) ? (float) $el['rotation'] : 0.0;
+            $flipX = !empty($el['flipX']) ? -1.0 : 1.0;
+            $flipY = !empty($el['flipY']) ? -1.0 : 1.0;
+
+            // Helper to apply rotation/flip around center
+            $cx = $x + $width / 2;
+            $cy = $y + $height / 2;
+            $rad = deg2rad($rotation);
+            $cosr = cos($rad);
+            $sinr = sin($rad);
+            $tx = function ($px, $py) use ($cx, $cy, $flipX, $flipY, $cosr, $sinr) {
+                $dx = $px - $cx;
+                $dy = $py - $cy;
+                $dx *= $flipX;
+                $dy *= $flipY;
+                $rx = $dx * $cosr - $dy * $sinr;
+                $ry = $dx * $sinr + $dy * $cosr;
+                return [$cx + $rx, $cy + $ry];
+            };
+
             $draw = new ImagickDraw();
-            $draw->setFillColor(new ImagickPixel($color));
+            $draw->setFillColor(new ImagickPixel($fill));
             $draw->setFillOpacity($opacity);
-            if ($shapeKind === 'ellipse') {
-                $draw->ellipse($x + $width / 2, $y + $height / 2, $width / 2, $height / 2, 0, 360);
+            if ($stroke !== 'none' && $strokeWidth > 0) {
+                $draw->setStrokeColor(new ImagickPixel($stroke));
+                $draw->setStrokeWidth($strokeWidth);
             } else {
-                $draw->rectangle($x, $y, $x + $width, $y + $height);
+                $draw->setStrokeColor(new ImagickPixel('transparent'));
+                $draw->setStrokeWidth(0);
             }
-            $img->drawImage($draw);
+
+            if ($shapeKind === 'ellipse') {
+                // Ellipse supports rotation via annotate with translate/rotate
+                $draw->push();
+                $draw->translate($cx, $cy);
+                $draw->rotate($rotation);
+                $draw->scale($flipX, $flipY);
+                $draw->ellipse(0, 0, $width / 2, $height / 2, 0, 360);
+                $draw->pop();
+            } elseif ($shapeKind === 'polygon' && !empty($el['points']) && is_array($el['points'])) {
+                $pts = [];
+                foreach ($el['points'] as $p) {
+                    $px = isset($p['x']) ? (float) $p['x'] : 0.0;
+                    $py = isset($p['y']) ? (float) $p['y'] : 0.0;
+                    [$fx, $fy] = $tx($px, $py);
+                    $pts[] = ['x' => $fx, 'y' => $fy];
+                }
+                $draw->polygon($pts);
+            } elseif ($shapeKind === 'path' && !empty($el['pathData'])) {
+                // Render complex paths via an SVG snippet and composite
+                $viewW = max(1, (float) ($el['pathViewW'] ?? $el['baseWidth'] ?? $width));
+                $viewH = max(1, (float) ($el['pathViewH'] ?? $el['baseHeight'] ?? $height));
+                $targetW = max(1, (float) ($width ?: $viewW));
+                $targetH = max(1, (float) ($height ?: $viewH));
+                $scaleX = $targetW / $viewW;
+                $scaleY = $targetH / $viewH;
+                $offX = isset($el['pathOffsetX']) ? (float) $el['pathOffsetX'] : 0.0;
+                $offY = isset($el['pathOffsetY']) ? (float) $el['pathOffsetY'] : 0.0;
+                $fx = $flipX;
+                $fy = $flipY;
+                $rot = $rotation;
+                $pathTransform = "translate({$x},{$y}) translate(" . ($targetW / 2) . "," . ($targetH / 2) . ") rotate({$rot}) translate(-" . ($targetW / 2) . ",-" . ($targetH / 2) . ") scale(" . ($scaleX * $fx) . "," . ($scaleY * $fy) . ") translate(-{$offX},-{$offY})";
+                $svg = "<?xml version='1.0' encoding='UTF-8'?>" .
+                    "<svg xmlns='http://www.w3.org/2000/svg' width='{$targetWidth}' height='{$targetHeight}' viewBox='0 0 {$targetWidth} {$targetHeight}'>" .
+                    "<path d='" . htmlspecialchars($el['pathData'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . "' transform='{$pathTransform}' fill='{$fill}' fill-opacity='{$opacity}' stroke='{$stroke}' stroke-width='{$strokeWidth}' />" .
+                    "</svg>";
+                $overlay = new Imagick();
+                $overlay->readImageBlob($svg);
+                $overlay->setImageFormat('png');
+                $img->compositeImage($overlay, Imagick::COMPOSITE_DEFAULT, 0, 0);
+                $overlay->clear();
+                $overlay->destroy();
+            } elseif ($shapeKind === 'line') {
+                [$x1, $y1] = $tx($x, $y);
+                [$x2, $y2] = $tx($x + $width, $y + $height);
+                $draw->line($x1, $y1, $x2, $y2);
+            } else {
+                // Rect (default) with rotation/flip
+                [$p1x, $p1y] = $tx($x, $y);
+                [$p2x, $p2y] = $tx($x + $width, $y);
+                [$p3x, $p3y] = $tx($x + $width, $y + $height);
+                [$p4x, $p4y] = $tx($x, $y + $height);
+                $draw->polygon([
+                    ['x' => $p1x, 'y' => $p1y],
+                    ['x' => $p2x, 'y' => $p2y],
+                    ['x' => $p3x, 'y' => $p3y],
+                    ['x' => $p4x, 'y' => $p4y]
+                ]);
+            }
+            // Only draw direct shapes (rect/ellipse/polygon/line); path handled via SVG above
+            if ($shapeKind !== 'path') {
+                $img->drawImage($draw);
+            }
         }
     }
 

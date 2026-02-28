@@ -1745,10 +1745,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         }
 
         .normal-mode .progress-img.outline {
-            opacity: 0.75;
+            opacity: 0.92;
             transform: scale(1);
-            filter: brightness(0.9);
-            /* Non-active but enabled: slightly dimmed */
+            filter: brightness(1);
+            /* Non-active but enabled: keep legible to avoid looking disabled */
         }
 
         /* Author Mode - Orange/Brown Theme */
@@ -1760,10 +1760,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         }
 
         .author-mode .progress-img.outline {
-            opacity: 0.75;
+            opacity: 0.92;
             transform: scale(1);
-            filter: hue-rotate(-170deg) saturate(1.0) brightness(0.9);
-            /* Non-active but enabled: dimmed, color-shifted */
+            filter: hue-rotate(-170deg) saturate(1.0) brightness(1);
+            /* Non-active but enabled: keep legible to avoid looking disabled */
         }
 
         /* Common States */
@@ -5235,7 +5235,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                 const publishSvg = publishImgEl.querySelector('.progress-img');
                 if (publishSvg) {
-                    const state = activeButtonPosition === 'publish' ? 'active' : 'outline';
+                    // In normal mode, dim only when no doc is generated; otherwise use outline/active
+                    let state = 'outline';
+                    if (activeButtonPosition === 'publish') {
+                        state = 'active';
+                    } else if (!isAuthor && !isDocGenerated) {
+                        state = 'disabled';
+                    }
 
                     // Remove all state classes
                     publishSvg.classList.remove('active', 'outline', 'disabled');
