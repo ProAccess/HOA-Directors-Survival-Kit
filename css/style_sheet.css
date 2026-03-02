@@ -619,10 +619,14 @@ button.button-default {
 }
 
 .modal-body {
-    flex: 1 1 auto;
-    overflow: auto !important;
-    min-height: 100px !important;
-	padding: 12px !important;
+	flex: 1 1 auto;
+	overflow: auto !important;
+	min-height: 100px !important;
+	padding: 12px 12px 4px 12px !important;
+}
+
+.modal-body > *:last-child {
+	margin-bottom: 0 !important;
 }
 
 /* Ensure container of file browser uses full height */
@@ -635,7 +639,7 @@ button.button-default {
 /* Modal and dialog footer styling */
 .modal-footer,
 .dialog-footer {
-	padding: 8px 12px 15px 12px;
+	padding: 6px 12px 10px 12px;
 	text-align: right;
 	background-color: #f4f4f4;
 	border-top: 1px solid #ddd;

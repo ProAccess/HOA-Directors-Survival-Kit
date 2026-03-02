@@ -8032,12 +8032,12 @@
                     height: 'calc(100vh - 10px)',
                     buttons: [{
                             text: 'Cancel',
-                            class: 'btn btn-secondary',
+                            class: 'btn btn-primary btn-md',
                             onclick: 'closeDialog()'
                         },
                         {
-                            text: 'Save',
-                            class: 'btn btn-primary',
+                            text: 'Save Publication Properties',
+                            class: 'dialog-button button-default',
                             onclick: 'savePublicationPropertiesModal()'
                         }
                     ]
@@ -8142,7 +8142,16 @@
             // Cover builder state persistence
             if (!yamlData.cover) yamlData.cover = {};
             // Persist edited SVG (if applicable) before final YAML save
-            const svgPersistResult = await persistCoverSvgIfNeeded();
+            // If we already saved an edited SVG during compose, reuse it and avoid a new stamped file
+            let svgPersistResult = null;
+            if (coverBuilderState.savedSvgUrl && coverBuilderState.savedSvgPath) {
+                svgPersistResult = {
+                    url: coverBuilderState.savedSvgUrl,
+                    path: coverBuilderState.savedSvgPath
+                };
+            } else {
+                svgPersistResult = await persistCoverSvgIfNeeded();
+            }
             if (svgPersistResult && svgPersistResult.url) {
                 currentCoverTemplate = svgPersistResult.url;
                 fullYamlObjectForModal.cover_template = svgPersistResult.url;
@@ -8294,11 +8303,25 @@
             if (!modalOpen) return;
             const tag = (evt.target && evt.target.tagName || '').toLowerCase();
             if (tag === 'input' || tag === 'textarea' || tag === 'select' || evt.target?.isContentEditable) return;
+            const keyRaw = (evt.key || evt.code || evt.keyCode || '').toString();
+            const key = keyRaw.toLowerCase();
+            const keyCode = evt.keyCode;
+
+            // Delete/backspace should always delete the selected element when modal is open (keep Backspace for Windows users)
+            if (key === 'delete' || key === 'backspace' || keyCode === 46 || keyCode === 8) {
+                const primaryId = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds[0] : coverBuilderState.selectedId;
+                if (primaryId) {
+                    evt.preventDefault();
+                    evt.stopPropagation();
+                    evt.stopImmediatePropagation();
+                    handleCoverDeleteClick(evt, primaryId);
+                }
+                return;
+            }
+
             const isMac = navigator.platform && navigator.platform.toLowerCase().includes('mac');
             const mod = isMac ? evt.metaKey : evt.ctrlKey;
             if (!mod) return;
-            const keyRaw = (evt.key || evt.code || evt.keyCode || '').toString();
-            const key = keyRaw.toLowerCase();
             const isRedo = (key === 'z' && evt.shiftKey) || key === 'y';
 
             if (key === 's') {
@@ -8445,10 +8468,25 @@
             if (tag === 'input' || tag === 'textarea' || tag === 'select' || evt.target?.isContentEditable) return;
             const isMac = navigator.platform && navigator.platform.toLowerCase().includes('mac');
             const mod = isMac ? evt.metaKey : evt.ctrlKey;
-            if (!mod) return;
             const keyRaw = (evt.key || evt.code || evt.keyCode || '').toString();
             const key = keyRaw.toLowerCase();
             const isRedo = (key === 'z' && evt.shiftKey) || key === 'y';
+            // Delete/backspace should work without modifier
+            if (key === 'delete' || key === 'backspace') {
+                const primaryId = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds[0] : coverBuilderState.selectedId;
+                if (primaryId) {
+                    if (window?.HOA_CONFIG?.debug) console.debug('cover delete key pressed', {
+                        primaryId
+                    });
+                    evt.preventDefault();
+                    evt.stopPropagation();
+                    evt.stopImmediatePropagation();
+                    handleCoverDeleteClick(evt, primaryId);
+                }
+                return;
+            }
+
+            if (!mod) return;
             if (key === 'z' || isRedo) {
                 evt.preventDefault();
                 evt.stopPropagation();
@@ -8482,7 +8520,7 @@
         dlg.addEventListener('keydown', (evt) => {
             const tag = (evt.target && evt.target.tagName || '').toLowerCase();
             if (tag === 'input' || tag === 'textarea' || tag === 'select' || evt.target?.isContentEditable) return;
-            if (evt.key === 'Delete') {
+            if (evt.key === 'Delete' || evt.key === 'Backspace') {
                 const primaryId = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds[0] : coverBuilderState.selectedId;
                 if (primaryId) {
                     handleCoverDeleteClick(evt, primaryId);
@@ -8837,13 +8875,15 @@
                                         </div>
                                         <div style="display:flex; flex-direction:column; gap:6px;">
                                             <div>
+                                                <hr style="margin:8px 0 6px;">
                                                 <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Color</label>
                                                 <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                                                     <div style="display:flex; gap:4px; align-items:center;">
                                                         <button id="coverColorModeFill" type="button" class="btn btn-light btn-sm" style="width:32px; height:32px; padding:0; display:flex; align-items:center; justify-content:center; background:#f8f9fa;" title="Fill color" onclick="setCoverColorMode('fill')"><i class="fas fa-fill-drip" style="color:#222; font-size:16px;"></i></button>
                                                         <button id="coverColorModeStroke" type="button" class="btn btn-light btn-sm" style="width:32px; height:32px; padding:0; display:flex; align-items:center; justify-content:center; background:#f8f9fa;" title="Stroke color" onclick="setCoverColorMode('stroke')"><i class="far fa-square" style="color:#222; font-size:19px;"></i></button>
                                                     </div>
-                                                    <input id="coverInputColor" type="color" class="form-control form-control-sm" style="width:60px; padding:0;" onchange="handleCoverColorInputChange(this.value)">
+                                                    <span style="display:inline-block; width:1px; height:24px; background:#ccc; margin:0 6px;"></span>
+                                                    <input id="coverInputColor" type="color" class="form-control form-control-sm" style="width:60px; padding:0;" title="Select any color" onchange="handleCoverColorInputChange(this.value)">
                                                     <div style="display:flex; align-items:center; gap:6px; flex:1 1 auto; flex-wrap:wrap;">
                                                         <div id="coverColorSwatches" style="display:flex; gap:4px; flex-wrap:wrap; flex:1 1 auto;"></div>
                                                         <div style="display:flex; align-items:center; gap:4px; min-width:140px;">
@@ -8862,6 +8902,7 @@
                                                 </div>
                                             </div>
                                         </div>
+                                        <hr style="margin:8px 0 6px;">
                                         <div style="display:grid; grid-template-columns:2fr 1fr; gap:6px;">
                                             <div>
                                                 <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Font Family</label>
@@ -8914,8 +8955,8 @@
                                     </div>
                                     <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; align-items:center;">
                                         <img id="coverComposeSpinner" src="<?php echo $url_path_kit_images; ?>processing.gif" alt="Processing" style="display:none; width:27px; height:27px;" />
-                                        <button class="btn btn-light btn-sm" onclick="refreshCoverBuilderPreview()">Refresh Preview</button>
-                                        <button class="btn btn-primary btn-sm" onclick="composeCoverNow()">Apply & Save Cover</button>
+                                        <button class="dialog-button" onclick="refreshCoverBuilderPreview()">Refresh Preview</button>
+                                        <button class="dialog-button" onclick="composeCoverNow()">Apply & Save Cover</button>
                                     </div>
                                 </div>
                             </div>
@@ -9005,11 +9046,11 @@
         }
 
         // Cover template (stored separately, not a simple text field). Use last saved as fallback.
-        // Prefer the actual template or saved SVG, never the output PNG (proof only).
+        // Prefer edited SVG if present, then template path. Never prefer output PNG (proof only).
         currentCoverTemplate = (
-            yamlData.cover_template ||
             (yamlData.cover && yamlData.cover.output_svg) ||
             yamlData.cover_output_svg ||
+            yamlData.cover_template ||
             (fullYamlObjectForModal && fullYamlObjectForModal.cover && fullYamlObjectForModal.cover.output_svg) ||
             (fullYamlObjectForModal && fullYamlObjectForModal.cover_template) ||
             lastSavedCoverTemplate ||
@@ -9418,8 +9459,13 @@
             return;
         }
 
-        // Proof should show the composed PNG if available; edit background should always use the template/SVG
-        const proofUrl = coverBuilderState.outputPng || currentCoverTemplate;
+        // Proof should prefer the SVG template; only fall back to composed PNG when template is non-SVG
+        const proofUrlRaw = currentCoverTemplate.toLowerCase().endsWith('.svg')
+            ? currentCoverTemplate
+            : (coverBuilderState.outputPng || currentCoverTemplate);
+        const proofUrl = proofUrlRaw && proofUrlRaw.toLowerCase().endsWith('.svg')
+            ? (proofUrlRaw + (proofUrlRaw.includes('?') ? '&' : '?') + 'v=' + Date.now())
+            : proofUrlRaw;
         const isProofSvg = proofUrl.toLowerCase().endsWith('.svg');
         if (isProofSvg) {
             proofBody.innerHTML = `<img src="${proofUrl}" alt="Cover proof" style="width:100%; height:100%; object-fit:contain;">`;
@@ -9442,6 +9488,9 @@
         if (bg && bg.svgDoc && !hasSavedElements) {
             await seedElementsFromSvg(bg.svgDoc, bg.width, bg.height);
         }
+        // Re-evaluate text placeholders with current form values and apply accent palette
+        await applyCoverTextFromDialog();
+        await maybeApplyAccentPaletteToElements();
         // Reapply persisted photo swap if available and file exists
         if ((coverBuilderState.photoHref || coverBuilderState.photoLocalPath) && coverBuilderState.background) {
             const persistedHref = coverBuilderState.photoHref || coverBuilderState.photoLocalPath;
@@ -9476,6 +9525,12 @@
         const container = document.getElementById('modal_coverPickerContainer');
         if (!container) return;
         container.style.display = 'block';
+        const profileFilename = typeof getCurrentTestProfileFilename === 'function' ? getCurrentTestProfileFilename() : null;
+        if (!profileFilename) {
+            container.innerHTML = '<div style="padding:8px; color:#b00;">Please select a profile first (top bar) before choosing a cover template.</div>';
+            alert('Please select a profile first (top bar) before choosing a cover template.');
+            return;
+        }
         container.innerHTML = '<div style="padding:8px;">Loading cover templates...</div>';
 
         try {
@@ -9566,6 +9621,18 @@
                 const url = card.getAttribute('data-url');
                 currentCoverTemplate = url || '';
                 coverPreviewCleared = false;
+
+                // Reset cover builder state so previous template’s overlays/positions don’t leak into the new template
+                coverBuilderState.elements = [];
+                coverBuilderState.photoHref = '';
+                coverBuilderState.photoLocalPath = '';
+                coverBuilderState.photoId = '';
+                coverBuilderState.outputPng = '';
+                coverBuilderState.outputPath = '';
+                coverBuilderState.savedSvgUrl = '';
+                coverBuilderState.savedSvgPath = '';
+                coverBuilderState.background = null;
+
                 updateCoverTemplatePreview();
                 hideCoverTemplateBrowser();
                 delete window.selectCoverTemplateFromCard;
@@ -9730,6 +9797,19 @@
             });
         } catch (_e) {
             // fail silent
+        }
+    }
+
+    function sanitizeMergedSvgString(svgText) {
+        try {
+            if (!svgText) return svgText;
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(svgText, 'image/svg+xml');
+            removeTemplateTextNodes(doc);
+            hideOriginalTemplateShapes(doc);
+            return new XMLSerializer().serializeToString(doc);
+        } catch (_e) {
+            return svgText;
         }
     }
 
@@ -10008,9 +10088,9 @@
     }
 
     async function applyCoverTextFromDialog() {
-        const rawTitle = getElementValue('modal_yamlTitle').trim();
-        const rawSubtitle = getElementValue('modal_yamlSubtitle').trim();
-        const rawDate = getElementValue('modal_yamlDate').trim();
+        const rawTitle = (getElementValue('modal_yamlTitle') || fullYamlObjectForModal?.cover?.title || '').trim();
+        const rawSubtitle = (getElementValue('modal_yamlSubtitle') || fullYamlObjectForModal?.cover?.subtitle || '').trim();
+        const rawDate = (getElementValue('modal_yamlDate') || fullYamlObjectForModal?.cover?.date || '').trim();
         const [title, subtitle, date] = await Promise.all([
             evaluateCoverExpression(rawTitle),
             evaluateCoverExpression(rawSubtitle),
@@ -10021,6 +10101,18 @@
             subtitle,
             date
         };
+        if (window?.HOA_CONFIG?.debug) {
+            const elSnap = (coverBuilderState.elements || []).map(e => ({
+                id: e.id,
+                type: e.type,
+                x: e.x,
+                y: e.y,
+                w: e.width,
+                h: e.height,
+                text: e.text
+            }));
+            console.debug('cover text snapshot', { title, subtitle, date, rawTitle, rawSubtitle, rawDate, elements: elSnap });
+        }
         coverBuilderState.elements.forEach(el => {
             const key = (el.id || el.displayId || '').toLowerCase();
             if (el.type === 'text' && map[key]) {
@@ -12617,20 +12709,58 @@
         }
     }
 
-    async function persistCoverSvgIfNeeded() {
+    async function persistCoverSvgIfNeeded(mergedSvgOverride = null, sourceUrlOverride = null, outputNameOverride = null) {
         try {
             const bg = coverBuilderState.background;
             if (!bg || !bg.svgDoc) return null; // only SVG templates can be persisted
             const elements = Array.isArray(coverBuilderState.elements) ? coverBuilderState.elements : [];
-            if (!elements.length) return null;
+            // If an explicit merged SVG was provided, allow save even if elements are empty (e.g., base-only edits)
+            if (!elements.length && !mergedSvgOverride) return null;
 
-            const sourceUrl = (coverBuilderState.background && coverBuilderState.background.sourceUrl) || currentCoverTemplate;
-            const mergedSvg = await buildMergedSvg(bg, elements, true);
+            const sourceUrl = sourceUrlOverride || (coverBuilderState.background && coverBuilderState.background.sourceUrl) || currentCoverTemplate;
+            let mergedSvg = mergedSvgOverride || await buildMergedSvg(bg, elements, true);
+            // If we received a merged SVG (e.g., from compose response), still strip template text/shapes
+            // to avoid preserving the original Title/Subtitle in the saved file.
+            mergedSvg = sanitizeMergedSvgString(mergedSvg);
+            // If merged SVG is missing our overlay group but we have elements, rebuild once; if still missing, append a minimal overlay group string
+            let hasOverlays = mergedSvg && mergedSvg.includes('hoakit-overlays');
+            if (window?.HOA_CONFIG?.debug) {
+                console.debug('cover persist: initial overlay presence', { hasOverlays, mergedHead: mergedSvg ? mergedSvg.slice(0, 180) : null });
+            }
+            if (!hasOverlays && Array.isArray(elements) && elements.length) {
+                if (window?.HOA_CONFIG?.debug) {
+                    console.debug('cover persist: overlay group missing, rebuilding merge');
+                }
+                mergedSvg = await buildMergedSvg(bg, elements, true);
+                hasOverlays = mergedSvg && mergedSvg.includes('hoakit-overlays');
+                if (!hasOverlays) {
+                    // Fallback: append overlays manually as a string before </svg>
+                    const overlay = buildOverlaySvgString(elements);
+                    if (overlay) {
+                        const before = mergedSvg;
+                        mergedSvg = mergedSvg.replace(/<\/svg>\s*$/i, overlay + '</svg>');
+                        if (mergedSvg === before) {
+                            mergedSvg = before + overlay + '</svg>';
+                        }
+                        hasOverlays = true;
+                        if (window?.HOA_CONFIG?.debug) {
+                            console.debug('cover persist: appended overlay fallback string', { overlayHead: overlay.slice(0, 160) });
+                        }
+                    }
+                }
+            }
+            if (window?.HOA_CONFIG?.debug) {
+                console.debug('cover persist: final overlay presence', { hasOverlays, mergedHead: mergedSvg ? mergedSvg.slice(0, 200) : null });
+            }
             if (!mergedSvg) return null;
+
+            // Inject a small metadata comment so saved SVGs reflect the edited state (and differ from globals)
+            const stamp = `<!-- HOA-Kit cover edited ${new Date().toISOString()} elements=${elements.length} -->\n`;
+            const mergedToSave = stamp + mergedSvg.replace(/^<\?xml[^>]*>\s*/i, '');
 
             const baseName = (sourceUrl || currentCoverTemplate || '').split('/').pop() || 'cover';
             const sanitizedBase = baseName.replace(/\.svg$/i, '') || 'cover';
-            const outputName = `${sanitizedBase}-edited.svg`;
+            const outputName = outputNameOverride || `${sanitizedBase}-edited-${Date.now()}.svg`;
 
             const resp = await fetch(COVER_SAVE_SVG_API, {
                 method: 'POST',
@@ -12639,13 +12769,21 @@
                 },
                 credentials: 'same-origin',
                 body: JSON.stringify({
-                    svg_content: mergedSvg,
+                    svg_content: mergedToSave,
                     output_name: outputName
                 })
             });
-            const data = await resp.json();
-            if (!resp.ok || !data.success) {
-                throw new Error(data.error || `HTTP ${resp.status}`);
+            const text = await resp.text();
+            let data = null;
+            try {
+                data = text ? JSON.parse(text) : null;
+            } catch (eParse) {
+                console.error('Persist SVG: invalid JSON', { status: resp.status, text: text?.slice(0, 200) });
+                throw new Error(`Invalid JSON (${resp.status})`);
+            }
+            if (!resp.ok || !data?.success) {
+                console.error('Persist SVG failed', { status: resp.status, data, text: text?.slice(0, 200) });
+                throw new Error((data && data.error) || `HTTP ${resp.status}`);
             }
             // Update state so subsequent operations reference the saved SVG
             coverBuilderState.savedSvgUrl = data.url;
@@ -12657,6 +12795,62 @@
         } catch (err) {
             console.error('Persist SVG failed:', err);
             return null;
+        }
+    }
+
+    // Minimal overlay serializer fallback (used only if DOM merge somehow drops overlays)
+    function buildOverlaySvgString(elems) {
+        if (!Array.isArray(elems) || !elems.length) return '';
+        const ordered = [...elems].sort((a, b) => (a.z || 0) - (b.z || 0));
+        const esc = (s) => (s || '').toString().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const parts = ['<g id="hoakit-overlays">'];
+        ordered.forEach(el => {
+            if (!el) return;
+            const x = Number(el.x) || 0;
+            const y = Number(el.y) || 0;
+            const w = Number(el.width) || 0;
+            const h = Number(el.height) || 0;
+            const color = el.color || '#000000';
+            const opacity = el.opacity !== undefined ? el.opacity : 1;
+            if (el.type === 'text') {
+                const fs = el.font?.size || 16;
+                const fw = el.font?.weight === 'bold' ? 'bold' : (el.font?.weight || 'normal');
+                const fst = el.font?.style === 'italic' ? 'italic' : (el.font?.style || 'normal');
+                const fam = esc(el.font?.family || 'sans-serif');
+                const lines = (el.text || '').toString().split(/\r?\n/);
+                const lineH = fs * 1.2;
+                const tparts = lines.map((ln, idx) => `<tspan x="${x}" y="${y + idx * lineH}">${esc(ln)}</tspan>`).join('');
+                parts.push(`<text fill="${esc(color)}" fill-opacity="${opacity}" font-size="${fs}" font-weight="${fw}" font-style="${fst}" font-family="${fam}">${tparts}</text>`);
+            } else if (el.type === 'image' && el.imagePath) {
+                parts.push(`<image href="${esc(el.imagePath)}" x="${x}" y="${y}"${w ? ` width="${w}"` : ''}${h ? ` height="${h}"` : ''} opacity="${opacity}" />`);
+            } else if (el.type === 'shape') {
+                const fill = esc(el.fill || color);
+                parts.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" fill-opacity="${opacity}" />`);
+            }
+        });
+        parts.push('</g>');
+        return parts.join('');
+    }
+
+    async function verifySavedSvgMatches(url, expectedSvg, outputName) {
+        try {
+            if (!url || !expectedSvg) return;
+            const resp = await fetch(url + (url.includes('?') ? '&' : '?') + 'cb=' + Date.now(), {
+                credentials: 'same-origin'
+            });
+            if (!resp.ok) return;
+            const text = await resp.text();
+            const sameLength = (text || '').length === (expectedSvg || '').length;
+            if (sameLength && text === expectedSvg) return; // matches exactly
+
+            // If mismatch, just warn (avoid duplicate saves)
+            console.warn('Saved SVG content mismatch; not overwriting', {
+                url,
+                expectedLen: (expectedSvg || '').length,
+                savedLen: (text || '').length
+            });
+        } catch (err) {
+            console.warn('verifySavedSvgMatches failed', err);
         }
     }
 
@@ -13131,6 +13325,33 @@
         const lastSelection = getLastPublicationSelection();
         const publicationName = lastSelection?.publicationName || null;
 
+        // Ensure text expressions and accent palette are applied before composing
+        await applyCoverTextFromDialog();
+        await maybeApplyAccentPaletteToElements();
+
+        if (window?.HOA_CONFIG?.debug) {
+            console.debug('cover compose elements snapshot', (coverBuilderState.elements || []).map(el => ({
+                id: el.id,
+                type: el.type,
+                x: el.x,
+                y: el.y,
+                w: el.width,
+                h: el.height,
+                text: el.text,
+                color: el.color,
+                fill: el.fill,
+                opacity: el.opacity
+            })));
+        }
+
+        // Prompt for edited SVG name (avoid silent overwrite, keep local copy)
+        const defaultSaveName = `${(tpl.name || 'cover').replace(/\.svg$/i, '')}-edited.svg`;
+        const chosenName = await promptCoverSaveName(defaultSaveName, tpl.source);
+        if (!chosenName) {
+            setCoverComposeSpinner(false);
+            return;
+        }
+
         const normalizeImagePathForServer = (p) => {
             if (!p) return p;
             try {
@@ -13169,7 +13390,7 @@
         });
 
         // Build a merged SVG so server rasterization matches the on-screen preview
-        const mergedSvg = await buildMergedSvg(coverBuilderState.background, elements, true);
+        const mergedSvg = await buildMergedSvg(coverBuilderState.background, coverBuilderState.elements, true);
         if (!mergedSvg) {
             setCoverComposeSpinner(false);
             showAlert && showAlert({
@@ -13264,8 +13485,27 @@
             fullYamlObjectForModal.cover.output_png = data.png;
             fullYamlObjectForModal.cover.output_path = data.path;
             fullYamlObjectForModal.cover.elements = elements;
+
+            // Persist edited SVG to user/author cover_templates so reloading uses the modified art
+            const svgPersistResult = await persistCoverSvgIfNeeded(mergedSvg, tplSourceUrl, chosenName);
+            if (svgPersistResult && svgPersistResult.url) {
+                currentCoverTemplate = svgPersistResult.url;
+                lastSavedCoverTemplate = svgPersistResult.url;
+                coverBuilderState.savedSvgUrl = svgPersistResult.url;
+                coverBuilderState.savedSvgPath = svgPersistResult.path;
+                fullYamlObjectForModal.cover.output_svg = svgPersistResult.url;
+                fullYamlObjectForModal.cover_template = svgPersistResult.url;
+                if (coverBuilderState.background) {
+                    coverBuilderState.background.sourceUrl = svgPersistResult.url;
+                }
+                console.debug('Cover SVG persisted', svgPersistResult);
+            } else {
+                console.warn('Cover compose: SVG persist returned null; using original template path');
+            }
             if (currentCoverTemplate) {
-                fullYamlObjectForModal.cover_template = currentCoverTemplate;
+                const busted = currentCoverTemplate + (currentCoverTemplate.includes('?') ? '&' : '?') + 'v=' + Date.now();
+                fullYamlObjectForModal.cover_template = busted;
+                currentCoverTemplate = busted; // ensure UI uses cache-busted URL
             }
         } catch (err) {
             console.error('Compose cover failed:', err);
@@ -13277,6 +13517,73 @@
         } finally {
             setCoverComposeSpinner(false);
         }
+    }
+
+    async function promptCoverSaveName(defaultName, tplSource) {
+        return new Promise((resolve) => {
+            const dlgId = 'coverSaveNameDialog';
+            const inputId = 'coverSaveNameInput';
+            const msg = `Name your edited cover template${tplSource ? ` (source: ${tplSource})` : ''}.`;
+
+            const onSave = async () => {
+                const inp = document.getElementById(inputId);
+                if (!inp) {
+                    resolve(null);
+                    closeDialog();
+                    return;
+                }
+                let name = (inp.value || '').trim();
+                if (!name) {
+                    alert('Please enter a file name.');
+                    return;
+                }
+                if (!name.toLowerCase().endsWith('.svg')) {
+                    name += '.svg';
+                }
+
+                try {
+                    const resp = await fetch(COVER_TEMPLATES_API, { credentials: 'same-origin' });
+                    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                    const data = await resp.json();
+                    const templates = Array.isArray(data.templates) ? data.templates : [];
+                    const scopeSources = ['author', 'user'];
+                    const exists = templates.some(t => scopeSources.includes(t.source) && (t.name || '').toLowerCase() === name.toLowerCase());
+                    if (exists) {
+                        const ok = window.confirm(`"${name}" already exists in your templates. Overwrite?`);
+                        if (!ok) return; // keep dialog open for rename
+                    }
+                    closeDialog();
+                    resolve(name);
+                } catch (err) {
+                    console.error('Cover name check failed', err);
+                    alert('Unable to validate file name. Please try again.');
+                }
+            };
+
+            showDialog({
+                title: 'Save Edited Cover',
+                dialogMsg: `
+                    <div id="${dlgId}" style="display:flex; flex-direction:column; gap:8px;">
+                        <div>${msg}</div>
+                        <input id="${inputId}" type="text" class="form-control" style="width:100%;" value="${defaultName.replace(/"/g, '&quot;')}">
+                    </div>
+                `,
+                modal: true,
+                width: '420px',
+                buttons: [
+                    { text: 'Cancel', class: 'btn btn-secondary', onclick: 'closeDialog()' },
+                    { text: 'Save', class: 'dialog-button button-default', onclick: 'promptCoverSaveName._onSave()' }
+                ]
+            });
+            promptCoverSaveName._onSave = onSave;
+            setTimeout(() => {
+                const inp = document.getElementById(inputId);
+                if (inp) {
+                    inp.focus();
+                    inp.select();
+                }
+            }, 0);
+        });
     }
 
     function getCoverUploadTarget() {

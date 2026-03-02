@@ -106,7 +106,7 @@ accent_palette:
   accent-light: '#99e673'
   accent-lighter: '#d2f2c2'
   accent-lightest: '#eeffe6'
-cover_template: https://proaccess:8890/docs_factory/publications/cover_templates/cover-example-1.svg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited.svg?v=1772426303073
 cover:
   template: cover-example-1-edited.svg
   template_source: author
@@ -125,10 +125,10 @@ cover:
       displayId: Title
       type: text
       parentId: elements
-      x: 27.002856638428767
-      'y': 408.5513622808391
-      width: 253.65624887401123
-      height: 65.7707580393445
+      x: 62.67863954708838
+      'y': 347.3830416725249
+      width: 476.24
+      height: 28.799999999999997
       color: '#5cac34'
       opacity: 1
       font:
@@ -141,16 +141,16 @@ cover:
       baseWidth: 476.24
       baseHeight: 28.799999999999997
       rotation: 0
-      scale: 2.2837068763661286
+      scale: 1
       visible: true
     - id: subtitle
       displayId: Subtitle
       type: text
       parentId: elements
-      x: 29.49167968952142
-      'y': 477.090510519343
-      width: 230.79461664832223
-      height: 66.17294431948763
+      x: 68.1799
+      'y': 193.4362
+      width: 476.24
+      height: 19.2
       color: '#5cac34'
       opacity: 1
       font:
@@ -163,17 +163,17 @@ cover:
       baseWidth: 476.24
       baseHeight: 19.2
       rotation: 0
-      scale: 3.4465075166399806
+      scale: 1
       visible: true
     - id: date
       displayId: Date
       type: text
       parentId: elements
-      x: 35.04145357404561
-      'y': 590.9827568909732
+      x: 17.3882
+      'y': 732.0388999999999
       width: 476.24
       height: 13.2
-      color: '#5fb336'
+      color: '#FFFFFF'
       opacity: 1
       font:
         size: 11
@@ -187,8 +187,6 @@ cover:
       rotation: 0
       scale: 1
       visible: true
-      fill: '#5fb336'
-      stroke: none
     - id: element_1
       displayId: element_1
       type: shape
