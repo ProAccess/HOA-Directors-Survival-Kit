@@ -8947,12 +8947,6 @@
                                         <span style="color:#888; font-size:0.9em;">Preview will render after a cover template is selected.</span>
                                         </div>
                                     </div>
-                                    <div id="coverBuilderProof" style="width:100%; max-width:100%; border:1px solid #ccc; border-radius:4px; background:#fff; min-height:520px; aspect-ratio: 8.5 / 11; display:flex; flex-direction:column; overflow:visible; box-sizing:border-box;">
-                                        <div style="font-weight:600; font-size:0.9em; padding:8px 10px; border-bottom:1px solid #eee;">Proof</div>
-                                        <div id="coverBuilderProofBody" style="flex:1; width:100%; height:100%; display:flex; align-items:center; justify-content:center; padding:0; background:#fafafa; overflow:auto; box-sizing:border-box; aspect-ratio: 8.5 / 11;">
-                                            <span style="color:#888; font-size:0.9em; padding:8px;">Select a cover template to view proof.</span>
-                                        </div>
-                                    </div>
                                     <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; align-items:center;">
                                         <img id="coverComposeSpinner" src="<?php echo $url_path_kit_images; ?>processing.gif" alt="Processing" style="display:none; width:27px; height:27px;" />
                                         <button class="dialog-button" onclick="refreshCoverBuilderPreview()">Refresh Preview</button>
@@ -9433,17 +9427,102 @@
 
     }
 
+    function extractOverlayElements(svgDoc) {
+        if (!svgDoc) return [];
+        const overlay = svgDoc.getElementById('hoakit-overlays');
+        if (!overlay) return [];
+        const elems = [];
+        let z = 0;
+        const toNum = (v, d = 0) => {
+            const n = parseFloat(v);
+            return Number.isFinite(n) ? n : d;
+        };
+        const pushText = (node) => {
+            const textContent = (node.textContent || '').trim();
+            const fs = toNum(node.getAttribute('font-size'), 18);
+            const fam = canonicalizeFontFamilyForSvg(node.getAttribute('font-family') || 'OpenSans') || 'OpenSans';
+            const color = node.getAttribute('fill') || '#000000';
+            elems.push({
+                id: (node.getAttribute('id') || `text_${z}`).toLowerCase(),
+                displayId: node.getAttribute('id') || `text_${z}`,
+                type: 'text',
+                x: toNum(node.getAttribute('x'), 0),
+                y: toNum(node.getAttribute('y'), 0),
+                width: toNum(node.getAttribute('width'), 400),
+                height: fs * 1.2,
+                color,
+                opacity: node.getAttribute('opacity') ? toNum(node.getAttribute('opacity'), 1) : 1,
+                font: {
+                    size: fs,
+                    weight: node.getAttribute('font-weight') || 'normal',
+                    style: node.getAttribute('font-style') || 'normal',
+                    family: fam
+                },
+                text: textContent,
+                z: z++
+            });
+        };
+        const pushShape = (node, explicitType = 'shape') => {
+            const tag = (node.tagName || '').toLowerCase();
+            const id = (node.getAttribute('id') || `${tag}_${z}`).toLowerCase();
+            const fill = node.getAttribute('fill') || node.getAttribute('stroke') || '#000000';
+            const op = node.getAttribute('opacity') ? toNum(node.getAttribute('opacity'), 1) : 1;
+            const common = {
+                id,
+                displayId: node.getAttribute('id') || id,
+                type: explicitType,
+                x: toNum(node.getAttribute('x'), 0),
+                y: toNum(node.getAttribute('y'), 0),
+                width: toNum(node.getAttribute('width'), 0),
+                height: toNum(node.getAttribute('height'), 0),
+                color: fill,
+                fill,
+                stroke: node.getAttribute('stroke') || 'none',
+                strokeWidth: toNum(node.getAttribute('stroke-width'), 1),
+                opacity: op,
+                z: z++
+            };
+            if (tag === 'polygon' && node.getAttribute('points')) {
+                common.points = node.getAttribute('points');
+            }
+            if (tag === 'path' && node.getAttribute('d')) {
+                common.pathData = node.getAttribute('d');
+            }
+            elems.push(common);
+        };
+        const pushImage = (node) => {
+            const href = node.getAttribute('href') || node.getAttribute('xlink:href') || '';
+            elems.push({
+                id: (node.getAttribute('id') || `image_${z}`).toLowerCase(),
+                displayId: node.getAttribute('id') || `image_${z}`,
+                type: 'image',
+                x: toNum(node.getAttribute('x'), 0),
+                y: toNum(node.getAttribute('y'), 0),
+                width: toNum(node.getAttribute('width'), 0),
+                height: toNum(node.getAttribute('height'), 0),
+                imagePath: href,
+                opacity: node.getAttribute('opacity') ? toNum(node.getAttribute('opacity'), 1) : 1,
+                z: z++
+            });
+        };
+        Array.from(overlay.childNodes || []).forEach(n => {
+            if (n.nodeType !== 1) return;
+            const tag = (n.tagName || '').toLowerCase();
+            if (tag === 'text') return pushText(n);
+            if (tag === 'image') return pushImage(n);
+            if (['rect', 'polygon', 'path', 'line', 'ellipse'].includes(tag)) return pushShape(n, 'shape');
+            if (tag === 'g') return pushShape(n, 'group');
+        });
+        return elems;
+    }
+
     // Cover template helpers
     async function updateCoverTemplatePreview() {
-        const proofBody = document.getElementById('coverBuilderProofBody');
-        if (!proofBody) return;
-
         if (!currentCoverTemplate && !coverPreviewCleared && lastSavedCoverTemplate) {
             currentCoverTemplate = lastSavedCoverTemplate;
         }
 
         if (coverPreviewCleared && !currentCoverTemplate) {
-            proofBody.innerHTML = '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#888;font-size:0.9em;">No cover selected</div>';
             coverBuilderState.background = null;
             renderCoverOverlay(null);
             renderCoverElementList();
@@ -9452,7 +9531,6 @@
         }
 
         if (!currentCoverTemplate) {
-            proofBody.innerHTML = '<span style="color:#888; font-size:0.9em;">Select a cover template to view proof.</span>';
             coverBuilderState.background = null;
             renderCoverOverlay(null);
             updateAddElementAvailability();
@@ -9460,37 +9538,41 @@
         }
 
         // Proof should prefer the SVG template; only fall back to composed PNG when template is non-SVG
-        const proofUrlRaw = currentCoverTemplate.toLowerCase().endsWith('.svg')
-            ? currentCoverTemplate
-            : (coverBuilderState.outputPng || currentCoverTemplate);
-        const proofUrl = proofUrlRaw && proofUrlRaw.toLowerCase().endsWith('.svg')
-            ? (proofUrlRaw + (proofUrlRaw.includes('?') ? '&' : '?') + 'v=' + Date.now())
-            : proofUrlRaw;
-        const isProofSvg = proofUrl.toLowerCase().endsWith('.svg');
-        if (isProofSvg) {
-            proofBody.innerHTML = `<img src="${proofUrl}" alt="Cover proof" style="width:100%; height:100%; object-fit:contain;">`;
-        } else {
-            const pdfUrl = proofUrl.includes('#') ? proofUrl : `${proofUrl}#zoom=page-fit`;
-            proofBody.innerHTML = `<object data="${pdfUrl}" type="application/pdf" style="width:100%; height:100%; border:0;" aria-label="Cover proof"><span style="color:#888;">Preview not available</span></object>`;
-        }
-
         // Load background raster for live overlay preview from the template (not the proof PNG)
         const bg = await loadCoverTemplateBackground(currentCoverTemplate);
         coverBuilderState.background = bg;
         const tplInfo = parseCoverTemplateLocation(currentCoverTemplate || bg?.sourceUrl || '');
         coverTemplateSource = tplInfo.source;
+        const skipTransformsForLocal = coverTemplateSource === 'author' || coverTemplateSource === 'user';
         coverColorsAdjusted = false;
         if (bg && Array.isArray(bg.fontFamilies)) {
             coverBuilderState.fontFamilies = bg.fontFamilies;
             populateFontFamilyOptions(bg.fontFamilies);
         }
         const hasSavedElements = Array.isArray(coverBuilderState.elements) && coverBuilderState.elements.length > 0;
-        if (bg && bg.svgDoc && !hasSavedElements) {
-            await seedElementsFromSvg(bg.svgDoc, bg.width, bg.height);
+
+        if (skipTransformsForLocal) {
+            let loaded = false;
+            if (fullYamlObjectForModal && fullYamlObjectForModal.cover && Array.isArray(fullYamlObjectForModal.cover.elements) && fullYamlObjectForModal.cover.elements.length) {
+                coverBuilderState.elements = normalizeCoverElements(fullYamlObjectForModal.cover.elements);
+                loaded = true;
+            } else if (bg && bg.svgDoc) {
+                const overlayElems = extractOverlayElements(bg.svgDoc);
+                if (overlayElems.length) {
+                    coverBuilderState.elements = normalizeCoverElements(overlayElems);
+                    loaded = true;
+                }
+            }
+            if (!loaded && bg && bg.svgDoc && !hasSavedElements) {
+                await seedElementsFromSvg(bg.svgDoc, bg.width, bg.height);
+            }
+        } else {
+            if (bg && bg.svgDoc && !hasSavedElements) {
+                await seedElementsFromSvg(bg.svgDoc, bg.width, bg.height);
+            }
+            await applyCoverTextFromDialog();
+            await maybeApplyAccentPaletteToElements();
         }
-        // Re-evaluate text placeholders with current form values and apply accent palette
-        await applyCoverTextFromDialog();
-        await maybeApplyAccentPaletteToElements();
         // Reapply persisted photo swap if available and file exists
         if ((coverBuilderState.photoHref || coverBuilderState.photoLocalPath) && coverBuilderState.background) {
             const persistedHref = coverBuilderState.photoHref || coverBuilderState.photoLocalPath;
@@ -9800,6 +9882,42 @@
         }
     }
 
+    function removeAdobePreviewBlocks(doc) {
+        try {
+            const nodes = Array.from(doc.getElementsByTagName('*'));
+            nodes.forEach(n => {
+                const name = (n.nodeName || '').toLowerCase();
+                const local = (n.localName || '').toLowerCase();
+                const pref = (n.prefix || '').toLowerCase();
+                const isAdobe = pref === 'i' || name.includes('aipgf') || local.includes('aipgf') || name.includes('pgf');
+                if (isAdobe && n.parentNode) n.parentNode.removeChild(n);
+            });
+            Array.from(doc.querySelectorAll('metadata')).forEach(m => {
+                const txt = (m.textContent || '').toLowerCase();
+                if (txt.includes('adobe illustrator') && m.parentNode) m.parentNode.removeChild(m);
+            });
+        } catch (_e) {}
+    }
+
+    function normalizeFontFamiliesInDoc(doc) {
+        try {
+            Array.from(doc.querySelectorAll('text')).forEach(t => {
+                const fam = t.getAttribute('font-family');
+                if (fam) {
+                    t.setAttribute('font-family', canonicalizeFontFamilyForSvg(fam) || fam);
+                }
+            });
+            Array.from(doc.querySelectorAll('style')).forEach(s => {
+                const txt = s.textContent || '';
+                const replaced = txt.replace(/font-family\s*:\s*([^;\n}]+)/gi, (m, p1) => {
+                    const clean = canonicalizeFontFamilyForSvg(p1.replace(/['"]/g, '').trim()) || p1;
+                    return `font-family:${clean}`;
+                }).replace(/Open Sans/gi, 'OpenSans');
+                if (replaced !== txt) s.textContent = replaced;
+            });
+        } catch (_e) {}
+    }
+
     function sanitizeMergedSvgString(svgText) {
         try {
             if (!svgText) return svgText;
@@ -9807,6 +9925,8 @@
             const doc = parser.parseFromString(svgText, 'image/svg+xml');
             removeTemplateTextNodes(doc);
             hideOriginalTemplateShapes(doc);
+            removeAdobePreviewBlocks(doc);
+            normalizeFontFamiliesInDoc(doc);
             return new XMLSerializer().serializeToString(doc);
         } catch (_e) {
             return svgText;
@@ -10111,7 +10231,15 @@
                 h: e.height,
                 text: e.text
             }));
-            console.debug('cover text snapshot', { title, subtitle, date, rawTitle, rawSubtitle, rawDate, elements: elSnap });
+            console.debug('cover text snapshot', {
+                title,
+                subtitle,
+                date,
+                rawTitle,
+                rawSubtitle,
+                rawDate,
+                elements: elSnap
+            });
         }
         coverBuilderState.elements.forEach(el => {
             const key = (el.id || el.displayId || '').toLowerCase();
@@ -10298,10 +10426,11 @@
                 const fontFamilies = collectFontFamilies(doc);
                 ensureFallbackFontsFromFamilies(fontFamilies);
 
-                // Render from a clone with hidden template text so seeding can still read originals
+                // Render from a clone with hidden template text and removed baked overlays so UI overlay toggles work
                 const renderDoc = doc.cloneNode(true);
                 hideOriginalTemplateText(renderDoc);
                 hideOriginalTemplateShapes(renderDoc);
+                Array.from(renderDoc.querySelectorAll('#hoakit-overlays')).forEach(n => n.parentNode && n.parentNode.removeChild(n));
 
                 const serializer = new XMLSerializer();
                 const normalizedSvg = serializer.serializeToString(renderDoc);
@@ -12725,7 +12854,10 @@
             // If merged SVG is missing our overlay group but we have elements, rebuild once; if still missing, append a minimal overlay group string
             let hasOverlays = mergedSvg && mergedSvg.includes('hoakit-overlays');
             if (window?.HOA_CONFIG?.debug) {
-                console.debug('cover persist: initial overlay presence', { hasOverlays, mergedHead: mergedSvg ? mergedSvg.slice(0, 180) : null });
+                console.debug('cover persist: initial overlay presence', {
+                    hasOverlays,
+                    mergedHead: mergedSvg ? mergedSvg.slice(0, 180) : null
+                });
             }
             if (!hasOverlays && Array.isArray(elements) && elements.length) {
                 if (window?.HOA_CONFIG?.debug) {
@@ -12744,13 +12876,18 @@
                         }
                         hasOverlays = true;
                         if (window?.HOA_CONFIG?.debug) {
-                            console.debug('cover persist: appended overlay fallback string', { overlayHead: overlay.slice(0, 160) });
+                            console.debug('cover persist: appended overlay fallback string', {
+                                overlayHead: overlay.slice(0, 160)
+                            });
                         }
                     }
                 }
             }
             if (window?.HOA_CONFIG?.debug) {
-                console.debug('cover persist: final overlay presence', { hasOverlays, mergedHead: mergedSvg ? mergedSvg.slice(0, 200) : null });
+                console.debug('cover persist: final overlay presence', {
+                    hasOverlays,
+                    mergedHead: mergedSvg ? mergedSvg.slice(0, 200) : null
+                });
             }
             if (!mergedSvg) return null;
 
@@ -12778,11 +12915,18 @@
             try {
                 data = text ? JSON.parse(text) : null;
             } catch (eParse) {
-                console.error('Persist SVG: invalid JSON', { status: resp.status, text: text?.slice(0, 200) });
+                console.error('Persist SVG: invalid JSON', {
+                    status: resp.status,
+                    text: text?.slice(0, 200)
+                });
                 throw new Error(`Invalid JSON (${resp.status})`);
             }
             if (!resp.ok || !data?.success) {
-                console.error('Persist SVG failed', { status: resp.status, data, text: text?.slice(0, 200) });
+                console.error('Persist SVG failed', {
+                    status: resp.status,
+                    data,
+                    text: text?.slice(0, 200)
+                });
                 throw new Error((data && data.error) || `HTTP ${resp.status}`);
             }
             // Update state so subsequent operations reference the saved SVG
@@ -12796,6 +12940,13 @@
             console.error('Persist SVG failed:', err);
             return null;
         }
+    }
+
+    function canonicalizeFontFamilyForSvg(fam) {
+        const normalized = normalizeFontFamilyName(fam || '');
+        if (!normalized) return '';
+        if (normalized.toLowerCase() === 'open sans') return 'OpenSans';
+        return normalized;
     }
 
     // Minimal overlay serializer fallback (used only if DOM merge somehow drops overlays)
@@ -12816,7 +12967,7 @@
                 const fs = el.font?.size || 16;
                 const fw = el.font?.weight === 'bold' ? 'bold' : (el.font?.weight || 'normal');
                 const fst = el.font?.style === 'italic' ? 'italic' : (el.font?.style || 'normal');
-                const fam = esc(el.font?.family || 'sans-serif');
+                const fam = esc(canonicalizeFontFamilyForSvg(el.font?.family || 'OpenSans') || 'OpenSans');
                 const lines = (el.text || '').toString().split(/\r?\n/);
                 const lineH = fs * 1.2;
                 const tparts = lines.map((ln, idx) => `<tspan x="${x}" y="${y + idx * lineH}">${esc(ln)}</tspan>`).join('');
@@ -13542,7 +13693,9 @@
                 }
 
                 try {
-                    const resp = await fetch(COVER_TEMPLATES_API, { credentials: 'same-origin' });
+                    const resp = await fetch(COVER_TEMPLATES_API, {
+                        credentials: 'same-origin'
+                    });
                     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
                     const data = await resp.json();
                     const templates = Array.isArray(data.templates) ? data.templates : [];
@@ -13570,9 +13723,16 @@
                 `,
                 modal: true,
                 width: '420px',
-                buttons: [
-                    { text: 'Cancel', class: 'btn btn-secondary', onclick: 'closeDialog()' },
-                    { text: 'Save', class: 'dialog-button button-default', onclick: 'promptCoverSaveName._onSave()' }
+                buttons: [{
+                        text: 'Cancel',
+                        class: 'btn btn-secondary',
+                        onclick: 'closeDialog()'
+                    },
+                    {
+                        text: 'Save',
+                        class: 'dialog-button button-default',
+                        onclick: 'promptCoverSaveName._onSave()'
+                    }
                 ]
             });
             promptCoverSaveName._onSave = onSave;

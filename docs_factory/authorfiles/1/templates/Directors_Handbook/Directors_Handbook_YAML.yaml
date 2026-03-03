@@ -8,7 +8,7 @@ titlepage: 'no'
 titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
 titlepage-rule-height: '3'
-toc: false
+toc: true
 toc_depth: 3
 toc-own-page: 'no'
 book: 'no'
@@ -91,7 +91,7 @@ author_prefix: ''
 author_suffix: ''
 author_position: Author
 author_organization: HOA Directors Survival Kit
-author_complete: ''
+author_complete: George Markle, Author, HOA Directors Survival Kit
 toc_separate: false
 toc_float: false
 number_sections: false
@@ -106,17 +106,19 @@ accent_palette:
   accent-light: '#99e673'
   accent-lighter: '#d2f2c2'
   accent-lightest: '#eeffe6'
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited.svg?v=1772426303073
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited-edited.svg?v=1772500630043
 cover:
-  template: cover-example-1-edited.svg
+  template: cover-example-1-edited-edited.svg
   template_source: author
+  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/cover_composed.png
+  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/cover_composed.png
   elements:
     - id: group_x5f_1
       displayId: group_x5F_1
       type: group
       parentId: elements
       visible: true
-      z: 7
+      z: 9
       baseWidth: 1
       baseHeight: 1
       rotation: 0
@@ -125,10 +127,10 @@ cover:
       displayId: Title
       type: text
       parentId: elements
-      x: 62.67863954708838
-      'y': 347.3830416725249
-      width: 476.24
-      height: 28.799999999999997
+      x: 39
+      'y': 204.60870094559246
+      width: 276.0163340126852
+      height: 70.85613746331124
       color: '#5cac34'
       opacity: 1
       font:
@@ -137,20 +139,20 @@ cover:
         style: normal
         family: Open Sans
       text: Redwood Acres Directors Handbook
-      z: 6
+      z: 8
       baseWidth: 476.24
       baseHeight: 28.799999999999997
       rotation: 0
-      scale: 1
+      scale: 2.4602825508094184
       visible: true
     - id: subtitle
       displayId: Subtitle
       type: text
       parentId: elements
-      x: 68.1799
-      'y': 193.4362
-      width: 476.24
-      height: 19.2
+      x: 39
+      'y': 271.40244929337035
+      width: 242.75738642787593
+      height: 59.751554855712996
       color: '#5cac34'
       opacity: 1
       font:
@@ -159,11 +161,11 @@ cover:
         style: normal
         family: Open Sans
       text: An orientation and guide for operating Redwood Acres
-      z: 5
+      z: 7
       baseWidth: 476.24
       baseHeight: 19.2
       rotation: 0
-      scale: 1
+      scale: 3.112060148735052
       visible: true
     - id: date
       displayId: Date
@@ -181,7 +183,7 @@ cover:
         style: normal
         family: Open Sans
       text: February 23, 2026
-      z: 4
+      z: 6
       baseWidth: 476.24
       baseHeight: 13.2
       rotation: 0
@@ -209,7 +211,7 @@ cover:
       pathViewH: 100
       color: '#99e673'
       opacity: 0.5
-      z: 3
+      z: 5
       baseWidth: 261.3
       baseHeight: 121.69999999999993
       basePoints:
@@ -246,7 +248,7 @@ cover:
       pathViewH: 100
       color: '#448026'
       opacity: 1
-      z: 2
+      z: 4
       baseWidth: 152.9
       baseHeight: 229
       basePoints:
@@ -283,7 +285,7 @@ cover:
       pathViewH: 100
       color: '#eeffe6'
       opacity: 0.5
-      z: 1
+      z: 3
       baseWidth: 530.0999999999999
       baseHeight: 735.3
       basePoints:
@@ -296,12 +298,46 @@ cover:
       rotation: 0
       scale: 1
       visible: true
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited.svg
-  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/cover_composed.png
-  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/cover_composed.png
-  photo_path: docs_factory/publications/cover_templates/photo-example-1.jpg
-  photo_href: https://proaccess:8890/docs_factory/publications/cover_templates/photo-example-1.jpg
-  photo_id: photo_x5F_1
-  photo_local_path: docs_factory/publications/cover_templates/photo-example-1.jpg
+    - id: line_1
+      displayId: line_1
+      type: shape
+      shape: line
+      x: 39
+      'y': 183.82157299431168
+      width: 240
+      height: 2
+      baseWidth: 240
+      baseHeight: 2
+      color: transparent
+      fill: transparent
+      stroke: '#5fb336'
+      strokeWidth: 2
+      opacity: 1
+      visible: true
+      rotation: 0
+      z: 2
+      parentId: null
+      scale: 1
+    - id: rect_1
+      displayId: rect_1
+      type: shape
+      shape: rect
+      x: 34.70140146894329
+      'y': 160.17584205170607
+      width: 240.28707671995494
+      height: 17.816077886172366
+      baseWidth: 180
+      baseHeight: 120
+      color: '#5cac34'
+      fill: '#5cac34'
+      stroke: '#333333'
+      strokeWidth: 1
+      opacity: 1
+      visible: true
+      rotation: 0
+      z: 1
+      parentId: null
+      scale: 1.3349282039997497
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited-edited.svg
 
 ---
