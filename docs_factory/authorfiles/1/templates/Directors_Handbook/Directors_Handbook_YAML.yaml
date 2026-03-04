@@ -107,14 +107,14 @@ accent_palette:
   accent-lighter: '#d2f2c2'
   accent-lightest: '#eeffe6'
 cover:
-  template: cover-example-1-edited-edited.svg
+  template: cover-example-1-edited.svg
   template_source: author
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/cover_composed.png
   output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/cover_composed.png
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited-edited.svg
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited.svg
   photo_path: docs_factory/publications/cover_templates/photo-example-1.jpg
   photo_href: https://proaccess:8890/docs_factory/publications/cover_templates/photo-example-1.jpg
   photo_id: photo_x5F_1
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited-edited.svg?v=1772582940302
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited.svg?v=1772585581064
 
 ---

@@ -9424,8 +9424,16 @@
 
     function extractOverlayElements(svgDoc) {
         if (!svgDoc) return [];
-        const overlay = svgDoc.getElementById('hoakit-overlays');
-        if (!overlay) return [];
+        // getElementById is unreliable on DOMParser SVG docs; use querySelector
+        const overlay = svgDoc.querySelector('#hoakit-overlays') || svgDoc.getElementById('hoakit-overlays');
+        if (!overlay) {
+            console.warn('extractOverlayElements: hoakit-overlays group not found in SVG doc');
+            return [];
+        }
+        if (!overlay.childNodes || overlay.childNodes.length === 0) {
+            console.warn('extractOverlayElements: hoakit-overlays group is empty');
+            return [];
+        }
         const elems = [];
         let z = 0;
         const toNum = (v, d = 0) => {
@@ -9946,14 +9954,17 @@
     function hideOriginalTemplateShapes(doc) {
         try {
             if (!doc) return;
+            // Never hide shapes that live inside our overlay group
+            const overlayGroup = doc.querySelector('#hoakit-overlays') || doc.getElementById('hoakit-overlays');
+            const isInOverlay = (node) => overlayGroup && overlayGroup.contains(node);
             const ids = ['element_1', 'element_2', 'element_3', 'element_x5F_1', 'element_x5F_2', 'element_x5F_3'];
             ids.forEach(id => {
                 const node = doc.getElementById(id);
-                if (node && node.tagName.toLowerCase() !== 'image') applyHideInline(node);
+                if (node && node.tagName.toLowerCase() !== 'image' && !isInOverlay(node)) applyHideInline(node);
             });
             // Also hide any element_* nodes generically, but do not hide images (keep template photos)
             Array.from(doc.querySelectorAll('[id^="element_"]')).forEach(node => {
-                if (node.tagName.toLowerCase() !== 'image') applyHideInline(node);
+                if (node.tagName.toLowerCase() !== 'image' && !isInOverlay(node)) applyHideInline(node);
             });
         } catch (_e) {
             // fail silent
@@ -9964,15 +9975,18 @@
         try {
             if (!doc) return;
             const targets = ['title', 'subtitle', 'date'];
+            // Never remove nodes that live inside our overlay group
+            const overlayGroup = doc.querySelector('#hoakit-overlays') || doc.getElementById('hoakit-overlays');
+            const isInOverlay = (node) => overlayGroup && overlayGroup.contains(node);
             const toRemove = [];
             targets.forEach(id => {
                 const node = doc.getElementById(id.charAt(0).toUpperCase() + id.slice(1)) || doc.getElementById(id);
-                if (node && node.parentNode) toRemove.push(node);
+                if (node && node.parentNode && !isInOverlay(node)) toRemove.push(node);
             });
             const texts = Array.from(doc.querySelectorAll('text'));
             texts.forEach(t => {
                 const content = (t.textContent || '').trim().toLowerCase();
-                if (targets.includes(content) && t.parentNode) {
+                if (targets.includes(content) && t.parentNode && !isInOverlay(t)) {
                     toRemove.push(t);
                 }
             });
@@ -13798,6 +13812,15 @@
                 fullYamlObjectForModal.cover_template = svgPersistResult.url;
                 if (coverBuilderState.background) {
                     coverBuilderState.background.sourceUrl = svgPersistResult.url;
+                    // Update svgDoc to the freshly merged document so same-session reloads
+                    // find the correct hoakit-overlays group without re-fetching
+                    try {
+                        const freshParser = new DOMParser();
+                        const freshDoc = freshParser.parseFromString(mergedSvg, 'image/svg+xml');
+                        if (freshDoc && !freshDoc.querySelector('parsererror')) {
+                            coverBuilderState.background.svgDoc = freshDoc;
+                        }
+                    } catch (_pe) {}
                 }
                 console.debug('Cover SVG persisted', svgPersistResult);
             } else {
