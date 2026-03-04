@@ -106,15 +106,256 @@ accent_palette:
   accent-light: '#99e673'
   accent-lighter: '#d2f2c2'
   accent-lightest: '#eeffe6'
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited.svg
 cover:
   template: cover-example-1-edited.svg
   template_source: author
+  elements:
+    - id: group_x5f_1
+      displayId: group_x5F_1
+      type: group
+      parentId: elements
+      visible: true
+      z: 9
+      baseWidth: 1
+      baseHeight: 1
+      rotation: 0
+      scale: 1
+    - id: title
+      displayId: Title
+      type: text
+      parentId: elements
+      x: 64.01301733335148
+      'y': 79.93376723257359
+      width: 249.9094280354201
+      height: 74.3261158018683
+      color: '#5cac34'
+      opacity: 1
+      font:
+        size: 24
+        weight: normal
+        style: normal
+        family: Open Sans
+      text: Redwood Acres Directors Handbook
+      z: 8
+      baseWidth: 476.24
+      baseHeight: 28.799999999999997
+      rotation: 0
+      scale: 2.580767909787094
+      visible: true
+    - id: subtitle
+      displayId: Subtitle
+      type: text
+      parentId: elements
+      x: 65.56139296335812
+      'y': 154.86114480592914
+      width: 264.92815709419756
+      height: 56.242712759764075
+      color: '#5cac34'
+      opacity: 1
+      font:
+        size: 16
+        weight: normal
+        style: normal
+        family: Open Sans
+      text: An orientation and guide for operating Redwood Acres
+      z: 7
+      baseWidth: 476.24
+      baseHeight: 19.2
+      rotation: 0
+      scale: 2.9293079562377122
+      visible: true
+    - id: date
+      displayId: Date
+      type: text
+      parentId: elements
+      x: 17.3882
+      'y': 732.0388999999999
+      width: 476.24
+      height: 13.2
+      color: '#FFFFFF'
+      opacity: 1
+      font:
+        size: 11
+        weight: normal
+        style: normal
+        family: Open Sans
+      text: February 23, 2026
+      z: 6
+      baseWidth: 476.24
+      baseHeight: 13.2
+      rotation: 0
+      scale: 1
+      visible: true
+    - id: element_1
+      displayId: element_1
+      type: shape
+      shape: polygon
+      parentId: elements
+      points:
+        - x: 152.9
+          'y': 720.2
+        - x: 65.2
+          'y': 841.9
+        - x: 326.5
+          'y': 841.9
+      x: 65.2
+      'y': 720.2
+      width: 261.3
+      height: 121.69999999999993
+      pathOffsetX: 0
+      pathOffsetY: 0
+      pathViewW: 100
+      pathViewH: 100
+      color: '#99e673'
+      opacity: 0.5
+      z: 5
+      baseWidth: 261.3
+      baseHeight: 121.69999999999993
+      basePoints:
+        - x: 152.9
+          'y': 720.2
+        - x: 65.2
+          'y': 841.9
+        - x: 326.5
+          'y': 841.9
+      rotation: 0
+      scale: 1
+      visible: true
+    - id: element_2
+      displayId: element_2
+      type: shape
+      shape: polygon
+      parentId: elements
+      points:
+        - x: 0
+          'y': 612.9
+        - x: 0
+          'y': 841.9
+        - x: 65.2
+          'y': 841.9
+        - x: 152.9
+          'y': 720.2
+      x: 0
+      'y': 612.9
+      width: 152.9
+      height: 229
+      pathOffsetX: 0
+      pathOffsetY: 0
+      pathViewW: 100
+      pathViewH: 100
+      color: '#448026'
+      opacity: 1
+      z: 4
+      baseWidth: 152.9
+      baseHeight: 229
+      basePoints:
+        - x: 0
+          'y': 612.9
+        - x: 0
+          'y': 841.9
+        - x: 65.2
+          'y': 841.9
+        - x: 152.9
+          'y': 720.2
+      rotation: 0
+      scale: 1
+      visible: true
+    - id: element_3
+      displayId: element_3
+      type: shape
+      shape: polygon
+      parentId: group_x5f_1
+      points:
+        - x: 595.1
+          'y': 106.6
+        - x: 65.2
+          'y': 841.9
+        - x: 595.3
+          'y': 841.9
+      x: 65.2
+      'y': 106.6
+      width: 530.0999999999999
+      height: 735.3
+      pathOffsetX: 0
+      pathOffsetY: 0
+      pathViewW: 100
+      pathViewH: 100
+      color: '#eeffe6'
+      opacity: 0.5
+      z: 3
+      baseWidth: 530.0999999999999
+      baseHeight: 735.3
+      basePoints:
+        - x: 595.1
+          'y': 106.6
+        - x: 65.2
+          'y': 841.9
+        - x: 595.3
+          'y': 841.9
+      rotation: 0
+      scale: 1
+      visible: true
+    - id: line_1
+      displayId: line_1
+      type: shape
+      shape: line
+      x: 64.62269572078253
+      'y': 230.60243296340224
+      width: 240
+      height: 2
+      baseWidth: 240
+      baseHeight: 2
+      color: transparent
+      fill: transparent
+      stroke: '#5fb336'
+      strokeWidth: 2
+      opacity: 1
+      visible: true
+      rotation: 0
+      z: 2
+      parentId: null
+      scale: 1
+    - id: triangle_1
+      displayId: triangle_1
+      type: shape
+      shape: polygon
+      points:
+        - x: 38.181882222302534
+          'y': 467.0104902826428
+        - x: 38.181882222302534
+          'y': 362.6763156376674
+        - x: 222.86057923020417
+          'y': 467.0104902826428
+      basePoints:
+        - x: 180
+          'y': 320
+        - x: 180
+          'y': 180
+        - x: 360
+          'y': 320
+      x: 38.181882222302534
+      'y': 362.6763156376674
+      width: 184.67869700790163
+      height: 104.3341746449754
+      baseWidth: 180
+      baseHeight: 140
+      color: '#5cac34'
+      fill: '#5cac34'
+      stroke: '#333333'
+      strokeWidth: 1
+      opacity: 1
+      visible: true
+      rotation: 0
+      z: 1
+      parentId: null
+      scale: 1.0259927611550093
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited.svg
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/cover_composed.png
   output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/cover_composed.png
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited.svg
   photo_path: docs_factory/publications/cover_templates/photo-example-1.jpg
   photo_href: https://proaccess:8890/docs_factory/publications/cover_templates/photo-example-1.jpg
   photo_id: photo_x5F_1
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited.svg?v=1772585581064
+  photo_local_path: docs_factory/publications/cover_templates/photo-example-1.jpg
 
 ---

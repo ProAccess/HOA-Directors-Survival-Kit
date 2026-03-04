@@ -6555,7 +6555,6 @@
 
             // Encode spaces/specials without disturbing slashes
             pdfUrl = encodeURI(pdfUrl);
-            extension = imagick.so
 
             console.log('🔍 Using PDF URL:', pdfUrl);
 
@@ -7897,7 +7896,7 @@
         }
     }
 
-    const ACCENT_DEFAULT = '#1e3a5f';
+    const ACCENT_DEFAULT = '#5cac34'; // matches R_header.yaml / facelift.lua / eisvogel.latex system default
     const ACCENT_LEVEL_CONFIG = {
         darkest: {
             s: <?php echo $accent_darker_saturation ?? 0.7; ?>,
@@ -8080,6 +8079,8 @@
                 setTimeout(() => {
                     initializePublicationPropertiesForm(yamlData);
                     attachCoverUndoListeners();
+                    // Re-render swatches after async cover template load may have settled
+                    setTimeout(() => updateAccentSwatches(), 600);
                 }, 100);
 
                 console.log(`✅ Publication properties modal opened for template: ${templateName}`);
@@ -8139,23 +8140,86 @@
             yamlData.number_sections = getCheckboxValue('modal_yamlSectionNumbering');
             yamlData.cover_template = currentCoverTemplate || '';
 
+            // Capture sectionator values NOW (before any cover dialog replaces this form)
+            const _sectionHdgLabel = getElementValue('modal_sectionHdgLabel', 'Section');
+            const _sectionHdgSep = getElementValue('modal_sectionHdgSep', '\\_--\\_');
+            const _sectionHdgSize = getElementValue('modal_sectionHdgSize', 'normal');
+            const _sectionHdgStyle = getElementValue('modal_sectionHdgStyle', 'normal');
+
             // Cover builder state persistence
             if (!yamlData.cover) yamlData.cover = {};
             // Persist edited SVG (if applicable) before final YAML save
-            // If we already saved an edited SVG during compose, reuse it and avoid a new stamped file
+            // Only write a new SVG file if the cover was actually modified this session;
+            // if unmodified, reuse the existing template URL to avoid spurious copies.
             let svgPersistResult = null;
             if (coverBuilderState.savedSvgUrl && coverBuilderState.savedSvgPath) {
+                // Already persisted this session — reuse
                 svgPersistResult = {
                     url: coverBuilderState.savedSvgUrl,
                     path: coverBuilderState.savedSvgPath
                 };
-            } else {
-                svgPersistResult = await persistCoverSvgIfNeeded();
+            } else if (coverBuilderState.dirty) {
+                // Cover was modified — ask user: overwrite existing or save as new copy?
+                const existingUrl = currentCoverTemplate || lastSavedCoverTemplate || '';
+                const existingBase = existingUrl.split('?')[0].split('/').pop().replace(/_/g, ' ') || 'cover.svg';
+                const choice = await new Promise((resolve) => {
+                    showDialog({
+                        title: '💾 Save Cover',
+                        dialogMsg: `
+                            <div style="padding:10px 0;">
+                                <p style="margin-bottom:14px;">The cover has been modified. How would you like to save it?</p>
+                                <p style="font-size:0.85em; color:#555; margin-bottom:6px;">Current file: <strong>${existingBase}</strong></p>
+                            </div>`,
+                        modal: true,
+                        width: '420px',
+                        buttons: [{
+                                text: 'Cancel — don\'t save cover',
+                                class: 'btn btn-light btn-sm',
+                                onclick: `window._coverSaveChoice='cancel'; closeDialog();`
+                            },
+                            {
+                                text: 'Save as new copy',
+                                class: 'dialog-button btn-sm',
+                                onclick: `window._coverSaveChoice='new'; closeDialog();`
+                            },
+                            {
+                                text: 'Overwrite existing',
+                                class: 'dialog-button button-default btn-sm',
+                                onclick: `window._coverSaveChoice='overwrite'; closeDialog();`
+                            }
+                        ]
+                    });
+                    // Poll until the dialog is dismissed
+                    window._coverSaveChoice = null;
+                    const poll = setInterval(() => {
+                        if (!document.getElementById('modal_dialog')) {
+                            clearInterval(poll);
+                            resolve(window._coverSaveChoice || 'cancel');
+                            delete window._coverSaveChoice;
+                        }
+                    }, 80);
+                });
+
+                if (choice === 'overwrite') {
+                    // Derive base filename from the existing URL, strip any prior "-edited" suffix
+                    const rawBase = existingUrl.split('?')[0].split('/').pop() || 'cover.svg';
+                    const overwriteName = rawBase.replace(/(-edited)+\.svg$/i, '.svg').replace(/\.svg$/i, '') + '.svg';
+                    svgPersistResult = await persistCoverSvgIfNeeded(null, null, overwriteName);
+                } else if (choice === 'new') {
+                    // Default naming adds a timestamp/edited suffix
+                    svgPersistResult = await persistCoverSvgIfNeeded();
+                }
+                // choice === 'cancel': leave svgPersistResult null, keep currentCoverTemplate as-is
             }
+            // If not dirty and no prior persist, svgPersistResult stays null and
+            // currentCoverTemplate keeps pointing to the original local SVG as-is.
             if (svgPersistResult && svgPersistResult.url) {
                 currentCoverTemplate = svgPersistResult.url;
+                // Ensure the YAML and status bar reflect the newly saved cover (not the prior template)
+                yamlData.cover_template = currentCoverTemplate;
                 fullYamlObjectForModal.cover_template = svgPersistResult.url;
                 lastSavedCoverTemplate = svgPersistResult.url;
+                updateCoverTemplateStatusLabel();
             }
 
             const hasElements = Array.isArray(coverBuilderState.elements) && coverBuilderState.elements.length > 0;
@@ -8172,10 +8236,30 @@
                 return href;
             };
 
+            // Always update cover.template / cover.template_source when any template is selected,
+            // even if the cover hasn't been edited (dirty=false). Without this, re-opening the
+            // dialog finds the stale cover.output_svg and displays the old cover.
+            const activeTpl = currentCoverTemplate || svgPersistResult?.url || '';
+            if (activeTpl) {
+                if (!yamlData.cover) yamlData.cover = {};
+                const tplInfo = parseCoverTemplateLocation(activeTpl);
+                yamlData.cover.template = tplInfo.name || yamlData.cover.template || '';
+                yamlData.cover.template_source = tplInfo.source || yamlData.cover.template_source || '';
+
+                // Persist the actual template URL/path so re-open always loads this exact file
+                yamlData.cover.output_svg = activeTpl;
+                lastSavedCoverTemplate = activeTpl;
+
+                // If the active template changed from what was previously saved as output_svg,
+                // clear output_svg so re-open uses the correct template rather than the stale one.
+                const prevOutputSvg = (yamlData.cover.output_svg || '').split('?')[0];
+                const activeTplBase = activeTpl.split('?')[0];
+                if (prevOutputSvg && prevOutputSvg !== activeTplBase && !svgPersistResult) {
+                    delete yamlData.cover.output_svg;
+                }
+            }
+
             if (coverBuilderState.outputPng || svgPersistResult || hasElements || coverBuilderState.photoHref || coverBuilderState.photoLocalPath) {
-                const tpl = parseCoverTemplateLocation(currentCoverTemplate || svgPersistResult?.url || '');
-                yamlData.cover.template = tpl.name || yamlData.cover.template || '';
-                yamlData.cover.template_source = tpl.source || yamlData.cover.template_source || '';
                 if (coverBuilderState.outputPng) {
                     yamlData.cover.output_png = coverBuilderState.outputPng;
                     yamlData.cover.output_path = coverBuilderState.outputPath || yamlData.cover.output_path || '';
@@ -8203,10 +8287,10 @@
             if (!yamlData.sectionator) {
                 yamlData.sectionator = {};
             }
-            yamlData.sectionator.section_hdg_label = getElementValue('modal_sectionHdgLabel', 'Section');
-            yamlData.sectionator.section_hdg_sep = getElementValue('modal_sectionHdgSep', '\\_--\\_');
-            yamlData.sectionator.section_hdg_size = getElementValue('modal_sectionHdgSize', 'normal');
-            yamlData.sectionator.section_hdg_style = getElementValue('modal_sectionHdgStyle', 'normal');
+            yamlData.sectionator.section_hdg_label = _sectionHdgLabel;
+            yamlData.sectionator.section_hdg_sep = _sectionHdgSep;
+            yamlData.sectionator.section_hdg_size = _sectionHdgSize;
+            yamlData.sectionator.section_hdg_style = _sectionHdgStyle;
 
             console.log('🔍 DEBUG: Saving author_complete =', yamlData.author_complete);
 
@@ -8251,6 +8335,9 @@
                 coverBuilderState.outputPath = yamlData.cover.output_path || coverBuilderState.outputPath;
             }
 
+            // Refresh saved-cover label in the dialog to reflect the just-saved template
+            updateCoverTemplateStatusLabel();
+
             console.log('✅ All publication properties saved successfully');
         } catch (error) {
             console.error('❌ Error saving publication properties:', error);
@@ -8291,7 +8378,8 @@
         colorMode: 'fill',
         photoHref: '',
         photoLocalPath: '',
-        photoId: ''
+        photoId: '',
+        dirty: false // true only when the cover has been modified in this session
     };
 
     // Global key handler (capture) to keep undo/redo/save from falling through when cover modal is open
@@ -8351,6 +8439,7 @@
             const next = Object.assign({}, el);
             next.visible = el && typeof el.visible === 'boolean' ? el.visible : true;
             next.parentId = el && el.parentId ? el.parentId : null;
+            next.locked = !!(el && el.locked);
             return next;
         });
     }
@@ -8403,6 +8492,7 @@
     }
 
     function pushCoverHistory() {
+        coverBuilderState.dirty = true; // any history push means the user made a change
         const snap = captureCoverState();
         // Drop redo stack beyond current index
         if (coverHistoryIndex < coverHistory.length - 1) {
@@ -8435,6 +8525,8 @@
         coverBuilderState.aspectLocked = coverAspectLocked;
         currentCoverTemplate = snap.currentCoverTemplate || currentCoverTemplate;
         lastSavedCoverTemplate = snap.lastSavedCoverTemplate || lastSavedCoverTemplate;
+        // dirty = true if not at the initial snapshot (index 0 = loaded state, no user edits)
+        coverBuilderState.dirty = (coverHistoryIndex > 0);
         renderCoverElementList();
         if (coverBuilderState.background) {
             renderCoverOverlay(coverBuilderState.background);
@@ -8760,15 +8852,16 @@
                 <div style="display: flex; flex-direction: column; gap: 15px; margin-bottom: 15px;">
                     <div>
                         <label for="modal_accentColor" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Accent Color <span style="margin-left:10px; color:#888; font-weight:400;">(For title, headings and cover accents)</span></label>
-                           <input type="color" id="modal_accentColor"
-                               style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;"
+                        <div style="display:flex; align-items:center; gap:12px; margin-bottom:6px;">
+                            <input type="color" id="modal_accentColor"
+                               style="width:54px; height:32px; border:1px solid #aaa; border-radius:4px; padding:2px; cursor:pointer; background:none;"
                                data-toggle="tooltip"
                                data-placement="top"
                                title="Primary accent color for headings, SVG fills, and derived shades"
-                               oninput="updateAccentSwatches()" onchange="updateAccentSwatches()">
-                        <div id="modal_accentSwatches" style="display:flex; flex-wrap:nowrap; gap:12px; align-items:flex-start; justify-content:center; margin-top:8px; font-size:0.8em; color:#444; overflow-x:auto; padding-bottom:4px;">
-                            <div class="accent-swatch" data-key="accent" data-label="Select" data-strong="true" data-size="large" style="text-align:center; min-width:88px; cursor:pointer; display:block;"></div>
-                            <div aria-hidden="true" style="align-self:center; color:#aaa; font-size:0.9em;">|</div>
+                               oninput="updateAccentSwatches(); renderCoverColorSwatches();" onchange="updateAccentSwatches(); renderCoverColorSwatches();">
+                            <span id="modal_accentColorHex" style="font-family:monospace; font-size:0.85em; color:#333;"></span>
+                        </div>
+                        <div id="modal_accentSwatches" style="display:flex; flex-wrap:nowrap; gap:12px; align-items:flex-start; justify-content:flex-start; margin-top:4px; font-size:0.8em; color:#444; overflow-x:auto; padding-bottom:4px;">
                             <div class="accent-swatch" data-key="accent-darkest" data-label="accent-darkest" style="text-align:center; min-width:72px;"></div>
                             <div class="accent-swatch" data-key="accent-darker" data-label="accent-darker" style="text-align:center; min-width:72px;"></div>
                             <div class="accent-swatch" data-key="accent-dark" data-label="accent-dark" style="text-align:center; min-width:72px;"></div>
@@ -8796,6 +8889,10 @@
                                     title="Remove cover selection">
                                 Clear
                             </button>
+                        </div>
+                        <div id="modal_coverStatusBar" style="display:none; margin-bottom:8px; padding:6px 10px; border-radius:4px; font-size:0.82em; background:#eef6ee; border:1px solid #b2d9b2; color:#2a6a2a;">
+                            <span style="font-weight:600;">✔ Saved cover:</span>
+                            <span id="modal_coverStatusName" style="font-family:monospace; margin-left:4px;"></span>
                         </div>
 
                         <div id="modal_coverBuilder" style="margin-top:14px; border:1px solid #ddd; border-radius:6px; padding:10px; background:#fff;">
@@ -9030,10 +9127,17 @@
             }
         });
 
-        // Ensure accent color input is initialized (use saved value or default)
+        // Always force a valid value into the accent color input so swatches
+        // render immediately on open (browser color inputs default to #000000,
+        // not empty, so the old empty-check guard was never the right approach).
         const accentEl = document.getElementById('modal_accentColor');
-        if (accentEl && (!accentEl.value || accentEl.value.trim() === '')) {
-            accentEl.value = yamlData.accent_color || ACCENT_DEFAULT;
+        if (accentEl) {
+            const savedAccent = yamlData.accent_color ||
+                (fullYamlObjectForModal && fullYamlObjectForModal.accent_color) ||
+                ACCENT_DEFAULT;
+            accentEl.value = /^#[0-9a-fA-F]{6}$/.test(savedAccent) ? savedAccent : ('#' + savedAccent.replace('#', '').slice(0, 6).padEnd(6, '0'));
+            // Render swatches immediately now that the value is set
+            updateAccentSwatches();
         }
 
         // Cover template (stored separately, not a simple text field). Use last saved as fallback.
@@ -9079,11 +9183,14 @@
         }
 
         updateCoverTemplatePreview();
+        updateCoverTemplateStatusLabel();
 
         // Seed undo/redo history for cover builder after template load
         ensureCoverHistoryInitialized();
+        coverBuilderState.dirty = false; // initial history seed is not a user edit
 
-        // Refresh accent swatches after fields are set
+        // Refresh accent swatches after fields are set (accent input is already
+        // assigned above, so this will render the correct palette immediately)
         updateAccentSwatches();
         renderCoverColorSwatches();
 
@@ -9377,6 +9484,7 @@
     }
 
     function syncAccentPicker(val) {
+        // Legacy: update the accent color input and refresh swatches
         const input = document.getElementById('modal_accentColor');
         if (!input) return;
         input.value = val;
@@ -9389,37 +9497,25 @@
         const base = input.value || ACCENT_DEFAULT;
         const palette = buildAccentPalette(base);
 
+        // Update hex label beside the picker
+        const hexSpan = document.getElementById('modal_accentColorHex');
+        if (hexSpan) hexSpan.textContent = base;
+
         document.querySelectorAll('#modal_accentSwatches .accent-swatch').forEach(el => {
             const key = el.getAttribute('data-key');
             const label = el.getAttribute('data-label') || key;
-            const isStrong = el.getAttribute('data-strong') === 'true';
-            const isLarge = el.getAttribute('data-size') === 'large';
-            const isSelect = label.toLowerCase() === 'select';
             const color = palette[key];
             if (!color) return;
-            const width = isLarge ? 78 : 64;
-            const height = isLarge ? 28 : 22;
-            const borderColor = isLarge ? '#888' : '#ccc';
-            const labelStyle = isSelect ?
-                'font-size:0.9em; margin-bottom:3px; color:#555; font-weight:700;' :
-                `font-size:0.75em; margin-bottom:3px; color:#555;${isStrong ? ' font-weight:600;' : ''}`;
-            const labelText = `<div style="${labelStyle}">${label}</div>`;
-            const hexLabel = `<div style="font-size:0.72em; margin-top:3px; color:${isLarge ? '#222' : '#555'};">${color}</div>`;
-
-            if (isSelect) {
-                const selectInput = `<input type="color" aria-label="Select accent color" value="${color}"
-                        oninput="syncAccentPicker(this.value)" onchange="syncAccentPicker(this.value)"
-                        style="position:absolute; inset:0; width:100%; height:100%; opacity:1; cursor:pointer; border:0; padding:0; margin:0; background:transparent; -webkit-appearance:auto; appearance:auto;">
-                    `;
-                const swatchBoxSelect = `<div style="margin:0 auto; width:${width}px; height:${height}px; border:1px solid ${borderColor}; border-radius:4px; position:relative; overflow:hidden; background:${color};">${selectInput}</div>`;
-                el.style.position = 'relative';
-                el.innerHTML = labelText + swatchBoxSelect + hexLabel;
-            } else {
-                const swatchBox = `<div style="margin:0 auto; width:${width}px; height:${height}px; border:1px solid ${borderColor}; border-radius:4px; background:${color};"></div>`;
-                el.innerHTML = labelText + swatchBox + hexLabel;
-            }
+            const width = 64;
+            const height = 22;
+            const labelText = `<div style="font-size:0.75em; margin-bottom:3px; color:#555;">${label}</div>`;
+            const hexLabel = `<div style="font-size:0.72em; margin-top:3px; color:#555;">${color}</div>`;
+            const swatchBox = `<div style="margin:0 auto; width:${width}px; height:${height}px; border:1px solid #ccc; border-radius:4px; background:${color};"></div>`;
+            el.innerHTML = labelText + swatchBox + hexLabel;
         });
 
+        // Keep Cover Builder color swatches in sync with the accent palette
+        if (typeof renderCoverColorSwatches === 'function') renderCoverColorSwatches();
     }
 
     function extractOverlayElements(svgDoc) {
@@ -9508,7 +9604,13 @@
             const h = bbox ? bbox.height : toNum(node.getAttribute('height'), 0);
 
             if (tag === 'text') {
-                const textContent = (node.textContent || '').trim();
+                // Read tspan children individually and join with newlines so
+                // word-wrapped lines round-trip correctly (node.textContent would
+                // concatenate them without any separator).
+                const tspans = Array.from(node.querySelectorAll('tspan'));
+                const textContent = tspans.length ?
+                    tspans.map(ts => ts.textContent || '').join('\n').trim() :
+                    (node.textContent || '').trim();
                 const fs = toNum(node.getAttribute('font-size'), h || 18);
                 const fam = canonicalizeFontFamilyForSvg(node.getAttribute('font-family') || 'OpenSans') || 'OpenSans';
                 const color = node.getAttribute('fill') || '#000000';
@@ -9518,6 +9620,8 @@
                 const savedH = toNum(node.getAttribute('data-height'), 0);
                 const finalW = savedW || Math.max(w + pad, (textContent.length ? fs * 0.6 * textContent.length : 0), 40);
                 const finalH = savedH || Math.max(h + pad, fs * 1.3);
+                const lockedAttr = node.getAttribute('data-locked');
+                const locked = lockedAttr === '1' || lockedAttr === 'true';
                 elems.push({
                     id,
                     displayId: idRaw,
@@ -9535,7 +9639,8 @@
                         family: fam
                     },
                     text: textContent,
-                    z: zVal
+                    z: zVal,
+                    locked
                 });
                 z++;
                 return;
@@ -9543,6 +9648,8 @@
 
             if (tag === 'image') {
                 const href = node.getAttribute('href') || node.getAttribute('xlink:href') || '';
+                const lockedAttr = node.getAttribute('data-locked');
+                const locked = lockedAttr === '1' || lockedAttr === 'true';
                 elems.push({
                     id,
                     displayId: idRaw,
@@ -9553,7 +9660,8 @@
                     height: h,
                     imagePath: href,
                     opacity,
-                    z: zVal
+                    z: zVal,
+                    locked
                 });
                 z++;
                 return;
@@ -9668,6 +9776,30 @@
                     coverBuilderState.elements = normalizeCoverElements(overlayElems);
                     loaded = true;
                 }
+                // Detect photo frame from saved SVG (mirrors what seedElementsFromSvg does for shared templates)
+                if (!coverBuilderState.photoFrame) {
+                    const photoNode = bg.svgDoc.querySelector('#photo_1, #photo_x5F_1') ||
+                        bg.svgDoc.getElementById('photo_1') ||
+                        bg.svgDoc.getElementById('photo_x5F_1');
+                    if (photoNode) {
+                        try {
+                            const pbb = photoNode.getBBox();
+                            coverBuilderState.photoFrame = {
+                                x: pbb.x,
+                                y: pbb.y,
+                                width: pbb.width,
+                                height: pbb.height,
+                                intrinsicWidth: parseFloat(photoNode.getAttribute('width')) || pbb.width || null,
+                                intrinsicHeight: parseFloat(photoNode.getAttribute('height')) || pbb.height || null,
+                                originalTransform: photoNode.getAttribute('transform') || ''
+                            };
+                            if (!coverBuilderState.photoHref) {
+                                const href = photoNode.getAttribute('href') || photoNode.getAttribute('xlink:href') || '';
+                                if (href) coverBuilderState.photoHref = href;
+                            }
+                        } catch (_pbe) {}
+                    }
+                }
             }
             if (!loaded) {
                 console.warn('Local template missing hoakit-overlays; no elements loaded');
@@ -9675,6 +9807,36 @@
                 renderCoverElementList();
                 updateAddElementAvailability();
                 return;
+            }
+            // Seed a background proxy element if a photo frame was detected and no proxy exists yet,
+            // so the eye icon is available to show/hide the background photo without clicking "Change Photo"
+            const hasProxy = coverBuilderState.elements.some(e => e.isBackgroundProxy || e.id === 'photo_user');
+            if (!hasProxy && coverBuilderState.photoFrame) {
+                const f = coverBuilderState.photoFrame;
+                const zMin = coverBuilderState.elements.length ?
+                    Math.min(...coverBuilderState.elements.map(e => e.z || 0)) - 1 :
+                    0;
+                const proxy = {
+                    id: 'photo_user',
+                    displayId: 'photo_1 (background)',
+                    type: 'image',
+                    x: f.x || 0,
+                    y: f.y || 0,
+                    width: f.width || f.intrinsicWidth || bg?.width || 800,
+                    height: f.height || f.intrinsicHeight || bg?.height || 1100,
+                    baseWidth: f.width || f.intrinsicWidth || bg?.width || 800,
+                    baseHeight: f.height || f.intrinsicHeight || bg?.height || 1100,
+                    opacity: 1,
+                    z: zMin,
+                    imagePath: coverBuilderState.photoHref || coverBuilderState.photoLocalPath || '',
+                    scale: 1,
+                    visible: true,
+                    isBackgroundProxy: true,
+                    locked: true,
+                    targetPhotoId: 'photo_x5F_1'
+                };
+                coverBuilderState.elements.push(proxy);
+                coverBuilderState.elements = normalizeCoverElements(coverBuilderState.elements);
             }
         } else {
             if (bg && bg.svgDoc && !hasSavedElements) {
@@ -9710,6 +9872,7 @@
         renderCoverOverlay(bg);
         renderCoverElementList();
         ensureCoverHistoryInitialized();
+        coverBuilderState.dirty = false; // loading a template is not a user edit
         updateAddElementAvailability();
     }
 
@@ -9812,6 +9975,14 @@
                 if (card.getAttribute('aria-disabled') === 'true') return;
                 const url = card.getAttribute('data-url');
                 currentCoverTemplate = url || '';
+                lastSavedCoverTemplate = currentCoverTemplate;
+                // Keep in-memory YAML mirror in sync so the status bar shows the new selection immediately
+                if (!fullYamlObjectForModal) fullYamlObjectForModal = {};
+                if (!fullYamlObjectForModal.cover) fullYamlObjectForModal.cover = {};
+                fullYamlObjectForModal.cover.output_svg = currentCoverTemplate;
+                fullYamlObjectForModal.cover.template = (url || '').split('?')[0].split('/').pop();
+                fullYamlObjectForModal.cover.template_source = (card.getAttribute('data-source') || '').trim();
+                fullYamlObjectForModal.cover_template = currentCoverTemplate;
                 coverPreviewCleared = false;
 
                 // Reset cover builder state so previous template’s overlays/positions don’t leak into the new template
@@ -9824,8 +9995,10 @@
                 coverBuilderState.savedSvgUrl = '';
                 coverBuilderState.savedSvgPath = '';
                 coverBuilderState.background = null;
+                coverBuilderState.dirty = false; // fresh template selection — not dirty until user edits
 
                 updateCoverTemplatePreview();
+                updateCoverTemplateStatusLabel();
                 hideCoverTemplateBrowser();
                 delete window.selectCoverTemplateFromCard;
             };
@@ -9890,6 +10063,25 @@
         }
     }
 
+    function updateCoverTemplateStatusLabel() {
+        const bar = document.getElementById('modal_coverStatusBar');
+        const nameEl = document.getElementById('modal_coverStatusName');
+        if (!bar || !nameEl) return;
+        // Prefer the most authoritative saved value: YAML cover.output_svg -> cover_template -> in-memory pointers
+        const yamlCover = (fullYamlObjectForModal && fullYamlObjectForModal.cover) ? fullYamlObjectForModal.cover : null;
+        const tpl = (yamlCover && (yamlCover.output_svg || yamlCover.template || yamlCover.template_source)) ||
+            currentCoverTemplate || lastSavedCoverTemplate || '';
+        if (tpl) {
+            // Extract filename from URL, strip cache-buster
+            const clean = tpl.split('?')[0].split('/').pop().replace(/_/g, ' ');
+            nameEl.textContent = clean;
+            bar.style.display = 'block';
+        } else {
+            bar.style.display = 'none';
+            nameEl.textContent = '';
+        }
+    }
+
     function clearCoverTemplateSelection() {
         currentCoverTemplate = '';
         coverPreviewCleared = true;
@@ -9901,12 +10093,14 @@
             background: null,
             selectedIds: [],
             aspectLocked: true,
-            seededFromSvg: false
+            seededFromSvg: false,
+            dirty: false
         };
         resetCoverHistory();
         renderCoverElementList();
         renderCoverOverlay(null);
         updateCoverTemplatePreview();
+        updateCoverTemplateStatusLabel();
         updateAspectLockUI();
     }
 
@@ -10845,6 +11039,14 @@
     function startCoverDrag(evt, id, mode = 'move') {
         const el = coverBuilderState.elements.find(e => e.id === id);
         if (!el) return;
+        if (el.locked) {
+            if (window?.HOA_CONFIG?.debug) {
+                console.debug('cover drag blocked (locked)', {
+                    id
+                });
+            }
+            return;
+        }
         const pos = getCoverPointerCoords(evt);
         if (!pos) return;
         // Capture pre-drag state to allow multiple undo steps
@@ -10871,7 +11073,7 @@
     function handleCoverPointerMove(evt) {
         if (!coverDragState.active) return;
         const el = coverBuilderState.elements.find(e => e.id === coverDragState.id);
-        if (!el) return;
+        if (!el || el.locked) return;
         ensureCoverElementBases(el);
         const pos = getCoverPointerCoords(evt);
         if (!pos) return;
@@ -11023,8 +11225,23 @@
         const elements = Array.isArray(coverBuilderState.elements) ? coverBuilderState.elements : [];
         const renderOrdered = [...elements].filter(el => el.visible !== false).sort((a, b) => (a.z || 0) - (b.z || 0));
         const svgShapes = renderOrdered.map(renderCoverElementSvg).join('');
+
+        // If the background photo proxy is hidden, paint an opaque mask over its area so the
+        // embedded photo in the background <object> is visually suppressed.
+        const photoProxy = elements.find(e => e.isBackgroundProxy);
+        const photoMask = (photoProxy && photoProxy.visible === false && coverBuilderState.photoFrame) ?
+            (() => {
+                const f = coverBuilderState.photoFrame;
+                const fx = Number(f.x) || 0;
+                const fy = Number(f.y) || 0;
+                const fw = Number(f.width || f.intrinsicWidth) || (bg.width || 1000);
+                const fh = Number(f.height || f.intrinsicHeight) || (bg.height || 1300);
+                return `<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" fill="#ffffff" opacity="1" pointer-events="none"></rect>`;
+            })() :
+            '';
         const selectedSet = new Set(Array.isArray(coverBuilderState.selectedIds) ? coverBuilderState.selectedIds : []);
-        const selectedHitboxes = renderOrdered.filter(el => selectedSet.has(el.id)).map(el => {
+        // Hitboxes for selection: locked elements should not block picking lower z elements behind them
+        const selectedHitboxes = renderOrdered.map(el => {
             const x = Number(el.x) || 0;
             const y = Number(el.y) || 0;
             const w = Number(el.width) || 1;
@@ -11043,12 +11260,17 @@
                 hw = Math.max(1, maxX - minX || 1);
                 hh = Math.max(1, maxY - minY || 1);
             }
-            return `<rect x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="transparent" opacity="0" onpointerdown="startCoverDrag(event,'${el.id}','move')" onclick="handleCoverElementClick(event,'${el.id}')" style="pointer-events:auto;"></rect>`;
+            const dragAttr = el.locked ? '' : `onpointerdown="startCoverDrag(event,'${el.id}','move')"`;
+            const hitId = el.id;
+            // Allow clicking through locked elements: if locked, do not stop propagation and do not consume the click
+            const clickAttr = el.locked ? '' : `onclick="handleCoverElementClick(event,'${hitId}')"`;
+            return `<rect x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="transparent" opacity="0" ${dragAttr} ${clickAttr} style="pointer-events:auto;"></rect>`;
         }).join('');
         container.innerHTML = `
             <div style="position:relative; width:100%; height:100%;">
                 <object data="${bg.dataUrl}" type="image/svg+xml" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;" onload="this.style.background='transparent';"></object>
                 <svg id="coverBuilderOverlaySvg" viewBox="0 0 ${bg.width || 1000} ${bg.height || 1300}" preserveAspectRatio="xMidYMid meet" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:auto;" onclick="handleCoverBackgroundClick(event)">
+                    ${photoMask}
                     ${svgShapes}
                     ${selectedHitboxes}
                 </svg>
@@ -11096,6 +11318,10 @@
             const isSelected = selectedSet.has(node.id);
             const eye = node.visible === false ? '👁' : '👁';
             const eyeOpacity = node.visible === false ? 0.45 : 1;
+            const effectiveLocked = !!node.locked;
+            const lockIcon = effectiveLocked ? '🔒' : '🔓';
+            // Emoji color doesn't respond to CSS color reliably; use button opacity for clear dimming
+            const lockOpacity = effectiveLocked ? 1 : 0.35;
             const indent = depth * 14;
             const rowBg = isSelected ? '#eef2ff' : 'transparent';
             const rowBorder = isSelected ? '1px solid #cdd7ff' : '1px solid transparent';
@@ -11105,14 +11331,17 @@
             const childHtml = (node.children || []).map(child => renderNode(child, depth + 1)).join('');
             return `
                 <div class="cover-tree-row" data-id="${node.id}" onclick="selectCoverElementById('${node.id}', event)" style="display:flex; align-items:center; gap:6px; padding:4px 6px; margin:1px 0; cursor:pointer; background:${rowBg}; border-radius:4px; border:${rowBorder};">
-                    <button type="button" aria-label="Toggle visibility" onclick="return handleCoverVisibilityClick(event, '${node.id}')" class="btn btn-light btn-sm" style="width:26px; height:22px; padding:0; min-width:0; line-height:1;">
-                        <span style="opacity:${eyeOpacity}; display:inline-block; transform: translateY(-1px);">${eye}</span>
+                    <button type="button" aria-label="Toggle visibility" title="${node.visible === false ? 'Hidden (click to show)' : 'Visible (click to hide)'}" onclick="return handleCoverVisibilityClick(event, '${node.id}')" class="btn btn-light btn-sm" style="width:22px; height:22px; padding:0; min-width:0; line-height:1;">
+                        <span style="opacity:${eyeOpacity * 0.8}; display:inline-block; transform: translateY(-1px); font-size:13px; color:#666;">${eye}</span>
+                    </button>
+                    <button type="button" aria-label="Toggle lock" title="${effectiveLocked ? 'Locked (click to unlock)' : 'Unlocked (click to lock)'}" onclick="return handleCoverLockClick(event, '${node.id}')" class="btn btn-light btn-sm" style="width:22px; height:22px; padding:0; min-width:0; line-height:1; opacity:${lockOpacity * 0.9};">
+                        <span style="display:inline-block; transform: translateY(-1px); font-size:13px; color:#666;">${lockIcon}</span>
                     </button>
                     <div style="flex:1; display:flex; align-items:center; gap:6px; margin-left:${indent}px;">
                         <span style="font-weight:${isSelected ? '600' : '500'}; color:#333;">${label}</span>
                         ${typeBadge}${extraBadge}
                     </div>
-                    <button type="button" aria-label="Delete element" onclick="return handleCoverDeleteClick(event, '${node.id}')" class="btn btn-light btn-sm" style="width:18px; height:18px; padding:0; min-width:0; line-height:1; margin-left:auto; font-size:12px; display:flex; align-items:center; justify-content:center;">
+                    <button type="button" aria-label="Delete element" title="Delete element" onclick="return handleCoverDeleteClick(event, '${node.id}')" class="btn btn-light btn-sm" style="width:18px; height:18px; padding:0; min-width:0; line-height:1; margin-left:auto; font-size:12px; display:flex; align-items:center; justify-content:center;">
                         🗑
                     </button>
                 </div>
@@ -11290,6 +11519,27 @@
         return toggleCoverElementVisibility(id, evt);
     }
 
+    function handleCoverLockClick(evt, id) {
+        if (evt) {
+            evt.stopPropagation();
+            evt.preventDefault();
+        }
+        if (!id) return false;
+        const el = coverBuilderState.elements.find(e => e.id === id);
+        if (!el) return false;
+        pushCoverHistory();
+        el.locked = !el.locked;
+        coverBuilderState.dirty = true;
+        if (window?.HOA_CONFIG?.debug) {
+            console.debug('cover lock toggle', {
+                id,
+                locked: el.locked
+            });
+        }
+        renderCoverElementList();
+        return false;
+    }
+
     function deleteCoverElementById(id) {
         if (!id) return;
         const toRemove = new Set();
@@ -11360,6 +11610,10 @@
         const el = coverBuilderState.elements.find(e => e.id === id);
         if (el && el.isBackgroundProxy) {
             alert('The background photo control cannot be deleted.');
+            return false;
+        }
+        if (el && el.locked) {
+            alert('This element is locked. Unlock it to make changes.');
             return false;
         }
         pushCoverHistory();
@@ -11489,6 +11743,7 @@
     }
 
     function applyScaleToElement(el, scale) {
+        if (el.locked) return;
         ensureCoverElementBases(el);
         const safeScale = Math.max(0.01, scale);
         const bw = Math.max(1, el.baseWidth || 1);
@@ -11575,7 +11830,11 @@
         const ids = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds : (coverBuilderState.selectedId ? [coverBuilderState.selectedId] : []);
         if (!ids.length) return;
         pushCoverHistory();
-        const applyTo = coverBuilderState.elements.filter(e => ids.includes(e.id));
+        const applyTo = coverBuilderState.elements.filter(e => ids.includes(e.id) && !e.locked);
+        if (!applyTo.length) {
+            alert('This element is locked. Unlock it to make changes.');
+            return;
+        }
         applyTo.forEach(el => {
             ensureCoverElementBases(el);
             if (field === 'opacity') {
@@ -11664,7 +11923,11 @@
             normalizedVal = normalizeFontWeightValue(value);
         }
         pushCoverHistory();
-        const applyTo = coverBuilderState.elements.filter(e => ids.includes(e.id));
+        const applyTo = coverBuilderState.elements.filter(e => ids.includes(e.id) && !e.locked);
+        if (!applyTo.length) {
+            alert('This element is locked. Unlock it to make changes.');
+            return;
+        }
         applyTo.forEach(el => {
             el.font = el.font || {};
             if (subField === 'size') {
@@ -12422,7 +12685,11 @@
         const ids = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds : (coverBuilderState.selectedId ? [coverBuilderState.selectedId] : []);
         if (!ids.length) return;
         pushCoverHistory();
-        const targets = coverBuilderState.elements.filter(e => ids.includes(e.id));
+        const targets = coverBuilderState.elements.filter(e => ids.includes(e.id) && !e.locked);
+        if (!targets.length) {
+            alert('This element is locked. Unlock it to make changes.');
+            return;
+        }
         targets.forEach(el => {
             el.z = (el.z || 0) + delta;
         });
@@ -12474,7 +12741,23 @@
     function ensureUserPhotoElement() {
         const existing = coverBuilderState.elements.find(e => e.id === 'photo_user');
         if (existing) return existing.id;
-        const frame = coverBuilderState.photoFrame;
+        let frame = coverBuilderState.photoFrame;
+        // Fallback: synthesize a frame from saved photoHref dimensions so local templates remain editable
+        if (!frame || !Number.isFinite(frame.width) || !Number.isFinite(frame.height)) {
+            if (coverBuilderState.photoHref || coverBuilderState.photoLocalPath) {
+                const bg = coverBuilderState.background;
+                frame = {
+                    x: 0,
+                    y: 0,
+                    width: bg?.width || 800,
+                    height: bg?.height || 1100,
+                    intrinsicWidth: bg?.width || 800,
+                    intrinsicHeight: bg?.height || 1100,
+                    originalTransform: ''
+                };
+                coverBuilderState.photoFrame = frame;
+            }
+        }
         if (!frame || !Number.isFinite(frame.width) || !Number.isFinite(frame.height)) {
             alert('This cover template does not define a replaceable photo frame.');
             return null;
@@ -13358,6 +13641,7 @@
                     const t = doc.createElementNS(svgNS, 'text');
                     t.setAttribute('id', el.displayId || el.id || '');
                     t.setAttribute('data-z', el.z != null ? el.z : 0);
+                    t.setAttribute('data-locked', el.locked ? '1' : '0');
                     t.setAttribute('data-width', w);
                     t.setAttribute('data-height', h);
                     t.setAttribute('fill', color);
@@ -13376,9 +13660,13 @@
                     });
                     overlayGroup.appendChild(t);
                 } else if (type === 'image' && el.imagePath) {
+                    // Skip background proxy elements: they are UI-only helpers and the real
+                    // photo image (with its clip-path) already lives in the base SVG.
+                    if (el.isBackgroundProxy) return;
                     const img = doc.createElementNS(svgNS, 'image');
                     img.setAttribute('id', el.displayId || el.id || '');
                     img.setAttribute('data-z', el.z != null ? el.z : 0);
+                    img.setAttribute('data-locked', el.locked ? '1' : '0');
                     img.setAttribute('href', el.imagePath);
                     img.setAttribute('x', x);
                     img.setAttribute('y', y);
@@ -13412,6 +13700,7 @@
                         const ell = doc.createElementNS(svgNS, 'ellipse');
                         ell.setAttribute('id', el.displayId || el.id || '');
                         ell.setAttribute('data-z', el.z != null ? el.z : 0);
+                        ell.setAttribute('data-locked', el.locked ? '1' : '0');
                         ell.setAttribute('cx', x + w / 2);
                         ell.setAttribute('cy', y + h / 2);
                         ell.setAttribute('rx', w / 2);
@@ -13430,6 +13719,7 @@
                         const poly = doc.createElementNS(svgNS, 'polygon');
                         poly.setAttribute('id', el.displayId || el.id || '');
                         poly.setAttribute('data-z', el.z != null ? el.z : 0);
+                        poly.setAttribute('data-locked', el.locked ? '1' : '0');
                         const pts = el.points.map(p => `${Number(p.x) || 0},${Number(p.y) || 0}`).join(' ');
                         poly.setAttribute('points', pts);
                         poly.setAttribute('fill', fill);
@@ -13456,6 +13746,7 @@
                         const path = doc.createElementNS(svgNS, 'path');
                         path.setAttribute('id', el.displayId || el.id || '');
                         path.setAttribute('data-z', el.z != null ? el.z : 0);
+                        path.setAttribute('data-locked', el.locked ? '1' : '0');
                         path.setAttribute('d', el.pathData);
                         path.setAttribute('fill', fill);
                         path.setAttribute('fill-opacity', opacity);
@@ -13469,6 +13760,7 @@
                         const line = doc.createElementNS(svgNS, 'line');
                         line.setAttribute('id', el.displayId || el.id || '');
                         line.setAttribute('data-z', el.z != null ? el.z : 0);
+                        line.setAttribute('data-locked', el.locked ? '1' : '0');
                         const lx1 = Number.isFinite(el.x1) ? el.x1 : x;
                         const ly1 = Number.isFinite(el.y1) ? el.y1 : y;
                         const lx2 = Number.isFinite(el.x2) ? el.x2 : (x + w);
@@ -13487,6 +13779,7 @@
                         const r = doc.createElementNS(svgNS, 'rect');
                         r.setAttribute('id', el.displayId || el.id || '');
                         r.setAttribute('data-z', el.z != null ? el.z : 0);
+                        r.setAttribute('data-locked', el.locked ? '1' : '0');
                         r.setAttribute('x', x);
                         r.setAttribute('y', y);
                         r.setAttribute('width', w);
@@ -13849,6 +14142,11 @@
             const inputId = 'coverSaveNameInput';
             const msg = `Name your edited cover template${tplSource ? ` (source: ${tplSource})` : ''}.`;
 
+            const onCancel = () => {
+                resolve(null);
+                closeDialog();
+            };
+
             const onSave = async () => {
                 const inp = document.getElementById(inputId);
                 if (!inp) {
@@ -13899,7 +14197,7 @@
                 buttons: [{
                         text: 'Cancel',
                         class: 'btn btn-secondary',
-                        onclick: 'closeDialog()'
+                        onclick: 'promptCoverSaveName._onCancel()'
                     },
                     {
                         text: 'Save',
@@ -13908,6 +14206,7 @@
                     }
                 ]
             });
+            promptCoverSaveName._onCancel = onCancel;
             promptCoverSaveName._onSave = onSave;
             setTimeout(() => {
                 const inp = document.getElementById(inputId);

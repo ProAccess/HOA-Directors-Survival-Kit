@@ -10,7 +10,7 @@ titlepage: 'no'
 titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 5cac34
 titlepage-rule-height: '3'
-toc: true
+toc: false
 toc_depth: 3
 toc-own-page: 'no'
 book: 'no'
@@ -93,9 +93,9 @@ author_prefix: ''
 author_suffix: ''
 author_position: Author
 author_organization: HOA Directors Survival Kit
-author_complete: George Markle, Author, HOA Directors Survival Kit
+author_complete: ''
 toc_separate: false
-toc_float: true
+toc_float: false
 number_sections: false
 preferred_format: pdf
 accent_color: '#5cac34'
@@ -108,199 +108,17 @@ accent_palette:
   accent-light: '#99e673'
   accent-lighter: '#d2f2c2'
   accent-lightest: '#eeffe6'
-cover_template: https://proaccess:8890/docs_factory/publications/cover_templates/cover-example-1.svg
 cover:
   template: cover-example-1-edited.svg
   template_source: author
-  elements:
-    - id: group_x5f_1
-      displayId: group_x5F_1
-      type: group
-      parentId: elements
-      visible: true
-      z: 7
-      baseWidth: 1
-      baseHeight: 1
-      rotation: 0
-      scale: 1
-    - id: title
-      displayId: Title
-      type: text
-      parentId: elements
-      x: 62.86954229197724
-      'y': 300.0376661098234
-      width: 265.8469153481599
-      height: 105.16279933013685
-      color: '#5cac34'
-      opacity: 1
-      font:
-        size: 24
-        weight: normal
-        style: normal
-        family: Open Sans
-      text: Redwood Acres Directors Handbook
-      z: 6
-      baseWidth: 476.24
-      baseHeight: 28.799999999999997
-      rotation: 0
-      scale: 3.6514860878519744
-      visible: true
-    - id: subtitle
-      displayId: Subtitle
-      type: text
-      parentId: elements
-      x: 65.1799
-      'y': 193.4362
-      width: 476.24
-      height: 19.2
-      color: '#5cac34'
-      opacity: 1
-      font:
-        size: 16
-        weight: normal
-        style: normal
-        family: Open Sans
-      text: An orientation and guide for operating Redwood Acres
-      z: 5
-      baseWidth: 476.24
-      baseHeight: 19.2
-      rotation: 0
-      scale: 1
-      visible: true
-    - id: date
-      displayId: Date
-      type: text
-      parentId: elements
-      x: 17.3882
-      'y': 732.0388999999999
-      width: 476.24
-      height: 13.2
-      color: '#FFFFFF'
-      opacity: 1
-      font:
-        size: 11
-        weight: normal
-        style: normal
-        family: Open Sans
-      text: February 23, 2026
-      z: 4
-      baseWidth: 476.24
-      baseHeight: 13.2
-      rotation: 0
-      scale: 1
-      visible: true
-    - id: element_1
-      displayId: element_1
-      type: shape
-      shape: polygon
-      parentId: elements
-      points:
-        - x: 152.9
-          'y': 720.2
-        - x: 65.2
-          'y': 841.9
-        - x: 326.5
-          'y': 841.9
-      x: 65.2
-      'y': 720.2
-      width: 261.3
-      height: 121.69999999999993
-      pathOffsetX: 0
-      pathOffsetY: 0
-      pathViewW: 100
-      pathViewH: 100
-      color: '#99e673'
-      opacity: 0.5
-      z: 3
-      baseWidth: 261.3
-      baseHeight: 121.69999999999993
-      basePoints:
-        - x: 152.9
-          'y': 720.2
-        - x: 65.2
-          'y': 841.9
-        - x: 326.5
-          'y': 841.9
-      rotation: 0
-      scale: 1
-      visible: true
-    - id: element_2
-      displayId: element_2
-      type: shape
-      shape: polygon
-      parentId: elements
-      points:
-        - x: 0
-          'y': 612.9
-        - x: 0
-          'y': 841.9
-        - x: 65.2
-          'y': 841.9
-        - x: 152.9
-          'y': 720.2
-      x: 0
-      'y': 612.9
-      width: 152.9
-      height: 229
-      pathOffsetX: 0
-      pathOffsetY: 0
-      pathViewW: 100
-      pathViewH: 100
-      color: '#448026'
-      opacity: 1
-      z: 2
-      baseWidth: 152.9
-      baseHeight: 229
-      basePoints:
-        - x: 0
-          'y': 612.9
-        - x: 0
-          'y': 841.9
-        - x: 65.2
-          'y': 841.9
-        - x: 152.9
-          'y': 720.2
-      rotation: 0
-      scale: 1
-      visible: true
-    - id: element_3
-      displayId: element_3
-      type: shape
-      shape: polygon
-      parentId: group_x5f_1
-      points:
-        - x: 595.1
-          'y': 106.6
-        - x: 65.2
-          'y': 841.9
-        - x: 595.3
-          'y': 841.9
-      x: 65.2
-      'y': 106.6
-      width: 530.0999999999999
-      height: 735.3
-      pathOffsetX: 0
-      pathOffsetY: 0
-      pathViewW: 100
-      pathViewH: 100
-      color: '#eeffe6'
-      opacity: 0.5
-      z: 1
-      baseWidth: 530.0999999999999
-      baseHeight: 735.3
-      basePoints:
-        - x: 595.1
-          'y': 106.6
-        - x: 65.2
-          'y': 841.9
-        - x: 595.3
-          'y': 841.9
-      rotation: 0
-      scale: 1
-      visible: true
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited.svg
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/cover_composed.png
   output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/cover_composed.png
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited.svg
+  photo_path: docs_factory/publications/cover_templates/photo-example-1.jpg
+  photo_href: https://proaccess:8890/docs_factory/publications/cover_templates/photo-example-1.jpg
+  photo_id: photo_x5F_1
+  photo_local_path: docs_factory/publications/cover_templates/photo-example-1.jpg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited.svg
 ---
 
 
