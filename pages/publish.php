@@ -8180,7 +8180,6 @@
                     yamlData.cover.output_png = coverBuilderState.outputPng;
                     yamlData.cover.output_path = coverBuilderState.outputPath || yamlData.cover.output_path || '';
                 }
-                yamlData.cover.elements = coverBuilderState.elements || yamlData.cover.elements || [];
                 if (svgPersistResult && svgPersistResult.url) {
                     yamlData.cover.output_svg = svgPersistResult.url;
                 }
@@ -8250,7 +8249,6 @@
             if (yamlData.cover) {
                 coverBuilderState.outputPng = yamlData.cover.output_png || yamlData.cover.png || coverBuilderState.outputPng;
                 coverBuilderState.outputPath = yamlData.cover.output_path || coverBuilderState.outputPath;
-                coverBuilderState.elements = normalizeCoverElements(Array.isArray(yamlData.cover.elements) ? yamlData.cover.elements : coverBuilderState.elements);
             }
 
             console.log('✅ All publication properties saved successfully');
@@ -8949,7 +8947,6 @@
                                     </div>
                                     <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; align-items:center;">
                                         <img id="coverComposeSpinner" src="<?php echo $url_path_kit_images; ?>processing.gif" alt="Processing" style="display:none; width:27px; height:27px;" />
-                                        <button class="dialog-button" onclick="refreshCoverBuilderPreview()">Refresh Preview</button>
                                         <button class="dialog-button" onclick="composeCoverNow()">Apply & Save Cover</button>
                                     </div>
                                 </div>
@@ -9069,7 +9066,6 @@
         if (fullYamlObjectForModal && fullYamlObjectForModal.cover) {
             coverBuilderState.outputPng = fullYamlObjectForModal.cover.output_png || fullYamlObjectForModal.cover.png || '';
             coverBuilderState.outputPath = fullYamlObjectForModal.cover.output_path || '';
-            coverBuilderState.elements = normalizeCoverElements(Array.isArray(fullYamlObjectForModal.cover.elements) ? fullYamlObjectForModal.cover.elements : []);
             const storedPath = fullYamlObjectForModal.cover.photo_path || fullYamlObjectForModal.cover.photo_href || fullYamlObjectForModal.cover.photo_local_path || '';
             coverBuilderState.photoLocalPath = storedPath || '';
             coverBuilderState.photoHref = storedPath ? buildServedPhotoUrl(storedPath) : (fullYamlObjectForModal.cover.photo_href || '');
@@ -9077,7 +9073,6 @@
         } else {
             coverBuilderState.outputPng = '';
             coverBuilderState.outputPath = '';
-            coverBuilderState.elements = [];
             coverBuilderState.photoHref = '';
             coverBuilderState.photoLocalPath = '';
             coverBuilderState.photoId = '';
@@ -9437,82 +9432,187 @@
             const n = parseFloat(v);
             return Number.isFinite(n) ? n : d;
         };
-        const pushText = (node) => {
-            const textContent = (node.textContent || '').trim();
-            const fs = toNum(node.getAttribute('font-size'), 18);
-            const fam = canonicalizeFontFamilyForSvg(node.getAttribute('font-family') || 'OpenSans') || 'OpenSans';
-            const color = node.getAttribute('fill') || '#000000';
-            elems.push({
-                id: (node.getAttribute('id') || `text_${z}`).toLowerCase(),
-                displayId: node.getAttribute('id') || `text_${z}`,
-                type: 'text',
-                x: toNum(node.getAttribute('x'), 0),
-                y: toNum(node.getAttribute('y'), 0),
-                width: toNum(node.getAttribute('width'), 400),
-                height: fs * 1.2,
-                color,
-                opacity: node.getAttribute('opacity') ? toNum(node.getAttribute('opacity'), 1) : 1,
-                font: {
-                    size: fs,
-                    weight: node.getAttribute('font-weight') || 'normal',
-                    style: node.getAttribute('font-style') || 'normal',
-                    family: fam
-                },
-                text: textContent,
-                z: z++
-            });
+        const styleMap = (node) => {
+            const s = (node.getAttribute && node.getAttribute('style')) || '';
+            if (!s) return {};
+            return s.split(';').map(p => p.trim()).filter(Boolean).reduce((acc, kv) => {
+                const [k, v] = kv.split(':').map(x => x && x.trim());
+                if (k && v) acc[k.toLowerCase()] = v;
+                return acc;
+            }, {});
         };
-        const pushShape = (node, explicitType = 'shape') => {
+        const pickOpacity = (node) => {
+            const styles = styleMap(node);
+            const fo = toNum(node.getAttribute('fill-opacity'), NaN);
+            const so = toNum(node.getAttribute('stroke-opacity'), NaN);
+            const o = toNum(node.getAttribute('opacity'), NaN);
+            const fos = toNum(styles['fill-opacity'], NaN);
+            const sos = toNum(styles['stroke-opacity'], NaN);
+            const os = toNum(styles['opacity'], NaN);
+            const val = [fo, fos, o, os, so, sos].find(v => Number.isFinite(v));
+            return Number.isFinite(val) ? val : 1;
+        };
+        const measureWithContext = (node) => {
+            try {
+                const root = svgDoc.documentElement;
+                if (!root) return null;
+                const tempSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                // Preserve sizing to make transforms accurate
+                const vb = root.getAttribute('viewBox');
+                if (vb) tempSvg.setAttribute('viewBox', vb);
+                const w = root.getAttribute('width');
+                const h = root.getAttribute('height');
+                if (w) tempSvg.setAttribute('width', w);
+                if (h) tempSvg.setAttribute('height', h);
+                tempSvg.style.position = 'absolute';
+                tempSvg.style.visibility = 'hidden';
+                tempSvg.style.pointerEvents = 'none';
+                const clone = node.cloneNode(true);
+                tempSvg.appendChild(clone);
+                document.body.appendChild(tempSvg);
+                const bb = clone.getBBox();
+                document.body.removeChild(tempSvg);
+                return bb;
+            } catch (_e) {
+                return null;
+            }
+        };
+        const nodeList = overlay.querySelectorAll('text,image,rect,polygon,path,line,ellipse,g');
+        nodeList.forEach(node => {
+            if (!node || node.nodeType !== 1) return;
             const tag = (node.tagName || '').toLowerCase();
-            const id = (node.getAttribute('id') || `${tag}_${z}`).toLowerCase();
-            const fill = node.getAttribute('fill') || node.getAttribute('stroke') || '#000000';
-            const op = node.getAttribute('opacity') ? toNum(node.getAttribute('opacity'), 1) : 1;
-            const common = {
-                id,
-                displayId: node.getAttribute('id') || id,
-                type: explicitType,
-                x: toNum(node.getAttribute('x'), 0),
-                y: toNum(node.getAttribute('y'), 0),
-                width: toNum(node.getAttribute('width'), 0),
-                height: toNum(node.getAttribute('height'), 0),
-                color: fill,
-                fill,
-                stroke: node.getAttribute('stroke') || 'none',
-                strokeWidth: toNum(node.getAttribute('stroke-width'), 1),
-                opacity: op,
-                z: z++
-            };
-            if (tag === 'polygon' && node.getAttribute('points')) {
-                common.points = node.getAttribute('points');
+            const idRaw = node.getAttribute('id') || `${tag}_${z}`;
+            const id = idRaw.toLowerCase();
+            const opacity = pickOpacity(node);
+            // Read saved z-index; fall back to document order
+            const savedZ = node.getAttribute('data-z');
+            const zVal = savedZ != null && savedZ !== '' ? Number(savedZ) : z;
+            // Try to use bbox within a measured SVG context to include transforms
+            let bbox = measureWithContext(node);
+            if (!bbox || (!bbox.width && !bbox.height && !bbox.x && !bbox.y)) {
+                try {
+                    bbox = node.getBBox();
+                } catch (_e) {}
             }
-            if (tag === 'path' && node.getAttribute('d')) {
-                common.pathData = node.getAttribute('d');
+            const x = bbox ? bbox.x : toNum(node.getAttribute('x'), 0);
+            const y = bbox ? bbox.y : toNum(node.getAttribute('y'), 0);
+            const w = bbox ? bbox.width : toNum(node.getAttribute('width'), 0);
+            const h = bbox ? bbox.height : toNum(node.getAttribute('height'), 0);
+
+            if (tag === 'text') {
+                const textContent = (node.textContent || '').trim();
+                const fs = toNum(node.getAttribute('font-size'), h || 18);
+                const fam = canonicalizeFontFamilyForSvg(node.getAttribute('font-family') || 'OpenSans') || 'OpenSans';
+                const color = node.getAttribute('fill') || '#000000';
+                const pad = 6;
+                // Prefer data-width/data-height saved at write time
+                const savedW = toNum(node.getAttribute('data-width'), 0);
+                const savedH = toNum(node.getAttribute('data-height'), 0);
+                const finalW = savedW || Math.max(w + pad, (textContent.length ? fs * 0.6 * textContent.length : 0), 40);
+                const finalH = savedH || Math.max(h + pad, fs * 1.3);
+                elems.push({
+                    id,
+                    displayId: idRaw,
+                    type: 'text',
+                    x,
+                    y,
+                    width: finalW,
+                    height: finalH,
+                    color,
+                    opacity,
+                    font: {
+                        size: fs,
+                        weight: node.getAttribute('font-weight') || 'normal',
+                        style: node.getAttribute('font-style') || 'normal',
+                        family: fam
+                    },
+                    text: textContent,
+                    z: zVal
+                });
+                z++;
+                return;
             }
-            elems.push(common);
-        };
-        const pushImage = (node) => {
-            const href = node.getAttribute('href') || node.getAttribute('xlink:href') || '';
-            elems.push({
-                id: (node.getAttribute('id') || `image_${z}`).toLowerCase(),
-                displayId: node.getAttribute('id') || `image_${z}`,
-                type: 'image',
-                x: toNum(node.getAttribute('x'), 0),
-                y: toNum(node.getAttribute('y'), 0),
-                width: toNum(node.getAttribute('width'), 0),
-                height: toNum(node.getAttribute('height'), 0),
-                imagePath: href,
-                opacity: node.getAttribute('opacity') ? toNum(node.getAttribute('opacity'), 1) : 1,
-                z: z++
-            });
-        };
-        Array.from(overlay.childNodes || []).forEach(n => {
-            if (n.nodeType !== 1) return;
-            const tag = (n.tagName || '').toLowerCase();
-            if (tag === 'text') return pushText(n);
-            if (tag === 'image') return pushImage(n);
-            if (['rect', 'polygon', 'path', 'line', 'ellipse'].includes(tag)) return pushShape(n, 'shape');
-            if (tag === 'g') return pushShape(n, 'group');
+
+            if (tag === 'image') {
+                const href = node.getAttribute('href') || node.getAttribute('xlink:href') || '';
+                elems.push({
+                    id,
+                    displayId: idRaw,
+                    type: 'image',
+                    x,
+                    y,
+                    width: w,
+                    height: h,
+                    imagePath: href,
+                    opacity,
+                    z: zVal
+                });
+                z++;
+                return;
+            }
+
+            if (['rect', 'polygon', 'path', 'line', 'ellipse', 'g'].includes(tag)) {
+                const fill = node.getAttribute('fill') || node.getAttribute('stroke') || '#000000';
+                let shapeKind = 'rect';
+                if (tag === 'polygon') shapeKind = 'polygon';
+                else if (tag === 'path') shapeKind = 'path';
+                else if (tag === 'line') shapeKind = 'line';
+                else if (tag === 'ellipse') shapeKind = 'ellipse';
+                else if (tag === 'g') shapeKind = 'group';
+                const common = {
+                    id,
+                    displayId: idRaw,
+                    type: tag === 'g' ? 'group' : 'shape',
+                    x,
+                    y,
+                    width: w,
+                    height: h,
+                    color: fill,
+                    fill,
+                    stroke: node.getAttribute('stroke') || 'none',
+                    strokeWidth: toNum(node.getAttribute('stroke-width'), 1),
+                    opacity,
+                    z: zVal
+                };
+                z++;
+                if (shapeKind === 'polygon' && node.getAttribute('points')) {
+                    const ptsStr = node.getAttribute('points');
+                    const pts = ptsStr.trim().split(/\s+/).map(p => p.split(/[\s,]/).filter(Boolean).map(Number)).filter(a => a.length === 2 && a.every(Number.isFinite)).map(p => ({
+                        x: p[0],
+                        y: p[1]
+                    }));
+                    common.shape = 'polygon';
+                    common.points = pts;
+                } else if (shapeKind === 'path' && node.getAttribute('d')) {
+                    common.shape = 'path';
+                    common.pathData = node.getAttribute('d');
+                    common.pathViewW = w || 1;
+                    common.pathViewH = h || 1;
+                    common.pathOffsetX = 0;
+                    common.pathOffsetY = 0;
+                    common.baseWidth = w || 1;
+                    common.baseHeight = h || 1;
+                } else if (shapeKind === 'line') {
+                    common.shape = 'line';
+                    common.x1 = toNum(node.getAttribute('x1'), x);
+                    common.y1 = toNum(node.getAttribute('y1'), y);
+                    common.x2 = toNum(node.getAttribute('x2'), x + w);
+                    common.y2 = toNum(node.getAttribute('y2'), y + h);
+                    // Recompute width/height from endpoints to avoid slope when scaling
+                    common.width = common.x2 - common.x1;
+                    common.height = common.y2 - common.y1;
+                } else if (shapeKind === 'ellipse') {
+                    common.shape = 'ellipse';
+                } else if (shapeKind === 'rect') {
+                    common.shape = 'rect';
+                }
+                elems.push(common);
+                return;
+            }
         });
+        // Sort descending by saved z so frontmost elements are first in the list,
+        // matching the UI convention (top of list = front, like Adobe Illustrator)
+        elems.sort((a, b) => (b.z || 0) - (a.z || 0));
         return elems;
     }
 
@@ -9552,19 +9652,21 @@
         const hasSavedElements = Array.isArray(coverBuilderState.elements) && coverBuilderState.elements.length > 0;
 
         if (skipTransformsForLocal) {
+            // Local templates: rely solely on SVG overlays; no YAML rehydration, no heuristics
             let loaded = false;
-            if (fullYamlObjectForModal && fullYamlObjectForModal.cover && Array.isArray(fullYamlObjectForModal.cover.elements) && fullYamlObjectForModal.cover.elements.length) {
-                coverBuilderState.elements = normalizeCoverElements(fullYamlObjectForModal.cover.elements);
-                loaded = true;
-            } else if (bg && bg.svgDoc) {
+            if (bg && bg.svgDoc) {
                 const overlayElems = extractOverlayElements(bg.svgDoc);
                 if (overlayElems.length) {
                     coverBuilderState.elements = normalizeCoverElements(overlayElems);
                     loaded = true;
                 }
             }
-            if (!loaded && bg && bg.svgDoc && !hasSavedElements) {
-                await seedElementsFromSvg(bg.svgDoc, bg.width, bg.height);
+            if (!loaded) {
+                console.warn('Local template missing hoakit-overlays; no elements loaded');
+                coverBuilderState.elements = [];
+                renderCoverElementList();
+                updateAddElementAvailability();
+                return;
             }
         } else {
             if (bg && bg.svgDoc && !hasSavedElements) {
@@ -10659,9 +10761,19 @@
                 return `<g ${drag} ${click} cursor="move">${selectionGroup}<g transform="${pathTransform}"><path d="${el.pathData}" fill="${fill}" fill-opacity="${opacityVal}" stroke="${stroke}" stroke-width="${strokeWidth}" style="fill:${fill};fill-opacity:${opacityVal};stroke:${stroke};" ${selStroke}></path></g></g>`;
             }
             if (kind === 'line') {
-                const x2 = x + w;
-                const y2 = y + h;
-                return `<g ${drag} ${click} cursor="move">${selectionGroup}<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${strokeWidth}" ${selStroke} ${transform} stroke-linecap="round" fill="none"></line></g>`;
+                const lx1 = Number.isFinite(el.x1) ? el.x1 : x;
+                const ly1 = Number.isFinite(el.y1) ? el.y1 : y;
+                let lx2 = Number.isFinite(el.x2) ? el.x2 : (x + w);
+                let ly2 = Number.isFinite(el.y2) ? el.y2 : (y + h);
+                if (Math.abs(ly2 - ly1) < 0.5) ly2 = ly1; // keep horizontal when nearly horizontal
+                const minX = Math.min(lx1, lx2);
+                const minY = Math.min(ly1, ly2);
+                const lineW = Math.max(1, Math.abs(lx2 - lx1));
+                const lineH = Math.max(1, Math.abs(ly2 - ly1));
+                const selOutlineLine = `<rect x="0" y="0" width="${lineW}" height="${lineH}" fill="none" stroke="#007bff" stroke-width="2" stroke-dasharray="4 3" pointer-events="none"></rect>`;
+                const selHandlesLine = renderCoverHandlesAtOrigin(lineW, lineH, el.id || '');
+                const selectionGroupLine = isSelected ? `<g transform="translate(${minX},${minY})">${selOutlineLine}${selHandlesLine}</g>` : '';
+                return `<g ${drag} ${click} cursor="move">${selectionGroupLine}<line x1="${lx1}" y1="${ly1}" x2="${lx2}" y2="${ly2}" stroke="${stroke}" stroke-width="${strokeWidth}" ${selStroke} ${transform} stroke-linecap="round" fill="none"></line></g>`;
             }
             return `<g ${drag} ${click} cursor="move">${selectionGroup}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" stroke-width="${strokeWidth}" style="fill:${fill};fill-opacity:${opacity};stroke:${stroke};" ${selStroke} ${transform}></rect></g>`;
         }
@@ -10897,11 +11009,34 @@
         const elements = Array.isArray(coverBuilderState.elements) ? coverBuilderState.elements : [];
         const renderOrdered = [...elements].filter(el => el.visible !== false).sort((a, b) => (a.z || 0) - (b.z || 0));
         const svgShapes = renderOrdered.map(renderCoverElementSvg).join('');
+        const selectedSet = new Set(Array.isArray(coverBuilderState.selectedIds) ? coverBuilderState.selectedIds : []);
+        const selectedHitboxes = renderOrdered.filter(el => selectedSet.has(el.id)).map(el => {
+            const x = Number(el.x) || 0;
+            const y = Number(el.y) || 0;
+            const w = Number(el.width) || 1;
+            const h = Number(el.height) || 1;
+            let hx = x,
+                hy = y,
+                hw = w,
+                hh = h;
+            if (el.shape === 'line' && Number.isFinite(el.x1) && Number.isFinite(el.y1) && Number.isFinite(el.x2) && Number.isFinite(el.y2)) {
+                const minX = Math.min(el.x1, el.x2);
+                const minY = Math.min(el.y1, el.y2);
+                const maxX = Math.max(el.x1, el.x2);
+                const maxY = Math.max(el.y1, el.y2);
+                hx = minX;
+                hy = minY;
+                hw = Math.max(1, maxX - minX || 1);
+                hh = Math.max(1, maxY - minY || 1);
+            }
+            return `<rect x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="transparent" opacity="0" onpointerdown="startCoverDrag(event,'${el.id}','move')" onclick="handleCoverElementClick(event,'${el.id}')" style="pointer-events:auto;"></rect>`;
+        }).join('');
         container.innerHTML = `
             <div style="position:relative; width:100%; height:100%;">
                 <object data="${bg.dataUrl}" type="image/svg+xml" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;" onload="this.style.background='transparent';"></object>
                 <svg id="coverBuilderOverlaySvg" viewBox="0 0 ${bg.width || 1000} ${bg.height || 1300}" preserveAspectRatio="xMidYMid meet" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:auto;" onclick="handleCoverBackgroundClick(event)">
                     ${svgShapes}
+                    ${selectedHitboxes}
                 </svg>
             </div>
         `;
@@ -12897,7 +13032,7 @@
 
             const baseName = (sourceUrl || currentCoverTemplate || '').split('/').pop() || 'cover';
             const sanitizedBase = baseName.replace(/\.svg$/i, '') || 'cover';
-            const outputName = outputNameOverride || `${sanitizedBase}-edited-${Date.now()}.svg`;
+            const outputName = outputNameOverride || `${sanitizedBase}-edited.svg`;
 
             const resp = await fetch(COVER_SAVE_SVG_API, {
                 method: 'POST',
@@ -12963,6 +13098,8 @@
             const h = Number(el.height) || 0;
             const color = el.color || '#000000';
             const opacity = el.opacity !== undefined ? el.opacity : 1;
+            const elId = esc(el.displayId || el.id || '');
+            const elZ = el.z != null ? el.z : 0;
             if (el.type === 'text') {
                 const fs = el.font?.size || 16;
                 const fw = el.font?.weight === 'bold' ? 'bold' : (el.font?.weight || 'normal');
@@ -12970,13 +13107,14 @@
                 const fam = esc(canonicalizeFontFamilyForSvg(el.font?.family || 'OpenSans') || 'OpenSans');
                 const lines = (el.text || '').toString().split(/\r?\n/);
                 const lineH = fs * 1.2;
-                const tparts = lines.map((ln, idx) => `<tspan x="${x}" y="${y + idx * lineH}">${esc(ln)}</tspan>`).join('');
-                parts.push(`<text fill="${esc(color)}" fill-opacity="${opacity}" font-size="${fs}" font-weight="${fw}" font-style="${fst}" font-family="${fam}">${tparts}</text>`);
+                // SVG text y = baseline; el.y is top-of-box. Offset by +fs so visual top == el.y
+                const tparts = lines.map((ln, idx) => `<tspan x="${x}" y="${y + fs + idx * lineH}">${esc(ln)}</tspan>`).join('');
+                parts.push(`<text id="${elId}" data-z="${elZ}" data-width="${w}" data-height="${h}" fill="${esc(color)}" fill-opacity="${opacity}" font-size="${fs}" font-weight="${fw}" font-style="${fst}" font-family="${fam}">${tparts}</text>`);
             } else if (el.type === 'image' && el.imagePath) {
-                parts.push(`<image href="${esc(el.imagePath)}" x="${x}" y="${y}"${w ? ` width="${w}"` : ''}${h ? ` height="${h}"` : ''} opacity="${opacity}" />`);
+                parts.push(`<image id="${elId}" data-z="${elZ}" href="${esc(el.imagePath)}" x="${x}" y="${y}"${w ? ` width="${w}"` : ''}${h ? ` height="${h}"` : ''} opacity="${opacity}" />`);
             } else if (el.type === 'shape') {
                 const fill = esc(el.fill || color);
-                parts.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" fill-opacity="${opacity}" />`);
+                parts.push(`<rect id="${elId}" data-z="${elZ}" x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" fill-opacity="${opacity}" />`);
             }
         });
         parts.push('</g>');
@@ -13204,6 +13342,10 @@
                     const wrapped = rawLines.flatMap(line => wrapLines(line));
 
                     const t = doc.createElementNS(svgNS, 'text');
+                    t.setAttribute('id', el.displayId || el.id || '');
+                    t.setAttribute('data-z', el.z != null ? el.z : 0);
+                    t.setAttribute('data-width', w);
+                    t.setAttribute('data-height', h);
                     t.setAttribute('fill', color);
                     t.setAttribute('fill-opacity', opacity);
                     t.setAttribute('font-size', fs);
@@ -13213,13 +13355,16 @@
                     wrapped.forEach((ln, idx) => {
                         const span = doc.createElementNS(svgNS, 'tspan');
                         span.setAttribute('x', x);
-                        span.setAttribute('y', y + idx * lineHeight);
+                        // SVG text y = baseline; el.y is top-of-box. Offset by +fs so visual top == el.y
+                        span.setAttribute('y', y + fs + idx * lineHeight);
                         span.textContent = ln;
                         t.appendChild(span);
                     });
                     overlayGroup.appendChild(t);
                 } else if (type === 'image' && el.imagePath) {
                     const img = doc.createElementNS(svgNS, 'image');
+                    img.setAttribute('id', el.displayId || el.id || '');
+                    img.setAttribute('data-z', el.z != null ? el.z : 0);
                     img.setAttribute('href', el.imagePath);
                     img.setAttribute('x', x);
                     img.setAttribute('y', y);
@@ -13251,6 +13396,8 @@
 
                     if (kind === 'ellipse') {
                         const ell = doc.createElementNS(svgNS, 'ellipse');
+                        ell.setAttribute('id', el.displayId || el.id || '');
+                        ell.setAttribute('data-z', el.z != null ? el.z : 0);
                         ell.setAttribute('cx', x + w / 2);
                         ell.setAttribute('cy', y + h / 2);
                         ell.setAttribute('rx', w / 2);
@@ -13267,6 +13414,8 @@
                         overlayGroup.appendChild(ell);
                     } else if (kind === 'polygon' && Array.isArray(el.points)) {
                         const poly = doc.createElementNS(svgNS, 'polygon');
+                        poly.setAttribute('id', el.displayId || el.id || '');
+                        poly.setAttribute('data-z', el.z != null ? el.z : 0);
                         const pts = el.points.map(p => `${Number(p.x) || 0},${Number(p.y) || 0}`).join(' ');
                         poly.setAttribute('points', pts);
                         poly.setAttribute('fill', fill);
@@ -13291,6 +13440,8 @@
                         const transform = `translate(${x},${y}) translate(${targetW/2},${targetH/2}) rotate(${rotation}) translate(${-targetW/2},${-targetH/2}) scale(${scaleX * flipX},${scaleY * flipY}) translate(${-offX},${-offY})`;
 
                         const path = doc.createElementNS(svgNS, 'path');
+                        path.setAttribute('id', el.displayId || el.id || '');
+                        path.setAttribute('data-z', el.z != null ? el.z : 0);
                         path.setAttribute('d', el.pathData);
                         path.setAttribute('fill', fill);
                         path.setAttribute('fill-opacity', opacity);
@@ -13302,10 +13453,16 @@
                         overlayGroup.appendChild(path);
                     } else if (kind === 'line') {
                         const line = doc.createElementNS(svgNS, 'line');
-                        line.setAttribute('x1', x);
-                        line.setAttribute('y1', y);
-                        line.setAttribute('x2', x + w);
-                        line.setAttribute('y2', y + h);
+                        line.setAttribute('id', el.displayId || el.id || '');
+                        line.setAttribute('data-z', el.z != null ? el.z : 0);
+                        const lx1 = Number.isFinite(el.x1) ? el.x1 : x;
+                        const ly1 = Number.isFinite(el.y1) ? el.y1 : y;
+                        const lx2 = Number.isFinite(el.x2) ? el.x2 : (x + w);
+                        const ly2 = Number.isFinite(el.y2) ? el.y2 : (y + h);
+                        line.setAttribute('x1', lx1);
+                        line.setAttribute('y1', ly1);
+                        line.setAttribute('x2', lx2);
+                        line.setAttribute('y2', ly2);
                         line.setAttribute('stroke', stroke !== 'none' ? stroke : fill);
                         line.setAttribute('stroke-width', strokeWidth || 1);
                         if (rotation || flipX !== 1 || flipY !== 1) {
@@ -13314,6 +13471,8 @@
                         overlayGroup.appendChild(line);
                     } else {
                         const r = doc.createElementNS(svgNS, 'rect');
+                        r.setAttribute('id', el.displayId || el.id || '');
+                        r.setAttribute('data-z', el.z != null ? el.z : 0);
                         r.setAttribute('x', x);
                         r.setAttribute('y', y);
                         r.setAttribute('width', w);
@@ -13443,15 +13602,7 @@
         return elements;
     }
 
-    function refreshCoverBuilderPreview() {
-        setCoverComposeSpinner(true);
-        try {
-            // Do nothing to the edit pane; proof refresh happens elsewhere
-            return;
-        } finally {
-            setCoverComposeSpinner(false);
-        }
-    }
+
 
     function setCoverComposeSpinner(visible) {
         const sp = document.getElementById('coverComposeSpinner');
@@ -13635,7 +13786,6 @@
             fullYamlObjectForModal.cover.template_source = tpl.source;
             fullYamlObjectForModal.cover.output_png = data.png;
             fullYamlObjectForModal.cover.output_path = data.path;
-            fullYamlObjectForModal.cover.elements = elements;
 
             // Persist edited SVG to user/author cover_templates so reloading uses the modified art
             const svgPersistResult = await persistCoverSvgIfNeeded(mergedSvg, tplSourceUrl, chosenName);
@@ -13892,7 +14042,6 @@
                 formData.cover.template_source = tpl.source || formData.cover.template_source || '';
                 formData.cover.output_png = coverBuilderState.outputPng;
                 formData.cover.output_path = coverBuilderState.outputPath || formData.cover.output_path || '';
-                formData.cover.elements = coverBuilderState.elements || formData.cover.elements || [];
             }
 
             // Save all data at once
@@ -14246,7 +14395,6 @@
                 fullYamlObj.cover.template_source = yamlData.cover.template_source || fullYamlObj.cover.template_source || '';
                 if (yamlData.cover.output_png) fullYamlObj.cover.output_png = yamlData.cover.output_png;
                 if (yamlData.cover.output_path) fullYamlObj.cover.output_path = yamlData.cover.output_path;
-                if (Array.isArray(yamlData.cover.elements)) fullYamlObj.cover.elements = yamlData.cover.elements;
             }
 
             // Preferred format persistence
