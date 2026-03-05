@@ -10999,9 +10999,6 @@
     function handleCoverElementClick(evt, id) {
         if (!id) return;
         const multi = evt && (evt.metaKey || evt.ctrlKey || evt.shiftKey);
-        if (window?.HOA_CONFIG?.debug) {
-            console.debug('cover element click', { id, multi });
-        }
 
         async function toDataUrl(href) {
             const resp = await fetch(href, {
@@ -11047,16 +11044,6 @@
                     selEl.baseHeight = hydrated.intrinsicHeight || hydrated.height;
                 }
             }
-            if (window?.HOA_CONFIG?.debug) {
-                console.debug('cover select bg proxy', {
-                    id: selEl.id,
-                    x: selEl.x,
-                    y: selEl.y,
-                    w: selEl.width,
-                    h: selEl.height,
-                    frame: coverBuilderState.photoFrame
-                });
-            }
             syncPhotoFrameFromProxy(selEl);
             // Ensure background redraws immediately on selection so it doesn't disappear
             coverRebuildBackgroundSvg(coverBuilderState.photoHref || selEl.imagePath || '', selEl);
@@ -11083,11 +11070,6 @@
         const el = coverBuilderState.elements.find(e => e.id === id);
         if (!el) return;
         if (el.locked) {
-            if (window?.HOA_CONFIG?.debug) {
-                console.debug('cover drag blocked (locked)', {
-                    id
-                });
-            }
             return;
         }
         // If background proxy lacks size, hydrate from frame/SVG or fallback to bg dimensions to enable drag
@@ -11107,9 +11089,6 @@
 
         const pos = getCoverPointerCoords(evt);
         if (!pos) return;
-        if (window?.HOA_CONFIG?.debug) {
-            console.debug('cover drag start', { id, mode, x: el.x, y: el.y, w: el.width, h: el.height, isBgProxy: !!el.isBackgroundProxy });
-        }
         // Capture pre-drag state to allow multiple undo steps
         pushCoverHistory();
         coverBuilderState.selectedIds = [id];
@@ -11140,9 +11119,6 @@
         if (!pos) return;
         const dx = pos.x - coverDragState.startX;
         const dy = pos.y - coverDragState.startY;
-        if (window?.HOA_CONFIG?.debug && el.isBackgroundProxy) {
-            console.debug('cover drag move (bg proxy)', { dx, dy, startX: coverDragState.startX, startY: coverDragState.startY, origX: coverDragState.origX, origY: coverDragState.origY, newX: coverDragState.origX + dx, newY: coverDragState.origY + dy });
-        }
         // For text elements, allow free resize regardless of aspect lock
         const lockAspect = (el.type === 'text') ? false : (coverAspectLocked || (evt && evt.shiftKey));
         const baseW = el.baseWidth || coverDragState.origW || 1;
@@ -11329,14 +11305,6 @@
         const renderOrdered = [...elements].filter(el => el.visible !== false).sort((a, b) => (a.z || 0) - (b.z || 0));
         const selectedEls = renderOrdered.filter(el => selectedSet.has(el.id));
         const topSelectedZ = selectedEls.length ? Math.max(...selectedEls.map(el => el.z || 0)) : null;
-        if (window?.HOA_CONFIG?.debug) {
-            const p = elements.find(e => e.isBackgroundProxy);
-            console.debug('render overlay', {
-                hasBgProxy: !!p,
-                bgProxy: p ? { id: p.id, x: p.x, y: p.y, w: p.width, h: p.height, locked: !!p.locked } : null,
-                selected: coverBuilderState.selectedIds
-            });
-        }
         const svgShapes = renderOrdered.map(renderCoverElementSvg).join('');
 
         // If the background photo proxy is hidden, paint an opaque mask over its area so the
@@ -11358,46 +11326,46 @@
             .filter(el => !selectedSet.has(el.id))
             .filter(el => topSelectedZ === null || (el.z || 0) >= topSelectedZ) // only hitboxes at/above selected z to avoid blocking handles
             .map(el => {
-            const x = Number(el.x) || 0;
-            const y = Number(el.y) || 0;
-            const w = Number(el.width) || 1;
-            const h = Number(el.height) || 1;
-            let hx = x,
-                hy = y,
-                hw = w,
-                hh = h;
-            if (el.shape === 'line' && Number.isFinite(el.x1) && Number.isFinite(el.y1) && Number.isFinite(el.x2) && Number.isFinite(el.y2)) {
-                const minX = Math.min(el.x1, el.x2);
-                const minY = Math.min(el.y1, el.y2);
-                const maxX = Math.max(el.x1, el.x2);
-                const maxY = Math.max(el.y1, el.y2);
-                hx = minX;
-                hy = minY;
-                hw = Math.max(1, maxX - minX || 1);
-                hh = Math.max(1, maxY - minY || 1);
-            }
-            // Background proxy: allow drag when unlocked to move the photo within its frame
-            const canDrag = el.isBackgroundProxy ? !el.locked : !el.locked;
-            const dragAttr = canDrag ? `onpointerdown="startCoverDrag(event,'${el.id}','move')"` : '';
-            const hitId = el.id;
-            // Allow clicking through locked elements: if locked, do not stop propagation and do not consume the click
-            const clickAttr = el.locked ? '' : `onclick="handleCoverElementClick(event,'${hitId}')"`;
-            const pe = el.locked ? 'none' : 'auto';
-            return `<rect x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="transparent" opacity="0" ${dragAttr} ${clickAttr} style="pointer-events:${pe};"></rect>`;
-        }).join('');
+                const x = Number(el.x) || 0;
+                const y = Number(el.y) || 0;
+                const w = Number(el.width) || 1;
+                const h = Number(el.height) || 1;
+                let hx = x,
+                    hy = y,
+                    hw = w,
+                    hh = h;
+                if (el.shape === 'line' && Number.isFinite(el.x1) && Number.isFinite(el.y1) && Number.isFinite(el.x2) && Number.isFinite(el.y2)) {
+                    const minX = Math.min(el.x1, el.x2);
+                    const minY = Math.min(el.y1, el.y2);
+                    const maxX = Math.max(el.x1, el.x2);
+                    const maxY = Math.max(el.y1, el.y2);
+                    hx = minX;
+                    hy = minY;
+                    hw = Math.max(1, maxX - minX || 1);
+                    hh = Math.max(1, maxY - minY || 1);
+                }
+                // Background proxy: allow drag when unlocked to move the photo within its frame
+                const canDrag = el.isBackgroundProxy ? !el.locked : !el.locked;
+                const dragAttr = canDrag ? `onpointerdown="startCoverDrag(event,'${el.id}','move')"` : '';
+                const hitId = el.id;
+                // Allow clicking through locked elements: if locked, do not stop propagation and do not consume the click
+                const clickAttr = el.locked ? '' : `onclick="handleCoverElementClick(event,'${hitId}')"`;
+                const pe = el.locked ? 'none' : 'auto';
+                return `<rect x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="transparent" opacity="0" ${dragAttr} ${clickAttr} style="pointer-events:${pe};"></rect>`;
+            }).join('');
 
         // Dedicated hitbox for background proxy to guarantee selection/drag, even if ordering or locking of other elements interferes
-            const bgProxyHitbox = (() => {
-                const p = photoProxy;
-                const isSelected = p && selectedSet.has(p.id);
-                if (!p || p.locked || p.visible === false || !isSelected) return '';
-                const hx = Number(p.x) || 0;
-                const hy = Number(p.y) || 0;
-                const hw = Number(p.width) || 1;
-                const hh = Number(p.height) || 1;
-                // Transparent hitbox for the selected background proxy only
-                return `<rect x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="transparent" opacity="0.01" onpointerdown="startCoverDrag(event,'${p.id}','move')" onclick="handleCoverElementClick(event,'${p.id}')" style="pointer-events:all; cursor: move;"></rect>`;
-            })();
+        const bgProxyHitbox = (() => {
+            const p = photoProxy;
+            const isSelected = p && selectedSet.has(p.id);
+            if (!p || p.locked || p.visible === false || !isSelected) return '';
+            const hx = Number(p.x) || 0;
+            const hy = Number(p.y) || 0;
+            const hw = Number(p.width) || 1;
+            const hh = Number(p.height) || 1;
+            // Transparent hitbox for the selected background proxy only
+            return `<rect x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="transparent" opacity="0.01" onpointerdown="startCoverDrag(event,'${p.id}','move')" onclick="handleCoverElementClick(event,'${p.id}')" style="pointer-events:all; cursor: move;"></rect>`;
+        })();
         container.innerHTML = `
             <div style="position:relative; width:100%; height:100%;">
                 <object data="${bgUrl}" type="image/svg+xml" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;" onload="this.style.background='transparent';"></object>
@@ -11529,20 +11497,6 @@
 
     function syncPhotoFrameFromProxy(proxy) {
         if (!proxy) return;
-        if (window?.HOA_CONFIG?.debug) {
-            console.debug('sync photoFrame from proxy', {
-                proxy: {
-                    id: proxy.id,
-                    x: proxy.x,
-                    y: proxy.y,
-                    w: proxy.width,
-                    h: proxy.height,
-                    bw: proxy.baseWidth,
-                    bh: proxy.baseHeight
-                },
-                prevFrame: coverBuilderState.photoFrame
-            });
-        }
         coverBuilderState.photoFrame = {
             x: proxy.x,
             y: proxy.y,
@@ -12069,9 +12023,9 @@
                 const w = parseFloat(value);
                 el.strokeWidth = Number.isFinite(w) ? Math.max(0, w) : el.strokeWidth;
             } else if (field === 'width') {
-            if (el.isBackgroundProxy) {
-                coverRebuildBackgroundSvg(coverBuilderState.photoHref || el.imagePath || '', el);
-            }
+                if (el.isBackgroundProxy) {
+                    coverRebuildBackgroundSvg(coverBuilderState.photoHref || el.imagePath || '', el);
+                }
                 const newW = Math.max(1, parseFloat(value) || 0);
                 const forceFree = el.type === 'text';
                 if (coverAspectLocked && !forceFree) {
@@ -12081,9 +12035,9 @@
                     el.width = newW;
                     el.scale = newW / (el.baseWidth || newW || 1);
                 }
-            if (el.isBackgroundProxy) {
-                coverRebuildBackgroundSvg(coverBuilderState.photoHref || el.imagePath || '', el);
-            }
+                if (el.isBackgroundProxy) {
+                    coverRebuildBackgroundSvg(coverBuilderState.photoHref || el.imagePath || '', el);
+                }
             } else if (field === 'height') {
                 const newH = Math.max(1, parseFloat(value) || 0);
                 const forceFree = el.type === 'text';
