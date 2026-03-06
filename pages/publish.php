@@ -10124,7 +10124,7 @@
     function hideOriginalTemplateText(doc) {
         try {
             if (!doc) return;
-            const targets = ['title', 'subtitle', 'date'];
+            const targets = ['title', 'subtitle', 'date', 'byline'];
 
             // Hide by id match
             targets.forEach(id => {
@@ -10168,7 +10168,7 @@
     function removeTemplateTextNodes(doc) {
         try {
             if (!doc) return;
-            const targets = ['title', 'subtitle', 'date'];
+            const targets = ['title', 'subtitle', 'date', 'byline'];
             // Never remove nodes that live inside our overlay group
             const overlayGroup = doc.querySelector('#hoakit-overlays') || doc.getElementById('hoakit-overlays');
             const isInOverlay = (node) => overlayGroup && overlayGroup.contains(node);
@@ -10521,40 +10521,38 @@
         const rawTitle = (getElementValue('modal_yamlTitle') || fullYamlObjectForModal?.cover?.title || '').trim();
         const rawSubtitle = (getElementValue('modal_yamlSubtitle') || fullYamlObjectForModal?.cover?.subtitle || '').trim();
         const rawDate = (getElementValue('modal_yamlDate') || fullYamlObjectForModal?.cover?.date || '').trim();
-        const [title, subtitle, date] = await Promise.all([
+        const rawByline = (
+            getElementValue('modal_yamlAuthorPreview') ||
+            fullYamlObjectForModal?.author_complete ||
+            ''
+        ).trim();
+        const [title, subtitle, date, byline] = await Promise.all([
             evaluateCoverExpression(rawTitle),
             evaluateCoverExpression(rawSubtitle),
-            evaluateCoverExpression(rawDate)
+            evaluateCoverExpression(rawDate),
+            evaluateCoverExpression(rawByline)
         ]);
         const map = {
             title,
             subtitle,
-            date
+            date,
+            byline
         };
-        if (window?.HOA_CONFIG?.debug) {
-            const elSnap = (coverBuilderState.elements || []).map(e => ({
-                id: e.id,
-                type: e.type,
-                x: e.x,
-                y: e.y,
-                w: e.width,
-                h: e.height,
-                text: e.text
-            }));
-            console.debug('cover text snapshot', {
-                title,
-                subtitle,
-                date,
-                rawTitle,
-                rawSubtitle,
-                rawDate,
-                elements: elSnap
-            });
-        }
+        const placeholderMatch = (txt, key) => {
+            const t = (txt || '').trim().toLowerCase();
+            return t === key || t === `${key}:` || t === `{${key}}` || t === `{${key}_complete}`;
+        };
+
         coverBuilderState.elements.forEach(el => {
+            if (el?.type !== 'text') return;
             const key = (el.id || el.displayId || '').toLowerCase();
-            if (el.type === 'text' && map[key]) {
-                el.text = map[key];
+            const mapped = map[key];
+            if (mapped) {
+                el.text = mapped;
+                return;
+            }
+            if (map.byline && placeholderMatch(el.text, 'byline')) {
+                el.text = map.byline;
             }
         });
     }
@@ -12420,6 +12418,7 @@
         addText('Title', 'Title', '', 36);
         addText('Subtitle', 'Subtitle', '', 24);
         addText('Date', 'Date', '', 18);
+        addText('Byline', 'Byline', '', 18);
 
         // Skip auto-seeding the photo image; background renders it from SVG
         let backgroundPhotoFrame = null;
