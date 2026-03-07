@@ -8,7 +8,7 @@ titlepage: 'no'
 titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
 titlepage-rule-height: '3'
-toc: true
+toc: false
 toc_depth: 3
 toc-own-page: 'no'
 book: 'no'
@@ -91,7 +91,7 @@ author_prefix: ''
 author_suffix: ''
 author_position: Author
 author_organization: HOA Directors Survival Kit
-author_complete: George Markle, Author, HOA Directors Survival Kit
+author_complete: ''
 toc_separate: false
 toc_float: false
 number_sections: false
@@ -106,10 +106,10 @@ accent_palette:
   accent-light: '#99e673'
   accent-lighter: '#d2f2c2'
   accent-lightest: '#eeffe6'
-cover_template: https://proaccess:8890/docs_factory/publications/cover_templates/cover-example-1.svg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited.svg
 cover:
-  template: cover-example-1.svg
-  template_source: shared
+  template: cover-example-1-edited.svg
+  template_source: author
   elements:
     - id: group_x5f_1
       displayId: group_x5F_1
@@ -350,7 +350,7 @@ cover:
       z: 1
       parentId: null
       scale: 1.0259927611550093
-  output_svg: https://proaccess:8890/docs_factory/publications/cover_templates/cover-example-1.svg
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited.svg
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/cover_composed.png
   output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/cover_composed.png
   photo_path: docs_factory/publications/cover_templates/photo-example-1.jpg

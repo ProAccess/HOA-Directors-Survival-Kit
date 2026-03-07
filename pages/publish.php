@@ -9599,7 +9599,7 @@
                 } catch (_e) {}
             }
             const x = bbox ? bbox.x : toNum(node.getAttribute('x'), 0);
-            const y = bbox ? bbox.y : toNum(node.getAttribute('y'), 0);
+            let y = bbox ? bbox.y : toNum(node.getAttribute('y'), 0);
             const w = bbox ? bbox.width : toNum(node.getAttribute('width'), 0);
             const h = bbox ? bbox.height : toNum(node.getAttribute('height'), 0);
 
@@ -9614,12 +9614,13 @@
                 const fs = toNum(node.getAttribute('font-size'), h || 18);
                 const fam = canonicalizeFontFamilyForSvg(node.getAttribute('font-family') || 'OpenSans') || 'OpenSans';
                 const color = node.getAttribute('fill') || '#000000';
-                const pad = 6;
-                // Prefer data-width/data-height saved at write time
+                // Prefer data-width/data-height saved at write time; otherwise use bbox size
                 const savedW = toNum(node.getAttribute('data-width'), 0);
                 const savedH = toNum(node.getAttribute('data-height'), 0);
-                const finalW = savedW || Math.max(w + pad, (textContent.length ? fs * 0.6 * textContent.length : 0), 40);
-                const finalH = savedH || Math.max(h + pad, fs * 1.3);
+                const finalW = savedW || (w || Math.max(fs * 2, (textContent.length ? fs * 0.6 * textContent.length : 0), 20));
+                const finalH = savedH || (h || fs * 1.2);
+                // Nudge upward by ~0.9 line-height to match original bbox top positioning
+                y = y - (fs * 0.9);
                 const lockedAttr = node.getAttribute('data-locked');
                 const locked = lockedAttr === '1' || lockedAttr === 'true';
                 elems.push({
@@ -12371,20 +12372,19 @@
             let x = (hasAttrX ? toNum(node.getAttribute('x'), 180) : 180) + tx;
             let y = (hasAttrY ? toNum(node.getAttribute('y'), 180) : 180) + ty;
             const fill = inlineStyle(node).fill || node.getAttribute('fill') || cls.fill || fillDefault;
-            // Use bbox when available to better position text; if no explicit y, add baseline offset
+            // Use bbox when available to position by top-left of text box
             try {
                 const bb = node.getBBox();
                 if (bb) {
                     if (!hasAttrX) x = bb.x + tx;
-                    if (!hasAttrY) {
-                        const h = bb.height || fs;
-                        y = bb.y + ty + h * 0.05; // minimal baseline offset to stay near bbox top
-                    }
+                    if (!hasAttrY) y = bb.y + ty;
                     if (!Number.isFinite(fsAttr) && !Number.isFinite(fsClass) && bb.height) {
                         fs = Math.max(fs, Math.round(bb.height));
                     }
                 }
             } catch (_e) {}
+            // Nudge upward by ~0.9 line-height to align closer to bbox top
+            y = y - (fs * 0.9);
             const text = (node.textContent || '').trim();
             const familyAttr = normalizeFontFamilyName(node.getAttribute('font-family'));
             if (familyAttr) {
@@ -14280,7 +14280,8 @@
             fullYamlObjectForModal.cover = fullYamlObjectForModal.cover || {};
             fullYamlObjectForModal.cover.template = tpl.name;
             fullYamlObjectForModal.cover.template_source = tpl.source;
-            fullYamlObjectForModal.cover.output_png = data.png;
+            // Store filesystem path only; avoid embedding bitmap data URI
+            fullYamlObjectForModal.cover.output_png = '';
             fullYamlObjectForModal.cover.output_path = data.path;
 
             // Persist edited SVG to user/author cover_templates so reloading uses the modified art
@@ -14551,7 +14552,8 @@
                 const tpl = parseCoverTemplateLocation(currentCoverTemplate || '');
                 formData.cover.template = tpl.name || formData.cover.template || '';
                 formData.cover.template_source = tpl.source || formData.cover.template_source || '';
-                formData.cover.output_png = coverBuilderState.outputPng;
+                // Only store filesystem path; avoid embedding bitmap data URI
+                formData.cover.output_png = '';
                 formData.cover.output_path = coverBuilderState.outputPath || formData.cover.output_path || '';
             }
 
@@ -14716,7 +14718,7 @@
                         sectionHdgStyle: getYamlValue(yamlObj, selectedFormatKey, 'sectionator.section_hdg_style', 'normal'),
                         cover_template: yamlObj.cover_template || null,
                         cover_output_svg: (yamlObj.cover && yamlObj.cover.output_svg) || null,
-                        cover_output_png: (yamlObj.cover && yamlObj.cover.output_png) || null
+                        cover_output_png: null
                     };
 
                     // Surface cover template in the extracted subset for easier reuse
@@ -14904,7 +14906,7 @@
                 fullYamlObj.cover = fullYamlObj.cover || {};
                 fullYamlObj.cover.template = yamlData.cover.template || fullYamlObj.cover.template || '';
                 fullYamlObj.cover.template_source = yamlData.cover.template_source || fullYamlObj.cover.template_source || '';
-                if (yamlData.cover.output_png) fullYamlObj.cover.output_png = yamlData.cover.output_png;
+                fullYamlObj.cover.output_png = '';
                 if (yamlData.cover.output_path) fullYamlObj.cover.output_path = yamlData.cover.output_path;
             }
 
