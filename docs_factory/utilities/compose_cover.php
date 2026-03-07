@@ -93,7 +93,7 @@ if ($mergedSvg) {
         $sourceDir = rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/cover_templates/';
         $sourceUrl = $url_base . $authorfiles_segment . $authorId . '/cover_templates/';
     } elseif ($templateSource === 'user' && $userId) {
-        $sourceDir = rtrim($path_userfiles, '/\\') . $userId . '/cover_templates/';
+        $sourceDir = rtrim($path_userfiles, '/\\') . '/' . $userId . '/cover_templates/';
         $sourceUrl = $url_base . $userfiles_segment . $userId . '/cover_templates/';
     } else {
         http_response_code(403);
@@ -151,7 +151,7 @@ if ($safePub && $isAuthorMode && $authorId) {
     $outputDir = rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/' . $templates_area_segment . $safePub . '/images-md/';
     $outputUrlBase = $url_base . $authorfiles_segment . $authorId . '/' . $templates_area_segment . $safePub . '/images-md/';
 } elseif ($safePub && !$isAuthorMode && $userId) {
-    $outputDir = rtrim($path_userfiles, '/\\') . $userId . '/' . $documents_area_segment . $safePub . '/images-md/';
+    $outputDir = rtrim($path_userfiles, '/\\') . '/' . $userId . '/' . $documents_area_segment . $safePub . '/images-md/';
     $outputUrlBase = $url_base . $userfiles_segment . $userId . '/' . $documents_area_segment . $safePub . '/images-md/';
 }
 
@@ -161,7 +161,7 @@ if (!$outputDir || !$outputUrlBase) {
         $outputDir = rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/images-md/';
         $outputUrlBase = $url_base . $authorfiles_segment . $authorId . '/images-md/';
     } elseif (!$isAuthorMode && $userId) {
-        $outputDir = rtrim($path_userfiles, '/\\') . $userId . '/images-md/';
+        $outputDir = rtrim($path_userfiles, '/\\') . '/' . $userId . '/images-md/';
         $outputUrlBase = $url_base . $userfiles_segment . $userId . '/images-md/';
     } else {
         http_response_code(403);
@@ -221,11 +221,11 @@ function resolve_local_image($pathOrUrl, $isAuthorMode, $authorId, $userId, $url
     }
     if (!$isAuthorMode && $userId) {
         $candidates[] = [
-            'dir' => rtrim($path_userfiles, '/\\') . $userId . '/images-md/',
+            'dir' => rtrim($path_userfiles, '/\\') . '/' . $userId . '/images-md/',
             'url' => $url_base . $userfiles_segment . $userId . '/images-md/'
         ];
         $candidates[] = [
-            'dir' => rtrim($path_userfiles, '/\\') . $userId . '/cover_templates/',
+            'dir' => rtrim($path_userfiles, '/\\') . '/' . $userId . '/cover_templates/',
             'url' => $url_base . $userfiles_segment . $userId . '/cover_templates/'
         ];
     }

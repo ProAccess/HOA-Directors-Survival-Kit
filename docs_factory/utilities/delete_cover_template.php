@@ -61,7 +61,7 @@ if ($source === 'author') {
         echo json_encode(['success' => false, 'error' => 'User context required']);
         exit;
     }
-    $baseDir = rtrim($path_userfiles, '/\\') . $userId . '/cover_templates/';
+    $baseDir = rtrim($path_userfiles, '/\\') . '/' . $userId . '/cover_templates/';
     $baseUrl = $url_base . $userfiles_segment . $userId . '/cover_templates/';
 } else {
     http_response_code(403);

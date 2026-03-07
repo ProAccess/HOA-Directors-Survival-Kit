@@ -93,7 +93,7 @@ if ($isAuthorMode && $authorId) {
     $flat = array_merge($flat, $authorTemplates);
 } elseif (!$isAuthorMode && $userId) {
     $userTemplates = collect_cover_templates(
-        rtrim($path_userfiles, '/\\') . $userId . '/cover_templates/',
+        rtrim($path_userfiles, '/\\') . '/' . $userId . '/cover_templates/',
         $url_base . $userfiles_segment . $userId . '/cover_templates/',
         'user',
         true

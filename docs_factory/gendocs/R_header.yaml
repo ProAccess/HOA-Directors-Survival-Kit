@@ -6,6 +6,7 @@ subtitle: "${subtitle}"
 author: "${author}"
 author_id: "${author_id}"
 date: "${date}"
+cover: false
 titlepage: 'no'
 titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb

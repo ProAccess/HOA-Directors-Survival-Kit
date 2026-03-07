@@ -36,7 +36,7 @@ if ($target === 'global' && $allowGlobalWrite) {
     $baseUrl = $url_base . $authorfiles_segment . $authorId . '/cover_templates/';
     $locationLabel = 'author cover templates';
 } elseif (!$isAuthorMode && $userId) {
-    $baseDir = rtrim($path_userfiles, '/\\') . $userId . '/cover_templates/';
+    $baseDir = rtrim($path_userfiles, '/\\') . '/' . $userId . '/cover_templates/';
     $baseUrl = $url_base . $userfiles_segment . $userId . '/cover_templates/';
     $locationLabel = 'your cover templates';
 } else {

@@ -58,7 +58,7 @@ if ($isAuthorMode) {
     $targetDir = rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/cover_templates/';
     $urlBase = $url_base . $authorfiles_segment . $authorId . '/cover_templates/';
 } else {
-    $targetDir = rtrim($path_userfiles, '/\\') . $userId . '/cover_templates/';
+    $targetDir = rtrim($path_userfiles, '/\\') . '/' . $userId . '/cover_templates/';
     $urlBase = $url_base . $userfiles_segment . $userId . '/cover_templates/';
 }
 

@@ -229,6 +229,7 @@
                 opacity: 1;
                 transform: translateY(0);
             }
+
         }
 
         details {
@@ -338,6 +339,7 @@
     const COVER_TEMPLATES_API = '<?php echo $url_base . $utilities_segment; ?>list_cover_templates.php';
     const COVER_TEMPLATES_BASE_URL = '<?php echo $url_cover_templates_global; ?>';
     const COVER_UPLOAD_API = '<?php echo $url_base . $utilities_segment; ?>upload_cover_template.php';
+    const FILE_UTILS_URL = window.fileUtilsUrl || '<?php echo $url_path_file_utils; ?>';
     const COVER_COMPOSE_API = '<?php echo $url_base . $utilities_segment; ?>compose_cover.php';
     const COVER_SAVE_SVG_API = '<?php echo $url_base . $utilities_segment; ?>save_cover_svg.php';
     const COVER_DELETE_API = '<?php echo $url_base . $utilities_segment; ?>delete_cover_template.php';
@@ -8124,6 +8126,8 @@
             // Deep clone to avoid modifying the original
             const yamlData = JSON.parse(JSON.stringify(fullYamlObjectForModal));
 
+            const coverEnabled = getCheckboxValue('modal_coverEnabled');
+
             // Update all fields from the form
             yamlData.title = getElementValue('modal_yamlTitle').trim();
             yamlData.subtitle = getElementValue('modal_yamlSubtitle').trim();
@@ -8135,6 +8139,7 @@
             yamlData.author_organization = getElementValue('modal_yamlAuthorOrganization').trim();
             yamlData.author_complete = getElementValue('modal_yamlAuthorPreview').trim(); // Computed author display
             yamlData.author_omit_byline_permission = getCheckboxValue('modal_authorOmitBylinePermission');
+            yamlData.cover_enabled = coverEnabled;
             // Mirror byline so it can be written to YAML and reloaded into the cover builder
             yamlData.byline = yamlData.author_complete;
             yamlData.date = getElementValue('modal_yamlDate').trim();
@@ -8268,8 +8273,9 @@
             }
 
             if (coverBuilderState.outputPng || svgPersistResult || hasElements || coverBuilderState.photoHref || coverBuilderState.photoLocalPath) {
-                if (coverBuilderState.outputPng) {
-                    yamlData.cover.output_png = coverBuilderState.outputPng;
+                // Do not embed composed bitmap into YAML; persist only path
+                if (yamlData.cover && 'output_png' in yamlData.cover) delete yamlData.cover.output_png;
+                if (coverBuilderState.outputPath) {
                     yamlData.cover.output_path = coverBuilderState.outputPath || yamlData.cover.output_path || '';
                 }
                 if (svgPersistResult && svgPersistResult.url) {
@@ -8339,7 +8345,8 @@
             currentCoverTemplate = yamlData.cover_template || currentCoverTemplate;
             lastSavedCoverTemplate = currentCoverTemplate || lastSavedCoverTemplate;
             if (yamlData.cover) {
-                coverBuilderState.outputPng = yamlData.cover.output_png || yamlData.cover.png || coverBuilderState.outputPng;
+                // Do not reload embedded bitmap data; rely on saved path if present
+                coverBuilderState.outputPng = '';
                 coverBuilderState.outputPath = yamlData.cover.output_path || coverBuilderState.outputPath;
             }
 
@@ -8890,27 +8897,36 @@
                     </div>
                     <div>
                         <label style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Cover:</label>
-                        <small style="color:#666; display:block; margin-bottom:6px;">Covers are applied to PDF output today; future HTML/DOCX support is planned.</small>
-                        <div id="modal_coverPickerContainer" style="display:none; margin-bottom:10px; border:1px solid #ddd; border-radius:6px; padding:10px; max-height:420px; overflow-y:auto; background:#fff;"></div>
-                        <hr style="margin:8px 0;">
-                        <div style="display: flex; gap: 8px; margin-bottom: 8px;">
-                            <button id="modal_coverTemplateBtn" class="dialog-button" style="flex: 0 0 auto; padding:5px 10px; font-size:14px; min-width:120px;"
-                                    onclick="openCoverTemplateBrowser()"
-                                    title="Choose a PDF cover template (single-page)">
-                                Select Cover Template
-                            </button>
-                            <button id="modal_coverTemplateClear" class="dialog-button" style="flex: 0 0 auto; padding:5px 10px; font-size:14px;"
-                                    onclick="clearCoverTemplateSelection()"
-                                    title="Remove cover selection">
-                                Clear
-                            </button>
+                        <div style="display:flex; align-items:flex-start; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+                            <div style="display:flex; align-items:center; gap:6px;">
+                                <input type="checkbox" id="modal_coverEnabled" style="transform: scale(1.1);" title="Include cover when generating output" onchange="handleCoverEnabledToggle(this.checked)">
+                                <label for="modal_coverEnabled" style="margin:0; font-weight:600; font-size:0.9em;">Include cover</label>
+                            </div>
+                            <div id="modal_coverPreviewBox" style="width:116px; height:150px; border:1px solid #ccc; border-radius:4px; background:#f9f9f9; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative; font-size:12px; color:#666;">
+                                <span id="modal_coverPreviewEmpty">No cover selected</span>
+                            </div>
                         </div>
-                        <div id="modal_coverStatusBar" style="display:none; margin-bottom:8px; padding:6px 10px; border-radius:4px; font-size:0.82em; background:#eef6ee; border:1px solid #b2d9b2; color:#2a6a2a;">
-                            <span style="font-weight:600;">✔ Saved cover:</span>
-                            <span id="modal_coverStatusName" style="font-family:monospace; margin-left:4px;"></span>
-                        </div>
+                        <div id="modal_coverCollapse" style="display:none; overflow:hidden; max-height:0; opacity:0; transition:max-height 200ms ease, opacity 150ms ease;">
+                            <div id="modal_coverPickerContainer" style="display:none; margin-bottom:10px; border:1px solid #ddd; border-radius:6px; padding:10px; max-height:420px; overflow-y:auto; background:#fff;"></div>
+                            <hr style="margin:8px 0;">
+                            <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+                                <button id="modal_coverTemplateBtn" class="dialog-button" style="flex: 0 0 auto; padding:5px 10px; font-size:14px; min-width:120px;"
+                                        onclick="openCoverTemplateBrowser()"
+                                        title="Choose a PDF cover template (single-page)">
+                                    Select Cover Template
+                                </button>
+                                <button id="modal_coverTemplateClear" class="dialog-button" style="flex: 0 0 auto; padding:5px 10px; font-size:14px;"
+                                        onclick="clearCoverTemplateSelection()"
+                                        title="Remove cover selection">
+                                    Clear
+                                </button>
+                            </div>
+                            <div id="modal_coverStatusBar" style="display:none; margin-bottom:8px; padding:6px 10px; border-radius:4px; font-size:0.82em; background:#eef6ee; border:1px solid #b2d9b2; color:#2a6a2a;">
+                                <span style="font-weight:600;">✔ Saved cover:</span>
+                                <span id="modal_coverStatusName" style="font-family:monospace; margin-left:4px;"></span>
+                            </div>
 
-                        <div id="modal_coverBuilder" style="margin-top:14px; border:1px solid #ddd; border-radius:6px; padding:10px; background:#fff;">
+                            <div id="modal_coverBuilder" style="margin-top:14px; border:1px solid #ddd; border-radius:6px; padding:10px; background:#fff;">
                             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
                                 <div style="font-weight:600;">Cover Builder</div>
                             </div>
@@ -9212,8 +9228,14 @@
             return `${fileUtilsUrl}?action=getFile&assn_ID=${encodeURIComponent(userId || '')}&path=${encodeURIComponent(path)}`;
         };
 
+        const coverEnabled = (typeof parsedYaml.cover_enabled === 'boolean') ? parsedYaml.cover_enabled : (typeof parsedYaml.cover === 'boolean' ? parsedYaml.cover : true);
+        setCheckboxValue('modal_coverEnabled', coverEnabled);
+        setCoverCollapse(coverEnabled);
+        console.log('📘 Cover enabled (load):', coverEnabled);
+
         if (fullYamlObjectForModal && fullYamlObjectForModal.cover) {
-            coverBuilderState.outputPng = fullYamlObjectForModal.cover.output_png || fullYamlObjectForModal.cover.png || '';
+            // Ignore embedded bitmap payloads; only track stored path
+            coverBuilderState.outputPng = '';
             coverBuilderState.outputPath = fullYamlObjectForModal.cover.output_path || '';
             const storedPath = fullYamlObjectForModal.cover.photo_path || fullYamlObjectForModal.cover.photo_href || fullYamlObjectForModal.cover.photo_local_path || '';
             coverBuilderState.photoLocalPath = storedPath || '';
@@ -10014,7 +10036,7 @@
                 const templates = (Array.isArray(group.templates) ? group.templates : []).filter(t => (t.name || '').toLowerCase().endsWith('.svg'));
                 const cards = templates.map(t => {
                     const safeName = t.name || 'Cover';
-                    const previewUrl = t.url;
+                    const previewUrl = toServedCoverUrl(t.url);
                     const safeLabel = safeName.replace(/"/g, '&quot;');
                     const isSvg = (t.name || '').toLowerCase().endsWith('.svg');
                     const pagesLabel = t.pages && t.pages > 1 ? '<div style="color:#b00; font-size:0.8em;">Multi-page PDF not allowed</div>' : '';
@@ -10042,16 +10064,7 @@
 
                 const emptyState = `
                     <div style="padding:12px; color:#666;">
-                        No cover templates found.
-                        <div style="margin-top:8px;">
-                            <button class="btn btn-primary btn-sm" onclick="uploadCoverTemplate()">Upload new template (SVG)</button>
-                            ${canWriteGlobal ? '<button class="btn btn-outline-primary btn-sm" style="margin-left:6px;" onclick="uploadCoverTemplate(true)">Save to Global Covers</button>' : ''}
-                        </div>
-                        <div style="margin-top:10px; font-size:12px; color:#777;">
-                            Author mode: docs_factory/authorfiles/{author_id}/cover_templates/<br>
-                            Normal mode: docs_factory/userfiles/{user_id}/cover_templates/<br>
-                            Shared fallback: docs_factory/gendocs/publications/cover_templates/
-                        </div>
+                        No edited templates saved yet.
                     </div>`;
 
                 return `
@@ -10169,23 +10182,62 @@
         }
     }
 
+    function setCoverCollapse(open) {
+        const wrap = document.getElementById('modal_coverCollapse');
+        if (!wrap) return;
+        if (open) {
+            wrap.style.display = 'block';
+            wrap.style.opacity = '1';
+            wrap.style.maxHeight = wrap.scrollHeight + 'px';
+            wrap.style.pointerEvents = 'auto';
+            console.log('📘 Cover collapse: open');
+        } else {
+            wrap.style.maxHeight = '0px';
+            wrap.style.opacity = '0';
+            wrap.style.pointerEvents = 'none';
+            // Use a short timeout to avoid flicker before hiding
+            setTimeout(() => {
+                wrap.style.display = 'none';
+            }, 180);
+            console.log('📘 Cover collapse: closed');
+        }
+    }
+
+    function handleCoverEnabledToggle(checked) {
+        setCoverCollapse(checked);
+        console.log('📘 Cover enabled toggled:', checked);
+    }
+
     function updateCoverTemplateStatusLabel() {
         const bar = document.getElementById('modal_coverStatusBar');
         const nameEl = document.getElementById('modal_coverStatusName');
+        const previewBox = document.getElementById('modal_coverPreviewBox');
+        const previewEmpty = document.getElementById('modal_coverPreviewEmpty');
         if (!bar || !nameEl) return;
         // Prefer the most authoritative saved value: YAML cover.output_svg -> cover_template -> in-memory pointers
         const yamlCover = (fullYamlObjectForModal && fullYamlObjectForModal.cover) ? fullYamlObjectForModal.cover : null;
         const tpl = (yamlCover && (yamlCover.output_svg || yamlCover.template || yamlCover.template_source)) ||
             currentCoverTemplate || lastSavedCoverTemplate || '';
         if (tpl) {
-            // Extract filename from URL, strip cache-buster
-            const clean = tpl.split('?')[0].split('/').pop().replace(/_/g, ' ');
+            // Extract filename from URL, strip cache-buster and decode %20
+            const filename = tpl.split('?')[0].split('/').pop();
+            const decoded = decodeURIComponent(filename || '');
+            const clean = decoded.replace(/_/g, ' ');
             nameEl.textContent = clean;
             bar.style.display = 'block';
+            if (previewBox) {
+                previewBox.innerHTML = `<object data="${toServedCoverUrl(tpl)}" type="image/svg+xml" style="width:100%; height:100%; border:0;">${clean}</object>`;
+            }
+            if (previewEmpty) previewEmpty.style.display = 'none';
         } else {
             bar.style.display = 'none';
             nameEl.textContent = '';
+            if (previewBox) {
+                previewBox.innerHTML = '<span id="modal_coverPreviewEmpty">No cover selected</span>';
+            }
         }
+        // Recalculate collapse height if open
+        setCoverCollapse(getCheckboxValue('modal_coverEnabled'));
     }
 
     function clearCoverTemplateSelection() {
@@ -14362,6 +14414,24 @@
         };
     }
 
+    function toServedCoverUrl(rawUrl, assnOverride = null) {
+        if (!rawUrl) return rawUrl;
+        try {
+            const u = new URL(rawUrl, window.location.origin);
+            const path = (u.pathname || '').replace(/^\//, '');
+            // Cover templates are already web-served; avoid proxying through file_utils to prevent mode/path issues
+            if (path.includes('/cover_templates/')) {
+                return rawUrl;
+            }
+            if (path.startsWith('docs_factory/userfiles/') || path.startsWith('docs_factory/authorfiles/')) {
+                const rel = path.replace(/^docs_factory\//, '');
+                const currentUserId = assnOverride || (COVER_IS_AUTHOR_MODE ? (COVER_SESSION_AUTHOR_ID || '') : (COVER_SESSION_USER_ID || ''));
+                return `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(rel)}`;
+            }
+        } catch (_e) {}
+        return rawUrl;
+    }
+
     function buildCoverElementsFromDialog() {
         const title = getElementValue('modal_yamlTitle').trim();
         const subtitle = getElementValue('modal_yamlSubtitle').trim();
@@ -14911,7 +14981,7 @@
 
             // Cover builder state
             if (!formData.cover) formData.cover = {};
-            if (coverBuilderState.outputPng) {
+            if (coverBuilderState.outputPath) {
                 const tpl = parseCoverTemplateLocation(currentCoverTemplate || '');
                 formData.cover.template = tpl.name || formData.cover.template || '';
                 formData.cover.template_source = tpl.source || formData.cover.template_source || '';
