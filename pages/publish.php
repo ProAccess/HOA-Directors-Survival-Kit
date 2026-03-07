@@ -8130,6 +8130,8 @@
             yamlData.author_position = getElementValue('modal_yamlAuthorPosition').trim();
             yamlData.author_organization = getElementValue('modal_yamlAuthorOrganization').trim();
             yamlData.author_complete = getElementValue('modal_yamlAuthorPreview').trim(); // Computed author display
+            // Mirror byline so it can be written to YAML and reloaded into the cover builder
+            yamlData.byline = yamlData.author_complete;
             yamlData.date = getElementValue('modal_yamlDate').trim();
             yamlData.accent_color = getElementValue('modal_accentColor').trim();
             yamlData.accent_palette = buildAccentPalette(yamlData.accent_color || ACCENT_DEFAULT);
@@ -8912,6 +8914,8 @@
                                                 <option value="line">line</option>
                                                 <option value="rect">rectangle</option>
                                                 <option value="triangle">triangle</option>
+                                                <option value="circle">circle</option>
+                                                <option value="oval">oval</option>
                                             </select>
                                             <button id="coverAddElementBtn" class="btn btn-primary btn-sm" style="padding:4px 10px;" onclick="addSelectedCoverElement()" disabled>Add</button>
                                         </div>
@@ -9127,6 +9131,24 @@
             }
         });
 
+        // Populate author preview/byline from saved values (cover.byline or author_complete)
+        const previewEl = document.getElementById('modal_yamlAuthorPreview');
+        if (previewEl) {
+            const savedPreview = (
+                yamlData.byline ||
+                yamlData.authorComplete ||
+                yamlData.author_complete ||
+                (fullYamlObjectForModal && fullYamlObjectForModal.cover && fullYamlObjectForModal.cover.byline) ||
+                (fullYamlObjectForModal && fullYamlObjectForModal.author_complete) ||
+                ''
+            );
+            if (savedPreview) {
+                previewEl.value = savedPreview;
+            } else {
+                updateAuthorPreview();
+            }
+        }
+
         // Always force a valid value into the accent color input so swatches
         // render immediately on open (browser color inputs default to #000000,
         // not empty, so the old empty-check guard was never the right approach).
@@ -9157,6 +9179,7 @@
         coverPreviewCleared = false;
 
         // Cover builder state (if present in YAML)
+        const fileUtilsUrl = window.fileUtilsUrl || "<?php echo $url_path_file_utils; ?>";
         const buildServedPhotoUrl = (path) => {
             if (!path) return '';
             if (/^https?:/i.test(path) || path.startsWith('data:')) return path;
@@ -9197,6 +9220,15 @@
         // Show saved palette from YAML if present
         if (fullYamlObjectForModal && fullYamlObjectForModal.accent_palette) {
             renderPaletteInspector('modal_accentPaletteInspector', fullYamlObjectForModal.accent_palette, 'Palette saved in YAML');
+        }
+
+        // Reapply saved cover text (including Byline) to overlays after fields are populated
+        try {
+            applyCoverTextFromDialog().then(() => {
+                renderCoverOverlay(coverBuilderState.background);
+            });
+        } catch (e) {
+            console.warn('cover text reapply failed', e);
         }
 
         // Handle checkboxes
@@ -9619,8 +9651,11 @@
                 const savedH = toNum(node.getAttribute('data-height'), 0);
                 const finalW = savedW || (w || Math.max(fs * 2, (textContent.length ? fs * 0.6 * textContent.length : 0), 20));
                 const finalH = savedH || (h || fs * 1.2);
-                // Nudge upward by ~0.9 line-height to match original bbox top positioning
-                y = y - (fs * 0.9);
+                // Nudge upward only for shared/global templates (AI exports baseline vs bbox top)
+                const shouldNudge = (typeof coverTemplateSource === 'string' && coverTemplateSource.toLowerCase() === 'shared');
+                if (shouldNudge) {
+                    y = y - (fs * 0.9);
+                }
                 const lockedAttr = node.getAttribute('data-locked');
                 const locked = lockedAttr === '1' || lockedAttr === 'true';
                 elems.push({
@@ -9816,7 +9851,7 @@
                 const f = coverBuilderState.photoFrame;
                 const zMin = coverBuilderState.elements.length ?
                     Math.min(...coverBuilderState.elements.map(e => e.z || 0)) - 1 :
-                    0;
+                    -9999;
                 const proxy = {
                     id: 'photo_user',
                     displayId: 'photo_1 (background)',
@@ -9833,7 +9868,7 @@
                     scale: 1,
                     visible: true,
                     isBackgroundProxy: true,
-                    locked: true,
+                    locked: false,
                     targetPhotoId: 'photo_x5F_1'
                 };
                 coverBuilderState.elements.push(proxy);
@@ -9870,6 +9905,38 @@
                 }
             }
         }
+        // Ensure a selectable background photo proxy exists when a photo frame is present
+        (function ensurePhotoProxy() {
+            const hasProxy = coverBuilderState.elements.some(e => e.isBackgroundProxy || e.id === 'photo_user');
+            if (!hasProxy && coverBuilderState.photoFrame) {
+                const f = coverBuilderState.photoFrame;
+                const zMin = coverBuilderState.elements.length ?
+                    Math.min(...coverBuilderState.elements.map(e => e.z || 0)) - 1 :
+                    -9999;
+                const proxy = {
+                    id: 'photo_user',
+                    displayId: 'photo_1 (background)',
+                    type: 'image',
+                    x: f.x || 0,
+                    y: f.y || 0,
+                    width: f.width || f.intrinsicWidth || bg?.width || 800,
+                    height: f.height || f.intrinsicHeight || bg?.height || 1100,
+                    baseWidth: f.width || f.intrinsicWidth || bg?.width || 800,
+                    baseHeight: f.height || f.intrinsicHeight || bg?.height || 1100,
+                    opacity: 1,
+                    z: zMin,
+                    imagePath: coverBuilderState.photoHref || coverBuilderState.photoLocalPath || '',
+                    scale: 1,
+                    visible: true,
+                    isBackgroundProxy: true,
+                    locked: false,
+                    targetPhotoId: 'photo_x5F_1'
+                };
+                coverBuilderState.elements.push(proxy);
+                coverBuilderState.elements = normalizeCoverElements(coverBuilderState.elements);
+            }
+        })();
+
         renderCoverOverlay(bg);
         renderCoverElementList();
         ensureCoverHistoryInitialized();
@@ -9906,7 +9973,8 @@
             const canWriteGlobal = !!data.can_write_global;
 
             const sections = groups.map(group => {
-                const templates = Array.isArray(group.templates) ? group.templates : [];
+                // Only allow SVG templates to be selectable
+                const templates = (Array.isArray(group.templates) ? group.templates : []).filter(t => (t.name || '').toLowerCase().endsWith('.svg'));
                 const cards = templates.map(t => {
                     const safeName = t.name || 'Cover';
                     const previewUrl = t.url;
@@ -10524,6 +10592,7 @@
         const rawDate = (getElementValue('modal_yamlDate') || fullYamlObjectForModal?.cover?.date || '').trim();
         const rawByline = (
             getElementValue('modal_yamlAuthorPreview') ||
+            fullYamlObjectForModal?.cover?.byline ||
             fullYamlObjectForModal?.author_complete ||
             ''
         ).trim();
@@ -10929,12 +10998,15 @@
             const needTransform = (flipX !== 1 || flipY !== 1 || rotation !== 0);
             const transform = needTransform ? `transform="translate(${cx},${cy}) rotate(${rotation}) scale(${flipX},${flipY}) translate(-${cx},-${cy})"` : '';
             const selectionGroup = isSelected ? `<g transform="translate(${x},${y}) ${needTransform ? `translate(${w/2},${h/2}) rotate(${rotation}) scale(${flipX},${flipY}) translate(${-w/2},${-h/2})` : ''}">${selOutline}${selHandles}</g>` : '';
+            // Consistent hitbox so shapes can be grabbed even if fills are transparent
+            const hitbox = `<rect x="${x}" y="${y}" width="${Math.max(w,1)}" height="${Math.max(h,1)}" fill="transparent" opacity="0.01" ${drag} ${click} style="pointer-events:auto;"></rect>`;
+            const groupAttrs = `${drag} ${click} cursor="move"`;
             if (kind === 'ellipse') {
-                return `<g ${drag} ${click} cursor="move">${selectionGroup}<ellipse cx="${x + w/2}" cy="${y + h/2}" rx="${w/2}" ry="${h/2}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" stroke-width="${strokeWidth}" style="fill:${fill};fill-opacity:${opacity};stroke:${stroke};" ${selStroke} ${transform}></ellipse></g>`;
+                return `<g ${groupAttrs}>${selectionGroup}<ellipse cx="${x + w/2}" cy="${y + h/2}" rx="${w/2}" ry="${h/2}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" stroke-width="${strokeWidth}" style="fill:${fill};fill-opacity:${opacity};stroke:${stroke};" ${selStroke} ${transform}></ellipse>${hitbox}</g>`;
             }
             if (kind === 'polygon' && Array.isArray(el.points)) {
                 const pts = el.points.map(p => `${p.x},${p.y}`).join(' ');
-                return `<g ${drag} ${click} cursor="move">${selectionGroup}<polygon points="${pts}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" stroke-width="${strokeWidth}" style="fill:${fill};fill-opacity:${opacity};stroke:${stroke};" ${selStroke} ${transform}></polygon></g>`;
+                return `<g ${groupAttrs}>${selectionGroup}<polygon points="${pts}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" stroke-width="${strokeWidth}" style="fill:${fill};fill-opacity:${opacity};stroke:${stroke};" ${selStroke} ${transform}></polygon>${hitbox}</g>`;
             }
             if (kind === 'path' && el.pathData) {
                 const viewW = Math.max(1, Number(el.pathViewW) || Number(el.baseWidth) || w || 1);
@@ -10973,7 +11045,7 @@
                 const selTransform = rot !== 0 ? `translate(${x},${y}) translate(${targetW/2},${targetH/2}) rotate(${rot}) translate(-${targetW/2},-${targetH/2})` : `translate(${x},${y})`;
                 const selectionGroup = isSelected ? `<g transform="${selTransform}">${selOutline}${selHandles}</g>` : '';
                 // Render anchored to element top-left: translate to (x,y), rotate around element center, then scale path from its bbox origin
-                return `<g ${drag} ${click} cursor="move">${selectionGroup}<g transform="${pathTransform}"><path d="${el.pathData}" fill="${fill}" fill-opacity="${opacityVal}" stroke="${stroke}" stroke-width="${strokeWidth}" style="fill:${fill};fill-opacity:${opacityVal};stroke:${stroke};" ${selStroke}></path></g></g>`;
+                return `<g ${groupAttrs}>${selectionGroup}<g transform="${pathTransform}"><path d="${el.pathData}" fill="${fill}" fill-opacity="${opacityVal}" stroke="${stroke}" stroke-width="${strokeWidth}" style="fill:${fill};fill-opacity:${opacityVal};stroke:${stroke};" ${selStroke}></path></g>${hitbox}</g>`;
             }
             if (kind === 'line') {
                 const lx1 = Number.isFinite(el.x1) ? el.x1 : x;
@@ -10988,9 +11060,9 @@
                 const selOutlineLine = `<rect x="0" y="0" width="${lineW}" height="${lineH}" fill="none" stroke="#007bff" stroke-width="2" stroke-dasharray="4 3" pointer-events="none"></rect>`;
                 const selHandlesLine = renderCoverHandlesAtOrigin(lineW, lineH, el.id || '');
                 const selectionGroupLine = isSelected ? `<g transform="translate(${minX},${minY})">${selOutlineLine}${selHandlesLine}</g>` : '';
-                return `<g ${drag} ${click} cursor="move">${selectionGroupLine}<line x1="${lx1}" y1="${ly1}" x2="${lx2}" y2="${ly2}" stroke="${stroke}" stroke-width="${strokeWidth}" ${selStroke} ${transform} stroke-linecap="round" fill="none"></line></g>`;
+                return `<g ${groupAttrs}>${selectionGroupLine}<line x1="${lx1}" y1="${ly1}" x2="${lx2}" y2="${ly2}" stroke="${stroke}" stroke-width="${strokeWidth}" ${selStroke} ${transform} stroke-linecap="round" fill="none"></line>${hitbox}</g>`;
             }
-            return `<g ${drag} ${click} cursor="move">${selectionGroup}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" stroke-width="${strokeWidth}" style="fill:${fill};fill-opacity:${opacity};stroke:${stroke};" ${selStroke} ${transform}></rect></g>`;
+            return `<g ${groupAttrs}>${selectionGroup}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" stroke-width="${strokeWidth}" style="fill:${fill};fill-opacity:${opacity};stroke:${stroke};" ${selStroke} ${transform}></rect>${hitbox}</g>`;
         }
         return '';
     }
@@ -11012,6 +11084,9 @@
                 reader.readAsDataURL(blob);
             });
         }
+        const selTarget = coverBuilderState.elements.find(e => e.id === id);
+        if (selTarget && selTarget.locked) return; // locked elements are not selectable
+
         const ids = Array.isArray(coverBuilderState.selectedIds) ? [...coverBuilderState.selectedIds] : [];
         if (multi) {
             if (ids.includes(id)) {
@@ -11301,6 +11376,7 @@
             bgProxyHyd.baseHeight = bgProxyHyd.baseHeight || h;
         }
         const selectedSet = new Set(Array.isArray(coverBuilderState.selectedIds) ? coverBuilderState.selectedIds : []);
+        const hideBgImage = elements.some(el => (el?.isBackgroundProxy || (el?.id || '').toLowerCase().startsWith('photo_')) && el.visible === false);
         const renderOrdered = [...elements].filter(el => el.visible !== false).sort((a, b) => (a.z || 0) - (b.z || 0));
         const selectedEls = renderOrdered.filter(el => selectedSet.has(el.id));
         const topSelectedZ = selectedEls.length ? Math.max(...selectedEls.map(el => el.z || 0)) : null;
@@ -11323,6 +11399,7 @@
         // Skip hitboxes for currently selected elements so their resize handles remain clickable
         const selectedHitboxes = renderOrdered
             .filter(el => !selectedSet.has(el.id))
+            .filter(el => !el.locked) // locked elements should not be selectable
             .filter(el => topSelectedZ === null || (el.z || 0) >= topSelectedZ) // only hitboxes at/above selected z to avoid blocking handles
             .map(el => {
                 const x = Number(el.x) || 0;
@@ -11365,9 +11442,24 @@
             // Transparent hitbox for the selected background proxy only
             return `<rect x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="transparent" opacity="0.01" onpointerdown="startCoverDrag(event,'${p.id}','move')" onclick="handleCoverElementClick(event,'${p.id}')" style="pointer-events:all; cursor: move;"></rect>`;
         })();
+        const renderBgUrl = (() => {
+            if (!hideBgImage || !bg?.svgDoc) return bgUrl;
+            try {
+                const cloned = bg.svgDoc.cloneNode(true);
+                cloned.querySelectorAll('image').forEach(img => {
+                    img.setAttribute('opacity', '0');
+                    img.style.opacity = '0';
+                });
+                const serialized = new XMLSerializer().serializeToString(cloned.documentElement);
+                return 'data:image/svg+xml;utf8,' + encodeURIComponent(serialized);
+            } catch (_e) {
+                return bgUrl;
+            }
+        })();
+
         container.innerHTML = `
             <div style="position:relative; width:100%; height:100%;">
-                <object data="${bgUrl}" type="image/svg+xml" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;" onload="this.style.background='transparent';"></object>
+                <object data="${renderBgUrl}" type="image/svg+xml" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;" onload="this.style.background='transparent';"></object>
                 <svg id="coverBuilderOverlaySvg" viewBox="0 0 ${bg.width || 1000} ${bg.height || 1300}" preserveAspectRatio="xMidYMid meet" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:auto;" onclick="handleCoverBackgroundClick(event)">
                     ${photoMask}
                     ${svgShapes}
@@ -11580,7 +11672,12 @@
         if (!Array.isArray(elements)) return;
         const total = elements.length;
         elements.forEach((el, idx) => {
-            el.z = total - idx; // first in list gets highest z
+            // Reverse z so first in list is on top (AI-style stacking order)
+            el.z = total - idx;
+            // Keep background photo proxies at the very back so they never cover overlays
+            if (el.isBackgroundProxy || (el.id && el.id.toLowerCase().startsWith('photo_'))) {
+                el.z = -9999;
+            }
         });
     }
 
@@ -11675,6 +11772,13 @@
         pushCoverHistory();
         el.locked = !el.locked;
         coverBuilderState.dirty = true;
+        // If locked, drop from selection so it cannot stay active
+        if (el.locked) {
+            coverBuilderState.selectedIds = (coverBuilderState.selectedIds || []).filter(selId => selId !== el.id);
+            if (coverBuilderState.selectedId === el.id) {
+                coverBuilderState.selectedId = coverBuilderState.selectedIds[0] || '';
+            }
+        }
         if (window?.HOA_CONFIG?.debug) {
             console.debug('cover lock toggle', {
                 id,
@@ -12383,8 +12487,12 @@
                     }
                 }
             } catch (_e) {}
-            // Nudge upward by ~0.9 line-height to align closer to bbox top
-            y = y - (fs * 0.9);
+            // Nudge upward only for shared (global) templates; author/user local SVGs should keep native positions
+            const shouldNudge = (typeof coverTemplateSource === 'string' && coverTemplateSource.toLowerCase() === 'shared');
+            if (shouldNudge) {
+                // Nudge upward by ~0.9 line-height to align closer to bbox top
+                y = y - (fs * 0.9);
+            }
             const text = (node.textContent || '').trim();
             const familyAttr = normalizeFontFamilyName(node.getAttribute('font-family'));
             if (familyAttr) {
@@ -13095,6 +13203,73 @@
         pushCoverHistory();
     }
 
+    function addCoverCircleElement() {
+        const id = nextElementId('circle');
+        const size = 160;
+        const x = 200;
+        const y = 200;
+        const newEl = {
+            id,
+            displayId: id,
+            type: 'shape',
+            shape: 'ellipse',
+            x,
+            y,
+            width: size,
+            height: size,
+            baseWidth: size,
+            baseHeight: size,
+            color: getElementValue('modal_accentColor') || ACCENT_DEFAULT,
+            fill: getElementValue('modal_accentColor') || ACCENT_DEFAULT,
+            stroke: '#333333',
+            strokeWidth: 1,
+            opacity: 1,
+            visible: true,
+            rotation: 0,
+            z: (coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 1)
+        };
+        coverBuilderState.elements.push(newEl);
+        coverBuilderState.selectedIds = [id];
+        coverBuilderState.selectedId = id;
+        renderCoverElementList();
+        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+        pushCoverHistory();
+    }
+
+    function addCoverOvalElement() {
+        const id = nextElementId('oval');
+        const w = 220;
+        const h = 140;
+        const x = 180;
+        const y = 220;
+        const newEl = {
+            id,
+            displayId: id,
+            type: 'shape',
+            shape: 'ellipse',
+            x,
+            y,
+            width: w,
+            height: h,
+            baseWidth: w,
+            baseHeight: h,
+            color: getElementValue('modal_accentColor') || ACCENT_DEFAULT,
+            fill: getElementValue('modal_accentColor') || ACCENT_DEFAULT,
+            stroke: '#333333',
+            strokeWidth: 1,
+            opacity: 1,
+            visible: true,
+            rotation: 0,
+            z: (coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 1)
+        };
+        coverBuilderState.elements.push(newEl);
+        coverBuilderState.selectedIds = [id];
+        coverBuilderState.selectedId = id;
+        renderCoverElementList();
+        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+        pushCoverHistory();
+    }
+
     function addSelectedCoverElement() {
         const select = document.getElementById('coverAddElementSelect');
         const val = (select && select.value) || 'image';
@@ -13105,6 +13280,8 @@
         if (val === 'line') return addCoverLineElement();
         if (val === 'rect') return addCoverRectElement();
         if (val === 'triangle') return addCoverRightTriangleElement();
+        if (val === 'circle') return addCoverCircleElement();
+        if (val === 'oval') return addCoverOvalElement();
     }
 
     async function convertSvgImageToShape(el, svgUrl) {
@@ -13632,6 +13809,9 @@
             const height = Number(bg?.height) || 0;
             if (!width || !height) return null;
 
+            // Track whether background photo should be hidden based on proxy visibility
+            const hideBgImage = Array.isArray(elements) && elements.some(el => (el?.isBackgroundProxy || (el?.id || '').toLowerCase().startsWith('photo_')) && el.visible === false);
+
             let doc;
             if (bg?.svgDoc) {
                 doc = bg.svgDoc.cloneNode(true);
@@ -13734,6 +13914,11 @@
                         img.setAttribute('href', bgHref);
                         img.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', bgHref);
                         img.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+                        // If background is hidden, zero opacity
+                        if (hideBgImage) {
+                            img.setAttribute('opacity', '0');
+                            img.style.opacity = '0';
+                        }
                         applied = true;
                     }
                 });
@@ -13742,6 +13927,10 @@
                     images[0].setAttribute('href', bgHref);
                     images[0].setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', bgHref);
                     images[0].setAttribute('preserveAspectRatio', 'xMidYMid meet');
+                    if (hideBgImage) {
+                        images[0].setAttribute('opacity', '0');
+                        images[0].style.opacity = '0';
+                    }
                 }
             } else if (bgHref && width && height) {
                 const baseImg = doc.createElementNS(svgNS, 'image');
@@ -13752,6 +13941,10 @@
                 baseImg.setAttribute('width', width);
                 baseImg.setAttribute('height', height);
                 baseImg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+                if (hideBgImage) {
+                    baseImg.setAttribute('opacity', '0');
+                    baseImg.style.opacity = '0';
+                }
                 root.insertBefore(baseImg, root.firstChild);
             }
 
@@ -13767,7 +13960,9 @@
             const overlayGroup = doc.createElementNS(svgNS, 'g');
             overlayGroup.setAttribute('id', 'hoakit-overlays');
 
-            const ordered = [...elements].sort((a, b) => (a.z || 0) - (b.z || 0));
+            const ordered = [...elements]
+                .filter(el => el?.visible !== false)
+                .sort((a, b) => (a.z || 0) - (b.z || 0));
 
             ordered.forEach(el => {
                 if (!el) return;
@@ -14704,6 +14899,8 @@
                         authorSuffix: getYamlValue(yamlObj, selectedFormatKey, 'author_suffix', ''),
                         authorPosition: getYamlValue(yamlObj, selectedFormatKey, 'author_position', ''),
                         authorOrganization: getYamlValue(yamlObj, selectedFormatKey, 'author_organization', ''),
+                        authorComplete: getYamlValue(yamlObj, selectedFormatKey, 'author_complete', '') || (yamlObj.cover && yamlObj.cover.byline) || '',
+                        byline: (yamlObj.cover && yamlObj.cover.byline) || getYamlValue(yamlObj, selectedFormatKey, 'author_complete', ''),
                         date: getYamlValue(yamlObj, selectedFormatKey, 'date', ''),
                         toc: getYamlValue(yamlObj, selectedFormatKey, 'toc', false),
                         tocSeparate: getYamlValue(yamlObj, selectedFormatKey, 'toc_separate', false),
@@ -14881,13 +15078,21 @@
             fullYamlObj.title = yamlData.title || '';
             fullYamlObj.subtitle = yamlData.subtitle || '';
             fullYamlObj.description = yamlData.description || '';
-            // Author fields removed
-            fullYamlObj.author = '';
-            fullYamlObj.author_prefix = '';
-            fullYamlObj.author_suffix = '';
-            fullYamlObj.author_position = '';
-            fullYamlObj.author_organization = '';
-            fullYamlObj.author_complete = '';
+            // Author/byline fields
+            const authorVal = yamlData.author ?? yamlData.authorName ?? fullYamlObj.author ?? '';
+            const authorPrefixVal = yamlData.author_prefix ?? yamlData.authorPrefix ?? fullYamlObj.author_prefix ?? '';
+            const authorSuffixVal = yamlData.author_suffix ?? yamlData.authorSuffix ?? fullYamlObj.author_suffix ?? '';
+            const authorPositionVal = yamlData.author_position ?? yamlData.authorPosition ?? fullYamlObj.author_position ?? '';
+            const authorOrgVal = yamlData.author_organization ?? yamlData.authorOrganization ?? fullYamlObj.author_organization ?? '';
+            const authorCompleteVal = yamlData.byline ?? yamlData.author_complete ?? yamlData.authorComplete ?? fullYamlObj.author_complete ?? '';
+
+            fullYamlObj.author = authorVal;
+            fullYamlObj.author_prefix = authorPrefixVal;
+            fullYamlObj.author_suffix = authorSuffixVal;
+            fullYamlObj.author_position = authorPositionVal;
+            fullYamlObj.author_organization = authorOrgVal;
+            // author_complete doubles as Byline for cover builder
+            fullYamlObj.author_complete = authorCompleteVal;
             fullYamlObj.date = yamlData.date || '';
             fullYamlObj.accent_color = yamlData.accent_color || fullYamlObj.accent_color || '';
             const palette = yamlData.accent_palette || (fullYamlObj.accent_color ? buildAccentPalette(fullYamlObj.accent_color) : null);
@@ -14908,6 +15113,16 @@
                 fullYamlObj.cover.template_source = yamlData.cover.template_source || fullYamlObj.cover.template_source || '';
                 fullYamlObj.cover.output_png = '';
                 if (yamlData.cover.output_path) fullYamlObj.cover.output_path = yamlData.cover.output_path;
+                if (authorCompleteVal) {
+                    fullYamlObj.cover.byline = authorCompleteVal;
+                }
+            }
+            // Surface byline even if cover block did not exist
+            if (!fullYamlObj.cover) {
+                fullYamlObj.cover = {};
+            }
+            if (authorCompleteVal) {
+                fullYamlObj.cover.byline = authorCompleteVal;
             }
 
             // Preferred format persistence

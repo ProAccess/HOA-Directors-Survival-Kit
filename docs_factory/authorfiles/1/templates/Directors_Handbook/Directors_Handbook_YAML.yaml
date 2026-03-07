@@ -91,7 +91,7 @@ author_prefix: ''
 author_suffix: ''
 author_position: Author
 author_organization: HOA Directors Survival Kit
-author_complete: ''
+author_complete: George Markle, Author, HOA Directors Survival Kit
 toc_separate: false
 toc_float: false
 number_sections: false
@@ -357,5 +357,6 @@ cover:
   photo_href: https://proaccess:8890/docs_factory/publications/cover_templates/photo-example-1.jpg
   photo_id: photo_x5F_1
   photo_local_path: docs_factory/publications/cover_templates/photo-example-1.jpg
+byline: George Markle, Author, HOA Directors Survival Kit
 
 ---
