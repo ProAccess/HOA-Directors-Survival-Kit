@@ -42,6 +42,27 @@ $mergedSvg = $payload['merged_svg'] ?? null;
 $templateExt = strtolower(pathinfo($templateName, PATHINFO_EXTENSION));
 $elements = isset($payload['elements']) && is_array($payload['elements']) ? $payload['elements'] : [];
 $outputName = $payload['output_name'] ?? ('cover_' . uniqid() . '.png');
+$exportFormat = strtolower($payload['export_format'] ?? 'png-24');
+$exportQuality = isset($payload['export_quality']) ? (float) $payload['export_quality'] : null;
+
+// Normalize export quality for JPEG presets
+if ($exportQuality === null) {
+    if ($exportFormat === 'jpeg-medium') $exportQuality = 60;
+    elseif ($exportFormat === 'jpeg-medium-high') $exportQuality = 80;
+    elseif ($exportFormat === 'jpeg-high') $exportQuality = 90;
+}
+// If quality arrives as 0-1, scale to 1-100
+if ($exportQuality !== null && $exportQuality > 0 && $exportQuality <= 1) {
+    $exportQuality = $exportQuality * 100.0;
+}
+// Final clamp to [1,100] for JPEG
+if ($exportQuality !== null) {
+    $exportQuality = (float) max(1, min(100, $exportQuality));
+}
+
+// Enforce extension to match requested format
+$outExt = (strpos($exportFormat, 'jpeg') === 0 || $exportFormat === 'jpg' || $exportFormat === 'jpeg') ? 'jpg' : 'png';
+$outputName = preg_replace('/\.(png|jpg|jpeg)$/i', '', $outputName) . '.' . $outExt;
 
 // When a merged SVG is provided, it already contains background + elements; avoid double-drawing overlays
 if ($mergedSvg) {
@@ -437,8 +458,18 @@ try {
     $img = $img->mergeImageLayers(Imagick::LAYERMETHOD_FLATTEN);
     $img->setImageUnits(Imagick::RESOLUTION_PIXELSPERINCH);
     $img->setIteratorIndex(0);
-    $img->setImageFormat('png');
-    $img->setImageAlphaChannel(Imagick::ALPHACHANNEL_ACTIVATE);
+    // Set format and compression according to requested export
+    if ($outExt === 'jpg') {
+        $img->setImageFormat('jpeg');
+        $img->setImageCompression(Imagick::COMPRESSION_JPEG);
+        if ($exportQuality !== null) {
+            $img->setImageCompressionQuality((int) $exportQuality);
+        }
+        // JPEG cannot carry alpha; ensure flattened already
+    } else {
+        $img->setImageFormat('png');
+        $img->setImageAlphaChannel(Imagick::ALPHACHANNEL_ACTIVATE);
+    }
 
     foreach ($elements as $el) {
         if (!is_array($el)) continue;
@@ -628,6 +659,7 @@ try {
     $imgWidth = $img->getImageWidth();
     $imgHeight = $img->getImageHeight();
 
+    error_log('[compose_cover] write start format=' . $img->getImageFormat() . ' quality=' . ($exportQuality !== null ? $exportQuality : 'null') . ' out=' . $outPath . ' export_format=' . $exportFormat);
     $img->writeImage($outPath);
     $img->clear();
     $img->destroy();

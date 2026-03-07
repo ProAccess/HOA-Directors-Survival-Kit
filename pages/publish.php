@@ -632,9 +632,11 @@
             setElementValue('yamlAuthorSuffix', parsedYaml.author_suffix || '');
             setElementValue('yamlAuthorPosition', parsedYaml.author_position || '');
             setElementValue('yamlAuthorOrganization', parsedYaml.author_organization || '');
+            setCheckboxValue('yamlAuthorOmitBylinePermission', !!parsedYaml.author_omit_byline_permission);
 
             // Update author preview after loading values
             updateAuthorPreview();
+            updateBylinePermissionVisibility();
 
             // Format default date as "January 3, 2026" instead of MM/DD/YYYY
             const defaultDate = parsedYaml.date || (() => {
@@ -2231,6 +2233,7 @@
                 authorPosition: getElementValue('yamlAuthorPosition').trim(),
                 authorOrganization: getElementValue('yamlAuthorOrganization').trim(),
                 authorComplete: getElementValue('yamlAuthorPreview').trim(), // Computed author display string
+                authorOmitBylinePermission: getCheckboxValue('yamlAuthorOmitBylinePermission'),
                 date: getElementValue('yamlDate').trim(),
                 titlePage: getCheckboxValue('yamlTitlePage'),
                 toc: getCheckboxValue('yamlToc'),
@@ -2255,6 +2258,7 @@
             yamlOutputObject.author_position = formValues.authorPosition;
             yamlOutputObject.author_organization = formValues.authorOrganization;
             yamlOutputObject.author_complete = formValues.authorComplete;
+            yamlOutputObject.author_omit_byline_permission = !!formValues.authorOmitBylinePermission;
             yamlOutputObject.date = formValues.date;
 
             console.log('🔍 DEBUG: formValues.authorComplete =', formValues.authorComplete);
@@ -8130,6 +8134,7 @@
             yamlData.author_position = getElementValue('modal_yamlAuthorPosition').trim();
             yamlData.author_organization = getElementValue('modal_yamlAuthorOrganization').trim();
             yamlData.author_complete = getElementValue('modal_yamlAuthorPreview').trim(); // Computed author display
+            yamlData.author_omit_byline_permission = getCheckboxValue('modal_authorOmitBylinePermission');
             // Mirror byline so it can be written to YAML and reloaded into the cover builder
             yamlData.byline = yamlData.author_complete;
             yamlData.date = getElementValue('modal_yamlDate').trim();
@@ -8205,7 +8210,7 @@
                 if (choice === 'overwrite') {
                     // Derive base filename from the existing URL, strip any prior "-edited" suffix
                     const rawBase = existingUrl.split('?')[0].split('/').pop() || 'cover.svg';
-                    const overwriteName = rawBase.replace(/(-edited)+\.svg$/i, '.svg').replace(/\.svg$/i, '') + '.svg';
+                    const overwriteName = rawBase; // keep same name when overwriting
                     svgPersistResult = await persistCoverSvgIfNeeded(null, null, overwriteName);
                 } else if (choice === 'new') {
                     // Default naming adds a timestamp/edited suffix
@@ -8247,6 +8252,7 @@
                 const tplInfo = parseCoverTemplateLocation(activeTpl);
                 yamlData.cover.template = tplInfo.name || yamlData.cover.template || '';
                 yamlData.cover.template_source = tplInfo.source || yamlData.cover.template_source || '';
+                yamlData.cover.author_omit_byline_permission = !!yamlData.author_omit_byline_permission;
 
                 // Persist the actual template URL/path so re-open always loads this exact file
                 yamlData.cover.output_svg = activeTpl;
@@ -8381,6 +8387,9 @@
         photoHref: '',
         photoLocalPath: '',
         photoId: '',
+        exportFormat: 'png-24',
+        exportQuality: null,
+        authorOmitBylinePermission: false,
         dirty: false // true only when the cover has been modified in this session
     };
 
@@ -8721,10 +8730,14 @@
                     </div>
                 </div>
                 
-                <div style="margin-bottom: 15px;">
-                    <label for="modal_yamlAuthorPreview" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Author Display Preview:</label>
+                <div style="margin-bottom: 15px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <label for="modal_yamlAuthorPreview" style="display:block; font-weight:bold; font-size:0.8em; margin:0;">Byline:</label>
+                    <div id="modal_authorOmitBylineWrap" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <label for="modal_authorOmitBylinePermission" style="font-weight:600; margin:0; font-size:0.8em;">Permission to omit byline:</label>
+                        <input type="checkbox" id="modal_authorOmitBylinePermission" style="transform: scale(1.1);" data-toggle="tooltip" data-placement="top" title="IMPORTANT: By selecting this, you are giving permission for user to omit your byline from this publication.  Note, this does prevent user from omitting it but will cause a warning to be displayed should they attempt to do so." onchange="handleAuthorOmitBylinePermissionChange(this.checked)">
+                    </div>
                     <input type="text" id="modal_yamlAuthorPreview" readonly
-                           style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; background-color: #f5f5f5; color: #666; font-style: italic;"
+                           style="flex:1; min-width:260px; padding: 8px; border: 1px solid #ccc; border-radius: 4px; background-color: #f5f5f5; color: #666; font-style: italic;"
                            data-toggle="tooltip"
                            data-placement="top"
                            title="Preview of how the author information will appear in the published document">
@@ -9047,6 +9060,15 @@
                                         </div>
                                     </div>
                                     <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; align-items:center;">
+                                        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                                            <label for="coverExportFormatSelect" style="margin:0; font-size:0.85em; color:#555;">Export as</label>
+                                            <select id="coverExportFormatSelect" class="form-control form-control-sm" style="width:150px; min-width:140px;" onchange="handleCoverExportFormatChange(this.value)">
+                                                <option value="png-24">PNG-24 (lossless)</option>
+                                                <option value="jpeg-medium">JPEG – Medium</option>
+                                                <option value="jpeg-medium-high">JPEG – Medium-High</option>
+                                                <option value="jpeg-high">JPEG – High</option>
+                                            </select>
+                                        </div>
                                         <img id="coverComposeSpinner" src="<?php echo $url_path_kit_images; ?>processing.gif" alt="Processing" style="display:none; width:27px; height:27px;" />
                                         <button class="dialog-button" onclick="composeCoverNow()">Apply & Save Cover</button>
                                     </div>
@@ -9197,13 +9219,28 @@
             coverBuilderState.photoLocalPath = storedPath || '';
             coverBuilderState.photoHref = storedPath ? buildServedPhotoUrl(storedPath) : (fullYamlObjectForModal.cover.photo_href || '');
             coverBuilderState.photoId = fullYamlObjectForModal.cover.photo_id || '';
+            coverBuilderState.exportFormat = fullYamlObjectForModal.cover.export_format || coverBuilderState.exportFormat || 'png-24';
+            coverBuilderState.exportQuality = fullYamlObjectForModal.cover.export_quality || getExportQualityForFormat(coverBuilderState.exportFormat);
+            coverBuilderState.authorOmitBylinePermission = !!(fullYamlObjectForModal.cover.author_omit_byline_permission || fullYamlObjectForModal.author_omit_byline_permission);
         } else {
             coverBuilderState.outputPng = '';
             coverBuilderState.outputPath = '';
             coverBuilderState.photoHref = '';
             coverBuilderState.photoLocalPath = '';
             coverBuilderState.photoId = '';
+            coverBuilderState.exportFormat = coverBuilderState.exportFormat || 'png-24';
+            coverBuilderState.exportQuality = getExportQualityForFormat(coverBuilderState.exportFormat);
+            coverBuilderState.authorOmitBylinePermission = false;
         }
+
+        // Sync export format dropdown with state
+        const exportSel = document.getElementById('coverExportFormatSelect');
+        if (exportSel) {
+            exportSel.value = coverBuilderState.exportFormat || 'png-24';
+        }
+        const omitChk = document.getElementById('modal_authorOmitBylinePermission');
+        if (omitChk) omitChk.checked = !!coverBuilderState.authorOmitBylinePermission;
+        updateBylinePermissionVisibility();
 
         updateCoverTemplatePreview();
         updateCoverTemplateStatusLabel();
@@ -10007,7 +10044,7 @@
                     <div style="padding:12px; color:#666;">
                         No cover templates found.
                         <div style="margin-top:8px;">
-                            <button class="btn btn-primary btn-sm" onclick="uploadCoverTemplate()">Upload cover (PDF)</button>
+                            <button class="btn btn-primary btn-sm" onclick="uploadCoverTemplate()">Upload new template (SVG)</button>
                             ${canWriteGlobal ? '<button class="btn btn-outline-primary btn-sm" style="margin-left:6px;" onclick="uploadCoverTemplate(true)">Save to Global Covers</button>' : ''}
                         </div>
                         <div style="margin-top:10px; font-size:12px; color:#777;">
@@ -10031,7 +10068,7 @@
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
                     <div style="font-weight:600;">Select Cover Template</div>
                     <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                        <button class="btn btn-primary btn-sm" onclick="uploadCoverTemplate()">Upload cover (PDF)</button>
+                        <button class="btn btn-primary btn-sm" onclick="uploadCoverTemplate()">Upload new template (SVG)</button>
                         ${canWriteGlobal ? '<button class="btn btn-outline-primary btn-sm" onclick="uploadCoverTemplate(true)">Save to Global Covers</button>' : ''}
                         <button class="btn btn-light btn-sm" onclick="hideCoverTemplateBrowser()">Close</button>
                     </div>
@@ -10099,7 +10136,7 @@
                 </div>
                 <div style="padding:12px; color:#666;">
                     Try uploading a cover PDF now:
-                    <div style="margin-top:8px;"><button class="btn btn-primary btn-sm" onclick="uploadCoverTemplate()">Upload cover (PDF)</button></div>
+                    <div style="margin-top:8px;"><button class="btn btn-primary btn-sm" onclick="uploadCoverTemplate()">Upload new template (SVG)</button></div>
                 </div>
             `;
         }
@@ -10163,6 +10200,9 @@
             selectedIds: [],
             aspectLocked: true,
             seededFromSvg: false,
+            exportFormat: 'png-24',
+            exportQuality: null,
+            authorOmitBylinePermission: false,
             dirty: false
         };
         resetCoverHistory();
@@ -11376,6 +11416,13 @@
             bgProxyHyd.baseHeight = bgProxyHyd.baseHeight || h;
         }
         const selectedSet = new Set(Array.isArray(coverBuilderState.selectedIds) ? coverBuilderState.selectedIds : []);
+        if (coverBuilderState.authorOmitBylinePermission) {
+            const bylineEl = elements.find(e => (e.id || '').toLowerCase() === 'byline');
+            if (bylineEl && !bylineEl._omitPermissionApplied) {
+                if (bylineEl.visible !== false) bylineEl.visible = false;
+                bylineEl._omitPermissionApplied = true;
+            }
+        }
         const hideBgImage = elements.some(el => (el?.isBackgroundProxy || (el?.id || '').toLowerCase().startsWith('photo_')) && el.visible === false);
         const renderOrdered = [...elements].filter(el => el.visible !== false).sort((a, b) => (a.z || 0) - (b.z || 0));
         const selectedEls = renderOrdered.filter(el => selectedSet.has(el.id));
@@ -11561,6 +11608,38 @@
         if (sel) sel.disabled = !enabled;
     }
 
+    function handleCoverExportFormatChange(val) {
+        coverBuilderState.exportFormat = val || 'png-24';
+        coverBuilderState.exportQuality = getExportQualityForFormat(coverBuilderState.exportFormat);
+        coverBuilderState.dirty = true;
+    }
+
+    function handleAuthorOmitBylinePermissionChange(checked) {
+        coverBuilderState.authorOmitBylinePermission = !!checked;
+        coverBuilderState.dirty = true;
+        // If permission is granted, default-hide the byline element; user may re-show via eye icon
+        const bylineEl = (coverBuilderState.elements || []).find(e => (e.id || '').toLowerCase() === 'byline');
+        if (bylineEl) {
+            if (checked && bylineEl.visible !== false) {
+                bylineEl.visible = false;
+                bylineEl._omitPermissionApplied = true;
+            }
+            if (!checked && bylineEl.visible === false) {
+                // do not auto-show; user controls visibility; leave as-is
+            }
+            renderCoverElementList();
+            if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+        }
+    }
+
+    function getExportQualityForFormat(format) {
+        const fmt = (format || '').toLowerCase();
+        if (fmt === 'jpeg-high') return 0.9;
+        if (fmt === 'jpeg-medium-high') return 0.8;
+        if (fmt === 'jpeg-medium') return 0.6;
+        return null; // PNG or default
+    }
+
     function toggleCoverElementList() {
         const block = document.getElementById('coverElementListRow');
         if (!block) return;
@@ -11715,10 +11794,16 @@
         if (!id) return;
         const el = coverBuilderState.elements.find(e => e.id === id);
         if (!el) return;
-        pushCoverHistory();
+        const idLower = (id || '').toLowerCase();
         const currentVisible = !((el.visible === false) || (el.visible === 'false') || (el.visible === 0) || (el.visible === '0'));
         const nextVisible = !currentVisible;
-        const idLower = (id || '').toLowerCase();
+
+        // Prevent hiding byline unless permission granted
+        if (idLower === 'byline' && nextVisible === false && !coverBuilderState.authorOmitBylinePermission) {
+            showInlineBylineWarning('Disabling a byline may be a copyright violation. Permission has not been granted to remove it.');
+            return false;
+        }
+        pushCoverHistory();
         const childrenByParent = new Map();
         (coverBuilderState.elements || []).forEach(e => {
             const p = (e.parentId || '').toLowerCase();
@@ -11759,6 +11844,67 @@
             target: evt?.target?.className
         });
         return toggleCoverElementVisibility(id, evt);
+    }
+
+    function showInlineBylineWarning(message) {
+        const existing = document.getElementById('bylinePermissionWarning');
+        if (existing) existing.remove();
+        const wrapper = document.createElement('div');
+        wrapper.id = 'bylinePermissionWarning';
+        wrapper.style.position = 'fixed';
+        wrapper.style.zIndex = '10000';
+        wrapper.style.top = '20%';
+        wrapper.style.left = '50%';
+        wrapper.style.transform = 'translateX(-50%)';
+        wrapper.style.maxWidth = '50vw';
+        wrapper.style.minWidth = '280px';
+        wrapper.style.background = '#fff9f0';
+        wrapper.style.color = '#8a5a00';
+        wrapper.style.border = '1px solid #f0c36d';
+        wrapper.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+        wrapper.style.borderRadius = '6px';
+        wrapper.style.padding = '14px 16px';
+        wrapper.style.fontSize = '14px';
+        wrapper.style.lineHeight = '1.4';
+        wrapper.style.display = 'flex';
+        wrapper.style.alignItems = 'flex-start';
+        wrapper.style.gap = '10px';
+
+        const icon = document.createElement('span');
+        icon.textContent = '⚠️';
+        icon.style.flexShrink = '0';
+        icon.style.fontSize = '16px';
+
+        const text = document.createElement('div');
+        text.textContent = message || '';
+
+        const closeBtn = document.createElement('button');
+        closeBtn.textContent = 'Close';
+        closeBtn.style.marginLeft = 'auto';
+        closeBtn.style.background = '#fff';
+        closeBtn.style.border = '1px solid #d8a534';
+        closeBtn.style.color = '#8a5a00';
+        closeBtn.style.borderRadius = '4px';
+        closeBtn.style.padding = '4px 10px';
+        closeBtn.style.cursor = 'pointer';
+        closeBtn.onclick = () => wrapper.remove();
+
+        wrapper.appendChild(icon);
+        wrapper.appendChild(text);
+        wrapper.appendChild(closeBtn);
+        document.body.appendChild(wrapper);
+    }
+
+    function isAuthorModeActive() {
+        return !!(window?.HOA_CONFIG?.session?.authorMode || window?.HOA_CONFIG?.session?.isAuthor || window?.HOA_CONFIG?.isAuthorMode || (typeof COVER_IS_AUTHOR_MODE !== 'undefined' && COVER_IS_AUTHOR_MODE));
+    }
+
+    function updateBylinePermissionVisibility() {
+        const show = isAuthorModeActive();
+        const modalWrap = document.getElementById('modal_authorOmitBylineWrap');
+        if (modalWrap) modalWrap.style.display = show ? 'flex' : 'none';
+        const inlineWrap = document.getElementById('yamlAuthorOmitBylineWrap');
+        if (inlineWrap) inlineWrap.style.display = show ? 'flex' : 'none';
     }
 
     function handleCoverLockClick(evt, id) {
@@ -13689,9 +13835,8 @@
             const stamp = `<!-- HOA-Kit cover edited ${new Date().toISOString()} elements=${elements.length} -->\n`;
             const mergedToSave = stamp + mergedSvg.replace(/^<\?xml[^>]*>\s*/i, '');
 
-            const baseName = (sourceUrl || currentCoverTemplate || '').split('/').pop() || 'cover';
-            const sanitizedBase = baseName.replace(/\.svg$/i, '') || 'cover';
-            const outputName = outputNameOverride || `${sanitizedBase}-edited.svg`;
+            const baseName = (sourceUrl || currentCoverTemplate || '').split('/').pop() || 'cover.svg';
+            const outputName = outputNameOverride || nextCoverCopyName(baseName);
 
             const resp = await fetch(COVER_SAVE_SVG_API, {
                 method: 'POST',
@@ -14301,6 +14446,18 @@
         sp.style.display = visible ? 'inline-block' : 'none';
     }
 
+    function nextCoverCopyName(rawName) {
+        const base = (rawName || 'cover').split('/').pop();
+        let stem = base.replace(/\.svg$/i, '').replace(/(-edited)+$/i, '').trim();
+        const m = stem.match(/ copy (\d+)$/i);
+        if (m) {
+            const n = parseInt(m[1], 10) || 1;
+            stem = stem.replace(/ copy (\d+)$/i, '');
+            return `${stem} copy ${n + 1}.svg`;
+        }
+        return `${stem} copy 2.svg`;
+    }
+
     async function composeCoverNow() {
         if (!currentCoverTemplate || !coverBuilderState.background || !coverBuilderState.background.dataUrl) {
             showAlert && showAlert({
@@ -14310,6 +14467,7 @@
             });
             return;
         }
+        updateBylinePermissionVisibility();
         setCoverComposeSpinner(true);
         const tplSourceUrl = (coverBuilderState.background && coverBuilderState.background.sourceUrl) || currentCoverTemplate;
         const tpl = parseCoverTemplateLocation(tplSourceUrl);
@@ -14338,7 +14496,8 @@
         }
 
         // Prompt for edited SVG name (avoid silent overwrite, keep local copy)
-        const defaultSaveName = `${(tpl.name || 'cover').replace(/\.svg$/i, '')}-edited.svg`;
+        // Preserve spaces; do not URL-encode for the save prompt
+        const defaultSaveName = nextCoverCopyName(decodeURIComponent(tpl.name || 'cover.svg'));
         const chosenName = await promptCoverSaveName(defaultSaveName, tpl.source);
         if (!chosenName) {
             setCoverComposeSpinner(false);
@@ -14382,6 +14541,11 @@
             return clone;
         });
 
+        const exportFormat = coverBuilderState.exportFormat || 'png-24';
+        const exportQuality = coverBuilderState.exportQuality != null ? coverBuilderState.exportQuality : getExportQualityForFormat(exportFormat);
+        const exportExt = exportFormat.startsWith('jpeg') ? 'jpg' : 'png';
+        const outputName = `cover_composed.${exportExt}`;
+
         // Build a merged SVG so server rasterization matches the on-screen preview
         const mergedSvg = await buildMergedSvg(coverBuilderState.background, coverBuilderState.elements, true);
         if (!mergedSvg) {
@@ -14398,7 +14562,9 @@
             template_source: tpl.source,
             template_name: tpl.name,
             elements: elementsForServer,
-            output_name: 'cover_composed.png',
+            output_name: outputName,
+            export_format: exportFormat,
+            export_quality: exportQuality,
             publication: publicationName,
             merged_svg: mergedSvg || null
         };
@@ -14478,6 +14644,8 @@
             // Store filesystem path only; avoid embedding bitmap data URI
             fullYamlObjectForModal.cover.output_png = '';
             fullYamlObjectForModal.cover.output_path = data.path;
+            fullYamlObjectForModal.cover.export_format = exportFormat;
+            fullYamlObjectForModal.cover.export_quality = exportQuality;
 
             // Persist edited SVG to user/author cover_templates so reloading uses the modified art
             const svgPersistResult = await persistCoverSvgIfNeeded(mergedSvg, tplSourceUrl, chosenName);
@@ -14626,14 +14794,14 @@
 
         const fileInput = document.createElement('input');
         fileInput.type = 'file';
-        fileInput.accept = 'application/pdf';
+        fileInput.accept = 'image/svg+xml,.svg';
         fileInput.onchange = async (e) => {
             const file = e.target.files[0];
             if (!file) return;
-            if (!file.name.toLowerCase().endsWith('.pdf')) {
+            if (!file.name.toLowerCase().endsWith('.svg')) {
                 showAlert && showAlert({
                     title: 'Cover Templates',
-                    message: 'Please select a PDF file (single page).',
+                    message: 'Please select an SVG file.',
                     type: 'warning'
                 });
                 return;
@@ -16695,10 +16863,14 @@
 
                 title="Author organization/company name">
         </div>
-        <div style="float:left; width: 100%; margin-right: 20px; clear:left;">
-            <label for="yamlAuthorPreview" class="yaml-label">Author Display Preview:</label>
+        <div style="float:left; width: 100%; margin-right: 20px; clear:left; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <label for="yamlAuthorPreview" class="yaml-label" style="margin:0;">Byline:</label>
+            <div id="yamlAuthorOmitBylineWrap" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <label for="yamlAuthorOmitBylinePermission" class="yaml-label" style="margin:0; font-weight:600;">Permission to omit byline:</label>
+                <input type="checkbox" id="yamlAuthorOmitBylinePermission" class="yaml-checkbox-input yaml-checkbox-enhanced" style="transform: scale(1.1)" title="IMPORTANT: By selecting this, you are giving permission for user to omit your byline from this publication. Note, this does prevent user from omitting it but will cause a warning to be displayed should they attempt to do so." onchange="handleAuthorOmitBylinePermissionChange(this.checked)">
+            </div>
             <input type="text" id="yamlAuthorPreview" class="yaml-input" readonly
-                style="background-color: #f5f5f5; color: #666; font-style: italic;"
+                style="flex:1; min-width:260px; background-color: #f5f5f5; color: #666; font-style: italic;"
                 data-toggle="tooltip"
                 data-placement="right"
 

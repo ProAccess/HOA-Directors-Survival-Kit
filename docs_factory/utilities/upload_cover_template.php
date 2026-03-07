@@ -1,6 +1,6 @@
 <?php
 // Dedicated cover template upload endpoint
-// Accepts a single PDF and stores it in the mode-appropriate cover_templates folder
+// Accepts a single SVG and stores it in the mode-appropriate cover_templates folder
 
 session_start();
 header('Content-Type: application/json');
@@ -53,29 +53,12 @@ if (!isset($_FILES['fileToUpload']) || $_FILES['fileToUpload']['error'] !== UPLO
 }
 
 $file = $_FILES['fileToUpload'];
-$origName = $file['name'] ?? 'upload.pdf';
+$origName = $file['name'] ?? 'upload.svg';
 $ext = strtolower(pathinfo($origName, PATHINFO_EXTENSION));
-if (!in_array($ext, ['pdf', 'svg'], true)) {
+if ($ext !== 'svg') {
     http_response_code(400);
-    echo json_encode(['success' => false, 'error' => 'Only PDF or SVG files are allowed']);
+    echo json_encode(['success' => false, 'error' => 'Only SVG files are allowed']);
     exit;
-}
-
-// Validate single-page for PDF if Imagick is available
-if ($ext === 'pdf' && class_exists('Imagick')) {
-    try {
-        $probe = new Imagick($file['tmp_name']);
-        $pageCount = $probe->getNumberImages();
-        $probe->clear();
-        $probe->destroy();
-        if ($pageCount > 1) {
-            http_response_code(400);
-            echo json_encode(['success' => false, 'error' => 'Please upload a single-page PDF']);
-            exit;
-        }
-    } catch (Exception $e) {
-        // If probing fails, continue; compose can reject later if needed
-    }
 }
 
 // Sanitize filename (ASCII only, remove dangerous chars)

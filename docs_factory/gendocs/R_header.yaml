@@ -90,6 +90,7 @@ author_suffix: ''
 author_position: ''
 author_organization: ''
 author_complete: ''
+author_omit_byline_permission: false
 toc_separate: false
 toc_float: true
 number_sections: false
