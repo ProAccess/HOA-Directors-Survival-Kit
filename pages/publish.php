@@ -367,7 +367,7 @@
     function ensureIsAuthorModeFunction() {
         if (typeof window.isAuthorModeActive !== 'function') {
             const fallbackBool = (typeof window.isAuthorModeActive === 'boolean') ? window.isAuthorModeActive : false;
-            window.isAuthorModeActive = function () {
+            window.isAuthorModeActive = function() {
                 const stored = (localStorage.getItem('isAuthorMode') || '').toLowerCase() === 'true';
                 return stored || fallbackBool;
             };
@@ -8361,7 +8361,7 @@
 
             // Keep in-memory YAML in sync so reopening the modal shows the saved cover/template
             fullYamlObjectForModal = yamlData;
-            const savedTpl = (yamlData.cover && (yamlData.cover.output_svg || yamlData.cover.template || yamlData.cover.template_source)) ||
+            const savedTpl = (yamlData.cover && (yamlData.cover.output_svg || coverUrlFromMeta(yamlData.cover))) ||
                 yamlData.cover_template || currentCoverTemplate || '';
             if (savedTpl) {
                 currentCoverTemplate = savedTpl;
@@ -8925,7 +8925,7 @@
                                 <input type="checkbox" id="modal_coverEnabled" style="transform: scale(1.1);" title="Include cover when generating output" onchange="handleCoverEnabledToggle(this.checked)">
                                 <label for="modal_coverEnabled" style="margin:0; font-weight:600; font-size:0.9em;">Include cover</label>
                             </div>
-                            <div id="modal_coverPreviewBox" style="width:116px; height:150px; border:1px solid #ccc; border-radius:4px; background:#f9f9f9; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative; font-size:12px; color:#666;">
+                            <div id="modal_coverPreviewBox" style="width:116px; height:150px; border:1px solid #ccc; border-radius:0; background:#f9f9f9; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative; font-size:12px; color:#666;">
                                 <span id="modal_coverPreviewEmpty">No cover selected</span>
                             </div>
                         </div>
@@ -9236,12 +9236,6 @@
             lastSavedCoverTemplate ||
             (coverBuilderState.savedSvgUrl || '')
         ).trim();
-        console.debug('Cover reload state', {
-            cover: yamlData.cover,
-            reconstructedTpl,
-            currentCoverTemplate,
-            lastSavedCoverTemplate
-        });
         if (!lastSavedCoverTemplate && currentCoverTemplate) {
             lastSavedCoverTemplate = currentCoverTemplate;
         }
@@ -9263,7 +9257,7 @@
         setCheckboxValue('modal_coverEnabled', coverEnabled);
         ensureIsAuthorModeFunction();
         setCoverCollapse(coverEnabled);
-        console.log('📘 Cover enabled (load):', coverEnabled);
+        // Keep collapse state in sync with saved flag
 
         if (fullYamlObjectForModal && fullYamlObjectForModal.cover) {
             // Ignore embedded bitmap payloads; only track stored path
@@ -10222,7 +10216,6 @@
             wrap.style.opacity = '1';
             wrap.style.maxHeight = wrap.scrollHeight + 'px';
             wrap.style.pointerEvents = 'auto';
-            console.log('📘 Cover collapse: open');
         } else {
             wrap.style.maxHeight = '0px';
             wrap.style.opacity = '0';
@@ -10231,7 +10224,6 @@
             setTimeout(() => {
                 wrap.style.display = 'none';
             }, 180);
-            console.log('📘 Cover collapse: closed');
         }
     }
 
@@ -10259,7 +10251,6 @@
 
     function handleCoverEnabledToggle(checked) {
         setCoverCollapse(checked);
-        console.log('📘 Cover enabled toggled:', checked);
     }
 
     function updateCoverTemplateStatusLabel() {
