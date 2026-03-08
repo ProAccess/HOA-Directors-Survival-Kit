@@ -363,6 +363,18 @@
         text: info.display_name
     }));
 
+    // Shared helper: ensure we have a function, even if another file set a boolean with this name
+    function ensureIsAuthorModeFunction() {
+        if (typeof window.isAuthorModeActive !== 'function') {
+            const fallbackBool = (typeof window.isAuthorModeActive === 'boolean') ? window.isAuthorModeActive : false;
+            window.isAuthorModeActive = function () {
+                const stored = (localStorage.getItem('isAuthorMode') || '').toLowerCase() === 'true';
+                return stored || fallbackBool;
+            };
+        }
+    }
+    ensureIsAuthorModeFunction();
+
     function addFormChangeListeners() {
         const formFields = [
             'yamlTitle', 'yamlSubtitle', 'yamlDescription', 'yamlAuthor', 'yamlAuthorPrefix', 'yamlAuthorSuffix',
@@ -8204,6 +8216,13 @@
                     // Poll until the dialog is dismissed
                     window._coverSaveChoice = null;
                     const poll = setInterval(() => {
+                        // Resolve as soon as a choice is set OR the dialog is fully closed
+                        if (window._coverSaveChoice) {
+                            clearInterval(poll);
+                            resolve(window._coverSaveChoice || 'cancel');
+                            delete window._coverSaveChoice;
+                            return;
+                        }
                         if (!document.getElementById('modal_dialog')) {
                             clearInterval(poll);
                             resolve(window._coverSaveChoice || 'cancel');
@@ -8342,8 +8361,12 @@
 
             // Keep in-memory YAML in sync so reopening the modal shows the saved cover/template
             fullYamlObjectForModal = yamlData;
-            currentCoverTemplate = yamlData.cover_template || currentCoverTemplate;
-            lastSavedCoverTemplate = currentCoverTemplate || lastSavedCoverTemplate;
+            const savedTpl = (yamlData.cover && (yamlData.cover.output_svg || yamlData.cover.template || yamlData.cover.template_source)) ||
+                yamlData.cover_template || currentCoverTemplate || '';
+            if (savedTpl) {
+                currentCoverTemplate = savedTpl;
+                lastSavedCoverTemplate = savedTpl;
+            }
             if (yamlData.cover) {
                 // Do not reload embedded bitmap data; rely on saved path if present
                 coverBuilderState.outputPng = '';
@@ -9202,15 +9225,23 @@
 
         // Cover template (stored separately, not a simple text field). Use last saved as fallback.
         // Prefer edited SVG if present, then template path. Never prefer output PNG (proof only).
+        const reconstructedTpl = coverUrlFromMeta(yamlData.cover || {});
         currentCoverTemplate = (
             (yamlData.cover && yamlData.cover.output_svg) ||
             yamlData.cover_output_svg ||
             yamlData.cover_template ||
+            reconstructedTpl ||
             (fullYamlObjectForModal && fullYamlObjectForModal.cover && fullYamlObjectForModal.cover.output_svg) ||
             (fullYamlObjectForModal && fullYamlObjectForModal.cover_template) ||
             lastSavedCoverTemplate ||
             (coverBuilderState.savedSvgUrl || '')
         ).trim();
+        console.debug('Cover reload state', {
+            cover: yamlData.cover,
+            reconstructedTpl,
+            currentCoverTemplate,
+            lastSavedCoverTemplate
+        });
         if (!lastSavedCoverTemplate && currentCoverTemplate) {
             lastSavedCoverTemplate = currentCoverTemplate;
         }
@@ -9228,8 +9259,9 @@
             return `${fileUtilsUrl}?action=getFile&assn_ID=${encodeURIComponent(userId || '')}&path=${encodeURIComponent(path)}`;
         };
 
-        const coverEnabled = (typeof parsedYaml.cover_enabled === 'boolean') ? parsedYaml.cover_enabled : (typeof parsedYaml.cover === 'boolean' ? parsedYaml.cover : true);
+        const coverEnabled = (typeof yamlData.cover_enabled === 'boolean') ? yamlData.cover_enabled : (typeof yamlData.cover === 'boolean' ? yamlData.cover : true);
         setCheckboxValue('modal_coverEnabled', coverEnabled);
+        ensureIsAuthorModeFunction();
         setCoverCollapse(coverEnabled);
         console.log('📘 Cover enabled (load):', coverEnabled);
 
@@ -10203,6 +10235,28 @@
         }
     }
 
+    function coverUrlFromMeta(cover) {
+        if (!cover) return '';
+        if (cover.output_svg) return cover.output_svg;
+        const name = cover.template || '';
+        const source = cover.template_source || '';
+        if (!name) return '';
+        // If template already looks like a path/URL and no source was provided, reuse it directly
+        if (!source && (name.includes('/') || name.startsWith('http') || name.endsWith('.svg'))) {
+            return name;
+        }
+        if (source === 'author' && COVER_SESSION_AUTHOR_ID) {
+            return `${COVER_AUTHOR_SEGMENT}${COVER_SESSION_AUTHOR_ID}/cover_templates/${name}`;
+        }
+        if (source === 'user' && COVER_SESSION_USER_ID) {
+            return `${COVER_USER_SEGMENT}${COVER_SESSION_USER_ID}/cover_templates/${name}`;
+        }
+        if (source === 'shared') {
+            return `${COVER_TEMPLATES_BASE_URL}${name}`;
+        }
+        return '';
+    }
+
     function handleCoverEnabledToggle(checked) {
         setCoverCollapse(checked);
         console.log('📘 Cover enabled toggled:', checked);
@@ -10214,10 +10268,13 @@
         const previewBox = document.getElementById('modal_coverPreviewBox');
         const previewEmpty = document.getElementById('modal_coverPreviewEmpty');
         if (!bar || !nameEl) return;
-        // Prefer the most authoritative saved value: YAML cover.output_svg -> cover_template -> in-memory pointers
+        // Prefer the most authoritative saved value: YAML cover.output_svg -> reconstructed from template/source -> cover_template -> in-memory pointers
         const yamlCover = (fullYamlObjectForModal && fullYamlObjectForModal.cover) ? fullYamlObjectForModal.cover : null;
-        const tpl = (yamlCover && (yamlCover.output_svg || yamlCover.template || yamlCover.template_source)) ||
-            currentCoverTemplate || lastSavedCoverTemplate || '';
+        const metaUrl = coverUrlFromMeta(yamlCover);
+        const tpl = metaUrl ||
+            currentCoverTemplate ||
+            lastSavedCoverTemplate ||
+            (fullYamlObjectForModal && fullYamlObjectForModal.cover_template) || '';
         if (tpl) {
             // Extract filename from URL, strip cache-buster and decode %20
             const filename = tpl.split('?')[0].split('/').pop();
@@ -11952,6 +12009,7 @@
     }
 
     function updateBylinePermissionVisibility() {
+        ensureIsAuthorModeFunction();
         const show = isAuthorModeActive();
         const modalWrap = document.getElementById('modal_authorOmitBylineWrap');
         if (modalWrap) modalWrap.style.display = show ? 'flex' : 'none';

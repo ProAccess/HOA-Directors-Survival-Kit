@@ -1349,6 +1349,23 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             };
         }
 
+        // Fallback helpers used by publish cover workflows (shared global scope)
+        if (typeof isAuthorModeActive !== 'function') {
+            function isAuthorModeActive() {
+                return !!(window?.HOA_CONFIG?.session?.authorMode || window?.HOA_CONFIG?.session?.isAuthor || window?.HOA_CONFIG?.isAuthorMode || isAuthorMode());
+            }
+        }
+
+        if (typeof updateBylinePermissionVisibility !== 'function') {
+            function updateBylinePermissionVisibility() {
+                const show = isAuthorModeActive();
+                const modalWrap = document.getElementById('modal_authorOmitBylineWrap');
+                if (modalWrap) modalWrap.style.display = show ? 'flex' : 'none';
+                const inlineWrap = document.getElementById('yamlAuthorOmitBylineWrap');
+                if (inlineWrap) inlineWrap.style.display = show ? 'flex' : 'none';
+            }
+        }
+
         /**
          * Programmatically activate Author Mode (used by restoration flows)
          */
