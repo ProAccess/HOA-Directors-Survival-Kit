@@ -141,16 +141,24 @@ if ($mergedSvg) {
     }
 }
 
-// Resolve output directory (images-md) based on mode and current publication
-// Prefer writing inside the current document/template images-md folder; fallback to legacy root images-md
+// Resolve output directories
+// Primary: document/template-specific cover folder (preferred for Save Cover)
+// Secondary: publication images-md (legacy)
+// Tertiary: root images-md (legacy fallback)
 $outputDir = null;
 $outputUrlBase = null;
+$coverDir = null;
+$coverUrlBase = null;
 $safePub = $publication ? basename($publication) : null;
 
 if ($safePub && $isAuthorMode && $authorId) {
+    $coverDir = rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/' . $templates_area_segment . $safePub . '/cover/';
+    $coverUrlBase = $url_base . $authorfiles_segment . $authorId . '/' . $templates_area_segment . $safePub . '/cover/';
     $outputDir = rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/' . $templates_area_segment . $safePub . '/images-md/';
     $outputUrlBase = $url_base . $authorfiles_segment . $authorId . '/' . $templates_area_segment . $safePub . '/images-md/';
 } elseif ($safePub && !$isAuthorMode && $userId) {
+    $coverDir = rtrim($path_userfiles, '/\\') . '/' . $userId . '/' . $documents_area_segment . $safePub . '/cover/';
+    $coverUrlBase = $url_base . $userfiles_segment . $userId . '/' . $documents_area_segment . $safePub . '/cover/';
     $outputDir = rtrim($path_userfiles, '/\\') . '/' . $userId . '/' . $documents_area_segment . $safePub . '/images-md/';
     $outputUrlBase = $url_base . $userfiles_segment . $userId . '/' . $documents_area_segment . $safePub . '/images-md/';
 }
@@ -170,10 +178,14 @@ if (!$outputDir || !$outputUrlBase) {
     }
 }
 
-if (!is_dir($outputDir) && !mkdir($outputDir, 0777, true)) {
-    http_response_code(500);
-    echo json_encode(['success' => false, 'error' => 'Unable to create images-md output folder']);
-    exit;
+// Create folders up front so both bitmap and SVG saves succeed
+$dirsToEnsure = array_filter([$outputDir, $coverDir]);
+foreach ($dirsToEnsure as $dirToMake) {
+    if (!is_dir($dirToMake) && !mkdir($dirToMake, 0777, true)) {
+        http_response_code(500);
+        echo json_encode(['success' => false, 'error' => 'Unable to create output folder: ' . $dirToMake]);
+        exit;
+    }
 }
 
 // Helper: resolve a usable font path, with fallbacks to common system fonts
@@ -654,13 +666,29 @@ try {
     $img->setImageUnits(Imagick::RESOLUTION_PIXELSPERINCH);
     $img->resizeImage($targetWidth, $targetHeight, Imagick::FILTER_LANCZOS, 1);
 
-    $outPath = rtrim($outputDir, '/\\') . '/' . basename($outputName);
-    $outUrl = $outputUrlBase . rawurlencode(basename($outputName));
+    $outPath = rtrim(($coverDir ?: $outputDir), '/\\') . '/' . basename($outputName);
+    $outUrl = ($coverUrlBase ?: $outputUrlBase) . rawurlencode(basename($outputName));
     $imgWidth = $img->getImageWidth();
     $imgHeight = $img->getImageHeight();
 
     error_log('[compose_cover] write start format=' . $img->getImageFormat() . ' quality=' . ($exportQuality !== null ? $exportQuality : 'null') . ' out=' . $outPath . ' export_format=' . $exportFormat);
     $img->writeImage($outPath);
+    error_log('[compose_cover] wrote bitmap ' . $outPath . ' (' . $imgWidth . 'x' . $imgHeight . ')');
+    $svgUrl = null;
+    $svgPath = null;
+    // Persist merged SVG alongside the bitmap when an SVG payload is provided
+    if ($mergedSvg) {
+        $svgName = preg_replace('/\.(png|jpg|jpeg)$/i', '', basename($outputName)) . '.svg';
+        $svgDir = $coverDir ?: $outputDir;
+        $svgUrlBaseFinal = $coverUrlBase ?: $outputUrlBase;
+        $svgPathCandidate = rtrim($svgDir, '/\\') . '/' . $svgName;
+        $written = file_put_contents($svgPathCandidate, $mergedSvg);
+        error_log('[compose_cover] write mergedSvg ' . $svgPathCandidate . ' bytes=' . ($written !== false ? $written : 'false'));
+        if ($written !== false) {
+            $svgPath = $svgPathCandidate;
+            $svgUrl = $svgUrlBaseFinal . rawurlencode($svgName);
+        }
+    }
     $img->clear();
     $img->destroy();
 
@@ -670,6 +698,10 @@ try {
         'path' => $outPath,
         'width' => $imgWidth,
         'height' => $imgHeight,
+        'svg' => $svgUrl,
+        'svg_path' => $svgPath,
+        'cover_url_base' => $coverUrlBase,
+        'cover_path' => $coverDir,
         'can_write_global' => $canWriteGlobal
     ]);
     exit;

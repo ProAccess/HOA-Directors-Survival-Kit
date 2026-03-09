@@ -816,7 +816,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 title: alertTitle,
                 dialogMsg: alertContent,
                 modal: true,
-                width: alertWidth || 'auto',
+                width: alertWidth || '60vw',
                 buttons: [{
                     text: 'OK',
                     class: 'btn btn-primary',
@@ -825,6 +825,15 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             };
 
             showDialog(alertOptions);
+
+            // Tag the newest modal as an alert so closeAlertDialog only removes the alert layer
+            setTimeout(() => {
+                const modals = document.querySelectorAll('.modal');
+                const newest = modals[modals.length - 1];
+                if (newest) {
+                    newest.setAttribute('data-alert-dialog', 'true');
+                }
+            }, 0);
 
             // NO auto-dismiss for any alert type - user must click OK
         }
@@ -842,44 +851,34 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 console.log(`Dialog ${index}:`, dialog.id, dialog.className);
             });
 
-            // Remove ALL modal dialogs (in case there are duplicates)
-            const modalDialogs = document.querySelectorAll('.modal');
-            if (modalDialogs.length > 0) {
-                console.log(`Removing ${modalDialogs.length} modal dialog(s)`);
-                modalDialogs.forEach(dialog => dialog.remove());
+            // Prefer to close only alert-tagged dialogs to avoid dismissing parent dialogs
+            const alertDialogs = document.querySelectorAll('.modal[data-alert-dialog="true"]');
+            if (alertDialogs.length > 0) {
+                const target = alertDialogs[alertDialogs.length - 1];
+                console.log('Removing alert dialog only');
+                target.remove();
 
-                // Check again after removal
-                const remainingDialogs = document.querySelectorAll('.modal, .non-modal-dialog');
-                console.log('Remaining dialogs after removal:', remainingDialogs.length);
-                remainingDialogs.forEach((dialog, index) => {
-                    console.log(`Remaining dialog ${index}:`, dialog.id, dialog.className);
-                });
-
-                if (remainingDialogs.length === 0) {
+                // Clean overlay/scrolling only if no other modals remain
+                const remainingModals = document.querySelectorAll('.modal');
+                if (remainingModals.length === 0) {
                     const overlay = document.getElementById('modalOverlay');
                     if (overlay) {
                         overlay.style.display = 'none';
                         console.log('Hidden modalOverlay');
                     }
 
-                    // Restore body scrolling when all modals are closed
                     document.body.style.overflow = '';
-
-                    // Remove Bootstrap modal-open class if present
                     document.body.classList.remove('modal-open');
-
-                    // Clean up any lingering modal backdrops
-                    const backdrops = document.querySelectorAll('.modal-backdrop');
-                    backdrops.forEach(backdrop => backdrop.remove());
-
+                    document.querySelectorAll('.modal-backdrop').forEach(backdrop => backdrop.remove());
                     console.log('Restored body scrolling and cleaned up Bootstrap artifacts');
                 }
-            } else {
-                console.error('No modal dialogs found, falling back to closeDialog');
-                // Fallback to regular closeDialog
-                if (typeof closeDialog === 'function') {
-                    closeDialog();
-                }
+                return;
+            }
+
+            // Fallback to legacy behavior when no alert dialog is found
+            console.error('No alert dialogs found, falling back to closeDialog');
+            if (typeof closeDialog === 'function') {
+                closeDialog();
             }
         };
 

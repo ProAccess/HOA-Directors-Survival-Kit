@@ -8235,7 +8235,9 @@
                     // Derive base filename from the existing URL, strip any prior "-edited" suffix
                     const rawBase = existingUrl.split('?')[0].split('/').pop() || 'cover.svg';
                     const overwriteName = rawBase; // keep same name when overwriting
-                    svgPersistResult = await persistCoverSvgIfNeeded(null, null, overwriteName);
+                    svgPersistResult = await persistCoverSvgIfNeeded(null, null, overwriteName, {
+                        forceOverwrite: true
+                    });
                 } else if (choice === 'new') {
                     // Default naming adds a timestamp/edited suffix
                     svgPersistResult = await persistCoverSvgIfNeeded();
@@ -8292,10 +8294,12 @@
             }
 
             if (coverBuilderState.outputPng || svgPersistResult || hasElements || coverBuilderState.photoHref || coverBuilderState.photoLocalPath) {
-                // Do not embed composed bitmap into YAML; persist only path
-                if (yamlData.cover && 'output_png' in yamlData.cover) delete yamlData.cover.output_png;
+                // Persist composed assets for this document
                 if (coverBuilderState.outputPath) {
                     yamlData.cover.output_path = coverBuilderState.outputPath || yamlData.cover.output_path || '';
+                }
+                if (coverBuilderState.outputPng) {
+                    yamlData.cover.output_png = coverBuilderState.outputPng;
                 }
                 if (svgPersistResult && svgPersistResult.url) {
                     yamlData.cover.output_svg = svgPersistResult.url;
@@ -8361,7 +8365,7 @@
 
             // Keep in-memory YAML in sync so reopening the modal shows the saved cover/template
             fullYamlObjectForModal = yamlData;
-            const savedTpl = (yamlData.cover && (yamlData.cover.output_svg || coverUrlFromMeta(yamlData.cover))) ||
+            const savedTpl = (yamlData.cover && (yamlData.cover.output_svg || yamlData.cover.template || yamlData.cover.template_source)) ||
                 yamlData.cover_template || currentCoverTemplate || '';
             if (savedTpl) {
                 currentCoverTemplate = savedTpl;
@@ -8417,6 +8421,7 @@
         photoHref: '',
         photoLocalPath: '',
         photoId: '',
+        photoSwapCache: null,
         exportFormat: 'png-24',
         exportQuality: null,
         authorOmitBylinePermission: false,
@@ -8925,7 +8930,7 @@
                                 <input type="checkbox" id="modal_coverEnabled" style="transform: scale(1.1);" title="Include cover when generating output" onchange="handleCoverEnabledToggle(this.checked)">
                                 <label for="modal_coverEnabled" style="margin:0; font-weight:600; font-size:0.9em;">Include cover</label>
                             </div>
-                            <div id="modal_coverPreviewBox" style="width:116px; height:150px; border:1px solid #ccc; border-radius:0; background:#f9f9f9; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative; font-size:12px; color:#666;">
+                            <div id="modal_coverPreviewBox" style="width:116px; height:150px; border:1px solid #ccc; border-radius:4px; background:#f9f9f9; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative; font-size:12px; color:#666;">
                                 <span id="modal_coverPreviewEmpty">No cover selected</span>
                             </div>
                         </div>
@@ -8936,7 +8941,7 @@
                                 <button id="modal_coverTemplateBtn" class="dialog-button" style="flex: 0 0 auto; padding:5px 10px; font-size:14px; min-width:120px;"
                                         onclick="openCoverTemplateBrowser()"
                                         title="Choose a PDF cover template (single-page)">
-                                    Select Cover Template
+                                    Select Cover
                                 </button>
                                 <button id="modal_coverTemplateClear" class="dialog-button" style="flex: 0 0 auto; padding:5px 10px; font-size:14px;"
                                         onclick="clearCoverTemplateSelection()"
@@ -9109,7 +9114,8 @@
                                             </select>
                                         </div>
                                         <img id="coverComposeSpinner" src="<?php echo $url_path_kit_images; ?>processing.gif" alt="Processing" style="display:none; width:27px; height:27px;" />
-                                        <button class="dialog-button" onclick="composeCoverNow()">Apply & Save Cover</button>
+                                        <button class="dialog-button" title="Save as template that can be used to create similar covers for your other documents." onclick="saveCoverAsTemplate()">Save as Template</button>
+                                        <button class="dialog-button" title="Save your changes for this document cover." onclick="composeCoverNow()">Save Cover</button>
                                     </div>
                                 </div>
                             </div>
@@ -9260,8 +9266,7 @@
         // Keep collapse state in sync with saved flag
 
         if (fullYamlObjectForModal && fullYamlObjectForModal.cover) {
-            // Ignore embedded bitmap payloads; only track stored path
-            coverBuilderState.outputPng = '';
+            coverBuilderState.outputPng = fullYamlObjectForModal.cover.output_png || '';
             coverBuilderState.outputPath = fullYamlObjectForModal.cover.output_path || '';
             const storedPath = fullYamlObjectForModal.cover.photo_path || fullYamlObjectForModal.cover.photo_href || fullYamlObjectForModal.cover.photo_local_path || '';
             coverBuilderState.photoLocalPath = storedPath || '';
@@ -9882,6 +9887,7 @@
         coverTemplateSource = tplInfo.source;
         const skipTransformsForLocal = coverTemplateSource === 'author' || coverTemplateSource === 'user';
         coverColorsAdjusted = false;
+        coverBuilderState.photoSwapCache = null;
         if (bg && Array.isArray(bg.fontFamilies)) {
             coverBuilderState.fontFamilies = bg.fontFamilies;
             populateFontFamilyOptions(bg.fontFamilies);
@@ -9966,6 +9972,27 @@
             await applyCoverTextFromDialog();
             await maybeApplyAccentPaletteToElements();
         }
+
+        // Ensure photo frame is hydrated immediately after load so later clicks don't trigger a rebuild that can nudge the background
+        if (!coverBuilderState.photoFrame && bg && bg.svgDoc) {
+            const hydratedFrame = hydratePhotoFrameFromSvg();
+            if (hydratedFrame) {
+                coverBuilderState.photoFrame = hydratedFrame;
+                const proxyInit = coverBuilderState.elements.find(e => e.isBackgroundProxy);
+                if (proxyInit) {
+                    proxyInit.x = hydratedFrame.x;
+                    proxyInit.y = hydratedFrame.y;
+                    proxyInit.width = hydratedFrame.width;
+                    proxyInit.height = hydratedFrame.height;
+                    proxyInit.baseWidth = hydratedFrame.intrinsicWidth || hydratedFrame.width;
+                    proxyInit.baseHeight = hydratedFrame.intrinsicHeight || hydratedFrame.height;
+                    // If the template image has an href and we haven't captured it yet, keep it
+                    if (!coverBuilderState.photoHref) {
+                        coverBuilderState.photoHref = proxyInit.imagePath || coverBuilderState.photoLocalPath || '';
+                    }
+                }
+            }
+        }
         // Reapply persisted photo swap if available and file exists
         if ((coverBuilderState.photoHref || coverBuilderState.photoLocalPath) && coverBuilderState.background) {
             const persistedHref = coverBuilderState.photoHref || coverBuilderState.photoLocalPath;
@@ -9975,7 +10002,7 @@
                     credentials: 'same-origin'
                 });
                 if (resp.ok) {
-                    coverRebuildBackgroundSvg(persistedHref, null);
+                    coverRebuildBackgroundSvg(persistedHref, null, 'persisted-photo-swap');
                 } else if (window?.HOA_CONFIG?.debug) {
                     console.debug('persisted photo missing, skipping swap', {
                         href: persistedHref,
@@ -10045,10 +10072,19 @@
             const resp = await fetch(COVER_TEMPLATES_API, {
                 credentials: 'same-origin'
             });
+            if (window?.HOA_CONFIG?.debug) {
+                console.debug('cover template browser fetch', {
+                    status: resp.status
+                });
+            }
             if (!resp.ok) {
                 throw new Error(`HTTP ${resp.status} while loading cover templates`);
             }
             const data = await resp.json();
+
+            if (window?.HOA_CONFIG?.debug) {
+                console.debug('cover template browser data', data);
+            }
 
             if (!data.success) {
                 throw new Error(data.error || 'Unable to load cover templates');
@@ -10057,7 +10093,191 @@
             const groups = Array.isArray(data.groups) ? data.groups : [];
             const canWriteGlobal = !!data.can_write_global;
 
-            const sections = groups.map(group => {
+            // Build doc-specific cover cards solely from the cover folder (single source of truth)
+            let docCoverUrls = [];
+            const pushDocCover = (u) => {
+                if (!u) return;
+                const clean = (u || '').trim();
+                if (!clean) return;
+                if (!docCoverUrls.includes(clean)) docCoverUrls.push(clean);
+            };
+
+            // Also enumerate the cover folder (author/user) to include any saved assets for this doc
+            const deriveCoverFolderPath = () => {
+                // Prefer explicit saved path unless it points to cover_templates (keep doc covers separate)
+                const pathFromSaved = (coverBuilderState?.savedSvgPath || '').toString();
+                if (pathFromSaved.includes('/') && !/cover_templates\//i.test(pathFromSaved)) {
+                    return pathFromSaved.replace(/[^/]+$/, '');
+                }
+
+                // Build from current publication selection; file_functions expects pathFile relative to templates/ base
+                const sel = getLastPublicationSelection();
+                const pubName = sel?.publicationName;
+                if (pubName) {
+                    return `${pubName}/cover/`;
+                }
+
+                // Fallback: infer from URL only if it is a doc cover (not cover_templates)
+                const url = coverBuilderState?.savedSvgUrl || fullYamlObjectForModal?.cover?.template || '';
+                if (!url) return null;
+                try {
+                    const u = new URL(url, window.location.origin);
+                    const pathname = (u.pathname || '').replace(/\/+$/, '');
+                    if (/cover_templates\//i.test(pathname)) return null;
+                    // Expect .../templates/<Pub>/cover/<file>
+                    return pathname.replace(/[^/]+$/, '').replace(/^.*templates\//, '').replace(/[^/]+$/, '');
+                } catch (_e) {
+                    return null;
+                }
+            };
+
+            const coverFolderPath = deriveCoverFolderPath();
+            if (coverFolderPath) {
+                try {
+                    const assn = COVER_IS_AUTHOR_MODE ? (COVER_SESSION_AUTHOR_ID || '') : (COVER_SESSION_USER_ID || '');
+                    const fd = new FormData();
+                    fd.append('action', 'getFileList');
+                    fd.append('assn_ID', assn);
+                    fd.append('pathFile', coverFolderPath.replace(/^docs_factory\//, '')); // pathFile expects relative within templates/
+                    const listResp = await fetch('/docs_factory/utilities/file_functions.php', {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                        body: fd
+                    });
+                    if (listResp.ok) {
+                        const list = await listResp.json();
+                        const files = Array.isArray(list.files) ? list.files : [];
+                        if (window?.HOA_CONFIG?.debug) {
+                            console.debug('cover folder listing', {
+                                coverFolderPath,
+                                files
+                            });
+                        }
+                        files.forEach(f => {
+                            const nm = (f.name || '').toLowerCase();
+                            if (!nm || !nm.endsWith('.svg')) return; // only allow SVG as editable covers
+                            const relPath = `${coverFolderPath.replace(/^docs_factory\//, '')}${f.name}`;
+                            const served = `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(assn)}&path=${encodeURIComponent(relPath)}`;
+                            pushDocCover(served);
+                        });
+                    }
+                } catch (_e) {
+                    // ignore folder listing failures
+                }
+            }
+
+            const looksLikeCoverAsset = (url) => {
+                if (!url) return false;
+                const stem = (url.split('?')[0] || '').toLowerCase();
+                return stem.endsWith('.svg') || stem.endsWith('.png') || stem.endsWith('.jpg') || stem.endsWith('.jpeg');
+            };
+
+            const validateDocCoverUrls = async (urls) => {
+                const results = [];
+                const isDocScoped = (url) => {
+                    if (!url) return false;
+                    try {
+                        const u = new URL(url, window.location.origin);
+                        const low = u.toString().toLowerCase();
+                        if (COVER_TEMPLATES_BASE_URL && low.startsWith(COVER_TEMPLATES_BASE_URL.toLowerCase())) return false; // exclude global from doc section
+                        if (low.includes('/authorfiles/') || low.includes('/userfiles/')) return true;
+                        const qPath = (u.searchParams.get('path') || '').toLowerCase();
+                        if (qPath.includes('authorfiles/') || qPath.includes('userfiles/')) return true;
+                        // Allow file_utils-served templates/<publication>/cover/ assets
+                        if (qPath.includes('templates/') && qPath.includes('/cover/')) return true;
+                    } catch (_e) {}
+                    return false;
+                };
+                for (const raw of urls) {
+                    if (!looksLikeCoverAsset(raw)) continue;
+                    const served = toServedCoverUrl(raw) || raw;
+                    if (!isDocScoped(served)) continue; // doc section should only show local (author/user) assets
+                    const safeName = (raw.split('?')[0].split('/').pop() || 'Cover').replace(/\"/g, '&quot;');
+                    const isSvg = safeName.toLowerCase().endsWith('.svg');
+                    const objType = isSvg ? 'image/svg+xml' : 'image/png';
+                    try {
+                        const resp = await fetch(served, {
+                            method: 'GET',
+                            cache: 'no-store'
+                        });
+                        if (!resp || !resp.ok) continue;
+                        const ct = (resp.headers.get('Content-Type') || '').toLowerCase();
+                        if (!(ct.includes('image') || ct.includes('svg'))) continue;
+                        const blob = await resp.blob();
+                        if (!blob || !blob.size) continue;
+                        results.push({
+                            served,
+                            safeName,
+                            objType
+                        });
+                    } catch (_e) {
+                        continue;
+                    }
+                }
+                return results;
+            };
+
+            // Trust folder listing as source of truth; build doc covers directly from listed files
+            const docCoversFromListing = docCoverUrls.map(url => {
+                let nameFromUrl = (url.split('?')[0] || '').split('/').pop() || 'Cover';
+                // If served via file_functions, derive name from path query
+                try {
+                    const u = new URL(url, window.location.origin);
+                    const qPath = u.searchParams.get('path');
+                    if (qPath) {
+                        const tail = qPath.split('/').pop();
+                        if (tail) nameFromUrl = tail;
+                    }
+                } catch (_e) {}
+                const lower = nameFromUrl.toLowerCase();
+                if (!lower.endsWith('.svg')) return null; // only SVG eligible for editor
+                const safeName = nameFromUrl.replace(/"/g, '&quot;');
+                const objType = 'image/svg+xml';
+                return {
+                    served: url,
+                    safeName,
+                    objType
+                };
+            }).filter(Boolean);
+
+            // Also run validation in debug mode for visibility, but prefer listing-based covers
+            let validDocCovers = docCoversFromListing;
+            if (window?.HOA_CONFIG?.debug) {
+                const validated = await validateDocCoverUrls(docCoverUrls);
+                console.debug('cover template browser validDocCovers (validated)', validated);
+            }
+
+            const docCovers = validDocCovers.map(({
+                served,
+                safeName,
+                objType
+            }) => {
+                return `
+                    <div style="position:relative; border:1px solid #ddd; border-radius:6px; padding:10px; background:#fafafa; display:flex; flex-direction:column; gap:8px; cursor:pointer;" data-url="${served}" data-name="${safeName}" data-source="doc" onclick="selectCoverTemplateFromCard(this)">
+                        <div style="font-weight:600; font-size:0.8em; color:#333;">${safeName}</div>
+                        <div style="width:100%; height:320px; border:1px solid #ccc; border-radius:4px; overflow:hidden; background:#fff; display:flex; align-items:center; justify-content:center;">
+                            <object data="${served}" type="${objType}" style="width:100%; height:100%; border:0; pointer-events:none;" aria-label="${safeName} preview"><div style="color:#888; text-align:center; padding:20px;">Preview not available</div></object>
+                        </div>
+                    </div>
+                `;
+            });
+
+            const prettyDocName = (() => {
+                const sel = getLastPublicationSelection();
+                const pubName = sel?.publicationName || 'this document';
+                // Prefer the folder name with underscores replaced by spaces
+                const humanName = pubName.replace(/_/g, ' ').trim();
+                return humanName || 'this document';
+            })();
+
+            const docSection = `
+                <div style="margin-bottom:12px;">
+                    <div style="font-weight:600; margin-bottom:6px; font-size:0.85em;">Cover(s) for ${prettyDocName}</div>
+                    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:12px;">${docCovers.join('') || '<div style="padding:12px; color:#666; font-size:0.85em;">No saved covers yet.</div>'}</div>
+                </div>
+            `;
+
+            const sections = docSection + groups.map(group => {
                 // Only allow SVG templates to be selectable
                 const templates = (Array.isArray(group.templates) ? group.templates : []).filter(t => (t.name || '').toLowerCase().endsWith('.svg'));
                 const cards = templates.map(t => {
@@ -10089,7 +10309,7 @@
                 }).join('');
 
                 const emptyState = `
-                    <div style="padding:12px; color:#666;">
+                    <div style="padding:12px; color:#666; font-size:0.85em;">
                         No edited templates saved yet.
                     </div>`;
 
@@ -10105,7 +10325,7 @@
 
             container.innerHTML = `
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
-                    <div style="font-weight:600;">Select Cover Template</div>
+                    <div style="font-weight:600;">Select Cover</div>
                     <div style="display:flex; gap:6px; flex-wrap:wrap;">
                         <button class="btn btn-primary btn-sm" onclick="uploadCoverTemplate()">Upload new template (SVG)</button>
                         ${canWriteGlobal ? '<button class="btn btn-outline-primary btn-sm" onclick="uploadCoverTemplate(true)">Save to Global Covers</button>' : ''}
@@ -10140,6 +10360,7 @@
                 coverBuilderState.savedSvgUrl = '';
                 coverBuilderState.savedSvgPath = '';
                 coverBuilderState.background = null;
+                coverBuilderState.photoSwapCache = null;
                 coverBuilderState.dirty = false; // fresh template selection — not dirty until user edits
 
                 updateCoverTemplatePreview();
@@ -10167,7 +10388,7 @@
             // Show inline error with upload option, keeping the main dialog intact
             container.innerHTML = `
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                    <div style="font-weight:600;">Select Cover Template</div>
+                    <div style="font-weight:600;">Select Cover</div>
                     <button class="btn btn-light btn-sm" onclick="hideCoverTemplateBrowser()">Close</button>
                 </div>
                 <div style="padding:12px; color:#b00; border:1px solid #e0b4b4; border-radius:6px; background:#fff8f8; margin-bottom:8px;">
@@ -10211,14 +10432,26 @@
     function setCoverCollapse(open) {
         const wrap = document.getElementById('modal_coverCollapse');
         if (!wrap) return;
+        if (wrap._coverCollapseTimer) {
+            clearTimeout(wrap._coverCollapseTimer);
+            wrap._coverCollapseTimer = null;
+        }
         if (open) {
             wrap.style.display = 'block';
             wrap.style.opacity = '1';
             wrap.style.maxHeight = wrap.scrollHeight + 'px';
+            wrap.style.overflowY = 'auto';
+            wrap.style.overflowX = 'visible';
             wrap.style.pointerEvents = 'auto';
+            // Drop the height clamp after the expand animation so late-rendered controls stay reachable
+            wrap._coverCollapseTimer = setTimeout(() => {
+                wrap.style.maxHeight = 'none';
+            }, 220);
         } else {
             wrap.style.maxHeight = '0px';
             wrap.style.opacity = '0';
+            wrap.style.overflowY = 'hidden';
+            wrap.style.overflowX = 'hidden';
             wrap.style.pointerEvents = 'none';
             // Use a short timeout to avoid flicker before hiding
             setTimeout(() => {
@@ -10259,24 +10492,87 @@
         const previewBox = document.getElementById('modal_coverPreviewBox');
         const previewEmpty = document.getElementById('modal_coverPreviewEmpty');
         if (!bar || !nameEl) return;
-        // Prefer the most authoritative saved value: YAML cover.output_svg -> reconstructed from template/source -> cover_template -> in-memory pointers
+        // Prefer most recent doc-specific cover (stored in the cover folder), not templates
         const yamlCover = (fullYamlObjectForModal && fullYamlObjectForModal.cover) ? fullYamlObjectForModal.cover : null;
-        const metaUrl = coverUrlFromMeta(yamlCover);
-        const tpl = metaUrl ||
-            currentCoverTemplate ||
-            lastSavedCoverTemplate ||
-            (fullYamlObjectForModal && fullYamlObjectForModal.cover_template) || '';
-        if (tpl) {
-            // Extract filename from URL, strip cache-buster and decode %20
-            const filename = tpl.split('?')[0].split('/').pop();
+        const isDocCover = (url) => {
+            if (!url) return false;
+            try {
+                const u = new URL(url, window.location.origin);
+                const pathLow = (u.pathname || '').toLowerCase();
+                const qPathLow = (u.searchParams.get('path') || '').toLowerCase();
+                const hitPath = pathLow.includes('/cover/') && (pathLow.includes('authorfiles/') || pathLow.includes('userfiles/'));
+                const hitQuery = qPathLow.includes('/cover/') && (qPathLow.includes('authorfiles/') || qPathLow.includes('userfiles/'));
+                return hitPath || hitQuery;
+            } catch (_e) {
+                return false;
+            }
+        };
+
+        const docCandidates = [];
+        const templateCandidates = [];
+        const pushCandidate = (url) => {
+            if (!url) return;
+            if (isDocCover(url)) docCandidates.push(url);
+            else templateCandidates.push(url);
+        };
+        [coverBuilderState.outputPng, coverBuilderState.savedSvgUrl, yamlCover?.output_png, yamlCover?.output_svg].forEach(pushCandidate);
+
+        // Fall back to the selected template if no document-specific cover exists yet
+        const templateUrl = coverUrlFromMeta(yamlCover) || currentCoverTemplate || lastSavedCoverTemplate || (fullYamlObjectForModal?.cover_template || '');
+        if (templateUrl) templateCandidates.push(templateUrl);
+
+        const previewSrc = docCandidates.find(Boolean) || templateCandidates.find(Boolean) || '';
+        const previewUrl = previewSrc ? toServedCoverUrl(previewSrc) : '';
+
+        if (window?.HOA_CONFIG?.debug) {
+            console.debug('cover status preview', { previewSrc, previewUrl, coverPreviewCleared, currentCoverTemplate, lastSavedCoverTemplate });
+        }
+
+        const guessObjType = (url) => {
+            const lower = (url || '').split('?')[0].toLowerCase();
+            if (lower.endsWith('.svg')) return 'image/svg+xml';
+            if (lower.endsWith('.png')) return 'image/png';
+            if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) return 'image/jpeg';
+            if (lower.endsWith('.pdf')) return 'application/pdf';
+            return 'image/svg+xml';
+        };
+
+        if (previewUrl) {
+            let filename = (previewUrl || '').split('?')[0].split('/').pop();
+            // If served via file_utils, derive name from path query to avoid "file_functions.php"
+            try {
+                const u = new URL(previewUrl, window.location.origin);
+                const qPath = u.searchParams.get('path');
+                if (qPath) {
+                    const tail = qPath.split('/').pop();
+                    if (tail) filename = tail;
+                }
+            } catch (_e) {}
             const decoded = decodeURIComponent(filename || '');
             const clean = decoded.replace(/_/g, ' ');
-            nameEl.textContent = clean;
-            bar.style.display = 'block';
-            if (previewBox) {
-                previewBox.innerHTML = `<object data="${toServedCoverUrl(tpl)}" type="image/svg+xml" style="width:100%; height:100%; border:0;">${clean}</object>`;
-            }
-            if (previewEmpty) previewEmpty.style.display = 'none';
+            const bustedUrl = `${previewUrl}${previewUrl.includes('?') ? '&' : '?'}v=${Date.now()}`;
+            const objType = guessObjType(previewUrl);
+
+            const renderFallback = () => {
+                bar.style.display = 'none';
+                nameEl.textContent = '';
+                if (previewBox) {
+                    previewBox.innerHTML = '<span id="modal_coverPreviewEmpty">No cover selected</span>';
+                }
+                if (previewEmpty) previewEmpty.style.display = 'block';
+            };
+
+            const renderPreview = () => {
+                nameEl.textContent = clean;
+                bar.style.display = 'block';
+                if (previewBox) {
+                    previewBox.innerHTML = `<object data="${bustedUrl}" type="${objType}" style="width:100%; height:100%; border:0;">${clean}</object>`;
+                }
+                if (previewEmpty) previewEmpty.style.display = 'none';
+            };
+
+            // Render directly for SVG; rely on object load instead of HEAD (file_utils may not support HEAD reliably)
+            renderPreview();
         } else {
             bar.style.display = 'none';
             nameEl.textContent = '';
@@ -10325,7 +10621,8 @@
         origX: 0,
         origY: 0,
         origW: 0,
-        origH: 0
+        origH: 0,
+        moved: false
     };
     let injectedFontFaces = new Set();
     const injectedWebFontLinks = new Set();
@@ -10426,12 +10723,18 @@
                     t.setAttribute('font-family', canonicalizeFontFamilyForSvg(fam) || fam);
                 }
             });
+            Array.from(doc.querySelectorAll('font-face')).forEach(ff => {
+                const fam = ff.getAttribute('font-family');
+                if (fam) {
+                    ff.setAttribute('font-family', canonicalizeFontFamilyForSvg(fam) || fam);
+                }
+            });
             Array.from(doc.querySelectorAll('style')).forEach(s => {
                 const txt = s.textContent || '';
                 const replaced = txt.replace(/font-family\s*:\s*([^;\n}]+)/gi, (m, p1) => {
                     const clean = canonicalizeFontFamilyForSvg(p1.replace(/['"]/g, '').trim()) || p1;
                     return `font-family:${clean}`;
-                }).replace(/Open Sans/gi, 'OpenSans');
+                }).replace(/OpenSans/gi, 'Open Sans');
                 if (replaced !== txt) s.textContent = replaced;
             });
         } catch (_e) {}
@@ -10446,7 +10749,14 @@
             hideOriginalTemplateShapes(doc);
             removeAdobePreviewBlocks(doc);
             normalizeFontFamiliesInDoc(doc);
-            return new XMLSerializer().serializeToString(doc);
+            let serialized = new XMLSerializer().serializeToString(doc);
+            // Final guard: rewrite any lingering OpenSans tokens inside embedded font-face blocks
+            serialized = serialized.replace(/font-family="OpenSans"/gi, 'font-family="Open Sans"');
+            serialized = serialized.replace(/font-family:\s*OpenSans\b/gi, 'font-family:Open Sans');
+            serialized = serialized.replace(/font-family:\s*'OpenSans'/gi, "font-family:'Open Sans'");
+            serialized = serialized.replace(/font-family:\s*"OpenSans"/gi, 'font-family:"Open Sans"');
+            serialized = serialized.replace(/OpenSans-Bold/gi, 'Open Sans');
+            return serialized;
         } catch (_e) {
             return svgText;
         }
@@ -10854,6 +11164,16 @@
         if (!evt || evt.target?.id === 'coverBuilderOverlaySvg') {
             const proxy = (coverBuilderState.elements || []).find(e => e.isBackgroundProxy);
             if (proxy) {
+                if (window?.HOA_CONFIG?.debug) {
+                    console.debug('cover background click -> select proxy', {
+                        proxyId: proxy.id,
+                        x: proxy.x,
+                        y: proxy.y,
+                        w: proxy.width,
+                        h: proxy.height,
+                        photoHref: coverBuilderState.photoHref || proxy.imagePath || ''
+                    });
+                }
                 coverBuilderState.selectedIds = [proxy.id];
                 coverBuilderState.selectedId = proxy.id;
                 renderCoverElementList();
@@ -11244,9 +11564,22 @@
         // Keep photoFrame synced to background proxy when it is selected so its coords are preserved
         const selEl = coverBuilderState.elements.find(e => e.id === coverBuilderState.selectedId);
         if (selEl && selEl.isBackgroundProxy) {
+            const beforeProxy = {
+                x: selEl.x,
+                y: selEl.y,
+                w: selEl.width,
+                h: selEl.height
+            };
+            const beforeFrame = coverBuilderState.photoFrame ? {
+                x: coverBuilderState.photoFrame.x,
+                y: coverBuilderState.photoFrame.y,
+                w: coverBuilderState.photoFrame.width,
+                h: coverBuilderState.photoFrame.height
+            } : null;
             // If the frame is missing or zeroed, re-hydrate from the SVG before syncing
             const frame = coverBuilderState.photoFrame;
             const needsHydrate = !frame || !Number.isFinite(frame.x) || !Number.isFinite(frame.y) || !Number.isFinite(frame.width) || frame.width === 0 || !Number.isFinite(frame.height) || frame.height === 0;
+            let updatedFrame = false;
             if (needsHydrate) {
                 const hydrated = hydratePhotoFrameFromSvg();
                 if (hydrated) {
@@ -11256,12 +11589,34 @@
                     selEl.height = hydrated.height;
                     selEl.baseWidth = hydrated.intrinsicWidth || hydrated.width;
                     selEl.baseHeight = hydrated.intrinsicHeight || hydrated.height;
+                    updatedFrame = true;
                 }
             }
             syncPhotoFrameFromProxy(selEl);
-            // Ensure background redraws immediately on selection so it doesn't disappear
-            coverRebuildBackgroundSvg(coverBuilderState.photoHref || selEl.imagePath || '', selEl);
-            if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+            // Do NOT rebuild background on simple selection; rebuild happens on drag/change-photo.
+            const afterProxy = {
+                x: selEl.x,
+                y: selEl.y,
+                w: selEl.width,
+                h: selEl.height
+            };
+            const afterFrame = coverBuilderState.photoFrame ? {
+                x: coverBuilderState.photoFrame.x,
+                y: coverBuilderState.photoFrame.y,
+                w: coverBuilderState.photoFrame.width,
+                h: coverBuilderState.photoFrame.height
+            } : null;
+            if (window?.HOA_CONFIG?.debug) {
+                console.debug('cover background click position', {
+                    updatedFrame,
+                    beforeProxy,
+                    afterProxy,
+                    beforeFrame,
+                    afterFrame,
+                    photoHref: coverBuilderState.photoHref || '',
+                    bgVersion: coverBuilderState.background?.version || 0
+                });
+            }
         }
         renderCoverElementList();
         if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
@@ -11320,6 +11675,7 @@
             x: Number(p.x) || 0,
             y: Number(p.y) || 0
         })) : null;
+        coverDragState.moved = false;
         evt.stopPropagation();
         evt.preventDefault();
     }
@@ -11337,9 +11693,15 @@
         const lockAspect = (el.type === 'text') ? false : (coverAspectLocked || (evt && evt.shiftKey));
         const baseW = el.baseWidth || coverDragState.origW || 1;
         const baseH = el.baseHeight || coverDragState.origH || 1;
+        const markMoved = () => {
+            if (!coverDragState.moved) {
+                if (Math.abs(dx) > 0.25 || Math.abs(dy) > 0.25) coverDragState.moved = true;
+            }
+        };
         if (coverDragState.mode === 'move') {
             el.x = coverDragState.origX + dx;
             el.y = coverDragState.origY + dy;
+            markMoved();
             if (el.shape === 'polygon' && Array.isArray(coverDragState.origPoints)) {
                 el.points = translatePolygon(coverDragState.origPoints, dx, dy);
                 const bb = getPolygonBBox(el.points);
@@ -11440,6 +11802,11 @@
                 el.width = newW;
                 el.height = newH;
             }
+            if (!coverDragState.moved) {
+                if (Math.abs(newW - coverDragState.origW) > 0.25 || Math.abs(newH - coverDragState.origH) > 0.25 || Math.abs(newX - coverDragState.origX) > 0.25 || Math.abs(newY - coverDragState.origY) > 0.25) {
+                    coverDragState.moved = true;
+                }
+            }
         }
         syncCoverElementControls();
         if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
@@ -11451,9 +11818,12 @@
         coverDragState.active = false;
         const finishedId = coverDragState.id;
         coverDragState.id = null;
-        pushCoverHistory();
-        if (finishedId) {
-            applyProxyToBackgroundById(finishedId);
+        // Only commit and rebuild if there was real movement
+        if (coverDragState.moved) {
+            pushCoverHistory();
+            if (finishedId) {
+                applyProxyToBackgroundById(finishedId);
+            }
         }
     }
 
@@ -11606,7 +11976,7 @@
 
         container.innerHTML = `
             <div style="position:relative; width:100%; height:100%;">
-                <object data="${renderBgUrl}" type="image/svg+xml" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;" onload="this.style.background='transparent';"></object>
+                <object data="${renderBgUrl}" type="image/svg+xml" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;" onload="this.style.background='transparent'; this.style.transform='translate(0,0)';"></object>
                 <svg id="coverBuilderOverlaySvg" viewBox="0 0 ${bg.width || 1000} ${bg.height || 1300}" preserveAspectRatio="xMidYMid meet" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:auto;" onclick="handleCoverBackgroundClick(event)">
                     ${photoMask}
                     ${svgShapes}
@@ -11759,7 +12129,7 @@
         const proxy = coverBuilderState.elements.find(e => e.id === id && e.isBackgroundProxy);
         if (!proxy) return;
         syncPhotoFrameFromProxy(proxy);
-        coverRebuildBackgroundSvg(coverBuilderState.photoHref || proxy.imagePath || '', proxy);
+        coverRebuildBackgroundSvg(coverBuilderState.photoHref || proxy.imagePath || '', proxy, 'applyProxyToBackgroundById');
         if (coverBuilderState.background) {
             renderCoverOverlay(coverBuilderState.background);
         }
@@ -12367,14 +12737,14 @@
                 // If any background proxy was edited, push changes to background photo
                 const proxy = applyTo.find(e => e.isBackgroundProxy);
                 if (proxy) {
-                    coverRebuildBackgroundSvg(coverBuilderState.photoHref || proxy.imagePath || '', proxy);
+                    coverRebuildBackgroundSvg(coverBuilderState.photoHref || proxy.imagePath || '', proxy, 'updateField:stroke');
                 }
             } else if (field === 'strokeWidth') {
                 const w = parseFloat(value);
                 el.strokeWidth = Number.isFinite(w) ? Math.max(0, w) : el.strokeWidth;
             } else if (field === 'width') {
                 if (el.isBackgroundProxy) {
-                    coverRebuildBackgroundSvg(coverBuilderState.photoHref || el.imagePath || '', el);
+                    coverRebuildBackgroundSvg(coverBuilderState.photoHref || el.imagePath || '', el, 'updateField:width-pre');
                 }
                 const newW = Math.max(1, parseFloat(value) || 0);
                 const forceFree = el.type === 'text';
@@ -12386,7 +12756,7 @@
                     el.scale = newW / (el.baseWidth || newW || 1);
                 }
                 if (el.isBackgroundProxy) {
-                    coverRebuildBackgroundSvg(coverBuilderState.photoHref || el.imagePath || '', el);
+                    coverRebuildBackgroundSvg(coverBuilderState.photoHref || el.imagePath || '', el, 'updateField:width-post');
                 }
             } else if (field === 'height') {
                 const newH = Math.max(1, parseFloat(value) || 0);
@@ -12410,7 +12780,7 @@
         if (proxy) {
             if (!Number.isFinite(proxy.baseWidth) || proxy.baseWidth <= 0) proxy.baseWidth = proxy.width || coverBuilderState.photoFrame?.width || 400;
             if (!Number.isFinite(proxy.baseHeight) || proxy.baseHeight <= 0) proxy.baseHeight = proxy.height || coverBuilderState.photoFrame?.height || 300;
-            coverRebuildBackgroundSvg(coverBuilderState.photoHref || proxy.imagePath || '', proxy);
+            coverRebuildBackgroundSvg(coverBuilderState.photoHref || proxy.imagePath || '', proxy, 'updateField:proxy-edit');
         }
         if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
         pushCoverHistory();
@@ -13587,7 +13957,7 @@
         }
     }
 
-    function coverRebuildBackgroundSvg(newPhotoHref, proxyEl = null) {
+    function coverRebuildBackgroundSvg(newPhotoHref, proxyEl = null, reason = 'unknown') {
         if (!window._coverOriginalSvgText) {
             console.log('cover photo swap aborted: no cached svg');
             return;
@@ -13598,11 +13968,40 @@
             console.warn('cover photo swap aborted: no photo href available');
             return;
         }
+        // Skip redundant rebuilds if href and frame match last applied
+        const cache = coverBuilderState.photoSwapCache;
+        if (cache && cache.href === activeHref && proxyEl) {
+            const sameBox = cache.x === proxyEl.x && cache.y === proxyEl.y && cache.w === proxyEl.width && cache.h === proxyEl.height;
+            if (sameBox) {
+                if (window?.HOA_CONFIG?.debug) {
+                    console.debug('cover photo swap skipped (no changes)', {
+                        href: activeHref,
+                        reason,
+                        box: {
+                            x: proxyEl.x,
+                            y: proxyEl.y,
+                            w: proxyEl.width,
+                            h: proxyEl.height
+                        }
+                    });
+                }
+                return;
+            }
+        }
         coverBuilderState.photoHref = activeHref;
         // Debug logging can be noisy; keep it concise
-        console.debug('cover photo swap start', {
-            href: activeHref
-        });
+        if (window?.HOA_CONFIG?.debug) {
+            console.debug('cover photo swap start', {
+                href: activeHref,
+                reason,
+                box: proxyEl ? {
+                    x: proxyEl.x,
+                    y: proxyEl.y,
+                    w: proxyEl.width,
+                    h: proxyEl.height
+                } : null
+            });
+        }
         const doc = new DOMParser().parseFromString(window._coverOriginalSvgText, 'image/svg+xml');
 
         // Remove template placeholder text so only evaluated overlays show
@@ -13672,6 +14071,19 @@
             });
         }
 
+        // Cache last applied photo swap to prevent redundant rebuilds on click
+        if (proxyEl) {
+            coverBuilderState.photoSwapCache = {
+                href: activeHref,
+                x: proxyEl.x,
+                y: proxyEl.y,
+                w: proxyEl.width,
+                h: proxyEl.height,
+                version: coverBuilderState.background?.version || 0,
+                reason
+            };
+        }
+
         // Force the live <object> to reload the updated SVG immediately so the photo tracks the proxy on first drag
         try {
             const obj = document.querySelector('#coverBuilderPreview object');
@@ -13705,7 +14117,9 @@
                 }
             );
         }
-        console.debug('cover photo swap done');
+        if (window?.HOA_CONFIG?.debug) {
+            console.debug('cover photo swap done');
+        }
     }
 
     function openCoverImageBrowser(targetId) {
@@ -13778,7 +14192,7 @@
                 });
             }
             // If this is the photo swap path, rebuild background directly (serve URL used here)
-            coverRebuildBackgroundSvg(href, el);
+            coverRebuildBackgroundSvg(href, el, 'change-photo');
             renderCoverOverlay(coverBuilderState.background);
             renderCoverElementList();
             pushCoverHistory();
@@ -13879,7 +14293,60 @@
         }
     }
 
-    async function persistCoverSvgIfNeeded(mergedSvgOverride = null, sourceUrlOverride = null, outputNameOverride = null) {
+    async function coverTemplateNameExists(name, scope = (COVER_IS_AUTHOR_MODE ? 'author' : 'user')) {
+        if (!name) return {
+            found: false,
+            source: null,
+            error: null
+        };
+        try {
+            const resp = await fetch(COVER_TEMPLATES_API, {
+                credentials: 'same-origin'
+            });
+            if (!resp.ok) return {
+                found: false,
+                source: null,
+                error: `HTTP ${resp.status}`
+            }; // do not force prompt on errors
+            const data = await resp.json();
+            const templates = Array.isArray(data.templates) ? data.templates : [];
+            const match = templates.find(t => (t.name || '').toLowerCase() === name.toLowerCase() && (!scope || t.source === scope));
+            if (window?.HOA_CONFIG?.debug) {
+                console.debug('coverTemplateNameExists', {
+                    name,
+                    found: !!match,
+                    source: match?.source || null,
+                    total: templates.length
+                });
+            }
+            return {
+                found: !!match,
+                source: match?.source || null,
+                error: null
+            };
+        } catch (e) {
+            if (window?.HOA_CONFIG?.debug) {
+                console.debug('coverTemplateNameExists error', {
+                    name,
+                    error: e?.message
+                });
+            }
+            return {
+                found: false,
+                source: null,
+                error: e?.message || 'fetch failed'
+            }; // do not force prompt on errors
+        }
+    }
+
+    async function persistCoverSvgIfNeeded(mergedSvgOverride = null, sourceUrlOverride = null, outputNameOverride = null, options = {}) {
+        if (window?.HOA_CONFIG?.debug) {
+            console.debug('cover persist entry', {
+                outputNameOverride,
+                forceOverwrite: !!options.forceOverwrite,
+                mergedProvided: !!mergedSvgOverride
+            });
+        }
         try {
             const bg = coverBuilderState.background;
             if (!bg || !bg.svgDoc) return null; // only SVG templates can be persisted
@@ -13939,6 +14406,31 @@
             const baseName = (sourceUrl || currentCoverTemplate || '').split('/').pop() || 'cover.svg';
             const outputName = outputNameOverride || nextCoverCopyName(baseName);
 
+            // Guard against silent overwrite unless explicitly forced
+            const forceOverwrite = !!options.forceOverwrite;
+            if (!forceOverwrite) {
+                const targetScope = options.targetScope || (COVER_IS_AUTHOR_MODE ? 'author' : 'user');
+                const exists = await coverTemplateNameExists(outputName, targetScope);
+                const currentBase = (currentCoverTemplate || lastSavedCoverTemplate || '').split('?')[0].split('/').pop() || '';
+                const nameClashWithCurrent = currentBase && currentBase.toLowerCase() === outputName.toLowerCase();
+                const shouldPrompt = exists.found || nameClashWithCurrent;
+                if (window?.HOA_CONFIG?.debug) {
+                    console.debug('cover persist overwrite check', {
+                        outputName,
+                        exists,
+                        currentBase,
+                        nameClashWithCurrent,
+                        shouldPrompt
+                    });
+                }
+                if (shouldPrompt) {
+                    const where = exists.source ? ` in ${exists.source} templates` : '';
+                    const msg = exists.found ? `"${outputName}" already exists${where}. Overwrite?` : `You are about to overwrite "${outputName}" (current template). Proceed?`;
+                    const ok = window.confirm(msg);
+                    if (!ok) return null;
+                }
+            }
+
             const resp = await fetch(COVER_SAVE_SVG_API, {
                 method: 'POST',
                 headers: {
@@ -13985,7 +14477,7 @@
     function canonicalizeFontFamilyForSvg(fam) {
         const normalized = normalizeFontFamilyName(fam || '');
         if (!normalized) return '';
-        if (normalized.toLowerCase() === 'open sans') return 'OpenSans';
+        if (normalized.toLowerCase() === 'open sans') return 'Open Sans';
         return normalized;
     }
 
@@ -14294,7 +14786,7 @@
                     // Skip background proxy elements: they are UI-only helpers and the real
                     // photo image (with its clip-path) already lives in the base SVG.
                     if (el.isBackgroundProxy) {
-                        coverRebuildBackgroundSvg(coverBuilderState.photoHref || el.imagePath || '', el);
+                        coverRebuildBackgroundSvg(coverBuilderState.photoHref || el.imagePath || '', el, 'export-overlay:image-proxy');
                         return; // do not add proxy as overlay image
                     }
                     const imgEl = doc.createElementNS(svgNS, 'image');
@@ -14311,7 +14803,7 @@
                     const fill = el.fill || color;
                     const stroke = el.stroke || 'none';
                     if (el.isBackgroundProxy) {
-                        coverRebuildBackgroundSvg(coverBuilderState.photoHref || el.imagePath || '', el);
+                        coverRebuildBackgroundSvg(coverBuilderState.photoHref || el.imagePath || '', el, 'export-overlay:shape-proxy');
                     }
                     const makeTransform = (extra = '') => {
                         const cx = x + w / 2;
@@ -14577,7 +15069,115 @@
         return `${stem} copy 2.svg`;
     }
 
+    function coverFileNameFromUrl(url) {
+        if (!url) return 'cover.svg';
+        try {
+            const u = new URL(url, window.location.origin);
+            const pathParam = u.searchParams.get('path');
+            const candidate = (pathParam || u.pathname || '').split('/').pop();
+            if (candidate) return candidate;
+        } catch (_e) {}
+        return (url.split('?')[0] || '').split('/').pop() || 'cover.svg';
+    }
+
+    function ensureSvgExtension(name) {
+        if (!name) return 'cover.svg';
+        return name.toLowerCase().endsWith('.svg') ? name : `${name}.svg`;
+    }
+
+    async function saveCoverAsTemplate() {
+        if (!currentCoverTemplate || !coverBuilderState.background || !coverBuilderState.background.dataUrl) {
+            showAlert && showAlert({
+                title: 'Cover Builder',
+                message: 'Select and load a cover template before saving.',
+                type: 'warning'
+            });
+            return;
+        }
+
+        updateBylinePermissionVisibility();
+        setCoverComposeSpinner(true);
+
+        const tplSourceUrl = (coverBuilderState.background && coverBuilderState.background.sourceUrl) || currentCoverTemplate;
+        const tpl = parseCoverTemplateLocation(tplSourceUrl);
+        const elements = coverBuilderState.elements && coverBuilderState.elements.length ? coverBuilderState.elements : buildCoverElementsFromDialog();
+        coverBuilderState.elements = normalizeCoverElements(elements);
+
+        // Ensure text expressions and accent palette are applied before persisting
+        await applyCoverTextFromDialog();
+        await maybeApplyAccentPaletteToElements();
+
+        const mergedSvg = await buildMergedSvg(coverBuilderState.background, coverBuilderState.elements, true);
+        if (window?.HOA_CONFIG?.debug) {
+            console.debug('composeCoverNow mergedSvg head', mergedSvg ? mergedSvg.slice(0, 200) : null);
+        }
+        if (!mergedSvg) {
+            setCoverComposeSpinner(false);
+            showAlert && showAlert({
+                title: 'Cover Builder',
+                message: 'Preview merge failed. Please reload the cover template and try again.',
+                type: 'warning'
+            });
+            return;
+        }
+
+        const baseName = coverFileNameFromUrl(currentCoverTemplate || tplSourceUrl || tpl.name || 'cover.svg');
+        const defaultSaveName = ensureSvgExtension(decodeURIComponent(baseName));
+        const nameResult = await promptCoverSaveName(defaultSaveName, tpl.source);
+        if (!nameResult || !nameResult.name) {
+            setCoverComposeSpinner(false);
+            return;
+        }
+        const { name: chosenName, overwriteApproved } = nameResult;
+
+        try {
+            const svgPersistResult = await persistCoverSvgIfNeeded(mergedSvg, tplSourceUrl, chosenName, {
+                forceOverwrite: !!overwriteApproved
+            });
+            if (svgPersistResult && svgPersistResult.url) {
+                currentCoverTemplate = svgPersistResult.url;
+                lastSavedCoverTemplate = svgPersistResult.url;
+                coverBuilderState.savedSvgUrl = svgPersistResult.url;
+                coverBuilderState.savedSvgPath = svgPersistResult.path;
+                coverBuilderState.dirty = false;
+                if (coverBuilderState.background) {
+                    coverBuilderState.background.sourceUrl = svgPersistResult.url;
+                }
+                    // Persist selection in the in-memory YAML so reopening the dialog keeps the thumbnail
+                    if (!fullYamlObjectForModal) fullYamlObjectForModal = {};
+                    if (!fullYamlObjectForModal.cover) fullYamlObjectForModal.cover = {};
+                    fullYamlObjectForModal.cover_template = svgPersistResult.url;
+                    // Do NOT overwrite existing doc cover output_svg; keep doc cover visible in doc section
+                    coverPreviewCleared = false;
+                updateCoverTemplateStatusLabel();
+                showAlert && showAlert({
+                    title: 'Cover Builder',
+                    message: 'Template saved. You can reuse it for other documents.',
+                    type: 'success'
+                });
+            } else {
+                showAlert && showAlert({
+                    title: 'Cover Builder',
+                    message: 'Save failed. Please try again.',
+                    type: 'warning'
+                });
+            }
+        } catch (err) {
+            console.error('Save cover as template failed:', err);
+            showAlert && showAlert({
+                title: 'Cover Builder',
+                message: `Save failed: ${err.message}`,
+                type: 'danger'
+            });
+        } finally {
+            setCoverComposeSpinner(false);
+        }
+    }
+
     async function composeCoverNow() {
+        if (window?.HOA_CONFIG?.debug) {
+            console.debug('composeCoverNow entry');
+        }
         if (!currentCoverTemplate || !coverBuilderState.background || !coverBuilderState.background.dataUrl) {
             showAlert && showAlert({
                 title: 'Cover Builder',
@@ -14616,12 +15216,14 @@
 
         // Prompt for edited SVG name (avoid silent overwrite, keep local copy)
         // Preserve spaces; do not URL-encode for the save prompt
-        const defaultSaveName = nextCoverCopyName(decodeURIComponent(tpl.name || 'cover.svg'));
-        const chosenName = await promptCoverSaveName(defaultSaveName, tpl.source);
-        if (!chosenName) {
+        const baseNameCompose = coverFileNameFromUrl(currentCoverTemplate || tplSourceUrl || tpl.name || 'cover.svg');
+        const defaultSaveName = ensureSvgExtension(decodeURIComponent(baseNameCompose));
+        const nameResult = await promptCoverSaveName(defaultSaveName, tpl.source);
+        if (!nameResult || !nameResult.name) {
             setCoverComposeSpinner(false);
             return;
         }
+        const { name: chosenName, overwriteApproved } = nameResult;
 
         const normalizeImagePathForServer = (p) => {
             if (!p) return p;
@@ -14663,10 +15265,20 @@
         const exportFormat = coverBuilderState.exportFormat || 'png-24';
         const exportQuality = coverBuilderState.exportQuality != null ? coverBuilderState.exportQuality : getExportQualityForFormat(exportFormat);
         const exportExt = exportFormat.startsWith('jpeg') ? 'jpg' : 'png';
-        const outputName = `cover_composed.${exportExt}`;
+        const chosenBase = (chosenName || '').replace(/\.(svg|pdf|png|jpg|jpeg)$/i, '') || 'cover_composed';
+        const outputName = `${chosenBase}.${exportExt}`;
+
+        // Always warn that this may overwrite the existing composed cover with the same name
+        const overwriteMsg = `Save composed cover as "${chosenBase}.svg" / "${outputName}"? If a file with this name exists in your cover folder, it will be overwritten.`;
+        const proceedOverwrite = overwriteApproved ? true : window.confirm(overwriteMsg);
+        if (!proceedOverwrite) {
+            setCoverComposeSpinner(false);
+            return;
+        }
 
         // Build a merged SVG so server rasterization matches the on-screen preview
-        const mergedSvg = await buildMergedSvg(coverBuilderState.background, coverBuilderState.elements, true);
+        const mergedSvgRaw = await buildMergedSvg(coverBuilderState.background, coverBuilderState.elements, true);
+        const mergedSvg = sanitizeMergedSvgString(mergedSvgRaw);
         if (!mergedSvg) {
             setCoverComposeSpinner(false);
             showAlert && showAlert({
@@ -14710,16 +15322,40 @@
                 throw new Error((data && data.error) || `HTTP ${resp.status}`);
             }
             if (window?.HOA_CONFIG?.debug) {
-                console.debug('compose response', {
+                console.debug('composeCoverNow response', {
                     width: data.width,
-                    height: data.height
+                    height: data.height,
+                    svg: data.svg,
+                    svg_path: data.svg_path
                 });
             }
             coverBuilderState.outputPng = data.png;
             coverBuilderState.outputPath = data.path;
+            if (!fullYamlObjectForModal) fullYamlObjectForModal = {};
+            fullYamlObjectForModal.cover = fullYamlObjectForModal.cover || {};
+            fullYamlObjectForModal.cover.output_png = data.png;
+            if (data.svg) {
+                coverBuilderState.savedSvgUrl = data.svg;
+                coverBuilderState.savedSvgPath = data.svg_path || '';
+                currentCoverTemplate = data.svg;
+                lastSavedCoverTemplate = data.svg;
+                if (coverBuilderState.background) {
+                    coverBuilderState.background.sourceUrl = data.svg;
+                    coverBuilderState.background.templateUrl = data.svg;
+                }
+                fullYamlObjectForModal.cover.output_svg = data.svg;
+                // Track doc-specific cover for browser: store under cover.template too
+                fullYamlObjectForModal.cover.template = data.svg;
+            }
             const cacheBustSrc = data.png + (data.png.includes('?') ? '&' : '?') + 'v=' + Date.now();
+            const svgBust = data.svg ? data.svg + (data.svg.includes('?') ? '&' : '?') + 'v=' + Date.now() : '';
             const preview = document.getElementById('coverBuilderPreview');
             if (preview && coverBuilderState.background) {
+                // Refresh background to new SVG for render, preserving current dataUrl if set
+                if (svgBust) {
+                    coverBuilderState.background.sourceUrl = svgBust;
+                    coverBuilderState.background.templateUrl = svgBust;
+                }
                 renderCoverOverlay(coverBuilderState.background);
             }
             // Update proof with latest composed PNG (higher quality look than vector dialog)
@@ -14760,25 +15396,22 @@
             fullYamlObjectForModal.cover = fullYamlObjectForModal.cover || {};
             fullYamlObjectForModal.cover.template = tpl.name;
             fullYamlObjectForModal.cover.template_source = tpl.source;
-            // Store filesystem path only; avoid embedding bitmap data URI
-            fullYamlObjectForModal.cover.output_png = '';
+            fullYamlObjectForModal.cover.output_png = data.png || '';
             fullYamlObjectForModal.cover.output_path = data.path;
             fullYamlObjectForModal.cover.export_format = exportFormat;
             fullYamlObjectForModal.cover.export_quality = exportQuality;
 
-            // Persist edited SVG to user/author cover_templates so reloading uses the modified art
-            const svgPersistResult = await persistCoverSvgIfNeeded(mergedSvg, tplSourceUrl, chosenName);
-            if (svgPersistResult && svgPersistResult.url) {
-                currentCoverTemplate = svgPersistResult.url;
-                lastSavedCoverTemplate = svgPersistResult.url;
-                coverBuilderState.savedSvgUrl = svgPersistResult.url;
-                coverBuilderState.savedSvgPath = svgPersistResult.path;
-                fullYamlObjectForModal.cover.output_svg = svgPersistResult.url;
-                fullYamlObjectForModal.cover_template = svgPersistResult.url;
+            // Server now persists SVG/bitmap into the publication cover folder; prefer those for this document
+            const composedSvgUrl = data.svg || null;
+            if (composedSvgUrl) {
+                currentCoverTemplate = composedSvgUrl;
+                lastSavedCoverTemplate = composedSvgUrl;
+                coverBuilderState.savedSvgUrl = composedSvgUrl;
+                coverBuilderState.savedSvgPath = data.svg_path || '';
+                fullYamlObjectForModal.cover.output_svg = composedSvgUrl;
+                fullYamlObjectForModal.cover_template = composedSvgUrl;
                 if (coverBuilderState.background) {
-                    coverBuilderState.background.sourceUrl = svgPersistResult.url;
-                    // Update svgDoc to the freshly merged document so same-session reloads
-                    // find the correct hoakit-overlays group without re-fetching
+                    coverBuilderState.background.sourceUrl = composedSvgUrl;
                     try {
                         const freshParser = new DOMParser();
                         const freshDoc = freshParser.parseFromString(mergedSvg, 'image/svg+xml');
@@ -14787,14 +15420,6 @@
                         }
                     } catch (_pe) {}
                 }
-                console.debug('Cover SVG persisted', svgPersistResult);
-            } else {
-                console.warn('Cover compose: SVG persist returned null; using original template path');
-            }
-            if (currentCoverTemplate) {
-                const busted = currentCoverTemplate + (currentCoverTemplate.includes('?') ? '&' : '?') + 'v=' + Date.now();
-                fullYamlObjectForModal.cover_template = busted;
-                currentCoverTemplate = busted; // ensure UI uses cache-busted URL
             }
         } catch (err) {
             console.error('Compose cover failed:', err);
@@ -14813,6 +15438,7 @@
             const dlgId = 'coverSaveNameDialog';
             const inputId = 'coverSaveNameInput';
             const msg = `Name your edited cover template${tplSource ? ` (source: ${tplSource})` : ''}.`;
+            let overwriteApproved = false;
 
             const onCancel = () => {
                 resolve(null);
@@ -14843,13 +15469,14 @@
                     const data = await resp.json();
                     const templates = Array.isArray(data.templates) ? data.templates : [];
                     const scopeSources = ['author', 'user'];
-                    const exists = templates.some(t => scopeSources.includes(t.source) && (t.name || '').toLowerCase() === name.toLowerCase());
-                    if (exists) {
-                        const ok = window.confirm(`"${name}" already exists in your templates. Overwrite?`);
+                    const existing = templates.find(t => scopeSources.includes(t.source) && (t.name || '').toLowerCase() === name.toLowerCase());
+                    if (existing) {
+                        const ok = window.confirm(`"${name}" already exists in ${existing.source} templates. Overwrite?`);
                         if (!ok) return; // keep dialog open for rename
+                        overwriteApproved = true;
                     }
                     closeDialog();
-                    resolve(name);
+                    resolve({ name, overwriteApproved });
                 } catch (err) {
                     console.error('Cover name check failed', err);
                     alert('Unable to validate file name. Please try again.');
@@ -14857,7 +15484,7 @@
             };
 
             showDialog({
-                title: 'Save Edited Cover',
+                title: 'Save Template',
                 dialogMsg: `
                     <div id="${dlgId}" style="display:flex; flex-direction:column; gap:8px;">
                         <div>${msg}</div>
@@ -14867,16 +15494,14 @@
                 modal: true,
                 width: '420px',
                 buttons: [{
-                        text: 'Cancel',
-                        class: 'btn btn-secondary',
-                        onclick: 'promptCoverSaveName._onCancel()'
-                    },
-                    {
-                        text: 'Save',
-                        class: 'dialog-button button-default',
-                        onclick: 'promptCoverSaveName._onSave()'
-                    }
-                ]
+                    text: 'Cancel',
+                    class: 'btn btn-secondary',
+                    onclick: 'promptCoverSaveName._onCancel()'
+                }, {
+                    text: 'Save',
+                    class: 'dialog-button button-default',
+                    onclick: 'promptCoverSaveName._onSave()'
+                }]
             });
             promptCoverSaveName._onCancel = onCancel;
             promptCoverSaveName._onSave = onSave;
@@ -14948,7 +15573,7 @@
                     picker.style.display = 'block';
                     picker.innerHTML = `
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                            <div style="font-weight:600;">Select Cover Template</div>
+                                <div style="font-weight:600;">Select Cover</div>
                             <button class="btn btn-light btn-sm" onclick="hideCoverTemplateBrowser()">Close</button>
                         </div>
                         <div class="alert alert-success" role="alert" style="margin-bottom:8px;">
@@ -15030,12 +15655,11 @@
 
             // Cover builder state
             if (!formData.cover) formData.cover = {};
-            if (coverBuilderState.outputPath) {
+            if (coverBuilderState.outputPath || coverBuilderState.outputPng) {
                 const tpl = parseCoverTemplateLocation(currentCoverTemplate || '');
                 formData.cover.template = tpl.name || formData.cover.template || '';
                 formData.cover.template_source = tpl.source || formData.cover.template_source || '';
-                // Only store filesystem path; avoid embedding bitmap data URI
-                formData.cover.output_png = '';
+                formData.cover.output_png = coverBuilderState.outputPng || formData.cover.output_png || '';
                 formData.cover.output_path = coverBuilderState.outputPath || formData.cover.output_path || '';
             }
 
