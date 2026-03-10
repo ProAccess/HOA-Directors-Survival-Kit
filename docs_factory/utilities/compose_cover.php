@@ -42,6 +42,7 @@ $mergedSvg = $payload['merged_svg'] ?? null;
 $templateExt = strtolower(pathinfo($templateName, PATHINFO_EXTENSION));
 $elements = isset($payload['elements']) && is_array($payload['elements']) ? $payload['elements'] : [];
 $outputName = $payload['output_name'] ?? ('cover_' . uniqid() . '.png');
+$forceOverwrite = !empty($payload['force_overwrite']);
 $exportFormat = strtolower($payload['export_format'] ?? 'png-24');
 $exportQuality = isset($payload['export_quality']) ? (float) $payload['export_quality'] : null;
 
@@ -191,17 +192,68 @@ foreach ($dirsToEnsure as $dirToMake) {
 // Helper: resolve a usable font path, with fallbacks to common system fonts
 function resolve_font_path($font)
 {
-    $candidates = [];
+    // Prefer explicit paths if provided
+    if ($font && file_exists($font)) {
+        return $font;
+    }
+
+    $norm = '';
     if ($font) {
-        if (file_exists($font)) {
-            $candidates[] = $font;
-        } else {
-            $base = basename($font);
-            $candidates[] = "/System/Library/Fonts/Supplemental/" . $base;
-            $candidates[] = "/Library/Fonts/" . $base;
+        $norm = strtolower(trim(preg_replace('/[^a-z0-9]+/i', '', $font)));
+    }
+
+    // Map allowed families to likely file names on macOS (MAMP host) and common Microsoft installs
+    $familyMap = [
+        'garamond' => ['Garamond.ttc', 'Garamond.ttf', 'AppleGaramond.ttf', 'AGaramondPro-Regular.otf', 'GARA.ttf', 'GARA.TTF', 'GaramondPremrPro.otf', 'EBGaramond-Regular.ttf'],
+        'georgia' => ['Georgia.ttf'],
+        'timesnewroman' => ['Times New Roman.ttf', 'TimesNewRoman.ttf'],
+        'couriernew' => ['Courier New.ttf', 'Courier New Bold.ttf', 'Courier New.ttf'],
+        'verdana' => ['Verdana.ttf', 'Verdana-Bold.ttf'],
+        'arial' => ['Arial.ttf', 'Arial Bold.ttf'],
+        'helvetica' => ['Helvetica.ttc', 'Helvetica.dfont'],
+        'opensans' => ['OpenSans-Regular.ttf', 'OpenSans.ttf']
+    ];
+
+    $systemDirs = [
+        '/Library/Fonts/',
+        '/Library/Fonts/Microsoft/',
+        '/Library/Application Support/Microsoft/Fonts/',
+        '/System/Library/Fonts/Supplemental/',
+        '/System/Library/Fonts/',
+        '/System/Library/Fonts/Helvetica/',
+        '/System/Library/Fonts/Cache/',
+        '/System/Library/AssetsV2/com_apple_MobileAsset_Font6/'
+    ];
+
+    $candidates = [];
+    if ($norm && isset($familyMap[$norm])) {
+        foreach ($familyMap[$norm] as $fname) {
+            foreach ($systemDirs as $dir) {
+                $candidates[] = $dir . $fname;
+            }
         }
     }
-    // Common macOS system fonts as fallback
+
+    // If the font looked like a file name, try it in common dirs
+    if ($font && !isset($familyMap[$norm])) {
+        $base = basename($font);
+        foreach ($systemDirs as $dir) {
+            $candidates[] = $dir . $base;
+        }
+    }
+
+    // Serif-forward fallbacks when a serif family was requested
+    $isSerifRequested = in_array($norm, ['garamond', 'georgia', 'timesnewroman', 'times', 'serif'], true);
+    if ($isSerifRequested) {
+        $serifFallbacks = ['Georgia.ttf', 'Times New Roman.ttf', 'TimesNewRoman.ttf', 'Times.ttc', 'Palatino.ttc'];
+        foreach ($serifFallbacks as $sf) {
+            foreach ($systemDirs as $dir) {
+                $candidates[] = $dir . $sf;
+            }
+        }
+    }
+
+    // General fallbacks (last resort)
     $candidates[] = '/System/Library/Fonts/Supplemental/Helvetica.ttc';
     $candidates[] = '/Library/Fonts/Helvetica.ttf';
     $candidates[] = '/System/Library/Fonts/Supplemental/Arial.ttf';
@@ -212,6 +264,7 @@ function resolve_font_path($font)
             return $c;
         }
     }
+    error_log('[compose_cover] font not found, requested=' . ($font ?: 'null') . ' norm=' . ($norm ?: '')); // helps diagnose missing fonts on host
     return null;
 }
 
@@ -505,15 +558,31 @@ try {
             $fontPath = resolve_font_path($font);
             if ($fontPath) {
                 $draw->setFont($fontPath);
+            } elseif ($font) {
+                // Hint desired family even if path not resolved; Imagick may pick closest match
+                $draw->setFontFamily($font);
+                // Prefer serif fallback if a serif family was requested and no path was found
+                $serifFallback = ['Garamond', 'Georgia', 'Times New Roman', 'Times', 'Palatino'];
+                if (in_array($font, $serifFallback, true)) {
+                    $draw->setFontFamily('Times New Roman');
+                }
             }
             $draw->setFontSize($fontSize);
             $draw->setFillColor(new ImagickPixel($color));
             $draw->setFillOpacity($opacity);
-            if ($fontWeight === 'bold') {
-                $draw->setFontWeight(700);
+            if ($fontWeight) {
+                $weightNorm = strtolower((string) $fontWeight);
+                if (is_numeric($fontWeight)) {
+                    $draw->setFontWeight((int) $fontWeight);
+                } elseif ($weightNorm === 'bold' || $weightNorm === '700') {
+                    $draw->setFontWeight(700);
+                }
             }
-            if ($fontStyle === 'italic') {
-                $draw->setFontStyle(Imagick::STYLE_ITALIC);
+            if ($fontStyle) {
+                $styleNorm = strtolower((string) $fontStyle);
+                if ($styleNorm === 'italic' || $styleNorm === 'oblique') {
+                    $draw->setFontStyle(Imagick::STYLE_ITALIC);
+                }
             }
 
             $maxWidth = $width > 0 ? $width : ($img->getImageWidth() * 0.8);
@@ -670,6 +739,16 @@ try {
     $outUrl = ($coverUrlBase ?: $outputUrlBase) . rawurlencode(basename($outputName));
     $imgWidth = $img->getImageWidth();
     $imgHeight = $img->getImageHeight();
+
+    if (!$forceOverwrite && file_exists($outPath)) {
+        http_response_code(409);
+        echo json_encode([
+            'success' => false,
+            'conflict' => true,
+            'error' => 'Output already exists'
+        ]);
+        exit;
+    }
 
     error_log('[compose_cover] write start format=' . $img->getImageFormat() . ' quality=' . ($exportQuality !== null ? $exportQuality : 'null') . ' out=' . $outPath . ' export_format=' . $exportFormat);
     $img->writeImage($outPath);

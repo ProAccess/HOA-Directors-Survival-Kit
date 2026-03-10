@@ -30,6 +30,30 @@
         });
     }
 
+    function setCoverDownloadEnabled(enabled) {
+        const btn = document.getElementById('modal_coverDownloadBtn');
+        if (!btn) return;
+        btn.disabled = !enabled;
+        btn.style.opacity = enabled ? '1' : '0.55';
+        btn.style.cursor = enabled ? 'pointer' : 'not-allowed';
+    }
+
+    async function downloadCurrentCoverImage() {
+        const url = coverBuilderState.lastPreviewUrl || '';
+        const name = coverBuilderState.lastPreviewName || 'cover';
+        if (!url) {
+            alert('No cover is available to download.');
+            return;
+        }
+        try {
+            // Prefer secure downloader (handles session and relative paths). If it throws, fall back to direct link.
+            await downloadFileSecurely(url, name);
+        } catch (err) {
+            console.warn('downloadFileSecurely failed, falling back to direct download', err);
+            downloadFile(url, name);
+        }
+    }
+
     // Set up the event listener when DOM is ready
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', setupPublishAuthorModeListener);
@@ -8424,6 +8448,9 @@
         photoSwapCache: null,
         exportFormat: 'png-24',
         exportQuality: null,
+        previewZoom: 1,
+        lastPreviewUrl: '',
+        lastPreviewName: '',
         authorOmitBylinePermission: false,
         dirty: false // true only when the cover has been modified in this session
     };
@@ -8933,6 +8960,7 @@
                             <div id="modal_coverPreviewBox" style="width:116px; height:150px; border:1px solid #ccc; border-radius:4px; background:#f9f9f9; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative; font-size:12px; color:#666;">
                                 <span id="modal_coverPreviewEmpty">No cover selected</span>
                             </div>
+                            <div id="modal_coverPreviewName" style="min-width:140px; font-size:0.9em; color:#333; display:flex; align-items:center; flex-wrap:wrap;">&nbsp;</div>
                         </div>
                         <div id="modal_coverCollapse" style="display:none; overflow:hidden; max-height:0; opacity:0; transition:max-height 200ms ease, opacity 150ms ease;">
                             <div id="modal_coverPickerContainer" style="display:none; margin-bottom:10px; border:1px solid #ddd; border-radius:6px; padding:10px; max-height:420px; overflow-y:auto; background:#fff;"></div>
@@ -8942,6 +8970,9 @@
                                         onclick="openCoverTemplateBrowser()"
                                         title="Choose a PDF cover template (single-page)">
                                     Select Cover
+                                </button>
+                                <button id="modal_coverDownloadBtn" class="dialog-button" style="flex: 0 0 auto; padding:5px 10px; font-size:14px; min-width:140px;" onclick="downloadCurrentCoverImage()" title="Download this cover">
+                                    Download Cover
                                 </button>
                                 <button id="modal_coverTemplateClear" class="dialog-button" style="flex: 0 0 auto; padding:5px 10px; font-size:14px;"
                                         onclick="clearCoverTemplateSelection()"
@@ -9098,7 +9129,27 @@
                                 </div>
                                 <div style="display:flex; flex-direction:column; gap:10px; width:100%; overflow:hidden;">
                                     <div style="width:100%; max-width:100%; border:1px solid #ccc; border-radius:4px; background:#fff; display:flex; flex-direction:column; overflow:hidden; box-sizing:border-box;">
-                                        <div style="font-weight:600; font-size:0.9em; padding:8px 10px; border-bottom:1px solid #eee; background:#fff;">Edit Cover</div>
+                                        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; font-weight:600; font-size:0.9em; padding:8px 10px; border-bottom:1px solid #eee; background:#fff;">
+                                            <span>Edit Cover</span>
+                                            <div style="display:flex; align-items:center; gap:8px;">
+                                                <span id="coverPreviewZoomLabel" style="font-size:0.85em; color:#555; min-width:44px; text-align:right;">100%</span>
+                                                <button type="button" aria-label="Zoom out" title="Zoom out" onclick="adjustCoverPreviewZoom(-0.1)" style="border:1px solid #d0d0d0; background:#f8f9fa; border-radius:4px; width:28px; height:28px; display:flex; align-items:center; justify-content:center; padding:0;">
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <circle cx="11" cy="11" r="7" stroke="#444" stroke-width="2" />
+                                                        <line x1="20" y1="20" x2="15.65" y2="15.65" stroke="#444" stroke-width="2" stroke-linecap="round" />
+                                                        <line x1="8" y1="11" x2="14" y2="11" stroke="#444" stroke-width="2" stroke-linecap="round" />
+                                                    </svg>
+                                                </button>
+                                                <button type="button" aria-label="Zoom in" title="Zoom in" onclick="adjustCoverPreviewZoom(0.1)" style="border:1px solid #d0d0d0; background:#f8f9fa; border-radius:4px; width:28px; height:28px; display:flex; align-items:center; justify-content:center; padding:0;">
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <circle cx="11" cy="11" r="7" stroke="#444" stroke-width="2" />
+                                                        <line x1="20" y1="20" x2="15.65" y2="15.65" stroke="#444" stroke-width="2" stroke-linecap="round" />
+                                                        <line x1="11" y1="8" x2="11" y2="14" stroke="#444" stroke-width="2" stroke-linecap="round" />
+                                                        <line x1="8" y1="11" x2="14" y2="11" stroke="#444" stroke-width="2" stroke-linecap="round" />
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
                                         <div id="coverBuilderPreview" style="width:100%; max-width:100%; background:#fafafa; min-height:220px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; box-sizing:border-box;">
                                         <span style="color:#888; font-size:0.9em;">Preview will render after a cover template is selected.</span>
                                         </div>
@@ -10489,6 +10540,7 @@
     function updateCoverTemplateStatusLabel() {
         const bar = document.getElementById('modal_coverStatusBar');
         const nameEl = document.getElementById('modal_coverStatusName');
+        const inlineNameEl = document.getElementById('modal_coverPreviewName');
         const previewBox = document.getElementById('modal_coverPreviewBox');
         const previewEmpty = document.getElementById('modal_coverPreviewEmpty');
         if (!bar || !nameEl) return;
@@ -10525,15 +10577,37 @@
         const previewUrl = previewSrc ? toServedCoverUrl(previewSrc) : '';
 
         if (window?.HOA_CONFIG?.debug) {
-            console.debug('cover status preview', { previewSrc, previewUrl, coverPreviewCleared, currentCoverTemplate, lastSavedCoverTemplate });
+            console.debug('cover status preview', {
+                previewSrc,
+                previewUrl,
+                coverPreviewCleared,
+                currentCoverTemplate,
+                lastSavedCoverTemplate
+            });
         }
 
-        const guessObjType = (url) => {
-            const lower = (url || '').split('?')[0].toLowerCase();
-            if (lower.endsWith('.svg')) return 'image/svg+xml';
-            if (lower.endsWith('.png')) return 'image/png';
-            if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) return 'image/jpeg';
-            if (lower.endsWith('.pdf')) return 'application/pdf';
+        const guessObjType = (url, original = '') => {
+            const probe = (candidate) => {
+                const lower = (candidate || '').split('?')[0].toLowerCase();
+                if (lower.endsWith('.svg')) return 'image/svg+xml';
+                if (lower.endsWith('.png')) return 'image/png';
+                if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) return 'image/jpeg';
+                if (lower.endsWith('.pdf')) return 'application/pdf';
+                return null;
+            };
+            // Try direct URL
+            const direct = probe(url);
+            if (direct) return direct;
+            // Try original (un-proxied) URL
+            const orig = probe(original);
+            if (orig) return orig;
+            // Try path query parameter (file_utils)
+            try {
+                const u = new URL(url, window.location.origin);
+                const qPath = u.searchParams.get('path');
+                const qProbe = probe(qPath || '');
+                if (qProbe) return qProbe;
+            } catch (_e) {}
             return 'image/svg+xml';
         };
 
@@ -10551,24 +10625,53 @@
             const decoded = decodeURIComponent(filename || '');
             const clean = decoded.replace(/_/g, ' ');
             const bustedUrl = `${previewUrl}${previewUrl.includes('?') ? '&' : '?'}v=${Date.now()}`;
-            const objType = guessObjType(previewUrl);
+            const objType = guessObjType(previewUrl, previewSrc);
+
+            if (window?.HOA_CONFIG?.debug) {
+                console.debug('cover status renderPreview inputs', {
+                    bustedUrl,
+                    objType,
+                    filename,
+                    clean,
+                    previewBoxExists: !!previewBox
+                });
+            }
+
+            // Cache for download button
+            coverBuilderState.lastPreviewUrl = previewUrl;
+            coverBuilderState.lastPreviewName = clean || filename || 'cover';
 
             const renderFallback = () => {
                 bar.style.display = 'none';
                 nameEl.textContent = '';
+                if (inlineNameEl) inlineNameEl.textContent = 'No cover selected';
                 if (previewBox) {
                     previewBox.innerHTML = '<span id="modal_coverPreviewEmpty">No cover selected</span>';
                 }
                 if (previewEmpty) previewEmpty.style.display = 'block';
+                setCoverDownloadEnabled(false);
             };
 
             const renderPreview = () => {
                 nameEl.textContent = clean;
+                if (inlineNameEl) inlineNameEl.textContent = clean;
                 bar.style.display = 'block';
                 if (previewBox) {
-                    previewBox.innerHTML = `<object data="${bustedUrl}" type="${objType}" style="width:100%; height:100%; border:0;">${clean}</object>`;
+                    if (objType === 'image/svg+xml') {
+                        previewBox.innerHTML = `<object data="${bustedUrl}" type="${objType}" style="width:100%; height:100%; border:0;">${clean}</object>`;
+                    } else {
+                        previewBox.innerHTML = `<img src="${bustedUrl}" alt="${clean}" style="width:100%; height:100%; object-fit:contain; display:block;" />`;
+                    }
+                    if (window?.HOA_CONFIG?.debug) {
+                        console.debug('cover status renderPreview applied', {
+                            html: previewBox.innerHTML,
+                            objType,
+                            bustedUrl
+                        });
+                    }
                 }
                 if (previewEmpty) previewEmpty.style.display = 'none';
+                setCoverDownloadEnabled(true);
             };
 
             // Render directly for SVG; rely on object load instead of HEAD (file_utils may not support HEAD reliably)
@@ -10582,6 +10685,7 @@
         }
         // Recalculate collapse height if open
         setCoverCollapse(getCheckboxValue('modal_coverEnabled'));
+        setCoverDownloadEnabled(!!previewUrl);
     }
 
     function clearCoverTemplateSelection() {
@@ -10598,6 +10702,9 @@
             seededFromSvg: false,
             exportFormat: 'png-24',
             exportQuality: null,
+            previewZoom: 1,
+            lastPreviewUrl: '',
+            lastPreviewName: '',
             authorOmitBylinePermission: false,
             dirty: false
         };
@@ -10607,6 +10714,7 @@
         updateCoverTemplatePreview();
         updateCoverTemplateStatusLabel();
         updateAspectLockUI();
+        setCoverDownloadEnabled(false);
     }
 
     // Cached backgrounds for templates (data URL + dimensions)
@@ -10832,15 +10940,7 @@
     }
 
     const GOOGLE_FONT_MAP = {
-        'open sans': 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap',
-        'roboto': 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap',
-        'lato': 'https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&display=swap',
-        'montserrat': 'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap',
-        'source sans pro': 'https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;500;600;700&display=swap',
-        'noto sans': 'https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap',
-        'inter': 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',
-        'poppins': 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap',
-        'nunito': 'https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap'
+        'open sans': 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap'
     };
 
     function ensureFallbackFontsFromFamilies(families) {
@@ -11974,19 +12074,43 @@
             }
         })();
 
+        const zoomVal = Number(coverBuilderState.previewZoom) || 1;
         container.innerHTML = `
-            <div style="position:relative; width:100%; height:100%;">
-                <object data="${renderBgUrl}" type="image/svg+xml" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;" onload="this.style.background='transparent'; this.style.transform='translate(0,0)';"></object>
-                <svg id="coverBuilderOverlaySvg" viewBox="0 0 ${bg.width || 1000} ${bg.height || 1300}" preserveAspectRatio="xMidYMid meet" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:auto;" onclick="handleCoverBackgroundClick(event)">
-                    ${photoMask}
-                    ${svgShapes}
-                    ${selectedHitboxes}
-                    ${bgProxyHitbox}
-                </svg>
+            <div data-cover-zoom-outer style="position:relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                <div data-cover-zoom-wrap style="position:relative; width:100%; height:100%; transform:scale(${zoomVal}); transform-origin:center center;">
+                    <object data="${renderBgUrl}" type="image/svg+xml" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;" onload="this.style.background='transparent'; this.style.transform='translate(0,0)';"></object>
+                    <svg id="coverBuilderOverlaySvg" viewBox="0 0 ${bg.width || 1000} ${bg.height || 1300}" preserveAspectRatio="xMidYMid meet" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:auto;" onclick="handleCoverBackgroundClick(event)">
+                        ${photoMask}
+                        ${svgShapes}
+                        ${selectedHitboxes}
+                        ${bgProxyHitbox}
+                    </svg>
+                </div>
             </div>
         `;
         ensureCoverDragListeners();
         updateAddElementAvailability();
+        applyCoverPreviewZoom();
+    }
+
+    function applyCoverPreviewZoom() {
+        const wrap = document.querySelector('#coverBuilderPreview [data-cover-zoom-wrap]');
+        const z = Math.max(0.5, Math.min(3, Number(coverBuilderState.previewZoom) || 1));
+        coverBuilderState.previewZoom = z;
+        if (wrap) {
+            wrap.style.transform = `scale(${z})`;
+            wrap.style.transformOrigin = 'center center';
+        }
+        const label = document.getElementById('coverPreviewZoomLabel');
+        if (label) {
+            label.textContent = Math.round(z * 100) + '%';
+        }
+    }
+
+    function adjustCoverPreviewZoom(delta) {
+        const current = Number(coverBuilderState.previewZoom) || 1;
+        coverBuilderState.previewZoom = current + delta;
+        applyCoverPreviewZoom();
     }
 
     function renderCoverElementList() {
@@ -12818,14 +12942,27 @@
     function updateFontWeightOptionsForFamily(family, currentWeight) {
         const weightSel = document.getElementById('coverInputFontWeight');
         if (!weightSel) return;
-        const fam = (family || '').toLowerCase();
-        let weights = ['400', '600', '700'];
-        if (fam && GOOGLE_FONT_MAP[fam]) {
-            weights = ['300', '400', '500', '600', '700', '800'];
-        }
+        const fam = normalizeFontFamilyName(family || '').toLowerCase();
+        const normalizedCurrent = normalizeFontWeightValue(currentWeight || '400');
+
+        // Catalog of supported weights per allowed family; keep values numeric for CSS
+        const catalog = {
+            'open sans': ['300', '400', '500', '600', '700', '800'],
+            'arial': ['400', '700'],
+            'helvetica': ['400', '700'],
+            'times new roman': ['400', '700'],
+            'georgia': ['400', '700'],
+            'garamond': ['400', '700'],
+            'courier new': ['400', '700'],
+            'verdana': ['400', '700']
+        };
+
+        const weights = catalog[fam] || ['400', '600', '700'];
         const unique = Array.from(new Set(weights));
         weightSel.innerHTML = unique.map(w => `<option value="${w}">${fontWeightLabel(w)}</option>`).join('');
-        const desired = currentWeight && unique.includes(currentWeight) ? currentWeight : '400';
+
+        // Pick the closest available weight; default to 400
+        const desired = unique.includes(normalizedCurrent) ? normalizedCurrent : (unique.includes('400') ? '400' : unique[0]);
         weightSel.value = desired;
     }
 
@@ -14229,60 +14366,24 @@
     function populateFontFamilyOptions(families) {
         const sel = document.getElementById('coverInputFontFamily');
         if (!sel) return;
-        const googleFamilies = ['Open Sans', 'Roboto', 'Lato', 'Montserrat', 'Source Sans Pro', 'Noto Sans', 'Inter', 'Poppins', 'Nunito'];
-        const macFamilies = ['SF Pro Text', 'SF Pro Display', 'SF UI Text', 'SF UI Display', 'San Francisco', 'Helvetica Neue', 'Menlo', 'Monaco', 'Avenir', 'Avenir Next', 'Futura', 'Gill Sans', 'Palatino', 'Baskerville'];
-        const winFamilies = ['Segoe UI', 'Calibri', 'Cambria', 'Candara', 'Consolas', 'Corbel', 'Tahoma', 'Trebuchet MS', 'Impact'];
-        const crossPlatformBasics = ['Arial', 'Helvetica', 'Times New Roman', 'Georgia', 'Garamond', 'Courier New', 'Verdana'];
+        const allowedFamilies = ['Open Sans', 'Arial', 'Helvetica', 'Times New Roman', 'Georgia', 'Garamond', 'Courier New', 'Verdana'];
+        const allowedSet = new Set(allowedFamilies.map(f => normalizeFontFamilyName(f).toLowerCase()));
         const seen = new Set();
         const entries = [];
-        (Array.isArray(families) ? families : []).forEach(f => {
-            const v = normalizeFontFamilyName(f || '');
+
+        const addIfAllowed = (fam) => {
+            const v = normalizeFontFamilyName(fam || '');
             if (!v) return;
             const key = v.toLowerCase();
+            if (!allowedSet.has(key)) return;
             if (seen.has(key)) return;
             seen.add(key);
             entries.push(v);
-        });
-        googleFamilies.forEach(f => {
-            const v = normalizeFontFamilyName(f);
-            if (!v) return;
-            const key = v.toLowerCase();
-            if (!seen.has(key)) {
-                seen.add(key);
-                entries.push(v);
-            }
-        });
-        if (isMacPlatform()) {
-            macFamilies.forEach(f => {
-                const v = normalizeFontFamilyName(f);
-                if (!v) return;
-                const key = v.toLowerCase();
-                if (!seen.has(key)) {
-                    seen.add(key);
-                    entries.push(v);
-                }
-            });
-        }
-        if (isWindowsPlatform()) {
-            winFamilies.forEach(f => {
-                const v = normalizeFontFamilyName(f);
-                if (!v) return;
-                const key = v.toLowerCase();
-                if (!seen.has(key)) {
-                    seen.add(key);
-                    entries.push(v);
-                }
-            });
-        }
-        crossPlatformBasics.forEach(f => {
-            const v = normalizeFontFamilyName(f);
-            if (!v) return;
-            const key = v.toLowerCase();
-            if (!seen.has(key)) {
-                seen.add(key);
-                entries.push(v);
-            }
-        });
+        };
+
+        (Array.isArray(families) ? families : []).forEach(addIfAllowed);
+        allowedFamilies.forEach(addIfAllowed);
+
         const current = sel.value;
         entries.sort((a, b) => a.localeCompare(b, undefined, {
             sensitivity: 'base'
@@ -14574,6 +14675,56 @@
             }
 
             const root = doc.documentElement;
+
+            // Inject gentle font fallbacks so dropdown families keep their intended serif/sans/mono character when rasterized
+            (() => {
+                const existing = doc.getElementById('hoakit-font-fallbacks');
+                if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+                const style = doc.createElementNS(svgNS, 'style');
+                style.setAttribute('id', 'hoakit-font-fallbacks');
+                style.textContent = `
+@font-face { font-family: 'GaramondFallback'; src: local('Garamond'), local('Apple Garamond'), local('EB Garamond'), local('Garamond Premr Pro'), local('GARA'), local('EBGaramond-Regular'), local('Times New Roman'), local('Georgia'); }
+@font-face { font-family: 'OpenSansFallback'; src: local('Open Sans'), local('OpenSans'), local('Arial'), local('Helvetica'); }
+@font-face { font-family: 'ArialFallback'; src: local('Arial'), local('Helvetica'); }
+@font-face { font-family: 'HelveticaFallback'; src: local('Helvetica'), local('Arial'); }
+@font-face { font-family: 'TimesFallback'; src: local('Times New Roman'), local('Times'), local('Georgia'); }
+@font-face { font-family: 'GeorgiaFallback'; src: local('Georgia'), local('Times New Roman'), local('Times'); }
+@font-face { font-family: 'CourierFallback'; src: local('Courier New'), local('Courier'), local('Menlo'), local('Monaco'), local('Consolas'), local('Liberation Mono'); }
+@font-face { font-family: 'VerdanaFallback'; src: local('Verdana'), local('Arial'), local('Helvetica'); }
+
+text[font-family*="Garamond"], tspan[font-family*="Garamond"] {
+    font-family: 'Garamond', 'GaramondFallback', 'Apple Garamond', 'EB Garamond', 'Times New Roman', 'Georgia', serif;
+}
+text[font-family*="Open Sans"], tspan[font-family*="Open Sans"] {
+    font-family: 'Open Sans', 'OpenSansFallback', 'Arial', 'Helvetica', sans-serif;
+}
+text[font-family*="Arial"], tspan[font-family*="Arial"] {
+    font-family: 'Arial', 'ArialFallback', 'Helvetica', sans-serif;
+}
+text[font-family*="Helvetica"], tspan[font-family*="Helvetica"] {
+    font-family: 'Helvetica', 'HelveticaFallback', 'Arial', sans-serif;
+}
+text[font-family*="Times New Roman"], tspan[font-family*="Times New Roman"] {
+    font-family: 'Times New Roman', 'TimesFallback', 'Georgia', serif;
+}
+text[font-family*="Georgia"], tspan[font-family*="Georgia"] {
+    font-family: 'Georgia', 'GeorgiaFallback', 'Times New Roman', 'Times', serif;
+}
+text[font-family*="Courier"], tspan[font-family*="Courier"] {
+    font-family: 'Courier New', 'CourierFallback', 'Courier', 'Menlo', 'Monaco', 'Consolas', monospace;
+}
+text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
+    font-family: 'Verdana', 'VerdanaFallback', 'Arial', 'Helvetica', sans-serif;
+}
+`;
+                // Prefer defs; otherwise prepend to root
+                let defs = root.querySelector('defs');
+                if (!defs) {
+                    defs = doc.createElementNS(svgNS, 'defs');
+                    root.insertBefore(defs, root.firstChild);
+                }
+                defs.appendChild(style);
+            })();
 
             // Ensure we have a visible background image: prefer inlined data URL, else absolute href; avoid blob/object URLs
             // Normalize hrefs that may be missing a slash after cover_templates/
@@ -14965,9 +15116,15 @@
                 return rawUrl;
             }
             if (path.startsWith('docs_factory/userfiles/') || path.startsWith('docs_factory/authorfiles/')) {
-                const rel = path.replace(/^docs_factory\//, '');
+                let rel = path.replace(/^docs_factory\//, '');
+                // If rel starts with authorfiles/<id>/ or userfiles/<id>/, strip that prefix because assn_ID already scopes it
+                const parts = rel.split('/');
+                if (parts.length >= 3 && (parts[0] === 'authorfiles' || parts[0] === 'userfiles')) {
+                    rel = parts.slice(2).join('/');
+                }
+                const relDecoded = decodeURIComponent(rel);
                 const currentUserId = assnOverride || (COVER_IS_AUTHOR_MODE ? (COVER_SESSION_AUTHOR_ID || '') : (COVER_SESSION_USER_ID || ''));
-                return `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(rel)}`;
+                return `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(relDecoded)}`;
             }
         } catch (_e) {}
         return rawUrl;
@@ -15128,7 +15285,10 @@
             setCoverComposeSpinner(false);
             return;
         }
-        const { name: chosenName, overwriteApproved } = nameResult;
+        const {
+            name: chosenName,
+            overwriteApproved
+        } = nameResult;
 
         try {
             const svgPersistResult = await persistCoverSvgIfNeeded(mergedSvg, tplSourceUrl, chosenName, {
@@ -15143,12 +15303,12 @@
                 if (coverBuilderState.background) {
                     coverBuilderState.background.sourceUrl = svgPersistResult.url;
                 }
-                    // Persist selection in the in-memory YAML so reopening the dialog keeps the thumbnail
-                    if (!fullYamlObjectForModal) fullYamlObjectForModal = {};
-                    if (!fullYamlObjectForModal.cover) fullYamlObjectForModal.cover = {};
-                    fullYamlObjectForModal.cover_template = svgPersistResult.url;
-                    // Do NOT overwrite existing doc cover output_svg; keep doc cover visible in doc section
-                    coverPreviewCleared = false;
+                // Persist selection in the in-memory YAML so reopening the dialog keeps the thumbnail
+                if (!fullYamlObjectForModal) fullYamlObjectForModal = {};
+                if (!fullYamlObjectForModal.cover) fullYamlObjectForModal.cover = {};
+                fullYamlObjectForModal.cover_template = svgPersistResult.url;
+                // Do NOT overwrite existing doc cover output_svg; keep doc cover visible in doc section
+                coverPreviewCleared = false;
                 updateCoverTemplateStatusLabel();
                 showAlert && showAlert({
                     title: 'Cover Builder',
@@ -15223,7 +15383,10 @@
             setCoverComposeSpinner(false);
             return;
         }
-        const { name: chosenName, overwriteApproved } = nameResult;
+        const {
+            name: chosenName,
+            overwriteApproved
+        } = nameResult;
 
         const normalizeImagePathForServer = (p) => {
             if (!p) return p;
@@ -15268,14 +15431,6 @@
         const chosenBase = (chosenName || '').replace(/\.(svg|pdf|png|jpg|jpeg)$/i, '') || 'cover_composed';
         const outputName = `${chosenBase}.${exportExt}`;
 
-        // Always warn that this may overwrite the existing composed cover with the same name
-        const overwriteMsg = `Save composed cover as "${chosenBase}.svg" / "${outputName}"? If a file with this name exists in your cover folder, it will be overwritten.`;
-        const proceedOverwrite = overwriteApproved ? true : window.confirm(overwriteMsg);
-        if (!proceedOverwrite) {
-            setCoverComposeSpinner(false);
-            return;
-        }
-
         // Build a merged SVG so server rasterization matches the on-screen preview
         const mergedSvgRaw = await buildMergedSvg(coverBuilderState.background, coverBuilderState.elements, true);
         const mergedSvg = sanitizeMergedSvgString(mergedSvgRaw);
@@ -15289,17 +15444,20 @@
             return;
         }
 
-        const payload = {
-            template_source: tpl.source,
-            template_name: tpl.name,
-            elements: elementsForServer,
-            output_name: outputName,
-            export_format: exportFormat,
-            export_quality: exportQuality,
-            publication: publicationName,
-            merged_svg: mergedSvg || null
-        };
-        try {
+        let composeOverwrite = !!overwriteApproved;
+
+        const sendComposeRequest = async () => {
+            const payload = {
+                template_source: tpl.source,
+                template_name: tpl.name,
+                elements: elementsForServer,
+                output_name: outputName,
+                export_format: exportFormat,
+                export_quality: exportQuality,
+                publication: publicationName,
+                merged_svg: mergedSvg || null,
+                force_overwrite: composeOverwrite
+            };
             if (window?.HOA_CONFIG?.debug) {
                 console.debug('compose payload', payload);
             }
@@ -15318,6 +15476,34 @@
             } catch (parseErr) {
                 throw new Error(`Invalid JSON response (${resp.status}): ${text?.slice(0, 200) || ''}`);
             }
+            return {
+                resp,
+                data,
+                text
+            };
+        };
+
+        try {
+            let {
+                resp,
+                data,
+                text
+            } = await sendComposeRequest();
+
+            if ((resp && resp.status === 409) || data?.conflict) {
+                const ok = window.confirm('A cover with that name already exists. Overwrite it?');
+                if (!ok) {
+                    setCoverComposeSpinner(false);
+                    return;
+                }
+                composeOverwrite = true;
+                ({
+                    resp,
+                    data,
+                    text
+                } = await sendComposeRequest());
+            }
+
             if (!resp.ok || !data || !data.success) {
                 throw new Error((data && data.error) || `HTTP ${resp.status}`);
             }
@@ -15400,6 +15586,7 @@
             fullYamlObjectForModal.cover.output_path = data.path;
             fullYamlObjectForModal.cover.export_format = exportFormat;
             fullYamlObjectForModal.cover.export_quality = exportQuality;
+            updateCoverTemplateStatusLabel();
 
             // Server now persists SVG/bitmap into the publication cover folder; prefer those for this document
             const composedSvgUrl = data.svg || null;
@@ -15476,7 +15663,10 @@
                         overwriteApproved = true;
                     }
                     closeDialog();
-                    resolve({ name, overwriteApproved });
+                    resolve({
+                        name,
+                        overwriteApproved
+                    });
                 } catch (err) {
                     console.error('Cover name check failed', err);
                     alert('Unable to validate file name. Please try again.');
