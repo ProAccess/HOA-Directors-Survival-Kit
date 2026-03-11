@@ -3,8 +3,8 @@ title: '{assn_name} Directors Handbook'
 subtitle: An orientation and guide for operating {assn_name}
 author: George Markle
 author_id: '1'
-date: March 7, 2026
-titlepage: 'no'
+date: March 10, 2026
+titlepage: false
 titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
 titlepage-rule-height: '3'
@@ -30,10 +30,6 @@ sectionator:
   hdg_label: Section
   hdg_sep: \_--\_
   hdg_label_size: normal
-  section_hdg_label: Section
-  section_hdg_sep: \_--\_
-  section_hdg_size: normal
-  section_hdg_style: normal
 output:
   html_document:
     pandoc_args:
@@ -365,3 +361,4 @@ cover_enabled: true
 byline: George Markle, Author, HOA Directors Survival Kit
 
 ---
+

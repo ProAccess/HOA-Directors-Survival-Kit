@@ -1,396 +1,8 @@
----
-title: 'Redwood Acres Directors Handbook'
-subtitle: An orientation and guide for operating Redwood Acres
-author: George Markle
-author_id: '1'
-date: March 6, 2026
-titlepage: 'no'
-titlepage-background: ../../../../publications/images-common/title-page.pdf
-titlepage-rule-color: 1b75bb
-titlepage-rule-height: '3'
-toc: true
-toc_depth: 3
-toc-own-page: 'no'
-book: 'no'
-papersize: Letter
-geometry: left=1in,right=1in,top=1in,bottom=1in,footskip=0.4in
-colorlinks: 'yes'
-linkcolor: blue
-urlcolor: blue
-citecolor: blue
-imageplacement:
-  cap_label: ''
-  cap_text_style: italic
-  cap_h_position: center
-  cap_text_align: center
-  h_padding: .2in
-  cap_text_size: small
-sectionator:
-  numbering: false
-  hdg_label: Section
-  hdg_sep: \_--\_
-  hdg_label_size: normal
-  section_hdg_label: Section
-  section_hdg_sep: \_--\_
-  section_hdg_size: normal
-  section_hdg_style: normal
-output:
-  html_document:
-    pandoc_args:
-      - '--lua-filter=../../../../gendocs/place-image.lua'
-      - '--lua-filter=../../../../gendocs/facelift.lua'
-      - '--lua-filter=../../../../gendocs/sectionator.lua'
-    toc: true
-    toc_depth: 3
-    toc_float: true
-    css: css-md/mdstyles.css
-    self_contained: false
-    df_print: paged
-    keep_md: false
-    template: ../../../../gendocs/templates/default.html5
-  pdf_document:
-    pandoc_args:
-      - '--lua-filter=../../../../gendocs/place-image.lua'
-      - '--lua-filter=../../../../gendocs/facelift.lua'
-      - '--lua-filter=../../../../gendocs/sectionator.lua'
-    toc: true
-    toc_depth: 3
-    keep_tex: false
-    template: ../../../../gendocs/templates/eisvogel.latex
-    includes:
-      in_header: css-md/pdf.tex
-  word_document:
-    pandoc_args:
-      - '--lua-filter=../../../../gendocs/place-image.lua'
-      - '--lua-filter=../../../../gendocs/facelift.lua'
-      - '--lua-filter=../../../../gendocs/sectionator.lua'
-    reference_docx: ../../../../gendocs/templates/reference_template.dotx
-    toc: true
-    toc_depth: 3
-  latex_document:
-    pandoc_args:
-      - '--lua-filter=../../../../gendocs/place-image.lua'
-      - '--lua-filter=../../../../gendocs/facelift.lua'
-      - '--lua-filter=../../../../gendocs/sectionator.lua'
-    toc: true
-    toc_depth: 3
-    template: ../../../../gendocs/templates/eisvogel.latex
-    includes:
-      in_header: css-md/pdf.tex
-header-includes:
-  - \usepackage{fontawesome5}
-  - \definecolor{accent}{HTML}{5CAC34}
-  - \addtokomafont{section}{\color{accent}}
-  - \addtokomafont{subsection}{\color{accent}}
-  - \addtokomafont{subsubsection}{\color{accent}}
-editor_options:
-  markdown:
-    wrap: 90
-description: As a new director, where do you start? The Directors' Handbook explores key concepts as well as practical &ldquo;how to&rdquo; information in a well-organized orientation. Existing material can easily be integrated to provide a customized reference for future directors. This will become key document infrastructure, evolving as your compendium of invaluable <em>institutional knowledge essential for any successful business.</em>
-author_prefix: ''
-author_suffix: ''
-author_position: Author
-author_organization: HOA Directors Survival Kit
-author_complete: George Markle, Author, HOA Directors Survival Kit
-toc_separate: false
-toc_float: false
-number_sections: false
-preferred_format: docx
-accent_color: '#5cac34'
-accent_palette:
-  accent-darkest: '#294d17'
-  accent-darker: '#448026'
-  accent-dark: '#5fb336'
-  accent-medium: '#6dcc3d'
-  accent: '#5cac34'
-  accent-light: '#99e673'
-  accent-lighter: '#d2f2c2'
-  accent-lightest: '#eeffe6'
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited-edited.svg
-cover:
-  template: cover-example-1-edited-edited.svg
-  template_source: author
-  elements:
-    - id: group_x5f_1
-      displayId: group_x5F_1
-      type: group
-      parentId: elements
-      visible: true
-      z: 9
-      baseWidth: 1
-      baseHeight: 1
-      rotation: 0
-      scale: 1
-    - id: title
-      displayId: Title
-      type: text
-      parentId: elements
-      x: 64.01301733335148
-      'y': 79.93376723257359
-      width: 249.9094280354201
-      height: 74.3261158018683
-      color: '#5cac34'
-      opacity: 1
-      font:
-        size: 24
-        weight: normal
-        style: normal
-        family: Open Sans
-      text: Redwood Acres Directors Handbook
-      z: 8
-      baseWidth: 476.24
-      baseHeight: 28.799999999999997
-      rotation: 0
-      scale: 2.580767909787094
-      visible: true
-    - id: subtitle
-      displayId: Subtitle
-      type: text
-      parentId: elements
-      x: 65.56139296335812
-      'y': 154.86114480592914
-      width: 264.92815709419756
-      height: 56.242712759764075
-      color: '#5cac34'
-      opacity: 1
-      font:
-        size: 16
-        weight: normal
-        style: normal
-        family: Open Sans
-      text: An orientation and guide for operating Redwood Acres
-      z: 7
-      baseWidth: 476.24
-      baseHeight: 19.2
-      rotation: 0
-      scale: 2.9293079562377122
-      visible: true
-    - id: date
-      displayId: Date
-      type: text
-      parentId: elements
-      x: 17.3882
-      'y': 732.0388999999999
-      width: 476.24
-      height: 13.2
-      color: '#FFFFFF'
-      opacity: 1
-      font:
-        size: 11
-        weight: normal
-        style: normal
-        family: Open Sans
-      text: February 23, 2026
-      z: 6
-      baseWidth: 476.24
-      baseHeight: 13.2
-      rotation: 0
-      scale: 1
-      visible: true
-    - id: element_1
-      displayId: element_1
-      type: shape
-      shape: polygon
-      parentId: elements
-      points:
-        - x: 152.9
-          'y': 720.2
-        - x: 65.2
-          'y': 841.9
-        - x: 326.5
-          'y': 841.9
-      x: 65.2
-      'y': 720.2
-      width: 261.3
-      height: 121.69999999999993
-      pathOffsetX: 0
-      pathOffsetY: 0
-      pathViewW: 100
-      pathViewH: 100
-      color: '#99e673'
-      opacity: 0.5
-      z: 5
-      baseWidth: 261.3
-      baseHeight: 121.69999999999993
-      basePoints:
-        - x: 152.9
-          'y': 720.2
-        - x: 65.2
-          'y': 841.9
-        - x: 326.5
-          'y': 841.9
-      rotation: 0
-      scale: 1
-      visible: true
-    - id: element_2
-      displayId: element_2
-      type: shape
-      shape: polygon
-      parentId: elements
-      points:
-        - x: 0
-          'y': 612.9
-        - x: 0
-          'y': 841.9
-        - x: 65.2
-          'y': 841.9
-        - x: 152.9
-          'y': 720.2
-      x: 0
-      'y': 612.9
-      width: 152.9
-      height: 229
-      pathOffsetX: 0
-      pathOffsetY: 0
-      pathViewW: 100
-      pathViewH: 100
-      color: '#448026'
-      opacity: 1
-      z: 4
-      baseWidth: 152.9
-      baseHeight: 229
-      basePoints:
-        - x: 0
-          'y': 612.9
-        - x: 0
-          'y': 841.9
-        - x: 65.2
-          'y': 841.9
-        - x: 152.9
-          'y': 720.2
-      rotation: 0
-      scale: 1
-      visible: true
-    - id: element_3
-      displayId: element_3
-      type: shape
-      shape: polygon
-      parentId: group_x5f_1
-      points:
-        - x: 595.1
-          'y': 106.6
-        - x: 65.2
-          'y': 841.9
-        - x: 595.3
-          'y': 841.9
-      x: 65.2
-      'y': 106.6
-      width: 530.0999999999999
-      height: 735.3
-      pathOffsetX: 0
-      pathOffsetY: 0
-      pathViewW: 100
-      pathViewH: 100
-      color: '#eeffe6'
-      opacity: 0.5
-      z: 3
-      baseWidth: 530.0999999999999
-      baseHeight: 735.3
-      basePoints:
-        - x: 595.1
-          'y': 106.6
-        - x: 65.2
-          'y': 841.9
-        - x: 595.3
-          'y': 841.9
-      rotation: 0
-      scale: 1
-      visible: true
-    - id: line_1
-      displayId: line_1
-      type: shape
-      shape: line
-      x: 64.62269572078253
-      'y': 230.60243296340224
-      width: 240
-      height: 2
-      baseWidth: 240
-      baseHeight: 2
-      color: transparent
-      fill: transparent
-      stroke: '#5fb336'
-      strokeWidth: 2
-      opacity: 1
-      visible: true
-      rotation: 0
-      z: 2
-      parentId: null
-      scale: 1
-    - id: triangle_1
-      displayId: triangle_1
-      type: shape
-      shape: polygon
-      points:
-        - x: 38.181882222302534
-          'y': 467.0104902826428
-        - x: 38.181882222302534
-          'y': 362.6763156376674
-        - x: 222.86057923020417
-          'y': 467.0104902826428
-      basePoints:
-        - x: 180
-          'y': 320
-        - x: 180
-          'y': 180
-        - x: 360
-          'y': 320
-      x: 38.181882222302534
-      'y': 362.6763156376674
-      width: 184.67869700790163
-      height: 104.3341746449754
-      baseWidth: 180
-      baseHeight: 140
-      color: '#5cac34'
-      fill: '#5cac34'
-      stroke: '#333333'
-      strokeWidth: 1
-      opacity: 1
-      visible: true
-      rotation: 0
-      z: 1
-      parentId: null
-      scale: 1.0259927611550093
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1-edited-edited.svg
-  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/cover_composed.jpg
-  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/cover_composed.jpg
-  photo_path: docs_factory/publications/cover_templates/photo-example-1.jpg
-  photo_href: https://proaccess:8890/docs_factory/publications/cover_templates/photo-example-1.jpg
-  photo_id: photo_x5F_1
-  photo_local_path: docs_factory/publications/cover_templates/photo-example-1.jpg
-  export_format: jpeg-high
-  export_quality: 0.9
-  byline: George Markle, Author, HOA Directors Survival Kit
-byline: George Markle, Author, HOA Directors Survival Kit
----
 
 
 
 
-\newpage
-
-## ABSOLUTE DISCLAIMER
-
- **THIS SOFTWARE-AS-A-SERVICE (SAS) AND ANY DOCUMENTS DERIVED THEREFROM IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS AND DISTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS OR DISTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.**
-
-**DO NOT PUBLISH OR DISTRIBUTE ANY DOCUMENTS DERIVED THEREFROM WITHOUT THE APPROVAL OF YOUR ASSOCIATION’S ATTORNEY SPECIALIZING IN COMMON INTEREST DEVELOPMENT LAW.**
-
-**LAWS GOVERNING THE OPERATION OF HOMEOWNERS ASSOCIATIONS VARY FROM STATE TO STATE, ARE SUBJECT TO CHANGE AND CIRCUMSTANCES OF EACH HOMEOWNERS ASSOCIATION ARE UNIQUE. THEREFORE, THIS EXAMPLE DOCUMENT IS NOT INTENDED TO BE USED WITHOUT FURTHER MODIFICATION AND INSPECTION AND REVIEW BY YOUR ASSOCIATION'S ATTORNEY TO ENSURE THAT IT IS APPROPRIATE FOR YOUR ASSOCIATION AND CONSISTENT WITH YOUR GOVERNING DOCUMENTS, THE LAWS OF CALIFORNIA AND OTHER GOVERNMENTAL AUTHORITIES.**
-
-___
-\newpage
-
-### This is a customized draft of Redwood Acres Directors Handbook
-
- Because each community is unique, it is impossible to anticipate certain highly specific requirements when developing an intelligent automated document generation scheme. Although information provided about Redwood Acres enabled substantial customizing in the generation process, this material should not be regarded as complete and in final form. Rather, this is a ***starter*** draft---ready for your volunteer association members to review, then further optimize for your association. Your Board may wish to designate an editor to make such changes.
-
-#### Appoint an editor
-
-Since Redwood Acres has been in operation for twenty years, your collective experience enables you to tune this draft into a superior handbook.
-
-Ideally, the person chosen as editor should be the person most intimate with the affairs, management and history of your association---possibly the President or other senior or retired Board member or other experienced and trusted association member. This editor would be responsible to submit subsequent drafts for comments and suggestions by the Board prior to its approval for publishing.
-
-![](images-md/divider-decoration__fill-5FB336__max-100px.png){width=100px fill=accent-dark}
-
+ 
 <hr>
 
 \newpage
@@ -411,14 +23,15 @@ Please keep your Director’s binder in good order and return it to the Presiden
 
 ## Why it’s important that you read this
 
-![](images-md/Kit case 750 transparent.png){width=40% position=float-right cap_text_style=italic}
+![](images-md/Kit case 750 transparent.png)[EVAL: width=40% position=float-right cap_text_style=italic]
+
 Every successful business has documented policies, guidelines, rules and procedures. Without them, it's chaos. Then decline. Then failure. You may regard this handbook and other key documents as your homeowners association *Directors' Survival Kit*.
 
 As with any business, there are many disciplines involved in running a community association, including project management, accounting, construction, horticulture, pest control, government and law. A spectrum of skills is needed — in planning, problem-solving, facilitating, organizing, delegating and motivating, diplomacy, human resources, negotiating and many others. Therefore, this Directors’ Handbook is not intended to be a comprehensive, *everything you need to know* source for successfully managing an association. What it *does* do is provide a cursory, practical orientation for directors and a framework for applying required disciplines and skills.
 
 ## Keeping up with industry developments
 
-![Keeping apprised of developments in the industry via membership in a CID educational organization like this is essential for director fiduciaries.](images-md/logo-CAI.png){position=float-right width=35% cap_text_style=italic}
+![Keeping apprised of developments in the industry via membership in a CID educational organization like this is essential for director fiduciaries.](images-md/logo-CAI.png)[EVAL: position=float-right width=35% cap_text_style=italic]
 Membership in an educational organization serving our common interest development industry is essential. Without that, you and other directors may never be aware of changing legal and HOA industry landscape. Such membership includes a subscription to articles, invitations to seminars and events, and access to a spectrum of publications on specific aspects of community association management. Examples of such organizations include the highly respected CAI, (Community Associations Institute). There may be other, similar organizations in your area. 
 
 Support such organizations provide are essential for fiduciaries like yourself, obligated for expert oversight encompassing multiple disciplines. Their periodicals will help you to keep apprised of accepted standards and practices of managing homeowners associations and new laws affecting us. (If you do not start receiving such periodicals soon after joining the Board, ask our Community Manager to ensure we remain members and the organization has contact information for our directors.)
@@ -439,7 +52,7 @@ This document was the product of countless hours of meetings, research, writing 
 
 Written by George Markle, [include names of additional contributors from your community here].
 
-![](images-md/divider-decoration__fill-5FB336__max-100px.png){width=100px fill=accent-dark}
+![](images-md/divider-decoration.svg)[EVAL: width=100px fill=accent-dark]
 
 <hr>
 
@@ -449,7 +62,7 @@ Written by George Markle, [include names of additional contributors from your co
 
 You are about to have a remarkable experience — with opportunities to affect your community in important ways and substantially influence the quality of life at Redwood Acres. And you will learn many new things about managing a business, bookkeeping and financial statements, construction, painting, roofing, plumbing, lighting, horticulture, diplomacy, negotiating, dispute resolution, publicity, organizing, delegating, motivating, problem solving, facilitating, …take a breath, there’s more! …regulations, statutes, case law, bits of administrative law relating to common interest developments, local ordinances and how they affect our neighborhood, working with City of Mountain View officials and, perhaps, other neighborhood associations, projects tracking, planning and management techniques and a host of other areas. It’ll be an adventure you will never forget.
 
-![You may even see politicians in a new light!](images-md/politician.png){width=1.75in position=float-right cap_text_style=italic}
+![You may even see politicians in a new light!](images-md/politician.png)[EVAL: width=1.75in position=float-right cap_text_style=italic]
 If you have never before served in *public office,* after a term on our Board you will view government at every level in a new way. (You may even see politicians in a new light!)
 
 Experiencing the *adventure* with other Board members will evolve relationships with them not unlike that of a family. You will share the mix of successes and conflicts, personal and collective victories and defeats in dealing with a spectrum of issues — some challenging, some trivial and quite humorous. In the end, the best memories will remain with you, as will new acquaintances and friendships you will treasure as long as you live at Redwood Acres.
@@ -501,7 +114,8 @@ We spend most of our time managing the internal factors: our assets and living e
 
 Our assets include physical assets like street,   curbs, sidewalks, buildings, exterior lighting, children’s play equipment, trees and landscaping and other physical assets. Assets also include operating and reserve funds in bank savings and checking accounts and in Certificates of Deposit (CD’s).
 
-![](images-md/hoa-finances-homes-piggybank.jpg){width=45% position=float-left cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=italic cap_label_style=plain}
+![](images-md/hoa-finances-homes-piggybank.jpg)[EVAL: width=45% position=float-left cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=italic cap_label_style=plain]
+
 To help us *keep score* in managing our assets, we use a budget to track income and expenses, assets and liabilities. We develop our budget beginning in September, and approve and mail it to homeowners in November. In preparing the budget, we estimate next year’s expenses. We also estimate remaining life for our physical assets and update our projections of their eventual replacement costs. This helps us to determine how much money must be set aside that year for reserves for future repair and replacement. Once we’ve estimated next year’s expenses and contributions to reserves, we can calculate dues.
 
 At each Board meeting, we make decisions affecting maintenance of physical assets such as painting, sealing, cleaning, repairs and landscape maintenance. We also decide about funds transfers and CD investments and terms. To help us to stay on track, we review our financial condition; we look at our latest income statement, which describes our income and expenses, and our balance sheet, which describes the state of our assets and liabilities. Our treasurer or Community Manager reports on our condition described in those financial documents relative to our budget.
@@ -514,7 +128,7 @@ We create and enforce rules to protect members’ interests and rights to quiet 
 
 We have a class of rules relating to architectural control that protect us from the impact that uncontrolled exterior changes could have on our property values. Our Architectural Committee oversees the process by which homeowners wishing to construct improvements apply to that committee for approval. The Board may be involved should it be asked to grant a variance (exception) for an application that has been rejected by the committee or when considering an amendment to our architectural standards.
 
-![Neighborhood events provide numerous benefits!](images-md/neighborhood-picnic.png){position=float-right width=45%}
+![Neighborhood events provide numerous benefits!](images-md/neighborhood-picnic.png)[EVAL: position=float-right width=45%]
 Occasional social events, such as a summer picnic, holiday social, and the social we have following our Annual Meeting, provide a number of dividends. Homeowners tend to feel more responsible to neighbors they have met and know personally. This may mean fewer conflicts and more cooperation — neighbor-to-neighbor and neighbor-to-association. Knowing each other also helps us to be aware of good candidates to tap for future Boards, committees and special projects.
 
 ## Managing external factors
@@ -537,7 +151,7 @@ As a business, we are expected to apply generally accepted business practices an
 
 ### We are not a *neighborhood club*
 
-![HOAs are highly regulated.](images-md/hammer-and-gavel-600.jpg){width=35% position=float-left cap_text_style=italic}
+![HOAs are highly regulated.](images-md/hammer-and-gavel-600.jpg)[EVAL: width=35% position=float-left cap_text_style=italic]
 Our Board is not simply a group of neighbors getting together to make decisions about their neighborhood as neighbors sometimes do in a social context. A homeowners association is a legal construct and almost everything we do as a Board is driven by or affected by our Bylaws, CC&Rs, rules, policies, California statutes, case law and recognized standards and practices of the common interest community association management industry.
 
 Inherent in our roles as directors is the reconciling of the familiar social context of friendships with neighbors, with the less familiar requirements of our duties to uniformly apply rules, standards and prescribed procedures that affect our neighbors. Some methods we use to do this are described below under *The Social Environment*.
@@ -546,7 +160,7 @@ Inherent in our roles as directors is the reconciling of the familiar social con
 
 There are important differences between how we may operate vs. the way many other types of businesses may operate.
 
-![We are a hybrid of a corporation and a government.](images-md/Law book collection.png){width=35%  position=float-right cap_text_style=italic}
+![We are a hybrid of a corporation and a government.](images-md/Law book collection.png)[EVAL: width=35%  position=float-right cap_text_style=italic]
 Although we are a Non-Profit, Mutual-Benefit *Corporation*, it is imperative we understand the legislature intended we be operated as a *mini-government*. A California Appeals Court and the California Supreme Court have determined homeowners associations are *quasi-governments,* like small, democratic, municipal governments with mandated transparency and freedom of speech.
 
 This is very different from most *businesses* and the legislature provided separate Corporations Code and Civil Code to ensure this difference. For example, some policies frequently employed by businesses that tightly control information to protect the Board’s and organization’s *image* to its stockholders and public would be illegal for us. Should a homeowners association Board impose some such restrictions, it may, in effect, inhibit the valid exercise of the constitutional rights of freedom of speech in connection with a public issue and violate provisions of the Davis Sterling Act mandating openness and transparency. Should the Board make decisions by e-mail or otherwise deliberate on issues without a proper meeting with notice, this too may violate the Open Meeting Act other businesses aren’t subject to.
@@ -721,7 +335,7 @@ Maintaining these assets means using them, periodically reevaluating them and re
 
 - **Directors’ Handbook** — This is the document you are reading. It is a distillation of the *must-know* information for Board members.
 - **Activity Tracking Report** — This is a very important [control document](#activities_tracking_rep) used to ensure that tasks assigned to volunteers and management are accomplished and objectives and projects are followed-up on. It is a list that includes maintenance items, projects assigned to individuals and committees, and management tasks to be completed. It includes the status for each activity such as priority, who’s responsible for completing, date entered onto the list, and objective completion date, if appropriate. Items on the list are marked-off as completed. Completed items are moved under a “Completed” heading, until the following update, as positive feedback on our progress down the list. An example [Activity Tracking Report](#activities_tracking_rep) can be found under [*Directors’ Topics*](#directors_topics) later in this section.
-- **Periodic Events Calendar** — This is a list that helps to ensure we don’t forget activities that should happen on a regular basis, such as beginning our annual budget preparation or appointing our Nominating Committee. The [Periodic Events Calendar]{#example_calendar} is located in its own section of this Directors’ Binder. If you think of any such activity that isn’t yet on the Periodic Events Calendar, write it in.
+- **Periodic Events Calendar** — This is a list that helps to ensure we don’t forget activities that should happen on a regular basis, such as beginning our annual budget preparation or appointing our Nominating Committee. The [Periodic Events Calendar][EVAL: #example_calendar] is located in its own section of this Directors’ Binder. If you think of any such activity that isn’t yet on the Periodic Events Calendar, write it in.
 - **Residents’ Handbook** — This is our primary orientation tool for all members about their Association. It includes an orientation, general information about who to call for what, answers to frequently asked questions, rules, architectural standards and other useful information.
 - **Newsletter** — This is the primary tool for communicating regularly with membership. For many, this is the *face* of our association. It includes notices, announcements, contact information and articles to educate our members about our association and how it works. (See the charter for the Newsletter & Website Committee.)
 - **Website** — This, also, is the *face* of our association. In addition to duplicating some of the newsletter functions, it lets us provide convenient access to forms, policies, architectural standards, our governing documents and other resources. (See the charter for the Newsletter & Website Committee.)
@@ -766,13 +380,13 @@ Every Director should be aware of this wealth of management assets — written t
 
 *Let’s build upon what we have rather than keep reinventing the wheel — to keep Redwood Acres moving forward rather than in circles. Let’s make constructive use of our written management tools and experience resources.*
 
-![](images-md/divider-decoration__fill-5FB336__max-100px.png){width=100px fill=accent-dark}
+![](images-md/divider-decoration.svg)[EVAL: width=100px fill=accent-dark]
 
 <hr>
 
 \newpage
 
-# Directors’ Topics{#directors_topics}
+# Directors’ Topics[EVAL: #directors_topics]
 
 ## Introduction
 
@@ -792,7 +406,7 @@ We can add additional topics to this section as we learn new lessons.
 
 \newpage
 
-## Directors’ Duties{#directors_duties}
+## Directors’ Duties[EVAL: #directors_duties]
 
 This is one distribution of duties that has worked well with other associations. With benefit of our own experience, we may change them from time to time.
 
@@ -822,7 +436,7 @@ Facilitate meetings. Board meetings are pivotal; this is where our course is set
 
 These are some things you can do to keep meetings moving and productive:
 
-- Meetings are more productive and streamlined when you have prepared an agenda that includes specific topics — not just “Call to Order, Unfinished Business, New Business,” etc. (An [example agenda]{#example_agenda} is included in this Directors’ binder under [Directors’ Topics]{#directors_topics}.) Prepare an agenda before each meeting, drawing from previous agenda items, the Activities Tracking Report, Periodic Events Calendar, issues that have arisen since the last meeting, projects-in-progress, items that others have requested be placed onto the agenda, and so on. You should also consult the Community Manager for agenda items.  It is usually handy to keep a working list you add-to between meetings as other items occur to you.
+- Meetings are more productive and streamlined when you have prepared an agenda that includes specific topics — not just “Call to Order, Unfinished Business, New Business,” etc. (An [example agenda][EVAL: #example_agenda] is included in this Directors’ binder under [Directors’ Topics][EVAL: #directors_topics].) Prepare an agenda before each meeting, drawing from previous agenda items, the Activities Tracking Report, Periodic Events Calendar, issues that have arisen since the last meeting, projects-in-progress, items that others have requested be placed onto the agenda, and so on. You should also consult the Community Manager for agenda items.  It is usually handy to keep a working list you add-to between meetings as other items occur to you.
 - Identify those topics that may require special study or inordinate periods of time — those that would be better considered by a committee or at a separate meeting — and delegate or schedule that meeting if appropriate.
 - When placing an item onto the agenda, compile material that can be provided to Board members days before the meeting that may help them to prepare for dealing with the item quickly at the meeting.
 - When placing a problem item onto the agenda, also try to develop a proposal for its solution. Encourage other Board members to do likewise when broaching problems. Even if the proposal isn’t accepted, having a document to seed discussion will provide an important head start. Some of the finer issues will have already been addressed and you’ll be closer to a solution. Waiting until you’re at the meeting and then hurriedly attempting to craft a solution, policy, rule or letter on the spot often leads to a poor product and an unnecessarily long meeting.
@@ -1012,11 +626,11 @@ ___
 
 ### Agenda
 
-![](images-md/Example-sticker-200.png){width=80px position=float-right}\  
+![](images-md/Example-sticker-200.png)[EVAL: width=80px position=float-right]\  
 
 **Agenda — Regular Meeting of Board of Directors**{#agenda_reg_mtg style align=center size=1.2em}
 
-Redwood Acres Homeowners Association{style align=center}\
+Redwood Acres Homeowners Association[EVAL: style align=center]\
 [Date and Time]\
 [Address of meeting or meeting site login information]
 
@@ -1047,7 +661,7 @@ Redwood Acres Homeowners Association{style align=center}\
 ___
 \newpage
 
-## Activities Tracking Report{#activities_tracking_rep}
+## Activities Tracking Report[EVAL: #activities_tracking_rep]
 
 This very important control document is used to ensure tasks assigned to volunteers and management are accomplished and objectives and projects are followed-up on.
 
@@ -1064,9 +678,9 @@ ___
 
 ### Example Activities Tracking Report
 
-![](images-md/Example-sticker-200.png){width=70px position=float-right}\  
+![](images-md/Example-sticker-200.png)[EVAL: width=70px position=float-right]\  
 
-**Redwood Acres Activities Tracking Report — [Date]**{style align=center}\
+**Redwood Acres Activities Tracking Report — [Date]**[EVAL: style align=center]\
 
 <br><br>
 
@@ -1237,7 +851,7 @@ Upon completion of the tabulation, the/an Election Inspector informs the Preside
 
 This has always been a good way to end the evening. The Social Committee can arrange refreshments such as coffee, soft drinks, various munchies and perhaps a cake with a *Thank you* message with the names of retiring volunteers or special contributors. The social also is an opportunity for us to become better acquainted with neighbors and identify those with potential for future committee or Board involvement.
 
-### Our Annual Meeting and ballot announcement{#elections_mailer}
+### Our Annual Meeting and ballot announcement[EVAL: #elections_mailer]
 
 This is our official notification of our Annual Meeting and elections.
 
@@ -1245,7 +859,7 @@ At least 30-days before we mail this announcement, we should send members a noti
 
 California Civil Code 5115 requires that — for an association that conducts elections at its annual meeting — we must mail our Annual Meeting and ballot announcement at least 30-days before the elections.
 
-#### Annual Meeting and ballot announcement mailer{#elections_mailer_illus}
+#### Annual Meeting and ballot announcement mailer[EVAL: #elections_mailer_illus]
 
 Our Annual Meeting and ballot announcement mailer should include
 
@@ -1260,16 +874,15 @@ Our Annual Meeting and ballot announcement mailer should include
   - A separate [ballot envelope](#elections_mailer_illus) must be included for the voter to enclose and seal the ballot. Such envelope must not contain any information that would allow identification of the voter.
   - A [return envelope](#elections_mailer_illus) must be provided for mailing the sealed ballot envelope back to the designated Election Inspector(s).
 
-![Annual Meeting and ballot announcement mailer](images-md/Election materials.jpg){width=75% cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
-
+![Annual Meeting and ballot announcement mailer](images-md/Election materials.jpg)[EVAL: width=75% cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain]
 ___
 \newpage
 
 #### Annual Meeting & Ballot Announcement
 
-![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=2}\  
+![](images-md/Example-sticker-200.png)[EVAL: width=80px pdf.width=80px position=float-right adjust_frame_ht=2]\  
 
-**Redwood Acres Homeowners Association**{style align=center size=1.2em}
+**Redwood Acres Homeowners Association**[EVAL: style align=center size=1.2em]
 
 c/o Community Management Services, 505 Sixtyseventh St; Springfield, California 95008\
 
@@ -1307,15 +920,15 @@ Sincerely,
 ___
 \newpage
 
-#### Agenda{#example_agenda}
+#### Agenda[EVAL: #example_agenda]
 
 \
 
-![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=2}\  
+![](images-md/Example-sticker-200.png)[EVAL: width=80px pdf.width=80px position=float-right adjust_frame_ht=2]\  
 
-**Agenda**{style align=center size=1.2em}
+**Agenda**[EVAL: style align=center size=1.2em]
 
-Annual Meeting — Redwood Acres Homeowners Association{style align=center}\
+Annual Meeting — Redwood Acres Homeowners Association[EVAL: style align=center]\
 November [day], [year]\
 [Address of meeting]\
 [Online meeting login information]
@@ -1360,11 +973,11 @@ ___
 
 \
 
-![](images-md/Example-sticker-200.png){width=80px position=float-right}\  
+![](images-md/Example-sticker-200.png)[EVAL: width=80px position=float-right]\  
 
-**Statements by Candidates for Board of Directors**{style align=center size=1.2em}
+**Statements by Candidates for Board of Directors**[EVAL: style align=center size=1.2em]
 
-Annual Meeting and Elections{style align=center}\
+Annual Meeting and Electionstwo\
 Redwood Acres Homeowners Association\
 November [day], [year]
 
@@ -1393,11 +1006,11 @@ ___
 
 #### Secret Ballot
 
-![](images-md/Example-sticker-200.png){width=80px position=float-right adjust_frame_ht=3}\  
+![](images-md/Example-sticker-200.png)[EVAL: width=80px position=float-right adjust_frame_ht=3]\  
 
-**Secret Ballot**{style align=center size=1.2em}
+**Secret Ballot**[EVAL: style align=center size=1.2em]
 
-Annual Meeting — Redwood Acres Homeowners Association{style align=center}\
+Annual Meeting — Redwood Acres Homeowners Association[EVAL: style align=center]\
 November [day], [year]\
 [Meeting location]
 
@@ -1426,8 +1039,8 @@ ___
 
 | **Issues** | | |
 | :------------------- | --- | --- |
-| [Issue 1 description ] |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} No |
-| [Issue 2 description ] |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} No |
+| [Issue 1 description ] |  ![](images-md/Checkbox-24.png)[EVAL: width=12px class="inline-icon"] Yes |  ![](images-md/Checkbox-24.png)[EVAL: width=12px class="inline-icon"] No |
+| [Issue 2 description ] |  ![](images-md/Checkbox-24.png)[EVAL: width=12px class="inline-icon"] Yes |  ![](images-md/Checkbox-24.png)[EVAL: width=12px class="inline-icon"] No |
 
 <hr>
 
@@ -1448,7 +1061,7 @@ An envelope must be enclosed to enable members to return the Ballot Envelope or 
 
 This is the largest of the envelopes, for mailing out the annual election components. #11-size envelope is suggested.
 
-### The Election Inspector(s){#page_election_inspectors}
+### The Election Inspector(s)[EVAL: #page_election_inspectors]
 
 To ensure fair elections, our Board appoints an Election Inspector in accordance with California Civil Code § 5105, which applies to
 
@@ -1496,15 +1109,15 @@ California Civil Code § 5110 describes the Election Inspector(s) and their duti
 ___
 \newpage
 
-#### Ballots Receipt Log{#ballots_receipt_log}
+#### Ballots Receipt Log[EVAL: #ballots_receipt_log]
 
 \
 
-![](images-md/Example-sticker-200.png){width=80px position=float-right adjust_frame_ht=3}\  
+![](images-md/Example-sticker-200.png)[EVAL: width=80px position=float-right adjust_frame_ht=3]\  
 
-**Ballots Receipt Log**{style align=center size=1.2em}
+**Ballots Receipt Log**[EVAL: style align=center size=1.2em]
 
-Annual Meeting Elections — Redwood Acres Homeowners Association{style align=center}\
+Annual Meeting Elections — Redwood Acres Homeowners Association[EVAL: style align=center]\
 November [day], [year]
 
 Using a prepared list of eligible voters helps to ensure only one vote is received from each eligible voting interest.
@@ -1534,18 +1147,18 @@ Using a prepared list of eligible voters helps to ensure only one vote is receiv
 ___
 \newpage
 
-#### Ballots Tabulation Worksheet{#ballot_tab_worksheet}
+#### Ballots Tabulation Worksheet[EVAL: #ballot_tab_worksheet]
 
-![](images-md/Example-sticker-200.png){width=80px position=float-right adjust_frame_ht=3}\  
+![](images-md/Example-sticker-200.png)[EVAL: width=80px position=float-right adjust_frame_ht=3]\  
 
-**Ballots Tabulation Worksheet**{style align=center size=1.2em}
+**Ballots Tabulation Worksheet**[EVAL: style align=center size=1.2em]
 
-Annual Meeting Elections for Redwood Acres Homeowners Association{style align=center}\
+Annual Meeting Elections for Redwood Acres Homeowners Association[EVAL: style align=center]\
 November [day], [year]
 
 &nbsp;
 
-Hint: To expedite counting, use tick marks to tally votes, e.g., 12 = ![](images-md/tally-marks-12.png){height=13px class="inline-icon"}
+Hint: To expedite counting, use tick marks to tally votes, e.g., 12 = ![](images-md/tally-marks-12.png)[EVAL: height=13px class="inline-icon"]
 
 | **Candidates** | **Votes** | **Total**
 | :----------------------- | :-------------------------------------------------: | :--: |
@@ -1591,7 +1204,8 @@ ___
 
 \
 
-![](images-md/Example-sticker-200.png){width=80px position=float-right}
+![](images-md/Example-sticker-200.png)[EVAL: width=80px position=float-right]
+
 Completing our 20 year as an Association closes a busy period for us. Our most significant accomplish ments for 2026 describe what is mostly involved in restructuring a business — and the product reflects the quality time some of our neighbors have given to make it happen.
 
 #### Our new look
@@ -1833,11 +1447,11 @@ As described on the enforcement flowchart, if this form is ignored or if an owne
 
 ___
 
-![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
+![](images-md/Example-sticker-200.png)[EVAL: width=80px pdf.width=80px position=float-right adjust_frame_ht=4]\  
 
-**Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
+**Redwood Acres Homeowners Association**[EVAL: style align=center color=accent size=1.2em]
 
-c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008[EVAL: style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt]
 
 <br>
 
@@ -1854,41 +1468,41 @@ The value of your condominium unit, one of your most important investments, can 
 
 Your neighbors would appreciate your attention to the following. Please review your Residents’ Handbook for a description of our maintenance obligations,  rules, architectural standards and approval procedures and take the steps indicated below:
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} **Advisory only** —No violation is being reported. We are using this form simply to inform you about the following. (See below.)
+![](images-md/checkbox-24.png)[EVAL: width=12px .inline-icon] **Advisory only** —No violation is being reported. We are using this form simply to inform you about the following. (See below.)
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} **Condition of non-conformance**  — Activities, objects and/or conditions exist on your property not in conformance with our rules, architectural or maintenance standards. We would very much appreciate your correcting them within ![](images-md/line_1px.png){width=50px height=1px style="vertical-align:baseline" .inline-icon} days of the date at the top of this notice.
+![](images-md/checkbox-24.png)[EVAL: width=12px .inline-icon] **Condition of non-conformance**  — Activities, objects and/or conditions exist on your property not in conformance with our rules, architectural or maintenance standards. We would very much appreciate your correcting them within ![](images-md/line_1px.png)[EVAL: width=50px height=1px style="vertical-align:baseline" .inline-icon] days of the date at the top of this notice.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} **Application Required** — A change may have been made to your property that requires approval, but no application has been received. Before making any significant exterior change to property, our CC&Rs require that a homeowner submit an application to the Architectural Committee and obtain approval through the Architectural Review process. (Please see “The Architectural Review Process” in your Residents’ Handbook.) Please complete and submit an application with drawings within two weeks of the date at the top of this notice. This is *important*. Making a modification without prior approval may result in changes having to be undone at the homeowner’s expense. Your neighbors on our Architectural Committee look forward to working with you on your project. The exterior change requiring approval is described below.
+![](images-md/checkbox-24.png)[EVAL: width=12px .inline-icon] **Application Required** — A change may have been made to your property that requires approval, but no application has been received. Before making any significant exterior change to property, our CC&Rs require that a homeowner submit an application to the Architectural Committee and obtain approval through the Architectural Review process. (Please see “The Architectural Review Process” in your Residents’ Handbook.) Please complete and submit an application with drawings within two weeks of the date at the top of this notice. This is *important*. Making a modification without prior approval may result in changes having to be undone at the homeowner’s expense. Your neighbors on our Architectural Committee look forward to working with you on your project. The exterior change requiring approval is described below.
 
 **Explanation:**
 
-{formline width=100% thickness=1px color=#ccc}
+[EVAL: formline width=100% thickness=1px color=#ccc]
 
-{formline width=100% thickness=1px color=#ccc}
+[EVAL: formline width=100% thickness=1px color=#ccc]
 
-{formline width=100% thickness=1px color=#ccc}
+[EVAL: formline width=100% thickness=1px color=#ccc]
 
-{formline width=100% thickness=1px color=#ccc}
+[EVAL: formline width=100% thickness=1px color=#ccc]
 
-{formline width=100% thickness=1px color=#ccc}
+[EVAL: formline width=100% thickness=1px color=#ccc]
 
-{formline width=100% thickness=1px color=#ccc}
+[EVAL: formline width=100% thickness=1px color=#ccc]
 
-{formline width=100% thickness=1px color=#ccc}
+[EVAL: formline width=100% thickness=1px color=#ccc]
 
-{formline width=100% thickness=1px color=#ccc}
+[EVAL: formline width=100% thickness=1px color=#ccc]
 
-{formline width=100% thickness=1px color=#ccc}
+[EVAL: formline width=100% thickness=1px color=#ccc]
 
-{formline width=100% thickness=1px color=#ccc}
+[EVAL: formline width=100% thickness=1px color=#ccc]
 
-{formline width=100% thickness=1px color=#ccc}
+[EVAL: formline width=100% thickness=1px color=#ccc]
 
-{formline width=100% thickness=1px color=#ccc}
+[EVAL: formline width=100% thickness=1px color=#ccc]
 
 Thank you for helping us. For correspondence or answers to questions, please contact us using contact information at the top of this form.
 
-![](images-md/divider-decoration__fill-5FB336__max-60px.png){width=60px fill=accent-dark}
+![](images-md/divider-decoration.svg)[EVAL: width=60px fill=accent-dark]
 
 \newpage
 
@@ -1898,11 +1512,11 @@ We send whichever one of these is appropriate should the previous *Request to co
 
 ___
 
-![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
+![](images-md/Example-sticker-200.png)[EVAL: width=80px pdf.width=80px position=float-right adjust_frame_ht=4]\  
 
-**Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
+**Redwood Acres Homeowners Association**[EVAL: style align=center color=accent size=1.2em]
 
-c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008[EVAL: style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt]
 
 ***Final notice to correct condition*** 
 
@@ -1921,15 +1535,15 @@ Just as each of us is legally obligated to abide by our rules, collectively we a
 
 The violation is described as:
 
-{formline width=100% thickness=1px color=#ccc}
+[EVAL: formline width=100% thickness=1px color=#ccc]
 
-{formline width=100% thickness=1px color=#ccc}
+[EVAL: formline width=100% thickness=1px color=#ccc]
 
-{formline width=100% thickness=1px color=#ccc}
+[EVAL: formline width=100% thickness=1px color=#ccc]
 
-{formline width=100% thickness=1px color=#ccc}
+[EVAL: formline width=100% thickness=1px color=#ccc]
 
-{formline width=100% thickness=1px color=#ccc}
+[EVAL: formline width=100% thickness=1px color=#ccc]
 
 Thank you for your prompt attention to this. Your neighbors have always welcomed and encouraged your attendance at Board and committee meetings. We have found that our *openness* policy has been very effective in preventing problems and misunderstandings. As always, we again invite your attendance that you might learn more about your homeowners association.
 
@@ -1937,15 +1551,15 @@ Sincerely,
 
 Board of Directors
 
-![](images-md/divider-decoration__fill-5FB336__max-60px.png){width=60px fill=accent-dark}
+![](images-md/divider-decoration.svg)[EVAL: width=60px fill=accent-dark]
 
 \newpage
 
-![](images-md/Example-sticker-200.png){width=80px position=float-right adjust_frame_ht=4}\  
+![](images-md/Example-sticker-200.png)[EVAL: width=80px position=float-right adjust_frame_ht=4]\  
 
-**Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
+**Redwood Acres Homeowners Association**[EVAL: style align=center color=accent size=1.2em]
 
-c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008[EVAL: style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt]
 
 ***Final notice to submit application***
 
@@ -1966,7 +1580,7 @@ Sincerely,
 
 Board of Directors
 
-![](images-md/divider-decoration__fill-5FB336__max-60px.png){width=60px fill=accent-dark}
+![](images-md/divider-decoration.svg)[EVAL: width=60px fill=accent-dark]
 
 \newpage
 
@@ -1980,11 +1594,11 @@ Our Bylaws may have specific requirements for delivery of this notice. We must e
 
 ___
 
-![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
+![](images-md/Example-sticker-200.png)[EVAL: width=80px pdf.width=80px position=float-right adjust_frame_ht=4]\  
 
-**Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
+**Redwood Acres Homeowners Association**[EVAL: style align=center color=accent size=1.2em]
 
-c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008[EVAL: style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt]
 
 ***Notice of hearing*** 
 Notice date: [date of notice]
@@ -2009,12 +1623,12 @@ If this coincides with a meeting of the board of directors wherein other matters
 
 The effective date of any determined penalties will be either 15 days from the date at the top of this notice, or 5 days after the date of the hearing, whichever is later.
 
-**IMPORTANT NOTICE:&nbsp;** ![](images-md/checkbox-24.png){width=12px .inline-icon} If this box is checked, you may elect not to contest this violation and not to attend this hearing by paying a fine of $ ![](images-md/line_1px.png){width=100px height=1px style="vertical-align:baseline" .inline-icon}. Otherwise, it is very important that you attend this hearing. Pursuant to our Bylaws and Rules Enforcement Policy, fines may be levied against your property up to $100 for *each* violation or month or partial month during which your property is in violation, and other penalties may be imposed including, but not limited to, suspension of voting rights, restrictions on use of common facilities, recovery of any damages and/or injunctive relief sought through the court. You may bear the costs for any of these enforcement actions.
+**IMPORTANT NOTICE:&nbsp;** ![](images-md/checkbox-24.png)[EVAL: width=12px .inline-icon] If this box is checked, you may elect not to contest this violation and not to attend this hearing by paying a fine of $ ![](images-md/line_1px.png)[EVAL: width=100px height=1px style="vertical-align:baseline" .inline-icon]. Otherwise, it is very important that you attend this hearing. Pursuant to our Bylaws and Rules Enforcement Policy, fines may be levied against your property up to $100 for *each* violation or month or partial month during which your property is in violation, and other penalties may be imposed including, but not limited to, suspension of voting rights, restrictions on use of common facilities, recovery of any damages and/or injunctive relief sought through the court. You may bear the costs for any of these enforcement actions.
 
 Sincerely,
 Board of Directors
 
-![](images-md/divider-decoration__fill-5FB336__max-60px.png){width=60px fill=accent-dark}
+![](images-md/divider-decoration.svg)[EVAL: width=60px fill=accent-dark]
 
 \newpage
 
@@ -2149,19 +1763,19 @@ Below is a form that has been used successfully by other homeowners associations
 
 ---
 
-#### Prospective Association Management Rating Survey{.unlisted}
+#### Prospective Association Management Rating Survey[EVAL: .unlisted]
 
 **Redwood Acres Homeowners Association**
 
-Date: ![](images-md/line_1px.png){width=150px height=1px style="vertical-align:baseline" .inline-icon}
+Date: ![](images-md/line_1px.png)[EVAL: width=150px height=1px style="vertical-align:baseline" .inline-icon]
 
-Management company: ![](images-md/line_1px.png){width=400px height=1px style="vertical-align:baseline" .inline-icon}
+Management company: ![](images-md/line_1px.png)[EVAL: width=400px height=1px style="vertical-align:baseline" .inline-icon]
 
-Association: ![](images-md/line_1px.png){width=400px height=1px style="vertical-align:baseline" .inline-icon}
+Association: ![](images-md/line_1px.png)[EVAL: width=400px height=1px style="vertical-align:baseline" .inline-icon]
 
-Contact name: ![](images-md/line_1px.png){width=400px height=1px style="vertical-align:baseline" .inline-icon}
+Contact name: ![](images-md/line_1px.png)[EVAL: width=400px height=1px style="vertical-align:baseline" .inline-icon]
 
-Survey taken by: ![](images-md/line_1px.png){width=400px height=1px style="vertical-align:baseline" .inline-icon}
+Survey taken by: ![](images-md/line_1px.png)[EVAL: width=400px height=1px style="vertical-align:baseline" .inline-icon]
 
 | **Please rate the following from 1 to 5** | **Failed** | **Poor** | **Average** | **Above Average** | **Excellent** |
 | :----------- | :--: | :--: | :--: | :--: | :--: |
@@ -2191,15 +1805,15 @@ Survey taken by: ![](images-md/line_1px.png){width=400px height=1px style="verti
 
 ---
 
-#### Specific Questions{.unlisted}
+#### Specific Questions[EVAL: .unlisted]
 
 In your opinion, is your dues schedule adequate to cover your...
 
-Operating and maintenance costs? &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp; Reserves for replacement? &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/checkbox-24.png){width=12px .inline-icon} No
+Operating and maintenance costs? &nbsp; ![](images-md/checkbox-24.png)[EVAL: width=12px .inline-icon] Yes ![](images-md/checkbox-24.png)[EVAL: width=12px .inline-icon] No &nbsp;&nbsp; Reserves for replacement? &nbsp; ![](images-md/checkbox-24.png)[EVAL: width=12px .inline-icon] Yes ![](images-md/checkbox-24.png)[EVAL: width=12px .inline-icon] No
 
-In your opinion, are the grounds and common area maintained in such condition as to enhance the value of your home?  &nbsp;&nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No
+In your opinion, are the grounds and common area maintained in such condition as to enhance the value of your home?  &nbsp;&nbsp; ![](images-md/checkbox-24.png)[EVAL: width=12px .inline-icon] Yes &nbsp; ![](images-md/checkbox-24.png)[EVAL: width=12px .inline-icon] No
 
-Would you favor renewal of their contract at the expiration of its current term?  &nbsp;&nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No
+Would you favor renewal of their contract at the expiration of its current term?  &nbsp;&nbsp; ![](images-md/checkbox-24.png)[EVAL: width=12px .inline-icon] Yes &nbsp; ![](images-md/checkbox-24.png)[EVAL: width=12px .inline-icon] No
 
 In your opinion, what are the strongest points of the Management Company?  
 <br><br>
@@ -2210,17 +1824,17 @@ In your opinion, what are the weakest points of the Management Company?
 Scope of services provided:  
 <br><br>
 
-Full service &nbsp;&nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp;  Take meeting minutes &nbsp;&nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp;  Full accounting services &nbsp;&nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp;  Landscape maintenance &nbsp;&nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp;  Common area maintenance &nbsp;&nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp;&nbsp;&nbsp; 
+Full service &nbsp;&nbsp; ![](images-md/checkbox-24.png)[EVAL: width=12px .inline-icon] Yes &nbsp; ![](images-md/checkbox-24.png)[EVAL: width=12px .inline-icon] No &nbsp;&nbsp;&nbsp;  Take meeting minutes &nbsp;&nbsp; ![](images-md/checkbox-24.png)[EVAL: width=12px .inline-icon] Yes &nbsp; ![](images-md/checkbox-24.png)[EVAL: width=12px .inline-icon] No &nbsp;&nbsp;&nbsp;  Full accounting services &nbsp;&nbsp; ![](images-md/checkbox-24.png)[EVAL: width=12px .inline-icon] Yes &nbsp; ![](images-md/checkbox-24.png)[EVAL: width=12px .inline-icon] No &nbsp;&nbsp;&nbsp;  Landscape maintenance &nbsp;&nbsp; ![](images-md/checkbox-24.png)[EVAL: width=12px .inline-icon] Yes &nbsp; ![](images-md/checkbox-24.png)[EVAL: width=12px .inline-icon] No &nbsp;&nbsp;&nbsp;  Common area maintenance &nbsp;&nbsp; ![](images-md/checkbox-24.png)[EVAL: width=12px .inline-icon] Yes &nbsp; ![](images-md/checkbox-24.png)[EVAL: width=12px .inline-icon] No &nbsp;&nbsp;&nbsp; 
 
 “Thank you very much for taking the time to help us with our survey. If we can ever help you in a similar way, please don’t hesitate to contact me.”
 
 Interviewer’s overall impression of responder:  
 <br><br>
 
-#### Other notes:{.unlisted} 
+#### Other notes:[EVAL: .unlisted] 
 <br><br>
 
 This is the end of our Director’s Handbook. Remember, this is intended to be updated and refined as we learn new lessons. Annotate this or write your ideas as they occur to you and give to the President or designated editor so our master file can be updated and republished periodically.
 
 
-![](images-md/divider-decoration__fill-5FB336__max-100px.png){width=100px fill=accent-dark}
+![](images-md/divider-decoration.svg)[EVAL: width=100px fill=accent-dark]
