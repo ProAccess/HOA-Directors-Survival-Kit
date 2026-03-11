@@ -41,12 +41,24 @@
     async function downloadCurrentCoverImage() {
         const url = coverBuilderState.lastPreviewUrl || '';
         const name = coverBuilderState.lastPreviewName || 'cover';
+        const pdfUrl = coverBuilderState.outputPdf || '';
+        const pdfName = coverBuilderState.lastPreviewName ? coverBuilderState.lastPreviewName.replace(/\.(png|jpg|jpeg|svg)$/i, '') + '.pdf' : 'cover.pdf';
         if (!url) {
             alert('No cover is available to download.');
             return;
         }
         try {
             // Prefer secure downloader (handles session and relative paths). If it throws, fall back to direct link.
+            // If we have a PDF, download that first for print quality
+            if (pdfUrl) {
+                try {
+                    await downloadFileSecurely(pdfUrl, pdfName);
+                } catch (errPdf) {
+                    console.warn('downloadFileSecurely failed for PDF, falling back to direct download', errPdf);
+                    downloadFile(pdfUrl, pdfName);
+                }
+                return;
+            }
             await downloadFileSecurely(url, name);
         } catch (err) {
             console.warn('downloadFileSecurely failed, falling back to direct download', err);
@@ -8437,6 +8449,8 @@
     let coverBuilderState = {
         outputPng: '',
         outputPath: '',
+        outputPdf: '',
+        outputPdfPath: '',
         elements: [],
         selectedIds: [],
         aspectLocked: true,
@@ -10695,6 +10709,8 @@
         coverBuilderState = {
             outputPng: '',
             outputPath: '',
+            outputPdf: '',
+            outputPdfPath: '',
             elements: [],
             background: null,
             selectedIds: [],
@@ -15517,9 +15533,12 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             }
             coverBuilderState.outputPng = data.png;
             coverBuilderState.outputPath = data.path;
+            coverBuilderState.outputPdf = data.pdf || coverBuilderState.outputPdf;
+            coverBuilderState.outputPdfPath = data.pdf_path || coverBuilderState.outputPdfPath;
             if (!fullYamlObjectForModal) fullYamlObjectForModal = {};
             fullYamlObjectForModal.cover = fullYamlObjectForModal.cover || {};
             fullYamlObjectForModal.cover.output_png = data.png;
+            fullYamlObjectForModal.cover.output_pdf = data.pdf || fullYamlObjectForModal.cover.output_pdf || '';
             if (data.svg) {
                 coverBuilderState.savedSvgUrl = data.svg;
                 coverBuilderState.savedSvgPath = data.svg_path || '';
@@ -15584,6 +15603,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             fullYamlObjectForModal.cover.template_source = tpl.source;
             fullYamlObjectForModal.cover.output_png = data.png || '';
             fullYamlObjectForModal.cover.output_path = data.path;
+            fullYamlObjectForModal.cover.output_pdf = data.pdf || fullYamlObjectForModal.cover.output_pdf || '';
             fullYamlObjectForModal.cover.export_format = exportFormat;
             fullYamlObjectForModal.cover.export_quality = exportQuality;
             updateCoverTemplateStatusLabel();

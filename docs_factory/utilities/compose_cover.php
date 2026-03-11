@@ -189,6 +189,22 @@ foreach ($dirsToEnsure as $dirToMake) {
     }
 }
 
+// Locate rsvg-convert if available for vector-preserving PDF export
+function find_rsvg_convert()
+{
+    $bin = trim((string) @shell_exec('command -v rsvg-convert 2>/dev/null'));
+    if ($bin && is_file($bin) && is_executable($bin)) return $bin;
+    $fallbacks = [
+        '/usr/local/bin/rsvg-convert',
+        '/opt/homebrew/bin/rsvg-convert',
+        '/usr/bin/rsvg-convert'
+    ];
+    foreach ($fallbacks as $fb) {
+        if (is_file($fb) && is_executable($fb)) return $fb;
+    }
+    return null;
+}
+
 // Helper: resolve a usable font path, with fallbacks to common system fonts
 function resolve_font_path($font)
 {
@@ -768,6 +784,48 @@ try {
             $svgUrl = $svgUrlBaseFinal . rawurlencode($svgName);
         }
     }
+    // Optional: generate a vector-preserving PDF from the merged SVG; fall back to bitmap->PDF if needed
+    $pdfPath = null;
+    $pdfUrl = null;
+    $pdfName = preg_replace('/\.(png|jpg|jpeg)$/i', '', basename($outputName)) . '.pdf';
+    $pdfDir = $coverDir ?: $outputDir;
+    $pdfUrlBase = $coverUrlBase ?: $outputUrlBase;
+
+    $rsvgBin = find_rsvg_convert();
+    if ($svgPath && $rsvgBin) {
+        $pdfCandidate = rtrim($pdfDir, '/\\') . '/' . $pdfName;
+        $cmd = escapeshellcmd($rsvgBin) . ' -f pdf -o ' . escapeshellarg($pdfCandidate) . ' ' . escapeshellarg($svgPath);
+        error_log('[compose_cover] rsvg pdf cmd: ' . $cmd);
+        $ret = 0; $out = [];
+        @exec($cmd, $out, $ret);
+        $fs = (is_file($pdfCandidate) ? filesize($pdfCandidate) : 0);
+        error_log('[compose_cover] rsvg pdf exit=' . $ret . ' size=' . $fs);
+        if ($ret === 0 && $fs > 0) {
+            $pdfPath = $pdfCandidate;
+            $pdfUrl = $pdfUrlBase . rawurlencode(basename($pdfCandidate));
+        }
+    }
+
+    // Fallback: raster PDF from the bitmap if vector render failed
+    if (!$pdfPath) {
+        try {
+            $imgPdf = new Imagick($outPath);
+            $imgPdf->setImageUnits(Imagick::RESOLUTION_PIXELSPERINCH);
+            $imgPdf->setImageResolution($ppi, $ppi);
+            $imgPdf->setImageFormat('pdf');
+            $pdfCandidate = rtrim($pdfDir, '/\\') . '/' . $pdfName;
+            $imgPdf->writeImage($pdfCandidate);
+            $imgPdf->clear();
+            $imgPdf->destroy();
+            if (is_file($pdfCandidate)) {
+                $pdfPath = $pdfCandidate;
+                $pdfUrl = $pdfUrlBase . rawurlencode(basename($pdfCandidate));
+            }
+        } catch (Exception $pdfEx) {
+            error_log('[compose_cover] bitmap->pdf fallback failed: ' . $pdfEx->getMessage());
+        }
+    }
+
     $img->clear();
     $img->destroy();
 
@@ -779,6 +837,8 @@ try {
         'height' => $imgHeight,
         'svg' => $svgUrl,
         'svg_path' => $svgPath,
+        'pdf' => $pdfUrl,
+        'pdf_path' => $pdfPath,
         'cover_url_base' => $coverUrlBase,
         'cover_path' => $coverDir,
         'can_write_global' => $canWriteGlobal
