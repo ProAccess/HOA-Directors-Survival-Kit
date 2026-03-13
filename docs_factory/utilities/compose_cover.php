@@ -205,6 +205,21 @@ function find_rsvg_convert()
     return null;
 }
 
+function find_ghostscript()
+{
+    $bin = trim((string) @shell_exec('command -v gs 2>/dev/null'));
+    if ($bin && is_file($bin) && is_executable($bin)) return $bin;
+    $fallbacks = [
+        '/opt/homebrew/bin/gs',
+        '/usr/local/bin/gs',
+        '/usr/bin/gs'
+    ];
+    foreach ($fallbacks as $fb) {
+        if (is_file($fb) && is_executable($fb)) return $fb;
+    }
+    return null;
+}
+
 // Helper: resolve a usable font path, with fallbacks to common system fonts
 function resolve_font_path($font)
 {
@@ -794,13 +809,39 @@ try {
     $rsvgBin = find_rsvg_convert();
     if ($svgPath && $rsvgBin) {
         $pdfCandidate = rtrim($pdfDir, '/\\') . '/' . $pdfName;
-        $cmd = escapeshellcmd($rsvgBin) . ' -f pdf -o ' . escapeshellarg($pdfCandidate) . ' ' . escapeshellarg($svgPath);
+        // Force letter page size (612x792 pt) so the cover fills the page without margin shrink
+        $cmd = escapeshellcmd($rsvgBin) . ' -f pdf --width 612 --height 792 -o ' . escapeshellarg($pdfCandidate) . ' ' . escapeshellarg($svgPath);
         error_log('[compose_cover] rsvg pdf cmd: ' . $cmd);
-        $ret = 0; $out = [];
+        $ret = 0;
+        $out = [];
         @exec($cmd, $out, $ret);
         $fs = (is_file($pdfCandidate) ? filesize($pdfCandidate) : 0);
         error_log('[compose_cover] rsvg pdf exit=' . $ret . ' size=' . $fs);
         if ($ret === 0 && $fs > 0) {
+            // Normalize page box to letter via Ghostscript and fit to page (allows scaling to fill)
+            $gsBin = find_ghostscript();
+            if ($gsBin) {
+                $gsOut = tempnam(sys_get_temp_dir(), 'cover_letter_') . '.pdf';
+                $gsCmd = escapeshellcmd($gsBin)
+                    . ' -dNOPAUSE -dBATCH -dSAFER'
+                    . ' -sDEVICE=pdfwrite'
+                    . ' -dCompatibilityLevel=1.5'
+                    . ' -dFIXEDMEDIA -dPDFFitPage'
+                    . ' -sPAPERSIZE=letter'
+                    . ' -o ' . escapeshellarg($gsOut)
+                    . ' ' . escapeshellarg($pdfCandidate);
+                error_log('[compose_cover] gs letter cmd: ' . $gsCmd);
+                $gsRet = 0;
+                $gsOutArr = [];
+                @exec($gsCmd . ' 2>&1', $gsOutArr, $gsRet);
+                error_log('[compose_cover] gs letter exit=' . $gsRet . ' log=' . implode(' | ', $gsOutArr));
+                if ($gsRet === 0 && is_file($gsOut) && filesize($gsOut) > 0) {
+                    @rename($gsOut, $pdfCandidate);
+                } else {
+                    @unlink($gsOut);
+                }
+            }
+
             $pdfPath = $pdfCandidate;
             $pdfUrl = $pdfUrlBase . rawurlencode(basename($pdfCandidate));
         }

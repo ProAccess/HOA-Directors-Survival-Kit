@@ -21,6 +21,12 @@ function log_verbose_msg($msg)
     }
 }
 
+// Cover-specific logging (always on to aid diagnostics)
+function cover_log($msg)
+{
+    error_log("convert_md.php: [COVER] " . $msg);
+}
+
 function add_debug_output(array &$response, $msg)
 {
     global $debug;
@@ -113,7 +119,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Parse YAML front matter to determine if we need special handling
     $yamlFrontMatter = null;
     $markdownContent = file_get_contents($markdown_path_file);
-    if (preg_match('/^---\s*\n(.*?)\n---\s*\n/s', $markdownContent, $matches)) {
+    // Allow CRLF or LF in front matter delimiters so toc_float is detected reliably
+    if (preg_match('/^---\s*\r?\n([\s\S]*?)\r?\n---/s', $markdownContent, $matches)) {
         try {
             // Simple check for toc_float - let R Markdown handle the full parsing
             $yamlText = $matches[1];
@@ -179,6 +186,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'accent-lightest' => null
     ];
 
+
+    // Resolve cover assets (for HTML: svg preferred, then png/jpg)
+    $coverMeta = [
+        'enabled' => null,
+        'output_pdf' => null,
+        'output_png' => null,
+        'output_svg' => null,
+        'template' => null
+    ];
+
+    $extractCover = function ($section) use (&$coverMeta) {
+        if ($coverMeta['enabled'] === null && preg_match('/^\s*cover_enabled\s*:\s*(true|false)\s*$/mi', $section, $m)) {
+            $coverMeta['enabled'] = (strtolower($m[1]) === 'true');
+        }
+        if (preg_match('/^\s*cover\s*:\s*\n((?:\s{2,}.+\n?)+)/m', $section, $block)) {
+            $body = $block[1];
+            foreach (
+                [
+                    'output_pdf' => 'output_pdf',
+                    'output_png' => 'output_png',
+                    'output_svg' => 'output_svg',
+                    'template' => 'template'
+                ] as $key => $yamlKey
+            ) {
+                if (empty($coverMeta[$key]) && preg_match('/^\s*' . preg_quote($yamlKey, '/') . '\s*:\s*(.+)$/mi', $body, $mVal)) {
+                    $coverMeta[$key] = trim($mVal[1], " \"'\t");
+                }
+            }
+        }
+    };
+
+    // Build paletteSections first (front matter + companion yaml) to use for both palette and cover extraction
     $paletteSections = [];
     if (preg_match('/^---\s*\r?\n(.*?)\r?\n---/s', $markdownContent, $mYaml)) {
         $paletteSections[] = $mYaml[1];
@@ -197,6 +236,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     foreach ($paletteSections as $section) {
+        $extractCover($section);
+    }
+
+    // Helper: resolve cover path/URL to local file (if exists)
+    function resolve_cover_path_for_html($val, $docDir)
+    {
+        if (empty($val)) return null;
+        $candidate = $val;
+        if (preg_match('/[?&]path=([^&]+)/', $candidate, $m)) {
+            $candidate = urldecode($m[1]);
+        }
+        if (preg_match('#https?://[^/]+(/.+)$#', $candidate, $m)) {
+            $candidate = $m[1];
+        }
+        $candidate = ltrim($candidate, '/');
+        $appRoot = defined('APP_ROOT') ? rtrim(APP_ROOT, '/') : null;
+        $variants = [$candidate, urldecode($candidate)];
+        $paths = [];
+        foreach ($variants as $cand) {
+            if ($appRoot) $paths[] = $appRoot . '/' . $cand;
+            $paths[] = $docDir . '/' . $cand;
+            $paths[] = '/' . $cand;
+        }
+        foreach ($paths as $p) {
+            if ($p && file_exists($p)) {
+                return realpath($p) ?: $p;
+            }
+        }
+        return null;
+    }
+
+    foreach ($paletteSections as $section) {
         foreach ($palette as $k => $_) {
             if (empty($palette[$k]) && preg_match('/^\s*' . preg_quote($k, '/') . '\s*:\s*["\']?([#A-Fa-f0-9]{3,9})["\']?/m', $section, $mVal)) {
                 $palette[$k] = $mVal[1];
@@ -205,6 +276,52 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (empty($palette['accent']) && preg_match('/^\s*accent_color\s*:\s*["\']?([#A-Fa-f0-9]{3,9})["\']?/m', $section, $mAccent)) {
             $palette['accent'] = $mAccent[1];
         }
+    }
+
+    function merge_cover_pdf($coverPdf, $bodyPdf)
+    {
+        if (!$coverPdf || !$bodyPdf || !file_exists($coverPdf) || !file_exists($bodyPdf)) return false;
+        $mergeOut = tempnam(sys_get_temp_dir(), 'cover_merge_') . '.pdf';
+        $runner = null;
+        $cmd = null;
+
+        // Ensure common paths are on PATH for subprocesses
+        $currentPath = getenv('PATH') ?: '';
+        $extras = ['/usr/local/bin', '/opt/homebrew/bin', '/usr/bin'];
+        foreach ($extras as $dir) {
+            if ($dir && strpos($currentPath, $dir) === false) {
+                $currentPath = $dir . PATH_SEPARATOR . $currentPath;
+            }
+        }
+        putenv('PATH=' . $currentPath);
+
+        $qpdf = trim((string) @shell_exec('command -v qpdf 2>/dev/null'));
+        $pdfunite = trim((string) @shell_exec('command -v pdfunite 2>/dev/null'));
+        cover_log('merge_cover_pdf tool-discovery qpdf=' . ($qpdf ?: 'none') . ' pdfunite=' . ($pdfunite ?: 'none') . ' PATH=' . $currentPath);
+
+        if ($qpdf) {
+            $runner = 'qpdf';
+            $cmd = escapeshellcmd($qpdf) . ' --empty --pages ' . escapeshellarg($coverPdf) . ' ' . escapeshellarg($bodyPdf) . ' -- ' . escapeshellarg($mergeOut);
+        } elseif ($pdfunite) {
+            $runner = 'pdfunite';
+            $cmd = escapeshellcmd($pdfunite) . ' ' . escapeshellarg($coverPdf) . ' ' . escapeshellarg($bodyPdf) . ' ' . escapeshellarg($mergeOut);
+        }
+
+        if (!$cmd) {
+            cover_log('merge_cover_pdf: no merge tool available');
+            return false;
+        }
+        $ret = 0;
+        $out = [];
+        @exec($cmd . ' 2>&1', $out, $ret);
+        cover_log('merge_cover_pdf runner=' . $runner . ' exit=' . $ret . ' cmd=' . $cmd . ' stderr=' . implode(' | ', $out));
+        if ($ret === 0 && file_exists($mergeOut) && filesize($mergeOut) > 0) {
+            if (@rename($mergeOut, $bodyPdf)) {
+                return true;
+            }
+        }
+        @unlink($mergeOut);
+        return false;
     }
 
     // Default palette for conversions (aligns to green docx theme)
@@ -1760,7 +1877,44 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     border-radius: 3px !important;
 }
 ";
-                        $styleTag = "<style>\n" . $cssVars . $cssContent . "\n" . $enhancedTocCss . "\n</style>";
+                        $styleTag = "<style>\n" . $cssVars . $cssContent . "\n" . $enhancedTocCss . "\n";
+
+                        // Cover CSS (HTML only): full-bleed first page with page break after
+                        $coverCss = "#cover-page { margin: 0; padding: 0; }\n"
+                            . "#cover-page img, #cover-page object { display: block; width: 100%; height: auto; margin: 0; padding: 0; }\n"
+                            . "@media print { #cover-page { page-break-after: always; } body { margin: 0; } }\n";
+                        $styleTag .= $coverCss . "</style>";
+
+                        // Prepend cover (HTML only)
+                        if ($format === 'html_document') {
+                            $coverEnabled = ($coverMeta['enabled'] === null) ? true : $coverMeta['enabled'];
+                            $docDir = dirname($markdown_path_file);
+                            $coverSrc = null;
+                            $coverChoice = null;
+                            if ($coverEnabled) {
+                                $svgPath = resolve_cover_path_for_html($coverMeta['output_svg'], $docDir);
+                                $pngPath = resolve_cover_path_for_html($coverMeta['output_png'], $docDir);
+                                if ($svgPath) {
+                                    $coverChoice = 'svg';
+                                    // Prefer relative path when under the same directory
+                                    $coverSrc = (strpos($coverMeta['output_svg'] ?? '', 'http') === 0) ? ($coverMeta['output_svg']) : ltrim(str_replace($docDir . '/', '', $svgPath), '/');
+                                } elseif ($pngPath) {
+                                    $coverChoice = 'bitmap';
+                                    $coverSrc = (strpos($coverMeta['output_png'] ?? '', 'http') === 0) ? ($coverMeta['output_png']) : ltrim(str_replace($docDir . '/', '', $pngPath), '/');
+                                }
+
+                                if ($coverSrc) {
+                                    $coverHtml = '<div id="cover-page"><img src="' . htmlspecialchars($coverSrc, ENT_QUOTES) . '" alt="Cover" /></div>';
+                                    // Insert cover immediately after <body>
+                                    $htmlContent = preg_replace('/(<body[^>]*>)/i', '$1' . $coverHtml, $htmlContent, 1);
+                                    cover_log('HTML cover injected using ' . $coverChoice . ' asset: ' . $coverSrc);
+                                } else {
+                                    cover_log('HTML cover skipped (no cover asset resolved)');
+                                }
+                            } else {
+                                cover_log('HTML cover disabled by cover_enabled flag');
+                            }
+                        }
 
                         // Find where to insert content - only add return button if it exists
                         if ($returnButtonHTML && strpos($htmlContent, '<body') !== false) {
@@ -1773,9 +1927,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         if (strpos($htmlContent, '</head>') !== false) {
                             $htmlContent = str_replace('</head>', $styleTag . '</head>', $htmlContent);
 
-                            // Add floating TOC initialization if toc_float is enabled OR if this is Proof mode
-                            if (($format === 'html_document' && $yamlFrontMatter &&
-                                    isset($yamlFrontMatter['output']['html_document']['toc_float'])) ||
+                            // Add floating TOC initialization if toc_float is enabled, proof mode, or a TOC exists in HTML
+                            $htmlHasToc = (strpos($htmlContent, 'id="TOC"') !== false);
+                            if (($format === 'html_document' && $htmlHasToc) ||
+                                ($format === 'html_document' && $yamlFrontMatter && isset($yamlFrontMatter['output']['html_document']['toc_float'])) ||
                                 $isProof
                             ) {
 
@@ -1964,8 +2119,26 @@ $(document).ready(function() {
                 }
             }
 
+            // Prepend cover PDF when requested (PDF outputs only)
+            if ($outputFileExtension === 'pdf') {
+                $finalPdfPath = dirname($markdown_path_file) . '/' . ($actualOutputFileName ?? ($baseNameWithSpaces . '.' . $outputFileExtension));
+                $docDir = dirname($originalInputPath);
+                $coverEnabled = ($coverMeta['enabled'] === null) ? true : $coverMeta['enabled'];
+                cover_log('Cover prepend check: enabled=' . ($coverEnabled ? 'true' : 'false') . ' finalPdf=' . (file_exists($finalPdfPath) ? 'exists' : 'missing') . ' path=' . $finalPdfPath);
+                if ($coverEnabled && file_exists($finalPdfPath)) {
+                    $coverPdf = resolve_cover_path($coverMeta['output_pdf'], $docDir);
+                    cover_log('Resolved cover PDF path: ' . ($coverPdf ?: 'none'));
+                    if ($coverPdf && merge_cover_pdf($coverPdf, $finalPdfPath)) {
+                        cover_log('Cover PDF prepended successfully: ' . basename($coverPdf));
+                    } else {
+                        cover_log('Cover PDF merge skipped or failed (cover=' . ($coverPdf ?: 'none') . ').');
+                    }
+                }
+            }
+
             // Sanitize DOCX XML to escape bare ampersands that can corrupt Word docs
             if ($outputFileExtension === 'docx') {
+                log_debug_msg('Cover prepend not implemented for DOCX/HTML; skipping cover for this format.');
                 $docxPath = isset($actualOutputPath) ? $actualOutputPath : (dirname($markdown_path_file) . '/' . $actualOutputFileName);
                 if (file_exists($docxPath)) {
                     $zip = new ZipArchive();

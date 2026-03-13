@@ -30,39 +30,116 @@
         });
     }
 
-    function setCoverDownloadEnabled(enabled) {
-        const btn = document.getElementById('modal_coverDownloadBtn');
-        if (!btn) return;
-        btn.disabled = !enabled;
-        btn.style.opacity = enabled ? '1' : '0.55';
-        btn.style.cursor = enabled ? 'pointer' : 'not-allowed';
+    // Track which cover assets actually exist before enabling downloads
+    const coverAssetExistenceCache = new Map();
+
+    function rememberCoverAssetExistence(url, exists) {
+        if (!url) return;
+        coverAssetExistenceCache.set(url, !!exists);
     }
 
-    async function downloadCurrentCoverImage() {
-        const url = coverBuilderState.lastPreviewUrl || '';
-        const name = coverBuilderState.lastPreviewName || 'cover';
-        const pdfUrl = coverBuilderState.outputPdf || '';
-        const pdfName = coverBuilderState.lastPreviewName ? coverBuilderState.lastPreviewName.replace(/\.(png|jpg|jpeg|svg)$/i, '') + '.pdf' : 'cover.pdf';
-        if (!url) {
-            alert('No cover is available to download.');
-            return;
-        }
+    function cachedCoverAssetExists(url) {
+        if (!url) return false;
+        return coverAssetExistenceCache.has(url) ? coverAssetExistenceCache.get(url) : false;
+    }
+
+    async function verifyCoverAsset(url) {
+        if (!url) return false;
+        if (coverAssetExistenceCache.has(url)) return coverAssetExistenceCache.get(url);
+        let ok = false;
         try {
-            // Prefer secure downloader (handles session and relative paths). If it throws, fall back to direct link.
-            // If we have a PDF, download that first for print quality
-            if (pdfUrl) {
-                try {
-                    await downloadFileSecurely(pdfUrl, pdfName);
-                } catch (errPdf) {
-                    console.warn('downloadFileSecurely failed for PDF, falling back to direct download', errPdf);
-                    downloadFile(pdfUrl, pdfName);
-                }
-                return;
+            const resp = await fetch(url, {
+                method: 'HEAD',
+                credentials: 'same-origin'
+            });
+            ok = !!resp?.ok;
+            if (!ok && resp?.status === 405) {
+                const alt = await fetch(url, {
+                    method: 'GET',
+                    credentials: 'same-origin',
+                    headers: {
+                        Range: 'bytes=0-0'
+                    }
+                });
+                ok = !!alt?.ok;
             }
-            await downloadFileSecurely(url, name);
+        } catch (_err) {
+            ok = false;
+        }
+        rememberCoverAssetExistence(url, ok);
+        updateCoverDownloadButtons();
+        return ok;
+    }
+
+    async function validateCoverDownloadSources() {
+        const {
+            svg,
+            pdf,
+            png,
+            jpg
+        } = getCoverDownloadSources();
+        const urls = [svg, pdf, png, jpg].filter(Boolean);
+        if (!urls.length) return;
+        await Promise.all(urls.map((url) => verifyCoverAsset(url)));
+    }
+
+    function setCoverDownloadButtonState(btn, hasFile) {
+        if (!btn) return;
+        btn.disabled = !hasFile;
+        btn.style.opacity = hasFile ? '1' : '0.55';
+        btn.style.cursor = hasFile ? 'pointer' : 'not-allowed';
+    }
+
+    function getCoverDownloadSources() {
+        const svg = coverBuilderState.savedSvgPath || coverBuilderState.savedSvgUrl || '';
+        const pdf = coverBuilderState.outputPdfPath || coverBuilderState.outputPdf || '';
+        const png = coverBuilderState.outputPng || '';
+        let jpg = '';
+        if (png && /\.jpe?g(\?|$)/i.test(png)) {
+            jpg = png;
+        }
+        return {
+            svg,
+            pdf,
+            png,
+            jpg
+        };
+    }
+
+    function updateCoverDownloadButtons() {
+        const {
+            svg,
+            pdf,
+            png,
+            jpg
+        } = getCoverDownloadSources();
+        const pdfExists = !!pdf && cachedCoverAssetExists(pdf);
+        const svgExists = !!svg && cachedCoverAssetExists(svg);
+        const jpgExists = !!jpg && cachedCoverAssetExists(jpg);
+        const pngExists = !!png && cachedCoverAssetExists(png);
+        setCoverDownloadButtonState(document.getElementById('coverDownloadPdfBtn'), pdfExists);
+        setCoverDownloadButtonState(document.getElementById('coverDownloadSvgBtn'), svgExists);
+        setCoverDownloadButtonState(document.getElementById('coverDownloadJpgBtn'), jpgExists);
+        setCoverDownloadButtonState(document.getElementById('coverDownloadPngBtn'), pngExists);
+    }
+
+    async function downloadCoverAsset(kind) {
+        const srcs = getCoverDownloadSources();
+        const url = srcs[kind] || '';
+        if (!url) return;
+        const defaultName = {
+            pdf: 'cover.pdf',
+            svg: 'cover.svg',
+            jpg: 'cover.jpg',
+            png: 'cover.png'
+        } [kind];
+        const name = (coverBuilderState.lastPreviewName || '').replace(/\.(png|jpg|jpeg|svg|pdf)$/i, '') || 'cover';
+        const filename = name + '.' + kind;
+        try {
+            await downloadFileSecurely(url, filename || defaultName);
         } catch (err) {
             console.warn('downloadFileSecurely failed, falling back to direct download', err);
-            downloadFile(url, name);
+            downloadFile(url, filename || defaultName);
         }
     }
 
@@ -8439,7 +8516,7 @@
     let currentCoverTemplate = '';
     let lastSavedCoverTemplate = '';
     let coverPreviewCleared = false;
-    let coverElementListCollapsed = true; // start collapsed like a dropdown
+    let coverElementListCollapsed = false; // start expanded so elements are visible
     let coverAspectLocked = true;
     let coverHistory = [];
     let coverHistoryIndex = -1;
@@ -8979,21 +9056,18 @@
                         <div id="modal_coverCollapse" style="display:none; overflow:hidden; max-height:0; opacity:0; transition:max-height 200ms ease, opacity 150ms ease;">
                             <div id="modal_coverPickerContainer" style="display:none; margin-bottom:10px; border:1px solid #ddd; border-radius:6px; padding:10px; max-height:420px; overflow-y:auto; background:#fff;"></div>
                             <hr style="margin:8px 0;">
-                            <div style="display: flex; gap: 8px; margin-bottom: 8px;">
-                                <button id="modal_coverTemplateBtn" class="dialog-button" style="flex: 0 0 auto; padding:5px 10px; font-size:14px; min-width:120px;"
-                                        onclick="openCoverTemplateBrowser()"
-                                        title="Choose a PDF cover template (single-page)">
-                                    Select Cover
-                                </button>
-                                <button id="modal_coverDownloadBtn" class="dialog-button" style="flex: 0 0 auto; padding:5px 10px; font-size:14px; min-width:140px;" onclick="downloadCurrentCoverImage()" title="Download this cover">
-                                    Download Cover
-                                </button>
-                                <button id="modal_coverTemplateClear" class="dialog-button" style="flex: 0 0 auto; padding:5px 10px; font-size:14px;"
-                                        onclick="clearCoverTemplateSelection()"
-                                        title="Remove cover selection">
-                                    Clear
-                                </button>
-                            </div>
+                                <div style="display: flex; gap: 8px; margin-bottom: 8px; flex-wrap:wrap; align-items:center;">
+                                    <button id="modal_coverTemplateBtn" class="dialog-button" style="flex: 0 0 auto; padding:5px 10px; font-size:14px; min-width:120px;"
+                                            onclick="openCoverTemplateBrowser()"
+                                            title="Choose a PDF cover template (single-page)">
+                                        Select Cover
+                                    </button>
+                                    <button id="modal_coverTemplateClear" class="dialog-button" style="flex: 0 0 auto; padding:5px 10px; font-size:14px;"
+                                            onclick="clearCoverTemplateSelection()"
+                                            title="Remove cover selection">
+                                        Clear
+                                    </button>
+                                </div>
                             <div id="modal_coverStatusBar" style="display:none; margin-bottom:8px; padding:6px 10px; border-radius:4px; font-size:0.82em; background:#eef6ee; border:1px solid #b2d9b2; color:#2a6a2a;">
                                 <span style="font-weight:600;">✔ Saved cover:</span>
                                 <span id="modal_coverStatusName" style="font-family:monospace; margin-left:4px;"></span>
@@ -9147,15 +9221,15 @@
                                             <span>Edit Cover</span>
                                             <div style="display:flex; align-items:center; gap:8px;">
                                                 <span id="coverPreviewZoomLabel" style="font-size:0.85em; color:#555; min-width:44px; text-align:right;">100%</span>
-                                                <button type="button" aria-label="Zoom out" title="Zoom out" onclick="adjustCoverPreviewZoom(-0.1)" style="border:1px solid #d0d0d0; background:#f8f9fa; border-radius:4px; width:28px; height:28px; display:flex; align-items:center; justify-content:center; padding:0;">
-                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <button type="button" aria-label="Zoom out" title="Zoom out" onclick="adjustCoverPreviewZoom(-0.1)" style="border:1px solid #d0d0d0; background:#f8f9fa; border-radius:4px; width:30px; height:30px; display:flex; align-items:center; justify-content:center; padding:0;">
+                                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                         <circle cx="11" cy="11" r="7" stroke="#444" stroke-width="2" />
                                                         <line x1="20" y1="20" x2="15.65" y2="15.65" stroke="#444" stroke-width="2" stroke-linecap="round" />
                                                         <line x1="8" y1="11" x2="14" y2="11" stroke="#444" stroke-width="2" stroke-linecap="round" />
                                                     </svg>
                                                 </button>
-                                                <button type="button" aria-label="Zoom in" title="Zoom in" onclick="adjustCoverPreviewZoom(0.1)" style="border:1px solid #d0d0d0; background:#f8f9fa; border-radius:4px; width:28px; height:28px; display:flex; align-items:center; justify-content:center; padding:0;">
-                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <button type="button" aria-label="Zoom in" title="Zoom in" onclick="adjustCoverPreviewZoom(0.1)" style="border:1px solid #d0d0d0; background:#f8f9fa; border-radius:4px; width:30px; height:30px; display:flex; align-items:center; justify-content:center; padding:0;">
+                                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                         <circle cx="11" cy="11" r="7" stroke="#444" stroke-width="2" />
                                                         <line x1="20" y1="20" x2="15.65" y2="15.65" stroke="#444" stroke-width="2" stroke-linecap="round" />
                                                         <line x1="11" y1="8" x2="11" y2="14" stroke="#444" stroke-width="2" stroke-linecap="round" />
@@ -9168,7 +9242,7 @@
                                         <span style="color:#888; font-size:0.9em;">Preview will render after a cover template is selected.</span>
                                         </div>
                                     </div>
-                                    <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; align-items:center;">
+                                        <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
                                         <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                                             <label for="coverExportFormatSelect" style="margin:0; font-size:0.85em; color:#555;">Export as</label>
                                             <select id="coverExportFormatSelect" class="form-control form-control-sm" style="width:150px; min-width:140px;" onchange="handleCoverExportFormatChange(this.value)">
@@ -9182,6 +9256,21 @@
                                         <button class="dialog-button" title="Save as template that can be used to create similar covers for your other documents." onclick="saveCoverAsTemplate()">Save as Template</button>
                                         <button class="dialog-button" title="Save your changes for this document cover." onclick="composeCoverNow()">Save Cover</button>
                                     </div>
+                                        <div style="display:flex; gap:3px; justify-content:flex-end; flex-wrap:wrap; align-items:center; margin-bottom:0;">
+                                            <label style="margin:0; font-size:0.85em; color:#555;">Download</label>
+                                            <button id="coverDownloadPdfBtn" class="dialog-button" style="padding:2px 4px; display:flex; align-items:center; gap:3px; min-width:60px; font-size:0.75em;" title="For printed version of document. Excellent quality." onclick="downloadCoverAsset('pdf')">
+                                                <i class="fas fa-download" aria-hidden="true"></i><span style="padding-left:3px;">PDF</span>
+                                            </button>
+                                            <button id="coverDownloadSvgBtn" class="dialog-button" style="padding:2px 4px; display:flex; align-items:center; gap:3px; min-width:60px; font-size:0.75em;" title="For Web version or for inserting into a Word document. Excellent quality." onclick="downloadCoverAsset('svg')">
+                                                <i class="fas fa-download" aria-hidden="true"></i><span style="padding-left:3px;">SVG</span>
+                                            </button>
+                                            <button id="coverDownloadJpgBtn" class="dialog-button" style="padding:2px 4px; display:flex; align-items:center; gap:3px; min-width:60px; font-size:0.75em;" title="For Web version. Good quality." onclick="downloadCoverAsset('jpg')">
+                                                <i class="fas fa-download" aria-hidden="true"></i><span style="padding-left:3px;">JPG</span>
+                                            </button>
+                                            <button id="coverDownloadPngBtn" class="dialog-button" style="padding:2px 4px; display:flex; align-items:center; gap:3px; min-width:60px; font-size:0.75em;" title="For Web version. Good quality." onclick="downloadCoverAsset('png')">
+                                                <i class="fas fa-download" aria-hidden="true"></i><span style="padding-left:3px;">PNG</span>
+                                            </button>
+                                        </div>
                                 </div>
                             </div>
                         </div>
@@ -9330,9 +9419,13 @@
         setCoverCollapse(coverEnabled);
         // Keep collapse state in sync with saved flag
 
+        coverAssetExistenceCache.clear();
+
         if (fullYamlObjectForModal && fullYamlObjectForModal.cover) {
             coverBuilderState.outputPng = fullYamlObjectForModal.cover.output_png || '';
             coverBuilderState.outputPath = fullYamlObjectForModal.cover.output_path || '';
+            coverBuilderState.outputPdf = fullYamlObjectForModal.cover.output_pdf || '';
+            coverBuilderState.outputPdfPath = fullYamlObjectForModal.cover.output_pdf_path || '';
             const storedPath = fullYamlObjectForModal.cover.photo_path || fullYamlObjectForModal.cover.photo_href || fullYamlObjectForModal.cover.photo_local_path || '';
             coverBuilderState.photoLocalPath = storedPath || '';
             coverBuilderState.photoHref = storedPath ? buildServedPhotoUrl(storedPath) : (fullYamlObjectForModal.cover.photo_href || '');
@@ -9340,16 +9433,25 @@
             coverBuilderState.exportFormat = fullYamlObjectForModal.cover.export_format || coverBuilderState.exportFormat || 'png-24';
             coverBuilderState.exportQuality = fullYamlObjectForModal.cover.export_quality || getExportQualityForFormat(coverBuilderState.exportFormat);
             coverBuilderState.authorOmitBylinePermission = !!(fullYamlObjectForModal.cover.author_omit_byline_permission || fullYamlObjectForModal.author_omit_byline_permission);
+            coverBuilderState.savedSvgUrl = fullYamlObjectForModal.cover.output_svg || coverBuilderState.savedSvgUrl;
+            coverBuilderState.savedSvgPath = fullYamlObjectForModal.cover.output_svg_path || coverBuilderState.savedSvgPath;
         } else {
             coverBuilderState.outputPng = '';
             coverBuilderState.outputPath = '';
+            coverBuilderState.outputPdf = '';
+            coverBuilderState.outputPdfPath = '';
             coverBuilderState.photoHref = '';
             coverBuilderState.photoLocalPath = '';
             coverBuilderState.photoId = '';
             coverBuilderState.exportFormat = coverBuilderState.exportFormat || 'png-24';
             coverBuilderState.exportQuality = getExportQualityForFormat(coverBuilderState.exportFormat);
             coverBuilderState.authorOmitBylinePermission = false;
+            coverBuilderState.savedSvgUrl = '';
+            coverBuilderState.savedSvgPath = '';
         }
+
+        updateCoverDownloadButtons();
+        validateCoverDownloadSources();
 
         // Sync export format dropdown with state
         const exportSel = document.getElementById('coverExportFormatSelect');
@@ -10663,7 +10765,7 @@
                     previewBox.innerHTML = '<span id="modal_coverPreviewEmpty">No cover selected</span>';
                 }
                 if (previewEmpty) previewEmpty.style.display = 'block';
-                setCoverDownloadEnabled(false);
+                updateCoverDownloadButtons();
             };
 
             const renderPreview = () => {
@@ -10685,7 +10787,7 @@
                     }
                 }
                 if (previewEmpty) previewEmpty.style.display = 'none';
-                setCoverDownloadEnabled(true);
+                updateCoverDownloadButtons();
             };
 
             // Render directly for SVG; rely on object load instead of HEAD (file_utils may not support HEAD reliably)
@@ -10699,7 +10801,7 @@
         }
         // Recalculate collapse height if open
         setCoverCollapse(getCheckboxValue('modal_coverEnabled'));
-        setCoverDownloadEnabled(!!previewUrl);
+        updateCoverDownloadButtons();
     }
 
     function clearCoverTemplateSelection() {
@@ -10730,7 +10832,7 @@
         updateCoverTemplatePreview();
         updateCoverTemplateStatusLabel();
         updateAspectLockUI();
-        setCoverDownloadEnabled(false);
+        updateCoverDownloadButtons();
     }
 
     // Cached backgrounds for templates (data URL + dimensions)
@@ -15539,6 +15641,8 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             fullYamlObjectForModal.cover = fullYamlObjectForModal.cover || {};
             fullYamlObjectForModal.cover.output_png = data.png;
             fullYamlObjectForModal.cover.output_pdf = data.pdf || fullYamlObjectForModal.cover.output_pdf || '';
+            rememberCoverAssetExistence(data.png, true);
+            rememberCoverAssetExistence(data.pdf || coverBuilderState.outputPdf, !!(data.pdf || coverBuilderState.outputPdf));
             if (data.svg) {
                 coverBuilderState.savedSvgUrl = data.svg;
                 coverBuilderState.savedSvgPath = data.svg_path || '';
@@ -15551,7 +15655,9 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 fullYamlObjectForModal.cover.output_svg = data.svg;
                 // Track doc-specific cover for browser: store under cover.template too
                 fullYamlObjectForModal.cover.template = data.svg;
+                rememberCoverAssetExistence(data.svg, true);
             }
+            updateCoverDownloadButtons();
             const cacheBustSrc = data.png + (data.png.includes('?') ? '&' : '?') + 'v=' + Date.now();
             const svgBust = data.svg ? data.svg + (data.svg.includes('?') ? '&' : '?') + 'v=' + Date.now() : '';
             const preview = document.getElementById('coverBuilderPreview');

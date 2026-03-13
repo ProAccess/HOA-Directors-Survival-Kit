@@ -1,8 +1,8 @@
 <?php
 // Site globals used to set up the site and provide security.
 $app_version = "1.0.0"; // Version of the site
-$debug = true;   // Detailed technical debugging (Developer Mode)
-$verbose = true; // User-friendly status messages
+$debug = false;   // Detailed technical debugging (Developer Mode)
+$verbose = false; // User-friendly status messages
 $fix_validation_debounce_ms = 300; // Debounce for live fix validation (ms)
 $enable_live_fix_validation = true; // Enable live validation while editing expressions
 $refresh_badges_on_apply_fix = true; // Refresh validation badges only after Apply Fix succeeds
