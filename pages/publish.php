@@ -33,6 +33,15 @@
     // Track which cover assets actually exist before enabling downloads
     const coverAssetExistenceCache = new Map();
 
+    // Toggle verbose debugging in the console for cover downloads
+    window.COVER_DOWNLOAD_DEBUG = (typeof window.COVER_DOWNLOAD_DEBUG === 'boolean') ? window.COVER_DOWNLOAD_DEBUG : true;
+
+    function logCoverDebug(label, payload) {
+        if (!window.COVER_DOWNLOAD_DEBUG) return;
+        const stamp = new Date().toISOString();
+        console.debug(`📘 CoverDownload [${stamp}] ${label}`, payload || '');
+    }
+
     function rememberCoverAssetExistence(url, exists) {
         if (!url) return;
         coverAssetExistenceCache.set(url, !!exists);
@@ -43,17 +52,51 @@
         return coverAssetExistenceCache.has(url) ? coverAssetExistenceCache.get(url) : false;
     }
 
+    function expectedMimeForUrl(url) {
+        const stripQuery = (s) => (s || '').split('#')[0].split('?')[0].toLowerCase();
+        const probe = (s) => {
+            if (s.endsWith('.png')) return 'image/png';
+            if (s.endsWith('.jpg') || s.endsWith('.jpeg')) return 'image/jpeg';
+            if (s.endsWith('.svg')) return 'image/svg+xml';
+            if (s.endsWith('.pdf')) return 'application/pdf';
+            return '';
+        };
+        const direct = probe(stripQuery(url || ''));
+        if (direct) return direct;
+        try {
+            const u = new URL(url, window.location.origin);
+            const qPath = stripQuery(u.searchParams.get('path') || '');
+            const qp = probe(qPath);
+            if (qp) return qp;
+        } catch (_e) {}
+        return '';
+    }
+
     async function verifyCoverAsset(url) {
         if (!url) return false;
         if (coverAssetExistenceCache.has(url)) return coverAssetExistenceCache.get(url);
         let ok = false;
+        const expect = expectedMimeForUrl(url);
+        const isFileUtils = /file_functions\.php\?action=getFile/i.test(url);
+        const mimeMatches = (resp) => {
+            if (!resp) return false;
+            const ct = (resp.headers?.get('content-type') || '').toLowerCase();
+            if (isFileUtils) {
+                // For file_utils, accept if not HTML/JSON error; content-type often generic/absent
+                if (ct.includes('text/html') || ct.includes('application/json')) return false;
+                return !!resp.ok;
+            }
+            if (!ct && !expect) return !!resp.ok; // allow when server omits CT but no expectation
+            if (expect && !ct.includes(expect)) return false;
+            // Basic guard: avoid counting HTML/JSON error responses as success
+            if (ct.includes('text/html') || ct.includes('application/json')) return false;
+            return true;
+        };
         try {
-            const resp = await fetch(url, {
-                method: 'HEAD',
-                credentials: 'same-origin'
+            logCoverDebug('verifyCoverAsset start', {
+                url
             });
-            ok = !!resp?.ok;
-            if (!ok && resp?.status === 405) {
+            if (isFileUtils) {
                 const alt = await fetch(url, {
                     method: 'GET',
                     credentials: 'same-origin',
@@ -61,8 +104,42 @@
                         Range: 'bytes=0-0'
                     }
                 });
-                ok = !!alt?.ok;
+                ok = !!alt?.ok && mimeMatches(alt);
+                if (!ok && alt?.ok && !expect) {
+                    // If server omits content-type but returned 200, accept
+                    ok = true;
+                }
+                if (!ok) {
+                    const resp = await fetch(url, {
+                        method: 'HEAD',
+                        credentials: 'same-origin'
+                    });
+                    ok = !!resp?.ok && mimeMatches(resp);
+                }
+            } else {
+                const resp = await fetch(url, {
+                    method: 'HEAD',
+                    credentials: 'same-origin'
+                });
+                ok = !!resp?.ok && mimeMatches(resp);
+                if (!ok && resp?.status === 405) {
+                    const alt = await fetch(url, {
+                        method: 'GET',
+                        credentials: 'same-origin',
+                        headers: {
+                            Range: 'bytes=0-0'
+                        }
+                    });
+                    ok = !!alt?.ok && mimeMatches(alt);
+                }
             }
+            logCoverDebug('verifyCoverAsset result', {
+                url,
+                ok,
+                status: resp?.status,
+                expect,
+                contentType: resp?.headers?.get('content-type') || ''
+            });
         } catch (_err) {
             ok = false;
         }
@@ -79,6 +156,13 @@
             jpg
         } = getCoverDownloadSources();
         const urls = [svg, pdf, png, jpg].filter(Boolean);
+        logCoverDebug('validateCoverDownloadSources', {
+            svg,
+            pdf,
+            png,
+            jpg,
+            urls
+        });
         if (!urls.length) return;
         await Promise.all(urls.map((url) => verifyCoverAsset(url)));
     }
@@ -90,14 +174,85 @@
         btn.style.cursor = hasFile ? 'pointer' : 'not-allowed';
     }
 
-    function getCoverDownloadSources() {
-        const svg = coverBuilderState.savedSvgPath || coverBuilderState.savedSvgUrl || '';
-        const pdf = coverBuilderState.outputPdfPath || coverBuilderState.outputPdf || '';
-        const png = coverBuilderState.outputPng || '';
-        let jpg = '';
-        if (png && /\.jpe?g(\?|$)/i.test(png)) {
-            jpg = png;
+    function isDocCoverUrl(url) {
+        if (!url) return false;
+        try {
+            const u = new URL(url, window.location.origin);
+            const pathLow = (u.pathname || '').toLowerCase();
+            const qPathLow = (u.searchParams.get('path') || '').toLowerCase();
+            const hitPath = pathLow.includes('/cover/') && (pathLow.includes('authorfiles/') || pathLow.includes('userfiles/') || true);
+            const hitQuery = qPathLow.includes('/cover/');
+            return hitPath || hitQuery;
+        } catch (_err) {
+            return false;
         }
+    }
+
+    function getCoverDownloadSources() {
+        const rawSvg = coverBuilderState.savedSvgPath || coverBuilderState.savedSvgUrl || '';
+        const rawPdf = coverBuilderState.outputPdfPath || coverBuilderState.outputPdf || '';
+        const rawRaster = coverBuilderState.outputRasterUrl || '';
+
+        logCoverDebug('getCoverDownloadSources raw', {
+            rawSvg,
+            rawPdf,
+            rawRaster
+        });
+
+        const normalizeCoverUrl = (u) => {
+            if (!u) return '';
+            try {
+                const parsed = new URL(u, window.location.origin);
+                // If already direct authorfiles/userfiles, keep it
+                if ((parsed.pathname || '').includes('/authorfiles/') || (parsed.pathname || '').includes('/userfiles/')) {
+                    return parsed.toString();
+                }
+                // If file_utils with authorfiles/userfiles path, build direct URL instead of proxying (avoids 404)
+                if (parsed.pathname && parsed.pathname.includes('file_functions.php')) {
+                    const p = parsed.searchParams.get('path') || '';
+                    if (/authorfiles\//i.test(p) || /userfiles\//i.test(p)) {
+                        const direct = `${window.location.origin}/docs_factory/${p.replace(/^\/?/, '')}`;
+                        return direct;
+                    }
+                }
+            } catch (_e) {}
+            return toServedCoverUrl(u) || u;
+        };
+
+        const svg = rawSvg ? normalizeCoverUrl(rawSvg) : '';
+        const pdf = rawPdf ? normalizeCoverUrl(rawPdf) : '';
+        const rasterCandidate = rawRaster ? normalizeCoverUrl(rawRaster) : '';
+
+        const raster = isDocCoverUrl(rasterCandidate) ? rasterCandidate : '';
+        const guessExt = (url) => {
+            if (!url) return '';
+            const stripQuery = (s) => (s || '').split('#')[0].split('?')[0].toLowerCase();
+            const direct = stripQuery(url);
+            if (direct.endsWith('.png')) return 'png';
+            if (direct.endsWith('.jpg') || direct.endsWith('.jpeg')) return 'jpg';
+            try {
+                const u = new URL(url, window.location.origin);
+                const qPath = u.searchParams.get('path') || '';
+                const qLower = stripQuery(qPath);
+                if (qLower.endsWith('.png')) return 'png';
+                if (qLower.endsWith('.jpg') || qLower.endsWith('.jpeg')) return 'jpg';
+            } catch (_e) {}
+            return '';
+        };
+
+        let png = '';
+        let jpg = '';
+        if (raster) {
+            const ext = guessExt(raster);
+            if (ext === 'png') png = raster;
+            if (ext === 'jpg') jpg = raster;
+        }
+        logCoverDebug('getCoverDownloadSources served', {
+            svg,
+            pdf,
+            png,
+            jpg
+        });
         return {
             svg,
             pdf,
@@ -113,20 +268,44 @@
             png,
             jpg
         } = getCoverDownloadSources();
-        const pdfExists = !!pdf && cachedCoverAssetExists(pdf);
-        const svgExists = !!svg && cachedCoverAssetExists(svg);
-        const jpgExists = !!jpg && cachedCoverAssetExists(jpg);
-        const pngExists = !!png && cachedCoverAssetExists(png);
+
+        const optimisticHas = (url) => {
+            if (!url) return false;
+            if (isDocCoverUrl(url)) return true; // trust doc cover paths to avoid HEAD/CT false negatives
+            if (coverAssetExistenceCache.has(url)) return coverAssetExistenceCache.get(url);
+            // Default to disabled until verification proves existence
+            return false;
+        };
+
+        const pdfExists = optimisticHas(pdf);
+        const svgExists = optimisticHas(svg);
+        const jpgExists = optimisticHas(jpg);
+        const pngExists = optimisticHas(png);
+
         setCoverDownloadButtonState(document.getElementById('coverDownloadPdfBtn'), pdfExists);
         setCoverDownloadButtonState(document.getElementById('coverDownloadSvgBtn'), svgExists);
         setCoverDownloadButtonState(document.getElementById('coverDownloadJpgBtn'), jpgExists);
         setCoverDownloadButtonState(document.getElementById('coverDownloadPngBtn'), pngExists);
+
+        logCoverDebug('updateCoverDownloadButtons', {
+            svg,
+            pdf,
+            png,
+            jpg,
+            pdfExists,
+            svgExists,
+            jpgExists,
+            pngExists
+        });
     }
 
     async function downloadCoverAsset(kind) {
         const srcs = getCoverDownloadSources();
         const url = srcs[kind] || '';
         if (!url) return;
+        // Block raster downloads unless they point to a document cover and are verified present
+        if ((kind === 'png' || kind === 'jpg') && !isDocCoverUrl(url)) return;
+        if (!(coverAssetExistenceCache.has(url) ? coverAssetExistenceCache.get(url) : await verifyCoverAsset(url))) return;
         const defaultName = {
             pdf: 'cover.pdf',
             svg: 'cover.svg',
@@ -8289,6 +8468,20 @@
             // Only write a new SVG file if the cover was actually modified this session;
             // if unmodified, reuse the existing template URL to avoid spurious copies.
             let svgPersistResult = null;
+
+            // If the user cleared the cover, remove all cover data so it cannot come back on reopen
+            if (coverPreviewCleared && !currentCoverTemplate) {
+                yamlData.cover_enabled = false;
+                delete yamlData.cover;
+                delete yamlData.cover_template;
+                lastSavedCoverTemplate = '';
+                coverBuilderState.savedSvgUrl = '';
+                coverBuilderState.savedSvgPath = '';
+                coverBuilderState.outputRasterUrl = '';
+                coverBuilderState.outputPath = '';
+                coverBuilderState.outputPdf = '';
+                coverBuilderState.outputPdfPath = '';
+            }
             if (coverBuilderState.savedSvgUrl && coverBuilderState.savedSvgPath) {
                 // Already persisted this session — reuse
                 svgPersistResult = {
@@ -8406,13 +8599,13 @@
                 }
             }
 
-            if (coverBuilderState.outputPng || svgPersistResult || hasElements || coverBuilderState.photoHref || coverBuilderState.photoLocalPath) {
+            if (coverBuilderState.outputRasterUrl || svgPersistResult || hasElements || coverBuilderState.photoHref || coverBuilderState.photoLocalPath) {
                 // Persist composed assets for this document
                 if (coverBuilderState.outputPath) {
                     yamlData.cover.output_path = coverBuilderState.outputPath || yamlData.cover.output_path || '';
                 }
-                if (coverBuilderState.outputPng) {
-                    yamlData.cover.output_png = coverBuilderState.outputPng;
+                if (coverBuilderState.outputRasterUrl) {
+                    yamlData.cover.output_png = coverBuilderState.outputRasterUrl;
                 }
                 if (svgPersistResult && svgPersistResult.url) {
                     yamlData.cover.output_svg = svgPersistResult.url;
@@ -8486,7 +8679,7 @@
             }
             if (yamlData.cover) {
                 // Do not reload embedded bitmap data; rely on saved path if present
-                coverBuilderState.outputPng = '';
+                coverBuilderState.outputRasterUrl = '';
                 coverBuilderState.outputPath = yamlData.cover.output_path || coverBuilderState.outputPath;
             }
 
@@ -8524,7 +8717,7 @@
     let coverColorsAdjusted = false;
     let coverSeededFromSvg = false;
     let coverBuilderState = {
-        outputPng: '',
+        outputRasterUrl: '',
         outputPath: '',
         outputPdf: '',
         outputPdfPath: '',
@@ -9257,7 +9450,7 @@
                                         <button class="dialog-button" title="Save your changes for this document cover." onclick="composeCoverNow()">Save Cover</button>
                                     </div>
                                         <div style="display:flex; gap:3px; justify-content:flex-end; flex-wrap:wrap; align-items:center; margin-bottom:0;">
-                                            <label style="margin:0; font-size:0.85em; color:#555;">Download</label>
+                                            <label style="margin:0; font-size:0.85em; color:#555;">Download cover</label>
                                             <button id="coverDownloadPdfBtn" class="dialog-button" style="padding:2px 4px; display:flex; align-items:center; gap:3px; min-width:60px; font-size:0.75em;" title="For printed version of document. Excellent quality." onclick="downloadCoverAsset('pdf')">
                                                 <i class="fas fa-download" aria-hidden="true"></i><span style="padding-left:3px;">PDF</span>
                                             </button>
@@ -9422,7 +9615,7 @@
         coverAssetExistenceCache.clear();
 
         if (fullYamlObjectForModal && fullYamlObjectForModal.cover) {
-            coverBuilderState.outputPng = fullYamlObjectForModal.cover.output_png || '';
+            coverBuilderState.outputRasterUrl = fullYamlObjectForModal.cover.output_png || '';
             coverBuilderState.outputPath = fullYamlObjectForModal.cover.output_path || '';
             coverBuilderState.outputPdf = fullYamlObjectForModal.cover.output_pdf || '';
             coverBuilderState.outputPdfPath = fullYamlObjectForModal.cover.output_pdf_path || '';
@@ -9435,8 +9628,52 @@
             coverBuilderState.authorOmitBylinePermission = !!(fullYamlObjectForModal.cover.author_omit_byline_permission || fullYamlObjectForModal.author_omit_byline_permission);
             coverBuilderState.savedSvgUrl = fullYamlObjectForModal.cover.output_svg || coverBuilderState.savedSvgUrl;
             coverBuilderState.savedSvgPath = fullYamlObjectForModal.cover.output_svg_path || coverBuilderState.savedSvgPath;
+            // If sibling PDF/JPG exist but weren't stored in YAML, derive them from the SVG URL/path
+            const deriveSiblingAsset = (src, ext) => {
+                if (!src) return '';
+                try {
+                    const u = new URL(src, window.location.origin);
+                    const qPath = u.searchParams.get('path');
+                    if (qPath) {
+                        const candidate = qPath.replace(/\.svg(\?|$)/i, `.${ext}$1`);
+                        const served = toServedCoverUrl(candidate) || candidate;
+                        logCoverDebug('deriveSiblingAsset (query path)', {
+                            src,
+                            ext,
+                            candidate,
+                            served
+                        });
+                        return served;
+                    }
+                    const direct = src.replace(/\.svg(\?|$)/i, `.${ext}$1`);
+                    const served = toServedCoverUrl(direct) || direct;
+                    logCoverDebug('deriveSiblingAsset (direct)', {
+                        src,
+                        ext,
+                        direct,
+                        served
+                    });
+                    return served;
+                } catch (_e) {
+                    const direct = src.replace(/\.svg(\?|$)/i, `.${ext}$1`);
+                    const served = toServedCoverUrl(direct) || direct;
+                    logCoverDebug('deriveSiblingAsset (fallback)', {
+                        src,
+                        ext,
+                        direct,
+                        served
+                    });
+                    return served;
+                }
+            };
+            if (!coverBuilderState.outputPdf && (coverBuilderState.savedSvgUrl || coverBuilderState.savedSvgPath)) {
+                coverBuilderState.outputPdf = deriveSiblingAsset(coverBuilderState.savedSvgUrl || coverBuilderState.savedSvgPath, 'pdf');
+            }
+            if (!coverBuilderState.outputRasterUrl && (coverBuilderState.savedSvgUrl || coverBuilderState.savedSvgPath)) {
+                coverBuilderState.outputRasterUrl = deriveSiblingAsset(coverBuilderState.savedSvgUrl || coverBuilderState.savedSvgPath, 'jpg');
+            }
         } else {
-            coverBuilderState.outputPng = '';
+            coverBuilderState.outputRasterUrl = '';
             coverBuilderState.outputPath = '';
             coverBuilderState.outputPdf = '';
             coverBuilderState.outputPdfPath = '';
@@ -9537,6 +9774,20 @@
                 console.log(`📋 Set ${mapping.modalId} = "${yamlData[mapping.yamlKey]}"`);
             }
         });
+
+        // Final refresh after all state is seeded: preview and download buttons
+        (async () => {
+            try {
+                await updateCoverTemplatePreview();
+                updateCoverTemplateStatusLabel();
+                updateCoverDownloadButtons();
+                await validateCoverDownloadSources();
+            } catch (e) {
+                if (window?.HOA_CONFIG?.debug) {
+                    console.debug('cover refresh after init failed', e);
+                }
+            }
+        })();
 
         // Update dependent controls after populating
         updateTocControls();
@@ -10522,7 +10773,7 @@
                 coverBuilderState.photoHref = '';
                 coverBuilderState.photoLocalPath = '';
                 coverBuilderState.photoId = '';
-                coverBuilderState.outputPng = '';
+                coverBuilderState.outputRasterUrl = '';
                 coverBuilderState.outputPath = '';
                 coverBuilderState.savedSvgUrl = '';
                 coverBuilderState.savedSvgPath = '';
@@ -10660,6 +10911,20 @@
         const previewBox = document.getElementById('modal_coverPreviewBox');
         const previewEmpty = document.getElementById('modal_coverPreviewEmpty');
         if (!bar || !nameEl) return;
+
+        // If the user explicitly cleared the cover, show empty state immediately
+        if (coverPreviewCleared && !currentCoverTemplate) {
+            bar.style.display = 'none';
+            nameEl.textContent = '';
+            if (inlineNameEl) inlineNameEl.textContent = 'No cover selected';
+            if (previewBox) previewBox.innerHTML = '<span id="modal_coverPreviewEmpty">No cover selected</span>';
+            if (previewEmpty) previewEmpty.style.display = 'block';
+            coverBuilderState.lastPreviewUrl = '';
+            coverBuilderState.lastPreviewName = '';
+            setCoverCollapse(getCheckboxValue('modal_coverEnabled'));
+            updateCoverDownloadButtons();
+            return;
+        }
         // Prefer most recent doc-specific cover (stored in the cover folder), not templates
         const yamlCover = (fullYamlObjectForModal && fullYamlObjectForModal.cover) ? fullYamlObjectForModal.cover : null;
         const isDocCover = (url) => {
@@ -10668,9 +10933,11 @@
                 const u = new URL(url, window.location.origin);
                 const pathLow = (u.pathname || '').toLowerCase();
                 const qPathLow = (u.searchParams.get('path') || '').toLowerCase();
-                const hitPath = pathLow.includes('/cover/') && (pathLow.includes('authorfiles/') || pathLow.includes('userfiles/'));
-                const hitQuery = qPathLow.includes('/cover/') && (qPathLow.includes('authorfiles/') || qPathLow.includes('userfiles/'));
-                return hitPath || hitQuery;
+                const hasCoverPath = pathLow.includes('/cover/') || qPathLow.includes('/cover/');
+                const isUserOrAuthor = pathLow.includes('authorfiles/') || pathLow.includes('userfiles/') || qPathLow.includes('authorfiles/') || qPathLow.includes('userfiles/');
+                // Treat templates/<pub>/cover/* (served via file_utils) as doc-specific covers too
+                const isTemplateCover = qPathLow.includes('templates/') && qPathLow.includes('/cover/');
+                return hasCoverPath && (isUserOrAuthor || isTemplateCover);
             } catch (_e) {
                 return false;
             }
@@ -10683,7 +10950,7 @@
             if (isDocCover(url)) docCandidates.push(url);
             else templateCandidates.push(url);
         };
-        [coverBuilderState.outputPng, coverBuilderState.savedSvgUrl, yamlCover?.output_png, yamlCover?.output_svg].forEach(pushCandidate);
+        [coverBuilderState.outputRasterUrl, coverBuilderState.savedSvgUrl, yamlCover?.output_png, yamlCover?.output_svg].forEach(pushCandidate);
 
         // Fall back to the selected template if no document-specific cover exists yet
         const templateUrl = coverUrlFromMeta(yamlCover) || currentCoverTemplate || lastSavedCoverTemplate || (fullYamlObjectForModal?.cover_template || '');
@@ -10773,10 +11040,24 @@
                 if (inlineNameEl) inlineNameEl.textContent = clean;
                 bar.style.display = 'block';
                 if (previewBox) {
+                    previewBox.textContent = '';
                     if (objType === 'image/svg+xml') {
-                        previewBox.innerHTML = `<object data="${bustedUrl}" type="${objType}" style="width:100%; height:100%; border:0;">${clean}</object>`;
+                        const objEl = document.createElement('object');
+                        objEl.setAttribute('data', bustedUrl);
+                        objEl.setAttribute('type', objType);
+                        objEl.style.width = '100%';
+                        objEl.style.height = '100%';
+                        objEl.style.border = '0';
+                        previewBox.replaceChildren(objEl);
                     } else {
-                        previewBox.innerHTML = `<img src="${bustedUrl}" alt="${clean}" style="width:100%; height:100%; object-fit:contain; display:block;" />`;
+                        const imgEl = document.createElement('img');
+                        imgEl.src = bustedUrl;
+                        imgEl.alt = clean;
+                        imgEl.style.width = '100%';
+                        imgEl.style.height = '100%';
+                        imgEl.style.objectFit = 'contain';
+                        imgEl.style.display = 'block';
+                        previewBox.replaceChildren(imgEl);
                     }
                     if (window?.HOA_CONFIG?.debug) {
                         console.debug('cover status renderPreview applied', {
@@ -10808,8 +11089,19 @@
         currentCoverTemplate = '';
         coverPreviewCleared = true;
         coverAspectLocked = true;
+        lastSavedCoverTemplate = '';
+        coverAssetExistenceCache.clear();
+        if (coverBuilderState) {
+            coverBuilderState.savedSvgUrl = '';
+            coverBuilderState.savedSvgPath = '';
+        }
+        if (fullYamlObjectForModal) {
+            // Remove any previously loaded cover so a save cannot repopulate it
+            delete fullYamlObjectForModal.cover;
+            delete fullYamlObjectForModal.cover_template;
+        }
         coverBuilderState = {
-            outputPng: '',
+            outputRasterUrl: '',
             outputPath: '',
             outputPdf: '',
             outputPdfPath: '',
@@ -15226,25 +15518,69 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
     function toServedCoverUrl(rawUrl, assnOverride = null) {
         if (!rawUrl) return rawUrl;
+        if (/authorfiles\//i.test(rawUrl) || /userfiles\//i.test(rawUrl) || /path=authorfiles%2F/i.test(rawUrl) || /path=userfiles%2F/i.test(rawUrl)) return rawUrl;
         try {
-            const u = new URL(rawUrl, window.location.origin);
+            const testUrl = new URL(rawUrl, window.location.origin);
+            const pathLower = (testUrl.pathname || '').toLowerCase();
+            // If already an absolute authorfiles/userfiles URL, prefer it directly (avoid proxy 404s)
+            if (/^https?:/i.test(testUrl.href) && (pathLower.includes('/docs_factory/authorfiles/') || pathLower.includes('/docs_factory/userfiles/'))) {
+                return rawUrl;
+            }
+        } catch (_e) {}
+        const normalizeFsPathToRel = (p) => {
+            // Strip absolute filesystem prefix down to docs_factory/... if present
+            if (/^\/?Users\//i.test(p)) {
+                const m = p.match(/docs_factory\/(authorfiles|userfiles)\/[^\s]+$/i);
+                if (m && m[0]) return m[0];
+            }
+            return p;
+        };
+
+        const ensureTemplatesPrefixIfAuthor = (p) => {
+            if (!p) return p;
+            const cleaned = p.replace(/^\/+/, '');
+            if (!COVER_IS_AUTHOR_MODE) return cleaned;
+            // Leave authorfiles/userfiles intact for file_utils
+            return cleaned;
+        };
+
+        const currentUserId = assnOverride || (COVER_IS_AUTHOR_MODE ? (COVER_SESSION_AUTHOR_ID || '') : (COVER_SESSION_USER_ID || ''));
+
+        try {
+            const normalizedInput = normalizeFsPathToRel(rawUrl);
+            const u = new URL(normalizedInput, window.location.origin);
+            if (/file_functions\.php\?action=getFile/i.test(u.toString())) {
+                const pathParam = u.searchParams.get('path');
+                if (pathParam) {
+                    const rel = ensureTemplatesPrefixIfAuthor(decodeURIComponent(pathParam));
+                    return `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(rel)}`;
+                }
+                return rawUrl;
+            }
+            const pathParam = u.searchParams.get('path');
+            if (pathParam) {
+                const rel = ensureTemplatesPrefixIfAuthor(decodeURIComponent(pathParam));
+                return `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(rel)}`;
+            }
             const path = (u.pathname || '').replace(/^\//, '');
             // Cover templates are already web-served; avoid proxying through file_utils to prevent mode/path issues
             if (path.includes('/cover_templates/')) {
                 return rawUrl;
             }
             if (path.startsWith('docs_factory/userfiles/') || path.startsWith('docs_factory/authorfiles/')) {
-                let rel = path.replace(/^docs_factory\//, '');
-                // If rel starts with authorfiles/<id>/ or userfiles/<id>/, strip that prefix because assn_ID already scopes it
-                const parts = rel.split('/');
-                if (parts.length >= 3 && (parts[0] === 'authorfiles' || parts[0] === 'userfiles')) {
-                    rel = parts.slice(2).join('/');
-                }
-                const relDecoded = decodeURIComponent(rel);
-                const currentUserId = assnOverride || (COVER_IS_AUTHOR_MODE ? (COVER_SESSION_AUTHOR_ID || '') : (COVER_SESSION_USER_ID || ''));
-                return `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(relDecoded)}`;
+                // Preserve the userfiles/authorfiles prefix so file_utils can locate the file
+                const relRaw = decodeURIComponent(path.replace(/^docs_factory\//, ''));
+                const rel = ensureTemplatesPrefixIfAuthor(relRaw);
+                return `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(rel)}`;
             }
         } catch (_e) {}
+        // Relative author-mode cover assets (e.g., Directors_Handbook/cover/...) need templates/ prefix to resolve
+        if (COVER_IS_AUTHOR_MODE && !/^https?:/i.test(rawUrl) && !rawUrl.startsWith('/')) {
+            const rel = ensureTemplatesPrefixIfAuthor(rawUrl);
+            if (rel && rel !== rawUrl) {
+                return `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(rel)}`;
+            }
+        }
         return rawUrl;
     }
 
@@ -15398,7 +15734,9 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
         const baseName = coverFileNameFromUrl(currentCoverTemplate || tplSourceUrl || tpl.name || 'cover.svg');
         const defaultSaveName = ensureSvgExtension(decodeURIComponent(baseName));
-        const nameResult = await promptCoverSaveName(defaultSaveName, tpl.source);
+        const nameResult = await promptCoverSaveName(defaultSaveName, tpl.source, {
+            mode: 'template'
+        });
         if (!nameResult || !nameResult.name) {
             setCoverComposeSpinner(false);
             return;
@@ -15496,7 +15834,10 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
         // Preserve spaces; do not URL-encode for the save prompt
         const baseNameCompose = coverFileNameFromUrl(currentCoverTemplate || tplSourceUrl || tpl.name || 'cover.svg');
         const defaultSaveName = ensureSvgExtension(decodeURIComponent(baseNameCompose));
-        const nameResult = await promptCoverSaveName(defaultSaveName, tpl.source);
+        const nameResult = await promptCoverSaveName(defaultSaveName, tpl.source, {
+            mode: 'doc',
+            publicationName
+        });
         if (!nameResult || !nameResult.name) {
             setCoverComposeSpinner(false);
             return;
@@ -15633,9 +15974,12 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                     svg_path: data.svg_path
                 });
             }
-            coverBuilderState.outputPng = data.png;
+            const servedPng = data.png ? (toServedCoverUrl(data.png) || data.png) : '';
+            const servedPdf = data.pdf ? (toServedCoverUrl(data.pdf) || data.pdf) : '';
+            const servedSvg = data.svg ? (toServedCoverUrl(data.svg) || data.svg) : '';
+            coverBuilderState.outputRasterUrl = servedPng;
             coverBuilderState.outputPath = data.path;
-            coverBuilderState.outputPdf = data.pdf || coverBuilderState.outputPdf;
+            coverBuilderState.outputPdf = servedPdf || coverBuilderState.outputPdf;
             coverBuilderState.outputPdfPath = data.pdf_path || coverBuilderState.outputPdfPath;
             if (!fullYamlObjectForModal) fullYamlObjectForModal = {};
             fullYamlObjectForModal.cover = fullYamlObjectForModal.cover || {};
@@ -15643,6 +15987,8 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             fullYamlObjectForModal.cover.output_pdf = data.pdf || fullYamlObjectForModal.cover.output_pdf || '';
             rememberCoverAssetExistence(data.png, true);
             rememberCoverAssetExistence(data.pdf || coverBuilderState.outputPdf, !!(data.pdf || coverBuilderState.outputPdf));
+            updateCoverDownloadButtons();
+            validateCoverDownloadSources();
             if (data.svg) {
                 coverBuilderState.savedSvgUrl = data.svg;
                 coverBuilderState.savedSvgPath = data.svg_path || '';
@@ -15707,11 +16053,16 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             fullYamlObjectForModal.cover = fullYamlObjectForModal.cover || {};
             fullYamlObjectForModal.cover.template = tpl.name;
             fullYamlObjectForModal.cover.template_source = tpl.source;
-            fullYamlObjectForModal.cover.output_png = data.png || '';
+
+            fullYamlObjectForModal.cover.output_png = servedPng || '';
             fullYamlObjectForModal.cover.output_path = data.path;
-            fullYamlObjectForModal.cover.output_pdf = data.pdf || fullYamlObjectForModal.cover.output_pdf || '';
+            fullYamlObjectForModal.cover.output_pdf = servedPdf || fullYamlObjectForModal.cover.output_pdf || '';
             fullYamlObjectForModal.cover.export_format = exportFormat;
             fullYamlObjectForModal.cover.export_quality = exportQuality;
+            rememberCoverAssetExistence(servedPng, !!servedPng);
+            rememberCoverAssetExistence(servedPdf || fullYamlObjectForModal.cover.output_pdf, !!(servedPdf || fullYamlObjectForModal.cover.output_pdf));
+            updateCoverDownloadButtons();
+            validateCoverDownloadSources();
             updateCoverTemplateStatusLabel();
 
             // Server now persists SVG/bitmap into the publication cover folder; prefer those for this document
@@ -15721,10 +16072,12 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 lastSavedCoverTemplate = composedSvgUrl;
                 coverBuilderState.savedSvgUrl = composedSvgUrl;
                 coverBuilderState.savedSvgPath = data.svg_path || '';
-                fullYamlObjectForModal.cover.output_svg = composedSvgUrl;
-                fullYamlObjectForModal.cover_template = composedSvgUrl;
+                fullYamlObjectForModal.cover.output_svg = servedSvg;
+                fullYamlObjectForModal.cover_template = servedSvg;
+                coverPreviewCleared = false;
+                rememberCoverAssetExistence(servedSvg, !!servedSvg);
                 if (coverBuilderState.background) {
-                    coverBuilderState.background.sourceUrl = composedSvgUrl;
+                    coverBuilderState.background.sourceUrl = servedSvg;
                     try {
                         const freshParser = new DOMParser();
                         const freshDoc = freshParser.parseFromString(mergedSvg, 'image/svg+xml');
@@ -15734,6 +16087,12 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                     } catch (_pe) {}
                 }
             }
+
+            // Re-render status bar/thumbnail and refresh buttons after assets settled
+            await updateCoverTemplatePreview();
+            updateCoverTemplateStatusLabel();
+            updateCoverDownloadButtons();
+            validateCoverDownloadSources();
         } catch (err) {
             console.error('Compose cover failed:', err);
             showAlert && showAlert({
@@ -15746,11 +16105,15 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
         }
     }
 
-    async function promptCoverSaveName(defaultName, tplSource) {
+    async function promptCoverSaveName(defaultName, tplSource, options = {}) {
+        const mode = options.mode || 'template'; // 'template' | 'doc'
+        const publicationNameOpt = options.publicationName || null;
         return new Promise((resolve) => {
             const dlgId = 'coverSaveNameDialog';
             const inputId = 'coverSaveNameInput';
-            const msg = `Name your edited cover template${tplSource ? ` (source: ${tplSource})` : ''}.`;
+            const msg = mode === 'doc'
+                ? 'Name your cover (stored with this document).'
+                : `Name your edited cover template${tplSource ? ` (source: ${tplSource})` : ''}.`;
             let overwriteApproved = false;
 
             const onCancel = () => {
@@ -15775,18 +16138,50 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 }
 
                 try {
-                    const resp = await fetch(COVER_TEMPLATES_API, {
-                        credentials: 'same-origin'
-                    });
-                    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-                    const data = await resp.json();
-                    const templates = Array.isArray(data.templates) ? data.templates : [];
-                    const scopeSources = ['author', 'user'];
-                    const existing = templates.find(t => scopeSources.includes(t.source) && (t.name || '').toLowerCase() === name.toLowerCase());
-                    if (existing) {
-                        const ok = window.confirm(`"${name}" already exists in ${existing.source} templates. Overwrite?`);
-                        if (!ok) return; // keep dialog open for rename
-                        overwriteApproved = true;
+                    if (mode === 'template') {
+                        const resp = await fetch(COVER_TEMPLATES_API, {
+                            credentials: 'same-origin'
+                        });
+                        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                        const data = await resp.json();
+                        const templates = Array.isArray(data.templates) ? data.templates : [];
+                        const scopeSources = ['author', 'user'];
+                        const existing = templates.find(t => scopeSources.includes(t.source) && (t.name || '').toLowerCase() === name.toLowerCase());
+                        if (existing) {
+                            const ok = window.confirm(`"${name}" already exists in ${existing.source} templates. Overwrite?`);
+                            if (!ok) return; // keep dialog open for rename
+                            overwriteApproved = true;
+                        }
+                    } else {
+                        const pubName = publicationNameOpt || (getLastPublicationSelection()?.publicationName) || '';
+                        if (!pubName) {
+                            alert('No publication selected; cannot determine cover folder.');
+                            return;
+                        }
+                        const assn = COVER_IS_AUTHOR_MODE ? (COVER_SESSION_AUTHOR_ID || '') : (COVER_SESSION_USER_ID || '');
+                        if (!assn) {
+                            alert('No session user/author ID; cannot determine cover folder.');
+                            return;
+                        }
+                        const fd = new FormData();
+                        fd.append('action', 'getFileList');
+                        fd.append('assn_ID', assn);
+                        fd.append('pathFile', `${pubName}/cover/`);
+                        const resp = await fetch('/docs_factory/utilities/file_functions.php', {
+                            method: 'POST',
+                            credentials: 'same-origin',
+                            body: fd
+                        });
+                        if (resp.ok) {
+                            const list = await resp.json();
+                            const files = Array.isArray(list.files) ? list.files : [];
+                            const exists = files.some(f => (f.name || '').toLowerCase() === name.toLowerCase());
+                            if (exists) {
+                                const ok = window.confirm(`"${name}" already exists in this document's cover folder. Overwrite?`);
+                                if (!ok) return; // keep dialog open for rename
+                                overwriteApproved = true;
+                            }
+                        }
                     }
                     closeDialog();
                     resolve({
@@ -15800,7 +16195,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             };
 
             showDialog({
-                title: 'Save Template',
+                title: mode === 'doc' ? 'Save Cover' : 'Save Template',
                 dialogMsg: `
                     <div id="${dlgId}" style="display:flex; flex-direction:column; gap:8px;">
                         <div>${msg}</div>
@@ -15971,17 +16366,21 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
             // Cover builder state
             if (!formData.cover) formData.cover = {};
-            if (coverBuilderState.outputPath || coverBuilderState.outputPng) {
+            if (coverBuilderState.outputPath || coverBuilderState.outputRasterUrl) {
                 const tpl = parseCoverTemplateLocation(currentCoverTemplate || '');
                 formData.cover.template = tpl.name || formData.cover.template || '';
                 formData.cover.template_source = tpl.source || formData.cover.template_source || '';
-                formData.cover.output_png = coverBuilderState.outputPng || formData.cover.output_png || '';
+                formData.cover.output_png = coverBuilderState.outputRasterUrl || formData.cover.output_png || '';
                 formData.cover.output_path = coverBuilderState.outputPath || formData.cover.output_path || '';
             }
 
             // Save all data at once
             await saveAllYamlData(assn_ID, templateName, formData);
             console.log('✅ All publication properties saved successfully');
+
+            // Refresh cover download buttons in case cover assets were just created/renamed
+            updateCoverDownloadButtons();
+            validateCoverDownloadSources();
 
         } catch (error) {
             console.error('❌ Error saving publication properties:', error);
