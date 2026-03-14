@@ -42,6 +42,110 @@
         console.debug(`📘 CoverDownload [${stamp}] ${label}`, payload || '');
     }
 
+    function initFormatDropdownForRow(row) {
+        if (!row) return;
+        const hidden = row.querySelector('.publish-format-select');
+        const labelEl = row.querySelector('.format-dropdown-label');
+        const items = row.querySelectorAll('.format-dropdown-menu [data-format]');
+        if (!hidden || !labelEl || !items.length) return;
+
+        // Dispose any existing tooltips then re-init for standard hover
+        const initItemTooltips = () => {
+            $(items).tooltip('dispose');
+            $(items).tooltip({
+                trigger: 'hover focus',
+                container: 'body',
+                placement: 'auto',
+                boundary: 'window'
+            });
+        };
+        initItemTooltips();
+
+        const applySelection = (fmt, text) => {
+            hidden.value = fmt;
+            labelEl.textContent = text || fmt;
+            hidden.dispatchEvent(new Event('change', {
+                bubbles: true
+            }));
+            if (typeof handleFormatChange === 'function') handleFormatChange(fmt, row);
+        };
+
+        items.forEach((item) => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const fmt = item.getAttribute('data-format') || 'html';
+                const text = (item.textContent || '').trim();
+                applySelection(fmt, text);
+                // Close dropdown after selection
+                const toggle = row.querySelector('.format-dropdown-toggle');
+                if (toggle) {
+                    $(toggle).dropdown('toggle');
+                }
+            });
+        });
+
+        // Re-init tooltips when dropdown opens (ensures placement after layout)
+        const toggleEl = row.querySelector('.format-dropdown-toggle');
+        if (toggleEl) {
+            $(toggleEl).on('shown.bs.dropdown', initItemTooltips);
+        }
+
+        // Seed initial label/value
+        const current = hidden.value || 'html';
+        const initialItem = Array.from(items).find(i => (i.getAttribute('data-format') || '') === current) || items[0];
+        if (initialItem) {
+            applySelection(initialItem.getAttribute('data-format') || 'html', (initialItem.textContent || '').trim());
+        }
+    }
+
+    function initFormatDropdowns() {
+        document.querySelectorAll('#publish_publications_table tr[data-pub-name]').forEach(initFormatDropdownForRow);
+
+        // Delegate click handling to ensure selection always updates
+        document.addEventListener('click', (e) => {
+            const item = e.target.closest('.format-dropdown-menu [data-format]');
+            if (!item) return;
+            e.preventDefault();
+            const row = item.closest('tr[data-pub-name]');
+            if (!row) return;
+            const hidden = row.querySelector('.publish-format-select');
+            const labelEl = row.querySelector('.format-dropdown-label');
+            if (!hidden || !labelEl) return;
+            const fmt = item.getAttribute('data-format') || 'html';
+            const text = (item.textContent || '').trim();
+            hidden.value = fmt;
+            labelEl.textContent = text || fmt;
+            hidden.dispatchEvent(new Event('change', {
+                bubbles: true
+            }));
+            const toggle = row.querySelector('.format-dropdown-toggle');
+            if (toggle) {
+                $(toggle).dropdown('hide');
+            }
+        }, {
+            capture: true
+        });
+
+        // One-time delegated tooltip handler to ensure tooltips show on hover
+        if (!window.__formatTooltipDelegated) {
+            window.__formatTooltipDelegated = true;
+            $(document)
+                .off('.formatTips')
+                .on('mouseenter.formatTips', '.format-dropdown-menu [data-toggle="tooltip"]', function() {
+                    $(this).tooltip('dispose');
+                    $(this).tooltip({
+                        trigger: 'manual',
+                        container: 'body',
+                        placement: 'auto',
+                        boundary: 'window'
+                    }).tooltip('show');
+                })
+                .on('mouseleave.formatTips', '.format-dropdown-menu [data-toggle="tooltip"]', function() {
+                    $(this).tooltip('hide');
+                });
+        }
+    }
+
     function rememberCoverAssetExistence(url, exists) {
         if (!url) return;
         coverAssetExistenceCache.set(url, !!exists);
@@ -403,6 +507,28 @@
     <title>Publish Documents</title>
     <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
     <style>
+        .format-dropdown-menu .dropdown-item {
+            font-size: 15px;
+        }
+
+        body.normal-mode .format-dropdown-toggle:hover,
+        body.normal-mode .format-dropdown-toggle:focus,
+        body.normal-mode .format-dropdown-toggle:active,
+        body.normal-mode .format-dropdown-toggle.show {
+            background-color: <?php echo $color_dark_norm; ?> !important;
+            color: #fff !important;
+            border-color: <?php echo $color_dark_norm; ?> !important;
+        }
+
+        body.author-mode .format-dropdown-toggle:hover,
+        body.author-mode .format-dropdown-toggle:focus,
+        body.author-mode .format-dropdown-toggle:active,
+        body.author-mode .format-dropdown-toggle.show {
+            background-color: <?php echo $color_dark_dev; ?> !important;
+            color: #fff !important;
+            border-color: <?php echo $color_dark_dev; ?> !important;
+        }
+
         .yaml-input {
             float: left;
             width: 100%;
@@ -715,10 +841,23 @@
     }
 
     // Create publishFormats array from config
-    const publishFormats = Object.entries(PUBLISH_CONFIG.supported_formats).map(([key, info]) => ({
-        value: key,
-        text: info.display_name
-    }));
+    const publishFormats = Object.entries(PUBLISH_CONFIG.supported_formats).map(([key, info]) => {
+        let tooltip = info.display_name;
+        if (key === 'docx') {
+            tooltip = "This is your main 'Master' file, the one you will edit and periodically update and export to 'html' (web format) and 'pdf', using Microsoft Word.";
+        } else if (key === 'html') {
+            tooltip = "This lets you see what your document will look like when you publish it on your website, if you have one. You will edit your Master 'docx' file in Microsoft Word, then export it to 'html' (web format) for your website.";
+        } else if (key === 'pdf') {
+            tooltip = "This is a convenient way to create a document for review by your directors and attorney. Its appearance is similar to the 'pdf' format you will create after editing your Master 'docx' file in Microsoft Word, then exporting it to 'pdf' format for viewers to download from your website, if you have one.";
+        } else if (key === 'latex') {
+            tooltip = "Rarely used – For users preferring to work with the 'Tex' markup language.";
+        }
+        return {
+            value: key,
+            text: info.display_name,
+            tooltip
+        };
+    });
 
     // Shared helper: ensure we have a function, even if another file set a boolean with this name
     function ensureIsAuthorModeFunction() {
@@ -2241,9 +2380,18 @@
                             📝 Enter Publication Info
                         </button>
                         <div style="border: 1px solid #ddd; border-radius: 6px; padding: 8px; background-color: #f8f9fa; width: 100%; box-sizing: border-box; margin: 0;">
-                            <select class="publish-format-select" style="width: 100%; padding: 6px; font-size: 12px; border: 1px solid #ccc; border-radius: 4px; margin: 0 0 8px 0; box-sizing: border-box; display: block;">
-                                ${publishFormats.map(format => `<option value="${format.value}">${format.text}</option>`).join('')}
-                            </select>
+                            <div class="dropdown" style="width: 100%; margin: 0 0 8px 0;">
+                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle format-dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="width:100%; text-align:left; display:flex; align-items:center; justify-content:space-between;">
+                                    <span class="format-dropdown-label">Select format</span>
+                                </button>
+                                <div class="dropdown-menu format-dropdown-menu" style="width:100%;">
+                                    ${publishFormats.map(format => {
+                                        const tip = (format.tooltip || format.text || '').replace(/"/g, '&quot;');
+                                        return `<a class="dropdown-item" href="javascript:void(0);" data-format="${format.value}" data-toggle="tooltip" data-placement="auto" data-boundary="window" data-original-title="${tip}" title="${tip}">${format.text}</a>`;
+                                    }).join('')}
+                                </div>
+                            </div>
+                            <input type="hidden" class="publish-format-select" value="${publishFormats[0]?.value || 'html'}" />
                             <button class="dialog-button button-default" style="padding: 8px; font-size: 13px; width: 100%; box-sizing: border-box; margin: 0 0 8px 0; display: block;" 
                                     onclick="testPublishTemplate('${pubName}', '${rootMdFile}').catch(e => console.error('Error in testPublishTemplate:', e));" 
                                     id="testPublish_${templateId}">
@@ -2303,6 +2451,9 @@
             // --- End of placeholder table building ---
 
             if (errMsgEl && errMsgEl.innerHTML.includes('Loading publications...')) errMsgEl.innerHTML = "";
+
+            // Initialize format dropdowns with tooltips and events
+            initFormatDropdowns();
 
             // Template row buttons don't require selection restoration - each button works independently
 
