@@ -231,9 +231,9 @@
             if (!sel || !sel.publicationName) return;
             const assnId = COVER_IS_AUTHOR_MODE ? (COVER_SESSION_AUTHOR_ID || '') : (COVER_SESSION_USER_ID || '');
             if (!assnId) return;
-            const relCoverPath = COVER_IS_AUTHOR_MODE
-                ? `templates/${sel.publicationName}/cover/`
-                : `${sel.publicationName}/cover/`;
+            const relCoverPath = COVER_IS_AUTHOR_MODE ?
+                `templates/${sel.publicationName}/cover/` :
+                `${sel.publicationName}/cover/`;
             const fd = new FormData();
             fd.append('action', 'getFileList');
             fd.append('assn_ID', assnId);
@@ -9754,7 +9754,7 @@
 
         // Pre-cache normalized cover asset URLs so buttons enable immediately on open
         [coverBuilderState.savedSvgUrl, coverBuilderState.outputRasterUrl, coverBuilderState.outputPdf]
-            .map(normalizeCoverAssetUrl)
+        .map(normalizeCoverAssetUrl)
             .forEach((u) => rememberCoverAssetExistence(u, !!u));
 
         updateCoverDownloadButtons();
