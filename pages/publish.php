@@ -42,6 +42,16 @@
         console.debug(`📘 CoverDownload [${stamp}] ${label}`, payload || '');
     }
 
+    function getFormatLabel(fmt) {
+        const match = publishFormats.find(f => f.value === fmt);
+        return match ? match.text : fmt;
+    }
+
+    function setFormatLabel(row, fmt) {
+        const labelEl = row ? row.querySelector('.format-dropdown-label') : null;
+        if (labelEl) labelEl.textContent = getFormatLabel(fmt);
+    }
+
     function initFormatDropdownForRow(row) {
         if (!row) return;
         const hidden = row.querySelector('.publish-format-select');
@@ -61,9 +71,12 @@
         };
         initItemTooltips();
 
-        const applySelection = (fmt, text) => {
+        const applySelection = (fmt, text, markUser = false) => {
             hidden.value = fmt;
-            labelEl.textContent = text || fmt;
+            if (markUser) {
+                hidden.dataset.userSelected = 'true';
+            }
+            labelEl.textContent = text || getFormatLabel(fmt);
             hidden.dispatchEvent(new Event('change', {
                 bubbles: true
             }));
@@ -75,7 +88,7 @@
                 e.preventDefault();
                 const fmt = item.getAttribute('data-format') || 'html';
                 const text = (item.textContent || '').trim();
-                applySelection(fmt, text);
+                applySelection(fmt, text, true);
                 // Close dropdown after selection
                 const toggle = row.querySelector('.format-dropdown-toggle');
                 if (toggle) {
@@ -94,7 +107,7 @@
         const current = hidden.value || 'html';
         const initialItem = Array.from(items).find(i => (i.getAttribute('data-format') || '') === current) || items[0];
         if (initialItem) {
-            applySelection(initialItem.getAttribute('data-format') || 'html', (initialItem.textContent || '').trim());
+            applySelection(initialItem.getAttribute('data-format') || 'html', (initialItem.textContent || '').trim(), false);
         }
     }
 
@@ -114,7 +127,8 @@
             const fmt = item.getAttribute('data-format') || 'html';
             const text = (item.textContent || '').trim();
             hidden.value = fmt;
-            labelEl.textContent = text || fmt;
+            hidden.dataset.userSelected = 'true';
+            labelEl.textContent = text || getFormatLabel(fmt);
             hidden.dispatchEvent(new Event('change', {
                 bubbles: true
             }));
@@ -16859,10 +16873,14 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             const formatSelect = row.querySelector('.publish-format-select');
 
             if (pubName && formatSelect) {
+                if (formatSelect.dataset.userSelected === 'true') {
+                    continue; // Preserve user-chosen format in this session
+                }
                 try {
                     const yamlData = await loadYamlData(assn_ID, pubName, null);
                     if (yamlData?.preferred_format) {
                         formatSelect.value = yamlData.preferred_format;
+                        setFormatLabel(formatSelect.closest('tr'), yamlData.preferred_format);
                         // Update the previousFormat data attribute to match
                         formatSelect.dataset.previousFormat = yamlData.preferred_format;
                         restoredCount++;

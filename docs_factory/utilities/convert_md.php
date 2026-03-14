@@ -267,6 +267,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         return null;
     }
 
+    // Resolve a cover path for PDF merge; accepts relative paths, app-rooted paths, or full URLs
+    function resolve_cover_path($val, $docDir)
+    {
+        if (empty($val)) return null;
+        $candidate = $val;
+        if (preg_match('/[?&]path=([^&]+)/', $candidate, $m)) {
+            $candidate = urldecode($m[1]);
+        }
+        if (preg_match('#https?://[^/]+(/.+)$#', $candidate, $m)) {
+            $candidate = $m[1];
+        }
+        $candidate = ltrim($candidate, '/');
+        $appRoot = defined('APP_ROOT') ? rtrim(APP_ROOT, '/') : null;
+        $variants = [$candidate, urldecode($candidate)];
+        $paths = [];
+        foreach ($variants as $cand) {
+            if ($appRoot) $paths[] = $appRoot . '/' . $cand;
+            $paths[] = $docDir . '/' . $cand;
+            $paths[] = '/' . $cand;
+        }
+        foreach ($paths as $p) {
+            if ($p && file_exists($p)) {
+                return realpath($p) ?: $p;
+            }
+        }
+        return null;
+    }
+
     foreach ($paletteSections as $section) {
         foreach ($palette as $k => $_) {
             if (empty($palette[$k]) && preg_match('/^\s*' . preg_quote($k, '/') . '\s*:\s*["\']?([#A-Fa-f0-9]{3,9})["\']?/m', $section, $mVal)) {
