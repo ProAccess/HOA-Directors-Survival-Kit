@@ -26,8 +26,8 @@ $action = $_POST['action'] ?? '';
 
 if ($action === 'checkExistingPublication') {
     // Check if this author already has this publication
-    $authorId = $_POST['authorId'] ?? '';
-    $templateName = $_POST['templateName'] ?? '';
+    $authorId = isset($_POST['authorId']) ? (int)$_POST['authorId'] : 0;
+    $templateName = trim($_POST['templateName'] ?? '');
 
     if (empty($authorId) || empty($templateName)) {
         echo json_encode([
@@ -38,31 +38,61 @@ if ($action === 'checkExistingPublication') {
     }
 
     // NOTE: pub_filename stores the primary markdown filename (template name with spaces, not underscores)
-    // Check if publication exists for this specific author
-    $pubFilename = str_replace('_', ' ', $templateName);
-    $checkSql = "SELECT pub_id, pub_title, pub_author_ID FROM publications WHERE pub_filename = ? AND pub_author_ID = ?";
+    // Check if publication exists for this specific author (try both spaced and underscored variants)
+    $pubFilenameSpace = str_replace('_', ' ', $templateName);
+    $pubFilenameRaw = $templateName;
+    $pubFilenameSpaceMd = $pubFilenameSpace . '.md';
+    $pubFilenameRawMd = $pubFilenameRaw . '.md';
+    $checkSql = "SELECT pub_id, pub_title, pub_author_ID, pub_filename 
+                                 FROM publications 
+                                 WHERE pub_author_ID = ? 
+                                     AND (pub_filename = ? OR pub_filename = ? OR pub_filename = ? OR pub_filename = ? )";
     $checkStmt = $conn->prepare($checkSql);
-    $checkStmt->bind_param('si', $pubFilename, $authorId);
+    $checkStmt->bind_param('issss', $authorId, $pubFilenameSpace, $pubFilenameRaw, $pubFilenameSpaceMd, $pubFilenameRawMd);
     $checkStmt->execute();
     $checkResult = $checkStmt->get_result();
+    $rowsFound = $checkResult->num_rows;
+    error_log("📚 checkExistingPublication rows=" . $rowsFound . " (authorId={$authorId}, names=['{$pubFilenameSpace}','{$pubFilenameRaw}','{$pubFilenameSpaceMd}','{$pubFilenameRawMd}'])");
 
-    if ($checkResult->num_rows > 0) {
+    if ($rowsFound > 0) {
         $row = $checkResult->fetch_assoc();
         echo json_encode([
             'success' => true,
             'exists' => true,
-            'publicationTitle' => $row['pub_title']
+            'publicationTitle' => $row['pub_title'],
+            'pub_id' => $row['pub_id'] ?? null,
+            'matches' => $rowsFound,
+            'matchedFilename' => $row['pub_filename'] ?? null,
+            'attemptedFilenames' => [$pubFilenameSpace, $pubFilenameRaw]
         ]);
     } else {
+        // Also return what filenames were attempted so frontend can see the variants
+        // Additionally, provide a sample of existing filenames for this author for debugging
+        $sampleSql = "SELECT pub_id, pub_filename FROM publications WHERE pub_author_ID = ? LIMIT 5";
+        $sampleStmt = $conn->prepare($sampleSql);
+        $sampleStmt->bind_param('i', $authorId);
+        $sampleStmt->execute();
+        $sampleResult = $sampleStmt->get_result();
+        $sampleFilenames = [];
+        while ($r = $sampleResult->fetch_assoc()) {
+            $sampleFilenames[] = $r;
+        }
+
         echo json_encode([
             'success' => true,
-            'exists' => false
+            'exists' => false,
+            'matches' => 0,
+            'attemptedFilenames' => [$pubFilenameSpace, $pubFilenameRaw, $pubFilenameSpaceMd, $pubFilenameRawMd],
+            'sampleExisting' => $sampleFilenames
         ]);
     }
     exit;
 } elseif ($action === 'publishToCatalog') {
-    $authorId = $_POST['authorId'] ?? '';
-    $templateName = $_POST['templateName'] ?? '';
+    $authorId = isset($_POST['authorId']) ? (int)$_POST['authorId'] : 0;
+    $templateName = trim($_POST['templateName'] ?? '');
+    $pubId = isset($_POST['pubId']) && $_POST['pubId'] !== '' ? (int)$_POST['pubId'] : null;
+
+    error_log("📚 publishToCatalog inputs: authorId={$authorId}, templateName={$templateName}, pubId=" . ($pubId ?? 'null'));
 
     error_log("📚 Publish to Catalog: Starting publication process for author $authorId, template $templateName");
 
@@ -122,7 +152,14 @@ if ($action === 'checkExistingPublication') {
         // Remove existing publication if it exists
         if (is_dir($destPath)) {
             error_log("📚 Removing existing publication folder: $destPath");
-            deleteDirectoryRecursive($destPath);
+            if (!deleteDirectoryRecursive($destPath)) {
+                error_log("❌ Failed to remove existing publication folder: $destPath");
+                echo json_encode([
+                    'success' => false,
+                    'error' => 'Failed to clear existing publication folder before overwrite.'
+                ]);
+                exit;
+            }
         }
 
         // Copy the directory
@@ -172,56 +209,118 @@ if ($action === 'checkExistingPublication') {
         // 5. Insert/Update publications table
         error_log("📚 Step 4: Updating publications database...");
 
+        // Default enable state derived from validation (used for new inserts; existing records preserve current enable)
         $pubEnable = $validationResult['valid'] ? 1 : 0;
 
         // Check if publication already exists for this specific author
-        // NOTE: pub_filename stores the primary markdown filename (template name with spaces, not underscores)
-        $pubFilename = str_replace('_', ' ', $templateName);
-        $checkSql = "SELECT pub_id FROM publications WHERE pub_filename = ? AND pub_author_ID = ?";
-        $checkStmt = $conn->prepare($checkSql);
-        $checkStmt->bind_param('si', $pubFilename, $authorId);
-        $checkStmt->execute();
-        $checkResult = $checkStmt->get_result();
+        // Prefer explicit pubId when provided (more reliable than name match)
+        $existingRow = null;
 
-        if ($checkResult->num_rows > 0) {
-            // Update existing publication
-            error_log("📚 Updating existing publication record");
+        if ($pubId) {
+            $checkSqlById = "SELECT pub_id, pub_enable, pub_rating, pub_filename FROM publications WHERE pub_id = ? AND pub_author_ID = ?";
+            $checkStmtById = $conn->prepare($checkSqlById);
+            $checkStmtById->bind_param('ii', $pubId, $authorId);
+            $checkStmtById->execute();
+            $resultById = $checkStmtById->get_result();
+            error_log("📚 Lookup by pub_id: rows=" . $resultById->num_rows . " (pub_id={$pubId}, authorId={$authorId})");
+            if ($resultById->num_rows > 0) {
+                $existingRow = $resultById->fetch_assoc();
+            }
+        }
 
-            $updateSql = "UPDATE publications 
-                         SET pub_title = ?, 
-                             pub_subtitle = ?, 
-                             pub_description = ?, 
-                             pub_author_ID = ?, 
-                             pub_enable = ?,
-                             pub_rating = ?
-                         WHERE pub_filename = ? AND pub_author_ID = ?";
+        // Fallback to filename match if pubId not provided or not found
+        if (!$existingRow) {
+            $pubFilenameSpace = str_replace('_', ' ', $templateName);
+            $pubFilenameRaw = $templateName;
+            $pubFilenameSpaceMd = $pubFilenameSpace . '.md';
+            $pubFilenameRawMd = $pubFilenameRaw . '.md';
+            $checkSql = "SELECT pub_id, pub_enable, pub_rating, pub_filename FROM publications WHERE pub_author_ID = ? AND (pub_filename = ? OR pub_filename = ? OR pub_filename = ? OR pub_filename = ?)";
+            $checkStmt = $conn->prepare($checkSql);
+            $checkStmt->bind_param('issss', $authorId, $pubFilenameSpace, $pubFilenameRaw, $pubFilenameSpaceMd, $pubFilenameRawMd);
+            $checkStmt->execute();
+            $checkResult = $checkStmt->get_result();
+            error_log("📚 Lookup by filename variants: rows=" . $checkResult->num_rows . " (pub_filename_space={$pubFilenameSpace}, pub_filename_raw={$pubFilenameRaw}, pub_filename_space_md={$pubFilenameSpaceMd}, pub_filename_raw_md={$pubFilenameRawMd}, authorId={$authorId})");
+            if ($checkResult->num_rows > 0) {
+                $existingRow = $checkResult->fetch_assoc();
+            }
+        }
 
-            $updateStmt = $conn->prepare($updateSql);
-            $rating = 5; // Default rating
-            // NOTE: pub_filename stores the primary markdown filename (template name with spaces, not underscores)
-            $pubFilename = str_replace('_', ' ', $templateName);
-            $updateStmt->bind_param(
-                'sssiiisi',
-                $metadata['title'],
-                $metadata['subtitle'],
-                $metadata['description'],
-                $authorId,
-                $pubEnable,
-                $rating,
-                $pubFilename,
-                $authorId
-            );
+        if ($existingRow) {
+            // Update existing publication; prefer targeting by pub_id when available to avoid duplicate inserts
+            if (isset($existingRow['pub_enable'])) {
+                $pubEnable = (int)$existingRow['pub_enable'];
+            }
+            $targetPubId = $existingRow['pub_id'] ?? null;
+            error_log("📚 Updating existing publication record while preserving non-YAML fields (pub_id=" . ($targetPubId ?? 'unknown') . ")");
 
-            if (!$updateStmt->execute()) {
-                error_log("❌ Database update failed: " . $updateStmt->error);
-                echo json_encode([
-                    'success' => false,
-                    'error' => 'Failed to update publication database record.'
-                ]);
-                exit;
+            $updated = false;
+
+            if ($targetPubId) {
+                $updateSql = "UPDATE publications 
+                             SET pub_title = ?, 
+                                 pub_subtitle = ?, 
+                                 pub_description = ?, 
+                                 pub_author_ID = ?
+                             WHERE pub_id = ? AND pub_author_ID = ?";
+
+                $updateStmt = $conn->prepare($updateSql);
+                $updateStmt->bind_param(
+                    'sssiii',
+                    $metadata['title'],
+                    $metadata['subtitle'],
+                    $metadata['description'],
+                    $authorId,
+                    $targetPubId,
+                    $authorId
+                );
+
+                if ($updateStmt->execute()) {
+                    // Even if affected_rows is 0 (data unchanged), treat as success because the record exists
+                    $updated = true;
+                } else {
+                    error_log("⚠️ Update by pub_id failed to execute. pub_id={$targetPubId}, authorId={$authorId}, error=" . $updateStmt->error);
+                    echo json_encode([
+                        'success' => false,
+                        'error' => 'Failed to update existing publication by pub_id.'
+                    ]);
+                    exit;
+                }
             }
 
-            error_log("✅ Database record updated successfully");
+            if (!$updated) {
+                // Fallback to filename match (legacy behavior)
+                $updateSql = "UPDATE publications 
+                             SET pub_title = ?, 
+                                 pub_subtitle = ?, 
+                                 pub_description = ?, 
+                                 pub_author_ID = ?
+                             WHERE pub_filename = ? AND pub_author_ID = ?";
+
+                $updateStmt = $conn->prepare($updateSql);
+                $updateStmt->bind_param(
+                    'sssisi',
+                    $metadata['title'],
+                    $metadata['subtitle'],
+                    $metadata['description'],
+                    $authorId,
+                    $pubFilename,
+                    $authorId
+                );
+
+                if ($updateStmt->execute()) {
+                    // Even if affected_rows is 0 (data unchanged), treat as success because the record exists
+                    $updated = true;
+                } else {
+                    error_log("⚠️ Update by filename failed to execute. filename={$pubFilename}, authorId={$authorId}, error=" . $updateStmt->error);
+                    echo json_encode([
+                        'success' => false,
+                        'error' => 'Failed to update existing publication by filename.'
+                    ]);
+                    exit;
+                }
+            }
+
+            error_log("✅ Database record updated successfully (non-YAML fields preserved)");
         } else {
             // Insert new publication
             error_log("📚 Creating new publication record");
