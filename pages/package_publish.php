@@ -817,6 +817,26 @@ if (!defined('APP_ROOT')) {
                     console.warn('⚠️ Publication already exists:', existingCheckResult.publicationTitle);
 
                     // Show confirmation dialog
+                    const dialogMsgRaw = `<p>You have already published a template named "<strong>${existingCheckResult.publicationTitle}</strong>".</p>
+                                 <p>Do you want to overwrite it with the current version?</p>`;
+
+                    // Evaluate any template expressions (e.g., {assn_name}) using shared evaluators if available
+                    const dialogMsg = await (async () => {
+                        try {
+                            if (typeof evalExpressions === 'function') {
+                                const evaluated = await evalExpressions(null, 'package_publish overwrite dialog', dialogMsgRaw);
+                                if (typeof evaluated === 'string') return evaluated;
+                                if (evaluated && typeof evaluated === 'object' && evaluated.result) return evaluated.result;
+                            }
+                            if (typeof evalExpressionsSync === 'function') {
+                                return evalExpressionsSync(null, 'package_publish overwrite dialog', dialogMsgRaw);
+                            }
+                        } catch (e) {
+                            console.warn('⚠️ Dialog expression evaluation failed, using raw message', e);
+                        }
+                        return dialogMsgRaw;
+                    })();
+
                     const confirmed = await new Promise((resolve) => {
                         // Create temporary global functions for dialog buttons
                         const overwriteFuncName = 'tempOverwritePublication_' + Date.now();
@@ -839,8 +859,7 @@ if (!defined('APP_ROOT')) {
                         showDialog({
                             modal: true,
                             title: 'Publication Already Exists',
-                            dialogMsg: `<p>You have already published a template named "<strong>${existingCheckResult.publicationTitle}</strong>".</p>
-                             <p>Do you want to overwrite it with the current version?</p>`,
+                            dialogMsg,
                             buttons: [{
                                     text: 'Cancel',
                                     class: 'dialog-button',
