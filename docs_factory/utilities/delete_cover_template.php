@@ -19,6 +19,7 @@ if (!is_array($payload)) {
 
 $templateName = $payload['template_name'] ?? '';
 $source = $payload['source'] ?? '';
+$templatePath = $payload['template_path'] ?? '';
 
 if (!$templateName || !$source) {
     http_response_code(400);
@@ -63,6 +64,35 @@ if ($source === 'author') {
     }
     $baseDir = rtrim($path_userfiles, '/\\') . '/' . $userId . '/cover_templates/';
     $baseUrl = $url_base . $userfiles_segment . $userId . '/cover_templates/';
+} elseif ($source === 'doc') {
+    // Doc-specific cover inside a publication folder (author templates or user documents)
+    $templatePath = trim($templatePath);
+    if ($templatePath === '') {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'error' => 'Missing template path for doc cover']);
+        exit;
+    }
+
+    // Prevent directory traversal
+    if (strpos($templatePath, '..') !== false) {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'error' => 'Invalid template path']);
+        exit;
+    }
+
+    if ($isAuthorMode && $authorId) {
+        $baseDir = rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/templates/';
+        $baseUrl = $url_base . $authorfiles_segment . $authorId . '/templates/';
+    } else {
+        $assnId = $_SESSION['assn_ID'] ?? null;
+        if (!$assnId) {
+            http_response_code(403);
+            echo json_encode(['success' => false, 'error' => 'Association context required']);
+            exit;
+        }
+        $baseDir = rtrim($path_userfiles, '/\\') . '/' . $assnId . '/documents/';
+        $baseUrl = $url_base . $userfiles_segment . $assnId . '/documents/';
+    }
 } else {
     http_response_code(403);
     echo json_encode(['success' => false, 'error' => 'Cannot delete shared templates']);
@@ -81,8 +111,23 @@ if (!is_dir($baseDir)) {
     exit;
 }
 
-$target = realpath($baseDir) . '/' . $templateName;
-if (strpos($target, realpath($baseDir)) !== 0) {
+$baseReal = realpath($baseDir);
+if (!$baseReal) {
+    http_response_code(500);
+    echo json_encode(['success' => false, 'error' => 'Base directory unavailable']);
+    exit;
+}
+
+// Resolve target path (support doc cover paths nested under publication/cover/)
+$targetRel = ($source === 'doc' && $templatePath) ? ltrim($templatePath, '/\\') : $templateName;
+$target = realpath($baseReal . '/' . $targetRel);
+if (!$target) {
+    $target = $baseReal . '/' . $targetRel; // fallback when realpath fails (e.g., file missing but path valid)
+}
+
+// Security: ensure target stays inside base
+$targetRealCheck = realpath($target) ?: $target;
+if (strpos($targetRealCheck, $baseReal) !== 0) {
     http_response_code(403);
     echo json_encode(['success' => false, 'error' => 'Invalid template path']);
     exit;
@@ -110,8 +155,11 @@ if ($errors) {
     exit;
 }
 
+// Build deleted URL for clarity
+$deletedUrl = $baseUrl . ltrim(str_replace($baseDir, '', $targetRealCheck), '/\\');
+
 echo json_encode([
     'success' => true,
-    'deleted' => $baseUrl . rawurlencode($templateName)
+    'deleted' => $deletedUrl
 ]);
 exit;

@@ -79,6 +79,10 @@ function copyDirectoryRecursive($src, $dst)
 
     $files = array_diff(scandir($src), array('.', '..'));
     foreach ($files as $file) {
+        // Skip backup/duplicate files and folders containing " copy"
+        if (stripos($file, ' copy') !== false) {
+            continue;
+        }
         $srcPath = $src . DIRECTORY_SEPARATOR . $file;
         $dstPath = $dst . DIRECTORY_SEPARATOR . $file;
 
@@ -188,6 +192,8 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
         $root_files = scandir($template_path);
         foreach ($root_files as $item) {
             if ($item === '.' || $item === '..') continue;
+            // Skip backups/duplicates that contain " copy"
+            if (stripos($item, ' copy') !== false) continue;
 
             $item_path = $template_path . '/' . $item;
 
@@ -275,6 +281,11 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
                 $relative_path = substr($file->getRealPath(), strlen($images_md_path) + 1);
                 $destination = $package_images_path . '/' . $relative_path;
 
+                // Skip backup/duplicate files/folders containing " copy"
+                if (stripos($file->getFilename(), ' copy') !== false) {
+                    continue;
+                }
+
                 if ($file->isDir()) {
                     if (!is_dir($destination)) {
                         mkdir($destination, 0755, true);
@@ -315,6 +326,11 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
             foreach ($css_iterator as $file) {
                 $relative_path = substr($file->getRealPath(), strlen($css_md_path) + 1);
                 $destination = $package_css_path . '/' . $relative_path;
+
+                // Skip backup/duplicate files/folders containing " copy"
+                if (stripos($file->getFilename(), ' copy') !== false) {
+                    continue;
+                }
 
                 if ($file->isDir()) {
                     // Create directory
@@ -360,6 +376,8 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
             if ($item === '.' || $item === '..') continue;
 
             $item_path = $template_path . '/' . $item;
+            // Skip backup/duplicate folders containing " copy"
+            if (stripos($item, ' copy') !== false) continue;
             if (is_dir($item_path) && str_ends_with($item, '_files')) {
                 error_log("Packaging: Moving HTML resource folder to examples: $item");
 
@@ -411,6 +429,11 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
                 $relative_path = substr($file->getRealPath(), strlen($images_md_path) + 1);
                 $destination = $examples_images_path . '/' . $relative_path;
 
+                // Skip backup/duplicate files/folders containing " copy"
+                if (stripos($file->getFilename(), ' copy') !== false) {
+                    continue;
+                }
+
                 if ($file->isDir()) {
                     if (!is_dir($destination)) {
                         mkdir($destination, 0755, true);
@@ -453,6 +476,11 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
                 $relative_path = substr($file->getRealPath(), strlen($css_md_path) + 1);
                 $destination = $examples_css_path . '/' . $relative_path;
 
+                // Skip backup/duplicate files/folders containing " copy"
+                if (stripos($file->getFilename(), ' copy') !== false) {
+                    continue;
+                }
+
                 if ($file->isDir()) {
                     // Create directory
                     if (!is_dir($destination)) {
@@ -474,6 +502,29 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
             }
 
             error_log("Packaging: Copied css-md folder to examples for HTML files");
+        }
+
+        // 5. Include cover folder if present (new cover workflow)
+        $cover_path = $template_path . '/cover';
+        if (is_dir($cover_path)) {
+            error_log("Packaging: Including cover folder");
+            $package_cover_path = $package_path . '/cover';
+            if (!copyDirectoryRecursive($cover_path, $package_cover_path)) {
+                error_log("Packaging: Failed to copy cover folder");
+            } else {
+                // Track copied cover files
+                $cover_iterator = new RecursiveIteratorIterator(
+                    new RecursiveDirectoryIterator($package_cover_path, RecursiveDirectoryIterator::SKIP_DOTS),
+                    RecursiveIteratorIterator::LEAVES_ONLY
+                );
+                foreach ($cover_iterator as $file) {
+                    if ($file->isFile()) {
+                        $relative_path = substr($file->getRealPath(), strlen($package_cover_path) + 1);
+                        $package_info['examples'][] = 'cover/' . $relative_path;
+                        $copied_files[] = 'cover/' . $relative_path;
+                    }
+                }
+            }
         }
 
         // Create zip file in the template directory

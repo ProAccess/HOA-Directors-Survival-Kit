@@ -2725,10 +2725,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             data-toggle="tooltip"
             data-placement="bottom"
             title="<?php echo $tooltipText; ?>">
-            <span id="sessionActivityTimestamp" class="session-activity-indicator" aria-live="polite" title="Last time the session monitor refreshed activity">
-                <span class="session-activity-dot" aria-hidden="true"></span>
-                <span class="session-activity-text">Session refreshed: --</span>
-            </span>
+            <?php if (!empty($debug)) { ?>
+                <span id="sessionActivityTimestamp" class="session-activity-indicator" aria-live="polite" title="Last time the session monitor refreshed activity">
+                    <span class="session-activity-dot" aria-hidden="true"></span>
+                    <span class="session-activity-text">Session refreshed: --</span>
+                </span>
+            <?php } ?>
             <label for="authorModeToggle" id="authorModeLabel" style="<?php echo $labelStyle; ?>">Author Mode</label>
             <input type="checkbox" id="authorModeToggle" onchange="toggleAuthorMode(this)" style="<?php echo $checkboxStyle; ?>" <?php echo $disabledAttr; ?>>
         </div>
@@ -2743,6 +2745,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
     </div>
 
     <script>
+        const SESSION_ACTIVITY_ENABLED = <?php echo !empty($debug) ? 'true' : 'false'; ?>;
+
         // Template expressions for HOA info display
         const TEMPLATE_HOAINFO_SHORT = <?php echo json_encode($template_hoainfo_simple); ?>;
         const TEMPLATE_HOAINFO_LONG = <?php echo json_encode($template_hoainfo); ?>;
@@ -2776,6 +2780,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             const container = document.querySelector('.dev-mode-toggle');
             if (!container) {
                 console.error('dev-mode-toggle container missing; cannot render Author Mode toggle or session indicator');
+                return;
+            }
+
+            // Skip creating session activity indicator when debug flag is off
+            if (!SESSION_ACTIVITY_ENABLED) {
+                const existingIndicator = container.querySelector('#sessionActivityTimestamp');
+                if (existingIndicator) existingIndicator.remove();
                 return;
             }
 

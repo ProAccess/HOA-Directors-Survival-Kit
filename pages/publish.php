@@ -846,6 +846,7 @@
     const COVER_SESSION_USER_ID = <?php echo json_encode($_SESSION['uid'] ?? null); ?>;
     const COVER_IS_AUTHOR_MODE = <?php echo json_encode(isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode']); ?>;
 
+
     // Add fallback values if temp_suffixes are missing
     if (!PUBLISH_CONFIG.temp_suffixes) {
         PUBLISH_CONFIG.temp_suffixes = {
@@ -6526,15 +6527,19 @@
                     case 'docx':
                         // Auto-download DOCX (browsers cannot auto-open external apps)
                         console.log(`📄 DOCX format - triggering auto-download`);
-                        showMessage(
-                            '📄 DOCX File Downloading',
-                            'Your DOCX file is downloading. Once complete, open it from your Downloads folder to edit in Microsoft Word.',
-                            'info'
-                        );
+                        showAlert({
+                            title: '📄 DOCX File Downloading',
+                            message: 'Your DOCX file is downloading. Once complete, open it from your Downloads folder to edit in Microsoft Word.',
+                            type: 'info'
+                        });
                         setTimeout(() => {
                             downloadFileSecurely(filePath, fileName).catch(error => {
                                 console.error('Failed to auto-download DOCX:', error);
-                                showMessage('Download Error', `Failed to download DOCX file: ${error.message}`, 'error');
+                                showAlert({
+                                    title: 'Download Error',
+                                    message: `Failed to download DOCX file: ${error.message}`,
+                                    type: 'error'
+                                });
                             });
                         }, 500);
                         break;
@@ -10876,22 +10881,27 @@
             const docCoversFromListing = docCoverUrls.map(url => {
                 let nameFromUrl = (url.split('?')[0] || '').split('/').pop() || 'Cover';
                 // If served via file_functions, derive name from path query
+                let relPath = '';
                 try {
                     const u = new URL(url, window.location.origin);
                     const qPath = u.searchParams.get('path');
                     if (qPath) {
                         const tail = qPath.split('/').pop();
                         if (tail) nameFromUrl = tail;
+                        relPath = qPath;
                     }
                 } catch (_e) {}
                 const lower = nameFromUrl.toLowerCase();
                 if (!lower.endsWith('.svg')) return null; // only SVG eligible for editor
                 const safeName = nameFromUrl.replace(/"/g, '&quot;');
                 const objType = 'image/svg+xml';
+                const served = url;
                 return {
-                    served: url,
+                    served,
                     safeName,
-                    objType
+                    objType,
+                    source: 'doc',
+                    relPath
                 };
             }).filter(Boolean);
 
@@ -10905,29 +10915,36 @@
             const docCovers = validDocCovers.map(({
                 served,
                 safeName,
-                objType
+                objType,
+                source = 'doc',
+                relPath = ''
             }) => {
                 return `
-                    <div style="position:relative; border:1px solid #ddd; border-radius:6px; padding:10px; background:#fafafa; display:flex; flex-direction:column; gap:8px; cursor:pointer;" data-url="${served}" data-name="${safeName}" data-source="doc" onclick="selectCoverTemplateFromCard(this)">
+                    <div style="position:relative; border:1px solid #ddd; border-radius:6px; padding:10px; background:#fafafa; display:flex; flex-direction:column; gap:8px; cursor:pointer;" data-url="${served}" data-name="${safeName}" data-source="${source}" data-path="${relPath}" onclick="selectCoverTemplateFromCard(this)">
                         <div style="font-weight:600; font-size:0.8em; color:#333;">${safeName}</div>
                         <div style="width:100%; height:320px; border:1px solid #ccc; border-radius:4px; overflow:hidden; background:#fff; display:flex; align-items:center; justify-content:center;">
                             <object data="${served}" type="${objType}" style="width:100%; height:100%; border:0; pointer-events:none;" aria-label="${safeName} preview"><div style="color:#888; text-align:center; padding:20px;">Preview not available</div></object>
                         </div>
+                        <button class="btn btn-sm btn-danger" title="Delete this cover" style="position:absolute; right:8px; bottom:8px; padding:2px 8px; font-size:12px; line-height:1;"
+                                onclick="event.stopPropagation(); confirmDeleteCoverTemplate('${safeName.replace(/'/g, "\'")}', '${source}', '${relPath.replace(/'/g, "\'")}')">
+                            X
+                        </button>
                     </div>
                 `;
             });
 
-            const prettyDocName = (() => {
-                const sel = getLastPublicationSelection();
-                const pubName = sel?.publicationName || 'this document';
-                // Prefer the folder name with underscores replaced by spaces
-                const humanName = pubName.replace(/_/g, ' ').trim();
-                return humanName || 'this document';
+            const coverTypeLabel = (() => {
+                try {
+                    if (typeof isCurrentlyInAuthorMode === 'function' && isCurrentlyInAuthorMode()) {
+                        return 'template';
+                    }
+                } catch (_e) {}
+                return 'document';
             })();
 
             const docSection = `
                 <div style="margin-bottom:12px;">
-                    <div style="font-weight:600; margin-bottom:6px; font-size:0.85em;">Cover(s) for ${prettyDocName}</div>
+                    <div style="font-weight:600; margin-bottom:6px; font-size:0.85em;">Cover(s) for this ${coverTypeLabel}</div>
                     <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:12px;">${docCovers.join('') || '<div style="padding:12px; color:#666; font-size:0.85em;">No saved covers yet.</div>'}</div>
                 </div>
             `;
@@ -11024,12 +11041,12 @@
                 delete window.selectCoverTemplateFromCard;
             };
 
-            window.confirmDeleteCoverTemplate = async function(name, source) {
+            window.confirmDeleteCoverTemplate = async function(name, source, relPath) {
                 if (!name || !source) return;
-                const confirmed = window.confirm(`Are you sure you want to delete the template "${name}"?`);
+                const confirmed = window.confirm(`Are you sure you want to delete "${name}"?`);
                 if (!confirmed) return;
                 try {
-                    await deleteCoverTemplate(name, source);
+                    await deleteCoverTemplate(name, source, relPath);
                     // Reload list after delete
                     openCoverTemplateBrowser();
                 } catch (err) {
@@ -11057,10 +11074,11 @@
         }
     }
 
-    async function deleteCoverTemplate(name, source) {
+    async function deleteCoverTemplate(name, source, relPath = '') {
         const payload = {
             template_name: name,
-            source: source
+            source: source,
+            template_path: relPath || undefined
         };
         const resp = await fetch(COVER_DELETE_API, {
             method: 'POST',
@@ -17226,6 +17244,11 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 showValidationSuccessInTemplateRow(templateId);
             } else {
                 console.log('📄 Normal mode - skipping template validation (using pre-validated template from library)');
+                // Ensure downstream logic has a safe shape
+                validationResult = {
+                    processedContent: null,
+                    result: null
+                };
             }
 
             // PHASE 2: Document conversion using modified pubDoc() with template parameters
@@ -17234,8 +17257,9 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 `<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"> Converting to ${formatDisplayName}...`,
                 '#007bff');
 
-            window.Logger.debug(`Calling pubDoc() with template: ${templateName}/${rootMdFile}, format: ${selectedFormat}, processedContent: ${validationResult?.processedContent ? 'provided' : 'will load fresh'}`);
-            await pubDoc(templateName, rootMdFile, selectedFormat, validationResult.result?.processedContent || validationResult.processedContent);
+            const processedContent = validationResult?.result?.processedContent || validationResult?.processedContent || null;
+            window.Logger.debug(`Calling pubDoc() with template: ${templateName}/${rootMdFile}, format: ${selectedFormat}, processedContent: ${processedContent ? 'provided' : 'will load fresh'}`);
+            await pubDoc(templateName, rootMdFile, selectedFormat, processedContent);
 
             // PHASE 3: Success - Update UI and store file info for template-specific preview
             showProcessingStatusInTemplateRow(templateId, `✅ Converted to ${formatDisplayName}`, '#28a745');
