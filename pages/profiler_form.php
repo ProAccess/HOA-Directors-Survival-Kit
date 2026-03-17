@@ -8350,6 +8350,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 console.log(`🔧 Multi-pass: Restored ${multiPassIncludePatterns.length} include patterns`);
             }
 
+            // 🔧 Restore initial include placeholders protected before the first evaluation pass
+            if (includePatterns.length > 0) {
+                for (const item of includePatterns.reverse()) {
+                    processedText = processedText.replace(item.placeholder, item.original);
+                }
+                console.log(`🔧 Initial pass: Restored ${includePatterns.length} include patterns`);
+            }
+
             // Reset evaluation timer so subsequent runs start fresh instead of accumulating elapsed time
             if (typeof window.resetEvaluationTimer === 'function') {
                 window.resetEvaluationTimer();
@@ -10765,31 +10773,26 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         }
 
         function requireOnce(file) { // Include file only once, error if not found
-            // 🚨 NOTE: This function should NOT be called during expression evaluation!
-            // genDoc2() handles include processing via pattern matching.
-            // If this gets called, it means includes are being evaluated as expressions
-            // instead of being processed as text patterns by genDoc2.
-            console.warn(`⚠️ requireOnce() called as function - this should be handled by genDoc2 pattern matching!`);
-            console.warn(`   File: ${file}`);
-            console.warn(`   This indicates includes are being evaluated before pattern processing.`);
-
-            // Return a placeholder that makes the issue visible
-            return `[INCLUDE_NOT_PROCESSED: ${file}]`;
+            // 🚨 NOTE: This should never run for template include markup. If it does,
+            // we return the original include string so genDoc2's pattern-matcher can
+            // process it on the next pass instead of leaving a placeholder.
+            console.warn(`⚠️ requireOnce() evaluated as a function; returning original include for later processing. File: ${file}`);
+            return `{requireOnce("${file}")}`;
         }
 
         // Make includeOnce, require, and include aliases
         function includeOnce(file) {
-            return requireOnce(file);
+            return `{includeOnce("${file}")}`;
         }
 
         function require(file) {
-            console.warn(`⚠️ require() called as function - should be pattern-matched by genDoc2!`);
-            return `[INCLUDE_NOT_PROCESSED: ${file}]`;
+            console.warn(`⚠️ require() evaluated as a function; returning original include for later processing. File: ${file}`);
+            return `{require("${file}")}`;
         }
 
         function include(file) {
-            console.warn(`⚠️ include() called as function - should be pattern-matched by genDoc2!`);
-            return `[INCLUDE_NOT_PROCESSED: ${file}]`;
+            console.warn(`⚠️ include() evaluated as a function; returning original include for later processing. File: ${file}`);
+            return `{include("${file}")}`;
         }
 
         // Helper function to reset the included files registry (called at start of each evaluation)

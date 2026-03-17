@@ -2,12 +2,40 @@
 
 
 
+
+\newpage
+
+## ABSOLUTE DISCLAIMER
+
+ **THIS SOFTWARE-AS-A-SERVICE (SAS) AND ANY DOCUMENTS DERIVED THEREFROM ARE PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS AND DISTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS OR DISTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.**
+ 
+**DO NOT PUBLISH OR DISTRIBUTE ANY DOCUMENTS DERIVED THEREFROM WITHOUT THE APPROVAL OF YOUR ASSOCIATION’S ATTORNEY SPECIALIZING IN COMMON INTEREST DEVELOPMENT LAW.**
+
+**LAWS GOVERNING THE OPERATION OF HOMEOWNERS ASSOCIATIONS VARY FROM STATE TO STATE, ARE SUBJECT TO CHANGE AND CIRCUMSTANCES OF EACH HOMEOWNERS ASSOCIATION ARE UNIQUE. THEREFORE, THIS EXAMPLE DOCUMENT IS NOT INTENDED TO BE USED WITHOUT FURTHER MODIFICATION AND INSPECTION AND REVIEW BY YOUR ASSOCIATION'S ATTORNEY TO ENSURE THAT IT IS APPROPRIATE FOR YOUR ASSOCIATION AND CONSISTENT WITH YOUR GOVERNING DOCUMENTS, THE LAWS OF CALIFORNIA AND OTHER GOVERNMENTAL AUTHORITIES.**
+
+___
+\newpage
+
+### This is a customized draft of templates
+
+ Because each community is unique, it is impossible to anticipate certain highly specific requirements when developing an intelligent automated document generation scheme. Although information provided about Cypress Point Lakes enabled substantial customizing in the generation process, this material should not be regarded as complete and in final form. Rather, this is a ***starter*** draft---ready for your volunteer association members to review, then further optimize for your association. Your Board may wish to designate an editor to make such changes.
+
+#### Appoint an editor
+
+Since Cypress Point Lakes has been in operation for forty six years, your collective experience enables you to tune this draft into a superior handbook.
+
+Ideally, the person chosen as editor should be the person most intimate with the affairs, management and history of your association---possibly the President or other senior or retired Board member or other experienced and trusted association member. This editor would be responsible to submit subsequent drafts for comments and suggestions by the Board prior to its approval for publishing.
+
+![](images-md/divider-decoration.svg)[EVAL: width=100px fill=accent-dark]
+
+
+
  
 <hr>
 
 \newpage
 
-# Redwood Acres Homeowners Association
+# C. P. Lakes Association
 
 ## You are an author of this handbook
 
@@ -40,11 +68,11 @@ A tabbed section is included in this Director’s Binder for such material, enti
 
 ## Conflicts in authority
 
-The contents of this document are subordinate to the CC&Rs (Covenants, Conditions and Restrictions ), Bylaws and other governing documents of Redwood Acres Homeowners Association and codes and ordinances of the City of Mountain View and laws of the State of California. Any inconsistencies between this document and those authorities defer to the latter. Because laws may change, we should have this handbook reviewed every two-to-four years by our attorney or whenever we plan a substantive change.
+The contents of this document are subordinate to the Declaration (Declaration of Condominium ), Bylaws and other governing documents of C. P. Lakes Association and codes and ordinances of the City of Mountain View and laws of the State of California. Any inconsistencies between this document and those authorities defer to the latter. Because laws may change, we should have this handbook reviewed every two-to-four years by our attorney or whenever we plan a substantive change.
 
 ## Important notice of reliance
 
-This handbook and these materials are intended to provide benefits of experience of current and former Board and committee members of Redwood Acres and other organizations, as lay participants in community association management. No such contributor has acted in a legal, accounting, or other professional capacity in providing material. Such professionals should be consulted in the normal course of operating our association and we were advised to do so before publishing this handbook.
+This handbook and these materials are intended to provide benefits of experience of current and former Board and committee members of Cypress Point Lakes and other organizations, as lay participants in community association management. No such contributor has acted in a legal, accounting, or other professional capacity in providing material. Such professionals should be consulted in the normal course of operating our association and we were advised to do so before publishing this handbook.
 
 ## Acknowledgments
 
@@ -60,12 +88,12 @@ Written by George Markle, [include names of additional contributors from your co
 
 # Welcome to our Board of Directors
 
-You are about to have a remarkable experience — with opportunities to affect your community in important ways and substantially influence the quality of life at Redwood Acres. And you will learn many new things about managing a business, bookkeeping and financial statements, construction, painting, roofing, plumbing, lighting, horticulture, diplomacy, negotiating, dispute resolution, publicity, organizing, delegating, motivating, problem solving, facilitating, …take a breath, there’s more! …regulations, statutes, case law, bits of administrative law relating to common interest developments, local ordinances and how they affect our neighborhood, working with City of Mountain View officials and, perhaps, other neighborhood associations, projects tracking, planning and management techniques and a host of other areas. It’ll be an adventure you will never forget.
+You are about to have a remarkable experience — with opportunities to affect your community in important ways and substantially influence the quality of life at Cypress Point Lakes. And you will learn many new things about managing a business, bookkeeping and financial statements, construction, painting, roofing, plumbing, lighting, horticulture, diplomacy, negotiating, dispute resolution, publicity, organizing, delegating, motivating, problem solving, facilitating, …take a breath, there’s more! …regulations, statutes, case law, bits of administrative law relating to common interest developments, local ordinances and how they affect our neighborhood, working with City of Mountain View officials and, perhaps, other neighborhood associations, projects tracking, planning and management techniques and a host of other areas. It’ll be an adventure you will never forget.
 
 ![You may even see politicians in a new light!](images-md/politician.png)[EVAL: width=1.75in position=float-right cap_text_style=italic]
 If you have never before served in *public office,* after a term on our Board you will view government at every level in a new way. (You may even see politicians in a new light!)
 
-Experiencing the *adventure* with other Board members will evolve relationships with them not unlike that of a family. You will share the mix of successes and conflicts, personal and collective victories and defeats in dealing with a spectrum of issues — some challenging, some trivial and quite humorous. In the end, the best memories will remain with you, as will new acquaintances and friendships you will treasure as long as you live at Redwood Acres.
+Experiencing the *adventure* with other Board members will evolve relationships with them not unlike that of a family. You will share the mix of successes and conflicts, personal and collective victories and defeats in dealing with a spectrum of issues — some challenging, some trivial and quite humorous. In the end, the best memories will remain with you, as will new acquaintances and friendships you will treasure as long as you live at Cypress Point Lakes.
 
 ## Getting started
 
@@ -75,7 +103,7 @@ Shortly after becoming a Board member you received this Director’s Binder cont
 
 - **Committees’ Handbook** — containing charters of each of our committees and those we may appoint from time to time, their objectives, suggested activities and other helpful information. It also includes discussion about recruiting and keeping committee volunteers.
 
-- **Residents’ Handbook**  — containing information every Redwood Acres resident should know. We distribute a copy of this document to every resident, both homeowners and renters.
+- **Residents’ Handbook**  — containing information every Cypress Point Lakes resident should know. We distribute a copy of this document to every resident, both homeowners and renters.
 
 - **Periodic Activities Calendar** — important deadlines and schedules for recurring activities.
 
@@ -83,7 +111,7 @@ Shortly after becoming a Board member you received this Director’s Binder cont
 
 - **Articles of Incorporation and Bylaws** — documenting our recognition by the State of California as a Non-Profit Mutual Benefit Corporation  and describing requirements for our meetings, notices and procedures. *Directors should read and be familiar with the Bylaws by the end of their first year on the Board.*
 
-- **CC&Rs (Covenants, Conditions and Restrictions)** — our most comprehensive governing document, describing the relationship between our association and our members, our Association's rights and owners' rights, administration, membership, property and voting rights, maintenance and assessments, duties and powers, use restrictions, architectural controls and other important provisions. *Directors should read and be familiar with the Covenants, Conditions and Restrictions by the end of their first year on the Board.*
+- **Declaration (Declaration of Condominium)** — our most comprehensive governing document, describing the relationship between our association and our members, our Association's rights and owners' rights, administration, membership, property and voting rights, maintenance and assessments, duties and powers, use restrictions, architectural controls and other important provisions. *Directors should read and be familiar with the Declaration of Condominium by the end of their first year on the Board.*
 
 There are several things you should do, as a minimum, to prepare yourself to serve on our Board of Directors:
 
@@ -94,7 +122,7 @@ There are several things you should do, as a minimum, to prepare yourself to ser
     2. provide answers to the kinds of questions you’re likely to be asked as a director — information you should know. 
     3. explain the Architectural Review process, one you will be dealing with often as a director.
 
-- **Become familiar with our Bylaws and CC&Rs.** It may not be realistic to expect new Directors to be intimate with every page of these documents right away, but at least you should scan them to get a sense of content and learn to reference them easily. As a director, you are responsible to see they are followed. *Directors should read and be familiar with these documents by the end of their first year on the Board.*
+- **Become familiar with our Bylaws and Declaration.** It may not be realistic to expect new Directors to be intimate with every page of these documents right away, but at least you should scan them to get a sense of content and learn to reference them easily. As a director, you are responsible to see they are followed. *Directors should read and be familiar with these documents by the end of their first year on the Board.*
 
 Review each issue of the CAI periodical. CAI is *Community Associations Institute*, an organization of HOAs, management companies, attorneys and other HOA services providers who share essential information about HOA oversight. Its periodicals contain many helpful *how to* articles and will help you to keep apprised of accepted standards and practices and new laws affecting us. (If you don't start receiving these publications soon after joining the Board, ask our Community Manager.)
 
@@ -102,7 +130,7 @@ Also very helpful is attending at least one program or seminar. These are held p
 
 # Our mission
 
-Redwood Acres Homeowners Association is a business, recognized by the State of California as a *Non-Profit Mutual Benefit Corporation.* As with any business, we have a stated mission: *to preserve, protect and enhance our investment.*
+C. P. Lakes Association is a business, recognized by the State of California as a *Non-Profit Mutual Benefit Corporation.* As with any business, we have a stated mission: *to preserve, protect and enhance our investment.*
 
 The value of our investment — the most significant component of which is our *property values*  — is determined and impacted by many internal and external factors. We can manage most of the internal factors and can even influence many of the external ones.
 
@@ -112,11 +140,11 @@ We spend most of our time managing the internal factors: our assets and living e
 
 ### Managing our assets
 
-Our assets include physical assets like street,   curbs, sidewalks, buildings, exterior lighting, children’s play equipment, trees and landscaping and other physical assets. Assets also include operating and reserve funds in bank savings and checking accounts and in Certificates of Deposit (CD’s).
+Our assets include physical assets like  sidewalks, buildings, exterior lighting, children’s play equipment, trees and landscaping and other physical assets. Assets also include operating and reserve funds in bank savings and checking accounts and in Certificates of Deposit (CD’s).
 
 ![](images-md/hoa-finances-homes-piggybank.jpg)[EVAL: width=45% position=float-left cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=italic cap_label_style=plain]
 
-To help us *keep score* in managing our assets, we use a budget to track income and expenses, assets and liabilities. We develop our budget beginning in September, and approve and mail it to homeowners in November. In preparing the budget, we estimate next year’s expenses. We also estimate remaining life for our physical assets and update our projections of their eventual replacement costs. This helps us to determine how much money must be set aside that year for reserves for future repair and replacement. Once we’ve estimated next year’s expenses and contributions to reserves, we can calculate dues.
+To help us *keep score* in managing our assets, we use a budget to track income and expenses, assets and liabilities. We develop our budget beginning in June, and approve and mail it to homeowners in August. In preparing the budget, we estimate next year’s expenses. We also estimate remaining life for our physical assets and update our projections of their eventual replacement costs. This helps us to determine how much money must be set aside that year for reserves for future repair and replacement. Once we’ve estimated next year’s expenses and contributions to reserves, we can calculate dues.
 
 At each Board meeting, we make decisions affecting maintenance of physical assets such as painting, sealing, cleaning, repairs and landscape maintenance. We also decide about funds transfers and CD investments and terms. To help us to stay on track, we review our financial condition; we look at our latest income statement, which describes our income and expenses, and our balance sheet, which describes the state of our assets and liabilities. Our treasurer or Community Manager reports on our condition described in those financial documents relative to our budget.
 
@@ -126,7 +154,7 @@ At meetings we also manage issues relating to our living environment, such as ru
 
 We create and enforce rules to protect members’ interests and rights to quiet enjoyment of their properties. Respect for and protection of each others’ rights is necessary to maintain the pleasantness of our environment, very important in how we perceive the value of our properties.
 
-We have a class of rules relating to architectural control that protect us from the impact that uncontrolled exterior changes could have on our property values. Our Architectural Committee oversees the process by which homeowners wishing to construct improvements apply to that committee for approval. The Board may be involved should it be asked to grant a variance (exception) for an application that has been rejected by the committee or when considering an amendment to our architectural standards.
+We have a class of rules relating to architectural control that protect us from the impact that uncontrolled exterior changes could have on our property values. Our Architectural Control Committee oversees the process by which homeowners wishing to construct improvements apply to that committee for approval. The Board may be involved should it be asked to grant a variance (exception) for an application that has been rejected by the committee or when considering an amendment to our architectural standards.
 
 ![Neighborhood events provide numerous benefits!](images-md/neighborhood-picnic.png)[EVAL: position=float-right width=45%]
 Occasional social events, such as a summer picnic, holiday social, and the social we have following our Annual Meeting, provide a number of dividends. Homeowners tend to feel more responsible to neighbors they have met and know personally. This may mean fewer conflicts and more cooperation — neighbor-to-neighbor and neighbor-to-association. Knowing each other also helps us to be aware of good candidates to tap for future Boards, committees and special projects.
@@ -152,7 +180,7 @@ As a business, we are expected to apply generally accepted business practices an
 ### We are not a *neighborhood club*
 
 ![HOAs are highly regulated.](images-md/hammer-and-gavel-600.jpg)[EVAL: width=35% position=float-left cap_text_style=italic]
-Our Board is not simply a group of neighbors getting together to make decisions about their neighborhood as neighbors sometimes do in a social context. A homeowners association is a legal construct and almost everything we do as a Board is driven by or affected by our Bylaws, CC&Rs, rules, policies, California statutes, case law and recognized standards and practices of the common interest community association management industry.
+Our Board is not simply a group of neighbors getting together to make decisions about their neighborhood as neighbors sometimes do in a social context. A homeowners association is a legal construct and almost everything we do as a Board is driven by or affected by our Bylaws, Declaration, rules, policies, California statutes, case law and recognized standards and practices of the common interest community association management industry.
 
 Inherent in our roles as directors is the reconciling of the familiar social context of friendships with neighbors, with the less familiar requirements of our duties to uniformly apply rules, standards and prescribed procedures that affect our neighbors. Some methods we use to do this are described below under *The Social Environment*.
 
@@ -169,9 +197,9 @@ Our business/government hybrid manifests a complex environment, making a relatio
 
 ### You are now a fiduciary
 
-When we become Board members, we acquire the responsibilities described in California Corporations Code for directors of a non-profit mutual benefit corporation. This means that we are obligated to duties it imposes as well as those of our CC&Rs and Bylaws and rules and architectural controls—or incur liabilities if we do not. If we’ve been too casual about adherence or enforcement, we may find ourselves on the losing end of a lawsuit—or barred from enforcement through estoppel (by previous neglect of proper enforcement). And if we lose enforcement remedies we are charged with protecting, we could be sued for that too.
+When we become Board members, we acquire the responsibilities described in California Corporations Code for directors of a non-profit mutual benefit corporation. This means that we are obligated to duties it imposes as well as those of our Declaration and Bylaws and rules and architectural controls—or incur liabilities if we do not. If we’ve been too casual about adherence or enforcement, we may find ourselves on the losing end of a lawsuit—or barred from enforcement through estoppel (by previous neglect of proper enforcement). And if we lose enforcement remedies we are charged with protecting, we could be sued for that too.
 
-If the Board and/or members feel that a rule or a particular provision of our Bylaws or CC&Rs is unfair, not in our members’ interest and not otherwise justified or required by our lenders or city or the law, we can change it. Both our Bylaws and CC&Rs have provisions for amendment. But we do not have the option of non-enforcement, or of inconsistent, arbitrary or capricious enforcement.
+If the Board and/or members feel that a rule or a particular provision of our Bylaws or Declaration is unfair, not in our members’ interest and not otherwise justified or required by our lenders or city or the law, we can change it. Both our Bylaws and Declaration have provisions for amendment. But we do not have the option of non-enforcement, or of inconsistent, arbitrary or capricious enforcement.
 
 Being fiduciaries means we must remain focused on serving the interests of all homeowners, divorcing ourselves from our own personal interests. Each of us must avoid any conflict of interest or appearance thereof. From time-to-time, there may be a vote on an issue affecting you personally from which you should recuse yourself.
 
@@ -187,7 +215,7 @@ When dealing with an issue we are unfamiliar with, we may find among our own mem
 
 Failure to meet any of our obligations may get us into trouble. Lawsuits are not uncommon in homeowners associations, particularly if poorly run or neglected. We do carry liability insurance for board members but a suit may impact premiums and be quite costly in other ways, and there are exclusions in our policy.
 
-When in doubt about your obligations as a Board member, consult our CC&Rs or Bylaws or applicable laws easily assessable online. By the end of their fourth year, Directors are expected to have read and be familiar with the Davis-Stirling Act (beginning at Civil Code Section 4000) and Corporations Code for non-profit mutual benefit corporations beginning at Corporations Code Section 7210. 
+When in doubt about your obligations as a Board member, consult our Declaration or Bylaws or applicable laws easily assessable online. By the end of their fourth year, Directors are expected to have read and be familiar with the Davis-Stirling Act (beginning at Civil Code Section 4000) and Corporations Code for non-profit mutual benefit corporations beginning at Corporations Code Section 7210. 
 
 Occasionally, there may be uncertainty about the treatment of a significant legal issue, in which case the President, or other person authorized by our Board, should consult with our attorney. Normally, following the meeting with the attorney, the member or members who attended should produce and distribute a report of the conference to Board members. (For conferences relating to some unusually sensitive issues, our attorney may advise against us keeping a written record of such a conference inasmuch as records not in possession of our attorney can be subject to subpoena and can be misinterpreted to the detriment of the Association.)
 
@@ -224,7 +252,7 @@ Every Board occasionally encounters a resident who became very upset with Board 
 
 Yes, the association does have considerable powers to make decisions and to enforce and compel with legal action. But usually much time, money and grief can be spared by dealing patiently with irate homeowners, listening to their arguments and diplomatically reconciling their arguments with the realities of a homeowners association. Assuming the Board has done its homework and is absolutely secure in its decision or in requesting a homeowner to do something, a homeowner will usually be irate only as long as he or she has misconceptions about the association’s or his or her own rights and obligations.
 
-We can educate our members about rights and obligations with emphasis on the *why’s* rather than simply on the *what’s.* By helping our members to understand that our Bylaws and CC&Rs are tools to balance individual and collective interests — that help us and protect us, rather than unnecessarily burden, restrict and control us — we can often gain their cooperation.
+We can educate our members about rights and obligations with emphasis on the *why’s* rather than simply on the *what’s.* By helping our members to understand that our Bylaws and Declaration are tools to balance individual and collective interests — that help us and protect us, rather than unnecessarily burden, restrict and control us — we can often gain their cooperation.
 
 We can educate our members through
 
@@ -259,7 +287,7 @@ Recognition and Thanks are the only currencies we have. *Ensure plenty is paid.*
 
 ## Preparing to serve on the Board
 
-Although makeup of our Board and committees may change somewhat after every year’s November election, our Association’s business is ongoing. Projects are in various stages of progress. New directors should be prepared to take up business initiated by previous participants and departing Board members must plan for continuity when they themselves leave.
+Although makeup of our Board and committees may change somewhat after every year’s September election, our Association’s business is ongoing. Projects are in various stages of progress. New directors should be prepared to take up business initiated by previous participants and departing Board members must plan for continuity when they themselves leave.
 
 For one to be a productive Board member from the outset, one should
 
@@ -327,7 +355,7 @@ Some large organizations traditionally elect the Vice President as President. Th
 
 ### Our written management tools
 
-In the course of managing our affairs, Board and Committee members face many tasks and challenges. To deal with them, over time we will have had talented, experienced Board members expend tremendous amounts of time in constructing management tools intended to address those challenges for the long term. Examples may include designing of reserves projection spreadsheets, crafting and implementing task management and control procedures, drafting and advocating for Bylaws and CC&Rs amendments, publishing our newsletter and website, and committee work. Over time this can represent the equivalent of tens of thousands of dollars of consulting and labor for our invaluable bank of institutional knowledge.
+In the course of managing our affairs, Board and Committee members face many tasks and challenges. To deal with them, over time we will have had talented, experienced Board members expend tremendous amounts of time in constructing management tools intended to address those challenges for the long term. Examples may include designing of reserves projection spreadsheets, crafting and implementing task management and control procedures, drafting and advocating for Bylaws and Declaration amendments, publishing our newsletter and website, and committee work. Over time this can represent the equivalent of tens of thousands of dollars of consulting and labor for our invaluable bank of institutional knowledge.
 
 These are all important management *assets.* Discarding or ignoring them would be to mismanage them. Maintaining them means using them, periodically reevaluating them and revising as needed.
 
@@ -346,7 +374,7 @@ Maintaining these assets means using them, periodically reevaluating them and re
 
 - **Reserves Funding Analysis** — Our Reserves Funding Analysis helps us to track remaining life for our common assets physical components, giving us visibility into future funding requirements and helping us to properly allocate to reserves accounts when preparing our annual budget.
 - **Preventive Maintenance Plan** — This is a plan, prepared and overseen by our Grounds and Maintenance Committee, for maintaining our common physical assets. This may include preparing an inventory of the major physical components and development of checklists describing maintenance tasks and required attention frequencies, to be used by our maintenance contractors. Periodically, we may engage outside professionals to study our physical assets and to assist in the development of such a plan.
-- **Various forms and letter templates** — These include the set of Architectural Committee forms, *Courtesy Reminder* and *Vehicle Violation* notices, the *Request to correct condition*, and various letter and notice templates. Most all of these are available in computer files for easy modification and maintenance. Examples of some of these appear under [*Directors’ Topics*](#directors_topics) toward the back of this section. Although the content of a form or letter template may not *appear* to be particularly important, many were very carefully crafted to include information that we learned was necessary. Some include very subtle, yet important language or information that protects us legally. If you change a letter or form, keep this in mind.
+- **Various forms and letter templates** — These include the set of Architectural Control Committee forms, *Courtesy Reminder* and *Vehicle Violation* notices, the *Request to correct condition*, and various letter and notice templates. Most all of these are available in computer files for easy modification and maintenance. Examples of some of these appear under [*Directors’ Topics*](#directors_topics) toward the back of this section. Although the content of a form or letter template may not *appear* to be particularly important, many were very carefully crafted to include information that we learned was necessary. Some include very subtle, yet important language or information that protects us legally. If you change a letter or form, keep this in mind.
 
 ### Our experience resources — institutional knowledge
 
@@ -360,7 +388,7 @@ One of our foremost experience resources is our Community Manager. A primary rea
 
 #### Our committee resources
 
-With our 150 condominium units, Redwood Acres has much talent we can draw upon for special projects and committees. As Board members, we should be alert for such talent and not be afraid to knock on doors to tap this resource.
+With our 302 condominium units, Cypress Point Lakes has much talent we can draw upon for special projects and committees. As Board members, we should be alert for such talent and not be afraid to knock on doors to tap this resource.
 
 Appointing volunteers onto committees isn’t enough and won’t, by itself, accomplish tasks or solve problems effectively. As with any business enterprise, talent must be *managed* if we expect to keep it. Managing committees includes
 
@@ -370,7 +398,7 @@ Appointing volunteers onto committees isn’t enough and won’t, by itself, acc
 - providing visibility of committee activities through the newsletter and website and the committee’s presentation at our Annual Meeting.
 - thanking committee members publicly through the newsletter and website and through our awards program at our Annual Meeting. (See the charter for our Awards Committee in the Committees Handbook section.)
 
-Helping volunteers serve successfully on committees benefits all of us by their direct contributions, their education about how Redwood Acres operates and by making them better prepared as possible future Board members.
+Helping volunteers serve successfully on committees benefits all of us by their direct contributions, their education about how Cypress Point Lakes operates and by making them better prepared as possible future Board members.
 
 A more complete discussion on getting and keeping committee volunteers, as well as committee charters, is located in the Committees’ Handbook section of this Directors’ Binder.
 
@@ -378,7 +406,7 @@ A more complete discussion on getting and keeping committee volunteers, as well 
 
 Every Director should be aware of this wealth of management assets — written tools as well as our experienced members. Use them! The President has the primary responsibility to be familiar with what and where they are. Most are documented here in the Directors’ binders and in computer files, convenient for periodic updating and republishing.
 
-*Let’s build upon what we have rather than keep reinventing the wheel — to keep Redwood Acres moving forward rather than in circles. Let’s make constructive use of our written management tools and experience resources.*
+*Let’s build upon what we have rather than keep reinventing the wheel — to keep Cypress Point Lakes moving forward rather than in circles. Let’s make constructive use of our written management tools and experience resources.*
 
 ![](images-md/divider-decoration.svg)[EVAL: width=100px fill=accent-dark]
 
@@ -392,7 +420,7 @@ Every Director should be aware of this wealth of management assets — written t
 
 In the previous orientation section, you read an overview of our responsibilities as directors.
 
-In this section you will learn about some of the *specific* ways that we, as a Board, manage Redwood Acres. This section is our way of passing on to succeeding Boards the actual *how-to* information — the nuts n’ bolts methods we’ve developed and refined over the years. Some topics discussed include
+In this section you will learn about some of the *specific* ways that we, as a Board, manage Cypress Point Lakes. This section is our way of passing on to succeeding Boards the actual *how-to* information — the nuts n’ bolts methods we’ve developed and refined over the years. Some topics discussed include
 
 - Duties of officers and directors
 - Regular meeting agenda
@@ -426,7 +454,7 @@ Someone must be responsible to see that it all works. That’s the President. Th
 - Enhance the image of the association outside of the neighborhood — to the city, real estate professionals and others.
 - Be a team builder. The quality of the team determines our success — at problem-solving, maintaining and improving our condition and the quality of life here. Keep new blood flowing. Encourage people with exceptional talents to run for the Board and participate on committees. And when it comes time to appoint committee members or get Board candidates, do whatever is necessary to get those exceptional people to say “Yes.” *Providing the best possible Board candidates before an election is one of the most important activities you will participate in.*
 - Identify future leaders. One of them is a future president. Work with them; include them in some of your activities so they can see how it works and how things are done.
-- Set an example for the kind of leadership you want for the future of Redwood Acres. Performance of future presidents will be influenced by your example.
+- Set an example for the kind of leadership you want for the future of Cypress Point Lakes. Performance of future presidents will be influenced by your example.
 - Foster a team spirit. Individuals working together, supporting each other, depending upon each other, encouraging and commending each other build constructive momentum — anything can be done and any obstacle overcome.
 - Recognize performance. Ultimately, committees and Boards don’t *do things.* Individuals do. *Recognition and Thanks are our only currencies. Ensure plenty is paid.*
 
@@ -456,7 +484,7 @@ Below is a month-by-month description of activities usually requiring particular
 
 - Represent the association when working with outside parties, such as contractors, the city and our attorney.
 - Ensure standing and ad-hoc committees are appointed as necessary. Draft volunteers onto those committees or for special projects. From time to time it also may be necessary for the Board to remove volunteers from committee positions.
-- Visit and welcome new homeowners. Make them feel welcome, explain how everyone contributes to managing Redwood Acres, provide them with a copy of the Residents’ Handbook if they don’t already have one and invite them to attend meetings. A warm, favorable first impression may have lasting impact on their relationship with the association and their willingness to contribute.
+- Visit and welcome new homeowners. Make them feel welcome, explain how everyone contributes to managing Cypress Point Lakes, provide them with a copy of the Residents’ Handbook if they don’t already have one and invite them to attend meetings. A warm, favorable first impression may have lasting impact on their relationship with the association and their willingness to contribute.
 - There will be occasion where a resident complains about another resident, usually alleging some nuisance or rules violation. An informal, private visit with each party will often reveal a solution without having to take the matter to the Board for official consideration; the latter can result in more unpleasantness, expend considerable time, and risk Board liabilities and undesirable precedents. Therefore, it can be advantageous for the President, or someone he or she designates with a sensitivity and talent in resolving interpersonal differences, to tactfully handle minor conflicts in this way.
 
 #### President’s Inventory
@@ -497,7 +525,7 @@ Once or twice each month, our Community Manager will send you vendors' invoices 
 - Provide analysis of trends in expense and reserve accounts activity and keep an eye on budget versus actual.
 - Initiate and ensure completion of annual budgeting process.
 - Review audit report.
-- Provide visibility of our financial affairs through newsletter and website articles and reports at Board meetings and the Annual Meeting in November.
+- Provide visibility of our financial affairs through newsletter and website articles and reports at Board meetings and the Annual Meeting in September.
 As a Board member, the Treasurer should also expect to volunteer for some other tasks and projects as they come up. Distributing the load among all Board members and other volunteers helps to keep tasks manageable for everyone.
 
 #### Monthly
@@ -565,7 +593,7 @@ Our Community Manager is responsible for maintaining a complete set of Associati
 - All newsletters we have ever published
 - Copies of all letters and notices we have ever sent to members
 - Copies of some correspondence. This may include letters to individual members, vendors, etc. This may not be a complete file inasmuch as the President and Community Manager} will also have files. Occasionally, a letter may be given to the secretary to file.
-- The Redwood Acres corporate seal (if we have one). You may wish to use this to emboss important documents, such as amendments or ballot tally sheets. You may also wish to emboss gold foil seals to place on certificates of appreciation that an awards committee prepares for valued volunteers. We present such certificates at our Annual Meeting in November.
+- The Cypress Point Lakes corporate seal (if we have one). You may wish to use this to emboss important documents, such as amendments or ballot tally sheets. You may also wish to emboss gold foil seals to place on certificates of appreciation that an awards committee prepares for valued volunteers. We present such certificates at our Annual Meeting in September.
 
 Some of these records, particularly newsletters, correspondence and notices, are kept as a form of insurance — to establish that we have met legal requirements of notice for certain issues that we may be compelled to prove some day.
 
@@ -617,7 +645,7 @@ Included below is an example agenda. Parts of it include
 
 **Adjournment**
 
-**Policy of member participation at Board meetings** — It helps to have our policy explicitly stated for the benefit of attending members, as in the example that follows. This should help prevent misunderstandings about limits on homeowner participation at Board meetings that sometimes may be necessary. Our President may use discretion to allow some homeowners to discuss items not already on the agenda, with the understanding that the Board may not make decisions on the same evening a matter is first introduced. It may be a good idea to publish our Board meeting member participation policy on our website and in our newsletter from time to time.
+**Policy of member participation at Board meetings** — It helps to have our policy explicitly stated for the benefit of attending members, as in the example that follows. This should help prevent misunderstandings about limits on homeowner participation at Board meetings that sometimes may be necessary for an association of 302 condominium units. Our President may use discretion to allow some homeowners to discuss items not already on the agenda, with the understanding that the Board may not make decisions on the same evening a matter is first introduced. It may be a good idea to publish our Board meeting member participation policy on our website and in our newsletter from time to time.
 
 We may wish to include on the agenda, either regularly or occasionally, a reminder of refreshments after the meeting. (See charter for our Social Committee.) This provides an opportunity for attending members to visit with us and other neighbors afterwards in a more relaxed, social setting.
 
@@ -630,7 +658,7 @@ ___
 
 **Agenda — Regular Meeting of Board of Directors**{#agenda_reg_mtg style align=center size=1.2em}
 
-Redwood Acres Homeowners Association[EVAL: style align=center]\
+C. P. Lakes Association[EVAL: style align=center]\
 [Date and Time]\
 [Address of meeting or meeting site login information]
 
@@ -680,7 +708,7 @@ ___
 
 ![](images-md/Example-sticker-200.png)[EVAL: width=70px position=float-right]\  
 
-**Redwood Acres Activities Tracking Report — [Date]**[EVAL: style align=center]\
+**Cypress Point Lakes Activities Tracking Report — [Date]**[EVAL: style align=center]\
 
 <br><br>
 
@@ -695,17 +723,17 @@ ___
 | 5 | 4 | 5/13/2026 | 7/8/2026 | Sarah | Establish new reserves accounts for: mailbox standard staining & replacement, mailbox painting & replacement, lamp post & electrical box painting, financial review every 4 years. |
 | 6 | 4 | 5/13/2026 | 7/8/2026 | Sarah | Establish budget expense account for CAI membership dues plus nominal amounts for educational events and publications. |
 | 7 | 4 | 5/13/2026 | 6/15/2026 | Tom | Research authority and restrictions for special assessments. |
-| 8 | 5 | | 9 /8/2026 | Sarah | First budget draft due at Board meeting. |
+| 8 | 5 | | 6 /8/2026 | Sarah | First budget draft due at Board meeting. |
 | 9 | 5 | 4/8/2026 | 7/8/2026 | Sarah | Need architectural app. from 143 for rear sunscreen. |
 | 10 | 5 | 2/11/2026 | 5/31/2026 | Sarah | Tom still has not received yellow copy of notice to 236 requested at Feb. Board meeting regarding maintenance problems. |
 | 11 | 5 | 2/12/2026 | 7/8/2026 | Sarah | Need architectural app. from 196 for approval of window covering on west side of house and of new tree on east side. |
 | 12 | 5 | 3/11/2026 | 8/15/2026 | Tom | Work with Dave on irrigation pipes repairs. |
-| 13 | 5 | 4/8/2026 | 7/8/2026 | AC | Need AC application from 202 for new picket fence. |
+| 13 | 5 | 4/8/2026 | 7/8/2026 | ACC | Need ACC application from 202 for new picket fence. |
 | 14 | 6 | 5/13/2026 | 9/9/2026 | Sarah | Prep for reserves study from DRE-registered assets inventory. |
 | 15 | 6 | 5/14/2026 | 5/17/2026 | Sarah | Light #34 out. Replace bulb. |
-| 16 | 7 | 11/23/2026 | 6/1/2026 | AC | Ensure 430 deck and concrete have been trimmed back to be in compliance with architectural standards. |
+| 16 | 7 | 11/23/2026 | 6/1/2026 | ACC | Ensure 430 deck and concrete have been trimmed back to be in compliance with architectural standards. |
 | 17 | 7 | 5/13/2026 | 7/1/2026 | Tom | Complete draft #2 of Directors' Handbook. |
-| 18 | 8 | 4/8/2026 | 5/31/2026 | AC | 266 notified to bring property within compliance (regarding misc. storage on doorstep) by May 31. Follow-up then. |
+| 18 | 8 | 4/8/2026 | 5/31/2026 | ACC | 266 notified to bring property within compliance (regarding misc. storage on doorstep) by May 31. Follow-up then. |
 | | | | | | |
 | | | | | | ***Standing*** |
 | 19 | 3 | | 1 wk prior to ea. mtg. | Sarah | Need to deliver board packets by weekend prior to meetings. |
@@ -713,7 +741,7 @@ ___
 | 21 | 5 | | monthly | Sarah + G&M Cmtee. | Walk-through inspection of neighborhood |
 | | | | | | |
 | | | | | | ***Completed*** |
-| 22 | 5 | | | Sarah | Deck constructed without AC application. Get AC application from 340. |
+| 22 | 5 | | | Sarah | Deck constructed without ACC application. Get ACC application from 340. |
 | 23 | 5 | | 3/10/2026 | Sarah | Lamps 28, 29, 34 out. Replace bulbs. |
 | 24 | 3 | | 5/1/2026 | Sarah | Dead plants at 147 still not removed or replaced. Send notice if not corrected by 5/31. |
 | 24 | 3 | | 5/1/2026 | Sarah | Dead plants at 147 still not removed or replaced. Send notice if not corrected by 5/31. |
@@ -723,7 +751,7 @@ ___
 
 ## Our Annual Meeting and Elections
 
-Our Annual Meeting and Elections is *the big one*. For many of our homeowners, their impression of how well our Board is managing our business is shaped at this important meeting, which our Bylaws require we hold in November. It may be the only meeting many homeowners will ever attend.
+Our Annual Meeting and Elections is *the big one*. For many of our homeowners, their impression of how well our Board is managing our business is shaped at this important meeting, which our Bylaws require we hold in September. It may be the only meeting many homeowners will ever attend.
 
 Regarding the elections component, some larger community associations may wish to consider engaging an *elections service*, that can prepare and distribute ballots and required notifications, execute duties of an *Elections Inspector,* and conduct your elections, saving time and burden. If you choose to do this, contact such a service *at least* 4-6 months before an election; the earlier the better.
 
@@ -745,7 +773,7 @@ An Awards Committee is appointed. (See the charter for the Awards Committee desc
 
 Either one or three Election Inspectors must be appointed to oversee fairness of the elections. An Election Inspector may be a member or non-member but should be an independent third party, unrelated to a candidate or Board member. Additionally, an independent third party may not be a person or part of a business entity who is currently employed or under contract to the association for any paid services unless expressly authorized and deemed neutral and without conflict of interest by the Board of Directors. The Election Inspector(s) are to receive and count the ballots and perform other duties as described under California Civil Code section 5110.  We provide the Election Inspector(s) with a [list of duties](#page_election_inspectors).
 
-About the same time we appoint 2 or so pairs of ballot counters (a reader and a tally marker in each pair) to assist the Election Inspectors(s) in counting ballots. They, too, should be independent third parties, unrelated to candidates or Board members and not employed by the Association.
+About the same time we appoint 3 or so pairs of ballot counters (a reader and a tally marker in each pair) to assist the Election Inspectors(s) in counting ballots. They, too, should be independent third parties, unrelated to candidates or Board members and not employed by the Association.
 
 #### At least forty-five days before the meeting
 
@@ -841,7 +869,7 @@ The/an Election Inspector announces that the counting and tabulation of ballots 
 
 By this point the Election Inspector(s) should have removed all inner ballot envelopes from any mailing envelopes containing voter identification information. Additionally, the inner ballot envelopes already may have been divided up into piles for any ballot counters the Election Inspector(s) wish to use.
 
-For an association our size, the Election Inspector(s) may find it useful to have two pairs of ballot counters to assist in counting ballots. These should be independent third parties, unrelated to candidates or Board members; additionally, they should not be a person or part of a business entity who is currently employed or under contract to the association for any paid services unless expressly authorized and deemed neutral and without conflict of interest by the Board of Directors. In pairs, one person can open and read ballots to the other, who tallies the votes onto a [Ballots Tabulation Worksheet](#ballot_tab_worksheet). 
+For an association our size, the Election Inspector(s) may find it useful to have three pairs of ballot counters to assist in counting ballots. These should be independent third parties, unrelated to candidates or Board members; additionally, they should not be a person or part of a business entity who is currently employed or under contract to the association for any paid services unless expressly authorized and deemed neutral and without conflict of interest by the Board of Directors. In pairs, one person can open and read ballots to the other, who tallies the votes onto a [Ballots Tabulation Worksheet](#ballot_tab_worksheet). Results from multiple worksheets can then be aggregated onto a single summary sheet.
 
 The President may announce that, while ballots are being counted, we’ll recess for refreshments. This allows members to witness the counting (important for highlighting transparency, and/or socialize, making good use of the time.
 
@@ -882,14 +910,14 @@ ___
 
 ![](images-md/Example-sticker-200.png)[EVAL: width=80px pdf.width=80px position=float-right adjust_frame_ht=2]\  
 
-**Redwood Acres Homeowners Association**[EVAL: style align=center size=1.2em]
+**C. P. Lakes Association**[EVAL: style align=center size=1.2em]
 
-c/o Community Management Services, 505 Sixtyseventh St; Springfield, California 95008\
+c/o Community Management Services, 1935 Dry Creek Rd., Ste. 203; Campbell, California 95008\
 
 <br>
 
 **Re: Our Annual Meeting, Board Elections and Social\
-November [day], [year]**
+September [day], [year]**
 
 <br>
 
@@ -897,7 +925,7 @@ Dear Neighbor:
 
 Our Annual Meeting, Board Elections and Social will be here soon. Please mark your calendar and plan to attend and show our volunteers who have been working for us all year we support them. Even if you haven’t attended regular meetings before, you won’t want to miss this important annual event.
 
-This year, our Redwood Acres Annual Meeting, elections and social will be on November [day], [year] from [suggested: 7-to-10 PM]. We’ll be meeting at [location]. Those attending online can do so via [meeting login information].
+This year, our Cypress Point Lakes Annual Meeting, elections and social will be on September [day], [year] from [suggested: 7-to-10 PM]. We’ll be meeting at [location]. Those attending online can do so via [meeting login information].
 
  We will be electing [number] Directors to our Board for two-year terms and will briefly review our finances, accomplishments for the year, current issues affecting us such as [most significant issues here], and plans for future projects. We’ll also say “Thanks” to a few of our neighbors who have made notable contributions for us this year. Afterwards we’ll have a social.
 
@@ -928,8 +956,8 @@ ___
 
 **Agenda**[EVAL: style align=center size=1.2em]
 
-Annual Meeting — Redwood Acres Homeowners Association[EVAL: style align=center]\
-November [day], [year]\
+Annual Meeting — C. P. Lakes Association[EVAL: style align=center]\
+September [day], [year]\
 [Address of meeting]\
 [Online meeting login information]
 
@@ -977,9 +1005,9 @@ ___
 
 **Statements by Candidates for Board of Directors**[EVAL: style align=center size=1.2em]
 
-Annual Meeting and Electionstwo\
-Redwood Acres Homeowners Association\
-November [day], [year]
+Annual Meeting and Elections[EVAL: style align=center]\
+C. P. Lakes Association\
+September [day], [year]
 
 <br>
 
@@ -991,7 +1019,7 @@ Candidates for this year’s elections include Greg McManus, Linda Olson and Jim
 
 **Greg McManus** # 220
 
-I bought a condominium unit here at Redwood Acres in 2010 and have very much enjoyed living here. I have served on our Board for the past year and on the Architectural Committee for the two years preceding that. I am keenly interested in the appearance of our neighborhood and in maintaining the quality and uniqueness that attracted me here. As a Board member, I would continue to help the Board protect our property values and represent the interests of our community.
+I bought a condominium unit here at Cypress Point Lakes in 2010 and have very much enjoyed living here. I have served on our Board for the past year and on the Architectural Committee for the two years preceding that. I am keenly interested in the appearance of our neighborhood and in maintaining the quality and uniqueness that attracted me here. As a Board member, I would continue to help the Board protect our property values and represent the interests of our community.
 
 **Linda Olson** # 156
 
@@ -999,7 +1027,7 @@ I am presently employed as accounting supervisor for a local manufacturing firm,
 
 **Jim Barton** # 132
 
-Jim has lived in Mountain View for eight years and has enjoyed watching Mountain View develop and the downtown area be renovated. He and Jane have two children: Linda, four years old and Janine, 16 months old. He has previously served 4 years on our Board. A registered Professional Engineer, Jim is a project manager for a nearby mechanical engineering and contracting firm. He told us “I would be pleased to fulfill my duty and take my turn helping to manage Redwood Acres.”
+Jim has lived in Mountain View for eight years and has enjoyed watching Mountain View develop and the downtown area be renovated. He and Jane have two children: Linda, four years old and Janine, 16 months old. He has previously served 4 years on our Board. A registered Professional Engineer, Jim is a project manager for a nearby mechanical engineering and contracting firm. He told us “I would be pleased to fulfill my duty and take my turn helping to manage Cypress Point Lakes.”
 
 ___
 \newpage
@@ -1010,8 +1038,8 @@ ___
 
 **Secret Ballot**[EVAL: style align=center size=1.2em]
 
-Annual Meeting — Redwood Acres Homeowners Association[EVAL: style align=center]\
-November [day], [year]\
+Annual Meeting — C. P. Lakes Association[EVAL: style align=center]\
+September [day], [year]\
 [Meeting location]
 
 **Instructions**: Record your vote below. We use a *cumulative* system of voting for candidates. This means each household has a total of [Number of Board openings this election] votes that may be allocated as the homeowner(s) chooses. For example, you may cast one vote for each candidate, or all votes for a single candidate, or any other combination you choose so long as the total number of votes you cast does not exceed the total allowed.
@@ -1117,8 +1145,8 @@ ___
 
 **Ballots Receipt Log**[EVAL: style align=center size=1.2em]
 
-Annual Meeting Elections — Redwood Acres Homeowners Association[EVAL: style align=center]\
-November [day], [year]
+Annual Meeting Elections — C. P. Lakes Association[EVAL: style align=center]\
+September [day], [year]
 
 Using a prepared list of eligible voters helps to ensure only one vote is received from each eligible voting interest.
 
@@ -1153,8 +1181,8 @@ ___
 
 **Ballots Tabulation Worksheet**[EVAL: style align=center size=1.2em]
 
-Annual Meeting Elections for Redwood Acres Homeowners Association[EVAL: style align=center]\
-November [day], [year]
+Annual Meeting Elections for C. P. Lakes Association[EVAL: style align=center]\
+September [day], [year]
 
 &nbsp;
 
@@ -1200,19 +1228,19 @@ Note, California Corporate Code § 8321 specifically requires that an incorporat
 ___
 \newpage
 
-### Redwood Acres 2026 Annual Report
+### Cypress Point Lakes 2026 Annual Report
 
 \
 
 ![](images-md/Example-sticker-200.png)[EVAL: width=80px position=float-right]
 
-Completing our 20 year as an Association closes a busy period for us. Our most significant accomplish ments for 2026 describe what is mostly involved in restructuring a business — and the product reflects the quality time some of our neighbors have given to make it happen.
+Completing our 46 year as an Association closes a busy period for us. Our most significant accomplish ments for 2026 describe what is mostly involved in restructuring a business — and the product reflects the quality time some of our neighbors have given to make it happen.
 
 #### Our new look
 
 No matter how well run, almost any organization can benefit periodically by taking a fresh look at the way it manages itself. This year we reviewed some management tools developed and used by other associations and compared them with our own. Thanks to the talent we’ve been fortunate to have had on previous Boards and committees, we found our practices and procedures compared quite favorably and were far superior to many. Nonetheless, we were determined to undertake a healthy checkup. The result is some new policies and further improvements in the ways we manage our as sociation.
 
-As part of our organizational refurbishment, we’ve crafted a new Directors’ Handbook. It includes an orientation for new Board members, descriptions of directors’ duties, charters for our current commit tees and those we may appoint in the future, management tools, forms and letters, control documents such as our periodic events calendar and activities tracking report, and reference sections for our policies, rules, architectural standards, Bylaws and CC&Rs.
+As part of our organizational refurbishment, we’ve crafted a new Directors’ Handbook. It includes an orientation for new Board members, descriptions of directors’ duties, charters for our current commit tees and those we may appoint in the future, management tools, forms and letters, control documents such as our periodic events calendar and activities tracking report, and reference sections for our policies, rules, architectural standards, Bylaws and Declaration.
 
 You may have seen some changes as a result of our efforts. A few of them are described below.
 
@@ -1232,15 +1260,15 @@ We very much depend upon volunteers in our organization. At our 2026 Annual Meet
 
 In May, we drafted and approved a set of guidelines for Rules Creation and Modification. These guidelines ensure for openness and member participa tion in creating or modifying our rules. Following those guidelines, we drafted, published, held hearings for, and passed a set of rules we feel are fair and should address many of the problems common for a community like ours.
 
-#### Amendments to CC&Rs
+#### Amendments to Declaration
 
-In January we passed much-needed amendments to our Bylaws and CC&Rs. As a result, we have *plugged some loopholes,* eliminated a couple of unfair provisions and brought it more up to date with California state law as well as contemporary life styles:
+In January we passed much-needed amendments to our Bylaws and Declaration. As a result, we have *plugged some loopholes,* eliminated a couple of unfair provisions and brought it more up to date with California state law as well as contemporary life styles:
 
-1. An application for approval by the Architectural Committee now needn’t be mailed to the official address of the Association — one may simply give it directly to the AC chair person or Board President.
+1. An application for approval by the Architectural Control Committee now needn’t be mailed to the official address of the Association — one may simply give it directly to the ACC chair person or Board President.
 
-2. The provision allowing the chair the power to approve an architectural application has been eliminated. Now, applications will always be acted upon by the Architectural Committee, better ensuring balanced and fair consideration of each application.
+2. The provision allowing the chair the power to approve an architectural application has been eliminated. Now, applications will always be acted upon by the Architectural Control Committee, better ensuring balanced and fair consideration of each application.
 
-3. It is no longer a violation of the CC&Rs for a writer, artist, computer programmer, consultant, or other person whose work is completely unobtrusive — to work at home.
+3. It is no longer a violation of the Declaration for a writer, artist, computer programmer, consultant, or other person whose work is completely unobtrusive — to work at home.
 
 4. We may now appoint non-directors to committees.
 
@@ -1248,7 +1276,7 @@ In January we passed much-needed amendments to our Bylaws and CC&Rs. As a result
 
 #### Master Plan
 
-Now, our big project is the Master Plan. It includes our architectural standards for exterior improvements and policies relating to our Architectural Review process. A draft has been completed. Once approved, it should help our Architectural Committee in administering prudent controls to protect our property values. 
+Now, our big project is the Master Plan. It includes our architectural standards for exterior improvements and policies relating to our Architectural Review process. A draft has been completed. Once approved, it should help our Architectural Control Committee in administering prudent controls to protect our property values. 
 
 #### Socials Great Success!
 
@@ -1272,7 +1300,7 @@ In April we approved a new charter for our newsletter committee. Since then we�
 
 #### The Future
 
-*You* are the future of Redwood Acres. Our future depends upon your participation. If we are content to assume others will manage it in our best interest, we may be robbing ourselves. We will always depend upon member participation, upon the initiative of those who will attend Board meetings, serve on committees or the Board, involve themselves directly to ensure we are soundly managed, anticipate and minimize problems, engineer sound solutions, plan our finances, provide good communications with our membership and ensure the continued good health of our investments.
+*You* are the future of Cypress Point Lakes. Our future depends upon your participation. If we are content to assume others will manage it in our best interest, we may be robbing ourselves. We will always depend upon member participation, upon the initiative of those who will attend Board meetings, serve on committees or the Board, involve themselves directly to ensure we are soundly managed, anticipate and minimize problems, engineer sound solutions, plan our finances, provide good communications with our membership and ensure the continued good health of our investments.
 
 Karen Mason
 President
@@ -1285,9 +1313,9 @@ ___
 
 Included in the back of this report you will find an income statement and a balance sheet as of the end of the fiscal year and a statement of changes in financial position for the fiscal year.
 
-During 2026, our Board worked hard to maintain the sound financial position of the Association. As a twenty one-year-old development, our cash outlays have been primarily to pay for maintenance, common area utilities and administrative expenses of the Association. However, it is crucial to our long term property values that we also continue to accumulate adequate reserves. Over the last twenty one years we have steadily added to our reserves so we will have funds available when needed to replace or make substantial repairs to our common areas. As we close new 2026, we carry forward substantial assets, key components of which break down as illustrated in figure “Our Assets.”
+During 2026, our Board worked hard to maintain the sound financial position of the Association. As a fifty five-year-old development, our cash outlays have been primarily to pay for maintenance, common area utilities and administrative expenses of the Association. However, it is crucial to our long term property values that we also continue to accumulate adequate reserves. Over the last fifty five years we have steadily added to our reserves so we will have funds available when needed to replace or make substantial repairs to our common areas. As we close new 2026, we carry forward substantial assets, key components of which break down as illustrated in figure “Our Assets.”
 
-In developing the budget for 2027, a copy of which members received in November, our Board focused upon two principal goals:
+In developing the budget for 2027, a copy of which members received in August, our Board focused upon two principal goals:
 
 1. Ensure that expenses of the current period are well-considered, giving our Association the best value for the dollar; and
 
@@ -1297,7 +1325,7 @@ The new budget requires a monthly assessment increase of $24 which is needed pri
 
 #### Expenses
 
-The budget was prepared using actual cost information from the Association’s financial statements through December, 2026. Expenses for 2027 are expected to increase by about 4% for each homeowner. The most significant increases are 220000 to cover state and federal taxes on interest earned on cash balances held in our reserve accounts, $3,500 for professional fees and an estimated 220000 increase in insurance costs. These increases, fortunately, are partially offset by a 220000 reduction in utility costs re-estimated for 2027 based on actual 2026 costs which we have been able to hold down to a level significantly below that originally budgeted.
+The budget was prepared using actual cost information from the Association’s financial statements through September, 2026. Expenses for 2027 are expected to increase by about 4% for each homeowner. The most significant increases are 220000 to cover state and federal taxes on interest earned on cash balances held in our reserve accounts, $3,500 for professional fees and an estimated 220000 increase in insurance costs. These increases, fortunately, are partially offset by a 220000 reduction in utility costs re-estimated for 2027 based on actual 2026 costs which we have been able to hold down to a level significantly below that originally budgeted.
 
 #### Reserves
 
@@ -1305,7 +1333,7 @@ Healthy reserve balances play a crucial role in maintaining the property values 
 
 We use a two-step process in determining the budget allocation for a particular reserve fund item, such as asphalt or lighting. First, the total amount needed for an item is calculated using the average of actual quotation information presented by companies that repair, replace or service the particular reserve fund item. Next, the incremental annual budget is determined by dividing the unfunded balance of the reserve needed by the number of years remaining prior to the planned repair, replacement or service.
 
-At our Annual Meeting in November, homeowners were presented an overview of the problems we have had with some of our physical as sets and our plans to deal with them. As a part of this plan, our 2027 budget supplements our existing reserve for asphalt slurry seal on a five year cycle with a new reserve for a complete asphalt resurfacing. 2027 funding for the new reserve will be 220000 equating to about $6.25 monthly for each homeowner.
+At our Annual Meeting in September, homeowners were presented an overview of the problems we have had with some of our physical as sets and our plans to deal with them. As a part of this plan, our 2027 budget supplements our existing reserve for asphalt slurry seal on a five year cycle with a new reserve for a complete asphalt resurfacing. 2027 funding for the new reserve will be 220000 equating to about $6.25 monthly for each homeowner.
 
 The Board welcomes any and all comments and sug gestions that will help us manage your money more effectively. Please join us at board meetings and make your thoughts known.
 
@@ -1318,14 +1346,14 @@ ___
 
 #### Statement of Records Location
 
-Corporate books and records, including names and addresses of our current members, are located at Community Management Services, 505 Sixtyseventh St, Springfield, California 95008. They may be examined by members by appointment during normal business hours.
+Corporate books and records, including names and addresses of our current members, are located at Community Management Services, 1935 Dry Creek Rd., Ste. 203, Campbell, California 95008. They may be examined by members by appointment during normal business hours.
 
 ___
 \newpage
 
 ## Rules creation and enforcement
 
-In addition to restrictions specifically described in our CC&Rs, that document also provides for the creation of other rules by our Board of Directors.
+In addition to restrictions specifically described in our Declaration, that document also provides for the creation of other rules by our Board of Directors.
 
 We have two general classes of rules passed by our Board:
 
@@ -1340,7 +1368,7 @@ Most of us would like to believe that we can live without rules — and we can, 
 
 Most of the value of having rules is in their *prevention* of problems. Knowing what our rules are helps to sensitize us to each others’ rights and interests and helps to prevent problems from occurring in the first place.
 
-Should problems occur, having published rules provides a basis for resolution, legally if required. Rules provide objective standards that, under the authority of our CC&Rs and Bylaws and the laws of the state of California, are legally enforceable.
+Should problems occur, having published rules provides a basis for resolution, legally if required. Rules provide objective standards that, under the authority of our Declaration and Bylaws and the laws of the state of California, are legally enforceable.
 
 ### Creating rules
 
@@ -1382,13 +1410,13 @@ If you’ve been the director chosen to defend the Association in a court room p
 
 #### Our enforcement procedure
 
-The Redwood Acres Bylaws and CC&Rs describe requirements for due process and rules enforcement. Due process may also be regulated by state law. We have designed a procedure to implement those requirements with practical, *how-to-do-it* steps. That enforcement procedure is described below in our flowchart entitled *Guidelines for Rules Enforcement.*
+The Cypress Point Lakes Bylaws and Declaration describe requirements for due process and rules enforcement. Due process may also be regulated by state law. We have designed a procedure to implement those requirements with practical, *how-to-do-it* steps. That enforcement procedure is described below in our flowchart entitled *Guidelines for Rules Enforcement.*
 
 Having a flowchart provides a concise, graphically illustrated, easily copied and distributed, convenient reference to our procedure. A procedure easily referenced is more likely to be followed, consistent with the requirement that our enforcement be uniform.
 
 Further discussion about our procedure follows the flowchart in descriptions of our *Enforcement tools,* documents referred to in the chart (see below).
 
-Guidelines for Rules Enforcement — Redwood Acres Homeowners Association
+Guidelines for Rules Enforcement — C. P. Lakes Association
 
 ---
 
@@ -1449,9 +1477,9 @@ ___
 
 ![](images-md/Example-sticker-200.png)[EVAL: width=80px pdf.width=80px position=float-right adjust_frame_ht=4]\  
 
-**Redwood Acres Homeowners Association**[EVAL: style align=center color=accent size=1.2em]
+**C. P. Lakes Association**[EVAL: style align=center color=accent size=1.2em]
 
-c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008[EVAL: style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt]
+c/o Community Management Services; 1935 Dry Creek Rd., Ste. 203; Campbell, California 95008[EVAL: style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt]
 
 <br>
 
@@ -1464,7 +1492,7 @@ Re: [alleged violation]
 
 Dear [owner of record:]
 
-The value of your condominium unit, one of your most important investments, can be affected significantly by the appearance of and activities around other condominium units in our neighborhood. That is why our CC&Rs (Covenants, Conditions and Restrictions ), which you agreed to abide by when purchasing your condominium unit, provides important means for protecting your investment — for preserving the quality of our environment and appearance of our neighborhood. It does this by requiring each of us to  comply with our rules and standards — created in a fair and open process in which all members may participate.
+The value of your condominium unit, one of your most important investments, can be affected significantly by the appearance of and activities around other condominium units in our neighborhood. That is why our Declaration (Declaration of Condominium ), which you agreed to abide by when purchasing your condominium unit, provides important means for protecting your investment — for preserving the quality of our environment and appearance of our neighborhood. It does this by requiring each of us to  comply with our rules and standards — created in a fair and open process in which all members may participate.
 
 Your neighbors would appreciate your attention to the following. Please review your Residents’ Handbook for a description of our maintenance obligations,  rules, architectural standards and approval procedures and take the steps indicated below:
 
@@ -1472,7 +1500,7 @@ Your neighbors would appreciate your attention to the following. Please review y
 
 ![](images-md/checkbox-24.png)[EVAL: width=12px .inline-icon] **Condition of non-conformance**  — Activities, objects and/or conditions exist on your property not in conformance with our rules, architectural or maintenance standards. We would very much appreciate your correcting them within ![](images-md/line_1px.png)[EVAL: width=50px height=1px style="vertical-align:baseline" .inline-icon] days of the date at the top of this notice.
 
-![](images-md/checkbox-24.png)[EVAL: width=12px .inline-icon] **Application Required** — A change may have been made to your property that requires approval, but no application has been received. Before making any significant exterior change to property, our CC&Rs require that a homeowner submit an application to the Architectural Committee and obtain approval through the Architectural Review process. (Please see “The Architectural Review Process” in your Residents’ Handbook.) Please complete and submit an application with drawings within two weeks of the date at the top of this notice. This is *important*. Making a modification without prior approval may result in changes having to be undone at the homeowner’s expense. Your neighbors on our Architectural Committee look forward to working with you on your project. The exterior change requiring approval is described below.
+![](images-md/checkbox-24.png)[EVAL: width=12px .inline-icon] **Application Required** — A change may have been made to your property that requires approval, but no application has been received. Before making any significant exterior change to property, our Declaration require that a homeowner submit an application to the Architectural Control Committee and obtain approval through the Architectural Review process. (Please see “The Architectural Review Process” in your Residents’ Handbook.) Please complete and submit an application with drawings within two weeks of the date at the top of this notice. This is *important*. Making a modification without prior approval may result in changes having to be undone at the homeowner’s expense. Your neighbors on our Architectural Control Committee look forward to working with you on your project. The exterior change requiring approval is described below.
 
 **Explanation:**
 
@@ -1508,15 +1536,15 @@ Thank you for helping us. For correspondence or answers to questions, please con
 
 #### Final notice to correct condition
 
-We send whichever one of these is appropriate should the previous *Request to correct condition* notices be ignored. We send the *Final notice to submit application* if the infraction is the construction of an exterior improvement without approval by the Architectural Committee. Otherwise, we send the *Final notice to correct condition.* These notices clearly indicate that we are on the course for enforcement action if necessary to elicit compliance.
+We send whichever one of these is appropriate should the previous *Request to correct condition* notices be ignored. We send the *Final notice to submit application* if the infraction is the construction of an exterior improvement without approval by the Architectural Control Committee. Otherwise, we send the *Final notice to correct condition.* These notices clearly indicate that we are on the course for enforcement action if necessary to elicit compliance.
 
 ___
 
 ![](images-md/Example-sticker-200.png)[EVAL: width=80px pdf.width=80px position=float-right adjust_frame_ht=4]\  
 
-**Redwood Acres Homeowners Association**[EVAL: style align=center color=accent size=1.2em]
+**C. P. Lakes Association**[EVAL: style align=center color=accent size=1.2em]
 
-c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008[EVAL: style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt]
+c/o Community Management Services; 1935 Dry Creek Rd., Ste. 203; Campbell, California 95008[EVAL: style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt]
 
 ***Final notice to correct condition*** 
 
@@ -1525,13 +1553,13 @@ Notice date: [date of notice]
 To: [owner of condominium unit]
 Re: [alleged violation]
 
-A consequence of living in a high-density Condominium is that some of our actions may affect others. Therefore, before purchasing your condominium unit, you may have been required by California, Mountain View, and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the CC&R’s, Bylaws and rules of Redwood Acres Homeowners Association. This was intended to protect all parties.
+A consequence of living in a high-density Condominium is that some of our actions may affect others. Therefore, before purchasing your condominium unit, you may have been required by California, Mountain View, and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the CC&R’s, Bylaws and rules of C. P. Lakes Association. This was intended to protect all parties.
 
-We each received a copy of our CC&Rs and Bylaws before purchasing our condominium unit s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents’ Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your condominium unit.
+We each received a copy of our Declaration and Bylaws before purchasing our condominium unit s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents’ Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your condominium unit.
 
 Just as each of us is legally obligated to abide by our rules, collectively we are obligated to enforce them. We have been trying very hard to meet our obligations but you must also do your part. On [date(s) previous notice(s) sent] we requested that you correct the problem described below. However, the violation remains uncorrected.
 
-**IMPORTANT NOTICE:** Any or all of the following may be put into effect if the following condition is not corrected within 15 days of the date at the top of this letter, or as of any other date indicated below: Pursuant to our Bylaws and established policies, fines may be levied against your property up to $200 for *each* violation or month or partial month during which your property is in violation, and other penalties may be imposed as described in our Bylaws and CC&Rs including, but not limited to, suspension of voting rights, restrictions on use of common facilities, recovery of any damages and/or injunctive relief sought through the court. You may bear the costs for any of these enforcement actions.
+**IMPORTANT NOTICE:** Any or all of the following may be put into effect if the following condition is not corrected within 15 days of the date at the top of this letter, or as of any other date indicated below: Pursuant to our Bylaws and established policies, fines may be levied against your property up to $200 for *each* violation or month or partial month during which your property is in violation, and other penalties may be imposed as described in our Bylaws and Declaration including, but not limited to, suspension of voting rights, restrictions on use of common facilities, recovery of any damages and/or injunctive relief sought through the court. You may bear the costs for any of these enforcement actions.
 
 The violation is described as:
 
@@ -1557,9 +1585,9 @@ Board of Directors
 
 ![](images-md/Example-sticker-200.png)[EVAL: width=80px position=float-right adjust_frame_ht=4]\  
 
-**Redwood Acres Homeowners Association**[EVAL: style align=center color=accent size=1.2em]
+**C. P. Lakes Association**[EVAL: style align=center color=accent size=1.2em]
 
-c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008[EVAL: style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt]
+c/o Community Management Services; 1935 Dry Creek Rd., Ste. 203; Campbell, California 95008[EVAL: style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt]
 
 ***Final notice to submit application***
 
@@ -1568,11 +1596,11 @@ Notice date: [date of notice]
 To: [owner of condominium unit]
 Re: [alleged violation]
 
-Because of our high-density living environment and our common design elements, our property values may be impacted by exterior changes residents may make to their condominium unit s. Therefore, our lenders, the California Department of Real Estate and the City of Mountain View required that certain protections against uncontrolled changes be provided, to run with the land as Covenants, Conditions and Restrictions (CC&Rs ). Article 8 of our CC&Rs prescribes a process through which exterior modifications are reviewed for compatibility with architectural standards approved by our Board of Directors.
+Because of our high-density living environment and our common design elements, our property values may be impacted by exterior changes residents may make to their condominium unit s. Therefore, our lenders, the California Department of Real Estate and the City of Mountain View required that certain protections against uncontrolled changes be provided, to run with the land as Declaration of Condominium (Declaration ). Article 8 of our Declaration prescribes a process through which exterior modifications are reviewed for compatibility with architectural standards approved by our Board of Directors.
 
-As part of the review process, a member must submit an application for approval of exterior modifications to a condominium unit. In addition to having been informed of this requirement before purchasing your condominium unit, you have since also received additional notices in the form of letters, AC guidelines, newsletter articles and your Residents’ Handbook. Additionally, before purchasing your condominium unit, you signed a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the CC&Rs, rules, regulations and other Association governing documents. Just as you are legally obligated to abide by our review process, collectively we are obligated to enforce it. We have been trying very hard to meet our obligation to maintain this process but you must also do your part. On [date(s) previous notice(s) sent] we sent you a notice of the requirement to submit an application for approval of an improvement you have made to your condominium unit exterior. We still have not received your completed application.
+As part of the review process, a member must submit an application for approval of exterior modifications to a condominium unit. In addition to having been informed of this requirement before purchasing your condominium unit, you have since also received additional notices in the form of letters, ACC guidelines, newsletter articles and your Residents’ Handbook. Additionally, before purchasing your condominium unit, you signed a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the Declaration, rules, regulations and other Association governing documents. Just as you are legally obligated to abide by our review process, collectively we are obligated to enforce it. We have been trying very hard to meet our obligation to maintain this process but you must also do your part. On [date(s) previous notice(s) sent] we sent you a notice of the requirement to submit an application for approval of an improvement you have made to your condominium unit exterior. We still have not received your completed application.
 
-**IMPORTANT NOTICE:** Any or all of the following may be put into effect if we have not received your completed application within 15 days of the date at the top of this letter: Fines may be levied for each month for which an application has not been received: $40 1st mo., $80 2nd mo., $120 3rd mo., $160 4th mo. and $200 each month thereafter. A notice of non-compliance may be filed with the County Recorder against your property, possibly affecting its marketability. Injunctive relief may be sought through the court, forcing removal of modifications. As provided in the CC&Rs, you may bear the costs for any or all of these enforcement actions.
+**IMPORTANT NOTICE:** Any or all of the following may be put into effect if we have not received your completed application within 15 days of the date at the top of this letter: Fines may be levied for each month for which an application has not been received: $40 1st mo., $80 2nd mo., $120 3rd mo., $160 4th mo. and $200 each month thereafter. A notice of non-compliance may be filed with the County Recorder against your property, possibly affecting its marketability. Injunctive relief may be sought through the court, forcing removal of modifications. As provided in the Declaration, you may bear the costs for any or all of these enforcement actions.
 
 Thank you for your prompt attention to this. Your neighbors have always welcomed and encouraged your attendance at Board and committee meetings. We have found that our *openness* policy has been very effective in preventing problems and misunderstandings. As always, we again invite your attendance that you might learn more about your homeowners association.
 
@@ -1596,9 +1624,9 @@ ___
 
 ![](images-md/Example-sticker-200.png)[EVAL: width=80px pdf.width=80px position=float-right adjust_frame_ht=4]\  
 
-**Redwood Acres Homeowners Association**[EVAL: style align=center color=accent size=1.2em]
+**C. P. Lakes Association**[EVAL: style align=center color=accent size=1.2em]
 
-c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008[EVAL: style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt]
+c/o Community Management Services; 1935 Dry Creek Rd., Ste. 203; Campbell, California 95008[EVAL: style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt]
 
 ***Notice of hearing*** 
 Notice date: [date of notice]
@@ -1606,13 +1634,13 @@ Notice date: [date of notice]
 To: [owner of condominium unit]
 Re: [alleged violation]
 
-A consequence of living in a high-density Condominium is that some of our actions may affect others. Therefore, before purchasing your condominium unit, you were required by the State, City and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by the CC&R’s, Bylaws and rules of Redwood Acres Homeowners Association. This was intended to protect all parties.
+A consequence of living in a high-density Condominium is that some of our actions may affect others. Therefore, before purchasing your condominium unit, you were required by the State, City and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by the CC&R’s, Bylaws and rules of C. P. Lakes Association. This was intended to protect all parties.
 
-We each received a copy of our CC&Rs and Bylaws before purchasing our condominium unit s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents’ Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your condominium unit.
+We each received a copy of our Declaration and Bylaws before purchasing our condominium unit s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents’ Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your condominium unit.
 
 Just as each of us is legally obligated to abide by our rules, collectively we are obligated to enforce them. We have been trying very hard to meet our obligations but you must also do your part. Although we have sent you notices to correct the problem described below, the violation remains uncorrected.
 
-**An Association rule or a provision of our governing documents may have been violated that relates to your condominium unit. You are requested to attend a hearing before the **Redwood Acres Homeowners Association ** Board of Directors to show why a fine should not be levied against your property or other penalties imposed for a violation described as follows:**
+**An Association rule or a provision of our governing documents may have been violated that relates to your condominium unit. You are requested to attend a hearing before the **C. P. Lakes Association ** Board of Directors to show why a fine should not be levied against your property or other penalties imposed for a violation described as follows:**
 
 [description of alleged violation(s)]
 
@@ -1737,7 +1765,7 @@ When arranging the presentations by the management companies, don’t ask all to
 
 During the interview, ask whatever questions of the prospective manager that you must to ensure your confidence in him or her as our next manager.
 
-Be aware that management companies may find the larger associations to be the more desirable accounts. There is a certain amount of overhead for each association and, of course, the monthly income from the larger association is greater.  Smaller associations may find that they  have to pay more per household for a good Community Manager. But, again, this still may be a prudent investment if it better ensures quality management and helps in fulfilling the Board’s mission to preserve, protect and enhance the investment.
+Be aware that management companies may find the larger associations to be the more desirable accounts. There is a certain amount of overhead for each association and, of course, the monthly income from the larger association is greater. As an association with 302 condominium units, this can work to our advantage.  Smaller associations may find that they  have to pay more per household for a good Community Manager. But, again, this still may be a prudent investment if it better ensures quality management and helps in fulfilling the Board’s mission to preserve, protect and enhance the investment.
 
 Remember, *this is not an exercise to discover which candidate has the lowest fees*. Selecting management talent who may considerably affect the value of the most important investments many of our members will ever make is not an occasion to fall into a trap of false economy. A single action by an inexperienced or incompetent manager or a failure to act, can cost us *far* more than the apparent savings in management fees. As fiduciaries we must use our best judgment to find the management talent that provides the best *value* — even if that means spending more for the manager
 
@@ -1765,7 +1793,7 @@ Below is a form that has been used successfully by other homeowners associations
 
 #### Prospective Association Management Rating Survey[EVAL: .unlisted]
 
-**Redwood Acres Homeowners Association**
+**C. P. Lakes Association**
 
 Date: ![](images-md/line_1px.png)[EVAL: width=150px height=1px style="vertical-align:baseline" .inline-icon]
 
@@ -1785,7 +1813,7 @@ Survey taken by: ![](images-md/line_1px.png)[EVAL: width=400px height=1px style=
 | Administration of contractors and employees | 1 | 2 | 3 | 4 | 5 |
 | Obtaining bidding for maintenance, painting, common area repairs, landscape maintenance, etc. | 1 | 2 | 3 | 4 | 5 |
 | Response to emergencies | 1 | 2 | 3 | 4 | 5 |
-| Response and handling of problems with renters, CC&Rs and AC violations | 1 | 2 | 3 | 4 | 5 |
+| Response and handling of problems with renters, Declaration and ACC violations | 1 | 2 | 3 | 4 | 5 |
 | **FISCAL AND ACCOUNTING SERVICES:** | | | | | |
 | Assistance with budget preparation | 1 | 2 | 3 | 4 | 5 |
 | Monthly financials — accuracy, completeness, timeliness | 1 | 2 | 3 | 4 | 5 |
@@ -1838,3 +1866,4 @@ This is the end of our Director’s Handbook. Remember, this is intended to be u
 
 
 ![](images-md/divider-decoration.svg)[EVAL: width=100px fill=accent-dark]
+

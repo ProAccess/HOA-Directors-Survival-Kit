@@ -55,6 +55,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $isAuthorMode = isset($_POST['isAuthorMode']) && $_POST['isAuthorMode'] === 'true'; // Author mode flag
     $pubRelativePath = pathinfo($markdownFileRelativePath, PATHINFO_DIRNAME) . "/"; // Relative path to the publication
 
+    // Propagate debug/verbose flags to child processes (R Markdown + Lua filters)
+    putenv('DEBUG=' . (!empty($debug) ? '1' : '0'));
+    putenv('VERBOSE=' . (!empty($verbose) ? '1' : '0'));
+
     header('Content-Type: application/json');
 
     $response = ['success' => false, 'message' => '', 'output_file' => null, 'debug_output' => []];

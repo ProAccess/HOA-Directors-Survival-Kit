@@ -1121,6 +1121,20 @@ if (!isset($imageFormats)) {
         var isInternalFileOperation = false; // Flag to prevent beforeunload warning during internal file operations
         var isAuthorModeActive = false; // Flag to track author mode state
 
+        // Reliable helper to determine current Author Mode state across shared scope
+        function isAuthorModeEnabled() {
+            if (typeof isCurrentlyInAuthorMode === 'function') {
+                return !!isCurrentlyInAuthorMode();
+            }
+            if (typeof isAuthorMode === 'function') {
+                return !!isAuthorMode();
+            }
+            if (typeof window.isAuthorModeActive === 'function') {
+                return !!window.isAuthorModeActive();
+            }
+            return !!isAuthorModeActive;
+        }
+
         // Initialize display
         document.getElementById("showCurrentFile").innerHTML = currentFile; // Auto-save global variables
         var autoSaveInterval = <?php echo $auto_save_interval_mins; ?> * 60 * 1000; // From config.php (0 = disabled)
@@ -2606,7 +2620,7 @@ if (!isset($imageFormats)) {
                     const result = originalValueMethod.call(this, content);
                     
                     // 🔧 ENHANCED: Update base path for image preview when content is loaded
-                    if (currentPathFile && isAuthorModeActive) {
+                    if (currentPathFile && isAuthorModeEnabled()) {
                         const directoryPath = getProjectFolderPath();
                         if (directoryPath) {
                             setEditorBasePath(theEditor, directoryPath);
@@ -2625,7 +2639,7 @@ if (!isset($imageFormats)) {
                 cm.focus();
                 
                 // 🔧 ENHANCED: Update base path after inserting content (especially images)
-                if (text && text.includes('![') && currentPathFile && isAuthorModeActive) {
+                if (text && text.includes('![') && currentPathFile && isAuthorModeEnabled()) {
                     const directoryPath = getProjectFolderPath();
                     if (directoryPath) {
                         setEditorBasePath(theEditor, directoryPath);
@@ -2837,7 +2851,7 @@ codeMirror.on("change", editorChangeListener);
 
             // 🔧 ENHANCED: Set base path for image preview immediately after editor initialization
             setTimeout(() => {
-                if (isAuthorModeActive) {
+                if (isAuthorModeEnabled()) {
                     // Get directory path - if we don't have a current file, use a default template path
                     let directoryPath = getProjectFolderPath();
                     if (!directoryPath) {
@@ -2961,6 +2975,9 @@ setTimeout(() => {
 
         // Update UI elements when author mode changes
         function updateUIForAuthorMode() {
+            const authorModeOn = isAuthorModeEnabled();
+            isAuthorModeActive = authorModeOn;
+
             // 🔧 ENHANCED: Update base path for image preview when mode changes
             if (currentPathFile && theEditor) {
                 const directoryPath = getProjectFolderPath();
@@ -2973,7 +2990,7 @@ setTimeout(() => {
             const previewButton = document.querySelector('button[onclick="previewDocument()"]');
 
             if (previewButton) {
-                if (isAuthorModeActive) {
+                if (authorModeOn) {
                     // Find the text node inside the button (after the icon)
                     const textNodes = Array.from(previewButton.childNodes).filter(node => node.nodeType === Node.TEXT_NODE);
                     if (textNodes.length > 0) {
@@ -3002,13 +3019,13 @@ setTimeout(() => {
             // Word Converter is restricted to Author Mode only
             const wordConverterMenuItem = document.getElementById('wordConverterMenuItem');
             if (wordConverterMenuItem) {
-                wordConverterMenuItem.style.display = isAuthorModeActive ? 'block' : 'none';
+                wordConverterMenuItem.style.display = authorModeOn ? 'block' : 'none';
             }
 
             // Show/hide Generate Variable Test menu item based on author mode
             const generateTestWindowMenuItem = document.getElementById('generateTestWindowMenuItem');
             if (generateTestWindowMenuItem) {
-                generateTestWindowMenuItem.style.display = isAuthorModeActive ? 'block' : 'none';
+                generateTestWindowMenuItem.style.display = authorModeOn ? 'block' : 'none';
             }
 
             // Add/remove variable insertion button in editor toolbar for author mode
@@ -3076,7 +3093,7 @@ setTimeout(() => {
                 });
 
                 // Only add button if in author mode
-                if (!isAuthorModeActive || !theEditor) {
+                if (!isAuthorModeEnabled() || !theEditor) {
                     return;
                 }
 
@@ -5080,7 +5097,7 @@ setTimeout(() => {
                     saveRestorationState();
                     
                     // 🔧 ENHANCED: Update base path for image preview when file state changes
-                    if (theEditor && isAuthorModeActive) {
+                    if (theEditor && isAuthorModeEnabled()) {
                         const directoryPath = getProjectFolderPath();
                         if (directoryPath) {
                             setEditorBasePath(theEditor, directoryPath);
@@ -14022,7 +14039,8 @@ setTimeout(() => {
             await new Promise(resolve => setTimeout(resolve, 200));
 
             // Handle author mode template testing
-            if (isAuthorModeActive) {
+            const authorModeOn = isAuthorModeEnabled();
+            if (authorModeOn) {
                 await testTemplate();
                 window.previewInProgress = false;
                 return;
@@ -14364,7 +14382,7 @@ setTimeout(() => {
             const assn_ID = fields.assn_ID.value;
 
             // Check if we're in author mode
-            if (!isAuthorModeActive) {
+            if (!isAuthorModeEnabled()) {
                 alert('Template testing is only available when Author Mode is enabled.');
                 return;
             }

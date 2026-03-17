@@ -2794,7 +2794,8 @@
             yamlOutputObject.author_suffix = formValues.authorSuffix;
             yamlOutputObject.author_position = formValues.authorPosition;
             yamlOutputObject.author_organization = formValues.authorOrganization;
-            yamlOutputObject.author_complete = formValues.authorComplete;
+            yamlOutputObject.author_byline = formValues.authorComplete;
+            yamlOutputObject.author_complete = formValues.authorComplete; // back-compat
             yamlOutputObject.author_omit_byline_permission = !!formValues.authorOmitBylinePermission;
             yamlOutputObject.date = formValues.date;
 
@@ -7434,27 +7435,22 @@
      * Check if HTML and PDF files exist for a template
      */
     async function checkTemplateFiles(templateFolder, baseFilename) {
-        // In author mode, we need the AUTHOR's ID (from login), not the test profile ID
-        // window.HOA_CONFIG.session.uid is the logged-in user's ID
-        // window.HOA_CONFIG.session.authorId might be the test profile ID during Test Publish
-        const userId = window.HOA_CONFIG?.session?.uid || window.HOA_CONFIG?.session?.authorId || getAuthorID() || '1';
+        const {assn_ID, pathFile} = getModeAwareFileListParams(templateFolder);
 
-        // IMPORTANT: Do NOT add templates/ prefix here!
-        // In author mode, getFileOperationBasePath() already returns /authorfiles/{uid}/templates/
-        // So we just need the template folder name (e.g., "Directors_Handbook")
-        const templatePath = templateFolder.replace(/^templates\//, ''); // Remove templates/ if present
-
+        // IMPORTANT: Do NOT add templates/ or documents/ prefix here!
+        // getFileOperationBasePath() on the server chooses authorfiles vs userfiles based on session mode.
         console.log(`🔍 Checking template files:`, {
-            userId,
+            assn_ID,
             originalTemplateFolder: templateFolder,
-            cleanedTemplatePath: templatePath,
-            baseFilename
+            cleanedTemplatePath: pathFile,
+            baseFilename,
+            mode: getCurrentModeForStorage()
         });
 
         const formData = new FormData();
         formData.append('action', 'getFileList');
-        formData.append('assn_ID', userId); // Pass the logged-in user's ID, not test profile ID
-        formData.append('pathFile', templatePath); // Parameter must be 'pathFile' not 'path'
+        formData.append('assn_ID', assn_ID);
+        formData.append('pathFile', pathFile); // Parameter must be 'pathFile' not 'path'
 
         const response = await fetch('/docs_factory/utilities/file_functions.php', {
             method: 'POST',
@@ -8406,10 +8402,21 @@
                 console.log('🔍 Using secure download for normal mode');
 
                 const assnID = fields.assn_ID.value;
+                // Normalize to a relative path under documents/{assn} for backend expectations
+                let relativePath = filePath || '';
+                const normalPrefix = `/docs_factory/userfiles/${assnID}/documents/`;
+                if (relativePath.startsWith(normalPrefix)) {
+                    relativePath = relativePath.substring(normalPrefix.length);
+                } else if (relativePath.startsWith('/')) {
+                    relativePath = relativePath.replace(/^\/docs_factory\/userfiles\/[^/]+\/documents\//, '');
+                    relativePath = relativePath.replace(/^\/+/, '');
+                }
+
                 const formData = new FormData();
                 formData.append('action', 'downloadFile');
                 formData.append('assn_ID', assnID);
-                formData.append('filePathRelative', filePath); // filePath is already relative for normal mode
+                // file_functions.php expects 'pathFile' for downloadFile action
+                formData.append('pathFile', relativePath);
 
                 const response = await fetch('/docs_factory/utilities/file_functions.php', {
                     method: 'POST',
@@ -8676,11 +8683,12 @@
             yamlData.author_suffix = getElementValue('modal_yamlAuthorSuffix').trim();
             yamlData.author_position = getElementValue('modal_yamlAuthorPosition').trim();
             yamlData.author_organization = getElementValue('modal_yamlAuthorOrganization').trim();
-            yamlData.author_complete = getElementValue('modal_yamlAuthorPreview').trim(); // Computed author display
+            yamlData.author_byline = getElementValue('modal_yamlAuthorPreview').trim(); // Computed author display
+            yamlData.author_complete = yamlData.author_byline; // back-compat
             yamlData.author_omit_byline_permission = getCheckboxValue('modal_authorOmitBylinePermission');
             yamlData.cover_enabled = coverEnabled;
             // Mirror byline so it can be written to YAML and reloaded into the cover builder
-            yamlData.byline = yamlData.author_complete;
+            yamlData.byline = yamlData.author_byline;
             yamlData.date = getElementValue('modal_yamlDate').trim();
             yamlData.accent_color = getElementValue('modal_accentColor').trim();
             yamlData.accent_palette = buildAccentPalette(yamlData.accent_color || ACCENT_DEFAULT);
@@ -9780,14 +9788,16 @@
             }
         });
 
-        // Populate author preview/byline from saved values (cover.byline or author_complete)
+        // Populate author preview/byline from saved values (author_byline/cover.byline/author_complete)
         const previewEl = document.getElementById('modal_yamlAuthorPreview');
         if (previewEl) {
             const savedPreview = (
+                yamlData.author_byline ||
                 yamlData.byline ||
                 yamlData.authorComplete ||
                 yamlData.author_complete ||
                 (fullYamlObjectForModal && fullYamlObjectForModal.cover && fullYamlObjectForModal.cover.byline) ||
+                (fullYamlObjectForModal && fullYamlObjectForModal.author_byline) ||
                 (fullYamlObjectForModal && fullYamlObjectForModal.author_complete) ||
                 ''
             );
@@ -11807,6 +11817,7 @@
         const rawDate = (getElementValue('modal_yamlDate') || fullYamlObjectForModal?.cover?.date || '').trim();
         const rawByline = (
             getElementValue('modal_yamlAuthorPreview') ||
+            fullYamlObjectForModal?.author_byline ||
             fullYamlObjectForModal?.cover?.byline ||
             fullYamlObjectForModal?.author_complete ||
             ''
@@ -12679,37 +12690,47 @@
             '';
         // Hitboxes for selection: locked elements should not block picking lower z elements behind them
         // Skip hitboxes for currently selected elements so their resize handles remain clickable
+        const buildHitbox = (el) => {
+            const x = Number(el.x) || 0;
+            const y = Number(el.y) || 0;
+            const w = Math.max(1, Number(el.width) || 1);
+            const h = Math.max(1, Number(el.height) || 1);
+            let hx = x,
+                hy = y,
+                hw = w,
+                hh = h;
+            if (el.shape === 'line' && Number.isFinite(el.x1) && Number.isFinite(el.y1) && Number.isFinite(el.x2) && Number.isFinite(el.y2)) {
+                const minX = Math.min(el.x1, el.x2);
+                const minY = Math.min(el.y1, el.y2);
+                const maxX = Math.max(el.x1, el.x2);
+                const maxY = Math.max(el.y1, el.y2);
+                hx = minX;
+                hy = minY;
+                hw = Math.max(1, maxX - minX || 1);
+                hh = Math.max(1, maxY - minY || 1);
+            }
+            return { hx, hy, hw, hh };
+        };
+
+        // Hitboxes for unselected, draggable elements (avoid blocking selected handles)
         const selectedHitboxes = renderOrdered
             .filter(el => !selectedSet.has(el.id))
-            .filter(el => !el.locked) // locked elements should not be selectable
-            .filter(el => topSelectedZ === null || (el.z || 0) >= topSelectedZ) // only hitboxes at/above selected z to avoid blocking handles
+            .filter(el => !el.locked)
+            .filter(el => topSelectedZ === null || (el.z || 0) >= topSelectedZ)
             .map(el => {
-                const x = Number(el.x) || 0;
-                const y = Number(el.y) || 0;
-                const w = Number(el.width) || 1;
-                const h = Number(el.height) || 1;
-                let hx = x,
-                    hy = y,
-                    hw = w,
-                    hh = h;
-                if (el.shape === 'line' && Number.isFinite(el.x1) && Number.isFinite(el.y1) && Number.isFinite(el.x2) && Number.isFinite(el.y2)) {
-                    const minX = Math.min(el.x1, el.x2);
-                    const minY = Math.min(el.y1, el.y2);
-                    const maxX = Math.max(el.x1, el.x2);
-                    const maxY = Math.max(el.y1, el.y2);
-                    hx = minX;
-                    hy = minY;
-                    hw = Math.max(1, maxX - minX || 1);
-                    hh = Math.max(1, maxY - minY || 1);
-                }
-                // Background proxy: allow drag when unlocked to move the photo within its frame
-                const canDrag = el.isBackgroundProxy ? !el.locked : !el.locked;
-                const dragAttr = canDrag ? `onpointerdown="startCoverDrag(event,'${el.id}','move')"` : '';
-                const hitId = el.id;
-                // Allow clicking through locked elements: if locked, do not stop propagation and do not consume the click
-                const clickAttr = el.locked ? '' : `onclick="handleCoverElementClick(event,'${hitId}')"`;
-                const pe = el.locked ? 'none' : 'auto';
-                return `<rect x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="transparent" opacity="0" ${dragAttr} ${clickAttr} style="pointer-events:${pe};"></rect>`;
+                const { hx, hy, hw, hh } = buildHitbox(el);
+                const dragAttr = `onpointerdown="startCoverDrag(event,'${el.id}','move')"`;
+                const clickAttr = `onclick="handleCoverElementClick(event,'${el.id}')"`;
+                return `<rect x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="transparent" opacity="0" ${dragAttr} ${clickAttr} style="pointer-events:auto;"></rect>`;
+            }).join('');
+
+        // Dedicated hitboxes for currently selected elements so newly added text boxes can always be dragged
+        const selectedDragHitboxes = renderOrdered
+            .filter(el => selectedSet.has(el.id))
+            .filter(el => !el.locked)
+            .map(el => {
+                const { hx, hy, hw, hh } = buildHitbox(el);
+                return `<rect x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="transparent" opacity="0.01" onpointerdown="startCoverDrag(event,'${el.id}','move')" onclick="handleCoverElementClick(event,'${el.id}')" style="pointer-events:auto; cursor: move;"></rect>`;
             }).join('');
 
         // Dedicated hitbox for background proxy to guarantee selection/drag, even if ordering or locking of other elements interferes
@@ -12746,6 +12767,7 @@
                     <object data="${renderBgUrl}" type="image/svg+xml" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;" onload="this.style.background='transparent'; this.style.transform='translate(0,0)';"></object>
                     <svg id="coverBuilderOverlaySvg" viewBox="0 0 ${bg.width || 1000} ${bg.height || 1300}" preserveAspectRatio="xMidYMid meet" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:auto;" onclick="handleCoverBackgroundClick(event)">
                         ${photoMask}
+                        ${selectedDragHitboxes}
                         ${svgShapes}
                         ${selectedHitboxes}
                         ${bgProxyHitbox}
@@ -16774,6 +16796,11 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                     console.log(`📄 Extracting YAML values for format: ${selectedFormat} (${selectedFormatKey})`);
 
                     // Extract values using the same logic as the original loadYamlPropertiesToForm
+                    const authorBylineVal =
+                        getYamlValue(yamlObj, selectedFormatKey, 'author_byline', '') ||
+                        getYamlValue(yamlObj, selectedFormatKey, 'author_complete', '') ||
+                        (yamlObj.cover && yamlObj.cover.byline) || '';
+
                     const extractedData = {
                         title: getYamlValue(yamlObj, selectedFormatKey, 'title', ''),
                         subtitle: getYamlValue(yamlObj, selectedFormatKey, 'subtitle', ''),
@@ -16783,8 +16810,9 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                         authorSuffix: getYamlValue(yamlObj, selectedFormatKey, 'author_suffix', ''),
                         authorPosition: getYamlValue(yamlObj, selectedFormatKey, 'author_position', ''),
                         authorOrganization: getYamlValue(yamlObj, selectedFormatKey, 'author_organization', ''),
-                        authorComplete: getYamlValue(yamlObj, selectedFormatKey, 'author_complete', '') || (yamlObj.cover && yamlObj.cover.byline) || '',
-                        byline: (yamlObj.cover && yamlObj.cover.byline) || getYamlValue(yamlObj, selectedFormatKey, 'author_complete', ''),
+                        authorByline: authorBylineVal,
+                        authorComplete: authorBylineVal,
+                        byline: authorBylineVal,
                         date: getYamlValue(yamlObj, selectedFormatKey, 'date', ''),
                         toc: getYamlValue(yamlObj, selectedFormatKey, 'toc', false),
                         tocSeparate: getYamlValue(yamlObj, selectedFormatKey, 'toc_separate', false),
@@ -16972,15 +17000,16 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             const authorSuffixVal = yamlData.author_suffix ?? yamlData.authorSuffix ?? fullYamlObj.author_suffix ?? '';
             const authorPositionVal = yamlData.author_position ?? yamlData.authorPosition ?? fullYamlObj.author_position ?? '';
             const authorOrgVal = yamlData.author_organization ?? yamlData.authorOrganization ?? fullYamlObj.author_organization ?? '';
-            const authorCompleteVal = yamlData.byline ?? yamlData.author_complete ?? yamlData.authorComplete ?? fullYamlObj.author_complete ?? '';
+            const authorBylineVal = yamlData.author_byline ?? yamlData.byline ?? yamlData.author_complete ?? yamlData.authorComplete ?? fullYamlObj.author_byline ?? fullYamlObj.author_complete ?? '';
 
             fullYamlObj.author = authorVal;
             fullYamlObj.author_prefix = authorPrefixVal;
             fullYamlObj.author_suffix = authorSuffixVal;
             fullYamlObj.author_position = authorPositionVal;
             fullYamlObj.author_organization = authorOrgVal;
-            // author_complete doubles as Byline for cover builder
-            fullYamlObj.author_complete = authorCompleteVal;
+            // author_byline is the canonical byline; mirror to author_complete for backward compatibility
+            fullYamlObj.author_byline = authorBylineVal;
+            fullYamlObj.author_complete = authorBylineVal;
             fullYamlObj.date = yamlData.date || '';
             fullYamlObj.accent_color = yamlData.accent_color || fullYamlObj.accent_color || '';
             const palette = yamlData.accent_palette || (fullYamlObj.accent_color ? buildAccentPalette(fullYamlObj.accent_color) : null);
@@ -17001,16 +17030,16 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 fullYamlObj.cover.template_source = yamlData.cover.template_source || fullYamlObj.cover.template_source || '';
                 fullYamlObj.cover.output_png = '';
                 if (yamlData.cover.output_path) fullYamlObj.cover.output_path = yamlData.cover.output_path;
-                if (authorCompleteVal) {
-                    fullYamlObj.cover.byline = authorCompleteVal;
+                if (authorBylineVal) {
+                    fullYamlObj.cover.byline = authorBylineVal;
                 }
             }
             // Surface byline even if cover block did not exist
             if (!fullYamlObj.cover) {
                 fullYamlObj.cover = {};
             }
-            if (authorCompleteVal) {
-                fullYamlObj.cover.byline = authorCompleteVal;
+            if (authorBylineVal) {
+                fullYamlObj.cover.byline = authorBylineVal;
             }
 
             // Preferred format persistence
@@ -17929,6 +17958,23 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
         }
     }
 
+    // Helper: resolve mode-aware parameters for file listings
+    function getModeAwareFileListParams(templateFolder) {
+        const isAuthorMode = getCurrentModeForStorage() === 'author';
+        const safeFolder = (templateFolder || '')
+            .replace(/^templates\//, '')
+            .replace(/^documents\//, '')
+            .replace(/^\/+/, '');
+
+        if (isAuthorMode) {
+            const authorId = window.HOA_CONFIG?.session?.uid || window.HOA_CONFIG?.session?.authorId || (typeof getAuthorID === 'function' ? getAuthorID() : null) || '1';
+            return {assn_ID: authorId, pathFile: safeFolder};
+        }
+
+        const assnId = (typeof getAssnID === 'function') ? getAssnID() : (fields?.assn_ID?.value || '');
+        return {assn_ID: assnId, pathFile: safeFolder};
+    }
+
     /**
      * Update Package & Publish button state based on HTML/PDF file existence
      */
@@ -17940,13 +17986,12 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
      * @returns {Promise<boolean>} - True if file exists
      */
     async function checkTemplateFileExists(templateFolder, baseFilename, format) {
-        const userId = window.HOA_CONFIG?.session?.uid || window.HOA_CONFIG?.session?.authorId || getAuthorID() || '1';
-        const templatePath = templateFolder.replace(/^templates\//, '');
+        const {assn_ID, pathFile} = getModeAwareFileListParams(templateFolder);
 
         const formData = new FormData();
         formData.append('action', 'getFileList');
-        formData.append('assn_ID', userId);
-        formData.append('pathFile', templatePath);
+        formData.append('assn_ID', assn_ID);
+        formData.append('pathFile', pathFile);
 
         try {
             const response = await fetch('/docs_factory/utilities/file_functions.php', {
@@ -17963,7 +18008,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             const targetFile = `${baseFilename}.${format}`;
             const fileExists = result.files.some(file => file.name === targetFile && !file.isDir);
 
-            console.log(`🔍 File check for ${targetFile}: ${fileExists ? 'EXISTS' : 'NOT FOUND'}`);
+            console.log(`🔍 File check for ${targetFile} (mode=${getCurrentModeForStorage()} assn_ID=${assn_ID} path=${pathFile || '[root]'}): ${fileExists ? 'EXISTS' : 'NOT FOUND'}`);
             return fileExists;
         } catch (error) {
             console.error(`Error checking file existence:`, error);

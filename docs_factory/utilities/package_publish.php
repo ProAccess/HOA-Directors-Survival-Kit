@@ -531,6 +531,16 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
         $zip_filename = $package_folder_name . '.zip';
         $zip_path = $template_path . "/" . $zip_filename;
 
+        // Remove any existing zip variants so the new package keeps the canonical name
+        $zip_variants = glob($template_path . '/' . $package_folder_name . '*.zip');
+        if ($zip_variants !== false) {
+            foreach ($zip_variants as $old_zip) {
+                if (is_file($old_zip)) {
+                    @unlink($old_zip);
+                }
+            }
+        }
+
         $zip = new ZipArchive();
         if ($zip->open($zip_path, ZipArchive::CREATE | ZipArchive::OVERWRITE) === TRUE) {
             // Add all files from package folder to zip

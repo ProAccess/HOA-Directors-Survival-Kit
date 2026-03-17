@@ -303,12 +303,12 @@ local doctype = string.match(
     FORMAT, "[%a]+")
 local real_doctype = doctype
 -- if doctype == "pdf" then doctype = "latex" end -- Pdf is produced via latex
-print("Format: " .. doctype)
 
 local ptr -- General purpose counter/pointer
 
 -- META FUNCTION — Meta stores variables used in images filter
 function Meta(meta)
+    update_debug_flag(meta)
     local err = ""
     local papersize -- Printed page size
     local i
@@ -1199,7 +1199,13 @@ function Image(img)
     end
     local parStr =
         tostring(img.attributes)
+    log_info("handling: " .. tostring(src))
     -- print("\nFor image " .. src) -- New line
+
+    if not src or src == "" then
+        log_info("empty image src; skipping custom handling")
+        return img
+    end
 
     if src:lower():match("%.svg$") then
         local sw, sh, sratio =
@@ -3458,8 +3464,10 @@ function GetImageWidthHeight(file)
         "%%20", " ") -- Remove any excaped spaces
     local fileinfo = type(file)
     if type(file) == "string" then
-        file = assert(
-            io.open(file, "rb"))
+        log_info("opening: " .. tostring(file))
+        local fh = io.open(file, "rb")
+        assert(fh, "Missing image file: " .. tostring(file))
+        file = fh
     else
         fileinfo = file:seek("cur")
     end
