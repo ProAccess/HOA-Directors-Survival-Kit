@@ -7435,7 +7435,10 @@
      * Check if HTML and PDF files exist for a template
      */
     async function checkTemplateFiles(templateFolder, baseFilename) {
-        const {assn_ID, pathFile} = getModeAwareFileListParams(templateFolder);
+        const {
+            assn_ID,
+            pathFile
+        } = getModeAwareFileListParams(templateFolder);
 
         // IMPORTANT: Do NOT add templates/ or documents/ prefix here!
         // getFileOperationBasePath() on the server chooses authorfiles vs userfiles based on session mode.
@@ -11407,6 +11410,10 @@
         origH: 0,
         moved: false
     };
+    const coverListDragState = {
+        id: null,
+        targetId: null
+    };
     let injectedFontFaces = new Set();
     const injectedWebFontLinks = new Set();
 
@@ -12709,7 +12716,12 @@
                 hw = Math.max(1, maxX - minX || 1);
                 hh = Math.max(1, maxY - minY || 1);
             }
-            return { hx, hy, hw, hh };
+            return {
+                hx,
+                hy,
+                hw,
+                hh
+            };
         };
 
         // Hitboxes for unselected, draggable elements (avoid blocking selected handles)
@@ -12718,7 +12730,12 @@
             .filter(el => !el.locked)
             .filter(el => topSelectedZ === null || (el.z || 0) >= topSelectedZ)
             .map(el => {
-                const { hx, hy, hw, hh } = buildHitbox(el);
+                const {
+                    hx,
+                    hy,
+                    hw,
+                    hh
+                } = buildHitbox(el);
                 const dragAttr = `onpointerdown="startCoverDrag(event,'${el.id}','move')"`;
                 const clickAttr = `onclick="handleCoverElementClick(event,'${el.id}')"`;
                 return `<rect x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="transparent" opacity="0" ${dragAttr} ${clickAttr} style="pointer-events:auto;"></rect>`;
@@ -12729,7 +12746,12 @@
             .filter(el => selectedSet.has(el.id))
             .filter(el => !el.locked)
             .map(el => {
-                const { hx, hy, hw, hh } = buildHitbox(el);
+                const {
+                    hx,
+                    hy,
+                    hw,
+                    hh
+                } = buildHitbox(el);
                 return `<rect x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="transparent" opacity="0.01" onpointerdown="startCoverDrag(event,'${el.id}','move')" onclick="handleCoverElementClick(event,'${el.id}')" style="pointer-events:auto; cursor: move;"></rect>`;
             }).join('');
 
@@ -12845,12 +12867,15 @@
             const indent = depth * 14;
             const rowBg = isSelected ? '#eef2ff' : 'transparent';
             const rowBorder = isSelected ? '1px solid #cdd7ff' : '1px solid transparent';
+            const dragAttrs = `draggable="true" ondragstart="handleCoverListDragStart(event,'${node.id}')" ondragover="handleCoverListDragOver(event,'${node.id}')" ondragleave="handleCoverListDragLeave(event,'${node.id}')" ondrop="handleCoverListDrop(event,'${node.id}')"`;
+            const isDropTarget = coverListDragState.targetId === node.id;
+            const dropStyle = isDropTarget ? 'box-shadow: inset 0 2px 0 0 #0d6efd;' : '';
             const label = node.displayId || node.id || node.type || 'element';
             const typeBadge = node.type ? `<span style="font-size:0.75em; color:#666;">${node.type}</span>` : '';
             const extraBadge = node.isBackgroundProxy ? `<span style="font-size:0.75em; color:#0a58ca;">(background)</span>` : '';
             const childHtml = (node.children || []).map(child => renderNode(child, depth + 1)).join('');
             return `
-                <div class="cover-tree-row" data-id="${node.id}" onclick="selectCoverElementById('${node.id}', event)" style="display:flex; align-items:center; gap:6px; padding:4px 6px; margin:1px 0; cursor:pointer; background:${rowBg}; border-radius:4px; border:${rowBorder};">
+                <div class="cover-tree-row" data-id="${node.id}" onclick="selectCoverElementById('${node.id}', event)" ${dragAttrs} style="display:flex; align-items:center; gap:6px; padding:4px 6px; margin:1px 0; cursor:grab; background:${rowBg}; border-radius:4px; border:${rowBorder}; ${dropStyle}">
                     <button type="button" aria-label="Toggle visibility" title="${node.visible === false ? 'Hidden (click to show)' : 'Visible (click to hide)'}" onclick="return handleCoverVisibilityClick(event, '${node.id}')" class="btn btn-light btn-sm" style="width:22px; height:22px; padding:0; min-width:0; line-height:1;">
                         <span style="opacity:${eyeOpacity * 0.8}; display:inline-block; transform: translateY(-1px); font-size:13px; color:#666;">${eye}</span>
                     </button>
@@ -13010,6 +13035,67 @@
         coverAspectLocked = !coverAspectLocked;
         coverBuilderState.aspectLocked = coverAspectLocked;
         updateAspectLockUI();
+    }
+
+    function applyCoverListDropHighlight(el, active) {
+        if (!el || !el.style) return;
+        el.style.boxShadow = active ? 'inset 0 2px 0 0 #0d6efd' : '';
+        el.style.background = '';
+    }
+
+    function handleCoverListDragStart(evt, id) {
+        const el = (coverBuilderState.elements || []).find(e => e.id === id);
+        if (!el || el.locked) {
+            if (evt && evt.preventDefault) evt.preventDefault();
+            return;
+        }
+        coverListDragState.id = id;
+        coverListDragState.targetId = null;
+        if (evt?.dataTransfer) {
+            evt.dataTransfer.effectAllowed = 'move';
+            evt.dataTransfer.setData('text/plain', id);
+        }
+    }
+
+    function handleCoverListDragOver(evt, targetId) {
+        if (!coverListDragState.id || coverListDragState.id === targetId) return;
+        if (evt && evt.preventDefault) evt.preventDefault();
+        if (evt?.dataTransfer) evt.dataTransfer.dropEffect = 'move';
+        coverListDragState.targetId = targetId;
+        applyCoverListDropHighlight(evt?.currentTarget, true);
+    }
+
+    function handleCoverListDrop(evt, targetId) {
+        if (evt && evt.preventDefault) evt.preventDefault();
+        const srcId = coverListDragState.id;
+        applyCoverListDropHighlight(evt?.currentTarget, false);
+        coverListDragState.targetId = null;
+        coverListDragState.id = null;
+        if (!srcId || !targetId || srcId === targetId) return;
+        const arr = coverBuilderState.elements ? [...coverBuilderState.elements] : [];
+        const fromIdx = arr.findIndex(e => e.id === srcId);
+        const toIdx = arr.findIndex(e => e.id === targetId);
+        if (fromIdx === -1 || toIdx === -1) return;
+        const [moved] = arr.splice(fromIdx, 1);
+        const insertIdx = fromIdx < toIdx ? Math.max(0, toIdx - 1) : toIdx;
+        arr.splice(insertIdx, 0, moved);
+        coverBuilderState.elements = normalizeCoverElements(arr);
+        coverBuilderState.selectedIds = [moved.id];
+        coverBuilderState.selectedId = moved.id;
+        renderCoverElementList();
+        if (coverBuilderState.background) {
+            renderCoverOverlay(coverBuilderState.background);
+        }
+        pushCoverHistory();
+    }
+
+    function handleCoverListDragLeave(evt, targetId) {
+        if (!coverListDragState.id) return;
+        // Only clear highlight if leaving the current target
+        if (coverListDragState.targetId === targetId) {
+            coverListDragState.targetId = null;
+            applyCoverListDropHighlight(evt?.currentTarget, false);
+        }
     }
 
     function updateAspectLockUI() {
@@ -14414,6 +14500,15 @@
         return `${prefix}_${maxN + 1}`;
     }
 
+    // Insert a new element at the front of the array so it receives the highest z after normalization
+    function insertCoverElementAtTop(newEl, selectId) {
+        coverBuilderState.elements = [newEl, ...(coverBuilderState.elements || [])];
+        coverBuilderState.selectedIds = [selectId || newEl.id];
+        coverBuilderState.selectedId = selectId || newEl.id;
+        renderCoverElementList();
+        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+    }
+
     function addCoverImageElement() {
         const id = nextElementId('image');
         const newEl = {
@@ -14432,11 +14527,7 @@
             scale: 1,
             visible: true
         };
-        coverBuilderState.elements.push(newEl);
-        coverBuilderState.selectedIds = [id];
-        coverBuilderState.selectedId = id;
-        renderCoverElementList();
-        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+        insertCoverElementAtTop(newEl, id);
         openCoverImageBrowser(id);
         pushCoverHistory();
     }
@@ -14485,10 +14576,8 @@
             isBackgroundProxy: true,
             targetPhotoId: coverBuilderState.photoId || 'photo_x5F_1'
         };
-        coverBuilderState.elements.push(imgEl);
+        insertCoverElementAtTop(imgEl, 'photo_user');
         ensureCoverElementBases(imgEl);
-        coverBuilderState.selectedIds = ['photo_user'];
-        coverBuilderState.selectedId = 'photo_user';
         return 'photo_user';
     }
 
@@ -14528,11 +14617,7 @@
         if (fontFam) {
             ensureFallbackFontsFromFamilies([fontFam]);
         }
-        coverBuilderState.elements.push(newEl);
-        coverBuilderState.selectedIds = [id];
-        coverBuilderState.selectedId = id;
-        renderCoverElementList();
-        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+        insertCoverElementAtTop(newEl, id);
         pushCoverHistory();
     }
 
@@ -14558,11 +14643,7 @@
             rotation: 0,
             z: (coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 1)
         };
-        coverBuilderState.elements.push(newEl);
-        coverBuilderState.selectedIds = [id];
-        coverBuilderState.selectedId = id;
-        renderCoverElementList();
-        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+        insertCoverElementAtTop(newEl, id);
         pushCoverHistory();
     }
 
@@ -14588,11 +14669,7 @@
             rotation: 0,
             z: (coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 1)
         };
-        coverBuilderState.elements.push(newEl);
-        coverBuilderState.selectedIds = [id];
-        coverBuilderState.selectedId = id;
-        renderCoverElementList();
-        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+        insertCoverElementAtTop(newEl, id);
         pushCoverHistory();
     }
 
@@ -14636,11 +14713,7 @@
             rotation: 0,
             z: (coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 1)
         };
-        coverBuilderState.elements.push(newEl);
-        coverBuilderState.selectedIds = [id];
-        coverBuilderState.selectedId = id;
-        renderCoverElementList();
-        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+        insertCoverElementAtTop(newEl, id);
         pushCoverHistory();
     }
 
@@ -14669,11 +14742,7 @@
             rotation: 0,
             z: (coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 1)
         };
-        coverBuilderState.elements.push(newEl);
-        coverBuilderState.selectedIds = [id];
-        coverBuilderState.selectedId = id;
-        renderCoverElementList();
-        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+        insertCoverElementAtTop(newEl, id);
         pushCoverHistory();
     }
 
@@ -14703,11 +14772,7 @@
             rotation: 0,
             z: (coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 1)
         };
-        coverBuilderState.elements.push(newEl);
-        coverBuilderState.selectedIds = [id];
-        coverBuilderState.selectedId = id;
-        renderCoverElementList();
-        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+        insertCoverElementAtTop(newEl, id);
         pushCoverHistory();
     }
 
@@ -17968,11 +18033,17 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
         if (isAuthorMode) {
             const authorId = window.HOA_CONFIG?.session?.uid || window.HOA_CONFIG?.session?.authorId || (typeof getAuthorID === 'function' ? getAuthorID() : null) || '1';
-            return {assn_ID: authorId, pathFile: safeFolder};
+            return {
+                assn_ID: authorId,
+                pathFile: safeFolder
+            };
         }
 
         const assnId = (typeof getAssnID === 'function') ? getAssnID() : (fields?.assn_ID?.value || '');
-        return {assn_ID: assnId, pathFile: safeFolder};
+        return {
+            assn_ID: assnId,
+            pathFile: safeFolder
+        };
     }
 
     /**
@@ -17986,7 +18057,10 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
      * @returns {Promise<boolean>} - True if file exists
      */
     async function checkTemplateFileExists(templateFolder, baseFilename, format) {
-        const {assn_ID, pathFile} = getModeAwareFileListParams(templateFolder);
+        const {
+            assn_ID,
+            pathFile
+        } = getModeAwareFileListParams(templateFolder);
 
         const formData = new FormData();
         formData.append('action', 'getFileList');
