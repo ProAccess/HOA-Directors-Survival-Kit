@@ -845,6 +845,10 @@
     const COVER_SESSION_AUTHOR_ID = <?php echo json_encode($_SESSION['author_id'] ?? null); ?>;
     const COVER_SESSION_USER_ID = <?php echo json_encode($_SESSION['uid'] ?? null); ?>;
     const COVER_IS_AUTHOR_MODE = <?php echo json_encode(isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode']); ?>;
+    // Debug flag for cover merge logging; ties to PHP $debug (and HOA_CONFIG.debug) by default
+    if (typeof window.COVER_MERGE_DEBUG === 'undefined') {
+        window.COVER_MERGE_DEBUG = (window?.HOA_CONFIG?.debug === true) || <?php echo isset($debug) && $debug ? 'true' : 'false'; ?>;
+    }
 
 
     // Add fallback values if temp_suffixes are missing
@@ -2769,7 +2773,7 @@
                 authorSuffix: getElementValue('yamlAuthorSuffix').trim(),
                 authorPosition: getElementValue('yamlAuthorPosition').trim(),
                 authorOrganization: getElementValue('yamlAuthorOrganization').trim(),
-                authorComplete: getElementValue('yamlAuthorPreview').trim(), // Computed author display string
+                authorByline: getElementValue('yamlAuthorPreview').trim(), // Computed author display string
                 authorOmitBylinePermission: getCheckboxValue('yamlAuthorOmitBylinePermission'),
                 date: getElementValue('yamlDate').trim(),
                 titlePage: getCheckboxValue('yamlTitlePage'),
@@ -2794,13 +2798,9 @@
             yamlOutputObject.author_suffix = formValues.authorSuffix;
             yamlOutputObject.author_position = formValues.authorPosition;
             yamlOutputObject.author_organization = formValues.authorOrganization;
-            yamlOutputObject.author_byline = formValues.authorComplete;
-            yamlOutputObject.author_complete = formValues.authorComplete; // back-compat
+            yamlOutputObject.author_byline = formValues.authorByline;
             yamlOutputObject.author_omit_byline_permission = !!formValues.authorOmitBylinePermission;
             yamlOutputObject.date = formValues.date;
-
-            console.log('🔍 DEBUG: formValues.authorComplete =', formValues.authorComplete);
-            console.log('🔍 DEBUG: yamlOutputObject.author_complete =', yamlOutputObject.author_complete);
 
             // Initialize sectionator object if needed
             if (!yamlOutputObject.sectionator) yamlOutputObject.sectionator = {};
@@ -2904,7 +2904,6 @@
             }
 
             // Convert the final object back to a YAML string
-            console.log('🔍 DEBUG: Before jsyaml.dump, yamlOutputObject.author_complete =', yamlOutputObject.author_complete);
             console.log('🔍 DEBUG: Full yamlOutputObject:', JSON.stringify(yamlOutputObject, null, 2));
             const yamlStringToSend = "---\n" + jsyaml.dump(yamlOutputObject, {
                 indent: 2,
@@ -2913,8 +2912,6 @@
                 skipInvalid: true,
                 noRefs: true
             }) + "\n---";
-
-            console.log('🔍 DEBUG: Generated YAML string includes author_complete:', yamlStringToSend.includes('author_complete'));
             console.log('🔍 DEBUG: First 1000 chars of YAML:', yamlStringToSend.substring(0, 1000));
 
             // Save the string to the _YAML.yaml file
@@ -8687,7 +8684,6 @@
             yamlData.author_position = getElementValue('modal_yamlAuthorPosition').trim();
             yamlData.author_organization = getElementValue('modal_yamlAuthorOrganization').trim();
             yamlData.author_byline = getElementValue('modal_yamlAuthorPreview').trim(); // Computed author display
-            yamlData.author_complete = yamlData.author_byline; // back-compat
             yamlData.author_omit_byline_permission = getCheckboxValue('modal_authorOmitBylinePermission');
             yamlData.cover_enabled = coverEnabled;
             // Mirror byline so it can be written to YAML and reloaded into the cover builder
@@ -8881,7 +8877,7 @@
             yamlData.sectionator.section_hdg_size = _sectionHdgSize;
             yamlData.sectionator.section_hdg_style = _sectionHdgStyle;
 
-            console.log('🔍 DEBUG: Saving author_complete =', yamlData.author_complete);
+            console.log('🔍 DEBUG: Saving author_byline =', yamlData.author_byline);
 
             // Convert to YAML string
             const yamlString = "---\n" + jsyaml.dump(yamlData, {
@@ -8892,7 +8888,7 @@
                 noRefs: true
             }) + "\n---";
 
-            console.log('🔍 DEBUG: YAML includes author_complete:', yamlString.includes('author_complete'));
+            console.log('🔍 DEBUG: YAML includes author_byline:', yamlString.includes('author_byline'));
 
             // Save directly using saveYamlString action
             const yamlFileName = `${lastSelection.publicationName}_YAML.yaml`;
@@ -9045,6 +9041,102 @@
             next.locked = !!(el && el.locked);
             return next;
         });
+    }
+
+    function filterElementsAgainstBackground(elements, bgDoc) {
+        if (!Array.isArray(elements)) return [];
+        const COVER_MERGE_DEBUG = (window?.HOA_CONFIG?.debug || window?.COVER_MERGE_DEBUG) ? true : false;
+        const protectedIds = (() => {
+            try {
+                const ids = new Set();
+                if (!bgDoc) return ids;
+                const findClipId = (imgNode) => {
+                    let cur = imgNode;
+                    while (cur && cur.nodeType === 1) {
+                        const attrCp = cur.getAttribute && cur.getAttribute('clip-path');
+                        if (attrCp && attrCp.match(/url\(#.+\)/i)) {
+                            return attrCp.replace(/.*url\(#([^\)]+)\).*/, '$1');
+                        }
+                        const styleCp = (cur.getAttribute && cur.getAttribute('style')) || '';
+                        const m = styleCp.match(/clip-path\s*:\s*url\(#([^\)]+)\)/i);
+                        if (m && m[1]) return m[1];
+                        cur = cur.parentNode;
+                    }
+                    return null;
+                };
+
+                // Prefer explicit background photo ids if present
+                const photoNode = bgDoc.getElementById('photo_1') || bgDoc.getElementById('photo_x5f_1') || bgDoc.getElementById('photo-1');
+                if (photoNode) {
+                    if (photoNode.id) ids.add(photoNode.id.toLowerCase());
+                    const cid = findClipId(photoNode);
+                    if (cid) ids.add(cid.toLowerCase());
+
+                    // Also capture patternized ids (e.g., clip_x5f_1_12345...) to filter descendants
+                    const cidLower = cid ? cid.toLowerCase() : '';
+                    if (cidLower && cidLower.startsWith('clip_x5f_1')) {
+                        ids.add('clip_x5f_1');
+                        ids.add('clip-1');
+                    }
+                    if (cidLower && cidLower.startsWith('clip_1')) {
+                        ids.add('clip_1');
+                        ids.add('clip-1');
+                    }
+                    if (cidLower && cidLower.startsWith('clip-1')) {
+                        ids.add('clip-1');
+                        ids.add('clip_x5f_1');
+                        ids.add('clip_1');
+                    }
+                }
+
+                // Fallback: detect first clipped image anywhere
+                if (!ids.size) {
+                    const imgNodes = Array.from(bgDoc.querySelectorAll('image'));
+                    for (const imgNode of imgNodes) {
+                        const cid = findClipId(imgNode);
+                        if (cid) {
+                            const cidLower = cid.toLowerCase();
+                            ids.add(cidLower);
+                            if (cidLower.startsWith('clip_x5f_1')) ids.add('clip_x5f_1');
+                            if (cidLower.startsWith('clip_1')) ids.add('clip_1');
+                            if (cidLower.startsWith('clip-1')) {
+                                ids.add('clip-1');
+                                ids.add('clip_x5f_1');
+                                ids.add('clip_1');
+                            }
+                            if (imgNode.id) ids.add(imgNode.id.toLowerCase());
+                            break; // first clipped image treated as background photo
+                        }
+                    }
+                }
+                if (COVER_MERGE_DEBUG) {
+                    console.log('cover merge: protected ids from background', {
+                        ids: Array.from(ids),
+                        foundPhotoNode: !!photoNode,
+                        photoNodeId: photoNode && photoNode.id,
+                    });
+                }
+                return ids;
+            } catch (_e) {
+                return new Set();
+            }
+        })();
+
+        const filtered = protectedIds.size ? elements.filter(el => {
+            const idLower = (el.id || el.displayId || '').toLowerCase();
+            return !protectedIds.has(idLower);
+        }) : elements;
+
+        // If nothing was removed and no protected ids, fall back to legacy block list to avoid duplicates
+        if (!protectedIds.size) {
+            const block = new Set(['photo-1', 'photo_1', 'photo', 'clip_1', 'clip-x5f-1', 'clip_x5f_1', 'clip-1']);
+            const legacyFiltered = filtered.filter(el => {
+                const idLower = (el.id || el.displayId || '').toLowerCase();
+                return !block.has(idLower);
+            });
+            return legacyFiltered;
+        }
+        return filtered;
     }
 
     function buildCoverElementTree(elements) {
@@ -9791,17 +9883,14 @@
             }
         });
 
-        // Populate author preview/byline from saved values (author_byline/cover.byline/author_complete)
+        // Populate author preview/byline from saved values (author_byline/cover.byline)
         const previewEl = document.getElementById('modal_yamlAuthorPreview');
         if (previewEl) {
             const savedPreview = (
                 yamlData.author_byline ||
                 yamlData.byline ||
-                yamlData.authorComplete ||
-                yamlData.author_complete ||
                 (fullYamlObjectForModal && fullYamlObjectForModal.cover && fullYamlObjectForModal.cover.byline) ||
                 (fullYamlObjectForModal && fullYamlObjectForModal.author_byline) ||
-                (fullYamlObjectForModal && fullYamlObjectForModal.author_complete) ||
                 ''
             );
             if (savedPreview) {
@@ -10525,9 +10614,11 @@
                 return;
             }
         });
-        // Sort descending by saved z so frontmost elements are first in the list,
-        // matching the UI convention (top of list = front, like Adobe Illustrator)
-        elems.sort((a, b) => (b.z || 0) - (a.z || 0));
+        const isSharedTemplate = (typeof coverTemplateSource === 'string' && coverTemplateSource.toLowerCase() === 'shared');
+        // Only resort z-order for non-shared templates; for shared (global) templates keep traversal order
+        if (!isSharedTemplate) {
+            elems.sort((a, b) => (b.z || 0) - (a.z || 0));
+        }
         return elems;
     }
 
@@ -10572,9 +10663,39 @@
             let loaded = false;
             if (bg && bg.svgDoc) {
                 const overlayElems = extractOverlayElements(bg.svgDoc);
-                if (overlayElems.length) {
-                    coverBuilderState.elements = normalizeCoverElements(overlayElems);
+                const protectedIds = (() => {
+                    try {
+                        const ids = new Set();
+                        const imgNodes = Array.from(bg.svgDoc.querySelectorAll('image'));
+                        for (const imgNode of imgNodes) {
+                            const clipAttr = imgNode.getAttribute('clip-path');
+                            if (clipAttr && clipAttr.match(/url\(#.+\)/i)) {
+                                const clipId = clipAttr.replace(/.*url\(#([^\)]+)\).*/, '$1');
+                                if (clipId) ids.add(clipId.toLowerCase());
+                                if (imgNode.id) ids.add(imgNode.id.toLowerCase());
+                                break; // take the first clipped image as the background photo
+                            }
+                        }
+                        return ids;
+                    } catch (_e) {
+                        return new Set();
+                    }
+                })();
+
+                const filteredOverlay = overlayElems.filter(el => {
+                    const idLower = (el.id || el.displayId || '').toLowerCase();
+                    if (protectedIds.has(idLower)) return false;
+                    // fallback legacy block list only if we did not detect any protected ids
+                    if (!protectedIds.size) {
+                        return !['photo-1', 'photo_1', 'photo', 'clip_1', 'clip-x5f-1', 'clip_x5f_1', 'clip-1'].includes(idLower);
+                    }
+                    return true;
+                });
+                if (filteredOverlay.length) {
+                    coverBuilderState.elements = normalizeCoverElements(filteredOverlay);
                     loaded = true;
+                } else {
+                    coverBuilderState.elements = [];
                 }
                 // Detect photo frame from saved SVG (mirrors what seedElementsFromSvg does for shared templates)
                 if (!coverBuilderState.photoFrame) {
@@ -10721,6 +10842,11 @@
                 coverBuilderState.elements = normalizeCoverElements(coverBuilderState.elements);
             }
         })();
+
+        // Final filter: drop overlay items that match background clipped photo/clip IDs
+        coverBuilderState.elements = normalizeCoverElements(
+            filterElementsAgainstBackground(coverBuilderState.elements, coverBuilderState.background?.svgDoc)
+        );
 
         renderCoverOverlay(bg);
         renderCoverElementList();
@@ -11447,13 +11573,21 @@
             // Never hide shapes that live inside our overlay group
             const overlayGroup = doc.querySelector('#hoakit-overlays') || doc.getElementById('hoakit-overlays');
             const isInOverlay = (node) => overlayGroup && overlayGroup.contains(node);
-            const ids = ['element_1', 'element_2', 'element_3', 'element_x5F_1', 'element_x5F_2', 'element_x5F_3'];
+            const ids = [
+                'element_1', 'element_2', 'element_3',
+                'element-1', 'element-2', 'element-3',
+                'element_x5F_1', 'element_x5F_2', 'element_x5F_3',
+                'shader', 'Shader'
+            ];
             ids.forEach(id => {
                 const node = doc.getElementById(id);
                 if (node && node.tagName.toLowerCase() !== 'image' && !isInOverlay(node)) applyHideInline(node);
             });
-            // Also hide any element_* nodes generically, but do not hide images (keep template photos)
+            // Also hide any element_* or element-* nodes generically, but do not hide images (keep template photos)
             Array.from(doc.querySelectorAll('[id^="element_"]')).forEach(node => {
+                if (node.tagName.toLowerCase() !== 'image' && !isInOverlay(node)) applyHideInline(node);
+            });
+            Array.from(doc.querySelectorAll('[id^="element-"]')).forEach(node => {
                 if (node.tagName.toLowerCase() !== 'image' && !isInOverlay(node)) applyHideInline(node);
             });
         } catch (_e) {
@@ -11825,8 +11959,8 @@
         const rawByline = (
             getElementValue('modal_yamlAuthorPreview') ||
             fullYamlObjectForModal?.author_byline ||
+            fullYamlObjectForModal?.byline ||
             fullYamlObjectForModal?.cover?.byline ||
-            fullYamlObjectForModal?.author_complete ||
             ''
         ).trim();
         const [title, subtitle, date, byline] = await Promise.all([
@@ -12827,7 +12961,36 @@
         if (!treeContainer) return;
         coverBuilderState.elements = normalizeCoverElements(coverBuilderState.elements || []);
         const elements = Array.isArray(coverBuilderState.elements) ? coverBuilderState.elements : [];
-        updateCoverZFromOrder(elements);
+        const isSharedTemplate = (typeof coverTemplateSource === 'string' && coverTemplateSource.toLowerCase() === 'shared');
+        const needsZ = elements.some(el => typeof el.z !== 'number');
+        let orderedElements;
+        if (isSharedTemplate) {
+            // Preserve traversal order, but normalize common text ordering to match template authoring
+            const textPriority = ['title', 'subtitle', 'byline', 'date'];
+            const lowerId = (el) => (el.id || el.displayId || '').toLowerCase();
+            const byId = new Map();
+            elements.forEach(el => byId.set(lowerId(el), el));
+            const taken = new Set();
+            const prioritized = [];
+            textPriority.forEach(id => {
+                const found = byId.get(id);
+                if (found) {
+                    prioritized.push(found);
+                    taken.add(found);
+                }
+            });
+            const rest = elements.filter(el => !taken.has(el));
+            orderedElements = [...prioritized, ...rest];
+            // Keep background proxy last
+            const bgProxy = orderedElements.filter(el => el.isBackgroundProxy);
+            const nonBg = orderedElements.filter(el => !el.isBackgroundProxy);
+            orderedElements = [...nonBg, ...bgProxy];
+        } else {
+            if (needsZ) {
+                updateCoverZFromOrder(elements);
+            }
+            orderedElements = [...elements].sort((a, b) => (b.z || 0) - (a.z || 0));
+        }
         if (!Array.isArray(coverBuilderState.selectedIds)) {
             coverBuilderState.selectedIds = [];
             if (window?.HOA_CONFIG?.debug) {
@@ -12849,12 +13012,12 @@
                 });
             }
         }
-        if (!coverBuilderState.selectedIds.length && elements.length) {
-            coverBuilderState.selectedIds = [elements[0].id];
+        if (!coverBuilderState.selectedIds.length && orderedElements.length) {
+            coverBuilderState.selectedIds = [orderedElements[0].id];
         }
         coverBuilderState.selectedId = coverBuilderState.selectedIds[0] || '';
         const selectedSet = new Set(coverBuilderState.selectedIds);
-        const tree = buildCoverElementTree(elements);
+        const tree = buildCoverElementTree(orderedElements);
 
         const renderNode = (node, depth = 0) => {
             const isSelected = selectedSet.has(node.id);
@@ -13835,14 +13998,19 @@
             }
             return null;
         };
+        const normalizeIdForPrefix = (id) => {
+            if (!id) return '';
+            // Illustrator often encodes hyphen as _x002d_; normalize so type detection works for element-*, photo-*, etc.
+            return id.toLowerCase().replace(/_x002d_/g, '-');
+        };
         const idPrefixType = (id) => {
             if (!id) return null;
-            const low = id.toLowerCase();
-            if (low.startsWith('group_')) return 'group';
-            if (low.startsWith('text_')) return 'text';
-            if (low.startsWith('photo_') || low.startsWith('image_')) return 'image';
-            if (low.startsWith('clip_')) return 'clip';
-            if (low.startsWith('element_')) return 'shape';
+            const low = normalizeIdForPrefix(id);
+            if (low.startsWith('group_') || low.startsWith('group-')) return 'group';
+            if (low.startsWith('text_') || low.startsWith('text-')) return 'text';
+            if (low.startsWith('photo_') || low.startsWith('photo-') || low.startsWith('image_') || low.startsWith('image-')) return 'image';
+            if (low.startsWith('clip_') || low.startsWith('clip-')) return 'clip';
+            if (low.startsWith('element_') || low.startsWith('element-')) return 'shape';
             return null;
         };
         const tagType = (tag) => {
@@ -13952,6 +14120,8 @@
                 ty: 0
             };
         };
+        const seededTextNodes = new WeakSet();
+
         const findTextNodeByIdOrLabel = (id, label) => {
             const byId = pickText(id);
             if (byId) return byId;
@@ -13962,32 +14132,12 @@
         const elems = [];
         let zCounter = 0;
 
-        // First, seed all groups so hierarchy parents exist before children attach
-        const seedAllGroups = () => {
-            const groups = Array.from(svgDoc.querySelectorAll('g'));
-            groups.forEach(g => {
-                const rawId = g.getAttribute('id') || '';
-                const nodeId = ensureId('group', rawId);
-                const nodeIdLower = nodeId.toLowerCase();
-                if (existingIds.has(nodeIdLower)) return;
-                const vis = nodeVisible(g);
-                const baseEl = {
-                    id: nodeIdLower,
-                    displayId: rawId || nodeId,
-                    type: 'group',
-                    parentId: findParentId(g),
-                    visible: vis,
-                    z: zCounter++
-                };
-                elems.push(baseEl);
-                existingIds.add(nodeIdLower);
-            });
-        };
-
-        seedAllGroups();
+        // We add groups in DOM order during traversal to preserve stacking
         const addText = (id, label, fillDefault, sizeDefault) => {
             const node = findTextNodeByIdOrLabel(id, label);
             if (!node) return;
+            // If the text node already has an id, let generic traversal handle it to avoid duplicates
+            if (node.hasAttribute('id')) return;
             const nodeId = ensureId('text', id);
             const {
                 tx,
@@ -14048,6 +14198,7 @@
             ensureCoverElementBases(textEl);
             elems.push(textEl);
             existingIds.add(textEl.id);
+            seededTextNodes.add(node);
         };
         // Use empty default fills so dialog accent recoloring can apply when no explicit fill is present
         addText('Title', 'Title', '', 36);
@@ -14058,7 +14209,7 @@
         // Skip auto-seeding the photo image; background renders it from SVG
         let backgroundPhotoFrame = null;
         let backgroundPhotoId = null;
-        const photoNode = svgDoc.getElementById('photo_1') || svgDoc.getElementById('photo_x5F_1');
+        const photoNode = svgDoc.getElementById('photo_1') || svgDoc.getElementById('photo_x5F_1') || svgDoc.getElementById('photo-1');
         if (photoNode) {
             try {
                 const bb = photoNode.getBBox();
@@ -14239,30 +14390,94 @@
             elems.push(shapeEl);
             existingIds.add(shapeEl.id);
         };
-        pushShape('element_1', 'element_x5F_1');
-        pushShape('element_2', 'element_x5F_2');
-        pushShape('element_3', 'element_x5F_3');
+        // Rely on generic traversal for named shapes to preserve DOM order
 
         // Generic traversal to capture remaining nodes (including groups) with hierarchy
+        const decodeId = (id) => (id || '').replace(/_x5f_/gi, '_').replace(/_x002d_/gi, '-');
+        const deriveDisplayId = (rawId, resolvedType) => {
+            if (!rawId) return rawId;
+            const decoded = decodeId(rawId);
+            const m = decoded.match(/^element_(?:x5f_)?(.+)/i);
+            if (m && m[1]) return m[1];
+            return decoded;
+        };
+
         const addGenericNode = (node, parentId = null) => {
             if (!node || node.nodeType !== 1) return;
+            if (seededTextNodes.has(node)) return; // already added via seeding
             const tag = (node.tagName || '').toLowerCase();
-            const rawId = node.getAttribute('id') || '';
+            const traverseKids = () => Array.from(node.children || []).forEach(child => addGenericNode(child, parentId));
+            // Skip non-rendering containers; only descend
+            if (['defs', 'metadata', 'style', 'title', 'desc'].includes(tag)) return traverseKids();
+            // Skip masks/patterns/clipPath as elements; descend to allow contained shapes to surface
+            if (['mask', 'pattern', 'clippath'].includes(tag)) return traverseKids();
+            // Skip <use> entirely (avoid duplicates); we can inline later if needed
+            if (tag === 'use') return;
+
+            let rawId = node.getAttribute('id') || '';
+            // If a text node lacks id, derive one from its content to preserve ordering without duplication
+            if (!rawId && tag === 'text') {
+                if (seededTextNodes.has(node)) return traverseKids();
+                const txt = (node.textContent || '').trim() || 'text';
+                rawId = txt.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+                // If this derived id already exists (e.g., Title/Date/Byline placeholders), skip to avoid dup
+                if (existingIds.has(rawId)) return traverseKids();
+            }
+            // Only surface elements that carry an id; unnamed non-text nodes create noise
+            if (!rawId) return traverseKids();
             const typeFromTag = tagType(tag);
             const typeFromPrefix = idPrefixType(rawId);
-            const resolvedType = typeFromTag || typeFromPrefix;
-            if (!resolvedType) return;
+            let resolvedType = typeFromTag || typeFromPrefix;
+
+            // Fallback: only treat unknown ids as shapes if the tag is shape-like or carries geometry
+            if (!resolvedType && rawId) {
+                const hasGeomAttrs = node.hasAttribute('d') || node.hasAttribute('points') || node.hasAttribute('x') || node.hasAttribute('y') || node.hasAttribute('width') || node.hasAttribute('height');
+                const shapeLikeTag = ['rect', 'ellipse', 'polygon', 'path', 'circle', 'line', 'polyline'].includes(tag);
+                if (shapeLikeTag || hasGeomAttrs) {
+                    resolvedType = 'shape';
+                }
+            }
+
+            if (!resolvedType) {
+                // Non-rendering/container node (e.g., switch); still walk its children
+                return traverseKids();
+            }
+
+            // Only create elements for drawable tags or groups; otherwise just walk children
+            const drawableTags = ['polygon', 'path', 'rect', 'ellipse', 'image', 'text'];
+            const isGroup = tag === 'g';
+            const isDrawable = drawableTags.includes(tag);
+            if (!(isGroup || isDrawable || resolvedType === 'clip')) {
+                return traverseKids();
+            }
             const nodeId = ensureId(resolvedType, rawId);
             const nodeIdLower = nodeId.toLowerCase();
             if (!existingIds.has(nodeIdLower)) {
                 const vis = nodeVisible(node);
+                const clipPathAttr = node.getAttribute('clip-path') || '';
+                let clipPathId = null;
+                let clipPathDef = null;
+                if (clipPathAttr) {
+                    const m = clipPathAttr.match(/#([^\)]+)/);
+                    if (m && m[1]) {
+                        clipPathId = m[1];
+                        const clipNode = svgDoc.getElementById(clipPathId);
+                        if (clipNode) {
+                            clipPathDef = clipNode.outerHTML;
+                        }
+                    }
+                }
+
                 const baseEl = {
                     id: nodeIdLower,
-                    displayId: rawId || nodeId,
+                    displayId: deriveDisplayId(rawId, resolvedType) || rawId || nodeId,
                     type: resolvedType,
                     parentId: parentId || findParentId(node),
                     visible: vis,
-                    z: zCounter++
+                    z: zCounter++,
+                    clipPath: clipPathAttr || '',
+                    clipPathId,
+                    clipPathDef
                 };
                 if (resolvedType === 'group') {
                     elems.push(baseEl);
@@ -14445,10 +14660,65 @@
         });
         const hasChildren = (id) => (childrenByParent.get(id) || []).length > 0;
         const filtered = elems.filter(el => (el.type || '').toLowerCase() !== 'group' || hasChildren(el.id));
+        // Drop duplicate background photo_1 when an explicit photo-* exists
+        const images = filtered.filter(el => (el.type || '').toLowerCase() === 'image');
+        const hasNamedPhoto = images.some(img => img.displayId && img.displayId !== 'photo_1');
+        const protectedIds = (() => {
+            try {
+                const ids = new Set();
+                const findClipId = (imgNode) => {
+                    let cur = imgNode;
+                    while (cur && cur.nodeType === 1) {
+                        const cp = cur.getAttribute && cur.getAttribute('clip-path');
+                        if (cp && cp.match(/url\(#.+\)/i)) {
+                            return cp.replace(/.*url\(#([^\)]+)\).*/, '$1');
+                        }
+                        cur = cur.parentNode;
+                    }
+                    return null;
+                };
+                const imgNodes = Array.from(svgDoc.querySelectorAll('image'));
+                for (const imgNode of imgNodes) {
+                    const cid = findClipId(imgNode);
+                    if (cid) {
+                        ids.add(cid.toLowerCase());
+                        if (imgNode.id) ids.add(imgNode.id.toLowerCase());
+                        break; // first clipped image treated as background photo
+                    }
+                }
+                return ids;
+            } catch (_e) {
+                return new Set();
+            }
+        })();
+
+        const finalFiltered = filtered.filter(el => {
+            if ((el.type || '').toLowerCase() !== 'image') return true;
+            if (el.displayId === 'photo_1' && hasNamedPhoto) return false;
+            const idLower = (el.id || el.displayId || '').toLowerCase();
+            if (protectedIds.size && protectedIds.has(idLower)) return false;
+            return true;
+        });
+        // Reassign z based on DOM traversal order to match source stacking
+        finalFiltered.forEach((el, idx) => {
+            el.z = idx;
+        });
+
         elems.length = 0;
-        filtered.forEach(el => elems.push(el));
+        finalFiltered.forEach(el => elems.push(el));
 
         if (elems.length) {
+            // Debug aid: log imported element ids/types to verify naming and presence
+            if (window?.HOA_CONFIG?.debug) {
+                try {
+                    console.info('Cover import elements', elems.map(el => ({
+                        id: el.id,
+                        displayId: el.displayId,
+                        type: el.type,
+                        parentId: el.parentId
+                    })));
+                } catch (_e) {}
+            }
             coverBuilderState.elements = normalizeCoverElements(elems);
             coverBuilderState.selectedIds = [elems[0].id];
             coverBuilderState.selectedId = elems[0].id;
@@ -15400,6 +15670,17 @@
             const height = Number(bg?.height) || 0;
             if (!width || !height) return null;
 
+            const COVER_MERGE_DEBUG = (window?.HOA_CONFIG?.debug || window?.COVER_MERGE_DEBUG) ? true : false;
+            const logCover = COVER_MERGE_DEBUG ? console.log.bind(console) : null;
+            if (logCover) {
+                logCover('cover merge start', {
+                    width,
+                    height,
+                    elementsCount: Array.isArray(elements) ? elements.length : 0,
+                    stripTemplateText
+                });
+            }
+
             // Track whether background photo should be hidden based on proxy visibility
             const hideBgImage = Array.isArray(elements) && elements.some(el => (el?.isBackgroundProxy || (el?.id || '').toLowerCase().startsWith('photo_')) && el.visible === false);
 
@@ -15411,6 +15692,7 @@
                 doc = document.implementation.createDocument(svgNS, 'svg');
                 const root = doc.documentElement;
                 root.setAttribute('xmlns', svgNS);
+                root.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
                 root.setAttribute('width', width);
                 root.setAttribute('height', height);
                 root.setAttribute('viewBox', `0 0 ${width} ${height}`);
@@ -15503,74 +15785,90 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 return null;
             })();
 
-            // Try to inline the selected photo if not already provided as data URL
+            // Do NOT inline the photo; keep original href to preserve clip/group relationships
             let inlineHref = bg?.imageDataUrl || null;
             if (!inlineHref && candidateHref) {
                 const raw = candidateHref;
                 const abs = normalizeImgHref(toAbsolute(raw));
-                try {
-                    if (abs.startsWith('data:')) {
-                        inlineHref = abs;
-                    } else {
-                        const resp = await fetch(abs, {
-                            credentials: 'same-origin'
-                        });
-                        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-                        const blob = await resp.blob();
-                        inlineHref = await new Promise((resolve, reject) => {
-                            const reader = new FileReader();
-                            reader.onerror = () => reject(new Error('FileReader error'));
-                            reader.onload = () => resolve(reader.result);
-                            reader.readAsDataURL(blob);
-                        });
-                    }
-                } catch (eInline) {
-                    inlineHref = null;
-                    if (window?.HOA_CONFIG?.debug) {
-                        console.debug('cover merge inline image failed', {
-                            href: abs,
-                            error: eInline?.message || eInline
-                        });
-                    }
+                // Only inline if already a data URL; otherwise leave as external href
+                if (abs.startsWith('data:')) {
+                    inlineHref = abs;
                 }
             }
 
-            if (window?.HOA_CONFIG?.debug) {
-                console.debug('cover merge img hrefs', {
-                    imageDataUrl: inlineHref ? (inlineHref.slice(0, 120) + '...') : null,
-                    imageAbsHref: bg?.imageAbsHref || null,
-                    dataUrlLen: bg?.dataUrl ? bg.dataUrl.length : 0,
-                    elementsCount: Array.isArray(elements) ? elements.length : 0,
-                    templateUrl: bg?.sourceUrl || null
+            const bgHref = normalizeImgHref(candidateHref || inlineHref || bg?.imageAbsHref || null);
+            const targetId = coverBuilderState?.photoId || 'photo_x5F_1';
+            const images = Array.from(root.querySelectorAll('image'));
+            const basePhotoEl = root.querySelector('#photo_1, #photo-1');
+            const hasBaseImages = images.length > 0 || !!basePhotoEl;
+            const findClipChain = (img) => {
+                let cur = img;
+                while (cur && cur.nodeType === 1) {
+                    const cAttr = cur.getAttribute('clip-path');
+                    if (cAttr) return cAttr;
+                    const cStyle = (cur.getAttribute('style') || '').match(/clip-path\s*:\s*url\([^\)]+\)/i);
+                    if (cStyle && cStyle[0]) return cStyle[0].replace(/.*url\(([^)]+)\).*/, 'url($1)');
+                    cur = cur.parentNode;
+                }
+                return null;
+            };
+            const hasClippedBase = images.some(img => !!findClipChain(img));
+
+            if (logCover) {
+                logCover('cover merge base image state', {
+                    images: images.map(i => ({
+                        id: i.id || '',
+                        clip: findClipChain(i)
+                    })),
+                    basePhotoEl: basePhotoEl ? (basePhotoEl.id || '(no-id)') : null,
+                    hasBaseImages,
+                    hasClippedBase,
+                    bgHref
                 });
             }
 
-            const bgHref = normalizeImgHref(inlineHref || candidateHref || bg?.imageAbsHref || null);
-            const targetId = coverBuilderState?.photoId || 'photo_x5F_1';
-            const images = Array.from(root.querySelectorAll('image'));
             if (bgHref && images.length) {
-                let applied = false;
-                images.forEach((img, idx) => {
-                    if (img.id === targetId || idx === 0) {
-                        img.setAttribute('href', bgHref);
-                        img.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', bgHref);
-                        img.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-                        // If background is hidden, zero opacity
-                        if (hideBgImage) {
-                            img.setAttribute('opacity', '0');
-                            img.style.opacity = '0';
-                        }
-                        applied = true;
-                    }
-                });
-                // If none matched target, apply to first as fallback
-                if (!images.find(i => i.id === targetId) && images[0]) {
-                    images[0].setAttribute('href', bgHref);
-                    images[0].setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', bgHref);
-                    images[0].setAttribute('preserveAspectRatio', 'xMidYMid meet');
+                const pickImage = () => {
+                    const clipped = images.find(img => !!findClipChain(img));
+                    if (clipped) return clipped;
+                    const byId = images.find(img => img.id === targetId);
+                    if (byId) return byId;
+                    return images[0] || null;
+                };
+
+                const img = pickImage();
+                if (img) {
+                    // Update href only; leave clip-path/group intact
+                    img.setAttribute('href', bgHref);
+                    img.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', bgHref);
+                    img.setAttribute('preserveAspectRatio', 'xMidYMid meet');
                     if (hideBgImage) {
-                        images[0].setAttribute('opacity', '0');
-                        images[0].style.opacity = '0';
+                        img.setAttribute('opacity', '0');
+                        img.style.opacity = '0';
+                    }
+                    // If no clip chain exists, wrap the image in a group with a known clip-path to restore clipping
+                    const existingClip = findClipChain(img);
+                    if (!existingClip) {
+                        const candidateIds = ['clip_x5f_1', 'clip_1', 'clip-x5f-1', 'clip-1'];
+                        let chosenClip = null;
+                        for (const cid of candidateIds) {
+                            if (doc.getElementById(cid) || root.getElementById(cid)) {
+                                chosenClip = cid;
+                                break;
+                            }
+                        }
+                        if (chosenClip) {
+                            const parent = img.parentNode;
+                            const wrapper = doc.createElementNS(svgNS, 'g');
+                            wrapper.setAttribute('clip-path', `url(#${chosenClip})`);
+                            // Insert wrapper in place of the image
+                            if (parent) {
+                                parent.replaceChild(wrapper, img);
+                            } else {
+                                root.appendChild(wrapper);
+                            }
+                            wrapper.appendChild(img);
+                        }
                     }
                 }
             } else if (bgHref && width && height) {
@@ -15601,14 +15899,71 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             const overlayGroup = doc.createElementNS(svgNS, 'g');
             overlayGroup.setAttribute('id', 'hoakit-overlays');
 
-            const ordered = [...elements]
-                .filter(el => el?.visible !== false)
-                .sort((a, b) => (a.z || 0) - (b.z || 0));
+            // Gather clip defs we must promote (e.g., clip_1) before rendering
+            const overlayClipIds = new Set();
+            // Use root-level defs so clips are visible to base images
+            let defsRoot = root.querySelector('defs');
+            if (!defsRoot) {
+                defsRoot = doc.createElementNS(svgNS, 'defs');
+                root.insertBefore(defsRoot, root.firstChild);
+            }
+
+            // Preserve incoming order (already matches DOM traversal); do not resort by z
+            const filteredElements = (() => {
+                if (!hasBaseImages) return elements;
+                const blockIds = new Set(['clip_1', 'clip-x5f-1', 'clip_x5f_1', 'clip-1', 'photo-1', 'photo_1', 'photo']);
+                return (elements || []).filter(el => {
+                    if (!el) return false;
+                    if (el.visible === false) return false;
+                    const idLower = (el.id || el.displayId || '').toLowerCase();
+                    return !blockIds.has(idLower);
+                });
+            })();
+
+            const ordered = [...filteredElements]
+                .filter(el => el?.visible !== false);
+
+            if (logCover) {
+                logCover('cover merge overlay elements', ordered.map(el => ({
+                    id: el?.id || el?.displayId || '',
+                    type: el?.type,
+                    shape: el?.shape,
+                    kind: el?.kind
+                })));
+            }
+
+            // First pass: promote clip polygons (clip_1 and x5f variants) into clipPath defs; do not render them visibly
+            ordered.forEach(el => {
+                if (!el) return;
+                const type = el.type || 'text';
+                const kind = (el.shape || el.kind || type || '').toLowerCase();
+                if (hasBaseImages) {
+                    // If base has images, ignore overlay clip shapes entirely
+                    return;
+                }
+                if (type === 'shape' && ['clip_1', 'clip-x5f-1', 'clip_x5f_1', 'clip-1'].includes(el.id)) {
+                    const cpId = 'clip_1';
+                    if (!overlayClipIds.has(cpId)) {
+                        const cp = doc.createElementNS(svgNS, 'clipPath');
+                        cp.setAttribute('id', cpId);
+                        const poly = doc.createElementNS(svgNS, 'polygon');
+                        poly.setAttribute('points', el.points || '');
+                        if (el.fill) poly.setAttribute('fill', el.fill);
+                        cp.appendChild(poly);
+                        defsRoot.appendChild(cp);
+                        overlayClipIds.add(cpId);
+                    }
+                }
+            });
 
             ordered.forEach(el => {
                 if (!el) return;
                 const type = el.type || 'text';
                 const kind = (el.shape || el.kind || type || '').toLowerCase();
+                const idLower = (el.id || el.displayId || '').toLowerCase();
+                if (hasBaseImages && ['clip_1', 'clip-x5f-1', 'clip_x5f_1', 'clip-1', 'photo-1', 'photo_1', 'photo'].includes(idLower)) {
+                    return; // skip overlay clip/photo when base already has clipped image
+                }
                 const x = Number(el.x) || 0;
                 const y = Number(el.y) || 0;
                 const w = Number(el.width) || 0;
@@ -15692,6 +16047,25 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                         coverRebuildBackgroundSvg(coverBuilderState.photoHref || el.imagePath || '', el, 'export-overlay:image-proxy');
                         return; // do not add proxy as overlay image
                     }
+                    // If the base SVG already has at least one image (e.g., the clipped photo), do not add overlay images
+                    if (images && images.length) return;
+                    // Do not add a duplicate photo overlay if we already have a base photo image; overlays should not replace the clipped base
+                    if (el.displayId && el.displayId.toLowerCase().startsWith('photo') && images.length) {
+                        return;
+                    }
+                    // Ensure clipPath defs are present if needed
+                    let overlayDefs = overlayGroup.querySelector('defs');
+                    if (!overlayDefs) {
+                        overlayDefs = doc.createElementNS(svgNS, 'defs');
+                        overlayGroup.insertBefore(overlayDefs, overlayGroup.firstChild);
+                    }
+                    if (el.clipPathDef && el.clipPathId && !overlayDefs.querySelector(`#${el.clipPathId}`)) {
+                        try {
+                            const tmp = new DOMParser().parseFromString(`<svg xmlns="${svgNS}">${el.clipPathDef}</svg>`, 'image/svg+xml');
+                            const cp = tmp.documentElement.firstElementChild;
+                            if (cp) overlayDefs.appendChild(doc.importNode(cp, true));
+                        } catch (_e) {}
+                    }
                     const imgEl = doc.createElementNS(svgNS, 'image');
                     imgEl.setAttribute('href', el.imagePath);
                     imgEl.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', el.imagePath);
@@ -15701,7 +16075,18 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                     if (h) imgEl.setAttribute('height', h);
                     imgEl.setAttribute('opacity', opacity);
                     imgEl.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-                    overlayGroup.appendChild(imgEl);
+                    if (el.clipPath && el.clipPathId) {
+                        imgEl.setAttribute('clip-path', `url(#${el.clipPathId})`);
+                    }
+                    // If clipPathId exists, wrap image in a group that carries clip-path, mirroring source structure
+                    if (el.clipPathId) {
+                        const g = doc.createElementNS(svgNS, 'g');
+                        g.setAttribute('clip-path', `url(#${el.clipPathId})`);
+                        g.appendChild(imgEl);
+                        overlayGroup.appendChild(g);
+                    } else {
+                        overlayGroup.appendChild(imgEl);
+                    }
                 } else if (type === 'shape') {
                     const fill = el.fill || color;
                     const stroke = el.stroke || 'none';
@@ -15757,50 +16142,24 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                             poly.setAttribute('transform', makeTransform());
                         }
                         overlayGroup.appendChild(poly);
-                    } else if (kind === 'path' && el.pathData) {
-                        const viewW = Math.max(1, Number(el.pathViewW) || Number(el.baseWidth) || w || 1);
-                        const viewH = Math.max(1, Number(el.pathViewH) || Number(el.baseHeight) || h || 1);
-                        const targetW = Math.max(1, w || Number(el.baseWidth) || viewW);
-                        const targetH = Math.max(1, h || Number(el.baseHeight) || viewH);
-                        const scaleX = targetW / viewW;
-                        const scaleY = targetH / viewH;
-                        const offX = Number(el.pathOffsetX) || 0;
-                        const offY = Number(el.pathOffsetY) || 0;
-                        const transform = `translate(${x},${y}) translate(${targetW/2},${targetH/2}) rotate(${rotation}) translate(${-targetW/2},${-targetH/2}) scale(${scaleX * flipX},${scaleY * flipY}) translate(${-offX},${-offY})`;
-
-                        const path = doc.createElementNS(svgNS, 'path');
-                        path.setAttribute('id', el.displayId || el.id || '');
-                        path.setAttribute('data-z', el.z != null ? el.z : 0);
-                        path.setAttribute('data-locked', el.locked ? '1' : '0');
-                        path.setAttribute('d', el.pathData);
-                        path.setAttribute('fill', fill);
-                        path.setAttribute('fill-opacity', opacity);
-                        if (stroke !== 'none' && strokeWidth > 0) {
-                            path.setAttribute('stroke', stroke);
-                            path.setAttribute('stroke-width', strokeWidth);
+                    } else if (type === 'image' && el.imagePath) {
+                        // If base already has images, ignore overlay photo entirely
+                        if (hasBaseImages) return;
+                        // If no base image, allow a single overlay image and attach clip_1 if present
+                        const imgEl = doc.createElementNS(svgNS, 'image');
+                        imgEl.setAttribute('href', el.imagePath);
+                        imgEl.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', el.imagePath);
+                        imgEl.setAttribute('x', x);
+                        imgEl.setAttribute('y', y);
+                        if (w) imgEl.setAttribute('width', w);
+                        if (h) imgEl.setAttribute('height', h);
+                        imgEl.setAttribute('opacity', opacity);
+                        imgEl.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+                        if (overlayClipIds.has('clip_1') && root.querySelector('clipPath#clip_1')) {
+                            imgEl.setAttribute('clip-path', 'url(#clip_1)');
                         }
-                        path.setAttribute('transform', transform);
-                        overlayGroup.appendChild(path);
-                    } else if (kind === 'line') {
-                        const line = doc.createElementNS(svgNS, 'line');
-                        line.setAttribute('id', el.displayId || el.id || '');
-                        line.setAttribute('data-z', el.z != null ? el.z : 0);
-                        line.setAttribute('data-locked', el.locked ? '1' : '0');
-                        const lx1 = Number.isFinite(el.x1) ? el.x1 : x;
-                        const ly1 = Number.isFinite(el.y1) ? el.y1 : y;
-                        const lx2 = Number.isFinite(el.x2) ? el.x2 : (x + w);
-                        const ly2 = Number.isFinite(el.y2) ? el.y2 : (y + h);
-                        line.setAttribute('x1', lx1);
-                        line.setAttribute('y1', ly1);
-                        line.setAttribute('x2', lx2);
-                        line.setAttribute('y2', ly2);
-                        line.setAttribute('stroke', stroke !== 'none' ? stroke : fill);
-                        line.setAttribute('stroke-width', strokeWidth || 1);
-                        if (rotation || flipX !== 1 || flipY !== 1) {
-                            line.setAttribute('transform', makeTransform());
-                        }
-                        overlayGroup.appendChild(line);
-                    } else {
+                        overlayGroup.appendChild(imgEl);
+                    } else if (type === 'shape') {
                         const r = doc.createElementNS(svgNS, 'rect');
                         r.setAttribute('id', el.displayId || el.id || '');
                         r.setAttribute('data-z', el.z != null ? el.z : 0);
@@ -16863,7 +17222,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                     // Extract values using the same logic as the original loadYamlPropertiesToForm
                     const authorBylineVal =
                         getYamlValue(yamlObj, selectedFormatKey, 'author_byline', '') ||
-                        getYamlValue(yamlObj, selectedFormatKey, 'author_complete', '') ||
+                        yamlObj.byline ||
                         (yamlObj.cover && yamlObj.cover.byline) || '';
 
                     const extractedData = {
@@ -17065,16 +17424,15 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             const authorSuffixVal = yamlData.author_suffix ?? yamlData.authorSuffix ?? fullYamlObj.author_suffix ?? '';
             const authorPositionVal = yamlData.author_position ?? yamlData.authorPosition ?? fullYamlObj.author_position ?? '';
             const authorOrgVal = yamlData.author_organization ?? yamlData.authorOrganization ?? fullYamlObj.author_organization ?? '';
-            const authorBylineVal = yamlData.author_byline ?? yamlData.byline ?? yamlData.author_complete ?? yamlData.authorComplete ?? fullYamlObj.author_byline ?? fullYamlObj.author_complete ?? '';
+            const authorBylineVal = yamlData.author_byline ?? yamlData.byline ?? fullYamlObj.author_byline ?? '';
 
             fullYamlObj.author = authorVal;
             fullYamlObj.author_prefix = authorPrefixVal;
             fullYamlObj.author_suffix = authorSuffixVal;
             fullYamlObj.author_position = authorPositionVal;
             fullYamlObj.author_organization = authorOrgVal;
-            // author_byline is the canonical byline; mirror to author_complete for backward compatibility
+            // author_byline is the canonical byline
             fullYamlObj.author_byline = authorBylineVal;
-            fullYamlObj.author_complete = authorBylineVal;
             fullYamlObj.date = yamlData.date || '';
             fullYamlObj.accent_color = yamlData.accent_color || fullYamlObj.accent_color || '';
             const palette = yamlData.accent_palette || (fullYamlObj.accent_color ? buildAccentPalette(fullYamlObj.accent_color) : null);
