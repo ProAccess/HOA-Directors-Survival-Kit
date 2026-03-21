@@ -10040,6 +10040,13 @@
         const omitChk = document.getElementById('modal_authorOmitBylinePermission');
         if (omitChk) omitChk.checked = !!coverBuilderState.authorOmitBylinePermission;
         updateBylinePermissionVisibility();
+        // If permission is granted, default-hide the byline element in the list view
+        if (coverBuilderState.authorOmitBylinePermission && Array.isArray(coverBuilderState.elements)) {
+            const bylineEl = coverBuilderState.elements.find(e => (e.id || '').toLowerCase() === 'byline');
+            if (bylineEl) {
+                bylineEl.visible = false;
+            }
+        }
 
         updateCoverTemplatePreview();
         updateCoverTemplateStatusLabel();
@@ -10472,6 +10479,10 @@
             const idRaw = node.getAttribute('id') || `${tag}_${z}`;
             const id = idRaw.toLowerCase();
             const opacity = pickOpacity(node);
+            const styles = styleMap(node);
+            const hiddenAttr = node.getAttribute('data-hidden');
+            const displayAttr = node.getAttribute('display') || styles['display'] || '';
+            const visible = !(hiddenAttr === '1' || displayAttr === 'none');
             // Read saved z-index; fall back to document order
             const savedZ = node.getAttribute('data-z');
             const zVal = savedZ != null && savedZ !== '' ? Number(savedZ) : z;
@@ -10528,7 +10539,8 @@
                     },
                     text: textContent,
                     z: zVal,
-                    locked
+                    locked,
+                    visible
                 });
                 z++;
                 return;
@@ -10549,7 +10561,8 @@
                     imagePath: href,
                     opacity,
                     z: zVal,
-                    locked
+                    locked,
+                    visible
                 });
                 z++;
                 return;
@@ -10576,7 +10589,8 @@
                     stroke: node.getAttribute('stroke') || 'none',
                     strokeWidth: toNum(node.getAttribute('stroke-width'), 1),
                     opacity,
-                    z: zVal
+                    z: zVal,
+                    visible
                 };
                 z++;
                 if (shapeKind === 'polygon' && node.getAttribute('points')) {
@@ -12879,6 +12893,8 @@
         const selectedDragHitboxes = renderOrdered
             .filter(el => selectedSet.has(el.id))
             .filter(el => !el.locked)
+            // Do not overlay resize handles for images/shapes/clip or background proxy; rely on handles
+            .filter(el => !el.isBackgroundProxy && (el.type === 'text'))
             .map(el => {
                 const {
                     hx,
@@ -12985,6 +13001,14 @@
             const bgProxy = orderedElements.filter(el => el.isBackgroundProxy);
             const nonBg = orderedElements.filter(el => !el.isBackgroundProxy);
             orderedElements = [...nonBg, ...bgProxy];
+            // Apply z-index: top of list highest; background proxy at -1
+            const total = orderedElements.length;
+            orderedElements.forEach((el, idx) => {
+                el.z = (total - idx);
+                if (el.isBackgroundProxy) {
+                    el.z = -1; // keep behind other overlays
+                }
+            });
         } else {
             if (needsZ) {
                 updateCoverZFromOrder(elements);
@@ -13283,9 +13307,8 @@
         elements.forEach((el, idx) => {
             // Reverse z so first in list is on top (AI-style stacking order)
             el.z = total - idx;
-            // Keep background photo proxies at the very back so they never cover overlays
-            if (el.isBackgroundProxy || (el.id && el.id.toLowerCase().startsWith('photo_'))) {
-                el.z = -9999;
+            if (el.isBackgroundProxy) {
+                el.z = -1; // keep behind overlays; selection via list/hitbox
             }
         });
     }
@@ -13329,6 +13352,13 @@
         const nextVisible = !currentVisible;
 
         // Prevent hiding byline unless permission granted
+        if (idLower === 'byline' && nextVisible === false && !coverBuilderState.authorOmitBylinePermission) {
+            // Double-check modal checkbox state in case state desynced
+            const chk = document.getElementById('modal_authorOmitBylinePermission');
+            if (chk && chk.checked) {
+                coverBuilderState.authorOmitBylinePermission = true;
+            }
+        }
         if (idLower === 'byline' && nextVisible === false && !coverBuilderState.authorOmitBylinePermission) {
             showInlineBylineWarning('Disabling a byline may be a copyright violation. Permission has not been granted to remove it.');
             return false;
@@ -15121,7 +15151,7 @@
             console.log('cover photo swap aborted: no cached svg');
             return;
         }
-        const fallbackHref = proxyEl?.imagePath || coverBuilderState.background?.imageAbsHref || coverBuilderState.background?.dataUrl || '';
+        const fallbackHref = proxyEl?.imagePath || coverBuilderState.photoHref || coverBuilderState.background?.imageAbsHref || coverBuilderState.background?.dataUrl || '';
         const activeHref = newPhotoHref || coverBuilderState.photoHref || fallbackHref;
         if (!activeHref) {
             console.warn('cover photo swap aborted: no photo href available');
@@ -15910,18 +15940,18 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
             // Preserve incoming order (already matches DOM traversal); do not resort by z
             const filteredElements = (() => {
-                if (!hasBaseImages) return elements;
+                if (!hasBaseImages) return elements || [];
                 const blockIds = new Set(['clip_1', 'clip-x5f-1', 'clip_x5f_1', 'clip-1', 'photo-1', 'photo_1', 'photo']);
                 return (elements || []).filter(el => {
                     if (!el) return false;
-                    if (el.visible === false) return false;
                     const idLower = (el.id || el.displayId || '').toLowerCase();
                     return !blockIds.has(idLower);
                 });
             })();
 
             const ordered = [...filteredElements]
-                .filter(el => el?.visible !== false);
+                // Paint lower z first so higher z overlays draw on top in the merged SVG
+                .sort((a, b) => (a?.z || 0) - (b?.z || 0));
 
             if (logCover) {
                 logCover('cover merge overlay elements', ordered.map(el => ({
@@ -15931,6 +15961,14 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                     kind: el?.kind
                 })));
             }
+
+            const applyHidden = (node, el) => {
+                if (!node || !el) return;
+                if (el.visible === false || el.visible === 'false' || el.visible === 0 || el.visible === '0') {
+                    node.setAttribute('data-hidden', '1');
+                    node.setAttribute('opacity', '0');
+                }
+            };
 
             // First pass: promote clip polygons (clip_1 and x5f variants) into clipPath defs; do not render them visibly
             ordered.forEach(el => {
@@ -16039,6 +16077,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                         span.textContent = ln;
                         t.appendChild(span);
                     });
+                    applyHidden(t, el);
                     overlayGroup.appendChild(t);
                 } else if (type === 'image' && el.imagePath) {
                     // Skip background proxy elements: they are UI-only helpers and the real
@@ -16083,8 +16122,10 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                         const g = doc.createElementNS(svgNS, 'g');
                         g.setAttribute('clip-path', `url(#${el.clipPathId})`);
                         g.appendChild(imgEl);
+                        applyHidden(g, el);
                         overlayGroup.appendChild(g);
                     } else {
+                        applyHidden(imgEl, el);
                         overlayGroup.appendChild(imgEl);
                     }
                 } else if (type === 'shape') {
@@ -16124,6 +16165,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                         if (rotation || flipX !== 1 || flipY !== 1) {
                             ell.setAttribute('transform', makeTransform());
                         }
+                        applyHidden(ell, el);
                         overlayGroup.appendChild(ell);
                     } else if (kind === 'polygon' && Array.isArray(el.points)) {
                         const poly = doc.createElementNS(svgNS, 'polygon');
@@ -16141,6 +16183,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                         if (rotation || flipX !== 1 || flipY !== 1) {
                             poly.setAttribute('transform', makeTransform());
                         }
+                        applyHidden(poly, el);
                         overlayGroup.appendChild(poly);
                     } else if (type === 'image' && el.imagePath) {
                         // If base already has images, ignore overlay photo entirely
@@ -16158,6 +16201,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                         if (overlayClipIds.has('clip_1') && root.querySelector('clipPath#clip_1')) {
                             imgEl.setAttribute('clip-path', 'url(#clip_1)');
                         }
+                        applyHidden(imgEl, el);
                         overlayGroup.appendChild(imgEl);
                     } else if (type === 'shape') {
                         const r = doc.createElementNS(svgNS, 'rect');
@@ -16177,6 +16221,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                         if (rotation || flipX !== 1 || flipY !== 1) {
                             r.setAttribute('transform', makeTransform());
                         }
+                        applyHidden(r, el);
                         overlayGroup.appendChild(r);
                     }
                 }
@@ -16413,6 +16458,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
         const tplSourceUrl = (coverBuilderState.background && coverBuilderState.background.sourceUrl) || currentCoverTemplate;
         const tpl = parseCoverTemplateLocation(tplSourceUrl);
         const elements = coverBuilderState.elements && coverBuilderState.elements.length ? coverBuilderState.elements : buildCoverElementsFromDialog();
+        const elementsSnapshot = JSON.parse(JSON.stringify(elements || []));
         coverBuilderState.elements = normalizeCoverElements(elements);
 
         // Ensure text expressions and accent palette are applied before persisting
@@ -16509,6 +16555,9 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
         const tpl = parseCoverTemplateLocation(tplSourceUrl);
         const elements = coverBuilderState.elements && coverBuilderState.elements.length ? coverBuilderState.elements : buildCoverElementsFromDialog();
         coverBuilderState.elements = normalizeCoverElements(elements);
+        const elementsSnapshot = JSON.parse(JSON.stringify(coverBuilderState.elements || []));
+        // Work on a local copy of YAML data for persistence
+        const yamlData = JSON.parse(JSON.stringify(fullYamlObjectForModal || {}));
         const lastSelection = getLastPublicationSelection();
         const publicationName = lastSelection?.publicationName || null;
 
@@ -16584,6 +16633,13 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             delete clone.targetPhotoId;
             return clone;
         });
+
+        // Persist byline omit permission into YAML
+        if (yamlData) {
+            yamlData.author_omit_byline_permission = !!coverBuilderState.authorOmitBylinePermission;
+            yamlData.cover = yamlData.cover || {};
+            yamlData.cover.author_omit_byline_permission = !!coverBuilderState.authorOmitBylinePermission;
+        }
 
         const exportFormat = coverBuilderState.exportFormat || 'png-24';
         const exportQuality = coverBuilderState.exportQuality != null ? coverBuilderState.exportQuality : getExportQualityForFormat(exportFormat);
@@ -16719,6 +16775,21 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 }
                 renderCoverOverlay(coverBuilderState.background);
             }
+            // Restore element visibility/state from snapshot so hidden elements persist after compose
+            coverBuilderState.elements = normalizeCoverElements(elementsSnapshot);
+            renderCoverElementList();
+            // Guard against any late mutations; reapply snapshot on next tick
+            setTimeout(() => {
+                coverBuilderState.elements = normalizeCoverElements(elementsSnapshot);
+                renderCoverElementList();
+                if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+            }, 0);
+            // Extra guard after async preview refresh completes
+            setTimeout(() => {
+                coverBuilderState.elements = normalizeCoverElements(elementsSnapshot);
+                renderCoverElementList();
+                if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
+            }, 300);
             // Update proof with latest composed PNG (higher quality look than vector dialog)
             const proofBody = document.getElementById('coverBuilderProofBody');
             if (proofBody) {
