@@ -1,4 +1,4 @@
-\newpage{pub_author_complete}
+\newpage
 
 ## ABSOLUTE DISCLAIMER
 

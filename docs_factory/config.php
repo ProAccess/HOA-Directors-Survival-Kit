@@ -290,12 +290,13 @@ $publish_config = [
     'cleanup_config' => [
         'temp_file_max_age' => 60 * 2,        // 2 minutes for temp files
         'test_debug_file_max_age' => 60 * 30, // 30 minutes for test/debug files
-        'auto_cleanup_enabled' => true,     // Enable automatic cleanup
+        'auto_cleanup_enabled' => false,     // Enable automatic cleanup
         'cleanup_on_session_end' => true,   // Clean up when user session ends
-        'preserve_debug_files' => false,     // Keep temp files when $debug = true
+        'preserve_debug_files' => true,     // Keep temp files when $debug = true
         'exclude_folders' => [              // Folders to NEVER clean (preserve final state)
             'package',                      // Package folders contain final deliverables
             'examples',                     // Examples folders contain sample outputs
+            'cover',                         // Cover folder contains final cover templates
             'images-md',                    // Image folders should be preserved
             'css-md'                        // CSS folders should be preserved
         ]
