@@ -79,3 +79,6 @@ website/docs_factory/userfiles/*/Profile_*.json
 *.Rhistory
 *_files/
 html_dependencies_*
+
+# Cover builder generated assets (per-author/per-project output)
+docs_factory/authorfiles/*/templates/*/cover/

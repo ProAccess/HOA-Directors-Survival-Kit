@@ -10129,7 +10129,7 @@
 
         // Pre-cache normalized cover asset URLs so buttons enable immediately on open
         [coverBuilderState.savedSvgUrl, coverBuilderState.outputRasterUrl, coverBuilderState.outputRasterPngUrl, coverBuilderState.outputRasterJpgUrl, coverBuilderState.outputPdf]
-            .map(normalizeCoverAssetUrl)
+        .map(normalizeCoverAssetUrl)
             .forEach((u) => rememberCoverAssetExistence(u, !!u));
 
         // If we have a doc-local photo, rebind background to it to avoid fallback to cover_templates
@@ -10519,16 +10519,23 @@
     }
 
     function extractOverlayElements(svgDoc, context = 'default') {
-        console.log('cover overlay extract start', { hasDoc: !!svgDoc, context });
+        console.log('cover overlay extract start', {
+            hasDoc: !!svgDoc,
+            context
+        });
         if (!svgDoc) return [];
         // getElementById is unreliable on DOMParser SVG docs; use querySelector
         const overlay = svgDoc.querySelector('#hoakit-overlays') || svgDoc.getElementById('hoakit-overlays');
         if (!overlay) {
-            console.warn('extractOverlayElements: hoakit-overlays group not found in SVG doc', { context });
+            console.warn('extractOverlayElements: hoakit-overlays group not found in SVG doc', {
+                context
+            });
             return [];
         }
         if (!overlay.childNodes || overlay.childNodes.length === 0) {
-            console.warn('extractOverlayElements: hoakit-overlays group is empty', { context });
+            console.warn('extractOverlayElements: hoakit-overlays group is empty', {
+                context
+            });
             return [];
         }
         // Debug: summarize overlay nodes
@@ -10536,7 +10543,10 @@
         console.debug('cover overlay debug', {
             context,
             totalNodes: overlayTags.length,
-            tagCounts: overlayTags.reduce((acc, t) => { acc[t] = (acc[t] || 0) + 1; return acc; }, {})
+            tagCounts: overlayTags.reduce((acc, t) => {
+                acc[t] = (acc[t] || 0) + 1;
+                return acc;
+            }, {})
         });
         const elems = [];
         let z = 0;
@@ -13465,6 +13475,8 @@
         const insertIdx = fromIdx < toIdx ? Math.max(0, toIdx - 1) : toIdx;
         arr.splice(insertIdx, 0, moved);
         coverBuilderState.elements = normalizeCoverElements(arr);
+        // Recompute z-order to match the new list ordering so visual stacking follows the drag result
+        updateCoverZFromOrder(coverBuilderState.elements);
         coverBuilderState.selectedIds = [moved.id];
         coverBuilderState.selectedId = moved.id;
         renderCoverElementList();
@@ -13880,19 +13892,19 @@
             }
             if (!Number.isFinite(el.pathViewH) || el.pathViewH <= 0) {
                 el.pathViewH = el.baseHeight;
-                    // Prefer stroke-width from styles/attr; if stroke is explicitly none and width is missing, keep width at 0
-                    const lineStrokeWidthAttr = toNum(node.getAttribute('stroke-width'), NaN);
-                    const lineStrokeWidthStyle = toNum(styles['stroke-width'], NaN);
-                    if (Number.isFinite(lineStrokeWidthAttr)) {
-                        common.strokeWidth = lineStrokeWidthAttr;
-                    } else if (Number.isFinite(lineStrokeWidthStyle)) {
-                        common.strokeWidth = lineStrokeWidthStyle;
-                    } else {
-                        common.strokeWidth = (common.stroke === 'none' || common.stroke === 'transparent') ? 0 : 1;
-                    }
-                    if (common.stroke === 'none' || common.stroke === 'transparent') {
-                        common.strokeWidth = 0;
-                    }
+                // Prefer stroke-width from styles/attr; if stroke is explicitly none and width is missing, keep width at 0
+                const lineStrokeWidthAttr = toNum(node.getAttribute('stroke-width'), NaN);
+                const lineStrokeWidthStyle = toNum(styles['stroke-width'], NaN);
+                if (Number.isFinite(lineStrokeWidthAttr)) {
+                    common.strokeWidth = lineStrokeWidthAttr;
+                } else if (Number.isFinite(lineStrokeWidthStyle)) {
+                    common.strokeWidth = lineStrokeWidthStyle;
+                } else {
+                    common.strokeWidth = (common.stroke === 'none' || common.stroke === 'transparent') ? 0 : 1;
+                }
+                if (common.stroke === 'none' || common.stroke === 'transparent') {
+                    common.strokeWidth = 0;
+                }
                 el.width = el.baseWidth;
             }
             if (!Number.isFinite(el.height) || el.height <= 0) {
@@ -16964,7 +16976,10 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             } catch (_e) {}
             coverBuilderState.elements = coverBuilderState.elements.map(el => {
                 if (el && el.isBackgroundProxy) {
-                    return { ...el, imagePath: docLocalPhotoHref };
+                    return {
+                        ...el,
+                        imagePath: docLocalPhotoHref
+                    };
                 }
                 return el;
             });
@@ -16973,7 +16988,10 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
         // Normalize elements (especially background proxy) to use doc-local photo URL
         const elementsNormalized = elements.map(el => {
             if (el && el.isBackgroundProxy && docLocalPhotoHref) {
-                return { ...el, imagePath: docLocalPhotoHref };
+                return {
+                    ...el,
+                    imagePath: docLocalPhotoHref
+                };
             }
             return el;
         });
