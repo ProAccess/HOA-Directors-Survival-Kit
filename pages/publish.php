@@ -10,6 +10,7 @@
             // Force reload to ensure we get the correct template set for the new mode
             console.log('🎭 Author mode change detected - invalidating cache for mode-specific reload');
             if (typeof forceReloadTemplates === 'function') {
+
                 forceReloadTemplates().then(() => {
                     console.log(`Publications reloaded and ${isAuthorMode ? 'Author' : 'Normal'} mode selections restored`);
                 }).catch(error => {
@@ -9048,6 +9049,7 @@
     let coverHistoryIndex = -1;
     let coverTemplateSource = null; // shared | author | user
     let coverColorsAdjusted = false;
+    let coverHueAdjusted = false;
     let coverSeededFromSvg = false;
     let coverBuilderState = {
         outputRasterUrl: '',
@@ -9073,6 +9075,7 @@
         authorOmitBylinePermission: false,
         dirty: false // true only when the cover has been modified in this session
     };
+    let coverAccentApplyTimer = null;
 
     // Global key handler (capture) to keep undo/redo/save from falling through when cover modal is open
     if (!window._coverGlobalKeyHandler) {
@@ -9672,10 +9675,6 @@
                                 <input type="checkbox" id="modal_coverEnabled" style="transform: scale(1.1);" title="Include cover when generating output" onchange="handleCoverEnabledToggle(this.checked)">
                                 <label for="modal_coverEnabled" style="margin:0; font-weight:600; font-size:0.9em;">Include cover</label>
                             </div>
-                            <div id="modal_coverPreviewBox" style="width:116px; height:150px; border:1px solid #ccc; border-radius:4px; background:#f9f9f9; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative; font-size:12px; color:#666;">
-                                <span id="modal_coverPreviewEmpty">No cover selected</span>
-                            </div>
-                            <div id="modal_coverPreviewName" style="min-width:140px; font-size:0.9em; color:#333; display:flex; align-items:center; flex-wrap:wrap;">&nbsp;</div>
                         </div>
                         <div id="modal_coverCollapse" style="display:none; overflow:hidden; max-height:0; opacity:0; transition:max-height 200ms ease, opacity 150ms ease;">
                             <div id="modal_coverPickerContainer" style="display:none; margin-bottom:10px; border:1px solid #ddd; border-radius:6px; padding:10px; max-height:420px; overflow-y:auto; background:#fff;"></div>
@@ -10441,6 +10440,62 @@
         return rgbToHex((r1 + m) * 255, (g1 + m) * 255, (b1 + m) * 255);
     }
 
+    // Shift a color to the accent hue while preserving its perceived shade range
+    function remapToAccentHue(hexColor, accentHex, opts = {}) {
+        const clamp01 = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+        const srcRgb = hexToRgb(hexColor);
+        const accentRgb = hexToRgb(accentHex);
+        if (!srcRgb || !accentRgb) return hexColor;
+
+        const srcHsv = rgbToHsv(srcRgb.r, srcRgb.g, srcRgb.b);
+        const accentHsv = rgbToHsv(accentRgb.r, accentRgb.g, accentRgb.b);
+        if (!srcHsv || !accentHsv) return hexColor;
+
+        const sScale = Number.isFinite(opts.saturationScale) ? opts.saturationScale : 1;
+        const vScale = Number.isFinite(opts.valueScale) ? opts.valueScale : 1;
+        const minS = Number.isFinite(opts.minSaturation) ? opts.minSaturation : 0.05;
+        const minV = Number.isFinite(opts.minValue) ? opts.minValue : 0.08;
+        const maxV = Number.isFinite(opts.maxValue) ? opts.maxValue : 1;
+
+        const nextH = accentHsv.h;
+        const nextS = clamp01(srcHsv.s * sScale, minS, 1);
+        const nextV = clamp01(srcHsv.v * vScale, minV, maxV);
+        return hsvToHex(nextH, nextS, nextV);
+    }
+
+    // Re-hue only style-driven colors on non-text elements to the accent hue, preserving shade relationships
+    function applyAccentHueRemapToStyledElements(accentHex, opts = {}) {
+        const baseNorm = normalizeHexColor(accentHex) || cssColorToHex(accentHex) || ACCENT_DEFAULT;
+        if (!baseNorm || !Array.isArray(coverBuilderState?.elements)) return false;
+        let changed = false;
+        const remapColor = (val) => {
+            const norm = normalizeHexColor(val) || cssColorToHex(val);
+            if (!norm) return val;
+            if (isNeutralHex(norm)) return val;
+            return remapToAccentHue(norm, baseNorm, opts);
+        };
+        coverBuilderState.elements.forEach(el => {
+            if (!el) return;
+            const isShape = el.type === 'shape' || el.type === 'clip';
+            if (!isShape) return; // leave text unchanged
+            if (el.color && el.colorFromStyle) {
+                const next = remapColor(el.color);
+                if (next && next !== el.color) {
+                    el.color = next;
+                    changed = true;
+                }
+            }
+            if (el.stroke && el.strokeFromStyle && el.stroke !== 'none' && el.stroke !== 'transparent') {
+                const nextStroke = remapColor(el.stroke);
+                if (nextStroke && nextStroke !== el.stroke) {
+                    el.stroke = nextStroke;
+                    changed = true;
+                }
+            }
+        });
+        return changed;
+    }
+
     function buildAccentPalette(baseHex) {
         const hsv = rgbToHsv(...Object.values(hexToRgb(baseHex) || {}));
         if (!hsv || Number.isNaN(hsv.h)) return {};
@@ -10516,6 +10571,53 @@
 
         // Keep Cover Builder color swatches in sync with the accent palette
         if (typeof renderCoverColorSwatches === 'function') renderCoverColorSwatches();
+
+        // Recolor the active cover after the accent changes
+        scheduleAccentCoverReapply();
+    }
+
+    function scheduleAccentCoverReapply() {
+        if (!currentCoverTemplate && !coverBuilderState.background) return;
+        if (coverAccentApplyTimer) clearTimeout(coverAccentApplyTimer);
+        coverAccentApplyTimer = setTimeout(() => {
+            applyAccentToActiveCover(true);
+        }, 120);
+    }
+
+    async function applyAccentToActiveCover(forceBgReload = true) {
+        const accentHex = getElementValue('modal_accentColor') || ACCENT_DEFAULT;
+        if (!accentHex) return;
+        if (!currentCoverTemplate && !coverBuilderState.background) return;
+
+        // Determine template source; default to shared when unknown so shared/global recoloring applies
+        const tplInfo = parseCoverTemplateLocation(currentCoverTemplate || '');
+        if (!coverTemplateSource && tplInfo?.source) coverTemplateSource = tplInfo.source;
+        const isUserTemplate = coverTemplateSource === 'user';
+
+        coverColorsAdjusted = false;
+        coverHueAdjusted = false;
+
+        if (forceBgReload && currentCoverTemplate) {
+            try {
+                const bg = await loadCoverTemplateBackground(currentCoverTemplate, accentHex);
+                if (bg) coverBuilderState.background = bg;
+            } catch (err) {
+                console.warn('cover accent background reload failed', err);
+            }
+        }
+
+        if (!isUserTemplate) {
+            try {
+                await maybeApplyAccentPaletteToElements();
+            } catch (err) {
+                console.warn('cover accent palette apply failed', err);
+            }
+            const hueChanged = applyAccentHueRemapToStyledElements(accentHex);
+            if (hueChanged) coverHueAdjusted = true;
+        }
+
+        renderCoverOverlay(coverBuilderState.background);
+        renderCoverElementList();
     }
 
     function extractOverlayElements(svgDoc, context = 'default') {
@@ -10850,12 +10952,14 @@
 
         // Proof should prefer the SVG template; only fall back to composed PNG when template is non-SVG
         // Load background raster for live overlay preview from the template (not the proof PNG)
-        const bg = await loadCoverTemplateBackground(currentCoverTemplate);
+        const accentHex = getElementValue('modal_accentColor') || ACCENT_DEFAULT;
+        const bg = await loadCoverTemplateBackground(currentCoverTemplate, accentHex);
         coverBuilderState.background = bg;
         const tplInfo = parseCoverTemplateLocation(currentCoverTemplate || bg?.sourceUrl || '');
         coverTemplateSource = tplInfo.source;
         const skipTransformsForLocal = coverTemplateSource === 'author' || coverTemplateSource === 'user';
         coverColorsAdjusted = false;
+        coverHueAdjusted = false;
         coverBuilderState.photoSwapCache = null;
         if (bg && Array.isArray(bg.fontFamilies)) {
             coverBuilderState.fontFamilies = bg.fontFamilies;
@@ -11068,6 +11172,13 @@
         // Apply accent palette to all elements for shared/global templates before rendering
         if (coverTemplateSource !== 'user' && !coverColorsAdjusted) {
             await maybeApplyAccentPaletteToElements();
+        }
+
+        // Re-hue only style-sourced fills/strokes to the accent hue after palette mapping (shared/global only)
+        if (coverTemplateSource !== 'user' && !coverHueAdjusted) {
+            const accentHex = getElementValue('modal_accentColor') || ACCENT_DEFAULT;
+            const hueChanged = applyAccentHueRemapToStyledElements(accentHex);
+            if (hueChanged) coverHueAdjusted = true;
         }
 
         renderCoverOverlay(bg);
@@ -11523,18 +11634,12 @@
     function updateCoverTemplateStatusLabel() {
         const bar = document.getElementById('modal_coverStatusBar');
         const nameEl = document.getElementById('modal_coverStatusName');
-        const inlineNameEl = document.getElementById('modal_coverPreviewName');
-        const previewBox = document.getElementById('modal_coverPreviewBox');
-        const previewEmpty = document.getElementById('modal_coverPreviewEmpty');
         if (!bar || !nameEl) return;
 
         // If the user explicitly cleared the cover, show empty state immediately
         if (coverPreviewCleared && !currentCoverTemplate) {
             bar.style.display = 'none';
             nameEl.textContent = '';
-            if (inlineNameEl) inlineNameEl.textContent = 'No cover selected';
-            if (previewBox) previewBox.innerHTML = '<span id="modal_coverPreviewEmpty">No cover selected</span>';
-            if (previewEmpty) previewEmpty.style.display = 'block';
             coverBuilderState.lastPreviewUrl = '';
             coverBuilderState.lastPreviewName = '';
             setCoverCollapse(getCheckboxValue('modal_coverEnabled'));
@@ -11585,34 +11690,8 @@
             });
         }
 
-        const guessObjType = (url, original = '') => {
-            const probe = (candidate) => {
-                const lower = (candidate || '').split('?')[0].toLowerCase();
-                if (lower.endsWith('.svg')) return 'image/svg+xml';
-                if (lower.endsWith('.png')) return 'image/png';
-                if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) return 'image/jpeg';
-                if (lower.endsWith('.pdf')) return 'application/pdf';
-                return null;
-            };
-            // Try direct URL
-            const direct = probe(url);
-            if (direct) return direct;
-            // Try original (un-proxied) URL
-            const orig = probe(original);
-            if (orig) return orig;
-            // Try path query parameter (file_utils)
-            try {
-                const u = new URL(url, window.location.origin);
-                const qPath = u.searchParams.get('path');
-                const qProbe = probe(qPath || '');
-                if (qProbe) return qProbe;
-            } catch (_e) {}
-            return 'image/svg+xml';
-        };
-
         if (previewUrl) {
             let filename = (previewUrl || '').split('?')[0].split('/').pop();
-            // If served via file_utils, derive name from path query to avoid "file_functions.php"
             try {
                 const u = new URL(previewUrl, window.location.origin);
                 const qPath = u.searchParams.get('path');
@@ -11623,80 +11702,14 @@
             } catch (_e) {}
             const decoded = decodeURIComponent(filename || '');
             const clean = decoded.replace(/_/g, ' ');
-            const bustedUrl = `${previewUrl}${previewUrl.includes('?') ? '&' : '?'}v=${Date.now()}`;
-            const objType = guessObjType(previewUrl, previewSrc);
-
-            if (window?.HOA_CONFIG?.debug) {
-                console.debug('cover status renderPreview inputs', {
-                    bustedUrl,
-                    objType,
-                    filename,
-                    clean,
-                    previewBoxExists: !!previewBox
-                });
-            }
-
-            // Cache for download button
             coverBuilderState.lastPreviewUrl = previewUrl;
             coverBuilderState.lastPreviewName = clean || filename || 'cover';
-
-            const renderFallback = () => {
-                bar.style.display = 'none';
-                nameEl.textContent = '';
-                if (inlineNameEl) inlineNameEl.textContent = 'No cover selected';
-                if (previewBox) {
-                    previewBox.innerHTML = '<span id="modal_coverPreviewEmpty">No cover selected</span>';
-                }
-                if (previewEmpty) previewEmpty.style.display = 'block';
-                updateCoverDownloadButtons();
-            };
-
-            const renderPreview = () => {
-                nameEl.textContent = clean;
-                if (inlineNameEl) inlineNameEl.textContent = clean;
-                bar.style.display = 'block';
-                if (previewBox) {
-                    previewBox.textContent = '';
-                    if (objType === 'image/svg+xml') {
-                        const objEl = document.createElement('object');
-                        objEl.setAttribute('data', bustedUrl);
-                        objEl.setAttribute('type', objType);
-                        objEl.style.width = '100%';
-                        objEl.style.height = '100%';
-                        objEl.style.border = '0';
-                        previewBox.replaceChildren(objEl);
-                    } else {
-                        const imgEl = document.createElement('img');
-                        imgEl.src = bustedUrl;
-                        imgEl.alt = clean;
-                        imgEl.style.width = '100%';
-                        imgEl.style.height = '100%';
-                        imgEl.style.objectFit = 'contain';
-                        imgEl.style.display = 'block';
-                        previewBox.replaceChildren(imgEl);
-                    }
-                    if (window?.HOA_CONFIG?.debug) {
-                        console.debug('cover status renderPreview applied', {
-                            html: previewBox.innerHTML,
-                            objType,
-                            bustedUrl
-                        });
-                    }
-                }
-                if (previewEmpty) previewEmpty.style.display = 'none';
-                updateCoverDownloadButtons();
-            };
-
-            // Render directly for SVG; rely on object load instead of HEAD (file_utils may not support HEAD reliably)
-            renderPreview();
+            bar.style.display = 'block';
+            nameEl.textContent = coverBuilderState.lastPreviewName;
         } else {
             bar.style.display = 'none';
             nameEl.textContent = '';
-            if (previewBox) {
-                previewBox.innerHTML = '<span id="modal_coverPreviewEmpty">No cover selected</span>';
-            }
         }
-        // Recalculate collapse height if open
         setCoverCollapse(getCheckboxValue('modal_coverEnabled'));
         updateCoverDownloadButtons();
     }
@@ -12317,7 +12330,7 @@
         }
     }
 
-    async function loadCoverTemplateBackground(url) {
+    async function loadCoverTemplateBackground(url, accentHex = null) {
         if (!url) return null;
         const isSvg = url.toLowerCase().endsWith('.svg');
         if (!isSvg && coverTemplateCache.has(url)) return coverTemplateCache.get(url);
@@ -12404,6 +12417,64 @@
                 }
                 const fontFamilies = collectFontFamilies(doc);
                 ensureFallbackFontsFromFamilies(fontFamilies);
+
+                // Re-hue style-based fills to the accent hue for shared/global templates only (leave user/author untouched)
+                (function remapStyleFillsToAccent() {
+                    const tplInfo = parseCoverTemplateLocation(url || '');
+                    const isSharedGlobal = tplInfo.source !== 'user' && tplInfo.source !== 'author';
+                    const baseNorm = normalizeHexColor(accentHex) || cssColorToHex(accentHex) || null;
+                    if (!isSharedGlobal || !baseNorm) return;
+                    const styles = Array.from(doc.querySelectorAll('style'));
+                    if (!styles.length) return;
+                    const remapFill = (txt) => txt.replace(/fill\s*:\s*#([0-9a-fA-F]{3,8})/g, (m, hex) => {
+                        const orig = '#' + hex;
+                        const norm = normalizeHexColor(orig);
+                        if (norm === '#ffffff') return m; // keep explicit white fills (text, highlights)
+                        const mapped = remapToAccentHue(orig, baseNorm);
+                        return `fill:${mapped}`;
+                    });
+                    styles.forEach(s => {
+                        const orig = s.textContent || '';
+                        const next = remapFill(orig);
+                        if (next !== orig) s.textContent = next;
+                    });
+                })();
+
+                // Re-hue gradient stop colors to the accent hue (shared/global only); preserve offsets/opacity
+                (function remapGradientStopsToAccent() {
+                    const tplInfo = parseCoverTemplateLocation(url || '');
+                    const isSharedGlobal = tplInfo.source !== 'user' && tplInfo.source !== 'author';
+                    const baseNorm = normalizeHexColor(accentHex) || cssColorToHex(accentHex) || null;
+                    if (!isSharedGlobal || !baseNorm) return;
+                    const grads = Array.from(doc.querySelectorAll('linearGradient, radialGradient'));
+                    grads.forEach(g => {
+                        const stops = Array.from(g.querySelectorAll('stop'));
+                        stops.forEach(st => {
+                            const style = st.getAttribute('style') || '';
+                            const stopColorAttr = st.getAttribute('stop-color');
+                            const stopOpacityAttr = st.getAttribute('stop-opacity');
+                            const styleColorMatch = style.match(/stop-color\s*:\s*([^;]+)/i);
+                            const styleOpacityMatch = style.match(/stop-opacity\s*:\s*([^;]+)/i);
+                            const origColor = (styleColorMatch && styleColorMatch[1]) || stopColorAttr || '';
+                            const norm = normalizeHexColor(origColor) || cssColorToHex(origColor);
+                            if (!norm) return;
+                            if (norm === '#ffffff') return; // keep explicit white stops
+                            const mapped = remapToAccentHue(norm, baseNorm);
+                            // Rebuild style if it contained stop-color/stop-opacity
+                            if (styleColorMatch) {
+                                let nextStyle = style.replace(/stop-color\s*:[^;]+/i, `stop-color:${mapped}`);
+                                if (styleOpacityMatch) {
+                                    // keep original opacity
+                                } else if (stopOpacityAttr) {
+                                    nextStyle += `;stop-opacity:${stopOpacityAttr}`;
+                                }
+                                st.setAttribute('style', nextStyle);
+                            } else if (stopColorAttr) {
+                                st.setAttribute('stop-color', mapped);
+                            }
+                        });
+                    });
+                })();
 
                 // Render from a clone with hidden template text and removed baked overlays so UI overlay toggles work
                 const renderDoc = doc.cloneNode(true);
@@ -13142,8 +13213,8 @@
 
         const zoomVal = Number(coverBuilderState.previewZoom) || 1;
         container.innerHTML = `
-            <div data-cover-zoom-outer style="position:relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center; overflow:hidden;">
-                <div data-cover-zoom-wrap style="position:relative; width:100%; height:100%; transform:scale(${zoomVal}); transform-origin:center center;">
+            <div data-cover-zoom-outer style="position:relative; width:100%; height:100%; display:flex; align-items:flex-start; justify-content:center; overflow:hidden;">
+                <div data-cover-zoom-wrap style="position:relative; width:100%; height:100%; transform:scale(${zoomVal}); transform-origin:center top;">
                     <object data="${renderBgUrl}" type="image/svg+xml" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;" onload="this.style.background='transparent'; this.style.transform='translate(0,0)';"></object>
                     <svg id="coverBuilderOverlaySvg" viewBox="0 0 ${bg.width || 1000} ${bg.height || 1300}" preserveAspectRatio="xMidYMid meet" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:auto;" onclick="handleCoverBackgroundClick(event)">
                         ${photoMask}
@@ -13166,7 +13237,7 @@
         coverBuilderState.previewZoom = z;
         if (wrap) {
             wrap.style.transform = `scale(${z})`;
-            wrap.style.transformOrigin = 'center center';
+            wrap.style.transformOrigin = 'center top';
         }
         const label = document.getElementById('coverPreviewZoomLabel');
         if (label) {
@@ -14410,16 +14481,18 @@
                 tx,
                 ty
             } = parseTransformOffset(node);
-            const cls = mergedStyle(node);
+            const clsInline = inlineStyle(node);
+            const clsClass = classStyle(node);
+            const cls = Object.assign({}, clsClass, clsInline);
             const fsAttr = toNum(node.getAttribute('font-size'), NaN);
             const fsInline = Number.isFinite(cls.fontSize) ? cls.fontSize : NaN;
-            const fsClass = Number.isFinite(classStyle(node).fontSize) ? classStyle(node).fontSize : NaN;
+            const fsClass = Number.isFinite(clsClass.fontSize) ? clsClass.fontSize : NaN;
             let fs = Number.isFinite(fsAttr) ? fsAttr : (Number.isFinite(fsClass) ? fsClass : sizeDefault);
             const hasAttrX = node.hasAttribute('x');
             const hasAttrY = node.hasAttribute('y');
             let x = (hasAttrX ? toNum(node.getAttribute('x'), 180) : 180) + tx;
             let y = (hasAttrY ? toNum(node.getAttribute('y'), 180) : 180) + ty;
-            const fill = inlineStyle(node).fill || node.getAttribute('fill') || cls.fill || fillDefault;
+            const fill = clsInline.fill || node.getAttribute('fill') || clsClass.fill || fillDefault;
             // Use bbox when available to position by top-left of text box
             try {
                 const bb = node.getBBox();
@@ -14460,6 +14533,7 @@
                     family: familyAttr || normalizeFontFamilyName(cls.fontFamily) || ''
                 },
                 text,
+                colorFromStyle: Boolean(clsInline.fill || clsClass.fill),
                 z: zCounter++
             };
             ensureCoverElementBases(textEl);
@@ -14614,12 +14688,13 @@
                     }
                 } catch (_e) {}
             }
-            const cls = mergedStyle(node);
-            const inline = inlineStyle(node);
-            const fill = inline.fill || node.getAttribute('fill') || cls.fill || '#cccccc';
-            let stroke = inline.stroke || node.getAttribute('stroke') || cls.stroke || 'none';
+            const clsInline = inlineStyle(node);
+            const clsClass = classStyle(node);
+            const cls = Object.assign({}, clsClass, clsInline);
+            const fill = clsInline.fill || node.getAttribute('fill') || clsClass.fill || '#cccccc';
+            let stroke = clsInline.stroke || node.getAttribute('stroke') || clsClass.stroke || 'none';
             if (stroke === 'transparent') stroke = 'none';
-            let strokeWidth = Number.isFinite(inline.strokeWidth) ? inline.strokeWidth : toNum(node.getAttribute('stroke-width'), cls.strokeWidth ?? NaN);
+            let strokeWidth = Number.isFinite(clsInline.strokeWidth) ? clsInline.strokeWidth : toNum(node.getAttribute('stroke-width'), clsClass.strokeWidth ?? NaN);
             if (!Number.isFinite(strokeWidth)) {
                 strokeWidth = (stroke === 'none' || stroke === 'transparent') ? 0 : 1;
             }
@@ -14647,6 +14722,8 @@
                 stroke,
                 strokeWidth,
                 opacity: opacity,
+                colorFromStyle: Boolean(clsInline.fill || clsClass.fill),
+                strokeFromStyle: Boolean(clsInline.stroke || clsClass.stroke || Number.isFinite(clsInline.strokeWidth) || Number.isFinite(clsClass.strokeWidth)),
                 z: zCounter++
             };
             if (tag === 'line') {
@@ -14806,7 +14883,9 @@
                     let y = toNum(node.getAttribute('y'), 0) + ty;
                     let w = viewW * 0.8;
                     let h = 24;
-                    const cls = mergedStyle(node);
+                    const clsInline = inlineStyle(node);
+                    const clsClass = classStyle(node);
+                    const cls = Object.assign({}, clsClass, clsInline);
                     let fs = toNum(node.getAttribute('font-size'), Number.isFinite(cls.fontSize) ? cls.fontSize : 24);
                     try {
                         const bb = node.getBBox();
@@ -14818,7 +14897,7 @@
                             fs = Math.max(fs, bb.height || fs);
                         }
                     } catch (_e) {}
-                    const fill = inlineStyle(node).fill || node.getAttribute('fill') || cls.fill || '#000000';
+                    const fill = clsInline.fill || node.getAttribute('fill') || clsClass.fill || '#000000';
                     const text = (node.textContent || '').trim();
                     const fam = normalizeFontFamilyName(node.getAttribute('font-family')) || normalizeFontFamilyName(cls.fontFamily) || '';
                     const textEl = Object.assign(baseEl, {
@@ -14834,7 +14913,8 @@
                             style: cls.fontStyle || 'normal',
                             family: fam
                         },
-                        text
+                        text,
+                        colorFromStyle: Boolean(clsInline.fill || clsClass.fill)
                     });
                     ensureCoverElementBases(textEl);
                     elems.push(textEl);
@@ -14947,12 +15027,13 @@
                             }
                         } catch (_e) {}
                     }
-                    const cls = mergedStyle(node);
-                    const inline = inlineStyle(node);
-                    const fill = node.getAttribute('fill') || inline.fill || cls.fill || '#cccccc';
-                    let stroke = node.getAttribute('stroke') || inline.stroke || cls.stroke || 'none';
+                    const clsInline = inlineStyle(node);
+                    const clsClass = classStyle(node);
+                    const cls = Object.assign({}, clsClass, clsInline);
+                    const fill = node.getAttribute('fill') || clsInline.fill || clsClass.fill || '#cccccc';
+                    let stroke = node.getAttribute('stroke') || clsInline.stroke || clsClass.stroke || 'none';
                     if (stroke === 'transparent') stroke = 'none';
-                    let strokeWidth = Number.isFinite(inline.strokeWidth) ? inline.strokeWidth : toNum(node.getAttribute('stroke-width'), cls.strokeWidth ?? NaN);
+                    let strokeWidth = Number.isFinite(clsInline.strokeWidth) ? clsInline.strokeWidth : toNum(node.getAttribute('stroke-width'), clsClass.strokeWidth ?? NaN);
                     if (!Number.isFinite(strokeWidth)) {
                         strokeWidth = (stroke === 'none' || stroke === 'transparent') ? 0 : 1;
                     }
@@ -14973,7 +15054,9 @@
                         color: fill,
                         stroke,
                         strokeWidth,
-                        opacity: opacity
+                        opacity: opacity,
+                        colorFromStyle: Boolean(clsInline.fill || clsClass.fill),
+                        strokeFromStyle: Boolean(clsInline.stroke || clsClass.stroke || Number.isFinite(clsInline.strokeWidth) || Number.isFinite(clsClass.strokeWidth))
                     });
                     if (shapeType === 'line') {
                         shapeEl.x1 = toNum(node.getAttribute('x1'), x);
