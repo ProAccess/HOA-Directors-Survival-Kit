@@ -12643,15 +12643,26 @@
             const ff = el.font?.family || '';
             const fw = el.font?.weight === 'bold' ? 'bold' : (el.font?.weight || 'normal');
             const fst = el.font?.style === 'italic' ? 'italic' : (el.font?.style || 'normal');
+            const baselineY = y; // SVG text y is on the baseline
+            const ascent = fs * 0.8; // approximate ascent portion of font size
+            const renderY = baselineY - ascent;
             const lineH = h || fs * 1.3;
             const normFam = normalizeFontFamilyName(ff);
             const familyCSS = normFam ? `font-family:${normFam};` : '';
             const style = `font-size:${fs}px;font-weight:${fw};font-style:${fst};${familyCSS}color:${color};line-height:1.2;white-space:pre-wrap;word-break:break-word;overflow:hidden;width:100%;height:100%;`;
             const safeText = (el.text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
-            const hitbox = `<rect x="${x}" y="${y}" width="${w}" height="${lineH}" fill="transparent" opacity="0" ${drag} ${click} style="pointer-events:auto;"></rect>`;
-            return `<g cursor="move">${outline}${hitbox}<foreignObject x="${x}" y="${y}" width="${w}" height="${lineH}" style="pointer-events:none;">
+            const selOutline = isSelected ? `<rect x="${x}" y="${renderY}" width="${w}" height="${lineH}" fill="none" stroke="#007bff" stroke-width="2" stroke-dasharray="4 3" pointer-events="none"></rect>` : '';
+            const hitbox = `<rect x="${x}" y="${renderY}" width="${w}" height="${lineH}" fill="transparent" opacity="0" ${drag} ${click} style="pointer-events:auto;"></rect>`;
+            const handlesText = isSelected ? renderCoverHandles({
+                id: el.id,
+                x,
+                y: renderY,
+                width: w,
+                height: lineH
+            }) : '';
+            return `<g cursor="move">${selOutline}${hitbox}<foreignObject x="${x}" y="${renderY}" width="${w}" height="${lineH}" style="pointer-events:none;">
                 <div xmlns="http://www.w3.org/1999/xhtml" style="${style} pointer-events:none;">${safeText}</div>
-            </foreignObject>${handles}</g>`;
+            </foreignObject>${handlesText}</g>`;
         }
         if (el.type === 'image' && el.imagePath) {
             const href = el.tintedImagePath || el.imagePath;
@@ -12723,10 +12734,16 @@
                 let lx2 = Number.isFinite(el.x2) ? el.x2 : (x + w);
                 let ly2 = Number.isFinite(el.y2) ? el.y2 : (y + h);
                 if (Math.abs(ly2 - ly1) < 0.5) ly2 = ly1; // keep horizontal when nearly horizontal
+                // Derive bbox from endpoints to keep selection/hitbox aligned
                 const minX = Math.min(lx1, lx2);
                 const minY = Math.min(ly1, ly2);
                 const lineW = Math.max(1, Math.abs(lx2 - lx1));
                 const lineH = Math.max(1, Math.abs(ly2 - ly1));
+                // If a transform matrix exists on the original SVG node, bake it in (lines should have no rotation in cover elements)
+                el.x = minX;
+                el.y = minY;
+                el.width = lineW;
+                el.height = lineH;
                 const selOutlineLine = `<rect x="0" y="0" width="${lineW}" height="${lineH}" fill="none" stroke="#007bff" stroke-width="2" stroke-dasharray="4 3" pointer-events="none"></rect>`;
                 const selHandlesLine = renderCoverHandlesAtOrigin(lineW, lineH, el.id || '');
                 const selectionGroupLine = isSelected ? `<g transform="translate(${minX},${minY})">${selOutlineLine}${selHandlesLine}</g>` : '';
@@ -12881,10 +12898,15 @@
         coverDragState.origY = Number(el.y) || 0;
         coverDragState.origW = Number(el.width) || Number(el.baseWidth) || Number(el.pathViewW) || 0;
         coverDragState.origH = Number(el.height) || Number(el.baseHeight) || Number(el.pathViewH) || 0;
+        coverDragState.origX1 = Number.isFinite(el.x1) ? el.x1 : null;
+        coverDragState.origY1 = Number.isFinite(el.y1) ? el.y1 : null;
+        coverDragState.origX2 = Number.isFinite(el.x2) ? el.x2 : null;
+        coverDragState.origY2 = Number.isFinite(el.y2) ? el.y2 : null;
         coverDragState.origPoints = Array.isArray(el.points) ? el.points.map(p => ({
             x: Number(p.x) || 0,
             y: Number(p.y) || 0
         })) : null;
+        coverDragState.axisLock = null; // 'x' or 'y' when modifier-constrained
         coverDragState.moved = false;
         evt.stopPropagation();
         evt.preventDefault();
@@ -12897,8 +12919,20 @@
         ensureCoverElementBases(el);
         const pos = getCoverPointerCoords(evt);
         if (!pos) return;
-        const dx = pos.x - coverDragState.startX;
-        const dy = pos.y - coverDragState.startY;
+        let dx = pos.x - coverDragState.startX;
+        let dy = pos.y - coverDragState.startY;
+        // If Cmd/Meta is held while moving, lock movement to the dominant axis (horizontal or vertical)
+        if (coverDragState.mode === 'move') {
+            if (evt?.metaKey) {
+                if (!coverDragState.axisLock) {
+                    coverDragState.axisLock = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+                }
+                if (coverDragState.axisLock === 'x') dy = 0;
+                if (coverDragState.axisLock === 'y') dx = 0;
+            } else {
+                coverDragState.axisLock = null;
+            }
+        }
         // For text elements, allow free resize regardless of aspect lock
         const lockAspect = (el.type === 'text') ? false : (coverAspectLocked || (evt && evt.shiftKey));
         const baseW = el.baseWidth || coverDragState.origW || 1;
@@ -12912,6 +12946,25 @@
             el.x = coverDragState.origX + dx;
             el.y = coverDragState.origY + dy;
             markMoved();
+            if (el.shape === 'line') {
+                const ox1 = Number.isFinite(coverDragState.origX1) ? coverDragState.origX1 : el.x1;
+                const oy1 = Number.isFinite(coverDragState.origY1) ? coverDragState.origY1 : el.y1;
+                const ox2 = Number.isFinite(coverDragState.origX2) ? coverDragState.origX2 : el.x2;
+                const oy2 = Number.isFinite(coverDragState.origY2) ? coverDragState.origY2 : el.y2;
+                el.x1 = (Number.isFinite(ox1) ? ox1 : 0) + dx;
+                el.y1 = (Number.isFinite(oy1) ? oy1 : 0) + dy;
+                el.x2 = (Number.isFinite(ox2) ? ox2 : 0) + dx;
+                el.y2 = (Number.isFinite(oy2) ? oy2 : 0) + dy;
+                // Update bbox so hitboxes/selection stay aligned
+                const minX = Math.min(el.x1, el.x2);
+                const minY = Math.min(el.y1, el.y2);
+                const maxX = Math.max(el.x1, el.x2);
+                const maxY = Math.max(el.y1, el.y2);
+                el.x = minX;
+                el.y = minY;
+                el.width = Math.max(1, maxX - minX);
+                el.height = Math.max(1, maxY - minY);
+            }
             if (el.shape === 'polygon' && Array.isArray(coverDragState.origPoints)) {
                 el.points = translatePolygon(coverDragState.origPoints, dx, dy);
                 const bb = getPolygonBBox(el.points);
@@ -14432,16 +14485,34 @@
             const t = (node.getAttribute('transform') || '').trim();
             if (!t) return {
                 tx: 0,
-                ty: 0
+                ty: 0,
+                a: 1,
+                b: 0,
+                c: 0,
+                d: 1,
+                e: 0,
+                f: 0
             };
             // matrix(a b c d e f)
             const m = t.match(/matrix\s*\(\s*([\d.+-eE]+)\s+([\d.+-eE]+)\s+([\d.+-eE]+)\s+([\d.+-eE]+)\s+([\d.+-eE]+)\s+([\d.+-eE]+)\s*\)/);
             if (m) {
-                const tx = parseFloat(m[5]) || 0;
-                const ty = parseFloat(m[6]) || 0;
+                const a = parseFloat(m[1]) || 1;
+                const b = parseFloat(m[2]) || 0;
+                const c = parseFloat(m[3]) || 0;
+                const d = parseFloat(m[4]) || 1;
+                const e = parseFloat(m[5]) || 0;
+                const f = parseFloat(m[6]) || 0;
+                const tx = e;
+                const ty = f;
                 return {
                     tx,
-                    ty
+                    ty,
+                    a,
+                    b,
+                    c,
+                    d,
+                    e,
+                    f
                 };
             }
             const tr = t.match(/translate\s*\(\s*([\d.+-eE]+)(?:[\s,]+([\d.+-eE]+))?\s*\)/);
@@ -14450,12 +14521,88 @@
                 const ty = parseFloat(tr[2]) || 0;
                 return {
                     tx,
-                    ty
+                    ty,
+                    a: 1,
+                    b: 0,
+                    c: 0,
+                    d: 1,
+                    e: tx,
+                    f: ty
                 };
             }
             return {
                 tx: 0,
-                ty: 0
+                ty: 0,
+                a: 1,
+                b: 0,
+                c: 0,
+                d: 1,
+                e: 0,
+                f: 0
+            };
+        };
+        const applyMatrix = (mat, x, y) => {
+            const a = Number(mat?.a) || 1;
+            const b = Number(mat?.b) || 0;
+            const c = Number(mat?.c) || 0;
+            const d = Number(mat?.d) || 1;
+            const e = Number(mat?.e) || 0;
+            const f = Number(mat?.f) || 0;
+            return {
+                x: (a * x) + (c * y) + e,
+                y: (b * x) + (d * y) + f
+            };
+        };
+
+        const multiplyMatrix = (m1, m2) => {
+            const a1 = m1.a, b1 = m1.b, c1 = m1.c, d1 = m1.d, e1 = m1.e, f1 = m1.f;
+            const a2 = m2.a, b2 = m2.b, c2 = m2.c, d2 = m2.d, e2 = m2.e, f2 = m2.f;
+            return {
+                a: a1 * a2 + c1 * b2,
+                b: b1 * a2 + d1 * b2,
+                c: a1 * c2 + c1 * d2,
+                d: b1 * c2 + d1 * d2,
+                e: a1 * e2 + c1 * f2 + e1,
+                f: b1 * e2 + d1 * f2 + f1
+            };
+        };
+
+        const getCumulativeTransform = (node) => {
+            let mat = {
+                a: 1,
+                b: 0,
+                c: 0,
+                d: 1,
+                e: 0,
+                f: 0
+            };
+            let cur = node;
+            while (cur && cur !== svgDoc) {
+                const m = parseTransformOffset(cur);
+                mat = multiplyMatrix(mat, m);
+                cur = cur.parentNode;
+            }
+            return mat;
+        };
+
+        const applyMatrixToRect = (mat, x, y, w, h) => {
+            const pts = [
+                applyMatrix(mat, x, y),
+                applyMatrix(mat, x + w, y),
+                applyMatrix(mat, x, y + h),
+                applyMatrix(mat, x + w, y + h)
+            ];
+            const xs = pts.map(p => p.x);
+            const ys = pts.map(p => p.y);
+            const minX = Math.min(...xs);
+            const maxX = Math.max(...xs);
+            const minY = Math.min(...ys);
+            const maxY = Math.max(...ys);
+            return {
+                x: minX,
+                y: minY,
+                width: maxX - minX,
+                height: maxY - minY
             };
         };
         const seededTextNodes = new WeakSet();
@@ -14477,10 +14624,11 @@
             // If the text node already has an id, let generic traversal handle it to avoid duplicates
             if (node.hasAttribute('id')) return;
             const nodeId = ensureId('text', id);
+            const transform = getCumulativeTransform(node);
             const {
                 tx,
                 ty
-            } = parseTransformOffset(node);
+            } = transform;
             const clsInline = inlineStyle(node);
             const clsClass = classStyle(node);
             const cls = Object.assign({}, clsClass, clsInline);
@@ -14490,26 +14638,26 @@
             let fs = Number.isFinite(fsAttr) ? fsAttr : (Number.isFinite(fsClass) ? fsClass : sizeDefault);
             const hasAttrX = node.hasAttribute('x');
             const hasAttrY = node.hasAttribute('y');
-            let x = (hasAttrX ? toNum(node.getAttribute('x'), 180) : 180) + tx;
-            let y = (hasAttrY ? toNum(node.getAttribute('y'), 180) : 180) + ty;
+            let x = (hasAttrX ? toNum(node.getAttribute('x'), 180) : 180);
+            let y = (hasAttrY ? toNum(node.getAttribute('y'), 180) : 180);
             const fill = clsInline.fill || node.getAttribute('fill') || clsClass.fill || fillDefault;
             // Use bbox when available to position by top-left of text box
             try {
                 const bb = node.getBBox();
                 if (bb) {
-                    if (!hasAttrX) x = bb.x + tx;
-                    if (!hasAttrY) y = bb.y + ty;
+                    // getBBox excludes parent transforms; add tx/ty when falling back to bbox
+                    if (!hasAttrX) x = bb.x;
+                    if (!hasAttrY) y = bb.y;
                     if (!Number.isFinite(fsAttr) && !Number.isFinite(fsClass) && bb.height) {
                         fs = Math.max(fs, Math.round(bb.height));
                     }
                 }
             } catch (_e) {}
-            // Nudge upward only for shared (global) templates; author/user local SVGs should keep native positions
-            const shouldNudge = (typeof coverTemplateSource === 'string' && coverTemplateSource.toLowerCase() === 'shared');
-            if (shouldNudge) {
-                // Nudge upward by ~0.9 line-height to align closer to bbox top
-                y = y - (fs * 0.9);
-            }
+            // Apply full cumulative transform to anchor and adjust width/height if bbox provided
+            const mapped = applyMatrix(transform, x, y);
+            x = mapped.x;
+            y = mapped.y;
+            // Do not nudge text; keep SVG-native positioning so it aligns with lines/shapes
             const text = (node.textContent || '').trim();
             const familyAttr = normalizeFontFamilyName(node.getAttribute('font-family'));
             if (familyAttr) {
@@ -14740,8 +14888,8 @@
                     cls: node.getAttribute('class') || '',
                     stroke: stroke,
                     strokeWidth: strokeWidth,
-                    inlineStroke: inline.stroke,
-                    inlineStrokeWidth: inline.strokeWidth,
+                    inlineStroke: clsInline.stroke,
+                    inlineStrokeWidth: clsInline.strokeWidth,
                     clsStroke: cls.stroke,
                     clsStrokeWidth: cls.strokeWidth,
                     x1: shapeEl.x1,
@@ -14875,12 +15023,13 @@
                     existingIds.add(baseEl.id);
                 } else if (resolvedType === 'text') {
                     // Fallback text: bbox-based sizing
+                    const transform = getCumulativeTransform(node);
                     const {
                         tx,
                         ty
-                    } = parseTransformOffset(node);
-                    let x = toNum(node.getAttribute('x'), 0) + tx;
-                    let y = toNum(node.getAttribute('y'), 0) + ty;
+                    } = transform;
+                    let x = toNum(node.getAttribute('x'), 0);
+                    let y = toNum(node.getAttribute('y'), 0);
                     let w = viewW * 0.8;
                     let h = 24;
                     const clsInline = inlineStyle(node);
@@ -14890,13 +15039,17 @@
                     try {
                         const bb = node.getBBox();
                         if (bb) {
-                            x = bb.x + tx;
-                            y = bb.y + ty;
+                            x = bb.x;
+                            y = bb.y;
                             w = bb.width || w;
                             h = bb.height || h;
                             fs = Math.max(fs, bb.height || fs);
                         }
                     } catch (_e) {}
+                    // Apply cumulative transform to anchor (and indirectly to bbox)
+                    const mapped = applyMatrix(transform, x, y);
+                    x = mapped.x;
+                    y = mapped.y;
                     const fill = clsInline.fill || node.getAttribute('fill') || clsClass.fill || '#000000';
                     const text = (node.textContent || '').trim();
                     const fam = normalizeFontFamilyName(node.getAttribute('font-family')) || normalizeFontFamilyName(cls.fontFamily) || '';
@@ -15071,8 +15224,8 @@
                             cls: node.getAttribute('class') || '',
                             stroke: stroke,
                             strokeWidth: strokeWidth,
-                            inlineStroke: inline.stroke,
-                            inlineStrokeWidth: inline.strokeWidth,
+                            inlineStroke: clsInline.stroke,
+                            inlineStrokeWidth: clsInline.strokeWidth,
                             clsStroke: cls.stroke,
                             clsStrokeWidth: cls.strokeWidth,
                             x1: shapeEl.x1,

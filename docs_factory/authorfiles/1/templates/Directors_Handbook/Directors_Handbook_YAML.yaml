@@ -3,7 +3,7 @@ title: '{assn_name} Directors Handbook'
 subtitle: An orientation and guide for operating {assn_name}
 author: George Markle
 author_id: '1'
-date: March 21, 2026
+date: Rev. March 21, 2026
 titlepage: false
 titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
@@ -111,20 +111,20 @@ cover_enabled: true
 byline: George Markle, Author, HOA Directors Survival Kit
 author_byline: George Markle, Author, HOA Directors Survival Kit
 cover:
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-4.svg
-  template: cover-example-4.svg
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-2.svg
+  template: cover-example-2.svg
   template_source: author
-  output_png: https://proaccess:8890/docs_factory/userfiles/1/Directors_Handbook/cover/cover-example-1.png
-  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-4.pdf
-  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-4.jpg
+  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.png
+  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-2.pdf
+  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-2.jpg
   export_format: jpeg-high
   export_quality: 0.9
   author_omit_byline_permission: true
-  photo_path: templates/Directors_Handbook/images-md/meadow.jpg
-  photo_href: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
+  photo_path: templates/Directors_Handbook/images-md/Pool%20and%20gazebo%20panorama.jpg
+  photo_href: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/Pool%2520and%2520gazebo%2520panorama.jpg
   photo_id: photo-1
-  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-4.jpg
-  photo_local_path: docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-4.svg
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-2.jpg
+  photo_local_path: docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/Pool%20and%20gazebo%20panorama.jpg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-2.svg
 
 ---
