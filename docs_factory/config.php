@@ -3,18 +3,20 @@
 $app_version = "1.0.0"; // Version of the site
 $debug = true;   // Detailed technical debugging (Developer Mode)
 $verbose = true; // User-friendly status messages
-$fix_validation_debounce_ms = 300; // Debounce for live fix validation (ms)
-$enable_live_fix_validation = true; // Enable live validation while editing expressions
-$refresh_badges_on_apply_fix = true; // Refresh validation badges only after Apply Fix succeeds
 $site_name = "Directors' Survival Kit"; // Name of site
 define('OUR_AUTHOR_ID', '1');  // Our own author ID for published templates
 $service_email = "service@proaccess.com"; // Service email
 $noreply_email = "no-reply@proaccess.com"; // No reply email
 $admin_email = "georgemarkle@icloud.com"; // Administrator's (super-user's) email.
+
 $session_timeout = 2 * 60 * 60; // Logout timeout duration in seconds (2 hours)
 $timeout_duration = $session_timeout; // Legacy alias
 $min_password_length = 8; // Minimum password length
 $dlg_width_normal = "600px";    // For nominal messaging
+$fix_validation_debounce_ms = 500; // Debounce for live fix validation (ms)
+$enable_live_fix_validation = true; // Enable live validation while editing expressions
+$refresh_badges_on_apply_fix = true; // Refresh validation badges only after Apply Fix succeeds
+
 // Side-by-side editor/preview slows performance on large files; limit size for side-by-side
 $side_by_side_size_limit = 50; // Max file size in KB for side-by-side editor/preview;
 $search_highlight_limit = 100; // Max file size in KB for search highlighting; (larger files may be slow)

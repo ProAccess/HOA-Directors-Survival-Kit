@@ -180,7 +180,7 @@ As with any business, there are many disciplines involved in running a community
 
 ## Keeping up with industry developments
 
-![Keeping apprised of developments in the industry via membership in a CID educational organization like this is essential for director fiduciaries.](images-md/logo-cai.png){position=float-right width=35% cap_text_style=italic}
+![Keeping apprised of developments in the industry via membership in a CID educational organization like this is essential for director fiduciaries.](){position=float-right width=35% cap_text_style=italic}
 Membership in an educational organization serving our common interest development industry is essential. Without that, you and other directors may never be aware of changing legal and HOA industry landscape. Such membership includes a subscription to articles, invitations to seminars and events, and access to a spectrum of publications on specific aspects of community association management.  
 
 Support such organizations provide are essential for fiduciaries like yourself, obligated for expert oversight encompassing multiple disciplines. Their periodicals will help you to keep apprised of accepted standards and practices of managing homeowners associations and new laws affecting us. (If you do not start receiving such periodicals soon after joining the Board, ask our Community Manager to ensure we remain members and the organization has contact information for our directors.)
@@ -1184,8 +1184,8 @@ ___
 
 | **Issues** | | |
 | :------------------- | --- | --- |
-| [Issue 1 description ] |  ![](images-md/checkbox-24.png){width=12px class="inline-icon"} Yes |  ![](images-md/checkbox-24.png){width=12px class="inline-icon"} No |
-| [Issue 2 description ] |  ![](images-md/checkbox-24.png){width=12px class="inline-icon"} Yes |  ![](images-md/checkbox-24.png){width=12px class="inline-icon"} No |
+| [Issue 1 description ] |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} No |
+| [Issue 2 description ] |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} No |
 
 <hr>
 

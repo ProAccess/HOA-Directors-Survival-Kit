@@ -14555,8 +14555,18 @@
         };
 
         const multiplyMatrix = (m1, m2) => {
-            const a1 = m1.a, b1 = m1.b, c1 = m1.c, d1 = m1.d, e1 = m1.e, f1 = m1.f;
-            const a2 = m2.a, b2 = m2.b, c2 = m2.c, d2 = m2.d, e2 = m2.e, f2 = m2.f;
+            const a1 = m1.a,
+                b1 = m1.b,
+                c1 = m1.c,
+                d1 = m1.d,
+                e1 = m1.e,
+                f1 = m1.f;
+            const a2 = m2.a,
+                b2 = m2.b,
+                c2 = m2.c,
+                d2 = m2.d,
+                e2 = m2.e,
+                f2 = m2.f;
             return {
                 a: a1 * a2 + c1 * b2,
                 b: b1 * a2 + d1 * b2,
