@@ -14,7 +14,7 @@
 ___
 \newpage
 
-### This is a customized draft of {pub_title}
+### This is a customized draft of 
 
  Because each community is unique, it is impossible to anticipate certain highly specific requirements when developing an intelligent automated document generation scheme. Although information provided about Redwood Acres enabled substantial customizing in the generation process, this material should not be regarded as complete and in final form. Rather, this is a ***starter*** draft---ready for your volunteer association members to review, then further optimize for your association. Your Board may wish to designate an editor to make such changes.
 
@@ -57,8 +57,8 @@ As with any business, there are many disciplines involved in running a community
 
 ## Keeping up with industry developments
 
-![Keeping apprised of developments in the industry via membership in a CID educational organization like this is essential for director fiduciaries.](){position=float-right width=35% cap_text_style=italic}
-Membership in an educational organization serving our common interest development industry is essential. Without that, you and other directors may never be aware of changing legal and HOA industry landscape. Such membership includes a subscription to articles, invitations to seminars and events, and access to a spectrum of publications on specific aspects of community association management.  
+![Keeping apprised of developments in the industry via membership in a CID educational organization like this is essential for director fiduciaries.](images-md/logo-CAI.png){position=float-right width=35% cap_text_style=italic}
+Membership in an educational organization serving our common interest development industry is essential. Without that, you and other directors may never be aware of changing legal and HOA industry landscape. Such membership includes a subscription to articles, invitations to seminars and events, and access to a spectrum of publications on specific aspects of community association management. Examples of such organizations include the highly respected CAI, (Community Associations Institute). There may be other, similar organizations in your area. 
 
 Support such organizations provide are essential for fiduciaries like yourself, obligated for expert oversight encompassing multiple disciplines. Their periodicals will help you to keep apprised of accepted standards and practices of managing homeowners associations and new laws affecting us. (If you do not start receiving such periodicals soon after joining the Board, ask our Community Manager to ensure we remain members and the organization has contact information for our directors.)
 
@@ -122,7 +122,7 @@ There are several things you should do, as a minimum, to prepare yourself to ser
 
 - **Become familiar with our Bylaws and CC&Rs.** It may not be realistic to expect new Directors to be intimate with every page of these documents right away, but at least you should scan them to get a sense of content and learn to reference them easily. As a director, you are responsible to see they are followed. *Directors should read and be familiar with these documents by the end of their first year on the Board.*
 
-Review each issue of the directors' educational publications kept by the president.
+Review each issue of the CAI periodical. CAI is *Community Associations Institute*, an organization of HOAs, management companies, attorneys and other HOA services providers who share essential information about HOA oversight. Its periodicals contain many helpful *how to* articles and will help you to keep apprised of accepted standards and practices and new laws affecting us. (If you don't start receiving these publications soon after joining the Board, ask our Community Manager.)
 
 Also very helpful is attending at least one program or seminar. These are held periodically and announced via their website and publication. Attending one will really open your eyes to the complexity of good HOA management. Even the most experienced Board members will be impressed with the volume of information they still don’t know. You will get a lot of practical *how-to* knowledge you can immediately apply to our management.
 
@@ -161,7 +161,7 @@ Occasional social events, such as a summer picnic, holiday social, and the socia
 
 As a Board member, please keep your eyes and ears open for issues outside of our development that may affect our property values and alert other Board members so that we can consider participation. Occasionally, we even ally ourselves with one or more neighboring homeowners associations to combine our numbers and amplify our influence with the City or other authority. Keep an eye on city council agenda items that might affect your association.
 
-We can also affect our legal environment. By supporting HOA educational organizations in our area,, we can influence laws affecting us. And interested volunteers may contact our elected representatives about pending legislation that would us.
+We can also affect our legal environment. By supporting HOA educational organizations such as CAI (Community Associations Institute), we can influence laws affecting us. And interested volunteers may contact our elected representatives about pending legislation that would us.
 
 # The environment
 
@@ -171,7 +171,7 @@ As a member of our Board of Directors you will operate in a complex and interest
 
 Unlike most other businesses, few HOA Board and Committee members are experienced business managers. Therefore, there can be a tendency for new directors to manage our collective affairs as they manage their personal affairs. But the variety and complexity and nature of issues are different and the legal environment and fiduciary responsibilities require a very different approach.
 
-As a business, we are expected to apply generally accepted business practices and to comply with accepted standards and practices of the common interest community association management field. Having at least one or more members with business management experience and demonstrated skills on our Board can help greatly. Learning about managing a homeowners association by reading your HOA industry periodicals will also be of great help.
+As a business, we are expected to apply generally accepted business practices and to comply with accepted standards and practices of the common interest community association management field. Having at least one or more members with business management experience and demonstrated skills on our Board can help greatly. Learning about managing a homeowners association by reading your CAI periodicals will also be of great help.
 
 ## The legal environment
 
@@ -367,6 +367,8 @@ Maintaining these assets means using them, periodically reevaluating them and re
 - **Website** — This, also, is the *face* of our association. In addition to duplicating some of the newsletter functions, it lets us provide convenient access to forms, policies, architectural standards, our governing documents and other resources. (See the charter for the Newsletter & Website Committee.)
 - **Written policies** — Written policies allow us to establish and uniformly apply the standards and manner in which we regulate our affairs. Having *written and published* policies helps to ensure consistency, fairness and make our actions more legally defensible.
 - **Committee Handbook and Charters** — Located within this Directors’ Binder, committee charters define and describe the purpose of each committee. *Every* significant committee should have a charter. A charter may also suggest activities; this can be very helpful when a new committee is formed and to orient new committee members who may find example activities helpful.
+- **CAI periodicals and directors' guides** — The Executive Council of Home Owners newsletters contain interesting, valuable articles on managing a homeowners association. You are encouraged to borrow it from the Secretary or President when you're ready.
+
 
 - **Reserves Funding Analysis** — Our Reserves Funding Analysis helps us to track remaining life for our common assets physical components, giving us visibility into future funding requirements and helping us to properly allocate to reserves accounts when preparing our annual budget.
 - **Preventive Maintenance Plan** — This is a plan, prepared and overseen by our Grounds and Maintenance Committee, for maintaining our common physical assets. This may include preparing an inventory of the major physical components and development of checklists describing maintenance tasks and required attention frequencies, to be used by our maintenance contractors. Periodically, we may engage outside professionals to study our physical assets and to assist in the development of such a plan.
@@ -488,6 +490,8 @@ Below is a month-by-month description of activities usually requiring particular
 The following items should be transferred from an outgoing President to an incoming one:
 
 - Records: Our Community Manager is responsible for maintaining a complete set of Association records off site. For backup as well as for convenience for on-site access and analysis, our president is responsible for maintaining a set of records as well. The President will probably compile a large number of document files while in office, including correspondence, financial statements, reports, etc. To work effectively, he or she must have these records at hand, thus, many of these won’t be transferred to the Secretary while issues they relate to are still active. When a new President takes over, some of the outgoing President’s active records may be transferred to the new President and the inactive records transferred to the Secretary for archiving.
+CAI periodicals and directors' guides. While any Director may borrow it, the President is likely to refer to it most often and, therefore, is the keeper of it.
+
 
 - Master key ring with keys to all common area facilities.
 - Key to irrigation control box.
@@ -715,7 +719,7 @@ ___
 | 3 | 3 | 3/3/2026 | 5/31/2026 | Sarah | Tom still has not received yellow copies of homeowner “condition-correction” notices from last walk-through of March 3rd. Please re-verify conditions and send. |
 | 4 | 4 | 5/13/2026 | 5/22/2026 | Sarah | Send "Final notice to correct condition" to 417 |
 | 5 | 4 | 5/13/2026 | 7/8/2026 | Sarah | Establish new reserves accounts for: mailbox standard staining & replacement, mailbox painting & replacement, lamp post & electrical box painting, financial review every 4 years. |
-| 6 | 4 | 5/13/2026 | 7/8/2026 | Sarah | Establish budget expense account for directors' educational publications and events attendance. |
+| 6 | 4 | 5/13/2026 | 7/8/2026 | Sarah | Establish budget expense account for CAI membership dues plus nominal amounts for educational events and publications. |
 | 7 | 4 | 5/13/2026 | 6/15/2026 | Tom | Research authority and restrictions for special assessments. |
 | 8 | 5 | | 9 /8/2026 | Sarah | First budget draft due at Board meeting. |
 | 9 | 5 | 4/8/2026 | 7/8/2026 | Sarah | Need architectural app. from 143 for rear sunscreen. |

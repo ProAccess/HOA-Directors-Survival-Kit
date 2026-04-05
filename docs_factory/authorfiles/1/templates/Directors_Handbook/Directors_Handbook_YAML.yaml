@@ -111,20 +111,20 @@ cover_enabled: true
 byline: George Markle, Author, HOA Directors Survival Kit
 author_byline: George Markle, Author, HOA Directors Survival Kit
 cover:
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-2.svg
-  template: cover-example-2.svg
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
+  template: cover-example-1.svg
   template_source: author
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.png
-  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-2.pdf
-  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-2.jpg
+  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.pdf
+  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
   export_format: jpeg-high
   export_quality: 0.9
   author_omit_byline_permission: true
-  photo_path: templates/Directors_Handbook/images-md/Pool%20and%20gazebo%20panorama.jpg
-  photo_href: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/Pool%2520and%2520gazebo%2520panorama.jpg
+  photo_path: templates/Directors_Handbook/images-md/meadow.jpg
+  photo_href: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
   photo_id: photo-1
-  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-2.jpg
-  photo_local_path: docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/Pool%20and%20gazebo%20panorama.jpg
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-2.svg
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
+  photo_local_path: docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
 
 ---

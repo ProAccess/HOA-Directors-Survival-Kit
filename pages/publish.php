@@ -9017,6 +9017,11 @@
                 coverBuilderState.outputPath = yamlData.cover.output_path || coverBuilderState.outputPath;
             }
 
+            // Keep global publication metadata fields in sync for expression evaluation contexts
+            if (typeof window.syncPublicationMetadataFieldsFromYaml === 'function') {
+                window.syncPublicationMetadataFieldsFromYaml(yamlData);
+            }
+
             // Refresh saved-cover label in the dialog to reflect the just-saved template
             updateCoverTemplateStatusLabel();
 
@@ -11304,6 +11309,28 @@
                 return stem.endsWith('.svg') || stem.endsWith('.png') || stem.endsWith('.jpg') || stem.endsWith('.jpeg');
             };
 
+            // For SVG previews shown in <object>, prefer direct static paths so relative image hrefs
+            // resolve against the template folder (query-based file_utils URLs break relative base resolution).
+            const toPreviewableCoverUrl = (rawUrl) => {
+                if (!rawUrl) return rawUrl;
+                try {
+                    const u = new URL(rawUrl, window.location.origin);
+                    if (!/file_functions\.php/i.test(u.pathname || '')) return rawUrl;
+                    const qPath = u.searchParams.get('path');
+                    if (!qPath) return rawUrl;
+                    const decoded = decodeURIComponent(qPath).replace(/^\/+/, '');
+                    if (!decoded.startsWith('templates/')) return rawUrl;
+                    const ownerSegment = COVER_IS_AUTHOR_MODE ? `authorfiles/${COVER_SESSION_AUTHOR_ID || ''}` : `userfiles/${COVER_SESSION_USER_ID || ''}`;
+                    if (!ownerSegment.endsWith('/')) {
+                        // noop, just guard for readability
+                    }
+                    const relTemplatePath = decoded.split('/').map(seg => encodeURIComponent(seg)).join('/');
+                    return `${window.location.origin}/docs_factory/${ownerSegment}/${relTemplatePath}`;
+                } catch (_e) {
+                    return rawUrl;
+                }
+            };
+
             const validateDocCoverUrls = async (urls) => {
                 const results = [];
                 const isDocScoped = (url) => {
@@ -11370,6 +11397,7 @@
                 const served = url;
                 return {
                     served,
+                    preview: toPreviewableCoverUrl(served),
                     safeName,
                     objType,
                     source: 'doc',
@@ -11386,6 +11414,7 @@
 
             const docCovers = validDocCovers.map(({
                 served,
+                preview,
                 safeName,
                 objType,
                 source = 'doc',
@@ -11395,7 +11424,7 @@
                     <div style="position:relative; border:1px solid #ddd; border-radius:6px; padding:10px; background:#fafafa; display:flex; flex-direction:column; gap:8px; cursor:pointer;" data-url="${served}" data-name="${safeName}" data-source="${source}" data-path="${relPath}" onclick="selectCoverTemplateFromCard(this)">
                         <div style="font-weight:600; font-size:0.8em; color:#333;">${safeName}</div>
                         <div style="width:100%; height:320px; border:1px solid #ccc; border-radius:4px; overflow:hidden; background:#fff; display:flex; align-items:center; justify-content:center;">
-                            <object data="${served}" type="${objType}" style="width:100%; height:100%; border:0; pointer-events:none;" aria-label="${safeName} preview"><div style="color:#888; text-align:center; padding:20px;">Preview not available</div></object>
+                            <object data="${preview || served}" type="${objType}" style="width:100%; height:100%; border:0; pointer-events:none;" aria-label="${safeName} preview"><div style="color:#888; text-align:center; padding:20px;">Preview not available</div></object>
                         </div>
                         <button class="btn btn-sm btn-danger" title="Delete this cover" style="position:absolute; right:8px; bottom:8px; padding:2px 8px; font-size:12px; line-height:1;"
                                 onclick="event.stopPropagation(); confirmDeleteCoverTemplate('${safeName.replace(/'/g, "\'")}', '${source}', '${relPath.replace(/'/g, "\'")}')">
@@ -11427,6 +11456,7 @@
                 const cards = templates.map(t => {
                     const safeName = t.name || 'Cover';
                     const previewUrl = toServedCoverUrl(t.url);
+                    const previewObjectUrl = toPreviewableCoverUrl(previewUrl);
                     const safeLabel = safeName.replace(/"/g, '&quot;');
                     const isSvg = (t.name || '').toLowerCase().endsWith('.svg');
                     const pagesLabel = t.pages && t.pages > 1 ? '<div style="color:#b00; font-size:0.8em;">Multi-page PDF not allowed</div>' : '';
@@ -11443,8 +11473,8 @@
                             ${pagesLabel}
                             <div style="width:100%; height:320px; border:1px solid #ccc; border-radius:4px; overflow:hidden; background:#fff; display:flex; align-items:center; justify-content:center;">
                                 ${isSvg ?
-                                    `<object data="${previewUrl}" type="image/svg+xml" style="width:100%; height:100%; border:0; pointer-events:none;" aria-label="${safeName} preview"><div style="color:#888; text-align:center; padding:20px;">Preview not available</div></object>` :
-                                    `<object data="${previewUrl}" type="application/pdf" style="width:100%; height:100%; border:0; pointer-events:none;" aria-label="${safeName} preview"><div style="color:#888; text-align:center; padding:20px;">Preview not available</div></object>`
+                                    `<object data="${previewObjectUrl}" type="image/svg+xml" style="width:100%; height:100%; border:0; pointer-events:none;" aria-label="${safeName} preview"><div style="color:#888; text-align:center; padding:20px;">Preview not available</div></object>` :
+                                    `<object data="${previewObjectUrl}" type="application/pdf" style="width:100%; height:100%; border:0; pointer-events:none;" aria-label="${safeName} preview"><div style="color:#888; text-align:center; padding:20px;">Preview not available</div></object>`
                                 }
                             </div>
                             ${deleteBtn}
@@ -12376,13 +12406,35 @@
                     const href = img.getAttribute('href') || img.getAttribute('xlink:href') || img.getAttributeNS('http://www.w3.org/1999/xlink', 'href');
                     if (href && !href.startsWith('data:')) {
                         try {
-                            const abs = new URL(href, baseForSvg).toString();
-                            img.setAttribute('href', abs);
-                            img.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', abs);
-                            if (!firstImageAbsHref) firstImageAbsHref = abs;
-                            if (!firstImageDataUrl) {
+                            const absBase = new URL(href, baseForSvg).toString();
+                            const candidates = [absBase];
+                            // Some assets are stored with literal "%20" in filename; browser decodes %20 to spaces.
+                            // Try an escaped-percent variant to address files literally named with "%20".
+                            if (absBase.includes('%20')) {
+                                candidates.push(absBase.replace(/%20/g, '%2520'));
+                            }
+                            // Try a normalized URI encoding variant as a final fallback.
+                            candidates.push(encodeURI(decodeURI(absBase)));
+
+                            let resolved = absBase;
+                            for (const candidate of candidates) {
                                 try {
-                                    firstImageDataUrl = await toDataUrl(abs);
+                                    const testResp = await fetch(candidate, {
+                                        credentials: 'same-origin'
+                                    });
+                                    if (testResp.ok) {
+                                        resolved = candidate;
+                                        break;
+                                    }
+                                } catch (_testErr) {}
+                            }
+
+                            img.setAttribute('href', resolved);
+                            img.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', resolved);
+                            if (!firstImageAbsHref) firstImageAbsHref = resolved;
+                            if (!firstImageDataUrl && typeof toDataUrl === 'function') {
+                                try {
+                                    firstImageDataUrl = await toDataUrl(resolved);
                                 } catch (_e2) {
                                     firstImageDataUrl = null;
                                 }
@@ -18246,6 +18298,11 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
             if (!result.success) {
                 throw new Error(result.message || 'Failed to save YAML data');
+            }
+
+            // Refresh global publication metadata fields so expression checks see latest YAML values
+            if (typeof window.syncPublicationMetadataFieldsFromYaml === 'function') {
+                window.syncPublicationMetadataFieldsFromYaml(fullYamlObj);
             }
 
             console.log(`✅ YAML saved successfully - structure preserved`);

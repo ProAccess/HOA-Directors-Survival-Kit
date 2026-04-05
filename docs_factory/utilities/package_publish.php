@@ -353,6 +353,29 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
             }
         }
 
+        // 3.0. Preserve any prebuilt examples folder already in the template
+        // This is critical for Create Documents, which expects examples/<pub filename>.pdf and .html
+        $template_examples_path = $template_path . '/examples';
+        if (is_dir($template_examples_path)) {
+            error_log("Packaging: Preserving existing examples folder");
+            $package_examples_path = $package_path . '/examples';
+            if (!copyDirectoryRecursive($template_examples_path, $package_examples_path)) {
+                error_log("Packaging: Failed to copy existing examples folder");
+            } else {
+                $examples_iterator = new RecursiveIteratorIterator(
+                    new RecursiveDirectoryIterator($package_examples_path, RecursiveDirectoryIterator::SKIP_DOTS),
+                    RecursiveIteratorIterator::LEAVES_ONLY
+                );
+                foreach ($examples_iterator as $file) {
+                    if ($file->isFile()) {
+                        $relative_path = substr($file->getRealPath(), strlen($package_examples_path) + 1);
+                        $package_info['examples'][] = 'examples/' . $relative_path;
+                        $copied_files[] = 'examples/' . $relative_path;
+                    }
+                }
+            }
+        }
+
         // 3. Handle HTML resource folders (ending in "_files") - move to examples folder
 
         // First, clean up any existing _files folders in examples directory

@@ -60,6 +60,31 @@
         if (abbrev && fieldsObj.edu_org_abbrev && !fieldsObj.edu_org_abbrev.value) {
             fieldsObj.edu_org_abbrev.value = abbrev;
         }
+
+        // Fallback defaults: if both fields are still empty after URL/localStorage apply,
+        // use configured defaults from server-side config.
+        const orgIsEmpty = !(fieldsObj.edu_org && fieldsObj.edu_org.value && String(fieldsObj.edu_org.value).trim());
+        const abbrevIsEmpty = !(fieldsObj.edu_org_abbrev && fieldsObj.edu_org_abbrev.value && String(fieldsObj.edu_org_abbrev.value).trim());
+        if (orgIsEmpty && abbrevIsEmpty) {
+            const defaultOrg = sanitize(window?.HOA_CONFIG?.defaults?.edu_org, { min: 2, max: 120 });
+            const defaultAbbrev = sanitize(window?.HOA_CONFIG?.defaults?.edu_org_abbrev, { min: 2, max: 20 });
+
+            if (defaultOrg && fieldsObj.edu_org) {
+                fieldsObj.edu_org.value = defaultOrg;
+            }
+            if (defaultAbbrev && fieldsObj.edu_org_abbrev) {
+                fieldsObj.edu_org_abbrev.value = defaultAbbrev;
+            }
+
+            if ((defaultOrg || defaultAbbrev) && typeof Logger !== 'undefined' && Logger.debug) {
+                Logger.debug('ed-org defaults applied from config', {
+                    appliedEduOrg: !!defaultOrg,
+                    appliedEduOrgAbbrev: !!defaultAbbrev,
+                    eduOrg: defaultOrg || '',
+                    eduOrgAbbrev: defaultAbbrev || ''
+                });
+            }
+        }
     }
 
     function clearStored() {

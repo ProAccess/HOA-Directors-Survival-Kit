@@ -8,6 +8,10 @@ define('OUR_AUTHOR_ID', '1');  // Our own author ID for published templates
 $service_email = "service@proaccess.com"; // Service email
 $noreply_email = "no-reply@proaccess.com"; // No reply email
 $admin_email = "georgemarkle@icloud.com"; // Administrator's (super-user's) email.
+$default_edu_org = "Community Associations Institute"; // Default educational organization
+$default_edu_org_abbrev = "CAI"; // Default educational organization abbreviation
+// Backward-compatible alias for legacy typo in variable name
+$default_edut_org_abbrev = $default_edu_org_abbrev;
 
 $session_timeout = 2 * 60 * 60; // Logout timeout duration in seconds (2 hours)
 $timeout_duration = $session_timeout; // Legacy alias

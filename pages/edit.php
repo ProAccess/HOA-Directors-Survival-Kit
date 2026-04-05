@@ -2619,8 +2619,8 @@ if (!isset($imageFormats)) {
                     // Setter - set content  
                     const result = originalValueMethod.call(this, content);
                     
-                    // 🔧 ENHANCED: Update base path for image preview when content is loaded
-                    if (currentPathFile && isAuthorModeEnabled()) {
+                    // Update base path for image preview when content is loaded (all modes)
+                    if (currentPathFile) {
                         const directoryPath = getProjectFolderPath();
                         if (directoryPath) {
                             setEditorBasePath(theEditor, directoryPath);
@@ -2638,8 +2638,8 @@ if (!isset($imageFormats)) {
                 cm.replaceRange(text, cursor);
                 cm.focus();
                 
-                // 🔧 ENHANCED: Update base path after inserting content (especially images)
-                if (text && text.includes('![') && currentPathFile && isAuthorModeEnabled()) {
+                // Update base path after inserting content (especially images) in all modes
+                if (text && text.includes('![') && currentPathFile) {
                     const directoryPath = getProjectFolderPath();
                     if (directoryPath) {
                         setEditorBasePath(theEditor, directoryPath);
@@ -2849,19 +2849,15 @@ codeMirror.on("change", editorChangeListener);
 
             editorInitialized = true;
 
-            // 🔧 ENHANCED: Set base path for image preview immediately after editor initialization
+            // Set base path for image preview immediately after editor initialization (all modes)
             setTimeout(() => {
-                if (isAuthorModeEnabled()) {
-                    // Get directory path - if we don't have a current file, use a default template path
-                    let directoryPath = getProjectFolderPath();
-                    if (!directoryPath) {
-                        // Default to "untitled/" for new documents in Author Mode
-                        directoryPath = "untitled/";
-                        console.log("🖼️ Using default template path for image preview:", directoryPath);
-                    }
-                    if (directoryPath) {
-                        setEditorBasePath(theEditor, directoryPath);
-                    }
+                let directoryPath = getProjectFolderPath();
+                if (!directoryPath) {
+                    directoryPath = getCurrentAreaSegment() + "untitled/";
+                    console.log("🖼️ Using default path for image preview:", directoryPath);
+                }
+                if (directoryPath) {
+                    setEditorBasePath(theEditor, directoryPath);
                 }
             }, 150); // After editor setup but before side-by-side toggle
 
@@ -5096,8 +5092,8 @@ setTimeout(() => {
                     // 🆕 ENHANCED: Save restoration state including profile
                     saveRestorationState();
                     
-                    // 🔧 ENHANCED: Update base path for image preview when file state changes
-                    if (theEditor && isAuthorModeEnabled()) {
+                    // Update base path for image preview when file state changes (all modes)
+                    if (theEditor) {
                         const directoryPath = getProjectFolderPath();
                         if (directoryPath) {
                             setEditorBasePath(theEditor, directoryPath);

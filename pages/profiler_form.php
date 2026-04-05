@@ -146,6 +146,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             verbose: <?php echo json_encode($verbose ?? false); ?>,
             // Template evaluation configuration
             maxDocEvalTimeSecs: <?php echo $max_doc_eval_time_secs; ?>, // Maximum time for document expression evaluation
+            defaults: {
+                edu_org: <?php echo json_encode($default_edu_org ?? ''); ?>,
+                edu_org_abbrev: <?php echo json_encode(($default_edu_org_abbrev ?? $default_edut_org_abbrev ?? '')); ?>
+            },
             // Session variables exposed to JavaScript
             session: {
                 isLoggedIn: <?php echo json_encode(isset($_SESSION['login']) && $_SESSION['login'] == true); ?>,
@@ -3093,6 +3097,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             // Initialize author mode UI state
             updateAuthorModeUI(isAuthorMode());
+
+            // Ensure publication metadata fields always exist for expression evaluation
+            if (typeof initializeDefaultPublicationMetadata === 'function') {
+                initializeDefaultPublicationMetadata();
+            }
         });
 
         // Author mode change handler for profiler_form.php
@@ -3204,10 +3213,15 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                     let _common_columns = []; // Init common multi-options array
                                     let _columns = _column = []; // Init option multi-options array
 
+                                    // Helper function to convert {} format to ${} for template literal evaluation
+                                    const convertBraceToTemplateFormat = (str) => {
+                                        return str.replace(/\{([^}]+)\}/g, '${$1}');
+                                    };
+
                                     let option_labels = formsdata[section][fld].options?.option_labels ?? []; // Get labels accessible by multiple options
                                     if (option_labels.length) { // If option is array
                                         for (o in option_labels) { // For each label
-                                            result = eval('`' + option_labels[o] + '`'); // Each value in array may contain variable marker; evaluate
+                                            result = eval('`' + convertBraceToTemplateFormat(option_labels[o]) + '`'); // Each value in array may contain variable marker; evaluate
                                             _column.push(result); // store within multi-options array
                                         }
                                         _common_columns.push(_column); // Store column of alternative values
@@ -3226,7 +3240,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                             if (options[opt]["option_labels"] !== undefined) { // If labels specified for this option
                                                 op_label_exists = true; // Set flags
                                                 for (o in options[opt]["option_labels"]) { // For each label in array
-                                                    result = eval('`' + options[opt]["option_labels"][o] + '`'); // Each value in array may contain variable marker; evaluate
+                                                    result = eval('`' + convertBraceToTemplateFormat(options[opt]["option_labels"][o]) + '`'); // Each value in array may contain variable marker; evaluate
                                                     _column.push(result); // store within multi-options array
                                                 }
                                                 _columns.push(_column); // Store column of alternative values
@@ -10372,6 +10386,50 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             return result;
         }
 
+        // Synchronize publication YAML metadata into the global fields object for expression evaluation
+        function syncPublicationMetadataFieldsFromYaml(yamlObj = {}) {
+            if (typeof fields === 'undefined' || !fields) {
+                console.warn('⚠️ syncPublicationMetadataFieldsFromYaml: fields object not ready');
+                return false;
+            }
+
+            const defaultDate = (() => {
+                const now = new Date();
+                const months = ['January', 'February', 'March', 'April', 'May', 'June',
+                    'July', 'August', 'September', 'October', 'November', 'December'
+                ];
+                return `${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
+            })();
+
+            const data = (yamlObj && typeof yamlObj === 'object') ? yamlObj : {};
+            const authorByline = data.author_byline || data.byline || (data.cover && data.cover.byline) || '';
+
+            const assignPubField = (key, value) => {
+                fields[key] = {
+                    value: value ?? '',
+                    type: 'text'
+                };
+            };
+
+            assignPubField('pub_title', data.title || '');
+            assignPubField('pub_subtitle', data.subtitle || '');
+            assignPubField('pub_description', data.description || '');
+            assignPubField('pub_author', data.author || '');
+            assignPubField('pub_author_prefix', data.author_prefix || '');
+            assignPubField('pub_author_suffix', data.author_suffix || '');
+            assignPubField('pub_author_position', data.author_position || '');
+            assignPubField('pub_author_organization', data.author_organization || '');
+            assignPubField('pub_author_complete', data.author_complete || authorByline || '');
+            assignPubField('pub_date', data.date || defaultDate);
+
+            Logger.debug('📄 Publication metadata synced to fields', {
+                pub_title: fields.pub_title?.value || '',
+                pub_author: fields.pub_author?.value || '',
+                pub_date: fields.pub_date?.value || ''
+            });
+            return true;
+        }
+
         // Load publication metadata from YAML file and merge into fields object
         async function loadPublicationMetadata(publicationName) {
             console.log('📄 Loading publication metadata for:', publicationName);
@@ -10462,46 +10520,18 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     const authorOrganization = await evaluateMetadataValue(parsedYaml.author_organization || '');
                     const authorComplete = await evaluateMetadataValue(parsedYaml.author_complete || '');
 
-                    fields.pub_title = {
-                        value: title,
-                        type: 'text'
-                    };
-                    fields.pub_subtitle = {
-                        value: subtitle,
-                        type: 'text'
-                    };
-                    fields.pub_description = {
-                        value: description,
-                        type: 'text'
-                    };
-                    fields.pub_author = {
-                        value: author,
-                        type: 'text'
-                    };
-                    fields.pub_author_prefix = {
-                        value: authorPrefix,
-                        type: 'text'
-                    };
-                    fields.pub_author_suffix = {
-                        value: authorSuffix,
-                        type: 'text'
-                    };
-                    fields.pub_author_position = {
-                        value: authorPosition,
-                        type: 'text'
-                    };
-                    fields.pub_author_organization = {
-                        value: authorOrganization,
-                        type: 'text'
-                    };
-                    fields.pub_author_complete = {
-                        value: authorComplete,
-                        type: 'text'
-                    };
-                    fields.pub_date = {
-                        value: parsedYaml.date || '',
-                        type: 'text'
-                    };
+                    syncPublicationMetadataFieldsFromYaml({
+                        ...parsedYaml,
+                        title,
+                        subtitle,
+                        description,
+                        author,
+                        author_prefix: authorPrefix,
+                        author_suffix: authorSuffix,
+                        author_position: authorPosition,
+                        author_organization: authorOrganization,
+                        author_complete: authorComplete
+                    });
 
                     console.log('✅ Publication metadata loaded:', {
                         title: fields.pub_title.value,
@@ -10528,54 +10558,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         // Initialize default publication metadata (for when no YAML file exists yet)
         function initializeDefaultPublicationMetadata() {
-            const defaultDate = (() => {
-                const now = new Date();
-                const months = ['January', 'February', 'March', 'April', 'May', 'June',
-                    'July', 'August', 'September', 'October', 'November', 'December'
-                ];
-                return `${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
-            })();
-
-            fields.pub_title = {
-                value: '',
-                type: 'text'
-            };
-            fields.pub_subtitle = {
-                value: '',
-                type: 'text'
-            };
-            fields.pub_description = {
-                value: '',
-                type: 'text'
-            };
-            fields.pub_author = {
-                value: '',
-                type: 'text'
-            };
-            fields.pub_author_prefix = {
-                value: '',
-                type: 'text'
-            };
-            fields.pub_author_suffix = {
-                value: '',
-                type: 'text'
-            };
-            fields.pub_author_position = {
-                value: '',
-                type: 'text'
-            };
-            fields.pub_author_organization = {
-                value: '',
-                type: 'text'
-            };
-            fields.pub_author_complete = {
-                value: '',
-                type: 'text'
-            };
-            fields.pub_date = {
-                value: defaultDate,
-                type: 'text'
-            };
+            syncPublicationMetadataFieldsFromYaml({});
 
             console.log('📋 Default publication metadata initialized');
         }
@@ -10583,6 +10566,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // Make functions globally accessible
         window.loadPublicationMetadata = loadPublicationMetadata;
         window.initializeDefaultPublicationMetadata = initializeDefaultPublicationMetadata;
+        window.syncPublicationMetadataFieldsFromYaml = syncPublicationMetadataFieldsFromYaml;
 
         function
         let (varName, value) { // Runtime variable assignment - adds to fields object
