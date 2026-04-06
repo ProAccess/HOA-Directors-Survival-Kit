@@ -1091,7 +1091,8 @@
             docWindow_param.document.getElementById('genStatus').innerHTML = "Saving processed document...";
 
             const assn_ID = fields.assn_ID.value;
-            const output_filename = sel_pub_filename;
+            // Canonical output file name rule: folder name with underscores replaced by spaces, plus .md
+            const output_filename = `${(sel_pub_generated_folder || '').replace(/_/g, ' ')}.md`;
             // Use the pre-calculated folder name from pub_filename (no pub_id prefix)
             gen_doc_folder = `${sel_pub_generated_folder}/`;
             console.log("Generated doc folder set to: " + gen_doc_folder);
@@ -1104,16 +1105,29 @@
             // Now just save the processed main file (overwrite the copied template file with processed content)
             await saveToFile(assn_ID, gen_doc_folder + output_filename, textMarkup);
 
-            // Update file state variables
-            currentPath = gen_doc_folder;
-            currentFile = output_filename;
-            currentPathFile = gen_doc_folder + output_filename; // Set full path for saving
-            document.getElementById("showCurrentFile").innerHTML = currentFile;
+            // Remove temporary/auxiliary markdown files copied only for include/require processing.
+            // Keep only the canonical primary markdown file in the generated folder.
+            await cleanupGeneratedMarkdownFiles(assn_ID, gen_doc_folder, output_filename);
 
-            // Store in session storage for persistence
-            sessionStorage.setItem("currentPath", currentPath);
-            sessionStorage.setItem("currentFile", currentFile);
-            sessionStorage.setItem("currentPathFile", currentPathFile);
+            // Update file state variables and persist path for edit preview/image resolution.
+            // IMPORTANT: updateFileState writes localStorage used by getProjectFolderPath() in edit.php.
+            const fullGeneratedPath = gen_doc_folder + output_filename;
+            if (typeof updateFileState === 'function') {
+                updateFileState(gen_doc_folder, output_filename, fullGeneratedPath);
+            } else {
+                currentPath = gen_doc_folder;
+                currentFile = output_filename;
+                currentPathFile = fullGeneratedPath;
+                localStorage.setItem("currentPath", currentPath);
+                localStorage.setItem("currentFile", currentFile);
+                localStorage.setItem("currentPathFile", currentPathFile);
+            }
+            document.getElementById("showCurrentFile").innerHTML = output_filename;
+
+            // Keep sessionStorage in sync for legacy consumers that still read it
+            sessionStorage.setItem("currentPath", gen_doc_folder);
+            sessionStorage.setItem("currentFile", output_filename);
+            sessionStorage.setItem("currentPathFile", fullGeneratedPath);
 
             // Final status update
             if (genErrors.length === 0 && filesWithErrors.length === 0) {
@@ -1132,6 +1146,11 @@
 
                 // Use setTimeout to ensure editor is initialized before writing content
                 setTimeout(() => {
+                    try {
+                        if (theEditor && theEditor.settings) {
+                            theEditor.settings.imagePath = gen_doc_folder;
+                        }
+                    } catch (_e) {}
                     writeToEditor(textMarkup);
                     // IMPORTANT: Reset document changed flag AFTER editor content is loaded
                     // This prevents unnecessary duplicate saves during tab switching
@@ -1206,24 +1225,97 @@
     // No duplicate function needed here since edit.php provides the complete implementation
 
     // Function to save the generated doc content to a file on the server
-    function saveToFile(assn_ID, pathFile, content) {
+    async function saveToFile(assn_ID, pathFile, content) {
         const formData = new FormData();
         formData.append('action', 'saveAs');
         formData.append('assn_ID', assn_ID);
         formData.append('pathFile', pathFile);
         formData.append('content', content);
 
-        fetch("<?php echo $url_path_file_utils ?>", {
+        try {
+            const response = await fetch("<?php echo $url_path_file_utils ?>", {
                 method: 'POST',
                 body: formData
-            })
-            .then(response => response.text())
-            .then(data => {
-                console.log(data); // Log the response from the server
-            })
-            .catch(error => {
-                console.error('Error saving file:', error);
             });
+
+            const rawText = await response.text();
+            let parsed;
+            try {
+                parsed = JSON.parse(rawText);
+            } catch (_e) {
+                parsed = null;
+            }
+
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+            if (parsed && parsed.error) {
+                throw new Error(parsed.error);
+            }
+
+            console.log('Save successful:', parsed || rawText);
+        } catch (error) {
+            console.error('Error saving file:', error);
+            throw error;
+        }
+    }
+
+    // Keep only the primary markdown file in a generated document folder.
+    async function cleanupGeneratedMarkdownFiles(assn_ID, folderPath, keepFilename) {
+        try {
+            const listFormData = new FormData();
+            listFormData.append('action', 'getFileList');
+            listFormData.append('assn_ID', assn_ID);
+            listFormData.append('pathFile', folderPath);
+
+            const listResponse = await fetch("<?php echo $url_path_file_utils ?>", {
+                method: 'POST',
+                body: listFormData
+            });
+
+            if (!listResponse.ok) {
+                throw new Error(`Failed to list generated folder files (HTTP ${listResponse.status})`);
+            }
+
+            const listResult = await listResponse.json();
+            const files = Array.isArray(listResult.files) ? listResult.files : [];
+            const filesToDelete = files.filter(file => {
+                if (!file || file.isDir) return false;
+                const name = file.name || '';
+                return /\.md$/i.test(name) && name !== keepFilename;
+            });
+
+            if (!filesToDelete.length) {
+                return;
+            }
+
+            for (const file of filesToDelete) {
+                const deleteFormData = new FormData();
+                deleteFormData.append('action', 'deleteFile');
+                deleteFormData.append('assn_ID', assn_ID);
+                deleteFormData.append('pathFile', `${folderPath}${file.name}`);
+
+                const deleteResponse = await fetch("<?php echo $url_path_file_utils ?>", {
+                    method: 'POST',
+                    body: deleteFormData
+                });
+
+                if (!deleteResponse.ok) {
+                    console.warn(`Failed to delete auxiliary markdown file: ${file.name} (HTTP ${deleteResponse.status})`);
+                    continue;
+                }
+
+                const deleteResult = await deleteResponse.json();
+                if (deleteResult && deleteResult.error) {
+                    console.warn(`Failed to delete auxiliary markdown file: ${file.name} (${deleteResult.error})`);
+                }
+            }
+
+            console.log('Cleaned auxiliary markdown files, kept primary file:', keepFilename);
+        } catch (cleanupError) {
+            // Cleanup failure should not block successful document creation
+            console.warn('Post-generation markdown cleanup failed:', cleanupError);
+        }
     }
 </script>
 

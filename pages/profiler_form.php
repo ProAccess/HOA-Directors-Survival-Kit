@@ -1760,8 +1760,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         .normal-mode .progress-img.active {
             opacity: 1;
             transform: scale(1.08);
-            filter: drop-shadow(0 2px 8px rgba(0, 51, 102, 0.6)) brightness(1.15);
-            /* Active tab: larger scale, strong shadow, brighter */
+            filter: drop-shadow(0 2px 8px rgba(0, 51, 102, 0.6)) brightness(1.38) saturate(0.88);
+            /* Active tab: larger scale, strong shadow, two-steps lighter blue fill */
         }
 
         .normal-mode .progress-img.outline {
@@ -1775,8 +1775,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         .author-mode .progress-img.active {
             opacity: 1;
             transform: scale(1.08);
-            filter: hue-rotate(-170deg) saturate(1.2) brightness(1.2) drop-shadow(0 2px 8px rgba(139, 69, 19, 0.6));
-            /* Active tab: larger scale, strong shadow, brighter, color-shifted */
+            filter: hue-rotate(-170deg) saturate(1.02) brightness(1.42) drop-shadow(0 2px 8px rgba(139, 69, 19, 0.6));
+            /* Active tab: larger scale, strong shadow, two-steps lighter author-mode fill */
         }
 
         .author-mode .progress-img.outline {

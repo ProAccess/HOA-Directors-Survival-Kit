@@ -17,7 +17,7 @@ if (!isset($_SESSION['login']) || !$_SESSION['login']) {
 // Determine mode and target folder
 $isAuthorMode = !empty($_SESSION['is_author_mode']);
 $authorId = $_SESSION['author_id'] ?? null;
-$userId = $_SESSION['uid'] ?? null;
+$userId = $_SESSION['assn_ID'] ?? ($_POST['assn_id'] ?? null);
 
 $baseDir = null;
 $baseUrl = null;

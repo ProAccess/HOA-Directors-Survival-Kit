@@ -23,7 +23,7 @@ if (!class_exists('Imagick')) {
 // Session context
 $isAuthorMode = !empty($_SESSION['is_author_mode']);
 $authorId = $_SESSION['author_id'] ?? null;
-$userId = $_SESSION['uid'] ?? null;
+$userId = $_SESSION['assn_ID'] ?? null;
 $authorIdInt = $authorId !== null ? (int) $authorId : null;
 $canWriteGlobal = $isAuthorMode && $authorIdInt !== null && $authorIdInt > 0 && $authorIdInt < 10;
 
@@ -33,6 +33,13 @@ if (!is_array($payload)) {
     http_response_code(400);
     echo json_encode(['success' => false, 'error' => 'Invalid JSON payload']);
     exit;
+}
+
+// In normal mode, prefer explicit assn_id from the request so output context does not depend
+// on session restoration timing. Author mode continues to use author_id.
+$payloadAssnId = $payload['assn_id'] ?? null;
+if (!$isAuthorMode && !empty($payloadAssnId)) {
+    $userId = $payloadAssnId;
 }
 
 $templateSource = $payload['template_source'] ?? null; // shared|author|user
@@ -47,7 +54,6 @@ $exportFormat = strtolower($payload['export_format'] ?? 'png-24');
 $exportQuality = isset($payload['export_quality']) ? (float) $payload['export_quality'] : null;
 $photoPathPayload = $payload['photo_path'] ?? null;
 $photoHrefPayload = $payload['photo_href'] ?? null;
-error_log('[compose_cover photo] payload photo_path=' . ($photoPathPayload ?? '') . ' photo_href=' . ($photoHrefPayload ?? ''));
 
 // Normalize export quality for JPEG presets
 if ($exportQuality === null) {
@@ -87,9 +93,6 @@ $templatePath = null;
 // Track which SVG should be used for vector-preserving PDF export (prefer localized temp when merged)
 $pdfSvgSourcePath = null;
 
-// Track which SVG should be used for vector-preserving PDF export (prefer localized temp when merged)
-$pdfSvgSourcePath = null;
-
 // Track background photo so we can copy it into the publication images-md folder and use a served URL
 $bgPhotoPathOrUrl = null;
 foreach ($elements as $el) {
@@ -102,50 +105,49 @@ foreach ($elements as $el) {
 if (!$bgPhotoPathOrUrl) {
     $bgPhotoPathOrUrl = $photoPathPayload ?: $photoHrefPayload;
 }
-error_log('[compose_cover photo] bgPhotoPathOrUrl=' . ($bgPhotoPathOrUrl ?? '')); 
 
 if ($mergedSvg) {
     // Use localized hrefs for rasterization, but preserve the original merged SVG for saving back to disk later
     $mergedSvgForRaster = localize_svg_image_hrefs($mergedSvg, function ($href) use (
-            $isAuthorMode,
-            $authorId,
-            $userId,
-            $url_base,
-            $authorfiles_segment,
-            $userfiles_segment,
-            $path_authorfiles,
-            $path_userfiles,
-            $path_gendocs_abs,
-            $path_cover_templates_global,
-            $url_cover_templates_global,
-            $bgPhotoPathOrUrl,
-            $outputDir,
-            $outputUrlBase
-        ) {
-            static $materializedPath = null;
-            static $materializedUrl = null;
-            static $materializedRel = null;
+        $isAuthorMode,
+        $authorId,
+        $userId,
+        $url_base,
+        $authorfiles_segment,
+        $userfiles_segment,
+        $path_authorfiles,
+        $path_userfiles,
+        $path_gendocs_abs,
+        $path_cover_templates_global,
+        $url_cover_templates_global,
+        $bgPhotoPathOrUrl,
+        $outputDir,
+        $outputUrlBase
+    ) {
+        static $materializedPath = null;
+        static $materializedUrl = null;
+        static $materializedRel = null;
 
-            // If this href matches the background photo, materialize it into images-md and use that path
-            $matchesBg = false;
-            if ($bgPhotoPathOrUrl) {
-                $cleanHref = $href;
-                $cleanBg = $bgPhotoPathOrUrl;
-                // Normalize to compare without cache-busters
-                $cleanHref = preg_replace('/[?#].*/', '', $cleanHref);
-                $cleanBg = preg_replace('/[?#].*/', '', $cleanBg);
-                $matchesBg = ($cleanHref === $cleanBg) || (basename($cleanHref) === basename($cleanBg));
+        // If this href matches the background photo, materialize it into images-md and use that path
+        $matchesBg = false;
+        if ($bgPhotoPathOrUrl) {
+            $cleanHref = $href;
+            $cleanBg = $bgPhotoPathOrUrl;
+            // Normalize to compare without cache-busters
+            $cleanHref = preg_replace('/[?#].*/', '', $cleanHref);
+            $cleanBg = preg_replace('/[?#].*/', '', $cleanBg);
+            $matchesBg = ($cleanHref === $cleanBg) || (basename($cleanHref) === basename($cleanBg));
+        }
+
+        if ($matchesBg && $outputDir && $outputUrlBase) {
+            if ($materializedPath === null && $materializedUrl === null) {
+                [$materializedPath, $materializedUrl, $materializedRel] = materialize_cover_photo($bgPhotoPathOrUrl, $outputDir, $outputUrlBase);
             }
+            if ($materializedPath) return $materializedPath;
+        }
 
-            if ($matchesBg && $outputDir && $outputUrlBase) {
-                if ($materializedPath === null && $materializedUrl === null) {
-                    [$materializedPath, $materializedUrl, $materializedRel] = materialize_cover_photo($bgPhotoPathOrUrl, $outputDir, $outputUrlBase);
-                }
-                if ($materializedPath) return $materializedPath;
-            }
-
-            return resolve_local_image($href, $isAuthorMode, $authorId, $userId, $url_base, $authorfiles_segment, $userfiles_segment, $path_authorfiles, $path_userfiles, $path_gendocs_abs, $path_cover_templates_global, $url_cover_templates_global);
-        });
+        return resolve_local_image($href, $isAuthorMode, $authorId, $userId, $url_base, $authorfiles_segment, $userfiles_segment, $path_authorfiles, $path_userfiles, $path_gendocs_abs, $path_cover_templates_global, $url_cover_templates_global);
+    });
 
     $tmpSvg = tempnam(sys_get_temp_dir(), 'cover_merged_') . '.svg';
     file_put_contents($tmpSvg, $mergedSvgForRaster);
@@ -220,14 +222,14 @@ $safePub = $publication ? basename($publication) : null;
 
 if ($safePub && $isAuthorMode && $authorId) {
     $coverDir = rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/' . $templates_area_segment . $safePub . '/cover/';
-    $coverUrlBase = $url_base . $authorfiles_segment . $authorId . '/' . $templates_area_segment . $safePub . '/cover/';
+    $coverUrlBase = $url_base . $authorfiles_segment . $authorId . '/' . $templates_area_segment . rawurlencode($safePub) . '/cover/';
     $outputDir = rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/' . $templates_area_segment . $safePub . '/images-md/';
-    $outputUrlBase = $url_base . $authorfiles_segment . $authorId . '/' . $templates_area_segment . $safePub . '/images-md/';
+    $outputUrlBase = $url_base . $authorfiles_segment . $authorId . '/' . $templates_area_segment . rawurlencode($safePub) . '/images-md/';
 } elseif ($safePub && !$isAuthorMode && $userId) {
     $coverDir = rtrim($path_userfiles, '/\\') . '/' . $userId . '/' . $documents_area_segment . $safePub . '/cover/';
-    $coverUrlBase = $url_base . $userfiles_segment . $userId . '/' . $documents_area_segment . $safePub . '/cover/';
+    $coverUrlBase = $url_base . $userfiles_segment . $userId . '/' . $documents_area_segment . rawurlencode($safePub) . '/cover/';
     $outputDir = rtrim($path_userfiles, '/\\') . '/' . $userId . '/' . $documents_area_segment . $safePub . '/images-md/';
-    $outputUrlBase = $url_base . $userfiles_segment . $userId . '/' . $documents_area_segment . $safePub . '/images-md/';
+    $outputUrlBase = $url_base . $userfiles_segment . $userId . '/' . $documents_area_segment . rawurlencode($safePub) . '/images-md/';
 }
 
 // Fallback to legacy root images-md if publication not provided or resolution failed
@@ -361,7 +363,6 @@ function resolve_font_path($font)
             return $c;
         }
     }
-    error_log('[compose_cover] font not found, requested=' . ($font ?: 'null') . ' norm=' . ($norm ?: '')); // helps diagnose missing fonts on host
     return null;
 }
 
@@ -537,8 +538,6 @@ function materialize_cover_photo($pathOrUrl, $outputDir, $outputUrlBase)
     $destUrl = $outputUrlBase . rawurlencode($baseName);
     $destRel = null;
 
-    error_log("[compose_cover photo] start baseName={$baseName} pathOrUrl={$pathOrUrl} destPath={$destPath}");
-
     // Derive relative path under docs_factory for YAML storage
     if (!empty($GLOBALS['path_authorfiles']) && !empty($GLOBALS['path_userfiles'])) {
         $rootAuth = rtrim($GLOBALS['path_authorfiles'], '/\\') . '/';
@@ -552,7 +551,6 @@ function materialize_cover_photo($pathOrUrl, $outputDir, $outputUrlBase)
 
     // If already present, just use it
     if (is_file($destPath) && filesize($destPath) > 0) {
-        error_log("[compose_cover photo] exists destPath={$destPath}");
         return [$destPath, $destUrl, $destRel];
     }
 
@@ -584,12 +582,9 @@ function materialize_cover_photo($pathOrUrl, $outputDir, $outputUrlBase)
     }
 
     if ($srcPath && is_file($srcPath)) {
-        error_log("[compose_cover photo] resolved srcPath={$srcPath}");
         if (@copy($srcPath, $destPath)) {
-            error_log("[compose_cover photo] copied srcPath -> destPath");
             return [$destPath, $destUrl, $destRel];
         }
-        error_log("[compose_cover photo] copy failed srcPath={$srcPath} destPath={$destPath}");
     }
 
     // As a fallback, download to temp then copy
@@ -601,22 +596,54 @@ function materialize_cover_photo($pathOrUrl, $outputDir, $outputUrlBase)
                 'verify_peer_name' => false
             ]
         ]);
-        error_log("[compose_cover photo] download attempt {$pathOrUrl} -> {$tmp}");
         $data = @file_get_contents($pathOrUrl, false, $ctx);
         if ($data !== false && $data !== '') {
             file_put_contents($tmp, $data);
             if (@copy($tmp, $destPath)) {
                 @unlink($tmp);
-                error_log("[compose_cover photo] downloaded and copied to destPath={$destPath}");
                 return [$destPath, $destUrl, $destRel];
             }
             @unlink($tmp);
         }
-        error_log("[compose_cover photo] download copy failed destPath={$destPath}");
         @unlink($tmp);
     }
 
     return [null, null, null];
+}
+
+// Helper: build a filesystem-relative href from one directory to a file path (for SVG image href)
+function build_relative_href($fromDir, $toPath)
+{
+    if (!$fromDir || !$toPath) return null;
+    $fromReal = realpath($fromDir);
+    $toReal = realpath($toPath);
+    if (!$fromReal || !$toReal) return null;
+
+    $fromNorm = str_replace('\\', '/', rtrim($fromReal, '/'));
+    $toNorm = str_replace('\\', '/', $toReal);
+
+    $fromParts = explode('/', ltrim($fromNorm, '/'));
+    $toParts = explode('/', ltrim($toNorm, '/'));
+
+    // If on Windows with different drive roots, don't attempt relative path
+    if (
+        isset($fromParts[0], $toParts[0]) &&
+        preg_match('/^[A-Za-z]:$/', $fromParts[0]) &&
+        strcasecmp($fromParts[0], $toParts[0]) !== 0
+    ) {
+        return null;
+    }
+
+    while (!empty($fromParts) && !empty($toParts) && $fromParts[0] === $toParts[0]) {
+        array_shift($fromParts);
+        array_shift($toParts);
+    }
+
+    $up = array_fill(0, count($fromParts), '..');
+    $relParts = array_merge($up, $toParts);
+    $rel = implode('/', $relParts);
+
+    return $rel !== '' ? $rel : basename($toNorm);
 }
 
 try {
@@ -632,7 +659,6 @@ try {
     $imagickVersion = Imagick::getVersion();
     $svgFormats = Imagick::queryFormats('SVG');
     $pdfFormats = Imagick::queryFormats('PDF');
-    error_log('[compose_cover] delegates svg=' . json_encode(array_slice($svgFormats, 0, 5)) . ' pdf=' . json_encode(array_slice($pdfFormats, 0, 5)) . ' ver=' . ($imagickVersion['versionString'] ?? 'unknown'));
     if ($templateExt === 'svg' && empty($svgFormats)) {
         throw new Exception('Imagick is missing an SVG delegate (install librsvg/inkscape or enable svg policy).');
     }
@@ -641,8 +667,6 @@ try {
     }
 
     // Load template at high resolution to preserve detail before scaling to the target canvas
-    error_log('[compose_cover] start read: path=' . $templatePath . ' ext=' . $templateExt . ' size=' . (is_file($templatePath) ? filesize($templatePath) : 0) . ' readPpi=' . $readPpi . ' ppi=' . $ppi);
-
     // If SVG, try direct rsvg-convert first to avoid ImageMagick delegate issues
     $img = null;
     if ($templateExt === 'svg') {
@@ -669,13 +693,11 @@ try {
             $out = [];
             @exec($cmd, $out, $ret);
             $fs = (is_file($tmpSvgPng) ? filesize($tmpSvgPng) : 0);
-            error_log('[compose_cover] svg direct rsvg exit=' . $ret . ' size=' . $fs . ' cmd=' . $cmd);
             if ($ret === 0 && $fs > 0) {
                 try {
                     $img = new Imagick($tmpSvgPng);
                     @unlink($tmpSvgPng);
                 } catch (Exception $rsvgLoadEx) {
-                    error_log('[compose_cover] svg direct rsvg load failed: ' . $rsvgLoadEx->getMessage());
                     @unlink($tmpSvgPng);
                     $img = null;
                 }
@@ -702,7 +724,6 @@ try {
                 $img->readImageBlob($svgBlob);
             }
         } catch (Exception $readEx) {
-            error_log('[compose_cover] readImage failed: ' . $readEx->getMessage());
             throw $readEx;
         }
     }
@@ -718,9 +739,7 @@ try {
         $geomH = $img->getImageHeight();
         $format = $img->getImageFormat() ?: 'unknown';
     } catch (Exception $geomEx) {
-        error_log('[compose_cover] geom probe failed: ' . $geomEx->getMessage());
     }
-    error_log('[compose_cover] post-read frames=' . $frames . ' format=' . $format . ' geom=' . $geomW . 'x' . $geomH);
 
     if ($frames < 1 || $geomW < 1 || $geomH < 1) {
         // Attempt an external rasterization fallback via rsvg-convert if available
@@ -741,12 +760,10 @@ try {
             $tmpPng = tempnam(sys_get_temp_dir(), 'cover_svg_') . '.png';
             // rsvg-convert uses dpi switches; scale to readPpi, we will later resize to target 600ppi letter
             $cmd = escapeshellcmd($rsvgBin) . ' --dpi-x ' . escapeshellarg((string)$readPpi) . ' --dpi-y ' . escapeshellarg((string)$readPpi) . ' -f png -o ' . escapeshellarg($tmpPng) . ' ' . escapeshellarg($templatePath);
-            error_log('[compose_cover] fallback rsvg cmd: ' . $cmd);
             $ret = 0;
             $out = [];
             @exec($cmd, $out, $ret);
             $fs = (is_file($tmpPng) ? filesize($tmpPng) : 0);
-            error_log('[compose_cover] fallback rsvg exit=' . $ret . ' size=' . $fs);
             if ($ret === 0 && $fs > 0) {
                 $img = new Imagick();
                 $img->readImage($tmpPng);
@@ -757,12 +774,10 @@ try {
                     $geomH = $img->getImageHeight();
                     $format = $img->getImageFormat() ?: 'unknown';
                 } catch (Exception $fallbackGeomEx) {
-                    error_log('[compose_cover] fallback geom probe failed: ' . $fallbackGeomEx->getMessage());
                     $frames = 0;
                     $geomW = 0;
                     $geomH = 0;
                 }
-                error_log('[compose_cover] fallback read frames=' . $frames . ' format=' . $format . ' geom=' . $geomW . 'x' . $geomH);
             } else {
                 @unlink($tmpPng);
             }
@@ -1032,9 +1047,16 @@ try {
         exit;
     }
 
-    error_log('[compose_cover] write start format=' . $img->getImageFormat() . ' quality=' . ($exportQuality !== null ? $exportQuality : 'null') . ' out=' . $outPath . ' export_format=' . $exportFormat);
     $img->writeImage($outPath);
-    error_log('[compose_cover] wrote bitmap ' . $outPath . ' (' . $imgWidth . 'x' . $imgHeight . ')');
+
+    // Resolve/materialize background photo before persisting merged SVG so href replacement
+    // can use a stable doc-local served URL/path.
+    $photoServedUrl = null;
+    $photoLocalPath = null;
+    $photoRelativePath = null;
+    if ($bgPhotoPathOrUrl && $outputDir && $outputUrlBase) {
+        [$photoLocalPath, $photoServedUrl, $photoRelativePath] = materialize_cover_photo($bgPhotoPathOrUrl, $outputDir, $outputUrlBase);
+    }
     $svgUrl = null;
     $svgPath = null;
     // Persist merged SVG alongside the bitmap when an SVG payload is provided
@@ -1044,8 +1066,21 @@ try {
         $svgUrlBaseFinal = $coverUrlBase ?: $outputUrlBase;
         $svgPathCandidate = rtrim($svgDir, '/\\') . '/' . $svgName;
         $finalSvg = $mergedSvg;
-        // Normalize background href in saved SVG to a relative doc-local path (avoid double-prefix on reload)
-        $replacementHref = $photoRelativePath ?: $photoLocalPath ?: $bgPhotoPathOrUrl;
+        // Normalize background href in saved SVG to a path relative to the saved SVG file location.
+        // This keeps background resolution portable and mode-agnostic.
+        $replacementHrefForSearch = $photoRelativePath ?: $photoLocalPath ?: $bgPhotoPathOrUrl;
+        $replacementHref = build_relative_href($svgDir, $photoLocalPath);
+        if (!$replacementHref && $photoLocalPath && $svgDir) {
+            // Common case fallback when both are under publication folders
+            $replacementHref = '../images-md/' . basename($photoLocalPath);
+        }
+        if (!$replacementHref) {
+            $replacementHref = $photoServedUrl ?: ($photoRelativePath ? ($url_base . ltrim($photoRelativePath, '/')) : null);
+        }
+        if (!$replacementHref) {
+            $replacementHref = $replacementHrefForSearch;
+        }
+
         if ($replacementHref) {
             // Replace any occurrence of the served URL variants
             if ($photoServedUrl) {
@@ -1054,12 +1089,7 @@ try {
             // Replace file_functions served URLs with the direct served href
             $servedBase = $url_base . $utilities_segment . 'file_functions.php';
             if (strpos($finalSvg, $servedBase) !== false) {
-                $encodedPath = $replacementHref ? rawurlencode($replacementHref) : '';
                 $patterns = [];
-                if ($encodedPath) {
-                    $patterns[] = '~' . preg_quote($servedBase, '~') . '\?action=getFile&assn_ID=[^&]+&path=' . preg_quote($encodedPath, '~') . '~';
-                    $patterns[] = '~' . preg_quote($servedBase, '~') . '\?action=getFile&amp;assn_ID=[^&]+&amp;path=' . preg_quote($encodedPath, '~') . '~';
-                }
                 // Fallback: any file_functions getFile with path param
                 $patterns[] = '~' . preg_quote($servedBase, '~') . '\?action=getFile&assn_ID=[^&]+&path=[^"\'> ]+~';
                 $patterns[] = '~' . preg_quote($servedBase, '~') . '\?action=getFile&amp;assn_ID=[^&]+&amp;path=[^"\'> ]+~';
@@ -1074,9 +1104,11 @@ try {
             if ($bgPhotoPathOrUrl) {
                 $finalSvg = str_replace($bgPhotoPathOrUrl, $replacementHref, $finalSvg);
             }
+            if ($replacementHrefForSearch && $replacementHrefForSearch !== $photoRelativePath) {
+                $finalSvg = str_replace($replacementHrefForSearch, $replacementHref, $finalSvg);
+            }
         }
         $written = file_put_contents($svgPathCandidate, $finalSvg);
-        error_log('[compose_cover] write mergedSvg ' . $svgPathCandidate . ' bytes=' . ($written !== false ? $written : 'false'));
         if ($written !== false) {
             $svgPath = $svgPathCandidate;
             $svgUrl = $svgUrlBaseFinal . rawurlencode($svgName);
@@ -1090,17 +1122,53 @@ try {
     $pdfUrlBase = $coverUrlBase ?: $outputUrlBase;
 
     $rsvgBin = find_rsvg_convert();
-    $pdfSourceForVector = $pdfSvgSourcePath ?: $svgPath;
+    // Prefer the final saved SVG in /cover/ so PDF generation uses the same resolved hrefs as downloads.
+    $pdfSourceForVector = $svgPath ?: $pdfSvgSourcePath;
+    $pdfTempLocalizedSvg = null;
+    if ($pdfSourceForVector && is_file($pdfSourceForVector) && strtolower(pathinfo($pdfSourceForVector, PATHINFO_EXTENSION)) === 'svg') {
+        $svgSrcRaw = @file_get_contents($pdfSourceForVector);
+        if ($svgSrcRaw !== false && $svgSrcRaw !== '') {
+            $svgSrcDir = dirname($pdfSourceForVector);
+            $svgLocalizedForPdf = localize_svg_image_hrefs($svgSrcRaw, function ($href) use (
+                $svgSrcDir,
+                $isAuthorMode,
+                $authorId,
+                $userId,
+                $url_base,
+                $authorfiles_segment,
+                $userfiles_segment,
+                $path_authorfiles,
+                $path_userfiles,
+                $path_gendocs_abs,
+                $path_cover_templates_global,
+                $url_cover_templates_global
+            ) {
+                if (!$href || stripos($href, 'data:') === 0) return null;
+                $localCandidate = realpath(rtrim($svgSrcDir, '/\\') . '/' . ltrim($href, '/'));
+                if ($localCandidate && is_file($localCandidate)) {
+                    return $localCandidate;
+                }
+                return resolve_local_image($href, $isAuthorMode, $authorId, $userId, $url_base, $authorfiles_segment, $userfiles_segment, $path_authorfiles, $path_userfiles, $path_gendocs_abs, $path_cover_templates_global, $url_cover_templates_global);
+            });
+
+            if ($svgLocalizedForPdf && $svgLocalizedForPdf !== $svgSrcRaw) {
+                $pdfTempLocalizedSvg = tempnam(sys_get_temp_dir(), 'cover_pdf_svg_') . '.svg';
+                @file_put_contents($pdfTempLocalizedSvg, $svgLocalizedForPdf);
+                if (is_file($pdfTempLocalizedSvg) && filesize($pdfTempLocalizedSvg) > 0) {
+                    $pdfSourceForVector = $pdfTempLocalizedSvg;
+                }
+            }
+        }
+    }
+
     if ($pdfSourceForVector && $rsvgBin) {
         $pdfCandidate = rtrim($pdfDir, '/\\') . '/' . $pdfName;
         // Force letter page size (612x792 pt) so the cover fills the page without margin shrink
         $cmd = escapeshellcmd($rsvgBin) . ' -f pdf --width 612 --height 792 -o ' . escapeshellarg($pdfCandidate) . ' ' . escapeshellarg($pdfSourceForVector);
-        error_log('[compose_cover] rsvg pdf cmd: ' . $cmd);
         $ret = 0;
         $out = [];
         @exec($cmd, $out, $ret);
         $fs = (is_file($pdfCandidate) ? filesize($pdfCandidate) : 0);
-        error_log('[compose_cover] rsvg pdf exit=' . $ret . ' size=' . $fs);
         if ($ret === 0 && $fs > 0) {
             // Normalize page box to letter via Ghostscript and fit to page (allows scaling to fill)
             $gsBin = find_ghostscript();
@@ -1114,11 +1182,9 @@ try {
                     . ' -sPAPERSIZE=letter'
                     . ' -o ' . escapeshellarg($gsOut)
                     . ' ' . escapeshellarg($pdfCandidate);
-                error_log('[compose_cover] gs letter cmd: ' . $gsCmd);
                 $gsRet = 0;
                 $gsOutArr = [];
                 @exec($gsCmd . ' 2>&1', $gsOutArr, $gsRet);
-                error_log('[compose_cover] gs letter exit=' . $gsRet . ' log=' . implode(' | ', $gsOutArr));
                 if ($gsRet === 0 && is_file($gsOut) && filesize($gsOut) > 0) {
                     @rename($gsOut, $pdfCandidate);
                 } else {
@@ -1129,6 +1195,9 @@ try {
             $pdfPath = $pdfCandidate;
             $pdfUrl = $pdfUrlBase . rawurlencode(basename($pdfCandidate));
         }
+    }
+    if ($pdfTempLocalizedSvg && is_file($pdfTempLocalizedSvg)) {
+        @unlink($pdfTempLocalizedSvg);
     }
 
     // Fallback: raster PDF from the bitmap if vector render failed
@@ -1147,23 +1216,12 @@ try {
                 $pdfUrl = $pdfUrlBase . rawurlencode(basename($pdfCandidate));
             }
         } catch (Exception $pdfEx) {
-            error_log('[compose_cover] bitmap->pdf fallback failed: ' . $pdfEx->getMessage());
+            // Ignore PDF fallback failures; caller can still use bitmap outputs.
         }
     }
 
     $img->clear();
     $img->destroy();
-
-    // If we materialized a background photo, expose its served URL and path for YAML persistence
-    $photoServedUrl = null;
-    $photoLocalPath = null;
-    $photoRelativePath = null;
-    if ($bgPhotoPathOrUrl && $outputDir && $outputUrlBase) {
-        // Ensure the background image is copied to images-md even if the href comparison above missed it
-        [$photoLocalPath, $photoServedUrl, $photoRelativePath] = materialize_cover_photo($bgPhotoPathOrUrl, $outputDir, $outputUrlBase);
-    }
-
-    error_log('[compose_cover photo] resolved bg=' . ($bgPhotoPathOrUrl ?? '') . ' local=' . ($photoLocalPath ?? '') . ' rel=' . ($photoRelativePath ?? ''));
 
     echo json_encode([
         'success' => true,

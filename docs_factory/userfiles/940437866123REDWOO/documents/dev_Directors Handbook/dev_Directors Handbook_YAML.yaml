@@ -89,14 +89,38 @@ author_position: ''
 author_organization: ''
 author_complete: ''
 toc_separate: false
-toc_float:
-  collapsed: false
-  smooth_scroll: true
+toc_float: true
 number_sections: false
 preferred_format: pdf
 author_byline: ''
-accent_color: ''
-cover_template: ''
-cover: {}
+accent_color: '#5cac34'
+cover_template: https://proaccess:8890/docs_factory/userfiles/940437866123REDWOO/documents/dev_Directors%20Handbook/cover/cover-example-1.svg
+cover:
+  output_svg: https://proaccess:8890/docs_factory/userfiles/940437866123REDWOO/documents/dev_Directors%20Handbook/cover/cover-example-1.svg
+  template: cover-example-1.svg
+  template_source: user
+  output_jpg: https://proaccess:8890/docs_factory/userfiles/940437866123REDWOO/documents/dev_Directors%20Handbook/cover/cover-example-1.jpg
+  output_pdf: https://proaccess:8890/docs_factory/userfiles/940437866123REDWOO/documents/dev_Directors%20Handbook/cover/cover-example-1.pdf
+  photo_href: https://proaccess:8890/docs_factory/userfiles/940437866123REDWOO/documents/dev_Directors%20Handbook/images-md/meadow.jpg
+  photo_path: dev_Directors Handbook/images-md/meadow.jpg
+  output_png: https://proaccess:8890/docs_factory/userfiles/940437866123REDWOO/dev_Directors Handbook/cover/cover-example-1.jpg
+  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/userfiles/940437866123REDWOO/documents/dev_Directors Handbook/cover/cover-example-1.jpg
+  export_format: jpeg-high
+  export_quality: 0.9
+  author_omit_byline_permission: false
+  photo_local_path: docs_factory/userfiles/940437866123REDWOO/documents/dev_Directors Handbook/images-md/meadow.jpg
+  photo_id: photo-1
+author_omit_byline_permission: false
+cover_enabled: true
+byline: ''
+accent_palette:
+  accent-darkest: '#294d17'
+  accent-darker: '#448026'
+  accent-dark: '#5fb336'
+  accent-medium: '#6dcc3d'
+  accent: '#5cac34'
+  accent-light: '#99e673'
+  accent-lighter: '#d2f2c2'
+  accent-lightest: '#eeffe6'
 
 ---

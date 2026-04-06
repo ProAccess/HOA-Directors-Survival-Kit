@@ -1,8 +1,8 @@
 <?php
 // Site globals used to set up the site and provide security.
 $app_version = "1.0.0"; // Version of the site
-$debug = true;   // Detailed technical debugging (Developer Mode)
-$verbose = true; // User-friendly status messages
+$debug = false;   // Detailed technical debugging (Developer Mode)
+$verbose = false; // User-friendly status messages
 $site_name = "Directors' Survival Kit"; // Name of site
 define('OUR_AUTHOR_ID', '1');  // Our own author ID for published templates
 $service_email = "service@proaccess.com"; // Service email
@@ -296,7 +296,7 @@ $publish_config = [
     'cleanup_config' => [
         'temp_file_max_age' => 60 * 2,        // 2 minutes for temp files
         'test_debug_file_max_age' => 60 * 30, // 30 minutes for test/debug files
-        'auto_cleanup_enabled' => false,     // Enable automatic cleanup
+        'auto_cleanup_enabled' => true,     // Enable automatic cleanup
         'cleanup_on_session_end' => true,   // Clean up when user session ends
         'preserve_debug_files' => true,     // Keep temp files when $debug = true
         'exclude_folders' => [              // Folders to NEVER clean (preserve final state)

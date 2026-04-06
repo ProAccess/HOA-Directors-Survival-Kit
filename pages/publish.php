@@ -161,14 +161,26 @@
         }
     }
 
+    function canonicalCoverAssetKey(url) {
+        if (!url) return '';
+        try {
+            // normalizeCoverAssetUrl() may add proper encoding and served-path normalization
+            const normalized = normalizeCoverAssetUrl(url) || url;
+            return new URL(normalized, window.location.origin).toString();
+        } catch (_e) {
+            return String(url).replace(/\s/g, '%20');
+        }
+    }
+
     function rememberCoverAssetExistence(url, exists) {
         if (!url) return;
-        coverAssetExistenceCache.set(url, !!exists);
+        coverAssetExistenceCache.set(canonicalCoverAssetKey(url), !!exists);
     }
 
     function cachedCoverAssetExists(url) {
         if (!url) return false;
-        return coverAssetExistenceCache.has(url) ? coverAssetExistenceCache.get(url) : false;
+        const key = canonicalCoverAssetKey(url);
+        return coverAssetExistenceCache.has(key) ? coverAssetExistenceCache.get(key) : false;
     }
 
     function expectedMimeForUrl(url) {
@@ -193,10 +205,14 @@
 
     async function verifyCoverAsset(url) {
         if (!url) return false;
-        if (coverAssetExistenceCache.has(url)) return coverAssetExistenceCache.get(url);
+        const cacheKey = canonicalCoverAssetKey(url);
+        if (coverAssetExistenceCache.has(cacheKey)) return coverAssetExistenceCache.get(cacheKey);
+        const probeUrl = toCoverDownloadUrl(url);
         let ok = false;
-        const expect = expectedMimeForUrl(url);
-        const isFileUtils = /file_functions\.php\?action=getFile/i.test(url);
+        const expect = expectedMimeForUrl(probeUrl);
+        const isFileUtils = /file_functions\.php\?action=getFile/i.test(probeUrl);
+        let status = null;
+        let contentType = '';
         const mimeMatches = (resp) => {
             if (!resp) return false;
             const ct = (resp.headers?.get('content-type') || '').toLowerCase();
@@ -214,56 +230,69 @@
         };
         try {
             logCoverDebug('verifyCoverAsset start', {
-                url
+                url,
+                probeUrl
             });
             if (isFileUtils) {
-                const alt = await fetch(url, {
+                const alt = await fetch(probeUrl, {
                     method: 'GET',
                     credentials: 'same-origin',
                     headers: {
                         Range: 'bytes=0-0'
                     }
                 });
+                status = alt?.status ?? null;
+                contentType = alt?.headers?.get('content-type') || '';
                 ok = !!alt?.ok && mimeMatches(alt);
                 if (!ok && alt?.ok && !expect) {
                     // If server omits content-type but returned 200, accept
                     ok = true;
                 }
                 if (!ok) {
-                    const resp = await fetch(url, {
+                    const resp = await fetch(probeUrl, {
                         method: 'HEAD',
                         credentials: 'same-origin'
                     });
+                    status = resp?.status ?? null;
+                    contentType = resp?.headers?.get('content-type') || '';
                     ok = !!resp?.ok && mimeMatches(resp);
                 }
             } else {
-                const resp = await fetch(url, {
+                const resp = await fetch(probeUrl, {
                     method: 'HEAD',
                     credentials: 'same-origin'
                 });
+                status = resp?.status ?? null;
+                contentType = resp?.headers?.get('content-type') || '';
                 ok = !!resp?.ok && mimeMatches(resp);
                 if (!ok && resp?.status === 405) {
-                    const alt = await fetch(url, {
+                    const alt = await fetch(probeUrl, {
                         method: 'GET',
                         credentials: 'same-origin',
                         headers: {
                             Range: 'bytes=0-0'
                         }
                     });
+                    status = alt?.status ?? null;
+                    contentType = alt?.headers?.get('content-type') || '';
                     ok = !!alt?.ok && mimeMatches(alt);
                 }
             }
             logCoverDebug('verifyCoverAsset result', {
                 url,
+                probeUrl,
                 ok,
-                status: resp?.status,
+                status,
                 expect,
-                contentType: resp?.headers?.get('content-type') || ''
+                contentType
             });
         } catch (_err) {
             ok = false;
         }
         rememberCoverAssetExistence(url, ok);
+        if (probeUrl && probeUrl !== url) {
+            rememberCoverAssetExistence(probeUrl, ok);
+        }
         updateCoverDownloadButtons();
         return ok;
     }
@@ -315,8 +344,19 @@
         try {
             const parsed = new URL(u, window.location.origin);
             const path = parsed.pathname || '';
-            // Already a direct authorfiles/userfiles URL: keep it
-            if (path.includes('/authorfiles/') || path.includes('/userfiles/')) {
+            // Keep author template paths as-is
+            if (path.includes('/authorfiles/')) {
+                return parsed.toString();
+            }
+            // For normal mode, auto-correct legacy/malformed userfiles URLs missing /documents/
+            if (path.includes('/userfiles/')) {
+                const fixedPath = path.replace(
+                    /\/docs_factory\/userfiles\/([^/]+)\/(?!documents\/)(.+)$/i,
+                    '/docs_factory/userfiles/$1/documents/$2'
+                );
+                if (fixedPath !== path) {
+                    parsed.pathname = fixedPath;
+                }
                 return parsed.toString();
             }
             // Absolute filesystem path pointing into docs_factory author/user files: strip to relative
@@ -336,25 +376,42 @@
         } catch (_e) {}
         // Relative doc cover path: convert to direct author/user files URL to avoid file_utils 404
         if (/\bcover\//i.test(u) && !/authorfiles\//i.test(u) && !/userfiles\//i.test(u)) {
-            const userId = COVER_IS_AUTHOR_MODE ? (COVER_SESSION_AUTHOR_ID || '') : (COVER_SESSION_USER_ID || '');
-            const base = COVER_IS_AUTHOR_MODE ? 'authorfiles' : 'userfiles';
+            const ctx = getCoverRuntimeContext();
+            const userId = ctx.fileUserId;
+            const base = ctx.isAuthorMode ? 'authorfiles' : 'userfiles';
             if (userId) {
                 const rel = u.replace(/^\/+/, '');
-                return `${window.location.origin}/docs_factory/${base}/${userId}/${rel}`;
+                if (ctx.isAuthorMode) {
+                    return `${window.location.origin}/docs_factory/${base}/${userId}/${rel}`;
+                }
+                return `${window.location.origin}/docs_factory/${base}/${userId}/documents/${rel}`;
             }
         }
         return toServedCoverUrl(u) || u;
+    }
+
+    function toCoverDownloadUrl(u) {
+        return normalizeCoverAssetUrl(u) || u;
     }
 
     async function refreshCoverAssetsFromFolder() {
         try {
             const sel = getLastPublicationSelection();
             if (!sel || !sel.publicationName) return;
-            const assnId = COVER_IS_AUTHOR_MODE ? (COVER_SESSION_AUTHOR_ID || '') : (COVER_SESSION_USER_ID || '');
+            const ctx = getCoverRuntimeContext();
+            const assnId = ctx.fileUserId;
             if (!assnId) return;
-            const relCoverPath = COVER_IS_AUTHOR_MODE ?
+            const relCoverPath = ctx.isAuthorMode ?
                 `templates/${sel.publicationName}/cover/` :
                 `${sel.publicationName}/cover/`;
+            if (window?.HOA_CONFIG?.debug) {
+                console.debug('refreshCoverAssetsFromFolder context', {
+                    publication: sel.publicationName,
+                    coverContext: ctx,
+                    assnId,
+                    relCoverPath
+                });
+            }
             const fd = new FormData();
             fd.append('action', 'getFileList');
             fd.append('assn_ID', assnId);
@@ -379,7 +436,7 @@
             coverBuilderState.outputRasterPngUrl = '';
             coverBuilderState.outputRasterJpgUrl = '';
 
-            const base = `${window.location.origin}/docs_factory/${COVER_IS_AUTHOR_MODE ? 'authorfiles' : 'userfiles'}/${assnId}/${relCoverPath}`;
+            const base = `${window.location.origin}/docs_factory/${ctx.isAuthorMode ? 'authorfiles' : 'userfiles'}/${assnId}/${relCoverPath}`;
             let pngUrlFound = '';
             let jpgUrlFound = '';
             files.forEach((f) => {
@@ -437,7 +494,20 @@
         });
 
         const svg = rawSvg ? normalizeCoverAssetUrl(rawSvg) : '';
-        const pdf = rawPdf ? normalizeCoverAssetUrl(rawPdf) : '';
+        let pdf = rawPdf ? normalizeCoverAssetUrl(rawPdf) : '';
+
+        const deriveSibling = (src, ext) => {
+            if (!src) return '';
+            try {
+                const u = new URL(src, window.location.origin);
+                const nextPath = (u.pathname || '').replace(/\.svg$/i, `.${ext}`);
+                if (nextPath && nextPath !== u.pathname) {
+                    u.pathname = nextPath;
+                    return u.toString();
+                }
+            } catch (_e) {}
+            return src.replace(/\.svg(\?|$)/i, `.${ext}$1`);
+        };
 
         const guessExt = (url) => {
             if (!url) return '';
@@ -463,6 +533,16 @@
             if (ext === 'png' && !png) png = r;
             if ((ext === 'jpg') && !jpg) jpg = r;
         });
+
+        // Keep all download types aligned to the same cover basename as the selected SVG.
+        if (svg) {
+            const siblingPdf = deriveSibling(svg, 'pdf');
+            const siblingPng = deriveSibling(svg, 'png');
+            const siblingJpg = deriveSibling(svg, 'jpg');
+            if (isDocCoverUrl(siblingPdf)) pdf = siblingPdf;
+            if (!png && isDocCoverUrl(siblingPng)) png = siblingPng;
+            if (!jpg && isDocCoverUrl(siblingJpg)) jpg = siblingJpg;
+        }
         logCoverDebug('getCoverDownloadSources served', {
             svg,
             pdf,
@@ -490,7 +570,8 @@
             if (!url) return false;
             const inScope = isDocCoverUrl(url) || /\/(authorfiles|userfiles)\/[^/]+\/(cover|images-md)\//i.test(url);
             if (!inScope) return false;
-            return coverAssetExistenceCache.has(url) ? !!coverAssetExistenceCache.get(url) : false;
+            const key = canonicalCoverAssetKey(url);
+            return coverAssetExistenceCache.has(key) ? !!coverAssetExistenceCache.get(key) : false;
         };
 
         const pdfExists = hasLocal(pdf);
@@ -532,10 +613,17 @@
     async function downloadCoverAsset(kind) {
         const srcs = getCoverDownloadSources();
         const url = srcs[kind] || '';
+        const downloadUrl = toCoverDownloadUrl(url);
+        logCoverDebug('downloadCoverAsset start', {
+            kind,
+            url,
+            downloadUrl,
+            srcs
+        });
         if (!url) return;
         // Block raster downloads unless they point to a document cover and are verified present
         if ((kind === 'png' || kind === 'jpg') && !isDocCoverUrl(url)) return;
-        if (!(coverAssetExistenceCache.has(url) ? coverAssetExistenceCache.get(url) : await verifyCoverAsset(url))) return;
+        if (!(cachedCoverAssetExists(downloadUrl) ? cachedCoverAssetExists(downloadUrl) : await verifyCoverAsset(url))) return;
         const defaultName = {
             pdf: 'cover.pdf',
             svg: 'cover.svg',
@@ -544,11 +632,41 @@
         } [kind];
         const name = (coverBuilderState.lastPreviewName || '').replace(/\.(png|jpg|jpeg|svg|pdf)$/i, '') || 'cover';
         const filename = name + '.' + kind;
+
+        // Download a display-safe SVG copy with relative image hrefs resolved to absolute URLs.
+        if (kind === 'svg') {
+            try {
+                const resp = await fetch(downloadUrl, {
+                    method: 'GET',
+                    credentials: 'same-origin'
+                });
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                const sourceText = await resp.text();
+                const resolvedText = sourceText.replace(/(xlink:href|href)="(\.\.\/images-md\/[^"]+)"/gi, (_m, attr, rel) => {
+                    try {
+                        const abs = new URL(rel, downloadUrl).toString();
+                        return `${attr}="${abs}"`;
+                    } catch (_e) {
+                        return `${attr}="${rel}"`;
+                    }
+                });
+                const blob = new Blob([resolvedText], {
+                    type: 'image/svg+xml'
+                });
+                const objectUrl = URL.createObjectURL(blob);
+                downloadFile(objectUrl, filename || defaultName);
+                URL.revokeObjectURL(objectUrl);
+                return;
+            } catch (svgErr) {
+                console.warn('SVG safe-download transform failed, falling back to secure download', svgErr);
+            }
+        }
+
         try {
-            await downloadFileSecurely(url, filename || defaultName);
+            await downloadFileSecurely(downloadUrl, filename || defaultName);
         } catch (err) {
             console.warn('downloadFileSecurely failed, falling back to direct download', err);
-            downloadFile(url, filename || defaultName);
+            downloadFile(downloadUrl, filename || defaultName);
         }
     }
 
@@ -891,20 +1009,6 @@
     const FILE_UTILS_URL = window.fileUtilsUrl || '<?php echo $url_path_file_utils; ?>';
 
     const stripDocsFactoryPrefix = (p) => (p || '').replace(/^docs_factory\//i, '');
-
-    // Global helper to build a served photo URL from a doc-local path
-    if (typeof window.buildServedPhotoUrl !== 'function') {
-        window.buildServedPhotoUrl = function buildServedPhotoUrl(path) {
-            if (!path) return '';
-            if (/^https?:/i.test(path) || path.startsWith('data:')) return path;
-            const cleanPath = stripDocsFactoryPrefix(path);
-            const isAuthorMode = !!(window.HOA_CONFIG?.session?.authorMode || COVER_IS_AUTHOR_MODE);
-            const authorId = window.HOA_CONFIG?.session?.authorId || getAuthorID?.() || COVER_SESSION_AUTHOR_ID || '';
-            const assnId = window.HOA_CONFIG?.session?.uid || COVER_SESSION_USER_ID || '';
-            const userId = isAuthorMode ? authorId : assnId;
-            return `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(userId || '')}&path=${encodeURIComponent(cleanPath)}`;
-        };
-    }
     const COVER_COMPOSE_API = '<?php echo $url_base . $utilities_segment; ?>compose_cover.php';
     const COVER_SAVE_SVG_API = '<?php echo $url_base . $utilities_segment; ?>save_cover_svg.php';
     const COVER_DELETE_API = '<?php echo $url_base . $utilities_segment; ?>delete_cover_template.php';
@@ -912,10 +1016,60 @@
     const COVER_USER_SEGMENT = '<?php echo $userfiles_segment; ?>';
     const COVER_SESSION_AUTHOR_ID = <?php echo json_encode($_SESSION['author_id'] ?? null); ?>;
     const COVER_SESSION_USER_ID = <?php echo json_encode($_SESSION['uid'] ?? null); ?>;
+    const COVER_SESSION_ASSN_ID = <?php echo json_encode($_SESSION['assn_ID'] ?? null); ?>;
     const COVER_IS_AUTHOR_MODE = <?php echo json_encode(isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode']); ?>;
     // Debug flag for cover merge logging; ties to PHP $debug (and HOA_CONFIG.debug) by default
     if (typeof window.COVER_MERGE_DEBUG === 'undefined') {
         window.COVER_MERGE_DEBUG = (window?.HOA_CONFIG?.debug === true) || <?php echo isset($debug) && $debug ? 'true' : 'false'; ?>;
+    }
+
+    function getCoverRuntimeContext() {
+        let liveAuthor = false;
+        try {
+            if (typeof isCurrentlyInAuthorMode === 'function') {
+                liveAuthor = !!isCurrentlyInAuthorMode();
+            } else if (typeof window.isAuthorMode === 'function') {
+                liveAuthor = !!window.isAuthorMode();
+            } else {
+                const bodyAuthor = document.body.classList.contains('author-mode');
+                const bodyNormal = document.body.classList.contains('normal-mode');
+                liveAuthor = bodyAuthor && !bodyNormal;
+                if (!liveAuthor) {
+                    liveAuthor = (localStorage.getItem('isAuthorMode') || '').toLowerCase() === 'true';
+                }
+            }
+        } catch (_e) {
+            liveAuthor = !!COVER_IS_AUTHOR_MODE;
+        }
+
+        const authorId = (typeof getAuthorID === 'function' ? getAuthorID() : null) || window.HOA_CONFIG?.session?.authorId || COVER_SESSION_AUTHOR_ID || '';
+        const assnId = (typeof getAssnID === 'function' ? getAssnID() : null) || fields?.assn_ID?.value || window.HOA_CONFIG?.session?.assn_ID || COVER_SESSION_ASSN_ID || '';
+        const userId = COVER_SESSION_USER_ID || window.HOA_CONFIG?.session?.uid || '';
+        return {
+            isAuthorMode: !!liveAuthor,
+            authorId: String(authorId || ''),
+            assnId: String(assnId || ''),
+            userId: String(userId || ''),
+            fileUserId: String((liveAuthor ? authorId : assnId) || '')
+        };
+    }
+
+    // Global helper to build a served photo URL from a doc-local path
+    if (typeof window.buildServedPhotoUrl !== 'function') {
+        window.buildServedPhotoUrl = function buildServedPhotoUrl(path) {
+            if (!path) return '';
+            if (/^https?:/i.test(path) || path.startsWith('data:')) return path;
+            const cleanPath = stripDocsFactoryPrefix(path);
+            const ctx = getCoverRuntimeContext();
+            if (window?.HOA_CONFIG?.debug) {
+                console.debug('buildServedPhotoUrl', {
+                    inputPath: path,
+                    cleanPath,
+                    coverContext: ctx
+                });
+            }
+            return `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(ctx.fileUserId || '')}&path=${encodeURIComponent(cleanPath)}`;
+        };
     }
 
 
@@ -5697,10 +5851,11 @@
     async function loadTemplateContent(markdownFile) {
         try {
             const assn_ID = fields.assn_ID.value;
+            const isAuthorMode = getCurrentModeForStorage() === 'author';
 
-            // Adjust path for author mode - add templates/ prefix if not already present
+            // Author mode reads from author templates; normal mode reads from user documents.
             let adjustedPath = markdownFile;
-            if (!markdownFile.startsWith('templates/')) {
+            if (isAuthorMode && !markdownFile.startsWith('templates/')) {
                 adjustedPath = `templates/${markdownFile}`;
             }
 
@@ -8402,7 +8557,54 @@
      */
     async function downloadFileSecurely(filePath, fileName) {
         try {
-            console.log('🔍 Secure download initiated:', filePath);
+            logCoverDebug('secure download initiated', {
+                filePath,
+                fileName
+            });
+
+            let normalizedPath = filePath || '';
+            try {
+                const u = new URL(filePath, window.location.origin);
+                const qPath = u.searchParams.get('path');
+                if (qPath) {
+                    normalizedPath = decodeURIComponent(qPath);
+                } else {
+                    normalizedPath = decodeURIComponent(u.pathname || filePath);
+                }
+            } catch (_e) {
+                normalizedPath = filePath || '';
+            }
+
+            if (/file_functions\.php\?action=getFile/i.test(filePath || '')) {
+                const response = await fetch(filePath, {
+                    method: 'GET',
+                    credentials: 'same-origin'
+                });
+                const contentType = (response.headers.get('content-type') || '').toLowerCase();
+                const blob = await response.blob();
+                if (response.ok && !((contentType.includes('text/plain') || contentType.includes('text/html') || contentType.includes('application/json')) && blob.size < 256)) {
+                    const downloadUrl = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = downloadUrl;
+                    link.download = fileName;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(downloadUrl);
+                    logCoverDebug('secure file_utils download completed', {
+                        fileName,
+                        size: blob.size
+                    });
+                    return;
+                }
+                const errorText = await blob.text().catch(() => 'Download failed');
+                console.warn('file_utils getFile download failed, falling back to mode-specific download', {
+                    status: response.status,
+                    contentType,
+                    size: blob.size,
+                    errorText: (errorText || '').slice(0, 200)
+                });
+            }
 
             const currentMode = getCurrentModeForStorage();
             const authorId = getAuthorID();
@@ -8412,19 +8614,21 @@
 
                 // If filePath is already relative (doesn't start with '/'), use it directly
                 // Otherwise extract the relative path from the full path
-                let relativePath = filePath;
-                if (filePath.startsWith('/')) {
+                let relativePath = normalizedPath;
+                if (relativePath.startsWith('/')) {
                     // Full path - extract relative part
-                    if (filePath.includes('/templates/')) {
-                        relativePath = filePath.split('/templates/')[1];
-                    } else if (filePath.startsWith('/docs_factory/authorfiles/')) {
+                    if (relativePath.includes('/templates/')) {
+                        relativePath = relativePath.split('/templates/')[1];
+                    } else if (relativePath.startsWith('/docs_factory/authorfiles/')) {
                         // Remove the author-specific part and get just the template path
-                        const pathParts = filePath.split('/');
+                        const pathParts = relativePath.split('/');
                         const templatesIndex = pathParts.indexOf('templates');
                         if (templatesIndex !== -1 && templatesIndex < pathParts.length - 1) {
                             relativePath = pathParts.slice(templatesIndex + 1).join('/');
                         }
                     }
+                } else if (/^authorfiles\//i.test(relativePath)) {
+                    relativePath = relativePath.replace(/^authorfiles\/[^/]+\/templates\//i, '');
                 }
                 // If filePath doesn't start with '/', it's already relative - use as-is
 
@@ -8433,11 +8637,12 @@
                 formData.append('action', 'downloadAuthorFile');
                 formData.append('pathFile', relativePath);
 
-                console.log('🔍 Author download parameters:', {
+                logCoverDebug('author download parameters', {
                     action: 'downloadAuthorFile',
                     pathFile: relativePath,
                     author_id: authorId,
-                    originalFilePath: filePath
+                    originalFilePath: filePath,
+                    normalizedPath
                 });
 
                 const response = await fetch(fileUrl, {
@@ -8460,24 +8665,31 @@
                     // Clean up blob URL
                     URL.revokeObjectURL(downloadUrl);
 
-                    console.log('✅ Secure author download completed:', fileName);
+                    logCoverDebug('secure author download completed', {
+                        fileName
+                    });
                 } else {
                     const errorText = await response.text();
                     throw new Error(`HTTP ${response.status}: ${errorText}`);
                 }
             } else {
                 // Normal mode: use secure download through file_functions.php
-                console.log('🔍 Using secure download for normal mode');
+                logCoverDebug('using secure download for normal mode', {
+                    filePath,
+                    normalizedPath
+                });
 
                 const assnID = fields.assn_ID.value;
                 // Normalize to a relative path under documents/{assn} for backend expectations
-                let relativePath = filePath || '';
+                let relativePath = normalizedPath || '';
                 const normalPrefix = `/docs_factory/userfiles/${assnID}/documents/`;
                 if (relativePath.startsWith(normalPrefix)) {
                     relativePath = relativePath.substring(normalPrefix.length);
                 } else if (relativePath.startsWith('/')) {
-                    relativePath = relativePath.replace(/^\/docs_factory\/userfiles\/[^/]+\/documents\//, '');
+                    relativePath = relativePath.replace(/^\/docs_factory\/userfiles\/[^/]+\/(?:documents\/)?/, '');
                     relativePath = relativePath.replace(/^\/+/, '');
+                } else if (/^userfiles\//i.test(relativePath)) {
+                    relativePath = relativePath.replace(/^userfiles\/[^/]+\/(?:documents\/)?/i, '');
                 }
 
                 const formData = new FormData();
@@ -8504,7 +8716,9 @@
                     // Clean up blob URL
                     URL.revokeObjectURL(downloadUrl);
 
-                    console.log('✅ Secure download completed:', fileName);
+                    logCoverDebug('secure download completed', {
+                        fileName
+                    });
                 } else {
                     const errorText = await response.text();
                     throw new Error(`HTTP ${response.status}: ${errorText}`);
@@ -8858,11 +9072,14 @@
                     const rawBase = existingUrl.split('?')[0].split('/').pop() || 'cover.svg';
                     const overwriteName = rawBase; // keep same name when overwriting
                     svgPersistResult = await persistCoverSvgIfNeeded(null, null, overwriteName, {
-                        forceOverwrite: true
+                        forceOverwrite: true,
+                        saveMode: 'document'
                     });
                 } else if (choice === 'new') {
                     // Default naming adds a timestamp/edited suffix
-                    svgPersistResult = await persistCoverSvgIfNeeded();
+                    svgPersistResult = await persistCoverSvgIfNeeded(null, null, null, {
+                        saveMode: 'document'
+                    });
                 }
                 // choice === 'cancel': leave svgPersistResult null, keep currentCoverTemplate as-is
             }
@@ -10034,11 +10251,8 @@
             if (!path) return '';
             if (/^https?:/i.test(path) || path.startsWith('data:')) return path;
             const cleanPath = stripDocsFactoryPrefix(path);
-            const isAuthorMode = !!(window.HOA_CONFIG?.session?.authorMode || COVER_IS_AUTHOR_MODE);
-            const authorId = window.HOA_CONFIG?.session?.authorId || getAuthorID() || '';
-            const assnId = window.HOA_CONFIG?.session?.uid || COVER_SESSION_USER_ID || '';
-            const userId = isAuthorMode ? authorId : assnId;
-            return `${fileUtilsUrl}?action=getFile&assn_ID=${encodeURIComponent(userId || '')}&path=${encodeURIComponent(cleanPath)}`;
+            const ctx = getCoverRuntimeContext();
+            return `${fileUtilsUrl}?action=getFile&assn_ID=${encodeURIComponent(ctx.fileUserId || '')}&path=${encodeURIComponent(cleanPath)}`;
         };
 
         const coverEnabled = (typeof yamlData.cover_enabled === 'boolean') ? yamlData.cover_enabled : (typeof yamlData.cover === 'boolean' ? yamlData.cover : true);
@@ -11206,7 +11420,8 @@
         container.innerHTML = '<div style="padding:8px;">Loading cover templates...</div>';
 
         try {
-            const resp = await fetch(COVER_TEMPLATES_API, {
+            const ctx = getCoverRuntimeContext();
+            const resp = await fetch(`${COVER_TEMPLATES_API}?assn_id=${encodeURIComponent(ctx.assnId || '')}`, {
                 credentials: 'same-origin'
             });
             if (window?.HOA_CONFIG?.debug) {
@@ -11239,12 +11454,30 @@
                 if (!docCoverUrls.includes(clean)) docCoverUrls.push(clean);
             };
 
+            const normalizeDocCoverFolderPath = (rawPath) => {
+                if (!rawPath) return null;
+                let candidate = String(rawPath).replace(/\\/g, '/');
+                // Handle absolute filesystem paths that include .../docs_factory/...
+                const docsFactoryMarker = '/docs_factory/';
+                const markerIndex = candidate.toLowerCase().indexOf(docsFactoryMarker);
+                if (markerIndex >= 0) {
+                    candidate = candidate.slice(markerIndex + 1);
+                }
+                candidate = candidate.replace(/^\/+/, '');
+                candidate = candidate.replace(/^docs_factory\//i, '');
+                const ctx = getCoverRuntimeContext();
+                if (ctx.isAuthorMode) {
+                    return candidate.replace(/^authorfiles\/[^/]+\/templates\//i, '');
+                }
+                return candidate.replace(/^userfiles\/[^/]+\/documents\//i, '');
+            };
+
             // Also enumerate the cover folder (author/user) to include any saved assets for this doc
             const deriveCoverFolderPath = () => {
                 // Prefer explicit saved path unless it points to cover_templates (keep doc covers separate)
                 const pathFromSaved = (coverBuilderState?.savedSvgPath || '').toString();
                 if (pathFromSaved.includes('/') && !/cover_templates\//i.test(pathFromSaved)) {
-                    return pathFromSaved.replace(/[^/]+$/, '');
+                    return normalizeDocCoverFolderPath(pathFromSaved.replace(/[^/]+$/, ''));
                 }
 
                 // Build from current publication selection; file_functions expects pathFile relative to templates/ base
@@ -11261,8 +11494,8 @@
                     const u = new URL(url, window.location.origin);
                     const pathname = (u.pathname || '').replace(/\/+$/, '');
                     if (/cover_templates\//i.test(pathname)) return null;
-                    // Expect .../templates/<Pub>/cover/<file>
-                    return pathname.replace(/[^/]+$/, '').replace(/^.*templates\//, '').replace(/[^/]+$/, '');
+                    // Expect .../templates/<Pub>/cover/<file> or .../documents/<Pub>/cover/<file>
+                    return normalizeDocCoverFolderPath(pathname.replace(/[^/]+$/, ''));
                 } catch (_e) {
                     return null;
                 }
@@ -11271,11 +11504,12 @@
             const coverFolderPath = deriveCoverFolderPath();
             if (coverFolderPath) {
                 try {
-                    const assn = COVER_IS_AUTHOR_MODE ? (COVER_SESSION_AUTHOR_ID || '') : (COVER_SESSION_USER_ID || '');
+                    const ctx = getCoverRuntimeContext();
+                    const assn = ctx.fileUserId;
                     const fd = new FormData();
                     fd.append('action', 'getFileList');
                     fd.append('assn_ID', assn);
-                    fd.append('pathFile', coverFolderPath.replace(/^docs_factory\//, '')); // pathFile expects relative within templates/
+                    fd.append('pathFile', normalizeDocCoverFolderPath(coverFolderPath));
                     const listResp = await fetch('/docs_factory/utilities/file_functions.php', {
                         method: 'POST',
                         credentials: 'same-origin',
@@ -11293,7 +11527,7 @@
                         files.forEach(f => {
                             const nm = (f.name || '').toLowerCase();
                             if (!nm || !nm.endsWith('.svg')) return; // only allow SVG as editable covers
-                            const relPath = `${coverFolderPath.replace(/^docs_factory\//, '')}${f.name}`;
+                            const relPath = `${normalizeDocCoverFolderPath(coverFolderPath)}${f.name}`;
                             const served = `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(assn)}&path=${encodeURIComponent(relPath)}`;
                             pushDocCover(served);
                         });
@@ -11319,13 +11553,20 @@
                     const qPath = u.searchParams.get('path');
                     if (!qPath) return rawUrl;
                     const decoded = decodeURIComponent(qPath).replace(/^\/+/, '');
-                    if (!decoded.startsWith('templates/')) return rawUrl;
-                    const ownerSegment = COVER_IS_AUTHOR_MODE ? `authorfiles/${COVER_SESSION_AUTHOR_ID || ''}` : `userfiles/${COVER_SESSION_USER_ID || ''}`;
-                    if (!ownerSegment.endsWith('/')) {
-                        // noop, just guard for readability
+                    const ctx = getCoverRuntimeContext();
+                    const ownerSegment = ctx.isAuthorMode ? `authorfiles/${ctx.authorId || ''}` : `userfiles/${ctx.assnId || ctx.fileUserId || ''}`;
+                    let relPath = decoded;
+
+                    // Already includes mode segment
+                    if (decoded.startsWith('templates/') || decoded.startsWith('documents/')) {
+                        relPath = decoded;
+                    } else {
+                        // file_functions getFile often sends mode-base-relative paths (e.g., Publication/cover/file.svg)
+                        relPath = `${ctx.isAuthorMode ? 'templates' : 'documents'}/${decoded}`;
                     }
-                    const relTemplatePath = decoded.split('/').map(seg => encodeURIComponent(seg)).join('/');
-                    return `${window.location.origin}/docs_factory/${ownerSegment}/${relTemplatePath}`;
+
+                    const encodedPath = relPath.split('/').map(seg => encodeURIComponent(seg)).join('/');
+                    return `${window.location.origin}/docs_factory/${ownerSegment}/${encodedPath}`;
                 } catch (_e) {
                     return rawUrl;
                 }
@@ -11421,7 +11662,7 @@
                 relPath = ''
             }) => {
                 return `
-                    <div style="position:relative; border:1px solid #ddd; border-radius:6px; padding:10px; background:#fafafa; display:flex; flex-direction:column; gap:8px; cursor:pointer;" data-url="${served}" data-name="${safeName}" data-source="${source}" data-path="${relPath}" onclick="selectCoverTemplateFromCard(this)">
+                    <div style="position:relative; border:1px solid #ddd; border-radius:6px; padding:10px; background:#fafafa; display:flex; flex-direction:column; gap:8px; cursor:pointer;" data-url="${served}" data-preview="${preview || served}" data-name="${safeName}" data-source="${source}" data-path="${relPath}" onclick="selectCoverTemplateFromCard(this)">
                         <div style="font-weight:600; font-size:0.8em; color:#333;">${safeName}</div>
                         <div style="width:100%; height:320px; border:1px solid #ccc; border-radius:4px; overflow:hidden; background:#fff; display:flex; align-items:center; justify-content:center;">
                             <object data="${preview || served}" type="${objType}" style="width:100%; height:100%; border:0; pointer-events:none;" aria-label="${safeName} preview"><div style="color:#888; text-align:center; padding:20px;">Preview not available</div></object>
@@ -11468,7 +11709,7 @@
                         </button>
                     ` : '';
                     return `
-                        <div style="position:relative; border:1px solid #ddd; border-radius:6px; padding:10px; background:#fafafa; display:flex; flex-direction:column; gap:8px; cursor:pointer;" data-url="${previewUrl}" data-name="${safeLabel}" data-source="${group.source}" onclick="selectCoverTemplateFromCard(this)" ${t.pages && t.pages > 1 ? 'aria-disabled="true" style="opacity:0.6; cursor:not-allowed;"' : ''}>
+                        <div style="position:relative; border:1px solid #ddd; border-radius:6px; padding:10px; background:#fafafa; display:flex; flex-direction:column; gap:8px; cursor:pointer;" data-url="${previewUrl}" data-preview="${previewObjectUrl}" data-name="${safeLabel}" data-source="${group.source}" onclick="selectCoverTemplateFromCard(this)" ${t.pages && t.pages > 1 ? 'aria-disabled="true" style="opacity:0.6; cursor:not-allowed;"' : ''}>
                             <div style="font-weight:600; font-size:0.8em; color:#333;">${safeName}</div>
                             ${pagesLabel}
                             <div style="width:100%; height:320px; border:1px solid #ccc; border-radius:4px; overflow:hidden; background:#fff; display:flex; align-items:center; justify-content:center;">
@@ -11512,7 +11753,7 @@
 
             window.selectCoverTemplateFromCard = function(card) {
                 if (card.getAttribute('aria-disabled') === 'true') return;
-                const url = card.getAttribute('data-url');
+                const url = card.getAttribute('data-preview') || card.getAttribute('data-url');
                 currentCoverTemplate = url || '';
                 lastSavedCoverTemplate = currentCoverTemplate;
                 // Keep in-memory YAML mirror in sync so the status bar shows the new selection immediately
@@ -11577,9 +11818,11 @@
     }
 
     async function deleteCoverTemplate(name, source, relPath = '') {
+        const ctx = getCoverRuntimeContext();
         const payload = {
             template_name: name,
             source: source,
+            assn_id: ctx.assnId || undefined,
             template_path: relPath || undefined
         };
         const resp = await fetch(COVER_DELETE_API, {
@@ -11648,8 +11891,12 @@
         if (source === 'author' && COVER_SESSION_AUTHOR_ID) {
             return `${COVER_AUTHOR_SEGMENT}${COVER_SESSION_AUTHOR_ID}/cover_templates/${name}`;
         }
-        if (source === 'user' && COVER_SESSION_USER_ID) {
-            return `${COVER_USER_SEGMENT}${COVER_SESSION_USER_ID}/cover_templates/${name}`;
+        if (source === 'user') {
+            const ctx = getCoverRuntimeContext();
+            const assnId = ctx.assnId || ctx.fileUserId || COVER_SESSION_ASSN_ID || '';
+            if (assnId) {
+                return `${COVER_USER_SEGMENT}${assnId}/cover_templates/${name}`;
+            }
         }
         if (source === 'shared') {
             return `${COVER_TEMPLATES_BASE_URL}${name}`;
@@ -16081,14 +16328,15 @@
         }
     }
 
-    async function coverTemplateNameExists(name, scope = (COVER_IS_AUTHOR_MODE ? 'author' : 'user')) {
+    async function coverTemplateNameExists(name, scope = (getCoverRuntimeContext().isAuthorMode ? 'author' : 'user')) {
         if (!name) return {
             found: false,
             source: null,
             error: null
         };
         try {
-            const resp = await fetch(COVER_TEMPLATES_API, {
+            const ctx = getCoverRuntimeContext();
+            const resp = await fetch(`${COVER_TEMPLATES_API}?assn_id=${encodeURIComponent(ctx.assnId || '')}`, {
                 credentials: 'same-origin'
             });
             if (!resp.ok) return {
@@ -16193,11 +16441,13 @@
 
             const baseName = (sourceUrl || currentCoverTemplate || '').split('/').pop() || 'cover.svg';
             const outputName = outputNameOverride || nextCoverCopyName(baseName);
+            const saveMode = options.saveMode || 'document';
+            const publicationName = getLastPublicationSelection()?.publicationName || '';
 
             // Guard against silent overwrite unless explicitly forced
             const forceOverwrite = !!options.forceOverwrite;
             if (!forceOverwrite) {
-                const targetScope = options.targetScope || (COVER_IS_AUTHOR_MODE ? 'author' : 'user');
+                const targetScope = options.targetScope || (getCoverRuntimeContext().isAuthorMode ? 'author' : 'user');
                 const exists = await coverTemplateNameExists(outputName, targetScope);
                 const currentBase = (currentCoverTemplate || lastSavedCoverTemplate || '').split('?')[0].split('/').pop() || '';
                 const nameClashWithCurrent = currentBase && currentBase.toLowerCase() === outputName.toLowerCase();
@@ -16227,7 +16477,10 @@
                 credentials: 'same-origin',
                 body: JSON.stringify({
                     svg_content: mergedToSave,
-                    output_name: outputName
+                    output_name: outputName,
+                    assn_id: getCoverRuntimeContext().assnId || '',
+                    save_mode: saveMode,
+                    publication: publicationName
                 })
             });
             const text = await resp.text();
@@ -16891,8 +17144,9 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             source: 'user',
             name
         };
+        const ctx = getCoverRuntimeContext();
         return {
-            source: COVER_IS_AUTHOR_MODE ? 'author' : 'user',
+            source: ctx.isAuthorMode ? 'author' : 'user',
             name
         };
     }
@@ -16900,6 +17154,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
     function toServedCoverUrl(rawUrl, assnOverride = null) {
         if (!rawUrl) return rawUrl;
         if (/authorfiles\//i.test(rawUrl) || /userfiles\//i.test(rawUrl) || /path=authorfiles%2F/i.test(rawUrl) || /path=userfiles%2F/i.test(rawUrl)) return rawUrl;
+        const ctx = getCoverRuntimeContext();
         try {
             const testUrl = new URL(rawUrl, window.location.origin);
             const pathLower = (testUrl.pathname || '').toLowerCase();
@@ -16920,12 +17175,12 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
         const ensureTemplatesPrefixIfAuthor = (p) => {
             if (!p) return p;
             const cleaned = p.replace(/^\/+/, '');
-            if (!COVER_IS_AUTHOR_MODE) return cleaned;
+            if (!ctx.isAuthorMode) return cleaned;
             // Leave authorfiles/userfiles intact for file_utils
             return cleaned;
         };
 
-        const currentUserId = assnOverride || (COVER_IS_AUTHOR_MODE ? (COVER_SESSION_AUTHOR_ID || '') : (COVER_SESSION_USER_ID || ''));
+        const currentUserId = assnOverride || ctx.fileUserId;
 
         try {
             const normalizedInput = normalizeFsPathToRel(rawUrl);
@@ -16956,7 +17211,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             }
         } catch (_e) {}
         // Relative author-mode cover assets (e.g., Directors_Handbook/cover/...) need templates/ prefix to resolve
-        if (COVER_IS_AUTHOR_MODE && !/^https?:/i.test(rawUrl) && !rawUrl.startsWith('/')) {
+        if (ctx.isAuthorMode && !/^https?:/i.test(rawUrl) && !rawUrl.startsWith('/')) {
             const rel = ensureTemplatesPrefixIfAuthor(rawUrl);
             if (rel && rel !== rawUrl) {
                 return `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(rel)}`;
@@ -17130,7 +17385,8 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
         try {
             const svgPersistResult = await persistCoverSvgIfNeeded(mergedSvg, tplSourceUrl, chosenName, {
-                forceOverwrite: !!overwriteApproved
+                forceOverwrite: !!overwriteApproved,
+                saveMode: 'template'
             });
             if (svgPersistResult && svgPersistResult.url) {
                 currentCoverTemplate = svgPersistResult.url;
@@ -17175,6 +17431,17 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
     async function composeCoverNow() {
         if (window?.HOA_CONFIG?.debug) {
             console.debug('composeCoverNow entry');
+        }
+        const coverCtx = getCoverRuntimeContext();
+        if (window?.HOA_CONFIG?.debug) {
+            console.debug('composeCoverNow context', {
+                coverContext: coverCtx,
+                staticCoverModeAtPageLoad: COVER_IS_AUTHOR_MODE,
+                currentCoverTemplate,
+                savedSvgUrl: coverBuilderState?.savedSvgUrl || '',
+                photoHref: coverBuilderState?.photoHref || '',
+                photoLocalPath: coverBuilderState?.photoLocalPath || ''
+            });
         }
         if (!currentCoverTemplate || !coverBuilderState.background || !coverBuilderState.background.dataUrl) {
             showAlert && showAlert({
@@ -17358,6 +17625,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 output_name: outputName,
                 export_format: exportFormat,
                 export_quality: exportQuality,
+                assn_id: coverCtx.assnId || '',
                 publication: publicationName,
                 merged_svg: mergedSvg || null,
                 force_overwrite: composeOverwrite,
@@ -17365,7 +17633,20 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 photo_href: coverBuilderState.photoHref || ''
             };
             if (window?.HOA_CONFIG?.debug) {
-                console.debug('compose payload', payload);
+                console.debug('compose payload', {
+                    template_source: payload.template_source,
+                    template_name: payload.template_name,
+                    publication: payload.publication,
+                    output_name: payload.output_name,
+                    export_format: payload.export_format,
+                    export_quality: payload.export_quality,
+                    assn_id: payload.assn_id,
+                    force_overwrite: payload.force_overwrite,
+                    photo_path: payload.photo_path,
+                    photo_href: payload.photo_href,
+                    elementsCount: Array.isArray(payload.elements) ? payload.elements.length : 0,
+                    coverContext: coverCtx
+                });
             }
             const resp = await fetch(COVER_COMPOSE_API, {
                 method: 'POST',
@@ -17418,7 +17699,14 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                     width: data.width,
                     height: data.height,
                     svg: data.svg,
-                    svg_path: data.svg_path
+                    svg_path: data.svg_path,
+                    png: data.png,
+                    pdf: data.pdf,
+                    photo_href: data.photo_href,
+                    photo_path: data.photo_path,
+                    cover_url_base: data.cover_url_base,
+                    cover_path: data.cover_path,
+                    coverContext: coverCtx
                 });
             }
             const servedPng = data.png ? (toServedCoverUrl(data.png) || data.png) : '';
@@ -17630,7 +17918,8 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
                 try {
                     if (mode === 'template') {
-                        const resp = await fetch(COVER_TEMPLATES_API, {
+                        const ctx = getCoverRuntimeContext();
+                        const resp = await fetch(`${COVER_TEMPLATES_API}?assn_id=${encodeURIComponent(ctx.assnId || '')}`, {
                             credentials: 'same-origin'
                         });
                         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
@@ -17649,7 +17938,8 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                             alert('No publication selected; cannot determine cover folder.');
                             return;
                         }
-                        const assn = COVER_IS_AUTHOR_MODE ? (COVER_SESSION_AUTHOR_ID || '') : (COVER_SESSION_USER_ID || '');
+                        const ctx = getCoverRuntimeContext();
+                        const assn = ctx.fileUserId;
                         if (!assn) {
                             alert('No session user/author ID; cannot determine cover folder.');
                             return;
@@ -17718,17 +18008,18 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
     }
 
     function getCoverUploadTarget() {
-        if (COVER_IS_AUTHOR_MODE && COVER_SESSION_AUTHOR_ID) {
+        const ctx = getCoverRuntimeContext();
+        if (ctx.isAuthorMode && ctx.authorId) {
             return {
-                path: `${COVER_AUTHOR_SEGMENT}${COVER_SESSION_AUTHOR_ID}/cover_templates/`,
-                assn: COVER_SESSION_AUTHOR_ID,
+                path: `${COVER_AUTHOR_SEGMENT}${ctx.authorId}/cover_templates/`,
+                assn: ctx.authorId,
                 label: 'author cover templates'
             };
         }
-        if (!COVER_IS_AUTHOR_MODE && COVER_SESSION_USER_ID) {
+        if (!ctx.isAuthorMode && (ctx.assnId || ctx.fileUserId)) {
             return {
-                path: `${COVER_USER_SEGMENT}${COVER_SESSION_USER_ID}/cover_templates/`,
-                assn: COVER_SESSION_USER_ID,
+                path: `${COVER_USER_SEGMENT}${ctx.assnId || ctx.fileUserId}/cover_templates/`,
+                assn: ctx.assnId || ctx.fileUserId,
                 label: 'your cover templates'
             };
         }
@@ -17755,6 +18046,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             try {
                 const fd = new FormData();
                 fd.append('fileToUpload', file);
+                fd.append('assn_id', target?.assn || '');
                 if (saveToGlobal) {
                     fd.append('target', 'global');
                 }

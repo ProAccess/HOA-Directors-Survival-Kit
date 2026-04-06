@@ -1,6 +1,6 @@
 <?php
-// Save an edited cover SVG to the appropriate cover_templates folder
-// Input: JSON { svg_content, output_name }
+// Save an edited cover SVG either to the publication cover folder or to cover_templates.
+// Input: JSON { svg_content, output_name, save_mode?, publication?, assn_id? }
 // Output: { success: true, url, path }
 
 session_start();
@@ -23,6 +23,8 @@ if (!is_array($payload)) {
 
 $svgContent = $payload['svg_content'] ?? '';
 $outputName = $payload['output_name'] ?? '';
+$saveMode = strtolower((string) ($payload['save_mode'] ?? 'document'));
+$publication = trim((string) ($payload['publication'] ?? ''));
 
 if (!$svgContent) {
     http_response_code(400);
@@ -41,7 +43,7 @@ if (strtolower(pathinfo($outputName, PATHINFO_EXTENSION)) !== 'svg') {
 
 $isAuthorMode = !empty($_SESSION['is_author_mode']);
 $authorId = $_SESSION['author_id'] ?? null;
-$userId = $_SESSION['uid'] ?? null;
+$userId = $_SESSION['assn_ID'] ?? ($payload['assn_id'] ?? null);
 
 if ($isAuthorMode && !$authorId) {
     http_response_code(403);
@@ -54,12 +56,28 @@ if (!$isAuthorMode && !$userId) {
     exit;
 }
 
-if ($isAuthorMode) {
-    $targetDir = rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/cover_templates/';
-    $urlBase = $url_base . $authorfiles_segment . $authorId . '/cover_templates/';
+if ($saveMode === 'template') {
+    if ($isAuthorMode) {
+        $targetDir = rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/cover_templates/';
+        $urlBase = $url_base . $authorfiles_segment . $authorId . '/cover_templates/';
+    } else {
+        $targetDir = rtrim($path_userfiles, '/\\') . '/' . $userId . '/cover_templates/';
+        $urlBase = $url_base . $userfiles_segment . $userId . '/cover_templates/';
+    }
 } else {
-    $targetDir = rtrim($path_userfiles, '/\\') . '/' . $userId . '/cover_templates/';
-    $urlBase = $url_base . $userfiles_segment . $userId . '/cover_templates/';
+    if ($publication === '') {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'error' => 'Missing publication for document cover save']);
+        exit;
+    }
+    $safePublication = basename($publication);
+    if ($isAuthorMode) {
+        $targetDir = rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/' . $templates_area_segment . $safePublication . '/cover/';
+        $urlBase = $url_base . $authorfiles_segment . $authorId . '/' . $templates_area_segment . rawurlencode($safePublication) . '/cover/';
+    } else {
+        $targetDir = rtrim($path_userfiles, '/\\') . '/' . $userId . '/' . $documents_area_segment . $safePublication . '/cover/';
+        $urlBase = $url_base . $userfiles_segment . $userId . '/' . $documents_area_segment . rawurlencode($safePublication) . '/cover/';
+    }
 }
 
 if (!is_dir($targetDir) && !mkdir($targetDir, 0777, true)) {

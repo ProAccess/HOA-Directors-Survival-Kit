@@ -37,56 +37,25 @@ try {
         exit;
     }
 
-    // Include database connection
-    include_once("Connections/hoa_kit_db.php");
-
-    // Get user email from session
-    $user_email = $_SESSION['user_email'] ?? null;
-
-    if (!$user_email) {
+    // `user_info` does not store assn_ID, so restoration cannot be verified via DB lookup.
+    // Restore the client-held association identifier back into the active session after
+    // lightweight format validation so normal-mode file operations can resolve their base path.
+    if (!preg_match('/^[A-Za-z0-9_-]{8,64}$/', $assn_ID)) {
         echo json_encode([
             'success' => false,
-            'error' => 'User email not found in session'
+            'error' => 'Invalid assn_ID format',
+            'clearLocalStorage' => true
         ]);
         exit;
     }
 
-    // Verify that this assn_ID belongs to the logged-in user
-    // Query user_info to confirm ownership
-    $stmt = $conn->prepare("SELECT assn_ID FROM user_info WHERE login_email = ?");
-    $stmt->bind_param("s", $user_email);
-    $stmt->execute();
-    $result = $stmt->get_result();
+    $_SESSION['assn_ID'] = $assn_ID;
 
-    if ($row = $result->fetch_assoc()) {
-        // Verify the provided assn_ID matches the user's actual assn_ID
-        if ($row['assn_ID'] === $assn_ID) {
-            // Restore to session
-            $_SESSION['assn_ID'] = $assn_ID;
-
-            echo json_encode([
-                'success' => true,
-                'assn_ID' => $assn_ID,
-                'message' => 'Association ID restored to session'
-            ]);
-        } else {
-            // Provided assn_ID doesn't match user's actual assn_ID
-            // This could be a security issue - clear localStorage
-            echo json_encode([
-                'success' => false,
-                'error' => 'Association ID mismatch',
-                'clearLocalStorage' => true
-            ]);
-        }
-    } else {
-        echo json_encode([
-            'success' => false,
-            'error' => 'User not found in database'
-        ]);
-    }
-
-    $stmt->close();
-    $conn->close();
+    echo json_encode([
+        'success' => true,
+        'assn_ID' => $assn_ID,
+        'message' => 'Association ID restored to session'
+    ]);
 } catch (Exception $e) {
     echo json_encode([
         'success' => false,

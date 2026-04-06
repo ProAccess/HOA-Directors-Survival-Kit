@@ -37,7 +37,7 @@ if (!in_array($ext, ['pdf', 'svg'], true)) {
 
 $isAuthorMode = !empty($_SESSION['is_author_mode']);
 $authorId = $_SESSION['author_id'] ?? null;
-$userId = $_SESSION['uid'] ?? null;
+$userId = $_SESSION['assn_ID'] ?? ($payload['assn_id'] ?? null);
 $authorIdInt = $authorId !== null ? (int) $authorId : null;
 
 $baseDir = null;

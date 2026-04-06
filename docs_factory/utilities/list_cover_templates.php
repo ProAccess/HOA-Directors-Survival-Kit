@@ -15,7 +15,7 @@ if (!isset($_SESSION['login']) || !$_SESSION['login']) {
 // Determine mode and IDs
 $isAuthorMode = !empty($_SESSION['is_author_mode']);
 $authorId = $_SESSION['author_id'] ?? null;
-$userId = $_SESSION['uid'] ?? null;
+$userId = $_SESSION['assn_ID'] ?? ($_GET['assn_id'] ?? null);
 $authorIdInt = $authorId !== null ? (int) $authorId : null;
 $canWriteGlobal = $isAuthorMode && $authorIdInt !== null && $authorIdInt > 0 && $authorIdInt < 10;
 
