@@ -64,39 +64,6 @@ If you have never before served in *public office,* after a term on our Board yo
 
 Experiencing the *adventure* with other Board members will evolve relationships with them not unlike that of a family. You will share the mix of successes and conflicts, personal and collective victories and defeats in dealing with a spectrum of issues — some challenging, some trivial and quite humorous. In the end, the best memories will remain with you, as will new acquaintances and friendships you will treasure as long as you live at {assn_name}.
 
-## Getting started
-
-Shortly after becoming a Board member you received this Director’s Binder containing these sections:
-
-- **Directors’ Handbook**  —  This contains a *Directors’ Orientation* (what you are now reading — information that every director *must* know) and [Directors’ Topics](#directors_topics) (discussions on important topics you likely will deal with).
-
-- **Committees’ Handbook** — containing charters of each of our committees and those we may appoint from time to time, their objectives, suggested activities and other helpful information. It also includes discussion about recruiting and keeping committee volunteers.
-
-- **Residents’ Handbook**  — containing information every {assn_name} resident should know. We distribute a copy of this document to every resident, both homeowners and renters.
-
-- **Periodic Activities Calendar** — important deadlines and schedules for recurring activities.
-
-- **Policies** — important policies and resolutions governing how we deal with certain issues. While serving on our Board, when an important new policy or resolution is created, don’t forget to place a copy of it into this section for future reference by you and those who will serve on our Board after you.
-
-- **Articles of Incorporation and Bylaws** — documenting our recognition by the State of {state} as a Non-Profit {ifThen(state === "California", "Mutual Benefit Corporation ", "organization ")} and describing requirements for our meetings, notices and procedures. *Directors should read and be familiar with the Bylaws by the end of their first year on the Board.*
-
-- **{docs_abbrev} ({docs_name})** — our most comprehensive governing document, describing the relationship between our association and our members, our Association's rights and owners' rights, administration, membership, property and voting rights, maintenance and assessments, duties and powers, use restrictions, architectural controls and other important provisions. *Directors should read and be familiar with the {docs_name} by the end of their first year on the Board.*
-
-There are several things you should do, as a minimum, to prepare yourself to serve on our Board of Directors:
-
-- **Read this short Director’s Orientation.** Then scan the remainder. It isn’t very long — only a small part of the Directors’ Binder. Directors who have come before you have tried to distill the essential information into this orientation section.
-
-- **Review our Residents’ Handbook.** This will 
-    1. help you to understand what a homeowners association is. 
-    2. provide answers to the kinds of questions you’re likely to be asked as a director — information you should know. 
-    3. explain the Architectural Review process, one you will be dealing with often as a director.
-
-- **Become familiar with our Bylaws and {docs_abbrev}.** It may not be realistic to expect new Directors to be intimate with every page of these documents right away, but at least you should scan them to get a sense of content and learn to reference them easily. As a director, you are responsible to see they are followed. *Directors should read and be familiar with these documents by the end of their first year on the Board.*
-
-Review each issue of the {ifThen(valueExists(edu_org_abbrev), edu_org_abbrev + " periodical. " + edu_org_abbrev + " is *" + edu_org + "*, an organization of HOAs, management companies, attorneys and other HOA services providers who share essential information about HOA oversight. Its periodicals contain many helpful *how to* articles and will help you to keep apprised of accepted standards and practices and new laws affecting us. (If you don't start receiving these publications soon after joining the Board, ask our " + acting_secretary + ".)", "directors' educational publications kept by the president.")}
-
-Also very helpful is attending at least one program or seminar. These are held periodically and announced via their website and publication. Attending one will really open your eyes to the complexity of good HOA management. Even the most experienced Board members will be impressed with the volume of information they still don’t know. You will get a lot of practical *how-to* knowledge you can immediately apply to our management.
-
 # Our mission
 
 {formal_name} is a business, recognized by the State of {state} as a *Non-Profit {ifThen(state === "California", "Mutual Benefit Corporation", "organization")}.* As with any business, we have a stated mission: *to preserve, protect and enhance our investment.*
@@ -174,6 +141,8 @@ As fiduciaries, we also have a duty to exercise *due diligence* in the conduct o
 
 ### You are obligated to study and investigate to ensure decisions are informed
 
+![](images-md/due-diligence.png){width=50% position=float-left cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
+
 Making important decisions based simply upon impressions, intuition or personal sensibilities or values is insufficient. {ifThen(state == "California", "California Corporations Code Section 7231 mandates d", "D")}irectors must demonstrate *due diligence* through reasonable investigation in their decision making. Failure to do so may expose a director to personal liability.
 
 When dealing with an issue we are unfamiliar with, we may find among our own members those with particular education or experience in business management, accounting, construction, employee supervision or other relevant discipline. We can demonstrate exercise of due diligence by relying upon advice from a committee comprised of such individuals or by consulting with an appropriate professional, such as an attorney, accountant or construction expert.
@@ -248,9 +217,9 @@ As a director, and even after your term is over, it is important to keep promoti
 
 Recognition and Thanks are the only currencies we have. *Ensure plenty is paid.* Traditionally, at our Annual Meeting we have presented a modest award, perhaps a plaque or framed certificate of appreciation or gift certificate to a nice restaurant to retiring Board or committee members and to volunteers with notable contributions. Such tangible reminders memorialize individuals’ contributions (upon which we greatly depend) and may encourage future participation as well.
 
-# Learning the Board
+# Getting started
 
-## Preparing to serve on the Board
+## Preparing to serve
 
 Although makeup of our Board and committees may change somewhat after every year’s {month_annual_meeting} election, our Association’s business is ongoing. Projects are in various stages of progress. New directors should be prepared to take up business initiated by previous participants and departing Board members must plan for continuity when they themselves leave.
 
@@ -259,6 +228,16 @@ For one to be a productive Board member from the outset, one should
 - attend *at least* a few Board meetings *before * being seated to become oriented to the issues being dealt with and how we operate.
 - review the Board minutes for the previous year.
 - attend at least a couple of neighborhood walk-throughs. (Ask the President about the schedule of walk-throughs.) You will learn more about the physical assets that you will be responsible for managing.
+
+There are several things you should do, at minimum, to prepare yourself to serve on our Board of Directors:
+
+- **Read this short Director’s Orientation** -- what you are reading now. Then scan the remainder. It isn’t very long. Directors who have come before you have tried to distill the essential information into this orientation section.
+
+- **Become familiar with our Bylaws and {docs_abbrev}.** It may not be realistic to expect new Directors to be intimate with every page of these documents right away, but at least you should scan them to get a sense of content and learn to reference them easily. As a director, you are responsible to see they are followed. *Directors should read and be familiar with these documents by the end of their first year on the Board.*
+
+Review each issue of the {ifThen(valueExists(edu_org_abbrev), edu_org_abbrev + " periodical. " + edu_org_abbrev + " is *" + edu_org + "*, an organization of HOAs, management companies, attorneys and other HOA services providers who share essential information about HOA oversight. Its periodicals contain many helpful *how to* articles and will help you to keep apprised of accepted standards and practices and new laws affecting us. (If you don't start receiving these publications soon after joining the Board, ask our " + acting_secretary + ".)", "directors' educational publications kept by the president.")}
+
+Also very helpful is attending at least one of their programs, seminars or webinars. These are held periodically and announced via their website and publication. Attending one may really open your eyes to the complexity of good HOA management and make you curious for more. Even the most experienced Board members will be impressed with the volume of information presented and you will get a lot of practical *how-to* knowledge you can immediately apply.
 
 ## Board meetings
 
@@ -276,9 +255,9 @@ Once you’re on the Board, please try to attend all Board meetings. Occasionall
 
 ### At the meeting
 
-Keep to the agenda. We cannot act on any matter not placed onto the agenda.
+Keep to the agenda. By law, we cannot act on any matter not placed onto the agenda.
 
-We maintain a colegial environment — including a healthy sense of humor — while conducting business meetings. But you should remember this *is* a business meeting of directors — not a club meeting. Working with neighbors in a social, non-business setting, many new, uninitiated directors have a tendency to make whatever compromises are necessary to satisfy all participants and ensure no one’s feelings are hurt. But we should remember that we are in a business setting with obligations as fiduciaries to protect the investments and serve the best interests of our members. *Sometimes a bad idea is a bad idea*. Don’t second a motion you think is not in the best interest of our members because you’re afraid otherwise someone’s feelings might be hurt. First, ensure you understand what is being proposed. Then, in your most diplomatic and constructive way, explain why you disagree and why another idea may be better. If you feel compromise would be too detrimental, call for a vote. That is what voting is for.
+We maintain a colegial environment — including a healthy sense of humor — while conducting business meetings. But you should remember this *is* a business meeting of directors — not a *club* meeting. Working with neighbors in a social, non-business setting, many new, uninitiated directors have a tendency to make whatever compromises are necessary to satisfy all participants and ensure no one’s feelings are hurt. But we should remember that we are in a business setting with obligations as fiduciaries to protect the investments and serve the best interests of our members. *Sometimes a bad idea is a bad idea*. Don’t second a motion you think is not in the best interest of our members because you’re afraid otherwise someone’s feelings might be hurt. First, ensure you understand what is being proposed. Then, in your most diplomatic and constructive way, explain why you disagree and why another idea would be better. If you feel compromise would be too detrimental, call for a vote. That is what voting is for.
 
 After the final gavel, consider having a few friendly words for anyone with whom your position appeared to be in conflict — to assure that person that any disagreements were purely on a business level. And if you feel that someone intended something personally against you in the *heat of the debate*, ensure you talk about your concerns with that person. Particularly for those relatively inexperienced in serving on a Board and not yet able to discriminate advocacy for a business position from personal attack, failing to resolve conflicts and misunderstandings can translate into serious damage to our ability to conduct business objectively. Communicate!
 
@@ -345,7 +324,7 @@ Maintaining these assets means using them, periodically reevaluating them and re
 
 We also have a wealth of experience in our former Board and committee members. This, also, is an asset that we shouldn’t waste. We created a charter for a Board Advisory Committee (described in the Committee Handbook section) to include former Directors and enable us to draw upon their experience. Typically, there will be members of that committee present at a Board meeting as well as other former Board and committee members and long-time residents with valuable experience to draw upon.
 
-#### {ifThen(!hasText(mg_type, "self"), "Our " + mg_reference + "\n\nOne of our foremost experience resources is our " + mg_reference + ". A primary reason we contract with a " + mg_ref + " is for the continuity their knowledge provides — Board-to-Board, year after year. Failing to draw upon the experience of a professional whose business is to know how to manage homeowner association affairs, who may have managed the Association longer than anyone has been on the Board, and who has worked through many more issues and solutions in this and other associations than any of our Board members will ever see, is a waste. Ask the opinion of our " + mg_ref + " often.")}
+{ifThen(!hasText(mg_type, "self"), "Our " + mg_reference + "\n\nOne of our foremost experience resources is our " + mg_reference + ". A primary reason we contract with a " + mg_ref + " is for the continuity their knowledge provides — Board-to-Board, year after year. Failing to draw upon the experience of a professional whose business is to know how to manage homeowner association affairs, who may have managed the Association longer than anyone has been on the Board, and who has worked through many more issues and solutions in this and other associations than any of our Board members will ever see, is a waste. Ask the opinion of our " + mg_ref + " often.")}
 
 #### Our committee resources
 
