@@ -13,7 +13,7 @@ ___
 
 ### This is a customized draft of {pub_title}
 
- Because each community is unique, it is impossible to anticipate certain highly specific requirements when developing an intelligent automated document generation scheme. Although information provided about {assn_name} enabled substantial customizing in the generation process, this material should not be regarded as complete and in final form. Rather, this is a ***starter*** draft---ready for your volunteer association members to review, then further optimize for your association. Your Board may wish to designate an editor to make such changes.
+Because each community is unique, it is impossible to anticipate every highly specific requirement when developing an intelligent automated document generation system. Although information provided about {assn_name} enabled substantial customization during the generation process, this material should not be regarded as complete or final. Rather, this is a ***starter*** draft—ready for your volunteer association members to review and then further refine for your association. Your Board may wish to designate an editor to make such changes.
 
 #### Appoint an editor
 

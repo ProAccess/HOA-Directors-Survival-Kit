@@ -22,16 +22,16 @@ Please keep your Director’s binder in good order and return it to the Presiden
 
 ![](images-md/Kit case 750 transparent.png){width=40% position=float-right cap_text_style=italic}
 
-Every successful business has documented policies, guidelines, rules and procedures. Without them, it's chaos. Then decline. Then failure. You may regard this handbook and other key documents as your homeowners association *Directors' Survival Kit*.
+Every successful business has documented policies, guidelines, rules, and procedures. Without them, there is confusion. Then decline. Then failure. You may regard this handbook and other key documents as your homeowners association *Directors' Survival Kit*.
 
-As with any business, there are many disciplines involved in running a community association, including project management, accounting, construction, horticulture, pest control, government and law. A spectrum of skills is needed — in planning, problem-solving, facilitating, organizing, delegating and motivating, diplomacy, human resources, negotiating and many others. Therefore, this Directors’ Handbook is not intended to be a comprehensive, *everything you need to know* source for successfully managing an association. What it *does* do is provide a cursory, practical orientation for directors and a framework for applying required disciplines and skills.
+As with any business, many disciplines are involved in running a community association, including project management, accounting, construction, horticulture, pest control, government, and law. A broad range of skills is needed—planning, problem-solving, facilitating, organizing, delegating, motivating, diplomacy, human resources, negotiating, and many others. Therefore, this Directors’ Handbook is not intended to be a comprehensive *everything-you-need-to-know* source for successfully managing an association. What it *does* provide is a practical orientation for directors and a framework for applying the required disciplines and skills.
 
 ## Keeping up with industry developments
 
 ![Keeping apprised of developments in the industry via membership in a CID educational organization like this is essential for director fiduciaries.]({edu_org_logo}){position=float-right width=35% cap_text_style=italic}
-Membership in an educational organization serving our common interest development industry is essential. Without that, you and other directors may never be aware of changing legal and HOA industry landscape. Such membership includes a subscription to articles, invitations to seminars and events, and access to a spectrum of publications on specific aspects of community association management. {ifThen(valueExists(edu_org_abbrev), "Examples of such organizations include the highly respected " + edu_org_abbrev + ", (" + edu_org + "). There may be other, similar organizations in your area.")} 
+Membership in an educational organization serving the common interest development industry is essential. Without it, you and other directors may never become aware of changes in the legal and HOA industry landscape. Such membership typically includes articles, invitations to seminars and events, and access to a range of publications on specific aspects of community association management. {ifThen(valueExists(edu_org_abbrev), "Examples of such organizations include the highly respected " + edu_org_abbrev + ", (" + edu_org + "). There may be other similar organizations in your area.")}
 
-Support such organizations provide are essential for fiduciaries like yourself, obligated for expert oversight encompassing multiple disciplines. Their periodicals will help you to keep apprised of accepted standards and practices of managing homeowners associations and new laws affecting us. (If you do not start receiving such periodicals soon after joining the Board, ask our {ifThen(!hasText(mg_type, "self"), mg_reference, "Secretary") + " to ensure we remain members and the organization has contact information for our directors.)"}
+The support these organizations provide is essential for fiduciaries like yourself, who are obligated to exercise informed oversight across multiple disciplines. Their periodicals will help you stay apprised of accepted standards and practices in homeowners association management and of new laws affecting us. (If you do not start receiving such periodicals soon after joining the Board, ask our {ifThen(!hasText(mg_type, "self"), mg_reference, "Secretary") + " to ensure we remain members and that the organization has contact information for our directors.)"}
 
 A tabbed section is included in this Director’s Binder for such material, entitled *CID/HOA Industry.*
 
@@ -251,13 +251,13 @@ Such preparation helps to keep meetings shorter and more productive.
 
 ### Attend!
 
-Once you’re on the Board, please try to attend all Board meetings. Occasionally you may have to miss one but missing Board meetings does handicap us, limits your effectiveness, and may preclude a quorum and, thus, nullify a Board meeting. It isn’t fair to other Board members or to the membership at large.
+Once you’re on the Board, please try to attend all Board meetings. Occasionally you may have to miss one, but missing Board meetings handicaps us, limits your effectiveness, and may preclude a quorum and thus nullify a Board meeting. It isn’t fair to other Board members or to the membership at large.
 
 ### At the meeting
 
-Keep to the agenda. By law, we cannot act on any matter not placed onto the agenda.
+Keep to the agenda. By law, we cannot act on any matter not placed on the agenda.
 
-We maintain a colegial environment — including a healthy sense of humor — while conducting business meetings. But you should remember this *is* a business meeting of directors — not a *club* meeting. Working with neighbors in a social, non-business setting, many new, uninitiated directors have a tendency to make whatever compromises are necessary to satisfy all participants and ensure no one’s feelings are hurt. But we should remember that we are in a business setting with obligations as fiduciaries to protect the investments and serve the best interests of our members. *Sometimes a bad idea is a bad idea*. Don’t second a motion you think is not in the best interest of our members because you’re afraid otherwise someone’s feelings might be hurt. First, ensure you understand what is being proposed. Then, in your most diplomatic and constructive way, explain why you disagree and why another idea would be better. If you feel compromise would be too detrimental, call for a vote. That is what voting is for.
+We maintain a collegial environment—including a healthy sense of humor—while conducting business meetings. But you should remember that this *is* a business meeting of directors, not a *club* meeting. Because we work with neighbors in a social, non-business setting, many new directors tend to make whatever compromises are necessary to satisfy all participants and ensure no one’s feelings are hurt. But we must remember that we are in a business setting with fiduciary obligations to protect the investment and serve the best interests of our members. *Sometimes a bad idea is simply a bad idea.* Don’t second a motion you believe is not in the best interests of our members just because you fear someone’s feelings might be hurt. First, make sure you understand what is being proposed. Then, in your most diplomatic and constructive way, explain why you disagree and why another idea would be better. If you feel compromise would be too detrimental, call for a vote. That is what voting is for.
 
 After the final gavel, consider having a few friendly words for anyone with whom your position appeared to be in conflict — to assure that person that any disagreements were purely on a business level. And if you feel that someone intended something personally against you in the *heat of the debate*, ensure you talk about your concerns with that person. Particularly for those relatively inexperienced in serving on a Board and not yet able to discriminate advocacy for a business position from personal attack, failing to resolve conflicts and misunderstandings can translate into serious damage to our ability to conduct business objectively. Communicate!
 
@@ -376,13 +376,13 @@ We can add additional topics to this section as we learn new lessons.
 
 ## Directors’ Duties{#directors_duties}
 
-This is one distribution of duties that has worked well with other associations. With benefit of our own experience, we may change them from time to time.
+This is one allocation of duties that has worked well with other associations. Based on our own experience, we may change these duties from time to time.
 
 ### President — CEO
 
 #### General
 
-Someone must be responsible to see that it all works. That’s the President. The President sets the course and, more than any other individual, determines the success of the Association. Duties of the President include:
+Someone must be responsible for seeing that it all works. That’s the President. The President sets the course and, more than any other individual, influences the success of the Association. Duties of the President include:
 
 - {ifThen(!hasText(mg_type, "self"), "Be principal liaison with the " + mg_reference + " and communicate with him or her as necessary between Board meetings.")}
 - Ensure committees are appointed as needed and ensure each has a charter, objectives and the resources to meet them. Coordinate people and resources. Encourage the volunteers and monitor their progress toward objectives.
@@ -441,13 +441,13 @@ The following items should be transferred from an outgoing President to an incom
 
 The Vice President runs meetings in the absence of the President.
 
-The Vice President should be prepared to assume the duties of the President should the President be unable or unavailable.
+The Vice President should also be prepared to assume the duties of the President whenever the President is unable or unavailable.
 
-As a Board member, the Vice President should also expect to volunteer for other tasks and projects as they come up. Distributing the load among all Board members and other volunteers helps to keep tasks manageable for everyone.
+As a Board member, the Vice President should also expect to volunteer for other tasks and projects as they arise. Distributing the load among all Board members and other volunteers helps keep tasks manageable for everyone.
 
 ### Treasurer — CFO
 
-Oversees the financial affairs of the Association:
+The Treasurer oversees the financial affairs of the Association:
 
 #### General
 
@@ -687,15 +687,15 @@ ___
 
 ## Our Annual Meeting and Elections
 
-Our Annual Meeting and Elections is *the big one*. For many of our homeowners, their impression of how well our Board is managing our business is shaped at this important meeting, which our Bylaws require we hold in {month_annual_meeting}. It may be the only meeting many homeowners will ever attend.
+Our Annual Meeting and Elections are *the big event*. For many homeowners, their impression of how well our Board manages Association business is shaped at this important meeting, which our Bylaws require us to hold in {month_annual_meeting}. It may be the only meeting many homeowners ever attend.
 
-Regarding the elections component, some larger community associations may wish to consider engaging an *elections service*, that can prepare and distribute ballots and required notifications, execute duties of an *Elections Inspector,* and conduct your elections, saving time and burden. If you choose to do this, contact such a service *at least* 4-6 months before an election; the earlier the better.
+Regarding the elections component, some larger community associations may wish to engage an *elections service* that can prepare and distribute ballots and required notifications, perform the duties of an *Elections Inspector,* and conduct the election, thereby saving time and reducing burden. If you choose to do this, contact such a service *at least* 4–6 months before the election; earlier is better.
 
 ### Preparation checklist for our Annual Meeting and Elections
 
-Preparation begins a couple of months before the meeting, as documented in the Periodic Calendar section of our Directors’ Binders. Preparation activities also are scheduled in the discussion of [Directors Duties](#directors_duties).
+Preparation begins a couple of months before the meeting, as documented in the Periodic Calendar section of our Directors’ Binders. These preparation activities are also scheduled in the discussion of [Directors Duties](#directors_duties).
 
-Preparation involves the following:
+Preparation includes the following:
 
 #### At least three months before the meeting
 
@@ -729,7 +729,7 @@ In scheduling our meeting and conducting elections we must ensure we comply with
 
 ### Our Annual Meeting
 
-The President usually conducts this key meeting. Except for aspects related to the election, we have flexibility in content and conduct of the meeting. But here is a list of suggested activities that have worked well:
+The President usually conducts this key meeting. Except for aspects related to the election, we have flexibility in the content and conduct of the meeting. Here is a list of suggested activities that have worked well:
 
 - The President opens the meeting and welcomes members.
 - The Election Inspector accepts final Board candidate nominations from the floor, accepts remaining ballots and closes the polls. Voting early in the meeting before incumbents are introduced allows us to avoid *equal time* candidate issues that otherwise might arise.
@@ -788,7 +788,7 @@ A vulnerability for the Annual Meeting is that some members who never attend reg
 
 #### We present awards
 
-This may be the single most important event of the evening in terms of returns for our time investment. The recognition we provide to hardworking volunteers and to those whose deeds and performance we celebrate with a modest award or recognition is often rewarded many-fold with the equivalent of thousands of dollars of time on our behalf. As a volunteer-driven organization, our awards program is vital.
+This may be the single most important event of the evening in terms of return on our time investment. The recognition we provide to hardworking volunteers—and to those whose efforts we celebrate with a modest award—is often repaid many times over through the equivalent of thousands of dollars of donated time and effort. As a volunteer-driven organization, our awards program is vital.
 
 Traditionally, toward the end of our Annual Meeting we have presented awards to
 - retiring Board and committee volunteers who have contributed at least a full {numberToWords(yrs_dir_term)}-year term of service with good effort.
@@ -797,7 +797,7 @@ Traditionally, toward the end of our Annual Meeting we have presented awards to
 
 You may wish to read the charter for our Awards Committee in the Committees Handbook section of this Directors’ binder. (And don’t forget, if someone on the Awards Committee deserves an award, ensure he or she is taken care of by an *unofficial* awards committee!)
 
-Awards don’t have to be expensive — perhaps a nice pen or small plaque or certificate or a bouquet. It’s the recognition and public acknowledgment that counts. In the charter for the Awards Committee in the Committees Handbook section of this binder is an example of a certificate of appreciation produced with a personal computer. {ifThen(has_seal, "We can emboss a gold seal for the certificate with our corporate seal, kept by our Secretary. ")} Having the certificate signed by the President and/or Secretary and put into a frame can complete the effect — a memorable expression of thanks, virtually only for the price of the frame.
+Awards don’t have to be expensive—perhaps a nice pen, a small plaque, a certificate, or a bouquet. It is the recognition and public acknowledgment that count. In the charter for the Awards Committee in the Committees Handbook section of this binder, there is an example of a certificate of appreciation produced with a personal computer. {ifThen(has_seal, "We can emboss a gold seal on the certificate with our corporate seal, kept by our Secretary. ")} Having the certificate signed by the President and/or Secretary and placed in a frame can complete the effect—a memorable expression of thanks for little more than the cost of the frame.
 
 #### Ballots are counted
 
@@ -807,7 +807,7 @@ By this point the Election Inspector(s) should have removed all inner ballot env
 
 {ifThen(ballot_counters > 1, "For an association our size, the Election Inspector(s) may find it useful to have " + numberToWords(ballot_counters) + " pairs of ballot counters to assist in counting ballots. These should be independent third parties, unrelated to candidates or Board members; additionally, they should not be a person or part of a business entity who is currently employed or under contract to the association for any paid services unless expressly authorized and deemed neutral and without conflict of interest by the Board of Directors. In pairs, one person can open and read ballots to the other, who tallies the votes onto a [Ballots Tabulation Worksheet](#ballot_tab_worksheet).", "")} {ifThen(ballot_counters > 2, "Results from multiple worksheets can then be aggregated onto a single summary sheet.", "")}
 
-The President may announce that, while ballots are being counted, we’ll recess for refreshments. This allows members to witness the counting (important for highlighting transparency, and/or socialize, making good use of the time.
+The President may announce that, while ballots are being counted, we will recess for refreshments. This allows members to witness the counting—important for demonstrating transparency—and/or socialize, making good use of the time.
 
 Upon completion of the tabulation, the/an Election Inspector informs the President of the results, who then announces the results to the Board and membership, adjourns the meeting and invites members to continue the post-meeting social.
 
@@ -1287,7 +1287,7 @@ Both classes of rules are in our Residents’ Handbook, a section of this binder
 
 ### Why have rules?
 
-Most of us would like to believe that we can live without rules — and we can, *mostly*. However, over time it becomes apparent a high-density living environment like ours is vulnerable to certain kinds of problems, some of which can seriously affect the quality of life and the value of our investments. A carefully crafted set of rules, created in an open, transparent process, tuned to the needs of our community and without being overly burdensome, is necessary to prevent problems as well as to resolve them.
+Most of us would like to believe that we can live without rules—and we can, *mostly*. However, over time it becomes apparent that a high-density living environment like ours is vulnerable to certain kinds of problems, some of which can seriously affect both quality of life and the value of our investments. A carefully crafted set of rules, created through an open and transparent process and tailored to the needs of our community without being overly burdensome, is necessary both to prevent problems and to resolve them.
 
 Most of the value of having rules is in their *prevention* of problems. Knowing what our rules are helps to sensitize us to each others’ rights and interests and helps to prevent problems from occurring in the first place.
 
@@ -1304,7 +1304,7 @@ In order to ensure fairness, first we must agree on the process for rules creati
 
 ### Enforcing rules
 
-Rules enforcement is one of the most difficult issues faced by new directors, most of whom have never been in the position of having to enforce rules and may initially find the notion of doing so abhorrent. However, this hurdle can and must be overcome through understanding enforcement is a process completely divorced and insulated  from personal relationships, without *fear or favor* in its administration. Objective, uniform enforcement of rules by the board is mandated in order to keep protections afforded by them. A board may be sued for failure to enforce. Fortunately, it is possible to create rules and to administer them in such a way so as not to interfere significantly with relationships. Methods we use to do this involve
+Rules enforcement is one of the most difficult issues faced by new directors, most of whom have never been in the position of enforcing rules and may initially find the idea uncomfortable. However, this hurdle can and must be overcome by understanding that enforcement is a process completely divorced from, and insulated against, personal relationships, without *fear or favor* in its administration. Objective, uniform enforcement of rules by the Board is required in order to preserve the protections those rules afford. A Board may even be sued for failure to enforce. Fortunately, it is possible to create and administer rules in a way that does not significantly interfere with relationships. Methods we use to do this include
 
 - fairness
 - education
@@ -1315,7 +1315,7 @@ These methods, part of the *art* of rules enforcement, are discussed earlier in 
 
 #### Rules must be published
 
-Before enforcement can take place, *rules must be published!* Should enforcement be challenged, a judge will require proof that a rule has been well-published — and the more, the better. This is one reason why descriptions of duties of our association Secretary include archiving every copy of every newsletter and notice mailed to owners. That is also why our procedure requires so many notices be delivered before a disciplinary hearing can be scheduled. Enforcement takes longer but enforcement foundation is strengthened considerably.
+Before enforcement can take place, *rules must be published!* If enforcement is challenged, a judge will require proof that a rule has been well publicized—and the more thoroughly, the better. This is one reason why the description of our Secretary’s duties includes archiving every copy of every newsletter and notice mailed to owners. It is also why our procedure requires so many notices to be delivered before a disciplinary hearing can be scheduled. Enforcement takes longer this way, but the foundation for enforcement is strengthened considerably.
 
 #### Enforcement must be uniform
 
@@ -1329,7 +1329,7 @@ Most violators will come into compliance once given notice. None of us wants to 
 
 An established enforcement schedule is, administratively, more realistic. It is easier {ifThen(!hasText(mg_type, "self"), "both for the " + mg_reference + " and for us as Board Members, ", "to follow, ")} making it more likely to be followed consistently and uniformly.
 
-If you’ve been the director chosen to defend the Association in a court room pursuant to a contested enforcement action, you know how much time, expense and emotional drain that can be caused by neglecting the smallest enforcement detail — such as the inability to produce sufficient evidence of a rule’s notice or publication, or failure by the Association to properly deliver a notice, or inability to provide evidence of consistent enforcement. Many judges have a bias in favor of the *little guy* and against a bureaucracy like a *homeowners association* whose directors are frequently ignorant of defensible rules creation or enforcement. The thoroughness of our enforcement procedure may seem unnecessary at first, and some members may think the Board too lenient in not towing a vehicle or assessing a fine, but you will be thankful that we observed the procedure should you find yourself at the defendant’s table being sued for unfair enforcement. (You will find examples of enforcement notices intended to bolster enforcement standing below under *Enforcement tools.*)
+If you’ve been the director chosen to defend the Association in a courtroom pursuant to a contested enforcement action, you know how much time, expense, and emotional strain can be caused by neglecting even the smallest enforcement detail—such as the inability to produce sufficient evidence of a rule’s notice or publication, failure by the Association to properly deliver a notice, or inability to provide evidence of consistent enforcement. Many judges have a bias in favor of the *little guy* and against a bureaucracy like a *homeowners association* whose directors are frequently ignorant of defensible rules creation or enforcement. The thoroughness of our enforcement procedure may seem unnecessary at first, and some members may think the Board too lenient in not towing a vehicle or assessing a fine, but you will be thankful that we observed the procedure should you find yourself at the defendant’s table being sued for unfair enforcement. (You will find examples of enforcement notices intended to bolster enforcement standing below under *Enforcement tools.*)
 
 #### Our enforcement procedure
 
@@ -1366,14 +1366,13 @@ Parking and vehicle violations are among the most common types of rules violatio
 
 Copies of the Courtesy Reminder and Vehicle Violation notices are located in the charter for the *Parking and Vehicles Committee* in the *Committees Handbook*. Take these forms to any printer and have them printed as two-part “NCR” forms. Recording a violation on such a form will produce a copy for our records, necessary should an offense be repeated and warrant further action.
 
-The two notices are our *Courtesy Reminder* and our *Vehicle Violation* forms:
+The two notices are our *Courtesy Reminder* and *Vehicle Violation* forms:
 
-**Courtesy Reminder**  — for use by residents as well as directors and management, this form has at least three important benefits: 
+**Courtesy Reminder** — for use by residents as well as directors and management, this form has at least three important benefits:
 
-1. It provides a courteous way to inform a visitor or first-time or infrequent offender about what our rules are. This usually resolves the problem. 
-2. Residents may get extremely frustrated with certain types of vehicle rules violations, such as vehicles parked where they shouldn’t be. Providing residents with Courtesy Reminder forms has the benefit both of relieving frustration by allowing residents to take positive steps themselves by leaving such a notice with the support of the association, as well as the benefit of educating offenders about our rules. Because they are simply notices about what our rules are, rather than real *tickets* with real fines, any member may post them. 
-3. Enforcement proceedings may be handled only by our Board. However, 
-4. Because the two-part NCR forms produce copies for our records, those copies will serve to document the offenses and strengthen our position should enforcement be necessary.
+1. It provides a courteous way to inform a visitor or a first-time or infrequent offender about what our rules are. This usually resolves the problem.
+2. Residents may become extremely frustrated by certain vehicle-rule violations, such as vehicles parked where they should not be. Providing residents with Courtesy Reminder forms both relieves frustration—by allowing residents to take constructive action with the support of the association—and educates offenders about our rules. Because these are simply notices about what our rules are, rather than real *tickets* carrying actual fines, any member may post them.
+3. Because the two-part NCR forms produce copies for our records, those copies help document the offenses and strengthen our position should enforcement become necessary.
 
 **Vehicle Violation** — for use only by Board members and management, or others specifically authorized by the Board, such as a Parking and Vehicles Committee. (See charter for that committee.) We use this form under these circumstances: 1. Typically, we will use it for all vehicle violations occurring after we have collected three Courtesy Reminders documenting vehicle violations by the same offender. Should the offense happen a fourth time (or more), a member of the Parking and Vehicles Committee, a Board member {ifThen(!hasText(mg_type, "self"), "or the {mg_reference} ")} or other party specifically authorized by the Board may be contacted either to place a Vehicle Violation notice upon a windshield or to send it to the responsible property owner, if known. 1. This form may be used without previous Courtesy Reminder notices for blatant violations of well-known city vehicle ordinances or state vehicle code or association rules where there is risk to property or safety, for example, parking in a fire lane.
 
@@ -1394,7 +1393,7 @@ ___
 
 We use this form to notify homeowners about apparent violations of all other types of rules. It takes an educational approach, presenting the premise of protection and requesting compliance.
 
-As described on the enforcement flowchart, if this form is ignored or if an owner still does not comply after receiving it, we send it out a second time. When used as the second notice, we mark the notice (anywhere) as “2nd notice” as a reminder that the matter will be followed-through. We don’t have a “second notice” check-off box on the form because we don’t wish to telegraph to the recipient with the first notice that he or she needn’t comply quickly because yet another notice will follow.
+As described on the enforcement flowchart, if this form is ignored or if an owner still does not comply after receiving it, we send it a second time. When used as the second notice, we mark it somewhere as “2nd notice” as a reminder that the matter will be followed through. We do not include a “second notice” checkbox on the form because we do not wish to suggest to the recipient, upon receipt of the first notice, that prompt compliance is unnecessary because another notice will follow.
 
 ___
 
@@ -1496,7 +1495,7 @@ The violation is described as:
 
 {formline width=100% thickness=1px color=#ccc}
 
-Thank you for your prompt attention to this. Your neighbors have always welcomed and encouraged your attendance at Board and committee meetings. We have found that our *openness* policy has been very effective in preventing problems and misunderstandings. As always, we again invite your attendance that you might learn more about your homeowners association.
+Thank you for your prompt attention to this. Your neighbors have always welcomed and encouraged your attendance at Board and committee meetings. We have found that our *openness* policy has been very effective in preventing problems and misunderstandings. As always, we invite your attendance so that you may learn more about your homeowners association.
 
 Sincerely,
 
@@ -1523,9 +1522,9 @@ Because of our high-density living environment and our common design elements, o
 
 As part of the review process, a member must submit an application for approval of exterior modifications to a {dwelling_type}. In addition to having been informed of this requirement before purchasing your {dwelling_type}, you have since also received additional notices in the form of letters, {arc_abbrev} guidelines, newsletter articles and your Residents’ Handbook. Additionally, before purchasing your {dwelling_type}, you signed a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the {docs_abbrev}, rules, regulations and other Association governing documents. Just as you are legally obligated to abide by our review process, collectively we are obligated to enforce it. We have been trying very hard to meet our obligation to maintain this process but you must also do your part. On [date(s) previous notice(s) sent] we sent you a notice of the requirement to submit an application for approval of an improvement you have made to your {dwelling_type} exterior. We still have not received your completed application.
 
-**IMPORTANT NOTICE:** Any or all of the following may be put into effect if we have not received your completed application within 15 days of the date at the top of this letter: Fines may be levied for each month for which an application has not been received: $40 1st mo., $80 2nd mo., $120 3rd mo., $160 4th mo. and $200 each month thereafter. A notice of non-compliance may be filed with the County Recorder against your property, possibly affecting its marketability. Injunctive relief may be sought through the court, forcing removal of modifications. As provided in the {docs_abbrev}, you may bear the costs for any or all of these enforcement actions.
+**IMPORTANT NOTICE:** Any or all of the following may be put into effect if we have not received your completed application within 15 days of the date at the top of this letter: Fines may be levied for each month during which an application has not been received: $40 1st mo., $80 2nd mo., $120 3rd mo., $160 4th mo., and $200 each month thereafter. A notice of non-compliance may be filed with the County Recorder against your property, possibly affecting its marketability. Injunctive relief may be sought through the court, forcing removal of modifications. As provided in the {docs_abbrev}, you may bear the costs of any or all of these enforcement actions.
 
-Thank you for your prompt attention to this. Your neighbors have always welcomed and encouraged your attendance at Board and committee meetings. We have found that our *openness* policy has been very effective in preventing problems and misunderstandings. As always, we again invite your attendance that you might learn more about your homeowners association.
+Thank you for your prompt attention to this. Your neighbors have always welcomed and encouraged your attendance at Board and committee meetings. We have found that our *openness* policy has been very effective in preventing problems and misunderstandings. As always, we invite your attendance so that you may learn more about your homeowners association.
 
 Sincerely,
 
@@ -1539,7 +1538,7 @@ Board of Directors
 
 We send this *Notice of hearing* once other methods to elicit compliance have failed. It is the key enforcement notice that also helps us to meet requirements of our governing documents and state laws for due process.
 
-This notice also provides the option  —  appropriate for many common violation types — that the violator may elect not to contest the violation and not to attend the hearing by paying a fine as listed under *Fine Schedules * in the Policies section of the Directors’ Binder. This has the benefit of allowing common, uncontested violations to be resolved easily and without a hearing while informing the alleged violator of the right to a hearing.
+This notice also provides the option—appropriate for many common types of violations—that the violator may elect not to contest the violation and not to attend the hearing by paying a fine as listed under *Fine Schedules* in the Policies section of the Directors’ Binder. This allows common, uncontested violations to be resolved easily and without a hearing while still informing the alleged violator of the right to a hearing.
 
 Our Bylaws may have specific requirements for delivery of this notice. We must ensure we comply with them.
 
@@ -1612,7 +1611,7 @@ ___
 
 ## Our {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}
 
-Some associations manage themselves without engaging the services of a {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}. Self-management can be very successful for those associations whose members understand the importance of everyone’s participation and support and have resolved to commit the required time and resources. However, over time many associations develop apathy among their members and have a problem maintaining commitment sufficient for good management. Therefore, at some point most associations face the decision of whether to engage the services of a professional association management company or {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}. Here are some considerations:
+Some associations manage themselves without engaging the services of a {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}. Self-management can be very successful for associations whose members understand the importance of participation and support and are willing to commit the required time and resources. However, over time many associations develop apathy among their members and have difficulty maintaining the level of commitment necessary for good management. Therefore, at some point most associations face the decision of whether to engage the services of a professional association management company or {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}. Here are some considerations:
 
 Hiring a management company can provide these benefits:
 
@@ -1634,11 +1633,11 @@ Hiring a management company can provide these benefits:
 
 A common mistake is for Board members to imagine that signing a contract and paying a monthly management fee means we can sit back and expect *flawless* management of our Association, with the burden of all management functions lifted from our backs. That won’t happen.
 
-First, a management contract is not a blank check for a {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")}'s time. We aren't paying for *perfection* or to have any tasks we wish performed by our {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")}. What we are really paying for is *performance to industry standards* of duties described in our management contract. Failing to understand this may result in mistaken expectations of the {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")}.
+First, a management contract is not a blank check for a {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")}'s time. We are not paying for *perfection* or for every task we might wish to assign to our {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")}. What we are really paying for is *performance to industry standards* for the duties described in our management contract. Failing to understand this may result in unrealistic expectations of the {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")}.
 
 While, admittedly, somewhat subjective, *industry standards* means completion of tasks in a workman-like, competent manner as a reasonable worker or professional in the trade would accomplish them.
 
-This doesn’t mean we should not have much higher standards or be very particular in the way our business is managed. We should. But high standards mandate two more things: flexibility and homeowner involvement
+This does not mean we should not have high standards or be very particular about how our business is managed. We should. But high standards require two additional things: flexibility and homeowner involvement.
 
 **Flexibility** — Subjective standards of performance cannot be in every management contract. Therefore, we should have some flexibility and expect flexibility in return from our {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")}. We should be willing to pay for extras not specified in the contract and for additional time to perform certain tasks to unusually high standards. In return, a good {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} should be willing to go the extra mile for us when we need it. The relationship must serve the interests of both parties.
 
@@ -1650,7 +1649,7 @@ The President is the principal liaison with the {ifThen(!hasText(mg_type, "self"
 
 Effective management requires that the President have regular meetings and/or e-mail or telephone contact with the {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")} to review the status and follow-up of activities. There should be at least one or two such contacts between regular Board meetings — or more if required.
 
-Imagine having a new boss, someone far-less experienced than you but determined to direct or supervise your every action. How would you feel? This is what some {ifThen(!hasText(mg_type, "self"), mg_reference + "s", "Association Managers")} have to deal with — board members who, mostly, haven’t been directors for more than a few years, making the same mistakes all of us make in a new field. Of course, the message is that we must be careful not to *micro-manage* the {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")}. Give {ifThen(!hasText(mg_type, "self"), "our " + mg_ref, "the manager")} some credit for knowing his or her job and leeway to do it. If {ifThen(!hasText(mg_type, "self"), "our " + mg_ref, "the manager")} is so incompetent as to require micro-managing then we should get a new {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}.
+Imagine having a new boss—someone far less experienced than you, yet determined to direct or supervise your every action. How would you feel? This is what some {ifThen(!hasText(mg_type, "self"), mg_reference + "s", "Association Managers")} have to deal with: board members who, in most cases, have been directors for only a few years and are making the same mistakes all of us make in a new field. The message is that we must be careful not to *micro-manage* the {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")}. Give {ifThen(!hasText(mg_type, "self"), "our " + mg_ref, "the manager")} some credit for knowing the job and enough leeway to do it. If {ifThen(!hasText(mg_type, "self"), "our " + mg_ref, "the manager")} is so incompetent as to require constant micro-management, then we should get a new {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}.
 
 {ifThen(!hasText(mg_type, "self"), "our", "the")} {ifThen(!hasText(mg_type, "self"), mg_ref + "'s", "manager's")} supervises {ifThen(!hasText(mg_type, "self"), "our ", "the ")} services contractors. Care must be taken not to undermine the {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")}'s authority with them. Should a Board member present his or her business card when meeting and welcoming a contractor as part of establishing the initial relationship, there must be no doubt that the {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")} is the person with whom the contractor is to interface and take direction.
 
@@ -1710,7 +1709,7 @@ Be especially good to our {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")}
 
 ### Prospective association management company rating form
 
-Below is a form that has been used successfully by other homeowners associations in the screening process for a new Association Manger. After getting names of client HOA’s from our candidate management companies, call their client board members and use this form to rate the {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")}s.
+Below is a form that has been used successfully by other homeowners associations in the screening process for a new Association Manager. After obtaining the names of client HOAs from our candidate management companies, call board members from those associations and use this form to rate the {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")}s.
 
 ---
 
