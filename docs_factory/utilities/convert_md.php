@@ -333,7 +333,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($qpdf) {
             $runner = 'qpdf';
-            $cmd = escapeshellcmd($qpdf) . ' --empty --pages ' . escapeshellarg($coverPdf) . ' ' . escapeshellarg($bodyPdf) . ' -- ' . escapeshellarg($mergeOut);
+            // IMPORTANT: Use the body PDF as the base input so qpdf preserves
+            // the body document catalog, including /Names and /Outlines.
+            // Using "--empty --pages ..." strips named destinations and breaks
+            // clickable PDF TOC links, which then fall back to the front page.
+            $cmd = escapeshellcmd($qpdf) . ' ' . escapeshellarg($bodyPdf) . ' --pages ' . escapeshellarg($coverPdf) . ' ' . escapeshellarg($bodyPdf) . ' -- ' . escapeshellarg($mergeOut);
         } elseif ($pdfunite) {
             $runner = 'pdfunite';
             $cmd = escapeshellcmd($pdfunite) . ' ' . escapeshellarg($coverPdf) . ' ' . escapeshellarg($bodyPdf) . ' ' . escapeshellarg($mergeOut);
