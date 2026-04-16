@@ -3776,13 +3776,21 @@
 
                     return {
                         success: false,
-                        outputFile: null
+                        outputFile: null,
+                        message: convertResult.message || errorMessage,
+                        debug_output: convertResult.debug_output || null
                     };
                 }
             } catch (convertError) {
                 const displayName = templateName || (selectedPublication ? selectedPublication.name : markdownFile);
                 console.error(`Error converting ${displayName}:`, convertError);
                 errMsgEl.innerHTML += `<b>Error publishing ${displayName}:</b> ${convertError.message}<br>`;
+                return {
+                    success: false,
+                    outputFile: null,
+                    message: convertError.message,
+                    debug_output: null
+                };
             }
         } catch (error) {
             console.error(`Error converting ${markdownFile}:`, error);
@@ -3826,7 +3834,7 @@
                 // Template row approach - this code path should not be used
                 if (errMsgEl) errMsgEl.innerHTML = "Please use the individual template row buttons to publish specific documents.";
                 console.log('📝 Legacy radio button selection path - redirecting to template row buttons');
-                return;
+                throw new Error('No template parameters provided for publish operation.');
             }
 
             // Step 2.5: Enhanced Author Mode Integration with genDoc2()
@@ -3841,7 +3849,7 @@
                 const selectedProfile = getSelectedTestProfile();
                 if (!selectedProfile) {
                     if (errMsgEl) errMsgEl.innerHTML = "⚠️ Please select a test profile for template testing.";
-                    return;
+                    throw new Error('Please select a test profile for template testing.');
                 }
 
                 // Extract association ID from selected test profile filename for template processing
@@ -3849,7 +3857,7 @@
                 const testProfileAssociationID = extractAssociationIdFromProfileFilename(selectedProfile.filename);
                 if (!testProfileAssociationID) {
                     if (errMsgEl) errMsgEl.innerHTML = "⚠️ Invalid test profile selected. Please select a valid test profile.";
-                    return;
+                    throw new Error('Invalid test profile selected. Please select a valid test profile.');
                 }
 
                 console.log(`📋 Using test profile for validation: ${selectedProfile.filename || 'Selected Profile'}`);
@@ -3889,28 +3897,25 @@
                     });
 
                     if (!genResult.success && genResult.errorType === 'TEMPLATE_VALIDATION_FAILED') {
-                        // For template-specific calls, don't show validation error in main error area
-                        if (!templateName) {
-                            // Template has errors - show detailed error information
-                            errMsgEl.innerHTML = `
-                                <div class="alert alert-warning" style="background-color: #fff3cd; border: 1px solid #ffeaa7; padding: 15px; border-radius: 4px; margin: 10px 0;">
-                                    <strong>⚠️ Template Validation Failed</strong><br>
-                                ${genResult.message}<br>
-                                <div style="margin: 10px 0;">
-                                    <strong>Errors Found:</strong>
-                                    <ul style="margin: 5px 0; padding-left: 20px;">
-                                        ${genResult.includeErrors?.map(err => `<li><strong>Include Error:</strong> ${err.filePath} - ${err.error}</li>`).join('') || ''}
-                                        ${genResult.expressionErrors?.map(err => `<li><strong>Expression Error:</strong> ${err.error}</li>`).join('') || ''}
-                                    </ul>
-                                </div>
-                                    <button onclick="switchToEditTabForDebugging('${selectedPublication.markdownFile}')" 
-                                            class="btn btn-sm btn-outline-primary" style="margin-top: 10px; padding: 5px 15px; border: 1px solid #007bff; color: #007bff; background: white; border-radius: 3px; cursor: pointer;">
-                                        🔧 Open in Test & Debug
-                                    </button>
-                                </div>
-                            `;
-                        }
-                        return;
+                        // Template has errors - always show detailed error information
+                        errMsgEl.innerHTML = `
+                            <div class="alert alert-warning" style="background-color: #fff3cd; border: 1px solid #ffeaa7; padding: 15px; border-radius: 4px; margin: 10px 0;">
+                                <strong>⚠️ Template Validation Failed</strong><br>
+                            ${genResult.message}<br>
+                            <div style="margin: 10px 0;">
+                                <strong>Errors Found:</strong>
+                                <ul style="margin: 5px 0; padding-left: 20px;">
+                                    ${genResult.includeErrors?.map(err => `<li><strong>Include Error:</strong> ${err.filePath} - ${err.error}</li>`).join('') || ''}
+                                    ${genResult.expressionErrors?.map(err => `<li><strong>Expression Error:</strong> ${err.error}${err.expression ? `<br><code>${String(err.expression).replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code>` : ''}</li>`).join('') || ''}
+                                </ul>
+                            </div>
+                                <button onclick="switchToEditTabForDebugging('${selectedPublication.markdownFile}')" 
+                                        class="btn btn-sm btn-outline-primary" style="margin-top: 10px; padding: 5px 15px; border: 1px solid #007bff; color: #007bff; background: white; border-radius: 3px; cursor: pointer;">
+                                    🔧 Open in Test & Debug
+                                </button>
+                            </div>
+                        `;
+                        throw new Error(genResult.message || 'Template validation failed.');
                     }
 
                     if (genResult.success) {
@@ -3953,9 +3958,24 @@
                             }
                         } else {
                             console.error("❌ Document conversion failed:", convertResult);
+                            // Surface the failure so callers (handleTestPublishTemplate) don't show a false ✅.
+                            const failMsg = convertResult.message || 'Document conversion failed — no output file was produced.';
+                            if (errMsgEl) {
+                                errMsgEl.innerHTML = `<div class="alert alert-danger" style="background-color:#f8d7da;border:1px solid #f5c6cb;padding:15px;border-radius:4px;margin:10px 0;">
+                                    <strong>❌ Conversion Failed</strong><br>${failMsg}
+                                </div>`;
+                            }
+                            throw new Error(failMsg); // propagates to handleTestPublishTemplate catch → shows ❌ status
                         }
-                        return; // Both Test & Debug and Test Publish exit here with processed content
+                        return {
+                            success: true,
+                            publication: selectedPublication,
+                            mode: currentMode,
+                            source: 'author-genDoc2'
+                        }; // Both Test & Debug and Test Publish exit here with processed content
                     }
+
+                    throw new Error(genResult?.message || 'Template generation failed before conversion.');
 
                 } catch (templateError) {
                     console.error("Error in author mode template processing:", templateError);
@@ -3968,8 +3988,7 @@
                     `;
 
                     // Note: No immediate scroll on error - user can see error message in place
-
-                    return;
+                    throw templateError;
                 }
             }
 
@@ -3989,6 +4008,7 @@
 
                 if (!result.success) {
                     errMsgEl.innerHTML += `<b>Error publishing ${selectedPublication.name}:</b> ${result.message}<br>`;
+                    throw new Error(result.message || `Error publishing ${selectedPublication.name}.`);
                 } else {
                     // SUCCESS: Conversion passed
                     const currentMode = getCurrentModeForStorage();
@@ -4017,10 +4037,19 @@
                         // This provides consistent preview experience for all users
                         await addDocumentPreviewForAuthorMode(result, selectedPublication, errMsgEl, isTemplateSpecificCall);
                     }
+
+                    return {
+                        success: true,
+                        publication: selectedPublication,
+                        mode: currentMode,
+                        source: 'normal-convertSinglePublication',
+                        result
+                    };
                 }
             } catch (convError) {
                 console.error(`Error converting ${selectedPublication.name}:`, convError);
                 errMsgEl.innerHTML += `<b>Error publishing ${selectedPublication.name}:</b> ${convError.message}<br>`;
+                throw convError;
             }
 
         } catch (error) {
@@ -4028,6 +4057,7 @@
             if (errMsgEl) {
                 errMsgEl.innerHTML += `<b>Publishing failed: ${error.message}</b><br>`;
             }
+            throw error;
         }
     } // End of pubDoc function
 
@@ -18795,7 +18825,10 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
             const processedContent = validationResult?.result?.processedContent || validationResult?.processedContent || null;
             window.Logger.debug(`Calling pubDoc() with template: ${templateName}/${rootMdFile}, format: ${selectedFormat}, processedContent: ${processedContent ? 'provided' : 'will load fresh'}`);
-            await pubDoc(templateName, rootMdFile, selectedFormat, processedContent);
+            const pubDocResult = await pubDoc(templateName, rootMdFile, selectedFormat, processedContent);
+            if (!pubDocResult || pubDocResult.success !== true) {
+                throw new Error('Publish pipeline did not complete successfully.');
+            }
 
             // PHASE 3: Success - Update UI and store file info for template-specific preview
             showProcessingStatusInTemplateRow(templateId, `✅ Converted to ${formatDisplayName}`, '#28a745');
@@ -18811,12 +18844,17 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
         } catch (error) {
             console.error('❌ Test Publish error:', error);
-            showProcessingStatusInTemplateRow(templateId, 'Error occurred ❌', '#dc3545');
+            const rowErrorMsg = (error && error.message) ? error.message : 'Unknown error';
+            showProcessingStatusInTemplateRow(templateId, `❌ ${rowErrorMsg}`, '#dc3545');
 
             // Show error details if available (same as handlePublishClick)
             const errMsgEl = document.getElementById('publish_pubGenErrMsg');
             if (errMsgEl && error.message) {
-                errMsgEl.innerHTML = `Test Publish failed: ${error.message}`;
+                // Preserve detailed HTML already rendered by pubDoc (validation/include/expression details).
+                const hasDetailedHtml = /Template Validation Failed|Expression Error|Include Error|alert alert-warning|alert alert-danger/.test(errMsgEl.innerHTML || '');
+                if (!hasDetailedHtml) {
+                    errMsgEl.innerHTML = `Test Publish failed: ${error.message}`;
+                }
             }
         }
     }

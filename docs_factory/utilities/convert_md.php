@@ -2143,13 +2143,18 @@ $(document).ready(function() {
 
                 if (file_exists($hyphenatedOutputPath)) {
                     // Rename the file to restore spaces
+                    if (!isset($actualOutputPath) || !$actualOutputPath) {
+                        $actualOutputPath = $desiredOutputPath;
+                    }
                     if (rename($hyphenatedOutputPath, $desiredOutputPath)) {
                         log_verbose_msg("Successfully renamed " . $hyphenatedOutputFileName . " to " . basename($desiredOutputPath));
                         $actualOutputFileName = $baseNameWithSpaces . '.' . $outputFileExtension;
+                        $actualOutputPath = $desiredOutputPath;
                         $response['message'] .= ' Output filename restored to preserve spaces.';
                     } else {
                         log_debug_msg("Failed to rename " . $hyphenatedOutputPath . " to " . $desiredOutputPath);
                         $actualOutputFileName = $hyphenatedOutputFileName; // Keep the hyphenated version
+                        $actualOutputPath = $hyphenatedOutputPath;
                         $response['message'] .= ' Note: Output filename contains hyphens instead of spaces.';
                     }
                 }
@@ -2158,6 +2163,7 @@ $(document).ready(function() {
             // Prepend cover PDF when requested (PDF outputs only)
             if ($outputFileExtension === 'pdf') {
                 $finalPdfPath = dirname($markdown_path_file) . '/' . ($actualOutputFileName ?? ($baseNameWithSpaces . '.' . $outputFileExtension));
+                $actualOutputPath = $finalPdfPath;
                 $docDir = dirname($originalInputPath);
                 $coverEnabled = ($coverMeta['enabled'] === null) ? true : $coverMeta['enabled'];
                 cover_log('Cover prepend check: enabled=' . ($coverEnabled ? 'true' : 'false') . ' finalPdf=' . (file_exists($finalPdfPath) ? 'exists' : 'missing') . ' path=' . $finalPdfPath);
@@ -2176,6 +2182,7 @@ $(document).ready(function() {
             if ($outputFileExtension === 'docx') {
                 log_debug_msg('Cover prepend not implemented for DOCX/HTML; skipping cover for this format.');
                 $docxPath = isset($actualOutputPath) ? $actualOutputPath : (dirname($markdown_path_file) . '/' . $actualOutputFileName);
+                $actualOutputPath = $docxPath;
                 if (file_exists($docxPath)) {
                     $zip = new ZipArchive();
                     if ($zip->open($docxPath) === true) {
@@ -2195,6 +2202,40 @@ $(document).ready(function() {
             }
             //} else {
             $response['message'] = 'Pandoc conversion completed successfully.';
+        }
+
+        // Canonicalize output path before verification.
+        // Some branches update file name without setting actualOutputPath.
+        if (!isset($actualOutputPath) || !$actualOutputPath) {
+            if (isset($actualOutputFileName) && $actualOutputFileName) {
+                $actualOutputPath = dirname($markdown_path_file) . '/' . $actualOutputFileName;
+            } else {
+                $actualOutputPath = dirname($markdown_path_file) . '/' . pathinfo($markdown_path_file, PATHINFO_FILENAME) . '.' . $outputFileExtension;
+            }
+        }
+
+        // Verify the output file was actually produced.
+        // R/RMarkdown can exit 0 after a silent LaTeX (or other) failure that writes no output file.
+        if (!isset($actualOutputPath) || !file_exists($actualOutputPath) || filesize($actualOutputPath) === 0) {
+            // RMarkdown converts spaces → hyphens in output filenames; try that variant before giving up.
+            $baseNameNoSpaces = str_replace(' ', '-', pathinfo($markdown_path_file, PATHINFO_FILENAME));
+            $hyphenOutputPath  = dirname($markdown_path_file) . '/' . $baseNameNoSpaces . '.' . $outputFileExtension;
+            if (file_exists($hyphenOutputPath) && filesize($hyphenOutputPath) > 0) {
+                if (rename($hyphenOutputPath, $actualOutputPath)) {
+                    log_verbose_msg("[OUTPUT-CHECK] Renamed hyphenated output '$hyphenOutputPath' → '$actualOutputPath'");
+                } else {
+                    $actualOutputFileName = $baseNameNoSpaces . '.' . $outputFileExtension;
+                    $actualOutputPath     = $hyphenOutputPath;
+                    log_verbose_msg("[OUTPUT-CHECK] Using hyphenated output (rename failed): '$actualOutputPath'");
+                }
+            } else {
+                log_debug_msg("[OUTPUT-CHECK] Exit code 0 but output file not found or empty: " . ($actualOutputPath ?? 'undefined'));
+                $response['success'] = false;
+                $response['message'] = 'Conversion appeared to succeed (exit code 0) but no output file was produced. '
+                    . 'Check the debug output for LaTeX, YAML, or rendering errors.';
+            }
+        } else {
+            log_verbose_msg("[OUTPUT-CHECK] Output file verified: $actualOutputPath (" . filesize($actualOutputPath) . " bytes)");
         }
 
         $response['output_file'] = dirname($markdownFileRelativePath) . '/' . $actualOutputFileName;

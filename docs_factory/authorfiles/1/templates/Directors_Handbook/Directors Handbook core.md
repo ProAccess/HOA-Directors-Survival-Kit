@@ -92,7 +92,7 @@ We create and enforce rules to protect members’ interests and rights to quiet 
 
 We have a class of rules relating to architectural control that protect us from the impact that uncontrolled exterior changes could have on our property values. Our {arc_name} oversees the process by which homeowners wishing to construct improvements apply to that committee for approval. The Board may be involved should it be asked to grant a variance (exception) for an application that has been rejected by the committee or when considering an amendment to our architectural standards.
 
-![Neighborhood events provide numerous benefits!](images-md/neighborhood-picnic.png){position=float-right width=45%}
+![Neighborhood events provide numerous benefits!](images-md/neighborhood-picnic.png){position=float-right width=45% adjust_frame_ht=10 close_frame=true}
 Occasional social events, such as a summer picnic, holiday social, and the social we have following our Annual Meeting, provide a number of dividends. Homeowners tend to feel more responsible to neighbors they have met and know personally. This may mean fewer conflicts and more cooperation — neighbor-to-neighbor and neighbor-to-association. Knowing each other also helps us to be aware of good candidates to tap for future Boards, committees and special projects.
 
 ## Managing external factors
@@ -354,9 +354,11 @@ Every Director should be aware of this wealth of management assets — written t
 
 \newpage
 
-# Directors’ Topics{#directors_topics}
+[]{#directors_topics}
 
-## Introduction
+{style size=24pt weight=bold}Directors’ Topics
+
+# Directors' topics introduction
 
 In the previous orientation section, you read an overview of our responsibilities as directors.
 
@@ -367,6 +369,9 @@ In this section you will learn about some of the *specific* ways that we, as a B
 * Activities Tracking Report
 * Annual meeting
 * Annual report
+* Financial management and reserves
+* Insurance
+* Ethics and conflicts of interest
 * Rules enforcement
 * Our {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}
 
@@ -374,13 +379,13 @@ We can add additional topics to this section as we learn new lessons.
 
 \newpage
 
-## Directors’ Duties{#directors_duties}
+# Directors’ Duties{#directors_duties}
 
 This is one allocation of duties that has worked well with other associations. Based on our own experience, we may change these duties from time to time.
 
-### President — CEO
+## President — CEO
 
-#### General
+### General
 
 Someone must be responsible for seeing that it all works. That’s the President. The President sets the course and, more than any other individual, influences the success of the Association. Duties of the President include:
 
@@ -398,7 +403,7 @@ Someone must be responsible for seeing that it all works. That’s the President
 * Foster a team spirit. Individuals working together, supporting each other, depending upon each other, encouraging and commending each other build constructive momentum — anything can be done and any obstacle overcome.
 * Recognize performance. Ultimately, committees and Boards don’t *do things.* Individuals do. *Recognition and Thanks are our only currencies. Ensure plenty is paid.*
 
-#### Monthly
+### Monthly
 
 Facilitate meetings. Board meetings are pivotal; this is where our course is set and most activity initiated. The tenor of your leadership is apparent here. For many who attend, how you run the meetings is an indication of the quality of your leadership in all association activities.
 
@@ -414,20 +419,20 @@ These are some things you can do to keep meetings moving and productive:
 * Review the newsletter before publishing. From time to time, the newsletter may contain references to (sometimes legally) sensitive issues. Since it is the communications arm of the Board, we are responsible for its contents; the President should review it to ensure that it treats those issues carefully.
 * Be familiar with the content of our website.
 
-#### Quarterly
+### Quarterly
 
 Review the escrow file disclosure letter and ensure it is up to date. This is the letter we send to prospective {dwelling_type} buyers in which we meet any legal obligations for disclosure {state} requires, such as litigation or major problems with our facilities. If necessary, make any necessary changes {ifThen(!hasText(mg_type, "self"), "and forward to the {mg_reference} ")} for the escrow materials duplication file.
 
 Below is a month-by-month description of activities usually requiring particular attention by the President.
 
-#### As Needed
+### As Needed
 
 * Represent the association when working with outside parties, such as contractors, the city and our attorney.
 * Ensure standing and ad-hoc committees are appointed as necessary. Draft volunteers onto those committees or for special projects. From time to time it also may be necessary for the Board to remove volunteers from committee positions.
 * Visit and welcome new homeowners. Make them feel welcome, explain how everyone contributes to managing {assn_name}, provide them with a copy of the Residents’ Handbook if they don’t already have one and invite them to attend meetings. A warm, favorable first impression may have lasting impact on their relationship with the association and their willingness to contribute.
 * There will be occasion where a resident complains about another resident, usually alleging some nuisance or rules violation. An informal, private visit with each party will often reveal a solution without having to take the matter to the Board for official consideration; the latter can result in more unpleasantness, expend considerable time, and risk Board liabilities and undesirable precedents. Therefore, it can be advantageous for the President, or someone he or she designates with a sensitivity and talent in resolving interpersonal differences, to tactfully handle minor conflicts in this way.
 
-#### President’s Inventory
+### President’s Inventory
 
 The following items should be transferred from an outgoing President to an incoming one:
 
@@ -437,7 +442,7 @@ The following items should be transferred from an outgoing President to an incom
 * Key to irrigation control box.
 * Key to padlocks on the common area breaker boxes.
 
-### Vice President
+## Vice President
 
 The Vice President runs meetings in the absence of the President.
 
@@ -445,11 +450,11 @@ The Vice President should also be prepared to assume the duties of the President
 
 As a Board member, the Vice President should also expect to volunteer for other tasks and projects as they arise. Distributing the load among all Board members and other volunteers helps keep tasks manageable for everyone.
 
-### Treasurer — CFO
+## Treasurer — CFO
 
 The Treasurer oversees the financial affairs of the Association:
 
-#### General
+### General
 
 {ifThen(!hasText(mg_type, "self"), "Once or twice each month, our " + mg_reference + " will send you vendors' invoices along with checks already made out to them. Review and sign the checks, then deliver them to the President to review, sign and mail. ", "Once or twice each month, examine each vendor's invoice and make out a check for payment. ")} In reviewing each invoice:
 
@@ -466,13 +471,13 @@ The Treasurer oversees the financial affairs of the Association:
 * Provide visibility of our financial affairs through newsletter and website articles and reports at Board meetings and the Annual Meeting in {month_annual_meeting}.
 As a Board member, the Treasurer should also expect to volunteer for some other tasks and projects as they come up. Distributing the load among all Board members and other volunteers helps to keep tasks manageable for everyone.
 
-#### Monthly
+### Monthly
 
 * Ensure copies of paid bills, financial statements, audits, and other important financial documents are filed in the Treasurer’s records and that the files remain up-to-date.
 * Review current statements and cash journals for discrepancies.
 * Report on these affairs at regular meetings.
 
-#### Treasurer’s Inventory
+### Treasurer’s Inventory
 
 {ifThen(!hasText(mg_type, "self"), "Our " + mg_reference + " is responsible for maintaining a complete set of Association records off site. For backup as well as for convenience for on-site access and analysis, the Treasurer is responsible for maintaining a set of records as well.", "The Treasurer is responsible for maintaining a complete set of Association financial records.")} If you become our Treasurer, please coordinate with the outgoing Treasurer to transfer to you one or more boxes of records, which include:
 
@@ -485,9 +490,9 @@ As a Board member, the Treasurer should also expect to volunteer for some other 
 
 Monthly, you will receive {ifThen(!hasText(mg_type, "self"), "from our {mg_ref} the latest journals, ")} statements and invoices. File them in the appropriate folders. Annually, or as they fill up, start new folders. Please keep them neat and organized for our next Treasurer!
 
-### Secretary
+## Secretary
 
-#### General
+### General
 
 * Take notes and produce meeting minutes for meetings in the absence of the property manger.
 * Be responsible for recording and archiving all important association documents such as rules, policies, resolutions and ballots.
@@ -496,7 +501,7 @@ Monthly, you will receive {ifThen(!hasText(mg_type, "self"), "from our {mg_ref} 
 
 As a Board member, the Secretary should also expect to volunteer for other tasks and projects as they come up. Distributing the load among all Board members and other volunteers helps to keep tasks manageable for everyone.
 
-#### Bimonthly
+### Bimonthly
 
 Ensure that copies of each of the following and other important documents are placed into the Secretary’s files and that those files are kept up-to-date:
 
@@ -514,13 +519,13 @@ As each important new resolution and policy is passed and printed in final form,
 **If requested by the President:** Maintain the Activities Tracking Report. This is a very important control document used to ensure that tasks assigned to volunteers, committees and management are accomplished, progress on projects is tracked and other matters are followed-up on. Prepare an updated report monthly, sorted by priority, and bring copies to Board meeting for review by Board members. Mark-off items on the list as
 completed.
 
-#### As-Needed
+### As-Needed
 
 * Prepare and help distribute announcements and notices.
 
  - Take minutes at meetings{ifThen(!hasText(mg_type, "self"), " when the {mg_ref} isn’t present")}.
 
-#### Secretary’s Inventory
+### Secretary’s Inventory
 
 {ifThen(!hasText(mg_type, "self"), "Our " + mg_reference + " is responsible for maintaining a complete set of Association records off site. For backup as well as for convenience for on-site access and analysis, the Secretary is responsible for maintaining a set of records as well.", "Our Secretary is responsible for maintaining a complete set of Association records.")} Should you become our Secretary, please coordinate with the outgoing Secretary to transfer to you these items and records:
 
@@ -528,14 +533,14 @@ completed.
 {ifThen(!hasText(mg_type, "self"), "- Copies of " + mg_ref + "’s reports presented at each Board meeting")}
 * All newsletters we have ever published
 * Copies of all letters and notices we have ever sent to members
-* Copies of some correspondence. This may include letters to individual members, vendors, etc. This may not be a complete file inasmuch as the President{ifThen(!hasText(mg_type, "self"), " and {mg_reference}")}} will also have files. Occasionally, a letter may be given to the secretary to file.
+* Copies of some correspondence. This may include letters to individual members, vendors, etc. This may not be a complete file inasmuch as the President{ifThen(!hasText(mg_type, "self"), " and {mg_reference}")} will also have files. Occasionally, a letter may be given to the secretary to file.
 * The {assn_name} corporate seal (if we have one). You may wish to use this to emboss important documents, such as amendments or ballot tally sheets. You may also wish to emboss gold foil seals to place on certificates of appreciation that an awards committee prepares for valued volunteers. We present such certificates at our Annual Meeting in {month_annual_meeting}.
 
 Some of these records, particularly newsletters, correspondence and notices, are kept as a form of insurance — to establish that we have met legal requirements of notice for certain issues that we may be compelled to prove some day.
 
 Please keep records and folders neat and organized for the next Secretary.
 
-### All directors
+## All directors
 
 Every Board position is an important one. A director not serving as an officer may chair or serve on one or more committees and volunteer for special tasks and projects as they come up. Distributing the load among all directors and other volunteers helps to keep tasks manageable for everyone.
 
@@ -551,7 +556,7 @@ As liaison with a committee, you will be its principal contact with the Board. Y
 
 \newpage
 
-## Regular meeting agenda
+# Regular meeting agenda
 
 Our regular Board meeting is the core direction-setting activity of our association. It is important that we keep the meeting moving, on track and that we conduct business efficiently. It is also useful to remember that homeowners’ impressions of how well we are doing our jobs may be shaped by our efficiency and effectiveness at this meeting.
 
@@ -573,7 +578,7 @@ Included below is an example agenda. Parts of it include
 
 **Other committee reports** — This is where other committees report on their activities. Identify each reporting committee on the agenda by name. We try to give their participants visibility, thank them and validate their contributions.
 
-**Activities Tracking report** — Sometimes referred to as an Action List, this is the very important [control document](#activities_tracking_rep) used to ensure that tasks assigned to volunteers {ifThen(!hasText(mg_type, "self"), "and our {mg_ref}")}} are accomplished and objectives and projects are followed-up on. It ensures that no important tasks drop through the cracks. It is a list that includes maintenance items, projects assigned to individuals and committees, and management tasks to be completed. It includes the status for each activity such as priority, who’s responsible for completing, date put on list, and objective completion date, if appropriate. Items on the list are marked-off as completed. Ensuring the Activities Tracking Report remains on the written agenda ensures the report will always be reviewed at every meeting. The certainty of public review has a way of getting things done.
+**Activities Tracking report** — Sometimes referred to as an Action List, this is the very important [control document](#activities_tracking_rep) used to ensure that tasks assigned to volunteers {ifThen(!hasText(mg_type, "self"), "and our {mg_ref}")} are accomplished and objectives and projects are followed-up on. It ensures that no important tasks drop through the cracks. It is a list that includes maintenance items, projects assigned to individuals and committees, and management tasks to be completed. It includes the status for each activity such as priority, who’s responsible for completing, date put on list, and objective completion date, if appropriate. Items on the list are marked-off as completed. Ensuring the Activities Tracking Report remains on the written agenda ensures the report will always be reviewed at every meeting. The certainty of public review has a way of getting things done.
 
 **Unfinished business** — Historically this has been referred to as *Old* business. Much unfinished business may already have been addressed under {ifThen(!hasText(mg_type, "self"), mg_reference + "s and ", "")} other committee reports earlier. Remaining unfinished business items may be discussed at this point.
 
@@ -588,7 +593,7 @@ We may wish to include on the agenda, either regularly or occasionally, a remind
 ___
 \newpage
 
-### Agenda
+## Agenda
 
 ![](images-md/Example-sticker-200.png){width=80px position=float-right}\  
 
@@ -625,7 +630,7 @@ ___
 ___
 \newpage
 
-## Activities Tracking Report{#activities_tracking_rep}
+# Activities Tracking Report{#activities_tracking_rep}
 
 This very important control document is used to ensure tasks assigned to volunteers and management are accomplished and objectives and projects are followed-up on.
 
@@ -640,7 +645,7 @@ An updated copy of the Activities Tracking Report should be distributed before e
 ___
 \newpage
 
-### Example Activities Tracking Report
+## Example Activities Tracking Report
 
 ![](images-md/Example-sticker-200.png){width=70px position=float-right}\  
 
@@ -681,29 +686,281 @@ ___
 | 23 | 5 | | 3/10/{new Date().getFullYear()} | Sarah | Lamps 28, 29, 34 out. Replace bulbs. |
 | 24 | 3 | | 5/1/{new Date().getFullYear()} | Sarah | Dead plants at 147{ifThen(home_or_townhome === "true", " Wildflower Lane ", "")} still not removed or replaced. Send notice if not corrected by 5/31. |
 | 24 | 3 | | 5/1/{new Date().getFullYear()} | Sarah | Dead plants at 147{ifThen(home_or_townhome === "true", " Wildflower Lane ", "")} still not removed or replaced. Send notice if not corrected by 5/31. |
+___
+\newpage
+
+# Financial management and reserves{#financial_management}
+
+Sound financial management is among the most important responsibilities of a Board of Directors. The financial health of {assn_name} directly affects the condition of our common areas, our ability to fulfill legal obligations, and ultimately the property values of every {dwelling_type} in our community. This chapter provides an overview of our financial structure and the key practices we use to manage it well.
+
+## Our financial structure
+
+Our finances are divided into two distinct pools, each serving a different purpose.
+
+**Operating funds** cover the recurring costs of running the Association: landscaping, utilities, insurance, {ifThen(!hasText(mg_type, "self"), "management fees, ")}administrative expenses, and routine maintenance. Operating funds are replenished each month by the regular assessments collected from members.
+
+**Reserve funds** cover the cost of repairing, replacing, or restoring major components of our common areas — pavement, fencing, roofing, irrigation systems, lighting, and so on — that wear out over time and require periodic large-scale expenditure. Reserves are funded by a portion of the monthly assessment *set aside specifically for this purpose*.
+
+It is tempting — and legally questionable in many states — to treat reserve funds as a surplus or a buffer for operating shortfalls. They are not. Failing to fund reserves adequately is one of the most serious fiduciary failures a Board can make, and it is a condition that lenders and buyers scrutinize carefully when {dwelling_type}s change hands.
+
+## The annual budget
+
+Each year, the Board must adopt a budget for the coming fiscal year. The Treasurer is primarily responsible for this process, {ifThen(!hasText(mg_type, "self"), "working closely with our " + mg_reference + ", ")} and preparation should begin early enough to allow time for Board review, any required member notice period, and adoption before the new fiscal year begins.
+
+A sound budget process includes:
+
+* **Review of actuals** — Compare each prior-year budget line against actual expenditures. Unexplained variances should be investigated before rolling numbers forward.
+* **Vendor contract review** — Confirm current contract amounts and anticipated increases, and solicit bids where contracts are expiring.
+* **Reserve contribution** — Determine the required annual deposit to reserves based on the current reserves study (see below). This is not discretionary; it is the amount necessary to keep reserves on a sound funding trajectory.
+* **Assessment calculation** — Divide total projected operating costs plus reserve contributions by {num_homes} {dwelling_type}s to arrive at the required monthly assessment per unit. If an increase results, apply any advance notice requirements under our governing documents and {state} law before the new rate takes effect.
+
+{ifThen(state === "California", "California Civil Code § 5300 requires that our annual budget disclosure package — including a pro forma operating budget, the current reserve funding plan summary, and the required Level I or Level II reserves summary — be distributed to all members at least 30 to 60 days before the start of each fiscal year.")}
+
+## Reserves and the reserves study
+
+Reserves require more planning — and more discipline — than the operating budget because the needs they address may be years or even decades away. A **reserves study** is the principal planning tool.
+
+### What reserves cover
+
+Reserves are set aside for components with a finite useful life and a replacement or restoration cost high enough to justify dedicated long-term saving: paving, concrete, and walkways; perimeter and common area fencing; exterior painting of common structures; irrigation systems and landscape hardscape; exterior and pathway lighting; mailbox structures; {ifThen(valueExists(pools), "pool/spa equipment, surfaces, and mechanical systems, ")}and any other major component our Association is responsible for maintaining.
+
+### The reserves study
+
+A reserves study is a professional assessment of each major component's current condition, estimated remaining useful life, and projected replacement cost. From these inputs, the study calculates how much the Association should currently have in reserves — expressed as a *percent funded* — and how much should be contributed each year to remain on a fully funded trajectory.
+
+We should commission a professional reserves study at least every {ifThen(state === "California", "three years, as required by California Civil Code § 5550. A paper (Type II) update may be substituted in intervening years provided a full on-site study was completed within the prior three-year window.", "three to five years, or sooner if significant common-area work has been completed or is anticipated.")} The Treasurer is responsible for ensuring the study is scheduled on time and that its funding recommendations are incorporated into the budget.
+
+A fully funded reserves position means the Association has accumulated, at this moment, the proportionate share of the total lifetime cost of each component based on how much of its useful life has already elapsed. Most associations are not at 100% funded — a position above 70% is generally considered healthy. Below 50% is a warning sign deserving immediate Board attention and a written plan to improve the funding trajectory.
+
+{ifThen(state === "California", "California Civil Code § 5565 defines percent funded and requires disclosure of this figure in the annual budget disclosure package mailed to members.")}
+
+### Special assessments
+
+When reserves are underfunded and a major repair cannot be deferred, the Board may be forced to levy a **special assessment** — a one-time charge against all members over and above regular assessments. Special assessments are among the most unpopular actions a Board can take and are almost always a consequence of years of inadequate reserve funding. Keeping reserves properly funded is the most effective way to ensure we never need one.
+
+{ifThen(state === "California", "Under California Civil Code § 5605, a special assessment exceeding 5% of the current fiscal year's budgeted gross expenses requires *member approval by majority vote* before it may be levied. Consult our attorney before proceeding with any special assessment.")}
+
+## Financial controls
+
+Sound controls protect Association funds from error and misappropriation.
+
+* **Dual signatures** — Checks above a Board-established threshold require two authorized signatures. {ifThen(!hasText(mg_type, "self"), "Our " + mg_reference + " prepares checks; the President and Treasurer each review and co-sign above threshold.", "Two officer signatures are required on any disbursement above $[threshold].")}
+* **Monthly statement review** — The Treasurer reviews monthly financial statements and the disbursements journal before each Board meeting and reports any discrepancies to the full Board.
+* **Segregation of duties** — The person who processes disbursements should not be the person who performs the bank reconciliation. {ifThen(!hasText(mg_type, "self"), "Our " + mg_reference + " handles day-to-day disbursements; the Treasurer performs independent monthly reconciliation.", "Officers rotate disbursement and reconciliation duties so no single person controls both.")}
+* **Separate reserve accounts** — Reserve funds must be held in accounts *separate* from operating accounts, ideally with withdrawal restrictions requiring Board authorization rather than individual signature.
+* **Conservative investment** — Reserve funds should be held in insured deposits, U. S. Treasuries, or money-market instruments. Speculative investments of Association funds are inappropriate regardless of potential return.
+
+## Transparency and member communication
+
+Our members have a right to understand how their assessments are used. Clear financial communication builds confidence in the Board and reduces conflict.
+
+* The Treasurer's report at each regular Board meeting should include a brief comparison of operating expenses to budget, any notable variances, and the current reserve balance.
+* The Annual Report should include year-end financial statements and a plain-language summary of our reserve funding position.
+* Any member may request a copy of current financial statements or the most recent reserves study and is entitled to receive them within a reasonable time.
+
+{ifThen(state === "California", "California Civil Code § 5205 requires that the Association make specified financial records available to members for inspection and copying within ten business days of a written request.")}
+
+## Audits and financial reviews
+
+An independent review of our finances provides credibility and catches errors that internal review may miss.
+
+{ifThen(state === "California", "California Corporations Code § 8321 requires that an incorporated association with gross revenues of $75, 000 or more in a fiscal year prepare a *reviewed* financial statement within 120 days of the fiscal year-end and distribute it to any member on request. Associations with revenues of $150, 000 or more must obtain an independent *audit*. We should confirm each year which threshold applies to " + assn_name + ".", "We recommend arranging for an independent financial review or audit at least every two to three years, or whenever there is a change in management. Consult our accountant or attorney about the appropriate level for an association our size.")}
+
+The Treasurer is responsible for engaging a qualified CPA, ensuring the report is received and reviewed by the full Board, and filing it in the Association's permanent financial records.
 
 ___
 \newpage
 
-## Our Annual Meeting and Elections
+# Insurance{#insurance}
+
+Insurance is one of the principal risk-management tools available to our Board. Even associations with well-run operations and strong financial controls can face unexpected losses from storms, fire, water intrusion, theft, cyber incidents, accidents in common areas, employment claims, or allegations of Board misconduct. Proper coverage helps protect both our assets and our members.
+
+## Why insurance matters
+
+Our insurance program has two core purposes:
+
+* **Protect the Association's property and operations** so a major loss does not cripple our finances.
+* **Protect volunteer directors and officers** from personal financial exposure when acting in good faith within the scope of their duties.
+
+Without adequate insurance, even a single large claim can force severe assessment increases, special assessments, deferred maintenance, or litigation.
+
+## Core coverages
+
+While exact needs vary by association type and governing documents, a sound baseline insurance program should include the following:
+
+### Property insurance
+
+Covers physical damage to insurable common-area assets for covered perils. This includes buildings and structures the Association is obligated to maintain and insure under our governing documents.
+
+The Board should confirm each year that the policy limits are based on **current replacement cost**, not historical cost.
+
+### General liability insurance
+
+Provides defense and indemnity if the Association is accused of bodily injury or property damage to third parties (for example, trip-and-fall incidents in common areas).
+
+Pay careful attention to policy exclusions, deductibles, and whether contractual obligations with vendors require higher limits.
+
+### Directors and Officers (D&O) liability insurance
+
+D&O coverage is essential for a homeowners association. It helps protect current and former directors, officers, and committee volunteers from claims alleging wrongful acts in governance decisions (for example, election disputes, enforcement disputes, or alleged procedural defects).
+
+The Board should verify whether the policy is claims-made, confirm retroactive dates, and avoid coverage gaps during carrier changes.
+
+### Fidelity / crime coverage
+
+Protects against theft, embezzlement, or fraudulent transfer of Association funds by individuals with access to accounts.
+
+Coverage limits should be sufficient relative to our cash balances, including reserve funds.
+
+### Workers' compensation / employer liability
+
+If the Association has employees (or state law otherwise requires), this coverage is mandatory. Even where no direct employees exist, verify whether this coverage is required by contract or statute.
+
+### Umbrella / excess liability
+
+Adds additional limits over primary liability policies and can provide important protection for catastrophic claims.
+
+## Periodic insurance review process
+
+The Board should perform a documented insurance review with our broker and legal counsel every five years or after any major change that might affect coverage. This review should include:
+
+* Current declarations pages and all endorsements.
+* Limits, deductibles, and key exclusions.
+* Named insured and additional insured language.
+* Claims history for at least five years.
+* Consistency with our governing documents and lender expectations.
+* Quotes or benchmarking from at least one additional broker periodically to validate cost and coverage quality.
+
+{ifThen(!hasText(mg_type, "self"), "Our " + mg_reference + " should compile these materials before renewal and provide a comparison summary for Board review.")}
+
+## Claims handling and communication
+
+If an incident occurs, prompt and disciplined response is critical.
+
+* Notify carrier(s) immediately in accordance with policy terms.
+* Preserve evidence, photographs, correspondence, and incident reports.
+* Centralize communications through a designated Board contact {ifThen(!hasText(mg_type, "self"), "and our " + mg_reference, "")}; avoid inconsistent statements.
+* Do not admit liability on behalf of the Association.
+
+Members should receive timely, factual updates where appropriate, without disclosing privileged legal strategy.
+
+## Insurance and reserves coordination
+
+Insurance and reserves should be managed together. Insurance handles *covered sudden losses*; reserves fund *predictable wear, aging, and replacement cycles.* Underinsuring property and underfunding reserves simultaneously creates compounding risk.
+
+The Treasurer should present, at least annually, a short Board briefing that aligns insurance deductibles, expected uninsured exposure, and reserve funding assumptions.
+
+___
+\newpage
+
+# Ethics — Conflict of interest{#ethics_conflicts}
+
+Every director is a fiduciary. Fiduciary duty is not only about money and maintenance; it is also about how decisions are made. Ethical discipline protects the Board's credibility, supports fair treatment of members, and reduces legal risk.
+
+## Fiduciary duties in practice
+
+As directors, we owe duties of:
+
+* **Care** — make informed decisions after reasonable review and inquiry.
+* **Loyalty** — place the Association's interests above personal interests.
+* **Obedience** — act consistently with our governing documents and applicable law.
+
+Most ethics failures arise not from bad intent, but from informal habits: side discussions, undisclosed relationships, selective enforcement, or voting where a personal interest exists.
+
+## What is a conflict of interest
+
+A conflict exists when a director's personal, family, business, or financial interests could influence — or appear to influence — the director's judgment on an Association matter.
+
+Common examples:
+
+* A director or close relative owns or works for a vendor bidding on Association work.
+* A vote affects the director's own enforcement matter, architectural application, or delinquency status.
+* A decision could provide special financial benefit to the director beyond that received by members generally.
+* The director has a personal dispute with a member involved in a pending Board action.
+
+Appearance matters. Even when no actual wrongdoing occurs, unresolved perceived conflicts erode trust and invite challenge.
+
+## Required conflict protocol
+
+When a potential conflict exists, use this protocol every time:
+
+01. **Disclose early**: disclose the relationship or interest before discussion begins.
+02. **Record disclosure**: ensure the disclosure is documented in meeting minutes.
+03. **Recuse from deliberation**: do not advocate, debate, or steer discussion on the item.
+04. **Recuse from vote**: do not vote on the item.
+05. **Leave during deliberation when appropriate**: if counsel recommends, step out during discussion and vote to avoid undue influence.
+
+This protocol protects both the Association and the individual director.
+
+## Confidentiality and proper use of information
+
+Directors routinely receive sensitive information (legal advice, delinquency data, personnel issues, disciplinary matters, contract negotiations). Ethical handling requires:
+
+* Sharing confidential information only with those who have a legitimate need to know.
+* Avoiding use of inside information for personal advantage.
+* Avoiding public or social-media commentary on pending enforcement or legal matters.
+* Routing legal questions through Board-approved counsel rather than private interpretations.
+
+## Fair process and consistent treatment
+
+Ethical governance requires procedural consistency.
+
+* Apply rules uniformly.
+* Give notice and hearing rights as required.
+* Base decisions on documented facts and adopted policy.
+* Avoid selectively accelerating action for friends or delaying action for allies.
+
+Inconsistent treatment is both an ethics failure and a legal exposure.
+
+## Gifts, favors, and vendor relationships
+
+Directors should not accept gifts, favors, discounts, or hospitality from current or prospective vendors beyond nominal courtesy items. Any offered benefit that could influence judgment, or appear to do so, should be declined and disclosed.
+
+Contract decisions should follow a transparent process using written scopes, competitive bids where practical, and objective selection criteria documented in meeting records.
+
+## Board conduct standards
+
+To maintain a productive and ethical Board culture:
+
+* Debate ideas vigorously, but avoid personal attacks.
+* Do not predetermine votes outside properly noticed meetings.
+* Keep meeting communications professional and on record.
+* Correct misinformation promptly and respectfully.
+
+Our tone as directors sets the standard for the entire community.
+
+## Annual ethics checkup
+
+After annual elections  and after officers have been elected, the Board should:
+
+* Review this conflict protocol and any applicable state-law conflict rules.
+* Confirm each director has disclosed material relationships that could create conflicts.
+* Reaffirm our policy for recusals, confidentiality, and vendor interactions.
+
+If uncertainty exists on a specific conflict question, consult Association counsel before action is taken.
+
+___
+\newpage
+
+# Our Annual Meeting and Elections
 
 Our Annual Meeting and Elections are *the big event*. For many homeowners, their impression of how well our Board manages Association business is shaped at this important meeting, which our Bylaws require us to hold in {month_annual_meeting}. It may be the only meeting many homeowners ever attend.
 
 Regarding the elections component, some larger community associations may wish to engage an *elections service* that can prepare and distribute ballots and required notifications, perform the duties of an *Elections Inspector, * and conduct the election, thereby saving time and reducing burden. If you choose to do this, contact such a service *at least* 4–6 months before the election; earlier is better.
 
-### Preparation checklist for our Annual Meeting and Elections
+## Preparation checklist for our Annual Meeting and Elections
 
 Preparation begins a couple of months before the meeting, as documented in the Periodic Calendar section of our Directors’ Binders. These preparation activities are also scheduled in the discussion of [Directors Duties](#directors_duties).
 
 Preparation includes the following:
 
-#### At least three months before the meeting
+### At least three months before the meeting
 
 An ad hoc Nominating Committee is appointed to develop a list of qualified candidates — one for each opening. (See the Nominating Committee charter described in our Committees’ Handbook.)
 
 A notice is sent to our members announcing Board openings and requesting that any interested members submit their names and a brief biographical and/or campaign statement of up to (for example) 200 words.
 
-#### Two months before the meeting
+### Two months before the meeting
 
 An Awards Committee is appointed. (See the charter for the Awards Committee described in our Committees’ Handbook.)
 
@@ -711,11 +968,11 @@ Either one or three Election Inspectors must be appointed to oversee fairness of
 
 {ifThen(ballot_counters > 1, "About the same time we appoint " + ballot_counters + " or so pairs of ballot counters (a reader and a tally marker in each pair) to assist the Election Inspectors(s) in counting ballots. They, too, should be independent third parties, unrelated to candidates or Board members and not employed by the Association.", "")}
 
-#### At least forty-five days before the meeting
+### At least forty-five days before the meeting
 
 The Nominating committee completes its nominations and forwards any nominee statements it has received to our {ifThen(!hasText(mg_type, "self"), mg_ref, "secretary")} for preparing our [Annual Meeting and ballot announcement mailer](#elections_mailer_illus).
 
-#### At least thirty days before the meeting
+### At least thirty days before the meeting
 
 Our Annual Meeting and ballot announcement mailer must be mailed *at least* 30-days before the meeting.
 
@@ -727,7 +984,7 @@ Preparations are scheduled and listed in the Periodic Calendar section of our Di
 
 In scheduling our meeting and conducting elections we must ensure we comply with our Election Rules, located in the Rules section of our Residents’ Handbook.
 
-### Our Annual Meeting
+## Our Annual Meeting
 
 The President usually conducts this key meeting. Except for aspects related to the election, we have flexibility in the content and conduct of the meeting. Here is a list of suggested activities that have worked well:
 
@@ -742,11 +999,11 @@ The President usually conducts this key meeting. Except for aspects related to t
 * Ballots are counted, subject to member observation, while refreshments are served.
 * We announce the results of the election and adjourn to a social.
 
-#### The President opens the meeting
+### The President opens the meeting
 
 Our President opens the meeting, welcomes members and explains the agenda for the evening.
 
-#### We conduct our Board Elections
+### We conduct our Board Elections
 
 At this time in the meeting, any Board candidates who wish may make a statement of up to three minutes. Up to three proponents and three opponents for each published ballot issue may make statements of up to three minutes each.
 
@@ -756,23 +1013,23 @@ If we do not have a quorum represented by attendees, ballots and proxies, electi
 
 While the meeting continues, the Election Inspector(s) should complete validation of submitted ballots and then, in preparation for counting the ballots, remove the inner ballot envelopes from any mailing envelope containing voter identification. The inner ballot envelopes should remain sealed for now.
 
-#### We introduce our Board and committee volunteers
+### We introduce our Board and committee volunteers
 
 This meeting is a great opportunity to recognize our volunteers and for members to connect names with the faces of those they’ve been reading about in our newsletters and on our website.
 
-#### Treasurer’s report
+### Treasurer’s report
 
 The Treasurer gives a brief overview of how our dues are spent, highlights significant operating expenses and reserve items, underscoring any that have changed significantly, and explains trends or upcoming events that may affect us. Finally, the Treasurer gives a brief summary of our financial condition.
 
-#### Committee reports
+### Committee reports
 
 Committee reports allow our volunteers to brief members about what they’ve been doing for us and what they plan for the future, to encourage homeowners to join the committee and to acknowledge individual committee member’s contributions.
 
-#### President’s report
+### President’s report
 
 The President outlines our activities and projects for the year, explains special issues we have dealt with, proposed solutions and plans for the future.
 
-#### We discuss Association business
+### We discuss Association business
 
 Discussion and substantive decisions may be limited to only those items placed onto the agenda by the deadline indicated in the Annual Meeting and ballot announcement letter. The President also may allow other matters to be discussed, at his or her discretion. However, the full agenda may cause the meeting to run late if unexpected business isn’t dealt with efficiently.
 
@@ -786,12 +1043,12 @@ A vulnerability for the Annual Meeting is that some members who never attend reg
 
 * The President should remind attendees about that invitation again at the start of the Annual Meeting, indicating that we have a full agenda and requesting that additional items of business be brought to the next regular Board meeting. Again, the President may allow some topics to be broached, but should use discretion and be prepared to re-channel any that threaten meeting progress.
 
-#### We present awards
+### We present awards
 
 This may be the single most important event of the evening in terms of return on our time investment. The recognition we provide to hardworking volunteers—and to those whose efforts we celebrate with a modest award—is often repaid many times over through the equivalent of thousands of dollars of donated time and effort. As a volunteer-driven organization, our awards program is vital.
 
 Traditionally, toward the end of our Annual Meeting we have presented awards to
-* retiring Board and committee volunteers who have contributed at least a full {numberToWords(yrs_dir_term)}-year term of service with good effort.
+* retiring Board and committee volunteers who have contributed at least a full {numberToWords(yrs_dir_term)} year term of service with good effort.
 * volunteers who have made especially notable contributions.
 * homeowners with the best landscape maintenance (our *beautification* awards).
 
@@ -799,7 +1056,7 @@ You may wish to read the charter for our Awards Committee in the Committees Hand
 
 Awards don’t have to be expensive—perhaps a nice pen, a small plaque, a certificate, or a bouquet. It is the recognition and public acknowledgment that count. In the charter for the Awards Committee in the Committees Handbook section of this binder, there is an example of a certificate of appreciation produced with a personal computer. {ifThen(has_seal, "We can emboss a gold seal on the certificate with our corporate seal, kept by our Secretary. ")} Having the certificate signed by the President and/or Secretary and placed in a frame can complete the effect—a memorable expression of thanks for little more than the cost of the frame.
 
-#### Ballots are counted
+### Ballots are counted
 
 The/an Election Inspector announces that the counting and tabulation of ballots will begin and that any member is welcome to observe the process.
 
@@ -811,11 +1068,11 @@ The President may announce that, while ballots are being counted, we will recess
 
 Upon completion of the tabulation, the/an Election Inspector informs the President of the results, who then announces the results to the Board and membership, adjourns the meeting and invites members to continue the post-meeting social.
 
-#### After the meeting we have a social
+### After the meeting we have a social
 
 This has always been a good way to end the evening. The Social Committee can arrange refreshments such as coffee, soft drinks, various munchies and perhaps a cake with a *Thank you* message with the names of retiring volunteers or special contributors. The social also is an opportunity for us to become better acquainted with neighbors and identify those with potential for future committee or Board involvement.
 
-### Our Annual Meeting and ballot announcement{#elections_mailer}
+## Our Annual Meeting and ballot announcement{#elections_mailer}
 
 This is our official notification of our Annual Meeting and elections.
 
@@ -823,7 +1080,7 @@ At least 30-days before we mail this announcement, we should send members a noti
 
 {ifThen(state === "California", "California Civil Code 5115 requires that — for an association that conducts elections at its annual meeting — we must mail our Annual Meeting and ballot announcement at least 30-days before the elections.", "Our Bylaws lists specific requirements for mailing the meeting notice. In any event, to give our members sufficient notice to attend, we should try to mail it at least 30-days before the meeting.")}
 
-#### Annual Meeting and ballot announcement mailer{#elections_mailer_illus}
+### Annual Meeting and ballot announcement mailer{#elections_mailer_illus}
 
 Our Annual Meeting and ballot announcement mailer should include
 
@@ -842,7 +1099,7 @@ Our Annual Meeting and ballot announcement mailer should include
 ___
 \newpage
 
-#### Annual Meeting & Ballot Announcement
+### Annual Meeting & Ballot Announcement
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=2}\  
 
@@ -863,7 +1120,7 @@ Our Annual Meeting, Board Elections and Social will be here soon. Please mark yo
 
 This year, our {assn_name} Annual Meeting, elections and social will be on {month_annual_meeting} [day], [year] from [suggested: 7-to-10 PM]. We’ll be meeting at [location]. Those attending online can do so via [meeting login information].
 
- We will be electing [number] Directors to our Board for {numberToWords(yrs_dir_term)}-year terms and will briefly review our finances, accomplishments for the year, current issues affecting us such as [most significant issues here], and plans for future projects. We’ll also say “Thanks” to a few of our neighbors who have made notable contributions for us this year. Afterwards we’ll have a social.
+ We will be electing [number] Directors to our Board for {numberToWords(yrs_dir_term)} year terms and will briefly review our finances, accomplishments for the year, current issues affecting us such as [most significant issues here], and plans for future projects. We’ll also say “Thanks” to a few of our neighbors who have made notable contributions for us this year. Afterwards we’ll have a social.
 
 **Please complete and return enclosed secret ballot**
 
@@ -884,7 +1141,7 @@ Sincerely,
 ___
 \newpage
 
-#### Agenda{#example_agenda}
+### Agenda{#example_agenda}
 
 \
 
@@ -933,7 +1190,7 @@ Annual Meeting — {formal_name}{style align=center}\
 ___
 \newpage
 
-#### Statements by Candidates for Board of Directors
+### Statements by Candidates for Board of Directors
 
 \
 
@@ -968,7 +1225,7 @@ Jim has lived in {city} for eight years and has enjoyed watching {city} develop 
 ___
 \newpage
 
-#### Secret Ballot
+### Secret Ballot
 
 ![](images-md/Example-sticker-200.png){width=80px position=float-right adjust_frame_ht=3}\  
 
@@ -1003,8 +1260,16 @@ ___
 
 | **Issues** | | |
 | :------------------- | --- | --- |
-| [Issue 1 description ] |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} No |
-| [Issue 2 description ] |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} No |
+| [Issue 1 description ] |  
+
+![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes |  ![](images-md/Checkbox-24.png)
+
+{width=12px class="inline-icon"} No |
+| [Issue 2 description ] |  
+
+![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes |  ![](images-md/Checkbox-24.png)
+
+{width=12px class="inline-icon"} No |
 
 <hr>
 
@@ -1013,27 +1278,27 @@ Seal your ballot within the envelope marked *Ballot*. Either return in the enclo
 ___
 \newpage
 
-#### Ballot Envelope
+### Ballot Envelope
 
 To meet requirements for a *secret* ballot, an envelope must be provided to each member for *sealing* their ballot. This ballot envelope must not contain a return address or any information or markings that would enable identification of the voter. #9-size envelope is suggested.
 
-#### Return Envelope for Ballot Envelope or Proxy
+### Return Envelope for Ballot Envelope or Proxy
 
 An envelope must be enclosed to enable members to return the Ballot Envelope or proxy by mail. This envelope should be addressed to the *Election Inspector* at the association’s mailing address. #10-size envelope is suggested.
 
-#### Mailing envelope for entire election *package*
+### Mailing envelope for entire election *package*
 
 This is the largest of the envelopes, for mailing out the annual election components. #11-size envelope is suggested.
 
-### The Election Inspector(s){#page_election_inspectors}
+## The Election Inspector(s){#page_election_inspectors}
 
 To ensure fair elections, our Board appoints an Election Inspector{ifThen(state == "California", " in accordance with California Civil Code § 5105, which applies to\n\n- board elections.\n- any required voting for assessments.\n- voting required by the governing documents for amendments to the governing documents.\n- voting on granting exclusive use for any common area.", ".")}
 
-#### Election Inspector(s) must be an independent third party
+### Election Inspector(s) must be an independent third party
 
 An Election Inspector must be an *independent third party, * defined as a member or non-member who is not a member of the board of directors or a candidate for the board or related to a member of the board or a candidate for the board. Additionally, an independent third party may not be a person or part of a business entity who is currently employed or under contract to the association for any paid services unless expressly authorized and deemed neutral and without conflict of interest by the Board of Directors.
 
-#### Election Inspector(s) duties
+### Election Inspector(s) duties
 
 {ifThen(state === "California", "California Civil Code § 5110 describes the Election Inspector(s) and their duties. To comply we use the following list:\n\n- Determine the number of members entitled to vote and the voting power of each. Preparing a [*Ballots Receipt Log*](#ballots_receipt_log) with names of eligible voters will help to ensure the correct number of ballots are received from each eligible voting interest.")}
 
@@ -1066,7 +1331,7 @@ An Election Inspector must be an *independent third party, * defined as a member
 ___
 \newpage
 
-#### Ballots Receipt Log{#ballots_receipt_log}
+### Ballots Receipt Log{#ballots_receipt_log}
 
 \
 
@@ -1104,7 +1369,7 @@ Using a prepared list of eligible voters helps to ensure only one vote is receiv
 ___
 \newpage
 
-#### Ballots Tabulation Worksheet{#ballot_tab_worksheet}
+### Ballots Tabulation Worksheet{#ballot_tab_worksheet}
 
 ![](images-md/Example-sticker-200.png){width=80px position=float-right adjust_frame_ht=3}\  
 
@@ -1138,7 +1403,7 @@ Hint: To expedite counting, use tick marks to tally votes, e.g., 12 = ![](images
 ___
 \newpage
 
-## Annual report
+# Annual report
 
 Most work invested by valued Board and committee volunteers is never known about outside of the Board and committees. Distributing an annual report can
 
@@ -1151,7 +1416,7 @@ Most work invested by valued Board and committee volunteers is never known about
 ___
 \newpage
 
-### {assn_name} {new Date().getFullYear()} Annual Report
+## {assn_name} {new Date().getFullYear()} Annual Report
 
 \
 
@@ -1159,7 +1424,7 @@ ___
 
 Completing our {yearsSince(yr_assn)} year as an Association closes a busy period for us. Our most significant accomplish ments for {new Date().getFullYear()} describe what is mostly involved in restructuring a business — and the product reflects the quality time some of our neighbors have given to make it happen.
 
-#### Our new look
+### Our new look
 
 No matter how well run, almost any organization can benefit periodically by taking a fresh look at the way it manages itself. This year we reviewed some management tools developed and used by other associations and compared them with our own. Thanks to the talent we’ve been fortunate to have had on previous Boards and committees, we found our practices and procedures compared quite favorably and were far superior to many. Nonetheless, we were determined to undertake a healthy checkup. The result is some new policies and further improvements in the ways we manage our as sociation.
 
@@ -1171,19 +1436,19 @@ We are especially appreciative to Marge Bates who volunteered as chief editor of
 
 We have already received healthy returns for our time investment in this project!
 
-#### Board Advisory Committee Chartered
+### Board Advisory Committee Chartered
 
 Each year, a homeowners association loses Board members as their terms expire or as they retire. Losing a valued director after a two year term, perhaps just when making his or her most valuable contributions, is difficult. Last May, we chartered a Board Advisory Committee to which we can appoint outstanding former Board members whose experience we would regret losing to retirement. It provides standing for their continued participation in meetings and on projects, but without the burden of an active directorship. Since our appointments of Jeff Dean, JoAnne Minor and Bill Gossett, this committee proven invaluable.
 
-#### Volunteers Recognition
+### Volunteers Recognition
 
 We very much depend upon volunteers in our organization. At our {new Date().getFullYear()} Annual Meeting we inaugurated our annual awards program to recognize volunteers who have made notable contributions of time and talent.
 
-#### Adopted Guidelines for Rules Creation
+### Adopted Guidelines for Rules Creation
 
 In May, we drafted and approved a set of guidelines for Rules Creation and Modification. These guidelines ensure for openness and member participa tion in creating or modifying our rules. Following those guidelines, we drafted, published, held hearings for, and passed a set of rules we feel are fair and should address many of the problems common for a community like ours.
 
-#### Amendments to {docs_abbrev}
+### Amendments to {docs_abbrev}
 
 In January we passed much-needed amendments to our Bylaws and {docs_abbrev}. As a result, we have *plugged some loopholes, * eliminated a couple of unfair provisions and brought it more up to date with {state} state law as well as contemporary life styles:
 
@@ -1197,31 +1462,31 @@ In January we passed much-needed amendments to our Bylaws and {docs_abbrev}. As 
 
 05. The loophole allowing residents to park their vehicles in guest parking places has been closed, enabling us to greatly improve our parking situation.
 
-#### Master Plan
+### Master Plan
 
 Now, our big project is the Master Plan. It includes our architectural standards for exterior improvements and policies relating to our Architectural Review process. A draft has been completed. Once approved, it should help our {arc_name} in administering prudent controls to protect our property values. {ifThen(assn_type == "Planned Development", "Providing a copy to the City of " + city + " Planning Department may help our residents to obtain city approval more easily for those projects that require it.")}
 
-#### Socials Great Success!
+### Socials Great Success!
 
 We had two very enjoyable social get-togethers. Our potluck picnic and barbecue this summer and our social following our Annual Meeting were both a lot of fun. Watch for the next one and don’t miss it!
 
-#### Signage
+### Signage
 
 We have placed a number of signs: We have new speed limit and five “Slow — Children At Play” signs. Reports from members of speeding are way down. “Private Property — No Soliciting” signs have been ordered for each of our entrances.
 
-#### Recycling
+### Recycling
 
 Recycling is doing very well here. Jeff Dean, Alice Shannon and I have signed up as block captains for {city} ’s recycling program. If you would like information about recycling, or need containers for your plastic bottles, glass or cans, contact one of us.
 
-#### City Projects
+### City Projects
 
 We’ve participated jointly with neighboring HOAs on projects such as car wash noise abatement, initiating a program addressing disaster preparedness and water conservation, and successfully representing our collective households in the Public Works hearing on closure of the Rosewood Road access to Central Expressway.
 
-#### Newsletter Inaugurated
+### Newsletter Inaugurated
 
 In April we approved a new charter for our newsletter committee. Since then we’ve used our new format to keep everyone informed of events, significant issues, problems and solutions, notice of meetings, alerts to hazards, and our involvement in City matters. Of course, we are always interested in contributions and involvement with our Newsletter Committee.
 
-#### The Future
+### The Future
 
 *You* are the future of {assn_name}. Our future depends upon your participation. If we are content to assume others will manage it in our best interest, we may be robbing ourselves. We will always depend upon member participation, upon the initiative of those who will attend Board meetings, serve on committees or the Board, involve themselves directly to ensure we are soundly managed, anticipate and minimize problems, engineer sound solutions, plan our finances, provide good communications with our membership and ensure the continued good health of our investments.
 
@@ -1230,13 +1495,13 @@ President
 
 ___
 
-### Treasurer's Report
+## Treasurer's Report
 
-#### Closing Out {new Date().getFullYear()}
+### Closing Out {new Date().getFullYear()}
 
 Included in the back of this report you will find an income statement and a balance sheet as of the end of the fiscal year and a statement of changes in financial position for the fiscal year.
 
-During {new Date().getFullYear()}, our Board worked hard to maintain the sound financial position of the Association. As a {numberToWords(yearsSince(yr_built))}-year-old development, our cash outlays have been primarily to pay for maintenance, common area utilities and administrative expenses of the Association. However, it is crucial to our long term property values that we also continue to accumulate adequate reserves. Over the last {numberToWords(yearsSince(yr_built))} years we have steadily added to our reserves so we will have funds available when needed to replace or make substantial repairs to our common areas. As we close new {new Date().getFullYear()}, we carry forward substantial assets, key components of which break down as illustrated in figure “Our Assets.”
+During {new Date().getFullYear()}, our Board worked hard to maintain the sound financial position of the Association. As a {numberToWords(yearsSince(yr_built))} year-old development, our cash outlays have been primarily to pay for maintenance, common area utilities and administrative expenses of the Association. However, it is crucial to our long term property values that we also continue to accumulate adequate reserves. Over the last {numberToWords(yearsSince(yr_built))} years we have steadily added to our reserves so we will have funds available when needed to replace or make substantial repairs to our common areas. As we close new {new Date().getFullYear()}, we carry forward substantial assets, key components of which break down as illustrated in figure “Our Assets.”
 
 In developing the budget for {new Date().getFullYear() + 1}, a copy of which members received in {month_budget_due}, our Board focused upon two principal goals:
 
@@ -1246,11 +1511,11 @@ In developing the budget for {new Date().getFullYear() + 1}, a copy of which mem
 
 The new budget requires a monthly assessment increase of $24 which is needed primarily as a reserves adjustment to ensure that reserves will be adequate to preserve the value of our common areas.
 
-#### Expenses
+### Expenses
 
 The budget was prepared using actual cost information from the Association’s financial statements through {month_fiscal_end}, {new Date().getFullYear()}. Expenses for {new Date().getFullYear() + 1} are expected to increase by about 4% for each homeowner. The most significant increases are {amount_taxes_inc} to cover state and federal taxes on interest earned on cash balances held in our reserve accounts, $3, 500 for professional fees and an estimated {amount_insur_inc} increase in insurance costs. These increases, fortunately, are partially offset by a {amount_util_red} reduction in utility costs re-estimated for {new Date().getFullYear() + 1} based on actual {new Date().getFullYear()} costs which we have been able to hold down to a level significantly below that originally budgeted.
 
-#### Reserves
+### Reserves
 
 Healthy reserve balances play a crucial role in maintaining the property values of a {assn_type}. In addition to maintaining the appearance of our individual {dwelling_type}s, property appraisers and lenders demand careful planning for long term maintenance of common areas and accumulation of adequate funds in reserves to carry out these plans. The Board’s responsibility in managing your funds is to have funds available when needed — without accumulating excessive amounts of members’ money in reserves.
 
@@ -1267,14 +1532,14 @@ Treasurer
 
 ___
 
-#### Statement of Records Location
+### Statement of Records Location
 
 Corporate books and records, including names and addresses of our current members, are located at {ifThen(!hasText(mg_type, "self"), mg_co + ", " + mg_address1 + ifThen(valueExists(mg_address2), ", " + mg_address2, "") + ", " + mg_city + ", " + mg_state + " " + mg_zip, address1 + ifThen(valueExists(address2), ", " + address2, "") + ", " + city + ", " + state + " " + zip)}. They may be examined by members by appointment during normal business hours.
 
 ___
 \newpage
 
-## Rules creation and enforcement
+# Rules creation and enforcement
 
 In addition to restrictions specifically described in our {docs_abbrev}, that document also provides for the creation of other rules by our Board of Directors.
 
@@ -1285,7 +1550,7 @@ We have two general classes of rules passed by our Board:
 
 Both classes of rules are in our Residents’ Handbook, a section of this binder intended also to be copied and distributed to all residents. Below is a discussion of rules creation and enforcement.
 
-### Why have rules?
+## Why have rules?
 
 Most of us would like to believe that we can live without rules—and we can, *mostly*. However, over time it becomes apparent that a high-density living environment like ours is vulnerable to certain kinds of problems, some of which can seriously affect both quality of life and the value of our investments. A carefully crafted set of rules, created through an open and transparent process and tailored to the needs of our community without being overly burdensome, is necessary both to prevent problems and to resolve them.
 
@@ -1293,7 +1558,7 @@ Most of the value of having rules is in their *prevention* of problems. Knowing 
 
 Should problems occur, having published rules provides a basis for resolution, legally if required. Rules provide objective standards that, under the authority of our {docs_abbrev} and Bylaws and the laws of the state of {state}, are legally enforceable.
 
-### Creating rules
+## Creating rules
 
 In order to ensure fairness, first we must agree on the process for rules creation, consistent with our Bylaws and ensuring member participation and state requirements. The process we use is described in our policy entitled *Guidelines for Rules Creation/Modification, * located in the *Policies* section of this Directors’ binder. Objectives of the policy are
 
@@ -1302,7 +1567,7 @@ In order to ensure fairness, first we must agree on the process for rules creati
 * to ensure rules are consistent with laws and local ordinances.
 * to ensure publicity for new rules. Members and residents must know what the rules are and, to be legally enforceable, they must be published and we must be able to document timely notification of them. It may be especially useful to remind members on our website and in the newsletter about those rules pertaining to frequently recurring issues.
 
-### Enforcing rules
+## Enforcing rules
 
 Rules enforcement is one of the most difficult issues faced by new directors, most of whom have never been in the position of enforcing rules and may initially find the idea uncomfortable. However, this hurdle can and must be overcome by understanding that enforcement is a process completely divorced from, and insulated against, personal relationships, without *fear or favor* in its administration. Objective, uniform enforcement of rules by the Board is required in order to preserve the protections those rules afford. A Board may even be sued for failure to enforce. Fortunately, it is possible to create and administer rules in a way that does not significantly interfere with relationships. Methods we use to do this include
 
@@ -1313,15 +1578,15 @@ Rules enforcement is one of the most difficult issues faced by new directors, mo
 
 These methods, part of the *art* of rules enforcement, are discussed earlier in this section in the *Directors’ Orientation* under *Legal Environment.*
 
-#### Rules must be published
+### Rules must be published
 
 Before enforcement can take place, *rules must be published!* If enforcement is challenged, a judge will require proof that a rule has been well publicized—and the more thoroughly, the better. This is one reason why the description of our Secretary’s duties includes archiving every copy of every newsletter and notice mailed to owners. It is also why our procedure requires so many notices to be delivered before a disciplinary hearing can be scheduled. Enforcement takes longer this way, but the foundation for enforcement is strengthened considerably.
 
-#### Enforcement must be uniform
+### Enforcement must be uniform
 
 We are required to be uniform in administering enforcement. This usually means we cannot treat one member differently from another — even a director. Consistency is a test that may be applied should enforcement be challenged and inconsistency may compromise the association’s case. We must not allow ourselves to be in a position wherein a judge rules a certain rule is not enforceable because the administrative authority was *arbitrary or capricious* in its enforcement.
 
-#### Enforcement must be careful and deliberate
+### Enforcement must be careful and deliberate
 
 Just as occasionally we may need to remind ourselves that enforcement is our obligation, we also must be careful in not allowing emotions to influence enforcement. Sometimes aggressive enforcement is necessary, as for an imminent threat to property or safety. However, pursuing a patient, deliberate schedule involving repeated warnings before action, has these advantages:
 
@@ -1331,7 +1596,7 @@ An established enforcement schedule is, administratively, more realistic. It is 
 
 If you’ve been the director chosen to defend the Association in a courtroom pursuant to a contested enforcement action, you know how much time, expense, and emotional strain can be caused by neglecting even the smallest enforcement detail—such as the inability to produce sufficient evidence of a rule’s notice or publication, failure by the Association to properly deliver a notice, or inability to provide evidence of consistent enforcement. Many judges have a bias in favor of the *little guy* and against a bureaucracy like a *homeowners association* whose directors are frequently ignorant of defensible rules creation or enforcement. The thoroughness of our enforcement procedure may seem unnecessary at first, and some members may think the Board too lenient in not towing a vehicle or assessing a fine, but you will be thankful that we observed the procedure should you find yourself at the defendant’s table being sued for unfair enforcement. (You will find examples of enforcement notices intended to bolster enforcement standing below under *Enforcement tools.*)
 
-#### Our enforcement procedure
+### Our enforcement procedure
 
 The {assn_name} Bylaws and {docs_abbrev} describe requirements for due process and rules enforcement. Due process may also be regulated by state law. We have designed a procedure to implement those requirements with practical, *how-to-do-it* steps. That enforcement procedure is described below in our flowchart entitled *Guidelines for Rules Enforcement.*
 
@@ -1343,7 +1608,7 @@ Guidelines for Rules Enforcement — {formal_name}
 
 ---
 
-### Enforcement tools
+## Enforcement tools
 
 Our enforcement flowchart refers to the following tools we use to enforce our rules:
 
@@ -1360,7 +1625,7 @@ Our enforcement flowchart refers to the following tools we use to enforce our ru
 ___
 \newpage
 
-#### Courtesy Reminder and Vehicle Violation forms
+### Courtesy Reminder and Vehicle Violation forms
 
 Parking and vehicle violations are among the most common types of rules violations that we experience. Because they are so common and because of the need to notify violators quickly, we have these two notices for posting on windshields of offending vehicles.
 
@@ -1389,7 +1654,7 @@ Our Courtesy Reminder and Vehicle Violation forms are located with the charter f
 ___
 \newpage
 
-#### Request to Correct Condition
+### Request to Correct Condition
 
 We use this form to notify homeowners about apparent violations of all other types of rules. It takes an educational approach, presenting the premise of protection and requesting compliance.
 
@@ -1456,7 +1721,7 @@ Thank you for helping us. For correspondence or answers to questions, please con
 
 \newpage
 
-#### Final notice to correct condition
+### Final notice to correct condition
 
 We send whichever one of these is appropriate should the previous *Request to correct condition* notices be ignored. We send the *Final notice to submit application* if the infraction is the construction of an exterior improvement without approval by the {arc_name}. Otherwise, we send the *Final notice to correct condition.* These notices clearly indicate that we are on the course for enforcement action if necessary to elicit compliance.
 
@@ -1534,7 +1799,7 @@ Board of Directors
 
 \newpage
 
-#### Notice of hearing
+### Notice of hearing
 
 We send this *Notice of hearing* once other methods to elicit compliance have failed. It is the key enforcement notice that also helps us to meet requirements of our governing documents and state laws for due process.
 
@@ -1573,7 +1838,9 @@ If this coincides with a meeting of the board of directors wherein other matters
 
 The effective date of any determined penalties will be either 15 days from the date at the top of this notice, or 5 days after the date of the hearing, whichever is later.
 
-**IMPORTANT NOTICE:&nbsp; ** ![](images-md/checkbox-24.png){width=12px .inline-icon} If this box is checked, you may elect not to contest this violation and not to attend this hearing by paying a fine of $ ![](images-md/line_1px.png){width=100px height=1px style="vertical-align:baseline" .inline-icon}. Otherwise, it is very important that you attend this hearing. Pursuant to our Bylaws and Rules Enforcement Policy, fines may be levied against your property up to $100 for *each* violation or month or partial month during which your property is in violation, and other penalties may be imposed including, but not limited to, suspension of voting rights, restrictions on use of common facilities, recovery of any damages and/or injunctive relief sought through the court. You may bear the costs for any of these enforcement actions.
+**IMPORTANT NOTICE:&nbsp; ** 
+
+![](images-md/checkbox-24.png){width=12px .inline-icon} If this box is checked, you may elect not to contest this violation and not to attend this hearing by paying a fine of $ ![](images-md/line_1px.png){width=100px height=1px style="vertical-align:baseline" .inline-icon}. Otherwise, it is very important that you attend this hearing. Pursuant to our Bylaws and Rules Enforcement Policy, fines may be levied against your property up to $100 for *each* violation or month or partial month during which your property is in violation, and other penalties may be imposed including, but not limited to, suspension of voting rights, restrictions on use of common facilities, recovery of any damages and/or injunctive relief sought through the court. You may bear the costs for any of these enforcement actions.
 
 Sincerely, 
 Board of Directors
@@ -1582,7 +1849,7 @@ Board of Directors
 
 \newpage
 
-#### The disciplinary hearing
+### The disciplinary hearing
 
 Once we have determined that a property owner has not complied or responded satisfactorily to notices described in the enforcement procedure, we send the *Notice of hearing*. The hearing may be scheduled either separately or, for the convenience of the Board, at the same time as a regular Board meeting. In either case, scheduling must be consistent with due process as described in our Bylaws and applicable {state} state law.
 
@@ -1609,7 +1876,7 @@ Should penalties be assessed, our {ifThen(!hasText(mg_type, "self"), " {mg_refer
 ___
 \newpage
 
-## Our {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}
+# Our {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}
 
 Some associations manage themselves without engaging the services of a {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}. Self-management can be very successful for associations whose members understand the importance of participation and support and are willing to commit the required time and resources. However, over time many associations develop apathy among their members and have difficulty maintaining the level of commitment necessary for good management. Therefore, at some point most associations face the decision of whether to engage the services of a professional association management company or {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}. Here are some considerations:
 
@@ -1629,7 +1896,7 @@ Hiring a management company can provide these benefits:
 
 * Off-loading the day-to-day administration such as mailing statements, tracking receivables, paying bills, generating financial statements, preparing budget drafts, handling complaints, and other important services. This is particularly important with associations where apathy is a problem. If members don’t volunteer, how can they expect those who *have * volunteered to assume the added burden of day-to-day management in addition to the burden of running a Board and committees with few volunteers? *Wherever there is an association with members reluctant to volunteer, there can be no valid complaint by an apathetic member about assessment of dues to pay for the services of a *{ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")} *.*
 
-### What to expect of {ifThen(!hasText(mg_type, "self"), "our " + mg_reference, "an Association Manager")}
+## What to expect of {ifThen(!hasText(mg_type, "self"), "our " + mg_reference, "an Association Manager")}
 
 A common mistake is for Board members to imagine that signing a contract and paying a monthly management fee means we can sit back and expect *flawless* management of our Association, with the burden of all management functions lifted from our backs. That won’t happen.
 
@@ -1643,7 +1910,7 @@ This does not mean we should not have high standards or be very particular about
 
 **Homeowner involvement** — by volunteers who are willing to spend the evenings and weekends necessary to write that newsletter or compose that nice enforcement letter or walk through the neighborhood and make those detailed descriptions of problem areas, or attend that City hearing, or edit that handbook, or spearhead a project, or commit to chair a committee, or do whatever else it takes to effect a quality result. * No one, including *{ifThen(!hasText(mg_type, "self"), "our " + mg_reference, "an Association Manager")} *, can represent certain interests of our homeowners better than our homeowners. There is no substitute for homeowner involvement.*
 
-### Normal supervision
+## Normal supervision
 
 The President is the principal liaison with the {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}, responsible for direct supervision. The Treasurer will also work directly with the {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} on financial issues, however, he or she is not a *co-supervisor* and should direct non-routine or special problems to the attention of the President. Other contact with the {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} for Association business may be authorized by the President or Board and arranged with the {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} for a specific purpose, but such contact should be minimal.
 
@@ -1655,7 +1922,7 @@ Imagine having a new boss—someone far less experienced than you, yet determine
 
 The primary tool used by the President for supervising {ifThen(!hasText(mg_type, "self"), "our " + mg_reference, "the Association Manager")} is the Activity Tracking Report (ATR). (See discussion under [*Activity Tracking Report*](#activities_tracking_rep) earlier in this section.) This is a list of tasks and activities assigned to the {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} and to others. The ATR is also distributed to Board members at or before every regular Board meeting and should be reviewed by the Board at *every* regular meeting. *The certainty of public review has a way of getting things done.*
 
-### Managing problem performance
+## Managing problem performance
 
 Realistically, performance of any contractor, including a {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}, may vary. Consider that competitive {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}s must manage a fair number of associations in order to generate a fair income. Also, good {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")}s are very much in demand. Consequently, they can be stretched rather thin. At the busiest times a {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} may find him- or herself overworked and unable to adequately perform all tasks for all associations he or she is managing. The Board and President should understand this and have some flexibility for performance variation on low-priority matters, the contingencies of which are minimal. This assumes, of course, that important matters are being handled well.
 
@@ -1677,7 +1944,7 @@ If a management change is warranted, our Board should try to make the transition
 
 This discussion about {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} termination and transition shouldn’t be taken to mean that we should expect it will happen. We should be optimistic and positive in {ifThen(!hasText(mg_type, "self"), "our", "a")} relationship with {ifThen(!hasText(mg_type, "self"), "our " + mg_reference, "an Association Manager")}. But should a transition be necessary, it can be nightmarish if the above isn’t taken into account.
 
-### The search for a good {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}
+## The search for a good {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}
 
 Should you be on a Board that decides to look for a new {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}, if possible obtain the names of at least 10 association management companies in our area. Contact them and tell them about our Association. Request information from them, including client references. Screen them down to a list of four or five likely candidates. Then, using a form like the one entitled *Prospective Association Management Rating Survey*, at the end of this section, call Board members of the homeowners associations listed as references and ask questions like those on the form. The form provides a means of rating and comparing various aspects of a {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}'s performance. Tally the scores on the forms, discuss the results, and screen the candidates down to the final three.
 
@@ -1691,7 +1958,7 @@ Be aware that management companies may find the larger associations to be the mo
 
 Remember, *this is not an exercise to discover which candidate has the lowest fees*. Selecting management talent who may considerably affect the value of the most important investments many of our members will ever make is not an occasion to fall into a trap of false economy. A single action by an inexperienced or incompetent {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} or a failure to act, can cost us *far* more than the apparent savings in management fees. As fiduciaries we must use our best judgment to find the management talent that provides the best *value* — even if that means spending more for the {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")}
 
-### Be good to {ifThen(!hasText(mg_type, "self"), "our " + mg_ref, "Manager")}
+## Be good to {ifThen(!hasText(mg_type, "self"), "our " + mg_ref, "Manager")}
 
 Any long-term relationship must be managed, be it a contract, employment or a marriage. We should never take the relationship we have with our manager for granted.
 
@@ -1707,13 +1974,13 @@ As the *point* person, {ifThen(!hasText(mg_type, "self"), "our " + mg_ref, "the 
 
 Be especially good to our {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")} on his or her birthday; give him or her a balloon and a silly hat.
 
-### Prospective association management company rating form
+## Prospective association management company rating form
 
 Below is a form that has been used successfully by other homeowners associations in the screening process for a new Association Manager. After obtaining the names of client HOAs from our candidate management companies, contact directors from those associations and use this form to rate the {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")}s.
 
 ---
 
-#### Prospective Association Management Rating Survey{.unlisted}
+### Prospective Association Management Rating Survey{.unlisted}
 
 **{formal_name}**
 
@@ -1755,15 +2022,21 @@ Survey taken by: ![](images-md/line_1px.png){width=400px height=1px style="verti
 
 ---
 
-#### Specific Questions{.unlisted}
+### Specific Questions{.unlisted}
 
 In your opinion, is your dues schedule adequate to cover your...
 
-Operating and maintenance costs? &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; Reserves for replacement? &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/checkbox-24.png){width=12px .inline-icon} No
+Operating and maintenance costs? &nbsp; 
 
-In your opinion, are the grounds and common area maintained in such condition as to enhance the value of your home?  &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No
+![](images-md/checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; Reserves for replacement? &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/checkbox-24.png){width=12px .inline-icon} No
 
-Would you favor renewal of their contract at the expiration of its current term?  &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No
+In your opinion, are the grounds and common area maintained in such condition as to enhance the value of your home?  &nbsp; &nbsp; 
+
+![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No
+
+Would you favor renewal of their contract at the expiration of its current term?  &nbsp; &nbsp; 
+
+![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No
 
 In your opinion, what are the strongest points of the Management Company?  
 <br><br>
@@ -1774,14 +2047,16 @@ In your opinion, what are the weakest points of the Management Company?
 Scope of services provided:  
 <br><br>
 
-Full service &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Take meeting minutes &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Full accounting services &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Landscape maintenance &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Common area maintenance &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; 
+Full service &nbsp; &nbsp; 
+
+![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Take meeting minutes &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Full accounting services &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Landscape maintenance &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Common area maintenance &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; 
 
 “Thank you very much for taking the time to help us with our survey. If we can ever help you in a similar way, please don’t hesitate to contact me.”
 
 Interviewer’s overall impression of responder:  
 <br><br>
 
-#### Other notes:{.unlisted} 
+### Other notes:{.unlisted} 
 
 <br><br>
 

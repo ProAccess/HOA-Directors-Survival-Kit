@@ -404,6 +404,22 @@ If agent demonstrates missing architecture understanding:
 15. **Copy Files Pattern**: 
     - Files with `copy` or `exper` (experiment) anywhere in their name are development versions
     - These files should NEVER be edited - they are for experimentation and version history
+16. **🚨 Markdown image options must be on the SAME line — no exceptions**:
+    - Image options `{...}` must immediately follow the closing `)` with **no space, no newline, no blank line**
+    - Correct: `![alt](img.png){width=50%}`
+    - Wrong (space): `![alt](img.png) {width=50%}`
+    - Wrong (newline): `![alt](img.png)\n{width=50%}`
+    - Wrong (blank line): `![alt](img.png)\n\n{width=50%}`
+    - **This recurs because Markdown auto-formatters/Prettier insert blank lines after image elements.**
+    - **After ANY edit to a template `.md` file, run this check before finishing:**
+      ```bash
+      grep -n $')\n\s*{' "path/to/file.md"
+      ```
+      Or the combined one-liner for the Directors Handbook:
+      ```bash
+      grep -Pn '\)\s*\n\s*\{(width|position|fill|pdf\.|cap_|style|adjust|height|class)' \
+        "docs_factory/authorfiles/1/templates/Directors_Handbook/Directors Handbook core.md"
+      ```
 
 ## Testing & Debugging
 - Files with `copy` or 'exper' (experiment) anywhere in their name are versions and should not be changed

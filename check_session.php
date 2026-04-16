@@ -29,7 +29,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $isValid = isset($_SESSION['login']) && $_SESSION['login'] == true;
 
         // Optional: Check session timeout
-        $sessionTimeout = $HOA_CONFIG['timeouts']['session_timeout']; // 2 hours in seconds
+        // Source timeout from config.php publish_config (single source of truth), with fallback.
+        global $publish_config, $session_timeout;
+        $sessionTimeout = $publish_config['timeouts']['session_timeout'] ?? $session_timeout ?? (2 * 60 * 60);
         if ($isValid && isset($_SESSION['last_activity'])) {
             $timeElapsed = time() - $_SESSION['last_activity'];
             if ($timeElapsed > $sessionTimeout) {

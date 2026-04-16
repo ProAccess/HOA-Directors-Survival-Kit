@@ -769,13 +769,22 @@
                         }
                     }
 
+                    const baseErrorSummary = errorTracker.expressionErrors
+                        .slice(0, 3)
+                        .map((e, idx) => {
+                            const err = e.error || 'Unknown expression error';
+                            const expr = e.expression && e.expression !== 'unknown' ? ` [expr: ${e.expression}]` : '';
+                            return `${idx + 1}) ${err}${expr}`;
+                        })
+                        .join(' | ');
+
                     // Return validation failure immediately - don't process includes
                     return {
                         success: false,
                         errorType: 'TEMPLATE_VALIDATION_FAILED',
                         errors: errorTracker,
                         redirectToTestDebug: true,
-                        message: `Base template has ${genErrNum} errors. Please fix errors in the main template file before processing includes.`,
+                        message: `Base template has ${genErrNum} errors. Please fix errors in the main template file before processing includes.${baseErrorSummary ? ' Details: ' + baseErrorSummary : ''}`,
                         includeErrors: errorTracker.includeErrors,
                         expressionErrors: errorTracker.expressionErrors
                     };

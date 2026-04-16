@@ -7307,9 +7307,36 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             // Found a complete balanced expression (not a markdown image option)
                             const fullMatch = text.substring(startIndex, i);
                             const expression = text.substring(startIndex + 1, i - 1);
+                            const expressionTrim = expression.trim();
+
+                            // ✅ FILTER OUT STANDALONE MARKDOWN ATTRIBUTE BLOCKS
+                            // Some formatters split image/link attributes onto a new line, e.g.:
+                            //   ![...](...)
+                            //   {position=float-right width=45%}
+                            // Treat these as markdown options, not template expressions.
+                            const isStandaloneMarkdownOptions = (() => {
+                                // Do not suppress real template expressions/functions.
+                                if (/[(){}]/.test(expressionTrim)) return false;
+                                if (/\b(ifThen|let|include|includeOnce|require|requireOnce)\b/i.test(expressionTrim)) return false;
+
+                                // Markdown/Pandoc option tokens can be key=value and/or class/id shorthand.
+                                // Examples: width=50px height=1px .inline-icon #my-id
+                                const optionToken = '(?:[a-zA-Z_][\\w.-]*\\s*=\\s*[^\\s]+|\\.[a-zA-Z_][\\w-]*|#[a-zA-Z_][\\w-]*)';
+                                return new RegExp(`^${optionToken}(\\s+${optionToken})*$`).test(expressionTrim);
+                            })();
+
+                            if (isStandaloneMarkdownOptions) {
+                                debugLog.push({
+                                    type: 'SKIPPED_MD_OPTIONS',
+                                    pos: startIndex,
+                                    preview: fullMatch.substring(0, 80),
+                                    reason: 'standalone markdown options block'
+                                });
+                                continue;
+                            }
 
                             // 🚫 NON-EVAL MARKERS (e.g., {formline ...}) – keep in document but skip evaluation
-                            const exprTrim = expression.trim().toLowerCase();
+                            const exprTrim = expressionTrim.toLowerCase();
                             if (nonEvaluatedMarkers.some(k => exprTrim.startsWith(k))) {
                                 debugLog.push({
                                     type: 'SKIPPED_NON_EVAL',
