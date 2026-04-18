@@ -9007,6 +9007,24 @@
             yamlData.date = getElementValue('modal_yamlDate').trim();
             yamlData.accent_color = getElementValue('modal_accentColor').trim();
             yamlData.accent_palette = buildAccentPalette(yamlData.accent_color || ACCENT_DEFAULT);
+
+            // Special author overrides (optional, template-level)
+            yamlData.special_author_overrides = {
+                enabled: getCheckboxValue('modal_specialAuthorOverridesEnabled'),
+                budget: {
+                    operating_pct: parseFloat(getElementValue('modal_overrideBudgetOperatingPct', '67')) || 67,
+                    reserves_pct: parseFloat(getElementValue('modal_overrideBudgetReservesPct', '33')) || 33
+                },
+                utilities_pct_of_utilities: {
+                    electricity: parseFloat(getElementValue('modal_overrideUtilElectricityPct', '18')) || 18,
+                    water: parseFloat(getElementValue('modal_overrideUtilWaterPct', '29')) || 29,
+                    sewer: parseFloat(getElementValue('modal_overrideUtilSewerPct', '24')) || 24,
+                    garbage: parseFloat(getElementValue('modal_overrideUtilGarbagePct', '18')) || 18,
+                    gas: parseFloat(getElementValue('modal_overrideUtilGasPct', '9')) || 9,
+                    telecom: parseFloat(getElementValue('modal_overrideUtilTelecomPct', '3')) || 3
+                }
+            };
+
             yamlData.toc = getCheckboxValue('modal_yamlToc');
             yamlData.toc_separate = getCheckboxValue('modal_yamlTocSeparate');
             yamlData.toc_depth = parseInt(getElementValue('modal_yamlTocLevels', '3'), 10) || 3;
@@ -9897,6 +9915,36 @@
                  </div>
                 <hr style="margin: 20px 0;">
                 <div style="display: flex; flex-direction: column; gap: 15px; margin-bottom: 15px;">
+                    <div style="border:1px solid #e3e3e3; border-radius:6px; padding:10px; background:#fafafa;">
+                        <label style="display:block; font-weight:bold; margin-bottom:6px; font-size:0.8em;">Special Author Overrides <span style="margin-left:10px; color:#888; font-weight:400;">(Advanced template-only financial tuning)</span></label>
+                        <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                            <input type="checkbox" id="modal_specialAuthorOverridesEnabled" style="transform: scale(1.1);" title="Enable author-level financial overrides for example budget and reserves outputs" onchange="handleSpecialAuthorOverridesToggle(this.checked)">
+                            <label for="modal_specialAuthorOverridesEnabled" style="margin:0; font-weight:600; font-size:0.9em;">Enable Special Author Overrides</label>
+                        </div>
+                        <div id="modal_specialOverridesCollapse" style="display:none; overflow:hidden; max-height:0; opacity:0; transition:max-height 200ms ease, opacity 150ms ease;">
+                            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin:8px 0;">
+                                <div>
+                                    <label for="modal_overrideBudgetOperatingPct" style="display:block; font-weight:bold; margin-bottom:4px; font-size:0.8em;">Operating %</label>
+                                    <input type="number" id="modal_overrideBudgetOperatingPct" min="0" max="100" step="0.1" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:4px;" title="Operating percentage target for example budget output (default 67)">
+                                </div>
+                                <div>
+                                    <label for="modal_overrideBudgetReservesPct" style="display:block; font-weight:bold; margin-bottom:4px; font-size:0.8em;">Reserves %</label>
+                                    <input type="number" id="modal_overrideBudgetReservesPct" min="0" max="100" step="0.1" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:4px;" title="Reserves percentage target for example budget output (default 33)">
+                                </div>
+                            </div>
+                            <div style="margin-top:6px;">
+                                <div style="font-weight:600; font-size:0.85em; margin-bottom:6px;">Utilities Mix % of Utilities Sub-Total</div>
+                                <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px;">
+                                    <div><label for="modal_overrideUtilElectricityPct" style="display:block; font-size:0.8em; margin-bottom:4px;">Electricity</label><input type="number" id="modal_overrideUtilElectricityPct" min="0" max="100" step="0.1" style="width:100%; padding:6px; border:1px solid #ccc; border-radius:4px;"></div>
+                                    <div><label for="modal_overrideUtilWaterPct" style="display:block; font-size:0.8em; margin-bottom:4px;">Water</label><input type="number" id="modal_overrideUtilWaterPct" min="0" max="100" step="0.1" style="width:100%; padding:6px; border:1px solid #ccc; border-radius:4px;"></div>
+                                    <div><label for="modal_overrideUtilSewerPct" style="display:block; font-size:0.8em; margin-bottom:4px;">Sewer</label><input type="number" id="modal_overrideUtilSewerPct" min="0" max="100" step="0.1" style="width:100%; padding:6px; border:1px solid #ccc; border-radius:4px;"></div>
+                                    <div><label for="modal_overrideUtilGarbagePct" style="display:block; font-size:0.8em; margin-bottom:4px;">Garbage</label><input type="number" id="modal_overrideUtilGarbagePct" min="0" max="100" step="0.1" style="width:100%; padding:6px; border:1px solid #ccc; border-radius:4px;"></div>
+                                    <div><label for="modal_overrideUtilGasPct" style="display:block; font-size:0.8em; margin-bottom:4px;">Gas</label><input type="number" id="modal_overrideUtilGasPct" min="0" max="100" step="0.1" style="width:100%; padding:6px; border:1px solid #ccc; border-radius:4px;"></div>
+                                    <div><label for="modal_overrideUtilTelecomPct" style="display:block; font-size:0.8em; margin-bottom:4px;">Telephone/Internet</label><input type="number" id="modal_overrideUtilTelecomPct" min="0" max="100" step="0.1" style="width:100%; padding:6px; border:1px solid #ccc; border-radius:4px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <div>
                         <label for="modal_accentColor" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Accent Color <span style="margin-left:10px; color:#888; font-weight:400;">(For title, headings and cover accents)</span></label>
                         <div style="display:flex; align-items:center; gap:12px; margin-bottom:6px;">
@@ -10256,6 +10304,24 @@
             // Render swatches immediately now that the value is set
             updateAccentSwatches();
         }
+
+        // Special author overrides (template-level advanced controls)
+        const sao = (yamlData.special_author_overrides || (fullYamlObjectForModal && fullYamlObjectForModal.special_author_overrides) || {});
+        const saoEnabled = !!sao.enabled;
+        setCheckboxValue('modal_specialAuthorOverridesEnabled', saoEnabled);
+        setSpecialAuthorOverridesCollapse(saoEnabled);
+
+        const budgetOverrides = sao.budget || {};
+        const utilitiesOverrides = (sao.utilities_pct_of_utilities || {});
+
+        setElementValue('modal_overrideBudgetOperatingPct', budgetOverrides.operating_pct ?? 67);
+        setElementValue('modal_overrideBudgetReservesPct', budgetOverrides.reserves_pct ?? 33);
+        setElementValue('modal_overrideUtilElectricityPct', utilitiesOverrides.electricity ?? 18);
+        setElementValue('modal_overrideUtilWaterPct', utilitiesOverrides.water ?? 29);
+        setElementValue('modal_overrideUtilSewerPct', utilitiesOverrides.sewer ?? 24);
+        setElementValue('modal_overrideUtilGarbagePct', utilitiesOverrides.garbage ?? 18);
+        setElementValue('modal_overrideUtilGasPct', utilitiesOverrides.gas ?? 9);
+        setElementValue('modal_overrideUtilTelecomPct', utilitiesOverrides.telecom ?? 3);
 
         // Cover template (stored separately, not a simple text field). Use last saved as fallback.
         // Prefer edited SVG if present, then template path. Never prefer output PNG (proof only).
@@ -11936,6 +12002,31 @@
 
     function handleCoverEnabledToggle(checked) {
         setCoverCollapse(checked);
+    }
+
+    function setSpecialAuthorOverridesCollapse(open) {
+        const wrap = document.getElementById('modal_specialOverridesCollapse');
+        if (!wrap) return;
+        if (open) {
+            wrap.style.display = 'block';
+            wrap.style.opacity = '1';
+            wrap.style.maxHeight = wrap.scrollHeight + 'px';
+            wrap.style.pointerEvents = 'auto';
+            setTimeout(() => {
+                wrap.style.maxHeight = 'none';
+            }, 220);
+        } else {
+            wrap.style.maxHeight = '0px';
+            wrap.style.opacity = '0';
+            wrap.style.pointerEvents = 'none';
+            setTimeout(() => {
+                wrap.style.display = 'none';
+            }, 180);
+        }
+    }
+
+    function handleSpecialAuthorOverridesToggle(checked) {
+        setSpecialAuthorOverridesCollapse(checked);
     }
 
     function updateCoverTemplateStatusLabel() {
@@ -18548,6 +18639,12 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             if (palette && Object.keys(palette).length > 0) {
                 fullYamlObj.accent_palette = palette;
             }
+
+            // Preserve optional template-level financial overrides
+            if (yamlData.special_author_overrides && typeof yamlData.special_author_overrides === 'object') {
+                fullYamlObj.special_author_overrides = yamlData.special_author_overrides;
+            }
+
             fullYamlObj.toc = yamlData.toc || false;
             fullYamlObj.toc_separate = yamlData.tocSeparate || false;
             fullYamlObj.toc_depth = yamlData.tocLevels || '3';

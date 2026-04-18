@@ -714,7 +714,7 @@ You'll notice the main budget table below is followed by two pie charts, importa
 
 Should we ever acquire additional assets such as carports, private roads, gates, elevators, or special mechanical systems, we should add dedicated lines for their recurring operating and repair costs, and ensure corresponding reserve components are included in the reserves study.
 
-(The format below does not contain real data but is illustrative only to show recommended formatting of a real operating budget and reserve transfer schedule. As it is only an example, the data is based upon these assumptions: Homes={num_homes}; Monthly dues per home={dues_monthly}; {new Date().getFullYear()}-{new Date().getFullYear()+1} Assessment revenue estimate ={commafy(num_homes * dues_monthly * 12)}; Budget target={commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12))})
+(The format below does not contain real data but is illustrative only to show recommended formatting of a real operating budget and reserve transfer schedule. As it is only an example, the data is based upon these assumptions: Homes={num_homes}; Monthly dues per home={dues_monthly}; {new Date().getFullYear()}-{new Date().getFullYear()+1} Assessment revenue estimate ={commafy(num_homes * dues_monthly * 12)}; Budget target={commafy(budget_base_example)})
 
 \newpage
 
@@ -725,50 +725,73 @@ Should we ever acquire additional assets such as carports, private roads, gates,
 | EXPENDITURES | Budget Monthly {new Date().getFullYear()-1}-{new Date().getFullYear()} | Average Monthly {new Date().getFullYear()-1}-{new Date().getFullYear()} | Budget Monthly {new Date().getFullYear()}-{new Date().getFullYear()+1} | Budget {new Date().getFullYear()}-{new Date().getFullYear()+1} | % Total |
 | ---- | ---: | ---: | ---: | ---: | ---: |
 | **Corporate** |  |  |  |  |  |
-| Insurance | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.05) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.05) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.05) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.05)} | {round(((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.05) / ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12)) * 100, 1)}% |
-| Insurance - Earthquake | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03)} | {round(((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) / ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12)) * 100, 1)}% |
-| Legal/Accounting/Audit | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015)} | {round(((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015) / ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12)) * 100, 1)}% |
-| Election/Administration | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.01) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.01) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.01) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.01)} | {round(((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.01) / ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12)) * 100, 1)}% |
-| Management/Admin Services | {commafy((((ifThen(!hasText(mg_type, "self"), ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.04, ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015)) * 0.95) / 12))} | {commafy((((ifThen(!hasText(mg_type, "self"), ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.04, ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015)) * 0.92) / 12))} | {commafy((ifThen(!hasText(mg_type, "self"), ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.04, ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015)) / 12)} | {commafy(ifThen(!hasText(mg_type, "self"), ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.04, ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015))} | {round((ifThen(!hasText(mg_type, "self"), ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.04, ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015) / ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12)) * 100, 1)}% |
-| **Sub-Total Corporate** |  |  | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.12) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.12)} | {round(0.12 * 100, 1)}% |
+| Insurance | {commafy((((budget_base_example * 0.05) * 0.95) / 12))} | {commafy((((budget_base_example * 0.05) * 0.92) / 12))} | {commafy((budget_base_example * 0.05) / 12)} | {commafy(budget_base_example * 0.05)} | {round(((budget_base_example * 0.05) / budget_base_example) * 100, 1)}% |
+| Insurance - Earthquake | {commafy((((budget_base_example * 0.03) * 0.95) / 12))} | {commafy((((budget_base_example * 0.03) * 0.92) / 12))} | {commafy((budget_base_example * 0.03) / 12)} | {commafy(budget_base_example * 0.03)} | {round(((budget_base_example * 0.03) / budget_base_example) * 100, 1)}% |
+| Legal/Accounting/Audit | {commafy((((budget_base_example * 0.015) * 0.95) / 12))} | {commafy((((budget_base_example * 0.015) * 0.92) / 12))} | {commafy((budget_base_example * 0.015) / 12)} | {commafy(budget_base_example * 0.015)} | {round(((budget_base_example * 0.015) / budget_base_example) * 100, 1)}% |
+| Election/Administration | {commafy((((budget_base_example * 0.01) * 0.95) / 12))} | {commafy((((budget_base_example * 0.01) * 0.92) / 12))} | {commafy((budget_base_example * 0.01) / 12)} | {commafy(budget_base_example * 0.01)} | {round(((budget_base_example * 0.01) / budget_base_example) * 100, 1)}% |
+| Management/Admin Services | {commafy((((ifThen(!hasText(mg_type, "self"), budget_base_example * 0.04, budget_base_example * 0.015)) * 0.95) / 12))} | {commafy((((ifThen(!hasText(mg_type, "self"), budget_base_example * 0.04, budget_base_example * 0.015)) * 0.92) / 12))} | {commafy((ifThen(!hasText(mg_type, "self"), budget_base_example * 0.04, budget_base_example * 0.015)) / 12)} | {commafy(ifThen(!hasText(mg_type, "self"), budget_base_example * 0.04, budget_base_example * 0.015))} | {round((ifThen(!hasText(mg_type, "self"), budget_base_example * 0.04, budget_base_example * 0.015) / budget_base_example) * 100, 1)}% |
+| **Sub-Total Corporate** |  |  | {commafy((budget_base_example * operating_share * (12 / 67)) / 12)} | {commafy(budget_base_example * operating_share * (12 / 67))} | {round(pct_corporate, 1)}% |
 | | | | | | |
 | **Utilities** |  |  |  |  |  |
-| Electricity | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.06) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.06) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.06) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.06)} | {round(0.06 * 100, 1)}% |
-| Gas | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03)} | {round(0.03 * 100, 1)}% |
-| Water | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.10) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.10) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.10) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.10)} | {round(0.10 * 100, 1)}% |
-| Garbage | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.06) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.06) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.06) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.06)} | {round(0.06 * 100, 1)}% |
-| Sewer | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.08) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.08) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.08) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.08)} | {round(0.08 * 100, 1)}% |
-| Telephone/Internet | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.01) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.01) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.01) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.01)} | {round(0.01 * 100, 1)}% |
-| **Sub-Total Utilities** |  |  | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.34) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.34)} | {round(0.34 * 100, 1)}% |
+| Electricity | {commafy((((budget_base_example * operating_share * (34 / 67) * util_electricity_share) * 0.95) / 12))} | {commafy((((budget_base_example * operating_share * (34 / 67) * util_electricity_share) * 0.92) / 12))} | {commafy((budget_base_example * operating_share * (34 / 67) * util_electricity_share) / 12)} | {commafy(budget_base_example * operating_share * (34 / 67) * util_electricity_share)} | {round(pct_util_electricity, 1)}% |
+| Gas | {commafy((((budget_base_example * operating_share * (34 / 67) * util_gas_share) * 0.95) / 12))} | {commafy((((budget_base_example * operating_share * (34 / 67) * util_gas_share) * 0.92) / 12))} | {commafy((budget_base_example * operating_share * (34 / 67) * util_gas_share) / 12)} | {commafy(budget_base_example * operating_share * (34 / 67) * util_gas_share)} | {round(pct_util_gas, 1)}% |
+| Water | {commafy((((budget_base_example * operating_share * (34 / 67) * util_water_share) * 0.95) / 12))} | {commafy((((budget_base_example * operating_share * (34 / 67) * util_water_share) * 0.92) / 12))} | {commafy((budget_base_example * operating_share * (34 / 67) * util_water_share) / 12)} | {commafy(budget_base_example * operating_share * (34 / 67) * util_water_share)} | {round(pct_util_water, 1)}% |
+| Garbage | {commafy((((budget_base_example * operating_share * (34 / 67) * util_garbage_share) * 0.95) / 12))} | {commafy((((budget_base_example * operating_share * (34 / 67) * util_garbage_share) * 0.92) / 12))} | {commafy((budget_base_example * operating_share * (34 / 67) * util_garbage_share) / 12)} | {commafy(budget_base_example * operating_share * (34 / 67) * util_garbage_share)} | {round(pct_util_garbage, 1)}% |
+| Sewer | {commafy((((budget_base_example * operating_share * (34 / 67) * util_sewer_share) * 0.95) / 12))} | {commafy((((budget_base_example * operating_share * (34 / 67) * util_sewer_share) * 0.92) / 12))} | {commafy((budget_base_example * operating_share * (34 / 67) * util_sewer_share) / 12)} | {commafy(budget_base_example * operating_share * (34 / 67) * util_sewer_share)} | {round(pct_util_sewer, 1)}% |
+| Telephone/Internet | {commafy((((budget_base_example * operating_share * (34 / 67) * util_telecom_share) * 0.95) / 12))} | {commafy((((budget_base_example * operating_share * (34 / 67) * util_telecom_share) * 0.92) / 12))} | {commafy((budget_base_example * operating_share * (34 / 67) * util_telecom_share) / 12)} | {commafy(budget_base_example * operating_share * (34 / 67) * util_telecom_share)} | {round(pct_util_telecom, 1)}% |
+| **Sub-Total Utilities** |  |  | {commafy((budget_base_example * operating_share * (34 / 67)) / 12)} | {commafy(budget_base_example * operating_share * (34 / 67))} | {round(pct_utilities, 1)}% |
 | | | | | | |
 | **Fixed Maintenance** |  |  |  |  |  |
-| Landscape/Grounds | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.06) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.06) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.06) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.06)} | {round(0.06 * 100, 1)}% |
-| Additional Landscape/Tree Care | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03)} | {round(0.03 * 100, 1)}% |
-| Pest Control/Janitorial | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03)} | {round(0.03 * 100, 1)}% |
-| Pool Service (if applicable) | {commafy((((ifThen((pools + hot_tubs) > 0, ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.02, 0)) * 0.95) / 12))} | {commafy((((ifThen((pools + hot_tubs) > 0, ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.02, 0)) * 0.92) / 12))} | {commafy((ifThen((pools + hot_tubs) > 0, ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.02, 0)) / 12)} | {commafy(ifThen((pools + hot_tubs) > 0, ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.02, 0))} | {round((ifThen((pools + hot_tubs) > 0, 0.02, 0)) * 100, 1)}% |
-| Tennis/Pickleball Surface Care (if applicable) | {commafy((((ifThen((tennis_courts + pickle_ball_courts) > 0, ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.005, 0)) * 0.95) / 12))} | {commafy((((ifThen((tennis_courts + pickle_ball_courts) > 0, ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.005, 0)) * 0.92) / 12))} | {commafy((ifThen((tennis_courts + pickle_ball_courts) > 0, ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.005, 0)) / 12)} | {commafy(ifThen((tennis_courts + pickle_ball_courts) > 0, ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.005, 0))} | {round((ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0)) * 100, 1)}% |
-| Security/Fire/Life Safety | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015)} | {round(0.015 * 100, 1)}% |
-| **Sub-Total Fixed Maintenance** |  |  | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * (0.135 + ifThen((pools + hot_tubs) > 0, 0.02, 0) + ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0))) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * (0.135 + ifThen((pools + hot_tubs) > 0, 0.02, 0) + ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0)))} | {round((0.135 + ifThen((pools + hot_tubs) > 0, 0.02, 0) + ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0)) * 100, 1)}% |
+| Landscape/Grounds | {commafy((((budget_base_example * operating_share * (15 / 67) * (0.06 / fixed_maint_denom)) * 0.95) / 12))} | {commafy((((budget_base_example * operating_share * (15 / 67) * (0.06 / fixed_maint_denom)) * 0.92) / 12))} | {commafy((budget_base_example * operating_share * (15 / 67) * (0.06 / fixed_maint_denom)) / 12)} | {commafy(budget_base_example * operating_share * (15 / 67) * (0.06 / fixed_maint_denom))} | {round(pct_fixed_landscape, 1)}% |
+| Additional Landscape/Tree Care | {commafy((((budget_base_example * operating_share * (15 / 67) * (0.03 / fixed_maint_denom)) * 0.95) / 12))} | {commafy((((budget_base_example * operating_share * (15 / 67) * (0.03 / fixed_maint_denom)) * 0.92) / 12))} | {commafy((budget_base_example * operating_share * (15 / 67) * (0.03 / fixed_maint_denom)) / 12)} | {commafy(budget_base_example * operating_share * (15 / 67) * (0.03 / fixed_maint_denom))} | {round(pct_fixed_tree, 1)}% |
+| Pest Control/Janitorial | {commafy((((budget_base_example * operating_share * (15 / 67) * (0.03 / fixed_maint_denom)) * 0.95) / 12))} | {commafy((((budget_base_example * operating_share * (15 / 67) * (0.03 / fixed_maint_denom)) * 0.92) / 12))} | {commafy((budget_base_example * operating_share * (15 / 67) * (0.03 / fixed_maint_denom)) / 12)} | {commafy(budget_base_example * operating_share * (15 / 67) * (0.03 / fixed_maint_denom))} | {round(pct_fixed_pest, 1)}% |
+| Pool Service (if applicable) | {commafy((((budget_base_example * operating_share * (15 / 67) * (ifThen((pools + hot_tubs) > 0, 0.02, 0) / fixed_maint_denom)) * 0.95) / 12))} | {commafy((((budget_base_example * operating_share * (15 / 67) * (ifThen((pools + hot_tubs) > 0, 0.02, 0) / fixed_maint_denom)) * 0.92) / 12))} | {commafy((budget_base_example * operating_share * (15 / 67) * (ifThen((pools + hot_tubs) > 0, 0.02, 0) / fixed_maint_denom)) / 12)} | {commafy(budget_base_example * operating_share * (15 / 67) * (ifThen((pools + hot_tubs) > 0, 0.02, 0) / fixed_maint_denom))} | {round(pct_fixed_pool, 1)}% |
+| Tennis/Pickleball Surface Care (if applicable) | {commafy((((budget_base_example * operating_share * (15 / 67) * (ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) / fixed_maint_denom)) * 0.95) / 12))} | {commafy((((budget_base_example * operating_share * (15 / 67) * (ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) / fixed_maint_denom)) * 0.92) / 12))} | {commafy((budget_base_example * operating_share * (15 / 67) * (ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) / fixed_maint_denom)) / 12)} | {commafy(budget_base_example * operating_share * (15 / 67) * (ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) / fixed_maint_denom))} | {round(pct_fixed_courts, 1)}% |
+| Security/Fire/Life Safety | {commafy((((budget_base_example * operating_share * (15 / 67) * (0.015 / fixed_maint_denom)) * 0.95) / 12))} | {commafy((((budget_base_example * operating_share * (15 / 67) * (0.015 / fixed_maint_denom)) * 0.92) / 12))} | {commafy((budget_base_example * operating_share * (15 / 67) * (0.015 / fixed_maint_denom)) / 12)} | {commafy(budget_base_example * operating_share * (15 / 67) * (0.015 / fixed_maint_denom))} | {round(pct_fixed_security, 1)}% |
+| **Sub-Total Fixed Maintenance** |  |  | {commafy((budget_base_example * operating_share * (15 / 67)) / 12)} | {commafy(budget_base_example * operating_share * (15 / 67))} | {round(pct_fixed_maintenance, 1)}% |
 | | | | | | |
 | **Repairs/Supplies** |  |  |  |  |  |
-| Roof/Gutters | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.018) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.018) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.018) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.018)} | {round(0.018 * 100, 1)}% |
-| Irrigation/Plumbing/Sewer Repairs | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03)} | {round(0.03 * 100, 1)}% |
-| Electrical/Signs/Paint | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015)} | {round(0.015 * 100, 1)}% |
-| General Repairs (streets/parking/common areas) | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * ifThen((streets + driveways + parking_lots) > 0, 0.025, 0.015)) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * ifThen((streets + driveways + parking_lots) > 0, 0.025, 0.015)) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * ifThen((streets + driveways + parking_lots) > 0, 0.025, 0.015)) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * ifThen((streets + driveways + parking_lots) > 0, 0.025, 0.015))} | {round((ifThen((streets + driveways + parking_lots) > 0, 0.025, 0.015)) * 100, 1)}% |
-| Recreation/Community Program | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.002) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.002) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.002) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.002)} | {round(0.002 * 100, 1)}% |
-| **Sub-Total Repairs/Supplies** |  |  | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * (0.065 + ifThen((streets + driveways + parking_lots) > 0, 0.025, 0.015))) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * (0.065 + ifThen((streets + driveways + parking_lots) > 0, 0.025, 0.015)))} | {round((0.065 + ifThen((streets + driveways + parking_lots) > 0, 0.025, 0.015)) * 100, 1)}% |
+| Roof/Gutters | {commafy((((budget_base_example * operating_share * (6 / 67) * (0.018 / repairs_denom)) * 0.95) / 12))} | {commafy((((budget_base_example * operating_share * (6 / 67) * (0.018 / repairs_denom)) * 0.92) / 12))} | {commafy((budget_base_example * operating_share * (6 / 67) * (0.018 / repairs_denom)) / 12)} | {commafy(budget_base_example * operating_share * (6 / 67) * (0.018 / repairs_denom))} | {round(pct_repairs_roof, 1)}% |
+| Irrigation/Plumbing/Sewer Repairs | {commafy((((budget_base_example * operating_share * (6 / 67) * (0.03 / repairs_denom)) * 0.95) / 12))} | {commafy((((budget_base_example * operating_share * (6 / 67) * (0.03 / repairs_denom)) * 0.92) / 12))} | {commafy((budget_base_example * operating_share * (6 / 67) * (0.03 / repairs_denom)) / 12)} | {commafy(budget_base_example * operating_share * (6 / 67) * (0.03 / repairs_denom))} | {round(pct_repairs_plumbing, 1)}% |
+| Electrical/Signs/Paint | {commafy((((budget_base_example * operating_share * (6 / 67) * (0.015 / repairs_denom)) * 0.95) / 12))} | {commafy((((budget_base_example * operating_share * (6 / 67) * (0.015 / repairs_denom)) * 0.92) / 12))} | {commafy((budget_base_example * operating_share * (6 / 67) * (0.015 / repairs_denom)) / 12)} | {commafy(budget_base_example * operating_share * (6 / 67) * (0.015 / repairs_denom))} | {round(pct_repairs_electrical, 1)}% |
+| General Repairs (streets/parking/common areas) | {commafy((((budget_base_example * operating_share * (6 / 67) * (ifThen((streets + driveways + parking_lots) > 0, 0.025, 0.015) / repairs_denom)) * 0.95) / 12))} | {commafy((((budget_base_example * operating_share * (6 / 67) * (ifThen((streets + driveways + parking_lots) > 0, 0.025, 0.015) / repairs_denom)) * 0.92) / 12))} | {commafy((budget_base_example * operating_share * (6 / 67) * (ifThen((streets + driveways + parking_lots) > 0, 0.025, 0.015) / repairs_denom)) / 12)} | {commafy(budget_base_example * operating_share * (6 / 67) * (ifThen((streets + driveways + parking_lots) > 0, 0.025, 0.015) / repairs_denom))} | {round(pct_repairs_general, 1)}% |
+| Recreation/Community Program | {commafy((((budget_base_example * operating_share * (6 / 67) * (0.002 / repairs_denom)) * 0.95) / 12))} | {commafy((((budget_base_example * operating_share * (6 / 67) * (0.002 / repairs_denom)) * 0.92) / 12))} | {commafy((budget_base_example * operating_share * (6 / 67) * (0.002 / repairs_denom)) / 12)} | {commafy(budget_base_example * operating_share * (6 / 67) * (0.002 / repairs_denom))} | {round(pct_repairs_recreation, 1)}% |
+| **Sub-Total Repairs/Supplies** |  |  | {commafy((budget_base_example * operating_share * (6 / 67)) / 12)} | {commafy(budget_base_example * operating_share * (6 / 67))} | {round(pct_repairs, 1)}% |
 | | | | | | |
-| **TOTAL OPERATING** |  |  | **{commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * (0.67 + ifThen((pools + hot_tubs) > 0, 0.02, 0) + ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) + ifThen((streets + driveways + parking_lots) > 0, 0.01, 0))) / 12)}** | **{commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * (0.67 + ifThen((pools + hot_tubs) > 0, 0.02, 0) + ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) + ifThen((streets + driveways + parking_lots) > 0, 0.01, 0)))}** | **{round((0.67 + ifThen((pools + hot_tubs) > 0, 0.02, 0) + ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) + ifThen((streets + driveways + parking_lots) > 0, 0.01, 0)) * 100, 1)}%** |
-| Monthly Reserve Transfer |  |  | **{commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * (0.33 - ifThen((pools + hot_tubs) > 0, 0.02, 0) - ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) - ifThen((streets + driveways + parking_lots) > 0, 0.01, 0))) / 12)}** | **{commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * (0.33 - ifThen((pools + hot_tubs) > 0, 0.02, 0) - ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) - ifThen((streets + driveways + parking_lots) > 0, 0.01, 0)))}** | **{round((0.33 - ifThen((pools + hot_tubs) > 0, 0.02, 0) - ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) - ifThen((streets + driveways + parking_lots) > 0, 0.01, 0)) * 100, 1)}%** |
-| **TOTAL EXPENSES** |  |  | **{commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) / 12)}** | **{commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12))}** | **100%** |
+| **TOTAL OPERATING** |  |  | **{commafy((budget_base_example * operating_share) / 12)}** | **{commafy(budget_base_example * operating_share)}** | **{round(operating_pct_display, 1)}%** |
+| Monthly Reserve Transfer |  |  | **{commafy((budget_base_example * reserves_share) / 12)}** | **{commafy(budget_base_example * reserves_share)}** | **{round(reserves_pct_display, 1)}%** |
+| **TOTAL EXPENSES** |  |  | **{commafy(budget_base_example / 12)}** | **{commafy(budget_base_example)}** | **100%** |
 
 The pie chart below illustrates the approximate percentage distribution across major budget categories for {assn_name}:
 
 ```{r budget-pie, echo=FALSE, message=FALSE, warning=FALSE, fig.width=6, fig.height=4, fig.align='center', out.width='80%'}
 library(ggplot2)
 
-# Budget allocation percentages — must match table above
-# Adjust if amenity percentages change
+# Budget allocation percentages — default baseline can be overridden from Publication Properties YAML
+meta <- tryCatch(rmarkdown::metadata, error = function(e) list())
+sao <- meta$special_author_overrides
+enabled <- isTRUE(sao$enabled)
+
+num_or <- function(value, default) {
+  if (is.null(value)) return(default)
+  x <- suppressWarnings(as.numeric(value))
+  if (is.na(x)) default else x
+}
+
+operating_target <- if (enabled) num_or(sao$budget$operating_pct, 67) else 67
+reserves_target <- if (enabled) num_or(sao$budget$reserves_pct, 33) else 33
+
+# Normalize to 100 in case custom overrides do not sum exactly.
+total_target <- operating_target + reserves_target
+if (!is.na(total_target) && total_target > 0) {
+  operating_target <- operating_target * 100 / total_target
+  reserves_target <- reserves_target * 100 / total_target
+}
+
+# Split operating target across baseline categories in same relative proportions.
+operating_base <- c(12, 34, 15, 6)
+operating_scaled <- operating_base / sum(operating_base) * operating_target
+
 budget_data <- data.frame(
   category = c(
     "Corporate (insurance,\nadmin, legal)",
@@ -777,11 +800,11 @@ budget_data <- data.frame(
     "Repairs/Supplies\n(roof, plumbing,\nelectrical, paving)",
     "Reserves\n(replacement\nfund transfer)"
   ),
-  pct = c(12, 34, 15, 6, 33)
+  pct = c(operating_scaled[1], operating_scaled[2], operating_scaled[3], operating_scaled[4], reserves_target)
 )
 
 budget_data$category <- factor(budget_data$category, levels = rev(budget_data$category))
-budget_data$label <- paste0(budget_data$pct, "%")
+budget_data$label <- paste0(round(budget_data$pct, 1), "%")
 
 ggplot(budget_data, aes(x = 2, y = pct, fill = category)) +
   geom_col(width = 1, color = "white", linewidth = 0.5) +
@@ -812,9 +835,30 @@ The chart below shows the breakdown of our utility expenses:
 ```{r utilities-pie, echo=FALSE, message=FALSE, warning=FALSE, fig.width=6, fig.height=4, fig.align='center', out.width='80%'}
 library(ggplot2)
 
-# Utilities sub-category percentages — proportions of the 34% Utilities total
-# Line items: Electricity 18%, Water 29%, Sewer 24%, Garbage 18%, Gas 9%, Telephone/Internet 3%
-# (These represent typical proportions; actual amounts scale from budget_annual)
+# Utilities sub-category percentages — can be overridden from Publication Properties YAML
+meta <- tryCatch(rmarkdown::metadata, error = function(e) list())
+sao <- meta$special_author_overrides
+enabled <- isTRUE(sao$enabled)
+
+num_or <- function(value, default) {
+  if (is.null(value)) return(default)
+  x <- suppressWarnings(as.numeric(value))
+  if (is.na(x)) default else x
+}
+
+u_electricity <- if (enabled) num_or(sao$utilities_pct_of_utilities$electricity, 18) else 18
+u_water <- if (enabled) num_or(sao$utilities_pct_of_utilities$water, 29) else 29
+u_sewer <- if (enabled) num_or(sao$utilities_pct_of_utilities$sewer, 24) else 24
+u_garbage <- if (enabled) num_or(sao$utilities_pct_of_utilities$garbage, 18) else 18
+u_gas <- if (enabled) num_or(sao$utilities_pct_of_utilities$gas, 9) else 9
+u_telecom <- if (enabled) num_or(sao$utilities_pct_of_utilities$telecom, 3) else 3
+
+u_vals <- c(u_electricity, u_water, u_sewer, u_garbage, u_gas, u_telecom)
+u_sum <- sum(u_vals, na.rm = TRUE)
+if (u_sum > 0) {
+  u_vals <- u_vals * 100 / u_sum
+}
+
 utils_data <- data.frame(
   category = c(
     "Electricity",
@@ -824,11 +868,11 @@ utils_data <- data.frame(
     "Gas",
     "Telephone/\nInternet"
   ),
-  pct = c(18, 29, 24, 18, 9, 3)  # % of utilities sub-total
+  pct = u_vals  # % of utilities sub-total
 )
 
 utils_data$category <- factor(utils_data$category, levels = rev(utils_data$category))
-utils_data$label <- paste0(utils_data$pct, "%")
+utils_data$label <- paste0(round(utils_data$pct, 1), "%")
 
 ggplot(utils_data, aes(x = 2, y = pct, fill = category)) +
   geom_col(width = 1, color = "white", linewidth = 0.5) +

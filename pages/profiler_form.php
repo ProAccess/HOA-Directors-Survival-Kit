@@ -10488,6 +10488,23 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             assignPubField('pub_author_complete', data.author_complete || authorByline || '');
             assignPubField('pub_date', data.date || defaultDate);
 
+            // Optional author overrides for budget/reserves examples.
+            // Keep these as flattened pub_ fields so templates can consume them
+            // without depending on nested object access support.
+            const sao = (data.special_author_overrides && typeof data.special_author_overrides === 'object') ? data.special_author_overrides : {};
+            const saoBudget = (sao.budget && typeof sao.budget === 'object') ? sao.budget : {};
+            const saoUtils = (sao.utilities_pct_of_utilities && typeof sao.utilities_pct_of_utilities === 'object') ? sao.utilities_pct_of_utilities : {};
+
+            assignPubField('pub_override_enabled', !!sao.enabled);
+            assignPubField('pub_override_budget_operating_pct', saoBudget.operating_pct ?? '');
+            assignPubField('pub_override_budget_reserves_pct', saoBudget.reserves_pct ?? '');
+            assignPubField('pub_override_util_electricity_pct', saoUtils.electricity ?? '');
+            assignPubField('pub_override_util_water_pct', saoUtils.water ?? '');
+            assignPubField('pub_override_util_sewer_pct', saoUtils.sewer ?? '');
+            assignPubField('pub_override_util_garbage_pct', saoUtils.garbage ?? '');
+            assignPubField('pub_override_util_gas_pct', saoUtils.gas ?? '');
+            assignPubField('pub_override_util_telecom_pct', saoUtils.telecom ?? '');
+
             Logger.debug('📄 Publication metadata synced to fields', {
                 pub_title: fields.pub_title?.value || '',
                 pub_author: fields.pub_author?.value || '',
