@@ -695,47 +695,35 @@ Our finances are divided into two distinct pools, each serving a different purpo
 
 It is tempting — and legally questionable in many states — to treat reserve funds as a surplus or a buffer for operating shortfalls. They are not. Failing to fund reserves adequately is one of the most serious fiduciary failures a Board can make, and it is a condition that lenders and buyers scrutinize carefully when {dwelling_type}s change hands.
 
-## Reserves and the reserves study
-
-Reserve funds are set aside for components with a finite useful life and a replacement or restoration cost high enough to justify dedicated long-term saving: paving, concrete, and walkways; perimeter and common area fencing; exterior painting of common structures; irrigation systems and landscape hardscape; exterior and pathway lighting; mailbox structures; {ifThen(valueExists(pools), "pool/spa equipment, surfaces, and mechanical systems, ")}and any other major component our Association is responsible for maintaining.
-
-Reserves require more planning — and more discipline — than the operating budget that follows because the needs they address may be years or even decades away. A **reserves study** is our principal planning tool.
-
-### The reserves study
-
-A reserves study is a professional assessment of each major component's current condition, estimated remaining useful life, and projected replacement cost. From these inputs, the study calculates how much the Association should currently have in reserves — expressed as a *percent funded* — and how much should be contributed each year to remain on a fully funded trajectory.
-
-We should commission a professional reserves study at least every {ifThen(state === "California", "three years, as required by California Civil Code § 5550. A paper (Type II) update may be substituted in intervening years provided a full on-site study was completed within the prior three-year window.", "three to five years, or sooner if significant common-area work has been completed or is anticipated.")} The Treasurer is responsible for ensuring the study is scheduled on time and that its funding recommendations are incorporated into the budget.
-
-A fully funded reserves position means the Association has accumulated, at this moment, the proportionate share of the total lifetime cost of each component based on how much of its useful life has already elapsed. Most associations are not at 100% funded — a position above 70% is generally considered healthy. Below 50% is a warning sign deserving immediate Board attention and a written plan to improve the funding trajectory.
-
-{ifThen(state === "California", "California Civil Code § 5565 defines percent funded and requires disclosure of this figure in the annual budget disclosure package mailed to members.")}
-
-### Special assessments
-
-When reserves are underfunded and a major repair cannot be deferred, the Board may be forced to levy a **special assessment** — a one-time charge against all members over and above regular assessments. Special assessments are among the most unpopular actions a Board can take and are almost always a consequence of years of inadequate reserve funding. Keeping reserves properly funded is the most effective way to ensure we never need one.
-
-{ifThen(state === "California", "Under California Civil Code § 5605, a special assessment exceeding 5% of the current fiscal year's budgeted gross expenses requires *member approval by majority vote* before it may be levied. Consult our attorney before proceeding with any special assessment.")}
-
 ## Our annual budget
 
 Each year, the Board must adopt a budget for the coming fiscal year. The Treasurer is primarily responsible for this process, {ifThen(!hasText(mg_type, "self"), "working closely with our " + mg_reference + ", ")} and preparation should begin early enough to allow time for Board review, any required member notice period, and adoption before the new fiscal year begins.
+
+{ifThen(state === "California", "California Civil Code § 5300 requires that our annual budget disclosure package — including the pro forma operating budget, the current reserve funding plan summary, and the required Level I or Level II reserves summary — be distributed to all members at least 30 to 60 days before the start of each fiscal year.")}
 
 A sound budget process includes:
 
 * **Review of actuals** — Compare each prior-year budget line against actual expenditures. Unexplained variances should be investigated before rolling numbers forward.
 * **Vendor contract review** — Confirm current contract amounts and anticipated increases, and solicit bids where contracts are expiring.
-* **Reserve contribution** — Determine the required annual deposit to reserves based on the current reserves study (see below). *This is not discretionary;* it is the amount necessary to keep reserves on a sound funding trajectory.
+* **Reserve contribution** — Determine the required annual deposit to reserves based on the current reserves study (see below). This is not discretionary; it is the amount necessary to keep reserves on a sound funding trajectory.
 * **Assessment calculation** — Divide total projected operating costs plus reserve contributions by {num_homes} {dwelling_type}s to arrive at the required monthly assessment per unit. If an increase results, apply any advance notice requirements under our governing documents and {state} law before the new rate takes effect.
 
 ### Annual budget format
 
-The format below is illustrative only but structured to mirror a real operating budget and reserve transfer schedule. (It is just an example so is based upon these assumptions: Homes={num_homes}; Monthly dues per home={dues_monthly}; Assessment revenue {new Date().getFullYear()}-{new Date().getFullYear()+1} estimate={commafy(num_homes * dues_monthly * 12)}; Budget target={commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12))})
+You'll notice the main budget table below is followed by two pie charts, important for illustrating at-a-glance breakdown of how money is spent.
 
-Annual Budget {new Date().getFullYear()}-{new Date().getFullYear()+1}{style align=center size=1.2em weight=bold}
+Should we ever acquire additional assets such as carports, private roads, gates, elevators, or special mechanical systems, we should add dedicated lines for their recurring operating and repair costs, and ensure corresponding reserve components are included in the reserves study.
+
+(The format below does not contain real data but is illustrative only to show recommended formatting of a real operating budget and reserve transfer schedule. As it is only an example, the data is based upon these assumptions: Homes={num_homes}; Monthly dues per home={dues_monthly}; {new Date().getFullYear()}-{new Date().getFullYear()+1} Assessment revenue estimate ={commafy(num_homes * dues_monthly * 12)}; Budget target={commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12))})
+
+\newpage
+
+![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
+
+{new Date().getFullYear()}-{new Date().getFullYear()+1} Annual Budget{style align=center size=1.2em weight=bold}
 
 | EXPENDITURES | Budget Monthly {new Date().getFullYear()-1}-{new Date().getFullYear()} | Average Monthly {new Date().getFullYear()-1}-{new Date().getFullYear()} | Budget Monthly {new Date().getFullYear()}-{new Date().getFullYear()+1} | Budget {new Date().getFullYear()}-{new Date().getFullYear()+1} | % Total |
-| ------ | ---: | ---: | ---: | ---: | ---: |
+| ---- | ---: | ---: | ---: | ---: | ---: |
 | **Corporate** |  |  |  |  |  |
 | Insurance | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.05) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.05) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.05) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.05)} | {round(((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.05) / ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12)) * 100, 1)}% |
 | Insurance - Earthquake | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03)} | {round(((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) / ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12)) * 100, 1)}% |
@@ -774,9 +762,124 @@ Annual Budget {new Date().getFullYear()}-{new Date().getFullYear()+1}{style alig
 | Monthly Reserve Transfer |  |  | **{commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * (0.33 - ifThen((pools + hot_tubs) > 0, 0.02, 0) - ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) - ifThen((streets + driveways + parking_lots) > 0, 0.01, 0))) / 12)}** | **{commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * (0.33 - ifThen((pools + hot_tubs) > 0, 0.02, 0) - ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) - ifThen((streets + driveways + parking_lots) > 0, 0.01, 0)))}** | **{round((0.33 - ifThen((pools + hot_tubs) > 0, 0.02, 0) - ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) - ifThen((streets + driveways + parking_lots) > 0, 0.01, 0)) * 100, 1)}%** |
 | **TOTAL EXPENSES** |  |  | **{commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) / 12)}** | **{commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12))}** | **100%** |
 
-Communities with additional assets such as carports, private roads, gates, elevators, or special mechanical systems, should add dedicated lines for their recurring operating and repair costs, and ensure corresponding reserve components are included in the reserves study.
+The pie chart below illustrates the approximate percentage distribution across major budget categories for {assn_name}:
 
-{ifThen(state === "California", "California Civil Code § 5300 requires that our annual budget disclosure package — including a pro forma operating budget, the current reserve funding plan summary, and the required Level I or Level II reserves summary — be distributed to all members at least 30 to 60 days before the start of each fiscal year.")}
+```{r budget-pie, echo=FALSE, message=FALSE, warning=FALSE, fig.width=6, fig.height=4, fig.align='center', out.width='80%'}
+library(ggplot2)
+
+# Budget allocation percentages — must match table above
+# Adjust if amenity percentages change
+budget_data <- data.frame(
+  category = c(
+    "Corporate (insurance,\nadmin, legal)",
+    "Utilities\n(electric, water,\ngas, sewer, garbage)",
+    "Fixed Maintenance\n(landscape, pest,\npool, security)",
+    "Repairs/Supplies\n(roof, plumbing,\nelectrical, paving)",
+    "Reserves\n(replacement\nfund transfer)"
+  ),
+  pct = c(12, 34, 15, 6, 33)
+)
+
+budget_data$category <- factor(budget_data$category, levels = rev(budget_data$category))
+budget_data$label <- paste0(budget_data$pct, "%")
+
+ggplot(budget_data, aes(x = 2, y = pct, fill = category)) +
+  geom_col(width = 1, color = "white", linewidth = 0.5) +
+  coord_polar(theta = "y", start = 0) +
+  xlim(0.5, 2.5) +
+  scale_fill_manual(values = c(
+    "#4472C4",  # Corporate  — blue
+    "#ED7D31",  # Utilities   — orange
+    "#A9D18E",  # Maintenance — green
+    "#FF6B6B",  # Repairs     — red
+    "#FFC000"   # Reserves    — gold
+  )) +
+  geom_text(aes(label = label),
+            position = position_stack(vjust = 0.5),
+            size = 3.5, fontface = "bold", color = "white") +
+  theme_void() +
+  theme(
+    legend.title    = element_blank(),
+    legend.text     = element_text(size = 8),
+    legend.position = "right",
+    plot.title      = element_text(hjust = 0.5, size = 11, face = "bold", margin = margin(b = 8))
+  ) +
+  labs(title = "Budget Allocation by Category")
+```
+
+The chart below shows the breakdown of our utility expenses:
+
+```{r utilities-pie, echo=FALSE, message=FALSE, warning=FALSE, fig.width=6, fig.height=4, fig.align='center', out.width='80%'}
+library(ggplot2)
+
+# Utilities sub-category percentages — proportions of the 34% Utilities total
+# Line items: Electricity 18%, Water 29%, Sewer 24%, Garbage 18%, Gas 9%, Telephone/Internet 3%
+# (These represent typical proportions; actual amounts scale from budget_annual)
+utils_data <- data.frame(
+  category = c(
+    "Electricity",
+    "Water",
+    "Sewer",
+    "Garbage",
+    "Gas",
+    "Telephone/\nInternet"
+  ),
+  pct = c(18, 29, 24, 18, 9, 3)  # % of utilities sub-total
+)
+
+utils_data$category <- factor(utils_data$category, levels = rev(utils_data$category))
+utils_data$label <- paste0(utils_data$pct, "%")
+
+ggplot(utils_data, aes(x = 2, y = pct, fill = category)) +
+  geom_col(width = 1, color = "white", linewidth = 0.5) +
+  coord_polar(theta = "y", start = 0) +
+  xlim(0.5, 2.5) +
+  scale_fill_manual(values = c(
+    "#2E75B6",  # Electricity  — dark blue
+    "#5BA3D0",  # Water        — medium blue
+    "#8EC5E0",  # Sewer        — light blue
+    "#70AD47",  # Garbage      — green
+    "#FF9933",  # Gas          — orange
+    "#AAAAAA"   # Telephone    — grey
+  )) +
+  geom_text(aes(label = label),
+            position = position_stack(vjust = 0.5),
+            size = 3.5, fontface = "bold", color = "white") +
+  theme_void() +
+  theme(
+    legend.title    = element_blank(),
+    legend.text     = element_text(size = 8),
+    legend.position = "right",
+    plot.title      = element_text(hjust = 0.5, size = 11, face = "bold", margin = margin(b = 8))
+  ) +
+  labs(title = "Utilities — Breakdown by Type")
+```
+
+\newpage
+
+## Reserves and the reserves study
+
+Reserves require more planning — and more discipline — than the operating budget because the needs they address may be years or even decades away. A **reserves study** is the principal planning tool.
+
+### What reserves cover
+
+Reserves are set aside for components with a finite useful life and a replacement or restoration cost high enough to justify dedicated long-term saving: paving, concrete, and walkways; perimeter and common area fencing; exterior painting of common structures; irrigation systems and landscape hardscape; exterior and pathway lighting; mailbox structures; {ifThen(valueExists(pools), "pool/spa equipment, surfaces, and mechanical systems, ")}and any other major component our Association is responsible for maintaining.
+
+### The reserves study
+
+A reserves study is a professional assessment of each major component's current condition, estimated remaining useful life, and projected replacement cost. From these inputs, the study calculates how much the Association should currently have in reserves — expressed as a *percent funded* — and how much should be contributed each year to remain on a fully funded trajectory.
+
+We should commission a professional reserves study at least every {ifThen(state === "California", "three years, as required by California Civil Code § 5550. A paper (Type II) update may be substituted in intervening years provided a full on-site study was completed within the prior three-year window.", "three to five years, or sooner if significant common-area work has been completed or is anticipated.")} The Treasurer is responsible for ensuring the study is scheduled on time and that its funding recommendations are incorporated into the budget.
+
+A fully funded reserves position means the Association has accumulated, at this moment, the proportionate share of the total lifetime cost of each component based on how much of its useful life has already elapsed. Most associations are not at 100% funded — a position above 70% is generally considered healthy. Below 50% is a warning sign deserving immediate Board attention and a written plan to improve the funding trajectory.
+
+{ifThen(state === "California", "California Civil Code § 5565 defines percent funded and requires disclosure of this figure in the annual budget disclosure package mailed to members.")}
+
+### Special assessments
+
+When reserves are underfunded and a major repair cannot be deferred, the Board may be forced to levy a **special assessment** — a one-time charge against all members over and above regular assessments. Special assessments are among the most unpopular actions a Board can take and are almost always a consequence of years of inadequate reserve funding. Keeping reserves properly funded is the most effective way to ensure we never need one.
+
+{ifThen(state === "California", "Under California Civil Code § 5605, a special assessment exceeding 5% of the current fiscal year's budgeted gross expenses requires *member approval by majority vote* before it may be levied. Consult our attorney before proceeding with any special assessment.")}
 
 ## Financial controls
 

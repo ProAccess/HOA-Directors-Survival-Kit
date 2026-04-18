@@ -238,6 +238,17 @@ try {
  */
 function convertToSymfonySyntax($content)
 {
+    // 🔒 Protect fenced code blocks (``` ... ```) from expression evaluation.
+    // R chunks like ```{r chunk-name} contain {braces} that must NOT be sent to Symfony.
+    $fencedBlocks = [];
+    $fenceIndex = 0;
+    $content = preg_replace_callback('/```[\s\S]*?```/U', function ($matches) use (&$fencedBlocks, &$fenceIndex) {
+        $placeholder = '__FENCED_CODE_' . $fenceIndex . '__';
+        $fencedBlocks[$placeholder] = $matches[0];
+        $fenceIndex++;
+        return $placeholder;
+    }, $content);
+
     // Handle nested expressions by flattening them first
     $content = flattenNestedExpressions($content);
 
@@ -295,6 +306,13 @@ function convertToSymfonySyntax($content)
 
         return '{' . $expression . '}';
     }, $content);
+
+    // 🔒 Restore fenced code blocks now that expression evaluation is done
+    if (!empty($fencedBlocks)) {
+        foreach ($fencedBlocks as $placeholder => $original) {
+            $content = str_replace($placeholder, $original, $content);
+        }
+    }
 
     return $content;
 }

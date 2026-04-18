@@ -7088,6 +7088,37 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         async function evalExpressions(fld, itemBeingChecked, text, live = false) {
             text = text ?? ""; // Ensure text exists
 
+            // 🔒 Protect fenced code blocks (``` ... ```) from expression evaluation.
+            // R chunks like ```{r ...} and inline code may contain {braces} that must NOT
+            // be evaluated as template expressions.
+            let fencedCodeBlocks = [];
+            const hasFencedCode = /```[\s\S]*?```/.test(text);
+            if (hasFencedCode) {
+                const fenceRegex = /```[\s\S]*?```/g;
+                let fenceMatch;
+                let fenceIdx = 0;
+                // Reset lastIndex before looping
+                fenceRegex.lastIndex = 0;
+                const fenceCopy = text;
+                const fencePlaceholders = [];
+                let fResult;
+                while ((fResult = fenceRegex.exec(fenceCopy)) !== null) {
+                    const fp = `__FENCED_CODE_${fenceIdx}__`;
+                    fencePlaceholders.push({
+                        placeholder: fp,
+                        original: fResult[0]
+                    });
+                    fenceIdx++;
+                }
+                for (const item of fencePlaceholders) {
+                    fencedCodeBlocks.push(item);
+                    text = text.replace(item.original, item.placeholder);
+                }
+                if (fencedCodeBlocks.length > 0) {
+                    console.log(`🔒 evalExpressions: Protected ${fencedCodeBlocks.length} fenced code block(s) from evaluation`);
+                }
+            }
+
             // � CRITICAL FIX: Protect include patterns from evaluation
             // Include patterns should be processed by genDoc2's pattern matching, not expression evaluation
             let includePatterns = [];
@@ -8397,6 +8428,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     processedText = processedText.replace(item.placeholder, item.original);
                 }
                 console.log(`🔧 Initial pass: Restored ${includePatterns.length} include patterns`);
+            }
+
+            // 🔒 Restore fenced code blocks protected before evaluation
+            if (fencedCodeBlocks.length > 0) {
+                for (const item of fencedCodeBlocks) {
+                    processedText = processedText.split(item.placeholder).join(item.original);
+                }
+                console.log(`🔒 Restored ${fencedCodeBlocks.length} fenced code block(s)`);
             }
 
             // Reset evaluation timer so subsequent runs start fresh instead of accumulating elapsed time
