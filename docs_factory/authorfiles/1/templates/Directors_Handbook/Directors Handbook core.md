@@ -28,7 +28,7 @@ As with any business, many disciplines are involved in running a community assoc
 
 ## Keeping up with industry developments
 
-![Keeping apprised of developments in the industry via membership in a CID educational organization like this is essential for director fiduciaries.]({edu_org_logo}){position=float-right width=35% cap_text_style=italic}
+![Keeping apprised of developments in the industry via membership in a CID educational organization like this is essential for director fiduciaries.]({edu_org_logo}){position=float-right width=45% cap_text_style=italic}
 Membership in an educational organization serving the common interest development industry is essential. Without it, you and other directors may never become aware of changes in the legal and HOA industry landscape. Such membership typically includes articles, invitations to seminars and events, and access to a range of publications on specific aspects of community association management. {ifThen(valueExists(edu_org_abbrev), "Examples of such organizations include the highly respected " + edu_org_abbrev + ", (" + edu_org + "). There may be other similar organizations in your area.")}
 
 The support these organizations provide is essential for fiduciaries like yourself, who are obligated to exercise informed oversight across multiple disciplines. Their periodicals will help you stay apprised of accepted standards and practices in homeowners association management and of new laws affecting us. (If you do not start receiving such periodicals soon after joining the Board, ask our {ifThen(!hasText(mg_type, "self"), mg_reference, "Secretary") + " to ensure we remain members and that the organization has contact information for our directors.)"}
@@ -182,7 +182,7 @@ Our homeowners had to prove a track record of responsibility in order to purchas
 
 *Socially*, as Board members we should create rules, procedures and policies that we, personally, can accept as being fair — as shaping the kind of environment in which we would choose to live as individuals while remaining true to our collective obligations.
 
-### Education
+### Member education
 
 Every Board occasionally encounters a resident who became very upset with Board members about a Board decision or notice to abide by a rule, imagining that his or her rights are being violated. The individual’s wrath may be expressed at a meeting or in a threatening letter, perhaps one written by an attorney. It can be frustrating trying to deal constructively with homeowners uninformed of their rights and obligations, or a renter who believes the Association has neither the duty nor right to do what it is doing.
 
@@ -206,7 +206,7 @@ Our newsletter and our website are our principal means for this. They are the fa
 
 ### Participation
 
-* Getting members to participate means getting them to attend meetings, to volunteer for projects, to join a committee or run for the Board. Homeowner participation has many benefits:
+Getting members to participate means getting them to attend meetings, volunteer for projects, join a committee or run for the Board. Homeowner participation has many benefits:
 * By becoming involved and being recognized and reinforced for that participation, a homeowner will feel more a part of the association. Seeing first-hand how and why our association operates as it does makes misunderstandings less likely.
 * Often, a homeowner attending a meeting will have a valuable suggestion or important information that helps us to solve a problem.
 * Attending homeowners can be a good source of volunteers for special projects or ad-hoc committees. The more volunteers, the less the burden upon everyone.
@@ -265,7 +265,7 @@ It is okay to be an animated advocate and meetings may have some lively debate, 
 
 * **know what you are talking about.** If you don’t, then educate yourself about the issue being discussed or listen to someone who does know. Sometimes making a decision at a meeting, especially when contingencies are significant, should be deferred to allow time for such reasonable inquiry. Our obligation for *due diligence* requires taking the time to gather information to enable *informed* decisions.
 
-* **advocate responsibly** In fairness to other directors, try to be conscious of the coherency of your arguments.  Understand that having a vote on our Board means being *responsible* for your vote. That means each of us must be willing to have our proposal or position scrutinized for soundness by others — without taking it personally.
+* **advocate responsibly.** In fairness to other directors, try to be conscious of the coherency of your arguments.  Understand that having a vote on our Board means being *responsible* for your vote. That means each of us must be willing to have our proposal or position scrutinized for soundness by others — without taking it personally.
 
 * **participate in the spirit of cooperation.** Ultimately, we’re all on the same side. The objective is to come out on top collectively, not individually.
 
@@ -313,7 +313,7 @@ Maintaining these assets means using them, periodically reevaluating them and re
 * **Website** — This, also, is the *face* of our association. In addition to duplicating some of the newsletter functions, it lets us provide convenient access to forms, policies, architectural standards, our governing documents and other resources. (See the charter for the Newsletter & Website Committee.)
 * **Written policies** — Written policies allow us to establish and uniformly apply the standards and manner in which we regulate our affairs. Having *written and published* policies helps to ensure consistency, fairness and make our actions more legally defensible.
 * **Committee Handbook and Charters** — Located within this Directors’ Binder, committee charters define and describe the purpose of each committee. *Every* significant committee should have a charter. A charter may also suggest activities; this can be very helpful when a new committee is formed and to orient new committee members who may find example activities helpful.
-{ifThen(valueExists(edu_org_abbrev), "- **" + edu_org_abbrev + " periodicals and directors' guides** — The Executive Council of Home Owners newsletters contain interesting, valuable articles on managing a homeowners association. You are encouraged to borrow it from the Secretary or President when you're ready.\n\n")}
+{ifThen(valueExists(edu_org_abbrev), "- **" + edu_org_abbrev + " periodicals and directors' guides** — The " + edu_org_abbrev  + " periodicals contain interesting, valuable articles on managing a homeowners association. As a director, you should receive this. If you do not soon after joining the Board, let our " + acting_secretary + " know.\n\n")}
 * **Reserves Funding Analysis** — Our Reserves Funding Analysis helps us to track remaining life for our common assets physical components, giving us visibility into future funding requirements and helping us to properly allocate to reserves accounts when preparing our annual budget.
 * **Preventive Maintenance Plan** — This is a plan, prepared and overseen by our Grounds and Maintenance Committee, for maintaining our common physical assets. This may include preparing an inventory of the major physical components and development of checklists describing maintenance tasks and required attention frequencies, to be used by our maintenance contractors. Periodically, we may engage outside professionals to study our physical assets and to assist in the development of such a plan.
 * **Various forms and letter templates** — These include the set of {arc_name} forms, *Courtesy Reminder* and *Vehicle Violation* notices, the *Request to correct condition*, and various letter and notice templates. Most all of these are available in computer files for easy modification and maintenance. Examples of some of these appear under [*Directors’ Topics*](#directors_topics) toward the back of this section. Although the content of a form or letter template may not *appear* to be particularly important, many were very carefully crafted to include information that we learned was necessary. Some include very subtle, yet important language or information that protects us legally. If you change a letter or form, keep this in mind.
@@ -324,7 +324,7 @@ Maintaining these assets means using them, periodically reevaluating them and re
 
 We also have a wealth of experience in our former Board and committee members. This, also, is an asset that we shouldn’t waste. We created a charter for a Board Advisory Committee (described in the Committee Handbook section) to include former Directors and enable us to draw upon their experience. Typically, there will be members of that committee present at a Board meeting as well as other former Board and committee members and long-time residents with valuable experience to draw upon.
 
-{ifThen(!hasText(mg_type, "self"), "Our " + mg_reference + "\n\nOne of our foremost experience resources is our " + mg_reference + ". A primary reason we contract with a " + mg_ref + " is for the continuity their knowledge provides — Board-to-Board, year after year. Failing to draw upon the experience of a professional whose business is to know how to manage homeowner association affairs, who may have managed the Association longer than anyone has been on the Board, and who has worked through many more issues and solutions in this and other associations than any of our Board members will ever see, is a waste. Ask the opinion of our " + mg_ref + " often.")}
+{ifThen(!hasText(mg_type, "self"), "#### Our " + mg_reference + "\n\nOne of our foremost experience resources is our " + mg_reference + ". A primary reason we contract with a " + mg_ref + " is for the continuity their knowledge provides — Board-to-Board, year after year. Failing to draw upon the experience of a professional whose business is to know how to manage homeowner association affairs, who may have managed the Association longer than anyone has been on the Board, and who has worked through many more issues and solutions in this and other associations than any of our Board members will ever see, is a waste. Ask the opinion of our " + mg_ref + " often.")}
 
 #### Our committee resources
 
@@ -605,27 +605,33 @@ ___
 
 <br>
 
-* Call to Order 
+1. Call to Order 
 
-* Approval of Minutes
+1. Approval of Minutes
 
-* Open Forum (for visiting members with a brief item of 5 min. or less. Other items should be submitted for inclusion onto the meeting agenda by one week prior to a meeting.
+1. Open Forum (for visiting members with a brief item of 5 min. or less. Other items should be submitted for inclusion onto the meeting agenda by one week prior to a meeting.
 
-* Treasurer’s Report
+1. Treasurer’s Report
 
-* [Other committee reports go here]
+1. [Other committee reports go here]
 
-{ifThen(!hasText(mg_type, "self"), "- " + mg_reference + "s Report")}
+{ifThen(!hasText(mg_type, "self"), "1. " + mg_reference + "s Report")}
 
-* Activities Tracking Report Review
+1.  Activities Tracking Report Review
 
-* Unfinished Business
+1.  Unfinished Business
 
-* New Business
+1.  New Business
 
-* Summarize pending Website/Newsletter announcements
+1.  Summarize pending Website/Newsletter announcements
 
-* Adjournment
+1.  Adjournment
+
+___
+
+<br><br><br>
+
+Attendees:  Welcome to a meeting of our Board of Directors! An *open forum* will take place at the beginning of our meetiing to provide an opportunity for any attendee to speak for up to 3 minutes on any association-related topic. Please understand, by {state} statute, directors are not allowed to make decisions upon a topic not already on the agenda. Once the open forum portion is over, only directors may participate unless the president calls upon a non-director, for example, a committee member, former director or other volunteer with specific knowledge relevant to the topic being discussed.
 
 ___
 \newpage
@@ -654,27 +660,13 @@ ___
 <br><br>
 
 | ***#*** | ***Priority*** | ***Orig.*** | ***Target*** | ***Who*** | ***Description*** |
-| :-- | :---: | :----- | :----- | :------ | :--------------- |
+| :- | :---: | :----- | :----- | :------ | :--------------- |
 | | 1=high 10=low | | | | |
 | | | | | | ***Current*** |
 | 1 | 3 | 5/13/{new Date().getFullYear()} | 6/15/{new Date().getFullYear()} | Sarah | Have exterior light fixtures and electrical boxes painted |
 | 2 | 3 | 5/13/{new Date().getFullYear()} | 6/15/{new Date().getFullYear()} | Jim & Kevin | Locate source of replacement mailboxes to fit current mailbox standards. |
-| 3 | 3 | 3/3/{new Date().getFullYear()} | 5/31/{new Date().getFullYear()} | Sarah | Tom still has not received yellow copies of homeowner “condition-correction” notices from last walk-through of March 3rd. Please re-verify conditions and send. |
 | 4 | 4 | 5/13/{new Date().getFullYear()} | 5/22/{new Date().getFullYear()} | Sarah | Send "Final notice to correct condition" to 417{ifThen(home_or_townhome === true, " Windmill Lane", "")} |
-| 5 | 4 | 5/13/{new Date().getFullYear()} | 7/8/{new Date().getFullYear()} | Sarah | Establish new reserves accounts for: mailbox standard staining & replacement, mailbox painting & replacement, lamp post & electrical box painting, financial review every 4 years. |
 | 6 | 4 | 5/13/{new Date().getFullYear()} | 7/8/{new Date().getFullYear()} | Sarah | Establish budget expense account for {ifThen(valueExists(edu_org_abbrev), edu_org_abbrev + " membership dues plus nominal amounts for educational events and publications.", "directors' educational publications and events attendance.")} |
-| 7 | 4 | 5/13/{new Date().getFullYear()} | 6/15/{new Date().getFullYear()} | Tom | Research authority and restrictions for special assessments. |
-| 8 | 5 | | {mo_budget_start} /8/{new Date().getFullYear()} | Sarah | First budget draft due at Board meeting. |
-| 9 | 5 | 4/8/{new Date().getFullYear()} | 7/8/{new Date().getFullYear()} | Sarah | Need architectural app. from 143{ifThen(home_or_townhome === "true", " Wildflower Lane", "")} for rear sunscreen. |
-| 10 | 5 | 2/11/{new Date().getFullYear()} | 5/31/{new Date().getFullYear()} | Sarah | Tom still has not received yellow copy of notice to 236{ifThen(home_or_townhome === "true", " Windmill Lane", "")} requested at Feb. Board meeting regarding maintenance problems. |
-| 11 | 5 | 2/12/{new Date().getFullYear()} | 7/8/{new Date().getFullYear()} | Sarah | Need architectural app. from 196{ifThen(home_or_townhome === "true", " Windmill Lane ", "")} for approval of window covering on west side of house and of new tree on east side. |
-| 12 | 5 | 3/11/{new Date().getFullYear()} | 8/15/{new Date().getFullYear()} | Tom | Work with Dave on irrigation pipes repairs. |
-| 13 | 5 | 4/8/{new Date().getFullYear()} | 7/8/{new Date().getFullYear()} | {arc_abbrev} | Need {arc_abbrev} application from 202{ifThen(home_or_townhome === "true", " Woodland Lane ", "")} for new picket fence. |
-| 14 | 6 | 5/13/{new Date().getFullYear()} | 9/9/{new Date().getFullYear()} | Sarah | Prep for reserves study from DRE-registered assets inventory. |
-| 15 | 6 | 5/14/{new Date().getFullYear()} | 5/17/{new Date().getFullYear()} | Sarah | Light #34 out. Replace bulb. |
-| 16 | 7 | 11/23/{new Date().getFullYear()} | 6/1/{new Date().getFullYear()} | {arc_abbrev} | Ensure 430{ifThen(home_or_townhome === "true", " Woodland Lane ", "")} deck and concrete have been trimmed back to be in compliance with architectural standards. |
-| 17 | 7 | 5/13/{new Date().getFullYear()} | 7/1/{new Date().getFullYear()} | Tom | Complete draft #2 of Directors' Handbook. |
-| 18 | 8 | 4/8/{new Date().getFullYear()} | 5/31/{new Date().getFullYear()} | {arc_abbrev} | 266{ifThen(home_or_townhome === "true", " Windmill Lane ", "")} notified to bring property within compliance (regarding misc. storage on doorstep) by May 31. Follow-up then. |
 | | | | | | |
 | | | | | | ***Standing*** |
 | 19 | 3 | | 1 wk prior to ea. mtg. | Sarah | Need to deliver board packets by weekend prior to meetings. |
@@ -683,7 +675,7 @@ ___
 | | | | | | |
 | | | | | | ***Completed*** |
 | 22 | 5 | | | Sarah | Deck constructed without {arc_abbrev} application. Get {arc_abbrev} application from 340{ifThen(dwelling_type === "home" || dwelling_type === "townhome", " Windmill Lane", "")}. |
-| 23 | 5 | | 3/10/{new Date().getFullYear()} | Sarah | Lamps 28, 29, 34 out. Replace bulbs. |
+| 23 | 5 | | 3/10/{new Date().getFullYear()} | Sarah | Lamps 28, 29, 34 out. Replace. |
 | 24 | 3 | | 5/1/{new Date().getFullYear()} | Sarah | Dead plants at 147{ifThen(home_or_townhome === "true", " Wildflower Lane ", "")} still not removed or replaced. Send notice if not corrected by 5/31. |
 | 24 | 3 | | 5/1/{new Date().getFullYear()} | Sarah | Dead plants at 147{ifThen(home_or_townhome === "true", " Wildflower Lane ", "")} still not removed or replaced. Send notice if not corrected by 5/31. |
 ___
@@ -703,26 +695,11 @@ Our finances are divided into two distinct pools, each serving a different purpo
 
 It is tempting — and legally questionable in many states — to treat reserve funds as a surplus or a buffer for operating shortfalls. They are not. Failing to fund reserves adequately is one of the most serious fiduciary failures a Board can make, and it is a condition that lenders and buyers scrutinize carefully when {dwelling_type}s change hands.
 
-## The annual budget
-
-Each year, the Board must adopt a budget for the coming fiscal year. The Treasurer is primarily responsible for this process, {ifThen(!hasText(mg_type, "self"), "working closely with our " + mg_reference + ", ")} and preparation should begin early enough to allow time for Board review, any required member notice period, and adoption before the new fiscal year begins.
-
-A sound budget process includes:
-
-* **Review of actuals** — Compare each prior-year budget line against actual expenditures. Unexplained variances should be investigated before rolling numbers forward.
-* **Vendor contract review** — Confirm current contract amounts and anticipated increases, and solicit bids where contracts are expiring.
-* **Reserve contribution** — Determine the required annual deposit to reserves based on the current reserves study (see below). This is not discretionary; it is the amount necessary to keep reserves on a sound funding trajectory.
-* **Assessment calculation** — Divide total projected operating costs plus reserve contributions by {num_homes} {dwelling_type}s to arrive at the required monthly assessment per unit. If an increase results, apply any advance notice requirements under our governing documents and {state} law before the new rate takes effect.
-
-{ifThen(state === "California", "California Civil Code § 5300 requires that our annual budget disclosure package — including a pro forma operating budget, the current reserve funding plan summary, and the required Level I or Level II reserves summary — be distributed to all members at least 30 to 60 days before the start of each fiscal year.")}
-
 ## Reserves and the reserves study
 
-Reserves require more planning — and more discipline — than the operating budget because the needs they address may be years or even decades away. A **reserves study** is the principal planning tool.
+Reserve funds are set aside for components with a finite useful life and a replacement or restoration cost high enough to justify dedicated long-term saving: paving, concrete, and walkways; perimeter and common area fencing; exterior painting of common structures; irrigation systems and landscape hardscape; exterior and pathway lighting; mailbox structures; {ifThen(valueExists(pools), "pool/spa equipment, surfaces, and mechanical systems, ")}and any other major component our Association is responsible for maintaining.
 
-### What reserves cover
-
-Reserves are set aside for components with a finite useful life and a replacement or restoration cost high enough to justify dedicated long-term saving: paving, concrete, and walkways; perimeter and common area fencing; exterior painting of common structures; irrigation systems and landscape hardscape; exterior and pathway lighting; mailbox structures; {ifThen(valueExists(pools), "pool/spa equipment, surfaces, and mechanical systems, ")}and any other major component our Association is responsible for maintaining.
+Reserves require more planning — and more discipline — than the operating budget that follows because the needs they address may be years or even decades away. A **reserves study** is our principal planning tool.
 
 ### The reserves study
 
@@ -739,6 +716,67 @@ A fully funded reserves position means the Association has accumulated, at this 
 When reserves are underfunded and a major repair cannot be deferred, the Board may be forced to levy a **special assessment** — a one-time charge against all members over and above regular assessments. Special assessments are among the most unpopular actions a Board can take and are almost always a consequence of years of inadequate reserve funding. Keeping reserves properly funded is the most effective way to ensure we never need one.
 
 {ifThen(state === "California", "Under California Civil Code § 5605, a special assessment exceeding 5% of the current fiscal year's budgeted gross expenses requires *member approval by majority vote* before it may be levied. Consult our attorney before proceeding with any special assessment.")}
+
+## Our annual budget
+
+Each year, the Board must adopt a budget for the coming fiscal year. The Treasurer is primarily responsible for this process, {ifThen(!hasText(mg_type, "self"), "working closely with our " + mg_reference + ", ")} and preparation should begin early enough to allow time for Board review, any required member notice period, and adoption before the new fiscal year begins.
+
+A sound budget process includes:
+
+* **Review of actuals** — Compare each prior-year budget line against actual expenditures. Unexplained variances should be investigated before rolling numbers forward.
+* **Vendor contract review** — Confirm current contract amounts and anticipated increases, and solicit bids where contracts are expiring.
+* **Reserve contribution** — Determine the required annual deposit to reserves based on the current reserves study (see below). *This is not discretionary;* it is the amount necessary to keep reserves on a sound funding trajectory.
+* **Assessment calculation** — Divide total projected operating costs plus reserve contributions by {num_homes} {dwelling_type}s to arrive at the required monthly assessment per unit. If an increase results, apply any advance notice requirements under our governing documents and {state} law before the new rate takes effect.
+
+### Annual budget format
+
+The format below is illustrative only but structured to mirror a real operating budget and reserve transfer schedule. (It is just an example so is based upon these assumptions: Homes={num_homes}; Monthly dues per home={dues_monthly}; Assessment revenue {new Date().getFullYear()}-{new Date().getFullYear()+1} estimate={commafy(num_homes * dues_monthly * 12)}; Budget target={commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12))})
+
+Annual Budget {new Date().getFullYear()}-{new Date().getFullYear()+1}{style align=center size=1.2em weight=bold}
+
+| EXPENDITURES | Budget Monthly {new Date().getFullYear()-1}-{new Date().getFullYear()} | Average Monthly {new Date().getFullYear()-1}-{new Date().getFullYear()} | Budget Monthly {new Date().getFullYear()}-{new Date().getFullYear()+1} | Budget {new Date().getFullYear()}-{new Date().getFullYear()+1} | % Total |
+| ------ | ---: | ---: | ---: | ---: | ---: |
+| **Corporate** |  |  |  |  |  |
+| Insurance | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.05) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.05) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.05) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.05)} | {round(((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.05) / ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12)) * 100, 1)}% |
+| Insurance - Earthquake | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03)} | {round(((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) / ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12)) * 100, 1)}% |
+| Legal/Accounting/Audit | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015)} | {round(((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015) / ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12)) * 100, 1)}% |
+| Election/Administration | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.01) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.01) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.01) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.01)} | {round(((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.01) / ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12)) * 100, 1)}% |
+| Management/Admin Services | {commafy((((ifThen(!hasText(mg_type, "self"), ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.04, ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015)) * 0.95) / 12))} | {commafy((((ifThen(!hasText(mg_type, "self"), ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.04, ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015)) * 0.92) / 12))} | {commafy((ifThen(!hasText(mg_type, "self"), ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.04, ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015)) / 12)} | {commafy(ifThen(!hasText(mg_type, "self"), ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.04, ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015))} | {round((ifThen(!hasText(mg_type, "self"), ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.04, ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015) / ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12)) * 100, 1)}% |
+| **Sub-Total Corporate** |  |  | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.12) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.12)} | {round(0.12 * 100, 1)}% |
+| | | | | | |
+| **Utilities** |  |  |  |  |  |
+| Electricity | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.06) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.06) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.06) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.06)} | {round(0.06 * 100, 1)}% |
+| Gas | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03)} | {round(0.03 * 100, 1)}% |
+| Water | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.10) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.10) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.10) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.10)} | {round(0.10 * 100, 1)}% |
+| Garbage | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.06) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.06) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.06) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.06)} | {round(0.06 * 100, 1)}% |
+| Sewer | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.08) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.08) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.08) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.08)} | {round(0.08 * 100, 1)}% |
+| Telephone/Internet | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.01) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.01) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.01) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.01)} | {round(0.01 * 100, 1)}% |
+| **Sub-Total Utilities** |  |  | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.34) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.34)} | {round(0.34 * 100, 1)}% |
+| | | | | | |
+| **Fixed Maintenance** |  |  |  |  |  |
+| Landscape/Grounds | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.06) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.06) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.06) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.06)} | {round(0.06 * 100, 1)}% |
+| Additional Landscape/Tree Care | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03)} | {round(0.03 * 100, 1)}% |
+| Pest Control/Janitorial | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03)} | {round(0.03 * 100, 1)}% |
+| Pool Service (if applicable) | {commafy((((ifThen((pools + hot_tubs) > 0, ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.02, 0)) * 0.95) / 12))} | {commafy((((ifThen((pools + hot_tubs) > 0, ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.02, 0)) * 0.92) / 12))} | {commafy((ifThen((pools + hot_tubs) > 0, ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.02, 0)) / 12)} | {commafy(ifThen((pools + hot_tubs) > 0, ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.02, 0))} | {round((ifThen((pools + hot_tubs) > 0, 0.02, 0)) * 100, 1)}% |
+| Tennis/Pickleball Surface Care (if applicable) | {commafy((((ifThen((tennis_courts + pickle_ball_courts) > 0, ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.005, 0)) * 0.95) / 12))} | {commafy((((ifThen((tennis_courts + pickle_ball_courts) > 0, ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.005, 0)) * 0.92) / 12))} | {commafy((ifThen((tennis_courts + pickle_ball_courts) > 0, ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.005, 0)) / 12)} | {commafy(ifThen((tennis_courts + pickle_ball_courts) > 0, ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.005, 0))} | {round((ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0)) * 100, 1)}% |
+| Security/Fire/Life Safety | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015)} | {round(0.015 * 100, 1)}% |
+| **Sub-Total Fixed Maintenance** |  |  | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * (0.135 + ifThen((pools + hot_tubs) > 0, 0.02, 0) + ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0))) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * (0.135 + ifThen((pools + hot_tubs) > 0, 0.02, 0) + ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0)))} | {round((0.135 + ifThen((pools + hot_tubs) > 0, 0.02, 0) + ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0)) * 100, 1)}% |
+| | | | | | |
+| **Repairs/Supplies** |  |  |  |  |  |
+| Roof/Gutters | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.018) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.018) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.018) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.018)} | {round(0.018 * 100, 1)}% |
+| Irrigation/Plumbing/Sewer Repairs | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.03)} | {round(0.03 * 100, 1)}% |
+| Electrical/Signs/Paint | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.015)} | {round(0.015 * 100, 1)}% |
+| General Repairs (streets/parking/common areas) | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * ifThen((streets + driveways + parking_lots) > 0, 0.025, 0.015)) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * ifThen((streets + driveways + parking_lots) > 0, 0.025, 0.015)) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * ifThen((streets + driveways + parking_lots) > 0, 0.025, 0.015)) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * ifThen((streets + driveways + parking_lots) > 0, 0.025, 0.015))} | {round((ifThen((streets + driveways + parking_lots) > 0, 0.025, 0.015)) * 100, 1)}% |
+| Recreation/Community Program | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.002) * 0.95) / 12))} | {commafy((((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.002) * 0.92) / 12))} | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.002) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * 0.002)} | {round(0.002 * 100, 1)}% |
+| **Sub-Total Repairs/Supplies** |  |  | {commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * (0.065 + ifThen((streets + driveways + parking_lots) > 0, 0.025, 0.015))) / 12)} | {commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * (0.065 + ifThen((streets + driveways + parking_lots) > 0, 0.025, 0.015)))} | {round((0.065 + ifThen((streets + driveways + parking_lots) > 0, 0.025, 0.015)) * 100, 1)}% |
+| | | | | | |
+| **TOTAL OPERATING** |  |  | **{commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * (0.67 + ifThen((pools + hot_tubs) > 0, 0.02, 0) + ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) + ifThen((streets + driveways + parking_lots) > 0, 0.01, 0))) / 12)}** | **{commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * (0.67 + ifThen((pools + hot_tubs) > 0, 0.02, 0) + ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) + ifThen((streets + driveways + parking_lots) > 0, 0.01, 0)))}** | **{round((0.67 + ifThen((pools + hot_tubs) > 0, 0.02, 0) + ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) + ifThen((streets + driveways + parking_lots) > 0, 0.01, 0)) * 100, 1)}%** |
+| Monthly Reserve Transfer |  |  | **{commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * (0.33 - ifThen((pools + hot_tubs) > 0, 0.02, 0) - ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) - ifThen((streets + driveways + parking_lots) > 0, 0.01, 0))) / 12)}** | **{commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * (0.33 - ifThen((pools + hot_tubs) > 0, 0.02, 0) - ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) - ifThen((streets + driveways + parking_lots) > 0, 0.01, 0)))}** | **{round((0.33 - ifThen((pools + hot_tubs) > 0, 0.02, 0) - ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) - ifThen((streets + driveways + parking_lots) > 0, 0.01, 0)) * 100, 1)}%** |
+| **TOTAL EXPENSES** |  |  | **{commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) / 12)}** | **{commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12))}** | **100%** |
+
+Communities with additional assets such as carports, private roads, gates, elevators, or special mechanical systems, should add dedicated lines for their recurring operating and repair costs, and ensure corresponding reserve components are included in the reserves study.
+
+{ifThen(state === "California", "California Civil Code § 5300 requires that our annual budget disclosure package — including a pro forma operating budget, the current reserve funding plan summary, and the required Level I or Level II reserves summary — be distributed to all members at least 30 to 60 days before the start of each fiscal year.")}
 
 ## Financial controls
 
@@ -1260,16 +1298,8 @@ ___
 
 | **Issues** | | |
 | :------------------- | --- | --- |
-| [Issue 1 description ] |  
-
-![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes |  ![](images-md/Checkbox-24.png)
-
-{width=12px class="inline-icon"} No |
-| [Issue 2 description ] |  
-
-![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes |  ![](images-md/Checkbox-24.png)
-
-{width=12px class="inline-icon"} No |
+| [Issue 1 description ] |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} No |
+| [Issue 2 description ] |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} No |
 
 <hr>
 
@@ -1349,8 +1379,6 @@ Using a prepared list of eligible voters helps to ensure only one vote is receiv
 | Date Received (before meeting) | Rcvd at Annual Meeting (checkmark) | Eligible Members | Property Address |
 | ---------- | ---------- | -------------------------- | ------------------------- |
 | | | [Pre-populate this list with our eligible members and addresses] | |
-| &nbsp; | | | |
-| &nbsp; | | | |
 | &nbsp; | | | |
 | &nbsp; | | | |
 | &nbsp; | | | |
@@ -1604,11 +1632,9 @@ Having a flowchart provides a concise, graphically illustrated, easily copied an
 
 Further discussion about our procedure follows the flowchart in descriptions of our *Enforcement tools, * documents referred to in the chart (see below).
 
-Guidelines for Rules Enforcement — {formal_name}
+## Guidelines for Rules Enforcement — {formal_name}
 
----
-
-## Enforcement tools
+### Enforcement tools
 
 Our enforcement flowchart refers to the following tools we use to enforce our rules:
 
@@ -1622,7 +1648,6 @@ Our enforcement flowchart refers to the following tools we use to enforce our ru
 
 **Notice of hearing**  — to notify violators who have not complied or responded to earlier notices to attend a disciplinary hearing.
 
-___
 \newpage
 
 ### Courtesy Reminder and Vehicle Violation forms
@@ -1651,7 +1676,6 @@ If a vehicle is parked in a fire lane, and the car owner is either not known or 
 
 Our Courtesy Reminder and Vehicle Violation forms are located with the charter for the Parking and Vehicles Committee in the Committees Handbook.
 
-___
 \newpage
 
 ### Request to Correct Condition
@@ -1660,13 +1684,13 @@ We use this form to notify homeowners about apparent violations of all other typ
 
 As described on the enforcement flowchart, if this form is ignored or if an owner still does not comply after receiving it, we send it a second time. When used as the second notice, we mark it somewhere as “2nd notice” as a reminder that the matter will be followed through. We do not include a “second notice” checkbox on the form because we do not wish to suggest to the recipient, upon receipt of the first notice, that prompt compliance is unnecessary because another notice will follow.
 
-___
+\newpage
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
 
 **{formal_name}**{style align=center color=accent size=1.2em}
 
-{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + "; " + mg_address1 + "; " + ifThen(valueExists(mg_address2), mg_address2 + "; ") + mg_city + ", " + mg_state + " " + mg_zip, address1 + "; " + ifThen(valueExists(address2), address2 + "; " + city + ", " + state + " " + zip))}{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + "; " + mg_address1 + "; " + ifThen(valueExists(mg_address2), mg_address2 + "; ") + mg_city + ", " + mg_state + " " + mg_zip + " " +  ifThen(valueExists(mg_email), "; " + mg_email), address1 + "; " + ifThen(valueExists(address2), address2) + "; " + city + ", " + state + " " + zip)}{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 <br>
 
@@ -1725,13 +1749,13 @@ Thank you for helping us. For correspondence or answers to questions, please con
 
 We send whichever one of these is appropriate should the previous *Request to correct condition* notices be ignored. We send the *Final notice to submit application* if the infraction is the construction of an exterior improvement without approval by the {arc_name}. Otherwise, we send the *Final notice to correct condition.* These notices clearly indicate that we are on the course for enforcement action if necessary to elicit compliance.
 
-___
+\newpage
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
 
 **{formal_name}**{style align=center color=accent size=1.2em}
 
-{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + "; " + mg_address1 + "; " + ifThen(valueExists(mg_address2), mg_address2 + "; ") + mg_city + ", " + mg_state + " " + mg_zip, address1 + "; " + ifThen(valueExists(address2), address2 + "; " + city + ", " + state + " " + zip))}{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + "; " + mg_address1 + "; " + ifThen(valueExists(mg_address2), mg_address2 + "; ") + mg_city + ", " + mg_state + " " + mg_zip + " " +  ifThen(valueExists(mg_email), "; " + mg_email), address1 + "; " + ifThen(valueExists(address2), address2) + "; " + city + ", " + state + " " + zip)}{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 ***Final notice to correct condition*** 
 
@@ -1774,7 +1798,7 @@ Board of Directors
 
 **{formal_name}**{style align=center color=accent size=1.2em}
 
-{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + "; " + mg_address1 + "; " + ifThen(valueExists(mg_address2), mg_address2 + "; ") + mg_city + ", " + mg_state + " " + mg_zip, address1 + "; " + ifThen(valueExists(address2), address2 + "; " + city + ", " + state + " " + zip))}{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + "; " + mg_address1 + "; " + ifThen(valueExists(mg_address2), mg_address2 + "; ") + mg_city + ", " + mg_state + " " + mg_zip + " " +  ifThen(valueExists(mg_email), "; " + mg_email), address1 + "; " + ifThen(valueExists(address2), address2) + "; " + city + ", " + state + " " + zip)}{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 ***Final notice to submit application***
 
@@ -1807,13 +1831,13 @@ This notice also provides the option—appropriate for many common types of viol
 
 Our Bylaws may have specific requirements for delivery of this notice. We must ensure we comply with them.
 
-___
+\newpage
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
 
 **{formal_name}**{style align=center color=accent size=1.2em}
 
-{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + "; " + mg_address1 + "; " + ifThen(valueExists(mg_address2), mg_address2 + "; ") + mg_city + ", " + mg_state + " " + mg_zip, address1 + "; " + ifThen(valueExists(address2), address2 + "; " + city + ", " + state + " " + zip))}{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + "; " + mg_address1 + "; " + ifThen(valueExists(mg_address2), mg_address2 + "; ") + mg_city + ", " + mg_state + " " + mg_zip + " " +  ifThen(valueExists(mg_email), "; " + mg_email), address1 + "; " + ifThen(valueExists(address2), address2) + "; " + city + ", " + state + " " + zip)}{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 ***Notice of hearing*** 
 Notice date: [date of notice]
@@ -1873,10 +1897,9 @@ An owner given notice may decide not to appear at a hearing. However, absence of
 
 Should penalties be assessed, our {ifThen(!hasText(mg_type, "self"), " {mg_reference} or ")} Secretary should write a letter informing the owner, pursuant to our Bylaws requirements for such notice. The assessment should be levied, payments tracked and interest charges added as provided by our Bylaws.
 
-___
 \newpage
 
-# Our {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}
+# Our {ifThen(!hasText(mg_type, "self"), mg_reference, "Management")}
 
 Some associations manage themselves without engaging the services of a {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}. Self-management can be very successful for associations whose members understand the importance of participation and support and are willing to commit the required time and resources. However, over time many associations develop apathy among their members and have difficulty maintaining the level of commitment necessary for good management. Therefore, at some point most associations face the decision of whether to engage the services of a professional association management company or {ifThen(!hasText(mg_type, "self"), mg_reference, "Association Manager")}. Here are some considerations:
 
@@ -2028,15 +2051,21 @@ In your opinion, is your dues schedule adequate to cover your...
 
 Operating and maintenance costs? &nbsp; 
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; Reserves for replacement? &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/checkbox-24.png){width=12px .inline-icon} No
+![](images-md/checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; Reserves for replacement? &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/checkbox-24.png)
+
+{width=12px .inline-icon} No
 
 In your opinion, are the grounds and common area maintained in such condition as to enhance the value of your home?  &nbsp; &nbsp; 
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No
+![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png)
+
+{width=12px .inline-icon} No
 
 Would you favor renewal of their contract at the expiration of its current term?  &nbsp; &nbsp; 
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No
+![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png)
+
+{width=12px .inline-icon} No
 
 In your opinion, what are the strongest points of the Management Company?  
 <br><br>
@@ -2049,7 +2078,9 @@ Scope of services provided:
 
 Full service &nbsp; &nbsp; 
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Take meeting minutes &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Full accounting services &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Landscape maintenance &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Common area maintenance &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; 
+![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Take meeting minutes &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Full accounting services &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Landscape maintenance &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Common area maintenance &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png)
+
+{width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; 
 
 “Thank you very much for taking the time to help us with our survey. If we can ever help you in a similar way, please don’t hesitate to contact me.”
 

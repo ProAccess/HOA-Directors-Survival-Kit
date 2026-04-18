@@ -184,7 +184,7 @@ As with any business, many disciplines are involved in running a community assoc
 
 ## Keeping up with industry developments
 
-![Keeping apprised of developments in the industry via membership in a CID educational organization like this is essential for director fiduciaries.](images-md/logo-CAI.png){position=float-right width=35% cap_text_style=italic}
+![Keeping apprised of developments in the industry via membership in a CID educational organization like this is essential for director fiduciaries.](images-md/logo-CAI.png){position=float-right width=45% cap_text_style=italic}
 Membership in an educational organization serving the common interest development industry is essential. Without it, you and other directors may never become aware of changes in the legal and HOA industry landscape. Such membership typically includes articles, invitations to seminars and events, and access to a range of publications on specific aspects of community association management. Examples of such organizations include the highly respected CAI, (Community Associations Institute). There may be other similar organizations in your area.
 
 The support these organizations provide is essential for fiduciaries like yourself, who are obligated to exercise informed oversight across multiple disciplines. Their periodicals will help you stay apprised of accepted standards and practices in homeowners association management and of new laws affecting us. (If you do not start receiving such periodicals soon after joining the Board, ask our Community Manager to ensure we remain members and that the organization has contact information for our directors.)
@@ -338,7 +338,7 @@ Our homeowners had to prove a track record of responsibility in order to purchas
 
 *Socially*, as Board members we should create rules, procedures and policies that we, personally, can accept as being fair — as shaping the kind of environment in which we would choose to live as individuals while remaining true to our collective obligations.
 
-### Education
+### Member education
 
 Every Board occasionally encounters a resident who became very upset with Board members about a Board decision or notice to abide by a rule, imagining that his or her rights are being violated. The individual’s wrath may be expressed at a meeting or in a threatening letter, perhaps one written by an attorney. It can be frustrating trying to deal constructively with homeowners uninformed of their rights and obligations, or a renter who believes the Association has neither the duty nor right to do what it is doing.
 
@@ -364,7 +364,7 @@ We have some degree of insulation through our professional Community Manager. Ha
 
 ### Participation
 
-* Getting members to participate means getting them to attend meetings, to volunteer for projects, to join a committee or run for the Board. Homeowner participation has many benefits:
+Getting members to participate means getting them to attend meetings, volunteer for projects, join a committee or run for the Board. Homeowner participation has many benefits:
 * By becoming involved and being recognized and reinforced for that participation, a homeowner will feel more a part of the association. Seeing first-hand how and why our association operates as it does makes misunderstandings less likely.
 * Often, a homeowner attending a meeting will have a valuable suggestion or important information that helps us to solve a problem.
 * Attending homeowners can be a good source of volunteers for special projects or ad-hoc committees. The more volunteers, the less the burden upon everyone.
@@ -423,7 +423,7 @@ It is okay to be an animated advocate and meetings may have some lively debate, 
 
 * **know what you are talking about.** If you don’t, then educate yourself about the issue being discussed or listen to someone who does know. Sometimes making a decision at a meeting, especially when contingencies are significant, should be deferred to allow time for such reasonable inquiry. Our obligation for *due diligence* requires taking the time to gather information to enable *informed* decisions.
 
-* **advocate responsibly** In fairness to other directors, try to be conscious of the coherency of your arguments.  Understand that having a vote on our Board means being *responsible* for your vote. That means each of us must be willing to have our proposal or position scrutinized for soundness by others — without taking it personally.
+* **advocate responsibly.** In fairness to other directors, try to be conscious of the coherency of your arguments.  Understand that having a vote on our Board means being *responsible* for your vote. That means each of us must be willing to have our proposal or position scrutinized for soundness by others — without taking it personally.
 
 * **participate in the spirit of cooperation.** Ultimately, we’re all on the same side. The objective is to come out on top collectively, not individually.
 
@@ -471,7 +471,7 @@ Maintaining these assets means using them, periodically reevaluating them and re
 * **Website** — This, also, is the *face* of our association. In addition to duplicating some of the newsletter functions, it lets us provide convenient access to forms, policies, architectural standards, our governing documents and other resources. (See the charter for the Newsletter & Website Committee.)
 * **Written policies** — Written policies allow us to establish and uniformly apply the standards and manner in which we regulate our affairs. Having *written and published* policies helps to ensure consistency, fairness and make our actions more legally defensible.
 * **Committee Handbook and Charters** — Located within this Directors’ Binder, committee charters define and describe the purpose of each committee. *Every* significant committee should have a charter. A charter may also suggest activities; this can be very helpful when a new committee is formed and to orient new committee members who may find example activities helpful.
-- **CAI periodicals and directors' guides** — The Executive Council of Home Owners newsletters contain interesting, valuable articles on managing a homeowners association. You are encouraged to borrow it from the Secretary or President when you're ready.
+- **CAI periodicals and directors' guides** — The CAI periodicals contain interesting, valuable articles on managing a homeowners association. As a director, you should receive this. If you do not soon after joining the Board, let our Community Manager know.
 
 
 * **Reserves Funding Analysis** — Our Reserves Funding Analysis helps us to track remaining life for our common assets physical components, giving us visibility into future funding requirements and helping us to properly allocate to reserves accounts when preparing our annual budget.
@@ -484,7 +484,7 @@ Maintaining these assets means using them, periodically reevaluating them and re
 
 We also have a wealth of experience in our former Board and committee members. This, also, is an asset that we shouldn’t waste. We created a charter for a Board Advisory Committee (described in the Committee Handbook section) to include former Directors and enable us to draw upon their experience. Typically, there will be members of that committee present at a Board meeting as well as other former Board and committee members and long-time residents with valuable experience to draw upon.
 
-Our Community Manager
+#### Our Community Manager
 
 One of our foremost experience resources is our Community Manager. A primary reason we contract with a manager is for the continuity their knowledge provides — Board-to-Board, year after year. Failing to draw upon the experience of a professional whose business is to know how to manage homeowner association affairs, who may have managed the Association longer than anyone has been on the Board, and who has worked through many more issues and solutions in this and other associations than any of our Board members will ever see, is a waste. Ask the opinion of our manager often.
 
@@ -661,7 +661,7 @@ Monthly, you will receive from our manager the latest journals,  statements and 
 * Take notes and produce meeting minutes for meetings in the absence of the property manger.
 * Be responsible for recording and archiving all important association documents such as rules, policies, resolutions and ballots.
 * You may be asked by the President to maintain the [Activity Tracking Report](#activities_tracking_rep).
-
+- Be the keeper of our Redwood Acres Homeowners Association corporate seal.
 
 As a Board member, the Secretary should also expect to volunteer for other tasks and projects as they come up. Distributing the load among all Board members and other volunteers helps to keep tasks manageable for everyone.
 
@@ -771,27 +771,33 @@ Redwood Acres Homeowners Association{style align=center}\
 
 <br>
 
-* Call to Order 
+1. Call to Order 
 
-* Approval of Minutes
+1. Approval of Minutes
 
-* Open Forum (for visiting members with a brief item of 5 min. or less. Other items should be submitted for inclusion onto the meeting agenda by one week prior to a meeting.
+1. Open Forum (for visiting members with a brief item of 5 min. or less. Other items should be submitted for inclusion onto the meeting agenda by one week prior to a meeting.
 
-* Treasurer’s Report
+1. Treasurer’s Report
 
-* [Other committee reports go here]
+1. [Other committee reports go here]
 
-- Community Managers Report
+1. Community Managers Report
 
-* Activities Tracking Report Review
+1.  Activities Tracking Report Review
 
-* Unfinished Business
+1.  Unfinished Business
 
-* New Business
+1.  New Business
 
-* Summarize pending Website/Newsletter announcements
+1.  Summarize pending Website/Newsletter announcements
 
-* Adjournment
+1.  Adjournment
+
+___
+
+<br><br><br>
+
+Attendees:  Welcome to a meeting of our Board of Directors! An *open forum* will take place at the beginning of our meetiing to provide an opportunity for any attendee to speak for up to 3 minutes on any association-related topic. Please understand, by California statute, directors are not allowed to make decisions upon a topic not already on the agenda. Once the open forum portion is over, only directors may participate unless the president calls upon a non-director, for example, a committee member, former director or other volunteer with specific knowledge relevant to the topic being discussed.
 
 ___
 \newpage
@@ -820,27 +826,13 @@ ___
 <br><br>
 
 | ***#*** | ***Priority*** | ***Orig.*** | ***Target*** | ***Who*** | ***Description*** |
-| :-- | :---: | :----- | :----- | :------ | :--------------- |
+| :- | :---: | :----- | :----- | :------ | :--------------- |
 | | 1=high 10=low | | | | |
 | | | | | | ***Current*** |
 | 1 | 3 | 5/13/2026 | 6/15/2026 | Sarah | Have exterior light fixtures and electrical boxes painted |
 | 2 | 3 | 5/13/2026 | 6/15/2026 | Jim & Kevin | Locate source of replacement mailboxes to fit current mailbox standards. |
-| 3 | 3 | 3/3/2026 | 5/31/2026 | Sarah | Tom still has not received yellow copies of homeowner “condition-correction” notices from last walk-through of March 3rd. Please re-verify conditions and send. |
 | 4 | 4 | 5/13/2026 | 5/22/2026 | Sarah | Send "Final notice to correct condition" to 417 |
-| 5 | 4 | 5/13/2026 | 7/8/2026 | Sarah | Establish new reserves accounts for: mailbox standard staining & replacement, mailbox painting & replacement, lamp post & electrical box painting, financial review every 4 years. |
 | 6 | 4 | 5/13/2026 | 7/8/2026 | Sarah | Establish budget expense account for CAI membership dues plus nominal amounts for educational events and publications. |
-| 7 | 4 | 5/13/2026 | 6/15/2026 | Tom | Research authority and restrictions for special assessments. |
-| 8 | 5 | | 9 /8/2026 | Sarah | First budget draft due at Board meeting. |
-| 9 | 5 | 4/8/2026 | 7/8/2026 | Sarah | Need architectural app. from 143 for rear sunscreen. |
-| 10 | 5 | 2/11/2026 | 5/31/2026 | Sarah | Tom still has not received yellow copy of notice to 236 requested at Feb. Board meeting regarding maintenance problems. |
-| 11 | 5 | 2/12/2026 | 7/8/2026 | Sarah | Need architectural app. from 196 for approval of window covering on west side of house and of new tree on east side. |
-| 12 | 5 | 3/11/2026 | 8/15/2026 | Tom | Work with Dave on irrigation pipes repairs. |
-| 13 | 5 | 4/8/2026 | 7/8/2026 | AC | Need AC application from 202 for new picket fence. |
-| 14 | 6 | 5/13/2026 | 9/9/2026 | Sarah | Prep for reserves study from DRE-registered assets inventory. |
-| 15 | 6 | 5/14/2026 | 5/17/2026 | Sarah | Light #34 out. Replace bulb. |
-| 16 | 7 | 11/23/2026 | 6/1/2026 | AC | Ensure 430 deck and concrete have been trimmed back to be in compliance with architectural standards. |
-| 17 | 7 | 5/13/2026 | 7/1/2026 | Tom | Complete draft #2 of Directors' Handbook. |
-| 18 | 8 | 4/8/2026 | 5/31/2026 | AC | 266 notified to bring property within compliance (regarding misc. storage on doorstep) by May 31. Follow-up then. |
 | | | | | | |
 | | | | | | ***Standing*** |
 | 19 | 3 | | 1 wk prior to ea. mtg. | Sarah | Need to deliver board packets by weekend prior to meetings. |
@@ -849,7 +841,7 @@ ___
 | | | | | | |
 | | | | | | ***Completed*** |
 | 22 | 5 | | | Sarah | Deck constructed without AC application. Get AC application from 340. |
-| 23 | 5 | | 3/10/2026 | Sarah | Lamps 28, 29, 34 out. Replace bulbs. |
+| 23 | 5 | | 3/10/2026 | Sarah | Lamps 28, 29, 34 out. Replace. |
 | 24 | 3 | | 5/1/2026 | Sarah | Dead plants at 147 still not removed or replaced. Send notice if not corrected by 5/31. |
 | 24 | 3 | | 5/1/2026 | Sarah | Dead plants at 147 still not removed or replaced. Send notice if not corrected by 5/31. |
 ___
@@ -869,7 +861,7 @@ Our finances are divided into two distinct pools, each serving a different purpo
 
 It is tempting — and legally questionable in many states — to treat reserve funds as a surplus or a buffer for operating shortfalls. They are not. Failing to fund reserves adequately is one of the most serious fiduciary failures a Board can make, and it is a condition that lenders and buyers scrutinize carefully when condominium units change hands.
 
-## The annual budget
+## Our annual budget
 
 Each year, the Board must adopt a budget for the coming fiscal year. The Treasurer is primarily responsible for this process, working closely with our Community Manager,  and preparation should begin early enough to allow time for Board review, any required member notice period, and adoption before the new fiscal year begins.
 
@@ -877,8 +869,56 @@ A sound budget process includes:
 
 * **Review of actuals** — Compare each prior-year budget line against actual expenditures. Unexplained variances should be investigated before rolling numbers forward.
 * **Vendor contract review** — Confirm current contract amounts and anticipated increases, and solicit bids where contracts are expiring.
-* **Reserve contribution** — Determine the required annual deposit to reserves based on the current reserves study (see below). This is not discretionary; it is the amount necessary to keep reserves on a sound funding trajectory.
+* **Reserve contribution** — Determine the required annual deposit to reserves based on the current reserves study (see below). *This is not discretionary;* it is the amount necessary to keep reserves on a sound funding trajectory.
 * **Assessment calculation** — Divide total projected operating costs plus reserve contributions by 150 condominium units to arrive at the required monthly assessment per unit. If an increase results, apply any advance notice requirements under our governing documents and California law before the new rate takes effect.
+
+### Annual budget format
+
+The format below is illustrative only but structured to mirror a real operating budget and reserve transfer schedule. (It is just an example so is based upon these assumptions: Homes=150; Monthly dues per home=650; Assessment revenue 2026-2027 estimate=1,170,000; Budget target=1,170,000)
+
+Annual Budget 2026-2027{style align=center size=1.2em weight=bold}
+
+| EXPENDITURES | Budget Monthly 2025-2026 | Average Monthly 2025-2026 | Budget Monthly 2026-2027 | Budget 2026-2027 | % Total |
+| ----- | ---: | ---: | ---: | ---: | ---: |
+| **Corporate** |  |  |  |  |  |
+| Insurance | 4,631 | 4,485 | 4,875 | 58,500 | 5% |
+| Insurance - Earthquake | 2,779 | 2,691 | 2,925 | 35,100 | 3% |
+| Legal/Accounting/Audit | 1,389 | 1,346 | 1,463 | 17,550 | 1.5% |
+| Election/Administration | 926 | 897 | 975 | 11,700 | 1% |
+| Management/Admin Services | 3,705 | 3,588 | 3,900 | 46,800 | 4% |
+| **Sub-Total Corporate** |  |  | 11,700 | 140,400 | 12% |
+| | | | | | |
+| **Utilities** |  |  |  |  |  |
+| Electricity | 5,558 | 5,382 | 5,850 | 70,200 | 6% |
+| Gas | 2,779 | 2,691 | 2,925 | 35,100 | 3% |
+| Water | 9,263 | 8,970 | 9,750 | 117,000 | 10% |
+| Garbage | 5,558 | 5,382 | 5,850 | 70,200 | 6% |
+| Sewer | 7,410 | 7,176 | 7,800 | 93,600 | 8% |
+| Telephone/Internet | 926 | 897 | 975 | 11,700 | 1% |
+| **Sub-Total Utilities** |  |  | 33,150 | 397,800 | 34% |
+| | | | | | |
+| **Fixed Maintenance** |  |  |  |  |  |
+| Landscape/Grounds | 5,558 | 5,382 | 5,850 | 70,200 | 6% |
+| Additional Landscape/Tree Care | 2,779 | 2,691 | 2,925 | 35,100 | 3% |
+| Pest Control/Janitorial | 2,779 | 2,691 | 2,925 | 35,100 | 3% |
+| Pool Service (if applicable) | 1,853 | 1,794 | 1,950 | 23,400 | 2% |
+| Tennis/Pickleball Surface Care (if applicable) | 463 | 449 | 488 | 5,850 | 0.5% |
+| Security/Fire/Life Safety | 1,389 | 1,346 | 1,463 | 17,550 | 1.5% |
+| **Sub-Total Fixed Maintenance** |  |  | 15,600 | 187,200 | 16% |
+| | | | | | |
+| **Repairs/Supplies** |  |  |  |  |  |
+| Roof/Gutters | 1,667 | 1,615 | 1,755 | 21,060 | 1.8% |
+| Irrigation/Plumbing/Sewer Repairs | 2,779 | 2,691 | 2,925 | 35,100 | 3% |
+| Electrical/Signs/Paint | 1,389 | 1,346 | 1,463 | 17,550 | 1.5% |
+| General Repairs (streets/parking/common areas) | 2,316 | 2,243 | 2,438 | 29,250 | 2.5% |
+| Recreation/Community Program | 185 | 179 | 195 | 2,340 | 0.2% |
+| **Sub-Total Repairs/Supplies** |  |  | 8,775 | 105,300 | 9% |
+| | | | | | |
+| **TOTAL OPERATING** |  |  | **68,738** | **824,850** | **70.5%** |
+| Monthly Reserve Transfer |  |  | **28,763** | **345,150** | **29.5%** |
+| **TOTAL EXPENSES** |  |  | **97,500** | **1,170,000** | **100%** |
+
+If we have additional assets such as carports, private roads, gates, elevators, or special mechanical systems, we should add dedicated lines for their recurring operating and repair costs, and ensure corresponding reserve components are included in the reserves study.
 
 California Civil Code § 5300 requires that our annual budget disclosure package — including a pro forma operating budget, the current reserve funding plan summary, and the required Level I or Level II reserves summary — be distributed to all members at least 30 to 60 days before the start of each fiscal year.
 
@@ -1220,7 +1260,7 @@ Traditionally, toward the end of our Annual Meeting we have presented awards to
 
 You may wish to read the charter for our Awards Committee in the Committees Handbook section of this Directors’ binder. (And don’t forget, if someone on the Awards Committee deserves an award, ensure he or she is taken care of by an *unofficial* awards committee!)
 
-Awards don’t have to be expensive—perhaps a nice pen, a small plaque, a certificate, or a bouquet. It is the recognition and public acknowledgment that count. In the charter for the Awards Committee in the Committees Handbook section of this binder, there is an example of a certificate of appreciation produced with a personal computer.  Having the certificate signed by the President and/or Secretary and placed in a frame can complete the effect—a memorable expression of thanks for little more than the cost of the frame.
+Awards don’t have to be expensive—perhaps a nice pen, a small plaque, a certificate, or a bouquet. It is the recognition and public acknowledgment that count. In the charter for the Awards Committee in the Committees Handbook section of this binder, there is an example of a certificate of appreciation produced with a personal computer. We can emboss a gold seal on the certificate with our corporate seal, kept by our Secretary.  Having the certificate signed by the President and/or Secretary and placed in a frame can complete the effect—a memorable expression of thanks for little more than the cost of the frame.
 
 ### Ballots are counted
 
@@ -1427,16 +1467,8 @@ ___
 
 | **Issues** | | |
 | :------------------- | --- | --- |
-| [Issue 1 description ] |  
-
-![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes |  ![](images-md/Checkbox-24.png)
-
-{width=12px class="inline-icon"} No |
-| [Issue 2 description ] |  
-
-![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes |  ![](images-md/Checkbox-24.png)
-
-{width=12px class="inline-icon"} No |
+| [Issue 1 description ] |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} No |
+| [Issue 2 description ] |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} No |
 
 <hr>
 
@@ -1523,8 +1555,6 @@ Using a prepared list of eligible voters helps to ensure only one vote is receiv
 | Date Received (before meeting) | Rcvd at Annual Meeting (checkmark) | Eligible Members | Property Address |
 | ---------- | ---------- | -------------------------- | ------------------------- |
 | | | [Pre-populate this list with our eligible members and addresses] | |
-| &nbsp; | | | |
-| &nbsp; | | | |
 | &nbsp; | | | |
 | &nbsp; | | | |
 | &nbsp; | | | |
@@ -1692,7 +1722,7 @@ The new budget requires a monthly assessment increase of $24 which is needed pri
 
 ### Expenses
 
-The budget was prepared using actual cost information from the Association’s financial statements through December, 2026. Expenses for 2027 are expected to increase by about 4% for each homeowner. The most significant increases are 220000 to cover state and federal taxes on interest earned on cash balances held in our reserve accounts, $3, 500 for professional fees and an estimated 220000 increase in insurance costs. These increases, fortunately, are partially offset by a 220000 reduction in utility costs re-estimated for 2027 based on actual 2026 costs which we have been able to hold down to a level significantly below that originally budgeted.
+The budget was prepared using actual cost information from the Association’s financial statements through December, 2026. Expenses for 2027 are expected to increase by about 4% for each homeowner. The most significant increases are  to cover state and federal taxes on interest earned on cash balances held in our reserve accounts, $3, 500 for professional fees and an estimated  increase in insurance costs. These increases, fortunately, are partially offset by a  reduction in utility costs re-estimated for 2027 based on actual 2026 costs which we have been able to hold down to a level significantly below that originally budgeted.
 
 ### Reserves
 
@@ -1700,7 +1730,7 @@ Healthy reserve balances play a crucial role in maintaining the property values 
 
 We use a two-step process in determining the budget allocation for a particular reserve fund item, such as asphalt or lighting. First, the total amount needed for an item is calculated using the average of actual quotation information presented by companies that repair, replace or service the particular reserve fund item. Next, the incremental annual budget is determined by dividing the unfunded balance of the reserve needed by the number of years remaining prior to the planned repair, replacement or service.
 
-At our Annual Meeting in November, homeowners were presented an overview of the problems we have had with some of our physical as sets and our plans to deal with them. As a part of this plan, our 2027 budget supplements our existing reserve for asphalt slurry seal on a five year cycle with a new reserve for a complete asphalt resurfacing. 2027 funding for the new reserve will be 220000 equating to about $6.25 monthly for each homeowner.
+At our Annual Meeting in November, homeowners were presented an overview of the problems we have had with some of our physical as sets and our plans to deal with them. As a part of this plan, our 2027 budget supplements our existing reserve for asphalt slurry seal on a five year cycle with a new reserve for a complete asphalt resurfacing. 2027 funding for the new reserve will be  equating to about $6.25 monthly for each homeowner.
 
 The Board welcomes any and all comments and sug gestions that will help us manage your money more effectively. Please join us at board meetings and make your thoughts known.
 
@@ -1783,11 +1813,9 @@ Having a flowchart provides a concise, graphically illustrated, easily copied an
 
 Further discussion about our procedure follows the flowchart in descriptions of our *Enforcement tools, * documents referred to in the chart (see below).
 
-Guidelines for Rules Enforcement — Redwood Acres Homeowners Association
+## Guidelines for Rules Enforcement — Redwood Acres Homeowners Association
 
----
-
-## Enforcement tools
+### Enforcement tools
 
 Our enforcement flowchart refers to the following tools we use to enforce our rules:
 
@@ -1801,7 +1829,6 @@ Our enforcement flowchart refers to the following tools we use to enforce our ru
 
 **Notice of hearing**  — to notify violators who have not complied or responded to earlier notices to attend a disciplinary hearing.
 
-___
 \newpage
 
 ### Courtesy Reminder and Vehicle Violation forms
@@ -1830,7 +1857,6 @@ If a vehicle is parked in a fire lane, and the car owner is either not known or 
 
 Our Courtesy Reminder and Vehicle Violation forms are located with the charter for the Parking and Vehicles Committee in the Committees Handbook.
 
-___
 \newpage
 
 ### Request to Correct Condition
@@ -1839,13 +1865,13 @@ We use this form to notify homeowners about apparent violations of all other typ
 
 As described on the enforcement flowchart, if this form is ignored or if an owner still does not comply after receiving it, we send it a second time. When used as the second notice, we mark it somewhere as “2nd notice” as a reminder that the matter will be followed through. We do not include a “second notice” checkbox on the form because we do not wish to suggest to the recipient, upon receipt of the first notice, that prompt compliance is unnecessary because another notice will follow.
 
-___
+\newpage
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
 
 **Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
 
-c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008 ; margesimpson@communitymanagementsvcs.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 <br>
 
@@ -1904,13 +1930,13 @@ Thank you for helping us. For correspondence or answers to questions, please con
 
 We send whichever one of these is appropriate should the previous *Request to correct condition* notices be ignored. We send the *Final notice to submit application* if the infraction is the construction of an exterior improvement without approval by the Architectural Committee. Otherwise, we send the *Final notice to correct condition.* These notices clearly indicate that we are on the course for enforcement action if necessary to elicit compliance.
 
-___
+\newpage
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
 
 **Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
 
-c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008 ; margesimpson@communitymanagementsvcs.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 ***Final notice to correct condition*** 
 
@@ -1953,7 +1979,7 @@ Board of Directors
 
 **Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
 
-c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008 ; margesimpson@communitymanagementsvcs.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 ***Final notice to submit application***
 
@@ -1986,13 +2012,13 @@ This notice also provides the option—appropriate for many common types of viol
 
 Our Bylaws may have specific requirements for delivery of this notice. We must ensure we comply with them.
 
-___
+\newpage
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
 
 **Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
 
-c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008 ; margesimpson@communitymanagementsvcs.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 ***Notice of hearing*** 
 Notice date: [date of notice]
@@ -2052,7 +2078,6 @@ An owner given notice may decide not to appear at a hearing. However, absence of
 
 Should penalties be assessed, our  Community Manager or  Secretary should write a letter informing the owner, pursuant to our Bylaws requirements for such notice. The assessment should be levied, payments tracked and interest charges added as provided by our Bylaws.
 
-___
 \newpage
 
 # Our Community Manager
@@ -2207,15 +2232,21 @@ In your opinion, is your dues schedule adequate to cover your...
 
 Operating and maintenance costs? &nbsp; 
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; Reserves for replacement? &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/checkbox-24.png){width=12px .inline-icon} No
+![](images-md/checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; Reserves for replacement? &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/checkbox-24.png)
+
+{width=12px .inline-icon} No
 
 In your opinion, are the grounds and common area maintained in such condition as to enhance the value of your home?  &nbsp; &nbsp; 
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No
+![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png)
+
+{width=12px .inline-icon} No
 
 Would you favor renewal of their contract at the expiration of its current term?  &nbsp; &nbsp; 
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No
+![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png)
+
+{width=12px .inline-icon} No
 
 In your opinion, what are the strongest points of the Management Company?  
 <br><br>
@@ -2228,7 +2259,9 @@ Scope of services provided:
 
 Full service &nbsp; &nbsp; 
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Take meeting minutes &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Full accounting services &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Landscape maintenance &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Common area maintenance &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; 
+![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Take meeting minutes &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Full accounting services &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Landscape maintenance &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Common area maintenance &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png)
+
+{width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; 
 
 “Thank you very much for taking the time to help us with our survey. If we can ever help you in a similar way, please don’t hesitate to contact me.”
 
