@@ -908,24 +908,24 @@ Should we ever acquire additional assets such as carports, private roads, gates,
 | **Sub-Total Utilities** |  |  | 6,233 | 74,800 | 34% |
 | | | | | | |
 | **Fixed Maintenance** |  |  |  |  |  |
-| Landscape/Grounds | 980 | 949 | 1,031 | 12,375 | 5.6% |
-| Additional Landscape/Tree Care | 490 | 474 | 516 | 6,188 | 2.8% |
-| Pest Control/Janitorial | 490 | 474 | 516 | 6,188 | 2.8% |
-| Pool Service (if applicable) | 327 | 316 | 344 | 4,125 | 1.9% |
-| Tennis/Pickleball Surface Care (if applicable) | 82 | 79 | 86 | 1,031 | 0.5% |
-| Security/Fire/Life Safety | 245 | 237 | 258 | 3,094 | 1.4% |
-| **Sub-Total Fixed Maintenance** |  |  | 2,750 | 33,000 | 15% |
+| Landscape/Grounds | 1,045 | 1,012 | 1,100 | 13,200 | 6% |
+| Additional Landscape/Tree Care | 523 | 506 | 550 | 6,600 | 3% |
+| Pest Control/Janitorial | 523 | 506 | 550 | 6,600 | 3% |
+| Pool Service (if applicable) | 348 | 337 | 367 | 4,400 | 2% |
+| Tennis/Pickleball Surface Care (if applicable) | 87 | 84 | 92 | 1,100 | 0.5% |
+| Security/Fire/Life Safety | 261 | 253 | 275 | 3,300 | 1.5% |
+| **Sub-Total Fixed Maintenance** |  |  | 2,933 | 35,200 | 16% |
 | | | | | | |
 | **Repairs/Supplies** |  |  |  |  |  |
-| Roof/Gutters | 209 | 202 | 220 | 2,640 | 1.2% |
-| Irrigation/Plumbing/Sewer Repairs | 348 | 337 | 367 | 4,400 | 2% |
-| Electrical/Signs/Paint | 174 | 169 | 183 | 2,200 | 1% |
-| General Repairs (streets/parking/common areas) | 290 | 281 | 306 | 3,667 | 1.7% |
-| Recreation/Community Program | 23 | 22 | 24 | 293 | 0.1% |
-| **Sub-Total Repairs/Supplies** |  |  | 1,100 | 13,200 | 6% |
+| Roof/Gutters | 313 | 304 | 330 | 3,960 | 1.8% |
+| Irrigation/Plumbing/Sewer Repairs | 523 | 506 | 550 | 6,600 | 3% |
+| Electrical/Signs/Paint | 261 | 253 | 275 | 3,300 | 1.5% |
+| General Repairs (streets/parking/common areas) | 435 | 422 | 458 | 5,500 | 2.5% |
+| Recreation/Community Program | 35 | 34 | 37 | 440 | 0.2% |
+| **Sub-Total Repairs/Supplies** |  |  | 1,650 | 19,800 | 9% |
 | | | | | | |
-| **TOTAL OPERATING** |  |  | **12,283** | **147,400** | **67%** |
-| Monthly Reserve Transfer |  |  | **6,050** | **72,600** | **33%** |
+| **TOTAL OPERATING** |  |  | **12,925** | **155,100** | **70.5%** |
+| Monthly Reserve Transfer |  |  | **5,408** | **64,900** | **29.5%** |
 | **TOTAL EXPENSES** |  |  | **18,333** | **220,000** | **100%** |
 
 The pie chart below illustrates the approximate percentage distribution across major budget categories for Redwood Acres:
@@ -933,31 +933,8 @@ The pie chart below illustrates the approximate percentage distribution across m
 ```{r budget-pie, echo=FALSE, message=FALSE, warning=FALSE, fig.width=6, fig.height=4, fig.align='center', out.width='80%'}
 library(ggplot2)
 
-# Budget allocation percentages — default baseline can be overridden from Publication Properties YAML
-meta <- tryCatch(rmarkdown::metadata, error = function(e) list())
-sao <- meta$special_author_overrides
-enabled <- isTRUE(sao$enabled)
-
-num_or <- function(value, default) {
-  if (is.null(value)) return(default)
-  x <- suppressWarnings(as.numeric(value))
-  if (is.na(x)) default else x
-}
-
-operating_target <- if (enabled) num_or(sao$budget$operating_pct, 67) else 67
-reserves_target <- if (enabled) num_or(sao$budget$reserves_pct, 33) else 33
-
-# Normalize to 100 in case custom overrides do not sum exactly.
-total_target <- operating_target + reserves_target
-if (!is.na(total_target) && total_target > 0) {
-  operating_target <- operating_target * 100 / total_target
-  reserves_target <- reserves_target * 100 / total_target
-}
-
-# Split operating target across baseline categories in same relative proportions.
-operating_base <- c(12, 34, 15, 6)
-operating_scaled <- operating_base / sum(operating_base) * operating_target
-
+# Budget allocation percentages — must match table above
+# Adjust if amenity percentages change
 budget_data <- data.frame(
   category = c(
     "Corporate (insurance,
@@ -975,11 +952,11 @@ electrical, paving)",
 (replacement
 fund transfer)"
   ),
-  pct = c(operating_scaled[1], operating_scaled[2], operating_scaled[3], operating_scaled[4], reserves_target)
+  pct = c(12, 34, 15, 6, 33)
 )
 
 budget_data$category <- factor(budget_data$category, levels = rev(budget_data$category))
-budget_data$label <- paste0(round(budget_data$pct, 1), "%")
+budget_data$label <- paste0(budget_data$pct, "%")
 
 ggplot(budget_data, aes(x = 2, y = pct, fill = category)) +
   geom_col(width = 1, color = "white", linewidth = 0.5) +
@@ -1010,30 +987,9 @@ The chart below shows the breakdown of our utility expenses:
 ```{r utilities-pie, echo=FALSE, message=FALSE, warning=FALSE, fig.width=6, fig.height=4, fig.align='center', out.width='80%'}
 library(ggplot2)
 
-# Utilities sub-category percentages — can be overridden from Publication Properties YAML
-meta <- tryCatch(rmarkdown::metadata, error = function(e) list())
-sao <- meta$special_author_overrides
-enabled <- isTRUE(sao$enabled)
-
-num_or <- function(value, default) {
-  if (is.null(value)) return(default)
-  x <- suppressWarnings(as.numeric(value))
-  if (is.na(x)) default else x
-}
-
-u_electricity <- if (enabled) num_or(sao$utilities_pct_of_utilities$electricity, 18) else 18
-u_water <- if (enabled) num_or(sao$utilities_pct_of_utilities$water, 29) else 29
-u_sewer <- if (enabled) num_or(sao$utilities_pct_of_utilities$sewer, 24) else 24
-u_garbage <- if (enabled) num_or(sao$utilities_pct_of_utilities$garbage, 18) else 18
-u_gas <- if (enabled) num_or(sao$utilities_pct_of_utilities$gas, 9) else 9
-u_telecom <- if (enabled) num_or(sao$utilities_pct_of_utilities$telecom, 3) else 3
-
-u_vals <- c(u_electricity, u_water, u_sewer, u_garbage, u_gas, u_telecom)
-u_sum <- sum(u_vals, na.rm = TRUE)
-if (u_sum > 0) {
-  u_vals <- u_vals * 100 / u_sum
-}
-
+# Utilities sub-category percentages — proportions of the 34% Utilities total
+# Line items: Electricity 18%, Water 29%, Sewer 24%, Garbage 18%, Gas 9%, Telephone/Internet 3%
+# (These represent typical proportions; actual amounts scale from budget_annual)
 utils_data <- data.frame(
   category = c(
     "Electricity",
@@ -1044,11 +1000,11 @@ utils_data <- data.frame(
     "Telephone/
 Internet"
   ),
-  pct = u_vals  # % of utilities sub-total
+  pct = c(18, 29, 24, 18, 9, 3)  # % of utilities sub-total
 )
 
 utils_data$category <- factor(utils_data$category, levels = rev(utils_data$category))
-utils_data$label <- paste0(round(utils_data$pct, 1), "%")
+utils_data$label <- paste0(utils_data$pct, "%")
 
 ggplot(utils_data, aes(x = 2, y = pct, fill = category)) +
   geom_col(width = 1, color = "white", linewidth = 0.5) +
@@ -1090,6 +1046,23 @@ Reserves are set aside for components with a finite useful life and a replacemen
 A reserves study is a professional assessment of each major component's current condition, estimated remaining useful life, and projected replacement cost. From these inputs, the study calculates how much the Association should currently have in reserves — expressed as a *percent funded* — and how much should be contributed each year to remain on a fully funded trajectory.
 
 We should commission a professional reserves study at least every three years, as required by California Civil Code § 5550. A paper (Type II) update may be substituted in intervening years provided a full on-site study was completed within the prior three-year window. The Treasurer is responsible for ensuring the study is scheduled on time and that its funding recommendations are incorporated into the budget.
+
+### Profile-based reserve study example (roofs and siding)
+
+The example below is derived from our profile and applies an association-type assumption for building count:
+
+* If the association type is **Condominium**, **Co-op**, or **Mixed-use**, we assume multiple homes share each building (example assumption: 8 homes per building).
+* If the association type is **Planned Development**, we assume one building per home.
+
+For this profile, the example assumption set resolves to **19 building(s)** for 150 homes in a Condominium.
+
+| Component | Example Quantity Basis | Unit Cost | Total Replacement | Remaining Life | Example Annual Reserve Need |
+| ---- | ---: | ---: | ---: | ---: | ---: |
+| Roof systems | 19 building(s) | 42,000 per building | 798,000 | 12 years | 66,500 |
+| Siding systems | 19 building(s) | 56,000 per building | 1,064,000 | 15 years | 70,933 |
+| **Combined (example)** |  |  | **1,862,000** |  | **137,433** |
+
+This example indicates an annual reserve allocation of approximately **137,433** for roofs and siding alone, equal to about **76 per home per month**. A full professional study should include all major components (not only roofs and siding), include current condition data, and reflect current bid pricing.
 
 A fully funded reserves position means the Association has accumulated, at this moment, the proportionate share of the total lifetime cost of each component based on how much of its useful life has already elapsed. Most associations are not at 100% funded — a position above 70% is generally considered healthy. Below 50% is a warning sign deserving immediate Board attention and a written plan to improve the funding trajectory.
 

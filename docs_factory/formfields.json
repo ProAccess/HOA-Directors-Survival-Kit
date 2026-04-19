@@ -1386,6 +1386,12 @@
       "section_default_label_width": "150px"
     },
     "assn_type": {
+      "disable": {
+        "condition": "{String(this.fld.value).toLowerCase().includes(\"plan\")}",
+        "targets": [
+          "num_homes_bldg"
+        ]
+      },
       "starts_new_group": true,
       "type": "select_smart",
       "placeholder": "Association Type",
@@ -1879,7 +1885,7 @@
     }
   },
   "ar_Assets_fields": {
-    "section_descrip": "Financial & Assets",
+    "section_descrip": "Assets & Financial",
     "section_proof": "{assn_name} has {conditionalPlural('clubhouses', 2, clubhouse_ref, ', ')}{conditionalPlural('pools', 2, 'swimming pool', ', ')}{conditionalPlural('tennis_courts', 2, 'tennis court', ', ')}{conditionalPlural('pickle_ball_courts', 2, 'pickle-ball court', ', ')}{conditionalPlural('hot_tubs', 2, 'hot tub', ', ')}{conditionalPlural('laundry_rooms', 2, 'laundry room', ', ')}{conditionalPlural('streets', 2, 'streets', ', ')}{conditionalPlural('driveways', 2, 'driveway', ', ')}{conditionalPlural('parking_lots', 2, 'parking lot', ', ')}{conditionalPlural('elevators', 2, 'elevator', ', ')} and other amenities and assets.",
     "section_hue": 265,
     "section_appearance": {
@@ -1897,7 +1903,7 @@
       "placeholder": "#Homes",
       "type": "text",
       "width": "cf_size_smaller",
-      "hlpMsg": "Number of homes in the association.",
+      "hlpMsg": "Number of homes/units in the association.",
       "errCheck": "{requireFieldRange(num_homes, 2, 10000, \"This is not within the required range to qualify as a common interest development.\")}"
     },
     "avg_home_value": {
@@ -1906,6 +1912,14 @@
       "width": "cf_size_small",
       "hlpMsg": "The average market value of a home in the development. Accuracy is not critical as this value will be used simply for generating example budget data.",
       "errCheck": "{requireFieldMin(avg_home_value, 5000, \"Please enter the approximate market value.\")}"
+    },
+    "num_homes_bldg": {
+      "placeholder": "#Homes/bldg",
+      "type": "text",
+      "width": "cf_size_small",
+      "hlpMsg": "Approximate number of homes per building. (For condos, coops and mixed-use HOAs, this figure is used in determining maintenance and reserves requirements for example reports. Otherwise, this figure is ignored.)",
+      "errCheck": "{requireFieldRange(num_homes, 1, 50000, \"This is not within the required range.\")}",
+      "errMsg": ""
     },
     "dues_monthly": {
       "placeholder": "Avg Dues",
