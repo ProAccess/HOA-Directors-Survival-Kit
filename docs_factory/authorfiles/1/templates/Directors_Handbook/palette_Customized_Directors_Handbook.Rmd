@@ -1084,9 +1084,9 @@ For this profile, the budgeted reserve transfer equals **64,900 annually**, or a
 | **Pool Replaster** - 1 pool shell finish/plaster cycle(s) | 15 | 12 | 45,633 | 20% | 3,042 | 4.7% |
 | **Tennis Court Resurfacing** - 2 tennis court(s) | 10 | 6 | 20,281 | 40% | 2,028 | 3.1% |
 | **Tennis Court Replacement** - 2 tennis court(s) | 30 | 20 | 45,633 | 33.3% | 1,521 | 2.3% |
-| **clubhouse Roof** - 1 clubhouse roof system(s) | 30 | 20 | 76,055 | 33.3% | 2,535 | 3.9% |
-| **clubhouse Windows/Siding** - 1 clubhouse window and siding assembly(ies) | 25 | 15 | 50,703 | 40% | 2,028 | 3.1% |
-| **clubhouse Refurbishment** - 1 clubhouse facility(ies) | 20 | 15 | 60,844 | 25% | 3,042 | 4.7% |
+| **Clubhouse Roof** - 1 Clubhouse roof system(s) | 30 | 20 | 76,055 | 33.3% | 2,535 | 3.9% |
+| **Clubhouse Windows/Siding** - 1 Clubhouse window and siding assembly(ies) | 25 | 15 | 50,703 | 40% | 2,028 | 3.1% |
+| **Clubhouse Refurbishment** - 1 clubhouse facility(ies) | 20 | 15 | 60,844 | 25% | 3,042 | 4.7% |
 | **Fences & Gates** - Perimeter fencing, pedestrian gates, and vehicle gates | 25 | 18 | 88,730 | 28% | 3,549 | 5.5% |
 | **Elevator Systems** - 2 elevator system(s) | 30 | 20 | 91,266 | 33.3% | 3,042 | 4.7% |
 | **Laundry Equipment** - 3 laundry room(s) | 15 | 10 | 30,422 | 33.3% | 2,028 | 3.1% |

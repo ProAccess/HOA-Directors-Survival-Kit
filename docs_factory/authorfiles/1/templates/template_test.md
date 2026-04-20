@@ -875,47 +875,62 @@ ggplot(utils_data, aes(x = 2, y = pct, fill = category)) +
     legend.position = "right",
     plot.title      = element_text(hjust = 0.5, size = 11, face = "bold", margin = margin(b = 8))
   ) +
-  labs(title = "Utilit<span data-error-id="1" id="template-error-1" class="template-error template-error-1" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-1:</strong> ies — Breakdown by Type&quot;)<br>```<br><br>\newpage<br><br>## Reserves and th</span>e reserves study
+  labs(title = "Utilities — Breakdown by Type")
+```
+
+\newpage
+
+## Reserves and the reserves study
 
 Reserves require more planning — and more discipline — than the operating budget because the needs they address may be years or even decades away. A **reserves study** is the principal planning tool.
 
 ### What reserves cover
 
-Reserves are set aside for<span data-error-id="2" id="template-error-2" class="template-error template-error-2" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-2:</strong>  components with a finite useful life and a replacement or r</span>estoration cost high enough to justify dedicated long-term saving: paving, concrete, and walkways; perimeter and common area fencing; exterior painting of common structures; irrigation systems and landscape hardscape; exterior and pathway lighting; mailbox structures; pool/spa equipment, surfaces, and mechanical systems, and any other major component our Association is responsible for maintaining.
+Reserves are set aside for components with a finite useful life and a replacement or restoration cost high enough to justify dedicated long-term saving: paving, concrete, and walkways; perimeter and common area fencing; exterior painting of common structures; irrigation systems and landscape hardscape; exterior and pathway lighting; mailbox structures; pool/spa equipment, surfaces, and mechanical systems, and any other major component our Association is responsible for maintaining.
 
 ### The reserves study
 
-A reserves study is a professional assessment of each major component's current condition, estimated remaining useful life, and projected replacement cost. From these inputs, t<span data-error-id="4" id="template-error-4" class="template-error template-error-4" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-4:</strong> he study calculates how much the Association should currently</span> have in reserves — expressed as a *percent funded* — and how much should be contributed each year to remain on a fully funded trajectory.
+A reserves study is a professional assessment of each major component's current condition, estimated remaining useful life, and projected replacement cost. From these inputs, the study calculates how much the Association should currently have in reserves — expressed as a *percent funded* — and how much should be contributed each year to remain on a fully funded trajectory.
 
-We should commission a professional reserves study at least every three years, as required by California Civil Code<span data-error-id="5" id="template-error-5" class="template-error template-error-5" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-5:</strong>  § 5550. A paper (Type II) update may be substituted in interve</span>ning years provided a full on-site study was completed within the prior three-year window. The Treasurer is responsible for ensuring the study is scheduled on time and that its funding recommendations are incorporated i<span data-error-id="6" id="template-error-6" class="template-error template-error-6" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-6:</strong> nto the budget.<br><br>### Reserve funding summary<br><br>The summary below is deri</span>ved from our profile and allocates the **same annual reserve contribution used in the budget's Reserve Transfer line** across major reserve components suggested by our assets and maintenance responsibilities.
+We should commission a professional reserves study at least every three years, as required by California Civil Code § 5550. A paper (Type II) update may be substituted in intervening years provided a full on-site study was completed within the prior three-year window. The Treasurer is responsible for ensuring the study is scheduled on time and that its funding recommendations are incorporated into the budget.
 
-For a **Condominium**, that distinction matters. In a condominium, co-op, or mixed-use community, reserve co<span data-error-id="7" id="template-error-7" class="template-error template-error-7" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-7:</strong> mponents commonly include residential building exteriors becaus</span>e those elements are part of the Association's maintenance responsibility. In a planned development, residential roofs and siding are usually the owners' responsibility, so the reserve study would ordinarily focus instead on common buildings and common-area infrastructure.
+### Reserve funding summary
+
+The summary below is derived from our profile and allocates the **same annual reserve contribution used in the budget's Reserve Transfer line** across major reserve components suggested by our assets and maintenance responsibilities.
+
+For a **Condominium**, that distinction matters. In a condominium, co-op, or mixed-use community, reserve components commonly include residential building exteriors because those elements are part of the Association's maintenance responsibility. In a planned development, residential roofs and siding are usually the owners' responsibility, so the reserve study would ordinarily focus instead on common buildings and common-area infrastructure.
 
 For this profile, the budgeted reserve transfer equals **64,900 annually**, or about **5,408 per month** total, which is approximately **36 per home per month**.
 
-| Component / Basis | Est. Life | Est. Remaining | Replacement Cost | % Funded | Annual Funding | % Transfer |
-| ---- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Roofs** - 13 residential building envelope(s) | 25 | 18 | [EVAL: commafy(round(reserve_roofs_replacement_cost_example, 0))] | 28% | 7,098 | 10.9% |
-| **Siding** - 13 residential building envelope(s) | 30 | 20 | [EVAL: commafy(round(reserve_siding_replacement_cost_example, 0))] | 33.3% | 5,070 | 7.8% |
-| **Balconies** - 150 dwelling-facing balcony/deck structures | 25 | 16 | [EVAL: commafy(round(reserve_balconies_replacement_cost_example, 0))] | 36% | 3,042 | 4.7% |
-| **Asphalt** - Streets, drives, and parking | 20 | 12 | [EVAL: commafy(round(reserve_asphalt_replacement_cost_example, 0))] | 40% | 5,070 | 7.8% |
-| **Sidewalks** - Sidewalks and paths | 35 | 25 | [EVAL: commafy(round(reserve_sidewalks_replacement_cost_example, 0))] | 28.6% | 4,056 | 6.3% |
-| **Underground Pipes** - Common-area underground water, sewer, and drainage lines | 40 | 30 | [EVAL: commafy(round(reserve_underground_pipes_replacement_cost_example, 0))] | 25% | 4,056 | 6.3% |
-| **Pool Pump** - 1 pool circulation pump assembly(ies) | 15 | 10 | [EVAL: commafy(round(reserve_pool_pump_replacement_cost_example, 0))] | 33.3% | 2,028 | 3.1% |
-| **Pool Filter** - 1 pool filtration vessel(s) | 12 | 8 | [EVAL: commafy(round(reserve_pool_filter_replacement_cost_example, 0))] | 33.3% | 1,521 | 2.3% |
-| **Pool Furniture** - Pool deck furniture, shade fixtures, and accessories | 12 | 7 | [EVAL: comm<span data-error-id="16" id="template-error-16" class="template-error template-error-16" style="background-color: #ffebee; border: 1px solid #f44336; padding: 2px 4px; border-radius: 3px;"><strong style="color: #d32f2f;">ERROR-16:</strong> afy(round(reserve_pool_furniture_replacement_cost_example, 0))] | </span>41.7% | 1,014 | 1.6% |
-| **Pool Replaster** - 1 pool shell finish/plaster cycle(s) | 15 | 12 | [EVAL: commafy(round(reserve_pool_replaster_replacement_cost_example, 0))] | 20% | 3,042 | 4.7% |
-| **Tennis Court Resurfacing** - 2 tennis court(s) | 10 | 6 | [EVAL: commafy(round(reserve_tennis_resurfacing_replacement_cost_example, 0))] | 40% | 2,028 | 3.1% |
-| **Tennis Court Replacement** - 2 tennis court(s) | 30 | 20 | [EVAL: commafy(round(reserve_tennis_replacement_replacement_cost_example, 0))] | 33.3% | 1,521 | 2.3% |
-| **clubhouse Roof** - 1 clubhouse roof system(s) | 30 | 20 | [EVAL: commafy(round(reserve_clubhouse_roof_replacement_cost_example, 0))] | 33.3% | 2,535 | 3.9% |
-| **clubhouse Windows/Siding** - 1 clubhouse window and siding assembly(ies) | 25 | 15 | [EVAL: commafy(round(reserve_clubhouse_windows_siding_replacement_cost_example, 0))] | 40% | 2,028 | 3.1% |
-| **clubhouse Refurbishment** - 1 clubhouse facility(ies) | 20 | 15 | [EVAL: commafy(round(reserve_clubhouse_refurbishment_replacement_cost_example, 0))] | 25% | 3,042 | 4.7% |
-| **Fences & Gates** - Perimeter fencing, pedestrian gates, and vehicle gates | 25 | 18 | [EVAL: commafy(round(reserve_fences_gates_replacement_cost_example, 0))] | 28% | 3,549 | 5.5% |
-| **Elevator Systems** - 2 elevator system(s) | 30 | 20 | [EVAL: commafy(round(reserve_elevators_replacement_cost_example, 0))] | 33.3% | 3,042 | 4.7% |
-| **Laundry Equipment** - 3 laundry room(s) | 15 | 10 | [EVAL: commafy(round(reserve_laundry_replacement_cost_example, 0))] | 33.3% | 2,028 | 3.1% |
-| **Lighting** - Common-area poles, bollards, fixtures, and control components | 20 | 12 | [EVAL: commafy(round(reserve_lighting_replacement_cost_example, 0))] | 40% | 3,042 | 4.7% |
-| **Irrigation** - Controllers, valves, mains/laterals, and irrigation appurtenances | 25 | 15 | [EVAL: commafy(round(reserve_irrigation_replacement_cost_example, 0))] | 40% | 4,056 | 6.3% |
-| **Signage** - Monument, directional, and regulatory sign assemblies | 20 | 12 | [EVAL: commafy(round(reserve_signage_replacement_cost_example, 0))] | 40% | 2,028 | 3.1% |
+\newpage
+
+![](images-md/Example-sticker-200.png)[EVAL: width=80px pdf.width=80px position=float-right adjust_frame_ht=4]\  
+
+2026-2027 Reserve Funding Summary[EVAL: style align=center size=1.2em weight=bold]
+
+| Component / Basis | Est. Life | Est. Remain. Life | Replacement Cost | % Funded | Annual Funding | % Transfer |
+| ----------- | -: | --: | ---: | --: | --: | --: |
+| **Roofs** - 13 residential building envelope(s) | 25 | 18 | 177,461 | 28% | 7,098 | 10.9% |
+| **Siding** - 13 residential building envelope(s) | 30 | 20 | 152,109 | 33.3% | 5,070 | 7.8% |
+| **Balconies** - 150 dwelling-facing balcony/deck structures | 25 | 16 | 76,055 | 36% | 3,042 | 4.7% |
+| **Asphalt** - Streets, drives, and parking | 20 | 12 | 101,406 | 40% | 5,070 | 7.8% |
+| **Sidewalks** - Sidewalks and paths | 35 | 25 | 141,969 | 28.6% | 4,056 | 6.3% |
+| **Underground Pipes** - Common-area underground water, sewer, and drainage lines | 40 | 30 | 162,250 | 25% | 4,056 | 6.3% |
+| **Pool Pump** - 1 pool circulation pump assembly(ies) | 15 | 10 | 30,422 | 33.3% | 2,028 | 3.1% |
+| **Pool Filter** - 1 pool filtration vessel(s) | 12 | 8 | 18,253 | 33.3% | 1,521 | 2.3% |
+| **Pool Furniture** - Pool deck furniture, shade fixtures, and accessories | 12 | 7 | 12,169 | 41.7% | 1,014 | 1.6% |
+| **Pool Replaster** - 1 pool shell finish/plaster cycle(s) | 15 | 12 | 45,633 | 20% | 3,042 | 4.7% |
+| **Tennis Court Resurfacing** - 2 tennis court(s) | 10 | 6 | 20,281 | 40% | 2,028 | 3.1% |
+| **Tennis Court Replacement** - 2 tennis court(s) | 30 | 20 | 45,633 | 33.3% | 1,521 | 2.3% |
+| **clubhouse Roof** - 1 clubhouse roof system(s) | 30 | 20 | 76,055 | 33.3% | 2,535 | 3.9% |
+| **clubhouse Windows/Siding** - 1 clubhouse window and siding assembly(ies) | 25 | 15 | 50,703 | 40% | 2,028 | 3.1% |
+| **clubhouse Refurbishment** - 1 clubhouse facility(ies) | 20 | 15 | 60,844 | 25% | 3,042 | 4.7% |
+| **Fences & Gates** - Perimeter fencing, pedestrian gates, and vehicle gates | 25 | 18 | 88,730 | 28% | 3,549 | 5.5% |
+| **Elevator Systems** - 2 elevator system(s) | 30 | 20 | 91,266 | 33.3% | 3,042 | 4.7% |
+| **Laundry Equipment** - 3 laundry room(s) | 15 | 10 | 30,422 | 33.3% | 2,028 | 3.1% |
+| **Lighting** - Common-area poles, bollards, fixtures, and control components | 20 | 12 | 60,844 | 40% | 3,042 | 4.7% |
+| **Irrigation** - Controllers, valves, mains/laterals, and irrigation appurtenances | 25 | 15 | 101,406 | 40% | 4,056 | 6.3% |
+| **Signage** - Monument, directional, and regulatory sign assemblies | 20 | 12 | 40,563 | 40% | 2,028 | 3.1% |
 | **Total annual reserve contribution** |  |  |  |  | **64,900** | **100%** |
 
 This example is **not** a complete reserve study and it is **not** limited to one or two components such as roofs or siding. It is simply a short funding summary showing how a professional study's annual contribution might be distributed across the kinds of assets our Association is actually responsible to maintain. A real study should include all major reserve components, current condition data, and current replacement pricing.
@@ -2180,7 +2195,7 @@ Association: ![](images-md/line_1px.png)[EVAL: width=400px height=1px style="ver
 
 Contact name: ![](images-md/line_1px.png)[EVAL: width=400px height=1px style="vertical-align:baseline" .inline-icon]
 
-Survey taken by: ![](images-md/line_1px.png)[EVAL: width=400px height=1px style="vertical-align:baseline" .inline-icon]
+Survey taken by: ![](images-md/line_1px.png)Architectural Committee
 
 | **Please rate the following from 1 to 5** | **Failed** | **Poor** | **Average** | **Above Average** | **Excellent** |
 | :----------- | :--: | :--: | :--: | :--: | :--: |

@@ -1,7 +1,7 @@
 {let("reserve_multi_unit_type_example", hasText(assn_type, "Condominium") || hasText(assn_type, "Co-op") || hasText(assn_type, "Coop") || hasText(assn_type, "Mixed"))}
 {let("reserve_units_per_building_example", ifThen(valueExists(num_homes_bldg), num_homes_bldg, 8))}
 {let("reserve_building_count_example", ifThen(reserve_multi_unit_type_example, max(1, ceil(num_homes / reserve_units_per_building_example)), max(1, ifThen(valueExists(clubhouses), clubhouses, 1))))}
-{let("reserve_clubhouse_term_example", ifThen(valueExists(clubhouse_ref), clubhouse_ref, "Clubhouse"))}
+{let("reserve_clubhouse_term_example", titleCase(ifThen(valueExists(clubhouse_ref), clubhouse_ref, "Clubhouse")))}
 {let("reserve_transfer_annual_example", budget_base_example * (0.33 - ifThen((pools + hot_tubs) > 0, 0.02, 0) - ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) - ifThen((streets + driveways + parking_lots) > 0, 0.01, 0)))}
 {let("reserve_transfer_monthly_example", reserve_transfer_annual_example / 12)}
 {let("reserve_transfer_monthly_per_home_example", reserve_transfer_monthly_example / num_homes)}
@@ -73,50 +73,6 @@
 {let("reserve_irrigation_remaining_life_example", 15)}
 {let("reserve_signage_remaining_life_example", 12)}
 
-{let("reserve_roofs_replacement_cost_example", reserve_roofs_annual_example * reserve_roofs_estimated_life_example)}
-{let("reserve_siding_replacement_cost_example", reserve_siding_annual_example * reserve_siding_estimated_life_example)}
-{let("reserve_balconies_replacement_cost_example", reserve_balconies_annual_example * reserve_balconies_estimated_life_example)}
-{let("reserve_asphalt_replacement_cost_example", reserve_asphalt_annual_example * reserve_asphalt_estimated_life_example)}
-{let("reserve_sidewalks_replacement_cost_example", reserve_sidewalks_annual_example * reserve_sidewalks_estimated_life_example)}
-{let("reserve_underground_pipes_replacement_cost_example", reserve_underground_pipes_annual_example * reserve_underground_pipes_estimated_life_example)}
-{let("reserve_pool_pump_replacement_cost_example", reserve_pool_pump_annual_example * reserve_pool_pump_estimated_life_example)}
-{let("reserve_pool_filter_replacement_cost_example", reserve_pool_filter_annual_example * reserve_pool_filter_estimated_life_example)}
-{let("reserve_pool_furniture_replacement_cost_example", reserve_pool_furniture_annual_example * reserve_pool_furniture_estimated_life_example)}
-{let("reserve_pool_replaster_replacement_cost_example", reserve_pool_replaster_annual_example * reserve_pool_replaster_estimated_life_example)}
-{let("reserve_tennis_resurfacing_replacement_cost_example", reserve_tennis_resurfacing_annual_example * reserve_tennis_resurfacing_estimated_life_example)}
-{let("reserve_tennis_replacement_replacement_cost_example", reserve_tennis_replacement_annual_example * reserve_tennis_replacement_estimated_life_example)}
-{let("reserve_clubhouse_roof_replacement_cost_example", reserve_clubhouse_roof_annual_example * reserve_clubhouse_roof_estimated_life_example)}
-{let("reserve_clubhouse_windows_siding_replacement_cost_example", reserve_clubhouse_windows_siding_annual_example * reserve_clubhouse_windows_siding_estimated_life_example)}
-{let("reserve_clubhouse_refurbishment_replacement_cost_example", reserve_clubhouse_refurbishment_annual_example * reserve_clubhouse_refurbishment_estimated_life_example)}
-{let("reserve_fences_gates_replacement_cost_example", reserve_fences_gates_annual_example * reserve_fences_gates_estimated_life_example)}
-{let("reserve_elevators_replacement_cost_example", reserve_elevators_annual_example * reserve_elevators_estimated_life_example)}
-{let("reserve_laundry_replacement_cost_example", reserve_laundry_annual_example * reserve_laundry_estimated_life_example)}
-{let("reserve_lighting_replacement_cost_example", reserve_lighting_annual_example * reserve_lighting_estimated_life_example)}
-{let("reserve_irrigation_replacement_cost_example", reserve_irrigation_annual_example * reserve_irrigation_estimated_life_example)}
-{let("reserve_signage_replacement_cost_example", reserve_signage_annual_example * reserve_signage_estimated_life_example)}
-
-{let("reserve_roofs_percent_funded_example", ((reserve_roofs_estimated_life_example - reserve_roofs_remaining_life_example) / reserve_roofs_estimated_life_example) * 100)}
-{let("reserve_siding_percent_funded_example", ((reserve_siding_estimated_life_example - reserve_siding_remaining_life_example) / reserve_siding_estimated_life_example) * 100)}
-{let("reserve_balconies_percent_funded_example", ((reserve_balconies_estimated_life_example - reserve_balconies_remaining_life_example) / reserve_balconies_estimated_life_example) * 100)}
-{let("reserve_asphalt_percent_funded_example", ((reserve_asphalt_estimated_life_example - reserve_asphalt_remaining_life_example) / reserve_asphalt_estimated_life_example) * 100)}
-{let("reserve_sidewalks_percent_funded_example", ((reserve_sidewalks_estimated_life_example - reserve_sidewalks_remaining_life_example) / reserve_sidewalks_estimated_life_example) * 100)}
-{let("reserve_underground_pipes_percent_funded_example", ((reserve_underground_pipes_estimated_life_example - reserve_underground_pipes_remaining_life_example) / reserve_underground_pipes_estimated_life_example) * 100)}
-{let("reserve_pool_pump_percent_funded_example", ((reserve_pool_pump_estimated_life_example - reserve_pool_pump_remaining_life_example) / reserve_pool_pump_estimated_life_example) * 100)}
-{let("reserve_pool_filter_percent_funded_example", ((reserve_pool_filter_estimated_life_example - reserve_pool_filter_remaining_life_example) / reserve_pool_filter_estimated_life_example) * 100)}
-{let("reserve_pool_furniture_percent_funded_example", ((reserve_pool_furniture_estimated_life_example - reserve_pool_furniture_remaining_life_example) / reserve_pool_furniture_estimated_life_example) * 100)}
-{let("reserve_pool_replaster_percent_funded_example", ((reserve_pool_replaster_estimated_life_example - reserve_pool_replaster_remaining_life_example) / reserve_pool_replaster_estimated_life_example) * 100)}
-{let("reserve_tennis_resurfacing_percent_funded_example", ((reserve_tennis_resurfacing_estimated_life_example - reserve_tennis_resurfacing_remaining_life_example) / reserve_tennis_resurfacing_estimated_life_example) * 100)}
-{let("reserve_tennis_replacement_percent_funded_example", ((reserve_tennis_replacement_estimated_life_example - reserve_tennis_replacement_remaining_life_example) / reserve_tennis_replacement_estimated_life_example) * 100)}
-{let("reserve_clubhouse_roof_percent_funded_example", ((reserve_clubhouse_roof_estimated_life_example - reserve_clubhouse_roof_remaining_life_example) / reserve_clubhouse_roof_estimated_life_example) * 100)}
-{let("reserve_clubhouse_windows_siding_percent_funded_example", ((reserve_clubhouse_windows_siding_estimated_life_example - reserve_clubhouse_windows_siding_remaining_life_example) / reserve_clubhouse_windows_siding_estimated_life_example) * 100)}
-{let("reserve_clubhouse_refurbishment_percent_funded_example", ((reserve_clubhouse_refurbishment_estimated_life_example - reserve_clubhouse_refurbishment_remaining_life_example) / reserve_clubhouse_refurbishment_estimated_life_example) * 100)}
-{let("reserve_fences_gates_percent_funded_example", ((reserve_fences_gates_estimated_life_example - reserve_fences_gates_remaining_life_example) / reserve_fences_gates_estimated_life_example) * 100)}
-{let("reserve_elevators_percent_funded_example", ((reserve_elevators_estimated_life_example - reserve_elevators_remaining_life_example) / reserve_elevators_estimated_life_example) * 100)}
-{let("reserve_laundry_percent_funded_example", ((reserve_laundry_estimated_life_example - reserve_laundry_remaining_life_example) / reserve_laundry_estimated_life_example) * 100)}
-{let("reserve_lighting_percent_funded_example", ((reserve_lighting_estimated_life_example - reserve_lighting_remaining_life_example) / reserve_lighting_estimated_life_example) * 100)}
-{let("reserve_irrigation_percent_funded_example", ((reserve_irrigation_estimated_life_example - reserve_irrigation_remaining_life_example) / reserve_irrigation_estimated_life_example) * 100)}
-{let("reserve_signage_percent_funded_example", ((reserve_signage_estimated_life_example - reserve_signage_remaining_life_example) / reserve_signage_estimated_life_example) * 100)}
-
 {let("reserve_weight_roofs_example", ifThen(reserve_has_building_component_example, 14, 0))}
 {let("reserve_weight_siding_example", ifThen(reserve_has_building_component_example, 10, 0))}
 {let("reserve_weight_balconies_example", ifThen(reserve_multi_unit_type_example, 6, 0))}
@@ -184,3 +140,47 @@
 {let("reserve_lighting_pct_example", reserve_lighting_annual_example / reserve_transfer_annual_example * 100)}
 {let("reserve_irrigation_pct_example", reserve_irrigation_annual_example / reserve_transfer_annual_example * 100)}
 {let("reserve_signage_pct_example", reserve_signage_annual_example / reserve_transfer_annual_example * 100)}
+
+{let("reserve_roofs_replacement_cost_example", reserve_roofs_annual_example * reserve_roofs_estimated_life_example)}
+{let("reserve_siding_replacement_cost_example", reserve_siding_annual_example * reserve_siding_estimated_life_example)}
+{let("reserve_balconies_replacement_cost_example", reserve_balconies_annual_example * reserve_balconies_estimated_life_example)}
+{let("reserve_asphalt_replacement_cost_example", reserve_asphalt_annual_example * reserve_asphalt_estimated_life_example)}
+{let("reserve_sidewalks_replacement_cost_example", reserve_sidewalks_annual_example * reserve_sidewalks_estimated_life_example)}
+{let("reserve_underground_pipes_replacement_cost_example", reserve_underground_pipes_annual_example * reserve_underground_pipes_estimated_life_example)}
+{let("reserve_pool_pump_replacement_cost_example", reserve_pool_pump_annual_example * reserve_pool_pump_estimated_life_example)}
+{let("reserve_pool_filter_replacement_cost_example", reserve_pool_filter_annual_example * reserve_pool_filter_estimated_life_example)}
+{let("reserve_pool_furniture_replacement_cost_example", reserve_pool_furniture_annual_example * reserve_pool_furniture_estimated_life_example)}
+{let("reserve_pool_replaster_replacement_cost_example", reserve_pool_replaster_annual_example * reserve_pool_replaster_estimated_life_example)}
+{let("reserve_tennis_resurfacing_replacement_cost_example", reserve_tennis_resurfacing_annual_example * reserve_tennis_resurfacing_estimated_life_example)}
+{let("reserve_tennis_replacement_replacement_cost_example", reserve_tennis_replacement_annual_example * reserve_tennis_replacement_estimated_life_example)}
+{let("reserve_clubhouse_roof_replacement_cost_example", reserve_clubhouse_roof_annual_example * reserve_clubhouse_roof_estimated_life_example)}
+{let("reserve_clubhouse_windows_siding_replacement_cost_example", reserve_clubhouse_windows_siding_annual_example * reserve_clubhouse_windows_siding_estimated_life_example)}
+{let("reserve_clubhouse_refurbishment_replacement_cost_example", reserve_clubhouse_refurbishment_annual_example * reserve_clubhouse_refurbishment_estimated_life_example)}
+{let("reserve_fences_gates_replacement_cost_example", reserve_fences_gates_annual_example * reserve_fences_gates_estimated_life_example)}
+{let("reserve_elevators_replacement_cost_example", reserve_elevators_annual_example * reserve_elevators_estimated_life_example)}
+{let("reserve_laundry_replacement_cost_example", reserve_laundry_annual_example * reserve_laundry_estimated_life_example)}
+{let("reserve_lighting_replacement_cost_example", reserve_lighting_annual_example * reserve_lighting_estimated_life_example)}
+{let("reserve_irrigation_replacement_cost_example", reserve_irrigation_annual_example * reserve_irrigation_estimated_life_example)}
+{let("reserve_signage_replacement_cost_example", reserve_signage_annual_example * reserve_signage_estimated_life_example)}
+
+{let("reserve_roofs_percent_funded_example", ((reserve_roofs_estimated_life_example - reserve_roofs_remaining_life_example) / reserve_roofs_estimated_life_example) * 100)}
+{let("reserve_siding_percent_funded_example", ((reserve_siding_estimated_life_example - reserve_siding_remaining_life_example) / reserve_siding_estimated_life_example) * 100)}
+{let("reserve_balconies_percent_funded_example", ((reserve_balconies_estimated_life_example - reserve_balconies_remaining_life_example) / reserve_balconies_estimated_life_example) * 100)}
+{let("reserve_asphalt_percent_funded_example", ((reserve_asphalt_estimated_life_example - reserve_asphalt_remaining_life_example) / reserve_asphalt_estimated_life_example) * 100)}
+{let("reserve_sidewalks_percent_funded_example", ((reserve_sidewalks_estimated_life_example - reserve_sidewalks_remaining_life_example) / reserve_sidewalks_estimated_life_example) * 100)}
+{let("reserve_underground_pipes_percent_funded_example", ((reserve_underground_pipes_estimated_life_example - reserve_underground_pipes_remaining_life_example) / reserve_underground_pipes_estimated_life_example) * 100)}
+{let("reserve_pool_pump_percent_funded_example", ((reserve_pool_pump_estimated_life_example - reserve_pool_pump_remaining_life_example) / reserve_pool_pump_estimated_life_example) * 100)}
+{let("reserve_pool_filter_percent_funded_example", ((reserve_pool_filter_estimated_life_example - reserve_pool_filter_remaining_life_example) / reserve_pool_filter_estimated_life_example) * 100)}
+{let("reserve_pool_furniture_percent_funded_example", ((reserve_pool_furniture_estimated_life_example - reserve_pool_furniture_remaining_life_example) / reserve_pool_furniture_estimated_life_example) * 100)}
+{let("reserve_pool_replaster_percent_funded_example", ((reserve_pool_replaster_estimated_life_example - reserve_pool_replaster_remaining_life_example) / reserve_pool_replaster_estimated_life_example) * 100)}
+{let("reserve_tennis_resurfacing_percent_funded_example", ((reserve_tennis_resurfacing_estimated_life_example - reserve_tennis_resurfacing_remaining_life_example) / reserve_tennis_resurfacing_estimated_life_example) * 100)}
+{let("reserve_tennis_replacement_percent_funded_example", ((reserve_tennis_replacement_estimated_life_example - reserve_tennis_replacement_remaining_life_example) / reserve_tennis_replacement_estimated_life_example) * 100)}
+{let("reserve_clubhouse_roof_percent_funded_example", ((reserve_clubhouse_roof_estimated_life_example - reserve_clubhouse_roof_remaining_life_example) / reserve_clubhouse_roof_estimated_life_example) * 100)}
+{let("reserve_clubhouse_windows_siding_percent_funded_example", ((reserve_clubhouse_windows_siding_estimated_life_example - reserve_clubhouse_windows_siding_remaining_life_example) / reserve_clubhouse_windows_siding_estimated_life_example) * 100)}
+{let("reserve_clubhouse_refurbishment_percent_funded_example", ((reserve_clubhouse_refurbishment_estimated_life_example - reserve_clubhouse_refurbishment_remaining_life_example) / reserve_clubhouse_refurbishment_estimated_life_example) * 100)}
+{let("reserve_fences_gates_percent_funded_example", ((reserve_fences_gates_estimated_life_example - reserve_fences_gates_remaining_life_example) / reserve_fences_gates_estimated_life_example) * 100)}
+{let("reserve_elevators_percent_funded_example", ((reserve_elevators_estimated_life_example - reserve_elevators_remaining_life_example) / reserve_elevators_estimated_life_example) * 100)}
+{let("reserve_laundry_percent_funded_example", ((reserve_laundry_estimated_life_example - reserve_laundry_remaining_life_example) / reserve_laundry_estimated_life_example) * 100)}
+{let("reserve_lighting_percent_funded_example", ((reserve_lighting_estimated_life_example - reserve_lighting_remaining_life_example) / reserve_lighting_estimated_life_example) * 100)}
+{let("reserve_irrigation_percent_funded_example", ((reserve_irrigation_estimated_life_example - reserve_irrigation_remaining_life_example) / reserve_irrigation_estimated_life_example) * 100)}
+{let("reserve_signage_percent_funded_example", ((reserve_signage_estimated_life_example - reserve_signage_remaining_life_example) / reserve_signage_estimated_life_example) * 100)}
