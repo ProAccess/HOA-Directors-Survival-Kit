@@ -17226,6 +17226,7 @@ You can test various expressions:
 
             let currentTextContent = content;
             let includesProcessed = false;
+            let calcPrependLength = 0;
 
             // PHASE 1: Process File Includes (similar to genDoc2)
             try {
@@ -17298,6 +17299,7 @@ You can test various expressions:
                         const calcContent = await getFile(calcUrl);
                         if (calcContent && calcContent.trim().length > 0) {
                             currentTextContent = `${calcContent}\n\n${currentTextContent}`;
+                            calcPrependLength = calcContent.length + 2; // Track prepended calculated_values.md region
                             console.log('✅ Loaded calculated_values.md for Test & Debug evaluation');
                         } else {
                             console.log('ℹ️ calculated_values.md is empty - skipping prepend');
@@ -17342,8 +17344,22 @@ You can test various expressions:
                     // 🔍 PRE-VALIDATE INCLUDED FILE: Check for template expression errors before combining
                     // This allows user to fix errors in included files one at a time
                     // NOTE: validateIncludedFile now manages its own error state isolation
-                        console.log(`🔍 Pre-validating included file: ${filePath}`);
-                        const validationResult = await validateIncludedFile(fileContent, filePath);
+                        // Includes originating from prepended calculated_values.md often depend on let() variables
+                        // defined earlier in that same file. Isolated pre-validation can create false "unknown variable"
+                        // errors and trigger an auto-open/retest loop. They will still be validated in full-context Phase 2.
+                        const includeFromCalculatedValues = calcPrependLength > 0 && matches.index < calcPrependLength;
+
+                        let validationResult = {
+                            isValid: true,
+                            errorMessage: ''
+                        };
+
+                        if (includeFromCalculatedValues) {
+                            console.log(`ℹ️ Skipping isolated pre-validation for calculated_values include: ${filePath}`);
+                        } else {
+                            console.log(`🔍 Pre-validating included file: ${filePath}`);
+                            validationResult = await validateIncludedFile(fileContent, filePath);
+                        }
                         
                         if (!validationResult.isValid) {
                             Logger.error(`Included file has errors: ${filePath} - ${validationResult.errorMessage}`);

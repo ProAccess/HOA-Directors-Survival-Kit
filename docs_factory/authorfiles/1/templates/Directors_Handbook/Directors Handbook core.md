@@ -767,8 +767,7 @@ The pie chart below illustrates the approximate percentage distribution across m
 ```{r budget-pie, echo=FALSE, message=FALSE, warning=FALSE, fig.width=6, fig.height=4, fig.align='center', out.width='80%'}
 library(ggplot2)
 
-# Budget allocation percentages — must match table above
-# Adjust if amenity percentages change
+# Budget allocation percentages — keep these in sync with the budget table above
 budget_data <- data.frame(
   category = c(
     "Corporate (insurance,\nadmin, legal)",
@@ -812,9 +811,8 @@ The chart below shows the breakdown of our utility expenses:
 ```{r utilities-pie, echo=FALSE, message=FALSE, warning=FALSE, fig.width=6, fig.height=4, fig.align='center', out.width='80%'}
 library(ggplot2)
 
-# Utilities sub-category percentages — proportions of the 34% Utilities total
+# Utilities sub-category percentages — proportions of the Utilities subtotal
 # Line items: Electricity 18%, Water 29%, Sewer 24%, Garbage 18%, Gas 9%, Telephone/Internet 3%
-# (These represent typical proportions; actual amounts scale from budget_annual)
 utils_data <- data.frame(
   category = c(
     "Electricity",
@@ -824,7 +822,7 @@ utils_data <- data.frame(
     "Gas",
     "Telephone/\nInternet"
   ),
-  pct = c(18, 29, 24, 18, 9, 3)  # % of utilities sub-total
+  pct = c(18, 29, 24, 18, 9, 3)
 )
 
 utils_data$category <- factor(utils_data$category, levels = rev(utils_data$category))
@@ -871,22 +869,44 @@ A reserves study is a professional assessment of each major component's current 
 
 We should commission a professional reserves study at least every {ifThen(state === "California", "three years, as required by California Civil Code § 5550. A paper (Type II) update may be substituted in intervening years provided a full on-site study was completed within the prior three-year window.", "three to five years, or sooner if significant common-area work has been completed or is anticipated.")} The Treasurer is responsible for ensuring the study is scheduled on time and that its funding recommendations are incorporated into the budget.
 
-### Profile-based reserve funding summary (example)
+### Reserve funding summary
 
-The simplified example below is derived from our profile and is intentionally shorter than a real reserve study. It allocates the **same annual reserve contribution used in the budget's Reserve Transfer line** across a few major component groups that fit the assets and maintenance responsibilities suggested by our profile.
+The summary below is derived from our profile and allocates the **same annual reserve contribution used in the budget's Reserve Transfer line** across major reserve components suggested by our assets and maintenance responsibilities.
 
 For a **{assn_type}**, that distinction matters. In a condominium, co-op, or mixed-use community, reserve components commonly include residential building exteriors because those elements are part of the Association's maintenance responsibility. In a planned development, residential roofs and siding are usually the owners' responsibility, so the reserve study would ordinarily focus instead on common buildings and common-area infrastructure.
 
 For this profile, the budgeted reserve transfer equals **{commafy(reserve_transfer_annual_example)} annually**, or about **{commafy(reserve_transfer_monthly_example)} per month** total, which is approximately **{commafy(reserve_transfer_monthly_per_home_example)} per home per month**.
 
-| Component Group | Example Basis From Profile | Remaining Life | Example Annual Funding | % of Reserve Transfer |
-| ---- | ---- | ---: | ---: | ---: |
-{ifThen(reserve_has_building_component_example, "| " + reserve_building_component_label_example + " | " + reserve_building_basis_example + " | " + reserve_building_remaining_life_example + " years | " + commafy(reserve_building_annual_example) + " | " + round(reserve_building_pct_example, 1) + "% |\n", "")}
-{ifThen(reserve_has_pavement_component_example, "| Pavement and site hardscape | " + reserve_pavement_basis_example + " | " + reserve_pavement_remaining_life_example + " years | " + commafy(reserve_pavement_annual_example) + " | " + round(reserve_pavement_pct_example, 1) + "% |\n", "")}
-{ifThen(reserve_has_recreation_component_example, "| Recreation amenities | " + reserve_recreation_basis_example + " | " + reserve_recreation_remaining_life_example + " years | " + commafy(reserve_recreation_annual_example) + " | " + round(reserve_recreation_pct_example, 1) + "% |\n", "")}
-{ifThen(reserve_has_service_component_example, "| Shared service systems | " + reserve_service_basis_example + " | " + reserve_service_remaining_life_example + " years | " + commafy(reserve_service_annual_example) + " | " + round(reserve_service_pct_example, 1) + "% |\n", "")}
-| Site lighting, irrigation, and grounds infrastructure | {reserve_site_basis_example} | {reserve_site_remaining_life_example} years | {commafy(reserve_site_annual_example)} | {round(reserve_site_pct_example, 1)}% |
-| **Total example annual reserve contribution** |  |  | **{commafy(reserve_transfer_annual_example)}** | **100%** |
+\newpage
+
+![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
+
+{new Date().getFullYear()}-{new Date().getFullYear()+1} Reserve Funding Summary{style align=center size=1.2em weight=bold}
+
+| Component / Basis | Est. Life | Est. Remain. Life | Replacement Cost | % Funded | Annual Funding | % Transfer |
+| ----------- | -: | --: | ---: | --: | --: | --: |
+| **Roofs** - {reserve_roofs_basis_example} | {reserve_roofs_estimated_life_example} | {reserve_roofs_remaining_life_example} | {commafy(round(reserve_roofs_replacement_cost_example, 0))} | {round(reserve_roofs_percent_funded_example, 1)}% | {commafy(reserve_roofs_annual_example)} | {round(reserve_roofs_pct_example, 1)}% |
+| **Siding** - {reserve_siding_basis_example} | {reserve_siding_estimated_life_example} | {reserve_siding_remaining_life_example} | {commafy(round(reserve_siding_replacement_cost_example, 0))} | {round(reserve_siding_percent_funded_example, 1)}% | {commafy(reserve_siding_annual_example)} | {round(reserve_siding_pct_example, 1)}% |
+| **Balconies** - {reserve_balconies_basis_example} | {reserve_balconies_estimated_life_example} | {reserve_balconies_remaining_life_example} | {commafy(round(reserve_balconies_replacement_cost_example, 0))} | {round(reserve_balconies_percent_funded_example, 1)}% | {commafy(reserve_balconies_annual_example)} | {round(reserve_balconies_pct_example, 1)}% |
+| **Asphalt** - {reserve_asphalt_basis_example} | {reserve_asphalt_estimated_life_example} | {reserve_asphalt_remaining_life_example} | {commafy(round(reserve_asphalt_replacement_cost_example, 0))} | {round(reserve_asphalt_percent_funded_example, 1)}% | {commafy(reserve_asphalt_annual_example)} | {round(reserve_asphalt_pct_example, 1)}% |
+| **Sidewalks** - {reserve_sidewalks_basis_example} | {reserve_sidewalks_estimated_life_example} | {reserve_sidewalks_remaining_life_example} | {commafy(round(reserve_sidewalks_replacement_cost_example, 0))} | {round(reserve_sidewalks_percent_funded_example, 1)}% | {commafy(reserve_sidewalks_annual_example)} | {round(reserve_sidewalks_pct_example, 1)}% |
+| **Underground Pipes** - {reserve_underground_pipes_basis_example} | {reserve_underground_pipes_estimated_life_example} | {reserve_underground_pipes_remaining_life_example} | {commafy(round(reserve_underground_pipes_replacement_cost_example, 0))} | {round(reserve_underground_pipes_percent_funded_example, 1)}% | {commafy(reserve_underground_pipes_annual_example)} | {round(reserve_underground_pipes_pct_example, 1)}% |
+| **Pool Pump** - {reserve_pool_pump_basis_example} | {reserve_pool_pump_estimated_life_example} | {reserve_pool_pump_remaining_life_example} | {commafy(round(reserve_pool_pump_replacement_cost_example, 0))} | {round(reserve_pool_pump_percent_funded_example, 1)}% | {commafy(reserve_pool_pump_annual_example)} | {round(reserve_pool_pump_pct_example, 1)}% |
+| **Pool Filter** - {reserve_pool_filter_basis_example} | {reserve_pool_filter_estimated_life_example} | {reserve_pool_filter_remaining_life_example} | {commafy(round(reserve_pool_filter_replacement_cost_example, 0))} | {round(reserve_pool_filter_percent_funded_example, 1)}% | {commafy(reserve_pool_filter_annual_example)} | {round(reserve_pool_filter_pct_example, 1)}% |
+| **Pool Furniture** - {reserve_pool_furniture_basis_example} | {reserve_pool_furniture_estimated_life_example} | {reserve_pool_furniture_remaining_life_example} | {commafy(round(reserve_pool_furniture_replacement_cost_example, 0))} | {round(reserve_pool_furniture_percent_funded_example, 1)}% | {commafy(reserve_pool_furniture_annual_example)} | {round(reserve_pool_furniture_pct_example, 1)}% |
+| **Pool Replaster** - {reserve_pool_replaster_basis_example} | {reserve_pool_replaster_estimated_life_example} | {reserve_pool_replaster_remaining_life_example} | {commafy(round(reserve_pool_replaster_replacement_cost_example, 0))} | {round(reserve_pool_replaster_percent_funded_example, 1)}% | {commafy(reserve_pool_replaster_annual_example)} | {round(reserve_pool_replaster_pct_example, 1)}% |
+| **Tennis Court Resurfacing** - {reserve_tennis_resurfacing_basis_example} | {reserve_tennis_resurfacing_estimated_life_example} | {reserve_tennis_resurfacing_remaining_life_example} | {commafy(round(reserve_tennis_resurfacing_replacement_cost_example, 0))} | {round(reserve_tennis_resurfacing_percent_funded_example, 1)}% | {commafy(reserve_tennis_resurfacing_annual_example)} | {round(reserve_tennis_resurfacing_pct_example, 1)}% |
+| **Tennis Court Replacement** - {reserve_tennis_replacement_basis_example} | {reserve_tennis_replacement_estimated_life_example} | {reserve_tennis_replacement_remaining_life_example} | {commafy(round(reserve_tennis_replacement_replacement_cost_example, 0))} | {round(reserve_tennis_replacement_percent_funded_example, 1)}% | {commafy(reserve_tennis_replacement_annual_example)} | {round(reserve_tennis_replacement_pct_example, 1)}% |
+| **{reserve_clubhouse_term_example} Roof** - {reserve_clubhouse_roof_basis_example} | {reserve_clubhouse_roof_estimated_life_example} | {reserve_clubhouse_roof_remaining_life_example} | {commafy(round(reserve_clubhouse_roof_replacement_cost_example, 0))} | {round(reserve_clubhouse_roof_percent_funded_example, 1)}% | {commafy(reserve_clubhouse_roof_annual_example)} | {round(reserve_clubhouse_roof_pct_example, 1)}% |
+| **{reserve_clubhouse_term_example} Windows/Siding** - {reserve_clubhouse_windows_siding_basis_example} | {reserve_clubhouse_windows_siding_estimated_life_example} | {reserve_clubhouse_windows_siding_remaining_life_example} | {commafy(round(reserve_clubhouse_windows_siding_replacement_cost_example, 0))} | {round(reserve_clubhouse_windows_siding_percent_funded_example, 1)}% | {commafy(reserve_clubhouse_windows_siding_annual_example)} | {round(reserve_clubhouse_windows_siding_pct_example, 1)}% |
+| **{reserve_clubhouse_term_example} Refurbishment** - {reserve_clubhouse_refurbishment_basis_example} | {reserve_clubhouse_refurbishment_estimated_life_example} | {reserve_clubhouse_refurbishment_remaining_life_example} | {commafy(round(reserve_clubhouse_refurbishment_replacement_cost_example, 0))} | {round(reserve_clubhouse_refurbishment_percent_funded_example, 1)}% | {commafy(reserve_clubhouse_refurbishment_annual_example)} | {round(reserve_clubhouse_refurbishment_pct_example, 1)}% |
+| **Fences & Gates** - {reserve_fences_gates_basis_example} | {reserve_fences_gates_estimated_life_example} | {reserve_fences_gates_remaining_life_example} | {commafy(round(reserve_fences_gates_replacement_cost_example, 0))} | {round(reserve_fences_gates_percent_funded_example, 1)}% | {commafy(reserve_fences_gates_annual_example)} | {round(reserve_fences_gates_pct_example, 1)}% |
+| **Elevator Systems** - {reserve_elevators_basis_example} | {reserve_elevators_estimated_life_example} | {reserve_elevators_remaining_life_example} | {commafy(round(reserve_elevators_replacement_cost_example, 0))} | {round(reserve_elevators_percent_funded_example, 1)}% | {commafy(reserve_elevators_annual_example)} | {round(reserve_elevators_pct_example, 1)}% |
+| **Laundry Equipment** - {reserve_laundry_basis_example} | {reserve_laundry_estimated_life_example} | {reserve_laundry_remaining_life_example} | {commafy(round(reserve_laundry_replacement_cost_example, 0))} | {round(reserve_laundry_percent_funded_example, 1)}% | {commafy(reserve_laundry_annual_example)} | {round(reserve_laundry_pct_example, 1)}% |
+| **Lighting** - {reserve_lighting_basis_example} | {reserve_lighting_estimated_life_example} | {reserve_lighting_remaining_life_example} | {commafy(round(reserve_lighting_replacement_cost_example, 0))} | {round(reserve_lighting_percent_funded_example, 1)}% | {commafy(reserve_lighting_annual_example)} | {round(reserve_lighting_pct_example, 1)}% |
+| **Irrigation** - {reserve_irrigation_basis_example} | {reserve_irrigation_estimated_life_example} | {reserve_irrigation_remaining_life_example} | {commafy(round(reserve_irrigation_replacement_cost_example, 0))} | {round(reserve_irrigation_percent_funded_example, 1)}% | {commafy(reserve_irrigation_annual_example)} | {round(reserve_irrigation_pct_example, 1)}% |
+| **Signage** - {reserve_signage_basis_example} | {reserve_signage_estimated_life_example} | {reserve_signage_remaining_life_example} | {commafy(round(reserve_signage_replacement_cost_example, 0))} | {round(reserve_signage_percent_funded_example, 1)}% | {commafy(reserve_signage_annual_example)} | {round(reserve_signage_pct_example, 1)}% |
+| **Total annual reserve contribution** |  |  |  |  | **{commafy(reserve_transfer_annual_example)}** | **100%** |
 
 This example is **not** a complete reserve study and it is **not** limited to one or two components such as roofs or siding. It is simply a short funding summary showing how a professional study's annual contribution might be distributed across the kinds of assets our Association is actually responsible to maintain. A real study should include all major reserve components, current condition data, and current replacement pricing.
 

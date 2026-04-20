@@ -6078,7 +6078,7 @@
                     Logger.debug(`Cleaned up temporary file: ${tempFilePath} (original template preserved)`);
 
                     // Also clean up any RMarkdown companion files/directories with temporary names
-                    await cleanupRMarkdownArtifacts(assn_ID, fileDetails.dirName, tempFileName, format, renamingSuccessful);
+                    await cleanupRMarkdownArtifacts(assn_ID, fileDetails.dirName, tempFileName, selectedPublication.format, renamingSuccessful);
 
                 } catch (e) {
                     Logger.warn('Failed to clean up temporary files:', e.message);

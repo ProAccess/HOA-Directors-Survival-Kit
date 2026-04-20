@@ -132,6 +132,15 @@ cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Dire
 
 
 
+
+
+
+
+
+
+
+
+
 \newpage
 
 ## ABSOLUTE DISCLAIMER
@@ -933,8 +942,7 @@ The pie chart below illustrates the approximate percentage distribution across m
 ```{r budget-pie, echo=FALSE, message=FALSE, warning=FALSE, fig.width=6, fig.height=4, fig.align='center', out.width='80%'}
 library(ggplot2)
 
-# Budget allocation percentages — must match table above
-# Adjust if amenity percentages change
+# Budget allocation percentages — keep these in sync with the budget table above
 budget_data <- data.frame(
   category = c(
     "Corporate (insurance,
@@ -987,9 +995,8 @@ The chart below shows the breakdown of our utility expenses:
 ```{r utilities-pie, echo=FALSE, message=FALSE, warning=FALSE, fig.width=6, fig.height=4, fig.align='center', out.width='80%'}
 library(ggplot2)
 
-# Utilities sub-category percentages — proportions of the 34% Utilities total
+# Utilities sub-category percentages — proportions of the Utilities subtotal
 # Line items: Electricity 18%, Water 29%, Sewer 24%, Garbage 18%, Gas 9%, Telephone/Internet 3%
-# (These represent typical proportions; actual amounts scale from budget_annual)
 utils_data <- data.frame(
   category = c(
     "Electricity",
@@ -1000,7 +1007,7 @@ utils_data <- data.frame(
     "Telephone/
 Internet"
   ),
-  pct = c(18, 29, 24, 18, 9, 3)  # % of utilities sub-total
+  pct = c(18, 29, 24, 18, 9, 3)
 )
 
 utils_data$category <- factor(utils_data$category, levels = rev(utils_data$category))
@@ -1047,22 +1054,46 @@ A reserves study is a professional assessment of each major component's current 
 
 We should commission a professional reserves study at least every three years, as required by California Civil Code § 5550. A paper (Type II) update may be substituted in intervening years provided a full on-site study was completed within the prior three-year window. The Treasurer is responsible for ensuring the study is scheduled on time and that its funding recommendations are incorporated into the budget.
 
-### Profile-based reserve study example (roofs and siding)
+### Reserve funding summary
 
-The example below is derived from our profile and applies an association-type assumption for building count:
+The summary below is derived from our profile and allocates the **same annual reserve contribution used in the budget's Reserve Transfer line** across major reserve components suggested by our assets and maintenance responsibilities.
 
-* If the association type is **Condominium**, **Co-op**, or **Mixed-use**, we assume multiple homes share each building (example assumption: 8 homes per building).
-* If the association type is **Planned Development**, we assume one building per home.
+For a **Condominium**, that distinction matters. In a condominium, co-op, or mixed-use community, reserve components commonly include residential building exteriors because those elements are part of the Association's maintenance responsibility. In a planned development, residential roofs and siding are usually the owners' responsibility, so the reserve study would ordinarily focus instead on common buildings and common-area infrastructure.
 
-For this profile, the example assumption set resolves to **19 building(s)** for 150 homes in a Condominium.
+For this profile, the budgeted reserve transfer equals **64,900 annually**, or about **5,408 per month** total, which is approximately **36 per home per month**.
 
-| Component | Example Quantity Basis | Unit Cost | Total Replacement | Remaining Life | Example Annual Reserve Need |
-| ---- | ---: | ---: | ---: | ---: | ---: |
-| Roof systems | 19 building(s) | 42,000 per building | 798,000 | 12 years | 66,500 |
-| Siding systems | 19 building(s) | 56,000 per building | 1,064,000 | 15 years | 70,933 |
-| **Combined (example)** |  |  | **1,862,000** |  | **137,433** |
+\newpage
 
-This example indicates an annual reserve allocation of approximately **137,433** for roofs and siding alone, equal to about **76 per home per month**. A full professional study should include all major components (not only roofs and siding), include current condition data, and reflect current bid pricing.
+![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
+
+2026-2027 Reserve Funding Summary{style align=center size=1.2em weight=bold}
+
+| Component / Basis | Est. Life | Est. Remain. Life | Replacement Cost | % Funded | Annual Funding | % Transfer |
+| ----------- | -: | --: | ---: | --: | --: | --: |
+| **Roofs** - 13 residential building envelope(s) | 25 | 18 | 177,461 | 28% | 7,098 | 10.9% |
+| **Siding** - 13 residential building envelope(s) | 30 | 20 | 152,109 | 33.3% | 5,070 | 7.8% |
+| **Balconies** - 150 dwelling-facing balcony/deck structures | 25 | 16 | 76,055 | 36% | 3,042 | 4.7% |
+| **Asphalt** - Streets, drives, and parking | 20 | 12 | 101,406 | 40% | 5,070 | 7.8% |
+| **Sidewalks** - Sidewalks and paths | 35 | 25 | 141,969 | 28.6% | 4,056 | 6.3% |
+| **Underground Pipes** - Common-area underground water, sewer, and drainage lines | 40 | 30 | 162,250 | 25% | 4,056 | 6.3% |
+| **Pool Pump** - 1 pool circulation pump assembly(ies) | 15 | 10 | 30,422 | 33.3% | 2,028 | 3.1% |
+| **Pool Filter** - 1 pool filtration vessel(s) | 12 | 8 | 18,253 | 33.3% | 1,521 | 2.3% |
+| **Pool Furniture** - Pool deck furniture, shade fixtures, and accessories | 12 | 7 | 12,169 | 41.7% | 1,014 | 1.6% |
+| **Pool Replaster** - 1 pool shell finish/plaster cycle(s) | 15 | 12 | 45,633 | 20% | 3,042 | 4.7% |
+| **Tennis Court Resurfacing** - 2 tennis court(s) | 10 | 6 | 20,281 | 40% | 2,028 | 3.1% |
+| **Tennis Court Replacement** - 2 tennis court(s) | 30 | 20 | 45,633 | 33.3% | 1,521 | 2.3% |
+| **clubhouse Roof** - 1 clubhouse roof system(s) | 30 | 20 | 76,055 | 33.3% | 2,535 | 3.9% |
+| **clubhouse Windows/Siding** - 1 clubhouse window and siding assembly(ies) | 25 | 15 | 50,703 | 40% | 2,028 | 3.1% |
+| **clubhouse Refurbishment** - 1 clubhouse facility(ies) | 20 | 15 | 60,844 | 25% | 3,042 | 4.7% |
+| **Fences & Gates** - Perimeter fencing, pedestrian gates, and vehicle gates | 25 | 18 | 88,730 | 28% | 3,549 | 5.5% |
+| **Elevator Systems** - 2 elevator system(s) | 30 | 20 | 91,266 | 33.3% | 3,042 | 4.7% |
+| **Laundry Equipment** - 3 laundry room(s) | 15 | 10 | 30,422 | 33.3% | 2,028 | 3.1% |
+| **Lighting** - Common-area poles, bollards, fixtures, and control components | 20 | 12 | 60,844 | 40% | 3,042 | 4.7% |
+| **Irrigation** - Controllers, valves, mains/laterals, and irrigation appurtenances | 25 | 15 | 101,406 | 40% | 4,056 | 6.3% |
+| **Signage** - Monument, directional, and regulatory sign assemblies | 20 | 12 | 40,563 | 40% | 2,028 | 3.1% |
+| **Total annual reserve contribution** |  |  |  |  | **64,900** | **100%** |
+
+This example is **not** a complete reserve study and it is **not** limited to one or two components such as roofs or siding. It is simply a short funding summary showing how a professional study's annual contribution might be distributed across the kinds of assets our Association is actually responsible to maintain. A real study should include all major reserve components, current condition data, and current replacement pricing.
 
 A fully funded reserves position means the Association has accumulated, at this moment, the proportionate share of the total lifetime cost of each component based on how much of its useful life has already elapsed. Most associations are not at 100% funded — a position above 70% is generally considered healthy. Below 50% is a warning sign deserving immediate Board attention and a written plan to improve the funding trajectory.
 

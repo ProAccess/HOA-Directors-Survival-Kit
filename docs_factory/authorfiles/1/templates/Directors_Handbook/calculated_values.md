@@ -54,42 +54,6 @@
 {let("pct_repairs_electrical", pct_repairs * (0.015 / repairs_denom))}
 {let("pct_repairs_general", pct_repairs * (ifThen((streets + driveways + parking_lots) > 0, 0.025, 0.015) / repairs_denom))}
 {let("pct_repairs_recreation", pct_repairs * (0.002 / repairs_denom))}
-{let("reserve_multi_unit_type_example", hasText(assn_type, "Condominium") || hasText(assn_type, "Co-op") || hasText(assn_type, "Coop") || hasText(assn_type, "Mixed"))}
-{let("reserve_units_per_building_example", ifThen(valueExists(num_homes_bldg), num_homes_bldg, 8))}
-{let("reserve_building_count_example", ifThen(reserve_multi_unit_type_example, max(1, ceil(num_homes / reserve_units_per_building_example)), max(1, ifThen(valueExists(clubhouses), clubhouses, 1))))}
-{let("reserve_transfer_annual_example", budget_base_example * (0.33 - ifThen((pools + hot_tubs) > 0, 0.02, 0) - ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) - ifThen((streets + driveways + parking_lots) > 0, 0.01, 0)))}
-{let("reserve_transfer_monthly_example", reserve_transfer_annual_example / 12)}
-{let("reserve_transfer_monthly_per_home_example", reserve_transfer_monthly_example / num_homes)}
-{let("reserve_has_building_component_example", reserve_multi_unit_type_example || clubhouses > 0)}
-{let("reserve_has_pavement_component_example", (streets + driveways + parking_lots) > 0)}
-{let("reserve_has_recreation_component_example", (pools + hot_tubs + tennis_courts + pickle_ball_courts) > 0)}
-{let("reserve_has_service_component_example", (elevators + laundry_rooms) > 0)}
-{let("reserve_weight_building_example", ifThen(reserve_has_building_component_example, 35, 0))}
-{let("reserve_weight_pavement_example", ifThen(reserve_has_pavement_component_example, 25, 0))}
-{let("reserve_weight_recreation_example", ifThen(reserve_has_recreation_component_example, 20, 0))}
-{let("reserve_weight_service_example", ifThen(reserve_has_service_component_example, 10, 0))}
-{let("reserve_weight_site_example", 10)}
-{let("reserve_weight_total_example", reserve_weight_building_example + reserve_weight_pavement_example + reserve_weight_recreation_example + reserve_weight_service_example + reserve_weight_site_example)}
-{let("reserve_building_component_label_example", ifThen(reserve_multi_unit_type_example, "Residential building exteriors", "Common building exteriors"))}
-{let("reserve_building_basis_example", ifThen(reserve_multi_unit_type_example, commafy(reserve_building_count_example) + " residential building(s)", commafy(max(1, ifThen(valueExists(clubhouses), clubhouses, 1))) + " " + ifThen(valueExists(clubhouse_ref), clubhouse_ref, "common building") + ifThen(max(1, ifThen(valueExists(clubhouses), clubhouses, 1)) > 1, "s", "")))}
-{let("reserve_pavement_basis_example", "Association-owned pavement, drives, parking, and walkways")}
-{let("reserve_recreation_basis_example", ifThen((pools + hot_tubs) > 0 && (tennis_courts + pickle_ball_courts) > 0, "Pool/spa and court amenities", ifThen((pools + hot_tubs) > 0, "Pool and spa facilities", "Court amenities")))}
-{let("reserve_service_basis_example", ifThen(elevators > 0 && laundry_rooms > 0, "Elevators and laundry equipment", ifThen(elevators > 0, "Elevator systems", "Laundry room equipment")))}
-{let("reserve_site_basis_example", "Lighting, irrigation, hardscape, and other common-area infrastructure")}
-{let("reserve_building_remaining_life_example", 18)}
-{let("reserve_pavement_remaining_life_example", 12)}
-{let("reserve_recreation_remaining_life_example", 10)}
-{let("reserve_service_remaining_life_example", 14)}
-{let("reserve_site_remaining_life_example", 9)}
-{let("reserve_building_annual_example", reserve_transfer_annual_example * (reserve_weight_building_example / reserve_weight_total_example))}
-{let("reserve_pavement_annual_example", reserve_transfer_annual_example * (reserve_weight_pavement_example / reserve_weight_total_example))}
-{let("reserve_recreation_annual_example", reserve_transfer_annual_example * (reserve_weight_recreation_example / reserve_weight_total_example))}
-{let("reserve_service_annual_example", reserve_transfer_annual_example * (reserve_weight_service_example / reserve_weight_total_example))}
-{let("reserve_site_annual_example", reserve_transfer_annual_example * (reserve_weight_site_example / reserve_weight_total_example))}
-{let("reserve_building_pct_example", reserve_building_annual_example / reserve_transfer_annual_example * 100)}
-{let("reserve_pavement_pct_example", reserve_pavement_annual_example / reserve_transfer_annual_example * 100)}
-{let("reserve_recreation_pct_example", reserve_recreation_annual_example / reserve_transfer_annual_example * 100)}
-{let("reserve_service_pct_example", reserve_service_annual_example / reserve_transfer_annual_example * 100)}
-{let("reserve_site_pct_example", reserve_site_annual_example / reserve_transfer_annual_example * 100)}
+{requireOnce("reserve_example_values.md")}
 {let("acting_secretary", ifThen(!hasText(mg_type, "self"), mg_reference, "Secretary"))}
 {let("edu_org_logo", ifThen(valueExists(edu_org_abbrev), "images-md/logo-" + edu_org_abbrev + ".png", ""))}
