@@ -55,5 +55,37 @@
 {let("pct_repairs_general", pct_repairs * (ifThen((streets + driveways + parking_lots) > 0, 0.025, 0.015) / repairs_denom))}
 {let("pct_repairs_recreation", pct_repairs * (0.002 / repairs_denom))}
 {requireOnce("reserve_example_values.md")}
+{let("stmt_assessment_income_monthly_example", budget_base_example / 12)}
+{let("stmt_other_income_monthly_example", reserve_transfer_annual_example * 0.02 / 12)}
+{let("stmt_total_income_monthly_example", stmt_assessment_income_monthly_example + stmt_other_income_monthly_example)}
+{let("stmt_operating_expense_monthly_example", budget_base_example * operating_share / 12)}
+{let("stmt_reserve_transfer_monthly_example", reserve_transfer_monthly_example)}
+{let("stmt_net_operating_monthly_example", stmt_total_income_monthly_example - stmt_operating_expense_monthly_example)}
+{let("stmt_net_after_reserves_monthly_example", stmt_net_operating_monthly_example - stmt_reserve_transfer_monthly_example)}
+{let("stmt_ytd_months_example", 6)}
+{let("stmt_assessment_income_ytd_example", stmt_assessment_income_monthly_example * stmt_ytd_months_example)}
+{let("stmt_other_income_ytd_example", stmt_other_income_monthly_example * stmt_ytd_months_example)}
+{let("stmt_total_income_ytd_example", stmt_total_income_monthly_example * stmt_ytd_months_example)}
+{let("stmt_operating_expense_ytd_example", stmt_operating_expense_monthly_example * stmt_ytd_months_example)}
+{let("stmt_reserve_transfer_ytd_example", stmt_reserve_transfer_monthly_example * stmt_ytd_months_example)}
+{let("stmt_net_operating_ytd_example", stmt_net_operating_monthly_example * stmt_ytd_months_example)}
+{let("stmt_net_after_reserves_ytd_example", stmt_net_after_reserves_monthly_example * stmt_ytd_months_example)}
+{let("stmt_operating_expense_annual_budget", budget_base_example * operating_share)}
+{let("stmt_assessment_income_annual_budget", stmt_operating_expense_annual_budget + reserve_transfer_annual_example)}
+{let("stmt_other_income_annual_budget", reserve_transfer_annual_example * 0.02)}
+{let("stmt_total_income_annual_budget", stmt_assessment_income_annual_budget + stmt_other_income_annual_budget)}
+{let("stmt_net_operating_annual_budget", stmt_total_income_annual_budget - stmt_operating_expense_annual_budget)}
+{let("stmt_net_after_reserves_annual_budget", stmt_net_operating_annual_budget - reserve_transfer_annual_example)}
+{let("bs_operating_cash_example", stmt_operating_expense_monthly_example * 1.5)}
+{let("bs_reserve_cash_example", reserve_transfer_annual_example * 2.2)}
+{let("bs_accounts_receivable_example", stmt_assessment_income_monthly_example * 0.08)}
+{let("bs_prepaid_expenses_example", budget_base_example * 0.05 / 12)}
+{let("bs_total_assets_example", bs_operating_cash_example + bs_reserve_cash_example + bs_accounts_receivable_example + bs_prepaid_expenses_example)}
+{let("bs_accounts_payable_example", stmt_operating_expense_monthly_example * 0.12)}
+{let("bs_prepaid_assessments_example", stmt_assessment_income_monthly_example * 0.18)}
+{let("bs_total_liabilities_example", bs_accounts_payable_example + bs_prepaid_assessments_example)}
+{let("bs_operating_fund_balance_example", bs_operating_cash_example + bs_accounts_receivable_example + bs_prepaid_expenses_example - bs_accounts_payable_example - bs_prepaid_assessments_example)}
+{let("bs_reserve_fund_balance_example", bs_reserve_cash_example)}
+{let("bs_total_equity_example", bs_operating_fund_balance_example + bs_reserve_fund_balance_example)}
 {let("acting_secretary", ifThen(!hasText(mg_type, "self"), mg_reference, "Secretary"))}
 {let("edu_org_logo", ifThen(valueExists(edu_org_abbrev), "images-md/logo-" + edu_org_abbrev + ".png", ""))}

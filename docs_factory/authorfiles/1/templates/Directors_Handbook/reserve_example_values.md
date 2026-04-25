@@ -5,7 +5,7 @@
 {let("reserve_transfer_annual_example", budget_base_example * (0.33 - ifThen((pools + hot_tubs) > 0, 0.02, 0) - ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) - ifThen((streets + driveways + parking_lots) > 0, 0.01, 0)))}
 {let("reserve_transfer_monthly_example", reserve_transfer_annual_example / 12)}
 {let("reserve_transfer_monthly_per_home_example", reserve_transfer_monthly_example / num_homes)}
-{let("reserve_has_building_component_example", reserve_multi_unit_type_example)}
+{let("reserve_has_building_component_example", reserve_multi_unit_type_example || clubhouses > 0)}
 {let("reserve_has_pavement_component_example", (streets + driveways + parking_lots) > 0)}
 {let("reserve_roofs_basis_example", ifThen(reserve_has_building_component_example, ifThen(reserve_multi_unit_type_example, commafy(reserve_building_count_example) + " residential building envelope(s)", commafy(max(1, ifThen(valueExists(clubhouses), clubhouses, 1))) + " common building envelope(s)"), "Not applicable for this profile"))}
 {let("reserve_siding_basis_example", reserve_roofs_basis_example)}
@@ -21,7 +21,7 @@
 {let("reserve_tennis_replacement_basis_example", reserve_tennis_resurfacing_basis_example)}
 {let("reserve_clubhouse_roof_basis_example", ifThen(clubhouses > 0, commafy(clubhouses) + " " + reserve_clubhouse_term_example + " roof system(s)", "Not applicable for this profile"))}
 {let("reserve_clubhouse_windows_siding_basis_example", ifThen(clubhouses > 0, commafy(clubhouses) + " " + reserve_clubhouse_term_example + " window and siding assembly(ies)", "Not applicable for this profile"))}
-{let("reserve_clubhouse_refurbishment_basis_example", ifThen(clubhouses > 0, commafy(clubhouses) + " clubhouse facility(ies)", "Not applicable for this profile"))}
+{let("reserve_clubhouse_refurbishment_basis_example", ifThen(clubhouses > 0, commafy(clubhouses) + " " + reserve_clubhouse_term_example + " facility(ies)", "Not applicable for this profile"))}
 {let("reserve_fences_gates_basis_example", "Perimeter fencing, pedestrian gates, and vehicle gates")}
 {let("reserve_elevators_basis_example", ifThen(elevators > 0, commafy(elevators) + " elevator system(s)", "Not applicable for this profile"))}
 {let("reserve_laundry_basis_example", ifThen(laundry_rooms > 0, commafy(laundry_rooms) + " laundry room(s)", "Not applicable for this profile"))}

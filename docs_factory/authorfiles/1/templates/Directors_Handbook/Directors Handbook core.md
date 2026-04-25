@@ -687,6 +687,8 @@ Sound financial management is among the most important responsibilities of a Boa
 
 ## Our financial structure
 
+![](images-md/dues-to-operations-and-reserves.jpg){width=60% position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain adjust_frame_ht=18}
+
 Our finances are divided into two distinct pools, each serving a different purpose.
 
 **Operating funds** cover the recurring costs of running the Association: landscaping, utilities, insurance, {ifThen(!hasText(mg_type, "self"), "management fees, ")}administrative expenses, and routine maintenance. Operating funds are replenished each month by the regular assessments collected from members.
@@ -761,6 +763,8 @@ Should we ever acquire additional assets such as carports, private roads, gates,
 | **TOTAL OPERATING** |  |  | **{commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * (0.67 + ifThen((pools + hot_tubs) > 0, 0.02, 0) + ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) + ifThen((streets + driveways + parking_lots) > 0, 0.01, 0))) / 12)}** | **{commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * (0.67 + ifThen((pools + hot_tubs) > 0, 0.02, 0) + ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) + ifThen((streets + driveways + parking_lots) > 0, 0.01, 0)))}** | **{round((0.67 + ifThen((pools + hot_tubs) > 0, 0.02, 0) + ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) + ifThen((streets + driveways + parking_lots) > 0, 0.01, 0)) * 100, 1)}%** |
 | Monthly Reserve Transfer |  |  | **{commafy((ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * (0.33 - ifThen((pools + hot_tubs) > 0, 0.02, 0) - ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) - ifThen((streets + driveways + parking_lots) > 0, 0.01, 0))) / 12)}** | **{commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) * (0.33 - ifThen((pools + hot_tubs) > 0, 0.02, 0) - ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) - ifThen((streets + driveways + parking_lots) > 0, 0.01, 0)))}** | **{round((0.33 - ifThen((pools + hot_tubs) > 0, 0.02, 0) - ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0) - ifThen((streets + driveways + parking_lots) > 0, 0.01, 0)) * 100, 1)}%** |
 | **TOTAL EXPENSES** |  |  | **{commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12) / 12)}** | **{commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12))}** | **100%** |
+
+---
 
 The pie chart below illustrates the approximate percentage distribution across major budget categories for {assn_name}:
 
@@ -859,23 +863,26 @@ ggplot(utils_data, aes(x = 2, y = pct, fill = category)) +
 
 Reserves require more planning — and more discipline — than the operating budget because the needs they address may be years or even decades away. A **reserves study** is the principal planning tool.
 
+The example below is just that — an example not suitable for actual use but useful for illustrating general format.
+
 ### What reserves cover
 
-Reserves are set aside for components with a finite useful life and a replacement or restoration cost high enough to justify dedicated long-term saving: paving, concrete, and walkways; perimeter and common area fencing; exterior painting of common structures; irrigation systems and landscape hardscape; exterior and pathway lighting; mailbox structures; {ifThen(valueExists(pools), "pool/spa equipment, surfaces, and mechanical systems, ")}and any other major component our Association is responsible for maintaining.
+Reserves are set aside for components with a finite useful life and a replacement or restoration cost high enough to justify dedicated long-term saving: paving, concrete, and walkways; perimeter and common area fencing; exterior painting of common structures; irrigation systems and hardscape; exterior and pathway lighting; mailbox structures; {ifThen(valueExists(tennis_courts), "tennis courts and surfaces; ")}{ifThen(valueExists(laundry_rooms), "laundry rooms; ")}{ifThen(valueExists(pools), "pool/spa equipment, surfaces, and mechanical systems, ")}and any other major component our Association is responsible for maintaining.
 
+![What Reserves Cover — The Reserves study is extremely important and will profoundly affect the future of your community.](images-md/foresee-reserves.jpg){width=100% position=center cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=italic cap_label_style=plain}
 ### The reserves study
 
-A reserves study is a professional assessment of each major component's current condition, estimated remaining useful life, and projected replacement cost. From these inputs, the study calculates how much the Association should currently have in reserves — expressed as a *percent funded* — and how much should be contributed each year to remain on a fully funded trajectory.
+A reserves study is not something that should be attempted by lay directors as it involves extensive knowledge of engineering, construction, costing, accounting and law. A professional reserve report company is set up to efficiently conduct the study and produce the required report. It should engage qualified professionals to assess each major component's current condition, estimated remaining useful life, and projected replacement cost. From these inputs, the study calculates how much the Association should currently have in reserves — expressed as a *percent funded* — and how much should be contributed each year to remain on a fully funded trajectory.
 
 We should commission a professional reserves study at least every {ifThen(state === "California", "three years, as required by California Civil Code § 5550. A paper (Type II) update may be substituted in intervening years provided a full on-site study was completed within the prior three-year window.", "three to five years, or sooner if significant common-area work has been completed or is anticipated.")} The Treasurer is responsible for ensuring the study is scheduled on time and that its funding recommendations are incorporated into the budget.
 
+### Funding must not be compromised
+
+Whether to fully fund reserves is not an elective or an issue to be voted upon by members. There will always be voices raised against any dues increase and cutting contributions towards reserves may seem an attractive shortcut to quiet dissension. But to do so would be an abrogation of fiduciary duty and bring inevitable deleterious consequences. History is replete with examples, ranging from gradual property value declines and dilapidation to catastrophic structural failures costing  human lives, as a result of directors sacrificing a neighborhood's future for near-term political expedience. Ensure reserve funding is not compromised.
+
 ### Reserve funding summary
 
-The summary below is derived from our profile and allocates the **same annual reserve contribution used in the budget's Reserve Transfer line** across major reserve components suggested by our assets and maintenance responsibilities.
-
-For a **{assn_type}**, that distinction matters. In a condominium, co-op, or mixed-use community, reserve components commonly include residential building exteriors because those elements are part of the Association's maintenance responsibility. In a planned development, residential roofs and siding are usually the owners' responsibility, so the reserve study would ordinarily focus instead on common buildings and common-area infrastructure.
-
-For this profile, the budgeted reserve transfer equals **{commafy(reserve_transfer_annual_example)} annually**, or about **{commafy(reserve_transfer_monthly_example)} per month** total, which is approximately **{commafy(reserve_transfer_monthly_per_home_example)} per home per month**.
+Notice the **annual reserve contribution** calculated in the reserve study report is divided by 12 and transferred to one of the last lines in the budget: **Monthly Reserve Transfer.** In this example, the budgeted reserve transfer equals *{commafy(reserve_transfer_annual_example)} annually*, or about *{commafy(reserve_transfer_monthly_example)} per month* total, which is approximately *{commafy(reserve_transfer_monthly_per_home_example)} per home per month*.
 
 \newpage
 
@@ -908,7 +915,9 @@ For this profile, the budgeted reserve transfer equals **{commafy(reserve_transf
 | **Signage** - {reserve_signage_basis_example} | {reserve_signage_estimated_life_example} | {reserve_signage_remaining_life_example} | {commafy(round(reserve_signage_replacement_cost_example, 0))} | {round(reserve_signage_percent_funded_example, 1)}% | {commafy(reserve_signage_annual_example)} | {round(reserve_signage_pct_example, 1)}% |
 | **Total annual reserve contribution** |  |  |  |  | **{commafy(reserve_transfer_annual_example)}** | **100%** |
 
-This example is **not** a complete reserve study and it is **not** limited to one or two components such as roofs or siding. It is simply a short funding summary showing how a professional study's annual contribution might be distributed across the kinds of assets our Association is actually responsible to maintain. A real study should include all major reserve components, current condition data, and current replacement pricing.
+---
+
+This example is *not* a complete reserve study but rather a short example. A real study should include all major reserve components, current condition data, and current replacement pricing.
 
 A fully funded reserves position means the Association has accumulated, at this moment, the proportionate share of the total lifetime cost of each component based on how much of its useful life has already elapsed. Most associations are not at 100% funded — a position above 70% is generally considered healthy. Below 50% is a warning sign deserving immediate Board attention and a written plan to improve the funding trajectory.
 
@@ -916,9 +925,110 @@ A fully funded reserves position means the Association has accumulated, at this 
 
 ### Special assessments
 
-When reserves are underfunded and a major repair cannot be deferred, the Board may be forced to levy a **special assessment** — a one-time charge against all members over and above regular assessments. Special assessments are among the most unpopular actions a Board can take and are almost always a consequence of years of inadequate reserve funding. Keeping reserves properly funded is the most effective way to ensure we never need one.
+When reserves are underfunded and a major repair cannot be deferred, the Board may be forced to levy a *special assessment* — a one-time charge against all members over and above regular assessments. Special assessments are among the most unpopular actions a Board can take and are almost always a consequence of years of inadequate reserve funding. Keeping reserves properly funded is the most effective way to ensure we never need one.
 
 {ifThen(state === "California", "Under California Civil Code § 5605, a special assessment exceeding 5% of the current fiscal year's budgeted gross expenses requires *member approval by majority vote* before it may be levied. Consult our attorney before proceeding with any special assessment.")}
+
+\newpage
+
+## Reading financial statements
+
+The two most important monthly financial statements for directors are the **Income Statement** and the **Balance Sheet**. Read them together, in this order:
+
+* **Income Statement first** — Shows what happened during a period (usually month-to-date and year-to-date): income collected, expenses incurred, reserve transfers, and operating surplus/deficit.
+* **Balance Sheet second** — Shows where we stand at a point in time: cash, receivables, payables, reserve cash, and fund balances.
+* **Budget comparison alongside both** — The Board should always compare actual results to budget and identify any trend that repeats for more than one month.
+
+Account numbers differ by accounting system, but the examples below use common HOA-style ranges so directors can quickly relate statement lines to ledger accounts.
+
+\newpage
+
+### How to read an income statement
+
+Start at total income, compare it to operating expenses, then confirm reserve transfer was made. The key checkpoint is whether the period ended with a small planned surplus, breakeven, or an unexpected deficit requiring follow-up.
+
+Use this quick sequence each month:
+
+* Confirm assessments collected are in line with budget.
+* Check whether any expense category is running ahead of budget year-to-date.
+* Verify reserve transfer was made exactly as budgeted.
+* Confirm any deficit has a documented recovery plan.
+
+---
+
+![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
+
+Example Monthly Income Statement for {assn_name}{style align=center size=1.2em weight=bold}
+
+| Acct # | Income Statement Line | Monthly Actual | YTD Actual ({stmt_ytd_months_example} mos) | Annual Budget |
+| ---: | ---- | ---: | ---: | ---: |
+| 4000 | Assessment income | {commafy(round(stmt_assessment_income_monthly_example, 0))} | {commafy(round(stmt_assessment_income_ytd_example, 0))} | {commafy(round(stmt_assessment_income_annual_budget, 0))} |
+| 4900 | Other income (interest, late fees, etc.) | {commafy(round(stmt_other_income_monthly_example, 0))} | {commafy(round(stmt_other_income_ytd_example, 0))} | {commafy(round(stmt_other_income_annual_budget, 0))} |
+|  | **Total income** | **{commafy(round(stmt_total_income_monthly_example, 0))}** | **{commafy(round(stmt_total_income_ytd_example, 0))}** | **{commafy(round(stmt_total_income_annual_budget, 0))}** |
+| 5000-7999 | Operating expenses | ({commafy(round(stmt_operating_expense_monthly_example, 0))}) | ({commafy(round(stmt_operating_expense_ytd_example, 0))}) | ({commafy(round(stmt_operating_expense_annual_budget, 0))}) |
+|  | **Net operating surplus (deficit)** | **{commafy(round(stmt_net_operating_monthly_example, 0))}** | **{commafy(round(stmt_net_operating_ytd_example, 0))}** | **{commafy(round(stmt_net_operating_annual_budget, 0))}** |
+| 9000 | Reserve transfer | ({commafy(round(stmt_reserve_transfer_monthly_example, 0))}) | ({commafy(round(stmt_reserve_transfer_ytd_example, 0))}) | ({commafy(round(reserve_transfer_annual_example, 0))}) |
+|  | **Net after reserve transfer** | **{commafy(round(stmt_net_after_reserves_monthly_example, 0))}** | **{commafy(round(stmt_net_after_reserves_ytd_example, 0))}** | **{commafy(round(stmt_net_after_reserves_annual_budget, 0))}** |
+
+<br>
+
+Interpretation: a negative **net after reserve transfer** means operations or collections should be reviewed promptly. A modest positive amount is acceptable when consistent with budget assumptions.
+
+Income statement red-flag checklist:
+
+* Assessment income below budget for two consecutive months.
+* Operating expenses over budget by more than 10% year-to-date.
+* Reserve transfer missed or partially funded.
+* Repeated operating deficits without a Board-approved correction plan.
+
+\newpage
+
+### How to read a balance sheet
+
+The Balance Sheet is a snapshot. Confirm this equation always holds:
+
+**Assets = Liabilities + Equity (Fund Balances)**
+
+Then focus on whether reserve cash is being protected, whether receivables are rising, and whether payables are being kept current.
+
+Directors should also check whether operating cash is adequate for near-term bills and whether delinquency trends are improving or worsening.
+
+---
+
+![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
+
+Example Balance Sheet Snapshot for {assn_name}{style align=center size=1.2em weight=bold}
+
+| Acct # | Balance Sheet Line | Amount |
+| ---: | ---- | ---: |
+|  | **Assets** |  |
+| 1010 | Operating cash | {commafy(round(bs_operating_cash_example, 0))} |
+| 1110 | Reserve cash | {commafy(round(bs_reserve_cash_example, 0))} |
+| 1200 | Accounts receivable | {commafy(round(bs_accounts_receivable_example, 0))} |
+| 1300 | Prepaid expenses | {commafy(round(bs_prepaid_expenses_example, 0))} |
+|  | **Total assets** | **{commafy(round(bs_total_assets_example, 0))}** |
+|  | **Liabilities** |  |
+| 2100 | Accounts payable | {commafy(round(bs_accounts_payable_example, 0))} |
+| 2300 | Prepaid assessments | {commafy(round(bs_prepaid_assessments_example, 0))} |
+|  | **Total liabilities** | **{commafy(round(bs_total_liabilities_example, 0))}** |
+|  | **Equity / Fund balances** |  |
+| 3100 | Operating fund balance | {commafy(round(bs_operating_fund_balance_example, 0))} |
+| 3200 | Reserve fund balance | {commafy(round(bs_reserve_fund_balance_example, 0))} |
+|  | **Total equity / fund balances** | **{commafy(round(bs_total_equity_example, 0))}** |
+|  | **Liabilities + equity** | **{commafy(round(bs_total_liabilities_example + bs_total_equity_example, 0))}** |
+
+<br>
+
+Interpretation: rising receivables, declining operating cash, or missed reserve transfers are early warning signs and should be addressed before they become special-assessment issues.
+
+Balance sheet red-flag checklist:
+
+* Operating cash below one month of typical operating expenses.
+* Accounts receivable increasing month-over-month.
+* Accounts payable aging (old unpaid vendor balances).
+* Reserve cash reduced for non-reserve purposes without formal Board action.
+
+\newpage
 
 ## Financial controls
 
