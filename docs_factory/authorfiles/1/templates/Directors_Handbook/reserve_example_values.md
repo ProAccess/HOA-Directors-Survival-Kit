@@ -21,7 +21,7 @@
 {let("reserve_tennis_replacement_basis_example", reserve_tennis_resurfacing_basis_example)}
 {let("reserve_clubhouse_roof_basis_example", ifThen(clubhouses > 0, commafy(clubhouses) + " " + reserve_clubhouse_term_example + " roof system(s)", "Not applicable for this profile"))}
 {let("reserve_clubhouse_windows_siding_basis_example", ifThen(clubhouses > 0, commafy(clubhouses) + " " + reserve_clubhouse_term_example + " window and siding assembly(ies)", "Not applicable for this profile"))}
-{let("reserve_clubhouse_refurbishment_basis_example", ifThen(clubhouses > 0, commafy(clubhouses) + " " + reserve_clubhouse_term_example + " facility(ies)", "Not applicable for this profile"))}
+{let("reserve_clubhouse_refurbishment_basis_example", ifThen(clubhouses > 0, commafy(clubhouses) + " clubhouse facility(ies)", "Not applicable for this profile"))}
 {let("reserve_fences_gates_basis_example", "Perimeter fencing, pedestrian gates, and vehicle gates")}
 {let("reserve_elevators_basis_example", ifThen(elevators > 0, commafy(elevators) + " elevator system(s)", "Not applicable for this profile"))}
 {let("reserve_laundry_basis_example", ifThen(laundry_rooms > 0, commafy(laundry_rooms) + " laundry room(s)", "Not applicable for this profile"))}

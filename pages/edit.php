@@ -44,8 +44,21 @@ if (!isset($imageFormats)) {
             border-left: 1px solid #bbb;
             border-right: 1px solid #bbb;
             border-bottom: none;
-            z-index: 10;
+            z-index: 20;
             position: relative;
+            background: #fff;
+        }
+
+        .editor-toolbar.toolbar-pinned:not(.fullscreen) {
+            position: fixed !important;
+            top: 0;
+            z-index: 1000 !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        .editor-toolbar-spacer {
+            display: none;
+            width: 100%;
         }
 
         .CodeMirror {
@@ -92,8 +105,7 @@ if (!isset($imageFormats)) {
 
         /* Make sure the toolbar stays above the editor */
         .editor-toolbar {
-            position: relative !important;
-            z-index: 10 !important;
+            z-index: 20 !important;
         }
 
         /* Side-by-side styling matches native EasyMDE behavior */
@@ -271,7 +283,37 @@ if (!isset($imageFormats)) {
             border-radius: 3px !important;
         }
 
+        /* Proxy activity navigation buttons in editor toolbar */
+        .toolbar-nav-btn {
+            font-size: 10px !important;
+            font-weight: bold !important;
+            letter-spacing: 0.03em;
+            padding: 2px 5px !important;
+            white-space: nowrap;
+            line-height: 1.8 !important;
+            border-radius: 2px;
+            opacity: 0.8;
+        }
 
+        .toolbar-nav-btn:hover {
+            opacity: 1 !important;
+            background: #fcfcfc !important;
+            border-color: #95a5a6 !important;
+        }
+
+        .normal-mode .toolbar-nav-btn.active-nav {
+            background: #dce8f7 !important;
+            border-color: <?php echo $color_medium_norm; ?> !important;
+            color: <?php echo $color_dark_norm; ?> !important;
+            opacity: 1 !important;
+        }
+
+        .author-mode .toolbar-nav-btn.active-nav {
+            background: #fdefd8 !important;
+            border-color: <?php echo $color_medium_dev; ?> !important;
+            color: <?php echo $color_dark_dev; ?> !important;
+            opacity: 1 !important;
+        }
 
         /* Browser window styles */
 
@@ -1219,6 +1261,8 @@ if (!isset($imageFormats)) {
         // Global flag to track if editor has been initialized
         var editorInitialized = false;
         var compatibilityMethodsAdded = false;
+        var editorToolbarPinListenersAttached = false;
+        var editorToolbarPinAnimationFrame = null;
 
         // Persist editor cursor and scroll position per file
         const EDITOR_VIEW_STATE_PREFIX = 'hoa_editor_view_state:';
@@ -1263,6 +1307,93 @@ if (!isset($imageFormats)) {
                 Logger.debug('restoreEditorViewState failed:', e.message);
                 return false;
             }
+        }
+
+        function resetPinnedEditorToolbar(toolbar) {
+            if (!toolbar) return;
+
+            toolbar.classList.remove('toolbar-pinned');
+            toolbar.style.left = '';
+            toolbar.style.width = '';
+            toolbar.style.top = '';
+
+            if (toolbar._pinSpacer) {
+                toolbar._pinSpacer.style.display = 'none';
+                toolbar._pinSpacer.style.height = '0px';
+            }
+        }
+
+        function updatePinnedEditorToolbar() {
+            editorToolbarPinAnimationFrame = null;
+
+            const toolbar = document.querySelector('#editContainer .editor-toolbar');
+            const editorContainer = document.querySelector('#editContainer .EasyMDEContainer');
+
+            if (!toolbar || !editorContainer || !document.body.contains(toolbar) || !document.body.contains(editorContainer)) {
+                return;
+            }
+
+            if (!toolbar._pinSpacer && toolbar.parentNode) {
+                const spacer = document.createElement('div');
+                spacer.className = 'editor-toolbar-spacer';
+                toolbar.parentNode.insertBefore(spacer, toolbar);
+                toolbar._pinSpacer = spacer;
+            }
+
+            const isFullscreen = toolbar.classList.contains('fullscreen') ||
+                (typeof theEditor !== 'undefined' && theEditor && typeof theEditor.isFullscreenActive === 'function' && theEditor.isFullscreenActive());
+
+            if (isFullscreen) {
+                resetPinnedEditorToolbar(toolbar);
+                return;
+            }
+
+            const topOffset = 0;
+            const containerRect = editorContainer.getBoundingClientRect();
+            const toolbarHeight = toolbar.offsetHeight || 0;
+            const shouldPin = containerRect.width > 0 &&
+                containerRect.top <= topOffset &&
+                containerRect.bottom > topOffset + toolbarHeight;
+
+            if (!shouldPin) {
+                resetPinnedEditorToolbar(toolbar);
+                return;
+            }
+
+            toolbar.classList.add('toolbar-pinned');
+            toolbar.style.left = `${Math.round(containerRect.left)}px`;
+            toolbar.style.width = `${Math.round(containerRect.width)}px`;
+            toolbar.style.top = `${topOffset}px`;
+
+            if (toolbar._pinSpacer) {
+                toolbar._pinSpacer.style.display = 'block';
+                toolbar._pinSpacer.style.height = `${toolbarHeight}px`;
+            }
+        }
+
+        function queuePinnedEditorToolbarUpdate() {
+            if (editorToolbarPinAnimationFrame !== null) {
+                return;
+            }
+
+            editorToolbarPinAnimationFrame = window.requestAnimationFrame(updatePinnedEditorToolbar);
+        }
+
+        function attachPinnedEditorToolbarListeners() {
+            if (editorToolbarPinListenersAttached) {
+                queuePinnedEditorToolbarUpdate();
+                return;
+            }
+
+            window.addEventListener('scroll', queuePinnedEditorToolbarUpdate, {
+                passive: true
+            });
+            window.addEventListener('resize', queuePinnedEditorToolbarUpdate, {
+                passive: true
+            });
+
+            editorToolbarPinListenersAttached = true;
+            queuePinnedEditorToolbarUpdate();
         }
 
         // Add compatibility methods to the theEditor object after it's created
@@ -2769,6 +2900,8 @@ codeMirror.on("change", editorChangeListener);
                         document.body.classList.remove('easymde-fullscreen-active');
                     }
                 });
+
+                queuePinnedEditorToolbarUpdate();
             }
 
             // Monitor for fullscreen changes
@@ -2791,6 +2924,8 @@ codeMirror.on("change", editorChangeListener);
                 setTimeout(updateFileDropdownVisibility, 100);
             }
 
+            attachPinnedEditorToolbarListeners();
+
             // Override the image toolbar button to use our custom handler
             setTimeout(() => {
                 const imageButton = document.querySelector('.editor-toolbar .fa-picture-o');
@@ -2812,10 +2947,11 @@ codeMirror.on("change", editorChangeListener);
                 }
             }, 500);
 
-            // Add variable insertion button if in author mode
+            // Add variable insertion button and proxy nav buttons
             setTimeout(() => {
                 addOrRemoveVariableButton();
-            }, 600);
+                addNavButtonsToToolbar();
+            }, 650);
 
             // Add compatibility methods to the theEditor object
             addEditorCompatibilityMethods();
@@ -2848,6 +2984,8 @@ codeMirror.on("change", editorChangeListener);
             // Our side-by-side-simple.js script handles the layout properly
 
             editorInitialized = true;
+
+            queuePinnedEditorToolbarUpdate();
 
             // Set base path for image preview immediately after editor initialization (all modes)
             setTimeout(() => {
@@ -3026,6 +3164,7 @@ setTimeout(() => {
 
             // Add/remove variable insertion button in editor toolbar for author mode
             addOrRemoveVariableButton();
+            addNavButtonsToToolbar();
 
             // Update file paths for new mode and navigate to appropriate directory
             updatePathsForModeChange();
@@ -3079,23 +3218,20 @@ setTimeout(() => {
 
                 // Remove existing template variable buttons
                 const existingButtons = toolbar.querySelectorAll('.template-variable-button');
-                existingButtons.forEach(button => {
-                    // Also remove adjacent separator if present
-                    const nextSibling = button.nextElementSibling;
-                    if (nextSibling && nextSibling.textContent.trim() === '|') {
-                        nextSibling.remove();
-                    }
-                    button.remove();
-                });
+                existingButtons.forEach(button => button.remove());
 
                 // Only add button if in author mode
                 if (!isAuthorModeEnabled() || !theEditor) {
                     return;
                 }
 
-                    // Find the guide button (last button) to insert our button before it
+                    // Primary anchor: Insert Image button. Place variable button immediately to its right.
+                    const imageIcon = toolbar.querySelector('.fa-picture-o');
+                    const imageButton = imageIcon ? imageIcon.closest('button') :
+                        toolbar.querySelector('button[title*="Image"], button[title*="image"]');
+
+                    // Fallback anchor: Guide button.
                     const guideButton = toolbar.querySelector('[title*="Guide"], [title*="guide"], .fa-question-circle');
-                    const separatorBeforeGuide = guideButton ? guideButton.previousElementSibling : null;
 
                     // Create the template variable button
                     const templateButton = document.createElement('button');
@@ -3103,8 +3239,7 @@ setTimeout(() => {
                     templateButton.type = 'button';
                     templateButton.tabIndex = '-1';
                     templateButton.title = 'Insert Template Variable/Expression (Author Mode)';
-                    // Note: The {} braces are added by CSS ::before pseudo-element
-                    templateButton.innerHTML = '<span class="template-braces-icon" style="font-size: 0.9em; font-weight: bold; position: relative; top: -2px;"></span>';
+                    templateButton.innerHTML = '<span class="template-braces-icon" style="font-size: 0.9em; font-weight: bold; position: relative; top: -2px;">{ }</span>';
 
                     // Add click handler
                     templateButton.addEventListener('click', function(e) {
@@ -3127,29 +3262,101 @@ setTimeout(() => {
                         }
                     });
 
-                    // Insert before the separator and guide button, or append if not found
-                    if (guideButton && separatorBeforeGuide && separatorBeforeGuide.textContent.trim() === '|') {
-                        // A separator already exists before the guide button, just insert our button before it
-                        toolbar.insertBefore(templateButton, separatorBeforeGuide);
+                    // Insert to the right of Insert Image when available.
+                    if (imageButton) {
+                        const nextNode = imageButton.nextSibling;
+                        if (nextNode) {
+                            toolbar.insertBefore(templateButton, nextNode);
+                        } else {
+                            toolbar.appendChild(templateButton);
+                        }
                     } else if (guideButton) {
-                        // No separator before guide button, so insert our button and add a separator
                         toolbar.insertBefore(templateButton, guideButton);
-
-                        // Add separator after our button
-                        const separator = document.createElement('i');
-                        separator.className = 'separator';
-                        separator.textContent = '|';
-                        toolbar.insertBefore(separator, guideButton);
                     } else {
-                        // Fallback: append to end of toolbar
-                        const separator = document.createElement('i');
-                        separator.className = 'separator';
-                        separator.textContent = '|';
-                        toolbar.appendChild(separator);
+                        // Final fallback: append to end of toolbar
                         toolbar.appendChild(templateButton);
                     }
 
             }, 100); // Short delay to ensure toolbar is ready
+        }
+
+        // Add proxy activity navigation buttons to the EasyMDE toolbar.
+        // Normal mode: PROFILE, CREATE, EDIT, PUBLISH
+        // Author mode: PROFILE, EDIT, PUBLISH
+        // EDIT is always highlighted since the toolbar only appears on the Edit tab.
+        function addNavButtonsToToolbar() {
+            setTimeout(() => {
+                const toolbar = document.querySelector('#editContainer .editor-toolbar');
+                if (!toolbar) return;
+
+                // Remove any previously added nav buttons and their separator
+                toolbar.querySelectorAll('.toolbar-nav-btn, .toolbar-nav-separator').forEach(el => el.remove());
+
+                // Find the guide ("?") button
+                const guideButton = toolbar.querySelector('button[title*="Guide"], button[title*="guide"], .fa-question-circle');
+                if (!guideButton) return;
+
+                const authorMode = typeof isAuthorModeEnabled === 'function' && isAuthorModeEnabled();
+
+                const navItems = authorMode
+                    ? [
+                        { label: 'PROFILE', activity: 'profile', title: 'Template Profiles' },
+                        { label: 'EDIT',    activity: 'edit',    title: 'Create Templates'  },
+                        { label: 'PUBLISH', activity: 'publish', title: 'Test & Publish'     }
+                      ]
+                    : [
+                        { label: 'PROFILE', activity: 'profile', title: 'Create Profile'    },
+                        { label: 'CREATE',  activity: 'create',  title: 'Create Document'   },
+                        { label: 'EDIT',    activity: 'edit',    title: 'Edit Documents'     },
+                        { label: 'PUBLISH', activity: 'publish', title: 'Publish Documents'  }
+                      ];
+
+                // Keep exactly one divider before Guide, and place our extra divider before Profile.
+                const beforeGuide = guideButton.previousElementSibling;
+                let rightDivider = null;
+                if (beforeGuide && beforeGuide.textContent.trim() === '|') {
+                    rightDivider = beforeGuide;
+                } else {
+                    rightDivider = document.createElement('i');
+                    rightDivider.className = 'separator toolbar-nav-separator';
+                    rightDivider.textContent = '|';
+                    toolbar.insertBefore(rightDivider, guideButton);
+                }
+
+                // Insert each nav button before the right divider so order is preserved.
+                navItems.forEach(item => {
+                    const btn = document.createElement('button');
+                    btn.className = 'toolbar-nav-btn';
+                    btn.type = 'button';
+                    btn.tabIndex = '-1';
+                    btn.title = item.title;
+                    btn.dataset.activity = item.activity;
+                    btn.textContent = item.label;
+                    btn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        if (typeof activateCollapsible === 'function') {
+                            activateCollapsible(item.activity);
+                        }
+                    });
+                    toolbar.insertBefore(btn, rightDivider);
+                });
+
+                // Add a left divider immediately before Profile.
+                const firstNavButton = toolbar.querySelector('.toolbar-nav-btn');
+                if (firstNavButton) {
+                    const leftDivider = document.createElement('i');
+                    leftDivider.className = 'separator toolbar-nav-separator';
+                    leftDivider.textContent = '|';
+                    toolbar.insertBefore(leftDivider, firstNavButton);
+                }
+
+                // Highlight EDIT — we are always on the edit tab when this toolbar is visible
+                toolbar.querySelectorAll('.toolbar-nav-btn').forEach(btn => {
+                    btn.classList.toggle('active-nav', btn.dataset.activity === 'edit');
+                });
+
+            }, 50); // Runs before variable-button timeout (100 ms) to keep correct visual order
         }
 
         // Function to add or remove the variable insertion button based on author mode
