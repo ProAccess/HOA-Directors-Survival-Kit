@@ -1777,17 +1777,13 @@ function Image(img)
     end
 
     val, par_source =
-        getParam("adjust_frame_ht") -- Latex/PDF imgage wrap height adjust - A text-wrapped Latex/PDF image sometimes will have an extended wrap area at the bottom. In such cases, this provides for an 'adjustment' value to shorten/lengthen wrap area. 
+        getParam("adjust_frame_ht") -- Latex/PDF image wrap height adjust - The optional wrapfigure line-count override.
     adjust_frame_ht = val
     if adjust_frame_ht ~= nil then
-        if type(adjust_frame_ht) ~=
-            integer and
-            (tonumber(
-                adjust_frame_ht) <
-                -99 or
-                tonumber(
-                    adjust_frame_ht) >
-                99) then
+        local parsed_adjust = tonumber(adjust_frame_ht)
+        local is_integer = parsed_adjust ~= nil and parsed_adjust == math.floor(parsed_adjust)
+
+        if not is_integer or parsed_adjust < -99 or parsed_adjust > 99 then
             err_msg =
                 err_msg ..
                     "Bad latex height adjustment value ('" ..
@@ -1795,12 +1791,10 @@ function Image(img)
                         adjust_frame_ht) ..
                     "')" ..
                     par_source ..
-                    ". It should be an integer, e.g., '10'.\n"
+                    ". It should be an integer between -99 and 99, e.g., '10'.\n"
             adjust_frame_ht = nil
         else
-            adjust_frame_ht =
-                tonumber(
-                    adjust_frame_ht)
+            adjust_frame_ht = parsed_adjust
         end
     end
 

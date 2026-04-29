@@ -3473,7 +3473,9 @@ function processYamlTemplateExpressions($yamlContent, $assn_ID)
         error_log("processYamlTemplateExpressions: START - Processing YAML content for assn_ID: $assn_ID");
 
         // Load profile data for expression evaluation
-        session_start();
+        if (session_status() !== PHP_SESSION_ACTIVE) {
+            session_start();
+        }
         $profileData = null;
 
         // Try multiple approaches to get profile data

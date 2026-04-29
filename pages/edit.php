@@ -13456,10 +13456,11 @@ setTimeout(() => {
                     return;
                 }
 
-                // Extract path and file information from selectedFilePathForOpen
+                // Record the actual file loaded into the editor. This matters when
+                // a parent template override is active via _pendingParentFileToLoad.
                 const newCurrentPath = directoryPath;
-                const newCurrentFile = selectedFilePathForOpen.substring(selectedFilePathForOpen.lastIndexOf('/') + 1);
-                const newCurrentPathFile = selectedFilePathForOpen;
+                const newCurrentFile = fileToOpen.substring(fileToOpen.lastIndexOf('/') + 1);
+                const newCurrentPathFile = fileToOpen;
 
                 // Update file state consistently across all storage locations
                 updateFileState(newCurrentPath, newCurrentFile, newCurrentPathFile);
