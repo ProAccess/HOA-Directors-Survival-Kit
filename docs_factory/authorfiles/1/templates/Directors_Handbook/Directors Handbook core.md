@@ -20,7 +20,7 @@ Please keep your Director’s binder in good order and return it to the Presiden
 
 ## Why it’s important that you read this
 
-![](images-md/Kit case 750 transparent.png){width=40% position=float-right cap_text_style=italic adjust_frame_ht=5}
+![](images-md/Kit case 750 transparent.png){width=40% position=float-right cap_text_style=italic}
 
 Every successful business has documented policies, guidelines, rules, and procedures. Without them comes confusion, decline, and failure. Think of this handbook and related documents as your homeowners association *Directors' Survival Kit*.
 
@@ -28,7 +28,7 @@ As with any business, many disciplines are involved in running a community assoc
 
 ## Keeping up with industry developments
 
-![Keeping apprised of developments in the industry via membership in a CID educational organization like this is essential for director fiduciaries.]({edu_org_logo}){position=float-right width=45% cap_text_style=italic adjust_frame_ht=5}
+![Keeping apprised of developments in the industry via membership in a CID educational organization like this is essential for director fiduciaries.]({edu_org_logo}){position=float-right width=45% cap_text_style=italic}
 Educational organizations serving the common interest development industry provide essential support to directors. Membership typically includes articles, seminars, events, and publications on community association management. {ifThen(valueExists(edu_org_abbrev), "Examples include the highly respected " + edu_org_abbrev + " (" + edu_org + "). Your area may have similar organizations.")}
 
 As a fiduciary, you're obligated to exercise informed oversight. These organizations' periodicals help you stay current on accepted practices and new laws affecting homeowners associations. (If you do not start receiving such periodicals soon after joining the Board, ask our {ifThen(!hasText(mg_type, "self"), mg_reference, "Secretary") + " to ensure we remain members and that the organization has contact information for our directors.)"}
@@ -58,8 +58,6 @@ Written by George Markle, [include names of additional contributors from your co
 # Welcome to our Board of Directors
 
 You are about to have a remarkable experience — with opportunities to affect your community in important ways and substantially influence the quality of life at {assn_name}. And you will learn many new things about managing a business, bookkeeping and financial statements, construction, painting, roofing, plumbing, lighting, horticulture, diplomacy, negotiating, dispute resolution, publicity, organizing, delegating, motivating, problem solving, facilitating, …take a breath, there’s more! …regulations, statutes, case law, bits of administrative law relating to common interest developments, local ordinances and how they affect our neighborhood, working with City of {city} officials and, perhaps, other neighborhood associations, projects tracking, planning and management techniques and a host of other areas. It’ll be an adventure you will never forget.
-
-![You may even see politicians in a new light!](images-md/politician.png){width=1.75in position=float-right cap_text_style=italic adjust_frame_ht=10}
 If you've never served in public office before, a Board term will change how you view government at all levels—and how you see politicians.
 
 Serving with other Board members builds deep relationships. You'll share successes and conflicts, victories and defeats—some issues challenging, others trivial or humorous. The best memories and friendships you gain will stay with you for as long as you live at {assn_name}.
@@ -76,9 +74,9 @@ We spend most of our time managing the internal factors: our assets and living e
 
 ### Managing our assets
 
-Our assets include physical assets like {ifThen(valueExists(streets), pluralize(streets, "street") + ", ")} {ifThen(valueExists(streets), " curbs, ") + "sidewalks, "}{conditionalPlural(driveways, 2, "driveway", ", ")}{conditionalPlural(parking_lots, 2, "parking area", ", ")}{ifThen(assn_type !== "Planned Development", "buildings, ")}{conditionalPlural(pools, 2, "pool", ", ")}{conditionalPlural(tennis_courts, 2, "tennis court", ", ")}{conditionalPlural(hot_tubs, 2, "hot tub", ", ")}{conditionalPlural(clubhouses > 0, 2, clubhouse_ref, ", ")}exterior lighting, children’s play equipment, trees and landscaping and other physical assets. Assets also include operating and reserve funds in bank savings and checking accounts and in Certificates of Deposit (CD’s).
+![](images-md/hoa-finances-homes-piggybank.jpg){width=45% position=float-left cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=italic cap_label_style=plain   adjust_frame_ht=-1}
 
-![](images-md/hoa-finances-homes-piggybank.jpg){width=45% position=float-left cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=italic cap_label_style=plain}
+Our assets include physical assets like {ifThen(valueExists(streets), pluralize(streets, "street") + ", ")} {ifThen(valueExists(streets), " curbs, ") + "sidewalks, "}{conditionalPlural(driveways, 2, "driveway", ", ")}{conditionalPlural(parking_lots, 2, "parking area", ", ")}{ifThen(assn_type !== "Planned Development", "buildings, ")}{conditionalPlural(pools, 2, "pool", ", ")}{conditionalPlural(tennis_courts, 2, "tennis court", ", ")}{conditionalPlural(hot_tubs, 2, "hot tub", ", ")}{conditionalPlural(clubhouses > 0, 2, clubhouse_ref, ", ")}exterior lighting, children’s play equipment, trees and landscaping and other physical assets. Assets also include operating and reserve funds in bank savings and checking accounts and in Certificates of Deposit (CD’s).
 
 To help us *keep score* in managing our assets, we use a budget to track income and expenses, assets and liabilities. We develop our budget beginning in {month_budget_start}, and approve and mail it to homeowners in {month_budget_due}. In preparing the budget, we estimate next year’s expenses. We also estimate remaining life for our physical assets and update our projections of their eventual replacement costs. This helps us to determine how much money must be set aside that year for reserves for future repair and replacement. Once we’ve estimated next year’s expenses and contributions to reserves, we can calculate dues.
 
@@ -90,9 +88,9 @@ At meetings we also manage issues relating to our living environment, such as ru
 
 We create and enforce rules to protect members’ interests and rights to quiet enjoyment of their properties. Respect for and protection of each others’ rights is necessary to maintain the pleasantness of our environment, very important in how we perceive the value of our properties.
 
+![Neighborhood events provide numerous benefits!](images-md/neighborhood-picnic.png){position=float-right width=50%}
 Architectural control rules protect us from exterior changes that could harm property values. Our {arc_name} reviews improvement applications and grants approvals. The Board steps in to grant variances on rejected applications or to amend architectural standards.
 
-![Neighborhood events provide numerous benefits!](images-md/neighborhood-picnic.png){position=float-right width=50% adjust_frame_ht=10 close_frame=true}
 Social events—summer picnics, holiday gatherings, and post-Annual Meeting celebrations—create real benefits. Homeowners who know their neighbors feel more invested in the community, leading to fewer conflicts and more cooperation. These gatherings also help identify future Board and committee candidates.
 
 ## Managing external factors
@@ -115,16 +113,15 @@ We're expected to follow accepted business practices and industry standards for 
 
 ### We are not a *neighborhood club*
 
-![HOAs are highly regulated.](images-md/hammer-and-gavel-600.jpg){width=35% position=float-left cap_text_style=italic}
 Our Board is not simply neighbors meeting informally to resolve local issues. A homeowners association is a legal entity. Our decisions are governed by governing documents, {state} statutes, case law, and industry standards—not by casual consensus.
 
 Directors must balance the social reality of being neighbors with the legal duty to enforce rules uniformly. We describe strategies for this challenge below under *The Social Environment*.
 
-### We’re a hybrid of both a *Government* and a *Corporation*
+### We’re a hybrid of both a *Government* and a *Corporation*{keep_with_next=4}
 
 We operate differently than typical businesses.
 
-![We are a hybrid of a corporation and a government.](images-md/Law book collection.png){width=35%  position=float-right  adjust_frame_ht=13 cap_text_style=italic}
+![We are a hybrid of a corporation and a government.](images-md/Law book collection.png){width=45%  position=float-right cap_text_style=italic adjust_frame_ht=-2}
 {ifThen(state === "California", "Although we are a Non-Profit, Mutual-Benefit *Corporation*, it is imperative we understand the legislature intended we be operated as a *mini-government*. A California Appeals Court and the California Supreme Court have determined homeowners associations are *quasi-governments, * like small, democratic, municipal governments with mandated transparency and freedom of speech.\n\nThis is very different from most *businesses* and the legislature provided separate Corporations Code and Civil Code to ensure this difference. For example, some policies frequently employed by businesses that tightly control information to protect the Board’s and organization’s *image* to its stockholders and public would be illegal for us. Should a homeowners association Board impose some such restrictions, it may, in effect, inhibit the valid exercise of the constitutional rights of freedom of speech in connection with a public issue and violate provisions of the Davis Sterling Act mandating openness and transparency. Should the Board make decisions by e-mail or otherwise deliberate on issues without a proper meeting with notice, this too may violate the Open Meeting Act other businesses aren’t subject to.", "Although we are a Non-Profit business, it is imperative we understand we are also a *mini-government*, like a small, democratic, municipal government with mandated transparency and freedom of speech.\n\nThis is very different from most corporations and the legislature has passed laws to ensure this difference. For example, some policies frequently employed by businesses that tightly control information to protect the Board’s and organization’s *image* to its stockholders and public would be illegal for us. Should a homeowners association Board impose some such restrictions, it may, in effect, inhibit the valid exercise of the constitutional rights of freedom of speech in connection with a public issue and violate statutes mandating openness and transparency. Should the Board make decisions by e-mail or otherwise deliberate on issues without a proper meeting with notice, this too may violate transparency laws.")}
 
 Our business/government hybrid manifests a complex environment, making a relationship with an attorney specializing in common interest law particularly important.
@@ -142,7 +139,7 @@ As fiduciaries, we also have a duty to exercise *due diligence* in the conduct o
 
 ### You are obligated to study and investigate to ensure decisions are informed
 
-![](images-md/due-diligence.png){width=50% position=float-left cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
+![](images-md/due-diligence.png){width=50% position=float-left cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain adjust_frame_ht=-2}
 
 Decisions cannot rest on impressions, intuition, or personal values alone. {ifThen(state == "California", "California Corporations Code Section 7231 requires", "Directors must demonstrate")} *due diligence* through reasonable investigation. Failure invites personal liability.
 
@@ -221,8 +218,6 @@ Review {ifThen(valueExists(edu_org_abbrev), edu_org_abbrev + " periodicals for a
 
 ### Prepare
 
-![](images-md/meeting-with-cat.jpg){width=50% position=float-right  adjust_frame_ht=11}
-
 Before each meeting, review materials and research pending issues so you're ready to vote. Contact the President to add topics to the agenda. For important topics, share written analysis with Board members a few days early. This preparation keeps meetings efficient and productive.
 
 ### Attend!
@@ -230,6 +225,8 @@ Before each meeting, review materials and research pending issues so you're read
 Once you’re on the Board, please try to attend all Board meetings. Occasionally you may have to miss one, but missing Board meetings handicaps us, limits your effectiveness, and may preclude a quorum and thus nullify a Board meeting. It isn’t fair to other Board members or to the membership at large.
 
 ### At the meeting
+
+![](images-md/meeting-with-cat.jpg){width=50% position=float-right  adjust_frame_ht=-2}
 
 Keep to the agenda. By law, we cannot act on any matter not placed on the agenda.
 
@@ -274,11 +271,11 @@ These are all important management *assets.* Discard or ignore them at great cos
 - **Preventive Maintenance Plan** — This is a plan, prepared and overseen by our Grounds and Maintenance Committee, for maintaining our common physical assets. This may include preparing an inventory of the major physical components and development of checklists describing maintenance tasks and required attention frequencies, to be used by our maintenance contractors. Periodically, we may engage outside professionals to study our physical assets and to assist in the development of such a plan.
 - **Various forms and letter templates** — These include the set of {arc_name} forms, *Courtesy Reminder* and *Vehicle Violation* notices, the *Request to correct condition*, and various letter and notice templates. Most all of these are available in computer files for easy modification and maintenance. Examples of some of these appear under [*Directors’ Topics*](#directors_topics) toward the back of this section. Although the content of a form or letter template may not *appear* to be particularly important, many were very carefully crafted to include information that we learned was necessary. Some include very subtle, yet important language or information that protects us legally. If you change a letter or form, keep this in mind.
 
-### Our experience resources — valuable institutional knowledge
+### Our experience resources — valuable institutional knowledge{keep_with_next=8}
 
 #### Former Directors
 
-![Former directors, committee members and our manager represent a wealth of institutional knowledge.](images-md/institutional-knowledge-in-vault.jpg){width=50% position=float-right}
+![Former directors, committee members and our manager represent a wealth of institutional knowledge.](images-md/institutional-knowledge-in-vault.jpg){width=50% position=float-right  adjust_frame_ht=-2}
 Former Board and committee members are a valuable, often-overlooked asset. Our Board Advisory Committee charter (in the Committees Handbook) formally draws on their experience. Call on those at meetings with experience in the topic being deliberated.
 
 {ifThen(!hasText(mg_type, "self"), "#### Our " + mg_reference + "\n\nOne of our foremost experience resources is our " + mg_reference + ". A primary reason we contract with a " + mg_ref + " is for the continuity their knowledge provides — Board-to-Board, year after year. Failing to draw upon the experience of a professional whose business is to know how to manage homeowner association affairs, who may have managed the Association longer than anyone has been on the Board, and who has worked through many more issues and solutions in this and other associations than any of our Board members will ever see, is a waste. Ask the opinion of our " + mg_ref + " often.")}
@@ -630,7 +627,7 @@ Sound financial management is among the most important responsibilities of a Boa
 
 ## Our financial structure
 
-![](images-md/dues-to-operations-and-reserves.jpg){width=60% position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain adjust_frame_ht=18}
+![](images-md/dues-to-operations-and-reserves.jpg){width=60% position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain  adjust_frame_ht=-1}
 
 Our finances are divided into two distinct pools, each serving a different purpose.
 
@@ -663,7 +660,7 @@ Should we ever acquire additional assets such as carports, private roads, gates,
 
 \newpage
 
-![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
+![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
 
 {new Date().getFullYear()}-{new Date().getFullYear()+1} Annual Budget{style align=center size=1.2em weight=bold}
 
@@ -829,7 +826,7 @@ Notice the **annual reserve contribution** calculated in the reserve study repor
 
 \newpage
 
-![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
+![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
 
 {new Date().getFullYear()}-{new Date().getFullYear()+1} Reserve Funding Summary{style align=center size=1.2em weight=bold}
 
@@ -897,7 +894,7 @@ Use this quick sequence each month:
 
 ---
 
-![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
+![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
 
 Example Monthly Income Statement for {assn_name}{style align=center size=1.2em weight=bold}
 
@@ -936,7 +933,7 @@ Directors should also check whether operating cash is adequate for near-term bil
 
 ---
 
-![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
+![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
 
 Example Balance Sheet Snapshot for {assn_name}{style align=center size=1.2em weight=bold}
 
@@ -1328,7 +1325,7 @@ ___
 
 ### Annual Meeting & Ballot Announcement
 
-![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=2}\  
+![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
 
 **{formal_name}**{style align=center size=1.2em}
 
@@ -1372,7 +1369,7 @@ ___
 
 \
 
-![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=2}\  
+![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
 
 **Agenda**{style align=center size=1.2em}
 
@@ -1454,7 +1451,7 @@ ___
 
 ### Secret Ballot
 
-![](images-md/Example-sticker-200.png){width=80px position=float-right adjust_frame_ht=3}\  
+![](images-md/Example-sticker-200.png){width=80px position=float-right}\  
 
 **Secret Ballot**{style align=center size=1.2em}
 
@@ -1554,7 +1551,7 @@ ___
 
 \
 
-![](images-md/Example-sticker-200.png){width=80px position=float-right adjust_frame_ht=3}\  
+![](images-md/Example-sticker-200.png){width=80px position=float-right}\  
 
 **Ballots Receipt Log**{style align=center size=1.2em}
 
@@ -1588,7 +1585,7 @@ ___
 
 ### Ballots Tabulation Worksheet{#ballot_tab_worksheet}
 
-![](images-md/Example-sticker-200.png){width=80px position=float-right adjust_frame_ht=3}\  
+![](images-md/Example-sticker-200.png){width=80px position=float-right}\  
 
 **Ballots Tabulation Worksheet**{style align=center size=1.2em}
 
@@ -1861,7 +1858,7 @@ We use this form for all non-vehicle rule violations. It takes an educational ap
 
 \newpage
 
-![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
+![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
 
 **{formal_name}**{style align=center color=accent size=1.2em}
 
@@ -1926,7 +1923,7 @@ We send whichever one of these is appropriate should the previous *Request to co
 
 \newpage
 
-![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
+![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
 
 **{formal_name}**{style align=center color=accent size=1.2em}
 
@@ -1969,7 +1966,7 @@ Board of Directors
 
 \newpage
 
-![](images-md/Example-sticker-200.png){width=80px position=float-right adjust_frame_ht=4}\  
+![](images-md/Example-sticker-200.png){width=80px position=float-right}\  
 
 **{formal_name}**{style align=center color=accent size=1.2em}
 
@@ -2008,7 +2005,7 @@ Our Bylaws may have specific requirements for delivery of this notice. We must e
 
 \newpage
 
-![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right adjust_frame_ht=4}\  
+![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
 
 **{formal_name}**{style align=center color=accent size=1.2em}
 
@@ -2185,21 +2182,15 @@ In your opinion, is your dues schedule adequate to cover your...
 
 Operating and maintenance costs? &nbsp; 
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; Reserves for replacement? &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/checkbox-24.png)
-
-{width=12px .inline-icon} No
+![](images-md/checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; Reserves for replacement? &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/checkbox-24.png){width=12px .inline-icon} No
 
 In your opinion, are the grounds and common area maintained in such condition as to enhance the value of your home?  &nbsp; &nbsp; 
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png)
-
-{width=12px .inline-icon} No
+![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No
 
 Would you favor renewal of their contract at the expiration of its current term?  &nbsp; &nbsp; 
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png)
-
-{width=12px .inline-icon} No
+![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No
 
 In your opinion, what are the strongest points of the Management Company?  
 <br><br>

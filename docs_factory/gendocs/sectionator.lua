@@ -839,8 +839,7 @@ function Header(hdg)
 
         -- *************************************************************************
         -- Latex/PDF documents prep
-    elseif (numbering and
-        FORMAT:match "latex") then -- For Latex/PDF documents
+    elseif FORMAT:match "latex" then -- For Latex/PDF documents
         if string.find(label_sep2,
             "%-%-%-") then -- Look for three consecutive hyphens
             label_sep2 =
@@ -872,6 +871,12 @@ function Header(hdg)
             emsg = ""
         end
 
+        local hdg_text_ltx =
+            string.gsub(
+                hdg_text,
+                "&",
+                "\\&")
+
         hdg_txt =
             string.gsub(
                 hdg_label_ltx_style,
@@ -879,22 +884,39 @@ function Header(hdg)
                 hdg_lbl .. hdg_nm ..
                     label_sep1) ..
                 label_sep2 ..
-                hdg_text -- Include any style attributes
+                hdg_text_ltx -- Include any style attributes
         if hdg.level > 0 then -- Cannot be title
-            results = -- emsg .. set_numbering .. "\\needspace{" .. keep_with_next ..
-           
+            local keep_lines =
+                tonumber(keep_with_next) or
+                tonumber(hdg_params["keep_with_next"][default_i]) or
+                4
+            -- Reserve exactly the requested body lines plus a small
+            -- heading-height allowance by level (instead of an arbitrary
+            -- blanket buffer).
+            local heading_lines = 1.5
+            if sec_type == "section" then
+                heading_lines = 2.5
+            elseif sec_type == "subsection" then
+                heading_lines = 2.0
+            end
+            local keep_lines_effective =
+                keep_lines + heading_lines
+
+            results =
                 emsg ..
-                    "\\needspace{" ..
-                    keep_with_next ..
-                    "\\baselineskip}{" ..
-                    '\\hypertarget{' ..
+                    "\\Needspace*{" ..
+                    keep_lines_effective ..
+                    "\\baselineskip}\n" ..
+                    "\\hypertarget{" ..
                     hdg.identifier ..
-                    '}{%\n\\' ..
-                    sec_type .. -- '{' .. stringify(hdg.content) .. '}\\label{' .. hdg.identifier ..
-                '{' .. hdg_txt ..
-                    '}\\label{' ..
+                    "}{}\n" ..
+                    "\\" ..
+                    sec_type ..
+                    "{" ..
+                    hdg_txt ..
+                    "}\\label{" ..
                     hdg.identifier ..
-                    '}}' .. "}"
+                    "}"
         end
         results =
             pandoc.RawBlock(

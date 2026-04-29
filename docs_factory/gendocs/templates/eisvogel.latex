@@ -904,10 +904,15 @@ $if(heading-color)$
 $else$
 $if(accent_color)$
 \def\headingcolorhex{$accent_color$}
-% strip leading '#' if present (without requiring xstring)
-\edef\headingcolorhex{\if\headingcolorhex#\expandafter\@gobble\headingcolorhex\else\headingcolorhex\fi}
 $endif$
 $endif$
+% Normalize possible forms: "\#5cac34" or "#5cac34" -> "5cac34"
+\IfFileExists{xstring.sty}{%
+  \StrSubstitute{\headingcolorhex}{\#}{}[\headingcolorhex]%
+}{%
+  % Fallback: strip plain leading '#'
+  \edef\headingcolorhex{\if\headingcolorhex#\expandafter\@gobble\headingcolorhex\else\headingcolorhex\fi}%
+}
 \definecolor{headingcolor}{HTML}{\headingcolorhex}
 \colorlet{headingcolor}{headingcolor}
 \makeatother

@@ -1199,11 +1199,13 @@ function Image(img)
     end
     local parStr =
         tostring(img.attributes)
-    log_info("handling: " .. tostring(src))
+    log_info("handling: " ..
+                 tostring(src))
     -- print("\nFor image " .. src) -- New line
 
     if not src or src == "" then
-        log_info("empty image src; skipping custom handling")
+        log_info(
+            "empty image src; skipping custom handling")
         return img
     end
 
@@ -1777,13 +1779,21 @@ function Image(img)
     end
 
     val, par_source =
-        getParam("adjust_frame_ht") -- Latex/PDF image wrap height adjust - The optional wrapfigure line-count override.
+        getParam("adjust_frame_ht") -- Latex/PDF image wrap height adjust - Relative delta applied to computed wrap line count (e.g., -2, +1).
     adjust_frame_ht = val
     if adjust_frame_ht ~= nil then
-        local parsed_adjust = tonumber(adjust_frame_ht)
-        local is_integer = parsed_adjust ~= nil and parsed_adjust == math.floor(parsed_adjust)
+        local parsed_adjust =
+            tonumber(
+                adjust_frame_ht)
+        local is_integer =
+            parsed_adjust ~= nil and
+                parsed_adjust ==
+                math.floor(
+                    parsed_adjust)
 
-        if not is_integer or parsed_adjust < -99 or parsed_adjust > 99 then
+        if not is_integer or
+            parsed_adjust < -99 or
+            parsed_adjust > 99 then
             err_msg =
                 err_msg ..
                     "Bad latex height adjustment value ('" ..
@@ -1791,10 +1801,11 @@ function Image(img)
                         adjust_frame_ht) ..
                     "')" ..
                     par_source ..
-                    ". It should be an integer between -99 and 99, e.g., '10'.\n"
+                    ". It should be an integer between -99 and 99, e.g., '-2' or '+1'.\n"
             adjust_frame_ht = nil
         else
-            adjust_frame_ht = parsed_adjust
+            adjust_frame_ht =
+                parsed_adjust
         end
     end
 
@@ -2291,10 +2302,36 @@ function Image(img)
             src =
                 "./images-md/Cannot use GIF for pdf.png"
         end
-        if adjust_frame_ht ~= nil then -- If wrap lines adjustment specified
-            ltx_adjust_lns = "[" ..
-                                 adjust_frame_ht ..
-                                 "]" -- Compose code for it
+        -- Compute baseline wrap lines from estimated rendered height.
+        -- Then apply adjust_frame_ht as a relative delta.
+        -- Baseline is now used even when adjust_frame_ht is omitted so most
+        -- floated images should be acceptable without manual tweaking.
+        local wrap_base_lns = nil
+        if float and width_in and img_ratio and width_in > 0 and img_ratio > 0 then
+            local img_h_in = width_in * img_ratio
+            local line_h_in = 0.22 -- Calibrated wrapped-text baseline height in inches
+            local cap_h_in = 0
+
+            if #cap_text > 0 and cap_width_in and cap_width_in > 0 then
+                local chars_per_in = 18 -- Calibrated caption density estimate
+                local cap_lines = math.max(1,
+                    math.ceil(#cap_text / math.max(1, cap_width_in * chars_per_in)))
+                local cap_line_h_in = 0.22
+                cap_h_in = (cap_lines * cap_line_h_in) + cap_space + 0.04
+            end
+
+            local total_h_in = img_h_in + cap_h_in + 0.06
+            wrap_base_lns = math.max(1, math.ceil(total_h_in / line_h_in))
+        end
+
+        if wrap_base_lns ~= nil then
+            local delta = adjust_frame_ht or 0
+            local adjusted_lines = wrap_base_lns + delta
+            adjusted_lines = math.max(1, adjusted_lines)
+            ltx_adjust_lns = "[" .. adjusted_lines .. "]"
+        elseif adjust_frame_ht ~= nil then
+            -- Fallback if baseline could not be estimated
+            ltx_adjust_lns = "[" .. adjust_frame_ht .. "]"
         else
             ltx_adjust_lns = ""
         end
@@ -3458,9 +3495,13 @@ function GetImageWidthHeight(file)
         "%%20", " ") -- Remove any excaped spaces
     local fileinfo = type(file)
     if type(file) == "string" then
-        log_info("opening: " .. tostring(file))
-        local fh = io.open(file, "rb")
-        assert(fh, "Missing image file: " .. tostring(file))
+        log_info("opening: " ..
+                     tostring(file))
+        local fh =
+            io.open(file, "rb")
+        assert(fh,
+            "Missing image file: " ..
+                tostring(file))
         file = fh
     else
         fileinfo = file:seek("cur")

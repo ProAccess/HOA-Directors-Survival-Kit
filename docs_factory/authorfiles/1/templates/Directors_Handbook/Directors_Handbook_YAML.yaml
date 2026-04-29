@@ -30,6 +30,10 @@ sectionator:
   hdg_label: Section
   hdg_sep: \_--\_
   hdg_label_size: normal
+  section_hdg_label: Section
+  section_hdg_sep: \_--\_
+  section_hdg_size: normal
+  section_hdg_style: normal
 output:
   html_document:
     pandoc_args:
