@@ -128,7 +128,6 @@ Our business/government hybrid manifests a complex environment, making a relatio
 
 ### You are now a fiduciary
 
-![Stepping into the role of 'Director' means a whole new way of decision-making.](images-md/crossing-fiduciary-bridge.jpg){width=50% position=float-left}
 When we become Board members, we acquire the responsibilities described in {ifThen(state === "California", "California Corporations Code for directors of a non-profit mutual benefit corporation.", state + " Corporations Code for directors.")} This means that we are obligated to duties it imposes as well as those of our {docs_abbrev} and Bylaws and rules and architectural controls—or incur liabilities if we do not. If we’ve been too casual about adherence or enforcement, we may find ourselves on the losing end of a lawsuit—or barred from enforcement through estoppel (by previous neglect of proper enforcement). And if we lose enforcement remedies we are charged with protecting, we could be sued for that too.
 
 If the Board and/or members feel that a rule or a particular provision of our Bylaws or {docs_abbrev} is unfair, not in our members’ interest and not otherwise justified or required by our lenders or city or the law, we can change it. Both our Bylaws and {docs_abbrev} have provisions for amendment. But we do not have the option of non-enforcement, or of inconsistent, arbitrary or capricious enforcement.
@@ -204,6 +203,7 @@ Promote participation actively—during and after your term. Encourage newcomers
 
 ## Preparing to serve
 
+![Stepping into the role of 'Director' means a whole new way of decision-making.](images-md/crossing-fiduciary-bridge.jpg){width=50% position=float-left}
 Although Board composition changes after elections, the Association's business is continuous. New directors should prepare to continue projects started by predecessors. Before taking your seat:
 
 - Attend a few Board meetings to learn current issues and how we operate

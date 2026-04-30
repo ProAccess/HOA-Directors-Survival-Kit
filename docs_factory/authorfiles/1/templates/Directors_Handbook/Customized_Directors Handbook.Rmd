@@ -154,7 +154,7 @@ cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Dire
 ___
 \newpage
 
-### This is a customized draft of Redwood Acres Directors Handbook
+### This is a customized draft of 
 
 Because each community is unique, it is impossible to anticipate every highly specific requirement when developing an intelligent automated document generation system. Although information provided about Redwood Acres enabled substantial customization during the generation process, this material should not be regarded as complete or final. Rather, this is a ***starter*** draft—ready for your volunteer association members to review and then further refine for your association. Your Board may wish to designate an editor to make such changes.
 
@@ -294,7 +294,6 @@ Our business/government hybrid manifests a complex environment, making a relatio
 
 ### You are now a fiduciary
 
-![Stepping into the role of 'Director' means a whole new way of decision-making.](images-md/crossing-fiduciary-bridge.jpg){width=50% position=float-left}
 When we become Board members, we acquire the responsibilities described in California Corporations Code for directors of a non-profit mutual benefit corporation. This means that we are obligated to duties it imposes as well as those of our CC&Rs and Bylaws and rules and architectural controls—or incur liabilities if we do not. If we’ve been too casual about adherence or enforcement, we may find ourselves on the losing end of a lawsuit—or barred from enforcement through estoppel (by previous neglect of proper enforcement). And if we lose enforcement remedies we are charged with protecting, we could be sued for that too.
 
 If the Board and/or members feel that a rule or a particular provision of our Bylaws or CC&Rs is unfair, not in our members’ interest and not otherwise justified or required by our lenders or city or the law, we can change it. Both our Bylaws and CC&Rs have provisions for amendment. But we do not have the option of non-enforcement, or of inconsistent, arbitrary or capricious enforcement.
@@ -371,6 +370,7 @@ Promote participation actively—during and after your term. Encourage newcomers
 
 ## Preparing to serve
 
+![Stepping into the role of 'Director' means a whole new way of decision-making.](images-md/crossing-fiduciary-bridge.jpg){width=50% position=float-left}
 Although Board composition changes after elections, the Association's business is continuous. New directors should prepare to continue projects started by predecessors. Before taking your seat:
 
 - Attend a few Board meetings to learn current issues and how we operate

@@ -2307,31 +2307,66 @@ function Image(img)
         -- Baseline is now used even when adjust_frame_ht is omitted so most
         -- floated images should be acceptable without manual tweaking.
         local wrap_base_lns = nil
-        if float and width_in and img_ratio and width_in > 0 and img_ratio > 0 then
-            local img_h_in = width_in * img_ratio
+        if float and width_in and
+            img_ratio and width_in >
+            0 and img_ratio > 0 then
+            local img_h_in =
+                width_in *
+                    img_ratio
             local line_h_in = 0.22 -- Calibrated wrapped-text baseline height in inches
             local cap_h_in = 0
 
-            if #cap_text > 0 and cap_width_in and cap_width_in > 0 then
-                local chars_per_in = 18 -- Calibrated caption density estimate
-                local cap_lines = math.max(1,
-                    math.ceil(#cap_text / math.max(1, cap_width_in * chars_per_in)))
-                local cap_line_h_in = 0.22
-                cap_h_in = (cap_lines * cap_line_h_in) + cap_space + 0.04
+            if #cap_text > 0 and
+                cap_width_in and
+                cap_width_in > 0 then
+                local chars_per_in =
+                    18 -- Calibrated caption density estimate
+                local cap_lines =
+                    math.max(1,
+                        math.ceil(
+                            #cap_text /
+                                math.max(
+                                    1,
+                                    cap_width_in *
+                                        chars_per_in)))
+                local cap_line_h_in =
+                    0.22
+                cap_h_in =
+                    (cap_lines *
+                        cap_line_h_in) +
+                        cap_space +
+                        0.04
             end
 
-            local total_h_in = img_h_in + cap_h_in + 0.06
-            wrap_base_lns = math.max(1, math.ceil(total_h_in / line_h_in))
+            local total_h_in =
+                img_h_in + cap_h_in +
+                    0.06
+            wrap_base_lns =
+                math.max(1,
+                    math.ceil(
+                        total_h_in /
+                            line_h_in))
         end
 
         if wrap_base_lns ~= nil then
-            local delta = adjust_frame_ht or 0
-            local adjusted_lines = wrap_base_lns + delta
-            adjusted_lines = math.max(1, adjusted_lines)
-            ltx_adjust_lns = "[" .. adjusted_lines .. "]"
-        elseif adjust_frame_ht ~= nil then
+            local delta =
+                adjust_frame_ht or
+                    0
+            local adjusted_lines =
+                wrap_base_lns +
+                    delta
+            adjusted_lines =
+                math.max(1,
+                    adjusted_lines)
+            ltx_adjust_lns = "[" ..
+                                 adjusted_lines ..
+                                 "]"
+        elseif adjust_frame_ht ~=
+            nil then
             -- Fallback if baseline could not be estimated
-            ltx_adjust_lns = "[" .. adjust_frame_ht .. "]"
+            ltx_adjust_lns = "[" ..
+                                 adjust_frame_ht ..
+                                 "]"
         else
             ltx_adjust_lns = ""
         end

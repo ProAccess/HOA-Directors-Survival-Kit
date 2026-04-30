@@ -872,10 +872,8 @@ function Header(hdg)
         end
 
         local hdg_text_ltx =
-            string.gsub(
-                hdg_text,
-                "&",
-                "\\&")
+            string.gsub(hdg_text,
+                "&", "\\&")
 
         hdg_txt =
             string.gsub(
@@ -887,36 +885,42 @@ function Header(hdg)
                 hdg_text_ltx -- Include any style attributes
         if hdg.level > 0 then -- Cannot be title
             local keep_lines =
-                tonumber(keep_with_next) or
-                tonumber(hdg_params["keep_with_next"][default_i]) or
-                4
+                tonumber(
+                    keep_with_next) or
+                    tonumber(
+                        hdg_params["keep_with_next"][default_i]) or
+                    4
             -- Reserve exactly the requested body lines plus a small
             -- heading-height allowance by level (instead of an arbitrary
             -- blanket buffer).
-            local heading_lines = 1.5
-            if sec_type == "section" then
+            local heading_lines =
+                1.5
+            if sec_type ==
+                "section" then
                 heading_lines = 2.5
-            elseif sec_type == "subsection" then
+            elseif sec_type ==
+                "subsection" then
                 heading_lines = 2.0
             end
-            local keep_lines_effective =
-                keep_lines + heading_lines
+            local 
+                keep_lines_effective =
+                keep_lines +
+                    heading_lines
 
-            results =
-                emsg ..
-                    "\\Needspace*{" ..
-                    keep_lines_effective ..
-                    "\\baselineskip}\n" ..
-                    "\\hypertarget{" ..
-                    hdg.identifier ..
-                    "}{}\n" ..
-                    "\\" ..
-                    sec_type ..
-                    "{" ..
-                    hdg_txt ..
-                    "}\\label{" ..
-                    hdg.identifier ..
-                    "}"
+            results = emsg ..
+                          "\\Needspace*{" ..
+                          keep_lines_effective ..
+                          "\\baselineskip}\n" ..
+                          "\\hypertarget{" ..
+                          hdg.identifier ..
+                          "}{}\n" ..
+                          "\\" ..
+                          sec_type ..
+                          "{" ..
+                          hdg_txt ..
+                          "}\\label{" ..
+                          hdg.identifier ..
+                          "}"
         end
         results =
             pandoc.RawBlock(
