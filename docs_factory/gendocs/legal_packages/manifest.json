@@ -1,0 +1,98 @@
+{
+  "_comment": "HOA Kit Legal Package Manifest — system base layer. This file documents the topic key taxonomy and supported jurisdictions. See README.md for full authoring guide.",
+
+  "schema_version": "1.0",
+  "layer": "system_base",
+  "annual_review_month": "January",
+  "annual_review_note": "Most US state statutes take effect January 1. Schedule annual review each December to catch changes effective the following January.",
+
+  "topic_categories": {
+    "fiduciary": {
+      "description": "Director fiduciary duties, standard of care, due diligence obligations",
+      "topic_keys": {
+        "standard_of_care":     "Applicable legal standard for director duty of care",
+        "duty_of_loyalty":      "Conflict-of-interest avoidance and self-dealing prohibitions",
+        "due_diligence":        "Investigation and informed-decision requirements",
+        "business_judgment":    "Business judgment rule protection and its limits",
+        "liability_exposure":   "Personal liability risks and D&O insurance context"
+      }
+    },
+    "open_meeting": {
+      "description": "Board meeting transparency, notice, executive session rules",
+      "topic_keys": {
+        "notice_requirement":   "Required advance notice period and delivery method for board meetings",
+        "overview":             "General open meeting law summary for this jurisdiction",
+        "executive_session":    "Permitted topics and procedures for closed executive sessions",
+        "member_participation": "Member rights to attend and speak at open meetings",
+        "minutes_requirement":  "Minutes recording and availability obligations"
+      }
+    },
+    "election": {
+      "description": "Board election procedures, balloting, inspector of elections",
+      "topic_keys": {
+        "timeline":             "Required election notice and preparation timeline",
+        "ballot_requirements":  "Secret ballot, double-envelope, and mail ballot rules",
+        "inspector":            "Inspector of elections role, qualifications, duties",
+        "quorum":               "Quorum thresholds for elections and owner votes",
+        "candidate_eligibility":"Candidate qualification and disqualification rules"
+      }
+    },
+    "enforcement": {
+      "description": "Rule enforcement due process, fines, hearings",
+      "topic_keys": {
+        "due_process":          "Required notice and hearing procedures before imposing fines",
+        "fine_schedule":        "Statutory limits or guidance on fine amounts",
+        "idrs":                 "Internal dispute resolution requirements",
+        "adrs":                 "Alternative dispute resolution requirements before litigation"
+      }
+    },
+    "reserve": {
+      "description": "Reserve funding, studies, and disclosure requirements",
+      "topic_keys": {
+        "study_requirement":    "Mandatory reserve study frequency and scope",
+        "funding_standard":     "Required funding level or percentage",
+        "disclosure":           "Reserve disclosure to members and prospective buyers"
+      }
+    },
+    "disclosure": {
+      "description": "Member and buyer disclosure obligations",
+      "topic_keys": {
+        "annual_disclosure":    "Required annual disclosure package contents and deadline",
+        "resale_disclosure":    "Documents required at time of unit resale",
+        "assessment_disclosure":"Assessment, special assessment, and lien disclosure rules"
+      }
+    },
+    "corp_structure": {
+      "description": "HOA legal entity type, governing document hierarchy, quasi-government status",
+      "topic_keys": {
+        "entity_type":          "Legal entity classification (mutual benefit corp, nonprofit, etc.)",
+        "quasi_government":     "Quasi-government or mini-government legal characterization",
+        "mutual_benefit":       "Mutual benefit corporation specific obligations",
+        "governing_hierarchy":  "Priority order: CC&Rs, Bylaws, Rules, and applicable statutes",
+        "transparency":         "Openness and transparency obligations beyond open meeting law"
+      }
+    },
+    "arc": {
+      "description": "Architectural review committee authority and procedures",
+      "topic_keys": {
+        "approval_authority":   "Statutory basis for architectural approval authority",
+        "decision_timeline":    "Required decision timeframe after submission",
+        "appeal_rights":        "Member appeal rights for denied applications"
+      }
+    }
+  },
+
+  "supported_jurisdictions": {
+    "global/default": "Generic fallback for all jurisdictions — content should apply broadly",
+    "us/default":     "US-wide fallback — content applicable to most US states",
+    "us/ca":          "California — Davis-Stirling Act, Corporations Code §7210 et seq."
+  },
+
+  "jurisdiction_key_mapping": {
+    "_comment": "Maps profile state_abbr values to jurisdiction folder paths. Maintained in LegalPackageResolver::$stateKeyMap in src/LegalPackageResolver.php",
+    "CA": "us/ca",
+    "TX": "us/tx",
+    "_unmapped_us_states": "us/default",
+    "_non_us": "global/default"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "_comment": "Rules metadata for us/ca (California) jurisdiction.",
+  "jurisdiction":     "us/ca",
+  "jurisdiction_label": "California",
+  "version":          "1.0",
+  "effective_date":   "2025-01-01",
+  "last_verified":    "2025-12-01",
+  "next_review_due":  "2026-12-01",
+  "sources": [
+    "California Civil Code §4000 et seq. (Davis-Stirling Common Interest Development Act)",
+    "California Corporations Code §7210 et seq. (Nonprofit Mutual Benefit Corporations)",
+    "California Civil Code §4935 (Executive Sessions)",
+    "California Civil Code §5100 et seq. (Elections)",
+    "California Civil Code §5200 et seq. (Member Record Inspection)",
+    "California Civil Code §5300 et seq. (Annual Disclosures)",
+    "California Civil Code §5850 et seq. (Internal Dispute Resolution)"
+  ],
+  "notes": "California HOAs are governed primarily by the Davis-Stirling Act and Corporations Code. Content here should cite specific code sections. Review CAI-CLAC legislative updates each December for changes effective January 1."
+}

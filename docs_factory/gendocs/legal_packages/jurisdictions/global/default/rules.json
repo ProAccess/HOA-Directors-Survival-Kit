@@ -1,0 +1,14 @@
+{
+  "_comment": "Rules metadata for global/default jurisdiction. This is the ultimate fallback for all jurisdictions. Content here should be jurisdiction-neutral and broadly applicable.",
+  "jurisdiction":     "global/default",
+  "jurisdiction_label": "Generic — all jurisdictions",
+  "version":          "1.0",
+  "effective_date":   "2025-01-01",
+  "last_verified":    "2025-12-01",
+  "next_review_due":  "2026-12-01",
+  "sources": [
+    "Community Associations Institute (CAI) best practices",
+    "General US nonprofit corporate governance principles"
+  ],
+  "notes": "Content in this jurisdiction should be neutral enough to apply in any US state and, where possible, internationally. Avoid citing specific statutes. Use this tier only for universal concepts."
+}

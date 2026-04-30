@@ -1,0 +1,15 @@
+{
+  "_comment": "Rules metadata for us/default jurisdiction. Fallback for all US states without a specific jurisdiction package. Content should apply broadly to most US states.",
+  "jurisdiction":     "us/default",
+  "jurisdiction_label": "United States — general",
+  "version":          "1.0",
+  "effective_date":   "2025-01-01",
+  "last_verified":    "2025-12-01",
+  "next_review_due":  "2026-12-01",
+  "sources": [
+    "Community Associations Institute (CAI) national guidelines",
+    "Uniform Common Interest Ownership Act (UCIOA) where adopted",
+    "General US nonprofit corporate governance"
+  ],
+  "notes": "Content here should be accurate for most US states. Where significant variation exists, the content should note that local statutes may differ and recommend attorney review. State-specific packages override this tier."
+}

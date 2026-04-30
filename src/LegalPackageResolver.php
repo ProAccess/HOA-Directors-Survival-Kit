@@ -1,0 +1,252 @@
+<?php
+
+namespace HOAKit;
+
+/**
+ * LegalPackageResolver
+ *
+ * Resolves jurisdiction-specific legal content (snippets and sections) from a
+ * two-tier package hierarchy:
+ *
+ *   Tier 1 (author layer)  - docs_factory/authorfiles/{user_ID}/templates/legal_packages/
+ *   Tier 2 (system base)   - docs_factory/gendocs/legal_packages/
+ *
+ * Resolution chain for any topic key and jurisdiction (most-specific first):
+ *   author:us/ca  → author:us/default → author:global/default
+ *   → base:us/ca  → base:us/default  → base:global/default → ""
+ *
+ * Content classes (determined by file suffix, not by folder):
+ *   {topic}.snippet.md  - Class A: short inline insert (a sentence to a paragraph)
+ *   {topic}.section.md  - Class B: full section block (multi-paragraph, heading-level content)
+ *
+ * Topic key format: "category/sub_key"
+ *   e.g. "open_meeting/notice_requirement", "corp_structure/quasi_government"
+ *
+ * Snippet/section files may contain HOA Kit template expressions ({variables}, {ifThen(...)}, etc.)
+ * which are evaluated in context at the time the surrounding template is processed.
+ *
+ * Annual review cadence: January 1 (typical US statute effective date).
+ *
+ * @see docs_factory/gendocs/legal_packages/manifest.json  - topic key registry
+ * @see docs_factory/gendocs/legal_packages/jurisdictions/{country}/{region}/rules.json - version metadata
+ */
+class LegalPackageResolver
+{
+    /** @var string Absolute path to author-owned legal packages (highest priority) */
+    private string $authorLayerBase;
+
+    /** @var string Absolute path to system-maintained legal packages (fallback) */
+    private string $systemLayerBase;
+
+    /**
+     * Maps profile state_abbr values to jurisdiction path segments.
+     * Format: 'STATE_ABBR' => 'country/region'
+     * Add new jurisdictions here as templates are developed for them.
+     */
+    private static array $stateKeyMap = [
+        // United States
+        'AL' => 'us/al', 'AK' => 'us/ak', 'AZ' => 'us/az', 'AR' => 'us/ar',
+        'CA' => 'us/ca', 'CO' => 'us/co', 'CT' => 'us/ct', 'DE' => 'us/de',
+        'FL' => 'us/fl', 'GA' => 'us/ga', 'HI' => 'us/hi', 'ID' => 'us/id',
+        'IL' => 'us/il', 'IN' => 'us/in', 'IA' => 'us/ia', 'KS' => 'us/ks',
+        'KY' => 'us/ky', 'LA' => 'us/la', 'ME' => 'us/me', 'MD' => 'us/md',
+        'MA' => 'us/ma', 'MI' => 'us/mi', 'MN' => 'us/mn', 'MS' => 'us/ms',
+        'MO' => 'us/mo', 'MT' => 'us/mt', 'NE' => 'us/ne', 'NV' => 'us/nv',
+        'NH' => 'us/nh', 'NJ' => 'us/nj', 'NM' => 'us/nm', 'NY' => 'us/ny',
+        'NC' => 'us/nc', 'ND' => 'us/nd', 'OH' => 'us/oh', 'OK' => 'us/ok',
+        'OR' => 'us/or', 'PA' => 'us/pa', 'RI' => 'us/ri', 'SC' => 'us/sc',
+        'SD' => 'us/sd', 'TN' => 'us/tn', 'TX' => 'us/tx', 'UT' => 'us/ut',
+        'VT' => 'us/vt', 'VA' => 'us/va', 'WA' => 'us/wa', 'WV' => 'us/wv',
+        'WI' => 'us/wi', 'WY' => 'us/wy', 'DC' => 'us/dc',
+        // Australia - add region abbreviations as needed
+        'NSW' => 'au/nsw', 'VIC' => 'au/vic', 'QLD' => 'au/qld',
+        'WA_AU' => 'au/wa', 'SA' => 'au/sa', 'TAS' => 'au/tas',
+        // Add additional countries/regions here
+    ];
+
+    /**
+     * @param string $authorLayerBase  Absolute path to author's legal_packages/ directory
+     * @param string $systemLayerBase  Absolute path to system gendocs/legal_packages/ directory
+     */
+    public function __construct(string $authorLayerBase, string $systemLayerBase)
+    {
+        $this->authorLayerBase = rtrim($authorLayerBase, '/');
+        $this->systemLayerBase = rtrim($systemLayerBase, '/');
+    }
+
+    // -------------------------------------------------------------------------
+    // Public API - called by TemplateExpressionHandler registered functions
+    // -------------------------------------------------------------------------
+
+    /**
+     * Resolve and return a snippet (Class A) for the given topic key.
+     *
+     * @param string $topicKey     e.g. "open_meeting/notice_requirement"
+     * @param string $jKey         Jurisdiction key e.g. "us/ca" (from jurisdictionKey())
+     * @param string $fallbackKey  Optional explicit fallback topic key if primary not found
+     * @return string              Resolved markdown content, or "" if not found anywhere
+     */
+    public function snippet(string $topicKey, string $jKey, string $fallbackKey = ''): string
+    {
+        [$content] = $this->resolve($topicKey, '.snippet.md', $jKey);
+        if ($content === null && $fallbackKey !== '') {
+            [$content] = $this->resolve($fallbackKey, '.snippet.md', $jKey);
+        }
+        return $content ?? '';
+    }
+
+    /**
+     * Resolve and return a section (Class B) for the given topic key.
+     *
+     * @param string $topicKey     e.g. "corp_structure/quasi_government"
+     * @param string $jKey         Jurisdiction key e.g. "us/ca"
+     * @param string $fallbackKey  Optional explicit fallback topic key
+     * @return string              Resolved markdown content, or "" if not found anywhere
+     */
+    public function section(string $topicKey, string $jKey, string $fallbackKey = ''): string
+    {
+        [$content] = $this->resolve($topicKey, '.section.md', $jKey);
+        if ($content === null && $fallbackKey !== '') {
+            [$content] = $this->resolve($fallbackKey, '.section.md', $jKey);
+        }
+        return $content ?? '';
+    }
+
+    /**
+     * Return true if any tier has either a snippet or section for this topic+jurisdiction.
+     *
+     * @param string $topicKey  e.g. "open_meeting/executive_session"
+     * @param string $jKey      Jurisdiction key e.g. "us/ca"
+     * @return bool
+     */
+    public function exists(string $topicKey, string $jKey): bool
+    {
+        [$c] = $this->resolve($topicKey, '.snippet.md', $jKey);
+        if ($c !== null) return true;
+        [$c] = $this->resolve($topicKey, '.section.md', $jKey);
+        return $c !== null;
+    }
+
+    /**
+     * Return version/effective-date string for the tier that would serve this topic.
+     * Format: "us.ca v1.0 eff.2025-01-01" or "not found"
+     *
+     * @param string $topicKey  e.g. "open_meeting/notice_requirement"
+     * @param string $jKey      Jurisdiction key e.g. "us/ca"
+     * @return string
+     */
+    public function version(string $topicKey, string $jKey): string
+    {
+        $fallbacks = $this->fallbackChain($jKey);
+        $layers    = [$this->authorLayerBase, $this->systemLayerBase];
+
+        foreach ($layers as $base) {
+            foreach ($fallbacks as $fKey) {
+                $dir = $base . '/jurisdictions/' . $fKey . '/';
+                $cat = dirname($topicKey);
+                $sub = basename($topicKey);
+                $snippetPath = $dir . $cat . '/' . $sub . '.snippet.md';
+                $sectionPath = $dir . $cat . '/' . $sub . '.section.md';
+                if (file_exists($snippetPath) || file_exists($sectionPath)) {
+                    $rulesPath = $dir . 'rules.json';
+                    if (file_exists($rulesPath)) {
+                        $rules = json_decode(file_get_contents($rulesPath), true) ?? [];
+                        $ver   = $rules['version'] ?? '?.?';
+                        $eff   = $rules['effective_date'] ?? '';
+                        $label = str_replace('/', '.', $fKey) . ' v' . $ver;
+                        return $eff ? $label . ' eff.' . $eff : $label;
+                    }
+                    return str_replace('/', '.', $fKey) . ' v?.?';
+                }
+            }
+        }
+        return 'not found';
+    }
+
+    /**
+     * Map a profile state_abbr to a jurisdiction key path segment.
+     * Returns "us/default" for unmapped US states, "global/default" if blank.
+     *
+     * @param string $stateAbbr  Profile state_abbr value e.g. "CA"
+     * @return string            e.g. "us/ca"
+     */
+    public function jurisdictionKey(string $stateAbbr): string
+    {
+        if (empty(trim($stateAbbr))) {
+            return 'global/default';
+        }
+        $upper = strtoupper(trim($stateAbbr));
+        return self::$stateKeyMap[$upper] ?? 'us/default';
+    }
+
+    // -------------------------------------------------------------------------
+    // Internal helpers
+    // -------------------------------------------------------------------------
+
+    /**
+     * Build the ordered fallback chain for a jurisdiction key.
+     * e.g. "us/ca" → ["us/ca", "us/default", "global/default"]
+     */
+    private function fallbackChain(string $jKey): array
+    {
+        $chain  = [$jKey];
+        $parts  = explode('/', $jKey, 2);
+        $country = $parts[0] ?? 'global';
+        $region  = $parts[1] ?? 'default';
+
+        // Add country-level default if not already there
+        if ($region !== 'default') {
+            $chain[] = $country . '/default';
+        }
+        // Always end with global default
+        if (!in_array('global/default', $chain, true)) {
+            $chain[] = 'global/default';
+        }
+        return array_unique($chain);
+    }
+
+    /**
+     * Search both tiers, all fallbacks, for a specific topic+suffix file.
+     * Returns [content, resolvedPath] or [null, null] if not found anywhere.
+     */
+    private function resolve(string $topicKey, string $suffix, string $jKey): array
+    {
+        // Sanitize topic key - prevent directory traversal
+        $topicKey = $this->sanitizeTopicKey($topicKey);
+        if ($topicKey === '') {
+            return [null, null];
+        }
+
+        $fallbacks = $this->fallbackChain($jKey);
+        $layers    = [$this->authorLayerBase, $this->systemLayerBase];
+
+        foreach ($layers as $base) {
+            foreach ($fallbacks as $fKey) {
+                $path = $base . '/jurisdictions/' . $fKey . '/' . $topicKey . $suffix;
+                if (file_exists($path) && is_readable($path)) {
+                    $content = file_get_contents($path);
+                    error_log("⚖️ LegalPackage: resolved '$topicKey$suffix' from: $path");
+                    return [$content !== false ? $content : '', $path];
+                }
+            }
+        }
+        error_log("⚖️ LegalPackage: '$topicKey$suffix' not found for jurisdiction '$jKey'");
+        return [null, null];
+    }
+
+    /**
+     * Sanitize topic key to prevent directory traversal.
+     * Allows: letters, digits, hyphens, underscores, forward slash (single segments only).
+     */
+    private function sanitizeTopicKey(string $key): string
+    {
+        // Allow only safe path characters; block .. and absolute paths
+        $clean = preg_replace('/[^a-zA-Z0-9_\-\/]/', '', $key);
+        // Block traversal attempts
+        if (str_contains($clean, '..') || str_starts_with($clean, '/')) {
+            error_log("⚠️ LegalPackage: unsafe topic key rejected: '$key'");
+            return '';
+        }
+        return $clean;
+    }
+}

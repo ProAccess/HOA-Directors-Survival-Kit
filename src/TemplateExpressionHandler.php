@@ -41,6 +41,7 @@ class TemplateExpressionHandler
     private $availableFunctions = [];
     private $currentTemplateDir = '';
     private $includedFiles = []; // Track files included with includeOnce/requireOnce
+    private ?LegalPackageResolver $legalResolver = null; // Jurisdiction legal content resolver
 
     public function __construct()
     {
@@ -552,7 +553,73 @@ class TemplateExpressionHandler
             }
         );
         $this->availableFunctions[] = 'let';
+        // =====================================================================
+        // Legal package functions — jurisdiction-aware content resolution
+        // Requires setLegalPackageResolver() to be called after construction.
+        // Returns "" gracefully when no resolver is configured (e.g. in tests).
+        // =====================================================================
+
+        // legalSnippet — resolve a Class A snippet for the active jurisdiction
+        $this->expressionLanguage->register(
+            'legalSnippet',
+            function ($topicKey, $fallbackKey = '""') {
+                return sprintf('legalSnippet(%s, %s)', $topicKey, $fallbackKey);
+            },
+            function ($arguments, $topicKey, $fallbackKey = '') {
+                if ($this->legalResolver === null) return '';
+                $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
+                $jKey = $this->legalResolver->jurisdictionKey($stateAbbr);
+                return $this->legalResolver->snippet((string)$topicKey, $jKey, (string)$fallbackKey);
+            }
+        );
+        $this->availableFunctions[] = 'legalSnippet';
+
+        // legalSection — resolve a Class B section for the active jurisdiction
+        $this->expressionLanguage->register(
+            'legalSection',
+            function ($topicKey, $fallbackKey = '""') {
+                return sprintf('legalSection(%s, %s)', $topicKey, $fallbackKey);
+            },
+            function ($arguments, $topicKey, $fallbackKey = '') {
+                if ($this->legalResolver === null) return '';
+                $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
+                $jKey = $this->legalResolver->jurisdictionKey($stateAbbr);
+                return $this->legalResolver->section((string)$topicKey, $jKey, (string)$fallbackKey);
+            }
+        );
+        $this->availableFunctions[] = 'legalSection';
+
+        // legalExists — returns true if any tier has content for this topic+jurisdiction
+        $this->expressionLanguage->register(
+            'legalExists',
+            function ($topicKey) {
+                return sprintf('legalExists(%s)', $topicKey);
+            },
+            function ($arguments, $topicKey) {
+                if ($this->legalResolver === null) return false;
+                $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
+                $jKey = $this->legalResolver->jurisdictionKey($stateAbbr);
+                return $this->legalResolver->exists((string)$topicKey, $jKey);
+            }
+        );
+        $this->availableFunctions[] = 'legalExists';
+
+        // legalVersion — returns version/effective-date string for provenance reporting
+        $this->expressionLanguage->register(
+            'legalVersion',
+            function ($topicKey) {
+                return sprintf('legalVersion(%s)', $topicKey);
+            },
+            function ($arguments, $topicKey) {
+                if ($this->legalResolver === null) return 'no resolver';
+                $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
+                $jKey = $this->legalResolver->jurisdictionKey($stateAbbr);
+                return $this->legalResolver->version((string)$topicKey, $jKey);
+            }
+        );
+        $this->availableFunctions[] = 'legalVersion';
     }
+
 
     /**
      * let() function implementation - stores runtime variables
@@ -571,6 +638,15 @@ class TemplateExpressionHandler
     public function setTemplateDirectory(string $dir): void
     {
         $this->currentTemplateDir = $dir;
+    }
+
+    /**
+     * Attach the legal package resolver used by legalSnippet/legalSection/legalExists/legalVersion.
+     * Must be called after construction, before processTemplate(), when legal optimization is active.
+     */
+    public function setLegalPackageResolver(LegalPackageResolver $resolver): void
+    {
+        $this->legalResolver = $resolver;
     }
 
     /**

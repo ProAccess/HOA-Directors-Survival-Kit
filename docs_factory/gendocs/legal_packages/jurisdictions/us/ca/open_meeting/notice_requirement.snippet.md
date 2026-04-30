@@ -1,0 +1,1 @@
+California Civil Code §4920 requires {assn_name} to provide members with at least four days' advance written notice of any regular board meeting, and at least two days' notice of any special meeting. Notice must include the meeting agenda and may be delivered by mail, email (if the member has consented in writing), or posting in a prominent location within the development.
