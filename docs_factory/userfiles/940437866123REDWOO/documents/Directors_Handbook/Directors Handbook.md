@@ -14,7 +14,7 @@
 ___
 \newpage
 
-### This is a customized draft of 
+### This is a customized draft of Redwood Acres Directors Handbook
 
  Because each community is unique, it is impossible to anticipate certain highly specific requirements when developing an intelligent automated document generation scheme. Although information provided about Redwood Acres enabled substantial customizing in the generation process, this material should not be regarded as complete and in final form. Rather, this is a ***starter*** draft---ready for your volunteer association members to review, then further optimize for your association. Your Board may wish to designate an editor to make such changes.
 
@@ -1232,75 +1232,35 @@ ___
 
 ![](images-md/Example-sticker-200.png){width=80px position=float-right}
 
-Completing our 20 year as an Association closes a busy period for us. Our most significant accomplish ments for 2026 describe what is mostly involved in restructuring a business — and the product reflects the quality time some of our neighbors have given to make it happen.
+> *The section headings and topics below are illustrative examples of what an annual report might cover. Your own report should highlight the areas most relevant to your association's activities and accomplishments for the year.*
 
-#### Our new look
+As we close out our 20th year as an Association, the Board is pleased to share highlights of another active and productive year. Much of the work performed by your Board and committee volunteers happens behind the scenes — this report is an opportunity to make that effort visible and to thank everyone who contributed.
 
-No matter how well run, almost any organization can benefit periodically by taking a fresh look at the way it manages itself. This year we reviewed some management tools developed and used by other associations and compared them with our own. Thanks to the talent we’ve been fortunate to have had on previous Boards and committees, we found our practices and procedures compared quite favorably and were far superior to many. Nonetheless, we were determined to undertake a healthy checkup. The result is some new policies and further improvements in the ways we manage our as sociation.
+#### Governance & Administration
 
-As part of our organizational refurbishment, we’ve crafted a new Directors’ Handbook. It includes an orientation for new Board members, descriptions of directors’ duties, charters for our current commit tees and those we may appoint in the future, management tools, forms and letters, control documents such as our periodic events calendar and activities tracking report, and reference sections for our policies, rules, architectural standards, Bylaws and CC&Rs.
+This year the Board reviewed and updated several key policies and procedures. We adopted new guidelines to ensure that rules creation and modification remain open and transparent, with meaningful opportunity for member participation. Committees were reviewed and rechartered where needed to reflect current priorities, and we made targeted improvements to our governing documents to address gaps and bring provisions in line with current California state law and community practices. These changes help ensure that Redwood Acres continues to be well-governed and equitable for all members.
 
-You may have seen some changes as a result of our efforts. A few of them are described below.
+#### Maintenance & Physical Improvements
 
-We are especially appreciative to Marge Bates who volunteered as chief editor of our Directors’ Handbook. We are also grateful to Gary Kiel for lending his digital expertise to our project and for the time he spent interviewing our committee chairs and revising committee charters.
+The Board addressed a number of maintenance items throughout the year, focusing on the long-term preservation of our common areas and shared assets. [*Describe major projects completed this year, e.g., landscaping, paving, lighting, or amenity repairs.*] Our reserves study remains current, and we are on track to fund planned future repairs and replacements. A draft plan for architectural standards has been completed and will be presented for member review at the upcoming Annual Meeting. 
 
-We have already received healthy returns for our time investment in this project!
+#### Community Programs & Engagement
 
-#### Board Advisory Committee Chartered
+The Board supported a number of programs that benefit the community beyond routine maintenance and administration. [*Describe any social events, neighborhood safety initiatives, sustainability programs, or civic involvement — e.g., community gatherings, a neighborhood watch program, participation in city planning, or a communications initiative.*] We encourage every member to stay informed and look forward to expanding community participation in the coming year.
 
-Each year, a homeowners association loses Board members as their terms expire or as they retire. Losing a valued director after a two year term, perhaps just when making his or her most valuable contributions, is difficult. Last May, we chartered a Board Advisory Committee to which we can appoint outstanding former Board members whose experience we would regret losing to retirement. It provides standing for their continued participation in meetings and on projects, but without the burden of an active directorship. Since our appointments of Jeff Dean, JoAnne Minor and Bill Gossett, this committee proven invaluable.
+#### Volunteer Recognition
 
-#### Volunteers Recognition
+Redwood Acres depends on the time and talent of dedicated volunteers. At this year's Annual Meeting, the Board recognized members who made notable contributions through Board service, committee work, and special projects. Their efforts make a real difference in the quality and stability of our community. If you are interested in contributing, we welcome your participation on the Board or any of our committees.
 
-We very much depend upon volunteers in our organization. At our 2026 Annual Meeting we inaugurated our annual awards program to recognize volunteers who have made notable contributions of time and talent.
+#### Financial Summary
 
-#### Adopted Guidelines for Rules Creation
+Please refer to the attached financial statements for a full accounting of the year's income, expenses, and reserve balances. We closed 2026 in sound financial condition. The 2027 budget, distributed to members in November, reflects the Board's commitment to responsible stewardship and adequate long-term reserves.
 
-In May, we drafted and approved a set of guidelines for Rules Creation and Modification. These guidelines ensure for openness and member participa tion in creating or modifying our rules. Following those guidelines, we drafted, published, held hearings for, and passed a set of rules we feel are fair and should address many of the problems common for a community like ours.
+#### Looking Ahead
 
-#### Amendments to CC&Rs
+*You* are the future of Redwood Acres. Continued member participation — attending meetings, serving on committees, and staying engaged in issues that affect us all — is what makes our community thrive. We encourage every homeowner to get involved and help shape the direction of our association. Please don't hesitate to reach out to any Board member with questions, ideas, or interest in volunteering.
 
-In January we passed much-needed amendments to our Bylaws and CC&Rs. As a result, we have *plugged some loopholes,* eliminated a couple of unfair provisions and brought it more up to date with California state law as well as contemporary life styles:
-
-1. An application for approval by the Architectural Committee now needn’t be mailed to the official address of the Association — one may simply give it directly to the AC chair person or Board President.
-
-2. The provision allowing the chair the power to approve an architectural application has been eliminated. Now, applications will always be acted upon by the Architectural Committee, better ensuring balanced and fair consideration of each application.
-
-3. It is no longer a violation of the CC&Rs for a writer, artist, computer programmer, consultant, or other person whose work is completely unobtrusive — to work at home.
-
-4. We may now appoint non-directors to committees.
-
-5. The loophole allowing residents to park their vehicles in guest parking places has been closed, enabling us to greatly improve our parking situation.
-
-#### Master Plan
-
-Now, our big project is the Master Plan. It includes our architectural standards for exterior improvements and policies relating to our Architectural Review process. A draft has been completed. Once approved, it should help our Architectural Committee in administering prudent controls to protect our property values. 
-
-#### Socials Great Success!
-
-We had two very enjoyable social get-togethers. Our potluck picnic and barbecue this summer and our social following our Annual Meeting were both a lot of fun. Watch for the next one and don’t miss it!
-
-#### Signage
-
-We have placed a number of signs: We have new speed limit and five “Slow — Children At Play” signs. Reports from members of speeding are way down. “Private Property — No Soliciting” signs have been ordered for each of our entrances.
-
-#### Recycling
-
-Recycling is doing very well here. Jeff Dean, Alice Shannon and I have signed up as block captains for Mountain View ’s recycling program. If you would like information about recycling, or need containers for your plastic bottles, glass or cans, contact one of us.
-
-#### City Projects
-
-We’ve participated jointly with neighboring HOAs on projects such as car wash noise abatement, initiating a program addressing disaster preparedness and water conservation, and successfully representing our collective households in the Public Works hearing on closure of the Rosewood Road access to Central Expressway.
-
-#### Newsletter Inaugurated
-
-In April we approved a new charter for our newsletter committee. Since then we’ve used our new format to keep everyone informed of events, significant issues, problems and solutions, notice of meetings, alerts to hazards, and our involvement in City matters. Of course, we are always interested in contributions and involvement with our Newsletter Committee.
-
-#### The Future
-
-*You* are the future of Redwood Acres. Our future depends upon your participation. If we are content to assume others will manage it in our best interest, we may be robbing ourselves. We will always depend upon member participation, upon the initiative of those who will attend Board meetings, serve on committees or the Board, involve themselves directly to ensure we are soundly managed, anticipate and minimize problems, engineer sound solutions, plan our finances, provide good communications with our membership and ensure the continued good health of our investments.
-
-Karen Mason
+[*Board President Name*]
 President
 
 ___

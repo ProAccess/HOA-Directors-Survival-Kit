@@ -34,13 +34,13 @@
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
   </style>
-    <script src="Directors-Handbook_files/header-attrs-2.30/header-attrs.js"></script>
-    <script src="Directors-Handbook_files/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+    <script src="temp_Directors-Handbook_files/header-attrs-2.30/header-attrs.js"></script>
+    <script src="temp_Directors-Handbook_files/jquery-3.6.0/jquery-3.6.0.min.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link href="Directors-Handbook_files/bootstrap-3.3.5/css/bootstrap.min.css" rel="stylesheet" />
-    <script src="Directors-Handbook_files/bootstrap-3.3.5/js/bootstrap.min.js"></script>
-    <script src="Directors-Handbook_files/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
-    <script src="Directors-Handbook_files/bootstrap-3.3.5/shim/respond.min.js"></script>
+    <link href="temp_Directors-Handbook_files/bootstrap-3.3.5/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="temp_Directors-Handbook_files/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+    <script src="temp_Directors-Handbook_files/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+    <script src="temp_Directors-Handbook_files/bootstrap-3.3.5/shim/respond.min.js"></script>
     <style>h1 {font-size: 34px;}
            h1.title {font-size: 38px;}
            h2 {font-size: 30px;}
@@ -50,24 +50,379 @@
            h6 {font-size: 12px;}
            code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
            pre:not([class]) { background-color: white }</style>
-    <script src="Directors-Handbook_files/jqueryui-1.13.2/jquery-ui.min.js"></script>
-    <link href="Directors-Handbook_files/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
-    <script src="Directors-Handbook_files/tocify-1.9.1/jquery.tocify.js"></script>
-    <script src="Directors-Handbook_files/navigation-1.1/tabsets.js"></script>
-    <link href="Directors-Handbook_files/pagedtable-1.1/css/pagedtable.css" rel="stylesheet" />
-    <script src="Directors-Handbook_files/pagedtable-1.1/js/pagedtable.js"></script>
+    <script src="temp_Directors-Handbook_files/jqueryui-1.13.2/jquery-ui.min.js"></script>
+    <link href="temp_Directors-Handbook_files/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+    <script src="temp_Directors-Handbook_files/tocify-1.9.1/jquery.tocify.js"></script>
+    <script src="temp_Directors-Handbook_files/navigation-1.1/tabsets.js"></script>
+    <link href="temp_Directors-Handbook_files/pagedtable-1.1/css/pagedtable.css" rel="stylesheet" />
+    <script src="temp_Directors-Handbook_files/pagedtable-1.1/js/pagedtable.js"></script>
       <link rel="stylesheet" href="css-md/mdstyles.css" />
       <!--[if lt IE 9]>
     <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
   <![endif]-->
-</head>
-<body>
+<style>
+:root {
+  --accent-darkest: #294d17;
+  --accent-darker: #448026;
+  --accent-dark: #5fb336;
+  --accent-medium: #6dcc3d;
+  --accent: #5cac34;
+  --accent-light: #99e673;
+  --accent-lighter: #d2f2c2;
+  --accent-lightest: #eeffe6;
+}
+@charset "UTF-8";
+/* Rev. 11/14/22 George Markle */
+
+body {
+    max-width: 800px;
+    margin: auto;
+    padding: 3em;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    /* font-size: 1.1em;*/
+    font-size: 12pt;
+}
+
+/* Map color=accent tokens to CSS variables when authors use style="color:accent" inline */
+[style*="color:accent"],
+[style*="color: accent"] {
+    color: var(--accent) !important;
+}
+
+[style*="color:accent-darker"],
+[style*="color: accent-darker"] {
+    color: var(--accent-darker) !important;
+}
+
+[style*="color:accent-dark"],
+[style*="color: accent-dark"] {
+    color: var(--accent-dark) !important;
+}
+
+[style*="color:accent-medium"],
+[style*="color: accent-medium"] {
+    color: var(--accent-medium) !important;
+}
+
+[style*="color:accent-light"],
+[style*="color: accent-light"] {
+    color: var(--accent-light) !important;
+}
+
+[style*="color:accent-lighter"],
+[style*="color: accent-lighter"] {
+    color: var(--accent-lighter) !important;
+}
+
+blockquote {
+    font-size: 12pt;
+}
+
+tr {
+    border-bottom: 1px solid #ddd;
+    vertical-align: top;
+    padding: px;
+}
+
+td {
+    padding: 5px 3px;
+}
+
+.li {
+    padding-bottom: .7em;
+}
+
+.title {
+    font-weight: 300;
+    font-size: 2.5rem;
+}
+
+.subtitle {
+    font-weight: 300;
+    font-size: 1.5rem;
+    padding-top: 1.5em;
+    margin: auto;
+}
+
+.toc-section-number {
+    padding-right: .5em;
+}
+
+.header-section-number {
+    padding-right: .2em;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 300;
+    color: var(--accent);
+    padding-top: .2em;
+    /* color:#666; */
+}
+
+h1 {
+    font-weight: 500;
+    /*font-size: 1.85em*/
+    font-size: 1.8em
+}
+
+h2 {
+    font-weight: 400;
+    font-size: 1.6em
+}
+
+h3 {
+    font-weight: 400;
+    font-size: 1.4em
+}
+
+h4 {
+    font-weight: 400;
+    font-size: 1.2em
+}
+
+h5 {
+    font-weight: 400;
+    font-size: 1.0em
+}
+
+.bullet {
+    margin-left: 20px;
+    list-style-type: square;
+    list-style-position: outside;
+    display: list-item;
+}
+
+p.dropcap:first-letter {
+    font-size: 80px;
+    float: left;
+    color: var(--accent);
+    line-height: 68px;
+    padding-top: 0px;
+    padding-right: 4px;
+    font-family: Times, serif, Georgia;
+}
+
+.dropcap-2:first-letter {
+    font-size: 54px;
+    float: left;
+    color: var(--accent);
+    line-height: 49px;
+    padding-top: 0px;
+    padding-right: 3px;
+    font-family: Times, serif, Georgia;
+}
+
+.bgimg-text {
+    /*padding: 50px;*/
+    color: #000;
+    padding: 15px 10px 15px 15px;
+    margin-bottom: 30px;
+    font-size: 24pt;
+    font-weight: 300;
+    margin: auto;
+    width: 60%;
+    border: solid thin;
+    border-color: #606060;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.7);
+    text-shadow: 3px 3px 2px #fff;
+}
+
+.caption {
+    font-size: 0.8em;
+    line-height: 1;
+    padding: 7px;
+}
+
+.jumbotron {
+    padding: 15px 10%;
+}
+
+.device_margin {
+    /* provides extra margin for destops */
+    padding: 2em 10%;
+}
+
+.imgCentered {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Navigation */
+header {
+    width: 100%;
+    background-color: var(--accent);
+}
+
+header h1 {
+    color: #fff;
+    font-size: 2.5em;
+    text-align: center;
+    font-weight: 300;
+    padding: .5em;
+}
+
+.navbar-brand {
+    /* Brings line even with links */
+    padding-bottom: 6px;
+    margin-right: 2em;
+}
+
+.navbar-inverse {
+    background-color: #3069A6;
+    border-color: #080808;
+}
+
+nav {
+    float: none;
+    /*	width: 90%; */
+    width: 100%;
+    /*height: auto; */
+    text-align: center;
+    /*	margin-left: 25px; */
+    margin-left: 0px;
+    margin-right: 25px;
+    margin-bottom: 25px;
+}
+
+.navbar-inverse.navbar-nav>li>a {
+    list-style: none;
+    color: #ddd;
+}
+
+header nav ul {
+    list-style: none;
+    float: none;
+}
+
+nav ul li {
+    /* Navigation menu */
+    float: none;
+    font-size: 18px;
+    text-align: left;
+    margin-right: 25px;
+    /*margin-bottom: -20px; /* Placing graphic in list item causes larger bottom margin*/
+    font-weight: 400;
+    transition: all .3s linear;
+    color: #ddd;
+}
+
+@media(max-width: 550px) {
+
+    /* Up to iPhone 6-plus*/
+    .container header nav {
+        margin-top: 0px;
+        margin-right: 0px;
+        margin-bottom: 0px;
+        margin-left: 0px;
+        width: 100%;
+        float: none;
+        /*display: none;*/
+    }
+
+    nav ul li {
+        margin-top: 0px;
+        margin-right: 0px;
+        margin-bottom: 0px;
+        margin-left: 0px;
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Large mobiles to Small Tablets */
+@media(max-width: 560px) and (max-width: 767px) {}
+
+/* Small Tablets */
+/*@media (min-width: 321px)and (max-width: 767px) { */
+@media(min-width: 415px) and (max-width: 767px) {
+
+    /* from iPhone 6S to tablet */
+    .jumbotron {
+        padding: 2rem 1rem;
+    }
+
+    .device_margin {
+        /* provides extra margin for destops */
+        padding: 2rem 1rem;
+    }
+
+    .bgimg-text {
+        width: auto;
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+}
+
+/* Small Desktops */
+/*@media (min-width: 768px) and (max-width: 1096px) { */
+@media(min-width: 768px) and(max-width: 1199px) {
+    .jumbotron {
+        padding: 3rem 2rem;
+    }
+
+    .device_margin {
+        /* provides extra margin for destops */
+        padding: 3rem 2rem;
+    }
+
+    .bgimg-text {
+        width: 80%;
+        padding: 15px 15px;
+    }
+}
+
+@media print {
+
+    /* Don't display links when print */
+    .bgimg-text {}
+}
+
+/* Enhanced TOC Styling for floating TOC */
+#TOC {
+    font-size: 1.0em !important;
+}
+
+#TOC ul {
+    font-size: 1.0em !important;
+}
+
+#TOC li {
+    font-size: 1.0em !important;
+}
+
+#TOC a {
+    font-size: 1.0em !important;
+}
+
+/* Enhanced hover effects */
+#TOC a:hover {
+    background-color: #f0f0f0 !important;
+    border-radius: 3px !important;
+}
+
+#cover-page { margin: 0; padding: 0; }
+#cover-page img, #cover-page object { display: block; width: 100%; height: auto; margin: 0; padding: 0; }
+@media print { #cover-page { page-break-after: always; } body { margin: 0; } }
+</style></head>
+<body><div style="position: sticky; top: 10px; text-align: left; z-index: 1000; padding: 10px;">
+                            <button onclick="window.close();" style="display: inline-block; text-decoration: none; background-color:#C7DFFC; color: #666; border: 1px solid #999;
+                                padding: 5px 8px; border-radius: 5px; font-size: 0.9em; font-weight: normal; box-shadow: 0 2px 5px rgba(0,0,0,0.2); border: none; cursor: pointer;">
+                                <span style="display: inline-block; margin-right: 5px;"></span>Close Preview
+                            </button>
+                            </div><div id="cover-page"><img src="https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg" alt="Cover" /></div>
     <!-- Title block intentionally removed; cover image renders title/subtitle/author/date -->
     <nav id="TOC" role="doc-toc">
         <ul>
         <li><a href="#absolute-disclaimer"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>ABSOLUTE DISCLAIMER</a>
         <ul>
-        <li><a href="#this-is-a-customized-draft-of"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>This is a customized draft of</a></li>
+        <li><a href="#this-is-a-customized-draft-of-redwood-acres-directors-handbook"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>This is a customized draft of Redwood Acres Directors Handbook</a></li>
         </ul></li>
         <li><a href="#redwood-acres-homeowners-association"><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Redwood Acres Homeowners Association</a>
         <ul>
@@ -189,8 +544,8 @@
     <p><strong>LAWS GOVERNING THE OPERATION OF HOMEOWNERS ASSOCIATIONS VARY FROM STATE TO STATE, ARE SUBJECT TO CHANGE AND CIRCUMSTANCES OF EACH HOMEOWNERS ASSOCIATION ARE UNIQUE. THEREFORE, THIS EXAMPLE DOCUMENT IS NOT INTENDED TO BE USED WITHOUT FURTHER MODIFICATION AND INSPECTION AND REVIEW BY YOUR ASSOCIATION’S ATTORNEY TO ENSURE THAT IT IS APPROPRIATE FOR YOUR ASSOCIATION AND CONSISTENT WITH YOUR GOVERNING DOCUMENTS, THE LAWS OF CALIFORNIA AND OTHER GOVERNMENTAL AUTHORITIES.</strong></p>
     <hr />
     <div style="page-break-after: always;"></div>
-    <div id="this-is-a-customized-draft-of" class="section level3">
-    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>This is a customized draft of</h3>
+    <div id="this-is-a-customized-draft-of-redwood-acres-directors-handbook" class="section level3">
+    <h3><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>This is a customized draft of Redwood Acres Directors Handbook</h3>
     <p>Because each community is unique, it is impossible to anticipate certain highly specific requirements when developing an intelligent automated document generation scheme. Although information provided about Redwood Acres enabled substantial customizing in the generation process, this material should not be regarded as complete and in final form. Rather, this is a <strong><em>starter</em></strong> draft—ready for your volunteer association members to review, then further optimize for your association. Your Board may wish to designate an editor to make such changes.</p>
     <div id="appoint-an-editor" class="section level4">
     <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Appoint an editor</h4>
@@ -1689,66 +2044,32 @@
     <p><br />
     </p>
     <p><div id='fig_25' style='float:right; margin-right:0px; margin-left:auto; padding: 14.4px 0px 14.4px 19.2px ; width:80px; '><img src='images-md/Example-sticker-200.png' width='100%'/></div>
-     Completing our 20 year as an Association closes a busy period for us. Our most significant accomplish ments for 2026 describe what is mostly involved in restructuring a business — and the product reflects the quality time some of our neighbors have given to make it happen.</p>
-    <div id="our-new-look" class="section level4">
-    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Our new look</h4>
-    <p>No matter how well run, almost any organization can benefit periodically by taking a fresh look at the way it manages itself. This year we reviewed some management tools developed and used by other associations and compared them with our own. Thanks to the talent we’ve been fortunate to have had on previous Boards and committees, we found our practices and procedures compared quite favorably and were far superior to many. Nonetheless, we were determined to undertake a healthy checkup. The result is some new policies and further improvements in the ways we manage our as sociation.</p>
-    <p>As part of our organizational refurbishment, we’ve crafted a new Directors’ Handbook. It includes an orientation for new Board members, descriptions of directors’ duties, charters for our current commit tees and those we may appoint in the future, management tools, forms and letters, control documents such as our periodic events calendar and activities tracking report, and reference sections for our policies, rules, architectural standards, Bylaws and CC&amp;Rs.</p>
-    <p>You may have seen some changes as a result of our efforts. A few of them are described below.</p>
-    <p>We are especially appreciative to Marge Bates who volunteered as chief editor of our Directors’ Handbook. We are also grateful to Gary Kiel for lending his digital expertise to our project and for the time he spent interviewing our committee chairs and revising committee charters.</p>
-    <p>We have already received healthy returns for our time investment in this project!</p>
+     &gt; <em>The section headings and topics below are illustrative examples of what an annual report might cover. Your own report should highlight the areas most relevant to your association’s activities and accomplishments for the year.</em></p>
+    <p>As we close out our 20th year as an Association, the Board is pleased to share highlights of another active and productive year. Much of the work performed by your Board and committee volunteers happens behind the scenes — this report is an opportunity to make that effort visible and to thank everyone who contributed.</p>
+    <div id="governance-administration" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Governance & Administration</h4>
+    <p>This year the Board reviewed and updated several key policies and procedures. We adopted new guidelines to ensure that rules creation and modification remain open and transparent, with meaningful opportunity for member participation. Committees were reviewed and rechartered where needed to reflect current priorities, and we made targeted improvements to our governing documents to address gaps and bring provisions in line with current California state law and community practices. These changes help ensure that Redwood Acres continues to be well-governed and equitable for all members.</p>
     </div>
-    <div id="board-advisory-committee-chartered" class="section level4">
-    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Board Advisory Committee Chartered</h4>
-    <p>Each year, a homeowners association loses Board members as their terms expire or as they retire. Losing a valued director after a two year term, perhaps just when making his or her most valuable contributions, is difficult. Last May, we chartered a Board Advisory Committee to which we can appoint outstanding former Board members whose experience we would regret losing to retirement. It provides standing for their continued participation in meetings and on projects, but without the burden of an active directorship. Since our appointments of Jeff Dean, JoAnne Minor and Bill Gossett, this committee proven invaluable.</p>
+    <div id="maintenance-physical-improvements" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Maintenance & Physical Improvements</h4>
+    <p>The Board addressed a number of maintenance items throughout the year, focusing on the long-term preservation of our common areas and shared assets. [<em>Describe major projects completed this year, e.g., landscaping, paving, lighting, or amenity repairs.</em>] Our reserves study remains current, and we are on track to fund planned future repairs and replacements. A draft plan for architectural standards has been completed and will be presented for member review at the upcoming Annual Meeting.</p>
     </div>
-    <div id="volunteers-recognition" class="section level4">
-    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Volunteers Recognition</h4>
-    <p>We very much depend upon volunteers in our organization. At our 2026 Annual Meeting we inaugurated our annual awards program to recognize volunteers who have made notable contributions of time and talent.</p>
+    <div id="community-programs-engagement" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Community Programs & Engagement</h4>
+    <p>The Board supported a number of programs that benefit the community beyond routine maintenance and administration. [<em>Describe any social events, neighborhood safety initiatives, sustainability programs, or civic involvement — e.g., community gatherings, a neighborhood watch program, participation in city planning, or a communications initiative.</em>] We encourage every member to stay informed and look forward to expanding community participation in the coming year.</p>
     </div>
-    <div id="adopted-guidelines-for-rules-creation" class="section level4">
-    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Adopted Guidelines for Rules Creation</h4>
-    <p>In May, we drafted and approved a set of guidelines for Rules Creation and Modification. These guidelines ensure for openness and member participa tion in creating or modifying our rules. Following those guidelines, we drafted, published, held hearings for, and passed a set of rules we feel are fair and should address many of the problems common for a community like ours.</p>
+    <div id="volunteer-recognition" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Volunteer Recognition</h4>
+    <p>Redwood Acres depends on the time and talent of dedicated volunteers. At this year’s Annual Meeting, the Board recognized members who made notable contributions through Board service, committee work, and special projects. Their efforts make a real difference in the quality and stability of our community. If you are interested in contributing, we welcome your participation on the Board or any of our committees.</p>
     </div>
-    <div id="amendments-to-ccrs" class="section level4">
-    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Amendments to CC&Rs</h4>
-    <p>In January we passed much-needed amendments to our Bylaws and CC&amp;Rs. As a result, we have <em>plugged some loopholes,</em> eliminated a couple of unfair provisions and brought it more up to date with California state law as well as contemporary life styles:</p>
-    <ol style="list-style-type: decimal">
-    <li><p>An application for approval by the Architectural Committee now needn’t be mailed to the official address of the Association — one may simply give it directly to the AC chair person or Board President.</p></li>
-    <li><p>The provision allowing the chair the power to approve an architectural application has been eliminated. Now, applications will always be acted upon by the Architectural Committee, better ensuring balanced and fair consideration of each application.</p></li>
-    <li><p>It is no longer a violation of the CC&amp;Rs for a writer, artist, computer programmer, consultant, or other person whose work is completely unobtrusive — to work at home.</p></li>
-    <li><p>We may now appoint non-directors to committees.</p></li>
-    <li><p>The loophole allowing residents to park their vehicles in guest parking places has been closed, enabling us to greatly improve our parking situation.</p></li>
-    </ol>
+    <div id="financial-summary" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Financial Summary</h4>
+    <p>Please refer to the attached financial statements for a full accounting of the year’s income, expenses, and reserve balances. We closed 2026 in sound financial condition. The 2027 budget, distributed to members in November, reflects the Board’s commitment to responsible stewardship and adequate long-term reserves.</p>
     </div>
-    <div id="master-plan" class="section level4">
-    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Master Plan</h4>
-    <p>Now, our big project is the Master Plan. It includes our architectural standards for exterior improvements and policies relating to our Architectural Review process. A draft has been completed. Once approved, it should help our Architectural Committee in administering prudent controls to protect our property values.</p>
-    </div>
-    <div id="socials-great-success" class="section level4">
-    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Socials Great Success!</h4>
-    <p>We had two very enjoyable social get-togethers. Our potluck picnic and barbecue this summer and our social following our Annual Meeting were both a lot of fun. Watch for the next one and don’t miss it!</p>
-    </div>
-    <div id="signage" class="section level4">
-    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Signage</h4>
-    <p>We have placed a number of signs: We have new speed limit and five “Slow — Children At Play” signs. Reports from members of speeding are way down. “Private Property — No Soliciting” signs have been ordered for each of our entrances.</p>
-    </div>
-    <div id="recycling" class="section level4">
-    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Recycling</h4>
-    <p>Recycling is doing very well here. Jeff Dean, Alice Shannon and I have signed up as block captains for Mountain View ’s recycling program. If you would like information about recycling, or need containers for your plastic bottles, glass or cans, contact one of us.</p>
-    </div>
-    <div id="city-projects" class="section level4">
-    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>City Projects</h4>
-    <p>We’ve participated jointly with neighboring HOAs on projects such as car wash noise abatement, initiating a program addressing disaster preparedness and water conservation, and successfully representing our collective households in the Public Works hearing on closure of the Rosewood Road access to Central Expressway.</p>
-    </div>
-    <div id="newsletter-inaugurated" class="section level4">
-    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Newsletter Inaugurated</h4>
-    <p>In April we approved a new charter for our newsletter committee. Since then we’ve used our new format to keep everyone informed of events, significant issues, problems and solutions, notice of meetings, alerts to hazards, and our involvement in City matters. Of course, we are always interested in contributions and involvement with our Newsletter Committee.</p>
-    </div>
-    <div id="the-future" class="section level4">
-    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>The Future</h4>
-    <p><em>You</em> are the future of Redwood Acres. Our future depends upon your participation. If we are content to assume others will manage it in our best interest, we may be robbing ourselves. We will always depend upon member participation, upon the initiative of those who will attend Board meetings, serve on committees or the Board, involve themselves directly to ensure we are soundly managed, anticipate and minimize problems, engineer sound solutions, plan our finances, provide good communications with our membership and ensure the continued good health of our investments.</p>
-    <p>Karen Mason President</p>
+    <div id="looking-ahead" class="section level4">
+    <h4><span style="font-style:normal; font-weight:normal; font-size:1.0em; "></span>Looking Ahead</h4>
+    <p><em>You</em> are the future of Redwood Acres. Continued member participation — attending meetings, serving on committees, and staying engaged in issues that affect us all — is what makes our community thrive. We encourage every homeowner to get involved and help shape the direction of our association. Please don’t hesitate to reach out to any Board member with questions, ideas, or interest in volunteering.</p>
+    <p>[<em>Board President Name</em>] President</p>
     <hr />
     </div>
     </div>
@@ -2329,6 +2650,75 @@
     </div>
     </div>
     </div>
-  </body>
+  
+<script>
+$(document).ready(function() {
+    if ($('#TOC').length > 0) {
+        // Style the existing TOC as a floating element
+        $('#TOC').css({
+            'position': 'fixed',
+            'top': '10px',
+            'left': '10px',
+            'width': '250px',
+            'max-height': '95vh',
+            'overflow-y': 'auto',
+            'background': 'white',
+            'border': '1px solid #ddd',
+            'border-radius': '5px',
+            'padding': '10px',
+            'z-index': '1000',
+            'box-shadow': '0 2px 10px rgba(0,0,0,0.1)',
+            'font-size': '1.0em'
+        });
+        
+        // Style the TOC lists and links
+        $('#TOC ul').css({
+            'list-style': 'none',
+            'margin': '0',
+            'padding': '0',
+            'font-size': '1.0em'
+        });
+        
+        $('#TOC li').css({
+            'margin': '2px 0',
+            'line-height': '1.3',
+            'font-size': '1.0em'
+        });
+        
+        $('#TOC a').css({
+            'display': 'block',
+            'padding': '3px 5px',
+            'text-decoration': 'none',
+            'color': '#333',
+            'border-radius': '3px',
+            'transition': 'background-color 0.2s ease',
+            'font-size': '1.0em'
+        });
+        
+        $('#TOC a:hover').css({
+            'background-color': '#f0f0f0'
+        });
+        
+        // Add hierarchical indentation (15px per level) and bold h1 entries
+        $('#TOC').find('li').each(function(index) {
+            var $this = $(this);
+            var level = $this.parents('ul').length - 1;
+            var leftPadding = Math.max(0, level * 15);
+            $this.find('> a').css('padding-left', leftPadding + 'px');
+            
+            // Make h1 level entries bold
+            if (level === 0) {
+                $this.find('> a').css('font-weight', 'bold');
+            }
+        });
+        
+        // Add margin to body content to make room for the floating TOC
+        $('body').css({
+            'margin-left': '280px',
+            'padding-left': '20px'
+        });
+    }
+});
+</script></body>
 
 </html>

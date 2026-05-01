@@ -154,7 +154,7 @@ cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Dire
 ___
 \newpage
 
-### This is a customized draft of 
+### This is a customized draft of Redwood Acres Directors Handbook
 
 Because each community is unique, it is impossible to anticipate every highly specific requirement when developing an intelligent automated document generation system. Although information provided about Redwood Acres enabled substantial customization during the generation process, this material should not be regarded as complete or final. Rather, this is a ***starter*** draft—ready for your volunteer association members to review and then further refine for your association. Your Board may wish to designate an editor to make such changes.
 
@@ -381,7 +381,7 @@ Although Board composition changes after elections, the Association's business i
 
 Review CAI periodicals for articles on HOA management best practices and new laws. (If you're not receiving them soon after joining, ask our Community Manager.) Attend at least one educational seminar or webinar—these reveal the complexity of HOA management and provide immediately applicable knowledge.
 
-## Board meetings
+## Board meetings{keep_with_next=6}
 
 ### Prepare
 

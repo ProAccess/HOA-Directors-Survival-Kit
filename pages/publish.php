@@ -416,6 +416,7 @@
             fd.append('action', 'getFileList');
             fd.append('assn_ID', assnId);
             fd.append('pathFile', relCoverPath);
+            appendExplicitModeFlags(fd, ctx.isAuthorMode);
             const resp = await fetch(FILE_UTILS_URL, {
                 method: 'POST',
                 credentials: 'same-origin',
@@ -1111,6 +1112,13 @@
         }
     }
     ensureIsAuthorModeFunction();
+
+    function appendExplicitModeFlags(formData, modeOverride = null) {
+        const isAuthor = (modeOverride === null) ? (getCurrentModeForStorage() === 'author') : !!modeOverride;
+        formData.append('isAuthorMode', isAuthor ? 'true' : 'false');
+        formData.append('forceAuthorMode', isAuthor ? 'true' : 'false');
+        return formData;
+    }
 
     function addFormChangeListeners() {
         const formFields = [
@@ -3146,6 +3154,7 @@
             saveFormData.append('assn_ID', assn_ID);
             saveFormData.append('yamlFileRelativePath', activeYamlFileForProps);
             saveFormData.append('yamlContentString', yamlStringToSend);
+            appendExplicitModeFlags(saveFormData);
 
             const updateResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
@@ -3187,6 +3196,7 @@
         formData.append('assn_ID', assn_ID);
         formData.append('action', 'getYamlData');
         formData.append('yamlFileRelativePath', yamlPathToFetch);
+        appendExplicitModeFlags(formData);
 
         // Pass metadata for template creation
         const currentRow = document.querySelector(`#publish_publications_table tbody tr[data-pub-name="${publicationName}"]`);
@@ -3213,6 +3223,7 @@
     async function prepareFileForConversion(pub, propsContainer, assn_ID) {
         const fileDetails = getFileDetails(pub.markdownFile);
         const publicationName = fileDetails.dirName;
+        const authorModeActive = getCurrentModeForStorage() === 'author';
 
         // Always use the shared YAML file for consistency
         const sharedYamlFileForMdSource = `${publicationName}/${publicationName}_YAML.yaml`;
@@ -3225,6 +3236,8 @@
         prepareMdFormData.append('markdownFileRelativePath', pub.markdownFile);
         prepareMdFormData.append('yamlFileRelativePath', sharedYamlFileForMdSource);
         prepareMdFormData.append('outputRmdFileRelativePath', generatedRmdOutputPath);
+        prepareMdFormData.append('isAuthorMode', authorModeActive ? 'true' : 'false');
+        prepareMdFormData.append('forceAuthorMode', authorModeActive ? 'true' : 'false');
 
         const prepareMdResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
             method: 'POST',
@@ -3302,6 +3315,7 @@
                 createFolderFormData.append('assn_ID', assn_ID);
                 createFolderFormData.append('parentDirectory', templateDirectory);
                 createFolderFormData.append('folderName', 'css-md');
+                appendExplicitModeFlags(createFolderFormData);
 
                 const createResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
@@ -3322,6 +3336,7 @@
             copyFormData.append('assn_ID', assn_ID);
             copyFormData.append('resourceType', 'mdstyles.css');
             copyFormData.append('targetFile', templateDirectory + '/css-md/mdstyles.css');
+            appendExplicitModeFlags(copyFormData);
 
             const copyResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
@@ -3416,6 +3431,7 @@
             checkFormData.append('action', 'checkFileExists');
             checkFormData.append('assn_ID', fileOperationID);
             checkFormData.append('filePathRelative', rmdPath);
+            appendExplicitModeFlags(checkFormData, isAuthorMode);
 
             const checkResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
@@ -5906,6 +5922,7 @@
             formData.append('action', 'openFile');
             formData.append('assn_ID', assn_ID);
             formData.append('pathFile', adjustedPath);
+            appendExplicitModeFlags(formData, isAuthorMode);
 
             // Cache-bust to avoid stale template content during Test Publish
             formData.append('cacheBust', Date.now());
@@ -19623,14 +19640,18 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             const authorId = window.HOA_CONFIG?.session?.uid || window.HOA_CONFIG?.session?.authorId || (typeof getAuthorID === 'function' ? getAuthorID() : null) || '1';
             return {
                 assn_ID: authorId,
-                pathFile: safeFolder
+                pathFile: safeFolder,
+                isAuthorMode: true,
+                forceAuthorMode: true
             };
         }
 
         const assnId = (typeof getAssnID === 'function') ? getAssnID() : (fields?.assn_ID?.value || '');
         return {
             assn_ID: assnId,
-            pathFile: safeFolder
+            pathFile: safeFolder,
+            isAuthorMode: false,
+            forceAuthorMode: false
         };
     }
 
@@ -19647,13 +19668,17 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
     async function checkTemplateFileExists(templateFolder, baseFilename, format) {
         const {
             assn_ID,
-            pathFile
+            pathFile,
+            isAuthorMode,
+            forceAuthorMode
         } = getModeAwareFileListParams(templateFolder);
 
         const formData = new FormData();
         formData.append('action', 'getFileList');
         formData.append('assn_ID', assn_ID);
         formData.append('pathFile', pathFile);
+        formData.append('isAuthorMode', isAuthorMode ? 'true' : 'false');
+        formData.append('forceAuthorMode', forceAuthorMode ? 'true' : 'false');
 
         try {
             const response = await fetch('/docs_factory/utilities/file_functions.php', {

@@ -214,7 +214,7 @@ Although Board composition changes after elections, the Association's business i
 
 Review {ifThen(valueExists(edu_org_abbrev), edu_org_abbrev + " periodicals for articles on HOA management best practices and new laws. (If you're not receiving them soon after joining, ask our " + acting_secretary + ".) ", "directors' educational publications. ")}Attend at least one educational seminar or webinar—these reveal the complexity of HOA management and provide immediately applicable knowledge.
 
-## Board meetings
+## Board meetings{keep_with_next=6}
 
 ### Prepare
 

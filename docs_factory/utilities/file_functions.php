@@ -73,6 +73,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $pathFile = $_POST['pathFile'] ?? 'untitled';   // Posted filename includes local path, (to be added to $rel_pages_base_dir)
     $targetPathFile = $_POST['targetPathFile'] ?? ''; // Target path for moving files
 
+    // Keep backend mode aligned with explicit client mode flags for this request.
+    // This prevents accidental fallback to userfiles/documents when Author mode UI is active.
+    $parsePostedBool = function ($value) {
+        if (is_bool($value)) {
+            return $value;
+        }
+        $normalized = strtolower(trim((string)$value));
+        if (in_array($normalized, ['1', 'true', 'yes', 'on'], true)) {
+            return true;
+        }
+        if (in_array($normalized, ['0', 'false', 'no', 'off'], true)) {
+            return false;
+        }
+        return null;
+    };
+
+    $requestedAuthorMode = null;
+    if (array_key_exists('forceAuthorMode', $_POST)) {
+        $requestedAuthorMode = $parsePostedBool($_POST['forceAuthorMode']);
+    } elseif (array_key_exists('isAuthorMode', $_POST)) {
+        $requestedAuthorMode = $parsePostedBool($_POST['isAuthorMode']);
+    }
+
+    if ($requestedAuthorMode !== null) {
+        $_SESSION['is_author_mode'] = $requestedAuthorMode;
+        error_log("file_functions.php: synced session is_author_mode from request flag to " . ($requestedAuthorMode ? 'TRUE' : 'FALSE'));
+    }
+
 
 
     cleanupTempFiles(); // Clean up any temporary files from previous actions
