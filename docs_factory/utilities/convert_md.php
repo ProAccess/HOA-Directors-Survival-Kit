@@ -3,6 +3,12 @@ session_start(); // Start session to access Author mode information
 error_reporting(E_ERROR | E_PARSE); // Suppress notices/warnings that could corrupt JSON
 ini_set('display_errors', 0);
 include_once("../config.php"); // Include globals
+require_once __DIR__ . '/../../vendor/autoload.php';
+require_once __DIR__ . '/../../src/LegalPackageResolver.php';
+require_once __DIR__ . '/../../src/LegalZoneProcessor.php';
+
+use HOAKit\LegalPackageResolver;
+use HOAKit\LegalZoneProcessor;
 
 // Lightweight logging helpers honoring config flags
 function log_debug_msg($msg)
@@ -53,6 +59,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $outputFormatKey = $_POST['format'] ?? null; // e.g., "html5", "pdf", "docx"
     $isProof = isset($_POST['isProof']) && $_POST['isProof'] === 'true'; // Add this line
     $isAuthorMode = isset($_POST['isAuthorMode']) && $_POST['isAuthorMode'] === 'true'; // Author mode flag
+    // Legal optimization flag: default true for normal users; authors can disable via UI checkbox for faster Test Publish
+    $legalOptimization = !isset($_POST['legal_optimization']) || $_POST['legal_optimization'] !== 'false';
     $pubRelativePath = pathinfo($markdownFileRelativePath, PATHINFO_DIRNAME) . "/"; // Relative path to the publication
 
     // Propagate debug/verbose flags to child processes (R Markdown + Lua filters)
@@ -154,6 +162,47 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ]
         ];
         log_verbose_msg("Proof mode - forcing toc_float");
+    }
+
+    // --- Legal Zone Processing (Class C AI zones) ---
+    // Run after YAML parsing so the markdown is fully resolved before AI zone tailoring.
+    // Skipped when legal_optimization is disabled (author fast-test path).
+    if ($legalOptimization && LegalZoneProcessor::hasZones($markdownContent)) {
+        try {
+            $authorIdForZones = $isAuthorMode ? ($_SESSION['author_id'] ?? OUR_AUTHOR_ID) : OUR_AUTHOR_ID;
+            $zoneResolver = new LegalPackageResolver(
+                getAuthorfilesTemplatesPath($authorIdForZones) . 'legal_packages',
+                $path_gendocs_abs . '/legal_packages'
+            );
+            // Derive jurisdiction from profile state_abbr stored in session or request context.
+            // Falls back to 'us/default' if not available — correct for most US associations.
+            $stateAbbr = $_SESSION['state_abbr'] ?? ($_POST['state_abbr'] ?? '');
+            $jKey      = $zoneResolver->jurisdictionKey($stateAbbr);
+
+            $zoneProcessor = new LegalZoneProcessor(
+                $path_gendocs_abs . '/legal_packages/cache',
+                $zoneResolver
+            );
+            $zoneResult    = $zoneProcessor->processZones($markdownContent, $jKey);
+            $markdownContent = $zoneResult['content'];
+
+            if (!empty($zoneResult['report'])) {
+                $response['debug_output'][] = 'Legal zone processing: ' . count($zoneResult['report']) . ' zone(s) processed.';
+                if (!empty($debug)) {
+                    foreach ($zoneResult['report'] as $zr) {
+                        $response['debug_output'][] = "  Zone '{$zr['topic']}' ({$zr['jurisdiction']}): source={$zr['source']}";
+                    }
+                }
+            }
+
+            // Write processed content back to the markdown file so R/pandoc uses the final content.
+            file_put_contents($markdown_path_file, $markdownContent);
+            log_verbose_msg('Legal zone processing complete, updated: ' . $markdown_path_file);
+        } catch (Exception $e) {
+            // Non-fatal: log and continue with unprocessed content
+            error_log('convert_md.php: Legal zone processing error: ' . $e->getMessage());
+            $response['debug_output'][] = 'Legal zone processing skipped due to error: ' . $e->getMessage();
+        }
     }
 
     // --- Resource Management & Environment Setup ---

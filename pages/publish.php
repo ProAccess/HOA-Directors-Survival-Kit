@@ -2633,6 +2633,10 @@
                                 </div>
                             </div>
                             <input type="hidden" class="publish-format-select" value="${publishFormats[0]?.value || 'html'}" />
+                            <div class="author-mode-text" style="margin: 0 0 6px 0; display: flex; align-items: center; gap: 6px;">
+                                <input type="checkbox" id="legalOpt_${templateId}" checked style="cursor: pointer; transform: scale(1.1);">
+                                <label for="legalOpt_${templateId}" style="margin: 0; font-size: 12px; cursor: pointer; color: #555;" title="Uncheck to skip jurisdiction legal optimization for faster test publishing">Legal optimization</label>
+                            </div>
                             <button class="dialog-button button-default" style="padding: 8px; font-size: 13px; width: 100%; box-sizing: border-box; margin: 0 0 8px 0; display: block;" 
                                     onclick="testPublishTemplate('${pubName}', '${rootMdFile}').catch(e => console.error('Error in testPublishTemplate:', e));" 
                                     id="testPublish_${templateId}">
@@ -3438,6 +3442,13 @@
 
             // Add Author mode information for proper path resolution
             convertFormData.append('isAuthorMode', isAuthorMode ? 'true' : 'false');
+
+            // Append legal optimization flag — read from per-template checkbox (author mode only).
+            // Normal-mode users always get legal optimization; the checkbox only affects author Test Publish.
+            const templateRowForLegal = document.querySelector(`tr[data-pub-name]`)?.closest('table')?.querySelector(`tr[data-pub-name] #legalOpt_${rmdPath.split('/')[0].replace(/[^a-zA-Z0-9]/g, '_')}`);
+            const legalOptCheckbox = document.querySelector(`#legalOpt_${(rmdPath.split('/')[0] || '').replace(/[^a-zA-Z0-9]/g, '_')}`);
+            const legalOptEnabled = !isAuthorMode || !legalOptCheckbox || legalOptCheckbox.checked;
+            convertFormData.append('legal_optimization', legalOptEnabled ? 'true' : 'false');
 
             // Enhanced retry logic with intelligent delay scaling
             let attempts = 0;

@@ -6630,6 +6630,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                 Logger.debug('📦 FLATTENED DATA INCLUDES:', Object.keys(flattenedData).filter(k => k.startsWith('mo_') || k.startsWith('month_')));
 
+                // Resolve legal optimization flag: author can disable via per-template checkbox;
+                // normal users always get legal optimization (checkbox does not exist in their UI).
+                const legalOptEl = context?.templateId ? document.getElementById(`legalOpt_${context.templateId}`) : null;
+                const legalOptEnabled = !legalOptEl || legalOptEl.checked;
+                const contextWithLegal = Object.assign({}, context, {
+                    legal_optimization: legalOptEnabled
+                });
+
                 $.ajax({
                     url: symfonyUrl,
                     type: 'POST',
@@ -6639,7 +6647,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         content: `{${expression}}`, // Wrap in braces for processing
                         variables: flattenedData, // Send flattened data
                         runtimeVariables: window._symphonyRuntimeVars || {}, // Send accumulated runtime variables
-                        context: context
+                        context: contextWithLegal
                     },
                     success: function(response) {
                         Logger.debug(`🔍 Symfony Response:`, response);
