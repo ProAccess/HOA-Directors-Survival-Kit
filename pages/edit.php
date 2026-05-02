@@ -24146,6 +24146,7 @@ You can test various expressions:
          Triggered by toolbar ⚖ icon — Author mode + enable_legal_maint only
          ===================================================================== -->
     <div id="legalPkgPanel" aria-hidden="true" role="dialog" aria-label="Jurisdiction Customizations">
+        <div id="lpkgHoverPreview" style="display:none"></div>
         <div id="legalPkgPanelInner">
 
             <!-- Header -->
@@ -24158,6 +24159,11 @@ You can test various expressions:
                             style="background:none;border:none;color:#fff;font-size:1.4em;cursor:pointer;padding:0;line-height:1">&times;</button>
                 </div>
             </div>
+
+            <div id="legalPkgMainArea">
+
+            <!-- ── LIST COLUMN: jurisdiction selector + tabs + content ── -->
+            <div id="legalPkgListCol">
 
             <!-- Jurisdiction selector -->
             <div id="legalPkgJurisBar">
@@ -24297,11 +24303,25 @@ May span multiple paragraphs.
 
             </div><!-- end legalPkgBody -->
 
-            <!-- Draggable splitter between list area and editor -->
-            <div id="legalPkgSplitHandle" style="display:none" title="Drag to resize editor"></div>
+            </div><!-- end legalPkgListCol -->
 
-            <!-- Inline editor (shown when [Edit] is clicked) -->
-            <div id="legalPkgEditor" style="display:none">
+            <!-- ── CONTENT COLUMN: reference + draft + preview (shown when editor opens) ── -->
+            <div id="legalPkgContentCol" style="display:none">
+
+            <!-- Reference pane (top of content column) -->
+            <div id="legalPkgReferencePane">
+                <div id="legalPkgReferencePaneHeader">
+                    <span class="lpkg-pane-title">Reference</span>
+                    <span id="legalPkgReferenceMeta"></span>
+                </div>
+                <textarea id="legalPkgReferenceContent" readonly>Reference will appear here when you open a snippet/section.</textarea>
+            </div>
+
+            <!-- Draggable splitter between reference and editing area -->
+            <div id="legalPkgSplitHandle" title="Drag to resize"></div>
+
+            <!-- Editing area: draft + preview -->
+            <div id="legalPkgEditor">
                 <div id="legalPkgEditorHeader">
                     <span id="legalPkgEditorTitle" style="font-size:0.85em;font-weight:600"></span>
                     <div style="display:flex;gap:6px">
@@ -24315,17 +24335,19 @@ May span multiple paragraphs.
                 </div>
                 <textarea id="legalPkgEditorTextarea" style="display:none"></textarea>
                 <div id="legalPkgEditorSplit">
-                    <div id="legalPkgReferencePane">
-                        <div class="lpkg-pane-title">Reference</div>
-                        <div id="legalPkgReferenceMeta"></div>
-                        <textarea id="legalPkgReferenceContent" readonly>Reference will appear here when you open a snippet/section.</textarea>
-                    </div>
                     <div id="legalPkgDraftPane">
                         <div class="lpkg-pane-title">Draft</div>
-                        <div id="legalPkgEditorCM" style="border:1px solid #ccc;flex:1;min-height:200px;overflow:auto"></div>
+                        <div id="legalPkgEditorCM" style="border:1px solid #ccc;flex:1;min-height:0;overflow:auto"></div>
+                    </div>
+                    <div id="legalPkgPreviewPane">
+                        <div class="lpkg-pane-title">Preview <span style="font-size:0.82em;font-weight:400;color:#888;text-transform:none">(approximate)</span></div>
+                        <div id="legalPkgPreviewContent"></div>
                     </div>
                 </div>
-            </div>
+            </div><!-- end legalPkgEditor -->
+
+            </div><!-- end legalPkgContentCol -->
+            </div><!-- end legalPkgMainArea -->
 
         </div><!-- end legalPkgPanelInner -->
     </div><!-- end legalPkgPanel -->
@@ -24375,6 +24397,25 @@ May span multiple paragraphs.
             transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
             overflow: hidden;
         }
+        #lpkgHoverPreview {
+            position: fixed;
+            z-index: 2500;
+            max-width: min(520px, 44vw);
+            max-height: 42vh;
+            overflow: auto;
+            background: #fff;
+            border: 1px solid var(--lpkg-author-medium);
+            border-left: 4px solid var(--lpkg-author-dark);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+            border-radius: 6px;
+            padding: 8px 10px;
+            font-size: 0.8em;
+            line-height: 1.35;
+            color: #222;
+            white-space: pre-wrap;
+            word-break: break-word;
+            pointer-events: none;
+        }
         #legalPkgPanel.lpkg-open {
             transform: translateX(0);
         }
@@ -24387,6 +24428,48 @@ May span multiple paragraphs.
             flex-direction: column;
             height: 100%;
             overflow: hidden;
+        }
+        /* ── Adaptive two-column layout ── */
+        #legalPkgMainArea {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-height: 0;
+        }
+        #legalPkgListCol {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow: hidden;
+            min-height: 0;
+        }
+        /* Narrow mode with editor open: constrain list height */
+        #legalPkgMainArea.lpkg-editing #legalPkgListCol {
+            flex: 0 0 auto;
+            max-height: 35%;
+            border-bottom: 2px solid var(--lpkg-author-medium);
+        }
+        #legalPkgContentCol {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-height: 0;
+            flex: 1;
+        }
+        /* Wide mode: side-by-side columns */
+        #legalPkgMainArea.lpkg-wide {
+            flex-direction: row;
+        }
+        #legalPkgMainArea.lpkg-wide #legalPkgListCol {
+            flex: 0 0 240px;
+            max-height: none;
+            border-bottom: none;
+            border-right: 1px solid #e0e0e0;
+            overflow-y: auto;
+        }
+        #legalPkgMainArea.lpkg-wide #legalPkgContentCol {
+            flex: 1;
         }
         #legalPkgHeader {
             background: var(--lpkg-author-dark);
@@ -24425,7 +24508,6 @@ May span multiple paragraphs.
             padding: 8px 12px 6px;
             border-bottom: 1px solid #e0e0e0;
             background: #f8f9fa;
-            flex-shrink: 0;
         }
         #legalPkgJurisdictionBadge {
             background: #fff !important;
@@ -24436,7 +24518,6 @@ May span multiple paragraphs.
         #legalPkgTabs {
             display: flex;
             border-bottom: 2px solid #dee2e6;
-            flex-shrink: 0;
         }
         .lpkg-tab {
             border: none;
@@ -24528,13 +24609,13 @@ May span multiple paragraphs.
             border-color: var(--lpkg-author-medium);
             background: var(--lpkg-author-light);
         }
-        /* Inline editor */
+        /* Editing area (draft + preview) */
         #legalPkgEditor {
+            flex: 1;
+            display: flex;
             flex-direction: column;
-            border-top: 2px solid var(--lpkg-author-medium);
-            height: var(--lpkg-editor-height, 50%);
-            min-height: 180px;
-            flex-shrink: 0;
+            min-height: 0;
+            overflow: hidden;
         }
         #legalPkgSplitHandle {
             flex-shrink: 0;
@@ -24568,20 +24649,82 @@ May span multiple paragraphs.
             height: 100%;
             font-size: 0.9em;
         }
+        /* Reference pane (top of content column) */
+        #legalPkgReferencePane {
+            flex: 0 0 auto;
+            height: var(--lpkg-ref-height, 36%);
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            border-bottom: 1px solid #e0e0e0;
+            overflow: hidden;
+        }
+        #legalPkgReferencePaneHeader {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 10px 3px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #eee;
+            flex-shrink: 0;
+        }
+        #legalPkgReferenceMeta {
+            font-size: 0.76em;
+            color: #666;
+        }
+        #legalPkgReferenceContent {
+            flex: 1;
+            margin: 0;
+            border: none;
+            background: #fafafa;
+            color: #222;
+            padding: 8px;
+            overflow: auto;
+            font-size: 0.82em;
+            line-height: 1.35;
+            white-space: pre-wrap;
+            word-break: break-word;
+            width: 100%;
+            resize: none;
+        }
+        /* Draft + Preview split */
         #legalPkgEditorSplit {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            height: 100%;
-            padding: 8px;
-            min-height: 260px;
+            gap: 0;
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
         }
-        #legalPkgReferencePane,
         #legalPkgDraftPane {
             display: flex;
             flex-direction: column;
             min-height: 0;
+            border-right: 1px solid #e0e0e0;
+            padding: 6px;
         }
+        #legalPkgPreviewPane {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            padding: 6px;
+        }
+        #legalPkgPreviewContent {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+            font-size: 0.85em;
+            line-height: 1.5;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            background: #fefefe;
+        }
+        #legalPkgPreviewContent h1,
+        #legalPkgPreviewContent h2,
+        #legalPkgPreviewContent h3 { font-size: 1em; font-weight: 700; margin: 6px 0 3px; }
+        #legalPkgPreviewContent p { margin: 3px 0; }
+        #legalPkgPreviewContent ul,
+        #legalPkgPreviewContent ol { padding-left: 18px; margin: 3px 0; }
         .lpkg-pane-title {
             font-size: 0.78em;
             font-weight: 700;
@@ -24589,36 +24732,16 @@ May span multiple paragraphs.
             letter-spacing: 0.04em;
             color: #555;
             margin-bottom: 4px;
+            flex-shrink: 0;
         }
-        #legalPkgReferenceMeta {
-            font-size: 0.76em;
-            color: #666;
-            margin-bottom: 4px;
+        /* Narrow mode: stack draft+preview vertically */
+        #legalPkgMainArea:not(.lpkg-wide) #legalPkgEditorSplit {
+            grid-template-columns: 1fr;
+            grid-template-rows: 1fr 1fr;
         }
-        #legalPkgReferenceContent {
-            flex: 1;
-            margin: 0;
-            border: 1px solid #ddd;
-            background: #fafafa;
-            color: #222;
-            border-radius: 4px;
-            padding: 8px;
-            overflow: auto;
-            font-size: 0.82em;
-            line-height: 1.35;
-            white-space: pre-wrap;
-            word-break: break-word;
-            min-height: 200px;
-            width: 100%;
-            resize: none;
-        }
-        @media (max-width: 900px) {
-            #legalPkgEditorSplit {
-                grid-template-columns: 1fr;
-            }
-            #legalPkgReferenceContent {
-                min-height: 140px;
-            }
+        #legalPkgMainArea:not(.lpkg-wide) #legalPkgDraftPane {
+            border-right: none;
+            border-bottom: 1px solid #e0e0e0;
         }
         /* System-layer amber border when viewing via system flag */
         #legalPkgPanel.lpkg-system-layer #legalPkgEditorHeader {
@@ -24632,27 +24755,179 @@ May span multiple paragraphs.
     // =========================================================================
 
     (function() {
+    try {
 
     const LEGAL_MAINT_ENDPOINT = '/docs_factory/utilities/legal_maint.php';
     const HAS_SYSTEM_LEGAL     = <?php echo $has_system_legal_maint ? 'true' : 'false'; ?>;
 
     let lpkgState = {
         open:         false,
-        jurisdiction: null,    // currently selected jurisdiction key
-        ownJuris:     null,    // user's own jurisdiction
-        pendingJuris: null,    // jurisdiction pending confirmation
+        jurisdiction: null,
+        ownJuris:     null,
+        pendingJuris: null,
         activeTab:    'snippets',
-        editInfo:     null,    // { topic_key, type, layer }
-        editorCM:     null,    // CodeMirror instance in the panel
-        referenceText: '',     // system reference or starter text for current edit
+        editInfo:     null,
+        editorCM:     null,
+        referenceText: '',
         splitterBound: false,
+        resizeObserverBound: false,
+        previewTimer: null,
+        hoverTimer: null,
+        hoverCache: {},
+        hoverActive: false,
+        hoverSeq: 0,
+        hoverAnchorLeft: null,
+    };
+
+    function lpkgHideHoverPreview() {
+        lpkgState.hoverActive = false;
+        lpkgState.hoverSeq += 1;
+        lpkgState.hoverAnchorLeft = null;
+        clearTimeout(lpkgState.hoverTimer);
+        const tip = document.getElementById('lpkgHoverPreview');
+        if (tip) tip.style.display = 'none';
+    }
+    // Expose for inline handlers generated in row HTML (onmouseleave="lpkgHideHoverPreview()")
+    window.lpkgHideHoverPreview = lpkgHideHoverPreview;
+
+    function lpkgPlaceHoverPreview(evt) {
+        const tip = document.getElementById('lpkgHoverPreview');
+        if (!tip || tip.style.display === 'none') return;
+        const pad = 12;
+        const panel = document.getElementById('legalPkgPanel');
+        const panelRect = panel ? panel.getBoundingClientRect() : null;
+        const vw = panelRect ? panelRect.width : window.innerWidth;
+        const vh = panelRect ? panelRect.height : window.innerHeight;
+        const rect = tip.getBoundingClientRect();
+
+        // Deterministic anchor: hovered-button right edge (+ gap).
+        let left = (typeof lpkgState.hoverAnchorLeft === 'number')
+            ? lpkgState.hoverAnchorLeft
+            : (evt && typeof evt.clientX === 'number' ? evt.clientX + 8 : 10);
+
+        // Convert viewport x to panel-local x (tooltip is rendered inside transformed panel).
+        if (panelRect) {
+            left = left - panelRect.left;
+        }
+
+        // Keep anchor within panel bounds but do not right-align the tooltip.
+        left = Math.max(8, Math.min(left, vw - 160));
+
+        // Fit tooltip width into the available right-side viewport space from this anchor.
+        const availableRight = Math.max(140, vw - left - 8);
+        tip.style.maxWidth = availableRight + 'px';
+
+        // Keep vertical position near cursor, clamped to viewport.
+        let top = evt.clientY + pad;
+        if (panelRect) {
+            top = top - panelRect.top;
+        }
+        if (top + rect.height > vh - 8) {
+            top = (evt.clientY - rect.height - pad) - (panelRect ? panelRect.top : 0);
+        }
+
+        tip.style.left = left + 'px';
+        tip.style.top = Math.max(8, top) + 'px';
+    }
+
+    function lpkgEscapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text == null ? '' : String(text);
+        return div.innerHTML;
+    }
+
+    function lpkgFormatHoverHtml(topicKey, type, sourceLabel, content) {
+        const title = `${topicKey} (${type})`;
+        const safeTitle = lpkgEscapeHtml(title);
+        const safeSource = lpkgEscapeHtml(sourceLabel);
+        const safeContent = lpkgEscapeHtml(content).replace(/\n/g, '<br>');
+        return `<div style="font-weight:700;margin-bottom:4px;color:#111;">${safeTitle}</div>` +
+               `<div style="font-size:0.75em;color:#666;margin-bottom:6px;">${safeSource}</div>` +
+               `<div>${safeContent}</div>`;
+    }
+
+    async function lpkgResolveHoverText(topicKey, type) {
+        const cacheKey = `${lpkgState.jurisdiction}::${type}::${topicKey}`;
+        if (lpkgState.hoverCache[cacheKey]) return lpkgState.hoverCache[cacheKey];
+
+        const authorResp = await lpkgFetch({
+            action: 'getFile',
+            jurisdiction: lpkgState.jurisdiction,
+            topic_key: topicKey,
+            type,
+            layer: 'author'
+        });
+        if (authorResp?.exists && (authorResp.content || '').trim() !== '') {
+            const data = {
+                source: `Author layer (${lpkgState.jurisdiction})`,
+                content: authorResp.content,
+            };
+            lpkgState.hoverCache[cacheKey] = data;
+            return data;
+        }
+
+        const sysResp = await lpkgFetch({
+            action: 'getFile',
+            jurisdiction: lpkgState.jurisdiction,
+            topic_key: topicKey,
+            type,
+            layer: 'system'
+        });
+        if (sysResp?.exists && (sysResp.content || '').trim() !== '') {
+            const data = {
+                source: `System reference (${lpkgState.jurisdiction})`,
+                content: sysResp.content,
+            };
+            lpkgState.hoverCache[cacheKey] = data;
+            return data;
+        }
+
+        const starter = lpkgStarterTemplate(topicKey, type);
+        const data = {
+            source: 'No existing content found. Starter template:',
+            content: starter,
+        };
+        lpkgState.hoverCache[cacheKey] = data;
+        return data;
+    }
+
+    window.lpkgShowHoverPreview = function(evt, anchorEl, topicKey, type) {
+        clearTimeout(lpkgState.hoverTimer);
+        const tip = document.getElementById('lpkgHoverPreview');
+        if (!tip) return;
+
+        lpkgState.hoverActive = true;
+        const seq = ++lpkgState.hoverSeq;
+
+        // Capture anchor from the hovered button immediately so placement stays near focus.
+        const anchorBtn = anchorEl && anchorEl.getBoundingClientRect
+            ? anchorEl
+            : (evt && evt.target && evt.target.closest ? evt.target.closest('button') : null);
+        lpkgState.hoverAnchorLeft = anchorBtn
+            ? Math.round(anchorBtn.getBoundingClientRect().right + 8)
+            : 10;
+
+        lpkgState.hoverTimer = setTimeout(async () => {
+            if (!lpkgState.hoverActive || seq !== lpkgState.hoverSeq) return;
+            tip.textContent = 'Loading preview...';
+            tip.style.display = 'block';
+            lpkgPlaceHoverPreview(evt);
+            const data = await lpkgResolveHoverText(topicKey, type);
+            if (!lpkgState.hoverActive || seq !== lpkgState.hoverSeq) return;
+            tip.innerHTML = lpkgFormatHoverHtml(topicKey, type, data?.source || '', data?.content || '');
+            lpkgPlaceHoverPreview(evt);
+        }, 120);
+    };
+
+    window.lpkgMoveHoverPreview = function(evt) {
+        lpkgPlaceHoverPreview(evt);
     };
 
     function lpkgBindSplitter() {
         if (lpkgState.splitterBound) return;
         const handle = document.getElementById('legalPkgSplitHandle');
-        const panel = document.getElementById('legalPkgPanelInner');
-        if (!handle || !panel) return;
+        const contentCol = document.getElementById('legalPkgContentCol');
+        if (!handle || !contentCol) return;
 
         lpkgState.splitterBound = true;
         let dragging = false;
@@ -24660,13 +24935,13 @@ May span multiple paragraphs.
         const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 
         const applyHeightFromY = (clientY) => {
-            const rect = panel.getBoundingClientRect();
+            const rect = contentCol.getBoundingClientRect();
+            const minRef = 80;
             const minEditor = 180;
-            const minBody = 180;
-            const maxEditor = rect.height - minBody;
-            const desired = rect.bottom - clientY;
-            const height = clamp(desired, minEditor, maxEditor);
-            panel.style.setProperty('--lpkg-editor-height', `${Math.round(height)}px`);
+            const maxRef = rect.height - minEditor;
+            const desired = clientY - rect.top;
+            const height = clamp(desired, minRef, maxRef);
+            document.getElementById('legalPkgPanel').style.setProperty('--lpkg-ref-height', `${Math.round(height)}px`);
         };
 
         const onMove = (e) => {
@@ -24685,7 +24960,6 @@ May span multiple paragraphs.
         };
 
         const onDown = (e) => {
-            if (handle.style.display === 'none') return;
             dragging = true;
             document.addEventListener('mousemove', onMove);
             document.addEventListener('mouseup', onUp);
@@ -24696,6 +24970,50 @@ May span multiple paragraphs.
 
         handle.addEventListener('mousedown', onDown);
         handle.addEventListener('touchstart', onDown, { passive: false });
+    }
+
+    function lpkgBindResizeObserver() {
+        if (lpkgState.resizeObserverBound) return;
+        lpkgState.resizeObserverBound = true;
+        const mainArea = document.getElementById('legalPkgMainArea');
+        if (!mainArea || typeof ResizeObserver === 'undefined') return;
+        lpkgApplyAdaptiveClass();
+        const ro = new ResizeObserver(entries => {
+            for (const entry of entries) {
+                const w = entry.contentRect.width;
+                mainArea.classList.toggle('lpkg-wide', w >= 720);
+            }
+        });
+        ro.observe(mainArea);
+    }
+
+    function lpkgApplyAdaptiveClass() {
+        const mainArea = document.getElementById('legalPkgMainArea');
+        if (!mainArea) return;
+        const w = mainArea.getBoundingClientRect().width;
+        mainArea.classList.toggle('lpkg-wide', w >= 720);
+    }
+
+    function lpkgRenderPreview(mdText) {
+        const el = document.getElementById('legalPkgPreviewContent');
+        if (!el) return;
+        try {
+            if (window.theEditor && window.theEditor.options && window.theEditor.options.previewRender) {
+                el.innerHTML = window.theEditor.options.previewRender(mdText, el);
+                return;
+            }
+        } catch(e) {}
+        if (window.marked) {
+            try { el.innerHTML = (marked.parse || marked)(mdText); return; } catch(e) {}
+        }
+        el.textContent = mdText;
+    }
+
+    function lpkgSchedulePreview() {
+        clearTimeout(lpkgState.previewTimer);
+        lpkgState.previewTimer = setTimeout(() => {
+            if (lpkgState.editorCM) lpkgRenderPreview(lpkgState.editorCM.getValue());
+        }, 350);
     }
 
     // ── Toolbar icon ────────────────────────────────────────────────────────
@@ -24737,6 +25055,10 @@ May span multiple paragraphs.
         panel.classList.add('lpkg-open');
         panel.setAttribute('aria-hidden', 'false');
         lpkgState.open = true;
+        lpkgApplyAdaptiveClass();
+        lpkgBindResizeObserver();
+        // Fallback close behavior in case any button-level mouseleave is missed.
+        panel.addEventListener('mouseleave', lpkgHideHoverPreview);
         if (!lpkgState.jurisdiction) {
             lpkgInit();
         } else {
@@ -24749,6 +25071,8 @@ May span multiple paragraphs.
         panel.classList.remove('lpkg-open');
         panel.setAttribute('aria-hidden', 'true');
         lpkgState.open = false;
+        panel.removeEventListener('mouseleave', lpkgHideHoverPreview);
+        lpkgHideHoverPreview();
         lpkgCloseEditor();
     };
 
@@ -24866,6 +25190,8 @@ May span multiple paragraphs.
     function applyJurisdictionChange(jKey) {
         lpkgState.jurisdiction = jKey;
         sessionStorage.setItem('lpkg_jurisdiction', jKey);
+        lpkgState.hoverCache = {};
+        lpkgHideHoverPreview();
         lpkgCloseEditor();
         lpkgLoadRulesBar();
         lpkgRefreshCurrentTab();
@@ -24924,23 +25250,41 @@ May span multiple paragraphs.
                     ${tierLabel ? `<span class="lpkg-tier-badge ${tierClass}">${tierLabel}</span>` : ''}
                     <div class="lpkg-actions">
                         <button class="btn btn-xs btn-outline-info" title="Insert at cursor"
+                                onmouseenter="lpkgShowHoverPreview(event,this,'${item.topic_key}','${type}')"
+                                onmousemove="lpkgMoveHoverPreview(event)"
+                                onmouseleave="lpkgHideHoverPreview()"
                                 onclick="lpkgInsertAtCursor('${item.topic_key}','${type}')">&#x2193; Insert</button>
                         ${systemOnly && HAS_SYSTEM_LEGAL
                             ? `<button class="btn btn-xs btn-outline-secondary"
+                                onmouseenter="lpkgShowHoverPreview(event,this,'${item.topic_key}','${type}')"
+                                onmousemove="lpkgMoveHoverPreview(event)"
+                                onmouseleave="lpkgHideHoverPreview()"
                                 onclick="lpkgOpenEditor('${item.topic_key}','${type}','system')">View/Edit</button>`
                             : ''}
                         ${systemOnly && !HAS_SYSTEM_LEGAL
                             ? `<button class="btn btn-xs btn-outline-secondary"
+                                onmouseenter="lpkgShowHoverPreview(event,this,'${item.topic_key}','${type}')"
+                                onmousemove="lpkgMoveHoverPreview(event)"
+                                onmouseleave="lpkgHideHoverPreview()"
                                 onclick="lpkgOpenEditor('${item.topic_key}','${type}','system')">View</button>
                                <button class="btn btn-xs btn-outline-success"
+                                onmouseenter="lpkgShowHoverPreview(event,this,'${item.topic_key}','${type}')"
+                                onmousemove="lpkgMoveHoverPreview(event)"
+                                onmouseleave="lpkgHideHoverPreview()"
                                 onclick="lpkgOpenEditor('${item.topic_key}','${type}','author',true)">+ Override</button>`
                             : ''}
                         ${canEdit
                             ? `<button class="btn btn-xs btn-outline-primary"
+                                onmouseenter="lpkgShowHoverPreview(event,this,'${item.topic_key}','${type}')"
+                                onmousemove="lpkgMoveHoverPreview(event)"
+                                onmouseleave="lpkgHideHoverPreview()"
                                 onclick="lpkgOpenEditor('${item.topic_key}','${type}','author')">Edit</button>`
                             : ''}
                         ${canCreate && !item.found
                             ? `<button class="btn btn-xs btn-outline-success"
+                                onmouseenter="lpkgShowHoverPreview(event,this,'${item.topic_key}','${type}')"
+                                onmousemove="lpkgMoveHoverPreview(event)"
+                                onmouseleave="lpkgHideHoverPreview()"
                                 onclick="lpkgOpenEditor('${item.topic_key}','${type}','author',true)">+ Create</button>`
                             : ''}
                     </div>
@@ -25081,8 +25425,10 @@ May span multiple paragraphs.
         }
 
         editorDiv.style.display = 'flex';
-        const splitHandle = document.getElementById('legalPkgSplitHandle');
-        if (splitHandle) splitHandle.style.display = 'block';
+        const contentCol = document.getElementById('legalPkgContentCol');
+        if (contentCol) contentCol.style.display = 'flex';
+        const mainArea = document.getElementById('legalPkgMainArea');
+        if (mainArea) mainArea.classList.add('lpkg-editing');
         lpkgBindSplitter();
 
         // Initialise or reuse CodeMirror inside panel.
@@ -25105,7 +25451,8 @@ May span multiple paragraphs.
                 lineWrapping: true,
                 theme: 'default',
             });
-            setTimeout(() => lpkgState.editorCM.refresh(), 50);
+            lpkgState.editorCM.on('change', lpkgSchedulePreview);
+            setTimeout(() => { lpkgState.editorCM.refresh(); lpkgRenderPreview(content); }, 50);
         } else {
             // Fallback: inject a plain textarea directly into the Draft pane.
             cmHost.innerHTML = '<textarea id="legalPkgDraftFallback" style="width:100%;height:100%;min-height:200px;border:1px solid #ccc;padding:8px;font-size:0.9em;line-height:1.35;"></textarea>';
@@ -25126,8 +25473,11 @@ May span multiple paragraphs.
 
     window.lpkgCloseEditor = function() {
         document.getElementById('legalPkgEditor').style.display = 'none';
-        const splitHandle = document.getElementById('legalPkgSplitHandle');
-        if (splitHandle) splitHandle.style.display = 'none';
+        const contentCol = document.getElementById('legalPkgContentCol');
+        if (contentCol) contentCol.style.display = 'none';
+        const mainArea = document.getElementById('legalPkgMainArea');
+        if (mainArea) mainArea.classList.remove('lpkg-editing');
+        clearTimeout(lpkgState.previewTimer);
         lpkgState.editInfo   = null;
         lpkgState.editorCM   = null;
     };
@@ -25322,6 +25672,9 @@ May span multiple paragraphs.
     // Expose for use in addOrRemoveVariableButton flow
     window._lpkgReady = true;
 
+    } catch (err) {
+        console.error('Jurisdiction Customizations panel error:', err);
+    }
     })(); // end IIFE
     </script>
     <?php endif; // has_legal_maint ?>
