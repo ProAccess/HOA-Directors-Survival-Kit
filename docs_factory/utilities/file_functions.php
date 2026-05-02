@@ -3604,7 +3604,7 @@ function evaluateExpressionForYaml($expression, $profileData)
         if (!class_exists('\\HOAKit\\TemplateExpressionHandler')) {
             error_log("YAML Expression Debug - Loading TemplateExpressionHandler class");
             require_once __DIR__ . '/../../vendor/autoload.php';
-            require_once __DIR__ . '/../../src/TemplateExpressionHandler.php';
+            require_once __DIR__ . '/../src/TemplateExpressionHandler.php';
         } else {
             error_log("YAML Expression Debug - TemplateExpressionHandler already loaded, skipping requires");
         }

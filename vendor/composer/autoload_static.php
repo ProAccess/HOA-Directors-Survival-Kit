@@ -66,7 +66,7 @@ class ComposerStaticInitba79ee01480d51df35f794094f904297
         ),
         'HOAKit\\' => 
         array (
-            0 => __DIR__ . '/../..' . '/src',
+            0 => __DIR__ . '/../..' . '/docs_factory/src',
         ),
     );
 

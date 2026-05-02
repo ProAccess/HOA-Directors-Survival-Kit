@@ -44,7 +44,7 @@ include_once("../Connections/hoa_kit_db.php");  // Inlude database connection
 
 // SYMFONY EXPRESSIONLANGUAGE INTEGRATION
 require_once __DIR__ . '/../vendor/autoload.php';
-require_once __DIR__ . '/../src/TemplateExpressionHandler.php';
+require_once __DIR__ . '/../docs_factory/src/TemplateExpressionHandler.php';
 
 use HOAKit\TemplateExpressionHandler;
 
@@ -1513,7 +1513,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             // Load template error messages (this should be loaded once and cached)
             const templateErrorMessages = <?php
-                                            $json_file = __DIR__ . '/../src/template-error-messages.json';
+                                            $json_file = __DIR__ . '/../docs_factory/src/template-error-messages.json';
                                             if (file_exists($json_file)) {
                                                 echo file_get_contents($json_file);
                                             } else {
@@ -9302,7 +9302,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         function initializeErrorMessages() {
             try {
                 templateErrorMessages = <?php
-                                        require_once __DIR__ . '/../src/ErrorMessages.php';
+                                        require_once __DIR__ . '/../docs_factory/src/ErrorMessages.php';
                                         echo HOAKit\ErrorMessages::getJavaScriptMessages();
                                         ?>;
                 console.log('📋 Template error messages loaded successfully');

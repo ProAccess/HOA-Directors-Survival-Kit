@@ -14,5 +14,5 @@ return array(
     'Psr\\Log\\' => array($vendorDir . '/psr/log/src'),
     'Psr\\Container\\' => array($vendorDir . '/psr/container/src'),
     'Psr\\Cache\\' => array($vendorDir . '/psr/cache/src'),
-    'HOAKit\\' => array($baseDir . '/src'),
+    'HOAKit\\' => array($baseDir . '/docs_factory/src'),
 );

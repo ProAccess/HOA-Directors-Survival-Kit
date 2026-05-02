@@ -4,8 +4,8 @@ error_reporting(E_ERROR | E_PARSE); // Suppress notices/warnings that could corr
 ini_set('display_errors', 0);
 include_once("../config.php"); // Include globals
 require_once __DIR__ . '/../../vendor/autoload.php';
-require_once __DIR__ . '/../../src/LegalPackageResolver.php';
-require_once __DIR__ . '/../../src/LegalZoneProcessor.php';
+require_once __DIR__ . '/../src/LegalPackageResolver.php';
+require_once __DIR__ . '/../src/LegalZoneProcessor.php';
 
 use HOAKit\LegalPackageResolver;
 use HOAKit\LegalZoneProcessor;

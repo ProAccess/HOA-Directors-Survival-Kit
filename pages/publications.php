@@ -5,7 +5,7 @@ include_once("../Connections/hoa_kit_db.php");  // Include database connection
 
 // Load TemplateExpressionHandler for dynamic metadata evaluation
 require_once(__DIR__ . '/../vendor/autoload.php');
-require_once(__DIR__ . '/../src/TemplateExpressionHandler.php');
+require_once(__DIR__ . '/../docs_factory/src/TemplateExpressionHandler.php');
 
 // Get theme information from URL parameters (passed from JavaScript body class check)
 $primaryColor = isset($_GET['primaryColor']) ? urldecode($_GET['primaryColor']) : '#1e3a5f';
