@@ -59,18 +59,27 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 	if ($formError === "") { // If no errors process form
 		if (strlen($email . $login_pw) > 0) { // If an entry already has been made
 			error_log("LOGIN DEBUG: Attempting login for email: " . $email);
-			$sql = "SELECT users.uid, users.pw_hash, users.login_email, user_info.name_first, user_info.name_last, user_info.enable_author_mode FROM users
+			$sql = "SELECT users.uid, users.pw_hash, users.login_email,
+					user_info.name_first, user_info.name_last,
+					user_info.enable_author_mode,
+					user_info.enable_legal_maint,
+					user_info.enable_system_legal_maint
+					FROM users
 			LEFT JOIN user_info ON users.uid=user_info.uid 
 			WHERE login_email='" . $email . "'"; // Is user found in login table?			
 			$result = mysqli_query($conn, $sql);
-			error_log("LOGIN DEBUG: Query executed, rows found: " . mysqli_num_rows($result));
-			if (mysqli_num_rows($result) > 0) { // If found user logon record
+			if ($result === false) {
+				error_log("LOGIN ERROR: Query failed: " . mysqli_error($conn));
+				$loginErr = "<span style='color:red'>Temporary login issue. Please try again.</span>";
+			} elseif (mysqli_num_rows($result) > 0) { // If found user logon record
 				$row = mysqli_fetch_array($result, MYSQLI_ASSOC);
+				$row_count = mysqli_num_rows($result);
+				error_log("LOGIN DEBUG: Query executed, rows found: " . $row_count);
 				$pw_hash = $row['pw_hash']; // Get password hash
 				error_log("LOGIN DEBUG: Password hash retrieved");
 				if (genHash($login_pw, $email) === $pw_hash) {	// If password is correct
 					error_log("LOGIN DEBUG: Password correct!");
-					if (mysqli_num_rows($result) == 1) { // If found user logon record
+					if ($row_count == 1) { // If found user logon record
 						error_log("LOGIN DEBUG: Setting session variables...");
 						$_SESSION['uid'] = $row['uid']; // Store the user ID
 						$_SESSION['user_email'] = $row['login_email']; // Get user e-mail
@@ -84,6 +93,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 						// but it's populated from uid instead of a separate calculated field
 						$_SESSION['author_id'] = $row['uid']; // Author ID is simply the user ID
 						$_SESSION['is_author'] = !empty($row['enable_author_mode']); // Author status based on enable_author_mode flag
+						$_SESSION['enable_legal_maint'] = !empty($row['enable_legal_maint']); // Can manage author-layer legal packages
+						$_SESSION['enable_system_legal_maint'] = !empty($row['enable_system_legal_maint']); // Can also edit system-base legal packages
 						$_SESSION['has_clients'] = $row['has_clients'] ?? 0; // Get clients status (handle NULL)
 						$_SESSION['user_name_first'] = $row['name_first'] ?? 'User'; // Get user name (handle NULL)
 						$_SESSION['user_name_last'] = $row['name_last'] ?? ''; // Get user name (handle NULL)

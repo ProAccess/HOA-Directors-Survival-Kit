@@ -3364,6 +3364,10 @@ setTimeout(() => {
             // Handle EasyMDE editor (modern CodeMirror-based editor)
             if (theEditor && theEditor.codemirror) {
                 addOrRemoveEasyMDEVariableButton();
+                // Add legal package button immediately after variable button (if permitted)
+                if (typeof addLegalPackageToolbarButton === 'function') {
+                    addLegalPackageToolbarButton();
+                }
                 return;
             }
             
@@ -24128,6 +24132,1199 @@ You can test various expressions:
         // Make snippet evaluator available globally
         console.log("✅ Snippet Evaluator ready - use window.openSnippetEvaluator()");
     </script>
+
+    <?php
+    // -------------------------------------------------------------------------
+    // LEGAL PACKAGE PANEL — only rendered for authors with legal_maint access
+    // -------------------------------------------------------------------------
+    $has_legal_maint        = !empty($_SESSION['enable_legal_maint']);
+    $has_system_legal_maint = !empty($_SESSION['enable_system_legal_maint']);
+    if ($has_legal_maint):
+    ?>
+    <!-- =====================================================================
+         LEGAL PACKAGE PANEL (right-side slide-in drawer)
+         Triggered by toolbar ⚖ icon — Author mode + enable_legal_maint only
+         ===================================================================== -->
+    <div id="legalPkgPanel" aria-hidden="true" role="dialog" aria-label="Jurisdiction Customizations">
+        <div id="legalPkgPanelInner">
+
+            <!-- Header -->
+            <div id="legalPkgHeader" onclick="lpkgHandleHeaderClick(event)" title="Click heading to close">
+                <span class="lpkg-header-title"><i class="fa fa-balance-scale lpkg-header-icon" aria-hidden="true"></i> Jurisdiction Customizations</span>
+                <span class="lpkg-header-close-hint">Click Heading to Close</span>
+                <div style="display:flex;align-items:center;gap:8px">
+                    <span id="legalPkgJurisdictionBadge" class="badge badge-secondary" style="font-size:0.75em"></span>
+                    <button type="button" onclick="closeLegalPanel()" title="Close (Esc)"
+                            style="background:none;border:none;color:#fff;font-size:1.4em;cursor:pointer;padding:0;line-height:1">&times;</button>
+                </div>
+            </div>
+
+            <!-- Jurisdiction selector -->
+            <div id="legalPkgJurisBar">
+                <label for="legalPkgJurisSelect" style="font-size:0.82em;font-weight:600;margin-bottom:0">Jurisdiction:</label>
+                <select id="legalPkgJurisSelect" class="form-control form-control-sm"
+                        style="max-width:280px;display:inline-block"
+                        onchange="onJurisdictionChange(this.value)">
+                    <option value="">Loading…</option>
+                </select>
+                <div id="legalPkgRulesBar" style="font-size:0.78em;color:#555;margin-top:3px"></div>
+            </div>
+
+            <!-- Tabs -->
+            <div id="legalPkgTabs">
+                <button class="lpkg-tab active" onclick="switchLegalTab('snippets',this)">Snippets</button>
+                <button class="lpkg-tab" onclick="switchLegalTab('sections',this)">Sections</button>
+                <button class="lpkg-tab" onclick="switchLegalTab('ai_zones',this)">AI Zones</button>
+                <button class="lpkg-tab" onclick="switchLegalTab('tools',this)">Tools</button>
+            </div>
+
+            <!-- Tab content area -->
+            <div id="legalPkgBody">
+
+                <!-- ── SNIPPETS TAB ────────────────────────────────────── -->
+                <div id="lpkg-tab-snippets" class="lpkg-tabpane">
+                    <div id="lpkg-snippets-list">
+                        <div class="lpkg-loading">Loading snippets…</div>
+                    </div>
+                    <div id="lpkg-new-snippet-bar" style="padding:6px 10px;border-top:1px solid #eee">
+                        <button class="btn btn-sm btn-outline-success" onclick="lpkgCreateNew('snippet')">
+                            + New snippet for this jurisdiction
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ── SECTIONS TAB ────────────────────────────────────── -->
+                <div id="lpkg-tab-sections" class="lpkg-tabpane" style="display:none">
+                    <div id="lpkg-sections-list">
+                        <div class="lpkg-loading">Loading sections…</div>
+                    </div>
+                    <div style="padding:6px 10px;border-top:1px solid #eee">
+                        <button class="btn btn-sm btn-outline-success" onclick="lpkgCreateNew('section')">
+                            + New section for this jurisdiction
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ── AI ZONES TAB ────────────────────────────────────── -->
+                <div id="lpkg-tab-ai_zones" class="lpkg-tabpane" style="display:none">
+                    <div style="padding:10px">
+                        <h6 style="font-weight:700">AI Legal Review Zones (Class C)</h6>
+                        <p style="font-size:0.82em;color:#555">
+                            Mark sections of your template that should be jurisdiction-tailored by AI
+                            at publish time. These zones are cached automatically and refreshed when
+                            content or prompt versions change.
+                        </p>
+                        <pre style="font-size:0.75em;background:#f8f8f8;padding:8px;border-radius:4px;white-space:pre-wrap">&lt;!-- LEGAL:START open_meeting/overview --&gt;
+Prose that should be jurisdiction-tailored...
+May span multiple paragraphs.
+&lt;!-- LEGAL:END --&gt;</pre>
+                        <button class="btn btn-sm btn-outline-primary" style="margin-top:4px"
+                                onclick="lpkgInsertAiZone()">Insert AI Zone scaffold at cursor</button>
+
+                        <hr>
+                        <h6 style="font-weight:700;margin-top:8px">AI Cache</h6>
+                        <div id="lpkg-cache-summary" style="font-size:0.82em;color:#555">Loading…</div>
+                        <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+                            <button class="btn btn-sm btn-outline-secondary" onclick="lpkgLoadCacheEntries()">Refresh</button>
+                            <button class="btn btn-sm btn-outline-warning"
+                                    onclick="lpkgClearCache(false)">Clear all cache</button>
+                            <button class="btn btn-sm btn-outline-danger"
+                                    onclick="lpkgClearCache(true)">Clear this jurisdiction</button>
+                        </div>
+                        <div id="lpkg-cache-entries" style="margin-top:8px;font-size:0.78em"></div>
+                    </div>
+                </div>
+
+                <!-- ── TOOLS TAB ────────────────────────────────────────── -->
+                <div id="lpkg-tab-tools" class="lpkg-tabpane" style="display:none">
+                    <div style="padding:10px">
+
+                        <!-- Annual Review -->
+                        <h6 style="font-weight:700">Annual Review</h6>
+                        <div id="lpkg-review-status" style="font-size:0.82em;margin-bottom:8px">Loading…</div>
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+                            <button class="btn btn-sm btn-outline-primary"
+                                    onclick="lpkgMarkReviewed()">Mark Reviewed (today)</button>
+                            <button class="btn btn-sm btn-outline-secondary"
+                                    onclick="lpkgBumpVersion('minor')">Bump Minor Version</button>
+                            <button class="btn btn-sm btn-outline-secondary"
+                                    onclick="lpkgBumpVersion('major')">Bump Major Version</button>
+                        </div>
+
+                        <hr>
+
+                        <!-- Manifest Sync -->
+                        <h6 style="font-weight:700">Manifest Sync</h6>
+                        <p style="font-size:0.82em;color:#555">
+                            Compare manifest.json topic keys to files actually on disk.
+                        </p>
+                        <button class="btn btn-sm btn-outline-primary"
+                                onclick="lpkgSyncManifest()">Run Sync Check</button>
+                        <div id="lpkg-sync-result" style="margin-top:8px;font-size:0.78em"></div>
+
+                        <hr>
+
+                        <!-- New Jurisdiction -->
+                        <h6 style="font-weight:700">New Jurisdiction</h6>
+                        <p style="font-size:0.82em;color:#555">
+                            Create a new jurisdiction folder with a starter <code>rules.json</code>.
+                            <br>Format: <code>country/region</code> e.g. <code>us/tx</code>
+                        </p>
+                        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                            <input type="text" id="lpkg-new-juris-key" placeholder="us/tx"
+                                   class="form-control form-control-sm" style="max-width:100px">
+                            <input type="text" id="lpkg-new-juris-label" placeholder="Texas"
+                                   class="form-control form-control-sm" style="max-width:140px">
+                            <select id="lpkg-new-juris-layer" class="form-control form-control-sm" style="max-width:100px">
+                                <option value="author">Author</option>
+                                <?php if ($has_system_legal_maint): ?>
+                                <option value="system">System</option>
+                                <?php endif; ?>
+                            </select>
+                            <button class="btn btn-sm btn-outline-success"
+                                    onclick="lpkgCreateJurisdiction()">Create</button>
+                        </div>
+                        <div id="lpkg-new-juris-result" style="margin-top:6px;font-size:0.82em"></div>
+
+                        <hr>
+                        <p style="font-size:0.78em;color:#888">
+                            <strong>Note:</strong> Adding a new U.S. state to the jurisdiction map also requires
+                            a one-line code edit in
+                            <code>docs_factory/src/LegalPackageResolver.php</code> &mdash; the <code>$stateKeyMap</code> array.
+                        </p>
+                    </div>
+                </div><!-- end tools tab -->
+
+            </div><!-- end legalPkgBody -->
+
+            <!-- Draggable splitter between list area and editor -->
+            <div id="legalPkgSplitHandle" style="display:none" title="Drag to resize editor"></div>
+
+            <!-- Inline editor (shown when [Edit] is clicked) -->
+            <div id="legalPkgEditor" style="display:none">
+                <div id="legalPkgEditorHeader">
+                    <span id="legalPkgEditorTitle" style="font-size:0.85em;font-weight:600"></span>
+                    <div style="display:flex;gap:6px">
+                        <button class="btn btn-sm btn-outline-info" onclick="lpkgUseReferenceAsDraft()">Use Reference</button>
+                        <button class="btn btn-sm btn-success" onclick="lpkgSaveEdit()">Save</button>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="lpkgCloseEditor()">Cancel</button>
+                    </div>
+                </div>
+                <div id="legalPkgEditorReadonlyNote" style="display:none;padding:4px 8px;background:#fff3cd;font-size:0.8em;color:#856404">
+                    &#x1F512; This is a <strong>system-base</strong> file. Editing will create a copy in your author layer.
+                </div>
+                <textarea id="legalPkgEditorTextarea" style="display:none"></textarea>
+                <div id="legalPkgEditorSplit">
+                    <div id="legalPkgReferencePane">
+                        <div class="lpkg-pane-title">Reference</div>
+                        <div id="legalPkgReferenceMeta"></div>
+                        <textarea id="legalPkgReferenceContent" readonly>Reference will appear here when you open a snippet/section.</textarea>
+                    </div>
+                    <div id="legalPkgDraftPane">
+                        <div class="lpkg-pane-title">Draft</div>
+                        <div id="legalPkgEditorCM" style="border:1px solid #ccc;flex:1;min-height:200px;overflow:auto"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- end legalPkgPanelInner -->
+    </div><!-- end legalPkgPanel -->
+
+    <!-- Jurisdiction switch warning modal -->
+    <div class="modal fade" id="legalJurisWarningModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">&#x26A0; Different Jurisdiction Selected</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p id="legalJurisWarningText"></p>
+                    <p style="font-size:0.88em;color:#856404">
+                        Any files you save here will apply to all documents published for that jurisdiction.
+                    </p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-dismiss="modal"
+                            onclick="cancelJurisdictionChange()">Cancel</button>
+                    <button class="btn btn-warning" data-dismiss="modal"
+                            onclick="confirmJurisdictionChange()">Continue to <?php echo htmlspecialchars(strtoupper('')); ?></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* ── Legal Package Panel Styles ── */
+        #legalPkgPanel {
+            --lpkg-author-dark: <?php echo $color_dark_dev; ?>;
+            --lpkg-author-medium: <?php echo $color_medium_dev; ?>;
+            --lpkg-author-light: <?php echo $color_light_dev; ?>;
+            --lpkg-author-lightest: <?php echo $color_lightest_dev; ?>;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: clamp(480px, 62vw, 1100px);
+            height: 100vh;
+            background: #fff;
+            box-shadow: -4px 0 20px rgba(0,0,0,0.18);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(100%);
+            transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+        #legalPkgPanel.lpkg-open {
+            transform: translateX(0);
+        }
+        /* Amber border when viewing non-own jurisdiction */
+        #legalPkgPanel.lpkg-foreign-juris #legalPkgHeader {
+            border-bottom: 3px solid #f39c12;
+        }
+        #legalPkgPanelInner {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+        }
+        #legalPkgHeader {
+            background: var(--lpkg-author-dark);
+            color: #fff;
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1em;
+            flex-shrink: 0;
+            position: relative;
+            cursor: pointer;
+        }
+        .lpkg-header-close-hint {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.72em;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.82);
+            letter-spacing: 0.03em;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .lpkg-header-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .lpkg-header-icon {
+            font-size: 1.15em;
+            line-height: 1;
+        }
+        #legalPkgJurisBar {
+            padding: 8px 12px 6px;
+            border-bottom: 1px solid #e0e0e0;
+            background: #f8f9fa;
+            flex-shrink: 0;
+        }
+        #legalPkgJurisdictionBadge {
+            background: #fff !important;
+            color: var(--lpkg-author-dark) !important;
+            border: 1px solid var(--lpkg-author-medium);
+            font-weight: 700;
+        }
+        #legalPkgTabs {
+            display: flex;
+            border-bottom: 2px solid #dee2e6;
+            flex-shrink: 0;
+        }
+        .lpkg-tab {
+            border: none;
+            background: none;
+            padding: 7px 14px;
+            font-size: 0.84em;
+            cursor: pointer;
+            color: #555;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+        }
+        .lpkg-tab.active {
+            color: var(--lpkg-author-dark);
+            font-weight: 700;
+            border-bottom-color: var(--lpkg-author-medium);
+        }
+        #legalPkgBody {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        .lpkg-tabpane {
+            min-height: 100%;
+        }
+        .lpkg-loading {
+            padding: 20px;
+            color: #888;
+            font-size: 0.85em;
+        }
+        /* Category accordion */
+        .lpkg-category {
+            border-bottom: 1px solid #eee;
+        }
+        .lpkg-cat-header {
+            background: #f4f4f4;
+            padding: 5px 10px;
+            font-size: 0.8em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            color: #444;
+            user-select: none;
+        }
+        .lpkg-cat-header:hover { background: #ececec; }
+        .lpkg-cat-body { display: block; }
+        .lpkg-cat-body.collapsed { display: none; }
+        /* Topic rows */
+        .lpkg-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px 4px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            flex-wrap: wrap;
+            font-size: 0.82em;
+        }
+        .lpkg-row:hover { background: #f9f9f9; }
+        .lpkg-status { font-size: 1em; flex-shrink: 0; }
+        .lpkg-key { flex: 1; color: #333; min-width: 120px; font-family: monospace; font-size: 0.9em; }
+        .lpkg-tier-badge {
+            font-size: 0.72em;
+            padding: 1px 5px;
+            border-radius: 3px;
+            background: var(--lpkg-author-dark);
+            color: #fff;
+            border: 1px solid var(--lpkg-author-medium);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .lpkg-tier-author { background: var(--lpkg-author-dark); color: #fff; }
+        .lpkg-tier-system { background: var(--lpkg-author-dark); color: #fff; }
+        .lpkg-tier-global { background: var(--lpkg-author-dark); color: #fff; }
+        .lpkg-actions { display: flex; gap: 4px; }
+        .lpkg-actions button {
+            font-size: 0.75em;
+            padding: 1px 6px;
+        }
+        #legalPkgPanel .lpkg-actions .btn-outline-info {
+            color: var(--lpkg-author-dark);
+            border-color: var(--lpkg-author-medium);
+            background: var(--lpkg-author-lightest);
+        }
+        #legalPkgPanel .lpkg-actions .btn-outline-info:hover,
+        #legalPkgPanel .lpkg-actions .btn-outline-info:focus {
+            color: var(--lpkg-author-dark);
+            border-color: var(--lpkg-author-medium);
+            background: var(--lpkg-author-light);
+        }
+        /* Inline editor */
+        #legalPkgEditor {
+            flex-direction: column;
+            border-top: 2px solid var(--lpkg-author-medium);
+            height: var(--lpkg-editor-height, 50%);
+            min-height: 180px;
+            flex-shrink: 0;
+        }
+        #legalPkgSplitHandle {
+            flex-shrink: 0;
+            height: 10px;
+            cursor: row-resize;
+            background: #f1f1f1;
+            border-top: 1px solid #ddd;
+            border-bottom: 1px solid #ddd;
+            position: relative;
+        }
+        #legalPkgSplitHandle::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 54px;
+            height: 2px;
+            background: #b5b5b5;
+            transform: translate(-50%, -50%);
+            border-radius: 2px;
+        }
+        #legalPkgEditorHeader {
+            background: #f4f4f4;
+            padding: 5px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+        }
+        #legalPkgEditorCM .CodeMirror {
+            height: 100%;
+            font-size: 0.9em;
+        }
+        #legalPkgEditorSplit {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            height: 100%;
+            padding: 8px;
+            min-height: 260px;
+        }
+        #legalPkgReferencePane,
+        #legalPkgDraftPane {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+        .lpkg-pane-title {
+            font-size: 0.78em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #555;
+            margin-bottom: 4px;
+        }
+        #legalPkgReferenceMeta {
+            font-size: 0.76em;
+            color: #666;
+            margin-bottom: 4px;
+        }
+        #legalPkgReferenceContent {
+            flex: 1;
+            margin: 0;
+            border: 1px solid #ddd;
+            background: #fafafa;
+            color: #222;
+            border-radius: 4px;
+            padding: 8px;
+            overflow: auto;
+            font-size: 0.82em;
+            line-height: 1.35;
+            white-space: pre-wrap;
+            word-break: break-word;
+            min-height: 200px;
+            width: 100%;
+            resize: none;
+        }
+        @media (max-width: 900px) {
+            #legalPkgEditorSplit {
+                grid-template-columns: 1fr;
+            }
+            #legalPkgReferenceContent {
+                min-height: 140px;
+            }
+        }
+        /* System-layer amber border when viewing via system flag */
+        #legalPkgPanel.lpkg-system-layer #legalPkgEditorHeader {
+            background: #fff3cd;
+        }
+    </style>
+
+    <script>
+    // =========================================================================
+    // LEGAL PACKAGE PANEL — JavaScript
+    // =========================================================================
+
+    (function() {
+
+    const LEGAL_MAINT_ENDPOINT = '/docs_factory/utilities/legal_maint.php';
+    const HAS_SYSTEM_LEGAL     = <?php echo $has_system_legal_maint ? 'true' : 'false'; ?>;
+
+    let lpkgState = {
+        open:         false,
+        jurisdiction: null,    // currently selected jurisdiction key
+        ownJuris:     null,    // user's own jurisdiction
+        pendingJuris: null,    // jurisdiction pending confirmation
+        activeTab:    'snippets',
+        editInfo:     null,    // { topic_key, type, layer }
+        editorCM:     null,    // CodeMirror instance in the panel
+        referenceText: '',     // system reference or starter text for current edit
+        splitterBound: false,
+    };
+
+    function lpkgBindSplitter() {
+        if (lpkgState.splitterBound) return;
+        const handle = document.getElementById('legalPkgSplitHandle');
+        const panel = document.getElementById('legalPkgPanelInner');
+        if (!handle || !panel) return;
+
+        lpkgState.splitterBound = true;
+        let dragging = false;
+
+        const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+        const applyHeightFromY = (clientY) => {
+            const rect = panel.getBoundingClientRect();
+            const minEditor = 180;
+            const minBody = 180;
+            const maxEditor = rect.height - minBody;
+            const desired = rect.bottom - clientY;
+            const height = clamp(desired, minEditor, maxEditor);
+            panel.style.setProperty('--lpkg-editor-height', `${Math.round(height)}px`);
+        };
+
+        const onMove = (e) => {
+            if (!dragging) return;
+            const y = (e.touches && e.touches[0]) ? e.touches[0].clientY : e.clientY;
+            applyHeightFromY(y);
+            if (e.cancelable) e.preventDefault();
+        };
+
+        const onUp = () => {
+            dragging = false;
+            document.removeEventListener('mousemove', onMove);
+            document.removeEventListener('mouseup', onUp);
+            document.removeEventListener('touchmove', onMove);
+            document.removeEventListener('touchend', onUp);
+        };
+
+        const onDown = (e) => {
+            if (handle.style.display === 'none') return;
+            dragging = true;
+            document.addEventListener('mousemove', onMove);
+            document.addEventListener('mouseup', onUp);
+            document.addEventListener('touchmove', onMove, { passive: false });
+            document.addEventListener('touchend', onUp);
+            if (e.cancelable) e.preventDefault();
+        };
+
+        handle.addEventListener('mousedown', onDown);
+        handle.addEventListener('touchstart', onDown, { passive: false });
+    }
+
+    // ── Toolbar icon ────────────────────────────────────────────────────────
+
+    window.addLegalPackageToolbarButton = function() {
+        setTimeout(() => {
+            const toolbar = document.querySelector('.editor-toolbar');
+            if (!toolbar) return;
+            toolbar.querySelectorAll('.lpkg-toolbar-btn').forEach(b => b.remove());
+            if (!isAuthorModeEnabled()) return;
+
+            // Find variable-picker button to place ours immediately after it
+            const varBtn = toolbar.querySelector('.template-variable-button');
+            const btn    = document.createElement('button');
+            btn.type      = 'button';
+            btn.className = 'lpkg-toolbar-btn';
+            btn.tabIndex  = '-1';
+            btn.title     = 'Jurisdiction Customizations';
+            // Use the same icon/font treatment as native toolbar icons.
+            btn.innerHTML = '<i class="fa fa-balance-scale" aria-hidden="true"></i>';
+            btn.addEventListener('click', e => { e.preventDefault(); toggleLegalPanel(); });
+
+            if (varBtn) {
+                varBtn.after(btn);
+            } else {
+                toolbar.appendChild(btn);
+            }
+        }, 150);
+    };
+
+    // ── Panel open/close ────────────────────────────────────────────────────
+
+    window.toggleLegalPanel = function() {
+        lpkgState.open ? closeLegalPanel() : openLegalPanel();
+    };
+
+    window.openLegalPanel = function() {
+        const panel = document.getElementById('legalPkgPanel');
+        panel.classList.add('lpkg-open');
+        panel.setAttribute('aria-hidden', 'false');
+        lpkgState.open = true;
+        if (!lpkgState.jurisdiction) {
+            lpkgInit();
+        } else {
+            lpkgRefreshCurrentTab();
+        }
+    };
+
+    window.closeLegalPanel = function() {
+        const panel = document.getElementById('legalPkgPanel');
+        panel.classList.remove('lpkg-open');
+        panel.setAttribute('aria-hidden', 'true');
+        lpkgState.open = false;
+        lpkgCloseEditor();
+    };
+
+    window.lpkgHandleHeaderClick = function(event) {
+        // If the click originated from the explicit close button, let that handler run.
+        if (event && event.target && event.target.closest('button')) return;
+        closeLegalPanel();
+    };
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && lpkgState.open) closeLegalPanel();
+    });
+
+    // ── Initialisation ───────────────────────────────────────────────────────
+
+    async function lpkgInit() {
+        const resp = await lpkgFetch({ action: 'listJurisdictions' });
+        if (!resp || resp.error) return;
+
+        lpkgState.ownJuris = resp.own || 'us/default';
+        if (!lpkgState.jurisdiction) lpkgState.jurisdiction = lpkgState.ownJuris;
+
+        const sel = document.getElementById('legalPkgJurisSelect');
+        sel.innerHTML = '';
+        (resp.jurisdictions || []).forEach(j => {
+            const opt  = document.createElement('option');
+            opt.value  = j.key;
+            opt.text   = j.label + (j.key === lpkgState.ownJuris ? ' (your default)' : '');
+            sel.appendChild(opt);
+        });
+        sel.value = lpkgState.jurisdiction;
+
+        await lpkgLoadRulesBar();
+        lpkgRefreshCurrentTab();
+    }
+
+    async function lpkgLoadRulesBar() {
+        const resp = await lpkgFetch({ action: 'getRulesJson', jurisdiction: lpkgState.jurisdiction, layer: 'system' });
+        const bar  = document.getElementById('legalPkgRulesBar');
+        const badge = document.getElementById('legalPkgJurisdictionBadge');
+        if (!resp || !resp.rules || !resp.rules.jurisdiction) {
+            bar.textContent = 'No rules.json found for this jurisdiction in system base.';
+            badge.textContent = lpkgState.jurisdiction;
+            return;
+        }
+        const r   = resp.rules;
+        const due = r.next_review_due || '';
+        const today = new Date().toISOString().slice(0, 10);
+        const overdue = due && due < today;
+        bar.innerHTML =
+            `v${r.version || '?'} &middot; Verified ${r.last_verified || '?'} &middot; ` +
+            `Review due: <span style="color:${overdue ? '#c0392b' : '#27ae60'};font-weight:600">${due || '?'}` +
+            (overdue ? ' &#x26A0; OVERDUE' : '') + '</span>';
+        badge.textContent = lpkgState.jurisdiction;
+
+        // Amber panel border for non-own jurisdiction
+        const panel = document.getElementById('legalPkgPanel');
+        if (lpkgState.jurisdiction !== lpkgState.ownJuris) {
+            panel.classList.add('lpkg-foreign-juris');
+        } else {
+            panel.classList.remove('lpkg-foreign-juris');
+        }
+    }
+
+    // ── Tab switching ─────────────────────────────────────────────────────────
+
+    window.switchLegalTab = function(tab, btn) {
+        document.querySelectorAll('.lpkg-tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.lpkg-tabpane').forEach(p => p.style.display = 'none');
+        if (btn) btn.classList.add('active');
+        const pane = document.getElementById('lpkg-tab-' + tab);
+        if (pane) pane.style.display = 'block';
+        lpkgState.activeTab = tab;
+        lpkgRefreshCurrentTab();
+    };
+
+    function lpkgRefreshCurrentTab() {
+        switch (lpkgState.activeTab) {
+            case 'snippets':  lpkgLoadContent('snippet');  break;
+            case 'sections':  lpkgLoadContent('section');  break;
+            case 'ai_zones':  lpkgLoadCacheEntries();      break;
+            case 'tools':     lpkgLoadTools();              break;
+        }
+    }
+
+    // ── Jurisdiction change ──────────────────────────────────────────────────
+
+    window.onJurisdictionChange = function(value) {
+        if (value === lpkgState.jurisdiction) return;
+        if (value !== lpkgState.ownJuris) {
+            // Warn before switching to foreign jurisdiction
+            lpkgState.pendingJuris = value;
+            const label = document.querySelector('#legalPkgJurisSelect option[value="' + value + '"]')?.text || value;
+            document.getElementById('legalJurisWarningText').textContent =
+                'You are about to view and edit content for ' + label + '.';
+            document.querySelector('#legalJurisWarningModal .btn-warning').textContent =
+                'Continue to ' + label;
+            $('#legalJurisWarningModal').modal('show');
+        } else {
+            applyJurisdictionChange(value);
+        }
+    };
+
+    window.cancelJurisdictionChange = function() {
+        // Revert the select back
+        document.getElementById('legalPkgJurisSelect').value = lpkgState.jurisdiction;
+        lpkgState.pendingJuris = null;
+    };
+
+    window.confirmJurisdictionChange = function() {
+        applyJurisdictionChange(lpkgState.pendingJuris);
+        lpkgState.pendingJuris = null;
+    };
+
+    function applyJurisdictionChange(jKey) {
+        lpkgState.jurisdiction = jKey;
+        sessionStorage.setItem('lpkg_jurisdiction', jKey);
+        lpkgCloseEditor();
+        lpkgLoadRulesBar();
+        lpkgRefreshCurrentTab();
+    }
+
+    // ── Content browser ──────────────────────────────────────────────────────
+
+    async function lpkgLoadContent(type) {
+        const listId = 'lpkg-' + type + 's-list';
+        const container = document.getElementById(listId);
+        if (!container) return;
+        container.innerHTML = '<div class="lpkg-loading">Loading…</div>';
+
+        const resp = await lpkgFetch({
+            action: 'listContent',
+            jurisdiction: lpkgState.jurisdiction,
+            type
+        });
+        if (!resp || resp.error) {
+            container.innerHTML = '<div class="lpkg-loading text-danger">' + (resp?.error || 'Load failed') + '</div>';
+            return;
+        }
+
+        // Group by category
+        const byCategory = {};
+        (resp.items || []).forEach(item => {
+            if (!byCategory[item.category]) byCategory[item.category] = [];
+            byCategory[item.category].push(item);
+        });
+
+        let html = '';
+        for (const [cat, items] of Object.entries(byCategory)) {
+            html += `<div class="lpkg-category">
+                <div class="lpkg-cat-header" onclick="lpkgToggleCat(this)">
+                    <span>&#9660; ${cat}</span>
+                    <span style="font-weight:400;color:#888">${items.filter(i=>i.found).length}/${items.length}</span>
+                </div>
+                <div class="lpkg-cat-body">`;
+            items.forEach(item => {
+                const tierRaw   = item.tier || '';
+                const tierClass = tierRaw.startsWith('author') ? 'lpkg-tier-author'
+                                : tierRaw.startsWith('system:global') ? 'lpkg-tier-global'
+                                : tierRaw.startsWith('system') ? 'lpkg-tier-system' : '';
+                const tierLabel = tierRaw ? tierRaw.replace(':', ' › ') : '';
+                const status    = item.found ? '&#x25CF;' : '&#x25CB;';
+                const statusColor = item.found ? '#27ae60' : '#bbb';
+
+                // Determine if author has their own copy (editable) or only system (view)
+                const canEdit   = item.has_author;
+                const canCreate = !item.has_author;
+                const systemOnly = item.found && !item.has_author;
+
+                html += `<div class="lpkg-row" data-topic="${item.topic_key}" data-type="${type}">
+                    <span class="lpkg-status" style="color:${statusColor}">${status}</span>
+                    <span class="lpkg-key" title="${item.description}">${item.sub_key}</span>
+                    ${tierLabel ? `<span class="lpkg-tier-badge ${tierClass}">${tierLabel}</span>` : ''}
+                    <div class="lpkg-actions">
+                        <button class="btn btn-xs btn-outline-info" title="Insert at cursor"
+                                onclick="lpkgInsertAtCursor('${item.topic_key}','${type}')">&#x2193; Insert</button>
+                        ${systemOnly && HAS_SYSTEM_LEGAL
+                            ? `<button class="btn btn-xs btn-outline-secondary"
+                                onclick="lpkgOpenEditor('${item.topic_key}','${type}','system')">View/Edit</button>`
+                            : ''}
+                        ${systemOnly && !HAS_SYSTEM_LEGAL
+                            ? `<button class="btn btn-xs btn-outline-secondary"
+                                onclick="lpkgOpenEditor('${item.topic_key}','${type}','system')">View</button>
+                               <button class="btn btn-xs btn-outline-success"
+                                onclick="lpkgOpenEditor('${item.topic_key}','${type}','author',true)">+ Override</button>`
+                            : ''}
+                        ${canEdit
+                            ? `<button class="btn btn-xs btn-outline-primary"
+                                onclick="lpkgOpenEditor('${item.topic_key}','${type}','author')">Edit</button>`
+                            : ''}
+                        ${canCreate && !item.found
+                            ? `<button class="btn btn-xs btn-outline-success"
+                                onclick="lpkgOpenEditor('${item.topic_key}','${type}','author',true)">+ Create</button>`
+                            : ''}
+                    </div>
+                </div>`;
+            });
+            html += '</div></div>';
+        }
+        container.innerHTML = html;
+    }
+
+    window.lpkgToggleCat = function(header) {
+        const body = header.nextElementSibling;
+        body.classList.toggle('collapsed');
+        header.querySelector('span').textContent =
+            (body.classList.contains('collapsed') ? '▶ ' : '▼ ') +
+            header.querySelector('span').textContent.replace(/^[▶▼]\s/, '');
+    };
+
+    // ── Insert at cursor ─────────────────────────────────────────────────────
+
+    window.lpkgInsertAtCursor = function(topicKey, type) {
+        if (!window.theEditor || !window.theEditor.codemirror) return;
+        const fn  = type === 'section' ? 'legalSection' : 'legalSnippet';
+        const str = '{' + fn + '("' + topicKey + '")}';
+        const cm  = window.theEditor.codemirror;
+        cm.replaceSelection(str);
+        cm.focus();
+    };
+
+    window.lpkgInsertAiZone = function() {
+        if (!window.theEditor || !window.theEditor.codemirror) return;
+        const scaffold =
+            '<!-- LEGAL:START category/sub_key -->\n' +
+            'Prose to be jurisdiction-tailored by AI at publish time.\n' +
+            '<!-- LEGAL:END -->';
+        window.theEditor.codemirror.replaceSelection(scaffold);
+        window.theEditor.codemirror.focus();
+    };
+
+    // ── Inline editor ─────────────────────────────────────────────────────────
+
+    function lpkgStarterTemplate(topicKey, type) {
+        const [category, subKey] = (topicKey || '').split('/');
+        if (type === 'section') {
+            return (
+                `## ${subKey ? subKey.replace(/_/g, ' ') : 'section title'}\n\n` +
+                `For ${lpkgState.jurisdiction}, this section should explain the legal standard in clear, author-friendly language.\n\n` +
+                `- Scope: describe who/what is covered\n` +
+                `- Rule: state the governing requirement\n` +
+                `- Practical impact: explain what board members must do\n\n` +
+                `Citations/sources: add jurisdiction-specific authority where applicable.`
+            );
+        }
+        return (
+            `For ${lpkgState.jurisdiction}, ${category || 'this topic'} (${subKey || 'sub_key'}) should be handled as follows: ` +
+            `state the jurisdiction-specific requirement in one to two concise paragraphs.`
+        );
+    }
+
+    function lpkgSetReference(referenceText, sourceLabel, sourceType) {
+        lpkgState.referenceText = referenceText || '';
+        const meta = document.getElementById('legalPkgReferenceMeta');
+        const refField = document.getElementById('legalPkgReferenceContent');
+        if (meta) {
+            meta.innerHTML = `<span class="lpkg-tier-badge ${sourceType === 'system' ? 'lpkg-tier-system' : 'lpkg-tier-global'}">${sourceLabel}</span>`;
+        }
+        if (refField) {
+            refField.value = referenceText || 'No reference available.';
+        }
+    }
+
+    window.lpkgUseReferenceAsDraft = function() {
+        if (!lpkgState.referenceText) return;
+        if (lpkgState.editorCM) {
+            lpkgState.editorCM.setValue(lpkgState.referenceText);
+            lpkgState.editorCM.focus();
+        } else {
+            const ta = document.getElementById('legalPkgDraftFallback') || document.getElementById('legalPkgEditorTextarea');
+            if (ta) {
+                ta.value = lpkgState.referenceText;
+                ta.focus();
+            }
+        }
+    };
+
+    window.lpkgOpenEditor = async function(topicKey, type, layer, createEmpty) {
+        lpkgState.editInfo = { topic_key: topicKey, type, layer };
+
+        const editorDiv = document.getElementById('legalPkgEditor');
+        const titleEl   = document.getElementById('legalPkgEditorTitle');
+        const readonlyNote = document.getElementById('legalPkgEditorReadonlyNote');
+
+        titleEl.textContent = layer + ' › ' + topicKey + ' (' + type + ')';
+
+        // System-layer edits: show note + create in author layer automatically
+        const isSystemView = (layer === 'system' && !HAS_SYSTEM_LEGAL);
+        readonlyNote.style.display = isSystemView ? 'block' : 'none';
+
+        // Actual layer to save to
+        const saveLayer = (isSystemView) ? 'author' : layer;
+        lpkgState.editInfo.saveLayer = saveLayer;
+
+        // Immediate visible placeholder so the pane never appears blank during async fetches.
+        lpkgSetReference('Loading reference…', 'Loading', 'starter');
+
+        let content = '';
+        if (!createEmpty) {
+            const resp = await lpkgFetch({ action: 'getFile', jurisdiction: lpkgState.jurisdiction,
+                                           topic_key: topicKey, type, layer });
+            content = resp?.content || '';
+        }
+
+        // Load system-level reference when available.
+        // Fallback chain: system reference -> current author draft -> starter template.
+        const systemRefResp = await lpkgFetch({
+            action: 'getFile',
+            jurisdiction: lpkgState.jurisdiction,
+            topic_key: topicKey,
+            type,
+            layer: 'system'
+        });
+
+        let referenceText = '';
+        if (systemRefResp?.exists && (systemRefResp.content || '').trim() !== '') {
+            referenceText = systemRefResp.content;
+            lpkgSetReference(referenceText, 'System Base Reference', 'system');
+        } else if ((content || '').trim() !== '') {
+            referenceText = content;
+            lpkgSetReference(referenceText, 'Current Author Draft', 'author');
+        } else {
+            referenceText = lpkgStarterTemplate(topicKey, type);
+            lpkgSetReference(referenceText, 'Starter Template', 'starter');
+        }
+
+        // For brand-new content, seed draft with starter only when no system reference exists.
+        if (createEmpty && !content && !(systemRefResp?.exists && (systemRefResp.content || '').trim() !== '')) {
+            content = referenceText;
+        }
+
+        editorDiv.style.display = 'flex';
+        const splitHandle = document.getElementById('legalPkgSplitHandle');
+        if (splitHandle) splitHandle.style.display = 'block';
+        lpkgBindSplitter();
+
+        // Initialise or reuse CodeMirror inside panel.
+        // IMPORTANT: EasyMDE bundles CodeMirror internally; use the live editor instance constructor
+        // when global CodeMirror is not exposed.
+        const cmHost = document.getElementById('legalPkgEditorCM');
+        cmHost.style.display = 'block';
+        cmHost.innerHTML = '';
+        const LpkgCodeMirror = (typeof CodeMirror !== 'undefined')
+            ? CodeMirror
+            : (window.theEditor && window.theEditor.codemirror && window.theEditor.codemirror.constructor
+                ? window.theEditor.codemirror.constructor
+                : null);
+
+        if (LpkgCodeMirror) {
+            lpkgState.editorCM = LpkgCodeMirror(cmHost, {
+                value: content,
+                mode: 'markdown',
+                lineNumbers: true,
+                lineWrapping: true,
+                theme: 'default',
+            });
+            setTimeout(() => lpkgState.editorCM.refresh(), 50);
+        } else {
+            // Fallback: inject a plain textarea directly into the Draft pane.
+            cmHost.innerHTML = '<textarea id="legalPkgDraftFallback" style="width:100%;height:100%;min-height:200px;border:1px solid #ccc;padding:8px;font-size:0.9em;line-height:1.35;"></textarea>';
+            const ta = document.getElementById('legalPkgDraftFallback');
+            if (ta) {
+                ta.value = content;
+            }
+            lpkgState.editorCM = null;
+        }
+
+        // Final guard: if reference pane is still empty for any reason, show starter text.
+        const refField = document.getElementById('legalPkgReferenceContent');
+        if (refField && refField.value.trim() === '') {
+            const fallback = lpkgStarterTemplate(topicKey, type);
+            lpkgSetReference(fallback, 'Starter Template', 'starter');
+        }
+    };
+
+    window.lpkgCloseEditor = function() {
+        document.getElementById('legalPkgEditor').style.display = 'none';
+        const splitHandle = document.getElementById('legalPkgSplitHandle');
+        if (splitHandle) splitHandle.style.display = 'none';
+        lpkgState.editInfo   = null;
+        lpkgState.editorCM   = null;
+    };
+
+    window.lpkgSaveEdit = async function() {
+        if (!lpkgState.editInfo) return;
+        const { topic_key, type, saveLayer } = lpkgState.editInfo;
+        const content = lpkgState.editorCM
+            ? lpkgState.editorCM.getValue()
+            : ((document.getElementById('legalPkgDraftFallback') || document.getElementById('legalPkgEditorTextarea'))?.value || '');
+
+        const resp = await lpkgFetch({
+            action: 'saveFile',
+            jurisdiction: lpkgState.jurisdiction,
+            topic_key, type, layer: saveLayer, content
+        });
+        if (resp?.ok) {
+            lpkgCloseEditor();
+            lpkgLoadContent(type);
+        } else {
+            alert('Save failed: ' + (resp?.error || 'Unknown error'));
+        }
+    };
+
+    window.lpkgCreateNew = function(type) {
+        const key = prompt('Enter topic key (category/sub_key), e.g. enforcement/fine_schedule:');
+        if (!key || !key.includes('/')) { alert('Invalid key format. Use category/sub_key.'); return; }
+        lpkgOpenEditor(key, type, 'author', true);
+    };
+
+    // ── Cache ─────────────────────────────────────────────────────────────────
+
+    window.lpkgLoadCacheEntries = async function() {
+        const resp = await lpkgFetch({ action: 'listCacheEntries' });
+        const summEl = document.getElementById('lpkg-cache-summary');
+        const entriesEl = document.getElementById('lpkg-cache-entries');
+        if (!resp) { summEl.textContent = 'Load failed.'; return; }
+
+        const overdue = (resp.entries || []).filter(e => e.overdue);
+        summEl.innerHTML =
+            `<strong>${resp.count}</strong> cache entries. ` +
+            (overdue.length ? `<span style="color:#c0392b;font-weight:700">${overdue.length} past review date.</span>` : 'All current.');
+
+        if (overdue.length) {
+            let html = '<strong>Past-due entries:</strong><ul style="margin:4px 0 0 14px">';
+            overdue.forEach(e => {
+                html += `<li>${e.jurisdiction} &mdash; ${e.topic_hint} (due ${e.review_due})</li>`;
+            });
+            html += '</ul>';
+            entriesEl.innerHTML = html;
+        } else {
+            entriesEl.innerHTML = '';
+        }
+    };
+
+    window.lpkgClearCache = async function(thisJurisOnly) {
+        const msg = thisJurisOnly
+            ? 'Clear all AI cache entries for jurisdiction "' + lpkgState.jurisdiction + '"?'
+            : 'Clear ALL AI cache entries?';
+        if (!confirm(msg)) return;
+        const params = { action: 'clearCache' };
+        if (thisJurisOnly) params.jurisdiction = lpkgState.jurisdiction;
+        const resp = await lpkgFetch(params);
+        if (resp?.ok) {
+            alert('Deleted ' + resp.deleted_files + ' cache file(s).');
+            lpkgLoadCacheEntries();
+        }
+    };
+
+    // ── Tools ─────────────────────────────────────────────────────────────────
+
+    async function lpkgLoadTools() {
+        const resp = await lpkgFetch({ action: 'getRulesJson',
+                                       jurisdiction: lpkgState.jurisdiction, layer: 'system' });
+        const el   = document.getElementById('lpkg-review-status');
+        if (!resp?.rules?.last_verified) {
+            el.textContent = 'No rules.json for this jurisdiction in system base.';
+            return;
+        }
+        const r = resp.rules;
+        const today = new Date().toISOString().slice(0, 10);
+        const overdue = r.next_review_due && r.next_review_due < today;
+        el.innerHTML =
+            `Version <strong>${r.version || '?'}</strong> &mdash; ` +
+            `Last verified: <strong>${r.last_verified || '?'}</strong> &mdash; ` +
+            `Review due: <strong style="color:${overdue ? '#c0392b' : '#27ae60'}">${r.next_review_due || '?'}` +
+            (overdue ? ' &#x26A0;' : '') + '</strong>';
+    }
+
+    window.lpkgMarkReviewed = async function() {
+        const today = new Date().toISOString().slice(0, 10);
+        const nextYear = (new Date().getFullYear() + 1) + '-01-01';
+        const resp = await lpkgFetch({ action: 'getRulesJson',
+                                       jurisdiction: lpkgState.jurisdiction, layer: 'system' });
+        const existing = resp?.rules || {};
+        const updated = {
+            ...existing,
+            last_verified: today,
+            next_review_due: nextYear,
+        };
+        const saveResp = await lpkgFetch({ action: 'saveRulesJson',
+                                           jurisdiction: lpkgState.jurisdiction,
+                                           layer: HAS_SYSTEM_LEGAL ? 'system' : 'author',
+                                           rules: updated });
+        if (saveResp?.ok) {
+            lpkgLoadTools();
+            lpkgLoadRulesBar();
+        } else {
+            alert('Save failed: ' + (saveResp?.error || 'unknown'));
+        }
+    };
+
+    window.lpkgBumpVersion = async function(type) {
+        const resp = await lpkgFetch({ action: 'getRulesJson',
+                                       jurisdiction: lpkgState.jurisdiction, layer: 'system' });
+        const existing = resp?.rules || {};
+        const [major, minor] = (existing.version || '1.0').split('.').map(Number);
+        const newVer = type === 'major' ? (major + 1) + '.0' : major + '.' + (minor + 1);
+        const saveResp = await lpkgFetch({ action: 'saveRulesJson',
+                                           jurisdiction: lpkgState.jurisdiction,
+                                           layer: HAS_SYSTEM_LEGAL ? 'system' : 'author',
+                                           rules: { ...existing, version: newVer } });
+        if (saveResp?.ok) {
+            lpkgLoadTools();
+            lpkgLoadRulesBar();
+        }
+    };
+
+    window.lpkgSyncManifest = async function() {
+        const el = document.getElementById('lpkg-sync-result');
+        el.textContent = 'Running…';
+        const resp = await lpkgFetch({ action: 'syncManifest' });
+        if (!resp) { el.textContent = 'Failed.'; return; }
+        let html = `<strong>Manifest keys:</strong> ${resp.manifest_count} &nbsp;
+                    <strong>Disk keys:</strong> ${resp.disk_count}<br>`;
+        if (resp.on_disk_not_in_manifest?.length) {
+            html += '<span style="color:#856404">Files on disk not in manifest:</span><ul>';
+            resp.on_disk_not_in_manifest.forEach(k => html += '<li>' + k + '</li>');
+            html += '</ul>';
+        }
+        if (resp.in_manifest_not_on_disk?.length) {
+            html += '<span style="color:#c0392b">Manifest keys with no files anywhere:</span><ul>';
+            resp.in_manifest_not_on_disk.forEach(k => html += '<li>' + k + '</li>');
+            html += '</ul>';
+        }
+        if (!resp.on_disk_not_in_manifest?.length && !resp.in_manifest_not_on_disk?.length) {
+            html += '<span style="color:#27ae60">&#x2714; Manifest and disk are in sync.</span>';
+        }
+        el.innerHTML = html;
+    };
+
+    window.lpkgCreateJurisdiction = async function() {
+        const key   = document.getElementById('lpkg-new-juris-key')?.value.trim();
+        const label = document.getElementById('lpkg-new-juris-label')?.value.trim();
+        const layer = document.getElementById('lpkg-new-juris-layer')?.value || 'author';
+        const el    = document.getElementById('lpkg-new-juris-result');
+        if (!key || !key.includes('/')) { el.textContent = 'Key must be country/region.'; return; }
+
+        const resp = await lpkgFetch({ action: 'createJurisdiction', jurisdiction: key, label, layer });
+        if (resp?.ok) {
+            el.innerHTML = '<span style="color:green">&#x2714; Created ' + key + ' in ' + layer + ' layer.</span>';
+            lpkgInit(); // Refresh jurisdiction list
+        } else {
+            el.textContent = 'Error: ' + (resp?.error || 'unknown');
+        }
+    };
+
+    // ── AJAX helper ──────────────────────────────────────────────────────────
+
+    async function lpkgFetch(params) {
+        try {
+            const resp = await fetch(LEGAL_MAINT_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(params),
+            });
+            return await resp.json();
+        } catch (e) {
+            console.error('legal_maint fetch error:', e);
+            return null;
+        }
+    }
+
+    // ── Hook into author mode changes ────────────────────────────────────────
+
+    // Re-add toolbar button whenever author mode toggles
+    document.addEventListener('authorModeChanged', () => {
+        window.addLegalPackageToolbarButton();
+        if (!isAuthorModeEnabled() && lpkgState.open) closeLegalPanel();
+    });
+
+    // Expose for use in addOrRemoveVariableButton flow
+    window._lpkgReady = true;
+
+    })(); // end IIFE
+    </script>
+    <?php endif; // has_legal_maint ?>
 </body>
 
 </html>

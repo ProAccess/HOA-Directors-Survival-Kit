@@ -412,6 +412,42 @@ class AdminDashboard
     }
 }
 
+// ============================================================================
+// USER PERMISSIONS: Handle POST toggle for legal_maint flags
+// ============================================================================
+$perm_message = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_user_perms'])) {
+    $uid = (int)($_POST['uid'] ?? 0);
+    if ($uid > 0) {
+        $enable_author   = isset($_POST['enable_author_mode'])        ? 1 : 0;
+        $enable_legal    = isset($_POST['enable_legal_maint'])         ? 1 : 0;
+        $enable_sys_legal = isset($_POST['enable_system_legal_maint']) ? 1 : 0;
+        $stmt = $conn->prepare(
+            'UPDATE user_info SET enable_author_mode=?, enable_legal_maint=?, enable_system_legal_maint=? WHERE uid=?'
+        );
+        $stmt->bind_param('iiii', $enable_author, $enable_legal, $enable_sys_legal, $uid);
+        $stmt->execute();
+        $stmt->close();
+        $perm_message = 'Permissions updated for user #' . $uid . '.';
+    }
+}
+
+// Load all users for permissions table
+$users_for_perms = [];
+$result = $conn->query(
+    'SELECT u.uid, u.login_email, ui.name_first, ui.name_last, ui.organization,
+            IFNULL(ui.enable_author_mode, 0) AS enable_author_mode,
+            IFNULL(ui.enable_legal_maint, 0) AS enable_legal_maint,
+            IFNULL(ui.enable_system_legal_maint, 0) AS enable_system_legal_maint
+     FROM users u LEFT JOIN user_info ui ON u.uid=ui.uid
+    ORDER BY u.uid ASC'
+);
+if ($result) {
+    while ($row = $result->fetch_assoc()) {
+        $users_for_perms[] = $row;
+    }
+}
+
 // Initialize dashboard
 $dashboard = new AdminDashboard($conn);
 $stats = $dashboard->getStatistics();
@@ -704,6 +740,74 @@ $stats = $dashboard->getStatistics();
                     <?php else: ?>
                         <p class="text-muted">No download data available yet.</p>
                     <?php endif; ?>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================================================================
+             USER PERMISSIONS SECTION
+             ================================================================ -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="chart-section">
+                    <h2><i class="fas fa-user-shield"></i> User Permissions</h2>
+                    <?php if ($perm_message): ?>
+                        <div class="alert alert-success alert-dismissible">
+                            <?php echo htmlspecialchars($perm_message); ?>
+                            <button type="button" class="close" data-dismiss="alert">&times;</button>
+                        </div>
+                    <?php endif; ?>
+                    <p class="text-muted" style="font-size:0.88em">
+                        <strong>Author Mode</strong> &mdash; User can create and test templates.<br>
+                        <strong>Legal Maint</strong> &mdash; Author can create/edit files in their own jurisdiction legal packages (attorney permission).<br>
+                        <strong>System Legal Maint</strong> &mdash; User can also edit the system-base legal package layer (kit maintainer only).
+                    </p>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-hover" style="font-size:0.9em">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th>User ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Organization</th>
+                                    <th class="text-center">Author<br>Mode</th>
+                                    <th class="text-center">Legal<br>Maint</th>
+                                    <th class="text-center">System Legal<br>Maint</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($users_for_perms as $u): ?>
+                                    <tr>
+                                        <?php $permFormId = 'permForm_' . (int)$u['uid']; ?>
+                                        <form id="<?php echo $permFormId; ?>" method="POST" action="" style="display:none;">
+                                            <input type="hidden" name="update_user_perms" value="1">
+                                            <input type="hidden" name="uid" value="<?php echo (int)$u['uid']; ?>">
+                                        </form>
+                                        <td><?php echo (int)$u['uid']; ?></td>
+                                        <td><?php echo htmlspecialchars(trim($u['name_first'] . ' ' . $u['name_last'])); ?></td>
+                                        <td><?php echo htmlspecialchars($u['login_email']); ?></td>
+                                        <td><?php echo htmlspecialchars($u['organization'] ?? '&mdash;'); ?></td>
+                                        <td class="text-center">
+                                            <input type="checkbox" name="enable_author_mode" form="<?php echo $permFormId; ?>"
+                                                <?php echo $u['enable_author_mode'] ? 'checked' : ''; ?>>
+                                        </td>
+                                        <td class="text-center">
+                                            <input type="checkbox" name="enable_legal_maint" form="<?php echo $permFormId; ?>"
+                                                <?php echo $u['enable_legal_maint'] ? 'checked' : ''; ?>>
+                                        </td>
+                                        <td class="text-center">
+                                            <input type="checkbox" name="enable_system_legal_maint" form="<?php echo $permFormId; ?>"
+                                                <?php echo $u['enable_system_legal_maint'] ? 'checked' : ''; ?>>
+                                        </td>
+                                        <td>
+                                            <button type="submit" form="<?php echo $permFormId; ?>" class="btn btn-sm btn-outline-primary">Save</button>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
