@@ -6647,7 +6647,8 @@
             const authorId = getAuthorID();
 
             // Get theme colors based on current mode
-            const isAuthorMode = currentMode === 'author';
+            // Use live body class check instead of cached mode, so colors update if mode changes after preview creation
+            const isAuthorMode = document.body.classList.contains('author-mode');
             const primaryColor = isAuthorMode ? '<?php echo $color_dark_dev; ?>' : '<?php echo $color_dark_norm; ?>';
             const borderColor = primaryColor;
             let filePath = '';
@@ -6684,6 +6685,17 @@
             let existingTable = document.getElementById(previewTableId);
 
             let previewHtml = '';
+
+            // Update colors for existing preview containers in case mode changed
+            if (existingTable) {
+                const headerDivs = existingTable.querySelectorAll('[style*="background:"]');
+                headerDivs.forEach(headerDiv => {
+                    if (headerDiv.style.background) {
+                        // Update header background to current mode color
+                        headerDiv.style.background = primaryColor;
+                    }
+                });
+            }
 
             if (!skipTableCreation && !existingTable) {
                 console.log('🎯 Creating preview containers (table removed - using template row buttons)');
@@ -6917,11 +6929,12 @@
     function ensurePdfPreviewContainer() {
         let container = document.getElementById('pdf-preview-container');
 
+        // Use live body class to determine theme colors; avoids stale mode state.
+        const isAuthorMode = document.body.classList.contains('author-mode');
+        const primaryColor = isAuthorMode ? '<?php echo $color_dark_dev; ?>' : '<?php echo $color_dark_norm; ?>';
+        const borderColor = primaryColor;
+
         if (!container) {
-            const currentMode = getCurrentModeForStorage();
-            const isAuthorMode = currentMode === 'author';
-            const primaryColor = isAuthorMode ? '<?php echo $color_dark_dev; ?>' : '<?php echo $color_dark_norm; ?>';
-            const borderColor = primaryColor;
 
             const containerHtml = `
                 <div id="pdf-preview-container" style="margin-top: 30px; display: none; width: 100%;">
@@ -6978,6 +6991,19 @@
             container = document.getElementById('pdf-preview-container');
         }
 
+        // Re-apply theme even when container already exists (mode may have changed).
+        if (container) {
+            const shell = container.firstElementChild;
+            const header = shell ? shell.querySelector('div') : null;
+            if (shell) {
+                shell.style.borderColor = borderColor;
+            }
+            if (header) {
+                header.style.background = primaryColor;
+                header.style.color = 'white';
+            }
+        }
+
         return container;
     }
 
@@ -6987,11 +7013,12 @@
     function ensureHtmlPreviewContainer() {
         let container = document.getElementById('html-preview-container');
 
+        // Use live body class to determine theme colors; avoids stale mode state.
+        const isAuthorMode = document.body.classList.contains('author-mode');
+        const primaryColor = isAuthorMode ? '<?php echo $color_dark_dev; ?>' : '<?php echo $color_dark_norm; ?>';
+        const borderColor = primaryColor;
+
         if (!container) {
-            const currentMode = getCurrentModeForStorage();
-            const isAuthorMode = currentMode === 'author';
-            const primaryColor = isAuthorMode ? '<?php echo $color_dark_dev; ?>' : '<?php echo $color_dark_norm; ?>';
-            const borderColor = primaryColor;
 
             const containerHtml = `
                 <div id="html-preview-container" style="display: none; margin: 35px 0 20px 0; border: 2px solid ${borderColor}; border-radius: 8px; overflow: hidden; background: white; width: 100%;">
@@ -7054,6 +7081,16 @@
             }
 
             container = document.getElementById('html-preview-container');
+        }
+
+        // Re-apply theme even when container already exists (mode may have changed).
+        if (container) {
+            const header = container.firstElementChild;
+            container.style.borderColor = borderColor;
+            if (header) {
+                header.style.background = primaryColor;
+                header.style.color = 'white';
+            }
         }
 
         return container;

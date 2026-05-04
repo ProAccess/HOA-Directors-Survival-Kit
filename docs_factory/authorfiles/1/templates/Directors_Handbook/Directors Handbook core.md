@@ -10,6 +10,8 @@
 
 This is a living document. So that we can build upon what we’ve learned rather than keep reinventing the wheel, as a Board member you are encouraged to write-in additions and changes as you learn new lessons. Periodically, please give a copy of your suggested changes to the President or other designated editor for consideration of integrating into an updated version of this document. Text for this handbook is in a computer file so is easily changed.
 
+{legalSnippet("fiduciary/standard_of_care")}
+
 ## You are responsible for maintaining your Director’s Binder
 
 While serving on the Board, please place final versions of policies and important resolutions into the *Policies* section after they are passed to ensure they become part of our permanent record and observed by future Boards. Please, *do not* file other documents of a transient nature into the binder, such as minutes, agendas or manager’s reports; our {ifThen(!hasText(mg_type, "self"), "Secretary and " + mg_reference + " keep", "Secretary keeps")} sets of those records.

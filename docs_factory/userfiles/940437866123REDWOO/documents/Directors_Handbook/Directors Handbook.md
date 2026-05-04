@@ -116,7 +116,7 @@ We create and enforce rules to protect members’ interests and rights to quiet 
 ![Neighborhood events provide numerous benefits!](images-md/neighborhood-picnic.png){position=float-right width=50%}
 Architectural control rules protect us from exterior changes that could harm property values. Our Architectural Committee reviews improvement applications and grants approvals. The Board steps in to grant variances on rejected applications or to amend architectural standards.
 
-Social events—summer picnics, holiday gatherings, and post-Annual Meeting celebrations—create real benefits. Homeowners who know their neighbors feel more invested in the community, leading to fewer conflicts and more cooperation. These gatherings also help identify future Board and committee candidates.
+Social events—summer picnics, holiday gatherings, and post-Annual Meeting socials—create real benefits. Homeowners who know their neighbors feel more invested in the community, leading to fewer conflicts and more cooperation. These gatherings also help identify future Board and committee candidates.
 
 ## Managing external factors
 

@@ -13534,8 +13534,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             // Apply proper modal behavior for modal dialogs
             if (!!modal) {
-                // Add Bootstrap modal classes and backdrop behavior
                 dlg.classList.add('show');
+                // Add Bootstrap modal classes and backdrop behavior
                 dlg.style.display = 'block';
                 dlg.style.backgroundColor = 'rgba(0, 0, 0, 0.5)'; // Semi-transparent backdrop
                 dlg.style.position = 'fixed';

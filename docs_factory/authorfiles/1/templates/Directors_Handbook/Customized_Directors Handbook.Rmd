@@ -3,7 +3,7 @@ title: 'Redwood Acres Directors Handbook'
 subtitle: An orientation and guide for operating Redwood Acres
 author: George Markle
 author_id: '1'
-date: Rev. March 21, 2026
+date: Rev. May 1, 2026
 titlepage: false
 titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
@@ -121,23 +121,25 @@ cover:
   export_quality: 0.9
   author_omit_byline_permission: true
   photo_path: templates/Directors_Handbook/images-md/meadow.jpg
-  photo_href: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
+  photo_href: https://proaccess:8890/docs_factory/utilities/file_functions.php?action=getFile&assn_ID=1&path=templates%2FDirectors_Handbook%2Fimages-md%2Fmeadow.jpg
   photo_id: photo-1
   output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
-  photo_local_path: docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
+  photo_local_path: templates/Directors_Handbook/images-md/meadow.jpg
   byline: George Markle, Author, HOA Directors Survival Kit
 cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
+special_author_overrides:
+  enabled: false
+  budget:
+    operating_pct: 67
+    reserves_pct: 33
+  utilities_pct_of_utilities:
+    electricity: 18
+    water: 29
+    sewer: 24
+    garbage: 18
+    gas: 9
+    telecom: 3
 ---
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -434,7 +436,6 @@ These are all important management *assets.* Discard or ignore them at great cos
 - **Committee Handbook and Charters** — Located within this Directors’ Binder, committee charters define and describe the purpose of each committee. *Every* significant committee should have a charter. A charter may also suggest activities; this can be very helpful when a new committee is formed and to orient new committee members who may find example activities helpful.
 - **CAI periodicals and directors' guides** — The CAI periodicals contain interesting, valuable articles on managing a homeowners association. As a director, you should receive this. If you do not soon after joining the Board, let our Community Manager know.
 
-
 - **Reserves Funding Analysis** — Our Reserves Funding Analysis helps us to track remaining life for our common assets physical components, giving us visibility into future funding requirements and helping us to properly allocate to reserves accounts when preparing our annual budget.
 - **Preventive Maintenance Plan** — This is a plan, prepared and overseen by our Grounds and Maintenance Committee, for maintaining our common physical assets. This may include preparing an inventory of the major physical components and development of checklists describing maintenance tasks and required attention frequencies, to be used by our maintenance contractors. Periodically, we may engage outside professionals to study our physical assets and to assist in the development of such a plan.
 - **Various forms and letter templates** — These include the set of Architectural Committee forms, *Courtesy Reminder* and *Vehicle Violation* notices, the *Request to correct condition*, and various letter and notice templates. Most all of these are available in computer files for easy modification and maintenance. Examples of some of these appear under [*Directors’ Topics*](#directors_topics) toward the back of this section. Although the content of a form or letter template may not *appear* to be particularly important, many were very carefully crafted to include information that we learned was necessary. Some include very subtle, yet important language or information that protects us legally. If you change a letter or form, keep this in mind.
@@ -616,7 +617,6 @@ Monthly, you will receive from our manager the latest journals,  statements and 
 - Be responsible for recording and archiving all important association documents such as rules, policies, resolutions and ballots.
 - You may be asked by the President to maintain the [Activity Tracking Report](#activities_tracking_rep).
 
-
 As a Board member, the Secretary should also expect to volunteer for other tasks and projects as they come up. Distributing the load among all Board members and other volunteers helps to keep tasks manageable for everyone.
 
 ### Bimonthly
@@ -625,7 +625,6 @@ Ensure that copies of each of the following and other important documents are pl
 
 - regular meeting minutes
 - manager's reports
-
 
 - the current [activity tracking reports](#activities_tracking_rep)
 - resolutions
