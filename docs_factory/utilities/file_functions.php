@@ -2630,8 +2630,9 @@ function extractTextFromWordXmlWithFieldCodes($xmlContent, $sessionId = null)
         updateConversionProgress($sessionId, 90, 'Finalizing content...');
     }
 
-    // Final cleanup
-    $markdownContent = preg_replace('/\n{3,}/', "\n\n", trim($markdownContent));
+    // Final cleanup: collapse excessive blank runs, including whitespace-only lines.
+    $markdownContent = trim($markdownContent);
+    $markdownContent = preg_replace('/(?:\r?\n[ \t]*){3,}/', "\n\n", $markdownContent);
 
     $log[] = "Extracted " . strlen($markdownContent) . " characters of content";
     $log[] = "Found " . count($extractedFields) . " field codes";

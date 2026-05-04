@@ -24401,7 +24401,7 @@ May span multiple paragraphs.
             position: fixed;
             z-index: 2500;
             max-width: min(520px, 44vw);
-            max-height: 42vh;
+            max-height: min(42vh, 420px);
             overflow: auto;
             background: #fff;
             border: 1px solid var(--lpkg-author-medium);
@@ -24415,6 +24415,8 @@ May span multiple paragraphs.
             white-space: pre-wrap;
             word-break: break-word;
             pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.15s ease;
         }
         #legalPkgPanel.lpkg-open {
             transform: translateX(0);
@@ -24785,7 +24787,12 @@ May span multiple paragraphs.
         lpkgState.hoverAnchorLeft = null;
         clearTimeout(lpkgState.hoverTimer);
         const tip = document.getElementById('lpkgHoverPreview');
-        if (tip) tip.style.display = 'none';
+        if (tip) {
+            tip.style.opacity = '0';
+            // Hide from layout after fade-out completes.
+            clearTimeout(tip._lpkgFadeTimer);
+            tip._lpkgFadeTimer = setTimeout(() => { tip.style.display = 'none'; }, 160);
+        }
     }
     // Expose for inline handlers generated in row HTML (onmouseleave="lpkgHideHoverPreview()")
     window.lpkgHideHoverPreview = lpkgHideHoverPreview;
@@ -24911,12 +24918,15 @@ May span multiple paragraphs.
             if (!lpkgState.hoverActive || seq !== lpkgState.hoverSeq) return;
             tip.textContent = 'Loading preview...';
             tip.style.display = 'block';
+            tip.style.opacity = '0';
             lpkgPlaceHoverPreview(evt);
+            // Trigger fade-in on next frame.
+            requestAnimationFrame(() => { tip.style.opacity = '1'; });
             const data = await lpkgResolveHoverText(topicKey, type);
             if (!lpkgState.hoverActive || seq !== lpkgState.hoverSeq) return;
             tip.innerHTML = lpkgFormatHoverHtml(topicKey, type, data?.source || '', data?.content || '');
             lpkgPlaceHoverPreview(evt);
-        }, 120);
+        }, 80);
     };
 
     window.lpkgMoveHoverPreview = function(evt) {

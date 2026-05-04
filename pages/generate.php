@@ -62,18 +62,9 @@
 
     // --- Define the action to take when "Agree" is clicked ---
     const agreeAction = () => {
-        // 1. Close the dialog (assuming closeDialog can find it)
-        // If closeDialog needs the event, you might need to adjust how showDialog passes it
-        // For now, assuming it finds the topmost dialog
-        const dialog = document.querySelector('.modal, .non-modal-dialog'); // Find the dialog
-        if (dialog) {
-            dialog.remove();
-            // Check if overlay needs hiding
-            if (document.querySelectorAll('.modal, .non-modal-dialog').length === 0) { // No more dialogs
-                const modalOverlay = document.getElementById('modalOverlay');
-                if (modalOverlay) modalOverlay.style.display = 'none';
-            }
-        }
+        // Use closeDialog() so body scroll, key handlers, and backdrops are all cleaned up.
+        // Manual dialog.remove() was previously used here but left the background dimmed.
+        closeDialog();
         registerAgree(true); // Register agreement
 
         // Show processing message immediately (using theme color instead of red)
@@ -345,7 +336,7 @@
             }, {
                 class: "dialog-button",
                 text: "Disagree",
-                onClick: "closeDialog(event); registerAgree(false);"
+                onClick: "closeDialog(event); registerAgree(false); clearProcessingState();"
             }]
         });
     }
@@ -427,10 +418,10 @@
 
                         window.tempCancelCreate = function(event) {
                             closeDialog(event);
-                            reject(new Error('User cancelled document creation'));
-                            // Clean up temporary functions
+                            // Clean up temporary functions before rejecting
                             delete window.tempReplaceExisting;
                             delete window.tempCancelCreate;
+                            reject(new Error('User cancelled document creation'));
                         };
 
                         showDialog({
@@ -511,16 +502,20 @@
 
             } catch (copyError) {
                 console.error("Error copying template directory:", copyError);
-                const errorMsg = `Failed to copy template: ${copyError.message}`;
-                document.getElementById('pubGenErrMsg').innerHTML = errorMsg;
                 try {
                     if (newDocWindow_param && !newDocWindow_param.closed) {
-                        newDocWindow_param.document.getElementById('genStatusHdg').innerHTML = "Error";
-                        newDocWindow_param.document.getElementById('genStatus').innerHTML = errorMsg;
                         newDocWindow_param.close();
                     }
                 } catch (e) {
-                    console.error("Error updating window status:", e);
+                    console.error("Error closing document window:", e);
+                }
+                if (copyError.message === 'User cancelled document creation') {
+                    // User chose not to overwrite — silently reset so they can try again.
+                    clearProcessingState();
+                } else {
+                    // Genuine error — show message and reset UI.
+                    clearProcessingState();
+                    updateErrorMessage(`Failed to copy template: ${copyError.message}`);
                 }
                 return;
             }
@@ -928,6 +923,15 @@
 
                 const preExpressionContent = processedContent;
                 textMarkup = await resolveExpressions(processedContent); // textMarkup is global
+
+                // Collapse excessive blank runs globally after expression evaluation.
+                // Markdown treats multiple blank lines as one paragraph break, and this prevents
+                // visible gaps introduced by expression-only includes (e.g., let() blocks).
+                const beforeWhitespaceNormalization = textMarkup;
+                textMarkup = textMarkup.replace(/(?:\r?\n[ \t]*){3,}/g, '\n\n');
+                if (textMarkup !== beforeWhitespaceNormalization) {
+                    console.log(`🧹 Pass ${passNumber}: Collapsed excessive blank lines`);
+                }
 
                 if (textMarkup !== preExpressionContent) {
                     processedContent = textMarkup;

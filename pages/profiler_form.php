@@ -404,8 +404,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                 dialog.remove(); // Remove the dialog element
 
-                // Check if overlay needs hiding and restore body scroll
-                if (document.querySelectorAll('.modal, .non-modal-dialog').length === 0) {
+                // Use '.modal.show' (not '.modal') to avoid matching Bootstrap's dormant
+                // modal elements that are always present in the DOM but never visible.
+                // The dialog system marks its own active modals with class 'show'.
+                if (document.querySelectorAll('.modal.show, .non-modal-dialog').length === 0) {
                     const modalOverlay = document.getElementById('modalOverlay');
                     if (modalOverlay) modalOverlay.style.display = 'none';
 
@@ -419,10 +421,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     const backdrops = document.querySelectorAll('.modal-backdrop');
                     backdrops.forEach(backdrop => backdrop.remove());
                 } else if (wasModal) {
-                    // If this was a modal but other dialogs remain, check if any remaining are modals
-                    const remainingModals = document.querySelectorAll('.modal');
+                    // If this was a modal but other dialogs remain, check if any remaining are active
+                    const remainingModals = document.querySelectorAll('.modal.show');
                     if (remainingModals.length === 0) {
-                        // No remaining modals, restore body scrolling
+                        // No remaining active modals, restore body scrolling
                         document.body.style.overflow = '';
 
                         // Remove Bootstrap modal-open class if no modals remain
@@ -478,8 +480,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
          * Safe to call anytime - only acts if there are no active modals/dialogs.
          */
         function ensureBodyScrollEnabled() {
-            // Check if there are any active modals or non-modal dialogs
-            const activeDialogs = document.querySelectorAll('.modal, .non-modal-dialog');
+            // Use '.modal.show' to exclude Bootstrap's dormant modal elements that are
+            // always present in the DOM — they would otherwise prevent this function
+            // from ever acting.
+            const activeDialogs = document.querySelectorAll('.modal.show, .non-modal-dialog');
 
             if (activeDialogs.length === 0) {
                 // No active dialogs - ensure body scrolling is enabled
@@ -830,9 +834,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             showDialog(alertOptions);
 
-            // Tag the newest modal as an alert so closeAlertDialog only removes the alert layer
+            // Tag the newest modal as an alert so closeAlertDialog only removes the alert layer.
+            // Use '.modal.show' to exclude Bootstrap's dormant modal elements from the count.
             setTimeout(() => {
-                const modals = document.querySelectorAll('.modal');
+                const modals = document.querySelectorAll('.modal.show');
                 const newest = modals[modals.length - 1];
                 if (newest) {
                     newest.setAttribute('data-alert-dialog', 'true');
@@ -862,8 +867,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 console.log('Removing alert dialog only');
                 target.remove();
 
-                // Clean overlay/scrolling only if no other modals remain
-                const remainingModals = document.querySelectorAll('.modal');
+                // Clean overlay/scrolling only if no other active modals remain.
+                // Use '.modal.show' to exclude Bootstrap's dormant modal elements.
+                const remainingModals = document.querySelectorAll('.modal.show');
                 if (remainingModals.length === 0) {
                     const overlay = document.getElementById('modalOverlay');
                     if (overlay) {
@@ -1847,6 +1853,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             display: none !important;
         }
 
+        /* Hide 4th top tab in Author Mode (Package & Publish now accessed from Publish workflow) */
+        .author-mode #progress_publish_img {
+            display: none !important;
+        }
+
         /* Theme-Aware Default Buttons (overrides style_sheet.css) */
         .normal-mode button.button-default,
         .normal-mode .button-default {
@@ -2689,7 +2700,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 <img class="img-fluid progress-img disabled" src="/docs_factory/images/progress_create_documents.svg" alt="Create Documents" data-normal-src="/docs_factory/images/progress_create_documents.svg" data-author-src="/docs_factory/images/progress_templates_create.svg" data-normal-alt="Create Documents" data-author-alt="Create Templates" />
             </div>
             <div id="progress_edit_img" class="progress-button">
-                <img class="img-fluid progress-img disabled" src="/docs_factory/images/progress_edit_documents.svg" alt="Edit Documents" data-normal-src="/docs_factory/images/progress_edit_documents.svg" data-author-src="/docs_factory/images/progress_test_publish.svg" data-normal-alt="Edit Documents" data-author-alt="Test & Publish" />
+                <img class="img-fluid progress-img disabled" src="/docs_factory/images/progress_edit_documents.svg" alt="Edit Documents" data-normal-src="/docs_factory/images/progress_edit_documents.svg" data-author-src="/docs_factory/images/progress_test_publish.svg" data-normal-alt="Edit Documents" data-author-alt="Publish" />
             </div>
             <div id="progress_publish_img" class="progress-button">
                 <img class="img-fluid progress-img outline" src="/docs_factory/images/progress_publish_documents.svg" alt="Publish" data-normal-src="/docs_factory/images/progress_publish_documents.svg" data-author-src="/docs_factory/images/progress_template_publish.svg" data-normal-alt="Publish Documents" data-author-alt="Publish Template" />
@@ -4356,7 +4367,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 `
                     },
                     author: {
-                        title: "Test Publish",
+                        title: "Publish",
                         content: `
                     <div style="text-align: center; margin-bottom: 20px;">
                         <i class="fas fa-print" style="font-size: 36px; color: var(--icon-color);"></i>
@@ -4380,7 +4391,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 `
                     },
                     author: {
-                        title: "Test Publish",
+                        title: "Publish",
                         content: `
                     <div style="text-align: center; margin-bottom: 20px;">
                         <i class="fas fa-print" style="font-size: 36px; color: var(--icon-color);"></i>
@@ -5057,9 +5068,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     case "create":
                         return "edit"; // 2nd: Create Templates (use editor page)
                     case "edit":
-                        return "publish"; // 3rd: Test & Publish (use publish page)
+                        return "publish"; // 3rd: Publish (use publish page)
                     case "publish":
-                        return "package-publish"; // 4th: Package & Publish Templates (use package-publish page)
+                        return "publish"; // Hidden in Author mode; keep safe fallback
                     default:
                         return buttonPosition;
                 }
@@ -5126,10 +5137,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         activeButtonPosition = "create"; // Create Templates -> create button
                         break;
                     case "publish":
-                        activeButtonPosition = "edit"; // Test Publish -> edit button
+                        activeButtonPosition = "edit"; // Publish -> edit button
                         break;
                     case "package-publish":
-                        activeButtonPosition = "publish"; // Package & Publish -> publish button
+                        activeButtonPosition = "edit"; // Keep publish workflow highlighted on edit button
                         break;
                     default:
                         activeButtonPosition = newlyActiveActivity;
@@ -5221,10 +5232,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 let editTooltip;
 
                 if (isAuthor) {
-                    // In Author Mode, this button routes to publish for testing templates
+                    // In Author Mode, this button routes to publish for template testing
                     editTooltip = activeButtonPosition === 'edit' ?
-                        'Currently viewing: View appearance of documents when published by user' :
-                        'Click to view how your documents will appear when published by user.';
+                        'Currently viewing: Publish templates for testing and validation' :
+                        'Click to publish templates for testing and validation.';
                 } else {
                     // Normal Mode behavior
                     if (isDocGenerated) {
@@ -5259,10 +5270,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 let publishTooltip;
 
                 if (isAuthor) {
-                    // In Author Mode, this button shows alert directing to template row button
+                    // In Author Mode, this button is hidden; keep tooltip harmless as fallback
                     publishTooltip = activeButtonPosition === 'publish' ?
-                        'Currently viewing: To package and publish, click the "Package & Publish" button next to your template on the Test Publish page' :
-                        'To package and publish your template, click the "Package & Publish" button next to your template on the Test Publish page';
+                        'Currently viewing: Publish' :
+                        'Publish';
                 } else {
                     // Normal Mode behavior
                     if (isDocGenerated) {
@@ -5455,16 +5466,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         // Get the mode-aware activity for this button
                         const targetActivity = getModeAwareActivity(activityBtn, isAuthorMode());
                         console.log(`Button ${activityBtn} clicked in ${isAuthorMode() ? 'author' : 'normal'} mode, routing to: ${targetActivity}`);
-
-                        // In author mode, intercept Package & Publish navigation and show alert
-                        if (isAuthorMode() && activityBtn === 'publish') {
-                            showAlert(
-                                'To package and publish your template, click the "Package & Publish" button next to your template on the Test Publish page.',
-                                '📦 Package & Publish Your Template',
-                                'info'
-                            );
-                            return; // Don't navigate
-                        }
 
                         await activateCollapsible(targetActivity); // Route to the appropriate activity based on mode
                     };
