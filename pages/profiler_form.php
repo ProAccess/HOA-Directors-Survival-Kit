@@ -6865,6 +6865,68 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     return '';
                 }
                 
+                // -------------------------------------------------------
+                // Legal package functions — JS fallbacks
+                // These delegate to symfony_expression_processor.php which
+                // holds the single LegalPackageResolver source of truth.
+                // The functions are synchronous-looking wrappers over a
+                // cached async fetch so they can be used inline in templates.
+                // -------------------------------------------------------
+
+                // Internal cache: keyed by "type:topicKey:stateAbbr"
+                const _legalCache = {};
+
+                // Synchronous wrapper — returns '' on any failure (graceful)
+                function _resolveLegal(type, topicKey, fallbackKey) {
+                    const stateAbbr = (window.fields && window.fields.state_abbr)
+                        ? String(window.fields.state_abbr.value ?? window.fields.state_abbr)
+                        : '';
+                    const cacheKey = type + ':' + topicKey + ':' + stateAbbr;
+                    if (_legalCache[cacheKey] !== undefined) return _legalCache[cacheKey];
+
+                    // Synchronous XHR to the already-wired Symfony processor.
+                    // Sends a minimal single-expression template: {legalSnippet("topic/key")}
+                    try {
+                        const xhr = new XMLHttpRequest();
+                        xhr.open('POST', '<?php echo $url_symfony_processor; ?>', false); // false = synchronous
+                        xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+                        const expr = type + '("' + topicKey.replace(/"/g, '\\"') + '"'
+                            + (fallbackKey ? ', "' + fallbackKey.replace(/"/g, '\\"') + '"' : '') + ')';
+                        const body = 'action=processTemplate'
+                            + '&content=' + encodeURIComponent('{' + expr + '}')
+                            + '&variables[state_abbr]=' + encodeURIComponent(stateAbbr);
+                        xhr.send(body);
+                        if (xhr.status === 200) {
+                            const resp = JSON.parse(xhr.responseText);
+                            const resolved = resp.processedContent ?? '';
+                            _legalCache[cacheKey] = resolved;
+                            return resolved;
+                        }
+                    } catch (e) {
+                        console.warn('legalSnippet JS fallback XHR failed:', e);
+                    }
+                    _legalCache[cacheKey] = '';
+                    return '';
+                }
+
+                function legalSnippet(topicKey, fallbackKey = '') {
+                    return _resolveLegal('legalSnippet', topicKey, fallbackKey);
+                }
+
+                function legalSection(topicKey, fallbackKey = '') {
+                    return _resolveLegal('legalSection', topicKey, fallbackKey);
+                }
+
+                function legalExists(topicKey) {
+                    return _resolveLegal('legalExists', topicKey, '') === 'true'
+                        || _resolveLegal('legalExists', topicKey, '') === '1'
+                        || _resolveLegal('legalExists', topicKey, '') === true;
+                }
+
+                function legalVersion(topicKey) {
+                    return _resolveLegal('legalVersion', topicKey, '');
+                }
+
                 function numberToWords(num) {
                     num = Number(num);
                     if (num === 0) return 'zero';

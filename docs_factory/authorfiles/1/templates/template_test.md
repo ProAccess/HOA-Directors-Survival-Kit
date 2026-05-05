@@ -23,7 +23,12 @@
 
 This is a living document. So that we can build upon what we’ve learned rather than keep reinventing the wheel, as a Board member you are encouraged to write-in additions and changes as you learn new lessons. Periodically, please give a copy of your suggested changes to the President or other designated editor for consideration of integrating into an updated version of this document. Text for this handbook is in a computer file so is easily changed.
 
-[EVAL: legalSnippet("fiduciary/standard_of_care")]
+
+
+
+
+
+
 
 ## You are responsible for maintaining your Director’s Binder
 
@@ -468,7 +473,7 @@ Monthly, you will receive from our manager the latest journals,  statements and 
 - Take notes and produce meeting minutes for meetings in the absence of the property manger.
 - Be responsible for recording and archiving all important association documents such as rules, policies, resolutions and ballots.
 - You may be asked by the President to maintain the [Activity Tracking Report](#activities_tracking_rep).
-
+- Be the keeper of our Redwood Acres Homeowners Association corporate seal.
 
 As a Board member, the Secretary should also expect to volunteer for other tasks and projects as they come up. Distributing the load among all Board members and other volunteers helps to keep tasks manageable for everyone.
 
@@ -681,7 +686,7 @@ You'll notice the main budget table below is followed by two pie charts, importa
 
 Should we ever acquire additional assets such as carports, private roads, gates, elevators, or special mechanical systems, we should add dedicated lines for their recurring operating and repair costs, and ensure corresponding reserve components are included in the reserves study.
 
-(The format below does not contain real data but is illustrative only to show recommended formatting of a real operating budget and reserve transfer schedule. As it is only an example, the data is based upon these assumptions: Homes=150; Monthly dues per home=650; 2026-2027 Assessment revenue estimate =1,170,000; Budget target=220,000)
+(The format below does not contain real data but is illustrative only to show recommended formatting of a real operating budget and reserve transfer schedule. As it is only an example, the data is based upon these assumptions: Homes=150; Monthly dues per home=650; 2026-2027 Assessment revenue estimate =1,170,000; Budget target=1,170,000)
 
 \newpage
 
@@ -692,42 +697,42 @@ Should we ever acquire additional assets such as carports, private roads, gates,
 | EXPENDITURES | Budget Monthly 2025-2026 | Average Monthly 2025-2026 | Budget Monthly 2026-2027 | Budget 2026-2027 | % Total |
 | ---- | ---: | ---: | ---: | ---: | ---: |
 | **Corporate** |  |  |  |  |  |
-| Insurance | 871 | 843 | 917 | 11,000 | 5% |
-| Insurance - Earthquake | 523 | 506 | 550 | 6,600 | 3% |
-| Legal/Accounting/Audit | 261 | 253 | 275 | 3,300 | 1.5% |
-| Election/Administration | 174 | 169 | 183 | 2,200 | 1% |
-| Management/Admin Services | 697 | 675 | 733 | 8,800 | 4% |
-| **Sub-Total Corporate** |  |  | 2,200 | 26,400 | 12% |
+| Insurance | 4,631 | 4,485 | 4,875 | 58,500 | 5% |
+| Insurance - Earthquake | 2,779 | 2,691 | 2,925 | 35,100 | 3% |
+| Legal/Accounting/Audit | 1,389 | 1,346 | 1,463 | 17,550 | 1.5% |
+| Election/Administration | 926 | 897 | 975 | 11,700 | 1% |
+| Management/Admin Services | 3,705 | 3,588 | 3,900 | 46,800 | 4% |
+| **Sub-Total Corporate** |  |  | 11,700 | 140,400 | 12% |
 | | | | | | |
 | **Utilities** |  |  |  |  |  |
-| Electricity | 1,045 | 1,012 | 1,100 | 13,200 | 6% |
-| Gas | 523 | 506 | 550 | 6,600 | 3% |
-| Water | 1,742 | 1,687 | 1,833 | 22,000 | 10% |
-| Garbage | 1,045 | 1,012 | 1,100 | 13,200 | 6% |
-| Sewer | 1,393 | 1,349 | 1,467 | 17,600 | 8% |
-| Telephone/Internet | 174 | 169 | 183 | 2,200 | 1% |
-| **Sub-Total Utilities** |  |  | 6,233 | 74,800 | 34% |
+| Electricity | 5,558 | 5,382 | 5,850 | 70,200 | 6% |
+| Gas | 2,779 | 2,691 | 2,925 | 35,100 | 3% |
+| Water | 9,263 | 8,970 | 9,750 | 117,000 | 10% |
+| Garbage | 5,558 | 5,382 | 5,850 | 70,200 | 6% |
+| Sewer | 7,410 | 7,176 | 7,800 | 93,600 | 8% |
+| Telephone/Internet | 926 | 897 | 975 | 11,700 | 1% |
+| **Sub-Total Utilities** |  |  | 33,150 | 397,800 | 34% |
 | | | | | | |
 | **Fixed Maintenance** |  |  |  |  |  |
-| Landscape/Grounds | 1,045 | 1,012 | 1,100 | 13,200 | 6% |
-| Additional Landscape/Tree Care | 523 | 506 | 550 | 6,600 | 3% |
-| Pest Control/Janitorial | 523 | 506 | 550 | 6,600 | 3% |
-| Pool Service (if applicable) | 348 | 337 | 367 | 4,400 | 2% |
-| Tennis/Pickleball Surface Care (if applicable) | 87 | 84 | 92 | 1,100 | 0.5% |
-| Security/Fire/Life Safety | 261 | 253 | 275 | 3,300 | 1.5% |
-| **Sub-Total Fixed Maintenance** |  |  | 2,933 | 35,200 | 16% |
+| Landscape/Grounds | 5,558 | 5,382 | 5,850 | 70,200 | 6% |
+| Additional Landscape/Tree Care | 2,779 | 2,691 | 2,925 | 35,100 | 3% |
+| Pest Control/Janitorial | 2,779 | 2,691 | 2,925 | 35,100 | 3% |
+| Pool Service (if applicable) | 1,853 | 1,794 | 1,950 | 23,400 | 2% |
+| Tennis/Pickleball Surface Care (if applicable) | 463 | 449 | 488 | 5,850 | 0.5% |
+| Security/Fire/Life Safety | 1,389 | 1,346 | 1,463 | 17,550 | 1.5% |
+| **Sub-Total Fixed Maintenance** |  |  | 15,600 | 187,200 | 16% |
 | | | | | | |
 | **Repairs/Supplies** |  |  |  |  |  |
-| Roof/Gutters | 313 | 304 | 330 | 3,960 | 1.8% |
-| Irrigation/Plumbing/Sewer Repairs | 523 | 506 | 550 | 6,600 | 3% |
-| Electrical/Signs/Paint | 261 | 253 | 275 | 3,300 | 1.5% |
-| General Repairs (streets/parking/common areas) | 435 | 422 | 458 | 5,500 | 2.5% |
-| Recreation/Community Program | 35 | 34 | 37 | 440 | 0.2% |
-| **Sub-Total Repairs/Supplies** |  |  | 1,650 | 19,800 | 9% |
+| Roof/Gutters | 1,667 | 1,615 | 1,755 | 21,060 | 1.8% |
+| Irrigation/Plumbing/Sewer Repairs | 2,779 | 2,691 | 2,925 | 35,100 | 3% |
+| Electrical/Signs/Paint | 1,389 | 1,346 | 1,463 | 17,550 | 1.5% |
+| General Repairs (streets/parking/common areas) | 2,316 | 2,243 | 2,438 | 29,250 | 2.5% |
+| Recreation/Community Program | 185 | 179 | 195 | 2,340 | 0.2% |
+| **Sub-Total Repairs/Supplies** |  |  | 8,775 | 105,300 | 9% |
 | | | | | | |
-| **TOTAL OPERATING** |  |  | **12,925** | **155,100** | **70.5%** |
-| Monthly Reserve Transfer |  |  | **5,408** | **64,900** | **29.5%** |
-| **TOTAL EXPENSES** |  |  | **18,333** | **220,000** | **100%** |
+| **TOTAL OPERATING** |  |  | **68,738** | **824,850** | **70.5%** |
+| Monthly Reserve Transfer |  |  | **28,763** | **345,150** | **29.5%** |
+| **TOTAL EXPENSES** |  |  | **97,500** | **1,170,000** | **100%** |
 
 ---
 
@@ -847,7 +852,7 @@ Reserve funding is not optional. Voices will always argue against dues increases
 
 ### Reserve funding summary
 
-Notice the **annual reserve contribution** calculated in the reserve study report is divided by 12 and transferred to one of the last lines in the budget: **Monthly Reserve Transfer.** In this example, the budgeted reserve transfer equals *$64,900 annually*, or about *$5,408 per month* total, which is approximately *$36 per home per month*.
+Notice the **annual reserve contribution** calculated in the reserve study report is divided by 12 and transferred to one of the last lines in the budget: **Monthly Reserve Transfer.** In this example, the budgeted reserve transfer equals *$345,150 annually*, or about *$28,763 per month* total, which is approximately *$192 per home per month*.
 
 \newpage
 
@@ -857,28 +862,28 @@ Notice the **annual reserve contribution** calculated in the reserve study repor
 
 | Component / Basis | Est. Life | Est. Remain. Life | Replacement Cost | % Funded | Annual Funding | % Transfer |
 | ----------- | -: | --: | ---: | --: | --: | --: |
-| **Roofs** - 13 residential building envelope(s) | 25 | 18 | 177,461 | 28% | 7,098 | 10.9% |
-| **Siding** - 13 residential building envelope(s) | 30 | 20 | 152,109 | 33.3% | 5,070 | 7.8% |
-| **Balconies** - 150 dwelling-facing balcony/deck structures | 25 | 16 | 76,055 | 36% | 3,042 | 4.7% |
-| **Asphalt** - Streets, drives, and parking | 20 | 12 | 101,406 | 40% | 5,070 | 7.8% |
-| **Sidewalks** - Sidewalks and paths | 35 | 25 | 141,969 | 28.6% | 4,056 | 6.3% |
-| **Underground Pipes** - Common-area underground water, sewer, and drainage lines | 40 | 30 | 162,250 | 25% | 4,056 | 6.3% |
-| **Pool Pump** - 1 pool circulation pump assembly(ies) | 15 | 10 | 30,422 | 33.3% | 2,028 | 3.1% |
-| **Pool Filter** - 1 pool filtration vessel(s) | 12 | 8 | 18,253 | 33.3% | 1,521 | 2.3% |
-| **Pool Furniture** - Pool deck furniture, shade fixtures, and accessories | 12 | 7 | 12,169 | 41.7% | 1,014 | 1.6% |
-| **Pool Replaster** - 1 pool shell finish/plaster cycle(s) | 15 | 12 | 45,633 | 20% | 3,042 | 4.7% |
-| **Tennis Court Resurfacing** - 2 tennis court(s) | 10 | 6 | 20,281 | 40% | 2,028 | 3.1% |
-| **Tennis Court Replacement** - 2 tennis court(s) | 30 | 20 | 45,633 | 33.3% | 1,521 | 2.3% |
-| **Clubhouse Roof** - 1 Clubhouse roof system(s) | 30 | 20 | 76,055 | 33.3% | 2,535 | 3.9% |
-| **Clubhouse Windows/Siding** - 1 Clubhouse window and siding assembly(ies) | 25 | 15 | 50,703 | 40% | 2,028 | 3.1% |
-| **Clubhouse Refurbishment** - 1 clubhouse facility(ies) | 20 | 15 | 60,844 | 25% | 3,042 | 4.7% |
-| **Fences & Gates** - Perimeter fencing, pedestrian gates, and vehicle gates | 25 | 18 | 88,730 | 28% | 3,549 | 5.5% |
-| **Elevator Systems** - 2 elevator system(s) | 30 | 20 | 91,266 | 33.3% | 3,042 | 4.7% |
-| **Laundry Equipment** - 3 laundry room(s) | 15 | 10 | 30,422 | 33.3% | 2,028 | 3.1% |
-| **Lighting** - Common-area poles, bollards, fixtures, and control components | 20 | 12 | 60,844 | 40% | 3,042 | 4.7% |
-| **Irrigation** - Controllers, valves, mains/laterals, and irrigation appurtenances | 25 | 15 | 101,406 | 40% | 4,056 | 6.3% |
-| **Signage** - Monument, directional, and regulatory sign assemblies | 20 | 12 | 40,563 | 40% | 2,028 | 3.1% |
-| **Total annual reserve contribution** |  |  |  |  | **64,900** | **100%** |
+| **Roofs** - 19 residential building envelope(s) | 25 | 18 | 943,770 | 28% | 37,751 | 10.9% |
+| **Siding** - 19 residential building envelope(s) | 30 | 20 | 808,945 | 33.3% | 26,965 | 7.8% |
+| **Balconies** - 150 dwelling-facing balcony/deck structures | 25 | 16 | 404,473 | 36% | 16,179 | 4.7% |
+| **Asphalt** - Streets, drives, and parking | 20 | 12 | 539,297 | 40% | 26,965 | 7.8% |
+| **Sidewalks** - Sidewalks and paths | 35 | 25 | 755,016 | 28.6% | 21,572 | 6.3% |
+| **Underground Pipes** - Common-area underground water, sewer, and drainage lines | 40 | 30 | 862,875 | 25% | 21,572 | 6.3% |
+| **Pool Pump** - 1 pool circulation pump assembly(ies) | 15 | 10 | 161,789 | 33.3% | 10,786 | 3.1% |
+| **Pool Filter** - 1 pool filtration vessel(s) | 12 | 8 | 97,073 | 33.3% | 8,089 | 2.3% |
+| **Pool Furniture** - Pool deck furniture, shade fixtures, and accessories | 12 | 7 | 64,716 | 41.7% | 5,393 | 1.6% |
+| **Pool Replaster** - 1 pool shell finish/plaster cycle(s) | 15 | 12 | 242,684 | 20% | 16,179 | 4.7% |
+| **Tennis Court Resurfacing** - 2 tennis court(s) | 10 | 6 | 107,859 | 40% | 10,786 | 3.1% |
+| **Tennis Court Replacement** - 2 tennis court(s) | 30 | 20 | 242,684 | 33.3% | 8,089 | 2.3% |
+| **Clubhouse Roof** - 1 Clubhouse roof system(s) | 30 | 20 | 404,473 | 33.3% | 13,482 | 3.9% |
+| **Clubhouse Windows/Siding** - 1 Clubhouse window and siding assembly(ies) | 25 | 15 | 269,648 | 40% | 10,786 | 3.1% |
+| **Clubhouse Refurbishment** - 1 clubhouse facility(ies) | 20 | 15 | 323,578 | 25% | 16,179 | 4.7% |
+| **Fences & Gates** - Perimeter fencing, pedestrian gates, and vehicle gates | 25 | 18 | 471,885 | 28% | 18,875 | 5.5% |
+| **Elevator Systems** - 2 elevator system(s) | 30 | 20 | 485,367 | 33.3% | 16,179 | 4.7% |
+| **Laundry Equipment** - 3 laundry room(s) | 15 | 10 | 161,789 | 33.3% | 10,786 | 3.1% |
+| **Lighting** - Common-area poles, bollards, fixtures, and control components | 20 | 12 | 323,578 | 40% | 16,179 | 4.7% |
+| **Irrigation** - Controllers, valves, mains/laterals, and irrigation appurtenances | 25 | 15 | 539,297 | 40% | 21,572 | 6.3% |
+| **Signage** - Monument, directional, and regulatory sign assemblies | 20 | 12 | 215,719 | 40% | 10,786 | 3.1% |
+| **Total annual reserve contribution** |  |  |  |  | **345,150** | **100%** |
 
 This example is *not* a complete reserve study but rather a short example. A real study should include all major reserve components, current condition data, and current replacement pricing.
 
@@ -925,13 +930,13 @@ Example Monthly Income Statement for Redwood Acres[EVAL: style align=center size
 
 | Acct # | Income Statement Line | Monthly Actual | YTD Actual (6 mos) | Annual Budget |
 | ---: | ---- | ---: | ---: | ---: |
-| 4000 | Assessment income | 18,333 | 110,000 | 212,300 |
-| 4900 | Other income (interest, late fees, etc.) | 108 | 649 | 1,298 |
-|  | **Total income** | **18,442** | **110,649** | **213,598** |
-| 5000-7999 | Operating expenses | (12,283) | (73,700) | (147,400) |
-|  | **Net operating surplus (deficit)** | **6,158** | **36,949** | **66,198** |
-| 9000 | Reserve transfer | (5,408) | (32,450) | (64,900) |
-|  | **Net after reserve transfer** | **750** | **4,499** | **1,298** |
+| 4000 | Assessment income | 97,500 | 585,000 | 1,129,050 |
+| 4900 | Other income (interest, late fees, etc.) | 575 | 3,452 | 6,903 |
+|  | **Total income** | **98,075** | **588,452** | **1,135,953** |
+| 5000-7999 | Operating expenses | (65,325) | (391,950) | (783,900) |
+|  | **Net operating surplus (deficit)** | **32,750** | **196,502** | **352,053** |
+| 9000 | Reserve transfer | (28,763) | (172,575) | (345,150) |
+|  | **Net after reserve transfer** | **3,988** | **23,927** | **6,903** |
 
 <br>
 
@@ -965,20 +970,20 @@ Example Balance Sheet Snapshot for Redwood Acres[EVAL: style align=center size=1
 | Acct # | Balance Sheet Line | Amount |
 | ---: | ---- | ---: |
 |  | **Assets** |  |
-| 1010 | Operating cash | 18,425 |
-| 1110 | Reserve cash | 142,780 |
-| 1200 | Accounts receivable | 1,467 |
-| 1300 | Prepaid expenses | 917 |
-|  | **Total assets** | **163,588** |
+| 1010 | Operating cash | 97,988 |
+| 1110 | Reserve cash | 759,330 |
+| 1200 | Accounts receivable | 7,800 |
+| 1300 | Prepaid expenses | 4,875 |
+|  | **Total assets** | **869,993** |
 |  | **Liabilities** |  |
-| 2100 | Accounts payable | 1,474 |
-| 2300 | Prepaid assessments | 3,300 |
-|  | **Total liabilities** | **4,774** |
+| 2100 | Accounts payable | 7,839 |
+| 2300 | Prepaid assessments | 17,550 |
+|  | **Total liabilities** | **25,389** |
 |  | **Equity / Fund balances** |  |
-| 3100 | Operating fund balance | 16,034 |
-| 3200 | Reserve fund balance | 142,780 |
-|  | **Total equity / fund balances** | **158,814** |
-|  | **Liabilities + equity** | **163,588** |
+| 3100 | Operating fund balance | 85,274 |
+| 3200 | Reserve fund balance | 759,330 |
+|  | **Total equity / fund balances** | **844,604** |
+|  | **Liabilities + equity** | **869,993** |
 
 <br>
 
@@ -1303,7 +1308,7 @@ Traditionally, toward the end of our Annual Meeting we have presented awards to
 
 You may wish to read the charter for our Awards Committee in the Committees Handbook section of this Directors’ binder. (And don’t forget, if someone on the Awards Committee deserves an award, ensure he or she is taken care of by an *unofficial* awards committee!)
 
-Awards don't have to be expensive—a plaque, certificate, or bouquet is enough. It's the public acknowledgment that matters. The Awards Committee charter includes a certificate example you can produce with any computer. Signed by the President and framed, it becomes a lasting expression of thanks for little more than the cost of a frame.
+Awards don't have to be expensive—a plaque, certificate, or bouquet is enough. It's the public acknowledgment that matters. The Awards Committee charter includes a certificate example you can produce with any computer. Emboss it with our corporate seal, kept by our Secretary. Signed by the President and framed, it becomes a lasting expression of thanks for little more than the cost of a frame.
 
 ### Ballots are counted
 
@@ -1354,7 +1359,7 @@ ___
 
 **Redwood Acres Homeowners Association**[EVAL: style align=center size=1.2em]
 
-c/o Community Services, 505 Sixtyseventh St; Springfield, California 95008\
+c/o Community Management Services, 505 Sixtyseventh St; Springfield, California 95008\
 
 <br>
 
@@ -1765,7 +1770,7 @@ The new budget requires a monthly assessment increase of $24 which is needed pri
 
 ### Expenses
 
-The budget was prepared using actual cost information from the Association’s financial statements through December, 2026. Expenses for 2027 are expected to increase by about 4% for each homeowner. The most significant increases are 220000 to cover state and federal taxes on interest earned on cash balances held in our reserve accounts, $3, 500 for professional fees and an estimated 220000 increase in insurance costs. These increases, fortunately, are partially offset by a 220000 reduction in utility costs re-estimated for 2027 based on actual 2026 costs which we have been able to hold down to a level significantly below that originally budgeted.
+The budget was prepared using actual cost information from the Association’s financial statements through December, 2026. Expenses for 2027 are expected to increase by about 4% for each homeowner. The most significant increases are  to cover state and federal taxes on interest earned on cash balances held in our reserve accounts, $3, 500 for professional fees and an estimated  increase in insurance costs. These increases, fortunately, are partially offset by a  reduction in utility costs re-estimated for 2027 based on actual 2026 costs which we have been able to hold down to a level significantly below that originally budgeted.
 
 ### Reserves
 
@@ -1773,7 +1778,7 @@ Healthy reserve balances play a crucial role in maintaining the property values 
 
 We use a two-step process in determining the budget allocation for a particular reserve fund item, such as asphalt or lighting. First, the total amount needed for an item is calculated using the average of actual quotation information presented by companies that repair, replace or service the particular reserve fund item. Next, the incremental annual budget is determined by dividing the unfunded balance of the reserve needed by the number of years remaining prior to the planned repair, replacement or service.
 
-At our Annual Meeting in November, homeowners were presented an overview of the problems we have had with some of our physical as sets and our plans to deal with them. As a part of this plan, our 2027 budget supplements our existing reserve for asphalt slurry seal on a five year cycle with a new reserve for a complete asphalt resurfacing. 2027 funding for the new reserve will be 220000 equating to about $6.25 monthly for each homeowner.
+At our Annual Meeting in November, homeowners were presented an overview of the problems we have had with some of our physical as sets and our plans to deal with them. As a part of this plan, our 2027 budget supplements our existing reserve for asphalt slurry seal on a five year cycle with a new reserve for a complete asphalt resurfacing. 2027 funding for the new reserve will be  equating to about $6.25 monthly for each homeowner.
 
 The Board welcomes any and all comments and sug gestions that will help us manage your money more effectively. Please join us at board meetings and make your thoughts known.
 
@@ -1786,7 +1791,7 @@ ___
 
 ### Statement of Records Location
 
-Corporate books and records, including names and addresses of our current members, are located at Community Services, 505 Sixtyseventh St, Springfield, California 95008. They may be examined by members by appointment during normal business hours.
+Corporate books and records, including names and addresses of our current members, are located at Community Management Services, 505 Sixtyseventh St, Springfield, California 95008. They may be examined by members by appointment during normal business hours.
 
 ___
 \newpage
@@ -1900,7 +1905,7 @@ We use this form for all non-vehicle rule violations. It takes an educational ap
 
 **Redwood Acres Homeowners Association**[EVAL: style align=center color=accent size=1.2em]
 
-c/o Community Services; 505 Sixtyseventh St; Springfield, California 95008 ; margesimpson@communityservices.com[EVAL: style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt]
+c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008 ; margesimpson@communitymanagementsvcs.com[EVAL: style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt]
 
 <br>
 
@@ -1965,7 +1970,7 @@ We send whichever one of these is appropriate should the previous *Request to co
 
 **Redwood Acres Homeowners Association**[EVAL: style align=center color=accent size=1.2em]
 
-c/o Community Services; 505 Sixtyseventh St; Springfield, California 95008 ; margesimpson@communityservices.com[EVAL: style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt]
+c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008 ; margesimpson@communitymanagementsvcs.com[EVAL: style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt]
 
 ***Final notice to correct condition*** 
 
@@ -2008,7 +2013,7 @@ Board of Directors
 
 **Redwood Acres Homeowners Association**[EVAL: style align=center color=accent size=1.2em]
 
-c/o Community Services; 505 Sixtyseventh St; Springfield, California 95008 ; margesimpson@communityservices.com[EVAL: style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt]
+c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008 ; margesimpson@communitymanagementsvcs.com[EVAL: style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt]
 
 ***Final notice to submit application***
 
@@ -2047,7 +2052,7 @@ Our Bylaws may have specific requirements for delivery of this notice. We must e
 
 **Redwood Acres Homeowners Association**[EVAL: style align=center color=accent size=1.2em]
 
-c/o Community Services; 505 Sixtyseventh St; Springfield, California 95008 ; margesimpson@communityservices.com[EVAL: style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt]
+c/o Community Management Services; 505 Sixtyseventh St; Springfield, California 95008 ; margesimpson@communitymanagementsvcs.com[EVAL: style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt]
 
 ***Notice of hearing*** 
 Notice date: [date of notice]

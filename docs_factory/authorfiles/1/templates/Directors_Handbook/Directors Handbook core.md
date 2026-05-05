@@ -10,7 +10,16 @@
 
 This is a living document. So that we can build upon what we’ve learned rather than keep reinventing the wheel, as a Board member you are encouraged to write-in additions and changes as you learn new lessons. Periodically, please give a copy of your suggested changes to the President or other designated editor for consideration of integrating into an updated version of this document. Text for this handbook is in a computer file so is easily changed.
 
-{legalSnippet("fiduciary/standard_of_care")}
+{legalSnippet("election/inspector")}
+
+{legalSnippet("election/timeline")}
+
+{legalSnippet("election/ballot_requirements")}
+
+{legalSnippet("election/candidate_eligibility")}
+
+{legalSnippet("election/quorum")}
+
 
 ## You are responsible for maintaining your Director’s Binder
 

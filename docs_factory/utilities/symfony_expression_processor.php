@@ -32,8 +32,10 @@ session_start();
 require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../../vendor/autoload.php';
 require_once __DIR__ . '/../src/TemplateExpressionHandler.php';
+require_once __DIR__ . '/../src/LegalPackageResolver.php';
 
 use HOAKit\TemplateExpressionHandler;
+use HOAKit\LegalPackageResolver;
 
 // Set JSON response headers
 header('Content-Type: application/json');
@@ -77,6 +79,24 @@ try {
         if (isset($context['templateDir']) && !empty($context['templateDir'])) {
             $handler->setTemplateDirectory($context['templateDir']);
             error_log("📁 Template directory set for include() resolution: " . $context['templateDir']);
+        }
+
+        // Wire up legal package resolver so legalSnippet/legalSection/legalExists/legalVersion
+        // work in Test & Debug (same resolver as the publish path in convert_md.php).
+        $authorIdForLegal = $_SESSION['author_id'] ?? ($_SESSION['user_id'] ?? null);
+        $authorLegalBase  = $authorIdForLegal
+            ? getAuthorfilesTemplatesPath($authorIdForLegal) . 'legal_packages'
+            : '';
+        try {
+            $legalResolver = new LegalPackageResolver(
+                $authorLegalBase,
+                $path_gendocs_abs . '/legal_packages'
+            );
+            $handler->setLegalPackageResolver($legalResolver);
+            error_log('⚖️ SYMFONY PROCESSOR: LegalPackageResolver wired (author=' . ($authorIdForLegal ?? 'none') . ')');
+        } catch (\Exception $legalEx) {
+            // Non-fatal: legal functions return '' gracefully when resolver is absent
+            error_log('⚠️ SYMFONY PROCESSOR: Failed to wire LegalPackageResolver: ' . $legalEx->getMessage());
         }
 
         // Apply quote tolerance preprocessing
