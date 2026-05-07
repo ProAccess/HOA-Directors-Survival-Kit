@@ -177,7 +177,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Derive jurisdiction from profile state_abbr stored in session or request context.
             // Falls back to 'us/default' if not available — correct for most US associations.
             $stateAbbr = $_SESSION['state_abbr'] ?? ($_POST['state_abbr'] ?? '');
-            $jKey      = $zoneResolver->jurisdictionKey($stateAbbr);
+            $jKey      = LegalPackageResolver::jurisdictionKey($stateAbbr);
 
             $zoneProcessor = new LegalZoneProcessor(
                 $path_gendocs_abs . '/legal_packages/cache',

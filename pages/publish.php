@@ -5161,6 +5161,34 @@
             validationResult.success = false;
         }
 
+        // PHASE 3: Verify referenced image files exist on disk
+        // (catches errors that would otherwise only surface at PDF render time
+        //  via place-image.lua: "Missing image file: ..."  → return code 83)
+        try {
+            const imageErrors = await validateImageReferences(currentTextContent, templateFolderPath);
+            if (imageErrors.length > 0) {
+                console.log(`⚠️ Found ${imageErrors.length} missing image reference(s)`);
+                imageErrors.forEach(err => {
+                    validationResult.expressionErrors.push({
+                        phase: 'missing-image',
+                        error: `Missing image file: ${err.path}`,
+                        expression: err.fullMatch,
+                        fullMatch: err.fullMatch,
+                        location: 'image reference',
+                        filePath: err.path
+                    });
+                });
+                validationResult.totalErrors += imageErrors.length;
+                validationResult.success = false;
+            } else {
+                console.log('✅ Image reference validation passed');
+            }
+        } catch (imageValidationError) {
+            console.error('❌ Image validation failed:', imageValidationError);
+            // Don't fail the whole validation if the image check itself errors;
+            // PDF render will still catch missing images downstream.
+        }
+
         // Final validation assessment
         if (validationResult.totalErrors > 0) {
             validationResult.success = false;
@@ -5168,6 +5196,54 @@
 
         window.Logger.debug(`Validation complete: ${validationResult.success ? 'PASSED' : 'FAILED'} (${validationResult.totalErrors} errors)`);
         return validationResult;
+    }
+
+    // PHASE 3 helper: scan processed content for image references and verify each file exists.
+    // Returns an array of { path, fullMatch } for missing images.
+    async function validateImageReferences(content, templateFolderPath) {
+        if (!content || !templateFolderPath) return [];
+
+        // Normalize templateFolderPath to end with /
+        const baseUrl = templateFolderPath.endsWith('/') ? templateFolderPath : templateFolderPath + '/';
+
+        // Match Markdown image syntax:  ![alt](path)  and  ![alt](path){attrs}
+        // Capture the path portion only (group 1).
+        const imageRegex = /!\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
+
+        const seen = new Map();   // dedupe identical paths; key = path, value = fullMatch
+        let m;
+        while ((m = imageRegex.exec(content)) !== null) {
+            const rawPath = m[1].trim();
+            // Skip absolute URLs, data URIs, fragment-only refs, and empty
+            if (!rawPath ||
+                /^(?:https?:|data:|file:|mailto:)/i.test(rawPath) ||
+                rawPath.startsWith('#') ||
+                rawPath.startsWith('{')) {       // unresolved expression — Phase 2 will report
+                continue;
+            }
+            if (!seen.has(rawPath)) {
+                seen.set(rawPath, m[0]);
+            }
+        }
+
+        if (seen.size === 0) return [];
+
+        window.Logger?.debug(`📷 Phase 3: checking ${seen.size} unique image reference(s)...`);
+
+        // Issue parallel HEAD requests; treat any non-2xx as missing.
+        const results = await Promise.all(Array.from(seen.entries()).map(async ([path, fullMatch]) => {
+            // Build URL:  base + path  (URL-encode path segments but keep slashes)
+            const encodedPath = path.split('/').map(encodeURIComponent).join('/');
+            const url = baseUrl + encodedPath;
+            try {
+                const resp = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+                return { path, fullMatch, ok: resp.ok };
+            } catch (e) {
+                return { path, fullMatch, ok: false };
+            }
+        }));
+
+        return results.filter(r => !r.ok).map(r => ({ path: r.path, fullMatch: r.fullMatch }));
     }
 
     // Helper function to set up profile data for validation (similar to Test & Debug)

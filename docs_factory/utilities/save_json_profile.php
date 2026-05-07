@@ -1,5 +1,11 @@
 <?php
+session_start();
 header('Content-Type: application/json');
+
+require_once __DIR__ . '/../src/LegalPackageResolver.php';
+require_once __DIR__ . '/../../vendor/autoload.php';
+
+use HOAKit\LegalPackageResolver;
 
 // Enable error logging for debugging
 error_log("save_json_profile.php: Starting profile save process");
@@ -43,6 +49,21 @@ if (isset($data['assn_ID']) && !empty($data['assn_ID'])) {
     //if (file_put_contents($filePath, json_encode($JsonData))) {
     if (file_put_contents($filePath, $JsonData)) {
         error_log("save_json_profile.php: Successfully saved profile");
+
+        // Derive and cache the user's jurisdiction from state_abbr so the
+        // Jurisdiction Customizations badge reflects the correct jurisdiction.
+        $profileData = json_decode($JsonData, true);
+        // Profile fields are stored as objects with a 'value' key e.g. {"state_abbr":{"value":"CA",...}}
+        $stateAbbrField = $profileData['state_abbr'] ?? null;
+        $stateAbbr = is_array($stateAbbrField)
+            ? trim((string)($stateAbbrField['value'] ?? ''))
+            : trim((string)($stateAbbrField ?? ''));
+        if ($stateAbbr !== '') {
+            $_SESSION['state_abbr']       = $stateAbbr;
+            $_SESSION['own_jurisdiction'] = LegalPackageResolver::jurisdictionKey($stateAbbr);
+            error_log("save_json_profile.php: Set own_jurisdiction=" . $_SESSION['own_jurisdiction'] . " from state_abbr=$stateAbbr");
+        }
+
         http_response_code(200);
         echo json_encode(['message' => 'JSON profile file saved successfully.']);
     } else {

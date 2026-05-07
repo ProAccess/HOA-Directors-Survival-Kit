@@ -399,9 +399,11 @@ if (!isset($imageFormats)) {
             min-width: 600px;
         }
 
-        /* Fallback for browsers that don't support :has() */
+        /* Default modal width: compact. Specific dialogs can override as needed. */
         .modal-dialog {
-            max-width: calc(100vw - 10px);
+            width: min(92vw, <?php echo $dlg_width_normal; ?>);
+            max-width: <?php echo $dlg_width_normal; ?>;
+            min-width: 320px;
             max-height: 90vh;
             /* Constrain overall dialog height */
         }
@@ -794,7 +796,8 @@ if (!isset($imageFormats)) {
         }
 
         /* Modal dialog width overrides for file browser */
-        .modal-dialog {
+        .modal-dialog:has(.file-browser-dialog),
+        .modal-dialog.file-browser-modal {
             max-width: 95vw !important;
             min-width: 600px !important;
             width: auto !important;
@@ -2368,30 +2371,26 @@ if (!isset($imageFormats)) {
                         return;
                     }
 
-                    // Find matches
+                    // Collect ALL matches in the document so Next/Prev can navigate
+                    // the full document. Highlighting is windowed below for perf.
                     const matches = [];
                     const cursor = cm.getSearchCursor(searchRegex);
                     const currentIndex = cm.indexFromPos(cursorPos);
                     const windowStart = Math.max(0, currentIndex - Math.floor(WINDOW_BYTES / 2));
                     const windowEnd = currentIndex + Math.floor(WINDOW_BYTES / 2);
+                    const isLargeFile = docKB > highlightKBLimit;
 
-                    let totalMatches = 0;
                     while (cursor.findNext()) {
-                        totalMatches++;
                         const fromIdx = cm.indexFromPos(cursor.from());
-                        if (docKB > highlightKBLimit) {
-                            // Only keep matches within the window for large files
-                            if (fromIdx < windowStart || fromIdx > windowEnd) {
-                                continue;
-                            }
-                        }
                         const matchText = cm.getRange(cursor.from(), cursor.to());
                         matches.push({
                             from: cursor.from(),
                             to: cursor.to(),
-                            text: matchText
+                            text: matchText,
+                            inWindow: !isLargeFile || (fromIdx >= windowStart && fromIdx <= windowEnd)
                         });
                     }
+                    const totalMatches = matches.length;
 
                     window.searchMatches = matches;
 
@@ -2401,30 +2400,21 @@ if (!isset($imageFormats)) {
                         return;
                     }
 
-                    // Highlight matches (capped for responsiveness)
-                    const capped = matches.slice(0, MAX_HIGHLIGHTS);
-                    capped.forEach((match) => {
+                    // Highlight: on large files, only mark matches inside the window;
+                    // on smaller files, mark up to MAX_HIGHLIGHTS.
+                    const toHighlight = isLargeFile
+                        ? matches.filter(m => m.inWindow).slice(0, MAX_HIGHLIGHTS)
+                        : matches.slice(0, MAX_HIGHLIGHTS);
+                    toHighlight.forEach((match) => {
                         cm.markText(match.from, match.to, {
                             className: 'search-match',
                             clearOnEnter: true
                         });
                     });
 
-                    // Messaging
-                    if (docKB > highlightKBLimit) {
-                        resultsSpan.textContent = `${totalMatches} matches (showing ${capped.length} near cursor; ~${Math.round(WINDOW_BYTES / 1024)} KB window)`;
-                        resultsSpan.className = '';
-                        resultsSpan.style.color = window.HOA_CONFIG?.color_dark_dev || '#5a2f00';
-                        resultsSpan.style.fontWeight = '700';
-                    } else if (matches.length > MAX_HIGHLIGHTS) {
-                        resultsSpan.textContent = `${matches.length} matches (showing ${MAX_HIGHLIGHTS} highlights)`;
-                        resultsSpan.className = 'text-warning';
-                    }
-
-                    // Find closest match to current cursor position
+                    // Find closest match to current cursor position (full document)
                     let closestIndex = 0;
                     let minDistance = Infinity;
-
                     matches.forEach((match, index) => {
                         const line = match.from.line;
                         const ch = match.from.ch;
@@ -2438,8 +2428,19 @@ if (!isset($imageFormats)) {
                     window.currentMatchIndex = closestIndex;
                     window.editorSearchFunctions.highlightCurrentMatch(cm);
 
-                    resultsSpan.textContent = `${matches.length} matches (${closestIndex + 1} of ${matches.length})`;
-                    resultsSpan.className = 'text-success';
+                    // Status messaging
+                    if (isLargeFile) {
+                        resultsSpan.textContent = `${closestIndex + 1} of ${totalMatches} matches (highlighting ~${Math.round(WINDOW_BYTES / 1024)} KB window)`;
+                        resultsSpan.className = '';
+                        resultsSpan.style.color = window.HOA_CONFIG?.color_dark_dev || '#5a2f00';
+                        resultsSpan.style.fontWeight = '700';
+                    } else if (matches.length > MAX_HIGHLIGHTS) {
+                        resultsSpan.textContent = `${closestIndex + 1} of ${matches.length} matches (highlighting first ${MAX_HIGHLIGHTS})`;
+                        resultsSpan.className = 'text-warning';
+                    } else {
+                        resultsSpan.textContent = `${closestIndex + 1} of ${matches.length} matches`;
+                        resultsSpan.className = 'text-success';
+                    }
                 },
 
                 // Clear all search highlights
@@ -2457,7 +2458,17 @@ if (!isset($imageFormats)) {
                 highlightCurrentMatch: function(cm) {
                     if (!window.searchMatches || window.currentMatchIndex < 0) return;
 
-                    // Clear previous current match highlighting
+                    const match = window.searchMatches[window.currentMatchIndex];
+                    if (!match) return;
+
+                    // If the match isn't currently inside the highlighted window
+                    // (large-file mode), recompute the window around it so all
+                    // visible matches get marked.
+                    if (match.inWindow === false) {
+                        window.editorSearchFunctions.rehighlightAroundIndex(cm, window.currentMatchIndex);
+                    }
+
+                    // Clear previous current-match highlighting
                     const marks = cm.getAllMarks();
                     marks.forEach(mark => {
                         if (mark.className && mark.className.includes('search-match-current')) {
@@ -2465,22 +2476,67 @@ if (!isset($imageFormats)) {
                         }
                     });
 
-                    const match = window.searchMatches[window.currentMatchIndex];
-                    if (match) {
-                        // Highlight current match differently
-                        cm.markText(match.from, match.to, {
-                            className: 'search-match-current',
-                            clearOnEnter: true
-                        });
+                    // Highlight current match differently
+                    cm.markText(match.from, match.to, {
+                        className: 'search-match-current',
+                        clearOnEnter: true
+                    });
 
-                        // Select and scroll to current match
-                        cm.setSelection(match.from, match.to);
-                        cm.scrollIntoView(match.from);
+                    // Select and scroll to current match
+                    cm.setSelection(match.from, match.to);
+                    cm.scrollIntoView(match.from);
 
-                        // Update results display
-                        const resultsSpan = document.getElementById('searchResults');
-                        if (resultsSpan && window.searchMatches) {
-                            resultsSpan.textContent = `${window.searchMatches.length} matches (${window.currentMatchIndex + 1} of ${window.searchMatches.length})`;
+                    // Update results display ("X of Y matches")
+                    const resultsSpan = document.getElementById('searchResults');
+                    if (resultsSpan && window.searchMatches) {
+                        const total = window.searchMatches.length;
+                        const idx = window.currentMatchIndex + 1;
+                        const someOutOfWindow = window.searchMatches.some(m => m.inWindow === false);
+                        if (someOutOfWindow) {
+                            resultsSpan.textContent = `${idx} of ${total} matches (highlighting near current)`;
+                            resultsSpan.className = '';
+                            resultsSpan.style.color = window.HOA_CONFIG?.color_dark_dev || '#5a2f00';
+                            resultsSpan.style.fontWeight = '700';
+                        } else {
+                            resultsSpan.textContent = `${idx} of ${total} matches`;
+                            resultsSpan.className = 'text-success';
+                            resultsSpan.style.color = '';
+                            resultsSpan.style.fontWeight = '';
+                        }
+                    }
+                },
+
+                // Recompute the highlighted window around a given match index.
+                // Called when Next/Prev navigates outside the previous highlight window.
+                rehighlightAroundIndex: function(cm, idx) {
+                    if (!window.searchMatches || !window.searchMatches[idx]) return;
+
+                    // Clear existing search-match highlights (preserve current-match styling)
+                    cm.getAllMarks().forEach(mark => {
+                        if (mark.className && mark.className.includes('search-match') &&
+                            !mark.className.includes('search-match-current')) {
+                            mark.clear();
+                        }
+                    });
+
+                    const WINDOW_BYTES = 100 * 1024;
+                    const MAX_HIGHLIGHTS = 300;
+                    const center = cm.indexFromPos(window.searchMatches[idx].from);
+                    const wStart = Math.max(0, center - Math.floor(WINDOW_BYTES / 2));
+                    const wEnd = center + Math.floor(WINDOW_BYTES / 2);
+
+                    let count = 0;
+                    for (let i = 0; i < window.searchMatches.length && count < MAX_HIGHLIGHTS; i++) {
+                        const m = window.searchMatches[i];
+                        const fromIdx = cm.indexFromPos(m.from);
+                        const inWin = fromIdx >= wStart && fromIdx <= wEnd;
+                        m.inWindow = inWin;
+                        if (inWin) {
+                            cm.markText(m.from, m.to, {
+                                className: 'search-match',
+                                clearOnEnter: true
+                            });
+                            count++;
                         }
                     }
                 },
@@ -24352,30 +24408,6 @@ May span multiple paragraphs.
         </div><!-- end legalPkgPanelInner -->
     </div><!-- end legalPkgPanel -->
 
-    <!-- Jurisdiction switch warning modal -->
-    <div class="modal fade" id="legalJurisWarningModal" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">&#x26A0; Different Jurisdiction Selected</h5>
-                    <button type="button" class="close" data-dismiss="modal">&times;</button>
-                </div>
-                <div class="modal-body">
-                    <p id="legalJurisWarningText"></p>
-                    <p style="font-size:0.88em;color:#856404">
-                        Any files you save here will apply to all documents published for that jurisdiction.
-                    </p>
-                </div>
-                <div class="modal-footer">
-                    <button class="btn btn-secondary" data-dismiss="modal"
-                            onclick="cancelJurisdictionChange()">Cancel</button>
-                    <button class="btn btn-warning" data-dismiss="modal"
-                            onclick="confirmJurisdictionChange()">Continue to <?php echo htmlspecialchars(strtoupper('')); ?></button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <style>
         /* ── Legal Package Panel Styles ── */
         #legalPkgPanel {
@@ -25099,7 +25131,11 @@ May span multiple paragraphs.
     // ── Initialisation ───────────────────────────────────────────────────────
 
     async function lpkgInit() {
-        const resp = await lpkgFetch({ action: 'listJurisdictions' });
+        // Pass state_abbr from the loaded profile so server can derive the correct jurisdiction key.
+        const stateAbbr = (window.fields && window.fields.state_abbr)
+            ? (window.fields.state_abbr.value ?? window.fields.state_abbr)
+            : '';
+        const resp = await lpkgFetch({ action: 'listJurisdictions', state_abbr: stateAbbr });
         if (!resp || resp.error) return;
 
         lpkgState.ownJuris = resp.own || 'us/default';
@@ -25120,9 +25156,11 @@ May span multiple paragraphs.
     }
 
     async function lpkgLoadRulesBar() {
+        console.log('📋 lpkgLoadRulesBar:', lpkgState.jurisdiction);
         const resp = await lpkgFetch({ action: 'getRulesJson', jurisdiction: lpkgState.jurisdiction, layer: 'system' });
         const bar  = document.getElementById('legalPkgRulesBar');
         const badge = document.getElementById('legalPkgJurisdictionBadge');
+        console.log('  badge element:', badge, 'should set to:', lpkgState.jurisdiction);
         if (!resp || !resp.rules || !resp.rules.jurisdiction) {
             bar.textContent = 'No rules.json found for this jurisdiction in system base.';
             badge.textContent = lpkgState.jurisdiction;
@@ -25171,16 +25209,43 @@ May span multiple paragraphs.
     // ── Jurisdiction change ──────────────────────────────────────────────────
 
     window.onJurisdictionChange = function(value) {
-        if (value === lpkgState.jurisdiction) return;
+        if (value === lpkgState.jurisdiction) {
+            return;
+        }
         if (value !== lpkgState.ownJuris) {
             // Warn before switching to foreign jurisdiction
             lpkgState.pendingJuris = value;
             const label = document.querySelector('#legalPkgJurisSelect option[value="' + value + '"]')?.text || value;
-            document.getElementById('legalJurisWarningText').textContent =
-                'You are about to view and edit content for ' + label + '.';
-            document.querySelector('#legalJurisWarningModal .btn-warning').textContent =
-                'Continue to ' + label;
-            $('#legalJurisWarningModal').modal('show');
+            const tryShowModal = () => {
+              let el = document.getElementById('legalJurisWarningText');
+              let modal = document.getElementById('legalJurisWarningModal');
+              if (!modal) {
+                const div = document.createElement('div');
+                div.id = 'legalJurisWarningModal';
+                div.className = 'modal fade';
+                div.setAttribute('tabindex', '-1');
+                div.innerHTML = '<div class="modal-dialog modal-dialog-centered" style="width:min(92vw, <?php echo $dlg_width_normal; ?>); max-width:<?php echo $dlg_width_normal; ?>;"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Warning</h5><button class="close" data-dismiss="modal">&times;</button></div><div class="modal-body"><p id="legalJurisWarningText"></p></div><div class="modal-footer"><button class="btn btn-secondary" data-dismiss="modal" onclick="cancelJurisdictionChange()">Cancel</button><button class="btn btn-warning" data-dismiss="modal" onclick="confirmJurisdictionChange()">Continue</button></div></div></div>';
+                document.body.appendChild(div);
+                modal = div;
+                el = document.getElementById('legalJurisWarningText');
+              }
+              if (!el || !modal) return false;
+              el.textContent = 'You are about to view and edit content for ' + label + '.';
+              const btn = document.querySelector('#legalJurisWarningModal .btn-warning');
+              if (btn) btn.textContent = 'Continue to ' + label;
+                            $('#legalJurisWarningModal').modal('show');
+                            // Ensure warning modal/backdrop stack above Legal Package panel (z-index 2000)
+                            setTimeout(() => {
+                                const backdrop = document.querySelector('.modal-backdrop:last-of-type');
+                                if (backdrop) backdrop.style.zIndex = '3090';
+                                modal.style.zIndex = '3100';
+                            }, 0);
+                            return true;
+            };
+            const firstAttempt = tryShowModal();
+            if (!firstAttempt) {
+              applyJurisdictionChange(value);
+            }
         } else {
             applyJurisdictionChange(value);
         }
@@ -25688,6 +25753,55 @@ May span multiple paragraphs.
     })(); // end IIFE
     </script>
     <?php endif; // has_legal_maint ?>
+
+<?php if ($has_legal_maint): ?>
+<!-- Jurisdiction switch warning modal — must be at body level for Bootstrap backdrop to work -->
+<div class="modal fade" id="legalJurisWarningModal" tabindex="-1" style="z-index:3100">
+    <div class="modal-dialog modal-dialog-centered" style="width:min(92vw, <?php echo $dlg_width_normal; ?>); max-width:<?php echo $dlg_width_normal; ?>;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">&#x26A0; Different Jurisdiction Selected</h5>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="legalJurisWarningText"></p>
+                <p style="font-size:0.88em;color:#856404">
+                    Any files you save here will apply to all documents published for that jurisdiction.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-dismiss="modal"
+                        onclick="cancelJurisdictionChange()">Cancel</button>
+                <button class="btn btn-warning" data-dismiss="modal"
+                        onclick="confirmJurisdictionChange()">Continue</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Keep the jurisdiction warning modal compact and let long CTA text wrap on its own row. */
+    #legalJurisWarningModal .modal-footer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    #legalJurisWarningModal .modal-footer .btn-secondary {
+        order: 1;
+    }
+
+    #legalJurisWarningModal .modal-footer .btn-warning {
+        order: 2;
+        flex: 0 0 100%;
+        width: 100%;
+        white-space: normal;
+        line-height: 1.25;
+        text-align: left;
+    }
+</style>
+<?php endif; ?>
+
 </body>
 
 </html>

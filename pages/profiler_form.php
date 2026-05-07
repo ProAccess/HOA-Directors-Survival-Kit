@@ -824,7 +824,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 title: alertTitle,
                 dialogMsg: alertContent,
                 modal: true,
-                width: alertWidth || '60vw',
+                // Use global showDialog defaults when no explicit width is provided.
+                width: alertWidth,
                 buttons: [{
                     text: 'OK',
                     class: 'btn btn-primary',
@@ -2965,12 +2966,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
     </div>
 
     <!-- Template Variables Panel - Author Mode Only -->
-    <div id="templatePanel" class="template-panel">
-        <div class="template-panel-header" onclick="closeTemplatePanel()">
+    <div id="templatePanel" class="template-panel" aria-hidden="true" role="dialog" aria-label="Variables and Functions">
+        <div class="template-panel-header" onclick="templateHandleHeaderClick(event)" title="Click heading to close">
             <div class="template-panel-controls" style="display: flex; justify-content: space-between; align-items: center; margin: 0; font-size: 11px;">
-                <div style="color: #666; text-align: left; margin-top: -3px;">Click to Close</div>
+                <div style="color: #666; text-align: left; margin-top: -3px;">Click Heading to Close</div>
+                <button type="button" class="template-panel-close" onclick="closeTemplatePanel()" title="Close (Esc)">&times;</button>
             </div>
-            <div class="template-panel-title" id="templatePanelTitle"></div>
+            <div class="template-panel-title" id="templatePanelTitle">Variables / Functions</div>
         </div>
         <div class="template-panel-content" id="templatePanelContent">
             <!-- Content will be populated by JavaScript -->
@@ -4439,7 +4441,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         //   TEMPLATE VARIABLES PANEL
         // ==============================
 
-        function toggleTemplateVariablesPanel() {
+        function toggleTemplateVariablesPanel(editor = null) {
             // Only allow in author mode
             if (!isAuthorMode()) {
                 Logger.debug('Template variables panel only available in author mode');
@@ -4453,11 +4455,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 closeTemplatePanel();
             } else {
                 // Panel is closed, open it
-                showTemplateVariablesPanel();
+                showTemplateVariablesPanel(editor);
             }
         }
 
-        async function showTemplateVariablesPanel() {
+        window.templatePanelEditorContext = null;
+
+        async function showTemplateVariablesPanel(editor = null) {
             console.log('showTemplateVariablesPanel called');
 
             // Only show in author mode
@@ -4475,6 +4479,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             if (!panel || !title || !content) {
                 console.error('Template panel elements not found');
                 return;
+            }
+
+            if (editor) {
+                window.templatePanelEditorContext = editor;
             }
 
             // 🔄 Load publication metadata if we have a template context
@@ -4518,11 +4526,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             // Set panel content
-            title.textContent = '';
+            title.textContent = 'Variables / Functions';
             content.innerHTML = getTemplateVariablesContent();
 
             // Show the panel
             panel.classList.add('show');
+            panel.setAttribute('aria-hidden', 'false');
 
             // Apply styling to make template-panel-content use flex layout for pinned tabs
             setTimeout(() => {
@@ -4562,7 +4571,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             if (panel) {
                 panel.classList.remove('show');
+                panel.setAttribute('aria-hidden', 'true');
             }
+
+            window.templatePanelEditorContext = null;
 
             // Show template peek tab if in author mode
             if (peekTab && isAuthorMode()) {
@@ -4578,6 +4590,18 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 }, 300);
             }
         }
+
+        window.templateHandleHeaderClick = function(event) {
+            if (event && event.target && event.target.closest('button')) return;
+            closeTemplatePanel();
+        };
+
+        document.addEventListener('keydown', e => {
+            const panel = document.getElementById('templatePanel');
+            if (e.key === 'Escape' && panel && panel.classList.contains('show')) {
+                closeTemplatePanel();
+            }
+        });
 
         function getTemplateVariablesContent() {
             // Create tabbed content with pinned tabs at top
@@ -4800,8 +4824,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 return; // Exit early after successful insertion
             }
 
+            // Prefer the caller-provided editor context from the toolbar button.
+            if (window.templatePanelEditorContext && typeof window.templatePanelEditorContext.insertValue === 'function') {
+                window.templatePanelEditorContext.insertValue(variableText);
+                console.log('Variable inserted via templatePanelEditorContext:', variableText);
+            }
             // Check if we have a global editor instance
-            if (typeof theEditor !== 'undefined' && theEditor) {
+            else if (typeof theEditor !== 'undefined' && theEditor) {
                 // EasyMDE compatibility: Use the insertValue method if available
                 if (theEditor.insertValue && typeof theEditor.insertValue === 'function') {
                     theEditor.insertValue(variableText);
@@ -11296,558 +11325,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // Make function globally accessible
         window.getProfileVariables = getProfileVariables;
 
-        // Function to show the variable picker dialog for template development
+        // Function to show the variable/functions picker in the slide-in Template Helper panel.
         function showVariablePicker(editor) {
-            const variables = getProfileVariables();
-            console.log('showVariablePicker - variables received:', variables);
-            console.log('showVariablePicker - variables length:', variables ? variables.length : 'null/undefined');
-
-            // Build profile description for dialog title
-            let dialogTitle = 'Template Helper';
-            let dataSource = fields; // Default to current form fields
-            let isUsingTestProfile = false;
-
-            // Check if we're in developer mode and have a selected test profile
-            if (typeof isDeveloperMode !== 'undefined' && isDeveloperMode &&
-                typeof selectedTemplateProfile !== 'undefined' && selectedTemplateProfile) {
-                dataSource = selectedTemplateProfile;
-                isUsingTestProfile = true;
-            }
-
-            if (dataSource) {
-                let profileName, numHomes, dwellingType, assnType;
-
-                if (isUsingTestProfile) {
-                    // For test profile, handle nested object structure
-                    const getTestValue = (fieldKey) => {
-                        const fieldData = dataSource[fieldKey];
-                        if (fieldData && typeof fieldData === 'object') {
-                            return fieldData.value || fieldData.default_value || '';
-                        }
-                        return fieldData || '';
-                    };
-
-                    profileName = getTestValue('assn_name') || getTestValue('formal_name') || 'Unknown Association';
-                    numHomes = getTestValue('num_homes');
-                    dwellingType = getTestValue('dwelling_type');
-                    assnType = getTestValue('assn_type');
-                } else {
-                    // For fields object, use the standard structure
-                    profileName = dataSource.assn_name?.value || dataSource.formal_name?.value || 'Unknown Association';
-                    numHomes = dataSource.num_homes?.value || '';
-                    dwellingType = dataSource.dwelling_type?.value || '';
-                    assnType = dataSource.assn_type?.value || '';
-                }
-
-                // Build the descriptive string with proper formatting
-                let details = '';
-                if (numHomes) details += numHomes + ' ';
-                if (dwellingType) details += dwellingType + ' ';
-                if (assnType) details += assnType;
-
-                dialogTitle = profileName + (details ? ' — ' + details : '');
-                if (isUsingTestProfile) {
-                    dialogTitle += ' (Author Profile)';
-                }
-            }
-
-            // Create tabbed dialog content with sticky tabs
-            // Add inline style to override modal-body overflow
-            let content = '<style>';
-            content += '#nonModal_dialog .dialog-body { overflow: hidden !important; padding: 0 !important; }';
-            content += '#nonModal_dialog #modal_dlgText { height: 100%; display: flex; flex-direction: column; }';
-            content += '</style>';
-
-            // Main container
-            content += '<div style="height: 100%; display: flex; flex-direction: column;">';
-
-            // Tab buttons - fixed at top
-            content += '<div style="flex: 0 0 auto; display: flex; border-bottom: 2px solid <?php echo $color_dev; ?>; background: white;">';
-            content += '<button id="variablesTab" style="flex: 1; padding: 8px 16px; border: none; background: <?php echo $color_dev; ?>; color: white; cursor: pointer; font-weight: bold;" onclick="showTab(\'variables\')">Variables</button>';
-            content += '<button id="functionsTab" style="flex: 1; padding: 8px 16px; border: none; background: #f0f0f0; color: #666; cursor: pointer;" onclick="showTab(\'functions\')">Functions</button>';
-            content += '</div>';
-
-            // Tab content containers - this scrolls
-            content += '<div style="flex: 1 1 auto; overflow-y: auto; overflow-x: hidden; padding: 10px; font-family: Arial, sans-serif;">';
-
-            // Variables tab content
-            content += '<div id="variablesContent" style="display: block;">';
-            if (!variables || variables.length === 0) {
-                content += '<p>No variables found. Make sure a profile is loaded for template testing.</p>';
-            } else {
-                // Use sections in their natural order from formsdata (no sorting)
-                for (let section of variables) {
-                    console.log('Processing section:', section.sectionTitle, 'with', section.variables.length, 'variables');
-                    content += '<div style="margin-bottom: 8px;">';
-                    content += '<h5 style="color: <?php echo $color_dev; ?>; margin: 0 0 3px 0; border-bottom: 1px solid <?php echo $color_dev; ?>; padding-bottom: 2px; font-size: 0.95em; font-weight: normal;">' + section.sectionTitle + '</h5>';
-
-                    // Create simple table for this section's variables
-                    content += '<table style="width: 100%; border-collapse: collapse; font-size: 0.85em; margin-bottom: 5px;">';
-
-                    // Keep variables in their original order (no sorting)
-                    for (let variable of section.variables) {
-                        console.log('Processing variable:', variable.key, variable.placeholder);
-                        // Safely handle non-string values for preview
-                        let previewValue = '';
-                        if (variable.value) {
-                            if (typeof variable.value === 'string') {
-                                previewValue = variable.value.substring(0, 25) + (variable.value.length > 25 ? '...' : '');
-                            } else if (typeof variable.value === 'object') {
-                                previewValue = '[Object]';
-                            } else {
-                                previewValue = String(variable.value).substring(0, 25);
-                            }
-                        }
-
-                        // Use hlpMsg for tooltip with better debugging
-                        console.log('Variable:', variable.key, 'helpMsg:', variable.helpMsg, 'type:', typeof variable.helpMsg);
-                        let tooltip = '';
-                        if (variable.helpMsg && variable.helpMsg.trim() && variable.helpMsg.trim() !== '') {
-                            tooltip = variable.helpMsg.trim();
-                        } else {
-                            tooltip = 'Click to insert {' + variable.key + '} variable';
-                        }
-                        console.log('Final tooltip for', variable.key + ':', tooltip);
-
-                        content += '<tr style="cursor: pointer; border-bottom: 1px solid #f0f0f0;" ' +
-                            'onclick="insertVariable(\'' + variable.key + '\', this)" ' +
-                            'onmouseover="this.style.backgroundColor=\'#e6f3ff\'" ' +
-                            'onmouseout="this.style.backgroundColor=\'transparent\'" ' +
-                            'title="' + tooltip.replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/\n/g, ' ').replace(/\r/g, ' ') + '">';
-
-                        // Variable name column - remove braces from display if they exist
-                        let displayKey = variable.key;
-                        console.log('Original variable key:', variable.key);
-                        // Remove braces if they exist in the key
-                        displayKey = displayKey.replace(/^\{/, '').replace(/\}$/, '');
-                        console.log('Display key after brace removal:', displayKey);
-                        content += '<td style="padding: 3px 5px; color: #333; border-right: 1px solid #f0f0f0; width: 40%; word-break: break-word; font-weight: bold;">' + displayKey + '</td>';
-
-                        // Value column 
-                        const displayValue = previewValue || '<em style="color: #999;">no value</em>';
-                        content += '<td style="padding: 3px 5px; color: #666; width: 60%; word-break: break-word; font-weight: normal;">' + displayValue + '</td>';
-
-                        content += '</tr>';
-                    }
-
-                    content += '</table>';
-                    content += '</div>';
-                }
-            }
-            content += '</div>'; // End variables content
-
-            // Functions tab content
-            content += '<div id="functionsContent" style="display: none;">';
-            content += '<table style="width: 100%; border-collapse: collapse; font-size: 0.85em;">';
-
-            // Add function entries from _functions array
-            for (let i = 0; i < _functions.length; i++) {
-                const funcEntry = _functions[i];
-                const funcText = funcEntry[0]; // Function text to insert
-                const funcDesc = funcEntry[1]; // Function description
-
-                // Use data attribute and index instead of embedding function text in onclick
-                content += '<tr style="cursor: pointer; border-bottom: 1px solid #f0f0f0;" ' +
-                    'data-function-index="' + i + '" ' +
-                    'class="function-row" ' +
-                    'onmouseover="this.style.backgroundColor=\'#e6f3ff\'" ' +
-                    'onmouseout="this.style.backgroundColor=\'transparent\'" ' +
-                    'title="' + funcDesc.replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/\n/g, ' ').replace(/\r/g, ' ') + '">';
-
-                // Function text column - remove braces from display if they exist and format with bold function name
-                let displayFuncText = funcText;
-                console.log('Original function text:', funcText);
-                // Remove braces if they exist in the function text
-                displayFuncText = displayFuncText.replace(/^\{/, '').replace(/\}$/, '');
-                console.log('Display function text after brace removal:', displayFuncText);
-
-                // Format function name in bold, keep parentheses and parameters normal
-                let formattedFuncText = displayFuncText;
-                // Match function name followed by parentheses: functionName(...)
-                const funcMatch = displayFuncText.match(/^([a-zA-Z_][a-zA-Z0-9_]*)(.*)/);
-                if (funcMatch) {
-                    const funcName = funcMatch[1]; // Function name
-                    const remainder = funcMatch[2]; // Parentheses and parameters
-                    formattedFuncText = '<strong>' + funcName + '</strong>' + remainder;
-                }
-
-                content += '<td style="padding: 5px; color: #333; border-right: 1px solid #f0f0f0; width: 40%; word-break: break-word; font-family: monospace; font-size: 0.9em;">' + formattedFuncText + '</td>';
-
-                // Description column 
-                content += '<td style="padding: 5px; color: #666; width: 60%; word-break: break-word;">' + funcDesc + '</td>';
-
-                content += '</tr>';
-            }
-
-            content += '</table>';
-            content += '</div>'; // End functions content
-
-            content += '</div>'; // End scrollable tab content area
-            content += '</div>'; // End main container
-
-            console.log('Final content length:', content.length);
-            console.log('Content preview:', content.substring(0, 200) + '...');
-
-            // Show dialog with profile information in the title
-            showDialog({
-                title: dialogTitle, // Use the profile information as dialog title
-                dialogMsg: content, // Use the full generated content
-                //isNonModal: true,
-                modal: false,
-                width: 450, // Wider dialog to accommodate functions
-                height: Math.min(window.innerHeight * 0.98, 800),
-                position: {
-                    left: 30,
-                    top: 20
-                },
-                buttons: [{
-                    text: 'Close',
-                    onclick: 'closeDialog()',
-                    class: 'btn btn-secondary'
-                }],
-                onClose: function() {
-                    // Clean up any temporary functions
-                    if (window.insertVariable) {
-                        delete window.insertVariable;
-                    }
-                    if (window.insertFunction) {
-                        delete window.insertFunction;
-                    }
-                    if (window.showTab) {
-                        delete window.showTab;
-                    }
-                }
-            });
-
-            // Force the non-modal-dialog itself to not scroll - only our inner content should scroll
-            setTimeout(() => {
-                const dialog = document.getElementById('nonModal_dialog');
-                if (dialog) {
-                    // Remove overflow from the dialog itself
-                    dialog.style.setProperty('overflow', 'hidden', 'important');
-
-                    const dialogBody = dialog.querySelector('.dialog-body');
-                    if (dialogBody) {
-                        dialogBody.style.setProperty('padding', '0', 'important');
-                        dialogBody.style.setProperty('display', 'flex', 'important');
-                        dialogBody.style.setProperty('flex-direction', 'column', 'important');
-                        dialogBody.style.setProperty('flex', '1', 'important');
-
-                        const dlgText = dialogBody.querySelector('#modal_dlgText');
-                        if (dlgText) {
-                            dlgText.style.setProperty('height', '100%', 'important');
-                            dlgText.style.setProperty('display', 'flex', 'important');
-                            dlgText.style.setProperty('flex-direction', 'column', 'important');
-                        }
-
-                        console.log('Applied dialog styling for pinned tabs');
-                    }
-                }
-            }, 100);
-
-            // Create temporary function to handle tab switching
-            window.showTab = function(tabName) {
-                const variablesTab = document.getElementById('variablesTab');
-                const functionsTab = document.getElementById('functionsTab');
-                const variablesContent = document.getElementById('variablesContent');
-                const functionsContent = document.getElementById('functionsContent');
-
-                if (tabName === 'variables') {
-                    variablesTab.style.background = '<?php echo $color_dev; ?>';
-                    variablesTab.style.color = 'white';
-                    variablesTab.style.fontWeight = 'bold';
-                    functionsTab.style.background = '#f0f0f0';
-                    functionsTab.style.color = '#666';
-                    functionsTab.style.fontWeight = 'normal';
-                    variablesContent.style.display = 'block';
-                    functionsContent.style.display = 'none';
-                } else if (tabName === 'functions') {
-                    functionsTab.style.background = '<?php echo $color_dev; ?>';
-                    functionsTab.style.color = 'white';
-                    functionsTab.style.fontWeight = 'bold';
-                    variablesTab.style.background = '#f0f0f0';
-                    variablesTab.style.color = '#666';
-                    variablesTab.style.fontWeight = 'normal';
-                    functionsContent.style.display = 'block';
-                    variablesContent.style.display = 'none';
-                }
-            };
-
-            // Function to determine if braces should be added based on cursor context
-            // Smart logic: Add braces unless cursor is inside balanced {}, but DO add if inside quotes within {}
-            function shouldAddBraces() {
-                try {
-                    // Get cursor position and surrounding text
-                    let cursorPos, textBefore, textAfter;
-
-                    // Try to find the EasyMDE instance - check multiple possible locations
-                    let easymdeInstance = null;
-                    let cm = null;
-
-                    if (editor && editor.codemirror) {
-                        easymdeInstance = editor;
-                        cm = editor.codemirror;
-                    } else if (window.editor && window.editor.codemirror) {
-                        easymdeInstance = window.editor;
-                        cm = window.editor.codemirror;
-                    } else {
-                        // Look for EasyMDE instances in window object
-                        for (const key of Object.keys(window)) {
-                            if (window[key] && typeof window[key] === 'object' && window[key].codemirror) {
-                                easymdeInstance = window[key];
-                                cm = window[key].codemirror;
-                                break;
-                            }
-                        }
-                    }
-
-                    if (cm && easymdeInstance) {
-                        const cursor = cm.getCursor();
-                        const line = cm.getLine(cursor.line);
-                        cursorPos = cursor.ch;
-                        textBefore = line.substring(0, cursorPos);
-                        textAfter = line.substring(cursorPos);
-                    } else {
-                        // Fallback for other editor types
-                        return true;
-                    }
-
-
-
-                    // Step 1: Check if cursor is inside balanced {} brackets FIRST
-                    let braceDepth = 0;
-                    let openBraceFound = false;
-                    let openBracePos = -1;
-
-                    // Scan backwards from cursor to find unmatched opening brace
-                    for (let i = textBefore.length - 1; i >= 0; i--) {
-                        const char = textBefore[i];
-                        if (char === '}') {
-                            braceDepth++;
-                        } else if (char === '{') {
-                            if (braceDepth === 0) {
-                                openBraceFound = true;
-                                openBracePos = i;
-
-                                break;
-                            }
-                            braceDepth--;
-                        }
-                    }
-
-                    // If we found an opening {, check if there's a matching closing } after cursor
-                    let insideBalancedBraces = false;
-                    let closeBracePos = -1;
-
-                    if (openBraceFound) {
-                        braceDepth = 0;
-                        for (let i = 0; i < textAfter.length; i++) {
-                            const char = textAfter[i];
-                            if (char === '{') {
-                                braceDepth++;
-                            } else if (char === '}') {
-                                if (braceDepth === 0) {
-                                    insideBalancedBraces = true;
-                                    closeBracePos = cursorPos + i;
-
-                                    break;
-                                }
-                                braceDepth--;
-                            }
-                        }
-                    }
-
-
-
-                    if (!insideBalancedBraces) {
-
-                        return true;
-                    }
-
-                    // Step 2: We're inside balanced braces - check if we're also inside quotes
-                    // Extract the content between the braces from opening brace to cursor
-                    const contentFromBrace = textBefore.substring(openBracePos + 1);
-
-
-                    // Count unmatched quotes from the opening brace to cursor
-                    let singleQuotes = 0;
-                    let doubleQuotes = 0;
-                    let escaped = false;
-
-                    for (let i = 0; i < contentFromBrace.length; i++) {
-                        const char = contentFromBrace[i];
-                        if (escaped) {
-                            escaped = false;
-                            continue;
-                        }
-                        if (char === '\\') {
-                            escaped = true;
-                            continue;
-                        }
-                        if (char === '"') doubleQuotes++;
-                        if (char === "'") singleQuotes++;
-                    }
-
-                    const insideDoubleQuotes = doubleQuotes % 2 === 1;
-                    const insideSingleQuotes = singleQuotes % 2 === 1;
-                    const insideQuotes = insideDoubleQuotes || insideSingleQuotes;
-
-
-
-                    if (insideQuotes) {
-
-                        return true;
-                    } else {
-
-                        return false;
-                    }
-
-                } catch (error) {
-                    console.error('🔧 Error in shouldAddBraces:', error);
-                    return true; // Default to adding braces on error
-                }
-            }
-
-            // Create temporary function to handle variable insertion with smart bracing
-            window.insertVariable = function(variableKey, element) {
-                const shouldAdd = shouldAddBraces();
-                const textToInsert = shouldAdd ? '{' + variableKey + '}' : variableKey;
-
-                // Try Test & Debug textarea first
-                const fixTextarea = document.getElementById('fixTextarea');
-                if (fixTextarea) {
-                    // Use saved cursor position or default to end of text
-                    let startPos, endPos;
-                    if (window.fixTextareaCursorPos) {
-                        startPos = window.fixTextareaCursorPos.start;
-                        endPos = window.fixTextareaCursorPos.end;
-                    } else {
-                        startPos = endPos = fixTextarea.value.length;
-                    }
-
-                    const currentValue = fixTextarea.value;
-                    fixTextarea.value = currentValue.substring(0, startPos) + textToInsert + currentValue.substring(endPos);
-
-                    // Set cursor position after inserted text
-                    const newCursorPos = startPos + textToInsert.length;
-                    fixTextarea.selectionStart = fixTextarea.selectionEnd = newCursorPos;
-
-                    // Update saved position
-                    window.fixTextareaCursorPos = {
-                        start: newCursorPos,
-                        end: newCursorPos
-                    };
-
-                    fixTextarea.focus();
-                    Logger.debug('Inserted variable into fixTextarea:', textToInsert);
-                    return; // Exit early after successful insertion
-                }
-
-                // Fall back to main editor
-                if (editor && editor.insertValue) {
-                    editor.insertValue(textToInsert);
-                    // Don't close dialog - keep it open for multiple insertions
-                } else {
-                    console.error('Editor not available for variable insertion');
-                }
-            };
-
-            // Create temporary function to handle function insertion with smart bracing
-            window.insertFunction = function(functionIndex, element) {
-                console.log('insertFunction called with index:', functionIndex);
-                if (functionIndex >= 0 && functionIndex < _functions.length) {
-                    const fullFunctionText = _functions[functionIndex][0]; // e.g., "{functionName(args)}"
-                    console.log('Full function text from array:', fullFunctionText);
-
-                    // Determine text to insert based on bracing context
-                    const shouldAdd = shouldAddBraces();
-                    let textToInsert;
-                    if (shouldAdd) {
-                        // Insert full function with braces
-                        textToInsert = fullFunctionText;
-                        console.log('Inserting function with braces:', textToInsert);
-                    } else {
-                        // Extract function content without outer braces
-                        textToInsert = fullFunctionText;
-                        if (textToInsert.startsWith('{') && textToInsert.endsWith('}')) {
-                            textToInsert = textToInsert.slice(1, -1); // Remove { and }
-                        }
-                        console.log('Inserting function content only (inside quotes/braces):', textToInsert);
-                    }
-
-                    // Try Test & Debug textarea first
-                    const fixTextarea = document.getElementById('fixTextarea');
-                    if (fixTextarea) {
-                        // Use saved cursor position or default to end of text
-                        let startPos, endPos;
-                        if (window.fixTextareaCursorPos) {
-                            startPos = window.fixTextareaCursorPos.start;
-                            endPos = window.fixTextareaCursorPos.end;
-                        } else {
-                            startPos = endPos = fixTextarea.value.length;
-                        }
-
-                        const currentValue = fixTextarea.value;
-                        fixTextarea.value = currentValue.substring(0, startPos) + textToInsert + currentValue.substring(endPos);
-
-                        // Set cursor position after inserted text
-                        const newCursorPos = startPos + textToInsert.length;
-                        fixTextarea.selectionStart = fixTextarea.selectionEnd = newCursorPos;
-
-                        // Update saved position
-                        window.fixTextareaCursorPos = {
-                            start: newCursorPos,
-                            end: newCursorPos
-                        };
-
-                        fixTextarea.focus();
-                        Logger.debug('Inserted function into fixTextarea:', textToInsert);
-                        return; // Exit early after successful insertion
-                    }
-
-                    // Fall back to main editor
-                    if (editor && editor.insertValue) {
-                        editor.insertValue(textToInsert);
-                        console.log('Function inserted successfully into main editor');
-                        // Don't close dialog - keep it open for multiple insertions
-                    } else {
-                        console.error('Editor not available for function insertion');
-                    }
-                } else {
-                    console.error('Invalid function index:', functionIndex);
-                }
-            };
-
-            // Add click and double-click handlers for direct insertion
-            setTimeout(() => {
-                const variableElements = document.querySelectorAll('[onclick^="insertVariable"]');
-                variableElements.forEach(element => {
-                    element.addEventListener('dblclick', function() {
-                        const onclick = this.getAttribute('onclick');
-                        const match = onclick.match(/insertVariable\('([^']+)'/);
-                        if (match) {
-                            insertVariable(match[1], this);
-                        }
-                    });
-                });
-
-                // Add click handlers for function rows using data attributes
-                const functionElements = document.querySelectorAll('.function-row');
-                console.log('Found function elements:', functionElements.length);
-                functionElements.forEach(element => {
-                    element.addEventListener('click', function() {
-                        const functionIndex = parseInt(this.getAttribute('data-function-index'));
-                        console.log('Function row clicked, index:', functionIndex);
-                        insertFunction(functionIndex, this);
-                    });
-
-                    element.addEventListener('dblclick', function() {
-                        const functionIndex = parseInt(this.getAttribute('data-function-index'));
-                        console.log('Function row double-clicked, index:', functionIndex);
-                        insertFunction(functionIndex, this);
-                    });
-                });
-            }, 100);
+            toggleTemplateVariablesPanel(editor);
         }
 
         // Make function globally accessible
@@ -13538,15 +13018,17 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 btns += '</div>';
             }
             dlg = document.createElement('div');
-            const dialogWidth = width || 'auto';
-            const dialogMaxWidth = width || '90vw';
+            const hasExplicitWidth = !!width;
+            const configuredDialogWidth = '<?php echo $dlg_width_normal; ?>';
+            const dialogWidth = width || `min(92vw, ${configuredDialogWidth})`;
+            const dialogMaxWidth = width || configuredDialogWidth;
             if (!!modal) {
                 dlg.id = 'modal_dialog';
                 dlg.classList.add("modal");
                 dlg.setAttribute('tabindex', '0'); // Changed from -1 to 0 to allow programmatic focus
 
                 dlg.innerHTML = `
-            <div class="modal-dialog" style="overflow: auto; width: ${dialogWidth}; max-width: ${dialogMaxWidth}; min-width: 800px;">
+            <div class="modal-dialog" style="overflow: auto; width: ${dialogWidth}; max-width: ${dialogMaxWidth}; min-width: 320px;">
                 <div class="modal-content">
                     <div class="modal-header">
                         <h4 class="modal-title">${title}</h4>
@@ -13605,7 +13087,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 dlg.style.left = '0';
                 dlg.style.width = '100%';
                 dlg.style.height = '100%';
-                dlg.style.zIndex = '1050';
+                dlg.style.zIndex = '3000';
 
                 // Prevent body scrolling when modal is open
                 document.body.style.overflow = 'hidden';
@@ -13614,8 +13096,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 const modalDialog = dlg.querySelector('.modal-dialog');
                 if (modalDialog) {
                     modalDialog.style.margin = '4px auto';
-                    modalDialog.style.maxWidth = '90vw';
-                    modalDialog.style.width = '800px'; // Good width for two-column layout
+                    if (!hasExplicitWidth) {
+                        modalDialog.style.maxWidth = configuredDialogWidth;
+                        modalDialog.style.width = `min(92vw, ${configuredDialogWidth})`;
+                    }
                     modalDialog.style.maxHeight = '99vh';
                     modalDialog.style.position = 'relative';
                 }

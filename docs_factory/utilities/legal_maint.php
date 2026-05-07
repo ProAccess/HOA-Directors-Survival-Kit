@@ -29,6 +29,10 @@ ini_set('display_errors', 0);
 include_once('../config.php');
 require_once __DIR__ . '/../../vendor/autoload.php';
 
+require_once __DIR__ . '/../src/LegalPackageResolver.php';
+
+use HOAKit\LegalPackageResolver;
+
 header('Content-Type: application/json; charset=utf-8');
 
 // ============================================================================
@@ -161,10 +165,30 @@ function allJurisdictions(): array
 }
 
 /** Derive the user's "own" jurisdiction from their profile state */
-function ownJurisdiction(): string
+function ownJurisdiction(array $params = []): string
 {
-    // Try to get from session profile if stored, else fall back to 'us/default'
-    return $_SESSION['own_jurisdiction'] ?? 'us/default';
+    // 1. state_abbr passed directly from JS (most reliable — profile already loaded client-side).
+    $stateAbbr = trim((string)($params['state_abbr'] ?? ''));
+    if ($stateAbbr !== '') {
+        $jKey = LegalPackageResolver::jurisdictionKey($stateAbbr);
+        $_SESSION['own_jurisdiction'] = $jKey;
+        return $jKey;
+    }
+
+    // 2. Cached in session from a previous save or call.
+    if (!empty($_SESSION['own_jurisdiction'])) {
+        return $_SESSION['own_jurisdiction'];
+    }
+
+    // 3. state_abbr already in session (set by convert_md.php or save_json_profile.php).
+    if (!empty($_SESSION['state_abbr'])) {
+        $jKey = LegalPackageResolver::jurisdictionKey($_SESSION['state_abbr']);
+        $_SESSION['own_jurisdiction'] = $jKey;
+        return $jKey;
+    }
+
+    // 4. No jurisdiction data available — default.
+    return 'us/default';
 }
 
 // ============================================================================
@@ -247,7 +271,7 @@ switch ($action) {
         requireLegalMaint();
         jsonExit([
             'jurisdictions' => allJurisdictions(),
-            'own'           => ownJurisdiction(),
+            'own'           => ownJurisdiction($params),
         ]);
 
     case 'getManifest':

@@ -45,22 +45,64 @@ class LegalPackageResolver
      */
     private static array $stateKeyMap = [
         // United States
-        'AL' => 'us/al', 'AK' => 'us/ak', 'AZ' => 'us/az', 'AR' => 'us/ar',
-        'CA' => 'us/ca', 'CO' => 'us/co', 'CT' => 'us/ct', 'DE' => 'us/de',
-        'FL' => 'us/fl', 'GA' => 'us/ga', 'HI' => 'us/hi', 'ID' => 'us/id',
-        'IL' => 'us/il', 'IN' => 'us/in', 'IA' => 'us/ia', 'KS' => 'us/ks',
-        'KY' => 'us/ky', 'LA' => 'us/la', 'ME' => 'us/me', 'MD' => 'us/md',
-        'MA' => 'us/ma', 'MI' => 'us/mi', 'MN' => 'us/mn', 'MS' => 'us/ms',
-        'MO' => 'us/mo', 'MT' => 'us/mt', 'NE' => 'us/ne', 'NV' => 'us/nv',
-        'NH' => 'us/nh', 'NJ' => 'us/nj', 'NM' => 'us/nm', 'NY' => 'us/ny',
-        'NC' => 'us/nc', 'ND' => 'us/nd', 'OH' => 'us/oh', 'OK' => 'us/ok',
-        'OR' => 'us/or', 'PA' => 'us/pa', 'RI' => 'us/ri', 'SC' => 'us/sc',
-        'SD' => 'us/sd', 'TN' => 'us/tn', 'TX' => 'us/tx', 'UT' => 'us/ut',
-        'VT' => 'us/vt', 'VA' => 'us/va', 'WA' => 'us/wa', 'WV' => 'us/wv',
-        'WI' => 'us/wi', 'WY' => 'us/wy', 'DC' => 'us/dc',
+        'AL' => 'us/al',
+        'AK' => 'us/ak',
+        'AZ' => 'us/az',
+        'AR' => 'us/ar',
+        'CA' => 'us/ca',
+        'CO' => 'us/co',
+        'CT' => 'us/ct',
+        'DE' => 'us/de',
+        'FL' => 'us/fl',
+        'GA' => 'us/ga',
+        'HI' => 'us/hi',
+        'ID' => 'us/id',
+        'IL' => 'us/il',
+        'IN' => 'us/in',
+        'IA' => 'us/ia',
+        'KS' => 'us/ks',
+        'KY' => 'us/ky',
+        'LA' => 'us/la',
+        'ME' => 'us/me',
+        'MD' => 'us/md',
+        'MA' => 'us/ma',
+        'MI' => 'us/mi',
+        'MN' => 'us/mn',
+        'MS' => 'us/ms',
+        'MO' => 'us/mo',
+        'MT' => 'us/mt',
+        'NE' => 'us/ne',
+        'NV' => 'us/nv',
+        'NH' => 'us/nh',
+        'NJ' => 'us/nj',
+        'NM' => 'us/nm',
+        'NY' => 'us/ny',
+        'NC' => 'us/nc',
+        'ND' => 'us/nd',
+        'OH' => 'us/oh',
+        'OK' => 'us/ok',
+        'OR' => 'us/or',
+        'PA' => 'us/pa',
+        'RI' => 'us/ri',
+        'SC' => 'us/sc',
+        'SD' => 'us/sd',
+        'TN' => 'us/tn',
+        'TX' => 'us/tx',
+        'UT' => 'us/ut',
+        'VT' => 'us/vt',
+        'VA' => 'us/va',
+        'WA' => 'us/wa',
+        'WV' => 'us/wv',
+        'WI' => 'us/wi',
+        'WY' => 'us/wy',
+        'DC' => 'us/dc',
         // Australia - add region abbreviations as needed
-        'NSW' => 'au/nsw', 'VIC' => 'au/vic', 'QLD' => 'au/qld',
-        'WA_AU' => 'au/wa', 'SA' => 'au/sa', 'TAS' => 'au/tas',
+        'NSW' => 'au/nsw',
+        'VIC' => 'au/vic',
+        'QLD' => 'au/qld',
+        'WA_AU' => 'au/wa',
+        'SA' => 'au/sa',
+        'TAS' => 'au/tas',
         // Add additional countries/regions here
     ];
 
@@ -170,7 +212,7 @@ class LegalPackageResolver
      * @param string $stateAbbr  Profile state_abbr value e.g. "CA"
      * @return string            e.g. "us/ca"
      */
-    public function jurisdictionKey(string $stateAbbr): string
+    public static function jurisdictionKey(string $stateAbbr): string
     {
         if (empty(trim($stateAbbr))) {
             return 'global/default';
