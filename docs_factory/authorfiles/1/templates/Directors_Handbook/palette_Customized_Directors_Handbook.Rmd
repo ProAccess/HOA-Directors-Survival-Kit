@@ -193,7 +193,7 @@ We spend most of our time managing the internal factors: our assets and living e
 ### Managing our assets
 
 ![](images-md/hoa-finances-homes-piggybank.jpg){width=45% position=float-left cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=italic cap_label_style=plain   adjust_frame_ht=-1}
-Our assets include physical assets like street,   curbs, sidewalks, buildings, exterior lighting, children’s play equipment, trees and landscaping and other physical assets. Assets also include operating and reserve funds in bank savings and checking accounts and in Certificates of Deposit (CD’s).
+Our assets include operating and reserve funds in bank savings and checking accounts and in Certificates of Deposit (CD’s). They also include physical assets like street,   curbs, sidewalks, buildings, exterior lighting, children’s play equipment, trees and landscaping and other physical assets. 
 
 To help us *keep score* in managing our assets, we use a budget to track income and expenses, assets and liabilities. We develop our budget beginning in September, and approve and mail it to homeowners in November. In preparing the budget, we estimate next year’s expenses. We also estimate remaining life for our physical assets and update our projections of their eventual replacement costs. This helps us to determine how much money must be set aside that year for reserves for future repair and replacement. Once we’ve estimated next year’s expenses and contributions to reserves, we can calculate dues.
 
@@ -226,6 +226,12 @@ As a member of our Board of Directors you will operate in a complex and interest
 Historically, few HOA Board members have business management experience. This sometimes leads new directors to manage association affairs as they manage personal finances. However, the complexity of issues and fiduciary legal obligations require a fundamentally different approach.
 
 We're expected to follow accepted business practices and industry standards for community association management. Board members with business experience are invaluable. So is staying informed through CAI publications.
+
+California Corporations Code § 7231(c) provides that a director of Redwood Acres who performs the duties of director in good faith, in a manner the director believes to be in the best interests of the corporation, and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances, *shall have no liability based upon any alleged failure to discharge the person's obligations as a director*.
+
+In addition, the California Supreme Court in *Lamden v. La Jolla Shores Clubdominium Homeowners Assn.* (1999) 21 Cal.4th 249 established a rule of judicial deference: where a duly constituted board exercises discretion within the scope of its authority under the governing documents, in good faith, with reasonable investigation, and in what the board reasonably believes to be the best interests of the association and its members, courts will defer to that decision. This deference applies most clearly to ordinary maintenance and repair decisions; it is narrower for decisions that affect protected member rights.
+
+The rule does **not** protect directors who fail to disclose a material conflict of interest, who act without reasonable inquiry, who act in bad faith, or who knowingly violate the Davis-Stirling Act, the Corporations Code, or Redwood Acres's governing documents.
 
 ## The legal environment
 
@@ -330,7 +336,7 @@ Although Board composition changes after elections, the Association's business i
 - Attend a few Board meetings to learn current issues and how we operate
 - Review Board minutes from the previous year
 - Attend neighborhood walk-throughs to understand your physical assets
-- **Read this Director's Orientation** and scan the rest of the handbook
+- **Read this Director's Orientation** and scan the **Topics** section.
 - **Become familiar with our Bylaws and CC&Rs.** Scan them for content and learn to reference them easily. Plan to know them well by the end of your first year—as a director, you are responsible for seeing they are followed.
 
 ![](images-md/logo-CAI.png){position=float-right width=30%}
@@ -1314,6 +1320,10 @@ Our CC&Rs grant the Association authority over exterior modifications visible fr
 - Ensure changes comply with city ordinances, building codes, and our governing documents.
 - Give members a predictable process so they know what is allowed and how to seek approval.
 
+Redwood Acres's authority to review exterior modifications derives from CC&Rs and is also governed by California Civil Code §4765, which requires the association to adopt a procedure for receiving and considering applications that is **fair, reasonable, and expeditious**. The procedure must be in writing, must require a written explanation for any denial, must provide the requesting member an opportunity to be heard (either through reconsideration by the deciding body or by appeal to the Board), and must result in a decision that is consistent with any governing provision of law.
+
+Civil Code §4765(b) further requires the association to provide members, in the annual policy statement, a description of any current architectural rules and the procedures used to enforce them.
+
 ## Our review structure
 
 Our Architectural Committee (AC) is the body that reviews architectural applications. Article 8 of our CC&Rs establishes its authority. The Board oversees the AC, hears appeals, grants variances on rejected applications when warranted, and approves changes to architectural standards.
@@ -1345,11 +1355,19 @@ The AC evaluates applications against published architectural standards (in the 
 - **Documented** — the decision and its rationale recorded in writing.
 - **Timely** — issued within the period our governing documents and applicable law require.
 
+California Civil Code §4765(a)(1) requires Redwood Acres to adopt an architectural review procedure that is **expeditious**. The statute does not set a specific universal deadline; the timeframe must be defined in Redwood Acres's adopted procedure and must be reasonable given the nature of the request.
+
+If the adopted procedure (or CC&Rs) provides that an application is deemed approved when the deciding body does not act within the stated period, that consequence applies. If no such consequence is stated, an unreasonable delay may nonetheless support a member's claim that the procedure was not "fair, reasonable, and expeditious" as required by §4765.
+
 When the AC approves an application, the approval should specify any conditions (for example, completion deadlines, color codes, or matching existing materials). When it denies an application, the denial must state the specific standard the proposal does not meet, so the member can either appeal or revise and resubmit.
 
 ## Appeals and variances
 
 A member whose application is denied may appeal to the Board.
+
+California Civil Code §4765(a)(5) requires Redwood Acres's architectural review procedure to provide a member with the opportunity to be heard, orally or in writing, before a denied application becomes final. If the adopted procedure does not provide for reconsideration by the body that initially denied the application, the member must be permitted to appeal to Redwood Acres's Board of Directors.
+
+Civil Code §4765(a)(4) requires that any decision on a proposed change be made in good faith and may not be unreasonable, arbitrary, or capricious; the decision must be consistent with any governing provision of law and must comply with the procedural requirements of the section. A written explanation of the decision is required.
 
 The Board hears the appeal at a properly noticed meeting and may:
 
@@ -1562,6 +1580,8 @@ Some records have minimum retention periods set by statute or governing document
 - **Per statute or governing documents** — Election materials (ballots, envelopes, receipt logs, tabulation worksheets) for the period required for election challenges.
 - **Through warranty plus a margin** — Capital project records (specifications, contracts, change orders, inspection reports, lien releases).
 
+Under California Civil Code §§5300 and 5310, Redwood Acres must distribute two annual disclosures to every member: the **Annual Budget Report** (§5300) and the **Annual Policy Statement** (§5310). Both must be distributed not less than 30 nor more than 90 days before the end of the fiscal year. Member access to records is also governed by Civil Code §§5200–5240.
+
 Adopt a written records-retention policy and review it every few years. The Secretary and our Community Manager are jointly responsible for ensuring records are filed in the correct categories and retained for the required period.
 
 ## Where records live
@@ -1578,6 +1598,30 @@ For most associations, records exist in a mix of:
 ## Member access to records
 
 Members generally have a statutory right to inspect and copy specified Association records. The exact list of accessible records, the response timeframes, the format in which records must be provided, and what may be redacted vary by jurisdiction.
+
+Redwood Acres is required to distribute two annual disclosure packages to every member, both governed by the Davis-Stirling Act:
+
+**Annual Budget Report — California Civil Code §5300.** Distributed not less than 30 nor more than 90 days before the end of the fiscal year. Required contents include:
+
+- The pro forma operating budget for the upcoming fiscal year (revenues and expenses by category, on an accrual basis);
+- A summary of Redwood Acres's reserves and reserve study, in the format specified by §5300(b)(2)–(4);
+- A statement of net funded reserves, the funding plan, and the percentage funded;
+- A summary of Redwood Acres's insurance policies (carrier, type, policy limit, deductible) per §5300(b)(9);
+- The procedures used to calculate and establish reserves and the assessment increases, if any, anticipated to fund them.
+
+**Annual Policy Statement — California Civil Code §5310.** Distributed in the same 30–90 day window. Required contents include:
+
+- The name and address of the person designated to receive official communications;
+- A statement explaining members' rights under §4040 to elect to receive general notices by individual delivery (and the procedure to make that election);
+- A statement of members' rights to inspect association records under §§5200–5240;
+- The Redwood Acres policy on assessment collection, including the schedule of monetary penalties and the procedure for imposing them, as required by §5310(a)(7) and §5855;
+- A description of internal dispute resolution procedures (§§5910, 5915);
+- A summary of any alternative dispute resolution procedures applicable before litigation (§§5925–5965);
+- A description of the architectural rules, if any, and the rule-enforcement procedure.
+
+Member-record inspection rights are governed by Civil Code §§5200–5240. Redwood Acres must respond to a written request to inspect or copy records within the statutory timeframes (generally 10 business days for current-year records and 30 calendar days for older records under §5210). Reasonable redactions are permitted to protect member personal information and privileged material; charges for copying must comply with §5205(g)–(h).
+
+Failure to provide a required disclosure does not generally invalidate the budget or assessment, but it can support member claims for relief and, in egregious cases, for monetary damages under §5235.
 
 A few principles that apply broadly:
 
@@ -1635,6 +1679,29 @@ The President or a director with diplomatic skills usually handles these convers
 
 IDR is a structured but informal process for members and the Association to resolve disagreements before they escalate further. Either side may request IDR.
 
+Internal Dispute Resolution (IDR) for Redwood Acres is governed by California Civil Code §§5900–5920. The statute requires Redwood Acres to provide a **fair, reasonable, and expeditious** procedure for resolving disputes between the association and a member, free of charge to the member. The procedure is referred to in the statute as "meet and confer."
+
+**Required elements (§§5910, 5915).** Redwood Acres must adopt an IDR procedure that, at minimum:
+
+- Allows either side to request IDR by written notice describing the dispute and the desired resolution;
+- Provides for a meeting between the member and a designated representative of the association in good faith and within a reasonable time;
+- Reduces any resolution to a written agreement, signed by both parties, which is enforceable in court if the resolution is consistent with the law and the governing documents.
+
+**Default procedure (§5915).** If Redwood Acres has not adopted a procedure, the default procedure stated in §5915 applies. Under the default:
+
+- A party requesting IDR must do so in writing, describing the dispute and the requested resolution;
+- The other party must respond within a reasonable time, typically by offering to meet;
+- The meeting itself must give both sides an opportunity to be heard;
+- A resolution, if reached, must be reduced to writing and signed by the member and the board representative authorized to bind Redwood Acres.
+
+**Annual disclosure (§5310).** Redwood Acres's annual policy statement must describe the IDR procedure or refer to §§5900–5920 and provide a copy on request.
+
+**Relationship to other proceedings.** IDR does not replace the disciplinary-hearing process required by §5855 before Redwood Acres imposes a fine or other discipline for a rule violation, although the parties may use IDR to attempt to resolve the underlying dispute. IDR is also distinct from the pre-litigation Alternative Dispute Resolution (ADR) procedures required by §§5925–5965 for certain types of civil claims.
+
+**Member's right to representation.** A member is entitled to be assisted at IDR by an attorney or other representative at the member's expense; the association's representative may likewise have counsel present.
+
+**Enforceability.** A written, signed IDR resolution is enforceable in California Superior Court as a contract. An oral resolution, or a resolution that is not reduced to writing, is not.
+
 A workable IDR process generally includes:
 
 - A written request from the member, briefly describing the dispute and the desired outcome.
@@ -1652,9 +1719,40 @@ ADR engages a neutral third party. The two main forms are:
 - **Mediation.** A trained mediator helps the parties negotiate their own resolution. The mediator does not decide; the parties do. Mediated agreements that are reduced to writing become enforceable contracts.
 - **Arbitration.** A trained arbitrator hears evidence and renders a decision. Arbitration may be binding (the decision is final, with very limited appeal) or non-binding (either party may proceed to court if dissatisfied). Read your governing documents and any ADR clause carefully — “arbitration” means very different things in different contracts.
 
+Alternative Dispute Resolution (ADR) for Redwood Acres is governed by California Civil Code §§5925–5965. The statute imposes a **pre-litigation ADR requirement** for certain civil actions between the association and a member, and is distinct from the Internal Dispute Resolution (IDR) procedures of §§5900–5920.
+
+**Covered claims (§5925).** The pre-litigation ADR requirement applies to any "enforcement action" — defined to include civil actions in which declaratory, injunctive, or writ relief is sought in connection with the enforcement of the governing documents, the Davis-Stirling Act, or the Nonprofit Mutual Benefit Corporation Law. It applies in either direction (association-vs.-member or member-vs.-association). Actions for monetary damages of $10,000 or less, small-claims actions, assessment-collection actions, and certain other categories are **excluded** from the requirement (§5925(b)).
+
+**Mechanics of the Request for Resolution (§5935).** Before filing an enforcement action, the prospective plaintiff must serve a written **Request for Resolution** on the prospective defendant. The Request must include:
+
+- A description of the dispute;
+- A request for ADR;
+- Notice that the recipient has 30 days to respond and that the response will determine whether ADR proceeds;
+- A copy of the relevant ADR provisions of the Davis-Stirling Act.
+
+The recipient has 30 days to accept, reject, or remain silent. Silence at the end of 30 days is deemed rejection. If accepted, the ADR must be completed within 90 days of acceptance (extendable by mutual written agreement, §5940).
+
+**Form of ADR (§5940).** The parties may agree on mediation or arbitration. Binding arbitration requires a separate written agreement under §5940(c); without that agreement, the ADR is non-binding mediation. Costs of the neutral are shared equally unless the parties agree otherwise.
+
+**Certificate of compliance (§5950).** When filing an enforcement action subject to §5925, the plaintiff must file a **Certificate of Compliance** stating that ADR was completed, was rejected by the other side, or was attempted in good faith and the other side did not respond. Failure to file the certificate is grounds for the court to refuse to set the matter for trial; the court may also award attorneys' fees against a party who unreasonably refused ADR (§5960).
+
+**Annual disclosure (§5965).** Redwood Acres's annual policy statement must include a summary of these ADR provisions or a copy of §5965 itself, with notice that ADR is generally required before suit.
+
+**Distinction from IDR.** IDR (§§5900–5920) is internal to the association, free of charge, and does not require a neutral third party. Pre-litigation ADR (§§5925–5965) involves an outside neutral, typically requires shared costs, and is mandatory before suit on covered claims. Completing IDR does not satisfy the pre-litigation ADR requirement.
+
+**Practical guidance:**
+
+- Whoever represents Redwood Acres in ADR must have a pre-agreed settlement range. Returning to the Board to ratify each tentative agreement frustrates mediation and is treated as bad faith by experienced mediators.
+- Mediation communications are confidential under California Evidence Code §§1115–1128. Preserve that confidentiality.
+- A mediated settlement, once reduced to writing and signed, is enforceable as a contract; a binding arbitration award is enforceable through court confirmation under California Code of Civil Procedure §§1285 et seq.
+- Coordinate with the association's insurance carrier before committing to any settlement that may affect coverage.
+- Confirm current requirements with counsel before initiating or responding to any enforcement action.
+
 ## When ADR is required before suit
 
 Many jurisdictions require the parties to attempt ADR before filing certain types of HOA lawsuits. The categories typically covered include enforcement of governing documents, election challenges, and disputes over the meaning of the CC&Rs.
+
+California Civil Code §§5900–5920 require Redwood Acres to provide a fair, reasonable, and expeditious procedure for resolving disputes between the association and a member, without charge to the member. If Redwood Acres has not adopted its own procedure, the default procedure described in §5915 applies. Either side may request IDR by written notice, and any resolution reached must be reduced to writing and signed by both parties to be enforceable.
 
 Check with counsel before initiating or responding to litigation; failure to satisfy a pre-suit ADR requirement can result in dismissal or recovery of the other side’s legal fees.
 
@@ -1686,8 +1784,7 @@ When a dispute concludes, capture any lessons learned:
 A Board that learns from disputes has fewer of them.
 
 ___
-\
-ewpage
+newpage
 
 # Hybrid and virtual meetings{#virtual_meetings}
 
@@ -1836,9 +1933,14 @@ Update the plan and the contact list. File the debrief with the Board records. E
 
 In an emergency, directors making good-faith decisions to protect the Association are generally protected by the business judgment rule and by D&O insurance — *provided* they act within the scope of their authority and in compliance with the governing documents. The plan described above is part of how directors stay within that protection.
 
+California Corporations Code § 7231(c) provides that a director of Redwood Acres who performs the duties of director in good faith, in a manner the director believes to be in the best interests of the corporation, and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances, *shall have no liability based upon any alleged failure to discharge the person's obligations as a director*.
+
+In addition, the California Supreme Court in *Lamden v. La Jolla Shores Clubdominium Homeowners Assn.* (1999) 21 Cal.4th 249 established a rule of judicial deference: where a duly constituted board exercises discretion within the scope of its authority under the governing documents, in good faith, with reasonable investigation, and in what the board reasonably believes to be the best interests of the association and its members, courts will defer to that decision. This deference applies most clearly to ordinary maintenance and repair decisions; it is narrower for decisions that affect protected member rights.
+
+The rule does **not** protect directors who fail to disclose a material conflict of interest, who act without reasonable inquiry, who act in bad faith, or who knowingly violate the Davis-Stirling Act, the Corporations Code, or Redwood Acres's governing documents.
+
 ___
-\
-ewpage
+\newpage
 
 # Our Annual Meeting and Elections
 

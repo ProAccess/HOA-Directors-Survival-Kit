@@ -85,7 +85,7 @@ try {
         // work in Test & Debug (same resolver as the publish path in convert_md.php).
         $authorIdForLegal = $_SESSION['author_id'] ?? ($_SESSION['user_id'] ?? null);
         $authorLegalBase  = $authorIdForLegal
-            ? getAuthorfilesTemplatesPath($authorIdForLegal) . 'legal_packages'
+            ? rtrim(getAuthorfilesLegalPackagesPath($authorIdForLegal), '/')
             : '';
         try {
             $legalResolver = new LegalPackageResolver(

@@ -1,0 +1,1 @@
+Internal Dispute Resolution (IDR) is a structured, informal meet-and-confer between a member and one or more association representatives, intended to resolve a disagreement before either side escalates to formal proceedings. Either side may request IDR; participation is generally voluntary.

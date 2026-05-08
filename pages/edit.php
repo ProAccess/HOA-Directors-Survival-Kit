@@ -24240,6 +24240,16 @@ You can test various expressions:
                 <button class="lpkg-tab" onclick="switchLegalTab('tools',this)">Tools</button>
             </div>
 
+            <!-- "+ New" action bar — shown only on Snippets/Sections tabs -->
+            <div id="lpkg-new-bar" style="padding:5px 10px;border-bottom:1px solid #e0e0e0;background:#f8f9fa;display:flex;gap:8px">
+                <button id="lpkg-new-snippet-btn" class="btn btn-sm btn-outline-success" onclick="lpkgCreateNew('snippet')">
+                    + New snippet for this jurisdiction
+                </button>
+                <button id="lpkg-new-section-btn" class="btn btn-sm btn-outline-success" style="display:none" onclick="lpkgCreateNew('section')">
+                    + New section for this jurisdiction
+                </button>
+            </div>
+
             <!-- Tab content area -->
             <div id="legalPkgBody">
 
@@ -24248,22 +24258,12 @@ You can test various expressions:
                     <div id="lpkg-snippets-list">
                         <div class="lpkg-loading">Loading snippets…</div>
                     </div>
-                    <div id="lpkg-new-snippet-bar" style="padding:6px 10px;border-top:1px solid #eee">
-                        <button class="btn btn-sm btn-outline-success" onclick="lpkgCreateNew('snippet')">
-                            + New snippet for this jurisdiction
-                        </button>
-                    </div>
                 </div>
 
                 <!-- ── SECTIONS TAB ────────────────────────────────────── -->
                 <div id="lpkg-tab-sections" class="lpkg-tabpane" style="display:none">
                     <div id="lpkg-sections-list">
                         <div class="lpkg-loading">Loading sections…</div>
-                    </div>
-                    <div style="padding:6px 10px;border-top:1px solid #eee">
-                        <button class="btn btn-sm btn-outline-success" onclick="lpkgCreateNew('section')">
-                            + New section for this jurisdiction
-                        </button>
                     </div>
                 </div>
 
@@ -24793,6 +24793,7 @@ May span multiple paragraphs.
 
     const LEGAL_MAINT_ENDPOINT = '/docs_factory/utilities/legal_maint.php';
     const HAS_SYSTEM_LEGAL     = <?php echo $has_system_legal_maint ? 'true' : 'false'; ?>;
+    const HAS_AUTHOR_MODE      = <?php echo !empty($_SESSION['is_author_mode']) ? 'true' : 'false'; ?>;
 
     let lpkgState = {
         open:         false,
@@ -25195,6 +25196,19 @@ May span multiple paragraphs.
         if (pane) pane.style.display = 'block';
         lpkgState.activeTab = tab;
         lpkgRefreshCurrentTab();
+        // Show/hide the "+ New" bar depending on the active tab
+        const newBar    = document.getElementById('lpkg-new-bar');
+        const newSnipBtn = document.getElementById('lpkg-new-snippet-btn');
+        const newSecBtn  = document.getElementById('lpkg-new-section-btn');
+        if (newBar) {
+            if (tab === 'snippets' || tab === 'sections') {
+                newBar.style.display = 'flex';
+                if (newSnipBtn) newSnipBtn.style.display = tab === 'snippets' ? '' : 'none';
+                if (newSecBtn)  newSecBtn.style.display  = tab === 'sections' ? '' : 'none';
+            } else {
+                newBar.style.display = 'none';
+            }
+        }
     };
 
     function lpkgRefreshCurrentTab() {
@@ -25342,20 +25356,20 @@ May span multiple paragraphs.
                                 onmousemove="lpkgMoveHoverPreview(event)"
                                 onmouseleave="lpkgHideHoverPreview()"
                                 onclick="lpkgOpenEditor('${item.topic_key}','${type}','system')">View</button>
-                               <button class="btn btn-xs btn-outline-success"
+                               ${HAS_AUTHOR_MODE ? `<button class="btn btn-xs btn-outline-success"
                                 onmouseenter="lpkgShowHoverPreview(event,this,'${item.topic_key}','${type}')"
                                 onmousemove="lpkgMoveHoverPreview(event)"
                                 onmouseleave="lpkgHideHoverPreview()"
-                                onclick="lpkgOpenEditor('${item.topic_key}','${type}','author',true)">+ Override</button>`
+                                onclick="lpkgOpenEditor('${item.topic_key}','${type}','author',true)">+ Override</button>` : ''}`
                             : ''}
-                        ${canEdit
+                        ${canEdit && HAS_AUTHOR_MODE
                             ? `<button class="btn btn-xs btn-outline-primary"
                                 onmouseenter="lpkgShowHoverPreview(event,this,'${item.topic_key}','${type}')"
                                 onmousemove="lpkgMoveHoverPreview(event)"
                                 onmouseleave="lpkgHideHoverPreview()"
                                 onclick="lpkgOpenEditor('${item.topic_key}','${type}','author')">Edit</button>`
                             : ''}
-                        ${canCreate && !item.found
+                        ${canCreate && !item.found && HAS_AUTHOR_MODE
                             ? `<button class="btn btn-xs btn-outline-success"
                                 onmouseenter="lpkgShowHoverPreview(event,this,'${item.topic_key}','${type}')"
                                 onmousemove="lpkgMoveHoverPreview(event)"

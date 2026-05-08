@@ -8,7 +8,7 @@ namespace HOAKit;
  * Resolves jurisdiction-specific legal content (snippets and sections) from a
  * two-tier package hierarchy:
  *
- *   Tier 1 (author layer)  - docs_factory/authorfiles/{user_ID}/templates/legal_packages/
+ *   Tier 1 (author layer)  - docs_factory/authorfiles/{user_ID}/legal_packages/
  *   Tier 2 (system base)   - docs_factory/gendocs/legal_packages/
  *
  * Resolution chain for any topic key and jurisdiction (most-specific first):

@@ -6,7 +6,7 @@
 
 Authors maintain their own layer at:
 ```
-docs_factory/authorfiles/{user_ID}/templates/legal_packages/
+docs_factory/authorfiles/{user_ID}/legal_packages/
 ```
 Author-layer content takes priority over this system base.
 

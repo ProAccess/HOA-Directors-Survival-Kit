@@ -20,6 +20,16 @@
  *   clearCache        – delete AI cache entries
  *   syncManifest      – compare manifest.json to disk; return delta
  *   getManifest       – return full manifest.json
+ *   createJurisdiction      – create a new jurisdiction (optionally seeded from another)
+ *
+ *   --- Admin dashboard (Phase 1) ---
+ *   getReviewStatus         – per-jurisdiction last_verified / next_review_due summary
+ *   getCoverageMatrix       – topic_key × jurisdiction matrix of snippet/section presence
+ *   markSourceVerified      – stamp one source's last_verified date
+ *   markJurisdictionVerified – stamp top-level last_verified, bump version
+ *   recordAttorneyReview    – append attorney-review event to audit log
+ *   getAuditLog             – read recent audit log entries
+ *   getCacheStats           – cache file count / total bytes / oldest&newest mtime
  */
 
 session_start();
@@ -84,7 +94,16 @@ function authorBase(): string
 {
     $uid = (int)($_SESSION['uid'] ?? 0);
     if ($uid <= 0) return '';
-    $path = __DIR__ . '/../authorfiles/' . $uid . '/templates/legal_packages';
+    // Legal packages live at /authorfiles/{uid}/legal_packages/ (sibling to /templates/),
+    // because they are an author-level resource, not a template artifact.
+    $path = __DIR__ . '/../authorfiles/' . $uid . '/legal_packages';
+
+    // One-time migration: if legacy path exists and new path doesn't, move it.
+    $legacy = __DIR__ . '/../authorfiles/' . $uid . '/templates/legal_packages';
+    if (!is_dir($path) && is_dir($legacy)) {
+        @rename($legacy, $path);
+    }
+
     if (!is_dir($path)) {
         mkdir($path, 0775, true);
     }
@@ -132,7 +151,39 @@ function loadRulesJson(string $jKey, string $layer): array
     $path = $base . '/jurisdictions/' . $jKey . '/rules.json';
     if (!file_exists($path)) return [];
     $data = json_decode(file_get_contents($path), true);
-    return is_array($data) ? $data : [];
+    if (!is_array($data)) return [];
+
+    // Normalize sources to a uniform object shape so consumers can rely on it.
+    // Backward-compatible: legacy rules.json files use an array of citation strings;
+    // newer files use an array of { citation, url, last_verified, last_change_check,
+    // content_hash, notes } objects. Either is accepted on read.
+    if (isset($data['sources']) && is_array($data['sources'])) {
+        $data['sources'] = array_map(function ($s) {
+            if (is_string($s)) {
+                return [
+                    'citation'          => $s,
+                    'url'               => '',
+                    'last_verified'     => '',
+                    'last_change_check' => '',
+                    'content_hash'      => '',
+                    'notes'             => '',
+                ];
+            }
+            if (is_array($s)) {
+                return [
+                    'citation'          => (string)($s['citation'] ?? ''),
+                    'url'               => (string)($s['url'] ?? ''),
+                    'last_verified'     => (string)($s['last_verified'] ?? ''),
+                    'last_change_check' => (string)($s['last_change_check'] ?? ''),
+                    'content_hash'      => (string)($s['content_hash'] ?? ''),
+                    'notes'             => (string)($s['notes'] ?? ''),
+                ];
+            }
+            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'content_hash' => '', 'notes' => ''];
+        }, $data['sources']);
+    }
+
+    return $data;
 }
 
 /** Return list of all known jurisdiction keys from manifest + authorfiles on disk */
@@ -161,6 +212,26 @@ function allJurisdictions(): array
             'label' => $labels[$jKey] ?? $jKey,
         ];
     }
+
+    // Sort: 'global/default' first, then any '*/default' fallbacks (alphabetized
+    // by country), then specific jurisdictions alphabetized by display label.
+    // This puts the broadest/most-frequently-used items at the top of dropdowns
+    // and tables instead of forcing the user to scroll past every state.
+    usort($result, function ($a, $b) {
+        $rank = function ($k) {
+            if ($k === 'global/default') return 0;
+            if (str_ends_with($k, '/default')) return 1;
+            return 2;
+        };
+        $ra = $rank($a['key']);
+        $rb = $rank($b['key']);
+        if ($ra !== $rb) return $ra <=> $rb;
+        // Tie-break: alphabetical by jurisdiction key for default tier,
+        // alphabetical by label for specific jurisdictions.
+        if ($ra === 1) return strcasecmp($a['key'], $b['key']);
+        return strcasecmp($a['label'], $b['label']);
+    });
+
     return $result;
 }
 
@@ -527,9 +598,307 @@ switch ($action) {
                 'notes'              => 'Created ' . date('Y-m-d'),
             ];
             file_put_contents($dir . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+
+            // Optionally seed by copying from us/default (system layer only) when requested.
+            $seedFrom = preg_replace('/[^a-z0-9_\-\/]/', '', $params['seed_from'] ?? '');
+            if ($seedFrom) {
+                $sBase = systemBase() . '/jurisdictions/' . $seedFrom;
+                if (is_dir($sBase)) {
+                    foreach (glob($sBase . '/*/*.{snippet,section}.md', GLOB_BRACE) as $src) {
+                        $rel = str_replace($sBase . '/', '', $src);
+                        $dst = $dir . '/' . $rel;
+                        if (!is_dir(dirname($dst))) mkdir(dirname($dst), 0775, true);
+                        copy($src, $dst);
+                    }
+                }
+            }
+
+            appendAuditLog('createJurisdiction', [
+                'jurisdiction' => $jKey,
+                'layer'        => $layer,
+                'seed_from'    => $seedFrom ?: null,
+            ]);
             jsonExit(['ok' => true, 'jurisdiction' => $jKey, 'layer' => $layer]);
+        }
+
+        // ── ADMIN DASHBOARD ACTIONS (Phase 1: coverage, sources, audit, cache stats)
+
+    case 'getReviewStatus': {
+            requireLegalMaint();
+            $today = new DateTimeImmutable('today');
+            $rows  = [];
+            foreach (allJurisdictions() as $j) {
+                $jKey = $j['key'];
+                $sys  = loadRulesJson($jKey, 'system');
+                $auth = loadRulesJson($jKey, 'author');
+                foreach (['system' => $sys, 'author' => $auth] as $layer => $rules) {
+                    if (!$rules) continue;
+                    $due = $rules['next_review_due'] ?? '';
+                    $daysUntilDue = null;
+                    $status = 'unknown';
+                    if ($due) {
+                        try {
+                            $dueDate      = new DateTimeImmutable($due);
+                            $daysUntilDue = (int)$today->diff($dueDate)->format('%r%a');
+                            if ($daysUntilDue < 0)         $status = 'overdue';
+                            else if ($daysUntilDue <= 30)  $status = 'due_soon';
+                            else if ($daysUntilDue <= 90)  $status = 'upcoming';
+                            else                            $status = 'current';
+                        } catch (\Exception $e) {
+                            // leave defaults
+                        }
+                    }
+                    $rows[] = [
+                        'jurisdiction'        => $jKey,
+                        'jurisdiction_label'  => $rules['jurisdiction_label'] ?? $j['label'],
+                        'layer'               => $layer,
+                        'version'             => $rules['version'] ?? '',
+                        'last_verified'       => $rules['last_verified'] ?? '',
+                        'next_review_due'     => $due,
+                        'days_until_due'      => $daysUntilDue,
+                        'status'              => $status,
+                        'source_count'        => is_array($rules['sources'] ?? null) ? count($rules['sources']) : 0,
+                    ];
+                }
+            }
+            // Sort: overdue first, then due_soon, upcoming, current; within
+            // each status, defaults (global/default, */default) before specific
+            // jurisdictions; ties by jurisdiction label.
+            $statusRank = ['overdue' => 0, 'due_soon' => 1, 'upcoming' => 2, 'current' => 3, 'unknown' => 4];
+            $jurisRank  = function ($k) {
+                if ($k === 'global/default') return 0;
+                if (str_ends_with($k, '/default')) return 1;
+                return 2;
+            };
+            usort($rows, function ($a, $b) use ($statusRank, $jurisRank) {
+                $r = ($statusRank[$a['status']] ?? 9) <=> ($statusRank[$b['status']] ?? 9);
+                if ($r !== 0) return $r;
+                $jr = $jurisRank($a['jurisdiction']) <=> $jurisRank($b['jurisdiction']);
+                if ($jr !== 0) return $jr;
+                return strcasecmp($a['jurisdiction_label'], $b['jurisdiction_label']);
+            });
+            jsonExit(['rows' => $rows, 'as_of' => $today->format('Y-m-d')]);
+        }
+
+    case 'getCoverageMatrix': {
+            requireLegalMaint();
+            // Build a topic_key × jurisdiction matrix showing where each cell is found.
+            $manifest   = loadManifest();
+            $categories = $manifest['topic_categories'] ?? [];
+            $topicKeys  = [];
+            foreach ($categories as $cat => $catData) {
+                foreach (($catData['topic_keys'] ?? []) as $sub => $desc) {
+                    $topicKeys[] = ['key' => $cat . '/' . $sub, 'category' => $cat, 'sub' => $sub, 'description' => $desc];
+                }
+            }
+
+            $jurisdictions = allJurisdictions();
+
+            $sBase = systemBase() . '/jurisdictions';
+            $aBase = authorBase() . '/jurisdictions';
+
+            $matrix = [];
+            foreach ($topicKeys as $t) {
+                $row = ['topic_key' => $t['key'], 'category' => $t['category'], 'sub' => $t['sub'], 'description' => $t['description'], 'cells' => []];
+                foreach ($jurisdictions as $j) {
+                    $jKey = $j['key'];
+                    $cell = ['snippet' => null, 'section' => null];
+                    foreach (['author' => $aBase, 'system' => $sBase] as $layer => $base) {
+                        foreach (['snippet', 'section'] as $kind) {
+                            if ($cell[$kind] !== null) continue;          // first hit wins
+                            $f = $base . '/' . $jKey . '/' . $t['category'] . '/' . $t['sub'] . '.' . $kind . '.md';
+                            if (file_exists($f)) {
+                                $cell[$kind] = $layer;
+                            }
+                        }
+                    }
+                    $row['cells'][$jKey] = $cell;
+                }
+                $matrix[] = $row;
+            }
+            jsonExit(['jurisdictions' => $jurisdictions, 'matrix' => $matrix]);
+        }
+
+    case 'markSourceVerified': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $idx   = (int)($params['source_index'] ?? -1);
+            if ($layer === 'system') requireSystemLegalMaint();
+            if (!$jKey || $idx < 0) jsonExit(['error' => 'Missing jurisdiction or source_index.'], 400);
+
+            $base = $layer === 'system' ? systemBase() : authorBase();
+            $path = $base . '/jurisdictions/' . $jKey . '/rules.json';
+            if (!file_exists($path)) jsonExit(['error' => 'rules.json not found.'], 404);
+
+            $existing = json_decode(file_get_contents($path), true) ?? [];
+            $sources  = $existing['sources'] ?? [];
+            if (!isset($sources[$idx])) jsonExit(['error' => 'Source index out of range.'], 400);
+
+            // If legacy string source, promote to object first.
+            if (is_string($sources[$idx])) {
+                $sources[$idx] = ['citation' => $sources[$idx], 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'content_hash' => '', 'notes' => ''];
+            }
+            $sources[$idx]['last_verified'] = date('Y-m-d');
+            $existing['sources'] = $sources;
+            file_put_contents($path, json_encode($existing, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+
+            appendAuditLog('markSourceVerified', [
+                'jurisdiction' => $jKey,
+                'layer'        => $layer,
+                'source_index' => $idx,
+                'citation'     => $sources[$idx]['citation'] ?? '',
+            ]);
+            jsonExit(['ok' => true, 'last_verified' => $sources[$idx]['last_verified']]);
+        }
+
+    case 'markJurisdictionVerified': {
+            requireLegalMaint();
+            $jKey       = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer      = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $bumpMajor  = !empty($params['bump_major']);
+            if ($layer === 'system') requireSystemLegalMaint();
+            if (!$jKey) jsonExit(['error' => 'Missing jurisdiction.'], 400);
+
+            $base = $layer === 'system' ? systemBase() : authorBase();
+            $path = $base . '/jurisdictions/' . $jKey . '/rules.json';
+            if (!file_exists($path)) jsonExit(['error' => 'rules.json not found.'], 404);
+
+            $existing = json_decode(file_get_contents($path), true) ?? [];
+            $existing['last_verified'] = date('Y-m-d');
+
+            // Bump version: 1.1 → 1.2 (minor) or 1.x → 2.0 (major)
+            $cur = (string)($existing['version'] ?? '1.0');
+            if (preg_match('/^(\d+)\.(\d+)/', $cur, $m)) {
+                $major = (int)$m[1];
+                $minor = (int)$m[2];
+                if ($bumpMajor) {
+                    $major++;
+                    $minor = 0;
+                } else {
+                    $minor++;
+                }
+                $existing['version'] = $major . '.' . $minor;
+            }
+            file_put_contents($path, json_encode($existing, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+
+            appendAuditLog('markJurisdictionVerified', [
+                'jurisdiction' => $jKey,
+                'layer'        => $layer,
+                'new_version'  => $existing['version'],
+            ]);
+            jsonExit(['ok' => true, 'version' => $existing['version'], 'last_verified' => $existing['last_verified']]);
+        }
+
+    case 'recordAttorneyReview': {
+            requireLegalMaint();
+            $jKey       = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer      = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $name       = trim((string)($params['attorney_name'] ?? ''));
+            $bar        = trim((string)($params['attorney_bar'] ?? ''));
+            $note       = trim((string)($params['note'] ?? ''));
+            if ($layer === 'system') requireSystemLegalMaint();
+            if (!$jKey || $name === '') {
+                jsonExit(['error' => 'jurisdiction and attorney_name are required.'], 400);
+            }
+
+            appendAuditLog('attorneyReview', [
+                'jurisdiction'  => $jKey,
+                'layer'         => $layer,
+                'attorney_name' => $name,
+                'attorney_bar'  => $bar,
+                'note'          => $note,
+            ]);
+            jsonExit(['ok' => true]);
+        }
+
+    case 'getAuditLog': {
+            requireLegalMaint();
+            $limit = max(1, min(500, (int)($params['limit'] ?? 100)));
+            $jKey  = trim((string)($params['jurisdiction'] ?? ''));
+            $entries = readAuditLog($limit, $jKey);
+            jsonExit(['entries' => $entries, 'count' => count($entries)]);
+        }
+
+    case 'getCacheStats': {
+            requireLegalMaint();
+            $cacheDir = systemBase() . '/cache';
+            $count    = 0;
+            $bytes    = 0;
+            $oldest   = null;
+            $newest   = null;
+            if (is_dir($cacheDir)) {
+                foreach (glob($cacheDir . '/*.{md,meta.json}', GLOB_BRACE) as $f) {
+                    $count++;
+                    $bytes += @filesize($f) ?: 0;
+                    $mt = @filemtime($f);
+                    if ($mt) {
+                        if ($oldest === null || $mt < $oldest) $oldest = $mt;
+                        if ($newest === null || $mt > $newest) $newest = $mt;
+                    }
+                }
+            }
+            jsonExit([
+                'count'  => $count,
+                'bytes'  => $bytes,
+                'oldest' => $oldest ? date('Y-m-d H:i', $oldest) : '',
+                'newest' => $newest ? date('Y-m-d H:i', $newest) : '',
+            ]);
         }
 
     default:
         jsonExit(['error' => 'Unknown action: ' . htmlspecialchars($action)], 400);
+}
+
+// ============================================================================
+// AUDIT LOG (append-only JSONL files, one per month)
+// ============================================================================
+
+/** Append a single audit entry. Best-effort; never throws on failure. */
+function appendAuditLog(string $event, array $details): void
+{
+    $dir = systemBase() . '/cache/audit';
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0775, true);
+    }
+    $path = $dir . '/' . date('Y-m') . '.jsonl';
+    $entry = [
+        'ts'      => date('c'),
+        'uid'     => (int)($_SESSION['uid'] ?? 0),
+        'email'   => (string)($_SESSION['user_email'] ?? ''),
+        'event'   => $event,
+        'details' => $details,
+    ];
+    @file_put_contents($path, json_encode($entry, JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND | LOCK_EX);
+}
+
+/**
+ * Read recent audit entries (most recent first), optionally filtered by jurisdiction.
+ * Walks back through monthly files until $limit entries are gathered or files run out.
+ */
+function readAuditLog(int $limit, string $jurisdictionFilter = ''): array
+{
+    $dir = systemBase() . '/cache/audit';
+    if (!is_dir($dir)) return [];
+    $files = glob($dir . '/*.jsonl');
+    if (!$files) return [];
+    rsort($files);  // most recent month first
+
+    $out = [];
+    foreach ($files as $f) {
+        $lines = @file($f, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        if (!$lines) continue;
+        // Read this file's lines newest-first
+        for ($i = count($lines) - 1; $i >= 0; $i--) {
+            $obj = json_decode($lines[$i], true);
+            if (!is_array($obj)) continue;
+            if ($jurisdictionFilter !== '') {
+                $j = $obj['details']['jurisdiction'] ?? '';
+                if ($j !== $jurisdictionFilter) continue;
+            }
+            $out[] = $obj;
+            if (count($out) >= $limit) return $out;
+        }
+    }
+    return $out;
 }

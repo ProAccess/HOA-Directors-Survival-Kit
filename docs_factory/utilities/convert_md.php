@@ -171,7 +171,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             $authorIdForZones = $isAuthorMode ? ($_SESSION['author_id'] ?? OUR_AUTHOR_ID) : OUR_AUTHOR_ID;
             $zoneResolver = new LegalPackageResolver(
-                getAuthorfilesTemplatesPath($authorIdForZones) . 'legal_packages',
+                rtrim(getAuthorfilesLegalPackagesPath($authorIdForZones), '/'),
                 $path_gendocs_abs . '/legal_packages'
             );
             // Derive jurisdiction from profile state_abbr stored in session or request context.

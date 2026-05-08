@@ -812,6 +812,8 @@ $stats = $dashboard->getStatistics();
             </div>
         </div>
 
+        <!-- Legal Packages admin moved to nav dropdown (accessible to legal-maint users, not just admin) -->
+
         <!-- Additional Stats Row -->
         <div class="row">
             <!-- Templates by Category -->

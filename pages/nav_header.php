@@ -120,6 +120,10 @@
                     case "user":
                         echo ("<a class='dropdown-item' href='/pages/edit_account_form.php'>Edit Account Info</a>");
                         echo ("<a class='dropdown-item' href='/pages/pw_reset_request.php'>Change Password</a>");
+                        if (!empty($_SESSION['enable_legal_maint']) || !empty($_SESSION['enable_system_legal_maint'])) {
+                            echo "<div class='dropdown-divider'></div>";
+                            echo "<a class='dropdown-item' href='/pages/admin_legal_packages.php'><i class='fas fa-balance-scale'></i> Legal Packages</a>";
+                        }
                         echo "<div class='dropdown-divider'></div>";
                         echo "<a class='dropdown-item' href='/pages/logout.php'>Logout</a>";
                         break;
@@ -128,6 +132,7 @@
                         echo "<a class='dropdown-item' href='/pages/pw_reset_request.php'>Change Password</a>";
                         echo "<div class='dropdown-divider'></div>";
                         echo "<a class='dropdown-item' href='/pages/admin.php'><i class='fas fa-tachometer-alt'></i> Site Administration</a>";
+                        echo "<a class='dropdown-item' href='/pages/admin_legal_packages.php'><i class='fas fa-balance-scale'></i> Legal Packages</a>";
                         echo "<div class='dropdown-divider'></div>";
                         echo "<a class='dropdown-item' href='/pages/logout.php'>Logout</a>";
                         break;

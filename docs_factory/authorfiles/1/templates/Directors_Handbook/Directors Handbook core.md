@@ -56,6 +56,8 @@ Historically, few HOA Board members have business management experience. This so
 
 We're expected to follow accepted business practices and industry standards for community association management. Board members with business experience are invaluable. So is staying informed through {ifThen(valueExists(edu_org_abbrev), edu_org_abbrev, "HOA industry")} publications.
 
+{legalSnippet("fiduciary/business_judgment")}
+
 ## The legal environment
 
 ### We are not a *neighborhood club*
@@ -1669,8 +1671,7 @@ In an emergency, directors making good-faith decisions to protect the Associatio
 {legalSnippet("fiduciary/business_judgment")}
 
 ___
-\
-ewpage
+\newpage
 
 # Our Annual Meeting and Elections
 

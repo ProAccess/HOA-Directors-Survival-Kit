@@ -179,6 +179,17 @@ function getAuthorfilesTemplatesPath($author_id)
     return $path_authorfiles . $author_id . '/' . $templates_area_segment;
 }
 
+/**
+ * Author-level legal packages directory.
+ * Located at /authorfiles/{author_id}/legal_packages/ (sibling to /templates/, not nested
+ * inside it) because legal packages are an author-level resource, not a template artifact.
+ */
+function getAuthorfilesLegalPackagesPath($author_id)
+{
+    global $path_authorfiles;
+    return $path_authorfiles . $author_id . '/legal_packages/';
+}
+
 function getAuthorfilesTemplateBasePath($author_id, $template_name)
 {
     return getAuthorfilesTemplatesPath($author_id) . $template_name . '/';
