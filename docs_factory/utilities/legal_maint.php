@@ -153,22 +153,11 @@ function loadRulesJson(string $jKey, string $layer): array
     $data = json_decode(file_get_contents($path), true);
     if (!is_array($data)) return [];
 
-    // Normalize sources to a uniform object shape so consumers can rely on it.
-    // Backward-compatible: legacy rules.json files use an array of citation strings;
-    // newer files use an array of { citation, url, last_verified, last_change_check,
-    // content_hash, notes } objects. Either is accepted on read.
+    // Normalize sources to the canonical object schema.
+    // Source entries are object-only: { citation, url, last_verified,
+    // last_change_check, content_hash, notes }.
     if (isset($data['sources']) && is_array($data['sources'])) {
         $data['sources'] = array_map(function ($s) {
-            if (is_string($s)) {
-                return [
-                    'citation'          => $s,
-                    'url'               => '',
-                    'last_verified'     => '',
-                    'last_change_check' => '',
-                    'content_hash'      => '',
-                    'notes'             => '',
-                ];
-            }
             if (is_array($s)) {
                 return [
                     'citation'          => (string)($s['citation'] ?? ''),
@@ -735,9 +724,8 @@ switch ($action) {
             $sources  = $existing['sources'] ?? [];
             if (!isset($sources[$idx])) jsonExit(['error' => 'Source index out of range.'], 400);
 
-            // If legacy string source, promote to object first.
-            if (is_string($sources[$idx])) {
-                $sources[$idx] = ['citation' => $sources[$idx], 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'content_hash' => '', 'notes' => ''];
+            if (!is_array($sources[$idx])) {
+                jsonExit(['error' => 'Source entry must be an object.'], 400);
             }
             $sources[$idx]['last_verified'] = date('Y-m-d');
             $existing['sources'] = $sources;

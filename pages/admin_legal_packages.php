@@ -908,65 +908,227 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
         });
         document.getElementById('sourcesLayer').addEventListener('change', loadSources);
 
+        // Holds the in-memory working copy of sources while editing on the Sources tab.
+        let _srcState = {
+            jKey: '',
+            layer: '',
+            rules: {},
+            sources: []
+        };
+
+        function staleness(s) {
+            if (!s) return 'overdue';
+            const d = new Date(s);
+            if (isNaN(d)) return 'overdue';
+            const days = (Date.now() - d) / 86400000;
+            if (days > 365) return 'overdue';
+            if (days > 180) return 'stale';
+            return '';
+        }
+
         function renderSources(jKey, layer, rules) {
+            _srcState = {
+                jKey,
+                layer,
+                rules,
+                sources: Array.isArray(rules.sources) ? rules.sources.map(s =>
+                    Object.assign({
+                        citation: '',
+                        url: '',
+                        notes: '',
+                        last_verified: '',
+                        last_change_check: ''
+                    }, s)
+                ) : []
+            };
+
             const wrap = document.getElementById('sourcesWrap');
-            const sources = Array.isArray(rules.sources) ? rules.sources : [];
-            if (sources.length === 0 && !rules.jurisdiction) {
+            if (!rules.jurisdiction && _srcState.sources.length === 0) {
                 wrap.innerHTML = '<div class="alert alert-warning">' +
-                    'No <code>rules.json</code> found for ' + escapeHtml(jKey) + ' in ' + escapeHtml(layer) + ' layer.</div>';
+                    'No <code>rules.json</code> found for ' + escapeHtml(jKey) + ' in ' + escapeHtml(layer) + ' level.</div>';
                 return;
             }
+            _renderSourcesList();
+        }
 
-            const today = new Date();
-
-            function staleness(s) {
-                if (!s) return 'overdue';
-                const d = new Date(s);
-                if (isNaN(d)) return 'overdue';
-                const days = (today - d) / 86400000;
-                if (days > 365) return 'overdue';
-                if (days > 180) return 'stale';
-                return '';
-            }
+        function _renderSourcesList() {
+            const {
+                jKey,
+                layer,
+                rules,
+                sources
+            } = _srcState;
+            const wrap = document.getElementById('sourcesWrap');
 
             let h = '<div class="lp-jurisdiction-block">' +
                 '<h4>' + escapeHtml(rules.jurisdiction_label || jKey) +
-                ' <small class="text-muted">' + escapeHtml(jKey) + ' / ' + escapeHtml(layer) + '</small></h4>' +
+                ' <small class="text-muted">' + escapeHtml(jKey) + ' / ' + escapeHtml(layer) + ' level</small></h4>' +
                 '<p class="text-muted mb-2">' +
-                '<strong>Version:</strong> ' + escapeHtml(rules.version || '') + '  ·  ' +
-                '<strong>Last verified:</strong> ' + fmtDate(rules.last_verified) + '  ·  ' +
+                '<strong>Version:</strong> ' + escapeHtml(rules.version || '') + '  &middot;  ' +
+                '<strong>Last verified:</strong> ' + fmtDate(rules.last_verified) + '  &middot;  ' +
                 '<strong>Next review:</strong> ' + fmtDate(rules.next_review_due) +
                 '</p>';
             if (rules.notes) h += '<p>' + escapeHtml(rules.notes) + '</p>';
             h += '</div>';
 
-            h += '<h5 class="mt-3">Sources (' + sources.length + ')</h5>';
+            h += '<div class="d-flex align-items-center mb-2" style="gap:8px">' +
+                '<h5 class="mb-0">Sources (' + sources.length + ')</h5>' +
+                '<button class="btn btn-sm btn-outline-success" onclick="_srcAddNew()">' +
+                '<i class="fa fa-plus"></i> Add Source</button>' +
+                '</div>';
+
             if (sources.length === 0) {
-                h += '<p class="text-muted">No sources registered.</p>';
+                h += '<p class="text-muted">No sources registered. Use <em>Add Source</em> to add one.</p>';
             }
+
             sources.forEach((s, i) => {
                 const st = staleness(s.last_verified);
-                h += '<div class="lp-source-card ' + st + '">' +
-                    '<div class="d-flex justify-content-between align-items-start">' +
-                    '<div style="flex:1">' +
-                    '<div class="citation">' + escapeHtml(s.citation) + '</div>';
-                if (s.url) h += '<div class="url"><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' + escapeHtml(s.url) + ' <i class="fa fa-external-link-alt" style="font-size:0.8em"></i></a></div>';
-                h += '<div class="meta">' +
-                    'verified: ' + fmtDate(s.last_verified) +
-                    ' · last change-check: ' + fmtDate(s.last_change_check);
-                if (s.notes) h += ' · ' + escapeHtml(s.notes);
-                h += '</div>' +
-                    '</div>' +
-                    '<div class="ml-2">' +
-                    '<button class="btn btn-sm btn-outline-success" ' +
-                    'onclick="markSourceVerified(\'' + jKey + '\',\'' + layer + '\',' + i + ')">' +
-                    '<i class="fa fa-check"></i> Verified now</button>' +
-                    '</div>' +
-                    '</div>' +
-                    '</div>';
+                const cardId = 'src-card-' + i;
+                const formId = 'src-form-' + i;
+                h += `<div class="lp-source-card ${st}" id="${cardId}">` +
+                    // ── View mode ──
+                    `<div id="${formId}-view">` +
+                    `<div class="d-flex justify-content-between align-items-start">` +
+                    `<div style="flex:1">` +
+                    `<div class="citation">${escapeHtml(s.citation)}</div>`;
+                if (s.url) h += `<div class="url"><a href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.url)} <i class="fa fa-external-link-alt" style="font-size:0.8em"></i></a></div>`;
+                h += `<div class="meta">verified: ${fmtDate(s.last_verified)} &middot; last change-check: ${fmtDate(s.last_change_check)}`;
+                if (s.notes) h += ` &middot; ${escapeHtml(s.notes)}`;
+                h += `</div></div>` +
+                    `<div class="ml-2 d-flex" style="gap:4px">` +
+                    `<button class="btn btn-sm btn-outline-success" title="Mark as verified today" onclick="_srcMarkVerified(${i})"><i class="fa fa-check"></i> Verified now</button>` +
+                    `<button class="btn btn-sm btn-outline-primary" title="Edit this source" onclick="_srcStartEdit(${i})"><i class="fa fa-edit"></i> Edit</button>` +
+                    `<button class="btn btn-sm btn-outline-danger" title="Delete this source" onclick="_srcDelete(${i})"><i class="fa fa-trash"></i></button>` +
+                    `</div></div></div>` +
+                    // ── Edit mode (hidden initially) ──
+                    `<div id="${formId}-edit" style="display:none;margin-top:8px">` +
+                    `<div class="form-group mb-2">` +
+                    `<label style="font-size:0.82em;font-weight:600">Citation <span class="text-danger">*</span></label>` +
+                    `<input type="text" class="form-control form-control-sm" id="${formId}-citation" value="${escapeHtml(s.citation)}" placeholder="Full citation text">` +
+                    `</div>` +
+                    `<div class="form-group mb-2">` +
+                    `<label style="font-size:0.82em;font-weight:600">URL <small class="text-muted">(optional)</small></label>` +
+                    `<input type="url" class="form-control form-control-sm" id="${formId}-url" value="${escapeHtml(s.url || '')}" placeholder="https://…">` +
+                    `</div>` +
+                    `<div class="form-group mb-2">` +
+                    `<label style="font-size:0.82em;font-weight:600">Notes <small class="text-muted">(optional)</small></label>` +
+                    `<input type="text" class="form-control form-control-sm" id="${formId}-notes" value="${escapeHtml(s.notes || '')}" placeholder="Scope, conditions…">` +
+                    `</div>` +
+                    `<div class="d-flex" style="gap:6px">` +
+                    `<button class="btn btn-sm btn-primary" onclick="_srcSaveEdit(${i})"><i class="fa fa-save"></i> Save</button>` +
+                    `<button class="btn btn-sm btn-secondary" onclick="_srcCancelEdit(${i})">Cancel</button>` +
+                    `</div></div>` +
+                    `</div>`;
             });
 
+            // + Add New source form (hidden, appended at bottom)
+            h += `<div id="src-new-form" style="display:none;margin-top:12px" class="lp-source-card">` +
+                `<strong style="font-size:0.9em">New Source</strong>` +
+                `<div class="form-group mt-2 mb-2">` +
+                `<label style="font-size:0.82em;font-weight:600">Citation <span class="text-danger">*</span></label>` +
+                `<input type="text" class="form-control form-control-sm" id="src-new-citation" placeholder="Full citation text">` +
+                `</div>` +
+                `<div class="form-group mb-2">` +
+                `<label style="font-size:0.82em;font-weight:600">URL <small class="text-muted">(optional)</small></label>` +
+                `<input type="url" class="form-control form-control-sm" id="src-new-url" placeholder="https://…">` +
+                `</div>` +
+                `<div class="form-group mb-2">` +
+                `<label style="font-size:0.82em;font-weight:600">Notes <small class="text-muted">(optional)</small></label>` +
+                `<input type="text" class="form-control form-control-sm" id="src-new-notes" placeholder="Scope, conditions…">` +
+                `</div>` +
+                `<div class="d-flex" style="gap:6px">` +
+                `<button class="btn btn-sm btn-success" onclick="_srcSaveNew()"><i class="fa fa-plus"></i> Add Source</button>` +
+                `<button class="btn btn-sm btn-secondary" onclick="_srcCancelNew()">Cancel</button>` +
+                `</div></div>`;
+
             wrap.innerHTML = h;
+        }
+
+        function _srcAddNew() {
+            const f = document.getElementById('src-new-form');
+            if (f) {
+                f.style.display = 'block';
+                document.getElementById('src-new-citation').focus();
+            }
+        }
+
+        function _srcCancelNew() {
+            const f = document.getElementById('src-new-form');
+            if (f) {
+                f.style.display = 'none';
+                ['src-new-citation', 'src-new-url', 'src-new-notes'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = '';
+                });
+            }
+        }
+        async function _srcSaveNew() {
+            const citation = (document.getElementById('src-new-citation').value || '').trim();
+            if (!citation) {
+                alert('Citation is required.');
+                return;
+            }
+            _srcState.sources.push({
+                citation,
+                url: (document.getElementById('src-new-url').value || '').trim(),
+                notes: (document.getElementById('src-new-notes').value || '').trim(),
+                last_verified: '',
+                last_change_check: ''
+            });
+            await _srcPersist();
+        }
+
+        function _srcStartEdit(i) {
+            document.getElementById('src-form-' + i + '-view').style.display = 'none';
+            document.getElementById('src-form-' + i + '-edit').style.display = 'block';
+            document.getElementById('src-form-' + i + '-citation').focus();
+        }
+
+        function _srcCancelEdit(i) {
+            document.getElementById('src-form-' + i + '-edit').style.display = 'none';
+            document.getElementById('src-form-' + i + '-view').style.display = 'block';
+        }
+        async function _srcSaveEdit(i) {
+            const citation = (document.getElementById('src-form-' + i + '-citation').value || '').trim();
+            if (!citation) {
+                alert('Citation is required.');
+                return;
+            }
+            _srcState.sources[i] = Object.assign({}, _srcState.sources[i], {
+                citation,
+                url: (document.getElementById('src-form-' + i + '-url').value || '').trim(),
+                notes: (document.getElementById('src-form-' + i + '-notes').value || '').trim(),
+            });
+            await _srcPersist();
+        }
+        async function _srcDelete(i) {
+            const s = _srcState.sources[i];
+            if (!confirm('Delete source "' + (s.citation || '(unnamed)') + '"?\nThis cannot be undone.')) return;
+            _srcState.sources.splice(i, 1);
+            await _srcPersist();
+        }
+
+        async function _srcPersist() {
+            const {
+                jKey,
+                layer,
+                rules,
+                sources
+            } = _srcState;
+            try {
+                const updated = await call('saveRulesJson', {
+                    jurisdiction: jKey,
+                    layer,
+                    rules: Object.assign({}, rules, {
+                        sources
+                    })
+                });
+                _srcState.rules = updated.rules;
+                _srcState.sources = Array.isArray(updated.rules.sources) ? updated.rules.sources : sources;
+                _renderSourcesList();
+            } catch (e) {
+                alert('Error saving sources: ' + e.message);
+            }
         }
 
         async function markSourceVerified(jKey, layer, idx) {
