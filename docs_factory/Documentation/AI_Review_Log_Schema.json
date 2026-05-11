@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hoadirectorssurvivalkit.local/schemas/ai-review-log.schema.json",
+  "title": "AI Review Log Record",
+  "description": "Schema for source-check and snippet/section recommendation review records.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "checked_at",
+    "jurisdiction",
+    "level",
+    "entity",
+    "sources_consulted",
+    "previous_text",
+    "recommended_text",
+    "accepted_text",
+    "risk_classification",
+    "confidence",
+    "decision",
+    "reviewed_by",
+    "reviewed_at",
+    "provider",
+    "model",
+    "prompt_version"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "description": "Unique ID for this review record (UUID or equivalent).",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "checked_at": {
+      "type": "string",
+      "description": "Timestamp when source validation check was executed.",
+      "format": "date-time"
+    },
+    "jurisdiction": {
+      "type": "string",
+      "description": "Jurisdiction key (for example: global/default, us/default, us/ca).",
+      "pattern": "^[a-z]+/[a-z0-9_-]+$"
+    },
+    "level": {
+      "type": "string",
+      "description": "Target content level for this review record.",
+      "enum": ["system", "author"]
+    },
+    "entity": {
+      "type": "object",
+      "description": "The snippet or section impacted by the source check.",
+      "additionalProperties": false,
+      "required": ["type", "topic_key", "path"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["snippet", "section"]
+        },
+        "topic_key": {
+          "type": "string",
+          "description": "Topic key in category/sub_key form.",
+          "pattern": "^[a-z0-9_-]+/[a-z0-9_-]+$"
+        },
+        "path": {
+          "type": "string",
+          "description": "Filesystem path of the impacted file."
+        }
+      }
+    },
+    "sources_consulted": {
+      "type": "array",
+      "description": "Authorities and URLs evaluated during this check.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["citation"],
+        "properties": {
+          "citation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "consulted_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "http_status": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 599
+          },
+          "change_effective_date": {
+            "type": "string",
+            "description": "Date the authority change takes effect, if known.",
+            "format": "date"
+          },
+          "snapshot_hash": {
+            "type": "string",
+            "description": "Hash of fetched source content snapshot.",
+            "pattern": "^[a-f0-9]{32,128}$"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "previous_text": {
+      "type": "string",
+      "description": "Original snippet/section language prior to suggested update."
+    },
+    "recommended_text": {
+      "type": "string",
+      "description": "Claude-recommended replacement language."
+    },
+    "accepted_text": {
+      "type": "string",
+      "description": "Final accepted language (may equal recommended_text or include operator edits)."
+    },
+    "risk_classification": {
+      "type": "string",
+      "enum": ["low_risk", "substantive"]
+    },
+    "confidence": {
+      "type": "number",
+      "description": "Model confidence score in [0,1].",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "decision": {
+      "type": "string",
+      "enum": ["accepted", "accepted_with_edits", "rejected", "deferred"]
+    },
+    "decision_notes": {
+      "type": "string",
+      "description": "Optional reviewer notes for acceptance/rejection/defer rationale."
+    },
+    "reviewed_by": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uid", "email"],
+      "properties": {
+        "uid": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["author", "attorney", "admin", "system"]
+        }
+      }
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "provider": {
+      "type": "string",
+      "description": "AI provider used to generate the recommendation (for example: anthropic)."
+    },
+    "model": {
+      "type": "string",
+      "description": "Model identifier (for example: claude-sonnet-4-20250514)."
+    },
+    "prompt_version": {
+      "type": "string",
+      "description": "Prompt version used for the recommendation pipeline.",
+      "pattern": "^[0-9]+(\\.[0-9]+){0,2}$"
+    },
+    "token_usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "input_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "output_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "estimated_cost_usd": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "auto_applied": {
+      "type": "boolean",
+      "description": "True when the system auto-applied this update under low-risk policy."
+    },
+    "evidence": {
+      "type": "array",
+      "description": "Evidence artifacts captured during validation/review.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "path_or_url"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["source_snapshot", "diff", "model_response", "http_trace", "other"]
+          },
+          "path_or_url": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

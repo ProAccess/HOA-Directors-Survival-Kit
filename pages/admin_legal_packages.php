@@ -342,6 +342,63 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
             text-align: left;
             font-style: italic;
         }
+
+        /* Sources tab accordion */
+        .lp-accordion-item {
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+
+        .lp-accordion-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            cursor: pointer;
+            background: #f8f9fa;
+            border-bottom: 1px solid transparent;
+            user-select: none;
+        }
+
+        .lp-accordion-item.open .lp-accordion-head {
+            border-bottom-color: #dee2e6;
+        }
+
+        .lp-accordion-head:hover {
+            background: #eef2f6;
+        }
+
+        .lp-accordion-head .caret {
+            transition: transform 0.15s ease;
+            color: #6c757d;
+            margin-right: 8px;
+        }
+
+        .lp-accordion-item.open .lp-accordion-head .caret {
+            transform: rotate(90deg);
+        }
+
+        .lp-accordion-head .juris-label {
+            font-weight: 600;
+        }
+
+        .lp-accordion-head .juris-meta {
+            font-size: 0.8em;
+            color: #6c757d;
+            margin-left: 10px;
+        }
+
+        .lp-accordion-body {
+            padding: 12px 16px;
+            display: none;
+        }
+
+        .lp-accordion-item.open .lp-accordion-body {
+            display: block;
+        }
     </style>
 </head>
 
@@ -401,9 +458,9 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
             <!-- ====== REVIEW STATUS TAB ====== -->
             <div class="tab-pane fade show active" id="tab-review" role="tabpanel">
                 <p class="text-muted">
-                    Review-due dates per jurisdiction. <strong>Mark verified now</strong> stamps the
+                    Review-due dates per jurisdiction. <strong>Stamp Author Reviewed</strong> stamps the
                     top-level <code>last_verified</code> and bumps the package version. Use
-                    <strong>Mark verified by attorney</strong> after an external attorney review;
+                    <strong>Stamp Attorney Reviewed</strong> after an external attorney review;
                     this records an audit event but does <em>not</em> bump the version.
                 </p>
                 <div id="reviewTableWrap" class="lp-loading">Loading…</div>
@@ -424,20 +481,21 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
 
             <!-- ====== SOURCES TAB ====== -->
             <div class="tab-pane fade" id="tab-sources" role="tabpanel">
-                <div class="form-row align-items-center mb-3">
-                    <div class="col-md-6">
-                        <label for="sourcesJurisdiction" class="mb-1"><strong>Jurisdiction:</strong></label>
-                        <select id="sourcesJurisdiction" class="form-control"></select>
-                    </div>
-                    <div class="col-md-3">
-                        <label for="sourcesLayer" class="mb-1"><strong>Layer:</strong></label>
-                        <select id="sourcesLayer" class="form-control">
+                <div class="d-flex flex-wrap align-items-end mb-3" style="gap:14px">
+                    <div>
+                        <label for="sourcesLayer" class="mb-1"><strong>Level:</strong></label>
+                        <select id="sourcesLayer" class="form-control form-control-sm" style="width:170px">
                             <option value="system">System base</option>
                             <option value="author">Author override</option>
                         </select>
                     </div>
+                    <div style="flex:1;min-width:220px;max-width:360px">
+                        <label for="sourcesFilter" class="mb-1"><strong>Filter jurisdictions:</strong></label>
+                        <input type="text" id="sourcesFilter" class="form-control form-control-sm"
+                            placeholder="Type to filter (e.g., us, global, ca)…">
+                    </div>
                 </div>
-                <div id="sourcesWrap" class="lp-loading">Select a jurisdiction.</div>
+                <div id="sourcesWrap" class="lp-loading">Loading…</div>
             </div>
 
             <!-- ====== CACHE TAB ====== -->
@@ -535,13 +593,13 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Record Attorney Review</h5>
+                    <h5 class="modal-title">Stamp Attorney Reviewed</h5>
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                 </div>
                 <div class="modal-body">
                     <p class="text-muted">
-                        Records an attorney's external review of this jurisdiction's package
-                        in the audit log. Does not modify the package files or bump the version.
+                        Stamps an attorney's external review of this jurisdiction's package
+                        in the audit log. Does not modify package files or bump the version.
                     </p>
                     <input type="hidden" id="arJurisdiction">
                     <input type="hidden" id="arLayer">
@@ -562,7 +620,7 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
                 </div>
                 <div class="modal-footer">
                     <button class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-                    <button class="btn btn-primary" id="btnSubmitAttorneyReview">Record</button>
+                    <button class="btn btn-primary" id="btnSubmitAttorneyReview">Stamp</button>
                 </div>
             </div>
         </div>
@@ -690,14 +748,14 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
                     '<td>' + r.source_count + '</td>' +
                     '<td>' +
                     '<button class="btn btn-sm btn-outline-success mr-1" ' +
-                    'title="Click to mark this as having been reviewed and approved by the author." ' +
+                    'title="Click to stamp this as reviewed and approved by the author." ' +
                     'onclick="markVerified(\'' + r.jurisdiction + '\',\'' + r.layer + '\')">' +
-                    '<i class="fa fa-check"></i> Author Reviewed</button>' +
+                    '<i class="fa fa-check"></i> Stamp Author Reviewed</button>' +
                     '<button class="btn btn-sm btn-outline-primary" ' +
-                    'title="Click to mark this as having been reviewed and approved by an attorney." ' +
+                    'title="Click to stamp this as reviewed and approved by an attorney." ' +
                     'onclick="openAttorneyReview(\'' + r.jurisdiction + '\',\'' + r.layer +
                     '\',\'' + escapeHtml(r.jurisdiction_label).replace(/'/g, "\\'") + '\')">' +
-                    '<i class="fa fa-gavel"></i> Attorney Reviewed</button>' +
+                    '<i class="fa fa-gavel"></i> Stamp Attorney Reviewed</button>' +
                     '</td></tr>';
             }
             h += '</tbody></table>';
@@ -705,14 +763,14 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
         }
 
         async function markVerified(jKey, layer) {
-            if (!confirm('Mark ' + jKey + ' (' + layer + ') as verified now?\n\n' +
+            if (!confirm('Stamp Author Reviewed for ' + jKey + ' (' + layer + ')?\n\n' +
                     'This stamps last_verified to today and bumps the version (1.x → 1.x+1).')) return;
             try {
                 const r = await call('markJurisdictionVerified', {
                     jurisdiction: jKey,
                     layer
                 });
-                alert('Marked verified. New version: ' + r.version);
+                alert('Stamped Author Reviewed. New version: ' + r.version);
                 loadReviewStatus();
             } catch (e) {
                 alert('Error: ' + e.message);
@@ -744,7 +802,7 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
                     note: document.getElementById('arNote').value.trim()
                 });
                 $('#attorneyReviewModal').modal('hide');
-                alert('Attorney review recorded in audit log.');
+                alert('Stamped Attorney Reviewed in audit log.');
             } catch (e) {
                 alert('Error: ' + e.message);
             }
@@ -846,75 +904,237 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
         }
 
         // -- SOURCES (rules.json editor) -------------------------------------------
-        function populateJurisdictionDropdowns(reviewRows) {
-            const seen = new Set();
-            const items = [];
-            for (const r of reviewRows) {
-                const key = r.jurisdiction + '|' + r.layer;
-                if (seen.has(key)) continue;
-                seen.add(key);
-                items.push({
-                    jurisdiction: r.jurisdiction,
-                    layer: r.layer,
-                    label: r.jurisdiction_label + ' (' + r.layer + ')'
-                });
-            }
-            // Populate sources tab dropdown (keyed by jurisdiction; layer is its own dropdown)
-            const sJ = document.getElementById('sourcesJurisdiction');
-            sJ.innerHTML = '<option value="">— Choose —</option>';
-            const uniqueJurisdictions = Array.from(new Set(items.map(i => i.jurisdiction)));
-            for (const j of uniqueJurisdictions) {
-                const opt = document.createElement('option');
-                opt.value = j;
-                opt.textContent = j;
-                sJ.appendChild(opt);
-            }
-            autoSizeSelectByOptions(sJ, 220, 520, 48);
+        // Custom jurisdiction sort: global/default first, us/default second, rest alphabetical.
+        function _sortJurisdictionsForSources(list) {
+            const top = ['global/default', 'us/default'];
+            const head = top.filter(k => list.includes(k));
+            const tail = list.filter(k => !top.includes(k)).sort((a, b) => a.localeCompare(b));
+            return [...head, ...tail];
+        }
 
-            // Populate audit tab dropdown
+        // Populate audit-tab dropdown only; Sources tab uses an accordion now.
+        function populateJurisdictionDropdowns(reviewRows) {
+            _allJurisdictions = _sortJurisdictionsForSources(
+                Array.from(new Set(reviewRows.map(r => r.jurisdiction)))
+            );
+
+            // Audit tab dropdown still uses a select.
             const aJ = document.getElementById('auditJurisdiction');
             aJ.innerHTML = '<option value="">— All —</option>';
-            for (const j of uniqueJurisdictions) {
+            for (const j of _allJurisdictions) {
                 const opt = document.createElement('option');
                 opt.value = j;
                 opt.textContent = j;
                 aJ.appendChild(opt);
             }
             autoSizeSelectByOptions(aJ, 220, 520, 48);
+
+            // Sources tab: render accordion.
+            renderSourcesAccordion();
         }
 
-        async function loadSources() {
-            const jKey = document.getElementById('sourcesJurisdiction').value;
-            const layer = document.getElementById('sourcesLayer').value;
+        let _allJurisdictions = [];
+        // Per-jurisdiction state: { rules, sources, openInDOM } keyed by jurisdiction
+        let _srcAccordionState = {};
+
+        function renderSourcesAccordion() {
             const wrap = document.getElementById('sourcesWrap');
-            if (!jKey) {
-                wrap.innerHTML = '<p class="text-muted">Select a jurisdiction to view its sources.</p>';
+            const filter = (document.getElementById('sourcesFilter').value || '').trim().toLowerCase();
+            const visible = filter ?
+                _allJurisdictions.filter(j => j.toLowerCase().includes(filter)) :
+                _allJurisdictions.slice();
+
+            if (visible.length === 0) {
+                wrap.innerHTML = '<p class="text-muted">No jurisdictions match the filter.</p>';
                 return;
             }
-            wrap.innerHTML = '<div class="lp-loading">Loading…</div>';
+
+            let h = '';
+            for (const j of visible) {
+                const safeId = 'lp-acc-' + j.replace(/[^a-z0-9]/gi, '-');
+                const isOpen = !!(_srcAccordionState[j] && _srcAccordionState[j].open);
+                h += '<div class="lp-accordion-item' + (isOpen ? ' open' : '') +
+                    '" id="' + safeId + '" data-jurisdiction="' + escapeHtml(j) + '">' +
+                    '<div class="lp-accordion-head" onclick="_toggleJurisdiction(\'' + j + '\')">' +
+                    '<div>' +
+                    '<i class="fa fa-caret-right caret"></i>' +
+                    '<span class="juris-label">' + escapeHtml(j) + '</span>' +
+                    '<span class="juris-meta" id="' + safeId + '-meta"></span>' +
+                    '</div>' +
+                    '<div onclick="event.stopPropagation()">' +
+                    '<button class="btn btn-sm btn-outline-info" disabled ' +
+                    'title="AI source verification — coming soon">' +
+                    '<i class="fa fa-robot"></i> Verify All Sources</button>' +
+                    '</div>' +
+                    '</div>' +
+                    '<div class="lp-accordion-body" id="' + safeId + '-body">' +
+                    (isOpen ? '<div class="lp-loading">Loading…</div>' : '') +
+                    '</div></div>';
+            }
+            wrap.innerHTML = h;
+
+            // Re-load any that were open before re-render
+            for (const j of visible) {
+                if (_srcAccordionState[j] && _srcAccordionState[j].open) {
+                    _loadJurisdictionSources(j);
+                }
+            }
+        }
+
+        function _toggleJurisdiction(jKey) {
+            const safeId = 'lp-acc-' + jKey.replace(/[^a-z0-9]/gi, '-');
+            const el = document.getElementById(safeId);
+            if (!el) return;
+            const isOpen = el.classList.toggle('open');
+            _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
+            _srcAccordionState[jKey].open = isOpen;
+            if (isOpen) {
+                _loadJurisdictionSources(jKey);
+            }
+        }
+
+        async function _loadJurisdictionSources(jKey) {
+            const layer = document.getElementById('sourcesLayer').value;
+            const safeId = 'lp-acc-' + jKey.replace(/[^a-z0-9]/gi, '-');
+            const body = document.getElementById(safeId + '-body');
+            if (!body) return;
+            body.innerHTML = '<div class="lp-loading">Loading…</div>';
             try {
                 const data = await call('getRulesJson', {
                     jurisdiction: jKey,
                     layer
                 });
-                renderSources(jKey, layer, data.rules || {});
+                const rules = data.rules || {};
+                _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
+                _srcAccordionState[jKey].rules = rules;
+                _srcAccordionState[jKey].sources = Array.isArray(rules.sources) ?
+                    rules.sources.map(s => Object.assign({
+                        citation: '',
+                        url: '',
+                        notes: '',
+                        last_verified: '',
+                        last_change_check: ''
+                    }, s)) :
+                    [];
+                _renderJurisdictionBody(jKey);
             } catch (e) {
-                wrap.innerHTML = '<div class="alert alert-danger">Error: ' + escapeHtml(e.message) + '</div>';
+                body.innerHTML = '<div class="alert alert-danger">Error: ' + escapeHtml(e.message) + '</div>';
             }
         }
-        document.getElementById('sourcesJurisdiction').addEventListener('change', function() {
-            autoSizeSelectByOptions(this, 220, 520, 48);
-            loadSources();
-        });
-        document.getElementById('sourcesLayer').addEventListener('change', loadSources);
 
-        // Holds the in-memory working copy of sources while editing on the Sources tab.
-        let _srcState = {
-            jKey: '',
-            layer: '',
-            rules: {},
-            sources: []
-        };
+        function _renderJurisdictionBody(jKey) {
+            const layer = document.getElementById('sourcesLayer').value;
+            const safeId = 'lp-acc-' + jKey.replace(/[^a-z0-9]/gi, '-');
+            const body = document.getElementById(safeId + '-body');
+            const meta = document.getElementById(safeId + '-meta');
+            const state = _srcAccordionState[jKey] || {};
+            const rules = state.rules || {};
+            const sources = state.sources || [];
+            if (!body) return;
+
+            if (meta) {
+                meta.textContent = (rules.jurisdiction_label ? rules.jurisdiction_label + ' · ' : '') +
+                    'v' + (rules.version || '?') + ' · ' +
+                    'verified: ' + (rules.last_verified || '—') + ' · ' +
+                    sources.length + ' source' + (sources.length === 1 ? '' : 's');
+            }
+
+            if (!rules.jurisdiction && sources.length === 0) {
+                body.innerHTML = '<div class="alert alert-warning mb-0">' +
+                    'No <code>rules.json</code> found for ' + escapeHtml(jKey) + ' in ' + escapeHtml(layer) + ' level.</div>';
+                return;
+            }
+
+            let h = '<div class="lp-jurisdiction-block">' +
+                '<p class="text-muted mb-1">' +
+                '<strong>Version:</strong> ' + escapeHtml(rules.version || '') + '  &middot;  ' +
+                '<strong>Last verified:</strong> ' + fmtDate(rules.last_verified) + '  &middot;  ' +
+                '<strong>Next review:</strong> ' + fmtDate(rules.next_review_due) +
+                '</p>';
+            if (rules.notes) h += '<p class="mb-0">' + escapeHtml(rules.notes) + '</p>';
+            h += '</div>';
+
+            h += '<div class="d-flex align-items-center mb-2" style="gap:8px">' +
+                '<h5 class="mb-0">Sources (' + sources.length + ')</h5>' +
+                '<button class="btn btn-sm btn-outline-success" onclick="_srcAddNew(\'' + jKey + '\')">' +
+                '<i class="fa fa-plus"></i> Add Source</button>' +
+                '</div>';
+
+            if (sources.length === 0) {
+                h += '<p class="text-muted">No sources registered. Use <em>Add Source</em> to add one.</p>';
+            }
+
+            sources.forEach((s, i) => {
+                const st = staleness(s.last_verified);
+                const formId = 'src-' + safeId + '-' + i;
+                h += '<div class="lp-source-card ' + st + '">' +
+                    '<div id="' + formId + '-view">' +
+                    '<div class="d-flex justify-content-between align-items-start">' +
+                    '<div style="flex:1">' +
+                    '<div class="citation">' + escapeHtml(s.citation) + '</div>';
+                if (s.url) h += '<div class="url"><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' +
+                    escapeHtml(s.url) + ' <i class="fa fa-external-link-alt" style="font-size:0.8em"></i></a></div>';
+                h += '<div class="meta">verified: ' + fmtDate(s.last_verified) +
+                    ' &middot; last change-check: ' + fmtDate(s.last_change_check);
+                if (s.notes) h += ' &middot; ' + escapeHtml(s.notes);
+                h += '</div></div>' +
+                    '<div class="ml-2 d-flex flex-wrap" style="gap:4px">' +
+                    '<button class="btn btn-sm btn-outline-info" disabled title="AI source verification — coming soon">' +
+                    '<i class="fa fa-robot"></i> Verify Source</button>' +
+                    '<button class="btn btn-sm btn-outline-success" title="Mark as verified today" ' +
+                    'onclick="_srcMarkVerified(\'' + jKey + '\',' + i + ')"><i class="fa fa-check"></i> Verified now</button>' +
+                    '<button class="btn btn-sm btn-outline-primary" title="Edit this source" ' +
+                    'onclick="_srcStartEdit(\'' + jKey + '\',' + i + ')"><i class="fa fa-edit"></i> Edit</button>' +
+                    '<button class="btn btn-sm btn-outline-danger" title="Delete this source" ' +
+                    'onclick="_srcDelete(\'' + jKey + '\',' + i + ')"><i class="fa fa-trash"></i></button>' +
+                    '</div></div></div>' +
+                    '<div id="' + formId + '-edit" style="display:none;margin-top:8px">' +
+                    '<div class="form-group mb-2">' +
+                    '<label style="font-size:0.82em;font-weight:600">Citation <span class="text-danger">*</span></label>' +
+                    '<input type="text" class="form-control form-control-sm" id="' + formId + '-citation" value="' +
+                    escapeHtml(s.citation) + '" placeholder="Full citation text">' +
+                    '</div>' +
+                    '<div class="form-group mb-2">' +
+                    '<label style="font-size:0.82em;font-weight:600">URL <small class="text-muted">(optional)</small></label>' +
+                    '<input type="url" class="form-control form-control-sm" id="' + formId + '-url" value="' +
+                    escapeHtml(s.url || '') + '" placeholder="https://…">' +
+                    '</div>' +
+                    '<div class="form-group mb-2">' +
+                    '<label style="font-size:0.82em;font-weight:600">Notes <small class="text-muted">(optional)</small></label>' +
+                    '<input type="text" class="form-control form-control-sm" id="' + formId + '-notes" value="' +
+                    escapeHtml(s.notes || '') + '" placeholder="Scope, conditions…">' +
+                    '</div>' +
+                    '<div class="d-flex" style="gap:6px">' +
+                    '<button class="btn btn-sm btn-primary" onclick="_srcSaveEdit(\'' + jKey + '\',' + i + ')">' +
+                    '<i class="fa fa-save"></i> Save</button>' +
+                    '<button class="btn btn-sm btn-secondary" onclick="_srcCancelEdit(\'' + jKey + '\',' + i + ')">' +
+                    'Cancel</button>' +
+                    '</div></div>' +
+                    '</div>';
+            });
+
+            // New-source form (hidden until + Add Source clicked)
+            h += '<div id="src-new-' + safeId + '" style="display:none;margin-top:12px" class="lp-source-card">' +
+                '<strong style="font-size:0.9em">New Source</strong>' +
+                '<div class="form-group mt-2 mb-2">' +
+                '<label style="font-size:0.82em;font-weight:600">Citation <span class="text-danger">*</span></label>' +
+                '<input type="text" class="form-control form-control-sm" id="src-new-' + safeId + '-citation" placeholder="Full citation text">' +
+                '</div>' +
+                '<div class="form-group mb-2">' +
+                '<label style="font-size:0.82em;font-weight:600">URL <small class="text-muted">(optional)</small></label>' +
+                '<input type="url" class="form-control form-control-sm" id="src-new-' + safeId + '-url" placeholder="https://…">' +
+                '</div>' +
+                '<div class="form-group mb-2">' +
+                '<label style="font-size:0.82em;font-weight:600">Notes <small class="text-muted">(optional)</small></label>' +
+                '<input type="text" class="form-control form-control-sm" id="src-new-' + safeId + '-notes" placeholder="Scope, conditions…">' +
+                '</div>' +
+                '<div class="d-flex" style="gap:6px">' +
+                '<button class="btn btn-sm btn-success" onclick="_srcSaveNew(\'' + jKey + '\')"><i class="fa fa-plus"></i> Add Source</button>' +
+                '<button class="btn btn-sm btn-secondary" onclick="_srcCancelNew(\'' + jKey + '\')">Cancel</button>' +
+                '</div></div>';
+
+            body.innerHTML = h;
+        }
 
         function staleness(s) {
             if (!s) return 'overdue';
@@ -926,223 +1146,128 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
             return '';
         }
 
-        function renderSources(jKey, layer, rules) {
-            _srcState = {
-                jKey,
-                layer,
-                rules,
-                sources: Array.isArray(rules.sources) ? rules.sources.map(s =>
-                    Object.assign({
-                        citation: '',
-                        url: '',
-                        notes: '',
-                        last_verified: '',
-                        last_change_check: ''
-                    }, s)
-                ) : []
-            };
-
-            const wrap = document.getElementById('sourcesWrap');
-            if (!rules.jurisdiction && _srcState.sources.length === 0) {
-                wrap.innerHTML = '<div class="alert alert-warning">' +
-                    'No <code>rules.json</code> found for ' + escapeHtml(jKey) + ' in ' + escapeHtml(layer) + ' level.</div>';
-                return;
-            }
-            _renderSourcesList();
+        // -- per-source actions -----------------------------------------------------
+        function _safeId(jKey) {
+            return 'lp-acc-' + jKey.replace(/[^a-z0-9]/gi, '-');
         }
 
-        function _renderSourcesList() {
-            const {
-                jKey,
-                layer,
-                rules,
-                sources
-            } = _srcState;
-            const wrap = document.getElementById('sourcesWrap');
-
-            let h = '<div class="lp-jurisdiction-block">' +
-                '<h4>' + escapeHtml(rules.jurisdiction_label || jKey) +
-                ' <small class="text-muted">' + escapeHtml(jKey) + ' / ' + escapeHtml(layer) + ' level</small></h4>' +
-                '<p class="text-muted mb-2">' +
-                '<strong>Version:</strong> ' + escapeHtml(rules.version || '') + '  &middot;  ' +
-                '<strong>Last verified:</strong> ' + fmtDate(rules.last_verified) + '  &middot;  ' +
-                '<strong>Next review:</strong> ' + fmtDate(rules.next_review_due) +
-                '</p>';
-            if (rules.notes) h += '<p>' + escapeHtml(rules.notes) + '</p>';
-            h += '</div>';
-
-            h += '<div class="d-flex align-items-center mb-2" style="gap:8px">' +
-                '<h5 class="mb-0">Sources (' + sources.length + ')</h5>' +
-                '<button class="btn btn-sm btn-outline-success" onclick="_srcAddNew()">' +
-                '<i class="fa fa-plus"></i> Add Source</button>' +
-                '</div>';
-
-            if (sources.length === 0) {
-                h += '<p class="text-muted">No sources registered. Use <em>Add Source</em> to add one.</p>';
-            }
-
-            sources.forEach((s, i) => {
-                const st = staleness(s.last_verified);
-                const cardId = 'src-card-' + i;
-                const formId = 'src-form-' + i;
-                h += `<div class="lp-source-card ${st}" id="${cardId}">` +
-                    // ── View mode ──
-                    `<div id="${formId}-view">` +
-                    `<div class="d-flex justify-content-between align-items-start">` +
-                    `<div style="flex:1">` +
-                    `<div class="citation">${escapeHtml(s.citation)}</div>`;
-                if (s.url) h += `<div class="url"><a href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.url)} <i class="fa fa-external-link-alt" style="font-size:0.8em"></i></a></div>`;
-                h += `<div class="meta">verified: ${fmtDate(s.last_verified)} &middot; last change-check: ${fmtDate(s.last_change_check)}`;
-                if (s.notes) h += ` &middot; ${escapeHtml(s.notes)}`;
-                h += `</div></div>` +
-                    `<div class="ml-2 d-flex" style="gap:4px">` +
-                    `<button class="btn btn-sm btn-outline-success" title="Mark as verified today" onclick="_srcMarkVerified(${i})"><i class="fa fa-check"></i> Verified now</button>` +
-                    `<button class="btn btn-sm btn-outline-primary" title="Edit this source" onclick="_srcStartEdit(${i})"><i class="fa fa-edit"></i> Edit</button>` +
-                    `<button class="btn btn-sm btn-outline-danger" title="Delete this source" onclick="_srcDelete(${i})"><i class="fa fa-trash"></i></button>` +
-                    `</div></div></div>` +
-                    // ── Edit mode (hidden initially) ──
-                    `<div id="${formId}-edit" style="display:none;margin-top:8px">` +
-                    `<div class="form-group mb-2">` +
-                    `<label style="font-size:0.82em;font-weight:600">Citation <span class="text-danger">*</span></label>` +
-                    `<input type="text" class="form-control form-control-sm" id="${formId}-citation" value="${escapeHtml(s.citation)}" placeholder="Full citation text">` +
-                    `</div>` +
-                    `<div class="form-group mb-2">` +
-                    `<label style="font-size:0.82em;font-weight:600">URL <small class="text-muted">(optional)</small></label>` +
-                    `<input type="url" class="form-control form-control-sm" id="${formId}-url" value="${escapeHtml(s.url || '')}" placeholder="https://…">` +
-                    `</div>` +
-                    `<div class="form-group mb-2">` +
-                    `<label style="font-size:0.82em;font-weight:600">Notes <small class="text-muted">(optional)</small></label>` +
-                    `<input type="text" class="form-control form-control-sm" id="${formId}-notes" value="${escapeHtml(s.notes || '')}" placeholder="Scope, conditions…">` +
-                    `</div>` +
-                    `<div class="d-flex" style="gap:6px">` +
-                    `<button class="btn btn-sm btn-primary" onclick="_srcSaveEdit(${i})"><i class="fa fa-save"></i> Save</button>` +
-                    `<button class="btn btn-sm btn-secondary" onclick="_srcCancelEdit(${i})">Cancel</button>` +
-                    `</div></div>` +
-                    `</div>`;
-            });
-
-            // + Add New source form (hidden, appended at bottom)
-            h += `<div id="src-new-form" style="display:none;margin-top:12px" class="lp-source-card">` +
-                `<strong style="font-size:0.9em">New Source</strong>` +
-                `<div class="form-group mt-2 mb-2">` +
-                `<label style="font-size:0.82em;font-weight:600">Citation <span class="text-danger">*</span></label>` +
-                `<input type="text" class="form-control form-control-sm" id="src-new-citation" placeholder="Full citation text">` +
-                `</div>` +
-                `<div class="form-group mb-2">` +
-                `<label style="font-size:0.82em;font-weight:600">URL <small class="text-muted">(optional)</small></label>` +
-                `<input type="url" class="form-control form-control-sm" id="src-new-url" placeholder="https://…">` +
-                `</div>` +
-                `<div class="form-group mb-2">` +
-                `<label style="font-size:0.82em;font-weight:600">Notes <small class="text-muted">(optional)</small></label>` +
-                `<input type="text" class="form-control form-control-sm" id="src-new-notes" placeholder="Scope, conditions…">` +
-                `</div>` +
-                `<div class="d-flex" style="gap:6px">` +
-                `<button class="btn btn-sm btn-success" onclick="_srcSaveNew()"><i class="fa fa-plus"></i> Add Source</button>` +
-                `<button class="btn btn-sm btn-secondary" onclick="_srcCancelNew()">Cancel</button>` +
-                `</div></div>`;
-
-            wrap.innerHTML = h;
-        }
-
-        function _srcAddNew() {
-            const f = document.getElementById('src-new-form');
+        function _srcAddNew(jKey) {
+            const safeId = _safeId(jKey);
+            const f = document.getElementById('src-new-' + safeId);
             if (f) {
                 f.style.display = 'block';
-                document.getElementById('src-new-citation').focus();
+                document.getElementById('src-new-' + safeId + '-citation').focus();
             }
         }
 
-        function _srcCancelNew() {
-            const f = document.getElementById('src-new-form');
+        function _srcCancelNew(jKey) {
+            const safeId = _safeId(jKey);
+            const f = document.getElementById('src-new-' + safeId);
             if (f) {
                 f.style.display = 'none';
-                ['src-new-citation', 'src-new-url', 'src-new-notes'].forEach(id => {
-                    const el = document.getElementById(id);
+                ['citation', 'url', 'notes'].forEach(field => {
+                    const el = document.getElementById('src-new-' + safeId + '-' + field);
                     if (el) el.value = '';
                 });
             }
         }
-        async function _srcSaveNew() {
-            const citation = (document.getElementById('src-new-citation').value || '').trim();
+
+        async function _srcSaveNew(jKey) {
+            const safeId = _safeId(jKey);
+            const citation = (document.getElementById('src-new-' + safeId + '-citation').value || '').trim();
             if (!citation) {
                 alert('Citation is required.');
                 return;
             }
-            _srcState.sources.push({
+            const state = _srcAccordionState[jKey];
+            state.sources.push({
                 citation,
-                url: (document.getElementById('src-new-url').value || '').trim(),
-                notes: (document.getElementById('src-new-notes').value || '').trim(),
+                url: (document.getElementById('src-new-' + safeId + '-url').value || '').trim(),
+                notes: (document.getElementById('src-new-' + safeId + '-notes').value || '').trim(),
                 last_verified: '',
                 last_change_check: ''
             });
-            await _srcPersist();
+            await _srcPersist(jKey);
         }
 
-        function _srcStartEdit(i) {
-            document.getElementById('src-form-' + i + '-view').style.display = 'none';
-            document.getElementById('src-form-' + i + '-edit').style.display = 'block';
-            document.getElementById('src-form-' + i + '-citation').focus();
+        function _srcStartEdit(jKey, i) {
+            const formId = 'src-' + _safeId(jKey) + '-' + i;
+            document.getElementById(formId + '-view').style.display = 'none';
+            document.getElementById(formId + '-edit').style.display = 'block';
+            document.getElementById(formId + '-citation').focus();
         }
 
-        function _srcCancelEdit(i) {
-            document.getElementById('src-form-' + i + '-edit').style.display = 'none';
-            document.getElementById('src-form-' + i + '-view').style.display = 'block';
+        function _srcCancelEdit(jKey, i) {
+            const formId = 'src-' + _safeId(jKey) + '-' + i;
+            document.getElementById(formId + '-edit').style.display = 'none';
+            document.getElementById(formId + '-view').style.display = 'block';
         }
-        async function _srcSaveEdit(i) {
-            const citation = (document.getElementById('src-form-' + i + '-citation').value || '').trim();
+
+        async function _srcSaveEdit(jKey, i) {
+            const formId = 'src-' + _safeId(jKey) + '-' + i;
+            const citation = (document.getElementById(formId + '-citation').value || '').trim();
             if (!citation) {
                 alert('Citation is required.');
                 return;
             }
-            _srcState.sources[i] = Object.assign({}, _srcState.sources[i], {
+            const state = _srcAccordionState[jKey];
+            state.sources[i] = Object.assign({}, state.sources[i], {
                 citation,
-                url: (document.getElementById('src-form-' + i + '-url').value || '').trim(),
-                notes: (document.getElementById('src-form-' + i + '-notes').value || '').trim(),
+                url: (document.getElementById(formId + '-url').value || '').trim(),
+                notes: (document.getElementById(formId + '-notes').value || '').trim(),
             });
-            await _srcPersist();
-        }
-        async function _srcDelete(i) {
-            const s = _srcState.sources[i];
-            if (!confirm('Delete source "' + (s.citation || '(unnamed)') + '"?\nThis cannot be undone.')) return;
-            _srcState.sources.splice(i, 1);
-            await _srcPersist();
+            await _srcPersist(jKey);
         }
 
-        async function _srcPersist() {
-            const {
-                jKey,
-                layer,
-                rules,
-                sources
-            } = _srcState;
+        async function _srcDelete(jKey, i) {
+            const state = _srcAccordionState[jKey];
+            const s = state.sources[i];
+            if (!confirm('Delete source "' + (s.citation || '(unnamed)') + '"?\nThis cannot be undone.')) return;
+            state.sources.splice(i, 1);
+            await _srcPersist(jKey);
+        }
+
+        async function _srcMarkVerified(jKey, i) {
+            const layer = document.getElementById('sourcesLayer').value;
+            try {
+                await call('markSourceVerified', {
+                    jurisdiction: jKey,
+                    layer,
+                    source_index: i
+                });
+                await _loadJurisdictionSources(jKey);
+            } catch (e) {
+                alert('Error: ' + e.message);
+            }
+        }
+
+        async function _srcPersist(jKey) {
+            const layer = document.getElementById('sourcesLayer').value;
+            const state = _srcAccordionState[jKey];
             try {
                 const updated = await call('saveRulesJson', {
                     jurisdiction: jKey,
                     layer,
-                    rules: Object.assign({}, rules, {
-                        sources
+                    rules: Object.assign({}, state.rules, {
+                        sources: state.sources
                     })
                 });
-                _srcState.rules = updated.rules;
-                _srcState.sources = Array.isArray(updated.rules.sources) ? updated.rules.sources : sources;
-                _renderSourcesList();
+                state.rules = updated.rules;
+                state.sources = Array.isArray(updated.rules.sources) ? updated.rules.sources : state.sources;
+                _renderJurisdictionBody(jKey);
             } catch (e) {
                 alert('Error saving sources: ' + e.message);
             }
         }
 
-        async function markSourceVerified(jKey, layer, idx) {
-            try {
-                await call('markSourceVerified', {
-                    jurisdiction: jKey,
-                    layer,
-                    source_index: idx
-                });
-                loadSources();
-            } catch (e) {
-                alert('Error: ' + e.message);
+        // -- Level dropdown + filter wiring ----------------------------------------
+        document.getElementById('sourcesLayer').addEventListener('change', () => {
+            // Re-load any open jurisdictions under the new level.
+            for (const j of Object.keys(_srcAccordionState)) {
+                if (_srcAccordionState[j].open) _loadJurisdictionSources(j);
             }
-        }
+        });
+        document.getElementById('sourcesFilter').addEventListener('input', renderSourcesAccordion);
 
         // -- CACHE -----------------------------------------------------------------
         let cacheLoaded = false;
@@ -1209,7 +1334,6 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
 
         // Recompute widths on viewport/font changes.
         window.addEventListener('resize', function() {
-            autoSizeSelectByOptions(document.getElementById('sourcesJurisdiction'), 220, 520, 48);
             autoSizeSelectByOptions(document.getElementById('auditJurisdiction'), 220, 520, 48);
         });
 
