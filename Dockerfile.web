@@ -1,0 +1,39 @@
+FROM php:8.2-apache
+
+# System packages needed for common PHP extensions and runtime utilities.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    curl \
+    unzip \
+    zip \
+    libzip-dev \
+    libonig-dev \
+    libcurl4-openssl-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# PHP extensions used by the app stack.
+RUN docker-php-ext-install \
+    mysqli \
+    mbstring \
+    zip
+
+# Apache modules commonly required by PHP apps.
+RUN a2enmod rewrite headers
+
+WORKDIR /var/www/html
+
+# Install Composer from the official composer image.
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+# Copy app source into container image.
+COPY . /var/www/html
+
+# Install PHP dependencies (if composer.json exists).
+RUN if [ -f composer.json ]; then composer install --no-interaction --prefer-dist --optimize-autoloader; fi
+
+# Ensure writable directories exist with permissive ownership for local dev.
+RUN mkdir -p \
+    /var/www/html/docs_factory/userfiles \
+    /var/www/html/docs_factory/authorfiles \
+    /var/www/html/docs_factory/gendocs \
+    && chown -R www-data:www-data /var/www/html

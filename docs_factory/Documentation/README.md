@@ -8,6 +8,9 @@ This folder contains all architectural, operational, and user-facing documentati
 - **Construction_Notes/** — In-progress, historical, and architectural notes recorded during development. Not final documentation.
 - **[Other .md files]** — Final, user-facing or handoff documentation for the finished application.
 - **AI_Review_Log_Schema.json** — Draft 2020-12 JSON Schema for AI-assisted snippet/section review records.
+- **AI_Phase0_Operator_Runbook.md** — Step-by-step checklist for verifying AI Phase 0 configuration and connectivity.
+- **Docker_Deployment_Architecture_Draft.md** — Beginner-friendly deployment architecture draft using Docker Compose.
+- **Docker_Deployment_Implementation_Spec.md** — Actionable compose skeleton, env matrix, and volume/path mapping aligned to app config.
 
 ## Key Files
 
@@ -15,6 +18,21 @@ This folder contains all architectural, operational, and user-facing documentati
 - Purpose: Defines required structure for AI review records (source checks, recommendations, human decisions, evidence, model metadata).
 - Scope: Intended for backend validation and long-term audit consistency.
 - Notes: Keep schema versioned; add fields in backward-compatible ways when possible.
+
+- **AI_Phase0_Operator_Runbook.md**
+- Purpose: Provides operator-level verification steps for Phase 0 status and connection testing.
+- Scope: Day-to-day validation and troubleshooting guidance.
+- Notes: Keep aligned with UI labels and backend action names.
+
+- **Docker_Deployment_Architecture_Draft.md**
+- Purpose: Defines recommended service topology, persistence, environment strategy, and rollout path for containerized deployment.
+- Scope: Draft architecture to guide implementation and handoff planning.
+- Notes: Keep this as a living draft until deployment scripts are finalized.
+
+- **Docker_Deployment_Implementation_Spec.md**
+- Purpose: Converts architecture guidance into implementation-ready structure and checklists.
+- Scope: Baseline for creating Dockerfiles, compose files, and deployment runbook.
+- Notes: Keep synchronized with `docs_factory/config.php` path conventions and Phase 0 AI settings.
 
 ## Guidelines
 

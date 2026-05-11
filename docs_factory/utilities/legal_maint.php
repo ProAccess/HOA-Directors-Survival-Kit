@@ -30,6 +30,16 @@
  *   recordAttorneyReview    – append attorney-review event to audit log
  *   getAuditLog             – read recent audit log entries
  *   getCacheStats           – cache file count / total bytes / oldest&newest mtime
+ *
+ *   --- AI verification (Phase 0 foundations) ---
+ *   getAIPhase0Status       – non-secret runtime AI config status
+ *   testAIPhase0Connection  – run a minimal Anthropic connectivity check
+ *
+ *   --- AI verification (Phase 1 skeleton) ---
+ *   runSourceValidityCheck  – create a placeholder check run + records for one category
+ *   getCheckResults         – fetch persisted check run records for a jurisdiction
+ *   dismissCheckResult      – mark one record as dismissed (decision=rejected)
+ *   updateCheckResultDecision – save operator review decision/text for one check record
  */
 
 session_start();
@@ -42,6 +52,7 @@ require_once __DIR__ . '/../../vendor/autoload.php';
 require_once __DIR__ . '/../src/LegalPackageResolver.php';
 
 use HOAKit\LegalPackageResolver;
+use HOAKit\AI\AnthropicClient;
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -311,6 +322,231 @@ function buildContentInventory(string $jKey, string $suffix): array
 }
 
 // ============================================================================
+// AI CHECK RUN STORAGE (Phase 1 skeleton)
+// ============================================================================
+
+function aiChecksDir(): string
+{
+    $dir = systemBase() . '/cache/ai_checks';
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0775, true);
+    }
+    return $dir;
+}
+
+function aiChecksFile(string $jKey, string $layer): string
+{
+    $safeJ = str_replace('/', '__', $jKey);
+    $safeL = $layer === 'author' ? 'author' : 'system';
+    return aiChecksDir() . '/' . $safeJ . '__' . $safeL . '.json';
+}
+
+function loadCheckRun(string $jKey, string $layer): array
+{
+    $path = aiChecksFile($jKey, $layer);
+    if (!file_exists($path)) return [];
+    $data = json_decode(file_get_contents($path), true);
+    return is_array($data) ? $data : [];
+}
+
+function saveCheckRun(string $jKey, string $layer, array $run): void
+{
+    $path = aiChecksFile($jKey, $layer);
+    @file_put_contents($path, json_encode($run, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+}
+
+function pickPilotCategory(array $manifest, string $requested = ''): string
+{
+    $cats = array_keys($manifest['topic_categories'] ?? []);
+    if ($requested !== '' && in_array($requested, $cats, true)) {
+        return $requested;
+    }
+    return $cats[0] ?? 'fiduciary';
+}
+
+function normalizeSourcesForCheck(array $rules): array
+{
+    $sources = $rules['sources'] ?? [];
+    if (!is_array($sources) || empty($sources)) {
+        return [[
+            'citation' => 'No source listed',
+            'consulted_at' => date('c'),
+            'notes' => 'Placeholder source for Phase 1 skeleton run.'
+        ]];
+    }
+
+    return array_map(function ($s) use ($rules) {
+        $entry = [
+            'citation' => (string)($s['citation'] ?? ''),
+            'consulted_at' => date('c'),
+        ];
+        if (!empty($s['url'])) $entry['url'] = (string)$s['url'];
+        if (!empty($rules['effective_date'])) $entry['change_effective_date'] = (string)$rules['effective_date'];
+        if (!empty($s['content_hash'])) $entry['snapshot_hash'] = (string)$s['content_hash'];
+        if (!empty($s['notes'])) $entry['notes'] = (string)$s['notes'];
+        return $entry;
+    }, $sources);
+}
+
+function buildDeterministicRecommendation(string $previousText, array $item, array $sourcesConsulted, array $rules): array
+{
+    $text = str_replace(["\r\n", "\r"], "\n", $previousText);
+    $trimmed = trim($text);
+    $firstSource = $sourcesConsulted[0] ?? [];
+    $citation = trim((string)($firstSource['citation'] ?? ''));
+    $effectiveDate = trim((string)($firstSource['change_effective_date'] ?? ($rules['effective_date'] ?? '')));
+    $type = (string)($item['type'] ?? 'content');
+
+    if ($trimmed === '' || $citation === '' || $citation === 'No source listed') {
+        return [
+            'text' => $previousText,
+            'changed' => false,
+            'confidence' => 0.35,
+            'risk' => 'low_risk',
+            'notes' => 'No deterministic change generated because source citation or content was unavailable.',
+        ];
+    }
+
+    $normalizedCitation = preg_replace('/\s+/', ' ', $citation);
+    $alreadyMentionsCitation = stripos($trimmed, $normalizedCitation) !== false;
+    if ($alreadyMentionsCitation) {
+        return [
+            'text' => $previousText,
+            'changed' => false,
+            'confidence' => 0.45,
+            'risk' => 'low_risk',
+            'notes' => 'No deterministic change generated because the current text already appears to reference the source citation.',
+        ];
+    }
+
+    $note = '_Suggested authority update for this ' . $type . ': review against ' . $normalizedCitation;
+    if ($effectiveDate !== '') {
+        $note .= ' (effective ' . $effectiveDate . ')';
+    }
+    $note .= '._';
+
+    $recommended = rtrim($previousText);
+    if ($recommended !== '') {
+        $recommended .= "\n\n";
+    }
+    $recommended .= $note;
+
+    return [
+        'text' => $recommended,
+        'changed' => true,
+        'confidence' => 0.62,
+        'risk' => 'substantive',
+        'notes' => 'Deterministic recommendation generated by appending a source-review note because the source citation was not found in the current text.',
+    ];
+}
+
+function buildRecommendationWithClaudeFallback(string $previousText, array $item, array $sourcesConsulted, array $rules): array
+{
+    global $anthropic_api_key, $ai_model, $anthropic_api_base, $anthropic_timeout_secs;
+
+    if (!empty($anthropic_api_key) && !empty($ai_model)) {
+        try {
+            $client = new AnthropicClient(
+                (string)$anthropic_api_key,
+                (string)$ai_model,
+                (string)$anthropic_api_base,
+                (int)$anthropic_timeout_secs
+            );
+
+            $firstSource = $sourcesConsulted[0] ?? [];
+            $topicType = (string)($item['type'] ?? 'content');
+            $claudeResult = $client->generateRecommendation($previousText, $firstSource, $topicType);
+
+            if ($claudeResult['ok']) {
+                return [
+                    'text' => $claudeResult['suggested_text'],
+                    'changed' => ($claudeResult['suggested_text'] !== $previousText),
+                    'confidence' => $claudeResult['confidence'],
+                    'risk' => 'substantive',
+                    'notes' => 'Claude-generated recommendation based on source authority.',
+                    'source' => 'claude',
+                    'provider' => $claudeResult['provider'] ?? 'anthropic',
+                    'request_id' => $claudeResult['request_id'] ?? '',
+                ];
+            }
+        } catch (Exception $e) {
+        }
+    }
+
+    return buildDeterministicRecommendation($previousText, $item, $sourcesConsulted, $rules);
+}
+
+function buildPlaceholderCheckRecords(string $jKey, string $layer, string $category, array $rules, array $manifest, string $topicKeyFilter = ''): array
+{
+    global $ai_provider, $ai_model, $ai_prompt_version;
+
+    $snippetInv = buildContentInventory($jKey, '.snippet.md');
+    $sectionInv = buildContentInventory($jKey, '.section.md');
+    $inv = array_merge($snippetInv, $sectionInv);
+    $sourcesConsulted = normalizeSourcesForCheck($rules);
+
+    $records = [];
+    foreach ($inv as $item) {
+        if (($item['category'] ?? '') !== $category || empty($item['found']) || empty($item['full_path'])) {
+            continue;
+        }
+        if ($topicKeyFilter !== '' && (($item['topic_key'] ?? '') !== $topicKeyFilter)) {
+            continue;
+        }
+
+        $type = str_ends_with((string)$item['full_path'], '.section.md') ? 'section' : 'snippet';
+        $previousText = @file_get_contents($item['full_path']);
+        if ($previousText === false) $previousText = '';
+        $item['type'] = $type;
+        $recommendation = buildRecommendationWithClaudeFallback($previousText, $item, $sourcesConsulted, $rules);
+
+        $checkedAt = date('c');
+        $recordId = 'chk_' . substr(hash('sha256', $jKey . '|' . $layer . '|' . $item['topic_key'] . '|' . $type . '|' . microtime(true)), 0, 20);
+        $records[] = [
+            'record_id' => $recordId,
+            'checked_at' => $checkedAt,
+            'jurisdiction' => $jKey,
+            'level' => $layer,
+            'entity' => [
+                'type' => $type,
+                'topic_key' => (string)$item['topic_key'],
+                'path' => (string)$item['full_path'],
+            ],
+            'sources_consulted' => $sourcesConsulted,
+            'previous_text' => $previousText,
+            'recommended_text' => $recommendation['text'],
+            'accepted_text' => $recommendation['text'],
+            'risk_classification' => $recommendation['risk'],
+            'confidence' => $recommendation['confidence'],
+            'decision' => 'deferred',
+            'decision_notes' => $recommendation['notes'],
+            'reviewed_by' => [
+                'uid' => (int)($_SESSION['uid'] ?? 0),
+                'email' => (string)($_SESSION['user_email'] ?? ''),
+                'role' => 'system',
+            ],
+            'reviewed_at' => $checkedAt,
+            'provider' => (string)$ai_provider,
+            'model' => (string)$ai_model,
+            'prompt_version' => (string)$ai_prompt_version,
+            'token_usage' => [
+                'input_tokens' => 0,
+                'output_tokens' => 0,
+                'estimated_cost_usd' => 0,
+            ],
+            'auto_applied' => false,
+            'evidence' => [[
+                'type' => 'other',
+                'path_or_url' => 'phase1-skeleton://placeholder',
+                'notes' => 'No external fetch performed in Phase 1 skeleton mode.'
+            ]],
+        ];
+    }
+
+    return $records;
+}
+
+// ============================================================================
 // REQUEST ROUTING
 // ============================================================================
 
@@ -337,6 +573,514 @@ switch ($action) {
     case 'getManifest':
         requireLegalMaint();
         jsonExit(['manifest' => loadManifest()]);
+
+    case 'getAIPhase0Status': {
+            requireLegalMaint();
+            global $ai_provider, $ai_model, $ai_prompt_version, $ai_soft_budget_alert_usd,
+                $ai_default_schedule, $anthropic_api_key, $anthropic_api_base, $anthropic_timeout_secs;
+
+            jsonExit([
+                'provider' => (string)$ai_provider,
+                'model' => (string)$ai_model,
+                'prompt_version' => (string)$ai_prompt_version,
+                'soft_budget_alert_usd' => (float)$ai_soft_budget_alert_usd,
+                'default_schedule' => (string)$ai_default_schedule,
+                'configured' => !empty($anthropic_api_key),
+                'api_base' => (string)$anthropic_api_base,
+                'timeout_secs' => (int)$anthropic_timeout_secs,
+            ]);
+        }
+
+    case 'testAIPhase0Connection': {
+            // Restricted to system legal maintainers because this validates privileged infrastructure.
+            requireSystemLegalMaint();
+            global $anthropic_api_key, $ai_model, $anthropic_api_base, $anthropic_timeout_secs,
+                $ai_provider, $ai_prompt_version;
+
+            $client = new AnthropicClient(
+                (string)$anthropic_api_key,
+                (string)$ai_model,
+                (string)$anthropic_api_base,
+                (int)$anthropic_timeout_secs
+            );
+
+            $result = $client->testConnection();
+            appendAuditLog('aiPhase0ConnectionTest', [
+                'provider' => (string)$ai_provider,
+                'model' => (string)$ai_model,
+                'prompt_version' => (string)$ai_prompt_version,
+                'ok' => !empty($result['ok']),
+                'http_status' => (int)($result['http_status'] ?? 0),
+                'request_id' => (string)($result['request_id'] ?? ''),
+                'error' => (string)($result['error'] ?? ''),
+            ]);
+
+            jsonExit($result, !empty($result['ok']) ? 200 : 502);
+        }
+
+    case 'runSourceValidityCheck': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $requestedCategory = preg_replace('/[^a-z0-9_\-]/', '', (string)($params['category'] ?? ''));
+            $topicKey = preg_replace('/[^a-z0-9_\-\/]/', '', (string)($params['topic_key'] ?? ''));
+            $sourceIndexRaw = $params['source_index'] ?? null;
+            $sourceIndex = is_numeric($sourceIndexRaw) ? (int)$sourceIndexRaw : null;
+
+            if ($layer === 'system') requireSystemLegalMaint();
+            if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
+            if ($topicKey !== '' && !preg_match('/^[a-z0-9_-]+\/[a-z0-9_-]+$/', $topicKey)) {
+                jsonExit(['error' => 'Invalid topic_key format.'], 400);
+            }
+
+            $manifest = loadManifest();
+            $category = pickPilotCategory($manifest, $requestedCategory);
+            if ($topicKey !== '') {
+                [$catFromTopic] = explode('/', $topicKey, 2);
+                if ($catFromTopic !== '') $category = $catFromTopic;
+            }
+            $rules = loadRulesJson($jKey, $layer);
+
+            appendAuditLog('aiCheckStarted', [
+                'jurisdiction' => $jKey,
+                'layer' => $layer,
+                'category' => $category,
+                'topic_key' => $topicKey,
+                'source_index' => $sourceIndex,
+            ]);
+
+            $records = buildPlaceholderCheckRecords($jKey, $layer, $category, $rules, $manifest, $topicKey);
+            $run = [
+                'run_id' => 'run_' . substr(hash('sha256', $jKey . '|' . $layer . '|' . microtime(true)), 0, 16),
+                'checked_at' => date('c'),
+                'jurisdiction' => $jKey,
+                'level' => $layer,
+                'category' => $category,
+                'topic_key' => $topicKey,
+                'source_index' => $sourceIndex,
+                'record_count' => count($records),
+                'records' => $records,
+            ];
+            saveCheckRun($jKey, $layer, $run);
+
+            appendAuditLog('aiCheckCompleted', [
+                'jurisdiction' => $jKey,
+                'layer' => $layer,
+                'category' => $category,
+                'topic_key' => $topicKey,
+                'source_index' => $sourceIndex,
+                'record_count' => count($records),
+            ]);
+
+            jsonExit([
+                'ok' => true,
+                'run_id' => $run['run_id'],
+                'checked_at' => $run['checked_at'],
+                'jurisdiction' => $jKey,
+                'level' => $layer,
+                'category' => $category,
+                'topic_key' => $topicKey,
+                'source_index' => $sourceIndex,
+                'record_count' => count($records),
+            ]);
+        }
+
+    case 'getCheckResults': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $decisionFilter = trim((string)($params['decision'] ?? ''));
+            $limit = max(1, min(500, (int)($params['limit'] ?? 200)));
+
+            if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
+
+            $run = loadCheckRun($jKey, $layer);
+            if (empty($run)) {
+                jsonExit([
+                    'exists' => false,
+                    'jurisdiction' => $jKey,
+                    'level' => $layer,
+                    'records' => [],
+                    'count' => 0,
+                ]);
+            }
+
+            $records = $run['records'] ?? [];
+            if ($decisionFilter !== '') {
+                $records = array_values(array_filter($records, function ($r) use ($decisionFilter) {
+                    return (($r['decision'] ?? '') === $decisionFilter);
+                }));
+            }
+            if (count($records) > $limit) {
+                $records = array_slice($records, 0, $limit);
+            }
+
+            jsonExit([
+                'exists' => true,
+                'run_id' => $run['run_id'] ?? '',
+                'checked_at' => $run['checked_at'] ?? '',
+                'jurisdiction' => $jKey,
+                'level' => $layer,
+                'category' => $run['category'] ?? '',
+                'topic_key' => $run['topic_key'] ?? '',
+                'source_index' => $run['source_index'] ?? null,
+                'records' => $records,
+                'count' => count($records),
+            ]);
+        }
+
+    case 'dismissCheckResult': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $recordId = trim((string)($params['record_id'] ?? ''));
+            $note = trim((string)($params['note'] ?? 'Dismissed by operator.'));
+
+            if ($layer === 'system') requireSystemLegalMaint();
+            if ($jKey === '' || $recordId === '') jsonExit(['error' => 'Missing jurisdiction or record_id.'], 400);
+
+            $run = loadCheckRun($jKey, $layer);
+            if (empty($run) || !is_array($run['records'] ?? null)) {
+                jsonExit(['error' => 'No check results found for this jurisdiction.'], 404);
+            }
+
+            $found = false;
+            foreach ($run['records'] as &$record) {
+                if (($record['record_id'] ?? '') !== $recordId) continue;
+                $record['decision'] = 'rejected';
+                $record['decision_notes'] = $note;
+                $record['reviewed_by'] = [
+                    'uid' => (int)($_SESSION['uid'] ?? 0),
+                    'email' => (string)($_SESSION['user_email'] ?? ''),
+                    'role' => 'author',
+                ];
+                $record['reviewed_at'] = date('c');
+                $found = true;
+                break;
+            }
+            unset($record);
+
+            if (!$found) jsonExit(['error' => 'record_id not found.'], 404);
+
+            saveCheckRun($jKey, $layer, $run);
+            appendAuditLog('aiCheckRecordDismissed', [
+                'jurisdiction' => $jKey,
+                'layer' => $layer,
+                'record_id' => $recordId,
+            ]);
+
+            jsonExit(['ok' => true, 'record_id' => $recordId]);
+        }
+
+    case 'updateCheckResultDecision': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $recordId = trim((string)($params['record_id'] ?? ''));
+            $decision = trim((string)($params['decision'] ?? ''));
+            $acceptedText = (string)($params['accepted_text'] ?? '');
+            $decisionNotes = trim((string)($params['decision_notes'] ?? ''));
+
+            if ($layer === 'system') requireSystemLegalMaint();
+            if ($jKey === '' || $recordId === '') jsonExit(['error' => 'Missing jurisdiction or record_id.'], 400);
+            if (!in_array($decision, ['accepted', 'accepted_with_edits', 'rejected', 'deferred'], true)) {
+                jsonExit(['error' => 'Invalid decision.'], 400);
+            }
+
+            $run = loadCheckRun($jKey, $layer);
+            if (empty($run) || !is_array($run['records'] ?? null)) {
+                jsonExit(['error' => 'No check results found for this jurisdiction.'], 404);
+            }
+
+            $found = false;
+            foreach ($run['records'] as &$record) {
+                if (($record['record_id'] ?? '') !== $recordId) continue;
+
+                $recommendedText = (string)($record['recommended_text'] ?? '');
+                if ($decision === 'accepted' && trim($acceptedText) === '') {
+                    $acceptedText = $recommendedText;
+                }
+                if (($decision === 'accepted' || $decision === 'accepted_with_edits') && trim($acceptedText) === '') {
+                    jsonExit(['error' => 'accepted_text is required for accepted decisions.'], 400);
+                }
+                if ($decision === 'accepted' && trim($acceptedText) !== trim($recommendedText)) {
+                    $decision = 'accepted_with_edits';
+                }
+
+                $record['decision'] = $decision;
+                $record['accepted_text'] = $acceptedText;
+                $record['decision_notes'] = $decisionNotes;
+                $record['reviewed_by'] = [
+                    'uid' => (int)($_SESSION['uid'] ?? 0),
+                    'email' => (string)($_SESSION['user_email'] ?? ''),
+                    'role' => 'author',
+                ];
+                $record['reviewed_at'] = date('c');
+                $found = true;
+                break;
+            }
+            unset($record);
+
+            if (!$found) jsonExit(['error' => 'record_id not found.'], 404);
+
+            saveCheckRun($jKey, $layer, $run);
+
+            $event = match ($decision) {
+                'accepted' => 'aiCheckRecordAccepted',
+                'accepted_with_edits' => 'aiCheckRecordAcceptedWithEdits',
+                'rejected' => 'aiCheckRecordRejected',
+                default => 'aiCheckRecordDeferred',
+            };
+
+            appendAuditLog($event, [
+                'jurisdiction' => $jKey,
+                'layer' => $layer,
+                'record_id' => $recordId,
+                'decision' => $decision,
+            ]);
+
+            jsonExit(['ok' => true, 'record_id' => $recordId, 'decision' => $decision]);
+        }
+
+    case 'applyAcceptedDecisions': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $dryRun = !empty($params['dry_run']);
+
+            if ($layer === 'system') requireSystemLegalMaint();
+            if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
+
+            $run = loadCheckRun($jKey, $layer);
+            if (empty($run) || !is_array($run['records'] ?? null)) {
+                jsonExit(['error' => 'No check results found for this jurisdiction.'], 404);
+            }
+
+            $base    = $layer === 'system' ? systemBase() : authorBase();
+            $applied = [];
+            $skipped = [];
+            $errors  = [];
+
+            foreach ($run['records'] as &$record) {
+                $decision = (string)($record['decision'] ?? '');
+                if ($decision !== 'accepted' && $decision !== 'accepted_with_edits') continue;
+
+                $topicKey     = (string)($record['entity']['topic_key'] ?? '');
+                $type         = (string)($record['entity']['type'] ?? '');
+                $acceptedText = (string)($record['accepted_text'] ?? '');
+
+                if ($topicKey === '' || $type === '' || $acceptedText === '') {
+                    $skipped[] = ['topic_key' => $topicKey, 'reason' => 'Missing entity or accepted text.'];
+                    continue;
+                }
+
+                $parts = explode('/', $topicKey);
+                if (count($parts) !== 2) {
+                    $skipped[] = ['topic_key' => $topicKey, 'reason' => 'Invalid topic_key format.'];
+                    continue;
+                }
+                [$cat, $sub] = $parts;
+                $suffix = $type === 'section' ? '.section.md' : '.snippet.md';
+                $rel    = 'jurisdictions/' . $jKey . '/' . $cat . '/' . $sub . $suffix;
+                $full   = safePath($base, $rel);
+
+                if ($full === false) {
+                    $errors[] = ['topic_key' => $topicKey, 'reason' => 'Path validation failed.'];
+                    continue;
+                }
+
+                $previousContent = file_exists($full) ? (string)file_get_contents($full) : '';
+
+                if ($previousContent === $acceptedText) {
+                    $skipped[] = ['topic_key' => $topicKey, 'reason' => 'Content already matches accepted text.'];
+                    continue;
+                }
+
+                $entry = [
+                    'topic_key'       => $topicKey,
+                    'type'            => $type,
+                    'file'            => $rel,
+                    'previous_length' => strlen($previousContent),
+                    'accepted_length' => strlen($acceptedText),
+                    'delta'           => strlen($acceptedText) - strlen($previousContent),
+                    'previous_hash'   => hash('sha256', $previousContent),
+                    'accepted_hash'   => hash('sha256', $acceptedText),
+                    'record_id'       => (string)($record['record_id'] ?? ''),
+                ];
+
+                if (!$dryRun) {
+                    $dir = dirname($full);
+                    if (!is_dir($dir)) mkdir($dir, 0775, true);
+
+                    if (file_put_contents($full, $acceptedText) === false) {
+                        $errors[] = array_merge($entry, ['reason' => 'Write failed.']);
+                        continue;
+                    }
+
+                    $record['auto_applied'] = true;
+                    $record['applied_at']   = date('c');
+                    $record['applied_by']   = [
+                        'uid'   => (int)($_SESSION['uid'] ?? 0),
+                        'email' => (string)($_SESSION['user_email'] ?? ''),
+                    ];
+                }
+
+                $applied[] = $entry;
+            }
+            unset($record);
+
+            if (!$dryRun && count($applied) > 0) {
+                // Bump rules.json minor version
+                $rules = loadRulesJson($jKey, $layer);
+                if ($rules) {
+                    $verParts = explode('.', (string)($rules['version'] ?? '1.0'));
+                    $verParts[count($verParts) - 1] = (int)($verParts[count($verParts) - 1]) + 1;
+                    $rules['version'] = implode('.', $verParts);
+                    $rules['last_verified'] = date('Y-m-d');
+                    $rBase = $layer === 'system' ? systemBase() : authorBase();
+                    $rPath = $rBase . '/jurisdictions/' . $jKey . '/rules.json';
+                    @file_put_contents($rPath, json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+                }
+
+                saveCheckRun($jKey, $layer, $run);
+
+                appendAuditLog('aiChangesApplied', [
+                    'jurisdiction'  => $jKey,
+                    'layer'         => $layer,
+                    'applied_count' => count($applied),
+                    'skipped_count' => count($skipped),
+                    'error_count'   => count($errors),
+                    'files'         => array_column($applied, 'file'),
+                ]);
+            }
+
+            jsonExit([
+                'ok'            => count($errors) === 0,
+                'dry_run'       => $dryRun,
+                'applied_count' => count($applied),
+                'skipped_count' => count($skipped),
+                'error_count'   => count($errors),
+                'applied'       => $applied,
+                'skipped'       => $skipped,
+                'errors'        => $errors,
+            ]);
+        }
+
+    case 'bulkUpdateCheckResultDecisions': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $decision = trim((string)($params['decision'] ?? ''));
+            $recordIds = (array)($params['record_ids'] ?? []);
+
+            if ($layer === 'system') requireSystemLegalMaint();
+            if ($jKey === '' || !in_array($decision, ['accepted', 'accepted_with_edits', 'rejected', 'deferred'], true)) {
+                jsonExit(['error' => 'Missing jurisdiction or invalid decision.'], 400);
+            }
+            if (empty($recordIds)) jsonExit(['error' => 'No record_ids provided.'], 400);
+
+            $run = loadCheckRun($jKey, $layer);
+            if (empty($run) || !is_array($run['records'] ?? null)) {
+                jsonExit(['error' => 'No check results found for this jurisdiction.'], 404);
+            }
+
+            $updated = 0;
+            foreach ($run['records'] as &$record) {
+                $rId = (string)($record['record_id'] ?? '');
+                if (!in_array($rId, $recordIds)) continue;
+
+                $record['decision'] = $decision;
+                $record['reviewed_by'] = [
+                    'uid' => (int)($_SESSION['uid'] ?? 0),
+                    'email' => (string)($_SESSION['user_email'] ?? ''),
+                    'role' => 'author',
+                ];
+                $record['reviewed_at'] = date('c');
+                $updated++;
+            }
+            unset($record);
+
+            if ($updated > 0) {
+                saveCheckRun($jKey, $layer, $run);
+                appendAuditLog('aiCheckBulkUpdate', [
+                    'jurisdiction' => $jKey,
+                    'layer' => $layer,
+                    'decision' => $decision,
+                    'record_count' => $updated,
+                ]);
+            }
+
+            jsonExit(['ok' => true, 'updated_count' => $updated]);
+        }
+
+    case 'getCheckStatistics': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+
+            if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
+
+            $run = loadCheckRun($jKey, $layer);
+            if (empty($run)) {
+                jsonExit([
+                    'exists' => false,
+                    'statistics' => [
+                        'total' => 0,
+                        'by_decision' => [],
+                        'confidence_stats' => ['min' => 0, 'max' => 0, 'avg' => 0],
+                        'change_distribution' => ['changed' => 0, 'unchanged' => 0],
+                        'auto_applicable_count' => 0,
+                    ]
+                ]);
+            }
+
+            $records = $run['records'] ?? [];
+            $total = count($records);
+            $byDecision = [];
+            $confidences = [];
+            $changed = 0;
+            $unchanged = 0;
+            $autoApplicable = 0;
+
+            foreach ($records as $r) {
+                $dec = (string)($r['decision'] ?? 'deferred');
+                $byDecision[$dec] = ($byDecision[$dec] ?? 0) + 1;
+
+                $conf = (float)($r['confidence'] ?? 0);
+                $confidences[] = $conf;
+
+                $prevText = (string)($r['previous_text'] ?? '');
+                $recText = (string)($r['recommended_text'] ?? '');
+                if ($prevText !== $recText) {
+                    $changed++;
+                    $delta = strlen($recText) - strlen($prevText);
+                    if ($dec === 'deferred' && $conf >= 0.7 && abs($delta) <= 150) {
+                        $autoApplicable++;
+                    }
+                } else {
+                    $unchanged++;
+                }
+            }
+
+            $confStats = [
+                'min' => min($confidences) ?? 0,
+                'max' => max($confidences) ?? 0,
+                'avg' => count($confidences) > 0 ? array_sum($confidences) / count($confidences) : 0,
+            ];
+
+            jsonExit([
+                'exists' => true,
+                'statistics' => [
+                    'total' => $total,
+                    'by_decision' => $byDecision,
+                    'confidence_stats' => $confStats,
+                    'change_distribution' => ['changed' => $changed, 'unchanged' => $unchanged],
+                    'auto_applicable_count' => $autoApplicable,
+                ],
+                'jurisdiction' => $jKey,
+                'layer' => $layer,
+            ]);
+        }
 
     case 'listContent': {
             requireLegalMaint();

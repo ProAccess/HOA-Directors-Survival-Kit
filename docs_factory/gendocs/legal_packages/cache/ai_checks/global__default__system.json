@@ -1,0 +1,116 @@
+{
+    "run_id": "run_27070aad79e2464a",
+    "checked_at": "2026-05-11T22:15:21+00:00",
+    "jurisdiction": "global/default",
+    "level": "system",
+    "category": "fiduciary",
+    "topic_key": "",
+    "source_index": 0,
+    "record_count": 2,
+    "records": [
+        {
+            "record_id": "chk_bebecb4d0627279d5aeb",
+            "checked_at": "2026-05-11T22:15:15+00:00",
+            "jurisdiction": "global/default",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "fiduciary/standard_of_care",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/fiduciary/standard_of_care.snippet.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Community Associations Institute (CAI) best practices",
+                    "consulted_at": "2026-05-11T22:15:08+00:00",
+                    "change_effective_date": "2025-01-01"
+                },
+                {
+                    "citation": "General US nonprofit corporate governance principles",
+                    "consulted_at": "2026-05-11T22:15:08+00:00",
+                    "change_effective_date": "2025-01-01"
+                }
+            ],
+            "previous_text": "As a director, you are a fiduciary \u2014 legally obligated to exercise reasonable care, act in good faith, and serve the interests of all members. This means making informed decisions, avoiding conflicts of interest, and following your association's governing documents and applicable law. When in doubt on significant matters, consult a qualified professional.\n",
+            "recommended_text": "# Revised Snippet\n\nAs a director, you are a fiduciary \u2014 legally obligated to exercise reasonable care, act in good faith, and serve the interests of all members. This means making informed decisions, avoiding conflicts of interest, and following your association's governing documents and applicable law. Directors are encouraged to follow Community Associations Institute (CAI) best practices for governance and operations. When in doubt on significant matters, consult a qualified professional.\n\n---\n\n**Revision Notes:**\n- Added reference to CAI best practices as a recommended resource for directors\n- Positioned the reference after core legal obligations but before the consultation recommendation\n- Maintained professional tone and kept changes minimal\n- No effective date citation needed as this is a best practice recommendation rather than a legal requirement",
+            "accepted_text": "# Revised Snippet\n\nAs a director, you are a fiduciary \u2014 legally obligated to exercise reasonable care, act in good faith, and serve the interests of all members. This means making informed decisions, avoiding conflicts of interest, and following your association's governing documents and applicable law. Directors are encouraged to follow Community Associations Institute (CAI) best practices for governance and operations. When in doubt on significant matters, consult a qualified professional.\n\n---\n\n**Revision Notes:**\n- Added reference to CAI best practices as a recommended resource for directors\n- Positioned the reference after core legal obligations but before the consultation recommendation\n- Maintained professional tone and kept changes minimal\n- No effective date citation needed as this is a best practice recommendation rather than a legal requirement",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-11T22:15:15+00:00",
+            "provider": "anthropic",
+            "model": "claude-sonnet-4-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_f930656a3d8f04f8239a",
+            "checked_at": "2026-05-11T22:15:21+00:00",
+            "jurisdiction": "global/default",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "fiduciary/business_judgment",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/fiduciary/business_judgment.snippet.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Community Associations Institute (CAI) best practices",
+                    "consulted_at": "2026-05-11T22:15:08+00:00",
+                    "change_effective_date": "2025-01-01"
+                },
+                {
+                    "citation": "General US nonprofit corporate governance principles",
+                    "consulted_at": "2026-05-11T22:15:08+00:00",
+                    "change_effective_date": "2025-01-01"
+                }
+            ],
+            "previous_text": "Directors who make decisions in good faith, on an informed basis, and in what they reasonably believe to be the best interests of the association are generally protected from personal liability for those decisions, even if the decisions later prove unwise. This protection is commonly called the *business judgment rule*. It does not protect decisions made in bad faith, with a conflict of interest, without reasonable inquiry, or in violation of law or the governing documents.\n",
+            "recommended_text": "# Revised Snippet\n\nDirectors who make decisions in good faith, on an informed basis, and in what they reasonably believe to be the best interests of the association are generally protected from personal liability for those decisions, even if the decisions later prove unwise. This protection is commonly called the *business judgment rule*. It does not protect decisions made in bad faith, with a conflict of interest, without reasonable inquiry, or in violation of law or the governing documents. Directors are encouraged to follow Community Associations Institute (CAI) best practices, which provide guidance on informed decision-making and fiduciary responsibilities.\n\n---\n\n**Alternative Version (if more prominent integration is desired):**\n\nDirectors who make decisions in good faith, on an informed basis, and in what they reasonably believe to be the best interests of the association are generally protected from personal liability for those decisions, even if the decisions later prove unwise. This protection is commonly called the *business judgment rule*. To satisfy the \"informed basis\" requirement, directors should conduct reasonable inquiry into matters before the board, which may include consulting Community Associations Institute (CAI) best practices and other industry standards. The business judgment rule does not protect decisions made in bad faith, with a conflict of interest, without reasonable inquiry, or in violation of law or the governing documents.",
+            "accepted_text": "# Revised Snippet\n\nDirectors who make decisions in good faith, on an informed basis, and in what they reasonably believe to be the best interests of the association are generally protected from personal liability for those decisions, even if the decisions later prove unwise. This protection is commonly called the *business judgment rule*. It does not protect decisions made in bad faith, with a conflict of interest, without reasonable inquiry, or in violation of law or the governing documents. Directors are encouraged to follow Community Associations Institute (CAI) best practices, which provide guidance on informed decision-making and fiduciary responsibilities.\n\n---\n\n**Alternative Version (if more prominent integration is desired):**\n\nDirectors who make decisions in good faith, on an informed basis, and in what they reasonably believe to be the best interests of the association are generally protected from personal liability for those decisions, even if the decisions later prove unwise. This protection is commonly called the *business judgment rule*. To satisfy the \"informed basis\" requirement, directors should conduct reasonable inquiry into matters before the board, which may include consulting Community Associations Institute (CAI) best practices and other industry standards. The business judgment rule does not protect decisions made in bad faith, with a conflict of interest, without reasonable inquiry, or in violation of law or the governing documents.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-11T22:15:21+00:00",
+            "provider": "anthropic",
+            "model": "claude-sonnet-4-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        }
+    ]
+}

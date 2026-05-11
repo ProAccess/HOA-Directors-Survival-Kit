@@ -1,0 +1,84 @@
+version: "3.9"
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    container_name: hoa_web
+    depends_on:
+      - db
+    env_file:
+      - .env
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-4-20250514}
+      AI_PROMPT_VERSION: ${AI_PROMPT_VERSION:-1.0}
+      AI_SOFT_BUDGET_ALERT_USD: ${AI_SOFT_BUDGET_ALERT_USD:-5.0}
+      ANTHROPIC_API_BASE: ${ANTHROPIC_API_BASE:-https://api.anthropic.com/v1}
+      ANTHROPIC_TIMEOUT_SECS: ${ANTHROPIC_TIMEOUT_SECS:-30}
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html
+      - userfiles_data:/var/www/html/docs_factory/userfiles
+      - authorfiles_data:/var/www/html/docs_factory/authorfiles
+      - gendocs_data:/var/www/html/docs_factory/gendocs
+
+  db:
+    image: mysql:8.0
+    container_name: hoa_db
+    command: --default-authentication-plugin=mysql_native_password
+    env_file:
+      - .env
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database:/docker-entrypoint-initdb.d:ro
+
+  convert:
+    build:
+      context: .
+      dockerfile: Dockerfile.convert
+    container_name: hoa_convert
+    env_file:
+      - .env
+    volumes:
+      - ./:/var/www/html
+      - userfiles_data:/var/www/html/docs_factory/userfiles
+      - authorfiles_data:/var/www/html/docs_factory/authorfiles
+      - gendocs_data:/var/www/html/docs_factory/gendocs
+    profiles: [ "convert" ]
+
+  scheduler:
+    build:
+      context: .
+      dockerfile: Dockerfile.scheduler
+    container_name: hoa_scheduler
+    env_file:
+      - .env
+    depends_on:
+      - web
+    volumes:
+      - ./:/var/www/html
+      - authorfiles_data:/var/www/html/docs_factory/authorfiles
+      - gendocs_data:/var/www/html/docs_factory/gendocs
+    profiles: [ "scheduler" ]
+
+volumes:
+  db_data:
+  userfiles_data:
+  authorfiles_data:
+  gendocs_data:

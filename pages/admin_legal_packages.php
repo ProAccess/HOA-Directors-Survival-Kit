@@ -481,6 +481,24 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
 
             <!-- ====== SOURCES TAB ====== -->
             <div class="tab-pane fade" id="tab-sources" role="tabpanel">
+                <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between" style="gap:8px">
+                        <div>
+                            <strong>AI Phase 0 Status</strong>
+                            <small class="text-muted ml-2">Provider/model/config + connection test</small>
+                        </div>
+                        <div class="d-flex" style="gap:6px">
+                            <button class="btn btn-sm btn-outline-secondary" id="btnAIRefreshStatus">
+                                <i class="fa fa-sync"></i> Refresh Status
+                            </button>
+                            <button class="btn btn-sm btn-outline-primary" id="btnAITestConnection">
+                                <i class="fa fa-plug"></i> Test Connection
+                            </button>
+                        </div>
+                    </div>
+                    <div id="aiPhase0StatusWrap" class="text-muted mt-2" style="font-size:0.9em">Not loaded.</div>
+                </div>
+
                 <div class="d-flex flex-wrap align-items-end mb-3" style="gap:14px">
                     <div>
                         <label for="sourcesLayer" class="mb-1"><strong>Level:</strong></label>
@@ -626,6 +644,51 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
         </div>
     </div>
 
+    <!-- ============ AI CHECK REVIEW MODAL ============ -->
+    <div class="modal fade" id="checkReviewModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Review Suggested Update</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="crJurisdiction">
+                    <input type="hidden" id="crRecordId">
+                    <p class="mb-2"><strong>Topic:</strong> <span id="crTopicDisplay"></span></p>
+                    <div class="form-row">
+                        <div class="form-group col-md-4">
+                            <label><strong>Previous Text</strong></label>
+                            <textarea id="crPreviousText" class="form-control" rows="12" readonly></textarea>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label><strong>Recommended Text</strong></label>
+                            <textarea id="crRecommendedText" class="form-control" rows="12" readonly></textarea>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label><strong>Accepted Text</strong></label>
+                            <textarea id="crAcceptedText" class="form-control" rows="12"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group mb-0">
+                        <label><strong>Review Notes</strong> <small class="text-muted">(optional)</small></label>
+                        <textarea id="crDecisionNotes" class="form-control" rows="3" placeholder="Reason for acceptance, edits, rejection, or deferment…"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer d-flex justify-content-between flex-wrap" style="gap:8px">
+                    <div class="text-muted" style="font-size:0.85em">Accepted text may match the recommendation or include operator edits.</div>
+                    <div class="d-flex flex-wrap" style="gap:6px">
+                        <button class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button class="btn btn-outline-secondary" id="btnCRDefer">Defer</button>
+                        <button class="btn btn-outline-danger" id="btnCRReject">Reject</button>
+                        <button class="btn btn-outline-success" id="btnCRAccept">Accept</button>
+                        <button class="btn btn-success" id="btnCRAcceptEdits">Accept With Edits</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="../js/jquery-3.5.1.min.js"></script>
     <script src="../js/popper.min.js"></script>
     <script src="../js/bootstrap-4.4.1.js"></script>
@@ -668,6 +731,55 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
             return s ? escapeHtml(s) : '<span class="text-muted">—</span>';
         }
 
+        function _friendlyActionError(context, rawMessage = '') {
+            const msg = String(rawMessage || '').toLowerCase();
+            if (msg.includes('permission required') || msg.includes('permission denied') || msg.includes('403')) {
+                return 'You do not currently have access to perform this action.';
+            }
+            if (msg.includes('not authenticated') || msg.includes('401')) {
+                return 'Your session may have expired. Please sign in again.';
+            }
+            if (msg.includes('timeout') || msg.includes('network') || msg.includes('failed to fetch')) {
+                return 'The request timed out or could not reach the server. Please try again.';
+            }
+            switch (context) {
+                case 'review_status':
+                    return 'Unable to load review status right now.';
+                case 'coverage':
+                    return 'Unable to load coverage details right now.';
+                case 'sources_load':
+                    return 'Unable to load sources for this jurisdiction right now.';
+                case 'source_save':
+                    return 'Unable to save source changes right now.';
+                case 'source_stamp':
+                    return 'Unable to stamp source review right now.';
+                case 'check_run':
+                    return 'Unable to run source verification right now.';
+                case 'check_results':
+                    return 'Unable to load verification results right now.';
+                case 'check_dismiss':
+                    return 'Unable to dismiss this result right now.';
+                case 'check_review':
+                    return 'Unable to save your review decision right now.';
+                case 'author_stamp':
+                    return 'Unable to stamp author review right now.';
+                case 'attorney_stamp':
+                    return 'Unable to stamp attorney review right now.';
+                case 'cache_stats':
+                    return 'Unable to load cache status right now.';
+                case 'cache_clear':
+                    return 'Unable to clear cache right now.';
+                case 'audit_load':
+                    return 'Unable to load audit history right now.';
+                case 'create_jurisdiction':
+                    return 'Unable to create this jurisdiction right now.';
+                case 'apply_changes':
+                    return 'Unable to apply accepted changes to snippet files right now.';
+                default:
+                    return 'Something went wrong. Please try again.';
+            }
+        }
+
         // Size a <select> to fit its longest option text (bounded by min/max px).
         function autoSizeSelectByOptions(selectEl, minPx = 180, maxPx = 520, extraPx = 44) {
             if (!selectEl) return;
@@ -696,7 +808,7 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
                 populateJurisdictionDropdowns(data.rows);
             } catch (e) {
                 document.getElementById('reviewTableWrap').innerHTML =
-                    '<div class="alert alert-danger">Error loading review status: ' + escapeHtml(e.message) + '</div>';
+                    '<div class="alert alert-danger">' + escapeHtml(_friendlyActionError('review_status', e.message)) + '</div>';
             }
         }
 
@@ -773,7 +885,7 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
                 alert('Stamped Author Reviewed. New version: ' + r.version);
                 loadReviewStatus();
             } catch (e) {
-                alert('Error: ' + e.message);
+                alert(_friendlyActionError('author_stamp', e.message));
             }
         }
 
@@ -804,7 +916,7 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
                 $('#attorneyReviewModal').modal('hide');
                 alert('Stamped Attorney Reviewed in audit log.');
             } catch (e) {
-                alert('Error: ' + e.message);
+                alert(_friendlyActionError('attorney_stamp', e.message));
             }
         });
 
@@ -818,7 +930,7 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
                 coverageLoaded = true;
             } catch (e) {
                 document.getElementById('coverageWrap').innerHTML =
-                    '<div class="alert alert-danger">Error loading coverage: ' + escapeHtml(e.message) + '</div>';
+                    '<div class="alert alert-danger">' + escapeHtml(_friendlyActionError('coverage', e.message)) + '</div>';
             }
         }
 
@@ -936,6 +1048,123 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
         let _allJurisdictions = [];
         // Per-jurisdiction state: { rules, sources, openInDOM } keyed by jurisdiction
         let _srcAccordionState = {};
+        let _aiPhase0Loaded = false;
+        let _activeCheckReview = null;
+
+        function _isCheckRunning(jKey) {
+            return !!(_srcAccordionState[jKey] && _srcAccordionState[jKey].checkRunning);
+        }
+
+        function _isCheckRunningAll(jKey) {
+            return !!(
+                _srcAccordionState[jKey] &&
+                _srcAccordionState[jKey].checkRunning &&
+                _srcAccordionState[jKey].checkRunMode === 'all'
+            );
+        }
+
+        function _setCheckRunning(jKey, running, mode = 'all', sourceIndex = null) {
+            _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
+            _srcAccordionState[jKey].checkRunning = !!running;
+            _srcAccordionState[jKey].checkRunMode = running ? mode : '';
+            _srcAccordionState[jKey].checkRunSourceIndex = running ? sourceIndex : null;
+
+            const safeId = _safeId(jKey);
+            const headBtn = document.getElementById('verify-all-head-' + safeId);
+            const paneBtn = document.getElementById('verify-all-' + safeId);
+            const status = document.getElementById('verify-status-' + safeId);
+            const srcBtns = document.querySelectorAll('[data-verify-source-j="' + safeId + '"]');
+
+            const runAll = !!running && mode === 'all';
+            const runSource = !!running && mode === 'source';
+
+            const allLabel = runAll ? '<i class="fa fa-spinner fa-spin"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Sources';
+            if (headBtn) {
+                headBtn.disabled = runAll;
+                headBtn.innerHTML = allLabel;
+            }
+            if (paneBtn) {
+                paneBtn.disabled = runAll;
+                paneBtn.innerHTML = allLabel;
+            }
+            srcBtns.forEach(btn => {
+                const btnIndex = parseInt(btn.getAttribute('data-verify-source-i'), 10);
+                const thisSourceRunning = runSource && btnIndex === sourceIndex;
+                const disable = runAll || thisSourceRunning;
+                btn.disabled = disable;
+                btn.innerHTML = disable ? '<i class="fa fa-spinner fa-spin"></i> Running…' : '<i class="fa fa-robot"></i> Verify Source';
+            });
+            if (status) {
+                status.innerHTML = runAll ?
+                    '<span class="text-info"><i class="fa fa-spinner fa-spin"></i> Verification in progress…</span>' :
+                    '';
+            }
+        }
+
+        function renderAIPhase0Status(data) {
+            const wrap = document.getElementById('aiPhase0StatusWrap');
+            const configured = data.configured ?
+                '<span class="badge badge-success">Configured</span>' :
+                '<span class="badge badge-warning">Missing API key</span>';
+            wrap.innerHTML =
+                configured +
+                ' <strong class="ml-2">Provider:</strong> ' + escapeHtml(data.provider || '—') +
+                ' <strong class="ml-2">Model:</strong> ' + escapeHtml(data.model || '—') +
+                ' <strong class="ml-2">Prompt:</strong> ' + escapeHtml(data.prompt_version || '—') +
+                ' <strong class="ml-2">Soft budget:</strong> $' + escapeHtml(String(data.soft_budget_alert_usd ?? '—')) +
+                '<br><span class="text-muted">API base: ' + escapeHtml(data.api_base || '—') +
+                ' · timeout: ' + escapeHtml(String(data.timeout_secs ?? '—')) + 's' +
+                ' · schedule: ' + escapeHtml(data.default_schedule || '—') + '</span>';
+        }
+
+        function _friendlyAIError(context, rawMessage = '') {
+            const msg = String(rawMessage || '').toLowerCase();
+            if (msg.includes('permission required') || msg.includes('permission denied') || msg.includes('403')) {
+                return context === 'test' ?
+                    'You do not currently have access to run the connection test.' :
+                    'AI status is not available for this account.';
+            }
+            if (context === 'test') {
+                return 'Connection test failed. Please check API settings and network, then try again.';
+            }
+            return 'Unable to load AI status right now. Please try again.';
+        }
+
+        async function loadAIPhase0Status(force = false) {
+            if (_aiPhase0Loaded && !force) return;
+            const wrap = document.getElementById('aiPhase0StatusWrap');
+            wrap.textContent = 'Loading AI status...';
+            try {
+                const data = await call('getAIPhase0Status');
+                renderAIPhase0Status(data);
+                _aiPhase0Loaded = true;
+            } catch (e) {
+                wrap.innerHTML = '<span class="text-danger">' +
+                    escapeHtml(_friendlyAIError('status', e.message)) +
+                    '</span>';
+            }
+        }
+
+        async function testAIPhase0Connection() {
+            const wrap = document.getElementById('aiPhase0StatusWrap');
+            const prev = wrap.innerHTML;
+            wrap.textContent = 'Testing connection...';
+            try {
+                const data = await call('testAIPhase0Connection');
+                const statusBadge = data.ok ?
+                    '<span class="badge badge-success">Connection OK</span>' :
+                    '<span class="badge badge-danger">Connection failed</span>';
+                wrap.innerHTML =
+                    statusBadge +
+                    ' <strong class="ml-2">HTTP:</strong> ' + escapeHtml(String(data.http_status || 0)) +
+                    (data.request_id ? ' <strong class="ml-2">Request ID:</strong> ' + escapeHtml(data.request_id) : '') +
+                    (data.error ? '<br><span class="text-danger">Connection test failed.</span>' : '');
+            } catch (e) {
+                wrap.innerHTML = prev + '<br><span class="text-danger">' +
+                    escapeHtml(_friendlyAIError('test', e.message)) +
+                    '</span>';
+            }
+        }
 
         function renderSourcesAccordion() {
             const wrap = document.getElementById('sourcesWrap');
@@ -953,6 +1182,7 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
             for (const j of visible) {
                 const safeId = 'lp-acc-' + j.replace(/[^a-z0-9]/gi, '-');
                 const isOpen = !!(_srcAccordionState[j] && _srcAccordionState[j].open);
+                const isRunningAll = _isCheckRunningAll(j);
                 h += '<div class="lp-accordion-item' + (isOpen ? ' open' : '') +
                     '" id="' + safeId + '" data-jurisdiction="' + escapeHtml(j) + '">' +
                     '<div class="lp-accordion-head" onclick="_toggleJurisdiction(\'' + j + '\')">' +
@@ -962,9 +1192,11 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
                     '<span class="juris-meta" id="' + safeId + '-meta"></span>' +
                     '</div>' +
                     '<div onclick="event.stopPropagation()">' +
-                    '<button class="btn btn-sm btn-outline-info" disabled ' +
-                    'title="AI source verification — coming soon">' +
-                    '<i class="fa fa-robot"></i> Verify All Sources</button>' +
+                    '<button class="btn btn-sm btn-outline-info" ' +
+                    'id="verify-all-head-' + safeId + '" ' + (isRunningAll ? 'disabled ' : '') +
+                    'title="Run a verification pass for this jurisdiction" ' +
+                    'onclick="_runJurisdictionCheck(\'' + j + '\')">' +
+                    (isRunningAll ? '<i class="fa fa-spinner fa-spin"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Sources') + '</button>' +
                     '</div>' +
                     '</div>' +
                     '<div class="lp-accordion-body" id="' + safeId + '-body">' +
@@ -1014,11 +1246,11 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
                         notes: '',
                         last_verified: '',
                         last_change_check: ''
-                    }, s)) :
-                    [];
+                    }, s)) : [];
                 _renderJurisdictionBody(jKey);
+                await _loadCheckResults(jKey, false);
             } catch (e) {
-                body.innerHTML = '<div class="alert alert-danger">Error: ' + escapeHtml(e.message) + '</div>';
+                body.innerHTML = '<div class="alert alert-danger">' + escapeHtml(_friendlyActionError('sources_load', e.message)) + '</div>';
             }
         }
 
@@ -1030,6 +1262,10 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
             const state = _srcAccordionState[jKey] || {};
             const rules = state.rules || {};
             const sources = state.sources || [];
+            const isRunning = _isCheckRunning(jKey);
+            const runMode = state.checkRunMode || '';
+            const runSourceIndex = state.checkRunSourceIndex;
+            const isRunningAll = isRunning && runMode === 'all';
             if (!body) return;
 
             if (meta) {
@@ -1054,6 +1290,30 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
             if (rules.notes) h += '<p class="mb-0">' + escapeHtml(rules.notes) + '</p>';
             h += '</div>';
 
+            const checkRun = state.checkRun || null;
+            const checkedAt = checkRun ? (checkRun.checked_at || '') : '';
+            const pendingCount = checkRun && Array.isArray(checkRun.records) ?
+                checkRun.records.filter(r => (r.decision || '') === 'deferred').length :
+                0;
+            const totalCount = checkRun && Array.isArray(checkRun.records) ? checkRun.records.length : 0;
+
+            h += '<div class="border rounded p-2 mb-2" style="background:#f8f9fb">' +
+                '<div class="d-flex flex-wrap align-items-center justify-content-between" style="gap:8px">' +
+                '<div style="font-size:0.9em">' +
+                '<strong>Verification:</strong> ' +
+                (checkedAt ? ('last run ' + escapeHtml(checkedAt)) : 'no run yet') +
+                (totalCount ? (' &middot; ' + pendingCount + ' pending of ' + totalCount) : '') +
+                '</div>' +
+                '<div class="d-flex" style="gap:6px">' +
+                '<button class="btn btn-sm btn-outline-info" id="verify-all-' + safeId + '" ' + (isRunningAll ? 'disabled ' : '') + 'onclick="_runJurisdictionCheck(\'' + jKey + '\')">' +
+                (isRunningAll ? '<i class="fa fa-spinner fa-spin"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Sources') + '</button>' +
+                '<button class="btn btn-sm btn-outline-secondary" onclick="_toggleCheckPanel(\'' + jKey + '\')">' +
+                '<i class="fa fa-list"></i> View Results</button>' +
+                '</div></div>' +
+                '<div id="verify-status-' + safeId + '" style="font-size:0.85em;margin-top:4px">' + (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin"></i> Verification in progress…</span>' : '') + '</div>' +
+                '<div id="check-panel-' + safeId + '" style="display:none;margin-top:8px"></div>' +
+                '</div>';
+
             h += '<div class="d-flex align-items-center mb-2" style="gap:8px">' +
                 '<h5 class="mb-0">Sources (' + sources.length + ')</h5>' +
                 '<button class="btn btn-sm btn-outline-success" onclick="_srcAddNew(\'' + jKey + '\')">' +
@@ -1067,6 +1327,8 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
             sources.forEach((s, i) => {
                 const st = staleness(s.last_verified);
                 const formId = 'src-' + safeId + '-' + i;
+                const thisSourceRunning = isRunning && runMode === 'source' && runSourceIndex === i;
+                const disableSourceButton = isRunningAll || thisSourceRunning;
                 h += '<div class="lp-source-card ' + st + '">' +
                     '<div id="' + formId + '-view">' +
                     '<div class="d-flex justify-content-between align-items-start">' +
@@ -1079,8 +1341,9 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
                 if (s.notes) h += ' &middot; ' + escapeHtml(s.notes);
                 h += '</div></div>' +
                     '<div class="ml-2 d-flex flex-wrap" style="gap:4px">' +
-                    '<button class="btn btn-sm btn-outline-info" disabled title="AI source verification — coming soon">' +
-                    '<i class="fa fa-robot"></i> Verify Source</button>' +
+                    '<button class="btn btn-sm btn-outline-info" data-verify-source-j="' + safeId + '" data-verify-source-i="' + i + '" ' + (disableSourceButton ? 'disabled ' : '') + 'title="Run a verification pass focused on this source" ' +
+                    'onclick="_runSourceCheck(\'' + jKey + '\',' + i + ')">' +
+                    (disableSourceButton ? '<i class="fa fa-spinner fa-spin"></i> Running…' : '<i class="fa fa-robot"></i> Verify Source') + '</button>' +
                     '<button class="btn btn-sm btn-outline-success" title="Mark as verified today" ' +
                     'onclick="_srcMarkVerified(\'' + jKey + '\',' + i + ')"><i class="fa fa-check"></i> Verified now</button>' +
                     '<button class="btn btn-sm btn-outline-primary" title="Edit this source" ' +
@@ -1237,7 +1500,7 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
                 });
                 await _loadJurisdictionSources(jKey);
             } catch (e) {
-                alert('Error: ' + e.message);
+                alert(_friendlyActionError('source_stamp', e.message));
             }
         }
 
@@ -1256,7 +1519,478 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
                 state.sources = Array.isArray(updated.rules.sources) ? updated.rules.sources : state.sources;
                 _renderJurisdictionBody(jKey);
             } catch (e) {
-                alert('Error saving sources: ' + e.message);
+                alert(_friendlyActionError('source_save', e.message));
+            }
+        }
+
+        function _renderCheckPanelContent(jKey) {
+            const safeId = _safeId(jKey);
+            const panel = document.getElementById('check-panel-' + safeId);
+            if (!panel) return;
+            const state = _srcAccordionState[jKey] || {};
+            const run = state.checkRun || null;
+            if (!run || !Array.isArray(run.records) || run.records.length === 0) {
+                panel.innerHTML = '<div class="text-muted" style="font-size:0.9em">No verification results yet.</div>';
+                return;
+            }
+
+            const filterVal = state.checkFilter || '';
+            const panelRecords = Array.isArray(state.checkPanelRecords) ? state.checkPanelRecords : run.records;
+            const records = panelRecords.slice(0, 100);
+
+            // Dashboard summary with statistics
+            let h = '<div class="border rounded p-2 mb-2" style="background:#f9f9f9;font-size:0.85em">' +
+                '<div class="font-weight-bold mb-2">Summary</div>' +
+                '<div class="d-flex flex-wrap" style="gap:16px">' +
+                '<div><strong>Total:</strong> ' + (run.records ? run.records.length : 0) + '</div>' +
+                '<div><strong>Deferred:</strong> <span id="stat-deferred-' + safeId + '">—</span></div>' +
+                '<div><strong>Accepted:</strong> <span id="stat-accepted-' + safeId + '">—</span></div>' +
+                '<div><strong>Accepted w/ edits:</strong> <span id="stat-edited-' + safeId + '">—</span></div>' +
+                '<div><strong>Rejected:</strong> <span id="stat-rejected-' + safeId + '">—</span></div>' +
+                '</div>' +
+                '<div style="margin-top:6px;border-top:1px solid #ddd;padding-top:6px">' +
+                '<div><strong>Auto-applicable (conf ≥ 0.7, delta ≤ 150 chars):</strong> <span id="stat-auto-' + safeId + '">Loading…</span></div>' +
+                '</div>' +
+                '<div style="margin-top:6px;border-top:1px solid #ddd;padding-top:6px">' +
+                '<button class="btn btn-sm btn-primary" id="btn-apply-' + safeId + '" onclick="_applyAcceptedDecisions(\'' + jKey + '\')">' +
+                '<i class="fa fa-check-double"></i> Apply Accepted Changes to Snippets</button>' +
+                ' <span class="text-muted" style="font-size:0.8em">Writes accepted text back to .snippet.md / .section.md files</span>' +
+                '</div>' +
+                '</div>';
+
+            // Filter + Batch controls
+            h += '<div class="d-flex flex-wrap align-items-center justify-content-between mb-2" style="gap:8px">' +
+                '<div class="text-muted" style="font-size:0.85em">Showing ' + records.length + ' result(s)</div>' +
+                '<div class="d-flex align-items-center" style="gap:6px">' +
+                '<label class="mb-0" for="check-filter-' + safeId + '" style="font-size:0.85em">Decision:</label>' +
+                '<select id="check-filter-' + safeId + '" class="form-control form-control-sm" style="width:160px" onchange="_setCheckFilter(\'' + jKey + '\', this.value)">' +
+                '<option value=""' + (filterVal === '' ? ' selected' : '') + '>All</option>' +
+                '<option value="deferred"' + (filterVal === 'deferred' ? ' selected' : '') + '>Deferred</option>' +
+                '<option value="accepted"' + (filterVal === 'accepted' ? ' selected' : '') + '>Accepted</option>' +
+                '<option value="accepted_with_edits"' + (filterVal === 'accepted_with_edits' ? ' selected' : '') + '>Accepted w/ edits</option>' +
+                '<option value="rejected"' + (filterVal === 'rejected' ? ' selected' : '') + '>Rejected</option>' +
+                '</select>' +
+                '</div>' +
+                '</div>';
+
+            // Bulk action buttons
+            h += '<div class="d-flex flex-wrap mb-2" style="gap:6px">' +
+                '<label style="font-size:0.85em;margin-right:12px"><input type="checkbox" id="check-select-all-' + safeId + '" onchange="_toggleSelectAll(\'' + jKey + '\')" /> Select all in view</label>' +
+                '<button class="btn btn-sm btn-outline-secondary" onclick="_bulkUpdateDecision(\'' + jKey + '\', \'deferred\')">Defer Selected</button>' +
+                '<button class="btn btn-sm btn-outline-danger" onclick="_bulkUpdateDecision(\'' + jKey + '\', \'rejected\')">Reject Selected</button>' +
+                '<button class="btn btn-sm btn-outline-success" onclick="_bulkUpdateDecision(\'' + jKey + '\', \'accepted\')">Accept Selected</button>' +
+                '<button class="btn btn-sm btn-success" onclick="_bulkUpdateDecision(\'' + jKey + '\', \'accepted_with_edits\')">Accept w/ Edits</button>' +
+                '</div>';
+
+            // Auto-apply rules panel
+            h += '<div class="border rounded p-2 mb-2" style="background:#f0f8ff">' +
+                '<div class="font-weight-bold mb-1">Auto-apply Rules</div>' +
+                '<div class="d-flex flex-wrap align-items-center" style="gap:12px;font-size:0.9em">' +
+                '<div>' +
+                '<label>Min confidence: <input type="number" id="auto-conf-' + safeId + '" class="form-control-sm" style="width:80px" min="0" max="1" step="0.05" value="0.7" /></label>' +
+                '</div>' +
+                '<div>' +
+                '<label>Max change size: <input type="number" id="auto-delta-' + safeId + '" class="form-control-sm" style="width:100px" min="0" max="500" step="10" value="150" /> chars</label>' +
+                '</div>' +
+                '<button class="btn btn-sm btn-primary" onclick="_autoApplyMatching(\'' + jKey + '\', \'' + safeId + '\')">Auto-apply matching records</button>' +
+                '</div>' +
+                '</div>';
+
+            h += '<div class="table-responsive"><table class="table table-sm table-bordered mb-0" style="font-size:0.88em">' +
+                '<thead class="thead-light"><tr>' +
+                '<th style="width:40px"><input type="checkbox" class="check-select-row" data-safeId="' + safeId + '" /></th>' +
+                '<th>Topic</th><th>Type</th><th>Recommendation</th><th>Decision</th><th>Confidence</th><th>Checked</th><th>Action</th>' +
+                '</tr></thead><tbody>';
+            for (const r of records) {
+                const topic = (r.entity && r.entity.topic_key) ? r.entity.topic_key : '';
+                const typ = (r.entity && r.entity.type) ? r.entity.type : '';
+                const dec = r.decision || '';
+                const changed = (r.previous_text || '') !== (r.recommended_text || '');
+                const changeBadge = changed ?
+                    '<span class="badge badge-warning">Changed</span>' :
+                    '<span class="badge badge-secondary">Unchanged</span>';
+                const recordId = r.record_id || '';
+                h += '<tr data-record-id="' + escapeHtml(recordId) + '">' +
+                    '<td><input type="checkbox" class="check-row-cb" data-record-id="' + escapeHtml(recordId) + '" /></td>' +
+                    '<td><code>' + escapeHtml(topic) + '</code></td>' +
+                    '<td>' + escapeHtml(typ) + '</td>' +
+                    '<td>' + changeBadge + '</td>' +
+                    '<td>' + escapeHtml(dec) + '</td>' +
+                    '<td>' + escapeHtml(String(r.confidence ?? '')) + '</td>' +
+                    '<td>' + escapeHtml(r.checked_at || '') + '</td>' +
+                    '<td>';
+                h += '<button class="btn btn-sm btn-outline-primary mr-1" ' +
+                    'onclick="_openCheckReview(\'' + jKey + '\',\'' + recordId + '\')">Review</button>';
+                if (dec === 'deferred') {
+                    h += '<button class="btn btn-sm btn-outline-secondary" ' +
+                        'onclick="_dismissCheckRecord(\'' + jKey + '\',\'' + recordId + '\')">Dismiss</button>';
+                }
+                h += '</td></tr>';
+            }
+            h += '</tbody></table></div>';
+            panel.innerHTML = h;
+
+            // Load and display statistics
+            _loadAndDisplayCheckStatistics(jKey, safeId);
+
+            // Wire up select-all checkbox
+            const selectAllCb = document.getElementById('check-select-all-' + safeId);
+            if (selectAllCb) {
+                selectAllCb.addEventListener('change', function() {
+                    const checks = panel.querySelectorAll('.check-row-cb');
+                    checks.forEach(cb => cb.checked = selectAllCb.checked);
+                });
+            }
+
+            // Wire up individual checkboxes to update select-all state
+            panel.querySelectorAll('.check-row-cb').forEach(cb => {
+                cb.addEventListener('change', function() {
+                    const all = panel.querySelectorAll('.check-row-cb').length;
+                    const checked = panel.querySelectorAll('.check-row-cb:checked').length;
+                    if (selectAllCb) {
+                        selectAllCb.checked = (all > 0 && checked === all);
+                        selectAllCb.indeterminate = (checked > 0 && checked < all);
+                    }
+                });
+            });
+        }
+
+        function _loadAndDisplayCheckStatistics(jKey, safeId) {
+            const layer = document.getElementById('sourcesLayer').value;
+            call('getCheckStatistics', {
+                jurisdiction: jKey,
+                layer
+            }).then(data => {
+                if (!data.statistics) return;
+                const stats = data.statistics;
+                const byDec = stats.by_decision || {};
+                document.getElementById('stat-deferred-' + safeId).textContent = (byDec['deferred'] || 0);
+                document.getElementById('stat-accepted-' + safeId).textContent = (byDec['accepted'] || 0);
+                document.getElementById('stat-edited-' + safeId).textContent = (byDec['accepted_with_edits'] || 0);
+                document.getElementById('stat-rejected-' + safeId).textContent = (byDec['rejected'] || 0);
+                document.getElementById('stat-auto-' + safeId).textContent = (stats.auto_applicable_count || 0) + ' record(s)';
+            }).catch(e => {
+                // Silent fail for stats
+            });
+        }
+
+        function _toggleSelectAll(jKey) {
+            // This is wired via the HTML event handler
+        }
+
+        async function _bulkUpdateDecision(jKey, decision) {
+            const safeId = _safeId(jKey);
+            const panel = document.getElementById('check-panel-' + safeId);
+            if (!panel) return;
+
+            const checkboxes = panel.querySelectorAll('.check-row-cb:checked');
+            if (checkboxes.length === 0) {
+                alert('No records selected.');
+                return;
+            }
+
+            const recordIds = Array.from(checkboxes).map(cb => cb.getAttribute('data-record-id')).filter(Boolean);
+            const layer = document.getElementById('sourcesLayer').value;
+
+            if (!confirm('Apply "' + decision + '" decision to ' + recordIds.length + ' selected record(s)?')) {
+                return;
+            }
+
+            try {
+                await call('bulkUpdateCheckResultDecisions', {
+                    jurisdiction: jKey,
+                    layer,
+                    decision,
+                    record_ids: recordIds
+                });
+                await _loadCheckResults(jKey, true);
+            } catch (e) {
+                alert(_friendlyActionError('check_review', e.message));
+            }
+        }
+
+        async function _autoApplyMatching(jKey, safeId) {
+            const state = _srcAccordionState[jKey] || {};
+            const run = state.checkRun || {};
+            const allRecords = run.records || [];
+
+            // Get thresholds from UI
+            const confInput = document.getElementById('auto-conf-' + safeId);
+            const deltaInput = document.getElementById('auto-delta-' + safeId);
+            const minConf = parseFloat(confInput.value) || 0.7;
+            const maxDelta = parseInt(deltaInput.value) || 150;
+
+            // Find eligible records: deferred, meets confidence, change size within limit
+            const eligible = [];
+            for (const r of allRecords) {
+                if ((r.decision || '') !== 'deferred') continue;
+                if ((r.confidence || 0) < minConf) continue;
+
+                const prevLen = ((r.previous_text || '') || '').length;
+                const recLen = ((r.recommended_text || '') || '').length;
+                const delta = Math.abs(recLen - prevLen);
+
+                if (delta <= maxDelta) {
+                    eligible.push(r.record_id);
+                }
+            }
+
+            if (eligible.length === 0) {
+                alert('No records match the auto-apply criteria (confidence ≥ ' + minConf + ', delta ≤ ' + maxDelta + ' chars).');
+                return;
+            }
+
+            if (!confirm('Auto-apply "accepted" decision to ' + eligible.length + ' matching record(s)?\n\nCriteria:\n- Decision: deferred\n- Confidence ≥ ' + minConf + '\n- Change size ≤ ' + maxDelta + ' chars')) {
+                return;
+            }
+
+            const layer = document.getElementById('sourcesLayer').value;
+            try {
+                await call('bulkUpdateCheckResultDecisions', {
+                    jurisdiction: jKey,
+                    layer,
+                    decision: 'accepted',
+                    record_ids: eligible
+                });
+                alert('Applied "accepted" decision to ' + eligible.length + ' record(s).');
+                await _loadCheckResults(jKey, true);
+            } catch (e) {
+                alert(_friendlyActionError('check_review', e.message));
+            }
+        }
+
+        async function _applyAcceptedDecisions(jKey) {
+            const layer = document.getElementById('sourcesLayer').value;
+
+            // Dry run first to show preview
+            let preview;
+            try {
+                preview = await call('applyAcceptedDecisions', {
+                    jurisdiction: jKey,
+                    layer,
+                    dry_run: true,
+                });
+            } catch (e) {
+                alert(_friendlyActionError('apply_changes', e.message));
+                return;
+            }
+
+            if (preview.applied_count === 0) {
+                const skippedMsg = preview.skipped_count > 0 ?
+                    '\n\n' + preview.skipped_count + ' record(s) skipped: ' +
+                    preview.skipped.map(s => s.topic_key + ' — ' + s.reason).join('; ') :
+                    '';
+                alert('No accepted records are ready to apply.' + skippedMsg);
+                return;
+            }
+
+            // Build confirmation with file list and delta summary
+            let msg = 'Apply accepted text to ' + preview.applied_count + ' file(s)?\n\n';
+            for (const f of preview.applied) {
+                const delta = f.delta >= 0 ? ('+' + f.delta) : String(f.delta);
+                msg += '• ' + f.topic_key + ' (' + f.type + ')  [' + delta + ' chars]\n';
+            }
+            if (preview.skipped_count > 0) {
+                msg += '\n' + preview.skipped_count + ' record(s) will be skipped (already current or missing text).';
+            }
+            msg += '\n\nThis will overwrite the source files on disk and bump the version in rules.json.';
+
+            if (!confirm(msg)) return;
+
+            // Real apply
+            try {
+                const result = await call('applyAcceptedDecisions', {
+                    jurisdiction: jKey,
+                    layer,
+                    dry_run: false,
+                });
+
+                let summary = result.applied_count + ' file(s) updated.';
+                if (result.skipped_count) summary += '  ' + result.skipped_count + ' skipped.';
+                if (result.error_count) summary += '  ⚠ ' + result.error_count + ' error(s).';
+                if (result.errors && result.errors.length) {
+                    summary += '\n\nErrors:\n' + result.errors.map(e => e.topic_key + ': ' + e.reason).join('\n');
+                }
+
+                alert(summary);
+                // Reload check results and jurisdiction body to reflect version bump
+                await _loadCheckResults(jKey, true);
+                await _loadJurisdiction(jKey);
+            } catch (e) {
+                alert(_friendlyActionError('apply_changes', e.message));
+            }
+        }
+
+        function _findCheckRecord(jKey, recordId) {
+            const state = _srcAccordionState[jKey] || {};
+            const runRecords = Array.isArray(state.checkRun && state.checkRun.records) ? state.checkRun.records : [];
+            return runRecords.find(r => (r.record_id || '') === recordId) || null;
+        }
+
+        function _openCheckReview(jKey, recordId) {
+            const record = _findCheckRecord(jKey, recordId);
+            if (!record) {
+                alert('Unable to load that result for review.');
+                return;
+            }
+            _activeCheckReview = {
+                jurisdiction: jKey,
+                recordId,
+            };
+
+            document.getElementById('crJurisdiction').value = jKey;
+            document.getElementById('crRecordId').value = recordId;
+            document.getElementById('crTopicDisplay').textContent =
+                ((record.entity && record.entity.topic_key) ? record.entity.topic_key : '') +
+                ((record.entity && record.entity.type) ? ' (' + record.entity.type + ')' : '');
+            document.getElementById('crPreviousText').value = record.previous_text || '';
+            document.getElementById('crRecommendedText').value = record.recommended_text || '';
+            document.getElementById('crAcceptedText').value = record.accepted_text || record.recommended_text || '';
+            document.getElementById('crDecisionNotes').value = record.decision_notes || '';
+            $('#checkReviewModal').modal('show');
+        }
+
+        async function _saveCheckReview(decision) {
+            if (!_activeCheckReview) return;
+            const jKey = document.getElementById('crJurisdiction').value;
+            const recordId = document.getElementById('crRecordId').value;
+            const layer = document.getElementById('sourcesLayer').value;
+            const acceptedText = document.getElementById('crAcceptedText').value;
+            const decisionNotes = document.getElementById('crDecisionNotes').value;
+
+            if ((decision === 'accepted' || decision === 'accepted_with_edits') && !acceptedText.trim()) {
+                alert('Accepted text is required for accepted decisions.');
+                return;
+            }
+
+            try {
+                await call('updateCheckResultDecision', {
+                    jurisdiction: jKey,
+                    layer,
+                    record_id: recordId,
+                    decision,
+                    accepted_text: acceptedText,
+                    decision_notes: decisionNotes,
+                });
+                $('#checkReviewModal').modal('hide');
+                await _loadCheckResults(jKey, true);
+            } catch (e) {
+                alert(_friendlyActionError('check_review', e.message));
+            }
+        }
+
+        function _toggleCheckPanel(jKey) {
+            const safeId = _safeId(jKey);
+            const panel = document.getElementById('check-panel-' + safeId);
+            if (!panel) return;
+            const show = panel.style.display === 'none';
+            panel.style.display = show ? 'block' : 'none';
+            if (show) _refreshCheckPanel(jKey);
+        }
+
+        async function _refreshCheckPanel(jKey) {
+            const layer = document.getElementById('sourcesLayer').value;
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            const decision = state.checkFilter || '';
+            try {
+                const data = await call('getCheckResults', {
+                    jurisdiction: jKey,
+                    layer,
+                    decision,
+                    limit: 200
+                });
+                state.checkPanelRecords = data.records || [];
+                _renderCheckPanelContent(jKey);
+            } catch (e) {
+                alert(_friendlyActionError('check_results', e.message));
+            }
+        }
+
+        function _setCheckFilter(jKey, value) {
+            _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
+            _srcAccordionState[jKey].checkFilter = value || '';
+            _refreshCheckPanel(jKey);
+        }
+
+        async function _loadCheckResults(jKey, openPanel = false) {
+            const layer = document.getElementById('sourcesLayer').value;
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            try {
+                const data = await call('getCheckResults', {
+                    jurisdiction: jKey,
+                    layer,
+                    limit: 200
+                });
+                state.checkRun = data.exists ? data : {
+                    exists: false,
+                    run_id: '',
+                    checked_at: '',
+                    records: []
+                };
+                _renderJurisdictionBody(jKey);
+                if (openPanel) {
+                    const safeId = _safeId(jKey);
+                    const panel = document.getElementById('check-panel-' + safeId);
+                    if (panel) {
+                        panel.style.display = 'block';
+                        await _refreshCheckPanel(jKey);
+                    }
+                }
+            } catch (e) {
+                alert(_friendlyActionError('check_results', e.message));
+            }
+        }
+
+        async function _runJurisdictionCheck(jKey) {
+            if (_isCheckRunning(jKey)) return;
+            const layer = document.getElementById('sourcesLayer').value;
+            _setCheckRunning(jKey, true, 'all', null);
+            try {
+                const r = await call('runSourceValidityCheck', {
+                    jurisdiction: jKey,
+                    layer
+                });
+                alert('Verification run completed. Records: ' + (r.record_count || 0));
+                await _loadCheckResults(jKey, true);
+            } catch (e) {
+                alert(_friendlyActionError('check_run', e.message));
+            } finally {
+                _setCheckRunning(jKey, false);
+            }
+        }
+
+        async function _runSourceCheck(jKey, sourceIndex) {
+            if (_isCheckRunning(jKey)) return;
+            const layer = document.getElementById('sourcesLayer').value;
+            _setCheckRunning(jKey, true, 'source', sourceIndex);
+            try {
+                const r = await call('runSourceValidityCheck', {
+                    jurisdiction: jKey,
+                    layer,
+                    source_index: sourceIndex
+                });
+                alert('Verification run completed. Records: ' + (r.record_count || 0));
+                await _loadCheckResults(jKey, true);
+            } catch (e) {
+                alert(_friendlyActionError('check_run', e.message));
+            } finally {
+                _setCheckRunning(jKey, false);
+            }
+        }
+
+        async function _dismissCheckRecord(jKey, recordId) {
+            const layer = document.getElementById('sourcesLayer').value;
+            if (!recordId) return;
+            try {
+                await call('dismissCheckResult', {
+                    jurisdiction: jKey,
+                    layer,
+                    record_id: recordId,
+                    note: 'Dismissed by operator from Sources tab.'
+                });
+                await _loadCheckResults(jKey, true);
+            } catch (e) {
+                alert(_friendlyActionError('check_dismiss', e.message));
             }
         }
 
@@ -1268,6 +2002,12 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
             }
         });
         document.getElementById('sourcesFilter').addEventListener('input', renderSourcesAccordion);
+        document.getElementById('btnAIRefreshStatus').addEventListener('click', () => loadAIPhase0Status(true));
+        document.getElementById('btnAITestConnection').addEventListener('click', testAIPhase0Connection);
+        document.getElementById('btnCRAccept').addEventListener('click', () => _saveCheckReview('accepted'));
+        document.getElementById('btnCRAcceptEdits').addEventListener('click', () => _saveCheckReview('accepted_with_edits'));
+        document.getElementById('btnCRReject').addEventListener('click', () => _saveCheckReview('rejected'));
+        document.getElementById('btnCRDefer').addEventListener('click', () => _saveCheckReview('deferred'));
 
         // -- CACHE -----------------------------------------------------------------
         let cacheLoaded = false;
@@ -1284,7 +2024,7 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
                 cacheLoaded = true;
             } catch (e) {
                 document.getElementById('cacheStatsWrap').innerHTML =
-                    '<div class="alert alert-danger">Error: ' + escapeHtml(e.message) + '</div>';
+                    '<div class="alert alert-danger">' + escapeHtml(_friendlyActionError('cache_stats', e.message)) + '</div>';
             }
         }
 
@@ -1295,7 +2035,7 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
                 alert('Cleared ' + r.deleted_files + ' cache file(s).');
                 loadCacheStats();
             } catch (e) {
-                alert('Error: ' + e.message);
+                alert(_friendlyActionError('cache_clear', e.message));
             }
         });
 
@@ -1327,7 +2067,7 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
                 h += '</div><p class="text-muted mt-2">Showing ' + data.entries.length + ' entries.</p>';
                 wrap.innerHTML = h;
             } catch (e) {
-                wrap.innerHTML = '<div class="alert alert-danger">Error: ' + escapeHtml(e.message) + '</div>';
+                wrap.innerHTML = '<div class="alert alert-danger">' + escapeHtml(_friendlyActionError('audit_load', e.message)) + '</div>';
             }
         }
         document.getElementById('btnRefreshAudit').addEventListener('click', loadAudit);
@@ -1359,7 +2099,7 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
                 coverageLoaded = false;
                 loadReviewStatus();
             } catch (e) {
-                alert('Error: ' + e.message);
+                alert(_friendlyActionError('create_jurisdiction', e.message));
             }
         });
 
@@ -1369,6 +2109,7 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
             if (target === '#tab-coverage') loadCoverage();
             else if (target === '#tab-cache' && !cacheLoaded) loadCacheStats();
             else if (target === '#tab-audit') loadAudit();
+            else if (target === '#tab-sources') loadAIPhase0Status();
         });
 
         // Initial load

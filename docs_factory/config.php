@@ -1,4 +1,22 @@
 <?php
+
+// Load .env file for environment configuration (local development and Docker)
+// When moving to Docker: copy the same .env to the server (keep it outside git)
+
+if (file_exists(__DIR__ . '/../.env')) {
+    $lines = file(__DIR__ . '/../.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    foreach ($lines as $line) {
+        if (strpos(trim($line), '#') === 0) continue;  // Skip comments
+        if (strpos($line, '=') === false) continue;
+        [$key, $val] = explode('=', $line, 2);
+        $key = trim($key);
+        $val = trim($val);
+        if ($key && !getenv($key)) {
+            putenv("$key=$val");
+        }
+    }
+}
+
 // Site globals used to set up the site and provide security.
 $app_version = "1.0.0"; // Version of the site
 $debug = false;   // Detailed technical debugging (Developer Mode)
@@ -8,10 +26,25 @@ define('OUR_AUTHOR_ID', '1');  // Our own author ID for published templates
 $service_email = "service@proaccess.com"; // Service email
 $noreply_email = "no-reply@proaccess.com"; // No reply email
 $admin_email = "georgemarkle@icloud.com"; // Administrator's (super-user's) email.
+
+// -----------------------------------------------------------------------------
+// AI verification (Phase 0 foundation)
+// -----------------------------------------------------------------------------
+$ai_provider = "anthropic";
+$ai_model = getenv('ANTHROPIC_MODEL') ?: "claude-sonnet-4-5";
+$ai_prompt_version = getenv('AI_PROMPT_VERSION') ?: "1.0";
+$ai_soft_budget_alert_usd = (float)(getenv('AI_SOFT_BUDGET_ALERT_USD') ?: 5.0);
+$ai_default_schedule = "annual_jan_1";
+
+// Secrets must come from environment variables, not source-controlled files.
+$anthropic_api_key = (string)getenv('ANTHROPIC_API_KEY');  // Required for AI features; set via .env or platform secrets
+$anthropic_api_base = getenv('ANTHROPIC_API_BASE') ?: "https://api.anthropic.com/v1";
+$anthropic_timeout_secs = (int)(getenv('ANTHROPIC_TIMEOUT_SECS') ?: 30);
+
 $default_edu_org = "Community Associations Institute"; // Default educational organization
 $default_edu_org_abbrev = "CAI"; // Default educational organization abbreviation
 // Backward-compatible alias for legacy typo in variable name
-$default_edut_org_abbrev = $default_edu_org_abbrev;
+// $default_edut_org_abbrev = $default_edu_org_abbrev;
 
 $session_timeout = 2 * 60 * 60; // Logout timeout duration in seconds (2 hours)
 $timeout_duration = $session_timeout; // Legacy alias
