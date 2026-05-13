@@ -52,9 +52,9 @@ As a member of our Board of Directors you will operate in a complex and interest
 ## The business environment
 
 ![Stepping into the role of 'Director' means a whole new way of decision-making.](images-md/crossing-fiduciary-bridge.jpg){width=50% position=float-left adjust_frame_ht=-2}
-Historically, few HOA Board members have business management experience. This sometimes leads new directors to manage association affairs as they manage personal finances. However, the complexity of issues and fiduciary legal obligations require a fundamentally different approach.
+Historically, few HOA Board members have business management experience. This sometimes leads new directors to manage association business as they manage their personal affairs. However, the complexity of issues and fiduciary legal obligations require a fundamentally different approach.
 
-We're expected to follow accepted business practices and industry standards for community association management. Board members with business experience are invaluable. So is staying informed through {ifThen(valueExists(edu_org_abbrev), edu_org_abbrev, "HOA industry")} publications.
+You're already aware professionals and business and government leaders keep up with developments in their fields through journals, newsletters and conferences.  As HOA directors, we too are obligated to follow current, accepted practices and standards for community association management. We do so by through {ifThen(valueExists(edu_org_abbrev), edu_org_abbrev, "HOA industry")} publications and events.
 
 ## The legal environment
 

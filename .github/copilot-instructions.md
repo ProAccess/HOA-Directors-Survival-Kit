@@ -131,7 +131,7 @@ Before ANY code modification, agent MUST:
 **Memory Aid**: "P-Form loads All, All share Global, Unified Evaluation Symfony-first, Analysis ONLY in P-Form"
 
 ## System Overview
-This is a document management and publishing system for HOA (Homeowners Association) legal documents. The system combines a web-based Markdown editor with R/RMarkdown document processing to generate professional legal documents in multiple formats.
+This is a document management and publishing system for HOA (Homeowners Association) documents, which may include administrative, and legal information, accuracy of which is paramount. The system combines a web-based Markdown editor with R/RMarkdown document processing to generate professional documents in multiple formats.
 
 A user may operate in either of two modes: Normal-mode where most users will select from a menu of markdown templates to create and edit markdown documents customized from a profile they will create for their homeowners association, or Author-mode for HOA experts to create such templates using additional tools with advanced debugging features.
 
@@ -146,8 +146,7 @@ A user or author can select a desired activity by clicking on a tab in the top n
 An *author* can select from these activities:
 - **Create Profile**: Create or edit HOA profile for testing their templates to verify they can accommodate a spectrum of HOA types and sizes. The primary code for this is `profiler_form.php`.
 - **Create Template**: Create a new template from scratch or edit an existing template. The primary code for this is `edit.php` which contains a CodeMirror editor instance with GitHub Flavored Markdown mode, and a file browser implemented in JavaScript with Bootstrap modals.
-- **Test Publish**: Test a template using a selected profile with debugging tools. Author also completes a form with basic publication info and publishing options. The primary code for this is `publish.php` which provides format selection and invokes the R/RMarkdown processing pipeline with additional debugging features.
-- **Package & Publish**: Finalize a template and submit it to the template library.
+- **Test Publish**: Test a template using a selected profile with debugging tools. Author also completes a form with basic publication info and publishing options. The primary code for this is `publish.php` which provides format selection and invokes the R/RMarkdown processing pipeline with additional debugging features. After testing and debugging, authors can *package* their templates for submission to the template library. This involves providing metadata and submitting a template folder with all necessary files to the template library. The primary code for this is `publications.php` which handles template catalog management and submission.
 
 ## Dependencies & Runtime Environment
 - **PHP**: Requires PHP 8.2+ (enforced via composer platform check)
@@ -156,6 +155,16 @@ An *author* can select from these activities:
 - **Custom Namespace**: `HOAKit\` mapped to `/src/` directory
 - **Vue.js & Bootstrap**: Frontend framework for profile forms and UI components
 - **R/RMarkdown**: External document processing via system commands
+- **Pandoc**: External document conversion tool (set via `RSTUDIO_PANDOC` environment variable)
+- **CodeMirror**: Web-based code editor for Markdown editing
+- **MySQL**: Database for user authentication and template catalog
+- **librsvg**: For SVG to PDF conversion in RMarkdown processing
+- **qpdf**: For PDF linearization in RMarkdown processing
+- **ggplot2**: For rendering ggplot2 charts in RMarkdown documents
+- **Imagick**: For image processing in RMarkdown documents
+- **Ghostscript**: For PDF processing in RMarkdown documents
+- **js-yaml**: For YAML parsing in JavaScript
+- **tinytex**: For LaTeX processing in RMarkdown documents
 
 ## Architecture Components
 
@@ -163,10 +172,11 @@ An *author* can select from these activities:
 
 🏠 profiler_form.php (MAIN ENTRY POINT - 10,300+ lines) ├── 🔧 config.php (Global configuration) ├── ⚙️ generate.php (Document generation functions - SHARED SCOPE) ├── ✏️ edit.php (Editor functions - SHARED SCOPE) └── 📄 publish.php (Publishing functions - SHARED SCOPE)
 
-🌐 ALL JAVASCRIPT FUNCTIONS SHARE THE SAME GLOBAL WINDOW OBJECT 🚫 DUPLICATE FUNCTION NAMES WILL OVERWRITE EACH OTHER 🔄 DIALOG FUNCTIONS (showDialog, closeDialog) ARE DEFINED IN PROFILER_FORM.PHP
+🌐 ALL JAVASCRIPT FUNCTIONS SHARE THE SAME GLOBAL WINDOW OBJECT 🚫 DUPLICATE FUNCTION NAMES WILL OVERWRITE EACH OTHER 🔄 DIALOG FUNCTIONS (showDialog, closeDialog, showAlert) ARE DEFINED IN PROFILER_FORM.PHP
 
 ## Core Shared Functions (defined in profiler_form.php):
 - `showDialog()` - Creates all dialogs across the application
+- `showAlert()` - Creates alert dialogs across the application
 - `closeDialog()` - Removes dialogs and handles cleanup
 - `cleanupAllTemporaryFunctions()` - Cleans temporary dialog functions
 - `getFileList()` - File browser functionality
@@ -205,7 +215,7 @@ An *author* can select from these activities:
 
 ### Developer Mode (Within Author Mode)
 - **Enhanced Template Development**: Additional debugging and testing capabilities
-- **Template Variable Picker**: Interactive dialog showing available profile variables
+- **Template Expression Picker**: Interactive dialog showing available profile variables and functions for template expressions
 - **Test Profile Support**: Ability to test templates with different association profiles
 - **Expression Auto-completion**: Context-aware suggestions for template functions
 
@@ -258,7 +268,7 @@ $publish_config = [
 ```
 
 ### 4. Template System
-- Pre-built legal document templates in `/docs_factory/publications/`
+- Pre-built document templates in `/docs_factory/publications/`
 - Database-driven template catalog with author/rating metadata
 - Template instantiation creates user-specific document copies
 

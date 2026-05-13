@@ -423,7 +423,7 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
         <ul class="nav nav-tabs" id="lpTabs" role="tablist">
             <li class="nav-item">
                 <a class="nav-link active" data-toggle="tab" href="#tab-review" role="tab">
-                    <i class="fa fa-calendar-check"></i> Review Status
+                    <i class="fa fa-calendar-check"></i> Sources &amp; Review
                 </a>
             </li>
             <li class="nav-item">
@@ -468,6 +468,35 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
 
             <!-- ====== COVERAGE MATRIX TAB ====== -->
             <div class="tab-pane fade" id="tab-coverage" role="tabpanel">
+                <div class="d-flex flex-wrap align-items-end mb-3" style="gap:12px">
+                    <div>
+                        <label for="coverageMode" class="mb-1"><strong>View mode:</strong></label>
+                        <select id="coverageMode" class="form-control form-control-sm" style="width:180px">
+                            <option value="single" selected>Single jurisdiction</option>
+                            <option value="compare">Compare (up to 5)</option>
+                        </select>
+                    </div>
+                    <div id="coverageSingleWrap" style="min-width:260px;max-width:360px">
+                        <label for="coverageJurisdiction" class="mb-1"><strong>Jurisdiction:</strong></label>
+                        <select id="coverageJurisdiction" class="form-control form-control-sm" style="width:100%"></select>
+                    </div>
+                    <div id="coverageCompareWrap" style="min-width:260px;max-width:420px;display:none">
+                        <label for="coverageJurisdictions" class="mb-1"><strong>Compare jurisdictions:</strong></label>
+                        <select id="coverageJurisdictions" class="form-control form-control-sm" style="width:100%" multiple size="4"></select>
+                        <small class="text-muted">Tip: hold Cmd/Ctrl to select multiple (max 5).</small>
+                    </div>
+                    <div>
+                        <label for="coverageCategoryFilter" class="mb-1"><strong>Category:</strong></label>
+                        <select id="coverageCategoryFilter" class="form-control form-control-sm" style="width:170px">
+                            <option value="">All categories</option>
+                        </select>
+                    </div>
+                    <div style="min-width:220px;max-width:320px;flex:1">
+                        <label for="coverageTopicFilter" class="mb-1"><strong>Topic filter:</strong></label>
+                        <input id="coverageTopicFilter" class="form-control form-control-sm" placeholder="e.g. fiduciary, notice, disclosure">
+                    </div>
+                </div>
+                <div id="coverageSummary" class="d-flex flex-wrap mb-3" style="gap:10px"></div>
                 <div class="text-muted lp-legend">
                     Each cell shows what's available for a topic in a jurisdiction:
                     <span class="lp-legend-item"><span class="lp-cell snippet-system"></span><span>system snippet</span></span>
@@ -800,9 +829,13 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
         }
 
         // -- ANNUAL REVIEW BANNER + TABLE -----------------------------------------
+        let _reviewRows = [];
+        let _coverageData = null;
+
         async function loadReviewStatus() {
             try {
                 const data = await call('getReviewStatus');
+                _reviewRows = data.rows || [];
                 renderReviewBanner(data.rows);
                 renderReviewTable(data.rows);
                 populateJurisdictionDropdowns(data.rows);
@@ -843,11 +876,51 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
                     '<p class="text-muted">No jurisdictions found.</p>';
                 return;
             }
+
+            function rowTooltip(r) {
+                const layerText = r.layer === 'system' ?
+                    'System layer (kit-wide baseline).' :
+                    'Author layer (your overrides on top of system baseline).';
+
+                const dayText = r.days_until_due === null ?
+                    'Next review date not set.' :
+                    (r.days_until_due < 0 ?
+                        'Overdue by ' + Math.abs(r.days_until_due) + ' day(s).' :
+                        'Due in ' + r.days_until_due + ' day(s).');
+
+                let statusText = '';
+                switch (r.status) {
+                    case 'overdue':
+                        statusText = 'Status: Overdue. Immediate legal source review is recommended.';
+                        break;
+                    case 'due_soon':
+                        statusText = 'Status: Due soon (within 30 days). Plan source review now.';
+                        break;
+                    case 'upcoming':
+                        statusText = 'Status: Upcoming review window (31-90 days).';
+                        break;
+                    case 'current':
+                        statusText = 'Status: Current. No immediate review required.';
+                        break;
+                    default:
+                        statusText = 'Status: Unknown. Check rules.json review dates.';
+                }
+
+                return [
+                    r.jurisdiction_label + ' (' + r.jurisdiction + ')',
+                    layerText,
+                    'Version ' + (r.version || 'n/a') + '.',
+                    dayText,
+                    statusText,
+                    'Sources registered: ' + (r.source_count ?? 0) + '.'
+                ].join(' ');
+            }
+
             let h = '<table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
                 '<th>Jurisdiction</th><th>Layer</th><th>Version</th><th>Last verified</th>' +
                 '<th>Next review</th><th>Days</th><th>Status</th><th>Sources</th><th></th></tr></thead><tbody>';
             for (const r of rows) {
-                h += '<tr>' +
+                h += '<tr title="' + escapeHtml(rowTooltip(r)) + '">' +
                     '<td><strong>' + escapeHtml(r.jurisdiction_label) + '</strong> ' +
                     '<small class="text-muted">' + escapeHtml(r.jurisdiction) + '</small></td>' +
                     '<td>' + escapeHtml(r.layer) + '</td>' +
@@ -868,10 +941,33 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
                     'onclick="openAttorneyReview(\'' + r.jurisdiction + '\',\'' + r.layer +
                     '\',\'' + escapeHtml(r.jurisdiction_label).replace(/'/g, "\\'") + '\')">' +
                     '<i class="fa fa-gavel"></i> Stamp Attorney Reviewed</button>' +
+                    '<button class="btn btn-sm btn-outline-info ml-1" ' +
+                    'title="Open this jurisdiction in Sources for source maintenance and verification." ' +
+                    'onclick="openJurisdictionInSources(\'' + r.jurisdiction + '\')">' +
+                    '<i class="fa fa-link"></i> Manage in Sources</button>' +
                     '</td></tr>';
             }
             h += '</tbody></table>';
             document.getElementById('reviewTableWrap').innerHTML = h;
+        }
+
+        function openJurisdictionInSources(jKey) {
+            const sourcesTabLink = document.querySelector('#lpTabs a[href="#tab-sources"]');
+            if (sourcesTabLink) {
+                $(sourcesTabLink).tab('show');
+            }
+            setTimeout(() => {
+                document.getElementById('sourcesFilter').value = jKey;
+                renderSourcesAccordion();
+                _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
+                _srcAccordionState[jKey].open = true;
+                _loadJurisdictionSources(jKey);
+                const acc = document.getElementById(_safeId(jKey));
+                if (acc) acc.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }, 80);
         }
 
         async function markVerified(jKey, layer) {
@@ -926,7 +1022,9 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
             if (coverageLoaded) return;
             try {
                 const data = await call('getCoverageMatrix');
-                renderCoverage(data);
+                _coverageData = data;
+                initCoverageControls(data);
+                refreshCoverageView();
                 coverageLoaded = true;
             } catch (e) {
                 document.getElementById('coverageWrap').innerHTML =
@@ -934,10 +1032,142 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
             }
         }
 
+        function _preferredCoverageJurisdiction(jurisdictions) {
+            const validKeys = new Set((jurisdictions || []).map(j => j.key));
+
+            const fromSourcesFilter = (document.getElementById('sourcesFilter')?.value || '').trim();
+            if (fromSourcesFilter && validKeys.has(fromSourcesFilter)) return fromSourcesFilter;
+
+            // Prefer first non-default jurisdiction as a practical "current" working context.
+            const firstSpecific = (jurisdictions || []).find(j => j.key !== 'us/default' && j.key !== 'global/default');
+            if (firstSpecific) return firstSpecific.key;
+
+            return (jurisdictions && jurisdictions.length) ? jurisdictions[0].key : '';
+        }
+
+        function initCoverageControls({
+            jurisdictions,
+            matrix
+        }) {
+            const modeSel = document.getElementById('coverageMode');
+            const single = document.getElementById('coverageJurisdiction');
+            const multi = document.getElementById('coverageJurisdictions');
+            const category = document.getElementById('coverageCategoryFilter');
+
+            single.innerHTML = '';
+            multi.innerHTML = '';
+            for (const j of jurisdictions) {
+                const o1 = document.createElement('option');
+                o1.value = j.key;
+                o1.textContent = j.label + ' (' + j.key + ')';
+                single.appendChild(o1);
+
+                const o2 = document.createElement('option');
+                o2.value = j.key;
+                o2.textContent = j.label + ' (' + j.key + ')';
+                multi.appendChild(o2);
+            }
+
+            const currentKey = _preferredCoverageJurisdiction(jurisdictions);
+            if (currentKey) single.value = currentKey;
+
+            // Default to compare mode using: current jurisdiction, US default, Global default.
+            if (modeSel) modeSel.value = 'compare';
+            const defaults = [currentKey, 'us/default', 'global/default']
+                .filter((k, idx, arr) => k && arr.indexOf(k) === idx);
+            for (const opt of multi.options) {
+                opt.selected = defaults.includes(opt.value);
+            }
+
+            const cats = Array.from(new Set((matrix || []).map(r => r.category))).sort();
+            category.innerHTML = '<option value="">All categories</option>';
+            for (const c of cats) {
+                const o = document.createElement('option');
+                o.value = c;
+                o.textContent = c;
+                category.appendChild(o);
+            }
+        }
+
+        function getFilteredCoverageData({
+            jurisdictions,
+            matrix
+        }) {
+            const mode = (document.getElementById('coverageMode').value || 'single');
+            const singleKey = document.getElementById('coverageJurisdiction').value || '';
+            const selectedMulti = Array.from(document.getElementById('coverageJurisdictions').selectedOptions || []).map(o => o.value).slice(0, 5);
+            const category = (document.getElementById('coverageCategoryFilter').value || '').trim();
+            const topicFilter = (document.getElementById('coverageTopicFilter').value || '').trim().toLowerCase();
+
+            const selectedKeys = mode === 'single' ?
+                (singleKey ? [singleKey] : []) :
+                (selectedMulti.length ? selectedMulti : jurisdictions.slice(0, 2).map(j => j.key));
+
+            const selectedJurisdictions = jurisdictions.filter(j => selectedKeys.includes(j.key));
+            const filteredMatrix = (matrix || []).filter(row => {
+                if (category && row.category !== category) return false;
+                if (!topicFilter) return true;
+                const hay = (row.topic_key + ' ' + row.sub + ' ' + (row.description || '')).toLowerCase();
+                return hay.includes(topicFilter);
+            });
+
+            return {
+                jurisdictions: selectedJurisdictions,
+                matrix: filteredMatrix,
+            };
+        }
+
+        function renderCoverageSummary({
+            jurisdictions,
+            matrix
+        }) {
+            let missingSnippet = 0;
+            let missingSection = 0;
+            let authorOverrides = 0;
+
+            for (const row of matrix) {
+                for (const j of jurisdictions) {
+                    const cell = row.cells[j.key] || {
+                        snippet: null,
+                        section: null
+                    };
+                    if (!cell.snippet) missingSnippet++;
+                    if (!cell.section) missingSection++;
+                    if (cell.snippet === 'author') authorOverrides++;
+                    if (cell.section === 'author') authorOverrides++;
+                }
+            }
+
+            const totalCells = matrix.length * jurisdictions.length;
+            const summary = document.getElementById('coverageSummary');
+            summary.innerHTML =
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Jurisdictions:</strong> ' + jurisdictions.length + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Topics:</strong> ' + matrix.length + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Missing snippets:</strong> ' + missingSnippet + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Missing sections:</strong> ' + missingSection + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:210px"><strong>Author overrides:</strong> ' + authorOverrides + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:210px"><strong>Total cells:</strong> ' + totalCells + '</div>';
+        }
+
+        function refreshCoverageView() {
+            if (!_coverageData) return;
+            const mode = document.getElementById('coverageMode').value || 'single';
+            document.getElementById('coverageSingleWrap').style.display = mode === 'single' ? 'block' : 'none';
+            document.getElementById('coverageCompareWrap').style.display = mode === 'compare' ? 'block' : 'none';
+
+            const filtered = getFilteredCoverageData(_coverageData);
+            renderCoverageSummary(filtered);
+            renderCoverage(filtered);
+        }
+
         function renderCoverage({
             jurisdictions,
             matrix
         }) {
+            if (!jurisdictions || jurisdictions.length === 0) {
+                document.getElementById('coverageWrap').innerHTML = '<p class="text-muted">Select at least one jurisdiction.</p>';
+                return;
+            }
             if (!matrix.length) {
                 document.getElementById('coverageWrap').innerHTML = '<p class="text-muted">No topics in manifest.</p>';
                 return;
@@ -2004,6 +2234,11 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
         document.getElementById('sourcesFilter').addEventListener('input', renderSourcesAccordion);
         document.getElementById('btnAIRefreshStatus').addEventListener('click', () => loadAIPhase0Status(true));
         document.getElementById('btnAITestConnection').addEventListener('click', testAIPhase0Connection);
+        document.getElementById('coverageMode').addEventListener('change', refreshCoverageView);
+        document.getElementById('coverageJurisdiction').addEventListener('change', refreshCoverageView);
+        document.getElementById('coverageJurisdictions').addEventListener('change', refreshCoverageView);
+        document.getElementById('coverageCategoryFilter').addEventListener('change', refreshCoverageView);
+        document.getElementById('coverageTopicFilter').addEventListener('input', refreshCoverageView);
         document.getElementById('btnCRAccept').addEventListener('click', () => _saveCheckReview('accepted'));
         document.getElementById('btnCRAcceptEdits').addEventListener('click', () => _saveCheckReview('accepted_with_edits'));
         document.getElementById('btnCRReject').addEventListener('click', () => _saveCheckReview('rejected'));

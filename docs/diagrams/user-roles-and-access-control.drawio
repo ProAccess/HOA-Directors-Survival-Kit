@@ -1,0 +1,27 @@
+<mxfile host="app.diagrams.net" modified="2026-05-12T00:00:00.000Z" agent="GPT-5.3-Codex" version="24.7.7">
+  <diagram id="roles" name="User Roles and Access Control">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="10" value="Authenticated User\n(users + user_info)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="70" y="80" width="220" height="80" as="geometry" /></mxCell>
+
+        <mxCell id="20" value="Normal Mode\nCreate Profile\nCreate Document\nEdit Document\nPublish Document" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="370" y="40" width="260" height="190" as="geometry" /></mxCell>
+        <mxCell id="21" value="Author Mode\nenable_author_mode = 1\nTemplate development and testing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="700" y="40" width="280" height="110" as="geometry" /></mxCell>
+
+        <mxCell id="22" value="Legal Maintenance\nenable_legal_maint = 1\nRead and author-layer writes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="700" y="190" width="280" height="110" as="geometry" /></mxCell>
+        <mxCell id="23" value="System Legal Maintenance\nenable_system_legal_maint = 1\nSystem-base writes and AI connection test" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="1030" y="190" width="320" height="110" as="geometry" /></mxCell>
+
+        <mxCell id="30" value="Access Guards in legal_maint.php\nrequireLogin()\nrequireLegalMaint()\nrequireSystemLegalMaint()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="700" y="360" width="420" height="110" as="geometry" /></mxCell>
+
+        <mxCell id="40" value="login.php populates session flags" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6c8ebf;strokeWidth=2;" edge="1" parent="1" source="10" target="20"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="41" value="toggle" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#b85450;strokeWidth=2;" edge="1" parent="1" source="10" target="21"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="42" value="permission" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#d6b656;strokeWidth=2;" edge="1" parent="1" source="21" target="22"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="43" value="elevated permission" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#d79b00;strokeWidth=2;" edge="1" parent="1" source="22" target="23"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="44" value="enforced by" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="22" target="30"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="45" value="enforced by" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#666666;strokeWidth=2;" edge="1" parent="1" source="23" target="30"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
