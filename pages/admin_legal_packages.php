@@ -50,6 +50,11 @@ if ($_is_admin_email) {
 }
 
 $endpoint = '/docs_factory/utilities/legal_maint.php';
+$depRepoRoot = realpath(__DIR__ . '/..') ?: '';
+$depPathRoots = [
+    'author' => $depRepoRoot . '/docs_factory/authorfiles/' . (int)($_SESSION['uid'] ?? 0) . '/templates',
+    'system' => $depRepoRoot . '/docs_factory/publications/authors/' . OUR_AUTHOR_ID . '/templates',
+];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -343,6 +348,116 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
             font-style: italic;
         }
 
+        /* Right slide-in reference preview pane */
+        .lp-ref-preview-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.22);
+            z-index: 1190;
+            display: none;
+        }
+
+        .lp-ref-preview-overlay.show {
+            display: block;
+        }
+
+        .lp-ref-preview-pane {
+            position: fixed;
+            top: 0;
+            right: -52vw;
+            width: 52vw;
+            max-width: 920px;
+            min-width: 520px;
+            height: 100vh;
+            background: #fff;
+            border-left: 1px solid #dfe4ea;
+            box-shadow: -10px 0 24px rgba(0, 0, 0, 0.24);
+            z-index: 1200;
+            transition: right 0.26s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .lp-ref-preview-pane.show {
+            right: 0;
+        }
+
+        .lp-ref-preview-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 14px;
+            border-bottom: 1px solid #e8ecef;
+            background: #f8fafb;
+        }
+
+        .lp-ref-preview-title {
+            font-weight: 700;
+            font-size: 0.98rem;
+            margin: 0 0 2px 0;
+            color: #2c3e50;
+        }
+
+        .lp-ref-preview-meta {
+            font-size: 0.84em;
+            color: #60707b;
+        }
+
+        .lp-ref-preview-body {
+            flex: 1;
+            overflow: auto;
+            padding: 8px 0;
+        }
+
+        .lp-ref-line {
+            display: grid;
+            grid-template-columns: 72px 1fr;
+            gap: 10px;
+            padding: 2px 14px;
+            font-family: Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+            font-size: 12px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .lp-ref-line .num {
+            color: #6b7780;
+            text-align: right;
+            user-select: none;
+        }
+
+        .lp-ref-line.target {
+            background: #fff7d6;
+            border-left: 4px solid #f1c40f;
+            padding-left: 10px;
+        }
+
+        .lp-ref-line.topic {
+            background: #ecf5ff;
+        }
+
+        .lp-ref-preview-footer {
+            border-top: 1px solid #e8ecef;
+            background: #f8fafb;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 900px) {
+            .lp-ref-preview-pane {
+                width: 100vw;
+                min-width: 0;
+                max-width: none;
+                right: -100vw;
+            }
+        }
+
         /* Sources tab accordion */
         .lp-accordion-item {
             background: #fff;
@@ -444,6 +559,11 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
             <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#tab-audit" role="tab">
                     <i class="fa fa-history"></i> Audit Log
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-toggle="tab" href="#tab-deps" role="tab">
+                    <i class="fa fa-project-diagram"></i> Dependencies
                 </a>
             </li>
             <li class="nav-item ml-auto">
@@ -584,8 +704,67 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
                 </div>
                 <div id="auditWrap" class="lp-loading">Loading…</div>
             </div>
+
+            <!-- ====== DEPENDENCIES TAB ====== -->
+            <div class="tab-pane fade" id="tab-deps" role="tabpanel">
+                <p class="text-muted">
+                    Bidirectional mapping of legal-resource usage:
+                    <strong>Document → Resources</strong> and <strong>Resource → Documents</strong>.
+                </p>
+                <div class="d-flex flex-wrap align-items-end mb-3" style="gap:10px">
+                    <div style="min-width:280px;max-width:420px;flex:1">
+                        <label for="depsDocFilter" class="mb-1"><strong>Filter documents/resources:</strong></label>
+                        <input id="depsDocFilter" class="form-control form-control-sm" placeholder="e.g. Directors_Handbook, fiduciary, open_meeting">
+                    </div>
+                    <div>
+                        <button class="btn btn-sm btn-primary" id="btnRefreshDeps">
+                            <i class="fa fa-sync"></i> Refresh
+                        </button>
+                    </div>
+                    <div>
+                        <button class="btn btn-sm btn-outline-secondary" id="btnExportDepsDocsCsv">
+                            <i class="fa fa-download"></i> Export Docs CSV
+                        </button>
+                    </div>
+                    <div>
+                        <button class="btn btn-sm btn-outline-secondary" id="btnExportDepsResCsv">
+                            <i class="fa fa-download"></i> Export Resources CSV
+                        </button>
+                    </div>
+                </div>
+                <div id="depsSummary" class="text-muted mb-2"></div>
+                <div class="mb-3">
+                    <h5 class="mb-2">Document → Resources</h5>
+                    <div id="depsDocWrap" class="lp-loading">Loading…</div>
+                </div>
+                <div>
+                    <h5 class="mb-2">Resource → Documents</h5>
+                    <div id="depsResWrap" class="lp-loading">Loading…</div>
+                </div>
+            </div>
         </div>
     </div>
+
+    <div id="refPreviewOverlay" class="lp-ref-preview-overlay" onclick="closeReferencePreview()"></div>
+    <aside id="refPreviewPane" class="lp-ref-preview-pane" aria-hidden="true">
+        <div class="lp-ref-preview-header">
+            <div>
+                <h5 class="lp-ref-preview-title">Template Reference Preview</h5>
+                <div id="refPreviewMeta" class="lp-ref-preview-meta">Click a line marker to preview context.</div>
+            </div>
+            <button class="btn btn-sm btn-outline-secondary" onclick="closeReferencePreview()"><i class="fa fa-times"></i> Close</button>
+        </div>
+        <div id="refPreviewBody" class="lp-ref-preview-body">
+            <div class="text-muted px-3">No reference selected.</div>
+        </div>
+        <div class="lp-ref-preview-footer">
+            <div class="text-muted" style="font-size:0.84em">Opens in app editor in a new tab to avoid disrupting an unsaved editing session.</div>
+            <div class="d-flex" style="gap:8px">
+                <button class="btn btn-sm btn-outline-primary" id="btnRefCopyLocator" onclick="copyReferenceLocator()">Copy Locator</button>
+                <button class="btn btn-sm btn-success" id="btnRefOpenEditor" onclick="openReferenceInEditor()">Open In Editor</button>
+            </div>
+        </div>
+    </aside>
 
     <!-- ============ ADD JURISDICTION MODAL ============ -->
     <div class="modal fade" id="addJurisdictionModal" tabindex="-1" role="dialog">
@@ -726,6 +905,8 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
         // Legal Packages Admin — client logic
         // ===========================================================================
         const ENDPOINT = <?php echo json_encode($endpoint); ?>;
+        const DEP_PATH_ROOTS = <?php echo json_encode($depPathRoots, JSON_UNESCAPED_SLASHES); ?>;
+        let _activeReferencePreview = null;
 
         async function call(action, params = {}) {
             const body = Object.assign({
@@ -804,6 +985,10 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
                     return 'Unable to create this jurisdiction right now.';
                 case 'apply_changes':
                     return 'Unable to apply accepted changes to snippet files right now.';
+                case 'dependency_index':
+                    return 'Unable to load dependency index right now.';
+                case 'template_preview':
+                    return 'Unable to load template preview right now.';
                 default:
                     return 'Something went wrong. Please try again.';
             }
@@ -1340,6 +1525,9 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
                 configured +
                 ' <strong class="ml-2">Provider:</strong> ' + escapeHtml(data.provider || '—') +
                 ' <strong class="ml-2">Model:</strong> ' + escapeHtml(data.model || '—') +
+                ' <strong class="ml-2">Effective:</strong> ' + escapeHtml(data.effective_model || data.model || '—') +
+                ' <strong class="ml-2">Legal model:</strong> ' + escapeHtml(data.legal_model || '—') +
+                ' <strong class="ml-2">Effective legal:</strong> ' + escapeHtml(data.effective_legal_model || data.legal_model || data.model || '—') +
                 ' <strong class="ml-2">Prompt:</strong> ' + escapeHtml(data.prompt_version || '—') +
                 ' <strong class="ml-2">Soft budget:</strong> $' + escapeHtml(String(data.soft_budget_alert_usd ?? '—')) +
                 '<br><span class="text-muted">API base: ' + escapeHtml(data.api_base || '—') +
@@ -1387,6 +1575,8 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
                 wrap.innerHTML =
                     statusBadge +
                     ' <strong class="ml-2">HTTP:</strong> ' + escapeHtml(String(data.http_status || 0)) +
+                    ' <strong class="ml-2">Configured model:</strong> ' + escapeHtml(String(data.configured_model || '—')) +
+                    ' <strong class="ml-2">Effective model:</strong> ' + escapeHtml(String(data.model || '—')) +
                     (data.request_id ? ' <strong class="ml-2">Request ID:</strong> ' + escapeHtml(data.request_id) : '') +
                     (data.error ? '<br><span class="text-danger">Connection test failed.</span>' : '');
             } catch (e) {
@@ -2307,6 +2497,320 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
         }
         document.getElementById('btnRefreshAudit').addEventListener('click', loadAudit);
 
+        // -- DEPENDENCY INDEX -----------------------------------------------------
+        let depsLoaded = false;
+        let _depsData = null;
+
+        function _getFilteredDepsData() {
+            const filter = (document.getElementById('depsDocFilter').value || '').trim().toLowerCase();
+            const docs = (_depsData && _depsData.documents ? _depsData.documents : []).filter(d => {
+                if (!filter) return true;
+                const topics = (d.topics || []).join(' ');
+                const refs = (d.references || []).map(r => (r.topic_key || '') + ' L' + String(r.line || '')).join(' ');
+                const hay = ((d.document_id || '') + ' ' + (d.path || '') + ' ' + topics + ' ' + refs).toLowerCase();
+                return hay.includes(filter);
+            });
+
+            const resources = (_depsData && _depsData.resources ? _depsData.resources : []).filter(r => {
+                if (!filter) return true;
+                const docs = (r.documents || []).map(d => (d.document_id || '') + ' ' + (d.path || '') + ' L' + (d.lines || []).join('|')).join(' ');
+                const hay = ((r.topic_key || '') + ' ' + docs).toLowerCase();
+                return hay.includes(filter);
+            });
+            return {
+                filter,
+                docs,
+                resources,
+            };
+        }
+
+        function _csvEscape(v) {
+            const s = String(v == null ? '' : v);
+            if (/[",\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+            return s;
+        }
+
+        function _downloadCsv(filename, headers, rows) {
+            const lines = [headers.map(_csvEscape).join(',')];
+            for (const row of rows) {
+                lines.push(row.map(_csvEscape).join(','));
+            }
+            const blob = new Blob([lines.join('\n')], {
+                type: 'text/csv;charset=utf-8;'
+            });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function _joinPath(root, rel) {
+            const r = String(root || '').replace(/\/+$/, '');
+            const p = String(rel || '').replace(/^\/+/, '');
+            return r + '/' + p;
+        }
+
+        function _dependencyLineLink(scope, relPath, line, topicKey = '', label = '') {
+            if (!relPath || !line) return '';
+            const text = label || ('L' + line);
+            const escScope = encodeURIComponent(String(scope || 'author'));
+            const escPath = encodeURIComponent(String(relPath || ''));
+            const escTopic = encodeURIComponent(String(topicKey || ''));
+            const lineNum = parseInt(line, 10) || 1;
+            return '<a href="#" onclick="return openReferencePreviewFromLink(\'' + escScope + '\',\'' + escPath + '\',' + lineNum + ',\'' + escTopic + '\');">' + escapeHtml(text) + '</a>';
+        }
+
+        function closeReferencePreview() {
+            const pane = document.getElementById('refPreviewPane');
+            const overlay = document.getElementById('refPreviewOverlay');
+            pane.classList.remove('show');
+            overlay.classList.remove('show');
+            pane.setAttribute('aria-hidden', 'true');
+        }
+
+        function openReferencePreviewFromLink(scopeEnc, pathEnc, line, topicEnc) {
+            const scope = decodeURIComponent(scopeEnc || 'author');
+            const relPath = decodeURIComponent(pathEnc || '');
+            const topicKey = decodeURIComponent(topicEnc || '');
+            openReferencePreview(scope, relPath, line, topicKey);
+            return false;
+        }
+
+        async function openReferencePreview(scope, relPath, line, topicKey = '') {
+            const pane = document.getElementById('refPreviewPane');
+            const overlay = document.getElementById('refPreviewOverlay');
+            const body = document.getElementById('refPreviewBody');
+            const meta = document.getElementById('refPreviewMeta');
+
+            body.innerHTML = '<div class="lp-loading px-3">Loading reference preview…</div>';
+            pane.classList.add('show');
+            overlay.classList.add('show');
+            pane.setAttribute('aria-hidden', 'false');
+
+            try {
+                const data = await call('getTemplateReferencePreview', {
+                    scope,
+                    path: relPath,
+                    line,
+                    topic_key: topicKey,
+                    radius: 12,
+                });
+
+                _activeReferencePreview = {
+                    scope,
+                    path: relPath,
+                    line: data.line || line,
+                    topic_key: topicKey || data.topic_key || '',
+                };
+
+                meta.innerHTML =
+                    '<strong>' + escapeHtml(relPath) + '</strong> ' +
+                    '<span class="ml-2">(' + escapeHtml(scope) + ')</span>' +
+                    ' <span class="ml-2">Target line: ' + escapeHtml(String(data.line || line)) + '</span>';
+
+                if (!Array.isArray(data.lines) || !data.lines.length) {
+                    body.innerHTML = '<div class="text-muted px-3">No preview lines available.</div>';
+                    return;
+                }
+
+                let html = '';
+                for (const row of data.lines) {
+                    const classes = ['lp-ref-line'];
+                    if (row.is_target) classes.push('target');
+                    if (row.has_topic_ref) classes.push('topic');
+                    html += '<div class="' + classes.join(' ') + '" ondblclick="openReferenceInEditorAtLine(' + escapeHtml(String(row.line)) + ')" title="Double-click to open this line in editor">' +
+                        '<div class="num">L' + escapeHtml(String(row.line)) + '</div>' +
+                        '<div>' + escapeHtml(String(row.text || '')) + '</div>' +
+                        '</div>';
+                }
+                body.innerHTML = html;
+            } catch (e) {
+                body.innerHTML = '<div class="alert alert-danger mx-3">' + escapeHtml(_friendlyActionError('template_preview', e.message)) + '</div>';
+            }
+        }
+
+        async function copyReferenceLocator() {
+            if (!_activeReferencePreview) {
+                alert('No reference preview is currently active.');
+                return;
+            }
+            const loc = (_activeReferencePreview.path || '') + ':' + (_activeReferencePreview.line || 1);
+            try {
+                await navigator.clipboard.writeText(loc);
+                alert('Copied locator: ' + loc);
+            } catch (e) {
+                alert('Unable to copy locator right now.');
+            }
+        }
+
+        function openReferenceInEditor() {
+            if (!_activeReferencePreview) {
+                alert('No reference preview is currently active.');
+                return;
+            }
+
+            if ((_activeReferencePreview.scope || 'author') !== 'author') {
+                alert('This reference points to a system template path. The direct open workflow currently targets author templates. Use Copy Locator for manual navigation.');
+                return;
+            }
+
+            const relPath = String(_activeReferencePreview.path || '').replace(/^\/+/, '');
+            const fullPath = 'templates/' + relPath;
+            const request = {
+                id: 'req_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+                pathFile: fullPath,
+                line: parseInt(_activeReferencePreview.line || 1, 10) || 1,
+                scope: 'author',
+                source: 'legal_packages_dependencies',
+                ts: Date.now()
+            };
+
+            localStorage.setItem('isAuthorMode', 'true');
+            localStorage.setItem('editorOpenRequest', JSON.stringify(request));
+
+            // Navigate in-app so the editor can prompt save/discard/cancel when needed.
+            window.location.href = 'profiler_form.php';
+        }
+
+        function openReferenceInEditorAtLine(line) {
+            if (!_activeReferencePreview) return;
+            _activeReferencePreview.line = parseInt(line, 10) || _activeReferencePreview.line || 1;
+            openReferenceInEditor();
+        }
+
+        function _renderDepsTables() {
+            const docWrap = document.getElementById('depsDocWrap');
+            const resWrap = document.getElementById('depsResWrap');
+            const summary = document.getElementById('depsSummary');
+            if (!_depsData) {
+                docWrap.innerHTML = '<p class="text-muted">No dependency data loaded.</p>';
+                resWrap.innerHTML = '<p class="text-muted">No dependency data loaded.</p>';
+                summary.textContent = '';
+                return;
+            }
+
+            const {
+                docs,
+                resources
+            } = _getFilteredDepsData();
+
+            summary.innerHTML =
+                '<strong>Documents:</strong> ' + docs.length +
+                ' <span class="ml-3"><strong>Resources:</strong> ' + resources.length + '</span>';
+
+            if (!docs.length) {
+                docWrap.innerHTML = '<p class="text-muted">No matching documents.</p>';
+            } else {
+                let h = '<div class="table-responsive"><table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
+                    '<th>Document</th><th>Scope</th><th>Refs</th><th>Snip</th><th>Sec</th><th>Topics (with lines)</th></tr></thead><tbody>';
+                for (const d of docs) {
+                    const topicLinesHtml = (d.topics_summary || []).map(t => {
+                        const links = (t.lines || []).map(line => _dependencyLineLink(d.scope || '', d.path || '', line, t.topic_key || '', 'L' + line)).join('|');
+                        return '<span><code>' + escapeHtml(t.topic_key || '') + '</code>@' + (links || escapeHtml((t.lines || []).join('|'))) + '</span>';
+                    }).join(', ');
+                    h += '<tr>' +
+                        '<td>' + escapeHtml(d.path || d.document_id || '') + '</td>' +
+                        '<td>' + escapeHtml(d.scope || '') + '</td>' +
+                        '<td>' + escapeHtml(String(d.reference_count || 0)) + '</td>' +
+                        '<td>' + escapeHtml(String(d.snippet_refs || 0)) + '</td>' +
+                        '<td>' + escapeHtml(String(d.section_refs || 0)) + '</td>' +
+                        '<td style="font-size:0.85em">' + topicLinesHtml + '</td>' +
+                        '</tr>';
+                }
+                h += '</tbody></table></div>';
+                docWrap.innerHTML = h;
+            }
+
+            if (!resources.length) {
+                resWrap.innerHTML = '<p class="text-muted">No matching resources.</p>';
+            } else {
+                let h = '<div class="table-responsive"><table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
+                    '<th>Topic key</th><th>Docs</th><th>Refs</th><th>Snip</th><th>Sec</th><th>Documents</th></tr></thead><tbody>';
+                for (const r of resources) {
+                    const docLinesHtml = (r.documents || []).map(d => {
+                        const links = (d.lines || []).map(line => _dependencyLineLink(d.scope || '', d.path || '', line, r.topic_key || '', 'L' + line)).join('|');
+                        return '<span>' + escapeHtml(d.path || d.document_id || '') + '@' + (links || escapeHtml((d.lines || []).join('|'))) + '</span>';
+                    }).join(', ');
+                    h += '<tr>' +
+                        '<td><code>' + escapeHtml(r.topic_key || '') + '</code></td>' +
+                        '<td>' + escapeHtml(String(r.docs_count || 0)) + '</td>' +
+                        '<td>' + escapeHtml(String(r.ref_count || 0)) + '</td>' +
+                        '<td>' + escapeHtml(String(r.snippet_refs || 0)) + '</td>' +
+                        '<td>' + escapeHtml(String(r.section_refs || 0)) + '</td>' +
+                        '<td style="font-size:0.85em">' + docLinesHtml + '</td>' +
+                        '</tr>';
+                }
+                h += '</tbody></table></div>';
+                resWrap.innerHTML = h;
+            }
+        }
+
+        async function loadDependencyIndex(force = false) {
+            if (depsLoaded && !force) return;
+            const docWrap = document.getElementById('depsDocWrap');
+            const resWrap = document.getElementById('depsResWrap');
+            docWrap.innerHTML = '<div class="lp-loading">Loading…</div>';
+            resWrap.innerHTML = '<div class="lp-loading">Loading…</div>';
+            try {
+                _depsData = await call('getDependencyIndex');
+                depsLoaded = true;
+                _renderDepsTables();
+            } catch (e) {
+                const msg = '<div class="alert alert-danger">' + escapeHtml(_friendlyActionError('dependency_index', e.message)) + '</div>';
+                docWrap.innerHTML = msg;
+                resWrap.innerHTML = msg;
+            }
+        }
+
+        document.getElementById('btnRefreshDeps').addEventListener('click', () => loadDependencyIndex(true));
+        document.getElementById('depsDocFilter').addEventListener('input', _renderDepsTables);
+        document.getElementById('btnExportDepsDocsCsv').addEventListener('click', () => {
+            if (!_depsData) {
+                alert('Dependency data is not loaded yet.');
+                return;
+            }
+            const {
+                docs
+            } = _getFilteredDepsData();
+            const rows = docs.map(d => [
+                d.document_id || '',
+                d.scope || '',
+                d.path || '',
+                d.reference_count || 0,
+                d.snippet_refs || 0,
+                d.section_refs || 0,
+                d.unique_topics_count || 0,
+                (d.topics_summary || []).map(t => t.topic_key + '@L' + (t.lines || []).join('|')).join('; '),
+            ]);
+            _downloadCsv('dependency_document_to_resources.csv', [
+                'document_id', 'scope', 'path', 'reference_count', 'snippet_refs', 'section_refs', 'unique_topics_count', 'topics_with_lines'
+            ], rows);
+        });
+        document.getElementById('btnExportDepsResCsv').addEventListener('click', () => {
+            if (!_depsData) {
+                alert('Dependency data is not loaded yet.');
+                return;
+            }
+            const {
+                resources
+            } = _getFilteredDepsData();
+            const rows = resources.map(r => [
+                r.topic_key || '',
+                r.docs_count || 0,
+                r.ref_count || 0,
+                r.snippet_refs || 0,
+                r.section_refs || 0,
+                (r.documents || []).map(d => (d.document_id || '') + '@L' + (d.lines || []).join('|')).join('; '),
+            ]);
+            _downloadCsv('dependency_resource_to_documents.csv', [
+                'topic_key', 'docs_count', 'ref_count', 'snippet_refs', 'section_refs', 'documents_with_lines'
+            ], rows);
+        });
+
         // Recompute widths on viewport/font changes.
         window.addEventListener('resize', function() {
             autoSizeSelectByOptions(document.getElementById('auditJurisdiction'), 220, 520, 48);
@@ -2345,6 +2849,7 @@ $endpoint = '/docs_factory/utilities/legal_maint.php';
             else if (target === '#tab-cache' && !cacheLoaded) loadCacheStats();
             else if (target === '#tab-audit') loadAudit();
             else if (target === '#tab-sources') loadAIPhase0Status();
+            else if (target === '#tab-deps') loadDependencyIndex();
         });
 
         // Initial load

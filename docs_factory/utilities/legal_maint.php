@@ -20,6 +20,8 @@
  *   clearCache        – delete AI cache entries
  *   syncManifest      – compare manifest.json to disk; return delta
  *   getManifest       – return full manifest.json
+ *   getDependencyIndex – bidirectional mapping: document->resources and resource->documents
+ *   getTemplateReferencePreview – read-only contextual preview lines for a template file/line
  *   createJurisdiction      – create a new jurisdiction (optionally seeded from another)
  *
  *   --- Admin dashboard (Phase 1) ---
@@ -321,6 +323,290 @@ function buildContentInventory(string $jKey, string $suffix): array
     return $inventory;
 }
 
+/** Return template roots to scan for legalSnippet/legalSection usage. */
+function dependencyTemplateRoots(): array
+{
+    $roots = [];
+
+    $uid = (int)($_SESSION['uid'] ?? 0);
+    if ($uid > 0) {
+        $authorTemplates = __DIR__ . '/../authorfiles/' . $uid . '/templates';
+        if (is_dir($authorTemplates)) {
+            $roots[] = ['scope' => 'author', 'path' => realpath($authorTemplates) ?: $authorTemplates];
+        }
+    }
+
+    $systemTemplates = __DIR__ . '/../publications/authors/' . OUR_AUTHOR_ID . '/templates';
+    if (is_dir($systemTemplates)) {
+        $roots[] = ['scope' => 'system', 'path' => realpath($systemTemplates) ?: $systemTemplates];
+    }
+
+    return $roots;
+}
+
+/** Parse legalSnippet/legalSection references from a markdown-like file. */
+function parseLegalReferences(string $content): array
+{
+    $refs = [];
+    $lines = preg_split('/\r\n|\n|\r/', $content);
+    foreach ($lines as $idx => $line) {
+        if (preg_match_all('/\{legal(Snippet|Section)\("([^"]+)"\)\}/', $line, $m, PREG_SET_ORDER)) {
+            foreach ($m as $hit) {
+                $refs[] = [
+                    'kind' => strtolower((string)$hit[1]) === 'section' ? 'section' : 'snippet',
+                    'topic_key' => (string)$hit[2],
+                    'line' => $idx + 1,
+                ];
+            }
+        }
+    }
+    return $refs;
+}
+
+/** Build bidirectional dependency index for templates and legal resources. */
+function buildDependencyIndex(): array
+{
+    $documents = [];
+    $resources = []; // topic_key => aggregate
+
+    foreach (dependencyTemplateRoots() as $rootInfo) {
+        $scope = $rootInfo['scope'];
+        $root = $rootInfo['path'];
+        if (!is_dir($root)) continue;
+
+        $it = new RecursiveIteratorIterator(
+            new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS)
+        );
+
+        foreach ($it as $file) {
+            if (!$file->isFile()) continue;
+            $ext = strtolower(pathinfo($file->getFilename(), PATHINFO_EXTENSION));
+            if (!in_array($ext, ['md', 'rmd'], true)) continue;
+
+            $base = $file->getBasename();
+            if (preg_match('/copy|exper/i', $base)) continue;
+
+            $fullPath = $file->getPathname();
+            $content = @file_get_contents($fullPath);
+            if ($content === false || $content === '') continue;
+
+            $refs = parseLegalReferences($content);
+            if (count($refs) === 0) continue;
+
+            $rel = ltrim(str_replace($root, '', $fullPath), '/');
+            $docId = $scope . ':' . str_replace('\\', '/', $rel);
+
+            $snippetRefs = 0;
+            $sectionRefs = 0;
+            $references = [];
+            $topics = [];
+            $topicsMeta = [];
+            foreach ($refs as $r) {
+                if ($r['kind'] === 'section') $sectionRefs++;
+                else $snippetRefs++;
+                $topics[$r['topic_key']] = true;
+
+                $references[] = [
+                    'topic_key' => $r['topic_key'],
+                    'kind' => $r['kind'],
+                    'line' => (int)($r['line'] ?? 0),
+                ];
+
+                if (!isset($topicsMeta[$r['topic_key']])) {
+                    $topicsMeta[$r['topic_key']] = [
+                        'topic_key' => $r['topic_key'],
+                        'lines' => [],
+                        'snippet_refs' => 0,
+                        'section_refs' => 0,
+                    ];
+                }
+                $topicsMeta[$r['topic_key']]['lines'][] = (int)($r['line'] ?? 0);
+                if ($r['kind'] === 'section') $topicsMeta[$r['topic_key']]['section_refs']++;
+                else $topicsMeta[$r['topic_key']]['snippet_refs']++;
+
+                if (!isset($resources[$r['topic_key']])) {
+                    $resources[$r['topic_key']] = [
+                        'topic_key' => $r['topic_key'],
+                        'docs' => [],
+                        'ref_count' => 0,
+                        'snippet_refs' => 0,
+                        'section_refs' => 0,
+                    ];
+                }
+                $resources[$r['topic_key']]['ref_count']++;
+                if ($r['kind'] === 'section') $resources[$r['topic_key']]['section_refs']++;
+                else $resources[$r['topic_key']]['snippet_refs']++;
+
+                if (!isset($resources[$r['topic_key']]['docs'][$docId])) {
+                    $resources[$r['topic_key']]['docs'][$docId] = [
+                        'document_id' => $docId,
+                        'scope' => $scope,
+                        'path' => str_replace('\\', '/', $rel),
+                        'lines' => [],
+                        'ref_count' => 0,
+                        'snippet_refs' => 0,
+                        'section_refs' => 0,
+                    ];
+                }
+                $resources[$r['topic_key']]['docs'][$docId]['lines'][] = (int)($r['line'] ?? 0);
+                $resources[$r['topic_key']]['docs'][$docId]['ref_count']++;
+                if ($r['kind'] === 'section') $resources[$r['topic_key']]['docs'][$docId]['section_refs']++;
+                else $resources[$r['topic_key']]['docs'][$docId]['snippet_refs']++;
+            }
+
+            foreach ($topicsMeta as &$tm) {
+                $tm['lines'] = array_values(array_unique(array_filter($tm['lines'])));
+                sort($tm['lines'], SORT_NUMERIC);
+            }
+            unset($tm);
+
+            usort($references, function ($a, $b) {
+                $r = ($a['line'] ?? 0) <=> ($b['line'] ?? 0);
+                if ($r !== 0) return $r;
+                return strcasecmp($a['topic_key'] ?? '', $b['topic_key'] ?? '');
+            });
+
+            $topicSummaries = array_values($topicsMeta);
+            usort($topicSummaries, function ($a, $b) {
+                return strcasecmp($a['topic_key'] ?? '', $b['topic_key'] ?? '');
+            });
+
+            $documents[] = [
+                'document_id' => $docId,
+                'scope' => $scope,
+                'path' => str_replace('\\', '/', $rel),
+                'reference_count' => count($refs),
+                'snippet_refs' => $snippetRefs,
+                'section_refs' => $sectionRefs,
+                'unique_topics_count' => count($topics),
+                'topics' => array_values(array_keys($topics)),
+                'references' => $references,
+                'topics_summary' => $topicSummaries,
+            ];
+        }
+    }
+
+    // Normalize resources docs set into sorted arrays and add docs_count.
+    $resourceRows = [];
+    foreach ($resources as $r) {
+        $docs = array_values($r['docs']);
+        foreach ($docs as &$doc) {
+            $doc['lines'] = array_values(array_unique(array_filter($doc['lines'] ?? [])));
+            sort($doc['lines'], SORT_NUMERIC);
+        }
+        unset($doc);
+
+        usort($docs, function ($a, $b) {
+            return strcasecmp($a['document_id'] ?? '', $b['document_id'] ?? '');
+        });
+
+        $r['documents'] = $docs;
+        $r['document_ids'] = array_values(array_map(function ($d) {
+            return (string)($d['document_id'] ?? '');
+        }, $docs));
+        $r['docs_count'] = count($docs);
+        unset($r['docs']);
+        $resourceRows[] = $r;
+    }
+
+    usort($documents, function ($a, $b) {
+        $r = ($b['reference_count'] ?? 0) <=> ($a['reference_count'] ?? 0);
+        if ($r !== 0) return $r;
+        return strcasecmp($a['document_id'] ?? '', $b['document_id'] ?? '');
+    });
+
+    usort($resourceRows, function ($a, $b) {
+        $r = ($b['docs_count'] ?? 0) <=> ($a['docs_count'] ?? 0);
+        if ($r !== 0) return $r;
+        return strcasecmp($a['topic_key'] ?? '', $b['topic_key'] ?? '');
+    });
+
+    return [
+        'documents' => $documents,
+        'resources' => $resourceRows,
+        'summary' => [
+            'documents_count' => count($documents),
+            'resources_count' => count($resourceRows),
+        ],
+    ];
+}
+
+function getDependencyScopeRoot(string $scope): string
+{
+    foreach (dependencyTemplateRoots() as $rootInfo) {
+        if (($rootInfo['scope'] ?? '') === $scope) {
+            return (string)($rootInfo['path'] ?? '');
+        }
+    }
+    return '';
+}
+
+function getTemplateReferencePreview(string $scope, string $relPath, int $line, string $topicKey = '', int $radius = 8): array
+{
+    $scope = ($scope === 'system') ? 'system' : 'author';
+    $root = getDependencyScopeRoot($scope);
+    if ($root === '' || !is_dir($root)) {
+        return ['error' => 'Template scope is not available.'];
+    }
+
+    $cleanRel = ltrim(str_replace('..', '', str_replace('\\', '/', $relPath)), '/');
+    if ($cleanRel === '') {
+        return ['error' => 'Invalid template path.'];
+    }
+
+    $ext = strtolower(pathinfo($cleanRel, PATHINFO_EXTENSION));
+    if (!in_array($ext, ['md', 'rmd'], true)) {
+        return ['error' => 'Only markdown templates can be previewed.'];
+    }
+
+    $candidate = $root . '/' . $cleanRel;
+    $realRoot = realpath($root);
+    $realPath = realpath($candidate);
+    if ($realRoot === false || $realPath === false || strpos($realPath, $realRoot) !== 0 || !is_file($realPath)) {
+        return ['error' => 'Template file not found.'];
+    }
+
+    $content = @file_get_contents($realPath);
+    if ($content === false) {
+        return ['error' => 'Unable to read template file.'];
+    }
+
+    $rows = preg_split('/\r\n|\n|\r/', $content);
+    $total = count($rows);
+    $line = max(1, min(max(1, $total), $line));
+    $radius = max(2, min(60, $radius));
+    $start = max(1, $line - $radius);
+    $end = min($total, $line + $radius);
+
+    $lines = [];
+    for ($n = $start; $n <= $end; $n++) {
+        $text = (string)($rows[$n - 1] ?? '');
+        $isTarget = ($n === $line);
+        $hasTopicRef = false;
+        if ($topicKey !== '') {
+            $hasTopicRef = (bool)preg_match('/\{legal(Snippet|Section)\("' . preg_quote($topicKey, '/') . '"\)\}/', $text);
+        }
+        $lines[] = [
+            'line' => $n,
+            'text' => $text,
+            'is_target' => $isTarget,
+            'has_topic_ref' => $hasTopicRef,
+        ];
+    }
+
+    return [
+        'ok' => true,
+        'scope' => $scope,
+        'path' => str_replace('\\', '/', $cleanRel),
+        'topic_key' => $topicKey,
+        'line' => $line,
+        'start_line' => $start,
+        'end_line' => $end,
+        'total_lines' => $total,
+        'lines' => $lines,
+    ];
+}
+
 // ============================================================================
 // AI CHECK RUN STORAGE (Phase 1 skeleton)
 // ============================================================================
@@ -442,13 +728,18 @@ function buildDeterministicRecommendation(string $previousText, array $item, arr
 
 function buildRecommendationWithClaudeFallback(string $previousText, array $item, array $sourcesConsulted, array $rules): array
 {
-    global $anthropic_api_key, $ai_model, $anthropic_api_base, $anthropic_timeout_secs;
+    global $anthropic_api_key, $ai_model, $ai_legal_model, $anthropic_api_base, $anthropic_timeout_secs;
 
-    if (!empty($anthropic_api_key) && !empty($ai_model)) {
+    $modelForLegal = trim((string)($ai_legal_model ?? ''));
+    if ($modelForLegal === '') {
+        $modelForLegal = (string)$ai_model;
+    }
+
+    if (!empty($anthropic_api_key) && !empty($modelForLegal)) {
         try {
             $client = new AnthropicClient(
                 (string)$anthropic_api_key,
-                (string)$ai_model,
+                (string)$modelForLegal,
                 (string)$anthropic_api_base,
                 (int)$anthropic_timeout_secs
             );
@@ -478,7 +769,12 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
 
 function buildPlaceholderCheckRecords(string $jKey, string $layer, string $category, array $rules, array $manifest, string $topicKeyFilter = ''): array
 {
-    global $ai_provider, $ai_model, $ai_prompt_version;
+    global $ai_provider, $ai_model, $ai_legal_model, $ai_prompt_version;
+
+    $modelForLegal = trim((string)($ai_legal_model ?? ''));
+    if ($modelForLegal === '') {
+        $modelForLegal = (string)$ai_model;
+    }
 
     $snippetInv = buildContentInventory($jKey, '.snippet.md');
     $sectionInv = buildContentInventory($jKey, '.section.md');
@@ -527,7 +823,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
             ],
             'reviewed_at' => $checkedAt,
             'provider' => (string)$ai_provider,
-            'model' => (string)$ai_model,
+            'model' => (string)$modelForLegal,
             'prompt_version' => (string)$ai_prompt_version,
             'token_usage' => [
                 'input_tokens' => 0,
@@ -574,14 +870,43 @@ switch ($action) {
         requireLegalMaint();
         jsonExit(['manifest' => loadManifest()]);
 
+    case 'getDependencyIndex': {
+            requireLegalMaint();
+            jsonExit(buildDependencyIndex());
+        }
+
+    case 'getTemplateReferencePreview': {
+            requireLegalMaint();
+            $scope = (($params['scope'] ?? '') === 'system') ? 'system' : 'author';
+            $path = (string)($params['path'] ?? '');
+            $line = (int)($params['line'] ?? 1);
+            $topicKey = trim((string)($params['topic_key'] ?? ''));
+            $radius = (int)($params['radius'] ?? 10);
+
+            $preview = getTemplateReferencePreview($scope, $path, $line, $topicKey, $radius);
+            if (!empty($preview['error'])) {
+                jsonExit(['error' => $preview['error']], 400);
+            }
+            jsonExit($preview);
+        }
+
     case 'getAIPhase0Status': {
             requireLegalMaint();
             global $ai_provider, $ai_model, $ai_prompt_version, $ai_soft_budget_alert_usd,
-                $ai_default_schedule, $anthropic_api_key, $anthropic_api_base, $anthropic_timeout_secs;
+                $ai_default_schedule, $ai_legal_model, $anthropic_api_key, $anthropic_api_base, $anthropic_timeout_secs;
+
+            $effectiveDefaultModel = (string)$ai_model;
+            $effectiveLegalModel = trim((string)$ai_legal_model);
+            if ($effectiveLegalModel === '') {
+                $effectiveLegalModel = $effectiveDefaultModel;
+            }
 
             jsonExit([
                 'provider' => (string)$ai_provider,
                 'model' => (string)$ai_model,
+                'legal_model' => (string)$ai_legal_model,
+                'effective_model' => $effectiveDefaultModel,
+                'effective_legal_model' => $effectiveLegalModel,
                 'prompt_version' => (string)$ai_prompt_version,
                 'soft_budget_alert_usd' => (float)$ai_soft_budget_alert_usd,
                 'default_schedule' => (string)$ai_default_schedule,
@@ -605,6 +930,7 @@ switch ($action) {
             );
 
             $result = $client->testConnection();
+            $result['configured_model'] = (string)$ai_model;
             appendAuditLog('aiPhase0ConnectionTest', [
                 'provider' => (string)$ai_provider,
                 'model' => (string)$ai_model,

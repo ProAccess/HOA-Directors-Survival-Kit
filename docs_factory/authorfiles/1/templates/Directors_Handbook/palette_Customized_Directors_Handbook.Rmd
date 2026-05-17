@@ -88,7 +88,7 @@ header-includes:
 editor_options:
   markdown:
     wrap: 90
-description: As a new director, where do you start? The Directors' Handbook explores key concepts as well as practical &ldquo;how to&rdquo; information in a well-organized orientation. Existing material can easily be integrated to provide a customized reference for future directors. This will become key document infrastructure, evolving as your compendium of invaluable <em>institutional knowledge essential for a successful business.</em>
+description: As a new director, where do you start? The Directors' Handbook explores key concepts as well as practical &ldquo;how to&rdquo; information in a well-organized orientation. Existing material can easily be integrated to provide a customized reference for future directors. This will become key document infrastructure, that you can edit and augment as your compendium of invaluable <em>institutional knowledge essential for a successful business.</em>
 author_prefix: ''
 author_suffix: ''
 author_position: Author
@@ -254,7 +254,11 @@ If the Board and/or members feel that a rule or a particular provision of our By
 
 As fiduciaries, we must serve all homeowners' interests, not our own. We must avoid conflicts of interest or the appearance of them. When a vote affects you personally, recuse yourself.
 
+Directors must place the interests of Redwood Acres and its members above personal interests, disclose any material conflict promptly, and recuse from deliberation and voting where impartiality could reasonably be questioned. Transactions involving directors or related parties should be reviewed under a documented conflict procedure and approved only when fair to the association and compliant with governing documents and applicable law.
+
 As fiduciaries, we also have a duty to exercise *due diligence* in the conduct of our members’ business. This means we are not allowed to treat our collective business as casually as some of us may conduct our personal business. We must exercise good care, as a reasonable person would in protecting others’ interests, applying generally accepted standards and practices of prudent business management.
+
+Directors should make decisions only after reasonable inquiry and review of relevant facts, alternatives, and risks. Reliance on qualified professionals (for example, legal counsel, accountants, engineers, reserve specialists, and management experts) is generally appropriate when issues exceed ordinary board expertise, provided the board evaluates advice in good faith and documents key assumptions in meeting records.
 
 ### You are obligated to study and investigate to ensure decisions are informed
 
@@ -374,6 +378,8 @@ Before each meeting, review materials and research pending issues so you're read
 
 Once you’re on the Board, please try to attend all Board meetings. Occasionally you may have to miss one, but missing Board meetings handicaps us, limits your effectiveness, and may preclude a quorum and thus nullify a Board meeting. It isn’t fair to other Board members or to the membership at large.
 
+Board and member votes are valid only when quorum requirements in CC&Rs and Bylaws are satisfied. If quorum is not present, the meeting may proceed for discussion but binding action should be deferred until quorum is restored or a properly noticed follow-up meeting is held, as permitted by governing documents and applicable law.
+
 ### At the meeting
 
 ![](images-md/meeting-with-cat.jpg){width=50% position=float-right  adjust_frame_ht=-2}
@@ -386,6 +392,19 @@ Energetic debate is healthy, but most productive when you **know your facts** an
 ### Meetings must be *open* and our business *transparent*
 
 Transparency laws require proper notice for all meetings. California Civil Code 4935 and our Bylaws permit closed executive sessions only for specific topics: litigation, contracts, member discipline, personnel matters, or assessment payment disputes. Directors cannot arbitrarily close meetings. Minutes of all open meetings must be recorded and available to members.
+
+California Civil Code §4935 permits the Board to meet in closed executive session only for specific topics:
+
+- Pending or threatened litigation
+- Formation of contracts with third parties
+- Member discipline hearings
+- Personnel matters
+- Assessment collection disputes with a member
+- Any matter the disclosure of which would constitute an invasion of privacy
+
+The Board must announce the general nature of the executive session topic before adjourning to closed session. Matters not on this list must be addressed in open session.
+
+Open-meeting minutes should capture the agenda items considered, motions made, vote outcomes, and adopted actions with enough clarity for members to understand decisions. Minutes should be prepared promptly, approved per board process, and made available to members within the timelines required by governing documents and applicable law.
 
 ### Support each other
 
@@ -1036,9 +1055,13 @@ A reserves study is not something that should be attempted by lay directors as i
 
 We should commission a professional reserves study at least every three years, as required by California Civil Code § 5550. A paper (Type II) update may be substituted in intervening years provided a full on-site study was completed within the prior three-year window. The Treasurer is responsible for ensuring the study is scheduled on time and that its funding recommendations are incorporated into the budget.
 
+Reserve studies should be performed and updated on a regular cycle to estimate remaining useful life and replacement costs for major common-area components. Boards should use current reserve-study recommendations when building budgets and disclosure packages so reserve planning reflects actual condition, inflation, and project timing.
+
 ### Funding must not be compromised
 
 Reserve funding is not optional. Voices will always argue against dues increases, and cutting reserve contributions may seem a convenient way to quiet dissension—but it is a fiduciary failure with inevitable consequences. History offers examples ranging from property value declines to catastrophic structural failures caused by directors sacrificing long-term health for short-term political ease. Do not compromise reserve funding.
+
+Reserve contributions should be set to keep long-term replacement obligations on a defensible funding path and to reduce reliance on deferred maintenance or special assessments. Reducing reserves for short-term political convenience increases future financial and legal risk; funding decisions should be tied to reserve-study assumptions and documented in board records.
 
 ### Reserve funding summary
 

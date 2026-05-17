@@ -100,6 +100,19 @@ Adding a new sub-key requires no code changes — create the file and it becomes
 
 All four are registered in both Symfony (primary) and JavaScript (browser fallback stub).
 
+### Authoring reminder: use full expression support
+
+When drafting or updating `*.snippet.md` and `*.section.md` files, write with the full template expression system in mind. Legal prose often depends on profile attributes (size, governance model, amenities, etc.), so use profile variables and expression functions where appropriate instead of hard-coding one scenario.
+
+Examples:
+
+```markdown
+Associations our size ({commafy(num_homes)}) {ifThen(num_homes > 10, "are obligated to ensure ...", "need only ...")}.
+{ifThen(has_pool, "Pool safety and maintenance requirements apply.")}
+```
+
+This keeps legal text accurate across different HOA profiles and reduces template branching.
+
 ---
 
 ## AI Legal Review Zones (Class C)
@@ -156,7 +169,7 @@ Increment `version` whenever content files in this jurisdiction are updated.
 Most US state HOA statutes take effect **January 1**. Recommended schedule:
 
 **Each December:**
-1. Check CAI-CLAC (California) and equivalent state legislative summaries for your covered jurisdictions.
+1. Check state legislative summaries for your covered jurisdictions.
 2. Update any changed `*.snippet.md` or `*.section.md` files.
 3. Increment `version` and update `last_verified` and `next_review_due` in `rules.json`.
 4. Increment `PROMPT_VERSION` in `src/LegalZoneProcessor.php` if AI prompts need refreshing — this invalidates all AI zone cache entries.

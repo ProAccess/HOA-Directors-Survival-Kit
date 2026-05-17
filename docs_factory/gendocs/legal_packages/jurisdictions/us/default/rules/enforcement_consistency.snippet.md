@@ -1,0 +1,1 @@
+Rules should be enforced uniformly and in good faith. Selective, arbitrary, or capricious enforcement can undermine legal enforceability, increase dispute risk, and expose the association to claims of unfair treatment.

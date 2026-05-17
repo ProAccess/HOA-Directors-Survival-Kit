@@ -1,0 +1,1 @@
+Open-meeting minutes should capture the agenda items considered, motions made, vote outcomes, and adopted actions with enough clarity for members to understand decisions. Minutes should be prepared promptly, approved per board process, and made available to members within the timelines required by governing documents and applicable law.

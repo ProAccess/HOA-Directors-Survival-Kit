@@ -54,6 +54,21 @@
         "disclosure":           "Reserve disclosure to members and prospective buyers"
       }
     },
+    "assessments": {
+      "description": "Regular and special assessment procedures, increase limits, and member approvals",
+      "topic_keys": {
+        "regular_assessment_procedures": "Annual regular assessment setting and notice process",
+        "special_assessment_procedures": "Special assessment authority, process, and member-vote triggers",
+        "assessment_increase_rules":     "Assessment increase thresholds, notice, and approval requirements"
+      }
+    },
+    "rules": {
+      "description": "Rules creation/modification standards and consistent enforcement obligations",
+      "topic_keys": {
+        "amendment_procedures":  "Procedural requirements for adopting or amending operating rules",
+        "enforcement_consistency":"Requirement for uniform, non-arbitrary, non-capricious enforcement"
+      }
+    },
     "disclosure": {
       "description": "Member and buyer disclosure obligations",
       "topic_keys": {

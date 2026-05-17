@@ -1,0 +1,1 @@
+Operating rules should be adopted and amended through a transparent process that includes draft publication, member comment opportunity, board consideration of comments, formal adoption at a properly noticed meeting, and timely publication of the final rule set.

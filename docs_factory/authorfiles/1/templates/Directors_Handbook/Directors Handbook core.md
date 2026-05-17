@@ -81,7 +81,11 @@ If the Board and/or members feel that a rule or a particular provision of our By
 
 As fiduciaries, we must serve all homeowners' interests, not our own. We must avoid conflicts of interest or the appearance of them. When a vote affects you personally, recuse yourself.
 
+{legalSnippet("fiduciary/duty_of_loyalty")}
+
 As fiduciaries, we also have a duty to exercise *due diligence* in the conduct of our members’ business. This means we are not allowed to treat our collective business as casually as some of us may conduct our personal business. We must exercise good care, as a reasonable person would in protecting others’ interests, applying generally accepted standards and practices of prudent business management.
+
+{legalSnippet("fiduciary/due_diligence")}
 
 ### You are obligated to study and investigate to ensure decisions are informed
 
@@ -200,6 +204,8 @@ Before each meeting, review materials and research pending issues so you're read
 
 Once you’re on the Board, please try to attend all Board meetings. Occasionally you may have to miss one, but missing Board meetings handicaps us, limits your effectiveness, and may preclude a quorum and thus nullify a Board meeting. It isn’t fair to other Board members or to the membership at large.
 
+{legalSnippet("election/quorum")}
+
 ### At the meeting
 
 ![](images-md/meeting-with-cat.jpg){width=50% position=float-right  adjust_frame_ht=-2}
@@ -214,6 +220,10 @@ Energetic debate is healthy, but most productive when you **know your facts** an
 
 Transparency laws require proper notice for all meetings. {ifThen(state === "California", "California Civil Code 4935", "State law")} and our Bylaws permit closed executive sessions only for specific topics: litigation, contracts, member discipline, personnel matters, or assessment payment disputes. Directors cannot arbitrarily close meetings. Minutes of all open meetings must be recorded and available to members.
 
+{legalSnippet("open_meeting/executive_session")}
+
+{legalSnippet("open_meeting/minutes_requirement")}
+
 ### Support each other
 
 Board support sustains energy and productivity. When a colleague faces an unfair verbal attack from a frustrated homeowner, speak up—a calm, factual correction from someone other than the target carries real weight. Stay open to legitimate criticism, but Board members are not obligated to absorb abuse.
@@ -223,6 +233,8 @@ Commendations cost nothing and extend volunteer service. *Find every opportunity
 ### Electing officers
 
 Officers are normally elected after Board election results. But whenever there's a significant Board change, consider reopening all officer positions—reassigning roles to best-qualified directors regardless of who held which title before.
+
+{legalSnippet("election/candidate_eligibility")}
 
 Avoid traditions like automatically elevating the Vice President to President. HOA Boards change frequently; elect whoever is best-equipped for each role, not necessarily whoever is *next in line*.
 
@@ -678,12 +690,16 @@ Each year, the Board must adopt a budget for the coming fiscal year. The Treasur
 
 {ifThen(state === "California", "California Civil Code § 5300 requires that our annual budget disclosure package — including the pro forma operating budget, the current reserve funding plan summary, and the required Level I or Level II reserves summary — be distributed to all members at least 30 to 60 days before the start of each fiscal year.")}
 
+{legalSnippet("assessments/regular_assessment_procedures")}
+
 A sound budget process includes:
 
 - **Review of actuals** — Compare each prior-year budget line against actual expenditures. Unexplained variances should be investigated before rolling numbers forward.
 - **Vendor contract review** — Confirm current contract amounts and anticipated increases, and solicit bids where contracts are expiring.
 - **Reserve contribution** — Determine the required annual deposit to reserves based on the current reserves study (see below). This is not discretionary; it is the amount necessary to keep reserves on a sound funding trajectory.
 - **Assessment calculation** — Divide total projected operating costs plus reserve contributions by {num_homes} {dwelling_type}s to arrive at the required monthly assessment per unit. If an increase results, apply any advance notice requirements under our governing documents and {state} law before the new rate takes effect.
+
+{legalSnippet("assessments/assessment_increase_rules")}
 
 ### Annual budget format
 
@@ -851,9 +867,13 @@ A reserves study is not something that should be attempted by lay directors as i
 
 We should commission a professional reserves study at least every {ifThen(state === "California", "three years, as required by California Civil Code § 5550. A paper (Type II) update may be substituted in intervening years provided a full on-site study was completed within the prior three-year window.", "three to five years, or sooner if significant common-area work has been completed or is anticipated.")} The Treasurer is responsible for ensuring the study is scheduled on time and that its funding recommendations are incorporated into the budget.
 
+{legalSnippet("reserve/study_requirement")}
+
 ### Funding must not be compromised
 
 Reserve funding is not optional. Voices will always argue against dues increases, and cutting reserve contributions may seem a convenient way to quiet dissension—but it is a fiduciary failure with inevitable consequences. History offers examples ranging from property value declines to catastrophic structural failures caused by directors sacrificing long-term health for short-term political ease. Do not compromise reserve funding.
+
+{legalSnippet("reserve/funding_standard")}
 
 ### Reserve funding summary
 
@@ -899,6 +919,8 @@ A fully funded reserves position means the Association has accumulated, at this 
 ### Special assessments
 
 When reserves are underfunded and a major repair cannot be deferred, the Board may be forced to levy a *special assessment* — a one-time charge against all members over and above regular assessments. Special assessments are among the most unpopular actions a Board can take and are almost always a consequence of years of inadequate reserve funding. Keeping reserves properly funded is the most effective way to ensure we never need one.
+
+{legalSnippet("assessments/special_assessment_procedures")}
 
 {ifThen(state === "California", "Under California Civil Code § 5605, a special assessment exceeding 5% of the current fiscal year's budgeted gross expenses requires *member approval by majority vote* before it may be levied. Consult our attorney before proceeding with any special assessment.")}
 
@@ -1962,6 +1984,10 @@ Annual Meeting — {formal_name}{style align=center}\
 
 **Instructions**: Record your vote below. We use a *cumulative* system of voting for candidates. This means each household has a total of [Number of Board openings this election] votes that may be allocated as the homeowner(s) chooses. For example, you may cast one vote for each candidate, or all votes for a single candidate, or any other combination you choose so long as the total number of votes you cast does not exceed the total allowed.
 
+{legalSnippet("election/timeline")}
+
+{legalSnippet("election/ballot_requirements")}
+
 * Seal your ballot within the envelope marked *Ballot*
 * Seal the ballot envelope within the enclosed mailing envelope. Include no identifying information.
 * Enter your name, address and signature on the mailing envelope to qualify your ballot for counting.
@@ -2010,6 +2036,8 @@ This is the largest of the envelopes, for mailing out the annual election compon
 ## The Election Inspector(s){#page_election_inspectors}
 
 To ensure fair elections, our Board appoints an Election Inspector{ifThen(state == "California", " in accordance with California Civil Code § 5105, which applies to\n\n- board elections.\n- any required voting for assessments.\n- voting required by the governing documents for amendments to the governing documents.\n- voting on granting exclusive use for any common area.", ".")}
+
+{legalSnippet("election/inspector")}
 
 ### Election Inspector(s) must be an independent third party
 
@@ -2277,6 +2305,8 @@ Should problems occur, having published rules provides a basis for resolution, l
 
 In order to ensure fairness, first we must agree on the process for rules creation, consistent with our Bylaws and ensuring member participation and state requirements. The process we use is described in our policy entitled *Guidelines for Rules Creation/Modification, * located in the *Policies* section of this Directors’ binder. Objectives of the policy are
 
+{legalSnippet("rules/amendment_procedures")}
+
 * to ensure transparency and ability of members to review and comment during the process.
 * to ensure rules are reasonable; they should not be unnecessarily restrictive and there should be a good reason for their existence.
 * to ensure rules are consistent with laws and local ordinances.
@@ -2300,6 +2330,8 @@ Before enforcement can take place, *rules must be published.* A court will requi
 ### Enforcement must be uniform
 
 We are required to be uniform in administering enforcement. This usually means we cannot treat one member differently from another — even a director. Consistency is a test that may be applied should enforcement be challenged and inconsistency may compromise the association’s case. We must not allow ourselves to be in a position wherein a judge rules a certain rule is not enforceable because the administrative authority was *arbitrary or capricious* in its enforcement.
+
+{legalSnippet("rules/enforcement_consistency")}
 
 ### Enforcement must be careful and deliberate
 

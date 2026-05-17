@@ -246,6 +246,10 @@ if (!isset($imageFormats)) {
             box-shadow: 0 0 0 2px rgba(74, 158, 255, 0.5) !important;
         }
 
+        .CodeMirror .cm-temp-jump-line {
+            background-color: #fff4bf !important;
+        }
+
         /* Custom heading buttons with numbers (h4-h6) */
         .editor-toolbar button.heading-4:after {
             content: "4";
@@ -1266,6 +1270,9 @@ if (!isset($imageFormats)) {
         var compatibilityMethodsAdded = false;
         var editorToolbarPinListenersAttached = false;
         var editorToolbarPinAnimationFrame = null;
+        window.restoreViewStateSuppressUntil = 0;
+        window.handledExternalRequest = false;
+        window.jumpedToPendingLine = false;
 
         // Persist editor cursor and scroll position per file
         const EDITOR_VIEW_STATE_PREFIX = 'hoa_editor_view_state:';
@@ -1293,6 +1300,15 @@ if (!isset($imageFormats)) {
 
         function restoreEditorViewState() {
             try {
+                const now = Date.now();
+                const hasPendingLine = !!localStorage.getItem("pendingEditorLine");
+                const hasPendingOpenReq = !!localStorage.getItem("editorOpenRequest");
+                const suppressed = now < (window.restoreViewStateSuppressUntil || 0);
+
+                if (suppressed || hasPendingLine || hasPendingOpenReq || window.handledExternalRequest || window.jumpedToPendingLine) {
+                    return false;
+                }
+
                 if (!window.theEditor || !window.theEditor.codemirror) return;
                 const cm = window.theEditor.codemirror;
                 const raw = localStorage.getItem(getEditorViewStateKey());
@@ -1444,6 +1460,10 @@ if (!isset($imageFormats)) {
             compatibilityMethodsAdded = true;
         }
 
+        function installJumpTraceHooks(cm) {
+            return;
+        }
+
         // Function to initialize the editor when the edit tab is first activated
         function initializeEditor() {
             if (editorInitialized) {
@@ -1458,7 +1478,12 @@ if (!isset($imageFormats)) {
                         }
                         const codeMirror = theEditor.cm; // Correct Editor.md API
                         if (codeMirror) {
-                            restoreEditorViewState();
+                            // Do not restore view state during secondary refresh paths.
+                            // This path fires on tab/activity changes and can override
+                            // dependency-jump positioning several seconds later.
+                            if (theEditor.focus) {
+                                theEditor.focus();
+                            }
                         } else if (theEditor.focus) {
                             theEditor.focus();
                         }
@@ -1583,9 +1608,11 @@ if (!isset($imageFormats)) {
             // Store the CodeMirror instance for compatibility with existing code
             const codeMirror = theEditor.codemirror;
             theEditor.cm = codeMirror; // Create compatibility alias
+            installJumpTraceHooks(codeMirror);
 
-            // Restore view state (cursor/scroll) if available for this file
-            restoreEditorViewState();
+            // Intentionally do not restore view state at initial editor creation.
+            // Position restoration is handled in the controlled startup block after
+            // external-open / pending-line processing.
 
             // 🔍 NOTE: EasyMDE prototype overrides are controlled by USE_CUSTOM_SEARCH flag below
             // When USE_CUSTOM_SEARCH = false, native CodeMirror search is used
@@ -1671,49 +1698,25 @@ if (!isset($imageFormats)) {
                 console.log("Using native EasyMDE search/replace (Cmd+F, Cmd+Option+F, Ctrl+H)");
             }
             
-            // 🆕 Add save shortcuts via CodeMirror extraKeys (most reliable way to intercept)
+            // Add save shortcuts via CodeMirror extraKeys (most reliable way to intercept)
             codeMirror.options.extraKeys["Cmd-S"] = function(cm) {
-                console.log('💾 CodeMirror Cmd+S triggered');
-                // Trigger the save function from profiler_form.php
                 if (typeof saveFile === 'function' && typeof getAssnID === 'function') {
                     (async function() {
                         try {
                             const assn_ID = getAssnID();
                             if (assn_ID && typeof currentPathFile !== 'undefined' && currentPathFile && currentPathFile !== 'documents/<?php echo $untitledName ?>') {
-                                console.log('💾 Saving document to:', currentPathFile);
                                 await saveFile(assn_ID);
                             } else if (typeof handleSaveAsAction === 'function') {
-                                console.log('💾 No file path - triggering Save As');
                                 handleSaveAsAction();
                             }
                         } catch (error) {
-                            console.error('Error saving with Cmd+S:', error);
+                            /* Optionally log error */
                         }
                     })();
                 }
                 return false; // Prevent default
             };
-            codeMirror.options.extraKeys["Ctrl-S"] = function(cm) {
-                console.log('💾 CodeMirror Ctrl+S triggered');
-                // Same logic for Windows/Linux
-                if (typeof saveFile === 'function' && typeof getAssnID === 'function') {
-                    (async function() {
-                        try {
-                            const assn_ID = getAssnID();
-                            if (assn_ID && typeof currentPathFile !== 'undefined' && currentPathFile && currentPathFile !== 'documents/<?php echo $untitledName ?>') {
-                                console.log('💾 Saving document to:', currentPathFile);
-                                await saveFile(assn_ID);
-                            } else if (typeof handleSaveAsAction === 'function') {
-                                console.log('💾 No file path - triggering Save As');
-                                handleSaveAsAction();
-                            }
-                        } catch (error) {
-                            console.error('Error saving with Ctrl+S:', error);
-                        }
-                    })();
-                }
-                return false; // Prevent default
-            };
+            codeMirror.options.extraKeys["Ctrl-S"] = codeMirror.options.extraKeys["Cmd-S"];
 
             /* =================================================================
              * UPGRADE-SAFE SEARCH/REPLACE SYSTEM FOR EASYMDE EDITOR
@@ -2770,6 +2773,53 @@ if (!isset($imageFormats)) {
                 console.log('⚠️ HOA Kit: Search shortcuts already installed');
             }
 
+            // Fallback save interceptor in case CodeMirror extraKeys misses during focus transitions.
+            if (!window.hoaKitSaveFallbackInstalled) {
+                window.hoaKitSaveFallbackInstalled = true;
+                document.addEventListener('keydown', function(e) {
+                    const isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
+                    const cmdOrCtrl = isMac ? e.metaKey : e.ctrlKey;
+                    const isSaveCombo = cmdOrCtrl && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 's';
+                    if (!isSaveCombo) return;
+
+                    // Hijack when Edit page is active, even if CodeMirror focus is transient.
+                    if (!window.theEditor || !window.theEditor.codemirror) return;
+                    const editPage = document.getElementById('page_edit');
+                    const editActive = !!(editPage && !editPage.classList.contains('hidden'));
+                    if (!editActive) return;
+
+                    const cm = window.theEditor.codemirror;
+                    const activeEl = document.activeElement;
+                    const inEditorDom = !!(activeEl && (activeEl.closest('.CodeMirror') || activeEl.closest('.EasyMDEContainer')));
+                    const cmFocused = !!(cm && cm.hasFocus && cm.hasFocus());
+
+                    e.preventDefault();
+                    e.stopPropagation();
+                    console.log('💾 Save fallback interceptor fired', {
+                        editActive,
+                        cmFocused,
+                        inEditorDom,
+                        currentPathFile: (typeof currentPathFile !== 'undefined' ? currentPathFile : null),
+                        isDocumentChanged: (typeof isDocumentChanged !== 'undefined' ? isDocumentChanged : null)
+                    });
+
+                    if (typeof saveFile === 'function' && typeof getAssnID === 'function') {
+                        (async function() {
+                            try {
+                                const assn_ID = getAssnID();
+                                if (assn_ID && typeof currentPathFile !== 'undefined' && currentPathFile && currentPathFile !== 'documents/<?php echo $untitledName ?>') {
+                                    await saveFile(assn_ID);
+                                } else if (typeof handleSaveAsAction === 'function') {
+                                    handleSaveAsAction();
+                                }
+                            } catch (error) {
+                                console.error('❌ Save fallback failed:', error);
+                            }
+                        })();
+                    }
+                }, true);
+            }
+
             // UPGRADE-SAFE CLEANUP FUNCTION
             // Call this before reinstalling EasyMDE if needed
             window.hoaKitSearchShortcuts.cleanup = function() {
@@ -3009,8 +3059,43 @@ codeMirror.on("change", editorChangeListener);
                 addNavButtonsToToolbar();
             }, 650);
 
+            // Add line numbers toggle checkbox to toolbar
+            const toolbar = document.querySelector('.editor-toolbar');
+            if (toolbar) {
+                const lineNumbersToggle = document.createElement('label');
+                lineNumbersToggle.style.marginLeft = '10px';
+                lineNumbersToggle.innerHTML = `
+                    <input type="checkbox" id="lineNumbersToggleCheckbox" style="margin-right: 5px;">
+                    Show Line Numbers
+                `;
+                toolbar.appendChild(lineNumbersToggle);
+
+                const checkbox = lineNumbersToggle.querySelector('#lineNumbersToggleCheckbox');
+                checkbox.checked = localStorage.getItem('editorShowLineNumbers') === 'true';
+                checkbox.addEventListener('change', () => {
+                    window.toggleEditorLineNumbers();
+                });
+            }
+
             // Add compatibility methods to the theEditor object
             addEditorCompatibilityMethods();
+
+            // Optional line numbers (persisted per browser via localStorage)
+            const lineNumbersEnabled = localStorage.getItem('editorShowLineNumbers') === 'true';
+            if (theEditor && theEditor.codemirror) {
+                theEditor.codemirror.setOption('lineNumbers', lineNumbersEnabled);
+            }
+            window.setEditorLineNumbers = function(enabled) {
+                const on = !!enabled;
+                localStorage.setItem('editorShowLineNumbers', on ? 'true' : 'false');
+                if (window.theEditor && window.theEditor.codemirror) {
+                    window.theEditor.codemirror.setOption('lineNumbers', on);
+                }
+            };
+            window.toggleEditorLineNumbers = function() {
+                const next = localStorage.getItem('editorShowLineNumbers') !== 'true';
+                window.setEditorLineNumbers(next);
+            };
 
             // Restore file state from sessionStorage if available
             setTimeout(async () => {
@@ -3021,13 +3106,23 @@ codeMirror.on("change", editorChangeListener);
 
                 updateMainDropdownMenuItems();
 
+                // If an external open request exists (from Legal Packages dependencies),
+                // handle it before default cursor/view restoration.
+                const handledExternalRequest = await processPendingExternalOpenRequest();
+                if (handledExternalRequest) {
+                    return;
+                }
+
+                // If a line jump was requested (from Legal Packages dependencies), honor it first.
+                const jumpedToPendingLine = applyPendingEditorLineIfAny();
+
                 // Prefer restoring previous view state; fallback to top if none
                 let restoredView = false;
-                if (typeof restoreEditorViewState === 'function') {
+                if (!jumpedToPendingLine && typeof restoreEditorViewState === 'function') {
                     restoredView = restoreEditorViewState() === true;
                 }
 
-                if (!restoredView && theEditor && theEditor.codemirror) {
+                if (!jumpedToPendingLine && !restoredView && theEditor && theEditor.codemirror) {
                     const cm = theEditor.codemirror;
                     cm.setCursor(0, 0);
                     cm.scrollTo(0, 0);
@@ -3036,6 +3131,13 @@ codeMirror.on("change", editorChangeListener);
                     }, 50);
                 }
             }, 300);
+
+            // Listen for cross-tab open requests while editor is already active.
+            window.addEventListener('storage', async (event) => {
+                if (event.key === 'editorOpenRequest' && event.newValue) {
+                    await processPendingExternalOpenRequest();
+                }
+            });
 
             // Our side-by-side-simple.js script handles the layout properly
 
@@ -3124,12 +3226,13 @@ setTimeout(() => {
             const savedPath = localStorage.getItem("currentPath");
             const savedFile = localStorage.getItem("currentFile");
             const savedPathFile = localStorage.getItem("currentPathFile");
+            const pendingOpenRequest = localStorage.getItem("editorOpenRequest");
             
-            if (savedPath && savedFile && savedPathFile && savedFile !== "<?php echo $untitledName ?>") {
-                // File restoration data found - activate edit tab and restore file
+            if ((savedPath && savedFile && savedPathFile && savedFile !== "<?php echo $untitledName ?>") || pendingOpenRequest) {
+                // File restoration data or external open request found - activate edit tab.
                 const activateEditEvent = new CustomEvent('activateEditPage', {
                     detail: {
-                        source: 'earlyRestoration'
+                        source: pendingOpenRequest ? 'externalOpenRequest' : 'earlyRestoration'
                     }
                 });
                 document.dispatchEvent(activateEditEvent);
@@ -4900,6 +5003,126 @@ setTimeout(() => {
 
             } catch (error) {
                 console.error("❌ Error saving restoration state:", error);
+            }
+        }
+
+        function applyPendingEditorLineIfAny() {
+            try {
+                const pendingRaw = localStorage.getItem("pendingEditorLine");
+                const pending = parseInt(pendingRaw, 10);
+                if (!pending || !theEditor || !theEditor.codemirror) {
+                    return false;
+                }
+
+                const cm = theEditor.codemirror;
+                const maxLine = Math.max(1, cm.lineCount());
+                const line = Math.max(1, Math.min(maxLine, pending));
+                window.jumpedToPendingLine = true;
+                window.restoreViewStateSuppressUntil = Date.now() + 15000;
+                window.debugJumpTraceUntil = Date.now() + 8000;
+                const target = {
+                    line: line - 1,
+                    ch: 0
+                };
+
+                cm.setCursor(target);
+                cm.scrollIntoView(target, 140);
+                const lineHandle = cm.getLineHandle(target.line);
+                if (lineHandle) {
+                    cm.addLineClass(lineHandle, 'background', 'cm-temp-jump-line');
+                    setTimeout(() => {
+                        try {
+                            cm.removeLineClass(lineHandle, 'background', 'cm-temp-jump-line');
+                        } catch (e) {}
+                    }, 20000);
+                }
+                // Center-ish viewport for better visibility after jump.
+                const coords = cm.charCoords(target, 'local');
+                const middle = Math.max(0, coords.top - Math.floor(cm.getScrollInfo().clientHeight / 2));
+                cm.scrollTo(null, middle);
+                setTimeout(() => {
+                    cm.focus();
+                }, 40);
+
+                localStorage.removeItem("pendingEditorLine");
+                console.log("📍 Applied pending editor line jump:", line);
+                return true;
+            } catch (error) {
+                console.error("❌ applyPendingEditorLineIfAny failed:", error);
+                return false;
+            }
+        }
+
+        function getCurrentPathFileNormalized() {
+            return String(currentPathFile || '').replace(/^\/+/, '').trim();
+        }
+
+        async function openRequestedFileWithPrompt(pathFile, targetLine) {
+            const assn_ID = getAssnID();
+            const normalizedPath = String(pathFile || '').replace(/^\/+/, '').trim();
+            if (!assn_ID || !normalizedPath) {
+                return false;
+            }
+
+            if (getCurrentPathFileNormalized() === normalizedPath) {
+                if (targetLine) {
+                    localStorage.setItem("pendingEditorLine", String(targetLine));
+                    applyPendingEditorLineIfAny();
+                }
+                return true;
+            }
+
+            if (isDocumentChanged) {
+                const result = await resolveOpenAction();
+                if (result === 'cancelled' || result === 'saveas_initiated') {
+                    return false;
+                }
+            }
+
+            selectedFilePathForOpen = normalizedPath;
+            await proceedWithFileOpening(assn_ID);
+
+            if (targetLine) {
+                localStorage.setItem("pendingEditorLine", String(targetLine));
+                applyPendingEditorLineIfAny();
+            }
+
+            return true;
+        }
+
+        async function processPendingExternalOpenRequest() {
+            try {
+                const raw = localStorage.getItem('editorOpenRequest');
+                if (!raw) return false;
+
+                const req = JSON.parse(raw);
+                if (!req || !req.id || !req.pathFile) {
+                    localStorage.removeItem('editorOpenRequest');
+                    return false;
+                }
+
+                const lastHandled = sessionStorage.getItem('lastEditorOpenRequestId');
+                if (lastHandled === req.id) {
+                    return false;
+                }
+
+                if (!String(req.pathFile).startsWith('templates/')) {
+                    localStorage.removeItem('editorOpenRequest');
+                    sessionStorage.setItem('lastEditorOpenRequestId', req.id);
+                    return false;
+                }
+
+                const opened = await openRequestedFileWithPrompt(req.pathFile, parseInt(req.line || 1, 10) || 1);
+                if (opened) {
+                    window.handledExternalRequest = true;
+                    window.restoreViewStateSuppressUntil = Date.now() + 15000;
+                    sessionStorage.setItem('lastEditorOpenRequestId', req.id);
+                    localStorage.removeItem('editorOpenRequest');
+                }
+                return opened;
+            } catch (error) {
+                console.error('❌ processPendingExternalOpenRequest failed:', error);
+                return false;
             }
         }
 
