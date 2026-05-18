@@ -1357,6 +1357,13 @@
       "hlpMsg": "The name of the state where {ifThen(lengthOf(assn_name) > 2, assn_name + \" \", \"your association\")} is physically located. This should not be its abbreviation. This is required even if a management company's mailing address is used as the Association's address.",
       "errCheck": "{requireFieldLength(state, 2, \"Please enter the state where your development is physically located.\")}"
     },
+    "country": {
+      "placeholder": "Country",
+      "type": "text",
+      "width": "cf_size_medium",
+      "hlpMsg": "The name of country {ifThen(lengthOf(assn_name) > 2, assn_name + \" \", \"your association\")} is physically located. This should not be its abbreviation. This is required even if a management company's mailing address is used as the Association's address.",
+      "errCheck": "{requireFieldLength(state, 2, \"Please enter the state where your development is physically located.\")}"
+    },
     "zip": {
       "placeholder": "Zip/Postal code",
       "type": "text",

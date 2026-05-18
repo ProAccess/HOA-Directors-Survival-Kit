@@ -61,6 +61,12 @@ if (!isset($imageFormats)) {
             width: 100%;
         }
 
+        .lp-return-banner-pinned {
+            position: fixed !important;
+            z-index: 999 !important;
+            margin: 0 !important;
+        }
+
         .CodeMirror {
             border: 1px solid #bbb;
             border-top: none;
@@ -1029,6 +1035,14 @@ if (!isset($imageFormats)) {
             <span id='showLastSaved'></span>
         </div>
 
+        <!-- Return-to-Legal-Packages banner: shown only when opened from the Dependencies pane -->
+        <div id="lpReturnBanner" style="display:none; margin: 0 12.5px; padding: 5px 10px; background: #fff3cd; border: 1px solid #ffc107; border-radius: 4px; font-size: 88%; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+            <button onclick="returnToLegalPackages()" style="padding: 0; cursor: pointer; background: none; border: none; color: #856404; line-height: 1;" title="Return to Legal Packages"><i class="fas fa-arrow-left"></i></button>
+            <span id="lpReturnLabel" style="color:#856404; flex:1;"></span>
+            <button onclick="returnToLegalPackages()" style="padding: 2px 10px; font-size: 88%; cursor: pointer; background: #ffc107; border: 1px solid #d6a000; border-radius: 3px; font-weight: bold;">Return to Legal Packages</button>
+            <button onclick="dismissLpReturnBanner()" style="padding: 2px 6px; font-size: 88%; cursor: pointer; background: none; border: 1px solid #aaa; border-radius: 3px; color: #666;" title="Dismiss without returning">&times;</button>
+        </div>
+
         <div id="editContainer" style="width: calc(100% - 25px); margin: 0px 12.5px; z-index: 100;">
             <textarea id="markdown-content" style="display:none;"></textarea>
         </div>
@@ -1331,10 +1345,19 @@ if (!isset($imageFormats)) {
         function resetPinnedEditorToolbar(toolbar) {
             if (!toolbar) return;
 
+            const returnBanner = document.getElementById('lpReturnBanner');
+
             toolbar.classList.remove('toolbar-pinned');
             toolbar.style.left = '';
             toolbar.style.width = '';
             toolbar.style.top = '';
+
+            if (returnBanner) {
+                returnBanner.classList.remove('lp-return-banner-pinned');
+                returnBanner.style.left = '';
+                returnBanner.style.width = '';
+                returnBanner.style.top = '';
+            }
 
             if (toolbar._pinSpacer) {
                 toolbar._pinSpacer.style.display = 'none';
@@ -1370,6 +1393,9 @@ if (!isset($imageFormats)) {
             const topOffset = 0;
             const containerRect = editorContainer.getBoundingClientRect();
             const toolbarHeight = toolbar.offsetHeight || 0;
+            const returnBanner = document.getElementById('lpReturnBanner');
+            const bannerVisible = !!(returnBanner && returnBanner.style.display !== 'none');
+            const bannerHeight = bannerVisible ? (returnBanner.offsetHeight || 0) : 0;
             const shouldPin = containerRect.width > 0 &&
                 containerRect.top <= topOffset &&
                 containerRect.bottom > topOffset + toolbarHeight;
@@ -1384,9 +1410,17 @@ if (!isset($imageFormats)) {
             toolbar.style.width = `${Math.round(containerRect.width)}px`;
             toolbar.style.top = `${topOffset}px`;
 
+            if (bannerVisible) {
+                returnBanner.classList.add('lp-return-banner-pinned');
+                returnBanner.style.left = `${Math.round(containerRect.left)}px`;
+                returnBanner.style.width = `${Math.round(containerRect.width)}px`;
+                // Directly abut toolbar: zero vertical gap.
+                returnBanner.style.top = `${topOffset + toolbarHeight}px`;
+            }
+
             if (toolbar._pinSpacer) {
                 toolbar._pinSpacer.style.display = 'block';
-                toolbar._pinSpacer.style.height = `${toolbarHeight}px`;
+                toolbar._pinSpacer.style.height = `${toolbarHeight + bannerHeight}px`;
             }
         }
 
@@ -3240,12 +3274,14 @@ setTimeout(() => {
                 // Give the tab time to activate, then initialize editor
                 setTimeout(() => {
                     initializeEditor();
+                    showLpReturnBannerIfNeeded();
                 }, 200);
             } else {
                 // No file to restore - only initialize editor if edit page is already visible
                 const editPage = document.getElementById('page_edit');
                 if (editPage && !editPage.classList.contains('hidden')) {
                     initializeEditor();
+                    showLpReturnBannerIfNeeded();
                 }
             }
         });
@@ -5124,6 +5160,41 @@ setTimeout(() => {
                 console.error('❌ processPendingExternalOpenRequest failed:', error);
                 return false;
             }
+        }
+
+        // -- Legal Packages return banner ------------------------------------------
+
+        function showLpReturnBannerIfNeeded() {
+            const raw = localStorage.getItem('legalPackagesReturnContext');
+            if (!raw) return;
+            try {
+                const ctx = JSON.parse(raw);
+                if (!ctx || !ctx.returnUrl) return;
+                const banner = document.getElementById('lpReturnBanner');
+                const label = document.getElementById('lpReturnLabel');
+                if (!banner || !label) return;
+                label.textContent = 'Opened from Legal Packages — ' + (ctx.label || '');
+                banner.style.display = 'flex';
+                queuePinnedEditorToolbarUpdate();
+            } catch (e) { /* ignore */ }
+        }
+
+        function returnToLegalPackages() {
+            const raw = localStorage.getItem('legalPackagesReturnContext');
+            if (!raw) { window.location.href = '/pages/admin_legal_packages.php'; return; }
+            try {
+                const ctx = JSON.parse(raw);
+                window.location.href = ctx.returnUrl || '/pages/admin_legal_packages.php';
+            } catch (e) {
+                window.location.href = '/pages/admin_legal_packages.php';
+            }
+        }
+
+        function dismissLpReturnBanner() {
+            localStorage.removeItem('legalPackagesReturnContext');
+            const banner = document.getElementById('lpReturnBanner');
+            if (banner) banner.style.display = 'none';
+            queuePinnedEditorToolbarUpdate();
         }
 
         async function restoreFileState() {

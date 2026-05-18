@@ -2561,7 +2561,13 @@ $depPathRoots = [
             const escPath = encodeURIComponent(String(relPath || ''));
             const escTopic = encodeURIComponent(String(topicKey || ''));
             const lineNum = parseInt(line, 10) || 1;
-            return '<a href="#" onclick="return openReferencePreviewFromLink(\'' + escScope + '\',\'' + escPath + '\',' + lineNum + ',\'' + escTopic + '\');">' + escapeHtml(text) + '</a>';
+            const linkId = _depLinkId(scope || 'author', relPath, lineNum, topicKey || '');
+            return '<a id="' + linkId + '" href="#" onclick="return openReferencePreviewFromLink(\'' + escScope + '\',\'' + escPath + '\',' + lineNum + ',\'' + escTopic + '\');">' + escapeHtml(text) + '</a>';
+        }
+
+        // Generate a stable DOM id for a dependency link so we can return to it.
+        function _depLinkId(scope, relPath, line, topicKey) {
+            return 'deplink_' + btoa(encodeURIComponent([scope, relPath, line, topicKey].join('|'))).replace(/[^a-zA-Z0-9]/g, '_');
         }
 
         function closeReferencePreview() {
@@ -2672,8 +2678,30 @@ $depPathRoots = [
             localStorage.setItem('isAuthorMode', 'true');
             localStorage.setItem('editorOpenRequest', JSON.stringify(request));
 
+            // Store return context so the editor can show a "Return to Legal Packages" button.
+            _storeReturnContext();
+
             // Navigate in-app so the editor can prompt save/discard/cancel when needed.
             window.location.href = 'profiler_form.php';
+        }
+
+        // Store the context so the editor can show a "Return to Legal Packages" button.
+        function _storeReturnContext() {
+            if (!_activeReferencePreview) return;
+            const {
+                scope,
+                path,
+                line,
+                topic_key
+            } = _activeReferencePreview;
+            const linkId = _depLinkId(scope || 'author', path || '', line || 1, topic_key || '');
+            const ctx = {
+                returnUrl: '/pages/admin_legal_packages.php',
+                tab: 'deps',
+                linkId,
+                label: (path || '') + ':' + (line || 1),
+            };
+            localStorage.setItem('legalPackagesReturnContext', JSON.stringify(ctx));
         }
 
         function openReferenceInEditorAtLine(line) {
@@ -2854,6 +2882,62 @@ $depPathRoots = [
 
         // Initial load
         loadReviewStatus();
+
+        // -- RETURN FROM EDITOR RESTORE -------------------------------------------
+        // When the user clicks "Return to Legal Packages" in the editor, we stored
+        // the active tab and link id before navigating.  Restore that state now.
+        (function restoreReturnContext() {
+            const raw = localStorage.getItem('legalPackagesReturnContext');
+            if (!raw) return;
+            try {
+                const ctx = JSON.parse(raw);
+                localStorage.removeItem('legalPackagesReturnContext');
+                if (!ctx || ctx.tab !== 'deps') return;
+
+                // Activate the Dependencies tab.
+                const tabLink = document.querySelector('#lpTabs a[href="#tab-deps"]');
+                if (tabLink) {
+                    $(tabLink).tab('show');
+                }
+
+                // After the tab is shown and dependency data is loaded, scroll to and
+                // highlight the originating link.
+                const linkId = ctx.linkId || '';
+                if (!linkId) return;
+
+                function scrollToLink() {
+                    const el = document.getElementById(linkId);
+                    if (!el) return;
+                    el.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                    // Briefly highlight the link so the user can see where they were.
+                    el.style.transition = 'background 0.3s';
+                    el.style.background = '#fff3cd';
+                    el.style.borderRadius = '3px';
+                    el.style.padding = '1px 3px';
+                    setTimeout(() => {
+                        el.style.background = '';
+                        el.style.padding = '';
+                    }, 2500);
+                }
+
+                // Deps data may still be loading; poll briefly until the link appears.
+                let attempts = 0;
+                const poll = setInterval(() => {
+                    attempts++;
+                    if (document.getElementById(linkId)) {
+                        clearInterval(poll);
+                        scrollToLink();
+                    } else if (attempts > 40) {
+                        clearInterval(poll);
+                    }
+                }, 150);
+
+            } catch (e) {
+                /* malformed context — ignore */ }
+        })();
     </script>
 </body>
 

@@ -179,6 +179,23 @@ Most US state HOA statutes take effect **January 1**. Recommended schedule:
 
 ## Adding a new jurisdiction
 
+### Jurisdiction key standard
+
+Jurisdiction keys follow two ISO 3166 standards, combined and lowercased:
+
+| Level | Standard | Examples |
+|---|---|---|
+| Country | ISO 3166-1 alpha-2 (2-letter) | `us`, `au`, `gb`, `ca` |
+| Subdivision | ISO 3166-2 subdivision code, country prefix stripped | `ca`, `tx`, `ny` (US states); `nsw`, `vic`, `qld` (AU states) |
+
+The path format is `{country}/{subdivision}`, e.g. `us/ca`, `us/tx`, `au/nsw`.
+
+Note: subdivision codes vary in length by country — US state codes are 2 letters, some Australian states are 3. That is correct ISO 3166-2 behaviour, not an inconsistency.
+
+For US templates the jurisdiction key is derived automatically from the association's `state_abbr` profile field (a standard 2-letter postal abbreviation, which matches the ISO 3166-2 subdivision code for all US states).
+
+### Steps
+
 1. Create: `jurisdictions/{country}/{region}/rules.json` (copy from an existing one, update fields)
 2. Create topic files as needed: `jurisdictions/{country}/{region}/{category}/{sub_key}.snippet.md`
 3. Add the state abbreviation → jurisdiction key mapping in `src/LegalPackageResolver.php` `$stateKeyMap`.

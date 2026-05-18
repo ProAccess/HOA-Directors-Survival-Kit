@@ -41,3 +41,5 @@
 {"ts":"2026-05-13T00:44:16+00:00","uid":1,"email":"georgemarkle@icloud.com","event":"aiCheckCompleted","details":{"jurisdiction":"us/ca","layer":"system","category":"fiduciary","topic_key":"","source_index":2,"record_count":2}}
 {"ts":"2026-05-13T19:08:45+00:00","uid":1,"email":"georgemarkle@icloud.com","event":"aiCheckStarted","details":{"jurisdiction":"us/ca","layer":"system","category":"fiduciary","topic_key":"","source_index":0}}
 {"ts":"2026-05-13T19:08:58+00:00","uid":1,"email":"georgemarkle@icloud.com","event":"aiCheckCompleted","details":{"jurisdiction":"us/ca","layer":"system","category":"fiduciary","topic_key":"","source_index":0,"record_count":2}}
+{"ts":"2026-05-18T22:13:49+00:00","uid":1,"email":"georgemarkle@icloud.com","event":"aiCheckStarted","details":{"jurisdiction":"global/default","layer":"system","category":"fiduciary","topic_key":"","source_index":null}}
+{"ts":"2026-05-18T22:13:50+00:00","uid":1,"email":"georgemarkle@icloud.com","event":"aiCheckCompleted","details":{"jurisdiction":"global/default","layer":"system","category":"fiduciary","topic_key":"","source_index":null,"record_count":2}}
