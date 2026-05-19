@@ -567,8 +567,9 @@ class TemplateExpressionHandler
             },
             function ($arguments, $topicKey, $fallbackKey = '') {
                 if ($this->legalResolver === null) return '';
+                $country   = (string)($this->availableVariables['country']    ?? '');
                 $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
-                $jKey = $this->legalResolver->jurisdictionKey($stateAbbr);
+                $jKey = $this->legalResolver::jurisdictionKeyFromProfile($country, $stateAbbr);
                 return $this->legalResolver->snippet((string)$topicKey, $jKey, (string)$fallbackKey);
             }
         );
@@ -582,8 +583,9 @@ class TemplateExpressionHandler
             },
             function ($arguments, $topicKey, $fallbackKey = '') {
                 if ($this->legalResolver === null) return '';
+                $country   = (string)($this->availableVariables['country']    ?? '');
                 $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
-                $jKey = $this->legalResolver->jurisdictionKey($stateAbbr);
+                $jKey = $this->legalResolver::jurisdictionKeyFromProfile($country, $stateAbbr);
                 return $this->legalResolver->section((string)$topicKey, $jKey, (string)$fallbackKey);
             }
         );
@@ -597,8 +599,9 @@ class TemplateExpressionHandler
             },
             function ($arguments, $topicKey) {
                 if ($this->legalResolver === null) return false;
+                $country   = (string)($this->availableVariables['country']    ?? '');
                 $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
-                $jKey = $this->legalResolver->jurisdictionKey($stateAbbr);
+                $jKey = $this->legalResolver::jurisdictionKeyFromProfile($country, $stateAbbr);
                 return $this->legalResolver->exists((string)$topicKey, $jKey);
             }
         );
@@ -612,8 +615,9 @@ class TemplateExpressionHandler
             },
             function ($arguments, $topicKey) {
                 if ($this->legalResolver === null) return 'no resolver';
+                $country   = (string)($this->availableVariables['country']    ?? '');
                 $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
-                $jKey = $this->legalResolver->jurisdictionKey($stateAbbr);
+                $jKey = $this->legalResolver::jurisdictionKeyFromProfile($country, $stateAbbr);
                 return $this->legalResolver->version((string)$topicKey, $jKey);
             }
         );

@@ -1,0 +1,277 @@
+{
+    "_select_column": 2,
+    "_record_column": 0,
+    "11": {
+        "option_labels": [
+            "Al Bahah",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 0,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "1",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+    "12": {
+        "option_labels": [
+            "Al Jouf",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 0,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "1",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+    "14": {
+        "option_labels": [
+            "Asir",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 0,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "1",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+    "04": {
+        "option_labels": [
+            "Eastern Province",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 0,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "1",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+    "06": {
+        "option_labels": [
+            "Hail",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 0,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "1",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+    "09": {
+        "option_labels": [
+            "Jazan",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 0,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "1",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+    "03": {
+        "option_labels": [
+            "Madinah",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 0,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "1",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+    "02": {
+        "option_labels": [
+            "Makkah",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 0,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "1",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+    "10": {
+        "option_labels": [
+            "Najran",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 0,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "1",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+    "08": {
+        "option_labels": [
+            "Northern Borders",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 0,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "1",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+    "05": {
+        "option_labels": [
+            "Qassim",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 0,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "1",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+    "01": {
+        "option_labels": [
+            "Riyadh",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 0,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "1",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+    "07": {
+        "option_labels": [
+            "Tabuk",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 0,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "1",
+                "dest_field": "mg_state"
+            }
+        ]
+    }
+}

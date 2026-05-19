@@ -1,0 +1,95 @@
+{
+    "_select_column": 2,
+    "_record_column": 0,
+    "ZH": {
+        "option_labels": [
+            "Al Daayen",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "KH": {
+        "option_labels": [
+            "Al Khor",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "RN": {
+        "option_labels": [
+            "Al Rayyan",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "WS": {
+        "option_labels": [
+            "Al Wakrah",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "DA": {
+        "option_labels": [
+            "Doha",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "MS": {
+        "option_labels": [
+            "Madinat ash Shamal",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "US": {
+        "option_labels": [
+            "Umm Salal",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    }
+}

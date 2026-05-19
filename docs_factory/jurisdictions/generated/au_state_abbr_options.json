@@ -1,0 +1,172 @@
+{
+    "_select_column": 2,
+    "_record_column": 0,
+    "ACT": {
+        "option_labels": [
+            "Australian Capital Territory",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 0,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "1",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+    "NSW": {
+        "option_labels": [
+            "New South Wales",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 0,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "1",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+    "NT": {
+        "option_labels": [
+            "Northern Territory",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 0,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "1",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+    "QLD": {
+        "option_labels": [
+            "Queensland",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 0,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "1",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+    "SA": {
+        "option_labels": [
+            "South Australia",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 0,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "1",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+    "TAS": {
+        "option_labels": [
+            "Tasmania",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 0,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "1",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+    "VIC": {
+        "option_labels": [
+            "Victoria",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 0,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "1",
+                "dest_field": "mg_state"
+            }
+        ]
+    },
+    "WA": {
+        "option_labels": [
+            "Western Australia",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "state",
+                "overwrite": true
+            },
+            {
+                "source_column": 0,
+                "dest_field": "mg_state_abbrev"
+            },
+            {
+                "source_column": "1",
+                "dest_field": "mg_state"
+            }
+        ]
+    }
+}

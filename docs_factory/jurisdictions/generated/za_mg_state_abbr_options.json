@@ -1,0 +1,121 @@
+{
+    "_select_column": 2,
+    "_record_column": 0,
+    "EC": {
+        "option_labels": [
+            "Eastern Cape",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "FS": {
+        "option_labels": [
+            "Free State",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "GP": {
+        "option_labels": [
+            "Gauteng",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "KZN": {
+        "option_labels": [
+            "KwaZulu-Natal",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "LP": {
+        "option_labels": [
+            "Limpopo",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "MP": {
+        "option_labels": [
+            "Mpumalanga",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "NC": {
+        "option_labels": [
+            "Northern Cape",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "NW": {
+        "option_labels": [
+            "North West",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "WC": {
+        "option_labels": [
+            "Western Cape",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    }
+}

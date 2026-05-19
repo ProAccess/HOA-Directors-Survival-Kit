@@ -39,74 +39,6 @@ class LegalPackageResolver
     private string $systemLayerBase;
 
     /**
-     * Maps profile state_abbr values to jurisdiction path segments.
-     * Format: 'STATE_ABBR' => 'country/region'
-     * Add new jurisdictions here as templates are developed for them.
-     */
-    private static array $stateKeyMap = [
-        // United States
-        'AL' => 'us/al',
-        'AK' => 'us/ak',
-        'AZ' => 'us/az',
-        'AR' => 'us/ar',
-        'CA' => 'us/ca',
-        'CO' => 'us/co',
-        'CT' => 'us/ct',
-        'DE' => 'us/de',
-        'FL' => 'us/fl',
-        'GA' => 'us/ga',
-        'HI' => 'us/hi',
-        'ID' => 'us/id',
-        'IL' => 'us/il',
-        'IN' => 'us/in',
-        'IA' => 'us/ia',
-        'KS' => 'us/ks',
-        'KY' => 'us/ky',
-        'LA' => 'us/la',
-        'ME' => 'us/me',
-        'MD' => 'us/md',
-        'MA' => 'us/ma',
-        'MI' => 'us/mi',
-        'MN' => 'us/mn',
-        'MS' => 'us/ms',
-        'MO' => 'us/mo',
-        'MT' => 'us/mt',
-        'NE' => 'us/ne',
-        'NV' => 'us/nv',
-        'NH' => 'us/nh',
-        'NJ' => 'us/nj',
-        'NM' => 'us/nm',
-        'NY' => 'us/ny',
-        'NC' => 'us/nc',
-        'ND' => 'us/nd',
-        'OH' => 'us/oh',
-        'OK' => 'us/ok',
-        'OR' => 'us/or',
-        'PA' => 'us/pa',
-        'RI' => 'us/ri',
-        'SC' => 'us/sc',
-        'SD' => 'us/sd',
-        'TN' => 'us/tn',
-        'TX' => 'us/tx',
-        'UT' => 'us/ut',
-        'VT' => 'us/vt',
-        'VA' => 'us/va',
-        'WA' => 'us/wa',
-        'WV' => 'us/wv',
-        'WI' => 'us/wi',
-        'WY' => 'us/wy',
-        'DC' => 'us/dc',
-        // Australia - add region abbreviations as needed
-        'NSW' => 'au/nsw',
-        'VIC' => 'au/vic',
-        'QLD' => 'au/qld',
-        'WA_AU' => 'au/wa',
-        'SA' => 'au/sa',
-        'TAS' => 'au/tas',
-        // Add additional countries/regions here
-    ];
-
-    /**
      * @param string $authorLayerBase  Absolute path to author's legal_packages/ directory
      * @param string $systemLayerBase  Absolute path to system gendocs/legal_packages/ directory
      */
@@ -206,19 +138,45 @@ class LegalPackageResolver
     }
 
     /**
-     * Map a profile state_abbr to a jurisdiction key path segment.
-     * Returns "us/default" for unmapped US states, "global/default" if blank.
+     * Map a profile state_abbr (and optional country) to a jurisdiction key path segment.
+     *
+     * This is the country-aware form. Prefer this over jurisdictionKey() when the
+     * profile's country field is available.
+     *
+     * Fallback semantics:
+     *   - Blank country and blank state         → "global/default"
+     *   - Blank country + non-blank state       → assumed US (legacy behaviour)
+     *   - Known country + known subdivision     → "{country}/{subdivision}"
+     *   - Known country + unknown subdivision   → "{country}/default"
+     *   - Unknown country                       → "global/default"
+     *
+     * Resolution is delegated to the central registry in
+     * docs_factory/jurisdictions/registry.json (see HOAKit\Jurisdictions).
+     *
+     * @param string|null $country    Profile country value e.g. "us", "AU", or null
+     * @param string|null $stateAbbr  Profile state_abbr value e.g. "CA", "nsw", or null
+     * @return string                 e.g. "us/ca", "us/default", "global/default"
+     */
+    public static function jurisdictionKeyFromProfile(?string $country, ?string $stateAbbr): string
+    {
+        return Jurisdictions::keyFromProfile($country, $stateAbbr);
+    }
+
+    /**
+     * Map a profile state_abbr to a jurisdiction key path segment (legacy single-arg form).
+     *
+     * Retained for back-compat with callers that don't yet pass a country.
+     * Behaves as if country were "us": "CA" → "us/ca", unknown US state → "us/default",
+     * blank → "global/default".
+     *
+     * New callers should prefer jurisdictionKeyFromProfile($country, $stateAbbr).
      *
      * @param string $stateAbbr  Profile state_abbr value e.g. "CA"
      * @return string            e.g. "us/ca"
      */
     public static function jurisdictionKey(string $stateAbbr): string
     {
-        if (empty(trim($stateAbbr))) {
-            return 'global/default';
-        }
-        $upper = strtoupper(trim($stateAbbr));
-        return self::$stateKeyMap[$upper] ?? 'us/default';
+        return Jurisdictions::keyFromProfile(null, $stateAbbr);
     }
 
     // -------------------------------------------------------------------------

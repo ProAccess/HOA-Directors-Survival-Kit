@@ -1,0 +1,95 @@
+{
+    "_select_column": 2,
+    "_record_column": 0,
+    "AZ": {
+        "option_labels": [
+            "Abu Dhabi",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "AJ": {
+        "option_labels": [
+            "Ajman",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "DU": {
+        "option_labels": [
+            "Dubai",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "FU": {
+        "option_labels": [
+            "Fujairah",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "RK": {
+        "option_labels": [
+            "Ras al-Khaimah",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "SH": {
+        "option_labels": [
+            "Sharjah",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    },
+    "UQ": {
+        "option_labels": [
+            "Umm al-Quwain",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 1,
+                "dest_field": "mg_state",
+                "overwrite": true
+            }
+        ]
+    }
+}
