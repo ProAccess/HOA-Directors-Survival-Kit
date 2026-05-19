@@ -1,0 +1,46 @@
+{
+    "_select_column": 2,
+    "_record_column": 0,
+    "au": {
+        "option_labels": [
+            "Australia",
+            "{_column[0]} - {_column[1]}"
+        ]
+    },
+    "ca": {
+        "option_labels": [
+            "Canada",
+            "{_column[0]} - {_column[1]}"
+        ]
+    },
+    "qa": {
+        "option_labels": [
+            "Qatar",
+            "{_column[0]} - {_column[1]}"
+        ]
+    },
+    "sa": {
+        "option_labels": [
+            "Saudi Arabia",
+            "{_column[0]} - {_column[1]}"
+        ]
+    },
+    "za": {
+        "option_labels": [
+            "South Africa",
+            "{_column[0]} - {_column[1]}"
+        ]
+    },
+    "ae": {
+        "option_labels": [
+            "United Arab Emirates",
+            "{_column[0]} - {_column[1]}"
+        ]
+    },
+    "us": {
+        "option_labels": [
+            "United States",
+            "{_column[0]} - {_column[1]}"
+        ]
+    }
+}

@@ -1,0 +1,88 @@
+{
+    "_select_column": 2,
+    "_record_column": 0,
+    "au": {
+        "option_labels": [
+            "Australia",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 0,
+                "dest_field": "mg_country"
+            }
+        ]
+    },
+    "ca": {
+        "option_labels": [
+            "Canada",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 0,
+                "dest_field": "mg_country"
+            }
+        ]
+    },
+    "qa": {
+        "option_labels": [
+            "Qatar",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 0,
+                "dest_field": "mg_country"
+            }
+        ]
+    },
+    "sa": {
+        "option_labels": [
+            "Saudi Arabia",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 0,
+                "dest_field": "mg_country"
+            }
+        ]
+    },
+    "za": {
+        "option_labels": [
+            "South Africa",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 0,
+                "dest_field": "mg_country"
+            }
+        ]
+    },
+    "ae": {
+        "option_labels": [
+            "United Arab Emirates",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 0,
+                "dest_field": "mg_country"
+            }
+        ]
+    },
+    "us": {
+        "option_labels": [
+            "United States",
+            "{_column[0]} - {_column[1]}"
+        ],
+        "auto_fills": [
+            {
+                "source_column": 0,
+                "dest_field": "mg_country"
+            }
+        ]
+    }
+}

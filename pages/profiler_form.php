@@ -3172,6 +3172,115 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         row = ["", 0]; // Establish array for row of fields that includes field and field width
         var key = ""; // Init field key as string
         var formsdata = new(Object); // For importing forms data
+
+        // ============================================================
+        // Smart-select option builder (extracted so it can be re-run when a
+        // parent dropdown — typically `country` — changes value, refreshing
+        // a dependent field's option list, e.g. `state_abbr`.)
+        //
+        // Supports the optional `depends_on` field property. When present,
+        // the field's options block is expected to be GROUPED BY PARENT VALUE,
+        // e.g.
+        //   { "_select_column": 2, "_record_column": 0,
+        //     "us": { "AL": {...}, "CA": {...}, ... },
+        //     "au": { "NSW": {...}, ... } }
+        // and we narrow iteration to the inner block matching the parent's
+        // current value (case-insensitive). The outer `_select_column` and
+        // `_record_column` apply to every group.
+        //
+        // Mutates fld_obj.opts and fld_obj.options._columns in place.
+        // ============================================================
+        function buildSmartSelectFieldOpts(fld_obj, parent_value) {
+            const outerOptions = (fld_obj && fld_obj.options) ? fld_obj.options : {};
+            let optionsToIterate;
+            if (fld_obj && fld_obj.depends_on) {
+                const key = (parent_value == null ? '' : parent_value.toString()).toLowerCase();
+                const narrowed = outerOptions[key];
+                optionsToIterate = (narrowed && typeof narrowed === 'object') ? narrowed : {};
+            } else {
+                optionsToIterate = outerOptions || {};
+            }
+
+            const _select_column = (outerOptions._select_column ?? 0);
+            const convertBraceToTemplateFormat = (str) => str.replace(/\{([^}]+)\}/g, '${$1}');
+
+            let _common_columns = [];
+            let _column = [];
+
+            const option_labels = outerOptions.option_labels ?? [];
+            if (option_labels.length) {
+                for (const o in option_labels) {
+                    const r = eval('`' + convertBraceToTemplateFormat(option_labels[o]) + '`');
+                    _column.push(r);
+                }
+                _common_columns.push(_column);
+            }
+
+            let _columns = [];
+            _column = [];
+            const opts = [];
+            for (const opt in optionsToIterate) {
+                const entry = optionsToIterate[opt];
+                if (typeof entry === 'string' || typeof entry === 'boolean') {
+                    opts.push(entry);
+                } else if (typeof entry === 'object' && entry !== null && opt !== 'option_labels' && opt !== 'auto_fills') {
+                    _column = [opt];
+                    if (entry.option_labels !== undefined) {
+                        for (const o in entry.option_labels) {
+                            const r = eval('`' + convertBraceToTemplateFormat(entry.option_labels[o]) + '`');
+                            _column.push(r);
+                        }
+                        _columns.push(_column);
+                    } else {
+                        _column = _column.concat(_common_columns.flat());
+                        _columns.push(_column);
+                    }
+                    if (_column[_select_column] === undefined || _column[_select_column] === 0) {
+                        opts[opt] = _column[0];
+                    } else {
+                        opts.push(_column[_select_column > _column.length - 1 ? 0 : _select_column]);
+                    }
+                }
+            }
+
+            try {
+                fld_obj.options['_columns'] = _columns;
+            } catch (e) {
+                console.log("Note: 'select_smart' field is not configured for autofill/column-select. " + e);
+            }
+            // Replace the array reference so Vue reactivity picks up the change.
+            fld_obj.opts = opts;
+            return { opts: opts, _columns: _columns };
+        }
+
+        // ============================================================
+        // Walk all fields. For each select_smart field with a `depends_on`,
+        // rebuild its opts using the current value of the parent field. Then,
+        // if the dependent's stored value is no longer a valid option, clear it.
+        // Used after profile loads and after parent-field changes to keep
+        // the dependent dropdown in sync.
+        // ============================================================
+        function refreshAllDependentSelectFields() {
+            try {
+                for (const fldName in fields) {
+                    const fld = fields[fldName];
+                    if (!fld || !fld.depends_on || fld.type !== 'select_smart') continue;
+                    const parent = fields[fld.depends_on];
+                    const parentValue = parent ? parent.value : '';
+                    buildSmartSelectFieldOpts(fld, parentValue);
+                    // Clear stale value if the recorded value isn't representable in the new opts.
+                    if (fld.value) {
+                        const recCol = (fld.options && fld.options._record_column) ?? 0;
+                        const cols = (fld.options && fld.options._columns) ?? [];
+                        const stillValid = cols.some(c => c[recCol] === fld.value);
+                        if (!stillValid) fld.value = '';
+                    }
+                }
+            } catch (e) {
+                console.warn('refreshAllDependentSelectFields error: ' + e);
+            }
+        }
+
         let request = new XMLHttpRequest(); // Get json file with form fields setup info
         request.open('GET', '../docs_factory/formfields.json', true);
         request.onload = function() { // Load forms info
@@ -3223,59 +3332,28 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                             if (options_size > 0) { // If options object exists
                                 if (formsdata[section][fld]["type"] === "select_smart") { // If field uses our smart select dropdown, assemble selections list
-                                    let _common_columns = []; // Init common multi-options array
-                                    let _columns = _column = []; // Init option multi-options array
-
-                                    // Helper function to convert {} format to ${} for template literal evaluation
-                                    const convertBraceToTemplateFormat = (str) => {
-                                        return str.replace(/\{([^}]+)\}/g, '${$1}');
-                                    };
-
-                                    let option_labels = formsdata[section][fld].options?.option_labels ?? []; // Get labels accessible by multiple options
-                                    if (option_labels.length) { // If option is array
-                                        for (o in option_labels) { // For each label
-                                            result = eval('`' + convertBraceToTemplateFormat(option_labels[o]) + '`'); // Each value in array may contain variable marker; evaluate
-                                            _column.push(result); // store within multi-options array
-                                        }
-                                        _common_columns.push(_column); // Store column of alternative values
+                                    // Country-aware narrowing: if this field has `depends_on`, find
+                                    // the current parent value (already set as default_value earlier
+                                    // in this same loop, so the parent must be declared BEFORE the
+                                    // dependent in formfields.json) and let the helper narrow the
+                                    // options to that parent's group.
+                                    //
+                                    // Fallback chain: live .value (set on previous iterations) →
+                                    // declared default_value (always present in formfields.json) →
+                                    // ''. The default_value fallback lets dependents (e.g. state_abbr)
+                                    // initialize correctly even when the parent (e.g. country) is
+                                    // declared LATER in the section — preserving conventional address
+                                    // field ordering (street → city → state → zip → country).
+                                    let parentValue = '';
+                                    const parentName = formsdata[section][fld].depends_on;
+                                    if (parentName) {
+                                        const parentFld = formsdata[section][parentName] ?? fields[parentName];
+                                        parentValue = (parentFld && parentFld.value)
+                                            ? parentFld.value
+                                            : (parentFld && parentFld.default_value) ? parentFld.default_value : '';
                                     }
-
-                                    //let i = 0; // Init counter
-                                    op_label_exists = false; // Set flag
-
-                                    _columns = _column = []; // Init multi-options array
-                                    for (opt in options) { // For each option
-                                        if (typeof(options[opt]) === "string" || typeof(options[opt]) === "boolean") { // If not object
-                                            opts.push(options[opt]); // store within multi-options array also
-                                            //opts[opt] = ""; // Reserve space for option
-                                        } else if (typeof(options[opt]) === "object" && opt !== "option_labels" && opt !== "auto_fills") { // If option options array
-                                            _column = [opt]; // Init multi-options array with primary option name
-                                            if (options[opt]["option_labels"] !== undefined) { // If labels specified for this option
-                                                op_label_exists = true; // Set flags
-                                                for (o in options[opt]["option_labels"]) { // For each label in array
-                                                    result = eval('`' + convertBraceToTemplateFormat(options[opt]["option_labels"][o]) + '`'); // Each value in array may contain variable marker; evaluate
-                                                    _column.push(result); // store within multi-options array
-                                                }
-                                                _columns.push(_column); // Store column of alternative values
-                                            } else {
-                                                _column = _column.concat(_common_columns.flat()); // Concat first column and common columns
-                                                _columns.push(_column); // Store column of alternative values
-                                            }
-                                            //i++; // Increment counter
-                                            if (_column[_select_column] === undefined || _column[_select_column] === 0) { // If column to display not found
-                                                //opts.push(_column[0]); // Get first column to display in menu
-                                                opts[opt] = _column[0]; // Get first column to display in menu
-                                            } else {
-                                                opts.push(_column[_select_column > _column.length - 1 ? 0 : _select_column]); // Get column to display in menu
-                                            }
-                                        }
-                                    }
-                                    try {
-                                        formsdata[section][fld].options["_columns"] = _columns; // Save column of alternative values
-                                    } catch (e) {
-                                        console.log("Note: The 'select_smart' dropdown input for the '" + fld + "' field is not configured for use with 'autofill' or 'column-select feature. " + e);
-                                    }
-                                    //}
+                                    const built = buildSmartSelectFieldOpts(formsdata[section][fld], parentValue);
+                                    opts = built.opts;
                                 }
                                 formsdata[section][fld]["opts"] = opts; // Save readied options for select menu
                             }
@@ -3810,7 +3888,22 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             }
                             if (selectionValid) { // If option label selected is valid
                                 let key = _columns[i][0]; // Get key for selected value
-                                let autofills = this.fld.options[key].auto_fills ?? []; // Get autofills array
+                                // When this field has `depends_on`, options are grouped by parent
+                                // value: options[parentValue][key].auto_fills. Otherwise flat:
+                                // options[key].auto_fills.
+                                let optionEntry;
+                                if (this.fld.depends_on) {
+                                    const parentFld = fields[this.fld.depends_on];
+                                    const parentValue = (parentFld && parentFld.value)
+                                        ? parentFld.value
+                                        : (parentFld && parentFld.default_value) ? parentFld.default_value : '';
+                                    const parentKey = parentValue.toString().toLowerCase();
+                                    const group = this.fld.options[parentKey];
+                                    optionEntry = (group && typeof group === 'object') ? group[key] : undefined;
+                                } else {
+                                    optionEntry = this.fld.options[key];
+                                }
+                                let autofills = (optionEntry && optionEntry.auto_fills) ? optionEntry.auto_fills : []; // Get autofills array
                                 if (autofills.length > 0) { // If autofills
                                     try {
                                         for (autofill of autofills) { // For each autofill in field
@@ -3841,6 +3934,24 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                         }
                                     } catch (e) {}
                                 }
+                            }
+                            // If any other field declares `depends_on === this.fldname`, refresh
+                            // its option list now (parent value just changed) and clear it if its
+                            // current value isn't valid in the new option set.
+                            try {
+                                for (const otherKey in fields) {
+                                    const other = fields[otherKey];
+                                    if (!other || other.depends_on !== this.fldname || other.type !== 'select_smart') continue;
+                                    buildSmartSelectFieldOpts(other, this.fld.value);
+                                    if (other.value) {
+                                        const recCol = (other.options && other.options._record_column) ?? 0;
+                                        const cols = (other.options && other.options._columns) ?? [];
+                                        const stillValid = cols.some(c => c[recCol] === other.value);
+                                        if (!stillValid) other.value = '';
+                                    }
+                                }
+                            } catch (e) {
+                                console.warn("Error refreshing dependents of '" + this.fldname + "': " + e);
                             }
                             console.log("Smart select field " + this.fldname + " processed.");
                             return validation_result; // Return validation result
@@ -11743,6 +11854,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 }
 
                 assignFields(profileData); // Assign field values from loaded json file
+                // Profile load may have changed `country` / `mg_country` (or any other
+                // parent of a `depends_on` dropdown). Re-build each dependent's options
+                // and clear stale selections so the UI matches the loaded data.
+                refreshAllDependentSelectFields();
                 for (const key in fields) {
                     if (fields.hasOwnProperty(key) && profileData.hasOwnProperty(key)) {
                         // This direct assignment might be enough if Vue reacts to changes in fields[key].value
