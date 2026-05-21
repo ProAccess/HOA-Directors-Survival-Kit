@@ -3250,7 +3250,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
             // Replace the array reference so Vue reactivity picks up the change.
             fld_obj.opts = opts;
-            return { opts: opts, _columns: _columns };
+            return {
+                opts: opts,
+                _columns: _columns
+            };
         }
 
         // ============================================================
@@ -3348,9 +3351,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                     const parentName = formsdata[section][fld].depends_on;
                                     if (parentName) {
                                         const parentFld = formsdata[section][parentName] ?? fields[parentName];
-                                        parentValue = (parentFld && parentFld.value)
-                                            ? parentFld.value
-                                            : (parentFld && parentFld.default_value) ? parentFld.default_value : '';
+                                        parentValue = (parentFld && parentFld.value) ?
+                                            parentFld.value :
+                                            (parentFld && parentFld.default_value) ? parentFld.default_value : '';
                                     }
                                     const built = buildSmartSelectFieldOpts(formsdata[section][fld], parentValue);
                                     opts = built.opts;
@@ -3894,9 +3897,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 let optionEntry;
                                 if (this.fld.depends_on) {
                                     const parentFld = fields[this.fld.depends_on];
-                                    const parentValue = (parentFld && parentFld.value)
-                                        ? parentFld.value
-                                        : (parentFld && parentFld.default_value) ? parentFld.default_value : '';
+                                    const parentValue = (parentFld && parentFld.value) ?
+                                        parentFld.value :
+                                        (parentFld && parentFld.default_value) ? parentFld.default_value : '';
                                     const parentKey = parentValue.toString().toLowerCase();
                                     const group = this.fld.options[parentKey];
                                     optionEntry = (group && typeof group === 'object') ? group[key] : undefined;

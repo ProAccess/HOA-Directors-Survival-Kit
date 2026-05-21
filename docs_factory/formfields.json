@@ -2575,7 +2575,7 @@
     "country": {
       "placeholder": "Country",
       "type": "select_smart",
-      "width": "cf_size_medium",
+      "width": "cf_size_small",
       "hlpMsg": "The country in which {ifThen(lengthOf(assn_name) > 2, assn_name + \" \", \"your association\")} is physically located. Selecting a different country adjusts the list of regions available in the State/Region dropdown.",
       "default_value": "us",
       "options": {
@@ -3025,18 +3025,30 @@
         ],
         "item 0": "Select one...",
         "item 1": "──────",
-        "January": [],
-        "February": [],
-        "March": [],
-        "April": [],
-        "May": [],
-        "June": [],
-        "July": [],
-        "August": [],
-        "September": [],
-        "October": [],
-        "November": [],
-        "December": []
+        "January": [
+        ],
+        "February": [
+        ],
+        "March": [
+        ],
+        "April": [
+        ],
+        "May": [
+        ],
+        "June": [
+        ],
+        "July": [
+        ],
+        "August": [
+        ],
+        "September": [
+        ],
+        "October": [
+        ],
+        "November": [
+        ],
+        "December": [
+        ]
       },
       "width": "cf_size_small",
       "hlpMsg": "Month of the Annual Meeting as specified in the Bylaws.",
@@ -3064,18 +3076,30 @@
         ],
         "item 0": "Select one...",
         "item 1": "──────",
-        "January": [],
-        "February": [],
-        "March": [],
-        "April": [],
-        "May": [],
-        "June": [],
-        "July": [],
-        "August": [],
-        "September": [],
-        "October": [],
-        "November": [],
-        "December": []
+        "January": [
+        ],
+        "February": [
+        ],
+        "March": [
+        ],
+        "April": [
+        ],
+        "May": [
+        ],
+        "June": [
+        ],
+        "July": [
+        ],
+        "August": [
+        ],
+        "September": [
+        ],
+        "October": [
+        ],
+        "November": [
+        ],
+        "December": [
+        ]
       },
       "width": "cf_size_small",
       "hlpMsg": "Starting month of the Association's fiscal year. If the same as the calendar year or if unknown, this should be \"January.\"",
@@ -4892,7 +4916,7 @@
     "mg_country": {
       "placeholder": "Country",
       "type": "select_smart",
-      "width": "cf_size_medium",
+      "width": "cf_size_small",
       "hlpMsg": "The country in which {ifThen(lengthOf(assn_name) > 2, assn_name + \" \", \"your association\")} is physically located. Selecting a different country adjusts the list of regions available in the State/Region dropdown.",
       "default_value": "us",
       "options": {

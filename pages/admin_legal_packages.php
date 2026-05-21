@@ -767,6 +767,19 @@ $depPathRoots = [
     </aside>
 
     <!-- ============ ADD JURISDICTION MODAL ============ -->
+    <!--
+        This modal does double duty:
+        1. The Country / Region dropdowns are populated live from the
+           jurisdiction registry (docs_factory/jurisdictions/registry.json) via
+           the listRegistry endpoint.
+        2. If the user picks "+ Add new …" from either dropdown, the
+           corresponding hidden mini-form appears. On Create, the modal first
+           calls registerJurisdiction (writing to the registry + auto-syncing
+           profile form dropdowns) and only then calls createJurisdiction to
+           create the content folder.
+        This keeps the registry and the legal-package content folders in sync —
+        no orphaned folders for jurisdictions the profile form cannot select.
+    -->
     <div class="modal fade" id="addJurisdictionModal" tabindex="-1" role="dialog">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -775,14 +788,69 @@ $depPathRoots = [
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                 </div>
                 <div class="modal-body">
+                    <!-- COUNTRY -->
                     <div class="form-group">
-                        <label>Jurisdiction key <small class="text-muted">(format: country/region, e.g. <code>us/tx</code>)</small></label>
-                        <input type="text" id="newJKey" class="form-control" placeholder="us/tx">
+                        <label>Country</label>
+                        <select id="newJCountrySelect" class="form-control">
+                            <option value="">— Loading registry —</option>
+                        </select>
                     </div>
+
+                    <!-- New-country inline form (hidden until "+ Add new country" is picked) -->
+                    <div id="newJCountryNewForm" class="form-group p-2" style="display:none; border: 1px dashed #6c757d; background: #f8f9fa;">
+                        <small class="text-muted d-block mb-2">
+                            <strong>Registering a new country.</strong> This adds an entry to the
+                            jurisdiction registry and is visible to all profile forms.
+                        </small>
+                        <div class="form-row">
+                            <div class="col-3">
+                                <label class="small mb-1">Code <small class="text-muted">(ISO 3166-1 alpha-2)</small></label>
+                                <input type="text" id="newJCountryNewCode" class="form-control" placeholder="it" maxlength="2" style="text-transform:lowercase">
+                            </div>
+                            <div class="col-9">
+                                <label class="small mb-1">Country name</label>
+                                <input type="text" id="newJCountryNewLabel" class="form-control" placeholder="Italy">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- REGION -->
+                    <div class="form-group" id="newJSubdivisionGroup">
+                        <label>Region / State / Province</label>
+                        <select id="newJSubdivisionSelect" class="form-control">
+                            <option value="">— Select a country first —</option>
+                        </select>
+                    </div>
+
+                    <!-- New-subdivision inline form (hidden until "+ Add new region" is picked) -->
+                    <div id="newJSubdivisionNewForm" class="form-group p-2" style="display:none; border: 1px dashed #6c757d; background: #f8f9fa;">
+                        <small class="text-muted d-block mb-2">
+                            <strong>Registering a new region.</strong> This adds a subdivision under
+                            the selected country.
+                        </small>
+                        <div class="form-row">
+                            <div class="col-3">
+                                <label class="small mb-1">Code</label>
+                                <input type="text" id="newJSubdivisionNewCode" class="form-control" placeholder="lz" maxlength="4" style="text-transform:lowercase">
+                            </div>
+                            <div class="col-6">
+                                <label class="small mb-1">Region name</label>
+                                <input type="text" id="newJSubdivisionNewLabel" class="form-control" placeholder="Lazio">
+                            </div>
+                            <div class="col-3">
+                                <label class="small mb-1">ISO 3166-2 <small class="text-muted">(opt.)</small></label>
+                                <input type="text" id="newJSubdivisionNewIso" class="form-control" placeholder="IT-LZ" maxlength="6" style="text-transform:uppercase">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DISPLAY LABEL -->
                     <div class="form-group">
-                        <label>Display label</label>
-                        <input type="text" id="newJLabel" class="form-control" placeholder="Texas">
+                        <label>Display label <small class="text-muted">(shown in admin dashboards)</small></label>
+                        <input type="text" id="newJLabel" class="form-control" placeholder="Auto-filled from selection">
                     </div>
+
+                    <!-- LAYER -->
                     <div class="form-group">
                         <label>Layer</label>
                         <select id="newJLayer" class="form-control">
@@ -790,6 +858,8 @@ $depPathRoots = [
                             <option value="author">Author layer (just for me)</option>
                         </select>
                     </div>
+
+                    <!-- SEED -->
                     <div class="form-group">
                         <label>Seed content from <small class="text-muted">(optional)</small></label>
                         <select id="newJSeed" class="form-control">
@@ -801,6 +871,13 @@ $depPathRoots = [
                             If selected, copies all snippet/section files from the chosen jurisdiction
                             as a starting point for the new one. Edit them to add jurisdiction-specific
                             statute citations.
+                        </small>
+                    </div>
+
+                    <!-- Resolved key preview -->
+                    <div class="form-group mb-0">
+                        <small class="text-muted">Resolved jurisdiction key:
+                            <code id="newJKeyPreview">—</code>
                         </small>
                     </div>
                 </div>
@@ -2682,6 +2759,7 @@ $depPathRoots = [
             _storeReturnContext();
 
             // Navigate in-app so the editor can prompt save/discard/cancel when needed.
+            _lpNavigatingAway = true; // suppress the back-nav guard for this intentional navigation
             window.location.href = 'profiler_form.php';
         }
 
@@ -2844,29 +2922,235 @@ $depPathRoots = [
             autoSizeSelectByOptions(document.getElementById('auditJurisdiction'), 220, 520, 48);
         });
 
-        // -- CREATE JURISDICTION ---------------------------------------------------
+        // -- CREATE JURISDICTION -----------------------------------------------
+        //
+        // Modal flow:
+        //   1. On modal show, load the jurisdiction registry into the country
+        //      dropdown. Selecting a country populates the subdivision dropdown
+        //      from the same registry payload (no second round-trip).
+        //   2. Selecting "+ Add new country" or "+ Add new region" reveals an
+        //      inline mini-form. Inputs there flow into registerJurisdiction.
+        //   3. On Create:
+        //        a. If anything new was entered, call registerJurisdiction first
+        //           (which auto-syncs the profile form's dropdowns).
+        //        b. Then call createJurisdiction with the resolved key (which
+        //           validates against the now-current registry).
+        //
+        // The legal-package content folder and the registry stay in sync — a
+        // jurisdiction can never have content without also being selectable in
+        // the profile form, and vice versa.
+
+        const SENTINEL_NEW = '__new__';
+        let _registryCache = null; // { countries: [{code, label, subdivisions: [{code,label}]}, ...] }
+
+        async function loadRegistryIntoModal() {
+            const csel = document.getElementById('newJCountrySelect');
+            csel.innerHTML = '<option value="">— Loading registry —</option>';
+            try {
+                _registryCache = await call('listRegistry', {});
+            } catch (e) {
+                csel.innerHTML = '<option value="">— Could not load registry —</option>';
+                console.warn('listRegistry failed:', e);
+                return;
+            }
+            const countries = _registryCache.countries || [];
+            const opts = ['<option value="">— Select a country —</option>'];
+            for (const c of countries) {
+                opts.push(`<option value="${c.code}">${c.label} (${c.code})</option>`);
+            }
+            opts.push(`<option value="${SENTINEL_NEW}">+ Add new country…</option>`);
+            csel.innerHTML = opts.join('');
+            // Reset state
+            document.getElementById('newJCountryNewForm').style.display = 'none';
+            document.getElementById('newJCountryNewCode').value = '';
+            document.getElementById('newJCountryNewLabel').value = '';
+            document.getElementById('newJSubdivisionSelect').innerHTML =
+                '<option value="">— Select a country first —</option>';
+            document.getElementById('newJSubdivisionNewForm').style.display = 'none';
+            document.getElementById('newJSubdivisionNewCode').value = '';
+            document.getElementById('newJSubdivisionNewLabel').value = '';
+            document.getElementById('newJSubdivisionNewIso').value = '';
+            document.getElementById('newJLabel').value = '';
+            document.getElementById('newJKeyPreview').textContent = '—';
+        }
+
+        function onCountryChange() {
+            const csel = document.getElementById('newJCountrySelect');
+            const code = csel.value;
+            const newForm = document.getElementById('newJCountryNewForm');
+            const subSel = document.getElementById('newJSubdivisionSelect');
+            const subNewForm = document.getElementById('newJSubdivisionNewForm');
+
+            // Reset subdivision UI
+            subNewForm.style.display = 'none';
+
+            if (code === SENTINEL_NEW) {
+                newForm.style.display = 'block';
+                // For a brand-new country there are no existing subdivisions.
+                // Allow the user to add the first one directly or pick country-level default.
+                subSel.innerHTML =
+                    '<option value="default">Country-level fallback (no specific region)</option>' +
+                    `<option value="${SENTINEL_NEW}">+ Add new region…</option>`;
+                document.getElementById('newJCountryNewCode').focus();
+            } else {
+                newForm.style.display = 'none';
+                if (!code) {
+                    subSel.innerHTML = '<option value="">— Select a country first —</option>';
+                } else {
+                    const country = (_registryCache?.countries || []).find(c => c.code === code);
+                    const subs = country ? (country.subdivisions || []) : [];
+                    const opts = [
+                        '<option value="">— Select a region —</option>',
+                        '<option value="default">Country-level fallback (no specific region)</option>',
+                    ];
+                    for (const s of subs) {
+                        opts.push(`<option value="${s.code}">${s.label} (${s.code})</option>`);
+                    }
+                    opts.push(`<option value="${SENTINEL_NEW}">+ Add new region…</option>`);
+                    subSel.innerHTML = opts.join('');
+                }
+            }
+            updateKeyPreview();
+        }
+
+        function onSubdivisionChange() {
+            const subSel = document.getElementById('newJSubdivisionSelect');
+            const newForm = document.getElementById('newJSubdivisionNewForm');
+            const labelInput = document.getElementById('newJLabel');
+
+            if (subSel.value === SENTINEL_NEW) {
+                newForm.style.display = 'block';
+                document.getElementById('newJSubdivisionNewCode').focus();
+            } else {
+                newForm.style.display = 'none';
+                // Auto-fill display label from the picked subdivision label
+                const selectedText = subSel.options[subSel.selectedIndex]?.text || '';
+                if (!labelInput.value && selectedText && !selectedText.startsWith('—')) {
+                    // Strip the trailing " (code)" suffix for a cleaner default.
+                    labelInput.value = selectedText.replace(/\s*\([^)]+\)\s*$/, '');
+                }
+            }
+            updateKeyPreview();
+        }
+
+        function updateKeyPreview() {
+            const cVal = document.getElementById('newJCountrySelect').value;
+            const sVal = document.getElementById('newJSubdivisionSelect').value;
+            const cNew = document.getElementById('newJCountryNewCode').value.trim().toLowerCase();
+            const sNew = document.getElementById('newJSubdivisionNewCode').value.trim().toLowerCase();
+
+            const country = cVal === SENTINEL_NEW ? cNew : cVal;
+            const region = sVal === SENTINEL_NEW ? sNew : sVal;
+            const key = (country && region) ? `${country}/${region}` : '—';
+            document.getElementById('newJKeyPreview').textContent = key;
+        }
+
+        // Wire up dropdown events
+        document.getElementById('newJCountrySelect').addEventListener('change', onCountryChange);
+        document.getElementById('newJSubdivisionSelect').addEventListener('change', onSubdivisionChange);
+        ['newJCountryNewCode', 'newJSubdivisionNewCode']
+        .forEach(id => document.getElementById(id).addEventListener('input', updateKeyPreview));
+        $('#addJurisdictionModal').on('show.bs.modal', loadRegistryIntoModal);
+
         document.getElementById('btnCreateJurisdiction').addEventListener('click', async () => {
-            const jKey = document.getElementById('newJKey').value.trim();
+            const cSel = document.getElementById('newJCountrySelect').value;
+            const sSel = document.getElementById('newJSubdivisionSelect').value;
+            const cNewCode = document.getElementById('newJCountryNewCode').value.trim().toLowerCase();
+            const cNewLabel = document.getElementById('newJCountryNewLabel').value.trim();
+            const sNewCode = document.getElementById('newJSubdivisionNewCode').value.trim().toLowerCase();
+            const sNewLabel = document.getElementById('newJSubdivisionNewLabel').value.trim();
+            const sNewIso = document.getElementById('newJSubdivisionNewIso').value.trim().toUpperCase();
             const label = document.getElementById('newJLabel').value.trim();
             const layer = document.getElementById('newJLayer').value;
             const seed = document.getElementById('newJSeed').value;
-            if (!/^[a-z]+\/[a-z0-9_-]+$/i.test(jKey)) {
-                alert('Jurisdiction key must be in format country/region (e.g. us/tx).');
+
+            // Resolve final country/region codes
+            const countryCode = (cSel === SENTINEL_NEW) ? cNewCode : cSel;
+            const regionCode = (sSel === SENTINEL_NEW) ? sNewCode : sSel;
+
+            // ---- Validation ----
+            if (!countryCode) {
+                alert('Please select a country (or add a new one).');
                 return;
             }
+            if (cSel === SENTINEL_NEW) {
+                if (!/^[a-z]{2}$/.test(countryCode)) {
+                    alert('New country code must be exactly 2 letters (ISO 3166-1 alpha-2), e.g. "it".');
+                    return;
+                }
+                if (!cNewLabel) {
+                    alert('Please provide the new country\'s display name.');
+                    return;
+                }
+            }
+            if (!regionCode) {
+                alert('Please select a region (or choose "Country-level fallback").');
+                return;
+            }
+            if (sSel === SENTINEL_NEW) {
+                if (!/^[a-z0-9]{1,4}$/.test(regionCode)) {
+                    alert('New region code must be 1–4 letters or digits, e.g. "lz".');
+                    return;
+                }
+                if (!sNewLabel) {
+                    alert('Please provide the new region\'s display name.');
+                    return;
+                }
+                if (sNewIso && !/^[A-Z]{2}-[A-Z0-9]{1,4}$/.test(sNewIso)) {
+                    alert('ISO 3166-2 must look like "US-CA" or "SA-01". Leave blank to skip.');
+                    return;
+                }
+            }
+
+            // ---- Confirm registry changes (country additions are kit-wide) ----
+            const willAddCountry = (cSel === SENTINEL_NEW);
+            const willAddSub = (sSel === SENTINEL_NEW);
+            if (willAddCountry) {
+                const ok = confirm(
+                    `Add new country "${cNewLabel}" (${countryCode}) to the registry?\n\n` +
+                    `This change is system-wide and visible to every user. It will be audit-logged.`
+                );
+                if (!ok) return;
+            }
+
+            const jKey = `${countryCode}/${regionCode}`;
+            const btn = document.getElementById('btnCreateJurisdiction');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Working…';
+
             try {
+                // Step 1: register (if needed). Auto-syncs profile form dropdowns.
+                if (willAddCountry || willAddSub) {
+                    await call('registerJurisdiction', {
+                        country_code: countryCode,
+                        country_label: willAddCountry ? cNewLabel : '',
+                        subdivision_code: willAddSub ? regionCode : '',
+                        subdivision_label: willAddSub ? sNewLabel : '',
+                        iso_3166_2: willAddSub ? sNewIso : '',
+                    });
+                }
+
+                // Step 2: create the legal-package content folder.
                 await call('createJurisdiction', {
                     jurisdiction: jKey,
                     label,
                     layer,
-                    seed_from: seed
+                    seed_from: seed,
                 });
+
                 $('#addJurisdictionModal').modal('hide');
-                alert('Created ' + jKey + ' (' + layer + ').');
+                let msg = 'Created ' + jKey + ' (' + layer + ').';
+                if (willAddCountry || willAddSub) {
+                    msg += '\n\nRegistry and profile form dropdowns updated.';
+                }
+                alert(msg);
                 coverageLoaded = false;
                 loadReviewStatus();
             } catch (e) {
                 alert(_friendlyActionError('create_jurisdiction', e.message));
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa fa-plus"></i> Create';
             }
         });
 
@@ -2882,6 +3166,31 @@ $depPathRoots = [
 
         // Initial load
         loadReviewStatus();
+
+        // -- BACK-NAVIGATION GUARD -------------------------------------------
+        // Fires only when the user might lose real work (an AI check in flight,
+        // an open modal, or rules.json edits). Pure read-only browsing leaves
+        // silently. Intentional programmatic navigations set _lpNavigatingAway
+        // before changing location, bypassing the guard.
+        let _lpNavigatingAway = false;
+
+        function _lpDirty() {
+            // 1. Any AI source-check in flight?
+            for (const jKey in _srcAccordionState) {
+                if (_srcAccordionState[jKey] && _srcAccordionState[jKey].checkRunning) return true;
+            }
+            // 2. Any Bootstrap modal currently visible?
+            if (document.querySelector('.modal.show, .modal[style*="display: block"]')) return true;
+            return false;
+        }
+
+        window.addEventListener('beforeunload', function(e) {
+            if (_lpNavigatingAway) return; // intentional — let it through
+            if (!_lpDirty()) return; // nothing to lose — let it through
+            // Modern browsers ignore the custom message and show their own.
+            e.preventDefault();
+            e.returnValue = '';
+        });
 
         // -- RETURN FROM EDITOR RESTORE -------------------------------------------
         // When the user clicks "Return to Legal Packages" in the editor, we stored
@@ -2936,7 +3245,8 @@ $depPathRoots = [
                 }, 150);
 
             } catch (e) {
-                /* malformed context — ignore */ }
+                /* malformed context — ignore */
+            }
         })();
     </script>
 </body>

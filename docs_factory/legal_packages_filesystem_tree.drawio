@@ -1,0 +1,43 @@
+<mxfile host="Electron">
+  <diagram id="Bfqj1zg2T-C1zCRTIOOs" name="Page-1">
+    <mxGraphModel dx="1380" dy="1044" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1200" math="0" shadow="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=16;" value="&lt;b&gt;Legal Packages Filesystem Tree&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#555555&#39;&gt;Directory-centric view only — system, author, registry, and generated form artifacts&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="1200" x="160" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="system_root" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2980b9;strokeColor=#1a5276;fontColor=#ffffff;strokeWidth=2;arcSize=10;" value="&lt;b&gt;docs_factory/gendocs/legal_packages/&lt;/b&gt;" vertex="1">
+          <mxGeometry height="42" width="320" x="160" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="system_tree" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ebf5fb;strokeColor=#2980b9;align=left;spacing=8;fontSize=11;" value="📁 manifest.json&lt;br&gt;📁 cache/&lt;br&gt;&amp;nbsp;&amp;nbsp;├─ ai_checks/*.json&lt;br&gt;&amp;nbsp;&amp;nbsp;└─ audit/*.jsonl&lt;br&gt;📁 jurisdictions/&lt;br&gt;&amp;nbsp;&amp;nbsp;├─ global/default/&lt;br&gt;&amp;nbsp;&amp;nbsp;│&amp;nbsp;&amp;nbsp;├─ rules.json&lt;br&gt;&amp;nbsp;&amp;nbsp;│&amp;nbsp;&amp;nbsp;└─ {category}/{sub_key}.snippet.md&lt;br&gt;&amp;nbsp;&amp;nbsp;├─ us/default/&lt;br&gt;&amp;nbsp;&amp;nbsp;│&amp;nbsp;&amp;nbsp;├─ rules.json&lt;br&gt;&amp;nbsp;&amp;nbsp;│&amp;nbsp;&amp;nbsp;└─ {category}/{sub_key}.section.md&lt;br&gt;&amp;nbsp;&amp;nbsp;└─ us/ca/&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;├─ rules.json&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;└─ arc/, corp_structure/, disclosure/, ..." vertex="1">
+          <mxGeometry height="230" width="340" x="150" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="author_root" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8e44ad;strokeColor=#5b2c6f;fontColor=#ffffff;strokeWidth=2;arcSize=10;" value="&lt;b&gt;docs_factory/authorfiles/{user_ID}/legal_packages/&lt;/b&gt;" vertex="1">
+          <mxGeometry height="42" width="320" x="610" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="author_tree" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5eef8;strokeColor=#8e44ad;align=left;spacing=8;fontSize=11;" value="📁 jurisdictions/&lt;br&gt;&amp;nbsp;&amp;nbsp;├─ global/default/&lt;br&gt;&amp;nbsp;&amp;nbsp;│&amp;nbsp;&amp;nbsp;├─ rules.json&lt;br&gt;&amp;nbsp;&amp;nbsp;│&amp;nbsp;&amp;nbsp;└─ {category}/{sub_key}.snippet.md&lt;br&gt;&amp;nbsp;&amp;nbsp;├─ us/default/&lt;br&gt;&amp;nbsp;&amp;nbsp;│&amp;nbsp;&amp;nbsp;├─ rules.json&lt;br&gt;&amp;nbsp;&amp;nbsp;│&amp;nbsp;&amp;nbsp;└─ {category}/{sub_key}.section.md&lt;br&gt;&amp;nbsp;&amp;nbsp;└─ us/ca/&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;├─ rules.json&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;└─ any overridden topic files&lt;br&gt;&lt;br&gt;&lt;font color=&#39;#555555&#39; size=&#39;1&#39;&gt;Same folder shape as system base, but scoped to a single author and checked first by the resolver.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="230" width="340" x="600" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="registry_root" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#27ae60;strokeColor=#1e8449;fontColor=#ffffff;strokeWidth=2;arcSize=10;" value="&lt;b&gt;docs_factory/jurisdictions/&lt;/b&gt;" vertex="1">
+          <mxGeometry height="42" width="320" x="1030" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="registry_tree" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f8f5;strokeColor=#27ae60;align=left;spacing=8;fontSize=11;" value="📁 registry.json&lt;br&gt;&amp;nbsp;&amp;nbsp;└─ countries/{cc}/subdivisions/{sub}&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;• label&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;• iso_3166_2&lt;br&gt;&lt;br&gt;📁 generated/&lt;br&gt;&amp;nbsp;&amp;nbsp;├─ country_options.json&lt;br&gt;&amp;nbsp;&amp;nbsp;├─ mg_country_options.json&lt;br&gt;&amp;nbsp;&amp;nbsp;├─ state_abbr_options.merged.json&lt;br&gt;&amp;nbsp;&amp;nbsp;├─ mg_state_abbr_options.merged.json&lt;br&gt;&amp;nbsp;&amp;nbsp;└─ {country}_state_abbr_options.json ..." vertex="1">
+          <mxGeometry height="230" width="340" x="1040" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="formfields" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" value="&lt;b&gt;docs_factory/formfields.json&lt;/b&gt;&lt;br&gt;Receives generated option blocks for:&lt;br&gt;• country&lt;br&gt;• state_abbr&lt;br&gt;• mg_country&lt;br&gt;• mg_state_abbr" vertex="1">
+          <mxGeometry height="110" width="280" x="1070" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="notes" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef9e7;strokeColor=#d6b656;align=left;spacing=6;fontSize=10;" value="&lt;b&gt;What else belongs in the picture?&lt;/b&gt;&lt;br&gt;1. `manifest.json` because it is the canonical topic-key list.&lt;br&gt;2. `cache/` because the Sources &amp; Review tab depends on it operationally.&lt;br&gt;3. `registry.json` and `generated/` because they are now separate from the package folders themselves.&lt;br&gt;4. `formfields.json` because the profile form must stay synchronized with the registry." vertex="1">
+          <mxGeometry height="90" width="1230" x="150" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" edge="1" parent="1" source="system_tree" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#8e44ad;strokeWidth=2;fontSize=10;" target="author_tree" value="same hierarchy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" edge="1" parent="1" source="registry_tree" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#27ae60;strokeWidth=2;fontSize=10;" target="formfields" value="JurisdictionSync pipeline">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

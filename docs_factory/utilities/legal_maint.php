@@ -54,6 +54,8 @@ require_once __DIR__ . '/../../vendor/autoload.php';
 require_once __DIR__ . '/../src/LegalPackageResolver.php';
 
 use HOAKit\LegalPackageResolver;
+use HOAKit\Jurisdictions;
+use HOAKit\JurisdictionSync;
 use HOAKit\AI\AnthropicClient;
 
 header('Content-Type: application/json; charset=utf-8');
@@ -1641,6 +1643,23 @@ switch ($action) {
                 jsonExit(['error' => 'jurisdiction must be in format country/region (e.g. us/tx)'], 400);
             }
 
+            // Registry validation: the key must reference either
+            //   - a registered country + subdivision (the normal case), OR
+            //   - a fallback bucket: "{country}/default" or "global/default".
+            // This prevents orphaned content folders for jurisdictions the profile
+            // form can never request. Use registerJurisdiction first if you need
+            // a brand-new subdivision.
+            [$cc, $sub] = explode('/', $jKey, 2);
+            $isFallbackBucket = ($sub === 'default') || ($cc === 'global');
+            if (!$isFallbackBucket && !Jurisdictions::isKnownSubdivision($cc, $sub)) {
+                jsonExit([
+                    'error' => "Jurisdiction '$jKey' is not in the registry. "
+                        . "Add it via the 'Add new…' option in the country/region dropdowns, "
+                        . "or use the registerJurisdiction endpoint first.",
+                    'code'  => 'jurisdiction_not_registered',
+                ], 400);
+            }
+
             $base = $layer === 'system' ? systemBase() : authorBase();
             $dir  = $base . '/jurisdictions/' . $jKey;
             if (is_dir($dir)) jsonExit(['error' => 'Jurisdiction already exists.'], 409);
@@ -1678,6 +1697,153 @@ switch ($action) {
                 'seed_from'    => $seedFrom ?: null,
             ]);
             jsonExit(['ok' => true, 'jurisdiction' => $jKey, 'layer' => $layer]);
+        }
+
+    case 'listRegistry': {
+            // Read-only view of the jurisdiction registry. Used by the admin UI
+            // to populate cascading country/subdivision dropdowns.
+            requireLegalMaint();
+
+            $countries = [];
+            foreach (Jurisdictions::countries() as $cc => $cLabel) {
+                $subs = [];
+                foreach (Jurisdictions::subdivisions($cc) as $sCode => $sLabel) {
+                    $subs[] = [
+                        'code'  => $sCode,
+                        'label' => $sLabel,
+                    ];
+                }
+                $countries[] = [
+                    'code'         => $cc,
+                    'label'        => $cLabel,
+                    'subdivisions' => $subs,
+                ];
+            }
+            jsonExit(['countries' => $countries]);
+        }
+
+    case 'registerJurisdiction': {
+            // Add a new country and/or subdivision to docs_factory/jurisdictions/
+            // registry.json. After a successful write, the dropdown option files
+            // (docs_factory/jurisdictions/generated/) and formfields.json are
+            // regenerated so the new entry appears in the profile form immediately.
+            //
+            // Modifying the registry is a system-wide change, hence requires
+            // enable_system_legal_maint.
+            //
+            // Params:
+            //   country_code         Required. ISO 3166-1 alpha-2 (e.g. "it").
+            //   country_label        Required iff the country is new.
+            //   subdivision_code     Optional. If present, also adds a subdivision.
+            //   subdivision_label    Required iff subdivision_code is present.
+            //   iso_3166_2           Optional. e.g. "IT-LZ". Stored for reference.
+            //
+            // Idempotent: re-registering an existing country with no subdivision
+            // is a no-op (returns ok=true, registered=false).
+            requireSystemLegalMaint();
+
+            $countryCode  = trim((string)($params['country_code']  ?? ''));
+            $countryLabel = trim((string)($params['country_label'] ?? ''));
+            $subCode      = trim((string)($params['subdivision_code']  ?? ''));
+            $subLabel     = trim((string)($params['subdivision_label'] ?? ''));
+            $iso          = trim((string)($params['iso_3166_2'] ?? ''));
+
+            if ($countryCode === '') {
+                jsonExit(['error' => 'country_code is required.'], 400);
+            }
+
+            $changes      = [];
+            $countryAdded = false;
+            $subAdded     = false;
+            try {
+                // Add country if it is new.
+                if (!Jurisdictions::isKnownCountry($countryCode)) {
+                    if ($countryLabel === '') {
+                        jsonExit([
+                            'error' => "Country '$countryCode' is new — country_label is required.",
+                        ], 400);
+                    }
+                    Jurisdictions::addCountry($countryCode, $countryLabel);
+                    $countryAdded = true;
+                    $changes[] = "added country '$countryCode'";
+                }
+
+                // Add subdivision if requested.
+                if ($subCode !== '') {
+                    if ($subLabel === '') {
+                        jsonExit([
+                            'error' => 'subdivision_label is required when subdivision_code is given.',
+                        ], 400);
+                    }
+                    if (Jurisdictions::isKnownSubdivision($countryCode, $subCode)) {
+                        jsonExit([
+                            'error' => "Subdivision '$countryCode/$subCode' is already registered.",
+                            'code'  => 'subdivision_exists',
+                        ], 409);
+                    }
+                    Jurisdictions::addSubdivision($countryCode, $subCode, $subLabel, $iso);
+                    $subAdded = true;
+                    $changes[] = "added subdivision '$countryCode/$subCode'";
+                }
+
+                // If nothing changed (country already existed, no subdivision requested),
+                // this is a benign no-op. Still report ok.
+                $registered = $countryAdded || $subAdded;
+
+                // Auto-sync: regenerate option files + splice into formfields.json so the
+                // profile form picks up the change without a separate manual step.
+                $syncReport = null;
+                if ($registered) {
+                    $syncReport = JurisdictionSync::syncAll();
+                }
+
+                appendAuditLog('registerJurisdiction', [
+                    'country_code'     => strtolower($countryCode),
+                    'country_label'    => $countryAdded ? $countryLabel : null,
+                    'subdivision_code' => $subCode !== '' ? strtolower($subCode) : null,
+                    'subdivision_label' => $subAdded ? $subLabel : null,
+                    'iso_3166_2'       => $subAdded && $iso !== '' ? $iso : null,
+                    'country_added'    => $countryAdded,
+                    'subdivision_added' => $subAdded,
+                ]);
+
+                jsonExit([
+                    'ok'             => true,
+                    'registered'     => $registered,
+                    'changes'        => $changes,
+                    'country_added'  => $countryAdded,
+                    'subdivision_added' => $subAdded,
+                    'sync'           => $syncReport ? [
+                        'generated_count' => count($syncReport['generated_files']),
+                        'formfields_backup' => basename($syncReport['formfields']['backup']),
+                    ] : null,
+                ]);
+            } catch (\InvalidArgumentException $e) {
+                jsonExit(['error' => $e->getMessage(), 'code' => 'invalid_input'], 400);
+            } catch (\RuntimeException $e) {
+                jsonExit(['error' => $e->getMessage(), 'code' => 'registry_write_failed'], 500);
+            }
+        }
+
+    case 'syncJurisdictionOptions': {
+            // Re-run the registry → option files → formfields.json pipeline.
+            // Useful for manual recovery if registry.json was hand-edited or if
+            // formfields.json got out of sync. System-layer change.
+            requireSystemLegalMaint();
+            try {
+                $report = JurisdictionSync::syncAll();
+                appendAuditLog('syncJurisdictionOptions', [
+                    'generated_count'   => count($report['generated_files']),
+                    'formfields_backup' => basename($report['formfields']['backup']),
+                ]);
+                jsonExit([
+                    'ok'                => true,
+                    'generated_count'   => count($report['generated_files']),
+                    'formfields_backup' => basename($report['formfields']['backup']),
+                ]);
+            } catch (\RuntimeException $e) {
+                jsonExit(['error' => $e->getMessage(), 'code' => 'sync_failed'], 500);
+            }
         }
 
         // ── ADMIN DASHBOARD ACTIONS (Phase 1: coverage, sources, audit, cache stats)

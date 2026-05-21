@@ -1125,7 +1125,8 @@
             'yamlTitle', 'yamlSubtitle', 'yamlDescription', 'yamlAuthor', 'yamlAuthorPrefix', 'yamlAuthorSuffix',
             'yamlAuthorPosition', 'yamlAuthorOrganization', 'yamlDate',
             'yamlTitlePage', 'yamlToc', 'yamlTocSeparate', 'yamlTocLevels',
-            'yamlTocFloat', 'yamlSectionNumbering', 'sectionHdgLabel',
+            'yamlTocFloat', 'yamlIndexEnabled', 'yamlIndexColumns', 'yamlIndexHeadings',
+            'yamlSectionNumbering', 'sectionHdgLabel',
             'sectionHdgSep', 'sectionHdgSize', 'sectionHdgStyle'
         ];
 
@@ -1430,6 +1431,15 @@
                 tocFloatValue = tocFloat.toLowerCase() === 'true';
             }
             setCheckboxValue('yamlTocFloat', tocFloatValue);
+
+            // Index settings
+            const indexObj = parsedYaml.index || {};
+            const indexEnabled = typeof indexObj === 'boolean' ? indexObj : (indexObj.enabled === true);
+            setCheckboxValue('yamlIndexEnabled', indexEnabled);
+            const indexColumns = (typeof indexObj === 'object' && indexObj.columns) ? indexObj.columns : 2;
+            setElementValue('yamlIndexColumns', String(indexColumns));
+            const indexHeadings = typeof indexObj === 'object' ? (indexObj.headings !== false) : true;
+            setCheckboxValue('yamlIndexHeadings', indexHeadings);
 
             // Get format-specific sectionator values
             let sectionNumbering = false;
@@ -3015,6 +3025,9 @@
                 tocSeparate: getCheckboxValue('yamlTocSeparate'),
                 tocDepth: parseInt(getElementValue('yamlTocLevels', '3'), 10) || 3,
                 tocFloat: getCheckboxValue('yamlTocFloat'),
+                indexEnabled: getCheckboxValue('yamlIndexEnabled'),
+                indexColumns: parseInt(getElementValue('yamlIndexColumns', '2'), 10) || 2,
+                indexHeadings: getCheckboxValue('yamlIndexHeadings'),
                 sectionNumbering: getCheckboxValue('yamlSectionNumbering'),
                 sectionHdgLabel: getElementValue('sectionHdgLabel', 'Section'),
                 sectionHdgSep: getElementValue('sectionHdgSep', ':\\_'),
@@ -3035,6 +3048,14 @@
             yamlOutputObject.author_byline = formValues.authorByline;
             yamlOutputObject.author_omit_byline_permission = !!formValues.authorOmitBylinePermission;
             yamlOutputObject.date = formValues.date;
+
+            // Write index block at top level (like sectionator — not format-specific)
+            yamlOutputObject.index = {
+                enabled: formValues.indexEnabled,
+                columns: formValues.indexColumns,
+                headings: formValues.indexHeadings,
+                heading_style: (yamlOutputObject.index && yamlOutputObject.index.heading_style) || ''
+            };
 
             // Initialize sectionator object if needed
             if (!yamlOutputObject.sectionator) yamlOutputObject.sectionator = {};
@@ -9992,6 +10013,37 @@
                                >
                     </div>
                 </div>
+
+                <div id="indexControls" style="display: grid; grid-template-columns: 25% 25% 25% 25%; gap: 0px; margin-bottom: 15px;">
+                    <div style="text-align: center;">
+                        <label for="modal_yamlIndexEnabled" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Index:</label>
+                        <input type="checkbox" id="modal_yamlIndexEnabled" style="transform: scale(1.2)"
+                               data-toggle="tooltip"
+                               data-placement="top"
+                               title="Append a document index at the end of docx and PDF output. Mark index entries in markdown with [term]{.index} or [term]{.index key=&quot;Entry, Sub-entry&quot;}"
+                               onchange="updateIndexControls()">
+                    </div>
+                    <div id="indexColumnsContainer" style="text-align: center;">
+                        <label for="modal_yamlIndexColumns" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Columns:</label>
+                        <select id="modal_yamlIndexColumns"
+                                style="width: 50px; padding: 8px; border: 1px solid #ccc; border-radius: 4px;"
+                                data-toggle="tooltip"
+                                data-placement="top"
+                                title="Number of columns in the rendered index">
+                            <option value="1">1</option>
+                            <option value="2" selected>2</option>
+                            <option value="3">3</option>
+                        </select>
+                    </div>
+                    <div id="indexHeadingsContainer" style="text-align: center;">
+                        <label for="modal_yamlIndexHeadings" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">A–Z Headings:</label>
+                        <input type="checkbox" id="modal_yamlIndexHeadings" style="transform: scale(1.2)" checked
+                               data-toggle="tooltip"
+                               data-placement="top"
+                               title="Include letter section headings (A, B, C...) between index entries">
+                    </div>
+                    <div></div>
+                </div>
                 
                 <div id="sectionControls" style="display: grid; grid-template-columns: 20% 20% 20% 20% 20%; gap: 0px; margin-bottom: 15px;">
                     <div  style="text-align: center;">
@@ -10652,6 +10704,14 @@
                 modalId: 'modal_yamlTocFloat'
             },
             {
+                yamlKey: 'indexEnabled',
+                modalId: 'modal_yamlIndexEnabled'
+            },
+            {
+                yamlKey: 'indexHeadings',
+                modalId: 'modal_yamlIndexHeadings'
+            },
+            {
                 yamlKey: 'sectionNumbering',
                 modalId: 'modal_yamlSectionNumbering'
             }
@@ -10669,6 +10729,10 @@
         const selectFields = [{
                 yamlKey: 'tocLevels',
                 modalId: 'modal_yamlTocLevels'
+            },
+            {
+                yamlKey: 'indexColumns',
+                modalId: 'modal_yamlIndexColumns'
             },
             {
                 yamlKey: 'sectionHdgSize',
@@ -10706,6 +10770,7 @@
 
         // Update dependent controls after populating
         updateTocControls();
+        updateIndexControls();
         updateSectionControls();
         updateAuthorPreview();
 
@@ -10760,6 +10825,29 @@
                 }
             });
         }
+    }
+
+    /**
+     * Update index controls visibility based on Index checkbox
+     */
+    function updateIndexControls() {
+        const indexCheckbox = document.getElementById('modal_yamlIndexEnabled');
+        if (!indexCheckbox) return;
+
+        const isEnabled = indexCheckbox.checked;
+        const dependentContainers = ['indexColumnsContainer', 'indexHeadingsContainer'];
+        dependentContainers.forEach(containerId => {
+            const container = document.getElementById(containerId);
+            if (container) {
+                container.style.opacity = isEnabled ? '1' : '0.5';
+            }
+        });
+        ['modal_yamlIndexColumns', 'modal_yamlIndexHeadings'].forEach(id => {
+            const element = document.getElementById(id);
+            if (element) {
+                element.disabled = !isEnabled;
+            }
+        });
     }
 
     /**
@@ -18399,6 +18487,9 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 tocSeparate: document.getElementById('modal_yamlTocSeparate')?.checked || false,
                 tocLevels: document.getElementById('modal_yamlTocLevels')?.value || '3',
                 tocFloat: document.getElementById('modal_yamlTocFloat')?.checked || false,
+                indexEnabled: document.getElementById('modal_yamlIndexEnabled')?.checked || false,
+                indexColumns: document.getElementById('modal_yamlIndexColumns')?.value || '2',
+                indexHeadings: document.getElementById('modal_yamlIndexHeadings')?.checked || false,
                 sectionNumbering: document.getElementById('modal_yamlSectionNumbering')?.checked || false,
                 sectionHdgLabel: document.getElementById('modal_sectionHdgLabel')?.value || 'Section',
                 sectionHdgSep: document.getElementById('modal_sectionHdgSep')?.value || '\\_--\\_',
@@ -18583,6 +18674,9 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                         tocSeparate: getYamlValue(yamlObj, selectedFormatKey, 'toc_separate', false),
                         tocLevels: getYamlValue(yamlObj, selectedFormatKey, 'toc_depth', '3'),
                         tocFloat: getYamlValue(yamlObj, selectedFormatKey, 'toc_float', false),
+                        indexEnabled: (typeof yamlObj.index === 'boolean') ? yamlObj.index : !!(yamlObj.index && yamlObj.index.enabled),
+                        indexColumns: (yamlObj.index && typeof yamlObj.index === 'object' && yamlObj.index.columns) ? String(yamlObj.index.columns) : '2',
+                        indexHeadings: (yamlObj.index && typeof yamlObj.index === 'object') ? (yamlObj.index.headings !== false) : true,
                         sectionNumbering: getYamlValue(yamlObj, selectedFormatKey, 'number_sections', false),
                         sectionHdgLabel: getYamlValue(yamlObj, selectedFormatKey, 'sectionator.section_hdg_label', 'Section'),
                         sectionHdgSep: getYamlValue(yamlObj, selectedFormatKey, 'sectionator.section_hdg_sep', '\\_--\\_'),
@@ -18790,6 +18884,12 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             fullYamlObj.toc_separate = yamlData.tocSeparate || false;
             fullYamlObj.toc_depth = yamlData.tocLevels || '3';
             fullYamlObj.toc_float = yamlData.tocFloat || false;
+            fullYamlObj.index = {
+                enabled: !!yamlData.indexEnabled,
+                columns: parseInt(yamlData.indexColumns || '2', 10) || 2,
+                headings: yamlData.indexHeadings !== false,
+                heading_style: (fullYamlObj.index && fullYamlObj.index.heading_style) || ''
+            };
             fullYamlObj.number_sections = yamlData.sectionNumbering || false;
 
             // Cover persistence
@@ -20498,6 +20598,31 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 data-placement="right"
 
                 title="Make table of contents float on the side (HTML format only)">
+        </div>
+        <div style="float:left; width: auto; margin-right: 20px; text-align:center; clear:left">
+            <label for="yamlIndexEnabled" class="yaml-label">Index:</label>
+            <input type="checkbox" id="yamlIndexEnabled" class="yaml-checkbox-input yaml-checkbox-enhanced master-control" style="transform: scale(1.2)"
+                data-toggle="tooltip"
+                data-placement="right"
+                title="Append a document index at the end of docx and PDF output. Mark index entries in markdown with [term]{.index} or [term]{.index key=&quot;Entry, Sub-entry&quot;}">
+        </div>
+        <div style="float:left; width: auto; margin-right: 20px; text-align:center">
+            <label for="yamlIndexColumns" class="yaml-label">Columns:</label>
+            <select id="yamlIndexColumns" class="yaml-checkbox-input"
+                data-toggle="tooltip"
+                data-placement="right"
+                title="Number of columns in the rendered index">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+            </select>
+        </div>
+        <div style="float:left; width: auto; margin-right: 20px; text-align:center">
+            <label for="yamlIndexHeadings" class="yaml-label">A–Z Headings:</label>
+            <input type="checkbox" id="yamlIndexHeadings" class="yaml-checkbox-input yaml-checkbox-enhanced" style="transform: scale(1.2)" checked
+                data-toggle="tooltip"
+                data-placement="right"
+                title="Include letter section headings (A, B, C...) between index entries">
         </div>
         <div style="float:left; width: auto; margin-right: 20px; text-align:center; clear:left">
             <label for="yamlSectionNumbering" class="yaml-label">Section Numbering:</label>

@@ -164,6 +164,119 @@ class Jurisdictions
     }
 
     // -------------------------------------------------------------------------
+    // Write API — additive only. Used by admin tools that grow the registry.
+    //
+    // All writes are atomic (temp file + rename) and clear the in-memory cache
+    // so subsequent reads see the change in the same request.
+    // -------------------------------------------------------------------------
+
+    /**
+     * Add a new country entry to the registry.
+     *
+     * @param string $countryCode  ISO 3166-1 alpha-2 (case-insensitive). Lowercased on save.
+     * @param string $label        Human-readable country name (required, non-empty).
+     * @return string              The normalized country code that was written.
+     * @throws \InvalidArgumentException  On invalid inputs.
+     * @throws \RuntimeException          On already-exists or write failure.
+     */
+    public static function addCountry(string $countryCode, string $label): string
+    {
+        $cc    = self::normalizeKey($countryCode);
+        $label = trim($label);
+
+        if (!preg_match('/^[a-z]{2}$/', $cc)) {
+            throw new \InvalidArgumentException(
+                "Country code must be exactly 2 ASCII letters (ISO 3166-1 alpha-2); got '$countryCode'."
+            );
+        }
+        if ($label === '') {
+            throw new \InvalidArgumentException("Country label is required.");
+        }
+
+        $registry = self::load();
+        if (isset($registry['countries'][$cc])) {
+            throw new \RuntimeException("Country '$cc' is already registered.");
+        }
+
+        $registry['countries'][$cc] = [
+            'label'        => $label,
+            'subdivisions' => new \stdClass(), // emits {} not [] in JSON
+        ];
+        self::saveAndReload($registry);
+        return $cc;
+    }
+
+    /**
+     * Add a new subdivision entry under an existing country.
+     *
+     * @param string $countryCode  Existing ISO 3166-1 alpha-2 country code.
+     * @param string $subCode      ISO 3166-2 subdivision code (country prefix stripped).
+     *                             Lowercased on save. 1–4 alphanumeric characters.
+     * @param string $label        Human-readable subdivision name (required).
+     * @param string $iso3166_2    Full ISO 3166-2 identifier, e.g. "US-CA". Optional but
+     *                             recommended.
+     * @return string              The normalized "country/sub" key written.
+     * @throws \InvalidArgumentException  On invalid inputs.
+     * @throws \RuntimeException          On unknown country, already-exists, or write failure.
+     */
+    public static function addSubdivision(
+        string $countryCode,
+        string $subCode,
+        string $label,
+        string $iso3166_2 = ''
+    ): string {
+        $cc    = self::normalizeKey($countryCode);
+        $sub   = self::normalizeKey($subCode);
+        $label = trim($label);
+        $iso   = trim($iso3166_2);
+
+        if (!preg_match('/^[a-z]{2}$/', $cc)) {
+            throw new \InvalidArgumentException(
+                "Country code must be exactly 2 ASCII letters; got '$countryCode'."
+            );
+        }
+        if (!preg_match('/^[a-z0-9]{1,4}$/', $sub)) {
+            throw new \InvalidArgumentException(
+                "Subdivision code must be 1–4 alphanumeric characters; got '$subCode'."
+            );
+        }
+        if ($label === '') {
+            throw new \InvalidArgumentException("Subdivision label is required.");
+        }
+        if ($iso !== '' && !preg_match('/^[A-Z]{2}-[A-Z0-9]{1,4}$/', $iso)) {
+            throw new \InvalidArgumentException(
+                "ISO 3166-2 must look like 'US-CA' or 'SA-01'; got '$iso3166_2'."
+            );
+        }
+
+        $registry = self::load();
+        if (!isset($registry['countries'][$cc])) {
+            throw new \RuntimeException(
+                "Country '$cc' is not registered. Add it before adding subdivisions."
+            );
+        }
+        if (isset($registry['countries'][$cc]['subdivisions'][$sub])) {
+            throw new \RuntimeException("Subdivision '$cc/$sub' is already registered.");
+        }
+
+        // Coerce subdivisions to a mutable array if it was previously empty {} → stdClass.
+        $existingSubs = $registry['countries'][$cc]['subdivisions'] ?? [];
+        if (!is_array($existingSubs)) {
+            $existingSubs = [];
+        }
+
+        $entry = ['label' => $label];
+        if ($iso !== '') {
+            $entry['iso_3166_2'] = $iso;
+        }
+        $existingSubs[$sub] = $entry;
+        $registry['countries'][$cc]['subdivisions'] = $existingSubs;
+
+        self::saveAndReload($registry);
+        return $cc . '/' . $sub;
+    }
+
+    // -------------------------------------------------------------------------
     // Internal
     // -------------------------------------------------------------------------
 
@@ -197,6 +310,54 @@ class Jurisdictions
 
         self::$registry = $data;
         return self::$registry;
+    }
+
+    /**
+     * Resolve the registry file path (respects the test override).
+     */
+    private static function registryPath(): string
+    {
+        return self::$registryPathOverride
+            ?? \dirname(__DIR__) . '/jurisdictions/registry.json';
+    }
+
+    /**
+     * Atomically save the registry to disk, then refresh the in-memory cache.
+     * Writes to a sibling temp file and renames into place — partial writes
+     * cannot leave the registry corrupt.
+     *
+     * @throws \RuntimeException  On write or rename failure.
+     */
+    private static function saveAndReload(array $registry): void
+    {
+        $path = self::registryPath();
+        $dir  = \dirname($path);
+        if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) {
+            throw new \RuntimeException("Cannot create registry directory: $dir");
+        }
+        if (file_exists($path) && !is_writable($path)) {
+            throw new \RuntimeException("Registry file not writable: $path");
+        }
+
+        $json = json_encode(
+            $registry,
+            JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
+        );
+        if ($json === false) {
+            throw new \RuntimeException("Could not encode registry to JSON: " . json_last_error_msg());
+        }
+
+        $tmp = $path . '.tmp.' . bin2hex(random_bytes(4));
+        if (file_put_contents($tmp, $json . "\n", LOCK_EX) === false) {
+            throw new \RuntimeException("Could not write temp registry file: $tmp");
+        }
+        if (!rename($tmp, $path)) {
+            @unlink($tmp);
+            throw new \RuntimeException("Could not move temp file into place: $path");
+        }
+
+        // Force reload on next read.
+        self::$registry = null;
     }
 
     /**
