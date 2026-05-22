@@ -24712,7 +24712,7 @@ May span multiple paragraphs.
             position: fixed;
             top: 0;
             right: 0;
-            width: clamp(480px, 62vw, 1100px);
+            width: clamp(576px, 74vw, 1200px);
             height: 100vh;
             background: #fff;
             box-shadow: -4px 0 20px rgba(0,0,0,0.18);
@@ -24790,11 +24790,20 @@ May span multiple paragraphs.
             flex-direction: row;
         }
         #legalPkgMainArea.lpkg-wide #legalPkgListCol {
-            flex: 0 0 240px;
+            flex: 0 0 300px;
             max-height: none;
             border-bottom: none;
             border-right: 1px solid #e0e0e0;
             overflow-y: auto;
+        }
+        #lpkg-new-bar {
+            flex-wrap: wrap;
+        }
+        #lpkg-new-bar .btn {
+            width: 100%;
+            text-align: left;
+            white-space: normal;
+            line-height: 1.2;
         }
         #legalPkgMainArea.lpkg-wide #legalPkgContentCol {
             flex: 1;

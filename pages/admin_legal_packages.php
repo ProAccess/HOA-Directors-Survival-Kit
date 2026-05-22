@@ -49,12 +49,71 @@ if ($_is_admin_email) {
     $_SESSION['enable_system_legal_maint'] = 1;
 }
 
+$has_system_legal_maint = !empty($_SESSION['enable_system_legal_maint']);
+
 $endpoint = '/docs_factory/utilities/legal_maint.php';
 $depRepoRoot = realpath(__DIR__ . '/..') ?: '';
 $depPathRoots = [
     'author' => $depRepoRoot . '/docs_factory/authorfiles/' . (int)($_SESSION['uid'] ?? 0) . '/templates',
     'system' => $depRepoRoot . '/docs_factory/publications/authors/' . OUR_AUTHOR_ID . '/templates',
 ];
+
+/**
+ * Build authoritative template-variable groups from docs_factory/formfields.json.
+ * These are the same profile field keys authors use in template expressions.
+ */
+function buildAuthoritativeVariableGroups(string $formfieldsPath): array
+{
+    if (!is_file($formfieldsPath)) return [];
+    $raw = @file_get_contents($formfieldsPath);
+    if ($raw === false) return [];
+    $decoded = json_decode($raw, true);
+    if (!is_array($decoded)) return [];
+
+    $groups = [];
+    foreach ($decoded as $sectionKey => $sectionDef) {
+        if (!is_array($sectionDef)) continue;
+        if (strcasecmp((string)$sectionKey, 'setup') === 0) continue;
+        $label = trim((string)($sectionDef['section_descrip'] ?? $sectionDef['section_name'] ?? $sectionKey));
+        if (strcasecmp($label, 'setup') === 0) continue;
+        if ($label === '') $label = (string)$sectionKey;
+
+        $varsByValue = [];
+        foreach ($sectionDef as $fieldKey => $fieldDef) {
+            if (!is_string($fieldKey) || !is_array($fieldDef)) continue;
+            if (!array_key_exists('type', $fieldDef)) continue;
+            if (str_starts_with($fieldKey, 'section_') || str_starts_with($fieldKey, '_')) continue;
+            $value = '{' . $fieldKey . '}';
+            $description = trim((string)($fieldDef['hlpMsg'] ?? $fieldDef['helpMsg'] ?? ''));
+            $example = '';
+            if (array_key_exists('default_value', $fieldDef) && is_scalar($fieldDef['default_value'])) {
+                $example = trim((string)$fieldDef['default_value']);
+            }
+            $varsByValue[$value] = [
+                'value' => $value,
+                'description' => $description,
+                'example' => $example,
+            ];
+        }
+
+        $vars = array_values($varsByValue);
+        usort($vars, function ($a, $b) {
+            return strnatcasecmp((string)($a['value'] ?? ''), (string)($b['value'] ?? ''));
+        });
+        if (!empty($vars)) {
+            $groups[] = [
+                'label' => $label,
+                'options' => $vars,
+            ];
+        }
+    }
+
+    return $groups;
+}
+
+$ecVariableGroups = buildAuthoritativeVariableGroups($depRepoRoot . '/docs_factory/formfields.json');
+$ecVariableGroupsJson = json_encode($ecVariableGroups, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -171,6 +230,18 @@ $depPathRoots = [
             vertical-align: middle;
         }
 
+        .lp-cell-button {
+            border: 0;
+            padding: 0;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .lp-cell-button:focus {
+            outline: 2px solid #5dade2;
+            outline-offset: 2px;
+        }
+
         .lp-cell.snippet-system {
             background: <?php echo substr($color_light_norm, 0, 7); ?>;
             /* $color_light_norm */
@@ -250,6 +321,11 @@ $depPathRoots = [
             padding: 4px;
         }
 
+        .lp-coverage-table th.ec-box-head,
+        .lp-coverage-table td.ec-box-cell {
+            text-align: center;
+        }
+
         .lp-coverage-table .topic-cell {
             text-align: left;
             font-size: 12px;
@@ -266,6 +342,19 @@ $depPathRoots = [
         .lp-admin-table th,
         .lp-admin-table td {
             text-align: left;
+        }
+
+        .lp-admin-table .ec-level-sep {
+            border-left: 1pt solid #cccccc !important;
+        }
+
+        .lp-admin-table th.ec-box-head,
+        .lp-admin-table td.ec-box-cell {
+            text-align: center;
+        }
+
+        .lp-admin-table th.ec-level-group-head {
+            text-align: center;
         }
 
         .lp-source-card {
@@ -438,6 +527,51 @@ $depPathRoots = [
             background: #ecf5ff;
         }
 
+        .lp-ref-resolved {
+            display: grid;
+            grid-template-columns: 72px 1fr;
+            gap: 10px;
+            padding: 4px 14px 8px 14px;
+            font-family: Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+            font-size: 12px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .lp-ref-resolved .num {
+            color: #6b7780;
+            text-align: right;
+            user-select: none;
+        }
+
+        .lp-ref-resolved .content {
+            border-left: 4px solid #6fa8dc;
+            background: #eef6ff;
+            padding: 8px 10px;
+            border-radius: 4px;
+        }
+
+        .lp-ref-resolved.section .content {
+            border-left-color: #5b8c5a;
+            background: #eef8ee;
+        }
+
+        .lp-ref-resolved.missing .content {
+            border-left-color: #d4ac0d;
+            background: #fff8e1;
+        }
+
+        .lp-ref-resolved .meta {
+            font-size: 11px;
+            color: #4d5964;
+            margin-bottom: 4px;
+        }
+
+        .lp-ref-resolved .body {
+            color: #23313d;
+        }
+
         .lp-ref-preview-footer {
             border-top: 1px solid #e8ecef;
             background: #f8fafb;
@@ -547,6 +681,11 @@ $depPathRoots = [
                 </a>
             </li>
             <li class="nav-item">
+                <a class="nav-link" data-toggle="tab" href="#tab-edit-content" role="tab">
+                    <i class="fa fa-edit"></i> Edit Content
+                </a>
+            </li>
+            <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#tab-sources" role="tab">
                     <i class="fa fa-link"></i> Sources
                 </a>
@@ -626,6 +765,75 @@ $depPathRoots = [
                     <span class="lp-legend-item"><span class="lp-cell empty"></span><span>none.</span></span>
                 </div>
                 <div id="coverageWrap" class="lp-loading">Loading…</div>
+            </div>
+
+            <!-- ====== EDIT CONTENT TAB ====== -->
+            <div class="tab-pane fade" id="tab-edit-content" role="tabpanel">
+                <div class="d-flex flex-wrap align-items-end mb-3" style="gap:12px">
+                    <div>
+                        <label for="ecCategoryFilter" class="mb-1"><strong>Category:</strong></label>
+                        <select id="ecCategoryFilter" class="form-control form-control-sm" style="width:170px">
+                            <option value="">All categories</option>
+                        </select>
+                    </div>
+                    <div style="min-width:220px;max-width:320px;flex:1">
+                        <label for="ecTopicFilter" class="mb-1"><strong>Topic filter:</strong></label>
+                        <input id="ecTopicFilter" class="form-control form-control-sm" placeholder="e.g. fiduciary, notice, disclosure">
+                    </div>
+                </div>
+
+                <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
+                    <div class="d-flex flex-column" style="gap:6px">
+                        <div><strong>Display Jurisdiction Levels:</strong></div>
+                        <label class="mb-0" for="ecLevelSpecific">
+                            <input type="checkbox" id="ecLevelSpecific" checked>
+                            <span id="ecLevelSpecificLabel">Specific jurisdiction</span>
+                        </label>
+                        <label class="mb-0" for="ecLevelUsDefault">
+                            <input type="checkbox" id="ecLevelUsDefault" checked>
+                            <span>US-wide default (us/default)</span>
+                        </label>
+                        <label class="mb-0" for="ecLevelGlobalDefault">
+                            <input type="checkbox" id="ecLevelGlobalDefault" checked>
+                            <span>Global default (global/default)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Mode controls bar -->
+                <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
+                    <div class="d-flex flex-wrap align-items-center" style="gap:18px">
+                        <div class="form-check" title="Unchecked: edits modify system base content (requires system permission). Checked: edits create/modify author-layer overrides only.">
+                            <input class="form-check-input" type="checkbox" id="ecEditAuthorLevel">
+                            <label class="form-check-label" for="ecEditAuthorLevel">
+                                <strong>Edit Author Override</strong>
+                                <span id="ecEditAuthorLevelHint" class="text-muted" style="font-size:0.85em">(unchecked = edit System base)</span>
+                            </label>
+                        </div>
+                        <div class="form-check" title="When checked, clicking a cell opens an AI Review & Edit dialog. Setting is remembered between sessions.">
+                            <input class="form-check-input" type="checkbox" id="ecAIReview">
+                            <label class="form-check-label" for="ecAIReview">
+                                <strong>Precede Edits with AI Review</strong>
+                                <span class="text-muted" style="font-size:0.85em">(slower)</span>
+                            </label>
+                        </div>
+                        <div class="ml-auto">
+                            <span class="badge badge-info" id="ecModeBadge" style="font-size:0.9em;padding:6px 10px">Mode: System &middot; Direct Edit</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="ecSummary" class="d-flex flex-wrap mb-2" style="gap:10px"></div>
+
+                <div class="text-muted lp-legend mb-2">
+                    <span class="lp-legend-item"><span class="lp-cell snippet-system"></span><span>system snippet</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell section-system"></span><span>system section</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell snippet-author"></span><span>author snippet</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell section-author"></span><span>author section</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell empty"></span><span>none</span></span>
+                </div>
+
+                <div id="ecGridWrap" class="lp-loading">Select a jurisdiction to load content.</div>
             </div>
 
             <!-- ====== SOURCES TAB ====== -->
@@ -2506,6 +2714,11 @@ $depPathRoots = [
         document.getElementById('coverageJurisdictions').addEventListener('change', refreshCoverageView);
         document.getElementById('coverageCategoryFilter').addEventListener('change', refreshCoverageView);
         document.getElementById('coverageTopicFilter').addEventListener('input', refreshCoverageView);
+        document.getElementById('ecCategoryFilter').addEventListener('change', _renderEcGrid);
+        document.getElementById('ecTopicFilter').addEventListener('input', _renderEcGrid);
+        document.getElementById('ecLevelSpecific').addEventListener('change', _renderEcGrid);
+        document.getElementById('ecLevelUsDefault').addEventListener('change', _renderEcGrid);
+        document.getElementById('ecLevelGlobalDefault').addEventListener('change', _renderEcGrid);
         document.getElementById('btnCRAccept').addEventListener('click', () => _saveCheckReview('accepted'));
         document.getElementById('btnCRAcceptEdits').addEventListener('click', () => _saveCheckReview('accepted_with_edits'));
         document.getElementById('btnCRReject').addEventListener('click', () => _saveCheckReview('rejected'));
@@ -2631,15 +2844,16 @@ $depPathRoots = [
             return r + '/' + p;
         }
 
-        function _dependencyLineLink(scope, relPath, line, topicKey = '', label = '') {
+        function _dependencyLineLink(scope, relPath, line, topicKey = '', label = '', sourceTab = 'deps') {
             if (!relPath || !line) return '';
             const text = label || ('L' + line);
             const escScope = encodeURIComponent(String(scope || 'author'));
             const escPath = encodeURIComponent(String(relPath || ''));
             const escTopic = encodeURIComponent(String(topicKey || ''));
+            const escSourceTab = encodeURIComponent(String(sourceTab || 'deps'));
             const lineNum = parseInt(line, 10) || 1;
             const linkId = _depLinkId(scope || 'author', relPath, lineNum, topicKey || '');
-            return '<a id="' + linkId + '" href="#" onclick="return openReferencePreviewFromLink(\'' + escScope + '\',\'' + escPath + '\',' + lineNum + ',\'' + escTopic + '\');">' + escapeHtml(text) + '</a>';
+            return '<a id="' + linkId + '" href="#" onclick="return openReferencePreviewFromLink(\'' + escScope + '\',\'' + escPath + '\',' + lineNum + ',\'' + escTopic + '\',\'' + escSourceTab + '\');">' + escapeHtml(text) + '</a>';
         }
 
         // Generate a stable DOM id for a dependency link so we can return to it.
@@ -2655,15 +2869,16 @@ $depPathRoots = [
             pane.setAttribute('aria-hidden', 'true');
         }
 
-        function openReferencePreviewFromLink(scopeEnc, pathEnc, line, topicEnc) {
+        function openReferencePreviewFromLink(scopeEnc, pathEnc, line, topicEnc, sourceTabEnc) {
             const scope = decodeURIComponent(scopeEnc || 'author');
             const relPath = decodeURIComponent(pathEnc || '');
             const topicKey = decodeURIComponent(topicEnc || '');
-            openReferencePreview(scope, relPath, line, topicKey);
+            const sourceTab = decodeURIComponent(sourceTabEnc || 'deps');
+            openReferencePreview(scope, relPath, line, topicKey, sourceTab);
             return false;
         }
 
-        async function openReferencePreview(scope, relPath, line, topicKey = '') {
+        async function openReferencePreview(scope, relPath, line, topicKey = '', sourceTab = 'deps') {
             const pane = document.getElementById('refPreviewPane');
             const overlay = document.getElementById('refPreviewOverlay');
             const body = document.getElementById('refPreviewBody');
@@ -2688,6 +2903,7 @@ $depPathRoots = [
                     path: relPath,
                     line: data.line || line,
                     topic_key: topicKey || data.topic_key || '',
+                    source_tab: sourceTab || 'deps',
                 };
 
                 meta.innerHTML =
@@ -2700,6 +2916,35 @@ $depPathRoots = [
                     return;
                 }
 
+                const renderResolvedRefs = refs => {
+                    const items = Array.isArray(refs) ? refs : [];
+                    if (!items.length) return '';
+                    let resolvedHtml = '';
+                    for (const ref of items) {
+                        const resolved = !!ref.resolved;
+                        const kind = String(ref.kind || 'snippet');
+                        const classes = ['lp-ref-resolved', kind];
+                        if (!resolved) classes.push('missing');
+                        const version = String(ref.version || '').trim();
+                        const jurisdiction = String(ref.jurisdiction || '').trim();
+                        const metaBits = [
+                            'Resolved ' + kind,
+                            ref.topic_key ? ('topic ' + ref.topic_key) : '',
+                            jurisdiction,
+                            version,
+                        ].filter(Boolean);
+                        const bodyText = resolved ? String(ref.resolved_content || '') : 'No resolved legal content found for this expression in the current jurisdiction chain.';
+                        resolvedHtml += '<div class="' + classes.join(' ') + '">' +
+                            '<div class="num">↳</div>' +
+                            '<div class="content">' +
+                            '<div class="meta">' + escapeHtml(metaBits.join(' • ')) + '</div>' +
+                            '<div class="body">' + escapeHtml(bodyText) + '</div>' +
+                            '</div>' +
+                            '</div>';
+                    }
+                    return resolvedHtml;
+                };
+
                 let html = '';
                 for (const row of data.lines) {
                     const classes = ['lp-ref-line'];
@@ -2709,6 +2954,7 @@ $depPathRoots = [
                         '<div class="num">L' + escapeHtml(String(row.line)) + '</div>' +
                         '<div>' + escapeHtml(String(row.text || '')) + '</div>' +
                         '</div>';
+                    html += renderResolvedRefs(row.resolved_refs || []);
                 }
                 body.innerHTML = html;
             } catch (e) {
@@ -2770,15 +3016,29 @@ $depPathRoots = [
                 scope,
                 path,
                 line,
-                topic_key
+                topic_key,
+                source_tab
             } = _activeReferencePreview;
             const linkId = _depLinkId(scope || 'author', path || '', line || 1, topic_key || '');
             const ctx = {
                 returnUrl: '/pages/admin_legal_packages.php',
-                tab: 'deps',
+                tab: (source_tab === 'edit-content') ? 'edit-content' : 'deps',
                 linkId,
                 label: (path || '') + ':' + (line || 1),
+                previewContext: {
+                    scope: scope || 'author',
+                    path: path || '',
+                    line: line || 1,
+                    topic_key: topic_key || '',
+                    source_tab: source_tab || 'deps',
+                },
             };
+            if (ctx.tab === 'edit-content') {
+                const editorContext = _ecCaptureReturnEditorContext();
+                if (editorContext) {
+                    ctx.editorContext = editorContext;
+                }
+            }
             localStorage.setItem('legalPackagesReturnContext', JSON.stringify(ctx));
         }
 
@@ -2862,7 +3122,9 @@ $depPathRoots = [
             docWrap.innerHTML = '<div class="lp-loading">Loading…</div>';
             resWrap.innerHTML = '<div class="lp-loading">Loading…</div>';
             try {
-                _depsData = await call('getDependencyIndex');
+                _depsData = await call('getDependencyIndex', {
+                    force: force ? 1 : 0,
+                });
                 depsLoaded = true;
                 _renderDepsTables();
             } catch (e) {
@@ -3158,11 +3420,1083 @@ $depPathRoots = [
         $('#lpTabs a[data-toggle="tab"]').on('shown.bs.tab', function(e) {
             const target = e.target.getAttribute('href');
             if (target === '#tab-coverage') loadCoverage();
+            else if (target === '#tab-edit-content') ecInitTab();
             else if (target === '#tab-cache' && !cacheLoaded) loadCacheStats();
             else if (target === '#tab-audit') loadAudit();
             else if (target === '#tab-sources') loadAIPhase0Status();
             else if (target === '#tab-deps') loadDependencyIndex();
         });
+
+        // =====================================================================
+        // EDIT CONTENT TAB — mode controls + grid (Steps 1+; see SKILL plan)
+        // =====================================================================
+        const HAS_SYSTEM_LEGAL = <?php echo $has_system_legal_maint ? 'true' : 'false'; ?>;
+        const _ecAuthoritativeVariableGroups = <?php echo $ecVariableGroupsJson; ?>;
+        const _ecState = {
+            initialised: false,
+            jurisdictions: [],
+            jurisdiction: '',
+            contentRows: [],
+            contentCategories: [],
+            contentByLevel: {},
+            depByTopic: new Map(),
+            pendingCreate: null,
+            pendingTransfer: null,
+            editor: null,
+        };
+
+        function ecUpdateModeBadge() {
+            const authorLevel = document.getElementById('ecEditAuthorLevel').checked;
+            const aiReview = document.getElementById('ecAIReview').checked;
+            const layerLabel = authorLevel ? 'Author Override' : 'System';
+            const flowLabel = aiReview ? 'AI Review &amp; Edit' : 'Direct Edit';
+            const badge = document.getElementById('ecModeBadge');
+            badge.innerHTML = 'Mode: ' + layerLabel + ' &middot; ' + flowLabel;
+            badge.className = 'badge ' + (authorLevel ? 'badge-warning' : 'badge-info');
+            badge.style.fontSize = '0.9em';
+            badge.style.padding = '6px 10px';
+
+            const hint = document.getElementById('ecEditAuthorLevelHint');
+            if (hint) hint.textContent = authorLevel ?
+                '(checked = edit Author overrides only)' :
+                '(unchecked = edit System base)';
+        }
+
+        function ecInitTab() {
+            if (_ecState.initialised) return;
+            _ecState.initialised = true;
+
+            // Restore AI Review sticky preference.
+            try {
+                const stored = localStorage.getItem('ecAIReview');
+                if (stored === '1') document.getElementById('ecAIReview').checked = true;
+            } catch (e) {
+                /* localStorage unavailable — ignore */
+            }
+
+            // If the user lacks system-legal permission, force Author-level on
+            // and disable the toggle.
+            if (!HAS_SYSTEM_LEGAL) {
+                const cb = document.getElementById('ecEditAuthorLevel');
+                cb.checked = true;
+                cb.disabled = true;
+                cb.parentElement.setAttribute(
+                    'title',
+                    'You have author-level permission only. System editing requires additional access.'
+                );
+            }
+
+            // Wire mode controls.
+            document.getElementById('ecEditAuthorLevel').addEventListener('change', function(e) {
+                const goingToAuthor = e.target.checked;
+                const msg = goingToAuthor ?
+                    'Switch to Author Override mode?\n\n' +
+                    'Edits will create or modify author-layer overrides only and will not affect ' +
+                    'system base content.' :
+                    'Switch to System mode?\n\n' +
+                    'Edits will modify system base content directly. This requires system ' +
+                    'maintenance permission and is visible to all users.';
+                if (!confirm(msg)) {
+                    // Revert without re-firing change.
+                    e.target.checked = !goingToAuthor;
+                    return;
+                }
+                if (!goingToAuthor && !HAS_SYSTEM_LEGAL) {
+                    alert('You do not have system maintenance permission. Staying in Author Override mode.');
+                    e.target.checked = true;
+                }
+                ecUpdateModeBadge();
+            });
+            document.getElementById('ecAIReview').addEventListener('change', function(e) {
+                try {
+                    localStorage.setItem('ecAIReview', e.target.checked ? '1' : '0');
+                } catch (err) {}
+                ecUpdateModeBadge();
+            });
+
+            ecUpdateModeBadge();
+
+            // Initialize jurisdiction context for level display.
+            ecLoadJurisdictions();
+        }
+
+        function _ecPickSpecificJurisdiction(list, ownKey) {
+            const validKeys = new Set((list || []).map(j => j && j.key).filter(Boolean));
+            if (ownKey && validKeys.has(ownKey) && ownKey !== 'us/default' && ownKey !== 'global/default' && !String(ownKey).endsWith('/default')) {
+                return ownKey;
+            }
+
+            const firstSpecific = (list || []).find(j => {
+                const key = j && j.key ? String(j.key) : '';
+                return key && key !== 'us/default' && key !== 'global/default' && !key.endsWith('/default');
+            });
+            if (firstSpecific && firstSpecific.key) return String(firstSpecific.key);
+
+            return (list && list.length && list[0].key) ? String(list[0].key) : '';
+        }
+
+        async function ecLoadJurisdictions() {
+            try {
+                const data = await call('listJurisdictions');
+                const list = (data.jurisdictions || []).slice();
+                _ecState.jurisdictions = list;
+                if (list.length) {
+                    _ecState.jurisdiction = _ecPickSpecificJurisdiction(list, data.own ? String(data.own) : '');
+                    _ecSyncLevelLabels(_ecState.jurisdiction);
+                    ecLoadContentGrid(_ecState.jurisdiction);
+                }
+            } catch (e) {
+                document.getElementById('ecGridWrap').innerHTML =
+                    '<div class="alert alert-danger">Failed to load jurisdictions: ' + escapeHtml(e.message || String(e)) + '</div>';
+            }
+        }
+
+        function _mergeEcInventory(snippets, sections) {
+            const rowsByKey = new Map();
+            const upsert = (item, kind) => {
+                if (!item || !item.topic_key) return;
+                const existing = rowsByKey.get(item.topic_key) || {
+                    topic_key: item.topic_key,
+                    category: item.category || '',
+                    sub_key: item.sub_key || '',
+                    description: item.description || '',
+                    snippet: {
+                        found: false,
+                        tier: '',
+                        has_author: false
+                    },
+                    section: {
+                        found: false,
+                        tier: '',
+                        has_author: false
+                    },
+                };
+                existing.category = existing.category || item.category || '';
+                existing.sub_key = existing.sub_key || item.sub_key || '';
+                existing.description = existing.description || item.description || '';
+                existing[kind] = {
+                    found: !!item.found,
+                    tier: item.tier || '',
+                    has_author: !!item.has_author,
+                };
+                rowsByKey.set(item.topic_key, existing);
+            };
+
+            (snippets || []).forEach(item => upsert(item, 'snippet'));
+            (sections || []).forEach(item => upsert(item, 'section'));
+
+            return Array.from(rowsByKey.values()).sort((a, b) => {
+                const catCmp = String(a.category || '').localeCompare(String(b.category || ''));
+                if (catCmp !== 0) return catCmp;
+                return String(a.sub_key || '').localeCompare(String(b.sub_key || ''));
+            });
+        }
+
+        function _ecCellClass(cell, kind) {
+            if (!cell || !cell.found) return 'empty';
+            if (cell.tier && cell.tier.indexOf('author:') === 0) return kind === 'snippet' ? 'snippet-author' : 'section-author';
+            return kind === 'snippet' ? 'snippet-system' : 'section-system';
+        }
+
+        function _ecCellTitle(cell, kind) {
+            if (!cell || !cell.found) return 'No ' + kind + ' file found';
+            return cell.tier + ' ' + kind + ' file';
+        }
+
+        function _ecCurrentLayer() {
+            return document.getElementById('ecEditAuthorLevel').checked ? 'author' : 'system';
+        }
+
+        function _ecJurisdictionLabel(jKey) {
+            const match = (_ecState.jurisdictions || []).find(j => (j && j.key) === jKey);
+            if (match && match.label) return String(match.label);
+            return jKey || '';
+        }
+
+        function _ecAllLevelDefs(selectedJKey) {
+            return [{
+                    id: 'specific',
+                    key: selectedJKey,
+                    label: _ecJurisdictionLabel(selectedJKey) || 'Specific jurisdiction',
+                    checkboxId: 'ecLevelSpecific',
+                },
+                {
+                    id: 'us_default',
+                    key: 'us/default',
+                    label: _ecJurisdictionLabel('us/default') || 'US-wide default',
+                    checkboxId: 'ecLevelUsDefault',
+                },
+                {
+                    id: 'global_default',
+                    key: 'global/default',
+                    label: _ecJurisdictionLabel('global/default') || 'Global default',
+                    checkboxId: 'ecLevelGlobalDefault',
+                },
+            ];
+        }
+
+        function _ecSelectedLevelDefs(selectedJKey) {
+            return _ecAllLevelDefs(selectedJKey).filter(level => {
+                const cb = document.getElementById(level.checkboxId);
+                return !!(cb && cb.checked);
+            });
+        }
+
+        function _ecSyncLevelLabels(selectedJKey) {
+            const specificLabel = document.getElementById('ecLevelSpecificLabel');
+            if (specificLabel) {
+                const lbl = _ecJurisdictionLabel(selectedJKey) || 'Specific jurisdiction';
+                specificLabel.textContent = 'Specific: ' + lbl + ' (' + selectedJKey + ')';
+            }
+        }
+
+        function _ecCloseDialog() {
+            const existing = document.getElementById('ecDialogOverlay');
+            if (existing) existing.remove();
+            _ecState.pendingCreate = null;
+            _ecState.pendingTransfer = null;
+        }
+
+        function _ecShowDialog({
+            title,
+            bodyHtml,
+            buttons,
+            width = 'min(96vw, 1100px)'
+        }) {
+            _ecCloseDialog();
+
+            const overlay = document.createElement('div');
+            overlay.id = 'ecDialogOverlay';
+            overlay.style.position = 'fixed';
+            overlay.style.inset = '0';
+            overlay.style.zIndex = '3000';
+            overlay.style.background = 'rgba(0, 0, 0, 0.45)';
+            overlay.style.display = 'flex';
+            overlay.style.alignItems = 'center';
+            overlay.style.justifyContent = 'center';
+            overlay.style.padding = '24px';
+
+            const panel = document.createElement('div');
+            panel.style.background = '#fff';
+            panel.style.borderRadius = '8px';
+            panel.style.boxShadow = '0 12px 40px rgba(0,0,0,0.28)';
+            panel.style.width = width;
+            panel.style.maxHeight = '92vh';
+            panel.style.display = 'flex';
+            panel.style.flexDirection = 'column';
+            panel.style.overflow = 'hidden';
+
+            const header = document.createElement('div');
+            header.style.display = 'flex';
+            header.style.alignItems = 'center';
+            header.style.justifyContent = 'space-between';
+            header.style.padding = '12px 16px';
+            header.style.borderBottom = '1px solid #dee2e6';
+
+            const titleEl = document.createElement('h4');
+            titleEl.className = 'modal-title';
+            titleEl.style.margin = '0';
+            titleEl.textContent = title;
+
+            const closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'close';
+            closeBtn.innerHTML = '&times;';
+            closeBtn.addEventListener('click', _ecCloseDialog);
+
+            header.appendChild(titleEl);
+            header.appendChild(closeBtn);
+
+            const body = document.createElement('div');
+            body.style.padding = '16px';
+            body.style.overflow = 'auto';
+            body.innerHTML = bodyHtml;
+
+            const footer = document.createElement('div');
+            footer.style.display = 'flex';
+            footer.style.justifyContent = 'flex-end';
+            footer.style.gap = '8px';
+            footer.style.padding = '12px 16px';
+            footer.style.borderTop = '1px solid #dee2e6';
+            (buttons || []).forEach(button => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = button.class || 'btn btn-secondary';
+                btn.textContent = button.text || 'OK';
+                btn.addEventListener('click', button.onClick);
+                footer.appendChild(btn);
+            });
+
+            panel.appendChild(header);
+            panel.appendChild(body);
+            panel.appendChild(footer);
+            overlay.appendChild(panel);
+            overlay.addEventListener('click', event => {
+                if (event.target === overlay) _ecCloseDialog();
+            });
+            document.body.appendChild(overlay);
+            return overlay;
+        }
+
+        function _ecCellActionText(kind, isExisting) {
+            const label = kind === 'snippet' ? 'snippet' : 'section';
+            return isExisting ? 'Edit ' + label : 'Create ' + label;
+        }
+
+        function _ecOtherKind(kind) {
+            return kind === 'snippet' ? 'section' : 'snippet';
+        }
+
+        function _ecFindRow(topicKey) {
+            return (_ecState.contentRows || []).find(row => row.topic_key === topicKey) || null;
+        }
+
+        async function _ecLoadCellFile(kind, topicKey, layer, jKey) {
+            const data = await call('getFile', {
+                jurisdiction: jKey,
+                topic_key: topicKey,
+                type: kind,
+                layer,
+            });
+            return {
+                exists: !!data.exists,
+                content: String(data.content || ''),
+            };
+        }
+
+        function _ecCellButtonHtml(row, kind, cell, levelDef) {
+            const isExisting = !!(cell && cell.found);
+            const label = isExisting ? _ecCellActionText(kind, true) : _ecCellActionText(kind, false);
+            const className = 'lp-cell lp-cell-button ' + _ecCellClass(cell, kind);
+            const title = label + ' for ' + (row.sub_key || row.topic_key || 'topic') + ' in ' + (levelDef.label || levelDef.key);
+            const handler = '_ecOpenCell(' + JSON.stringify(kind) + ',' + JSON.stringify(row.topic_key) + ',' + JSON.stringify(levelDef.key) + ')';
+            return '<button type="button" class="' + className + '" title="' + escapeHtml(title) + '" aria-label="' + escapeHtml(title) + '" onclick=\'' + handler + '\'></button>';
+        }
+
+        function _ecDependencyForTopic(topicKey) {
+            if (!_ecState.depByTopic || typeof _ecState.depByTopic.get !== 'function') return null;
+            return _ecState.depByTopic.get(topicKey) || null;
+        }
+
+        function _ecDependencyDocsHtml(topicKey) {
+            const dep = _ecDependencyForTopic(topicKey);
+            const docs = (dep && Array.isArray(dep.documents)) ? dep.documents : [];
+            if (!docs.length) return '<span class="text-muted">—</span>';
+
+            return docs.map(d => {
+                const links = (d.lines || []).map(line => _dependencyLineLink(d.scope || '', d.path || '', line, topicKey, 'L' + line, 'edit-content')).join('|');
+                const markers = [];
+                if ((d.snippet_refs || 0) > 0) markers.push('<span class="badge badge-light border mr-1">Sn</span>');
+                if ((d.section_refs || 0) > 0) markers.push('<span class="badge badge-light border">Sec</span>');
+                const scopeTag = (d.scope || '') === 'system' ? '[S]' : '[A]';
+                return '<span>' + escapeHtml(scopeTag + ' ' + (d.path || d.document_id || '')) +
+                    (markers.length ? ' ' + markers.join('') : '') +
+                    '@' + (links || escapeHtml((d.lines || []).join('|'))) + '</span>';
+            }).join(', ');
+        }
+
+        function _ecEscapeHtml(text) {
+            return String(text || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function _ecInsertAtCursor(textarea, textToInsert) {
+            if (!textarea) return;
+            const start = textarea.selectionStart ?? textarea.value.length;
+            const end = textarea.selectionEnd ?? textarea.value.length;
+            const before = textarea.value.substring(0, start);
+            const after = textarea.value.substring(end);
+            textarea.value = before + textToInsert + after;
+            const nextPos = start + textToInsert.length;
+            textarea.selectionStart = nextPos;
+            textarea.selectionEnd = nextPos;
+            textarea.focus();
+        }
+
+        function _ecCaptureReturnEditorContext() {
+            if (!_ecState || !_ecState.editor) return null;
+            const ta = document.getElementById('ecCellEditorText');
+            return {
+                ..._ecState.editor,
+                content: ta ? ta.value : String(_ecState.editor.content || ''),
+            };
+        }
+
+        function _ecGetVariableInsertGroups() {
+            try {
+                if (typeof getProfileVariables === 'function') {
+                    const sections = getProfileVariables();
+                    const groups = [];
+                    (sections || []).forEach(section => {
+                        const sectionKey = String(section && (section.key || section.id || section.section_key || section.sectionName) || '').trim();
+                        const label = String(section && (section.title || section.name || section.section_descrip || section.sectionName) || 'Variables').trim();
+                        if (sectionKey.toLowerCase() === 'setup' || label.toLowerCase() === 'setup') return;
+                        const varsByValue = new Map();
+                        (section.variables || []).forEach(v => {
+                            const key = String(v && v.key ? v.key : '').trim();
+                            if (!key) return;
+                            const normalized = key.startsWith('{') ? key : '{' + key.replace(/^\{/, '').replace(/\}$/, '') + '}';
+                            const desc = String(v && (v.helpMsg || v.hlpMsg || v.description) ? (v.helpMsg || v.hlpMsg || v.description) : '').trim();
+                            let example = '';
+                            if (v && Object.prototype.hasOwnProperty.call(v, 'value')) {
+                                example = String(v.value == null ? '' : v.value).trim();
+                            }
+                            varsByValue.set(normalized, {
+                                value: normalized,
+                                description: desc,
+                                example,
+                            });
+                        });
+                        const uniq = Array.from(varsByValue.values()).sort((a, b) => String(a.value || '').localeCompare(String(b.value || '')));
+                        if (uniq.length) groups.push({
+                            label,
+                            options: uniq,
+                        });
+                    });
+                    if (groups.length) return groups;
+                }
+            } catch (e) {
+                // Fall through to authoritative server-provided groups.
+            }
+
+            if (Array.isArray(_ecAuthoritativeVariableGroups) && _ecAuthoritativeVariableGroups.length) {
+                return _ecAuthoritativeVariableGroups;
+            }
+
+            return [];
+        }
+
+        function _ecGetFunctionInsertGroups(topicKey) {
+            const tk = String(topicKey || 'category/subtopic');
+            const fn = (value, description, example = '') => ({
+                value,
+                description,
+                example,
+            });
+            return [{
+                    label: 'Legal Package',
+                    options: [
+                        fn('{legalSnippet("' + tk + '")}', 'Insert a short legal snippet for this topic from the active jurisdiction chain.', 'Example: {legalSnippet("' + tk + '")}'),
+                        fn('{legalSection("' + tk + '")}', 'Insert a longer legal section for this topic from the active jurisdiction chain.', 'Example: {legalSection("' + tk + '")}'),
+                        fn('{legalExists("' + tk + '")}', 'Return true/false indicating whether legal content exists for this topic.', 'Example: {ifThen(legalExists("' + tk + '"), "Available", "Missing")}'),
+                        fn('{legalVersion("' + tk + '")}', 'Return legal package version/effective metadata for provenance display.', 'Example: {legalVersion("' + tk + '")}'),
+                    ],
+                },
+                {
+                    label: 'Text',
+                    options: [
+                        fn('{upperCase("text")}', 'Convert text to uppercase.', 'Example: {upperCase("annual meeting")}'),
+                        fn('{lowerCase("TEXT")}', 'Convert text to lowercase.', 'Example: {lowerCase("BOARD")}'),
+                        fn('{titleCase("sample title")}', 'Convert text to title case.', 'Example: {titleCase("annual budget committee")}'),
+                        fn('{contains("text","term")}', 'Case-insensitive alias for hasText().', 'Example: {contains(notes, "quorum")}'),
+                        fn('{hasText("text","term")}', 'Return true when a value contains the target text.', 'Example: {ifThen(hasText(city_name, "San"), "Yes", "No")}'),
+                        fn('{lengthOf(variable)}', 'Return character length of a value.', 'Example: {lengthOf(assn_name)}'),
+                        fn('{valueExists(variable)}', 'Return true when value is present/non-empty.', 'Example: {ifThen(valueExists(manager_email), manager_email, "TBD")}'),
+                    ],
+                },
+                {
+                    label: 'Logic & Grammar',
+                    options: [
+                        fn('{ifThen(condition, "yes", "no")}', 'Readable conditional helper.', 'Example: {ifThen(num_directors > 4, "Large board", "Small board")}'),
+                        fn('{(condition ? "value_if_true" : "value_if_false")}', 'Ternary conditional expression.', 'Example: {(state_abbr == "CA" ? "California" : "Other state")}'),
+                        fn('{pluralize(count, "item", "items")}', 'Choose singular/plural term from count.', 'Example: {num_homes} {pluralize(num_homes, "home", "homes")}'),
+                        fn('{conditionalPlural(count, "withNumber", "home")}', 'Advanced plural formatting with optional number display.', 'Example: {conditionalPlural(num_homes, "withNumber", "home")}'),
+                        fn('{objJoined(options, ", ")}', 'Join selected checklist options with a delimiter.', 'Example: {objJoined(amenities, ", ")}'),
+                        fn('{let("varName", value)}', 'Store an intermediate value for reuse in later expressions.', 'Example: {let("deadline", annual_meeting_month)}'),
+                        fn('{typeOf(value)}', 'Return runtime type (string, number, boolean, etc.).', 'Example: {typeOf(num_homes)}'),
+                    ],
+                },
+                {
+                    label: 'Numbers & Dates',
+                    options: [
+                        fn('{number(value)}', 'Convert value to numeric form.', 'Example: {number(num_homes)}'),
+                        fn('{commafy(number)}', 'Format integer with thousands separators.', 'Example: {commafy(num_homes)}'),
+                        fn('{numberToWords(number)}', 'Convert number to words.', 'Example: {numberToWords(12)}'),
+                        fn('{yearsSince(year)}', 'Compute elapsed years from a given year.', 'Example: {yearsSince(1998)}'),
+                        fn('{monthify(month_num, true)}', 'Convert month number to month name.', 'Example: {monthify(3, true)}'),
+                        fn('{monthNum("January")}', 'Convert month name to 1-12.', 'Example: {monthNum("October")}'),
+                        fn('{round(number, 2)}', 'Round to a precision.', 'Example: {round(assessment_amount, 2)}'),
+                        fn('{floor(number)}', 'Round down.', 'Example: {floor(3.9)}'),
+                        fn('{ceil(number)}', 'Round up.', 'Example: {ceil(3.1)}'),
+                        fn('{abs(number)}', 'Absolute value.', 'Example: {abs(balance_delta)}'),
+                        fn('{min(a, b)}', 'Smaller of two values.', 'Example: {min(num_directors, 7)}'),
+                        fn('{max(a, b)}', 'Larger of two values.', 'Example: {max(num_directors, 3)}'),
+                    ],
+                },
+                {
+                    label: 'Validation',
+                    options: [
+                        fn('{requireFieldLength(value, 2, "Too short")}', 'Emit message when text is shorter than required.', 'Example: {requireFieldLength(city_name, 2, "Please enter city")}'),
+                        fn('{requireFieldMin(value, 1, "Below minimum")}', 'Emit message when value is below minimum.', 'Example: {requireFieldMin(num_directors, 3, "Need at least 3 directors")}'),
+                        fn('{requireFieldRange(value, 1, 100, "Out of range")}', 'Emit message when value is outside range.', 'Example: {requireFieldRange(quorum_pct, 1, 100, "Enter 1-100")}'),
+                    ],
+                },
+                {
+                    label: 'Includes',
+                    options: [
+                        fn('{include("path/to/file.md")}', 'Include file contents by relative path.', 'Example: {include("shared/disclaimer.md")}'),
+                        fn('{includeOnce("path/to/file.md")}', 'Include once; silently skip duplicates/missing.', 'Example: {includeOnce("shared/definitions.md")}'),
+                        fn('{require("path/to/file.md")}', 'Include file; treat missing file as error.', 'Example: {require("shared/required_clause.md")}'),
+                        fn('{requireOnce("path/to/file.md")}', 'Require file once; missing file is error.', 'Example: {requireOnce("shared/required_clause.md")}'),
+                    ],
+                },
+            ];
+        }
+
+        function _ecPopulateGroupedSelect(selectEl, placeholder, groups) {
+            if (!selectEl) return;
+            let html = '<option value="">' + _ecEscapeHtml(placeholder) + '</option>';
+            (groups || []).forEach(group => {
+                const label = String(group && group.label ? group.label : '').trim() || 'Options';
+                const rawOptions = Array.isArray(group && group.options) ? group.options : [];
+                const optionByValue = new Map();
+                rawOptions.forEach(opt => {
+                    if (typeof opt === 'string') {
+                        const val = String(opt).trim();
+                        if (!val) return;
+                        optionByValue.set(val, {
+                            value: val,
+                            description: '',
+                            example: '',
+                            label: val,
+                        });
+                        return;
+                    }
+                    const val = String(opt && opt.value ? opt.value : '').trim();
+                    if (!val) return;
+                    optionByValue.set(val, {
+                        value: val,
+                        description: String(opt && opt.description ? opt.description : ''),
+                        example: String(opt && opt.example ? opt.example : ''),
+                        label: String(opt && opt.label ? opt.label : val),
+                    });
+                });
+                const options = Array.from(optionByValue.values());
+                if (!options.length) return;
+                html += '<optgroup label="' + _ecEscapeHtml(label) + '">';
+                html += options.map(opt =>
+                    '<option value="' + _ecEscapeHtml(opt.value) + '" data-desc="' + _ecEscapeHtml(opt.description) + '" data-example="' + _ecEscapeHtml(opt.example) + '">' + _ecEscapeHtml(opt.label) + '</option>'
+                ).join('');
+                html += '</optgroup>';
+            });
+            selectEl.innerHTML = html;
+        }
+
+        function _ecFilterGroups(groups, query) {
+            const q = String(query || '').trim().toLowerCase();
+            if (!q) return groups || [];
+            return (groups || []).map(group => {
+                const options = (group.options || []).filter(opt => {
+                    if (typeof opt === 'string') {
+                        return String(opt || '').toLowerCase().includes(q);
+                    }
+                    const value = String(opt && opt.value ? opt.value : '').toLowerCase();
+                    const desc = String(opt && opt.description ? opt.description : '').toLowerCase();
+                    const example = String(opt && opt.example ? opt.example : '').toLowerCase();
+                    return value.includes(q) || desc.includes(q) || example.includes(q);
+                });
+                return {
+                    label: group.label,
+                    options,
+                };
+            }).filter(group => (group.options || []).length > 0);
+        }
+
+        function _ecUpdateInsertHelp(selectEl, helpEl, emptyHint) {
+            if (!selectEl || !helpEl) return;
+            const opt = selectEl.options[selectEl.selectedIndex];
+            const value = selectEl.value;
+            if (!value || !opt) {
+                helpEl.innerHTML = '<span class="text-muted">' + _ecEscapeHtml(emptyHint) + '</span>';
+                return;
+            }
+
+            const desc = String(opt.getAttribute('data-desc') || '').trim();
+            const example = String(opt.getAttribute('data-example') || '').trim();
+            let html = '<div><strong>' + _ecEscapeHtml(value) + '</strong></div>';
+            if (desc) html += '<div class="text-muted">' + _ecEscapeHtml(desc) + '</div>';
+            if (example) html += '<div style="margin-top:4px"><span class="text-muted">Example:</span> <code>' + _ecEscapeHtml(example) + '</code></div>';
+            helpEl.innerHTML = html;
+        }
+
+        function _ecWireInsertToolbar(ctx) {
+            const ta = document.getElementById('ecCellEditorText');
+            const fnSel = document.getElementById('ecInsertFunctionSelect');
+            const varSel = document.getElementById('ecInsertVariableSelect');
+            const fnFilter = document.getElementById('ecInsertFunctionFilter');
+            const varFilter = document.getElementById('ecInsertVariableFilter');
+            const fnHelp = document.getElementById('ecFunctionHelp');
+            const varHelp = document.getElementById('ecVariableHelp');
+            const fnBtn = document.getElementById('ecInsertFunctionBtn');
+            const varBtn = document.getElementById('ecInsertVariableBtn');
+            if (!ta || !fnSel || !varSel || !fnBtn || !varBtn || !fnFilter || !varFilter || !fnHelp || !varHelp) return;
+
+            const fnGroups = _ecGetFunctionInsertGroups(ctx.topicKey);
+            const varGroups = _ecGetVariableInsertGroups();
+
+            const renderFnOptions = () => {
+                _ecPopulateGroupedSelect(fnSel, 'Insert function…', _ecFilterGroups(fnGroups, fnFilter.value));
+                _ecUpdateInsertHelp(fnSel, fnHelp, 'Select a function to see guidance and an example.');
+            };
+
+            const renderVarOptions = () => {
+                const filtered = _ecFilterGroups(varGroups, varFilter.value);
+                _ecPopulateGroupedSelect(varSel, 'Insert Profile variable…', filtered);
+                if (!filtered.length) {
+                    varSel.innerHTML = '<option value="">No variables available</option>';
+                }
+                _ecUpdateInsertHelp(varSel, varHelp, 'Select a profile variable to see helpful context.');
+            };
+
+            renderFnOptions();
+            renderVarOptions();
+
+            fnFilter.addEventListener('input', renderFnOptions);
+            varFilter.addEventListener('input', renderVarOptions);
+            fnSel.addEventListener('change', () => _ecUpdateInsertHelp(fnSel, fnHelp, 'Select a function to see guidance and an example.'));
+            varSel.addEventListener('change', () => _ecUpdateInsertHelp(varSel, varHelp, 'Select a profile variable to see helpful context.'));
+
+            fnBtn.addEventListener('click', () => {
+                if (!fnSel.value) return;
+                _ecInsertAtCursor(ta, fnSel.value);
+                fnSel.value = '';
+            });
+
+            varBtn.addEventListener('click', () => {
+                if (!varSel.value) return;
+                _ecInsertAtCursor(ta, varSel.value);
+                varSel.value = '';
+            });
+        }
+
+        function _ecFilteredRows() {
+            const category = (document.getElementById('ecCategoryFilter')?.value || '').trim();
+            const topicFilter = (document.getElementById('ecTopicFilter')?.value || '').trim().toLowerCase();
+            return (_ecState.contentRows || []).filter(row => {
+                if (category && row.category !== category) return false;
+                if (!topicFilter) return true;
+                const hay = (row.topic_key + ' ' + row.sub_key + ' ' + (row.description || '')).toLowerCase();
+                return hay.includes(topicFilter);
+            });
+        }
+
+        function _renderEcSummary(rows, selectedLevels) {
+            const summary = document.getElementById('ecSummary');
+            if (!summary) return;
+
+            const levels = Array.isArray(selectedLevels) ? selectedLevels : [];
+            const topicRows = Array.isArray(rows) ? rows : [];
+
+            let missingSnippet = 0;
+            let missingSection = 0;
+            let authorOverrides = 0;
+
+            for (const row of topicRows) {
+                for (const level of levels) {
+                    const byLevel = _ecState.contentByLevel[level.id] || {};
+                    const levelMap = byLevel.map || new Map();
+                    const levelRow = levelMap.get(row.topic_key) || {
+                        snippet: {
+                            found: false,
+                            tier: ''
+                        },
+                        section: {
+                            found: false,
+                            tier: ''
+                        },
+                    };
+                    const snippet = levelRow.snippet || {
+                        found: false,
+                        tier: ''
+                    };
+                    const section = levelRow.section || {
+                        found: false,
+                        tier: ''
+                    };
+
+                    if (!snippet.found) missingSnippet++;
+                    if (!section.found) missingSection++;
+
+                    if (snippet.found && String(snippet.tier || '').indexOf('author:') === 0) authorOverrides++;
+                    if (section.found && String(section.tier || '').indexOf('author:') === 0) authorOverrides++;
+                }
+            }
+
+            const totalCells = topicRows.length * levels.length * 2;
+
+            summary.innerHTML =
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:170px"><strong>Jurisdiction levels:</strong> ' + levels.length + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:150px"><strong>Topics:</strong> ' + topicRows.length + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Missing snippets:</strong> ' + missingSnippet + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Missing sections:</strong> ' + missingSection + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Author overrides:</strong> ' + authorOverrides + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:170px"><strong>Total cells:</strong> ' + totalCells + '</div>';
+        }
+
+        function _renderEcGrid() {
+            const wrap = document.getElementById('ecGridWrap');
+            if (!_ecState.jurisdiction) {
+                _renderEcSummary([], []);
+                wrap.innerHTML = '<p class="text-muted">Select a jurisdiction to load content.</p>';
+                return;
+            }
+
+            const selectedLevels = _ecSelectedLevelDefs(_ecState.jurisdiction);
+            const rows = _ecFilteredRows();
+            _renderEcSummary(rows, selectedLevels);
+
+            if (!selectedLevels.length) {
+                wrap.innerHTML = '<p class="text-muted">Select at least one jurisdiction level.</p>';
+                return;
+            }
+
+            if (!rows.length) {
+                wrap.innerHTML = '<p class="text-muted">No matching content items found.</p>';
+                return;
+            }
+
+            let h = '<div class="table-responsive"><table class="table table-sm lp-coverage-table"><thead class="thead-light"><tr>' +
+                '<th class="topic-cell" rowspan="2">Topic</th>' +
+                '<th rowspan="2">Docs</th><th rowspan="2">Refs</th><th rowspan="2">Snip</th><th rowspan="2">Sec</th><th rowspan="2">Documents</th>';
+            selectedLevels.forEach((level, idx) => {
+                const dividerClass = idx < selectedLevels.length - 1 ? ' jurisdiction-divider' : '';
+                h += '<th class="jurisdiction-col' + dividerClass + '" colspan="2">' + escapeHtml(level.label || level.key) + '</th>';
+            });
+            h += '</tr><tr>';
+            selectedLevels.forEach((level, idx) => {
+                h += '<th class="sub-col ec-box-head">Snip</th><th class="sub-col ec-box-head' + (idx < selectedLevels.length - 1 ? ' group-end' : '') + '">Sec</th>';
+            });
+            h += '</tr></thead><tbody>';
+
+            let lastCat = null;
+            for (const row of rows) {
+                if (row.category !== lastCat) {
+                    h += '<tr style="background:#ecf0f1"><td colspan="' + String(6 + selectedLevels.length * 2) + '"><strong>' + escapeHtml(row.category || '') + '</strong></td></tr>';
+                    lastCat = row.category;
+                }
+
+                const dep = _ecDependencyForTopic(row.topic_key);
+                const depDocs = dep ? (dep.docs_count || 0) : 0;
+                const depRefs = dep ? (dep.ref_count || 0) : 0;
+                const depSnip = dep ? (dep.snippet_refs || 0) : 0;
+                const depSec = dep ? (dep.section_refs || 0) : 0;
+
+                h += '<tr>' +
+                    '<td class="topic-cell" title="' + escapeHtml(row.description || '') + '"><code>' + escapeHtml(row.sub_key || '') + '</code></td>' +
+                    '<td>' + escapeHtml(String(depDocs)) + '</td>' +
+                    '<td>' + escapeHtml(String(depRefs)) + '</td>' +
+                    '<td>' + escapeHtml(String(depSnip)) + '</td>' +
+                    '<td>' + escapeHtml(String(depSec)) + '</td>' +
+                    '<td style="font-size:0.85em">' + _ecDependencyDocsHtml(row.topic_key) + '</td>';
+
+                selectedLevels.forEach((level, idx) => {
+                    const byLevel = _ecState.contentByLevel[level.id] || {};
+                    const levelMap = byLevel.map || new Map();
+                    const levelRow = levelMap.get(row.topic_key) || {
+                        topic_key: row.topic_key,
+                        sub_key: row.sub_key,
+                        category: row.category,
+                        description: row.description,
+                        snippet: {
+                            found: false,
+                            tier: ''
+                        },
+                        section: {
+                            found: false,
+                            tier: ''
+                        },
+                    };
+                    const snippet = levelRow.snippet || {
+                        found: false,
+                        tier: ''
+                    };
+                    const section = levelRow.section || {
+                        found: false,
+                        tier: ''
+                    };
+                    h += '<td class="sub-col ec-box-cell">' + _ecCellButtonHtml(levelRow, 'snippet', snippet, level) + '</td>';
+                    h += '<td class="sub-col ec-box-cell' + (idx < selectedLevels.length - 1 ? ' group-end' : '') + '">' + _ecCellButtonHtml(levelRow, 'section', section, level) + '</td>';
+                });
+
+                h += '</tr>';
+            }
+            h += '</tbody></table></div>';
+            wrap.innerHTML = h;
+        }
+
+        async function _ecOpenCell(kind, topicKey, targetJKey) {
+            const jKey = targetJKey || _ecState.jurisdiction;
+            const layer = _ecCurrentLayer();
+            const label = kind === 'snippet' ? 'snippet' : 'section';
+            const otherKind = _ecOtherKind(kind);
+
+            try {
+                const current = await _ecLoadCellFile(kind, topicKey, layer, jKey);
+                const content = current.content;
+
+                if (!current.exists) {
+                    const other = await _ecLoadCellFile(otherKind, topicKey, layer, jKey);
+                    if (other.exists) {
+                        _ecState.pendingCreate = {
+                            kind,
+                            topicKey,
+                            jurisdiction: jKey,
+                            layer,
+                        };
+                        _ecState.pendingTransfer = {
+                            sourceKind: otherKind,
+                            targetKind: kind,
+                            topicKey,
+                            jurisdiction: jKey,
+                            layer,
+                            content: other.content,
+                        };
+                        _ecShowDialog({
+                            title: 'Create ' + kind + ' (or Transfer)?',
+                            bodyHtml: '<p>This topic already has a ' + escapeHtml(otherKind) + ' in the <strong>' + escapeHtml(layer) + '</strong> layer.</p>' +
+                                '<p>You can create a new <strong>' + escapeHtml(label) + '</strong> while keeping the existing ' + escapeHtml(otherKind) + '.</p>' +
+                                '<p>Or choose <em>Transfer</em> to convert the existing ' + escapeHtml(otherKind) + ' into a ' + escapeHtml(label) + ' and delete the original.</p>' +
+                                '<p class="text-muted mb-0">Topic: <strong>' + escapeHtml(topicKey) + '</strong></p>',
+                            buttons: [{
+                                    text: 'Cancel',
+                                    class: 'btn btn-secondary',
+                                    onClick: _ecCloseDialog,
+                                },
+                                {
+                                    text: 'Create Additional',
+                                    class: 'btn btn-primary',
+                                    onClick: _ecBeginCellEdit,
+                                },
+                                {
+                                    text: 'Transfer and Delete',
+                                    class: 'btn btn-warning',
+                                    onClick: _ecBeginCellTransfer,
+                                },
+                            ]
+                        });
+                        return;
+                    }
+
+                    _ecState.pendingCreate = {
+                        kind,
+                        topicKey,
+                        jurisdiction: jKey,
+                        layer,
+                    };
+                    _ecShowDialog({
+                        title: 'Create ' + label + '?',
+                        bodyHtml: '<p>No ' + escapeHtml(label) + ' exists for <strong>' + escapeHtml(topicKey) + '</strong> in <strong>' + escapeHtml(jKey) + '</strong> (' + escapeHtml(layer) + ' layer).</p><p>Create one now?</p>',
+                        buttons: [{
+                                text: 'Cancel',
+                                class: 'btn btn-secondary',
+                                onClick: _ecCloseDialog,
+                            },
+                            {
+                                text: 'Create',
+                                class: 'btn btn-primary',
+                                onClick: _ecBeginCellEdit,
+                            },
+                        ]
+                    });
+                    return;
+                }
+
+                _ecLaunchEditor({
+                    kind,
+                    topicKey,
+                    jurisdiction: jKey,
+                    layer,
+                    content,
+                    isNew: false,
+                });
+            } catch (e) {
+                alert('Failed to load ' + label + ': ' + (e.message || String(e)));
+            }
+        }
+
+        function _ecBeginCellEdit() {
+            const pending = _ecState.pendingCreate;
+            _ecCloseDialog();
+            if (!pending) return;
+            _ecLaunchEditor({
+                kind: pending.kind,
+                topicKey: pending.topicKey,
+                jurisdiction: pending.jurisdiction,
+                layer: pending.layer,
+                content: '',
+                isNew: true,
+            });
+        }
+
+        function _ecBeginCellTransfer() {
+            const pending = _ecState.pendingTransfer;
+            _ecCloseDialog();
+            if (!pending) return;
+            _ecLaunchEditor({
+                kind: pending.targetKind,
+                topicKey: pending.topicKey,
+                jurisdiction: pending.jurisdiction,
+                layer: pending.layer,
+                content: pending.content || '',
+                isNew: true,
+                transferFromKind: pending.sourceKind,
+            });
+        }
+
+        function _ecLaunchEditor(ctx) {
+            _ecState.editor = ctx;
+            const label = ctx.kind === 'snippet' ? 'snippet' : 'section';
+            const title = (ctx.isNew ? 'Create ' : 'Edit ') + label + ' • ' + ctx.topicKey;
+            const dialogMsg =
+                '<div class="mb-2 text-muted">' +
+                '<strong>Jurisdiction:</strong> ' + escapeHtml(ctx.jurisdiction || _ecState.jurisdiction) + ' &middot; ' +
+                '<strong>Layer:</strong> ' + escapeHtml(ctx.layer) + ' &middot; ' +
+                '<strong>Topic:</strong> ' + escapeHtml(ctx.topicKey) +
+                '</div>' +
+                '<div class="mb-2 d-flex flex-wrap" style="gap:8px;align-items:center">' +
+                '<div style="width:360px;max-width:100%">' +
+                '<input id="ecInsertVariableFilter" class="form-control form-control-sm" placeholder="Filter variables..." style="margin-bottom:4px">' +
+                '<div class="input-group input-group-sm">' +
+                '<select id="ecInsertVariableSelect" class="custom-select"></select>' +
+                '<div class="input-group-append"><button type="button" class="btn btn-outline-secondary" id="ecInsertVariableBtn">Insert</button></div>' +
+                '</div>' +
+                '<div id="ecVariableHelp" class="small border rounded p-2 mt-1" style="background:#fafafa;min-height:56px"></div>' +
+                '</div>' +
+                '<div style="width:420px;max-width:100%">' +
+                '<input id="ecInsertFunctionFilter" class="form-control form-control-sm" placeholder="Filter functions..." style="margin-bottom:4px">' +
+                '<div class="input-group input-group-sm">' +
+                '<select id="ecInsertFunctionSelect" class="custom-select"></select>' +
+                '<div class="input-group-append"><button type="button" class="btn btn-outline-secondary" id="ecInsertFunctionBtn">Insert</button></div>' +
+                '</div>' +
+                '<div id="ecFunctionHelp" class="small border rounded p-2 mt-1" style="background:#fafafa;min-height:56px"></div>' +
+                '</div>' +
+                '</div>' +
+                '<textarea id="ecCellEditorText" class="form-control" style="min-height:55vh;font-family:monospace;white-space:pre-wrap;">' +
+                '</textarea>';
+
+            _ecShowDialog({
+                title,
+                bodyHtml: dialogMsg,
+                width: 'min(96vw, 1100px)',
+                buttons: [{
+                        text: 'Cancel',
+                        class: 'btn btn-secondary',
+                        onClick: _ecCloseDialog,
+                    },
+                    {
+                        text: 'Save',
+                        class: 'btn btn-primary',
+                        onClick: _ecSaveCurrentCell,
+                    },
+                ]
+            });
+
+            setTimeout(() => {
+                const ta = document.getElementById('ecCellEditorText');
+                if (ta) {
+                    ta.value = ctx.content || '';
+                    _ecWireInsertToolbar(ctx);
+                    ta.focus();
+                }
+            }, 0);
+        }
+
+        async function _ecSaveCurrentCell() {
+            const ctx = _ecState.editor;
+            const ta = document.getElementById('ecCellEditorText');
+            if (!ctx || !ta) return;
+
+            try {
+                await call('saveFile', {
+                    jurisdiction: ctx.jurisdiction || _ecState.jurisdiction,
+                    topic_key: ctx.topicKey,
+                    type: ctx.kind,
+                    layer: ctx.layer,
+                    content: ta.value,
+                });
+                if (ctx.transferFromKind) {
+                    await call('deleteFile', {
+                        jurisdiction: ctx.jurisdiction || _ecState.jurisdiction,
+                        topic_key: ctx.topicKey,
+                        type: ctx.transferFromKind,
+                        layer: ctx.layer,
+                    });
+                }
+                _ecCloseDialog();
+                alert((ctx.transferFromKind ? 'Transferred ' + ctx.transferFromKind + ' to ' : (ctx.isNew ? 'Created ' : 'Saved ')) + (ctx.kind === 'snippet' ? 'snippet' : 'section') + ' for ' + ctx.topicKey + '.');
+                ecLoadContentGrid(_ecState.jurisdiction);
+            } catch (e) {
+                alert('Save failed: ' + (e.message || String(e)));
+            }
+        }
+
+        async function ecLoadContentGrid(jKey) {
+            const wrap = document.getElementById('ecGridWrap');
+            if (!jKey) {
+                wrap.innerHTML = '<p class="text-muted">Select a jurisdiction to load content.</p>';
+                return;
+            }
+
+            wrap.innerHTML = '<div class="lp-loading">Loading content inventory…</div>';
+            try {
+                const levels = _ecAllLevelDefs(jKey);
+                const levelResults = await Promise.all(levels.map(async level => {
+                    const [snippetData, sectionData] = await Promise.all([
+                        call('listContent', {
+                            jurisdiction: level.key,
+                            type: 'snippet'
+                        }),
+                        call('listContent', {
+                            jurisdiction: level.key,
+                            type: 'section'
+                        }),
+                    ]);
+                    const rows = _mergeEcInventory(snippetData.items || [], sectionData.items || []);
+                    const map = new Map(rows.map(r => [r.topic_key, r]));
+                    return {
+                        id: level.id,
+                        rows,
+                        map,
+                    };
+                }));
+
+                _ecState.contentByLevel = {};
+                levelResults.forEach(levelData => {
+                    _ecState.contentByLevel[levelData.id] = levelData;
+                });
+
+                _ecState.contentRows = (levelResults.find(r => r.id === 'specific') || levelResults[0] || {
+                    rows: []
+                }).rows;
+                _ecState.contentCategories = Array.from(new Set(_ecState.contentRows.map(row => row.category).filter(Boolean)));
+
+                if (!_depsData) {
+                    try {
+                        _depsData = await call('getDependencyIndex');
+                        depsLoaded = true;
+                    } catch (err) {
+                        _depsData = null;
+                    }
+                }
+                _ecState.depByTopic = new Map(((_depsData && _depsData.resources) ? _depsData.resources : []).map(r => [r.topic_key, r]));
+
+                const categorySel = document.getElementById('ecCategoryFilter');
+                const currentCategory = (categorySel.value || '').trim();
+                categorySel.innerHTML = '<option value="">All categories</option>' +
+                    _ecState.contentCategories.map(cat => '<option value="' + escapeHtml(cat) + '">' + escapeHtml(cat) + '</option>').join('');
+                if (currentCategory && _ecState.contentCategories.includes(currentCategory)) {
+                    categorySel.value = currentCategory;
+                }
+
+                _renderEcGrid();
+            } catch (e) {
+                wrap.innerHTML = '<div class="alert alert-danger">Failed to load content inventory: ' + escapeHtml(e.message || String(e)) + '</div>';
+            }
+        }
 
         // Initial load
         loadReviewStatus();
@@ -3201,10 +4535,11 @@ $depPathRoots = [
             try {
                 const ctx = JSON.parse(raw);
                 localStorage.removeItem('legalPackagesReturnContext');
-                if (!ctx || ctx.tab !== 'deps') return;
+                if (!ctx || (ctx.tab !== 'deps' && ctx.tab !== 'edit-content')) return;
 
-                // Activate the Dependencies tab.
-                const tabLink = document.querySelector('#lpTabs a[href="#tab-deps"]');
+                // Activate the recorded tab.
+                const tabTarget = ctx.tab === 'edit-content' ? '#tab-edit-content' : '#tab-deps';
+                const tabLink = document.querySelector('#lpTabs a[href="' + tabTarget + '"]');
                 if (tabLink) {
                     $(tabLink).tab('show');
                 }
@@ -3212,7 +4547,6 @@ $depPathRoots = [
                 // After the tab is shown and dependency data is loaded, scroll to and
                 // highlight the originating link.
                 const linkId = ctx.linkId || '';
-                if (!linkId) return;
 
                 function scrollToLink() {
                     const el = document.getElementById(linkId);
@@ -3232,15 +4566,49 @@ $depPathRoots = [
                     }, 2500);
                 }
 
+                function restoreEditContentEditor() {
+                    if (ctx.tab !== 'edit-content' || !ctx.editorContext) return false;
+                    if (document.getElementById('ecCellEditorText')) return true;
+                    _ecLaunchEditor(ctx.editorContext);
+                    return true;
+                }
+
+                function restoreReferencePreview() {
+                    const preview = ctx.previewContext;
+                    if (!preview || !preview.path) return false;
+                    if (_activeReferencePreview &&
+                        _activeReferencePreview.path === preview.path &&
+                        String(_activeReferencePreview.line || '') === String(preview.line || '') &&
+                        (_activeReferencePreview.topic_key || '') === (preview.topic_key || '')) {
+                        return true;
+                    }
+                    openReferencePreview(
+                        preview.scope || 'author',
+                        preview.path || '',
+                        parseInt(preview.line || 1, 10) || 1,
+                        preview.topic_key || '',
+                        preview.source_tab || ctx.tab || 'deps'
+                    );
+                    return true;
+                }
+
+                if (!linkId && ctx.tab !== 'edit-content') return;
+
                 // Deps data may still be loading; poll briefly until the link appears.
                 let attempts = 0;
                 const poll = setInterval(() => {
                     attempts++;
-                    if (document.getElementById(linkId)) {
+                    const editorRestored = restoreEditContentEditor();
+                    const previewRestored = restoreReferencePreview();
+                    if (linkId && document.getElementById(linkId)) {
                         clearInterval(poll);
                         scrollToLink();
+                    } else if ((editorRestored || previewRestored) && !linkId) {
+                        clearInterval(poll);
                     } else if (attempts > 40) {
                         clearInterval(poll);
+                        restoreEditContentEditor();
+                        restoreReferencePreview();
                     }
                 }, 150);
 

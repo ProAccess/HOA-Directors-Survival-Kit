@@ -365,6 +365,71 @@ function parseLegalReferences(string $content): array
     return $refs;
 }
 
+/** Parse legalSnippet/legalSection references from a single line of template text. */
+function parseLegalReferencesFromLine(string $line, string $topicKeyFilter = ''): array
+{
+    $refs = [];
+    if (preg_match_all('/\{legal(Snippet|Section)\("([^"]+)"\)\}/', $line, $m, PREG_SET_ORDER)) {
+        foreach ($m as $hit) {
+            $hitTopic = (string)($hit[2] ?? '');
+            if ($topicKeyFilter !== '' && $hitTopic !== $topicKeyFilter) {
+                continue;
+            }
+            $refs[] = [
+                'kind' => strtolower((string)$hit[1]) === 'section' ? 'section' : 'snippet',
+                'topic_key' => $hitTopic,
+                'expression' => (string)($hit[0] ?? ''),
+            ];
+        }
+    }
+    return $refs;
+}
+
+/** Build resolved legal content previews for references embedded in preview lines. */
+function buildResolvedLegalPreviews(array $rows, string $topicKeyFilter = ''): array
+{
+    $author = authorBase();
+    $system = systemBase();
+    if ($author === '' && $system === '') {
+        return $rows;
+    }
+
+    $resolver = new LegalPackageResolver($author, $system);
+    $jKey = ownJurisdiction();
+
+    foreach ($rows as &$row) {
+        $lineText = (string)($row['text'] ?? '');
+        $refs = parseLegalReferencesFromLine($lineText, $topicKeyFilter);
+        if (empty($refs)) {
+            $row['resolved_refs'] = [];
+            continue;
+        }
+
+        $resolved = [];
+        foreach ($refs as $ref) {
+            $kind = (string)($ref['kind'] ?? 'snippet');
+            $hitTopic = (string)($ref['topic_key'] ?? '');
+            $content = $kind === 'section'
+                ? $resolver->section($hitTopic, $jKey)
+                : $resolver->snippet($hitTopic, $jKey);
+
+            $resolved[] = [
+                'kind' => $kind,
+                'topic_key' => $hitTopic,
+                'expression' => (string)($ref['expression'] ?? ''),
+                'resolved_content' => (string)$content,
+                'resolved' => trim((string)$content) !== '',
+                'jurisdiction' => $jKey,
+                'version' => $resolver->version($hitTopic, $jKey),
+            ];
+        }
+        $row['resolved_refs'] = $resolved;
+    }
+    unset($row);
+
+    return $rows;
+}
+
 /** Build bidirectional dependency index for templates and legal resources. */
 function buildDependencyIndex(): array
 {
@@ -533,6 +598,36 @@ function buildDependencyIndex(): array
     ];
 }
 
+/** Return dependency index with lightweight file cache to avoid repeated full scans. */
+function getDependencyIndexCached(bool $force = false): array
+{
+    $cacheDir = systemBase() . '/cache';
+    if (!is_dir($cacheDir)) {
+        @mkdir($cacheDir, 0775, true);
+    }
+
+    $uid = (int)($_SESSION['uid'] ?? 0);
+    $cacheFile = $cacheDir . '/dependency_index_uid_' . $uid . '.json';
+    $ttlSeconds = 300; // 5 minutes
+
+    if (!$force && is_file($cacheFile)) {
+        $age = time() - (int)@filemtime($cacheFile);
+        if ($age >= 0 && $age <= $ttlSeconds) {
+            $raw = @file_get_contents($cacheFile);
+            if ($raw !== false) {
+                $decoded = json_decode($raw, true);
+                if (is_array($decoded)) {
+                    return $decoded;
+                }
+            }
+        }
+    }
+
+    $data = buildDependencyIndex();
+    @file_put_contents($cacheFile, json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+    return $data;
+}
+
 function getDependencyScopeRoot(string $scope): string
 {
     foreach (dependencyTemplateRoots() as $rootInfo) {
@@ -595,6 +690,8 @@ function getTemplateReferencePreview(string $scope, string $relPath, int $line, 
             'has_topic_ref' => $hasTopicRef,
         ];
     }
+
+    $lines = buildResolvedLegalPreviews($lines, $topicKey);
 
     return [
         'ok' => true,
@@ -874,7 +971,8 @@ switch ($action) {
 
     case 'getDependencyIndex': {
             requireLegalMaint();
-            jsonExit(buildDependencyIndex());
+            $force = !empty($params['force']) && (string)$params['force'] !== '0';
+            jsonExit(getDependencyIndexCached($force));
         }
 
     case 'getTemplateReferencePreview': {
