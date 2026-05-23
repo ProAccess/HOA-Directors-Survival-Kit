@@ -51,6 +51,12 @@ if ($_is_admin_email) {
 
 $has_system_legal_maint = !empty($_SESSION['enable_system_legal_maint']);
 
+// SOFT DEPRECATION FLAG: Coverage Matrix tab button is hidden by default while
+// Edit Content parity is validated in production workflows.
+// Keep this pane/functions intact for now; full removal should happen only after
+// the checklist notes near the Coverage pane + tab wiring are completed.
+$show_coverage_matrix_tab = false;
+
 $endpoint = '/docs_factory/utilities/legal_maint.php';
 $depRepoRoot = realpath(__DIR__ . '/..') ?: '';
 $depPathRoots = [
@@ -583,6 +589,23 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             flex-wrap: wrap;
         }
 
+        #btnRefPreviewClose,
+        #btnRefPreviewClose:hover,
+        #btnRefPreviewClose:focus,
+        #btnRefPreviewClose:active {
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+            background: transparent !important;
+        }
+
+        #btnRefPreviewClose {
+            color: #5f6a75;
+            padding: 0 2px;
+            font-size: 1.35rem;
+            line-height: 1;
+        }
+
         @media (max-width: 900px) {
             .lp-ref-preview-pane {
                 width: 100vw;
@@ -648,6 +671,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         .lp-accordion-item.open .lp-accordion-body {
             display: block;
         }
+
+        /* Wider, easier-to-read tab tooltips for paragraph-style guidance */
+        .tooltip.lpkg-tab-tooltip .tooltip-inner {
+            max-width: 420px;
+            text-align: left;
+            line-height: 1.35;
+            font-size: 0.9rem;
+        }
     </style>
 </head>
 
@@ -671,37 +702,46 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         <!-- TAB NAV -->
         <ul class="nav nav-tabs" id="lpTabs" role="tablist">
             <li class="nav-item">
-                <a class="nav-link active" data-toggle="tab" href="#tab-review" role="tab">
+                <a class="nav-link active" data-toggle="tab" href="#tab-review" role="tab"
+                   title="Review jurisdiction maintenance status and verify source recency. Use this tab to track review cadence and quickly apply verification stamps that govern compliance and version hygiene.">
                     <i class="fa fa-calendar-check"></i> Sources &amp; Review
                 </a>
             </li>
+            <?php if ($show_coverage_matrix_tab): ?>
             <li class="nav-item">
-                <a class="nav-link" data-toggle="tab" href="#tab-coverage" role="tab">
+                <a class="nav-link" data-toggle="tab" href="#tab-coverage" role="tab"
+                   title="Compare topic coverage across jurisdictions in a matrix view. This legacy comparison surface remains available for parity checks while Edit Content becomes the primary maintenance workspace.">
                     <i class="fa fa-th"></i> Coverage Matrix
                 </a>
             </li>
+            <?php endif; ?>
             <li class="nav-item">
-                <a class="nav-link" data-toggle="tab" href="#tab-edit-content" role="tab">
+                <a class="nav-link" data-toggle="tab" href="#tab-edit-content" role="tab"
+                   title="Maintain jurisdiction-sensitive legal snippet and section content at system level. This is the primary workflow for editing legal customization assets used by document templates.">
                     <i class="fa fa-edit"></i> Edit Content
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" data-toggle="tab" href="#tab-sources" role="tab">
+                <a class="nav-link" data-toggle="tab" href="#tab-sources" role="tab"
+                   title="Manage legal citation sources and AI-assisted source-validity workflow inputs. Use this tab to keep jurisdiction authority references complete, current, and audit-ready.">
                     <i class="fa fa-link"></i> Sources
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" data-toggle="tab" href="#tab-cache" role="tab">
+                <a class="nav-link" data-toggle="tab" href="#tab-cache" role="tab"
+                   title="Inspect and clear legal maintenance cache artifacts. This supports troubleshooting stale AI or index data without modifying authoritative legal content files.">
                     <i class="fa fa-database"></i> Cache
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" data-toggle="tab" href="#tab-audit" role="tab">
+                <a class="nav-link" data-toggle="tab" href="#tab-audit" role="tab"
+                   title="Review historical maintenance actions for accountability and governance traceability. Use this log to confirm who changed legal assets, when, and under which workflow.">
                     <i class="fa fa-history"></i> Audit Log
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" data-toggle="tab" href="#tab-deps" role="tab">
+                <a class="nav-link" data-toggle="tab" href="#tab-deps" role="tab"
+                   title="Trace where legalSnippet and legalSection references are used across templates. This impact-analysis view helps you assess downstream document effects before editing jurisdiction content.">
                     <i class="fa fa-project-diagram"></i> Dependencies
                 </a>
             </li>
@@ -725,7 +765,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <div id="reviewTableWrap" class="lp-loading">Loading…</div>
             </div>
 
-            <!-- ====== COVERAGE MATRIX TAB ====== -->
+                <!-- ====== COVERAGE MATRIX TAB ======
+                      SOFT-HIDDEN: the nav button is controlled by $show_coverage_matrix_tab.
+                      Keep this pane as fallback until Edit Content parity is confirmed.
+
+                      SAFE REMOVAL CHECKLIST (when ready):
+                      1) Confirm Edit Content replaces needed comparison/coverage workflows.
+                      2) Remove this pane markup and its controls (coverageMode, coverageJurisdiction,
+                          coverageJurisdictions, coverageCategoryFilter, coverageTopicFilter, coverageWrap,
+                          coverageSummary) in the same commit.
+                      3) Remove JS functions together: loadCoverage, initCoverageControls,
+                          getFilteredCoverageData, renderCoverageSummary, refreshCoverageView,
+                          renderCoverage.
+                      4) Remove coverage event listeners and the '#tab-coverage' branch in tab wiring.
+                -->
             <div class="tab-pane fade" id="tab-coverage" role="tabpanel">
                 <div class="d-flex flex-wrap align-items-end mb-3" style="gap:12px">
                     <div>
@@ -785,17 +838,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
                     <div class="d-flex flex-column" style="gap:6px">
                         <div><strong>Display Jurisdiction Levels:</strong></div>
-                        <label class="mb-0" for="ecLevelSpecific">
-                            <input type="checkbox" id="ecLevelSpecific" checked>
-                            <span id="ecLevelSpecificLabel">Specific jurisdiction</span>
+                        <label class="mb-0" for="ecLevelGlobalDefault">
+                            <input type="checkbox" id="ecLevelGlobalDefault" checked>
+                            <span>Global default (global/default)</span>
                         </label>
                         <label class="mb-0" for="ecLevelUsDefault">
                             <input type="checkbox" id="ecLevelUsDefault" checked>
                             <span>US-wide default (us/default)</span>
                         </label>
-                        <label class="mb-0" for="ecLevelGlobalDefault">
-                            <input type="checkbox" id="ecLevelGlobalDefault" checked>
-                            <span>Global default (global/default)</span>
+                        <label class="mb-0" for="ecLevelSpecific">
+                            <input type="checkbox" id="ecLevelSpecific" checked>
+                            <span id="ecLevelSpecificLabel">Specific jurisdiction</span>
                         </label>
                     </div>
                 </div>
@@ -960,16 +1013,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <h5 class="lp-ref-preview-title">Template Reference Preview</h5>
                 <div id="refPreviewMeta" class="lp-ref-preview-meta">Click a line marker to preview context.</div>
             </div>
-            <button class="btn btn-sm btn-outline-secondary" onclick="closeReferencePreview()"><i class="fa fa-times"></i> Close</button>
+            <button class="btn btn-sm" id="btnRefPreviewClose" onclick="closeReferencePreview()" aria-label="Close preview" title="Close preview"><i class="fa fa-times"></i></button>
         </div>
         <div id="refPreviewBody" class="lp-ref-preview-body">
             <div class="text-muted px-3">No reference selected.</div>
         </div>
         <div class="lp-ref-preview-footer">
-            <div class="text-muted" style="font-size:0.84em">Opens in app editor in a new tab to avoid disrupting an unsaved editing session.</div>
-            <div class="d-flex" style="gap:8px">
+            <div class="d-flex ml-auto" style="gap:8px;justify-content:flex-end">
+                <button class="btn btn-sm btn-outline-secondary" id="btnRefCancel" onclick="closeReferencePreview()">Cancel</button>
                 <button class="btn btn-sm btn-outline-primary" id="btnRefCopyLocator" onclick="copyReferenceLocator()">Copy Locator</button>
-                <button class="btn btn-sm btn-success" id="btnRefOpenEditor" onclick="openReferenceInEditor()">Open In Editor</button>
+                <button class="btn btn-sm btn-outline-info" id="btnRefEditLegal" onclick="openReferenceEditFromPreview()" disabled>Edit</button>
+                <button class="btn btn-sm btn-success" id="btnRefOpenEditor" onclick="openReferenceInEditor()">Edit Template</button>
             </div>
         </div>
     </aside>
@@ -2790,6 +2844,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // -- DEPENDENCY INDEX -----------------------------------------------------
         let depsLoaded = false;
         let _depsData = null;
+        let _depsLastLoadedAt = 0;
+        let _depsLoadInFlight = false;
+
+        function _depsTimedCall(force, timeoutMs = 12000) {
+            return Promise.race([
+                call('getDependencyIndex', {
+                    force: force ? 1 : 0,
+                }),
+                new Promise((_, reject) => {
+                    setTimeout(() => reject(new Error('Dependency index request timed out.')), timeoutMs);
+                })
+            ]);
+        }
 
         function _getFilteredDepsData() {
             const filter = (document.getElementById('depsDocFilter').value || '').trim().toLowerCase();
@@ -2867,6 +2934,99 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             pane.classList.remove('show');
             overlay.classList.remove('show');
             pane.setAttribute('aria-hidden', 'true');
+            _syncPreviewEditButton();
+        }
+
+        function _parseLegalRefsInLine(text, topicKeyFilter = '') {
+            const refs = [];
+            const line = String(text || '');
+            const regex = /\{legal(Snippet|Section)\("([^"]+)"\)\}/g;
+            let m;
+            while ((m = regex.exec(line)) !== null) {
+                const kind = String(m[1] || '').toLowerCase() === 'section' ? 'section' : 'snippet';
+                const topicKey = String(m[2] || '');
+                if (topicKeyFilter && topicKey !== topicKeyFilter) continue;
+                refs.push({
+                    kind,
+                    topic_key: topicKey,
+                    expression: String(m[0] || ''),
+                });
+            }
+            return refs;
+        }
+
+        function _findActivePreviewRef() {
+            const ap = _activeReferencePreview;
+            if (!ap || !Array.isArray(ap.lines)) return null;
+            const topicFilter = String(ap.topic_key || '');
+
+            const targetLine = ap.lines.find(r => Number(r.line) === Number(ap.line));
+            if (targetLine) {
+                const refs = _parseLegalRefsInLine(targetLine.text || '', topicFilter);
+                if (refs.length) return refs[0];
+            }
+
+            for (const row of ap.lines) {
+                const refs = _parseLegalRefsInLine(row.text || '', topicFilter);
+                if (refs.length) return refs[0];
+            }
+
+            return null;
+        }
+
+        function _syncPreviewEditButton() {
+            const btn = document.getElementById('btnRefEditLegal');
+            if (!btn) return;
+            const ref = _findActivePreviewRef();
+            if (!ref) {
+                btn.disabled = true;
+                btn.textContent = 'Edit';
+                btn.title = 'No legalSnippet/legalSection expression found in current preview selection.';
+                return;
+            }
+            btn.disabled = false;
+            btn.textContent = ref.kind === 'section' ? 'Edit Section' : 'Edit Snippet';
+            btn.title = 'Open ' + ref.kind + ' editor for ' + ref.topic_key;
+        }
+
+        async function openReferenceEditFromPreview() {
+            const ap = _activeReferencePreview;
+            const ref = _findActivePreviewRef();
+            if (!ap || !ref) {
+                alert('No editable legal reference was found in the current preview context.');
+                return;
+            }
+
+            const kind = ref.kind === 'section' ? 'section' : 'snippet';
+            const topicKey = String(ref.topic_key || '').trim();
+            if (!topicKey) {
+                alert('Unable to determine topic key for this reference.');
+                return;
+            }
+
+            const editTabLink = document.querySelector('#lpTabs a[href="#tab-edit-content"]');
+            if (editTabLink) {
+                $(editTabLink).tab('show');
+            }
+
+            ecInitTab();
+            if (!_ecState.jurisdiction) {
+                await ecLoadJurisdictions();
+            }
+            if (!_ecState.jurisdiction) {
+                alert('No jurisdiction is selected for Edit Content.');
+                return;
+            }
+
+            _ecState.returnToPreviewAfterSave = {
+                scope: ap.scope || 'author',
+                path: ap.path || '',
+                line: parseInt(ap.line || 1, 10) || 1,
+                topic_key: ap.topic_key || topicKey,
+                source_tab: ap.source_tab || 'deps',
+            };
+
+            await _ecOpenCell(kind, topicKey, _ecState.jurisdiction);
         }
 
         function openReferencePreviewFromLink(scopeEnc, pathEnc, line, topicEnc, sourceTabEnc) {
@@ -2904,6 +3064,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     line: data.line || line,
                     topic_key: topicKey || data.topic_key || '',
                     source_tab: sourceTab || 'deps',
+                    lines: Array.isArray(data.lines) ? data.lines : [],
                 };
 
                 meta.innerHTML =
@@ -2957,8 +3118,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     html += renderResolvedRefs(row.resolved_refs || []);
                 }
                 body.innerHTML = html;
+                _syncPreviewEditButton();
             } catch (e) {
                 body.innerHTML = '<div class="alert alert-danger mx-3">' + escapeHtml(_friendlyActionError('template_preview', e.message)) + '</div>';
+                _syncPreviewEditButton();
             }
         }
 
@@ -3116,21 +3279,35 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         async function loadDependencyIndex(force = false) {
-            if (depsLoaded && !force) return;
+            const maxAgeMs = 3 * 60 * 1000;
+            if (depsLoaded && !force && _depsLastLoadedAt > 0 && (Date.now() - _depsLastLoadedAt) <= maxAgeMs) return;
+            if (depsLoaded && !force && _depsLastLoadedAt > 0 && (Date.now() - _depsLastLoadedAt) > maxAgeMs) {
+                force = true;
+            }
+            if (_depsLoadInFlight) return;
+
+            _depsLoadInFlight = true;
             const docWrap = document.getElementById('depsDocWrap');
             const resWrap = document.getElementById('depsResWrap');
             docWrap.innerHTML = '<div class="lp-loading">Loading…</div>';
             resWrap.innerHTML = '<div class="lp-loading">Loading…</div>';
             try {
-                _depsData = await call('getDependencyIndex', {
-                    force: force ? 1 : 0,
-                });
+                try {
+                    _depsData = await _depsTimedCall(force);
+                } catch (firstErr) {
+                    // Automatic self-heal path: if the first attempt stalls/fails,
+                    // retry once with a forced rebuild so users are not stuck.
+                    _depsData = await _depsTimedCall(true);
+                }
                 depsLoaded = true;
+                _depsLastLoadedAt = Date.now();
                 _renderDepsTables();
             } catch (e) {
                 const msg = '<div class="alert alert-danger">' + escapeHtml(_friendlyActionError('dependency_index', e.message)) + '</div>';
                 docWrap.innerHTML = msg;
                 resWrap.innerHTML = msg;
+            } finally {
+                _depsLoadInFlight = false;
             }
         }
 
@@ -3417,6 +3594,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         });
 
         // -- TAB CHANGE WIRING -----------------------------------------------------
+        $('#lpTabs a[data-toggle="tab"][title]').tooltip({
+            container: 'body',
+            trigger: 'hover focus',
+            placement: 'bottom',
+            delay: {
+                show: 350,
+                hide: 120
+            },
+            template: '<div class="tooltip lpkg-tab-tooltip" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>'
+        });
+
+        // NOTE: keep '#tab-coverage' loader branch until Coverage Matrix is fully removed.
+        // The tab button may be hidden via $show_coverage_matrix_tab, but this branch and
+        // related functions remain intentionally for soft-deprecation rollback safety.
         $('#lpTabs a[data-toggle="tab"]').on('shown.bs.tab', function(e) {
             const target = e.target.getAttribute('href');
             if (target === '#tab-coverage') loadCoverage();
@@ -3443,6 +3634,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             pendingCreate: null,
             pendingTransfer: null,
             editor: null,
+            returnToPreviewAfterSave: null,
         };
 
         function ecUpdateModeBadge() {
@@ -3615,10 +3807,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         function _ecAllLevelDefs(selectedJKey) {
             return [{
-                    id: 'specific',
-                    key: selectedJKey,
-                    label: _ecJurisdictionLabel(selectedJKey) || 'Specific jurisdiction',
-                    checkboxId: 'ecLevelSpecific',
+                    id: 'global_default',
+                    key: 'global/default',
+                    label: _ecJurisdictionLabel('global/default') || 'Global default',
+                    checkboxId: 'ecLevelGlobalDefault',
                 },
                 {
                     id: 'us_default',
@@ -3627,10 +3819,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     checkboxId: 'ecLevelUsDefault',
                 },
                 {
-                    id: 'global_default',
-                    key: 'global/default',
-                    label: _ecJurisdictionLabel('global/default') || 'Global default',
-                    checkboxId: 'ecLevelGlobalDefault',
+                    id: 'specific',
+                    key: selectedJKey,
+                    label: _ecJurisdictionLabel(selectedJKey) || 'Specific jurisdiction',
+                    checkboxId: 'ecLevelSpecific',
                 },
             ];
         }
@@ -4351,9 +4543,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _ecState.editor = ctx;
             const label = ctx.kind === 'snippet' ? 'snippet' : 'section';
             const title = (ctx.isNew ? 'Create ' : 'Edit ') + label + ' • ' + ctx.topicKey;
+            const levels = _ecAllLevelDefs(_ecState.jurisdiction);
+            const levelOptions = levels.map(level => {
+                const selected = String(level.key || '') === String(ctx.jurisdiction || '') ? ' selected' : '';
+                return '<option value="' + escapeHtml(level.key || '') + '"' + selected + '>' + escapeHtml(level.label || level.key || '') + '</option>';
+            }).join('');
             const dialogMsg =
+                '<div class="mb-2 d-flex flex-wrap align-items-center" style="gap:8px">' +
+                '<label for="ecEditorJurisdictionSelect" class="mb-0" style="font-weight:600">Edit level:</label>' +
+                '<select id="ecEditorJurisdictionSelect" class="form-control form-control-sm" style="max-width:420px">' + levelOptions + '</select>' +
+                '<span id="ecEditorJurisdictionStatus" class="text-muted" style="font-size:0.85em"></span>' +
+                '</div>' +
                 '<div class="mb-2 text-muted">' +
-                '<strong>Jurisdiction:</strong> ' + escapeHtml(ctx.jurisdiction || _ecState.jurisdiction) + ' &middot; ' +
+                '<strong>Jurisdiction:</strong> <span id="ecEditorJurisdictionLabel">' + escapeHtml(ctx.jurisdiction || _ecState.jurisdiction) + '</span> &middot; ' +
                 '<strong>Layer:</strong> ' + escapeHtml(ctx.layer) + ' &middot; ' +
                 '<strong>Topic:</strong> ' + escapeHtml(ctx.topicKey) +
                 '</div>' +
@@ -4397,9 +4599,55 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             setTimeout(() => {
                 const ta = document.getElementById('ecCellEditorText');
+                const sel = document.getElementById('ecEditorJurisdictionSelect');
+                const status = document.getElementById('ecEditorJurisdictionStatus');
+                const lbl = document.getElementById('ecEditorJurisdictionLabel');
                 if (ta) {
                     ta.value = ctx.content || '';
                     _ecWireInsertToolbar(ctx);
+                    const updateMeta = (exists) => {
+                        if (lbl) lbl.textContent = String(ctx.jurisdiction || _ecState.jurisdiction || '');
+                        if (status) {
+                            status.textContent = exists ? '' : ('No existing ' + (ctx.kind === 'section' ? 'section' : 'snippet') + ' at this level; saving will create one.');
+                        }
+                    };
+
+                    updateMeta(!ctx.isNew);
+
+                    if (sel) {
+                        sel.value = String(ctx.jurisdiction || _ecState.jurisdiction || '');
+                        sel.addEventListener('change', async () => {
+                            const nextJKey = String(sel.value || '').trim();
+                            const currentJKey = String(ctx.jurisdiction || _ecState.jurisdiction || '').trim();
+                            if (!nextJKey || nextJKey === currentJKey) return;
+
+                            const hasUnsaved = ta.value !== String(ctx.content || '');
+                            if (hasUnsaved) {
+                                const ok = confirm('Switch edit level and discard unsaved changes in this dialog?');
+                                if (!ok) {
+                                    sel.value = currentJKey;
+                                    return;
+                                }
+                            }
+
+                            sel.disabled = true;
+                            try {
+                                const loaded = await _ecLoadCellFile(ctx.kind, ctx.topicKey, ctx.layer, nextJKey);
+                                ctx.jurisdiction = nextJKey;
+                                ctx.content = loaded.content || '';
+                                ctx.isNew = !loaded.exists;
+                                ctx.transferFromKind = null;
+                                ta.value = ctx.content;
+                                updateMeta(loaded.exists);
+                            } catch (e) {
+                                alert('Failed to switch level: ' + (e.message || String(e)));
+                                sel.value = currentJKey;
+                            } finally {
+                                sel.disabled = false;
+                                ta.focus();
+                            }
+                        });
+                    }
                     ta.focus();
                 }
             }, 0);
@@ -4427,8 +4675,26 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     });
                 }
                 _ecCloseDialog();
-                alert((ctx.transferFromKind ? 'Transferred ' + ctx.transferFromKind + ' to ' : (ctx.isNew ? 'Created ' : 'Saved ')) + (ctx.kind === 'snippet' ? 'snippet' : 'section') + ' for ' + ctx.topicKey + '.');
                 ecLoadContentGrid(_ecState.jurisdiction);
+
+                const rtn = _ecState.returnToPreviewAfterSave;
+                _ecState.returnToPreviewAfterSave = null;
+                if (rtn && rtn.path) {
+                    const tabTarget = (rtn.source_tab === 'edit-content') ? '#tab-edit-content' : '#tab-deps';
+                    const tabLink = document.querySelector('#lpTabs a[href="' + tabTarget + '"]');
+                    if (tabLink) {
+                        $(tabLink).tab('show');
+                    }
+                    setTimeout(() => {
+                        openReferencePreview(
+                            rtn.scope || 'author',
+                            rtn.path || '',
+                            parseInt(rtn.line || 1, 10) || 1,
+                            rtn.topic_key || '',
+                            rtn.source_tab || 'deps'
+                        );
+                    }, 160);
+                }
             } catch (e) {
                 alert('Save failed: ' + (e.message || String(e)));
             }

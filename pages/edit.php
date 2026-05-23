@@ -5093,6 +5093,20 @@ setTimeout(() => {
             return String(currentPathFile || '').replace(/^\/+/, '').trim();
         }
 
+        function schedulePendingLineApplyForPath(expectedPath, retries = 20, delayMs = 180) {
+            const normalizedExpected = String(expectedPath || '').replace(/^\/+/, '').trim();
+            const tryApply = (remaining) => {
+                const current = getCurrentPathFileNormalized();
+                if (normalizedExpected && current === normalizedExpected) {
+                    const applied = applyPendingEditorLineIfAny();
+                    if (applied || remaining <= 0) return;
+                }
+                if (remaining <= 0) return;
+                setTimeout(() => tryApply(remaining - 1), delayMs);
+            };
+            setTimeout(() => tryApply(retries), 0);
+        }
+
         async function openRequestedFileWithPrompt(pathFile, targetLine) {
             const assn_ID = getAssnID();
             const normalizedPath = String(pathFile || '').replace(/^\/+/, '').trim();
@@ -5103,7 +5117,7 @@ setTimeout(() => {
             if (getCurrentPathFileNormalized() === normalizedPath) {
                 if (targetLine) {
                     localStorage.setItem("pendingEditorLine", String(targetLine));
-                    applyPendingEditorLineIfAny();
+                    schedulePendingLineApplyForPath(normalizedPath);
                 }
                 return true;
             }
@@ -5120,7 +5134,7 @@ setTimeout(() => {
 
             if (targetLine) {
                 localStorage.setItem("pendingEditorLine", String(targetLine));
-                applyPendingEditorLineIfAny();
+                schedulePendingLineApplyForPath(normalizedPath);
             }
 
             return true;
@@ -24790,7 +24804,7 @@ May span multiple paragraphs.
             flex-direction: row;
         }
         #legalPkgMainArea.lpkg-wide #legalPkgListCol {
-            flex: 0 0 300px;
+            flex: 0 0 320px;
             max-height: none;
             border-bottom: none;
             border-right: 1px solid #e0e0e0;
