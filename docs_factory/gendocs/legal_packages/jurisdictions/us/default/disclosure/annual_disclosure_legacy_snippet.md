@@ -1,0 +1,1 @@
+Most US state common-interest statutes require an annual disclosure to members covering, at minimum, the operating budget, the reserve study summary, the insurance summary, the assessment-collection and lien policy, and the procedures for dispute resolution. The exact content list, the deadline, and the manner of delivery vary by jurisdiction.

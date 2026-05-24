@@ -1,0 +1,3 @@
+California Civil Code §4765(a)(5) requires {assn_name}'s architectural review procedure to provide a member with the opportunity to be heard, orally or in writing, before a denied application becomes final. If the adopted procedure does not provide for reconsideration by the body that initially denied the application, the member must be permitted to appeal to {assn_name}'s Board of Directors.
+
+Civil Code §4765(a)(4) requires that any decision on a proposed change be made in good faith and may not be unreasonable, arbitrary, or capricious; the decision must be consistent with any governing provision of law and must comply with the procedural requirements of the section. A written explanation of the decision is required.

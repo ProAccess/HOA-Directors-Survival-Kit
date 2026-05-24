@@ -42,6 +42,8 @@ class TemplateExpressionHandler
     private $currentTemplateDir = '';
     private $includedFiles = []; // Track files included with includeOnce/requireOnce
     private ?LegalPackageResolver $legalResolver = null; // Jurisdiction legal content resolver
+    private bool $warnedLegacyLegalSnippet = false;
+    private bool $warnedLegacyLegalSection = false;
 
     public function __construct()
     {
@@ -559,34 +561,66 @@ class TemplateExpressionHandler
         // Returns "" gracefully when no resolver is configured (e.g. in tests).
         // =====================================================================
 
-        // legalSnippet — resolve a Class A snippet for the active jurisdiction
+        // legalContent — canonical resolver using brief/full variants
+        $this->expressionLanguage->register(
+            'legalContent',
+            function ($topicKey, $variant = '"brief"', $fallbackKey = '""') {
+                return sprintf('legalContent(%s, %s, %s)', $topicKey, $variant, $fallbackKey);
+            },
+            function ($arguments, $topicKey, $variant = 'brief', $fallbackKey = '') {
+                if ($this->legalResolver === null) return '';
+                $country   = (string)($this->availableVariables['country']    ?? '');
+                $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
+                $jKey = $this->legalResolver::jurisdictionKeyFromProfile($country, $stateAbbr);
+                return $this->legalResolver->content((string)$topicKey, $jKey, (string)$variant, (string)$fallbackKey);
+            }
+        );
+        $this->availableFunctions[] = 'legalContent';
+
+        // legalSnippet — compatibility alias to legalContent(..., "brief", ...)
         $this->expressionLanguage->register(
             'legalSnippet',
             function ($topicKey, $fallbackKey = '""') {
                 return sprintf('legalSnippet(%s, %s)', $topicKey, $fallbackKey);
             },
             function ($arguments, $topicKey, $fallbackKey = '') {
+                $aliasMode = $this->getLegalAliasMode();
+                if ($aliasMode === 'error') {
+                    throw new \RuntimeException('legalSnippet() is disabled in strict mode. Use legalContent(topicKey, "brief", fallbackKey) instead.');
+                }
+                if (!$this->warnedLegacyLegalSnippet) {
+                    error_log('⚠️ DEPRECATION: legalSnippet() is deprecated. Use legalContent(topicKey, "brief", fallbackKey) instead.');
+                    $this->warnedLegacyLegalSnippet = true;
+                }
                 if ($this->legalResolver === null) return '';
                 $country   = (string)($this->availableVariables['country']    ?? '');
                 $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
                 $jKey = $this->legalResolver::jurisdictionKeyFromProfile($country, $stateAbbr);
-                return $this->legalResolver->snippet((string)$topicKey, $jKey, (string)$fallbackKey);
+                return $this->legalResolver->content((string)$topicKey, $jKey, 'brief', (string)$fallbackKey);
             }
         );
         $this->availableFunctions[] = 'legalSnippet';
 
-        // legalSection — resolve a Class B section for the active jurisdiction
+        // legalSection — compatibility alias to legalContent(..., "full", ...)
         $this->expressionLanguage->register(
             'legalSection',
             function ($topicKey, $fallbackKey = '""') {
                 return sprintf('legalSection(%s, %s)', $topicKey, $fallbackKey);
             },
             function ($arguments, $topicKey, $fallbackKey = '') {
+                $aliasMode = $this->getLegalAliasMode();
+                if ($aliasMode === 'error') {
+                    throw new \RuntimeException('legalSection() is disabled in strict mode. Use legalContent(topicKey, "full", fallbackKey) instead.');
+                }
+                if (!$this->warnedLegacyLegalSection) {
+                    error_log('⚠️ DEPRECATION: legalSection() is deprecated. Use legalContent(topicKey, "full", fallbackKey) instead.');
+                    $this->warnedLegacyLegalSection = true;
+                }
                 if ($this->legalResolver === null) return '';
                 $country   = (string)($this->availableVariables['country']    ?? '');
                 $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
                 $jKey = $this->legalResolver::jurisdictionKeyFromProfile($country, $stateAbbr);
-                return $this->legalResolver->section((string)$topicKey, $jKey, (string)$fallbackKey);
+                return $this->legalResolver->content((string)$topicKey, $jKey, 'full', (string)$fallbackKey);
             }
         );
         $this->availableFunctions[] = 'legalSection';
@@ -624,6 +658,18 @@ class TemplateExpressionHandler
         $this->availableFunctions[] = 'legalVersion';
     }
 
+    private function getLegalAliasMode(): string
+    {
+        $mode = strtolower(trim((string)getenv('LEGAL_ALIAS_MODE')));
+        if ($mode === 'warn' || $mode === 'error') {
+            return $mode;
+        }
+
+        global $legal_alias_mode;
+        $mode = strtolower(trim((string)($legal_alias_mode ?? 'error')));
+        return ($mode === 'warn') ? 'warn' : 'error';
+    }
+
 
     /**
      * let() function implementation - stores runtime variables
@@ -645,7 +691,7 @@ class TemplateExpressionHandler
     }
 
     /**
-     * Attach the legal package resolver used by legalSnippet/legalSection/legalExists/legalVersion.
+     * Attach the legal package resolver used by legalContent/legalSnippet/legalSection/legalExists/legalVersion.
      * Must be called after construction, before processTemplate(), when legal optimization is active.
      */
     public function setLegalPackageResolver(LegalPackageResolver $resolver): void

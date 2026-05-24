@@ -1,0 +1,1 @@
+Members generally have a right to receive, on a regular schedule, information about the association's finances, insurance, governance, and pending legal matters. The exact contents and timing of the annual disclosure depend on jurisdiction.

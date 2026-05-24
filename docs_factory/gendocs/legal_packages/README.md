@@ -14,7 +14,7 @@ Author-layer content takes priority over this system base.
 
 ## Resolution chain
 
-When a template calls `{legalSnippet("open_meeting/notice_requirement")}`, the system searches in this order and uses the first file found:
+When a template calls `{legalContent("open_meeting/notice_requirement", "brief")}`, the system searches in this order and uses the first file found:
 
 ```
 author layer: us/ca  →  author layer: us/default  →  author layer: global/default
@@ -60,10 +60,19 @@ legal_packages/
 
 ## File naming convention
 
-| Suffix | Class | Description |
+Canonical naming (preferred):
+
+| Pattern | Variant | Description |
 |---|---|---|
-| `.snippet.md` | A | Short inline insert — one sentence to two paragraphs |
-| `.section.md` | B | Full section block — multi-paragraph, may include sub-headings |
+| `topic_key_brief.md` | brief | Short insert — one sentence to two paragraphs |
+| `topic_key_full.md` | full | Full block — multi-paragraph, may include sub-headings |
+
+Transitional legacy naming (still supported during migration):
+
+| Legacy suffix | Maps to variant |
+|---|---|
+| `.snippet.md` | `brief` |
+| `.section.md` | `full` |
 
 Class C (AI-assisted zones) are marked in the **template itself**, not stored here. See "AI Legal Review Zones" below.
 
@@ -91,18 +100,25 @@ Adding a new sub-key requires no code changes — create the file and it becomes
 ## Template functions
 
 ```
-{legalSnippet("open_meeting/notice_requirement")}
-{legalSnippet("open_meeting/notice_requirement", "open_meeting/generic_notice")}
-{legalSection("corp_structure/quasi_government")}
+{legalContent("open_meeting/notice_requirement", "brief")}
+{legalContent("open_meeting/notice_requirement", "brief", "open_meeting/generic_notice")}
+{legalContent("corp_structure/quasi_government", "full")}
 {legalExists("open_meeting/executive_session")}
 {legalVersion("open_meeting/notice_requirement")}
 ```
 
-All four are registered in both Symfony (primary) and JavaScript (browser fallback stub).
+Compatibility aliases (deprecated):
+
+```
+{legalContent("open_meeting/notice_requirement", "brief")}
+{legalContent("corp_structure/quasi_government", "full")}
+```
+
+All functions above are registered in both Symfony (primary) and JavaScript (browser fallback stub).
 
 ### Authoring reminder: use full expression support
 
-When drafting or updating `*.snippet.md` and `*.section.md` files, write with the full template expression system in mind. Legal prose often depends on profile attributes (size, governance model, amenities, etc.), so use profile variables and expression functions where appropriate instead of hard-coding one scenario.
+When drafting or updating legal content files (`*_brief.md`, `*_full.md`, and any transitional legacy files), write with the full template expression system in mind. Legal prose often depends on profile attributes (size, governance model, amenities, etc.), so use profile variables and expression functions where appropriate instead of hard-coding one scenario.
 
 Examples:
 
@@ -199,7 +215,7 @@ For US templates the jurisdiction key is derived automatically from the associat
 1. Create: `jurisdictions/{country}/{region}/rules.json` (copy from an existing one, update fields)
 2. Create topic files as needed: `jurisdictions/{country}/{region}/{category}/{sub_key}.snippet.md`
 3. Add the state abbreviation → jurisdiction key mapping in `src/LegalPackageResolver.php` `$stateKeyMap`.
-4. Test with `{legalSnippet("fiduciary/standard_of_care")}` in a template using a profile with that state.
+4. Test with `{legalContent("fiduciary/standard_of_care", "brief")}` in a template using a profile with that state.
 
 ---
 

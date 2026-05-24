@@ -37,6 +37,13 @@ $ai_prompt_version = getenv('AI_PROMPT_VERSION') ?: "1.0";
 $ai_soft_budget_alert_usd = (float)(getenv('AI_SOFT_BUDGET_ALERT_USD') ?: 5.0);
 $ai_default_schedule = "annual_jan_1";
 
+// Legal content alias enforcement (pre-release default is strict fail-fast).
+// Allowed values: "error" (block legacy aliases), "warn" (allow + deprecation warning)
+$legal_alias_mode = strtolower(trim((string)(getenv('LEGAL_ALIAS_MODE') ?: 'error')));
+if ($legal_alias_mode !== 'warn' && $legal_alias_mode !== 'error') {
+    $legal_alias_mode = 'error';
+}
+
 // Secrets must come from environment variables, not source-controlled files.
 $anthropic_api_key = (string)getenv('ANTHROPIC_API_KEY');  // Required for AI features; set via .env or platform secrets
 $anthropic_api_base = getenv('ANTHROPIC_API_BASE') ?: "https://api.anthropic.com/v1";

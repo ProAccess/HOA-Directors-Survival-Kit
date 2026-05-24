@@ -32,15 +32,15 @@ The Directors Handbook Core currently embeds **9 legal references** across **6 t
 
 | Line # | Type | Topic Key | Reference | Section Discussed |
 |--------|------|-----------|-----------|-------------------|
-| 1132 | Snippet | arc/approval_authority | {legalSnippet("arc/approval_authority")} | Architectural Review — Authority |
-| 1165 | Snippet | arc/decision_timeline | {legalSnippet("arc/decision_timeline")} | Architectural Review — Timeline |
-| 1173 | Snippet | arc/appeal_rights | {legalSnippet("arc/appeal_rights")} | Architectural Review — Appeals |
-| 1386 | Snippet | disclosure/annual_disclosure | {legalSnippet("disclosure/annual_disclosure")} | Disclosure — Annual Requirements |
-| 1405 | Section | disclosure/annual_disclosure | {legalSection("disclosure/annual_disclosure")} | Disclosure — Full Legal Text |
-| 1463 | Section | enforcement/idrs | {legalSection("enforcement/idrs")} | Enforcement — IDRS Process |
-| 1482 | Section | enforcement/adrs | {legalSection("enforcement/adrs")} | Enforcement — ADR Process |
-| 1488 | Snippet | enforcement/idrs | {legalSnippet("enforcement/idrs")} | Enforcement — IDRS Reference |
-| 1669 | Snippet | fiduciary/business_judgment | {legalSnippet("fiduciary/business_judgment")} | Fiduciary Duty — Business Judgment Rule |
+| 1132 | Snippet | arc/approval_authority | {legalContent("arc/approval_authority", "brief")} | Architectural Review — Authority |
+| 1165 | Snippet | arc/decision_timeline | {legalContent("arc/decision_timeline", "brief")} | Architectural Review — Timeline |
+| 1173 | Snippet | arc/appeal_rights | {legalContent("arc/appeal_rights", "brief")} | Architectural Review — Appeals |
+| 1386 | Snippet | disclosure/annual_disclosure | {legalContent("disclosure/annual_disclosure", "brief")} | Disclosure — Annual Requirements |
+| 1405 | Section | disclosure/annual_disclosure | {legalContent("disclosure/annual_disclosure", "full")} | Disclosure — Full Legal Text |
+| 1463 | Section | enforcement/idrs | {legalContent("enforcement/idrs", "full")} | Enforcement — IDRS Process |
+| 1482 | Section | enforcement/adrs | {legalContent("enforcement/adrs", "full")} | Enforcement — ADR Process |
+| 1488 | Snippet | enforcement/idrs | {legalContent("enforcement/idrs", "brief")} | Enforcement — IDRS Reference |
+| 1669 | Snippet | fiduciary/business_judgment | {legalContent("fiduciary/business_judgment", "brief")} | Fiduciary Duty — Business Judgment Rule |
 
 ---
 
@@ -276,18 +276,18 @@ Core governance gaps that underpin every Directors Handbook:
 ```
 Directors Handbook Core
 ├── Architectural Review (lines 1100-1200)
-│   ├── {legalSnippet("arc/approval_authority")} ✅
-│   ├── {legalSnippet("arc/decision_timeline")} ✅
-│   └── {legalSnippet("arc/appeal_rights")} ✅
+│   ├── {legalContent("arc/approval_authority", "brief")} ✅
+│   ├── {legalContent("arc/decision_timeline", "brief")} ✅
+│   └── {legalContent("arc/appeal_rights", "brief")} ✅
 ├── Disclosure & Reporting (lines 1350-1450)
-│   ├── {legalSnippet("disclosure/annual_disclosure")} ✅
-│   └── {legalSection("disclosure/annual_disclosure")} ✅
+│   ├── {legalContent("disclosure/annual_disclosure", "brief")} ✅
+│   └── {legalContent("disclosure/annual_disclosure", "full")} ✅
 ├── Enforcement (lines 1450-1500)
-│   ├── {legalSection("enforcement/idrs")} ✅
-│   ├── {legalSection("enforcement/adrs")} ✅
-│   └── {legalSnippet("enforcement/idrs")} ✅
+│   ├── {legalContent("enforcement/idrs", "full")} ✅
+│   ├── {legalContent("enforcement/adrs", "full")} ✅
+│   └── {legalContent("enforcement/idrs", "brief")} ✅
 └── Fiduciary Duties (lines 250-310)
-    └── {legalSnippet("fiduciary/business_judgment")} ✅
+    └── {legalContent("fiduciary/business_judgment", "brief")} ✅
 ```
 
 ### Future State (After Phase 1 Implementation)
@@ -295,37 +295,37 @@ Directors Handbook Core
 ```
 Directors Handbook Core
 ├── Architectural Review (lines 1100-1200)
-│   ├── {legalSnippet("arc/approval_authority")} ✅
-│   ├── {legalSnippet("arc/decision_timeline")} ✅
-│   └── {legalSnippet("arc/appeal_rights")} ✅
+│   ├── {legalContent("arc/approval_authority", "brief")} ✅
+│   ├── {legalContent("arc/decision_timeline", "brief")} ✅
+│   └── {legalContent("arc/appeal_rights", "brief")} ✅
 ├── Meeting Procedures (lines 200-230)
-│   ├── {legalSnippet("open_meeting/notice_requirement")} ✅ (exists)
-│   ├── {legalSnippet("open_meeting/quorum_requirements")} 🆕
-│   ├── {legalSnippet("open_meeting/voting_procedures")} 🆕
-│   └── {legalSnippet("open_meeting/executive_session_rules")} 🆕
+│   ├── {legalContent("open_meeting/notice_requirement", "brief")} ✅ (exists)
+│   ├── {legalContent("open_meeting/quorum_requirements", "brief")} 🆕
+│   ├── {legalContent("open_meeting/voting_procedures", "brief")} 🆕
+│   └── {legalContent("open_meeting/executive_session_rules", "brief")} 🆕
 ├── Fiduciary Duties (lines 250-310)
-│   ├── {legalSnippet("fiduciary/business_judgment")} ✅
-│   ├── {legalSnippet("fiduciary/standard_of_care")} 🆕
-│   ├── {legalSnippet("fiduciary/conflict_of_interest")} 🆕
-│   ├── {legalSnippet("fiduciary/due_diligence")} 🆕
-│   └── {legalSnippet("ethics/recusal_procedures")} 🆕
+│   ├── {legalContent("fiduciary/business_judgment", "brief")} ✅
+│   ├── {legalContent("fiduciary/standard_of_care", "brief")} 🆕
+│   ├── {legalContent("fiduciary/conflict_of_interest", "brief")} 🆕
+│   ├── {legalContent("fiduciary/due_diligence", "brief")} 🆕
+│   └── {legalContent("ethics/recusal_procedures", "brief")} 🆕
 ├── Assessments & Dues (lines 700-850)
-│   ├── {legalSnippet("assessments/regular_assessment_procedures")} 🆕
-│   ├── {legalSnippet("assessments/special_assessment_procedures")} 🆕
-│   └── {legalSnippet("assessments/assessment_increase_rules")} 🆕
+│   ├── {legalContent("assessments/regular_assessment_procedures", "brief")} 🆕
+│   ├── {legalContent("assessments/special_assessment_procedures", "brief")} 🆕
+│   └── {legalContent("assessments/assessment_increase_rules", "brief")} 🆕
 ├── Reserves (lines 700-1000)
-│   ├── {legalSnippet("reserves/reserve_study_requirements")} 🆕
-│   └── {legalSnippet("reserves/funding_requirements")} 🆕
+│   ├── {legalContent("reserves/reserve_study_requirements", "brief")} 🆕
+│   └── {legalContent("reserves/funding_requirements", "brief")} 🆕
 ├── Rules Amendment (lines 1600+)
-│   ├── {legalSnippet("rules/amendment_procedures")} 🆕
-│   └── {legalSnippet("rules/enforcement_consistency")} 🆕
+│   ├── {legalContent("rules/amendment_procedures", "brief")} 🆕
+│   └── {legalContent("rules/enforcement_consistency", "brief")} 🆕
 ├── Disclosure & Reporting (lines 1350-1450)
-│   ├── {legalSnippet("disclosure/annual_disclosure")} ✅
-│   └── {legalSection("disclosure/annual_disclosure")} ✅
+│   ├── {legalContent("disclosure/annual_disclosure", "brief")} ✅
+│   └── {legalContent("disclosure/annual_disclosure", "full")} ✅
 └── Enforcement (lines 1450-1500)
-    ├── {legalSection("enforcement/idrs")} ✅
-    ├── {legalSection("enforcement/adrs")} ✅
-    └── {legalSnippet("enforcement/idrs")} ✅
+    ├── {legalContent("enforcement/idrs", "full")} ✅
+    ├── {legalContent("enforcement/adrs", "full")} ✅
+    └── {legalContent("enforcement/idrs", "brief")} ✅
 ```
 
 ---

@@ -1384,10 +1384,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $selectedRef = $patchedRef;
                 }
 
+                // DOCX-specific metadata suppression: avoid propagating author fields
+                // into Word footer/header fields that resolve from document properties.
+                $docxPandocArgs = $pandocArgs;
+                $docxPandocArgs[] = '--metadata=author=';
+                $docxPandocArgs[] = '--metadata=author-meta=';
+                $pandocArgsList = "c('" . implode("','", array_map("addslashes", $docxPandocArgs)) . "')";
+
                 if ($selectedRef) {
                     log_verbose_msg("Using DOCX reference_docx: " . $selectedRef);
                     add_debug_output($response, "DOCX using reference_docx=" . $selectedRef);
-                    $pandocArgsList = $pandocArgs ? ("c('" . implode("','", array_map("addslashes", $pandocArgs)) . "')") : "NULL";
                     $rExpression = sprintf(
                         "tryCatch({\n                rmarkdown::render('%s', output_format = rmarkdown::word_document(reference_docx = '%s', pandoc_args = %s))\n            }, error = function(e) {\n                tryCatch({\n                    err_msg <- if(is.character(e$message)) e$message else paste('Error:', as.character(e))\n                    cat('CONVERSION ERROR:', err_msg, '\\n')\n                }, error = function(nested_error) {\n                    cat('CONVERSION ERROR: Failed to process document. Check YAML structure.\\n')\n                })\n                quit(status = 1)\n            })",
                         $rInputPath,
@@ -1397,7 +1403,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 } else {
                     log_verbose_msg("No DOCX reference template found; rendering without reference_docx");
                     $response['debug_output'][] = "DOCX rendering without reference_docx";
-                    $pandocArgsList = $pandocArgs ? ("c('" . implode("','", array_map("addslashes", $pandocArgs)) . "')") : "NULL";
                     $rExpression = sprintf(
                         "tryCatch({\n                rmarkdown::render('%s', output_format = rmarkdown::word_document(pandoc_args = %s))\n            }, error = function(e) {\n                tryCatch({\n                    err_msg <- if(is.character(e$message)) e$message else paste('Error:', as.character(e))\n                    cat('CONVERSION ERROR:', err_msg, '\\n')\n                }, error = function(nested_error) {\n                    cat('CONVERSION ERROR: Failed to process document. Check YAML structure.\\n')\n                })\n                quit(status = 1)\n            })",
                         $rInputPath,

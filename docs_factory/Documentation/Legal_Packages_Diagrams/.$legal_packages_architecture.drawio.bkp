@@ -1,0 +1,343 @@
+<mxfile host="Electron">
+  <diagram id="gsyebidf2PQnChWBvAQg" name="Page-1">
+    <mxGraphModel dx="735" dy="576" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1200" math="0" shadow="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;" value="&lt;b&gt;Legal Packages Architecture&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#555555&#39;&gt;Two-tier hierarchy, jurisdiction fallback chain, registry, admin tools, and template consumers&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="1510" x="30" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="bg_author" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;opacity=40;arcSize=4;" value="" vertex="1">
+          <mxGeometry height="440" width="740" x="30" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="bg_author_label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=12;fontColor=#6a0dad;fontStyle=1;" value="&lt;b&gt;AUTHOR LAYER&lt;/b&gt;  (Tier 1 — highest priority)" vertex="1">
+          <mxGeometry height="25" width="400" x="40" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="bg_system" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=light-dark(#2880b9, #ededed);strokeWidth=2;opacity=40;arcSize=4;" value="" vertex="1">
+          <mxGeometry height="440" width="740" x="800" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="bg_system_label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=12;fontColor=#023d7a;fontStyle=1;" value="&lt;b&gt;SYSTEM BASE LAYER&lt;/b&gt;  (Tier 2 — fallback)" vertex="1">
+          <mxGeometry height="25" width="400" x="810" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="bg_registry" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;opacity=40;arcSize=4;" value="" vertex="1">
+          <mxGeometry height="220" width="620" x="30" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="bg_registry_label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=12;fontColor=#235e27;fontStyle=1;" value="&lt;b&gt;JURISDICTION REGISTRY&lt;/b&gt;  (Independent source of truth)" vertex="1">
+          <mxGeometry height="25" width="490" x="40" y="565" as="geometry" />
+        </mxCell>
+        <mxCell id="bg_admin" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;opacity=40;arcSize=4;" value="" vertex="1">
+          <mxGeometry height="220" width="870" x="670" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="bg_admin_label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=12;fontColor=#7d5800;fontStyle=1;" value="&lt;b&gt;ADMIN TOOLS&lt;/b&gt;" vertex="1">
+          <mxGeometry height="25" width="300" x="680" y="565" as="geometry" />
+        </mxCell>
+        <mxCell id="bg_consumers" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;opacity=30;arcSize=4;" value="" vertex="1">
+          <mxGeometry height="200" width="1510" x="30" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="bg_consumers_label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=12;fontColor=#7d0000;fontStyle=1;" value="&lt;b&gt;TEMPLATE CONSUMERS&lt;/b&gt;" vertex="1">
+          <mxGeometry height="25" width="300" x="40" y="815" as="geometry" />
+        </mxCell>
+        <mxCell id="Z42MZM5bI98W6RlcxTiV-5" edge="1" parent="1" source="author_root" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;fillColor=#e1d5e7;strokeColor=#9673a6;" target="sys_root">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="author_root" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#9b59b6;strokeColor=#6c3483;fontColor=#ffffff;fontSize=11;fontStyle=1;" value="&lt;b&gt;authorfiles/{user_ID}/legal_packages/&lt;/b&gt;" vertex="1">
+          <mxGeometry height="40" width="300" x="220" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="author_specific" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d7bde2;strokeColor=#9673a6;fontSize=10;" value="&lt;b&gt;jurisdictions/us/ca/&lt;/b&gt;&lt;br&gt;(specific jurisdiction)" vertex="1">
+          <mxGeometry height="50" width="200" x="50" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="author_country_default" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d7bde2;strokeColor=#9673a6;fontSize=10;" value="&lt;b&gt;jurisdictions/us/default/&lt;/b&gt;&lt;br&gt;(country fallback)" vertex="1">
+          <mxGeometry height="50" width="200" x="270" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="author_global" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d7bde2;strokeColor=#9673a6;fontSize=10;" value="&lt;b&gt;jurisdictions/global/default/&lt;/b&gt;&lt;br&gt;(global fallback)" vertex="1">
+          <mxGeometry height="50" width="200" x="490" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="author_rules" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#f3e5f5;strokeColor=#9673a6;fontSize=10;arcSize=15;" value="📋 rules.json&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;version, effective_date,&lt;br&gt;next_review_due, sources&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="130" x="85" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="author_topics" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e5f5;strokeColor=#9673a6;fontSize=10;" value="&lt;b&gt;Topic categories&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555&quot; size=&quot;1&quot;&gt;e.g., open_meeting/&lt;br&gt;corp_structure/&lt;br&gt;fiduciary/&lt;br&gt;enforcement/&lt;br&gt;disclosure/&lt;br&gt;arc/...&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="155" x="292.5" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="author_snippet" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8daef;strokeColor=#9673a6;fontSize=10;" value="✏️ {sub_key}_brief.md&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;Class A: short inline insert&lt;br&gt;(sentence to paragraph)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="175" x="510" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="author_section" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8daef;strokeColor=#9673a6;fontSize=10;" value="📄 {sub_key}_full.md&lt;br&gt;&lt;font color=&quot;#555&quot; size=&quot;1&quot;&gt;Class B: full section block&lt;br&gt;(multi-paragraph + headings)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="47.5" width="175" x="510" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="author_expr_note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5eef8;strokeColor=#c39bd3;fontSize=10;strokeDasharray=5 3;" value="⚡ Files may contain&lt;br&gt;HOA Kit template expressions&lt;br&gt;&lt;font color=&#39;#555&#39;&gt;{variable}, {ifThen(...)}, etc.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="65" width="175" x="55" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="author_fallback_label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;fontColor=#6a0dad;" value="&lt;b&gt;Resolution priority within this layer:&lt;/b&gt; specific → country/default → global/default" vertex="1">
+          <mxGeometry height="20" width="700" x="50" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_a1" edge="1" parent="1" source="author_specific" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#9673a6;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="author_country_default">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_a1_label" connectable="0" parent="arr_a1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;" value="fallback" vertex="1">
+          <mxGeometry relative="0.5" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_a2" edge="1" parent="1" source="author_country_default" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#9673a6;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="author_global">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_a2_label" connectable="0" parent="arr_a2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;" value="fallback" vertex="1">
+          <mxGeometry relative="0.5" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_root_a1" edge="1" parent="1" source="author_root" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#9673a6;strokeWidth=2;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="author_specific">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_root_a2" edge="1" parent="1" source="author_root" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#9673a6;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="author_country_default">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_root_a3" edge="1" parent="1" source="author_root" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#9673a6;strokeWidth=2;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="author_global">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="190" />
+              <mxPoint x="590" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr_as_rules" edge="1" parent="1" source="author_specific" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#9673a6;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="author_rules">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_as_topics" edge="1" parent="1" source="author_country_default" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#9673a6;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="author_topics">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_topics_sn" edge="1" parent="1" source="author_topics" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#9673a6;strokeWidth=2;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="author_snippet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_topics_sec" edge="1" parent="1" source="author_topics" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#9673a6;strokeWidth=2;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="author_section">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_cross_layer" edge="1" parent="1" source="author_global" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#e74c3c;strokeWidth=3;strokeDasharray=8 4;fontColor=#c0392b;fontSize=10;fontStyle=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="sys_specific" value="Cross-layer fallback&#xa;(author exhausted)">
+          <mxGeometry relative="1" x="-0.0769" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="750" y="235" />
+              <mxPoint x="750" y="235" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sys_root" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2980b9;strokeColor=#1a5276;fontColor=#ffffff;fontSize=11;fontStyle=1;" value="&lt;b&gt;gendocs/legal_packages/&lt;/b&gt;" vertex="1">
+          <mxGeometry height="40" width="260" x="860" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_manifest" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d6eaf8;strokeColor=#2980b9;fontSize=10;arcSize=15;" value="📑 manifest.json&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;Topic key registry — canonical&lt;br&gt;list of all valid topic keys&lt;/font&gt;" vertex="1">
+          <mxGeometry height="65" width="145" x="1150" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_cache" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d6eaf8;strokeColor=#2980b9;fontSize=10;arcSize=15;" value="🗄️ cache/&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;AI-check result store&lt;br&gt;(per source, per jurisdiction)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="65" width="145" x="1330" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_specific" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#aed6f1;strokeColor=#2980b9;fontSize=10;" value="&lt;b&gt;jurisdictions/us/ca/&lt;/b&gt;&lt;br&gt;(specific jurisdiction)" vertex="1">
+          <mxGeometry height="50" width="200" x="820" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_country_default" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#aed6f1;strokeColor=#2980b9;fontSize=10;" value="&lt;b&gt;jurisdictions/us/default/&lt;/b&gt;&lt;br&gt;(country fallback)" vertex="1">
+          <mxGeometry height="50" width="200" x="1040" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_global" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#aed6f1;strokeColor=#2980b9;fontSize=10;" value="&lt;b&gt;jurisdictions/global/default/&lt;/b&gt;&lt;br&gt;(last-resort fallback → &quot;&quot;)" vertex="1">
+          <mxGeometry height="50" width="215" x="1260" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_rules" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#ebf5fb;strokeColor=#2980b9;fontSize=10;arcSize=15;" value="📋 rules.json&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;version, effective_date,&lt;br&gt;next_review_due, sources&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="130" x="930" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_topics" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ebf5fb;strokeColor=#2980b9;fontSize=10;" value="&lt;b&gt;Topic categories&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#555&quot; size=&quot;1&quot;&gt;e.g., open_meeting/&lt;br&gt;corp_structure/&lt;br&gt;fiduciary/&lt;br&gt;enforcement/&lt;br&gt;disclosure/&lt;br&gt;arc/...&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="130" x="1075" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_snippet" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d6eaf8;strokeColor=#2980b9;fontSize=10;" value="✏️ {sub_key}_brief.md&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;Class A: short inline insert&lt;br&gt;(sentence to paragraph)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="55" width="175" x="1280" y="282.5" as="geometry" />
+        </mxCell>
+        <mxCell id="sys_section" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d6eaf8;strokeColor=#2980b9;fontSize=10;" value="📄 {sub_key}_full.md&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;Class B: full section block&lt;br&gt;(multi-paragraph + heading)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="55" width="175" x="1280" y="352.5" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_s1" edge="1" parent="1" source="sys_specific" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2980b9;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="sys_country_default">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_s1_label" connectable="0" parent="arr_s1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;" value="fallback" vertex="1">
+          <mxGeometry relative="0.5" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_s2" edge="1" parent="1" source="sys_country_default" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2980b9;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="sys_global">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_s2_label" connectable="0" parent="arr_s2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=9;" value="fallback" vertex="1">
+          <mxGeometry relative="0.5" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_root_s1" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2980b9;strokeWidth=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="sys_specific">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="920" y="170" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr_root_s2" edge="1" parent="1" source="sys_root" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2980b9;strokeWidth=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="sys_country_default">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="990" y="196" />
+              <mxPoint x="1140" y="196" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr_root_s3" edge="1" parent="1" source="sys_root" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2980b9;strokeWidth=1;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="sys_global">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_root_cache" edge="1" parent="1" source="sys_root" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2980b9;strokeWidth=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="sys_cache">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1130" y="150" />
+              <mxPoint x="1130" y="110" />
+              <mxPoint x="1310" y="110" />
+              <mxPoint x="1310" y="153" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr_ss_rules" edge="1" parent="1" source="sys_specific" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2980b9;strokeWidth=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="sys_rules">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_ss_topics" edge="1" parent="1" source="sys_country_default" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2980b9;strokeWidth=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="sys_topics">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_sys_topics_sn" edge="1" parent="1" source="sys_topics" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2980b9;strokeWidth=1;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="sys_snippet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_sys_topics_sec" edge="1" parent="1" source="sys_topics" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2980b9;strokeWidth=1;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="sys_section">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="reg_json" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#27ae60;fontSize=10;arcSize=12;strokeWidth=2;" value="📚 jurisdictions/registry.json&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;ISO 3166 country + subdivision codes&lt;br&gt;labels, iso_3166_2 identifiers&lt;br&gt;&lt;b&gt;Single source of truth for which&lt;br&gt;jurisdictions are valid&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="175" x="50" y="598" as="geometry" />
+        </mxCell>
+        <mxCell id="reg_generated" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#27ae60;fontSize=10;" value="⚙️ jurisdictions/generated/&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;country_options.json&lt;br&gt;state_abbr_options.merged.json&lt;br&gt;mg_country_options.json&lt;br&gt;mg_state_abbr_options.merged.json&lt;br&gt;(+ per-country files)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110" width="200" x="250" y="598" as="geometry" />
+        </mxCell>
+        <mxCell id="reg_formfields" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#27ae60;fontSize=10;arcSize=12;" value="📝 formfields.json&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;country / state_abbr /&lt;br&gt;mg_country / mg_state_abbr&lt;br&gt;(select_smart + depends_on)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="150" x="473" y="598" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_reg_gen" edge="1" parent="1" source="reg_json" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#27ae60;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#235e27;fontSize=9;" target="reg_generated" value="JurisdictionSync&#xa;regenerateOptionFiles()">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_gen_form" edge="1" parent="1" source="reg_generated" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#27ae60;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontColor=#235e27;fontSize=9;" target="reg_formfields" value="JurisdictionSync&#xa;applyToFormfields()">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_ui" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3cd;strokeColor=#d6b656;fontSize=10;strokeWidth=2;" value="🖥️ admin_legal_packages.php&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;Review, Coverage, Sources &amp;amp; Review,&lt;br&gt;Cache, Audit, Dependencies tabs&lt;br&gt;&lt;b&gt;Add Jurisdiction modal&lt;/b&gt; (cascading dropdowns)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="160" x="690" y="598" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_backend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3cd;strokeColor=#d6b656;fontSize=10;strokeWidth=2;" value="⚙️ legal_maint.php&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;AJAX endpoint&lt;br&gt;listRegistry, registerJurisdiction,&lt;br&gt;createJurisdiction (validates registry),&lt;br&gt;saveRulesJson, syncJurisdictionOptions&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110" width="230" x="870" y="598" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_sync" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3cd;strokeColor=#d6b656;fontSize=10;strokeWidth=2;" value="🔄 JurisdictionSync (PHP class)&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;syncAll() = regenerate + apply&lt;br&gt;Called automatically by&lt;br&gt;registerJurisdiction endpoint&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="200" x="1120" y="598" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_audit" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#fef3cd;strokeColor=#d6b656;fontSize=10;arcSize=12;" value="📜 Audit log&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;appendAuditLog() for every&lt;br&gt;write operation:&lt;br&gt;registerJurisdiction,&lt;br&gt;createJurisdiction, saveRules, …&lt;/font&gt;" vertex="1">
+          <mxGeometry height="92" width="175" x="1340" y="598" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_ui_backend" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#d6b656;strokeWidth=2;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="admin_backend">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="850" y="653" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr_backend_sync" edge="1" parent="1" source="admin_backend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#d6b656;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.006;entryY=0.62;entryDx=0;entryDy=0;entryPerimeter=0;" target="admin_sync">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_backend_audit" edge="1" parent="1" source="admin_sync" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#d6b656;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="admin_audit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_backend_reg" edge="1" parent="1" source="admin_backend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#27ae60;strokeWidth=2;strokeDasharray=6 3;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontColor=#235e27;fontSize=9;" target="reg_json" value="writes">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="985" y="730" />
+              <mxPoint x="137" y="730" />
+              <mxPoint x="137" y="698" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr_admin_folders" edge="1" parent="1" source="admin_backend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2980b9;strokeWidth=2;strokeDasharray=6 3;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontColor=#2980b9;fontSize=9;" target="sys_specific" value="createJurisdiction (creates folder)">
+          <mxGeometry relative="1" x="0.4264" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="985" y="543" />
+              <mxPoint x="920" y="543" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr_sync_pipeline" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#27ae60;strokeWidth=2;strokeDasharray=6 3;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontColor=#235e27;fontSize=9;" target="reg_generated" value="triggers pipeline">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1220" y="750" />
+              <mxPoint x="350" y="750" />
+            </Array>
+            <mxPoint x="1220" y="690" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="con_resolver" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fadbd8;strokeColor=#b85450;fontSize=10;strokeWidth=2;" value="🔍 LegalPackageResolver&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;Core PHP class.&lt;br&gt;content() canonical entrypoint;&lt;br&gt;snippet()/section() wrappers + exists()/version()&lt;br&gt;Executes the 6-step fallback chain.&lt;br&gt;Validates keys via Jurisdictions helper.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="240" x="80" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="con_expr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fadbd8;strokeColor=#b85450;fontSize=10;strokeWidth=2;" value="⚡ TemplateExpressionHandler&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;Registers template functions:&lt;br&gt;&lt;b&gt;legalContent(topic, &amp;quot;brief&amp;quot;)&lt;/b&gt;&lt;br&gt;&lt;b&gt;legalContent(topic, &amp;quot;full&amp;quot;)&lt;/b&gt;&lt;br&gt;&lt;b&gt;legalExists(topic)&lt;/b&gt;&lt;br&gt;&lt;b&gt;legalVersion(topic)&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="220" x="389" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="con_jurisdictions" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fadbd8;strokeColor=#b85450;fontSize=10;strokeWidth=2;" value="🗺️ HOAKit\\Jurisdictions&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;keyFromProfile(country, stateAbbr)&lt;br&gt;countries() / subdivisions(cc)&lt;br&gt;isKnownCountry() / isKnownSubdivision()&lt;br&gt;addCountry() / addSubdivision()&lt;br&gt;Reads/writes registry.json&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="230" x="683" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="con_profile" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fadbd8;strokeColor=#b85450;fontSize=10;strokeWidth=2;" value="📋 Profile Form (Vue.js)&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;Country + state_abbr select_smart&lt;br&gt;dropdowns (depends_on cascade).&lt;br&gt;Source: formfields.json options&lt;br&gt;generated from registry.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="210" x="991" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="AHUckxbTP4PO-BmRyq5t-2" edge="1" parent="1" source="con_template" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" target="con_expr">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1250" y="895" />
+              <mxPoint x="1250" y="990" />
+              <mxPoint x="630" y="990" />
+              <mxPoint x="630" y="900" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="con_template" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fadbd8;strokeColor=#b85450;fontSize=10;strokeWidth=2;" value="📄 Document Templates (.md)&lt;br&gt;&lt;font color=&#39;#555&#39; size=&#39;1&#39;&gt;Call legalContent(topic, &amp;quot;brief&amp;quot;|&amp;quot;full&amp;quot;)&lt;br&gt;with jurisdiction key derived from&lt;br&gt;the association&#39;s country + state_abbr&lt;br&gt;to inject jurisdiction-specific text.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="230" x="1280" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_expr_resolver" edge="1" parent="1" source="con_expr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#b85450;strokeWidth=2;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="con_resolver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_profile_juris" edge="1" parent="1" source="con_profile" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#b85450;strokeWidth=2;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="con_jurisdictions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr_juris_reg" edge="1" parent="1" source="con_jurisdictions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#27ae60;strokeWidth=2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontColor=#235e27;fontSize=9;" target="reg_json" value="reads/writes">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="798" y="800" />
+              <mxPoint x="138" y="800" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr_form_profile" edge="1" parent="1" source="reg_formfields" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#27ae60;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontColor=#235e27;fontSize=9;" target="con_profile" value="populates dropdowns">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="623" y="650" />
+              <mxPoint x="640" y="650" />
+              <mxPoint x="640" y="790" />
+              <mxPoint x="1096" y="790" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Z42MZM5bI98W6RlcxTiV-6" edge="1" parent="1" source="author_root" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;strokeWidth=2;fillColor=#e1d5e7;strokeColor=#9673a6;" target="con_resolver">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="10" y="150" />
+              <mxPoint x="10" y="900" />
+            </Array>
+            <mxPoint x="220" y="160" as="sourcePoint" />
+            <mxPoint x="50" y="1049" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QKwAWzwIzrRk_VXv2682-3" edge="1" parent="1" source="sys_root" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.008;entryY=0.448;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=light-dark(#2880b9, #ededed);" target="sys_manifest">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fallback_summary" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef9e7;strokeColor=#e74c3c;strokeWidth=2;fontSize=11;align=left;spacingLeft=8;" value="&lt;b&gt;Full 6-step resolution chain (most-specific → least-specific):&lt;/b&gt;&lt;br&gt;① author:us/ca  ②  author:us/default  ③  author:global/default&lt;br&gt;④ base:us/ca    ⑤  base:us/default    ⑥  base:global/default  →  &lt;i&gt;&quot;&quot; (empty)&lt;/i&gt;" vertex="1">
+          <mxGeometry height="60" width="370" x="600" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="AHUckxbTP4PO-BmRyq5t-1" edge="1" parent="1" source="con_jurisdictions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=2;fillColor=#f8cecc;strokeColor=#b85450;" target="con_resolver">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="660" y="900" />
+              <mxPoint x="660" y="970" />
+              <mxPoint x="350" y="970" />
+              <mxPoint x="350" y="900" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

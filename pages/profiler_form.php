@@ -7018,23 +7018,36 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                 // Internal cache: keyed by "type:topicKey:stateAbbr"
                 const _legalCache = {};
+                let _warnedLegacyLegalSnippet = false;
+                let _warnedLegacyLegalSection = false;
+                const LEGAL_ALIAS_MODE = '<?php echo htmlspecialchars((string)(getenv("LEGAL_ALIAS_MODE") ?: "error"), ENT_QUOTES, "UTF-8"); ?>';
 
                 // Synchronous wrapper — returns '' on any failure (graceful)
-                function _resolveLegal(type, topicKey, fallbackKey) {
+                function _resolveLegal(type, topicKey, arg1 = '', arg2 = '') {
                     const stateAbbr = (window.fields && window.fields.state_abbr)
                         ? String(window.fields.state_abbr.value ?? window.fields.state_abbr)
                         : '';
-                    const cacheKey = type + ':' + topicKey + ':' + stateAbbr;
+                    const cacheKey = type + ':' + topicKey + ':' + arg1 + ':' + arg2 + ':' + stateAbbr;
                     if (_legalCache[cacheKey] !== undefined) return _legalCache[cacheKey];
 
                     // Synchronous XHR to the already-wired Symfony processor.
-                    // Sends a minimal single-expression template: {legalSnippet("topic/key")}
+                    // Sends a minimal single-expression template such as:
+                    // {legalContent("topic/key", "brief")}
                     try {
                         const xhr = new XMLHttpRequest();
                         xhr.open('POST', '<?php echo $url_symfony_processor; ?>', false); // false = synchronous
                         xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-                        const expr = type + '("' + topicKey.replace(/"/g, '\\"') + '"'
-                            + (fallbackKey ? ', "' + fallbackKey.replace(/"/g, '\\"') + '"' : '') + ')';
+                        let expr = type + '("' + topicKey.replace(/"/g, '\\"') + '"';
+                        if (type === 'legalContent') {
+                            const variant = arg1 || 'brief';
+                            expr += ', "' + String(variant).replace(/"/g, '\\"') + '"';
+                            if (arg2) {
+                                expr += ', "' + String(arg2).replace(/"/g, '\\"') + '"';
+                            }
+                        } else if (arg1) {
+                            expr += ', "' + String(arg1).replace(/"/g, '\\"') + '"';
+                        }
+                        expr += ')';
                         const body = 'action=processTemplate'
                             + '&content=' + encodeURIComponent('{' + expr + '}')
                             + '&variables[state_abbr]=' + encodeURIComponent(stateAbbr);
@@ -7052,12 +7065,30 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     return '';
                 }
 
+                function legalContent(topicKey, variant = 'brief', fallbackKey = '') {
+                    return _resolveLegal('legalContent', topicKey, variant, fallbackKey);
+                }
+
                 function legalSnippet(topicKey, fallbackKey = '') {
-                    return _resolveLegal('legalSnippet', topicKey, fallbackKey);
+                    if (LEGAL_ALIAS_MODE === 'error') {
+                        throw new Error('legalSnippet() is disabled in strict mode. Use legalContent(topicKey, "brief", fallbackKey).');
+                    }
+                    if (!_warnedLegacyLegalSnippet) {
+                        console.warn('DEPRECATION: legalSnippet() is deprecated. Use legalContent(topicKey, "brief", fallbackKey).');
+                        _warnedLegacyLegalSnippet = true;
+                    }
+                    return legalContent(topicKey, 'brief', fallbackKey);
                 }
 
                 function legalSection(topicKey, fallbackKey = '') {
-                    return _resolveLegal('legalSection', topicKey, fallbackKey);
+                    if (LEGAL_ALIAS_MODE === 'error') {
+                        throw new Error('legalSection() is disabled in strict mode. Use legalContent(topicKey, "full", fallbackKey).');
+                    }
+                    if (!_warnedLegacyLegalSection) {
+                        console.warn('DEPRECATION: legalSection() is deprecated. Use legalContent(topicKey, "full", fallbackKey).');
+                        _warnedLegacyLegalSection = true;
+                    }
+                    return legalContent(topicKey, 'full', fallbackKey);
                 }
 
                 function legalExists(topicKey) {
@@ -12133,7 +12164,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         async function loadTestProfile(filename, showError = true) {
             try {
-                const assn_ID = fields.assn_ID?.value || create_assn_ID();
+                const assn_ID = resolveProfileAssociationId();
 
                 const formData = new FormData();
                 formData.append('action', 'loadProfile');
@@ -12467,6 +12498,20 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         /**
          * Populate the global selector with available profiles
          */
+        function resolveProfileAssociationId() {
+            const fromFields = (typeof fields !== 'undefined' && fields && fields.assn_ID)
+                ? fields.assn_ID.value
+                : '';
+            let fromCreate = '';
+            try {
+                fromCreate = (typeof create_assn_ID === 'function') ? create_assn_ID() : '';
+            } catch (e) {
+                fromCreate = '';
+            }
+            // In author mode, backend uses author_id from session and only requires non-empty assn_ID.
+            return fromFields || fromCreate || '1';
+        }
+
         async function populateGlobalProfileSelector() {
             const dropdown = document.getElementById('globalTestProfileSelect');
             if (!dropdown) {
@@ -12481,7 +12526,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 // We just need to pass a non-empty string to satisfy server validation
                 const assn_ID_from_fields = fields.assn_ID?.value;
                 const assn_ID_from_create = create_assn_ID();
-                const assn_ID = assn_ID_from_fields || assn_ID_from_create || '1'; // Fallback to '1' for author mode
+                const assn_ID = resolveProfileAssociationId();
 
                 console.log('🔍 assn_ID from fields:', assn_ID_from_fields);
                 console.log('🔍 assn_ID from create_assn_ID():', assn_ID_from_create);
@@ -12515,9 +12560,23 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     // Load the auto-selected profile
                     if (lastSelectedProfile && dropdown.value === lastSelectedProfile) {
                         console.log('📥 Auto-loading profile from localStorage:', lastSelectedProfile);
-                        await loadTestProfile(lastSelectedProfile);
-                        // DON'T call updateProfileSelectorDisplay() - it will override our selection
-                        return; // Exit early to skip the updateProfileSelectorDisplay call below
+                        try {
+                            await loadTestProfile(lastSelectedProfile, false);
+                            // DON'T call updateProfileSelectorDisplay() - it will override our selection
+                            return; // Exit early to skip the updateProfileSelectorDisplay call below
+                        } catch (autoLoadErr) {
+                            // Startup timing can race initial profile hydration; retry once shortly after init.
+                            console.warn('Auto-load profile failed on first attempt, retrying once:', autoLoadErr?.message || autoLoadErr);
+                            setTimeout(async () => {
+                                try {
+                                    await loadTestProfile(lastSelectedProfile, false);
+                                } catch (retryErr) {
+                                    console.warn('Auto-load profile retry failed:', retryErr?.message || retryErr);
+                                    updateProfileSelectorDisplay();
+                                }
+                            }, 450);
+                            return;
+                        }
                     }
                 } else {
                     dropdown.innerHTML = '<option value="">No profiles available</option>';

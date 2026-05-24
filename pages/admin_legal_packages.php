@@ -717,7 +717,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             <?php endif; ?>
             <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#tab-edit-content" role="tab"
-                    title="Maintain jurisdiction-sensitive legal snippet and section content at system level. This is the primary workflow for editing legal customization assets used by document templates.">
+                    title="Maintain jurisdiction-sensitive legal brief and full content at system level. This is the primary workflow for editing legal customization assets used by document templates.">
                     <i class="fa fa-edit"></i> Edit Content
                 </a>
             </li>
@@ -741,7 +741,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             </li>
             <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#tab-deps" role="tab"
-                    title="Trace where legalSnippet and legalSection references are used across templates. This impact-analysis view helps you assess downstream document effects before editing jurisdiction content.">
+                    title="Trace where legalContent references are used across templates. This impact-analysis view helps you assess downstream document effects before editing jurisdiction content.">
                     <i class="fa fa-project-diagram"></i> Dependencies
                 </a>
             </li>
@@ -811,10 +811,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <div id="coverageSummary" class="d-flex flex-wrap mb-3" style="gap:10px"></div>
                 <div class="text-muted lp-legend">
                     Each cell shows what's available for a topic in a jurisdiction:
-                    <span class="lp-legend-item"><span class="lp-cell snippet-system"></span><span>system snippet</span></span>
-                    <span class="lp-legend-item"><span class="lp-cell section-system"></span><span>system section</span></span>
-                    <span class="lp-legend-item"><span class="lp-cell snippet-author"></span><span>author snippet</span></span>
-                    <span class="lp-legend-item"><span class="lp-cell section-author"></span><span>author section</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell snippet-system"></span><span>system brief</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell section-system"></span><span>system full</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell snippet-author"></span><span>author brief</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell section-author"></span><span>author full</span></span>
                     <span class="lp-legend-item"><span class="lp-cell empty"></span><span>none.</span></span>
                 </div>
                 <div id="coverageWrap" class="lp-loading">Loading…</div>
@@ -838,17 +838,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
                     <div class="d-flex flex-column" style="gap:6px">
                         <div><strong>Display Jurisdiction Levels:</strong></div>
-                        <label class="mb-0" for="ecLevelGlobalDefault">
-                            <input type="checkbox" id="ecLevelGlobalDefault" checked>
-                            <span>Global default (global/default)</span>
+                        <label class="mb-0" for="ecLevelSpecific">
+                            <input type="checkbox" id="ecLevelSpecific" checked>
+                            <span id="ecLevelSpecificLabel">Specific jurisdiction</span>
                         </label>
                         <label class="mb-0" for="ecLevelUsDefault">
                             <input type="checkbox" id="ecLevelUsDefault" checked>
                             <span>US-wide default (us/default)</span>
                         </label>
-                        <label class="mb-0" for="ecLevelSpecific">
-                            <input type="checkbox" id="ecLevelSpecific" checked>
-                            <span id="ecLevelSpecificLabel">Specific jurisdiction</span>
+                        <label class="mb-0" for="ecLevelGlobalDefault">
+                            <input type="checkbox" id="ecLevelGlobalDefault" checked>
+                            <span>Global default (global/default)</span>
                         </label>
                     </div>
                 </div>
@@ -879,10 +879,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <div id="ecSummary" class="d-flex flex-wrap mb-2" style="gap:10px"></div>
 
                 <div class="text-muted lp-legend mb-2">
-                    <span class="lp-legend-item"><span class="lp-cell snippet-system"></span><span>system snippet</span></span>
-                    <span class="lp-legend-item"><span class="lp-cell section-system"></span><span>system section</span></span>
-                    <span class="lp-legend-item"><span class="lp-cell snippet-author"></span><span>author snippet</span></span>
-                    <span class="lp-legend-item"><span class="lp-cell section-author"></span><span>author section</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell snippet-system"></span><span>system brief</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell section-system"></span><span>system full</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell snippet-author"></span><span>author brief</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell section-author"></span><span>author full</span></span>
                     <span class="lp-legend-item"><span class="lp-cell empty"></span><span>none</span></span>
                 </div>
 
@@ -934,7 +934,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <i class="fa fa-trash"></i> Clear All Cache Entries
                     </button>
                     <span class="text-muted ml-2" style="font-size:0.85em">
-                        Removes AI zone cache only. Snippet/section files are not affected.
+                        Removes AI zone cache only. Brief/full files are not affected.
                     </span>
                 </div>
             </div>
@@ -1130,7 +1130,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             <option value="global/default">global/default (generic principles)</option>
                         </select>
                         <small class="form-text text-muted">
-                            If selected, copies all snippet/section files from the chosen jurisdiction
+                            If selected, copies all brief/full files from the chosen jurisdiction
                             as a starting point for the new one. Edit them to add jurisdiction-specific
                             statute citations.
                         </small>
@@ -1323,7 +1323,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 case 'create_jurisdiction':
                     return 'Unable to create this jurisdiction right now.';
                 case 'apply_changes':
-                    return 'Unable to apply accepted changes to snippet files right now.';
+                    return 'Unable to apply accepted changes to legal content files right now.';
                 case 'dependency_index':
                     return 'Unable to load dependency index right now.';
                 case 'template_preview':
@@ -1667,8 +1667,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             summary.innerHTML =
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Jurisdictions:</strong> ' + jurisdictions.length + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Topics:</strong> ' + matrix.length + '</div>' +
-                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Missing snippets:</strong> ' + missingSnippet + '</div>' +
-                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Missing sections:</strong> ' + missingSection + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Missing brief:</strong> ' + missingSnippet + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Missing full:</strong> ' + missingSection + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:210px"><strong>Author overrides:</strong> ' + authorOverrides + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:210px"><strong>Total cells:</strong> ' + totalCells + '</div>';
         }
@@ -1698,19 +1698,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
             const subCols = [{
                     key: 'sys_snippet',
-                    label: 'S-Sn'
+                    label: 'S-Br'
                 },
                 {
                     key: 'sys_section',
-                    label: 'S-Sec'
+                    label: 'S-Fl'
                 },
                 {
                     key: 'auth_snippet',
-                    label: 'A-Sn'
+                    label: 'A-Br'
                 },
                 {
                     key: 'auth_section',
-                    label: 'A-Sec'
+                    label: 'A-Fl'
                 }
             ];
 
@@ -1751,16 +1751,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const hasAuthSection = cell.section === 'author';
 
                     h += '<td class="sub-col">' +
-                        '<span class="lp-cell ' + (hasSysSnippet ? 'snippet-system' : 'empty') + '" title="system snippet"></span>' +
+                        '<span class="lp-cell ' + (hasSysSnippet ? 'snippet-system' : 'empty') + '" title="system brief"></span>' +
                         '</td>';
                     h += '<td class="sub-col">' +
-                        '<span class="lp-cell ' + (hasSysSection ? 'section-system' : 'empty') + '" title="system section"></span>' +
+                        '<span class="lp-cell ' + (hasSysSection ? 'section-system' : 'empty') + '" title="system full"></span>' +
                         '</td>';
                     h += '<td class="sub-col">' +
-                        '<span class="lp-cell ' + (hasAuthSnippet ? 'snippet-author' : 'empty') + '" title="author snippet"></span>' +
+                        '<span class="lp-cell ' + (hasAuthSnippet ? 'snippet-author' : 'empty') + '" title="author brief"></span>' +
                         '</td>';
                     h += '<td class="sub-col' + (i < jurisdictions.length - 1 ? ' group-end' : '') + '">' +
-                        '<span class="lp-cell ' + (hasAuthSection ? 'section-author' : 'empty') + '" title="author section"></span>' +
+                        '<span class="lp-cell ' + (hasAuthSection ? 'section-author' : 'empty') + '" title="author full"></span>' +
                         '</td>';
                 }
                 h += '</tr>';
@@ -2312,8 +2312,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '</div>' +
                 '<div style="margin-top:6px;border-top:1px solid #ddd;padding-top:6px">' +
                 '<button class="btn btn-sm btn-primary" id="btn-apply-' + safeId + '" onclick="_applyAcceptedDecisions(\'' + jKey + '\')">' +
-                '<i class="fa fa-check-double"></i> Apply Accepted Changes to Snippets</button>' +
-                ' <span class="text-muted" style="font-size:0.8em">Writes accepted text back to .snippet.md / .section.md files</span>' +
+                '<i class="fa fa-check-double"></i> Apply Accepted Changes to Brief/Full</button>' +
+                ' <span class="text-muted" style="font-size:0.8em">Writes accepted text back to _brief.md / _full.md files</span>' +
                 '</div>' +
                 '</div>';
 
@@ -2798,7 +2798,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         document.getElementById('btnClearCache').addEventListener('click', async () => {
-            if (!confirm('Clear ALL AI zone cache entries? Snippet/section files are NOT affected.')) return;
+            if (!confirm('Clear ALL AI zone cache entries? Brief/full files are NOT affected.')) return;
             try {
                 const r = await call('clearCache');
                 alert('Cleared ' + r.deleted_files + ' cache file(s).');
@@ -2940,9 +2940,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _parseLegalRefsInLine(text, topicKeyFilter = '') {
             const refs = [];
             const line = String(text || '');
-            const regex = /\{legal(Snippet|Section)\("([^"]+)"\)\}/g;
+            // Legacy aliases: {legalSnippet("topic")} / {legalSection("topic")}
+            const legacyRegex = /\{legal(Snippet|Section)\("([^"]+)"\)\}/g;
             let m;
-            while ((m = regex.exec(line)) !== null) {
+            while ((m = legacyRegex.exec(line)) !== null) {
                 const kind = String(m[1] || '').toLowerCase() === 'section' ? 'section' : 'snippet';
                 const topicKey = String(m[2] || '');
                 if (topicKeyFilter && topicKey !== topicKeyFilter) continue;
@@ -2950,6 +2951,25 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     kind,
                     topic_key: topicKey,
                     expression: String(m[0] || ''),
+                });
+            }
+
+            // Canonical form: {legalContent("topic", "brief|full", "optional_fallback")}
+            const canonicalRegex = /\{legalContent\("([^"]+)"(?:\s*,\s*"([^"]+)")?(?:\s*,\s*"([^"]+)")?\)\}/g;
+            let m2;
+            while ((m2 = canonicalRegex.exec(line)) !== null) {
+                const topicKey = String(m2[1] || '');
+                if (topicKeyFilter && topicKey !== topicKeyFilter) continue;
+
+                let variant = String(m2[2] || '').toLowerCase();
+                if (variant !== 'brief' && variant !== 'full') {
+                    variant = /_full$/i.test(topicKey) ? 'full' : 'brief';
+                }
+
+                refs.push({
+                    kind: variant === 'full' ? 'section' : 'snippet',
+                    topic_key: topicKey,
+                    expression: String(m2[0] || ''),
                 });
             }
             return refs;
@@ -2981,11 +3001,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (!ref) {
                 btn.disabled = true;
                 btn.textContent = 'Edit';
-                btn.title = 'No legalSnippet/legalSection expression found in current preview selection.';
+                btn.title = 'No legalContent expression found in current preview selection.';
                 return;
             }
             btn.disabled = false;
-            btn.textContent = ref.kind === 'section' ? 'Edit Section' : 'Edit Snippet';
+            btn.textContent = ref.kind === 'section' ? 'Edit Full' : 'Edit Brief';
             btn.title = 'Open ' + ref.kind + ' editor for ' + ref.topic_key;
         }
 
@@ -3066,7 +3086,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 });
 
                 _activeReferencePreview = {
-                    scope,
+                    scope: data.scope || scope,
                     path: relPath,
                     line: data.line || line,
                     topic_key: topicKey || data.topic_key || '',
@@ -3076,7 +3096,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                 meta.innerHTML =
                     '<strong>' + escapeHtml(relPath) + '</strong> ' +
-                    '<span class="ml-2">(' + escapeHtml(scope) + ')</span>' +
+                    '<span class="ml-2">(' + escapeHtml(String(data.scope || scope)) + ')</span>' +
                     ' <span class="ml-2">Target line: ' + escapeHtml(String(data.line || line)) + '</span>';
 
                 if (!Array.isArray(data.lines) || !data.lines.length) {
@@ -3242,7 +3262,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 docWrap.innerHTML = '<p class="text-muted">No matching documents.</p>';
             } else {
                 let h = '<div class="table-responsive"><table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
-                    '<th>Document</th><th>Scope</th><th>Refs</th><th>Snip</th><th>Sec</th><th>Topics (with lines)</th></tr></thead><tbody>';
+                    '<th>Document</th><th>Scope</th><th>Refs</th><th>Brief</th><th>Full</th><th>Topics (with lines)</th></tr></thead><tbody>';
                 for (const d of docs) {
                     const topicLinesHtml = (d.topics_summary || []).map(t => {
                         const links = (t.lines || []).map(line => _dependencyLineLink(d.scope || '', d.path || '', line, t.topic_key || '', 'L' + line)).join('|');
@@ -3265,7 +3285,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 resWrap.innerHTML = '<p class="text-muted">No matching resources.</p>';
             } else {
                 let h = '<div class="table-responsive"><table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
-                    '<th>Topic key</th><th>Docs</th><th>Refs</th><th>Snip</th><th>Sec</th><th>Documents</th></tr></thead><tbody>';
+                    '<th>Topic key</th><th>Docs</th><th>Refs</th><th>Brief</th><th>Full</th><th>Documents</th></tr></thead><tbody>';
                 for (const r of resources) {
                     const docLinesHtml = (r.documents || []).map(d => {
                         const links = (d.lines || []).map(line => _dependencyLineLink(d.scope || '', d.path || '', line, r.topic_key || '', 'L' + line)).join('|');
@@ -3339,7 +3359,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 (d.topics_summary || []).map(t => t.topic_key + '@L' + (t.lines || []).join('|')).join('; '),
             ]);
             _downloadCsv('dependency_document_to_resources.csv', [
-                'document_id', 'scope', 'path', 'reference_count', 'snippet_refs', 'section_refs', 'unique_topics_count', 'topics_with_lines'
+                'document_id', 'scope', 'path', 'reference_count', 'brief_refs', 'full_refs', 'unique_topics_count', 'topics_with_lines'
             ], rows);
         });
         document.getElementById('btnExportDepsResCsv').addEventListener('click', () => {
@@ -3359,7 +3379,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 (r.documents || []).map(d => (d.document_id || '') + '@L' + (d.lines || []).join('|')).join('; '),
             ]);
             _downloadCsv('dependency_resource_to_documents.csv', [
-                'topic_key', 'docs_count', 'ref_count', 'snippet_refs', 'section_refs', 'documents_with_lines'
+                'topic_key', 'docs_count', 'ref_count', 'brief_refs', 'full_refs', 'documents_with_lines'
             ], rows);
         });
 
@@ -3816,10 +3836,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         function _ecAllLevelDefs(selectedJKey) {
             return [{
-                    id: 'global_default',
-                    key: 'global/default',
-                    label: _ecJurisdictionLabel('global/default') || 'Global default',
-                    checkboxId: 'ecLevelGlobalDefault',
+                    id: 'specific',
+                    key: selectedJKey,
+                    label: _ecJurisdictionLabel(selectedJKey) || 'Specific jurisdiction',
+                    checkboxId: 'ecLevelSpecific',
                 },
                 {
                     id: 'us_default',
@@ -3828,10 +3848,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     checkboxId: 'ecLevelUsDefault',
                 },
                 {
-                    id: 'specific',
-                    key: selectedJKey,
-                    label: _ecJurisdictionLabel(selectedJKey) || 'Specific jurisdiction',
-                    checkboxId: 'ecLevelSpecific',
+                    id: 'global_default',
+                    key: 'global/default',
+                    label: _ecJurisdictionLabel('global/default') || 'Global default',
+                    checkboxId: 'ecLevelGlobalDefault',
                 },
             ];
         }
@@ -3962,7 +3982,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         function _ecCellActionText(kind, isExisting) {
-            const label = kind === 'snippet' ? 'snippet' : 'section';
+            const label = kind === 'snippet' ? 'brief' : 'full';
             return isExisting ? 'Edit ' + label : 'Create ' + label;
         }
 
@@ -4009,8 +4029,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return docs.map(d => {
                 const links = (d.lines || []).map(line => _dependencyLineLink(d.scope || '', d.path || '', line, topicKey, 'L' + line, 'edit-content')).join('|');
                 const markers = [];
-                if ((d.snippet_refs || 0) > 0) markers.push('<span class="badge badge-light border mr-1">Sn</span>');
-                if ((d.section_refs || 0) > 0) markers.push('<span class="badge badge-light border">Sec</span>');
+                if ((d.snippet_refs || 0) > 0) markers.push('<span class="badge badge-light border mr-1">Br</span>');
+                if ((d.section_refs || 0) > 0) markers.push('<span class="badge badge-light border">Fl</span>');
                 const scopeTag = (d.scope || '') === 'system' ? '[S]' : '[A]';
                 return '<span>' + escapeHtml(scopeTag + ' ' + (d.path || d.document_id || '')) +
                     (markers.length ? ' ' + markers.join('') : '') +
@@ -4103,8 +4123,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return [{
                     label: 'Legal Package',
                     options: [
-                        fn('{legalSnippet("' + tk + '")}', 'Insert a short legal snippet for this topic from the active jurisdiction chain.', 'Example: {legalSnippet("' + tk + '")}'),
-                        fn('{legalSection("' + tk + '")}', 'Insert a longer legal section for this topic from the active jurisdiction chain.', 'Example: {legalSection("' + tk + '")}'),
+                        fn('{legalContent("' + tk + '", "brief")}', 'Insert brief legal content for this topic from the active jurisdiction chain.', 'Example: {legalContent("' + tk + '", "brief")}'),
+                        fn('{legalContent("' + tk + '", "full")}', 'Insert full legal content for this topic from the active jurisdiction chain.', 'Example: {legalContent("' + tk + '", "full")}'),
                         fn('{legalExists("' + tk + '")}', 'Return true/false indicating whether legal content exists for this topic.', 'Example: {ifThen(legalExists("' + tk + '"), "Available", "Missing")}'),
                         fn('{legalVersion("' + tk + '")}', 'Return legal package version/effective metadata for provenance display.', 'Example: {legalVersion("' + tk + '")}'),
                     ],
@@ -4354,8 +4374,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             summary.innerHTML =
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:170px"><strong>Jurisdiction levels:</strong> ' + levels.length + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:150px"><strong>Topics:</strong> ' + topicRows.length + '</div>' +
-                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Missing snippets:</strong> ' + missingSnippet + '</div>' +
-                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Missing sections:</strong> ' + missingSection + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Missing brief:</strong> ' + missingSnippet + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Missing full:</strong> ' + missingSection + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Author overrides:</strong> ' + authorOverrides + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:170px"><strong>Total cells:</strong> ' + totalCells + '</div>';
         }
@@ -4384,7 +4404,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             let h = '<div class="table-responsive"><table class="table table-sm lp-coverage-table"><thead class="thead-light"><tr>' +
                 '<th class="topic-cell" rowspan="2">Topic</th>' +
-                '<th rowspan="2">Docs</th><th rowspan="2">Refs</th><th rowspan="2">Snip</th><th rowspan="2">Sec</th><th rowspan="2">Documents</th>';
+                '<th rowspan="2">Docs</th><th rowspan="2">Refs</th><th rowspan="2">Brief</th><th rowspan="2">Full</th><th rowspan="2">Documents</th>';
             selectedLevels.forEach((level, idx) => {
                 const dividerClass = idx < selectedLevels.length - 1 ? ' jurisdiction-divider' : '';
                 const fullLabel = String(level.label || level.key || '');
@@ -4395,7 +4415,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             });
             h += '</tr><tr>';
             selectedLevels.forEach((level, idx) => {
-                h += '<th class="sub-col ec-box-head">Snip</th><th class="sub-col ec-box-head' + (idx < selectedLevels.length - 1 ? ' group-end' : '') + '">Sec</th>';
+                h += '<th class="sub-col ec-box-head">Brief</th><th class="sub-col ec-box-head' + (idx < selectedLevels.length - 1 ? ' group-end' : '') + '">Full</th>';
             });
             h += '</tr></thead><tbody>';
 
@@ -4458,7 +4478,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         async function _ecOpenCell(kind, topicKey, targetJKey) {
             const jKey = targetJKey || _ecState.jurisdiction;
             const layer = _ecCurrentLayer();
-            const label = kind === 'snippet' ? 'snippet' : 'section';
+            const label = kind === 'snippet' ? 'brief' : 'full';
             const otherKind = _ecOtherKind(kind);
 
             try {
@@ -4576,7 +4596,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         function _ecLaunchEditor(ctx) {
             _ecState.editor = ctx;
-            const label = ctx.kind === 'snippet' ? 'snippet' : 'section';
+            const label = ctx.kind === 'snippet' ? 'brief' : 'full';
             const title = (ctx.isNew ? 'Create ' : 'Edit ') + label + ' • ' + ctx.topicKey;
             const levels = _ecAllLevelDefs(_ecState.jurisdiction);
             const levelOptions = levels.map(level => {
@@ -4643,7 +4663,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const updateMeta = (exists) => {
                         if (lbl) lbl.textContent = String(ctx.jurisdiction || _ecState.jurisdiction || '');
                         if (status) {
-                            status.textContent = exists ? '' : ('No existing ' + (ctx.kind === 'section' ? 'section' : 'snippet') + ' at this level; saving will create one.');
+                            status.textContent = exists ? '' : ('No existing ' + (ctx.kind === 'section' ? 'full' : 'brief') + ' at this level; saving will create one.');
                         }
                     };
 

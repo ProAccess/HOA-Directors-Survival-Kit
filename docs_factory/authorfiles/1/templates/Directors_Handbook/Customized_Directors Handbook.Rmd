@@ -177,22 +177,9 @@ Ideally, the person chosen as editor should be the person most intimate with the
 
 \newpage
 
-## Index Test Page
-
-Use this page only for validating index rendering. Remove it after testing.
-
-The Board reviews the [Activity Tracking Report]{.index}.
-The [Annual Meeting]{.index} is a key governance event.
-Directors must understand [Fiduciary Duty]{.index}.
-Insurance planning includes [D&O coverage]{.index key="Insurance, D&O"}.
-Budget work includes [Reserve Funding]{.index key="Financial Management, Reserve Funding"}.
-Architectural requests are reviewed through [Architectural Review]{.index key="Architectural Review, Process"}.
-Violations may proceed to a [Disciplinary Hearing]{.index key="Rules Enforcement, Disciplinary Hearing"}.
-Some disputes are handled through [IDR]{.index key="Dispute Resolution, IDR"} and [ADR]{.index key="Dispute Resolution, ADR"}.
-
 # Welcome to our Board of Directors
 
-Welcome — and thank you. By stepping forward to serve, you've taken on a role that genuinely shapes daily life at Redwood Acres. The decisions you'll help make over the next year or two will affect what your neighbors see when they walk out their front door, how secure they feel about their largest financial asset, and how confident they are that the people running this place know what they're doing. That's not a small thing.
+Welcome — and thank you for stepping forward to serve. You've taken on a role that affects the daily lives of everyone who lives at Redwood Acres and helps to protect what for many members is the single largest investment they will ever make. The decisions you'll help make over the next year or two will affect what your neighbors see when they walk out their front door, how secure they feel about their largest financial asset, and how confident they are that the people running this place know what they're doing. That's not a small thing.
 
 You'll learn a lot, too. Most directors are surprised by how much. Over the course of a term you'll pick up working skills in running a small business, reading financial statements, planning and overseeing construction and maintenance projects, negotiating, mediating disputes, and dealing constructively with City of Mountain View officials — and now and then with neighboring associations. None of this requires that you arrive an expert. It does require that you be willing to learn, and we will help.
 
@@ -1390,7 +1377,7 @@ The AC evaluates applications against published architectural standards (in the 
 - **Documented** — the decision and its rationale recorded in writing.
 - **Timely** — issued within the period our governing documents and applicable law require.
 
-California Civil Code §4765(a)(1) requires Redwood Acres to adopt an architectural review procedure that is **expeditious**. The statute does not set a specific universal deadline; the timeframe must be defined in Redwood Acres's adopted procedure and must be reasonable given the nature of the request.
+California Civil Code §4765(a)(1) requires we adopt an architectural review procedure that is **expeditious**. The statute does not set a specific universal deadline; the timeframe must be defined in our adopted procedure, derived from our governing documents, and must be reasonable given the nature of the request.
 
 If the adopted procedure (or CC&Rs) provides that an application is deemed approved when the deciding body does not act within the stated period, that consequence applies. If no such consequence is stated, an unreasonable delay may nonetheless support a member's claim that the procedure was not "fair, reasonable, and expeditious" as required by §4765.
 

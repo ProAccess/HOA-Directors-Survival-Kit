@@ -293,19 +293,34 @@ function buildContentInventory(string $jKey, string $suffix): array
         'system:global/default'                        => $sBase . '/global/default',
     ];
 
+    $variant = $suffix === '.section.md' ? 'full' : 'brief';
     $inventory = [];
     foreach ($categories as $cat => $catData) {
         $keys = array_keys($catData['topic_keys'] ?? []);
         foreach ($keys as $sub) {
             $topicKey = $cat . '/' . $sub;
-            $filename = $sub . $suffix;
+            $canonicalFilename = $sub . '_' . $variant . '.md';
+            $legacyFilename = $sub . ($variant === 'full' ? '_legacy_section.md' : '_legacy_snippet.md');
+            $legacyCompatFilename = $sub . $suffix;
             $found    = null;
             $tier     = null;
             foreach ($chain as $tierLabel => $dir) {
                 if (!$dir) continue;
-                $candidate = $dir . '/' . $cat . '/' . $filename;
-                if (file_exists($candidate)) {
-                    $found = $candidate;
+                $canonicalCandidate = $dir . '/' . $cat . '/' . $canonicalFilename;
+                if (file_exists($canonicalCandidate)) {
+                    $found = $canonicalCandidate;
+                    $tier  = $tierLabel;
+                    break;
+                }
+                $legacyCandidate = $dir . '/' . $cat . '/' . $legacyFilename;
+                if (file_exists($legacyCandidate)) {
+                    $found = $legacyCandidate;
+                    $tier  = $tierLabel;
+                    break;
+                }
+                $legacyCompatCandidate = $dir . '/' . $cat . '/' . $legacyCompatFilename;
+                if (file_exists($legacyCompatCandidate)) {
+                    $found = $legacyCompatCandidate;
                     $tier  = $tierLabel;
                     break;
                 }
@@ -318,11 +333,61 @@ function buildContentInventory(string $jKey, string $suffix): array
                 'found'       => $found !== null,
                 'tier'        => $tier,          // e.g. "author:us/ca" or "system:global/default"
                 'full_path'   => $found,         // absolute path on server (not sent to client)
-                'has_author'  => file_exists($aBase . '/' . $jKey . '/' . $cat . '/' . $filename),
+                'has_author'  => (
+                    file_exists($aBase . '/' . $jKey . '/' . $cat . '/' . $canonicalFilename)
+                    || file_exists($aBase . '/' . $jKey . '/' . $cat . '/' . $legacyFilename)
+                    || file_exists($aBase . '/' . $jKey . '/' . $cat . '/' . $legacyCompatFilename)
+                ),
             ];
         }
     }
     return $inventory;
+}
+
+function legalVariantFromType(string $type): string
+{
+    return $type === 'section' ? 'full' : 'brief';
+}
+
+function legalCanonicalFilename(string $sub, string $type): string
+{
+    return $sub . '_' . legalVariantFromType($type) . '.md';
+}
+
+function legalLegacySuffix(string $type): string
+{
+    return $type === 'section' ? '_legacy_section.md' : '_legacy_snippet.md';
+}
+
+function resolveLegalFilePath(string $base, string $jKey, string $topicKey, string $type): array
+{
+    $parts = explode('/', $topicKey);
+    if (count($parts) !== 2) {
+        return ['error' => 'Invalid topic_key format.'];
+    }
+
+    [$cat, $sub] = $parts;
+
+    $canonicalRel = 'jurisdictions/' . $jKey . '/' . $cat . '/' . legalCanonicalFilename($sub, $type);
+    $canonicalFull = safePath($base, $canonicalRel);
+    if ($canonicalFull !== false && file_exists($canonicalFull)) {
+        return ['full' => $canonicalFull, 'rel' => $canonicalRel, 'cat' => $cat, 'sub' => $sub, 'isCanonical' => true];
+    }
+
+    $legacyRel = 'jurisdictions/' . $jKey . '/' . $cat . '/' . $sub . legalLegacySuffix($type);
+    $legacyFull = safePath($base, $legacyRel);
+    if ($legacyFull !== false && file_exists($legacyFull)) {
+        return ['full' => $legacyFull, 'rel' => $legacyRel, 'cat' => $cat, 'sub' => $sub, 'isCanonical' => false];
+    }
+
+    // Backward compatibility: original legacy suffixes.
+    $legacyCompatRel = 'jurisdictions/' . $jKey . '/' . $cat . '/' . $sub . ($type === 'section' ? '.section.md' : '.snippet.md');
+    $legacyCompatFull = safePath($base, $legacyCompatRel);
+    if ($legacyCompatFull !== false && file_exists($legacyCompatFull)) {
+        return ['full' => $legacyCompatFull, 'rel' => $legacyCompatRel, 'cat' => $cat, 'sub' => $sub, 'isCanonical' => false];
+    }
+
+    return ['full' => null, 'rel' => $canonicalRel, 'cat' => $cat, 'sub' => $sub, 'isCanonical' => true];
 }
 
 /** Return template roots to scan for legalSnippet/legalSection usage. */
@@ -346,12 +411,13 @@ function dependencyTemplateRoots(): array
     return $roots;
 }
 
-/** Parse legalSnippet/legalSection references from a markdown-like file. */
+/** Parse legalSnippet/legalSection/legalContent references from a markdown-like file. */
 function parseLegalReferences(string $content): array
 {
     $refs = [];
     $lines = preg_split('/\r\n|\n|\r/', $content);
     foreach ($lines as $idx => $line) {
+        // Legacy forms: {legalSnippet("topic")} and {legalSection("topic")}
         if (preg_match_all('/\{legal(Snippet|Section)\("([^"]+)"\)\}/', $line, $m, PREG_SET_ORDER)) {
             foreach ($m as $hit) {
                 $refs[] = [
@@ -361,11 +427,29 @@ function parseLegalReferences(string $content): array
                 ];
             }
         }
+
+        // Canonical form: {legalContent("topic_key_brief", "brief", "fallback")}
+        if (preg_match_all('/\{legalContent\("([^"]+)"(?:\s*,\s*"([^"]+)")?(?:\s*,\s*"([^"]+)")?\)\}/', $line, $m2, PREG_SET_ORDER)) {
+            foreach ($m2 as $hit) {
+                $topic = (string)($hit[1] ?? '');
+                $variant = strtolower((string)($hit[2] ?? ''));
+                if ($variant !== 'brief' && $variant !== 'full') {
+                    $variant = preg_match('/_full$/', $topic) ? 'full' : 'brief';
+                }
+                $refs[] = [
+                    // Keep legacy kind labels for compatibility with existing reporting fields.
+                    'kind' => $variant === 'full' ? 'section' : 'snippet',
+                    'topic_key' => $topic,
+                    'line' => $idx + 1,
+                    'variant' => $variant,
+                ];
+            }
+        }
     }
     return $refs;
 }
 
-/** Parse legalSnippet/legalSection references from a single line of template text. */
+/** Parse legalSnippet/legalSection/legalContent references from a single line of template text. */
 function parseLegalReferencesFromLine(string $line, string $topicKeyFilter = ''): array
 {
     $refs = [];
@@ -382,6 +466,27 @@ function parseLegalReferencesFromLine(string $line, string $topicKeyFilter = '')
             ];
         }
     }
+
+    if (preg_match_all('/\{legalContent\("([^"]+)"(?:\s*,\s*"([^"]+)")?(?:\s*,\s*"([^"]+)")?\)\}/', $line, $m2, PREG_SET_ORDER)) {
+        foreach ($m2 as $hit) {
+            $hitTopic = (string)($hit[1] ?? '');
+            if ($topicKeyFilter !== '' && $hitTopic !== $topicKeyFilter) {
+                continue;
+            }
+            $variant = strtolower((string)($hit[2] ?? ''));
+            if ($variant !== 'brief' && $variant !== 'full') {
+                $variant = preg_match('/_full$/', $hitTopic) ? 'full' : 'brief';
+            }
+            $refs[] = [
+                // Keep legacy kind labels for compatibility with existing reporting fields.
+                'kind' => $variant === 'full' ? 'section' : 'snippet',
+                'topic_key' => $hitTopic,
+                'expression' => (string)($hit[0] ?? ''),
+                'variant' => $variant,
+            ];
+        }
+    }
+
     return $refs;
 }
 
@@ -641,25 +746,85 @@ function getDependencyScopeRoot(string $scope): string
 function getTemplateReferencePreview(string $scope, string $relPath, int $line, string $topicKey = '', int $radius = 8): array
 {
     $scope = ($scope === 'system') ? 'system' : 'author';
-    $root = getDependencyScopeRoot($scope);
-    if ($root === '' || !is_dir($root)) {
-        return ['error' => 'Template scope is not available.'];
-    }
 
     $cleanRel = ltrim(str_replace('..', '', str_replace('\\', '/', $relPath)), '/');
+
+    // Tolerate document_id-shaped input like "author:path/to/file.md".
+    if (preg_match('/^(author|system):(.*)$/i', $cleanRel, $m)) {
+        $cleanRel = ltrim((string)($m[2] ?? ''), '/');
+    }
+
+    // Tolerate callers that include "templates/" prefix.
+    if (str_starts_with($cleanRel, 'templates/')) {
+        $cleanRel = ltrim(substr($cleanRel, strlen('templates/')), '/');
+    }
+
     if ($cleanRel === '') {
         return ['error' => 'Invalid template path.'];
     }
 
     $ext = strtolower(pathinfo($cleanRel, PATHINFO_EXTENSION));
     if (!in_array($ext, ['md', 'rmd'], true)) {
+        error_log('legal_maint preview rejected non-markdown path: ' . $cleanRel);
         return ['error' => 'Only markdown templates can be previewed.'];
     }
 
-    $candidate = $root . '/' . $cleanRel;
-    $realRoot = realpath($root);
-    $realPath = realpath($candidate);
-    if ($realRoot === false || $realPath === false || strpos($realPath, $realRoot) !== 0 || !is_file($realPath)) {
+    // Resolve requested scope first, then alternate scope, then all known
+    // template roots. This avoids stale link/session-root mismatches while
+    // preserving strict path containment checks.
+    $realPath = false;
+    $resolvedScope = $scope;
+
+    $candidateRoots = [];
+    $seenRoots = [];
+
+    $appendRoot = static function (string $rootPath, string $rootScope) use (&$candidateRoots, &$seenRoots): void {
+        $realRoot = realpath($rootPath);
+        if ($realRoot === false || !is_dir($realRoot)) {
+            return;
+        }
+        if (isset($seenRoots[$realRoot])) {
+            return;
+        }
+        $seenRoots[$realRoot] = true;
+        $candidateRoots[] = ['scope' => $rootScope, 'root' => $realRoot];
+    };
+
+    $primaryRoot = getDependencyScopeRoot($scope);
+    if ($primaryRoot !== '') {
+        $appendRoot($primaryRoot, $scope);
+    }
+
+    $altScope = $scope === 'author' ? 'system' : 'author';
+    $altRoot = getDependencyScopeRoot($altScope);
+    if ($altRoot !== '') {
+        $appendRoot($altRoot, $altScope);
+    }
+
+    // Session-independent discovery for robustness in admin flows.
+    foreach (glob(__DIR__ . '/../authorfiles/*/templates', GLOB_ONLYDIR) ?: [] as $root) {
+        $appendRoot($root, 'author');
+    }
+    foreach (glob(__DIR__ . '/../publications/authors/*/templates', GLOB_ONLYDIR) ?: [] as $root) {
+        $appendRoot($root, 'system');
+    }
+
+    foreach ($candidateRoots as $entry) {
+        $root = (string)($entry['root'] ?? '');
+        if ($root === '') {
+            continue;
+        }
+        $candidate = $root . '/' . $cleanRel;
+        $candidateRealPath = realpath($candidate);
+        if ($candidateRealPath !== false && strpos($candidateRealPath, $root) === 0 && is_file($candidateRealPath)) {
+            $realPath = $candidateRealPath;
+            $resolvedScope = (string)($entry['scope'] ?? $scope);
+            break;
+        }
+    }
+
+    if ($realPath === false) {
+        error_log('legal_maint preview file not found: scope=' . $scope . ', relPath=' . $relPath . ', normalized=' . $cleanRel);
         return ['error' => 'Template file not found.'];
     }
 
@@ -681,7 +846,10 @@ function getTemplateReferencePreview(string $scope, string $relPath, int $line, 
         $isTarget = ($n === $line);
         $hasTopicRef = false;
         if ($topicKey !== '') {
-            $hasTopicRef = (bool)preg_match('/\{legal(Snippet|Section)\("' . preg_quote($topicKey, '/') . '"\)\}/', $text);
+            $hasTopicRef = (bool)preg_match(
+                '/\{(?:legal(?:Snippet|Section)\("' . preg_quote($topicKey, '/') . '"\)|legalContent\("' . preg_quote($topicKey, '/') . '"(?:\s*,\s*"[^"]+")?(?:\s*,\s*"[^"]+")?\))\}/',
+                $text
+            );
         }
         $lines[] = [
             'line' => $n,
@@ -695,7 +863,7 @@ function getTemplateReferencePreview(string $scope, string $relPath, int $line, 
 
     return [
         'ok' => true,
-        'scope' => $scope,
+        'scope' => $resolvedScope,
         'path' => str_replace('\\', '/', $cleanRel),
         'topic_key' => $topicKey,
         'line' => $line,
@@ -889,7 +1057,12 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
             continue;
         }
 
-        $type = str_ends_with((string)$item['full_path'], '.section.md') ? 'section' : 'snippet';
+        $fullPath = (string)$item['full_path'];
+        $type = (
+            str_ends_with($fullPath, '.section.md')
+            || str_ends_with($fullPath, '_legacy_section.md')
+            || str_ends_with($fullPath, '_full.md')
+        ) ? 'section' : 'snippet';
         $previousText = @file_get_contents($item['full_path']);
         if ($previousText === false) $previousText = '';
         $item['type'] = $type;
@@ -1306,8 +1479,8 @@ switch ($action) {
                     continue;
                 }
                 [$cat, $sub] = $parts;
-                $suffix = $type === 'section' ? '.section.md' : '.snippet.md';
-                $rel    = 'jurisdictions/' . $jKey . '/' . $cat . '/' . $sub . $suffix;
+                $resolvedType = $type === 'section' ? 'section' : 'snippet';
+                $rel    = 'jurisdictions/' . $jKey . '/' . $cat . '/' . legalCanonicalFilename($sub, $resolvedType);
                 $full   = safePath($base, $rel);
 
                 if ($full === false) {
@@ -1525,7 +1698,7 @@ switch ($action) {
             requireLegalMaint();
             $jKey    = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $topicKey = $params['topic_key'] ?? '';       // e.g. fiduciary/standard_of_care
-            $suffix  = ($params['type'] ?? 'snippet') === 'section' ? '.section.md' : '.snippet.md';
+            $type    = ($params['type'] ?? 'snippet') === 'section' ? 'section' : 'snippet';
             $layer   = ($params['layer'] ?? 'author') === 'system' ? 'system' : 'author';
 
             if ($layer === 'system' && empty($_SESSION['enable_system_legal_maint']) && empty($_SESSION['enable_legal_maint'])) {
@@ -1533,16 +1706,21 @@ switch ($action) {
             }
 
             $base  = $layer === 'system' ? systemBase() : authorBase();
-            $parts = explode('/', $topicKey);
-            if (count($parts) !== 2) jsonExit(['error' => 'Invalid topic_key format.'], 400);
-            [$cat, $sub] = $parts;
-            $rel   = 'jurisdictions/' . $jKey . '/' . $cat . '/' . $sub . $suffix;
-            $full  = safePath($base, $rel);
+            $resolved = resolveLegalFilePath($base, $jKey, $topicKey, $type);
+            if (!empty($resolved['error'])) {
+                jsonExit(['error' => $resolved['error']], 400);
+            }
 
-            if ($full === false || !file_exists($full)) {
+            $full = $resolved['full'];
+            if ($full === null) {
                 jsonExit(['content' => '', 'exists' => false]);
             }
-            jsonExit(['content' => file_get_contents($full), 'exists' => true, 'layer' => $layer]);
+            jsonExit([
+                'content' => file_get_contents($full),
+                'exists' => true,
+                'layer' => $layer,
+                'isCanonical' => (bool)($resolved['isCanonical'] ?? false),
+            ]);
         }
 
     case 'getRulesJson': {
@@ -1558,7 +1736,7 @@ switch ($action) {
             requireLegalMaint();
             $jKey     = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $topicKey = $params['topic_key'] ?? '';
-            $suffix   = ($params['type'] ?? 'snippet') === 'section' ? '.section.md' : '.snippet.md';
+            $type     = ($params['type'] ?? 'snippet') === 'section' ? 'section' : 'snippet';
             $layer    = ($params['layer'] ?? 'author') === 'system' ? 'system' : 'author';
             $content  = $params['content'] ?? '';
 
@@ -1572,7 +1750,7 @@ switch ($action) {
             $base  = $layer === 'system' ? systemBase() : authorBase();
             $dir   = $base . '/jurisdictions/' . $jKey . '/' . $cat;
             if (!is_dir($dir)) mkdir($dir, 0775, true);
-            $rel   = 'jurisdictions/' . $jKey . '/' . $cat . '/' . $sub . $suffix;
+            $rel   = 'jurisdictions/' . $jKey . '/' . $cat . '/' . legalCanonicalFilename($sub, $type);
             $full  = safePath($base, $rel);
             if ($full === false) jsonExit(['error' => 'Invalid path.'], 400);
 
@@ -1586,19 +1764,18 @@ switch ($action) {
             requireLegalMaint();
             $jKey     = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $topicKey = $params['topic_key'] ?? '';
-            $suffix   = ($params['type'] ?? 'snippet') === 'section' ? '.section.md' : '.snippet.md';
+            $type     = ($params['type'] ?? 'snippet') === 'section' ? 'section' : 'snippet';
             $layer    = ($params['layer'] ?? 'author') === 'system' ? 'system' : 'author';
 
             if ($layer === 'system') requireSystemLegalMaint();
 
-            $parts = explode('/', $topicKey);
-            if (count($parts) !== 2) jsonExit(['error' => 'Invalid topic_key format.'], 400);
-            [$cat, $sub] = $parts;
-
             $base = $layer === 'system' ? systemBase() : authorBase();
-            $rel  = 'jurisdictions/' . $jKey . '/' . $cat . '/' . $sub . $suffix;
-            $full = safePath($base, $rel);
-            if ($full === false || !file_exists($full)) jsonExit(['error' => 'File not found.'], 404);
+            $resolved = resolveLegalFilePath($base, $jKey, $topicKey, $type);
+            if (!empty($resolved['error'])) {
+                jsonExit(['error' => $resolved['error']], 400);
+            }
+            $full = $resolved['full'];
+            if ($full === null || !file_exists($full)) jsonExit(['error' => 'File not found.'], 404);
 
             unlink($full);
             jsonExit(['ok' => true]);
@@ -1707,13 +1884,20 @@ switch ($action) {
             $diskKeys = [];
             foreach ([$sBase, $aBase] as $base) {
                 if (!is_dir($base)) continue;
-                foreach (glob($base . '/*/*/*.{snippet,section}.md', GLOB_BRACE) as $file) {
+                $candidates = array_merge(
+                    glob($base . '/*/*/*.{snippet,section}.md', GLOB_BRACE) ?: [],
+                    glob($base . '/*/*/*_legacy_snippet.md') ?: [],
+                    glob($base . '/*/*/*_legacy_section.md') ?: [],
+                    glob($base . '/*/*/*_brief.md') ?: [],
+                    glob($base . '/*/*/*_full.md') ?: []
+                );
+                foreach ($candidates as $file) {
                     $rel   = str_replace($base . '/', '', $file);
                     // rel = jurisdiction/cat/sub.snippet.md  or country/region/cat/sub.section.md
                     $parts = explode('/', $rel);
                     if (count($parts) >= 4) {
                         $cat = $parts[count($parts) - 2];
-                        $sub = preg_replace('/\.(snippet|section)\.md$/', '', $parts[count($parts) - 1]);
+                        $sub = preg_replace('/(\.(snippet|section)\.md|_(legacy_snippet|legacy_section|brief|full)\.md)$/', '', $parts[count($parts) - 1]);
                         $k   = $cat . '/' . $sub;
                         if (!in_array($k, $diskKeys)) $diskKeys[] = $k;
                     }
@@ -1780,7 +1964,14 @@ switch ($action) {
             if ($seedFrom) {
                 $sBase = systemBase() . '/jurisdictions/' . $seedFrom;
                 if (is_dir($sBase)) {
-                    foreach (glob($sBase . '/*/*.{snippet,section}.md', GLOB_BRACE) as $src) {
+                    $seedFiles = array_merge(
+                        glob($sBase . '/*/*.{snippet,section}.md', GLOB_BRACE) ?: [],
+                        glob($sBase . '/*/*_legacy_snippet.md') ?: [],
+                        glob($sBase . '/*/*_legacy_section.md') ?: [],
+                        glob($sBase . '/*/*_brief.md') ?: [],
+                        glob($sBase . '/*/*_full.md') ?: []
+                    );
+                    foreach ($seedFiles as $src) {
                         $rel = str_replace($sBase . '/', '', $src);
                         $dst = $dir . '/' . $rel;
                         if (!is_dir(dirname($dst))) mkdir(dirname($dst), 0775, true);

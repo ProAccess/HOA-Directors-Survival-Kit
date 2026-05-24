@@ -53,6 +53,40 @@ class LegalPackageResolver
     // -------------------------------------------------------------------------
 
     /**
+     * Resolve legal content using canonical brief/full variants.
+     *
+     * Canonical key style:
+     *   category/topic_key_brief
+     *   category/topic_key_full
+     *
+     * Canonical file style:
+     *   category/topic_key_brief.md
+     *   category/topic_key_full.md
+     *
+     * Transitional fallback file style:
+     *   category/topic_key.snippet.md
+     *   category/topic_key.section.md
+     */
+    public function content(string $topicKey, string $jKey, string $variant = 'brief', string $fallbackKey = ''): string
+    {
+        [$baseTopic, $effectiveVariant] = $this->parseTopicVariant($topicKey, $variant);
+        if ($effectiveVariant === null) {
+            $effectiveVariant = $this->normalizeVariant($variant);
+        }
+        [$content] = $this->resolveVariant($baseTopic, $effectiveVariant, $jKey);
+
+        if ($content === null && $fallbackKey !== '') {
+            [$fallbackBaseTopic, $fallbackVariant] = $this->parseTopicVariant($fallbackKey, $effectiveVariant);
+            if ($fallbackVariant === null) {
+                $fallbackVariant = $effectiveVariant;
+            }
+            [$content] = $this->resolveVariant($fallbackBaseTopic, $fallbackVariant, $jKey);
+        }
+
+        return $content ?? '';
+    }
+
+    /**
      * Resolve and return a snippet (Class A) for the given topic key.
      *
      * @param string $topicKey     e.g. "open_meeting/notice_requirement"
@@ -62,11 +96,7 @@ class LegalPackageResolver
      */
     public function snippet(string $topicKey, string $jKey, string $fallbackKey = ''): string
     {
-        [$content] = $this->resolve($topicKey, '.snippet.md', $jKey);
-        if ($content === null && $fallbackKey !== '') {
-            [$content] = $this->resolve($fallbackKey, '.snippet.md', $jKey);
-        }
-        return $content ?? '';
+        return $this->content($topicKey, $jKey, 'brief', $fallbackKey);
     }
 
     /**
@@ -79,11 +109,7 @@ class LegalPackageResolver
      */
     public function section(string $topicKey, string $jKey, string $fallbackKey = ''): string
     {
-        [$content] = $this->resolve($topicKey, '.section.md', $jKey);
-        if ($content === null && $fallbackKey !== '') {
-            [$content] = $this->resolve($fallbackKey, '.section.md', $jKey);
-        }
-        return $content ?? '';
+        return $this->content($topicKey, $jKey, 'full', $fallbackKey);
     }
 
     /**
@@ -95,10 +121,17 @@ class LegalPackageResolver
      */
     public function exists(string $topicKey, string $jKey): bool
     {
-        [$c] = $this->resolve($topicKey, '.snippet.md', $jKey);
-        if ($c !== null) return true;
-        [$c] = $this->resolve($topicKey, '.section.md', $jKey);
-        return $c !== null;
+        [$baseTopic, $detectedVariant] = $this->parseTopicVariant($topicKey, 'brief');
+
+        if ($detectedVariant !== null) {
+            [, $path] = $this->resolveVariant($baseTopic, $detectedVariant, $jKey);
+            return $path !== null;
+        }
+
+        [, $briefPath] = $this->resolveVariant($baseTopic, 'brief', $jKey);
+        if ($briefPath !== null) return true;
+        [, $fullPath] = $this->resolveVariant($baseTopic, 'full', $jKey);
+        return $fullPath !== null;
     }
 
     /**
@@ -113,15 +146,12 @@ class LegalPackageResolver
     {
         $fallbacks = $this->fallbackChain($jKey);
         $layers    = [$this->authorLayerBase, $this->systemLayerBase];
+        [$baseTopic, $detectedVariant] = $this->parseTopicVariant($topicKey, 'brief');
 
         foreach ($layers as $base) {
             foreach ($fallbacks as $fKey) {
                 $dir = $base . '/jurisdictions/' . $fKey . '/';
-                $cat = dirname($topicKey);
-                $sub = basename($topicKey);
-                $snippetPath = $dir . $cat . '/' . $sub . '.snippet.md';
-                $sectionPath = $dir . $cat . '/' . $sub . '.section.md';
-                if (file_exists($snippetPath) || file_exists($sectionPath)) {
+                if ($this->topicExistsAtTier($dir, $baseTopic, $detectedVariant)) {
                     $rulesPath = $dir . 'rules.json';
                     if (file_exists($rulesPath)) {
                         $rules = json_decode(file_get_contents($rulesPath), true) ?? [];
@@ -211,6 +241,15 @@ class LegalPackageResolver
      */
     private function resolve(string $topicKey, string $suffix, string $jKey): array
     {
+        return $this->resolveAny($topicKey, [$suffix], $jKey);
+    }
+
+    /**
+     * Search both tiers, all fallbacks, for a specific topic and candidate suffixes.
+     * Returns [content, resolvedPath] or [null, null] if not found anywhere.
+     */
+    private function resolveAny(string $topicKey, array $suffixes, string $jKey): array
+    {
         // Sanitize topic key - prevent directory traversal
         $topicKey = $this->sanitizeTopicKey($topicKey);
         if ($topicKey === '') {
@@ -222,16 +261,101 @@ class LegalPackageResolver
 
         foreach ($layers as $base) {
             foreach ($fallbacks as $fKey) {
-                $path = $base . '/jurisdictions/' . $fKey . '/' . $topicKey . $suffix;
-                if (file_exists($path) && is_readable($path)) {
-                    $content = file_get_contents($path);
-                    error_log("⚖️ LegalPackage: resolved '$topicKey$suffix' from: $path");
-                    return [$content !== false ? $content : '', $path];
+                foreach ($suffixes as $suffix) {
+                    $path = $base . '/jurisdictions/' . $fKey . '/' . $topicKey . $suffix;
+                    if (file_exists($path) && is_readable($path)) {
+                        $content = file_get_contents($path);
+                        error_log("⚖️ LegalPackage: resolved '$topicKey$suffix' from: $path");
+                        return [$content !== false ? $content : '', $path];
+                    }
                 }
             }
         }
-        error_log("⚖️ LegalPackage: '$topicKey$suffix' not found for jurisdiction '$jKey'");
+        error_log("⚖️ LegalPackage: '$topicKey' not found for jurisdiction '$jKey'");
         return [null, null];
+    }
+
+    /**
+     * Resolve a canonical variant first, then legacy suffix fallback.
+     */
+    private function resolveVariant(string $baseTopic, string $variant, string $jKey): array
+    {
+        $variant = $this->normalizeVariant($variant);
+
+        // Canonical: category/topic_key_brief.md or category/topic_key_full.md
+        [$content, $path] = $this->resolveAny($baseTopic . '_' . $variant, ['.md'], $jKey);
+        if ($path !== null) {
+            return [$content, $path];
+        }
+
+        // Transitional fallback: explicitly renamed legacy files first,
+        // then original legacy suffixes for backward compatibility.
+        $legacySuffixes = $variant === 'full'
+            ? ['_legacy_section.md', '.section.md']
+            : ['_legacy_snippet.md', '.snippet.md'];
+        return $this->resolveAny($baseTopic, $legacySuffixes, $jKey);
+    }
+
+    /**
+     * Parse an optional _brief/_full variant from topic key.
+     * Returns [baseTopicKey, detectedVariantOrNull].
+     */
+    private function parseTopicVariant(string $topicKey, string $defaultVariant = 'brief'): array
+    {
+        $cleanTopic = $this->sanitizeTopicKey($topicKey);
+        if ($cleanTopic === '') {
+            return ['', $this->normalizeVariant($defaultVariant)];
+        }
+
+        $parts = explode('/', $cleanTopic);
+        $last = end($parts);
+
+        if (preg_match('/^(.*)_(brief|full)$/', (string)$last, $m)) {
+            $parts[count($parts) - 1] = $m[1];
+            return [implode('/', $parts), $this->normalizeVariant($m[2])];
+        }
+
+        return [$cleanTopic, null];
+    }
+
+    private function normalizeVariant(string $variant): string
+    {
+        return strtolower(trim($variant)) === 'full' ? 'full' : 'brief';
+    }
+
+    private function topicExistsAtTier(string $dir, string $baseTopic, ?string $detectedVariant): bool
+    {
+        if ($detectedVariant !== null) {
+            $variant = $this->normalizeVariant($detectedVariant);
+            $canonicalPath = $dir . $baseTopic . '_' . $variant . '.md';
+            if (file_exists($canonicalPath)) {
+                return true;
+            }
+            $legacyPaths = $variant === 'full'
+                ? [$dir . $baseTopic . '_legacy_section.md', $dir . $baseTopic . '.section.md']
+                : [$dir . $baseTopic . '_legacy_snippet.md', $dir . $baseTopic . '.snippet.md'];
+            foreach ($legacyPaths as $legacyPath) {
+                if (file_exists($legacyPath)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        $paths = [
+            $dir . $baseTopic . '_brief.md',
+            $dir . $baseTopic . '_full.md',
+            $dir . $baseTopic . '_legacy_snippet.md',
+            $dir . $baseTopic . '_legacy_section.md',
+            $dir . $baseTopic . '.snippet.md',
+            $dir . $baseTopic . '.section.md',
+        ];
+        foreach ($paths as $path) {
+            if (file_exists($path)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

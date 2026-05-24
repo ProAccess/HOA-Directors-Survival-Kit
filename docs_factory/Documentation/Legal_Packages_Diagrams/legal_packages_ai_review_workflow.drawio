@@ -1,17 +1,17 @@
 <mxfile host="Electron">
   <diagram id="bjDcQwAmVFl5BQk1CaDu" name="Page-1">
-    <mxGraphModel dx="820" dy="619" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="1">
+    <mxGraphModel dx="1184" dy="928" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="1">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=16;" value="&lt;b&gt;Legal Packages AI Review Workflow&lt;/b&gt;&lt;br&gt;&lt;font color=&#39;#555555&#39;&gt;Sources &amp; Review tab, verification pipeline, cache, and audit trail&lt;/font&gt;" vertex="1">
-          <mxGeometry height="50" width="1000" x="145" y="20" as="geometry" />
+          <mxGeometry height="50" width="1150" x="70" y="20" as="geometry" />
         </mxCell>
         <mxCell id="ui" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;arcSize=12;" value="🖥️ &lt;b&gt;admin_legal_packages.php&lt;/b&gt;&lt;br&gt;Sources &amp; Review tab&lt;br&gt;Verify All / Verify Source buttons" vertex="1">
           <mxGeometry height="90" width="220" x="70" y="122.5" as="geometry" />
         </mxCell>
-        <mxCell id="ajax" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;arcSize=12;" value="⚙️ &lt;b&gt;legal_maint.php&lt;/b&gt;&lt;br&gt;AJAX endpoint&lt;br&gt;getAIPhase0Status&lt;br&gt;testAIPhase0Connection&lt;br&gt;run source checks" vertex="1">
-          <mxGeometry height="110" width="230" x="360" y="112.5" as="geometry" />
+        <mxCell id="ajax" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;arcSize=12;" value="⚙️ &lt;b&gt;legal_maint.php&lt;/b&gt;&lt;br&gt;AJAX endpoint&lt;br&gt;getAIPhase0Status&lt;br&gt;testAIPhase0Connection&lt;br&gt;runSourceValidityCheck / getCheckResults" vertex="1">
+          <mxGeometry height="110" width="250" x="350" y="112.5" as="geometry" />
         </mxCell>
         <mxCell id="state" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;arcSize=12;" value="📋 &lt;b&gt;In-page state&lt;/b&gt;&lt;br&gt;_srcAccordionState[jKey]&lt;br&gt;checkRunning flags&lt;br&gt;active source accordion state" vertex="1">
           <mxGeometry height="90" width="220" x="70" y="310" as="geometry" />
@@ -22,7 +22,7 @@
         <mxCell id="anthropic" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;arcSize=12;" value="🤖 &lt;b&gt;AnthropicClient&lt;/b&gt;&lt;br&gt;Claude review&lt;br&gt;source validity&lt;br&gt;source↔content alignment" vertex="1">
           <mxGeometry height="95" width="220" x="680" y="120" as="geometry" />
         </mxCell>
-        <mxCell id="fetch" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;arcSize=12;" value="🌐 &lt;b&gt;Remote sources&lt;/b&gt;&lt;br&gt;URL fetch / citation checks&lt;br&gt;HTTP liveness&lt;br&gt;content hash / drift checks" vertex="1">
+        <mxCell id="fetch" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b0e3e6;strokeColor=#0e8088;arcSize=12;" value="🌐 &lt;b&gt;Remote sources&lt;/b&gt;&lt;br&gt;URL fetch / citation checks&lt;br&gt;HTTP liveness&lt;br&gt;content hash / drift checks" vertex="1">
           <mxGeometry height="95" width="230" x="990" y="120" as="geometry" />
         </mxCell>
         <mxCell id="cache" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;" value="🗄️ &lt;b&gt;gendocs/legal_packages/cache/&lt;/b&gt;&lt;br&gt;ai_checks/*.json&lt;br&gt;cached verdicts&lt;br&gt;content hashes / timestamps" vertex="1">
@@ -52,8 +52,10 @@
         <mxCell id="e4" edge="1" parent="1" source="ajax" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#9673a6;strokeWidth=2;fontSize=10;" target="anthropic" value="invoke model">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e5" edge="1" parent="1" source="anthropic" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#666666;strokeWidth=2;fontSize=10;" target="fetch" value="fetch evidence">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="e5" edge="1" parent="1" source="fetch" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#9673a6;strokeWidth=2;fontSize=10;fillColor=#e1d5e7;" target="anthropic" value="fetch evidence">
+          <mxGeometry relative="1" x="-0.1111" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="e6" edge="1" parent="1" source="anthropic" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#d6b656;strokeWidth=2;fontSize=10;" target="cache" value="persist verdicts">
           <mxGeometry relative="1" as="geometry" />
@@ -68,13 +70,17 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="e8" edge="1" parent="1" source="cache" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#82b366;strokeWidth=2;fontSize=10;" target="results" value="render">
-          <mxGeometry relative="1" as="geometry" />
+          <mxGeometry relative="1" x="-0.5" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="e9" edge="1" parent="1" source="audit" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#82b366;strokeWidth=2;fontSize=10;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="results" value="render">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e10" edge="1" parent="1" source="results" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6c8ebf;strokeWidth=2;fontSize=10;" target="apply" value="manual changes">
-          <mxGeometry relative="1" as="geometry" />
+          <mxGeometry relative="1" x="-0.5" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>

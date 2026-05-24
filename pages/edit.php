@@ -24542,36 +24542,36 @@ You can test various expressions:
 
             <!-- Tabs -->
             <div id="legalPkgTabs">
-                <button class="lpkg-tab active" onclick="switchLegalTab('snippets',this)">Snippets</button>
-                <button class="lpkg-tab" onclick="switchLegalTab('sections',this)">Sections</button>
+                <button class="lpkg-tab active" onclick="switchLegalTab('snippets',this)">Brief</button>
+                <button class="lpkg-tab" onclick="switchLegalTab('sections',this)">Full</button>
                 <button class="lpkg-tab" onclick="switchLegalTab('ai_zones',this)">AI Zones</button>
                 <button class="lpkg-tab" onclick="switchLegalTab('tools',this)">Tools</button>
             </div>
 
-            <!-- "+ New" action bar — shown only on Snippets/Sections tabs -->
+            <!-- "+ New" action bar — shown only on Brief/Full tabs -->
             <div id="lpkg-new-bar" style="padding:5px 10px;border-bottom:1px solid #e0e0e0;background:#f8f9fa;display:flex;gap:8px">
                 <button id="lpkg-new-snippet-btn" class="btn btn-sm btn-outline-success" onclick="lpkgCreateNew('snippet')">
-                    + New snippet for this jurisdiction
+                    + New brief for this jurisdiction
                 </button>
                 <button id="lpkg-new-section-btn" class="btn btn-sm btn-outline-success" style="display:none" onclick="lpkgCreateNew('section')">
-                    + New section for this jurisdiction
+                    + New full for this jurisdiction
                 </button>
             </div>
 
             <!-- Tab content area -->
             <div id="legalPkgBody">
 
-                <!-- ── SNIPPETS TAB ────────────────────────────────────── -->
+                <!-- ── BRIEF TAB ────────────────────────────────────── -->
                 <div id="lpkg-tab-snippets" class="lpkg-tabpane">
                     <div id="lpkg-snippets-list">
-                        <div class="lpkg-loading">Loading snippets…</div>
+                        <div class="lpkg-loading">Loading brief items…</div>
                     </div>
                 </div>
 
-                <!-- ── SECTIONS TAB ────────────────────────────────────── -->
+                <!-- ── FULL TAB ────────────────────────────────────── -->
                 <div id="lpkg-tab-sections" class="lpkg-tabpane" style="display:none">
                     <div id="lpkg-sections-list">
-                        <div class="lpkg-loading">Loading sections…</div>
+                        <div class="lpkg-loading">Loading full items…</div>
                     </div>
                 </div>
 
@@ -24678,7 +24678,7 @@ May span multiple paragraphs.
                     <span class="lpkg-pane-title">Reference</span>
                     <span id="legalPkgReferenceMeta"></span>
                 </div>
-                <textarea id="legalPkgReferenceContent" readonly>Reference will appear here when you open a snippet/section.</textarea>
+                <textarea id="legalPkgReferenceContent" readonly>Reference will appear here when you open a brief/full item.</textarea>
             </div>
 
             <!-- Draggable splitter between reference and editing area -->
@@ -24821,6 +24821,16 @@ May span multiple paragraphs.
         }
         #legalPkgMainArea.lpkg-wide #legalPkgContentCol {
             flex: 1;
+        }
+        /* When no brief/full item editor is open, use the full panel width for list/tools. */
+        #legalPkgMainArea.lpkg-wide.lpkg-no-editor #legalPkgListCol {
+            flex: 1 1 auto;
+            max-height: none;
+            max-width: none;
+            border-right: none;
+        }
+        #legalPkgMainArea.lpkg-wide.lpkg-no-editor #legalPkgContentCol {
+            display: none !important;
         }
         #legalPkgHeader {
             background: var(--lpkg-author-dark);
@@ -25111,6 +25121,7 @@ May span multiple paragraphs.
     const LEGAL_MAINT_ENDPOINT = '/docs_factory/utilities/legal_maint.php';
     const HAS_SYSTEM_LEGAL     = <?php echo $has_system_legal_maint ? 'true' : 'false'; ?>;
     const HAS_AUTHOR_MODE      = <?php echo !empty($_SESSION['is_author_mode']) ? 'true' : 'false'; ?>;
+    const LEGAL_ALIAS_MODE     = '<?php echo htmlspecialchars((string)(getenv("LEGAL_ALIAS_MODE") ?: ($legal_alias_mode ?? "error")), ENT_QUOTES, "UTF-8"); ?>';
 
     let lpkgState = {
         open:         false,
@@ -25194,7 +25205,8 @@ May span multiple paragraphs.
     }
 
     function lpkgFormatHoverHtml(topicKey, type, sourceLabel, content) {
-        const title = `${topicKey} (${type})`;
+        const displayType = type === 'section' ? 'full' : 'brief';
+        const title = `${topicKey} (${displayType})`;
         const safeTitle = lpkgEscapeHtml(title);
         const safeSource = lpkgEscapeHtml(sourceLabel);
         const safeContent = lpkgEscapeHtml(content).replace(/\n/g, '<br>');
@@ -25412,9 +25424,13 @@ May span multiple paragraphs.
 
     window.openLegalPanel = function() {
         const panel = document.getElementById('legalPkgPanel');
+        const mainArea = document.getElementById('legalPkgMainArea');
         panel.classList.add('lpkg-open');
         panel.setAttribute('aria-hidden', 'false');
         lpkgState.open = true;
+        if (mainArea && !lpkgState.editInfo) {
+            mainArea.classList.add('lpkg-no-editor');
+        }
         lpkgApplyAdaptiveClass();
         lpkgBindResizeObserver();
         // Fallback close behavior in case any button-level mouseleave is missed.
@@ -25478,9 +25494,13 @@ May span multiple paragraphs.
         const resp = await lpkgFetch({ action: 'getRulesJson', jurisdiction: lpkgState.jurisdiction, layer: 'system' });
         const bar  = document.getElementById('legalPkgRulesBar');
         const badge = document.getElementById('legalPkgJurisdictionBadge');
+        const aliasModeChip =
+            LEGAL_ALIAS_MODE === 'error'
+                ? '<span style="display:inline-block;margin-left:8px;padding:1px 6px;border-radius:10px;background:#f8d7da;color:#842029;font-weight:700">Alias mode: STRICT</span>'
+                : '<span style="display:inline-block;margin-left:8px;padding:1px 6px;border-radius:10px;background:#fff3cd;color:#664d03;font-weight:700">Alias mode: WARN</span>';
         console.log('  badge element:', badge, 'should set to:', lpkgState.jurisdiction);
         if (!resp || !resp.rules || !resp.rules.jurisdiction) {
-            bar.textContent = 'No rules.json found for this jurisdiction in system base.';
+            bar.innerHTML = 'No rules.json found for this jurisdiction in system base.' + aliasModeChip;
             badge.textContent = lpkgState.jurisdiction;
             return;
         }
@@ -25491,7 +25511,8 @@ May span multiple paragraphs.
         bar.innerHTML =
             `v${r.version || '?'} &middot; Verified ${r.last_verified || '?'} &middot; ` +
             `Review due: <span style="color:${overdue ? '#c0392b' : '#27ae60'};font-weight:600">${due || '?'}` +
-            (overdue ? ' &#x26A0; OVERDUE' : '') + '</span>';
+            (overdue ? ' &#x26A0; OVERDUE' : '') + '</span>' +
+            aliasModeChip;
         badge.textContent = lpkgState.jurisdiction;
 
         // Amber panel border for non-own jurisdiction
@@ -25713,8 +25734,8 @@ May span multiple paragraphs.
 
     window.lpkgInsertAtCursor = function(topicKey, type) {
         if (!window.theEditor || !window.theEditor.codemirror) return;
-        const fn  = type === 'section' ? 'legalSection' : 'legalSnippet';
-        const str = '{' + fn + '("' + topicKey + '")}';
+        const variant = type === 'section' ? 'full' : 'brief';
+        const str = '{legalContent("' + topicKey + '", "' + variant + '")}';
         const cm  = window.theEditor.codemirror;
         cm.replaceSelection(str);
         cm.focus();
@@ -25783,7 +25804,8 @@ May span multiple paragraphs.
         const titleEl   = document.getElementById('legalPkgEditorTitle');
         const readonlyNote = document.getElementById('legalPkgEditorReadonlyNote');
 
-        titleEl.textContent = layer + ' › ' + topicKey + ' (' + type + ')';
+        const displayType = type === 'section' ? 'full' : 'brief';
+        titleEl.textContent = layer + ' › ' + topicKey + ' (' + displayType + ')';
 
         // System-layer edits: show note + create in author layer automatically
         const isSystemView = (layer === 'system' && !HAS_SYSTEM_LEGAL);
@@ -25834,7 +25856,10 @@ May span multiple paragraphs.
         const contentCol = document.getElementById('legalPkgContentCol');
         if (contentCol) contentCol.style.display = 'flex';
         const mainArea = document.getElementById('legalPkgMainArea');
-        if (mainArea) mainArea.classList.add('lpkg-editing');
+        if (mainArea) {
+            mainArea.classList.add('lpkg-editing');
+            mainArea.classList.remove('lpkg-no-editor');
+        }
         lpkgBindSplitter();
 
         // Initialise or reuse CodeMirror inside panel.
@@ -25882,7 +25907,10 @@ May span multiple paragraphs.
         const contentCol = document.getElementById('legalPkgContentCol');
         if (contentCol) contentCol.style.display = 'none';
         const mainArea = document.getElementById('legalPkgMainArea');
-        if (mainArea) mainArea.classList.remove('lpkg-editing');
+        if (mainArea) {
+            mainArea.classList.remove('lpkg-editing');
+            mainArea.classList.add('lpkg-no-editor');
+        }
         clearTimeout(lpkgState.previewTimer);
         lpkgState.editInfo   = null;
         lpkgState.editorCM   = null;
