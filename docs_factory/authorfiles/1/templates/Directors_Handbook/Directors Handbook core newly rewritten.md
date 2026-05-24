@@ -1,5 +1,17 @@
 \{requireOnce("calculated_values.md")}
  
+ ## Index Test Page
+
+Use this page only for validating index rendering. Remove it after testing.
+
+The Board reviews the [Activity Tracking Report]{.index}.
+The [Annual Meeting]{.index} is a key governance event.
+Directors must understand [Fiduciary Duty]{.index}.
+Insurance planning includes [D&O coverage]{.index key="Insurance, D&O"}.
+Budget work includes [Reserve Funding]{.index key="Financial Management, Reserve Funding"}.
+Architectural requests are reviewed through [Architectural Review]{.index key="Architectural Review, Process"}.
+Violations may proceed to a [Disciplinary Hearing]{.index key="Rules Enforcement, Disciplinary Hearing"}.
+Some disputes are handled through [IDR]{.index key="Dispute Resolution, IDR"} and [ADR]{.index key="Dispute Resolution, ADR"}.
 # Welcome to our Board of Directors
 
 Welcome — and thank you. By stepping forward to serve, you've taken on a role that genuinely shapes daily life at {assn_name}. The decisions you'll help make over the next year or two will affect what your neighbors see when they walk out their front door, how secure they feel about their largest financial asset, and how confident they are that the people running this place know what they're doing. That's not a small thing.

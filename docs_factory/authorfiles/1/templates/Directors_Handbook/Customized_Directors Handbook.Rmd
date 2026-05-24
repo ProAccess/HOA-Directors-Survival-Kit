@@ -11,6 +11,11 @@ titlepage-rule-height: '3'
 toc: true
 toc_depth: 3
 toc-own-page: 'no'
+index:
+  enabled: true
+  columns: 2
+  headings: true
+  heading_style: ''
 book: 'no'
 papersize: Letter
 geometry: left=1in,right=1in,top=1in,bottom=1in,footskip=0.4in
@@ -53,6 +58,7 @@ output:
       - '--lua-filter=../../../../gendocs/place-image.lua'
       - '--lua-filter=../../../../gendocs/facelift.lua'
       - '--lua-filter=../../../../gendocs/sectionator.lua'
+      - '--lua-filter=../../../../gendocs/index.lua'
     toc: true
     toc_depth: 3
     keep_tex: false
@@ -64,6 +70,7 @@ output:
       - '--lua-filter=../../../../gendocs/place-image.lua'
       - '--lua-filter=../../../../gendocs/facelift.lua'
       - '--lua-filter=../../../../gendocs/sectionator.lua'
+      - '--lua-filter=../../../../gendocs/index.lua'
     reference_docx: ../../../../gendocs/templates/reference_template.dotx
     toc: true
     toc_depth: 3
@@ -95,7 +102,7 @@ author_complete: George Markle, Author, HOA Directors Survival Kit
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: pdf
+preferred_format: docx
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'
@@ -169,6 +176,19 @@ Ideally, the person chosen as editor should be the person most intimate with the
 ![](images-md/divider-decoration.svg){width=100px fill=accent-dark}
 
 \newpage
+
+## Index Test Page
+
+Use this page only for validating index rendering. Remove it after testing.
+
+The Board reviews the [Activity Tracking Report]{.index}.
+The [Annual Meeting]{.index} is a key governance event.
+Directors must understand [Fiduciary Duty]{.index}.
+Insurance planning includes [D&O coverage]{.index key="Insurance, D&O"}.
+Budget work includes [Reserve Funding]{.index key="Financial Management, Reserve Funding"}.
+Architectural requests are reviewed through [Architectural Review]{.index key="Architectural Review, Process"}.
+Violations may proceed to a [Disciplinary Hearing]{.index key="Rules Enforcement, Disciplinary Hearing"}.
+Some disputes are handled through [IDR]{.index key="Dispute Resolution, IDR"} and [ADR]{.index key="Dispute Resolution, ADR"}.
 
 # Welcome to our Board of Directors
 
@@ -948,20 +968,11 @@ library(ggplot2)
 # Budget allocation percentages — keep these in sync with the budget table above
 budget_data <- data.frame(
   category = c(
-    "Corporate (insurance,
-admin, legal)",
-    "Utilities
-(electric, water,
-gas, sewer, garbage)",
-    "Fixed Maintenance
-(landscape, pest,
-pool, security)",
-    "Repairs/Supplies
-(roof, plumbing,
-electrical, paving)",
-    "Reserves
-(replacement
-fund transfer)"
+    "Corporate (insurance,\nadmin, legal)",
+    "Utilities\n(electric, water,\ngas, sewer, garbage)",
+    "Fixed Maintenance\n(landscape, pest,\npool, security)",
+    "Repairs/Supplies\n(roof, plumbing,\nelectrical, paving)",
+    "Reserves\n(replacement\nfund transfer)"
   ),
   pct = c(12, 34, 15, 6, 33)
 )
@@ -1007,8 +1018,7 @@ utils_data <- data.frame(
     "Sewer",
     "Garbage",
     "Gas",
-    "Telephone/
-Internet"
+    "Telephone/\nInternet"
   ),
   pct = c(18, 29, 24, 18, 9, 3)
 )

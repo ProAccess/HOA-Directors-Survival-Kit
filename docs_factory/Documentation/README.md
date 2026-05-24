@@ -11,6 +11,7 @@ This folder contains all architectural, operational, and user-facing documentati
 - **AI_Phase0_Operator_Runbook.md** — Step-by-step checklist for verifying AI Phase 0 configuration and connectivity.
 - **Docker_Deployment_Architecture_Draft.md** — Beginner-friendly deployment architecture draft using Docker Compose.
 - **Docker_Deployment_Implementation_Spec.md** — Actionable compose skeleton, env matrix, and volume/path mapping aligned to app config.
+- **Jurisdiction_Author_System_Layers_Diagram.md** — Simple visual map of legal authority layers and author/system workflow layers, with quick notes for onboarding.
 
 ## Key Files
 
@@ -33,6 +34,11 @@ This folder contains all architectural, operational, and user-facing documentati
 - Purpose: Converts architecture guidance into implementation-ready structure and checklists.
 - Scope: Baseline for creating Dockerfiles, compose files, and deployment runbook.
 - Notes: Keep synchronized with `docs_factory/config.php` path conventions and Phase 0 AI settings.
+
+- **Jurisdiction_Author_System_Layers_Diagram.md**
+- Purpose: Helps new contributors separate legal authority hierarchy from template authoring/publishing workflow.
+- Scope: Fast orientation aid and shared vocabulary for debugging and architecture discussion.
+- Notes: Keep diagrams simple and update object notes when folder or workflow responsibilities change.
 
 ## Guidelines
 

@@ -352,6 +352,12 @@ The file browser in `edit.php` operates in multiple modes:
 - **CodeMirror**: Web-based code editor for Markdown editing
 - **Bootstrap 4.4.1**: UI framework for responsive design
 
+## Documentation Location Policy
+- Any project documentation created by agents or developers must be stored under `docs_factory/Documentation/`.
+- Single-file docs may be placed directly in `docs_factory/Documentation/`.
+- Multi-file docs (for example, a markdown file plus images/attachments) should be organized in a dedicated subfolder under `docs_factory/Documentation/`.
+- Avoid creating project documentation files in root folders or feature code folders unless explicitly requested.
+
 ## Development Workflow Commands
 
 ### Document Processing

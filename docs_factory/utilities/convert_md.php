@@ -755,6 +755,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $preserveDebugFiles = $cleanupConfig['preserve_debug_files'] ?? false;
         $keepTexFlag = (!$autoCleanupEnabled) || ($preserveDebugFiles ?? false) || (!empty($debug));
         $keepTexR = $keepTexFlag ? 'TRUE' : 'FALSE';
+        $indexFeatureEnabled = !empty($publish_config['feature_flags']['index_enabled']);
+        $indexFeatureMetaArg = "--metadata=index_feature_enabled=" . ($indexFeatureEnabled ? 'true' : 'false');
 
         // Adjust R expression based on format
         if ($format == "pdf_document" || $outputFileExtension == "pdf") {
@@ -763,7 +765,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $workingDirectory = dirname($originalInputPath);
             $templatePath = "../../../../gendocs/templates/eisvogel.latex";
             $pdfHeaderInclude = "css-md/pdf.tex";
-            $luaFilters = "c('--lua-filter=../../../../gendocs/place-image.lua', '--lua-filter=../../../../gendocs/facelift.lua', '--lua-filter=../../../../gendocs/sectionator.lua')";
+            $luaFilters = "c('--lua-filter=../../../../gendocs/place-image.lua', '--lua-filter=../../../../gendocs/facelift.lua', '--lua-filter=../../../../gendocs/sectionator.lua', '--lua-filter=../../../../gendocs/index.lua', '" . $indexFeatureMetaArg . "')";
 
             $rExpression = sprintf(
                 "tryCatch({
@@ -1241,7 +1243,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $cand = [
                         $gendocsBase . '/place-image.lua',
                         $gendocsBase . '/facelift.lua',
-                        $gendocsBase . '/sectionator.lua'
+                        $gendocsBase . '/sectionator.lua',
+                        $gendocsBase . '/index.lua'
                     ];
                     foreach ($cand as $lf) {
                         if (file_exists($lf)) {
@@ -1250,6 +1253,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     }
                 }
                 $pandocArgs = $luaFilters;
+                $pandocArgs[] = $indexFeatureMetaArg;
 
                 $selectedRef = null;
                 if ($paletteRef && file_exists($paletteRef)) {
@@ -1717,7 +1721,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                      template = '%s',
                                      includes = rmarkdown::includes(in_header = '%s'),
                                      latex_engine = 'xelatex',
-                                     pandoc_args = c('--pdf-engine-opt=-shell-escape', '--lua-filter=../../../../gendocs/place-image.lua', '--lua-filter=../../../../gendocs/facelift.lua', '--lua-filter=../../../../gendocs/sectionator.lua')
+                                     pandoc_args = c('--pdf-engine-opt=-shell-escape', '--lua-filter=../../../../gendocs/place-image.lua', '--lua-filter=../../../../gendocs/facelift.lua', '--lua-filter=../../../../gendocs/sectionator.lua', '--lua-filter=../../../../gendocs/index.lua')
                                  ))
             }, error = function(e) {
                 cat('RECOVERY ERROR:', e$message, '\\n')

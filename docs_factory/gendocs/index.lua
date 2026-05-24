@@ -29,37 +29,102 @@ local cfg = {enabled=false,
     columns=2, headings=true,
     heading_style=''}
 
+-- Feature gate default; can be overridden by Pandoc metadata:
+--   --metadata=index_feature_enabled=true|false
+local INDEX_FEATURE_ENABLED_DEFAULT =
+    false
+
+local function meta_to_bool(v,
+    default)
+    if v == nil then
+        return default
+    end
+
+    if type(v) == 'boolean' then
+        return v
+    end
+
+    if type(v) == 'table' and v.t ==
+        'MetaBool' then
+        return v.c
+    end
+
+    local s = tostring(
+        utils.stringify(v)):lower()
+    if s == 'true' or s == 'yes' or
+        s == '1' then
+        return true
+    elseif s == 'false' or s ==
+        'no' or s == '0' then
+        return false
+    end
+
+    return default
+end
+
+local function meta_to_number(v,
+    default)
+    if v == nil then
+        return default
+    end
+    local n = tonumber(
+        utils.stringify(v))
+    if n then
+        return math.floor(n)
+    end
+    return default
+end
+
 -- ── Meta: read configuration from YAML ───────────────────────────────────────
 
 function Meta(meta)
+    local featureEnabled =
+        INDEX_FEATURE_ENABLED_DEFAULT
+    if meta.index_feature_enabled ~=
+        nil then
+        featureEnabled =
+            meta_to_bool(
+                meta.index_feature_enabled,
+                featureEnabled)
+    end
+
+    if not featureEnabled then
+        cfg.enabled = false
+        return
+    end
+
     local idx = meta.index
     if idx == nil then
         return
     end
 
     -- Shorthand: index: true / index: false
-    if type(idx) == 'boolean' then
-        cfg.enabled = idx
+    if type(idx) == 'boolean' or
+        (type(idx) == 'table' and
+            idx.t == 'MetaBool') then
+        cfg.enabled =
+            meta_to_bool(idx,
+                cfg.enabled)
         return
     end
 
     if idx.enabled ~= nil then
         cfg.enabled =
-            (idx.enabled == true)
+            meta_to_bool(
+                idx.enabled,
+                cfg.enabled)
     end
     if idx.columns ~= nil then
-        local n =
-            tonumber(
-                utils.stringify(
-                    idx.columns))
-        if n then
-            cfg.columns =
-                math.floor(n)
-        end
+        cfg.columns =
+            meta_to_number(
+                idx.columns,
+                cfg.columns)
     end
     if idx.headings ~= nil then
         cfg.headings =
-            (idx.headings == true)
+            meta_to_bool(
+                idx.headings,
+                cfg.headings)
     end
     if idx.heading_style ~= nil then
         cfg.heading_style =
@@ -72,14 +137,17 @@ end
 
 -- Build OpenXML for a hidden XE (Index Entry) field
 local function xe_openxml(key)
-    key = key:gsub('"', '\\"') -- escape embedded double-quotes
+    key = key:gsub('&', '&amp;')
+    key = key:gsub('<', '&lt;')
+    key = key:gsub('>', '&gt;')
+    key = key:gsub('"', "''") -- avoid breaking field quotes
     return
-        '<w:r><w:rPr><w:vanish/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r>' ..
-            '<w:r><w:rPr><w:vanish/></w:rPr>' ..
+        '<w:r><w:fldChar w:fldCharType="begin"/></w:r>' ..
+            '<w:r>' ..
             '<w:instrText xml:space="preserve"> XE "' ..
             key ..
             '" </w:instrText></w:r>' ..
-            '<w:r><w:rPr><w:vanish/></w:rPr><w:fldChar w:fldCharType="end"/></w:r>'
+            '<w:r><w:fldChar w:fldCharType="end"/></w:r>'
 end
 
 -- Escape special makeindex characters for LaTeX
@@ -97,6 +165,10 @@ end
 -- ── Span: convert {.index} spans to format-specific markup ───────────────────
 
 function Span(span)
+    if not cfg.enabled then
+        return nil
+    end
+
     if not span.classes:includes(
         'index') then
         return nil
@@ -165,8 +237,8 @@ function Pandoc(doc)
         local openxml = -- Page break before the index
        
             '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' ..
-                -- "Index" heading (uses the document's Heading 1 style)
-                '<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr>' ..
+                -- "Index" heading (use IndexHeading style to avoid list numbering)
+                '<w:p><w:pPr><w:pStyle w:val="IndexHeading"/></w:pPr>' ..
                 '<w:r><w:t>Index</w:t></w:r></w:p>' ..
                 -- INDEX field with a placeholder result that prompts the user to update
                 '<w:p>' ..

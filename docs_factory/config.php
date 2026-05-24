@@ -270,6 +270,11 @@ $imageFormats = ["jpg", "jpeg", "gif", "png", "webp", "pdf", "svg", "bmp", "tiff
 $editableFormats = ["md", "txt", "rmd"]; // Formats that can be edited in the editor
 
 $publish_config = [
+    'feature_flags' => [
+        // Global kill-switch for experimental document indexing.
+        // Keep false until auto-index workflow and UX are finalized.
+        'index_enabled' => false
+    ],
     'supported_formats' => [
         'docx' => [
             'engine' => 'rmarkdown',

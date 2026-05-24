@@ -9191,6 +9191,12 @@
             yamlData.toc_separate = getCheckboxValue('modal_yamlTocSeparate');
             yamlData.toc_depth = parseInt(getElementValue('modal_yamlTocLevels', '3'), 10) || 3;
             yamlData.toc_float = getCheckboxValue('modal_yamlTocFloat');
+            yamlData.index = {
+                enabled: getCheckboxValue('modal_yamlIndexEnabled'),
+                columns: parseInt(getElementValue('modal_yamlIndexColumns', '2'), 10) || 2,
+                headings: getCheckboxValue('modal_yamlIndexHeadings'),
+                heading_style: (yamlData.index && yamlData.index.heading_style) || ''
+            };
             yamlData.number_sections = getCheckboxValue('modal_yamlSectionNumbering');
             yamlData.cover_template = currentCoverTemplate || '';
 
@@ -9972,24 +9978,24 @@
                     <strong>Note:</strong> Not all properties are available for certain formats. See tooltips.
                 </p>
                <div id="tocControls" style="display: grid; grid-template-columns: 25% 25% 25% 25%; gap: 0px; margin-bottom: 15px;">
-                    <div style="text-align: center;">
-                        <label for="modal_yamlToc" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Table of Contents:</label>
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+                        <label for="modal_yamlToc" style="display: inline-block; font-weight: bold; margin-bottom: 0; font-size: 0.8em;">Table of Contents:</label>
                         <input type="checkbox" id="modal_yamlToc" style="transform: scale(1.2)"
                                data-toggle="tooltip"
                                data-placement="top"
                                title="Include a table of contents in the document"
                                onchange="updateTocControls()">
                     </div>
-                     <div id="tocSeparateContainer" style="text-align: center;">
-                        <label for="modal_yamlTocSeparate" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Separate Page:</label>
+                     <div id="tocSeparateContainer" style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+                        <label for="modal_yamlTocSeparate" style="display: inline-block; font-weight: bold; margin-bottom: 0; font-size: 0.8em;">Separate Page:</label>
                         <input type="checkbox" id="modal_yamlTocSeparate" style="transform: scale(1.2)"
                                data-toggle="tooltip"
                                data-placement="top"
                                title="Put table of contents on its own page (PDF format only)"
                                >
                     </div>
-                    <div id="tocLevelsContainer" style="text-align: center;>
-                        <label for="modal_yamlTocLevels" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Levels:</label>
+                    <div id="tocLevelsContainer" style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+                        <label for="modal_yamlTocLevels" style="display: inline-block; font-weight: bold; margin-bottom: 0; font-size: 0.8em;">Levels:</label>
                         <select id="modal_yamlTocLevels" 
                                 style="width: 50px; padding: 8px; border: 1px solid #ccc; border-radius: 4px;"
                                 data-toggle="tooltip"
@@ -10004,8 +10010,8 @@
                             <option value="6">6</option>
                         </select>
                     </div>
-                    <div id="tocFloatContainer" style="text-align: center;">
-                        <label for="modal_yamlTocFloat" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Floating TOC:</label>
+                    <div id="tocFloatContainer" style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+                        <label for="modal_yamlTocFloat" style="display: inline-block; font-weight: bold; margin-bottom: 0; font-size: 0.8em;">Floating TOC:</label>
                         <input type="checkbox" id="modal_yamlTocFloat" style="transform: scale(1.2)"
                                data-toggle="tooltip"
                                data-placement="top"
@@ -10014,17 +10020,17 @@
                     </div>
                 </div>
 
-                <div id="indexControls" style="display: grid; grid-template-columns: 25% 25% 25% 25%; gap: 0px; margin-bottom: 15px;">
-                    <div style="text-align: center;">
-                        <label for="modal_yamlIndexEnabled" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Index:</label>
+                <div id="indexControls" style="display: none; grid-template-columns: 25% 25% 25% 25%; gap: 0px; margin-bottom: 15px;">
+                    <div style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+                        <label for="modal_yamlIndexEnabled" style="display: inline-block; font-weight: bold; margin-bottom: 0; font-size: 0.8em;">Index:</label>
                         <input type="checkbox" id="modal_yamlIndexEnabled" style="transform: scale(1.2)"
                                data-toggle="tooltip"
                                data-placement="top"
                                title="Append a document index at the end of docx and PDF output. Mark index entries in markdown with [term]{.index} or [term]{.index key=&quot;Entry, Sub-entry&quot;}"
                                onchange="updateIndexControls()">
                     </div>
-                    <div id="indexColumnsContainer" style="text-align: center;">
-                        <label for="modal_yamlIndexColumns" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Columns:</label>
+                    <div id="indexColumnsContainer" style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+                        <label for="modal_yamlIndexColumns" style="display: inline-block; font-weight: bold; margin-bottom: 0; font-size: 0.8em;">Columns:</label>
                         <select id="modal_yamlIndexColumns"
                                 style="width: 50px; padding: 8px; border: 1px solid #ccc; border-radius: 4px;"
                                 data-toggle="tooltip"
@@ -10035,8 +10041,8 @@
                             <option value="3">3</option>
                         </select>
                     </div>
-                    <div id="indexHeadingsContainer" style="text-align: center;">
-                        <label for="modal_yamlIndexHeadings" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">A–Z Headings:</label>
+                    <div id="indexHeadingsContainer" style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+                        <label for="modal_yamlIndexHeadings" style="display: inline-block; font-weight: bold; margin-bottom: 0; font-size: 0.8em;">A–Z Headings:</label>
                         <input type="checkbox" id="modal_yamlIndexHeadings" style="transform: scale(1.2)" checked
                                data-toggle="tooltip"
                                data-placement="top"
@@ -20599,14 +20605,14 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
                 title="Make table of contents float on the side (HTML format only)">
         </div>
-        <div style="float:left; width: auto; margin-right: 20px; text-align:center; clear:left">
+        <div style="display:none; float:left; width: auto; margin-right: 20px; text-align:center; clear:left">
             <label for="yamlIndexEnabled" class="yaml-label">Index:</label>
             <input type="checkbox" id="yamlIndexEnabled" class="yaml-checkbox-input yaml-checkbox-enhanced master-control" style="transform: scale(1.2)"
                 data-toggle="tooltip"
                 data-placement="right"
                 title="Append a document index at the end of docx and PDF output. Mark index entries in markdown with [term]{.index} or [term]{.index key=&quot;Entry, Sub-entry&quot;}">
         </div>
-        <div style="float:left; width: auto; margin-right: 20px; text-align:center">
+        <div style="display:none; float:left; width: auto; margin-right: 20px; text-align:center">
             <label for="yamlIndexColumns" class="yaml-label">Columns:</label>
             <select id="yamlIndexColumns" class="yaml-checkbox-input"
                 data-toggle="tooltip"
@@ -20617,7 +20623,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 <option value="3">3</option>
             </select>
         </div>
-        <div style="float:left; width: auto; margin-right: 20px; text-align:center">
+        <div style="display:none; float:left; width: auto; margin-right: 20px; text-align:center">
             <label for="yamlIndexHeadings" class="yaml-label">A–Z Headings:</label>
             <input type="checkbox" id="yamlIndexHeadings" class="yaml-checkbox-input yaml-checkbox-enhanced" style="transform: scale(1.2)" checked
                 data-toggle="tooltip"

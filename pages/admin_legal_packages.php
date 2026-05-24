@@ -703,45 +703,45 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         <ul class="nav nav-tabs" id="lpTabs" role="tablist">
             <li class="nav-item">
                 <a class="nav-link active" data-toggle="tab" href="#tab-review" role="tab"
-                   title="Review jurisdiction maintenance status and verify source recency. Use this tab to track review cadence and quickly apply verification stamps that govern compliance and version hygiene.">
+                    title="Review jurisdiction maintenance status and verify source recency. Use this tab to track review cadence and quickly apply verification stamps that govern compliance and version hygiene.">
                     <i class="fa fa-calendar-check"></i> Sources &amp; Review
                 </a>
             </li>
             <?php if ($show_coverage_matrix_tab): ?>
-            <li class="nav-item">
-                <a class="nav-link" data-toggle="tab" href="#tab-coverage" role="tab"
-                   title="Compare topic coverage across jurisdictions in a matrix view. This legacy comparison surface remains available for parity checks while Edit Content becomes the primary maintenance workspace.">
-                    <i class="fa fa-th"></i> Coverage Matrix
-                </a>
-            </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-toggle="tab" href="#tab-coverage" role="tab"
+                        title="Compare topic coverage across jurisdictions in a matrix view. This legacy comparison surface remains available for parity checks while Edit Content becomes the primary maintenance workspace.">
+                        <i class="fa fa-th"></i> Coverage Matrix
+                    </a>
+                </li>
             <?php endif; ?>
             <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#tab-edit-content" role="tab"
-                   title="Maintain jurisdiction-sensitive legal snippet and section content at system level. This is the primary workflow for editing legal customization assets used by document templates.">
+                    title="Maintain jurisdiction-sensitive legal snippet and section content at system level. This is the primary workflow for editing legal customization assets used by document templates.">
                     <i class="fa fa-edit"></i> Edit Content
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#tab-sources" role="tab"
-                   title="Manage legal citation sources and AI-assisted source-validity workflow inputs. Use this tab to keep jurisdiction authority references complete, current, and audit-ready.">
+                    title="Manage legal citation sources and AI-assisted source-validity workflow inputs. Use this tab to keep jurisdiction authority references complete, current, and audit-ready.">
                     <i class="fa fa-link"></i> Sources
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#tab-cache" role="tab"
-                   title="Inspect and clear legal maintenance cache artifacts. This supports troubleshooting stale AI or index data without modifying authoritative legal content files.">
+                    title="Inspect and clear legal maintenance cache artifacts. This supports troubleshooting stale AI or index data without modifying authoritative legal content files.">
                     <i class="fa fa-database"></i> Cache
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#tab-audit" role="tab"
-                   title="Review historical maintenance actions for accountability and governance traceability. Use this log to confirm who changed legal assets, when, and under which workflow.">
+                    title="Review historical maintenance actions for accountability and governance traceability. Use this log to confirm who changed legal assets, when, and under which workflow.">
                     <i class="fa fa-history"></i> Audit Log
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#tab-deps" role="tab"
-                   title="Trace where legalSnippet and legalSection references are used across templates. This impact-analysis view helps you assess downstream document effects before editing jurisdiction content.">
+                    title="Trace where legalSnippet and legalSection references are used across templates. This impact-analysis view helps you assess downstream document effects before editing jurisdiction content.">
                     <i class="fa fa-project-diagram"></i> Dependencies
                 </a>
             </li>
@@ -765,7 +765,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <div id="reviewTableWrap" class="lp-loading">Loading…</div>
             </div>
 
-                <!-- ====== COVERAGE MATRIX TAB ======
+            <!-- ====== COVERAGE MATRIX TAB ======
                       SOFT-HIDDEN: the nav button is controlled by $show_coverage_matrix_tab.
                       Keep this pane as fallback until Edit Content parity is confirmed.
 
@@ -3025,6 +3025,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 topic_key: ap.topic_key || topicKey,
                 source_tab: ap.source_tab || 'deps',
             };
+            _ecState.returnToPreviewOnCancel = {
+                scope: ap.scope || 'author',
+                path: ap.path || '',
+                line: parseInt(ap.line || 1, 10) || 1,
+                topic_key: ap.topic_key || topicKey,
+                source_tab: ap.source_tab || 'deps',
+            };
 
             await _ecOpenCell(kind, topicKey, _ecState.jurisdiction);
         }
@@ -3635,6 +3642,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             pendingTransfer: null,
             editor: null,
             returnToPreviewAfterSave: null,
+            returnToPreviewOnCancel: null,
+            suppressReturnOnClose: false,
         };
 
         function ecUpdateModeBadge() {
@@ -3847,6 +3856,28 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (existing) existing.remove();
             _ecState.pendingCreate = null;
             _ecState.pendingTransfer = null;
+
+            const rtnOnCancel = _ecState.returnToPreviewOnCancel;
+            const suppress = !!_ecState.suppressReturnOnClose;
+            _ecState.returnToPreviewOnCancel = null;
+            _ecState.suppressReturnOnClose = false;
+
+            if (!suppress && rtnOnCancel && rtnOnCancel.path) {
+                const tabTarget = (rtnOnCancel.source_tab === 'edit-content') ? '#tab-edit-content' : '#tab-deps';
+                const tabLink = document.querySelector('#lpTabs a[href="' + tabTarget + '"]');
+                if (tabLink) {
+                    $(tabLink).tab('show');
+                }
+                setTimeout(() => {
+                    openReferencePreview(
+                        rtnOnCancel.scope || 'author',
+                        rtnOnCancel.path || '',
+                        parseInt(rtnOnCancel.line || 1, 10) || 1,
+                        rtnOnCancel.topic_key || '',
+                        rtnOnCancel.source_tab || 'deps'
+                    );
+                }, 140);
+            }
         }
 
         function _ecShowDialog({
@@ -4356,7 +4387,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<th rowspan="2">Docs</th><th rowspan="2">Refs</th><th rowspan="2">Snip</th><th rowspan="2">Sec</th><th rowspan="2">Documents</th>';
             selectedLevels.forEach((level, idx) => {
                 const dividerClass = idx < selectedLevels.length - 1 ? ' jurisdiction-divider' : '';
-                h += '<th class="jurisdiction-col' + dividerClass + '" colspan="2">' + escapeHtml(level.label || level.key) + '</th>';
+                const fullLabel = String(level.label || level.key || '');
+                const parts = fullLabel.split(/\s+[—-]\s+/);
+                const shortLabel = String(parts[0] || fullLabel).trim() || fullLabel;
+                const detailLabel = parts.length > 1 ? String(parts.slice(1).join(' — ')).trim() : fullLabel;
+                h += '<th class="jurisdiction-col' + dividerClass + '" colspan="2" title="' + escapeHtml(detailLabel) + '">' + escapeHtml(shortLabel) + '</th>';
             });
             h += '</tr><tr>';
             selectedLevels.forEach((level, idx) => {
@@ -4674,6 +4709,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         layer: ctx.layer,
                     });
                 }
+                _ecState.suppressReturnOnClose = true;
                 _ecCloseDialog();
                 ecLoadContentGrid(_ecState.jurisdiction);
 
