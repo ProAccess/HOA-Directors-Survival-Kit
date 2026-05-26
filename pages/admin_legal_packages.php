@@ -703,50 +703,50 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         <ul class="nav nav-tabs" id="lpTabs" role="tablist">
             <li class="nav-item">
                 <a class="nav-link active" data-toggle="tab" href="#tab-review" role="tab"
-                    title="Review jurisdiction maintenance status and verify source recency. Use this tab to track review cadence and quickly apply verification stamps that govern compliance and version hygiene.">
+                    title="Review jurisdiction status, verification dates, and source freshness.">
                     <i class="fa fa-calendar-check"></i> Sources &amp; Review
                 </a>
             </li>
             <?php if ($show_coverage_matrix_tab): ?>
                 <li class="nav-item">
                     <a class="nav-link" data-toggle="tab" href="#tab-coverage" role="tab"
-                        title="Compare topic coverage across jurisdictions in a matrix view. This legacy comparison surface remains available for parity checks while Edit Content becomes the primary maintenance workspace.">
+                        title="Compare topic coverage across jurisdictions in a matrix view.">
                         <i class="fa fa-th"></i> Coverage Matrix
                     </a>
                 </li>
             <?php endif; ?>
             <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#tab-edit-content" role="tab"
-                    title="Maintain jurisdiction-sensitive legal brief and full content at system level. This is the primary workflow for editing legal customization assets used by document templates.">
-                    <i class="fa fa-edit"></i> Edit Content
+                    title="Edit topic content by jurisdiction level.">
+                    <i class="fa fa-edit"></i> Edit by Topic
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-toggle="tab" href="#tab-deps" role="tab"
+                    title="Trace topic references across documents and resources.">
+                    <i class="fa fa-project-diagram"></i> Edit by Dependencies
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#tab-sources" role="tab"
-                    title="Manage legal citation sources and AI-assisted source-validity workflow inputs. Use this tab to keep jurisdiction authority references complete, current, and audit-ready.">
+                    title="Manage citation sources and run AI-assisted source checks.">
                     <i class="fa fa-link"></i> Sources
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#tab-cache" role="tab"
-                    title="Inspect and clear legal maintenance cache artifacts. This supports troubleshooting stale AI or index data without modifying authoritative legal content files.">
+                    title="Inspect or clear legal maintenance cache artifacts.">
                     <i class="fa fa-database"></i> Cache
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#tab-audit" role="tab"
-                    title="Review historical maintenance actions for accountability and governance traceability. Use this log to confirm who changed legal assets, when, and under which workflow.">
+                    title="Review the history of legal maintenance actions.">
                     <i class="fa fa-history"></i> Audit Log
                 </a>
             </li>
-            <li class="nav-item">
-                <a class="nav-link" data-toggle="tab" href="#tab-deps" role="tab"
-                    title="Trace where legalContent references are used across templates. This impact-analysis view helps you assess downstream document effects before editing jurisdiction content.">
-                    <i class="fa fa-project-diagram"></i> Dependencies
-                </a>
-            </li>
             <li class="nav-item ml-auto">
-                <button class="btn btn-sm btn-success mt-2" data-toggle="modal" data-target="#addJurisdictionModal">
+                <button class="btn btn-sm btn-success mt-2" data-toggle="modal" data-target="#addJurisdictionModal" title="Open the wizard for adding a new jurisdiction.">
                     <i class="fa fa-plus"></i> Add Jurisdiction
                 </button>
             </li>
@@ -976,6 +976,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <div style="min-width:280px;max-width:420px;flex:1">
                         <label for="depsDocFilter" class="mb-1"><strong>Filter documents/resources:</strong></label>
                         <input id="depsDocFilter" class="form-control form-control-sm" placeholder="e.g. Directors_Handbook, fiduciary, open_meeting">
+                    </div>
+                    <div class="form-check mb-0" style="padding-left:1.5rem;min-width:180px">
+                        <input class="form-check-input" type="checkbox" id="depsSortByTopic" checked>
+                        <label class="form-check-label" for="depsSortByTopic">
+                            Sorted by Topic
+                        </label>
                     </div>
                     <div>
                         <button class="btn btn-sm btn-primary" id="btnRefreshDeps">
@@ -1280,6 +1286,108 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return s ? escapeHtml(s) : '<span class="text-muted">—</span>';
         }
 
+        function _normalizeTooltipText(text) {
+            return String(text || '').replace(/\s+/g, ' ').trim();
+        }
+
+        const _controlTooltipOverrides = {
+            coverageMode: 'Pick whether you want to look at one jurisdiction or compare several at once.',
+            coverageJurisdiction: 'Choose the single jurisdiction to inspect in coverage mode.',
+            coverageJurisdictions: 'Choose up to five jurisdictions to compare side by side.',
+            coverageCategoryFilter: 'Narrow the coverage matrix to one topic category.',
+            coverageTopicFilter: 'Search the coverage matrix by topic key, description, or keyword.',
+            ecCategoryFilter: 'Narrow the Edit by Topic table to one topic category.',
+            ecTopicFilter: 'Search the Edit by Topic table by topic key, description, or keyword.',
+            ecLevelSpecific: 'Show or hide the specific-jurisdiction column group.',
+            ecLevelUsDefault: 'Show or hide the US-wide default column group.',
+            ecLevelGlobalDefault: 'Show or hide the global default column group.',
+            ecEditAuthorLevel: 'Switch between editing the system base and creating author overrides.',
+            ecAIReview: 'Ask for an AI review before you save any edits.',
+            btnAIRefreshStatus: 'Reload the AI provider and connection status.',
+            btnAITestConnection: 'Run a live connection test against the AI provider.',
+            sourcesLayer: 'Choose whether you are viewing the system base or the author override layer.',
+            sourcesFilter: 'Filter the Sources accordion by jurisdiction name or code.',
+            btnClearCache: 'Clear AI cache entries without touching the legal content files.',
+            auditJurisdiction: 'Filter the audit log down to one jurisdiction.',
+            auditLimit: 'Choose how many audit log entries to show at once.',
+            btnRefreshAudit: 'Reload the audit log using the current filters.',
+            depsDocFilter: 'Filter the dependency tables by document, topic, or keyword.',
+            depsSortByTopic: 'Group document references by topic instead of line order.',
+            btnRefreshDeps: 'Reload the dependency index from the source files.',
+            btnExportDepsDocsCsv: 'Download the Document → Resources table as CSV.',
+            btnExportDepsResCsv: 'Download the Resource → Documents table as CSV.',
+            btnRefCancel: 'Close the reference preview without leaving the page.',
+            btnRefCopyLocator: 'Copy the current file locator to the clipboard.',
+            btnRefEditLegal: 'Open the matching brief or full item in Edit by Topic.',
+            btnRefOpenEditor: 'Open the referenced template file in the editor.',
+            btnRefPreviewClose: 'Close the reference preview pane.',
+            newJCountrySelect: 'Choose an existing country or start adding a new one.',
+            newJCountryNewCode: 'Enter a two-letter ISO 3166-1 country code.',
+            newJCountryNewLabel: 'Enter the display name for the new country.',
+            newJSubdivisionSelect: 'Choose an existing region or start adding a new one.',
+            newJSubdivisionNewCode: 'Enter a short region or state code.',
+            newJSubdivisionNewLabel: 'Enter the display name for the new region.',
+            newJSubdivisionNewIso: 'Enter the ISO 3166-2 subdivision code if you have one.',
+            newJLabel: 'Review or edit the display label for this new jurisdiction.',
+            newJLayer: 'Choose whether this jurisdiction belongs in the system base or your author layer.',
+            newJSeed: 'Optionally seed the new jurisdiction from an existing fallback jurisdiction.',
+            btnCreateJurisdiction: 'Create the jurisdiction entry and its content folder.',
+            arJurisdiction: 'Hidden jurisdiction key for the attorney review stamp.',
+            arLayer: 'Hidden layer value for the attorney review stamp.',
+            arJDisplay: 'Shown jurisdiction name for the attorney review stamp.',
+            arName: 'Enter the attorney name for this review stamp.',
+            arBar: 'Enter the bar number for this attorney, if available.',
+            arNote: 'Add optional notes describing the attorney review.',
+            btnSubmitAttorneyReview: 'Record the attorney review in the audit log.',
+            crJurisdiction: 'Hidden jurisdiction key for the suggested-update review.',
+            crRecordId: 'Hidden record ID for the suggested-update review.',
+            crPreviousText: 'Original text before the suggested change.',
+            crRecommendedText: 'Text recommended by the AI review.',
+            crAcceptedText: 'Edit the text to accept it, or keep the recommendation as-is.',
+            crDecisionNotes: 'Add notes explaining why you accepted, edited, deferred, or rejected the suggestion.',
+            btnCRDefer: 'Defer this suggested update for later review.',
+            btnCRReject: 'Reject this suggested update.',
+            btnCRAccept: 'Accept the suggested update as written.',
+            btnCRAcceptEdits: 'Accept the suggestion with your edited text.',
+        };
+
+        function applyControlTooltips(root = document) {
+            const scope = root && root.querySelectorAll ? root : document;
+            scope.querySelectorAll('button, input, select, textarea').forEach(el => {
+                if (!el || el.type === 'hidden') return;
+
+                let tip = '';
+                if (el.id && _controlTooltipOverrides[el.id]) {
+                    tip = _controlTooltipOverrides[el.id];
+                }
+
+                if (!tip && el.getAttribute('aria-label')) {
+                    tip = el.getAttribute('aria-label');
+                }
+
+                if (!tip && el.id) {
+                    const byFor = document.querySelector('label[for="' + el.id.replace(/"/g, '\\"') + '"]');
+                    if (byFor) tip = byFor.textContent || '';
+                }
+
+                if (!tip) {
+                    const parentLabel = el.closest('label');
+                    if (parentLabel) tip = parentLabel.textContent || '';
+                }
+
+                if (!tip && el.tagName === 'BUTTON') {
+                    tip = el.textContent || '';
+                }
+
+                if (!tip && el.placeholder) {
+                    tip = el.placeholder;
+                }
+
+                tip = _normalizeTooltipText(tip);
+                if (tip) el.title = tip;
+            });
+        }
+
         function _friendlyActionError(context, rawMessage = '') {
             const msg = String(rawMessage || '').toLowerCase();
             if (msg.includes('permission required') || msg.includes('permission denied') || msg.includes('403')) {
@@ -1363,6 +1471,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 renderReviewBanner(data.rows);
                 renderReviewTable(data.rows);
                 populateJurisdictionDropdowns(data.rows);
+                applyControlTooltips(document.getElementById('tab-review'));
             } catch (e) {
                 document.getElementById('reviewTableWrap').innerHTML =
                     '<div class="alert alert-danger">' + escapeHtml(_friendlyActionError('review_status', e.message)) + '</div>';
@@ -1473,6 +1582,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
             h += '</tbody></table>';
             document.getElementById('reviewTableWrap').innerHTML = h;
+            applyControlTooltips(document.getElementById('tab-review'));
         }
 
         function openJurisdictionInSources(jKey) {
@@ -1611,6 +1721,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 o.textContent = c;
                 category.appendChild(o);
             }
+            applyControlTooltips(document.getElementById('tab-coverage'));
         }
 
         function getFilteredCoverageData({
@@ -1767,6 +1878,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
             h += '</tbody></table></div>';
             document.getElementById('coverageWrap').innerHTML = h;
+            applyControlTooltips(document.getElementById('tab-coverage'));
         }
 
         // -- SOURCES (rules.json editor) -------------------------------------------
@@ -1963,6 +2075,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '</div></div>';
             }
             wrap.innerHTML = h;
+            applyControlTooltips(document.getElementById('tab-sources'));
 
             // Re-load any that were open before re-render
             for (const j of visible) {
@@ -2156,6 +2269,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '</div></div>';
 
             body.innerHTML = h;
+            applyControlTooltips(document.getElementById('tab-sources'));
         }
 
         function staleness(s) {
@@ -2313,7 +2427,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<div style="margin-top:6px;border-top:1px solid #ddd;padding-top:6px">' +
                 '<button class="btn btn-sm btn-primary" id="btn-apply-' + safeId + '" onclick="_applyAcceptedDecisions(\'' + jKey + '\')">' +
                 '<i class="fa fa-check-double"></i> Apply Accepted Changes to Brief/Full</button>' +
-                ' <span class="text-muted" style="font-size:0.8em">Writes accepted text back to _brief.md / _full.md files</span>' +
+                ' <span class="text-muted" style="font-size:0.8em">Writes accepted text back to canonical _brief.md / _full.md files</span>' +
                 '</div>' +
                 '</div>';
 
@@ -2940,10 +3054,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _parseLegalRefsInLine(text, topicKeyFilter = '') {
             const refs = [];
             const line = String(text || '');
-            // Legacy aliases: {legalSnippet("topic")} / {legalSection("topic")}
-            const legacyRegex = /\{legal(Snippet|Section)\("([^"]+)"\)\}/g;
+            const regex = /\{legal(Snippet|Section)\("([^"]+)"\)\}/g;
             let m;
-            while ((m = legacyRegex.exec(line)) !== null) {
+            while ((m = regex.exec(line)) !== null) {
                 const kind = String(m[1] || '').toLowerCase() === 'section' ? 'section' : 'snippet';
                 const topicKey = String(m[2] || '');
                 if (topicKeyFilter && topicKey !== topicKeyFilter) continue;
@@ -2951,25 +3064,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     kind,
                     topic_key: topicKey,
                     expression: String(m[0] || ''),
-                });
-            }
-
-            // Canonical form: {legalContent("topic", "brief|full", "optional_fallback")}
-            const canonicalRegex = /\{legalContent\("([^"]+)"(?:\s*,\s*"([^"]+)")?(?:\s*,\s*"([^"]+)")?\)\}/g;
-            let m2;
-            while ((m2 = canonicalRegex.exec(line)) !== null) {
-                const topicKey = String(m2[1] || '');
-                if (topicKeyFilter && topicKey !== topicKeyFilter) continue;
-
-                let variant = String(m2[2] || '').toLowerCase();
-                if (variant !== 'brief' && variant !== 'full') {
-                    variant = /_full$/i.test(topicKey) ? 'full' : 'brief';
-                }
-
-                refs.push({
-                    kind: variant === 'full' ? 'section' : 'snippet',
-                    topic_key: topicKey,
-                    expression: String(m2[0] || ''),
                 });
             }
             return refs;
@@ -3086,7 +3180,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 });
 
                 _activeReferencePreview = {
-                    scope: data.scope || scope,
+                    scope,
                     path: relPath,
                     line: data.line || line,
                     topic_key: topicKey || data.topic_key || '',
@@ -3096,7 +3190,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                 meta.innerHTML =
                     '<strong>' + escapeHtml(relPath) + '</strong> ' +
-                    '<span class="ml-2">(' + escapeHtml(String(data.scope || scope)) + ')</span>' +
+                    '<span class="ml-2">(' + escapeHtml(scope) + ')</span>' +
                     ' <span class="ml-2">Target line: ' + escapeHtml(String(data.line || line)) + '</span>';
 
                 if (!Array.isArray(data.lines) || !data.lines.length) {
@@ -3253,6 +3347,18 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 docs,
                 resources
             } = _getFilteredDepsData();
+            const sortByTopic = !!document.getElementById('depsSortByTopic')?.checked;
+            const displayResources = resources.slice().sort((a, b) => {
+                const aKey = String(a.topic_key || '');
+                const bKey = String(b.topic_key || '');
+                const aCat = aKey.split('/')[0] || '';
+                const bCat = bKey.split('/')[0] || '';
+                const catCmp = aCat.localeCompare(bCat);
+                if (catCmp !== 0) return catCmp;
+                const topicCmp = aKey.localeCompare(bKey);
+                if (topicCmp !== 0) return topicCmp;
+                return (b.docs_count || 0) - (a.docs_count || 0);
+            });
 
             summary.innerHTML =
                 '<strong>Documents:</strong> ' + docs.length +
@@ -3264,10 +3370,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 let h = '<div class="table-responsive"><table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
                     '<th>Document</th><th>Scope</th><th>Refs</th><th>Brief</th><th>Full</th><th>Topics (with lines)</th></tr></thead><tbody>';
                 for (const d of docs) {
-                    const topicLinesHtml = (d.topics_summary || []).map(t => {
-                        const links = (t.lines || []).map(line => _dependencyLineLink(d.scope || '', d.path || '', line, t.topic_key || '', 'L' + line)).join('|');
-                        return '<span><code>' + escapeHtml(t.topic_key || '') + '</code>@' + (links || escapeHtml((t.lines || []).join('|'))) + '</span>';
-                    }).join(', ');
+                    const topicLinesHtml = sortByTopic
+                        ? (d.topics_summary || []).map(t => {
+                            const links = (t.lines || []).map(line => _dependencyLineLink(d.scope || '', d.path || '', line, t.topic_key || '', 'L' + line)).join('|');
+                            return '<span><code>' + escapeHtml(t.topic_key || '') + '</code>@' + (links || escapeHtml((t.lines || []).join('|'))) + '</span>';
+                        }).join(', ')
+                        : (d.references || []).map(ref => {
+                            const topicKey = ref.topic_key || '';
+                            const line = parseInt(ref.line || 0, 10) || 0;
+                            const link = line ? _dependencyLineLink(d.scope || '', d.path || '', line, topicKey, 'L' + line) : '';
+                            return '<span><code>' + escapeHtml(topicKey) + '</code>@' + (link || escapeHtml('L' + line)) + '</span>';
+                        }).join(', ');
                     h += '<tr>' +
                         '<td>' + escapeHtml(d.path || d.document_id || '') + '</td>' +
                         '<td>' + escapeHtml(d.scope || '') + '</td>' +
@@ -3279,14 +3392,22 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }
                 h += '</tbody></table></div>';
                 docWrap.innerHTML = h;
+                applyControlTooltips(document.getElementById('tab-deps'));
             }
 
-            if (!resources.length) {
+            if (!displayResources.length) {
                 resWrap.innerHTML = '<p class="text-muted">No matching resources.</p>';
             } else {
                 let h = '<div class="table-responsive"><table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
                     '<th>Topic key</th><th>Docs</th><th>Refs</th><th>Brief</th><th>Full</th><th>Documents</th></tr></thead><tbody>';
-                for (const r of resources) {
+                let lastCategory = null;
+                for (const r of displayResources) {
+                    const topicKey = String(r.topic_key || '');
+                    const category = topicKey.split('/')[0] || '';
+                    if (category !== lastCategory) {
+                        h += '<tr style="background:#ecf0f1"><td colspan="6"><strong>' + escapeHtml(category || 'Uncategorized') + '</strong></td></tr>';
+                        lastCategory = category;
+                    }
                     const docLinesHtml = (r.documents || []).map(d => {
                         const links = (d.lines || []).map(line => _dependencyLineLink(d.scope || '', d.path || '', line, r.topic_key || '', 'L' + line)).join('|');
                         return '<span>' + escapeHtml(d.path || d.document_id || '') + '@' + (links || escapeHtml((d.lines || []).join('|'))) + '</span>';
@@ -3302,6 +3423,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }
                 h += '</tbody></table></div>';
                 resWrap.innerHTML = h;
+                applyControlTooltips(document.getElementById('tab-deps'));
             }
         }
 
@@ -3340,6 +3462,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         document.getElementById('btnRefreshDeps').addEventListener('click', () => loadDependencyIndex(true));
         document.getElementById('depsDocFilter').addEventListener('input', _renderDepsTables);
+        document.getElementById('depsSortByTopic').addEventListener('change', _renderDepsTables);
         document.getElementById('btnExportDepsDocsCsv').addEventListener('click', () => {
             if (!_depsData) {
                 alert('Dependency data is not loaded yet.');
@@ -3736,6 +3859,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             });
 
             ecUpdateModeBadge();
+            applyControlTooltips(document.getElementById('tab-edit-content'));
 
             // Initialize jurisdiction context for level display.
             ecLoadJurisdictions();
@@ -4029,8 +4153,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return docs.map(d => {
                 const links = (d.lines || []).map(line => _dependencyLineLink(d.scope || '', d.path || '', line, topicKey, 'L' + line, 'edit-content')).join('|');
                 const markers = [];
-                if ((d.snippet_refs || 0) > 0) markers.push('<span class="badge badge-light border mr-1">Br</span>');
-                if ((d.section_refs || 0) > 0) markers.push('<span class="badge badge-light border">Fl</span>');
+                if ((d.snippet_refs || 0) > 0) markers.push('<span class="badge badge-light border mr-1">Brief</span>');
+                if ((d.section_refs || 0) > 0) markers.push('<span class="badge badge-light border">Full</span>');
                 const scopeTag = (d.scope || '') === 'system' ? '[S]' : '[A]';
                 return '<span>' + escapeHtml(scopeTag + ' ' + (d.path || d.document_id || '')) +
                     (markers.length ? ' ' + markers.join('') : '') +
@@ -4123,8 +4247,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return [{
                     label: 'Legal Package',
                     options: [
-                        fn('{legalContent("' + tk + '", "brief")}', 'Insert brief legal content for this topic from the active jurisdiction chain.', 'Example: {legalContent("' + tk + '", "brief")}'),
-                        fn('{legalContent("' + tk + '", "full")}', 'Insert full legal content for this topic from the active jurisdiction chain.', 'Example: {legalContent("' + tk + '", "full")}'),
+                        fn('{legalSnippet("' + tk + '")}', 'Insert a brief legal text block for this topic from the active jurisdiction chain.', 'Example: {legalSnippet("' + tk + '")}'),
+                        fn('{legalSection("' + tk + '")}', 'Insert a full legal section for this topic from the active jurisdiction chain.', 'Example: {legalSection("' + tk + '")}'),
                         fn('{legalExists("' + tk + '")}', 'Return true/false indicating whether legal content exists for this topic.', 'Example: {ifThen(legalExists("' + tk + '"), "Available", "Missing")}'),
                         fn('{legalVersion("' + tk + '")}', 'Return legal package version/effective metadata for provenance display.', 'Example: {legalVersion("' + tk + '")}'),
                     ],
@@ -4478,7 +4602,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         async function _ecOpenCell(kind, topicKey, targetJKey) {
             const jKey = targetJKey || _ecState.jurisdiction;
             const layer = _ecCurrentLayer();
-            const label = kind === 'snippet' ? 'brief' : 'full';
+            const label = kind === 'snippet' ? 'snippet' : 'section';
             const otherKind = _ecOtherKind(kind);
 
             try {
@@ -4596,7 +4720,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         function _ecLaunchEditor(ctx) {
             _ecState.editor = ctx;
-            const label = ctx.kind === 'snippet' ? 'brief' : 'full';
+            const label = ctx.kind === 'snippet' ? 'snippet' : 'section';
             const title = (ctx.isNew ? 'Create ' : 'Edit ') + label + ' • ' + ctx.topicKey;
             const levels = _ecAllLevelDefs(_ecState.jurisdiction);
             const levelOptions = levels.map(level => {
@@ -4663,7 +4787,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const updateMeta = (exists) => {
                         if (lbl) lbl.textContent = String(ctx.jurisdiction || _ecState.jurisdiction || '');
                         if (status) {
-                            status.textContent = exists ? '' : ('No existing ' + (ctx.kind === 'section' ? 'full' : 'brief') + ' at this level; saving will create one.');
+                            status.textContent = exists ? '' : ('No existing ' + (ctx.kind === 'section' ? 'section' : 'snippet') + ' at this level; saving will create one.');
                         }
                     };
 
@@ -4815,12 +4939,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }
 
                 _renderEcGrid();
+                applyControlTooltips(document.getElementById('tab-edit-content'));
             } catch (e) {
                 wrap.innerHTML = '<div class="alert alert-danger">Failed to load content inventory: ' + escapeHtml(e.message || String(e)) + '</div>';
             }
         }
 
         // Initial load
+        applyControlTooltips(document);
         loadReviewStatus();
 
         // -- BACK-NAVIGATION GUARD -------------------------------------------

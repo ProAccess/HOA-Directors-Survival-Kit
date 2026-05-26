@@ -1451,8 +1451,7 @@ Member records often include sensitive information — home addresses, payment h
 At every Board transition, the outgoing Board ensures that records are passed forward intact. {ifThen(!hasText(mg_type, "self"), "At every change of " + mg_reference + ", insist on a documented records transfer with an inventory; recovering complete records from a departing manager has been the source of more disputes than almost any other transition issue.", "")}If the Association ever changes management arrangement (self-managed to professional, or vice versa), plan the records transition months in advance.
 
 ___
-\
-ewpage
+\newpage
 
 # Dispute resolution — IDR and ADR{#dispute_resolution}
 
@@ -1601,8 +1600,7 @@ Minutes — not recordings — are the legal record of what was decided. If a re
 Virtual meetings should not become a barrier for members without internet access or with limited technical comfort. A telephone dial-in option, in-person attendance for hybrid meetings, and patient onboarding for first-time virtual attendees keep the door open for everyone.
 
 ___
-\
-ewpage
+\newpage
 
 # Emergency preparedness{#emergency_preparedness}
 
@@ -1795,8 +1793,8 @@ A common Annual Meeting pitfall: members who skip regular meetings may arrive wi
 Few investments in community goodwill yield a better return than this one. Recognition repays itself many times over in future volunteer commitment. As a volunteer-driven organization, our awards program is not optional — it's essential.
 
 Traditionally, toward the end of our Annual Meeting we have presented awards to
-* retiring Board and committee volunteers who have contributed at least a full {numberToWords(yrs_dir_term)} year term of service with good effort.
-* volunteers who have made especially notable contributions.
+- retiring Board and committee volunteers who have contributed at least a full {numberToWords(yrs_dir_term)} year term of service with good effort.
+- volunteers who have made especially notable contributions.
 
 You may wish to read the charter for our Awards Committee in the Committees Handbook section of this Directors' binder. (And don't forget: if someone on the Awards Committee deserves an award, make sure an *unofficial* awards committee takes care of it.)
 

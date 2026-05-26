@@ -4467,7 +4467,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         <i class="fas fa-edit" style="font-size: 36px; color: var(--icon-color);"></i>
                     </div>
                     <h4>Create and Edit Document Templates</h4>
-                    <p>This is where you'll create and modify your own document templates for sharing on this site. Templates allow associations to generate customized documents based on their specific profile information.</p>
+                    <p>This is where you'll create and modify your own document templates for sharing on this site with users via their <em>Create Documents</em> page. Your templates allow associations to generate documents customized from their specific profile information.</p>
                 `
                     }
                 },
@@ -4482,15 +4482,15 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     <p>Select from our library of document templates. Each template will be customized with your association's profile information to create documents specific to your community.</p>
                 `
                     },
-                    author: {
+                    author: { // Note: This content is now in the "publish" section since author mode doesn't have a separate create section
                         title: "Publish",
                         content: `
                     <div style="text-align: center; margin-bottom: 20px;">
                         <i class="fas fa-print" style="font-size: 36px; color: var(--icon-color);"></i>
                     </div>
                     <h4>Test your templates with different profiles</h4>
-                    <p>Use this section to test how your document templates render with different association profiles. You can select test profiles, choose output formats, and preview the results to ensure your templates work correctly across various HOA scenarios.</p>
-                    <p>This is essential for template development to verify compatibility with different association types and data configurations.</p>
+                    <p>Use this section to test how your document templates render with different association profiles, essential to verify compatibility with different association types and data configurations. You can preview the results to ensure your templates work correctly across various HOA scenarios.</p>
+                    <p>Once your templates have been tested and refined, you can proceed to package them for sharing with users via their <em>Create Documents</em> page.</p>
                 `
                     }
                 },
@@ -4512,13 +4512,19 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     <div style="text-align: center; margin-bottom: 20px;">
                         <i class="fas fa-print" style="font-size: 36px; color: var(--icon-color);"></i>
                     </div>
-                    <h4>Test your templates and preview results</h4>
-                    <p>Here you can see how your document templates render with different association profiles. You can select test profiles, choose output formats, and preview the results to ensure your templates work correctly across various HOA scenarios.</p>
-                    <p>This is essential for template development to verify compatibility with different association types.</p>
-                `
+                   <p>Use this section to test how your document templates render with different association profiles, essential to verify compatibility with different association types and data configurations. You can preview the results to ensure your templates work correctly across various HOA scenarios.</p>
+                    <p>Once your templates have been tested and refined, you can proceed to package them for sharing with users via their <em>Create Documents</em> page.</p>
+                    <h4>Package your template and submit for publishing</h4>
+                    <p>Package your completed templates with publication metadata and make them available in the template library for other users. You can</p>
+                    <ul>
+                        <li>Add template descriptions publiication metadata</li>
+                        <li>Specify whether you want a Table of Contents, cover page, author id, color accents, etc.</li>
+                        <li>Set template categories and keywords</li>
+                        <li>Submit templates for publication</li>
+                    </ul>`
                     }
                 },
-                "package-publish": {
+                "package-publish": { // No longer used as packaging is now part of publish section.
                     author: {
                         title: "Package & Publish",
                         content: `
@@ -12499,9 +12505,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
          * Populate the global selector with available profiles
          */
         function resolveProfileAssociationId() {
-            const fromFields = (typeof fields !== 'undefined' && fields && fields.assn_ID)
-                ? fields.assn_ID.value
-                : '';
+            const fromFields = (typeof fields !== 'undefined' && fields && fields.assn_ID) ?
+                fields.assn_ID.value :
+                '';
             let fromCreate = '';
             try {
                 fromCreate = (typeof create_assn_ID === 'function') ? create_assn_ID() : '';
