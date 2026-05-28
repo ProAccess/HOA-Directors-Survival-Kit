@@ -7065,7 +7065,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             return resolved;
                         }
                     } catch (e) {
-                        console.warn('legalSnippet JS fallback XHR failed:', e);
+                        console.warn('insertBrief JS fallback XHR failed:', e);
                     }
                     _legalCache[cacheKey] = '';
                     return '';
@@ -7075,25 +7075,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     return _resolveLegal('legalContent', topicKey, variant, fallbackKey);
                 }
 
-                function legalSnippet(topicKey, fallbackKey = '') {
-                    if (LEGAL_ALIAS_MODE === 'error') {
-                        throw new Error('legalSnippet() is disabled in strict mode. Use legalContent(topicKey, "brief", fallbackKey).');
-                    }
-                    if (!_warnedLegacyLegalSnippet) {
-                        console.warn('DEPRECATION: legalSnippet() is deprecated. Use legalContent(topicKey, "brief", fallbackKey).');
-                        _warnedLegacyLegalSnippet = true;
-                    }
+                function insertBrief(topicKey, fallbackKey = '') {
                     return legalContent(topicKey, 'brief', fallbackKey);
                 }
 
-                function legalSection(topicKey, fallbackKey = '') {
-                    if (LEGAL_ALIAS_MODE === 'error') {
-                        throw new Error('legalSection() is disabled in strict mode. Use legalContent(topicKey, "full", fallbackKey).');
-                    }
-                    if (!_warnedLegacyLegalSection) {
-                        console.warn('DEPRECATION: legalSection() is deprecated. Use legalContent(topicKey, "full", fallbackKey).');
-                        _warnedLegacyLegalSection = true;
-                    }
+                function insertFull(topicKey, fallbackKey = '') {
                     return legalContent(topicKey, 'full', fallbackKey);
                 }
 

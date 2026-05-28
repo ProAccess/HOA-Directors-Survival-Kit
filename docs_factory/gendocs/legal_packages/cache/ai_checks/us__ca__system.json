@@ -1,157 +1,48 @@
 {
-    "run_id": "run_fbc17f6ec5460070",
-    "checked_at": "2026-05-22T23:08:26+00:00",
+    "run_id": "run_bfd6e667d18f62bf",
+    "checked_at": "2026-05-28T19:26:32+00:00",
     "jurisdiction": "us/ca",
     "level": "system",
-    "category": "fiduciary",
+    "category": "open_meeting",
     "topic_key": "",
-    "source_index": null,
-    "record_count": 4,
+    "source_index": 3,
+    "record_count": 2,
+    "completed_count": 2,
+    "total_count": 4,
+    "status": "completed",
     "records": [
         {
-            "record_id": "chk_4bca06b1ecb0880e4e32",
-            "checked_at": "2026-05-22T23:08:25+00:00",
+            "record_id": "chk_cddea26fe4cbf6c4bfe1",
+            "checked_at": "2026-05-28T19:26:37+00:00",
             "jurisdiction": "us/ca",
             "level": "system",
             "entity": {
                 "type": "snippet",
-                "topic_key": "fiduciary/standard_of_care",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/fiduciary/standard_of_care.snippet.md"
+                "topic_key": "open_meeting/executive_session",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/open_meeting/executive_session_brief.md"
             },
             "sources_consulted": [
                 {
-                    "citation": "California Civil Code \u00a74000 et seq. (Davis-Stirling Common Interest Development Act)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displayexpandedbranch.xhtml?tocCode=CIV&division=4.&title=&part=&chapter=&article=",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Core HOA statute. Review CAI-CLAC legislative updates each December for changes effective January 1."
-                },
-                {
-                    "citation": "California Civil Code \u00a74040 (Individual notice elections)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Member election to receive general notices by individual delivery."
-                },
-                {
-                    "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Fair, reasonable, and expeditious requirements for architectural review."
-                },
-                {
                     "citation": "California Civil Code \u00a74935 (Executive Sessions)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
+                    "consulted_at": "2026-05-28T19:26:32+00:00",
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4935&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
                     "notes": "Permitted topics for closed board sessions."
-                },
-                {
-                    "citation": "California Civil Code \u00a75100 et seq. (Elections)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5100&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Election procedures, ballots, inspector of elections."
-                },
-                {
-                    "citation": "California Civil Code \u00a75200 et seq. (Member Record Inspection)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5200&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Member rights to inspect association records; redaction rules."
-                },
-                {
-                    "citation": "California Civil Code \u00a75300 (Annual Budget Report)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5300&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Required contents and 30-90 day distribution window."
-                },
-                {
-                    "citation": "California Civil Code \u00a75310 (Annual Policy Statement)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5310&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Required contents include IDR procedures, ADR notice, record-inspection rights."
-                },
-                {
-                    "citation": "California Civil Code \u00a75855 (Discipline procedures and notice)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5855&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Required hearing procedure before imposing fines or other discipline."
-                },
-                {
-                    "citation": "California Civil Code \u00a75900 et seq. (Internal Dispute Resolution)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5900&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Meet-and-confer requirements; default procedure in \u00a75915."
-                },
-                {
-                    "citation": "California Civil Code \u00a75925 et seq. (Pre-litigation ADR; Request for Resolution)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5925&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Pre-suit ADR requirement, Request for Resolution form, certificate of compliance."
-                },
-                {
-                    "citation": "California Civil Code \u00a75965 (ADR notice in annual policy statement)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5965&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Annual disclosure requirement for ADR provisions."
-                },
-                {
-                    "citation": "California Corporations Code \u00a77210 et seq. (Nonprofit Mutual Benefit Corporations)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7210&lawCode=CORP",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Governance, director duties, indemnification."
-                },
-                {
-                    "citation": "California Corporations Code \u00a77231 (Director duty of care and business judgment protection)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7231&lawCode=CORP",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Codifies the business judgment rule for nonprofit mutual benefit corp directors."
-                },
-                {
-                    "citation": "California Evidence Code \u00a7\u00a71115-1128 (Mediation confidentiality)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1115&lawCode=EVID",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Confidentiality of statements and writings made during mediation."
-                },
-                {
-                    "citation": "California Code of Civil Procedure \u00a7\u00a71285 et seq. (Confirmation of arbitration awards)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1285&lawCode=CCP",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Court confirmation of binding arbitration awards."
-                },
-                {
-                    "citation": "Lamden v. La Jolla Shores Clubdominium Homeowners Assn. (1999) 21 Cal.4th 249",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://scocal.stanford.edu/opinion/lamden-v-la-jolla-shores-clubdominium-homeowners-association-31613",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "California Supreme Court \u2014 judicial deference to HOA board decisions on ordinary maintenance matters."
                 }
             ],
-            "previous_text": "California Corporations Code Section 7231 requires directors to perform their duties *in good faith, in a manner such director believes to be in the best interests of the corporation and its members and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances.* This is {assn_name}'s legal standard of care.\n",
-            "recommended_text": "California Corporations Code Section 7231 requires directors to perform their duties *in good faith, in a manner such director believes to be in the best interests of the corporation and its members and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances.* This is {assn_name}'s legal standard of care.\n\n_Suggested authority update for this snippet: review against California Civil Code \u00a74000 et seq. (Davis-Stirling Common Interest Development Act) (effective 2025-01-01)._",
-            "accepted_text": "California Corporations Code Section 7231 requires directors to perform their duties *in good faith, in a manner such director believes to be in the best interests of the corporation and its members and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances.* This is {assn_name}'s legal standard of care.\n\n_Suggested authority update for this snippet: review against California Civil Code \u00a74000 et seq. (Davis-Stirling Common Interest Development Act) (effective 2025-01-01)._",
+            "previous_text": "California Civil Code \u00a74935 permits the Board to meet in closed executive session only for specific topics:\n\n- Pending or threatened litigation\n- Formation of contracts with third parties\n- Member discipline hearings\n- Personnel matters\n- Assessment collection disputes with a member\n- Any matter the disclosure of which would constitute an invasion of privacy\n\nThe Board must announce the general nature of the executive session topic before adjourning to closed session. Matters not on this list must be addressed in open session.\n",
+            "recommended_text": "California Civil Code \u00a74935 permits the Board to adjourn to, or meet solely in, executive (closed) session only for these specific purposes:\n\n- To consider litigation\n- Matters relating to the formation of contracts with third parties\n- Member discipline\n- Personnel matters\n- To meet with a member, at the member's request, regarding the member's payment of assessments (as specified in Civil Code \u00a75665)\n\nThe Board must note in the open meeting minutes the general nature of any matter discussed in executive session. Any matter not falling within one of the categories above must be addressed in open session.\n\nNote: Civil Code \u00a74935 does not include a general \"invasion of privacy\" exception. Boards should be cautious about expanding closed-session topics beyond the categories the statute actually lists.",
+            "accepted_text": "California Civil Code \u00a74935 permits the Board to adjourn to, or meet solely in, executive (closed) session only for these specific purposes:\n\n- To consider litigation\n- Matters relating to the formation of contracts with third parties\n- Member discipline\n- Personnel matters\n- To meet with a member, at the member's request, regarding the member's payment of assessments (as specified in Civil Code \u00a75665)\n\nThe Board must note in the open meeting minutes the general nature of any matter discussed in executive session. Any matter not falling within one of the categories above must be addressed in open session.\n\nNote: Civil Code \u00a74935 does not include a general \"invasion of privacy\" exception. Boards should be cautious about expanding closed-session topics beyond the categories the statute actually lists.",
             "risk_classification": "substantive",
-            "confidence": 0.62,
+            "confidence": 0.75,
             "decision": "deferred",
-            "decision_notes": "Deterministic recommendation generated by appending a source-review note because the source citation was not found in the current text.",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-05-22T23:08:25+00:00",
+            "reviewed_at": "2026-05-28T19:26:37+00:00",
             "provider": "anthropic",
             "model": "claude-opus-4-7",
             "prompt_version": "1.0",
@@ -170,471 +61,37 @@
             ]
         },
         {
-            "record_id": "chk_1f198e5010f494b07b17",
-            "checked_at": "2026-05-22T23:08:25+00:00",
+            "record_id": "chk_2a4b5d63ced843b11b4f",
+            "checked_at": "2026-05-28T19:26:48+00:00",
             "jurisdiction": "us/ca",
             "level": "system",
             "entity": {
                 "type": "snippet",
-                "topic_key": "fiduciary/duty_of_loyalty",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/fiduciary/duty_of_loyalty.snippet.md"
+                "topic_key": "open_meeting/notice_requirement",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/open_meeting/notice_requirement_brief.md"
             },
             "sources_consulted": [
                 {
-                    "citation": "California Civil Code \u00a74000 et seq. (Davis-Stirling Common Interest Development Act)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displayexpandedbranch.xhtml?tocCode=CIV&division=4.&title=&part=&chapter=&article=",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Core HOA statute. Review CAI-CLAC legislative updates each December for changes effective January 1."
-                },
-                {
-                    "citation": "California Civil Code \u00a74040 (Individual notice elections)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Member election to receive general notices by individual delivery."
-                },
-                {
-                    "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Fair, reasonable, and expeditious requirements for architectural review."
-                },
-                {
                     "citation": "California Civil Code \u00a74935 (Executive Sessions)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
+                    "consulted_at": "2026-05-28T19:26:32+00:00",
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4935&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
                     "notes": "Permitted topics for closed board sessions."
-                },
-                {
-                    "citation": "California Civil Code \u00a75100 et seq. (Elections)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5100&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Election procedures, ballots, inspector of elections."
-                },
-                {
-                    "citation": "California Civil Code \u00a75200 et seq. (Member Record Inspection)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5200&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Member rights to inspect association records; redaction rules."
-                },
-                {
-                    "citation": "California Civil Code \u00a75300 (Annual Budget Report)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5300&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Required contents and 30-90 day distribution window."
-                },
-                {
-                    "citation": "California Civil Code \u00a75310 (Annual Policy Statement)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5310&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Required contents include IDR procedures, ADR notice, record-inspection rights."
-                },
-                {
-                    "citation": "California Civil Code \u00a75855 (Discipline procedures and notice)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5855&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Required hearing procedure before imposing fines or other discipline."
-                },
-                {
-                    "citation": "California Civil Code \u00a75900 et seq. (Internal Dispute Resolution)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5900&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Meet-and-confer requirements; default procedure in \u00a75915."
-                },
-                {
-                    "citation": "California Civil Code \u00a75925 et seq. (Pre-litigation ADR; Request for Resolution)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5925&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Pre-suit ADR requirement, Request for Resolution form, certificate of compliance."
-                },
-                {
-                    "citation": "California Civil Code \u00a75965 (ADR notice in annual policy statement)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5965&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Annual disclosure requirement for ADR provisions."
-                },
-                {
-                    "citation": "California Corporations Code \u00a77210 et seq. (Nonprofit Mutual Benefit Corporations)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7210&lawCode=CORP",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Governance, director duties, indemnification."
-                },
-                {
-                    "citation": "California Corporations Code \u00a77231 (Director duty of care and business judgment protection)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7231&lawCode=CORP",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Codifies the business judgment rule for nonprofit mutual benefit corp directors."
-                },
-                {
-                    "citation": "California Evidence Code \u00a7\u00a71115-1128 (Mediation confidentiality)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1115&lawCode=EVID",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Confidentiality of statements and writings made during mediation."
-                },
-                {
-                    "citation": "California Code of Civil Procedure \u00a7\u00a71285 et seq. (Confirmation of arbitration awards)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1285&lawCode=CCP",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Court confirmation of binding arbitration awards."
-                },
-                {
-                    "citation": "Lamden v. La Jolla Shores Clubdominium Homeowners Assn. (1999) 21 Cal.4th 249",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://scocal.stanford.edu/opinion/lamden-v-la-jolla-shores-clubdominium-homeowners-association-31613",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "California Supreme Court \u2014 judicial deference to HOA board decisions on ordinary maintenance matters."
                 }
             ],
-            "previous_text": "Directors must place the interests of {assn_name} and its members above personal interests, disclose any material conflict promptly, and recuse from deliberation and voting where impartiality could reasonably be questioned. Transactions involving directors or related parties should be reviewed under a documented conflict procedure and approved only when fair to the association and compliant with governing documents and applicable law.",
-            "recommended_text": "Directors must place the interests of {assn_name} and its members above personal interests, disclose any material conflict promptly, and recuse from deliberation and voting where impartiality could reasonably be questioned. Transactions involving directors or related parties should be reviewed under a documented conflict procedure and approved only when fair to the association and compliant with governing documents and applicable law.\n\n_Suggested authority update for this snippet: review against California Civil Code \u00a74000 et seq. (Davis-Stirling Common Interest Development Act) (effective 2025-01-01)._",
-            "accepted_text": "Directors must place the interests of {assn_name} and its members above personal interests, disclose any material conflict promptly, and recuse from deliberation and voting where impartiality could reasonably be questioned. Transactions involving directors or related parties should be reviewed under a documented conflict procedure and approved only when fair to the association and compliant with governing documents and applicable law.\n\n_Suggested authority update for this snippet: review against California Civil Code \u00a74000 et seq. (Davis-Stirling Common Interest Development Act) (effective 2025-01-01)._",
+            "previous_text": "California Civil Code \u00a74920 requires {assn_name} to provide members with at least four days' advance written notice of any regular board meeting, and at least two days' notice of any special meeting. Notice must include the meeting agenda and may be delivered by mail, email (if the member has consented in writing), or posting in a prominent location within the development.\n",
+            "recommended_text": "California Civil Code \u00a74920 requires {assn_name} to provide members with at least four days' advance written notice of any regular board meeting, and at least two days' notice of any special meeting. Notice must include the meeting agenda and may be delivered by mail, email (if the member has consented in writing), or posting in a prominent location within the development.\n\nUnder California Civil Code \u00a74935, the board may adjourn into, or meet entirely in, executive session (a closed-door portion of the meeting) only for a limited set of topics. These are:\n\n- Pending or potential litigation;\n- Matters relating to the formation of contracts with third parties;\n- Member discipline;\n- Personnel matters; or\n- A meeting with a member, at that member's request, to discuss the member's payment of assessments under Section 5665.\n\nAny matter discussed in executive session must be generally noted in the minutes of the next open board meeting. Member discipline, if imposed, must also be communicated in writing to the affected member, and a decision to bring legal action against a member must follow the executive session disclosure rules in \u00a74935.\n\nKeeping executive sessions limited to these statutory topics protects {assn_name} from claims that the board improperly conducted business outside of an open meeting.",
+            "accepted_text": "California Civil Code \u00a74920 requires {assn_name} to provide members with at least four days' advance written notice of any regular board meeting, and at least two days' notice of any special meeting. Notice must include the meeting agenda and may be delivered by mail, email (if the member has consented in writing), or posting in a prominent location within the development.\n\nUnder California Civil Code \u00a74935, the board may adjourn into, or meet entirely in, executive session (a closed-door portion of the meeting) only for a limited set of topics. These are:\n\n- Pending or potential litigation;\n- Matters relating to the formation of contracts with third parties;\n- Member discipline;\n- Personnel matters; or\n- A meeting with a member, at that member's request, to discuss the member's payment of assessments under Section 5665.\n\nAny matter discussed in executive session must be generally noted in the minutes of the next open board meeting. Member discipline, if imposed, must also be communicated in writing to the affected member, and a decision to bring legal action against a member must follow the executive session disclosure rules in \u00a74935.\n\nKeeping executive sessions limited to these statutory topics protects {assn_name} from claims that the board improperly conducted business outside of an open meeting.",
             "risk_classification": "substantive",
-            "confidence": 0.62,
+            "confidence": 0.75,
             "decision": "deferred",
-            "decision_notes": "Deterministic recommendation generated by appending a source-review note because the source citation was not found in the current text.",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-05-22T23:08:25+00:00",
-            "provider": "anthropic",
-            "model": "claude-opus-4-7",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": false,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ]
-        },
-        {
-            "record_id": "chk_75963646a4aaaf9b132b",
-            "checked_at": "2026-05-22T23:08:25+00:00",
-            "jurisdiction": "us/ca",
-            "level": "system",
-            "entity": {
-                "type": "snippet",
-                "topic_key": "fiduciary/due_diligence",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/fiduciary/due_diligence.snippet.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "California Civil Code \u00a74000 et seq. (Davis-Stirling Common Interest Development Act)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displayexpandedbranch.xhtml?tocCode=CIV&division=4.&title=&part=&chapter=&article=",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Core HOA statute. Review CAI-CLAC legislative updates each December for changes effective January 1."
-                },
-                {
-                    "citation": "California Civil Code \u00a74040 (Individual notice elections)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Member election to receive general notices by individual delivery."
-                },
-                {
-                    "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Fair, reasonable, and expeditious requirements for architectural review."
-                },
-                {
-                    "citation": "California Civil Code \u00a74935 (Executive Sessions)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4935&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Permitted topics for closed board sessions."
-                },
-                {
-                    "citation": "California Civil Code \u00a75100 et seq. (Elections)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5100&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Election procedures, ballots, inspector of elections."
-                },
-                {
-                    "citation": "California Civil Code \u00a75200 et seq. (Member Record Inspection)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5200&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Member rights to inspect association records; redaction rules."
-                },
-                {
-                    "citation": "California Civil Code \u00a75300 (Annual Budget Report)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5300&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Required contents and 30-90 day distribution window."
-                },
-                {
-                    "citation": "California Civil Code \u00a75310 (Annual Policy Statement)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5310&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Required contents include IDR procedures, ADR notice, record-inspection rights."
-                },
-                {
-                    "citation": "California Civil Code \u00a75855 (Discipline procedures and notice)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5855&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Required hearing procedure before imposing fines or other discipline."
-                },
-                {
-                    "citation": "California Civil Code \u00a75900 et seq. (Internal Dispute Resolution)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5900&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Meet-and-confer requirements; default procedure in \u00a75915."
-                },
-                {
-                    "citation": "California Civil Code \u00a75925 et seq. (Pre-litigation ADR; Request for Resolution)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5925&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Pre-suit ADR requirement, Request for Resolution form, certificate of compliance."
-                },
-                {
-                    "citation": "California Civil Code \u00a75965 (ADR notice in annual policy statement)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5965&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Annual disclosure requirement for ADR provisions."
-                },
-                {
-                    "citation": "California Corporations Code \u00a77210 et seq. (Nonprofit Mutual Benefit Corporations)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7210&lawCode=CORP",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Governance, director duties, indemnification."
-                },
-                {
-                    "citation": "California Corporations Code \u00a77231 (Director duty of care and business judgment protection)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7231&lawCode=CORP",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Codifies the business judgment rule for nonprofit mutual benefit corp directors."
-                },
-                {
-                    "citation": "California Evidence Code \u00a7\u00a71115-1128 (Mediation confidentiality)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1115&lawCode=EVID",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Confidentiality of statements and writings made during mediation."
-                },
-                {
-                    "citation": "California Code of Civil Procedure \u00a7\u00a71285 et seq. (Confirmation of arbitration awards)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1285&lawCode=CCP",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Court confirmation of binding arbitration awards."
-                },
-                {
-                    "citation": "Lamden v. La Jolla Shores Clubdominium Homeowners Assn. (1999) 21 Cal.4th 249",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://scocal.stanford.edu/opinion/lamden-v-la-jolla-shores-clubdominium-homeowners-association-31613",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "California Supreme Court \u2014 judicial deference to HOA board decisions on ordinary maintenance matters."
-                }
-            ],
-            "previous_text": "Directors should make decisions only after reasonable inquiry and review of relevant facts, alternatives, and risks. Reliance on qualified professionals (for example, legal counsel, accountants, engineers, reserve specialists, and management experts) is generally appropriate when issues exceed ordinary board expertise, provided the board evaluates advice in good faith and documents key assumptions in meeting records.",
-            "recommended_text": "Directors should make decisions only after reasonable inquiry and review of relevant facts, alternatives, and risks. Reliance on qualified professionals (for example, legal counsel, accountants, engineers, reserve specialists, and management experts) is generally appropriate when issues exceed ordinary board expertise, provided the board evaluates advice in good faith and documents key assumptions in meeting records.\n\n_Suggested authority update for this snippet: review against California Civil Code \u00a74000 et seq. (Davis-Stirling Common Interest Development Act) (effective 2025-01-01)._",
-            "accepted_text": "Directors should make decisions only after reasonable inquiry and review of relevant facts, alternatives, and risks. Reliance on qualified professionals (for example, legal counsel, accountants, engineers, reserve specialists, and management experts) is generally appropriate when issues exceed ordinary board expertise, provided the board evaluates advice in good faith and documents key assumptions in meeting records.\n\n_Suggested authority update for this snippet: review against California Civil Code \u00a74000 et seq. (Davis-Stirling Common Interest Development Act) (effective 2025-01-01)._",
-            "risk_classification": "substantive",
-            "confidence": 0.62,
-            "decision": "deferred",
-            "decision_notes": "Deterministic recommendation generated by appending a source-review note because the source citation was not found in the current text.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "system"
-            },
-            "reviewed_at": "2026-05-22T23:08:25+00:00",
-            "provider": "anthropic",
-            "model": "claude-opus-4-7",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": false,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ]
-        },
-        {
-            "record_id": "chk_611dc3c3affe59204ac5",
-            "checked_at": "2026-05-22T23:08:26+00:00",
-            "jurisdiction": "us/ca",
-            "level": "system",
-            "entity": {
-                "type": "snippet",
-                "topic_key": "fiduciary/business_judgment",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/fiduciary/business_judgment.snippet.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "California Civil Code \u00a74000 et seq. (Davis-Stirling Common Interest Development Act)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displayexpandedbranch.xhtml?tocCode=CIV&division=4.&title=&part=&chapter=&article=",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Core HOA statute. Review CAI-CLAC legislative updates each December for changes effective January 1."
-                },
-                {
-                    "citation": "California Civil Code \u00a74040 (Individual notice elections)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Member election to receive general notices by individual delivery."
-                },
-                {
-                    "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Fair, reasonable, and expeditious requirements for architectural review."
-                },
-                {
-                    "citation": "California Civil Code \u00a74935 (Executive Sessions)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4935&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Permitted topics for closed board sessions."
-                },
-                {
-                    "citation": "California Civil Code \u00a75100 et seq. (Elections)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5100&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Election procedures, ballots, inspector of elections."
-                },
-                {
-                    "citation": "California Civil Code \u00a75200 et seq. (Member Record Inspection)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5200&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Member rights to inspect association records; redaction rules."
-                },
-                {
-                    "citation": "California Civil Code \u00a75300 (Annual Budget Report)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5300&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Required contents and 30-90 day distribution window."
-                },
-                {
-                    "citation": "California Civil Code \u00a75310 (Annual Policy Statement)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5310&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Required contents include IDR procedures, ADR notice, record-inspection rights."
-                },
-                {
-                    "citation": "California Civil Code \u00a75855 (Discipline procedures and notice)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5855&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Required hearing procedure before imposing fines or other discipline."
-                },
-                {
-                    "citation": "California Civil Code \u00a75900 et seq. (Internal Dispute Resolution)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5900&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Meet-and-confer requirements; default procedure in \u00a75915."
-                },
-                {
-                    "citation": "California Civil Code \u00a75925 et seq. (Pre-litigation ADR; Request for Resolution)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5925&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Pre-suit ADR requirement, Request for Resolution form, certificate of compliance."
-                },
-                {
-                    "citation": "California Civil Code \u00a75965 (ADR notice in annual policy statement)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5965&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Annual disclosure requirement for ADR provisions."
-                },
-                {
-                    "citation": "California Corporations Code \u00a77210 et seq. (Nonprofit Mutual Benefit Corporations)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7210&lawCode=CORP",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Governance, director duties, indemnification."
-                },
-                {
-                    "citation": "California Corporations Code \u00a77231 (Director duty of care and business judgment protection)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7231&lawCode=CORP",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Codifies the business judgment rule for nonprofit mutual benefit corp directors."
-                },
-                {
-                    "citation": "California Evidence Code \u00a7\u00a71115-1128 (Mediation confidentiality)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1115&lawCode=EVID",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Confidentiality of statements and writings made during mediation."
-                },
-                {
-                    "citation": "California Code of Civil Procedure \u00a7\u00a71285 et seq. (Confirmation of arbitration awards)",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1285&lawCode=CCP",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Court confirmation of binding arbitration awards."
-                },
-                {
-                    "citation": "Lamden v. La Jolla Shores Clubdominium Homeowners Assn. (1999) 21 Cal.4th 249",
-                    "consulted_at": "2026-05-22T23:08:24+00:00",
-                    "url": "https://scocal.stanford.edu/opinion/lamden-v-la-jolla-shores-clubdominium-homeowners-association-31613",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "California Supreme Court \u2014 judicial deference to HOA board decisions on ordinary maintenance matters."
-                }
-            ],
-            "previous_text": "California Corporations Code \u00a7 7231(c) provides that a director of {assn_name} who performs the duties of director in good faith, in a manner the director believes to be in the best interests of the corporation, and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances, *shall have no liability based upon any alleged failure to discharge the person's obligations as a director*.\n\nIn addition, the California Supreme Court in *Lamden v. La Jolla Shores Clubdominium Homeowners Assn.* (1999) 21 Cal.4th 249 established a rule of judicial deference: where a duly constituted board exercises discretion within the scope of its authority under the governing documents, in good faith, with reasonable investigation, and in what the board reasonably believes to be the best interests of the association and its members, courts will defer to that decision. This deference applies most clearly to ordinary maintenance and repair decisions; it is narrower for decisions that affect protected member rights.\n\nThe rule does **not** protect directors who fail to disclose a material conflict of interest, who act without reasonable inquiry, who act in bad faith, or who knowingly violate the Davis-Stirling Act, the Corporations Code, or {assn_name}'s governing documents.\n",
-            "recommended_text": "California Corporations Code \u00a7 7231(c) provides that a director of {assn_name} who performs the duties of director in good faith, in a manner the director believes to be in the best interests of the corporation, and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances, *shall have no liability based upon any alleged failure to discharge the person's obligations as a director*.\n\nIn addition, the California Supreme Court in *Lamden v. La Jolla Shores Clubdominium Homeowners Assn.* (1999) 21 Cal.4th 249 established a rule of judicial deference: where a duly constituted board exercises discretion within the scope of its authority under the governing documents, in good faith, with reasonable investigation, and in what the board reasonably believes to be the best interests of the association and its members, courts will defer to that decision. This deference applies most clearly to ordinary maintenance and repair decisions; it is narrower for decisions that affect protected member rights.\n\nThe rule does **not** protect directors who fail to disclose a material conflict of interest, who act without reasonable inquiry, who act in bad faith, or who knowingly violate the Davis-Stirling Act, the Corporations Code, or {assn_name}'s governing documents.\n\n_Suggested authority update for this snippet: review against California Civil Code \u00a74000 et seq. (Davis-Stirling Common Interest Development Act) (effective 2025-01-01)._",
-            "accepted_text": "California Corporations Code \u00a7 7231(c) provides that a director of {assn_name} who performs the duties of director in good faith, in a manner the director believes to be in the best interests of the corporation, and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances, *shall have no liability based upon any alleged failure to discharge the person's obligations as a director*.\n\nIn addition, the California Supreme Court in *Lamden v. La Jolla Shores Clubdominium Homeowners Assn.* (1999) 21 Cal.4th 249 established a rule of judicial deference: where a duly constituted board exercises discretion within the scope of its authority under the governing documents, in good faith, with reasonable investigation, and in what the board reasonably believes to be the best interests of the association and its members, courts will defer to that decision. This deference applies most clearly to ordinary maintenance and repair decisions; it is narrower for decisions that affect protected member rights.\n\nThe rule does **not** protect directors who fail to disclose a material conflict of interest, who act without reasonable inquiry, who act in bad faith, or who knowingly violate the Davis-Stirling Act, the Corporations Code, or {assn_name}'s governing documents.\n\n_Suggested authority update for this snippet: review against California Civil Code \u00a74000 et seq. (Davis-Stirling Common Interest Development Act) (effective 2025-01-01)._",
-            "risk_classification": "substantive",
-            "confidence": 0.62,
-            "decision": "deferred",
-            "decision_notes": "Deterministic recommendation generated by appending a source-review note because the source citation was not found in the current text.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "system"
-            },
-            "reviewed_at": "2026-05-22T23:08:26+00:00",
+            "reviewed_at": "2026-05-28T19:26:48+00:00",
             "provider": "anthropic",
             "model": "claude-opus-4-7",
             "prompt_version": "1.0",
@@ -652,5 +109,6 @@
                 }
             ]
         }
-    ]
+    ],
+    "updated_at": "2026-05-28T19:26:48+00:00"
 }

@@ -47,7 +47,7 @@ class AnthropicClient
             [['role' => 'user', 'content' => 'ok']],
             '',
             4,
-            0.0
+            null
         );
         $ok = !empty($result['ok']);
 
@@ -79,6 +79,7 @@ class AnthropicClient
         $citation = trim((string)($sourceConsulted['citation'] ?? ''));
         $url = trim((string)($sourceConsulted['url'] ?? ''));
         $effectiveDate = trim((string)($sourceConsulted['change_effective_date'] ?? ''));
+        $sourceExcerpt = trim((string)($sourceConsulted['source_excerpt'] ?? ''));
 
         if ($previousText === '' || $citation === '') {
             return [
@@ -89,23 +90,26 @@ class AnthropicClient
             ];
         }
 
-        $systemPrompt = 'You are a legal document expert. Review the provided ' . $topicType . ' and suggest an improved version that incorporates or references the new authority provided. Keep revisions minimal and professional.';
+        $systemPrompt = 'You are a legal document expert writing for HOA volunteer directors who are not lawyers. Review the provided ' . $topicType . ' against the cited authority and suggest an improved version that actually reflects the authority text. Keep revisions minimal and professional. Use plain English, explain legal terms in lay language where helpful, and favor shorter readable paragraphs (1-3 sentences) over long dense blocks. If a source excerpt is provided, compare the current text against that excerpt and revise the draft accordingly instead of merely adding a citation note. Return only the revised text body with no new headings, labels, or analysis commentary.';
 
         $userPrompt = 'Current ' . $topicType . ":\n\n" . $previousText . "\n\n" .
             'New authority to incorporate: ' . $citation;
         if ($url !== '') {
             $userPrompt .= "\nSource URL: " . $url;
         }
+        if ($sourceExcerpt !== '') {
+            $userPrompt .= "\n\nAuthority excerpt to use for the comparison and rewrite:\n" . $sourceExcerpt;
+        }
         if ($effectiveDate !== '') {
             $userPrompt .= "\nEffective date: " . $effectiveDate;
         }
-        $userPrompt .= "\n\nProvide the revised " . $topicType . " with the new authority incorporated or referenced appropriately.";
+        $userPrompt .= "\n\nProvide only the revised " . $topicType . " text for direct insertion into a document. Do not include headings such as Analysis/Revised Snippet, and do not include explanatory notes. If the current text already matches the authority, return the unchanged text body only. Otherwise, rewrite the affected language to align with the authority.";
 
         $result = $this->createMessage(
             [['role' => 'user', 'content' => $userPrompt]],
             $systemPrompt,
             $maxTokens,
-            0.3
+            null
         );
 
         if (!$result['ok']) {
@@ -127,7 +131,8 @@ class AnthropicClient
             ];
         }
 
-        $suggestedText = trim($response['content'][0]['text']);
+        $rawResponseText = trim((string)$response['content'][0]['text']);
+        $suggestedText = $this->extractRevisedText($rawResponseText, $previousText);
         $confidence = 0.75;
 
         return [
@@ -141,7 +146,43 @@ class AnthropicClient
         ];
     }
 
-    public function createMessage(array $messages, string $system = '', int $maxTokens = 512, float $temperature = 0.2): array
+    /**
+     * The review UI expects plain revised text for the 3-panel editor.
+     * Claude sometimes returns markdown with analysis and headings; extract only
+     * the revised body when a structured response is detected.
+     */
+    private function extractRevisedText(string $responseText, string $previousText): string
+    {
+        $text = trim($responseText);
+        if ($text === '') {
+            return $previousText;
+        }
+
+        // Strip wrapping code fences if present.
+        $text = preg_replace('/^```[a-zA-Z0-9_-]*\s*/', '', $text);
+        $text = preg_replace('/\s*```\s*$/', '', (string)$text);
+        $text = trim((string)$text);
+
+        // Preferred extraction: content under "Revised Snippet" section.
+        if (preg_match('/^##\s*Revised\s+Snippet\s*\n(.*?)(?:\n##\s|\n---\s*\n|\z)/ims', $text, $m)) {
+            $candidate = trim((string)$m[1]);
+            if ($candidate !== '') {
+                return $candidate;
+            }
+        }
+
+        // Alternate extraction for looser heading formats.
+        if (preg_match('/(?:^|\n)Revised\s+Snippet\s*:?\s*\n(.*?)(?:\n(?:Note|##\s|---)\b|\z)/ims', $text, $m)) {
+            $candidate = trim((string)$m[1]);
+            if ($candidate !== '') {
+                return $candidate;
+            }
+        }
+
+        return $text;
+    }
+
+    public function createMessage(array $messages, string $system = '', int $maxTokens = 512, ?float $temperature = null): array
     {
         if (!$this->isConfigured()) {
             return [
@@ -156,9 +197,11 @@ class AnthropicClient
         $payload = [
             'model' => $this->model,
             'max_tokens' => max(1, $maxTokens),
-            'temperature' => max(0.0, min(1.0, $temperature)),
             'messages' => $messages,
         ];
+        if ($temperature !== null) {
+            $payload['temperature'] = max(0.0, min(1.0, $temperature));
+        }
         if ($system !== '') {
             $payload['system'] = $system;
         }

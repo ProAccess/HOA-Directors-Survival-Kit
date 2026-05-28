@@ -81,19 +81,13 @@ The moment you take your seat, you inherit the duties set out in {ifThen(state =
 
 If a rule or a provision of our Bylaws or {docs_abbrev} is genuinely unfair, contrary to members' interests, and not required by our lenders, the city, or the law, we can change it. Both documents include amendment procedures. What we cannot do is simply ignore a rule, or enforce it inconsistently, arbitrarily, or selectively.
 
-As fiduciaries, we serve all homeowners' interests, not our own. Avoid conflicts of interest — and the appearance of them. When a vote affects you personally, recuse yourself.
-
 {legalContent("fiduciary/duty_of_loyalty", "brief")}
+
+### You are obligated to study and investigate: Due diligence
 
 A fiduciary also owes a duty of *due diligence*. That means we cannot run the Association's business as casually as we might run our own. We exercise the care a reasonable person would when protecting someone else's interests, and we apply the generally accepted standards and practices of prudent business management.
 
 {legalContent("fiduciary/due_diligence", "brief")}
-
-### You are obligated to study and investigate to ensure decisions are informed
-
-Important decisions cannot rest on impressions, intuition, or personal preference. {ifThen(state == "California", "California Corporations Code Section 7231 requires", "Directors must demonstrate")} *due diligence* through reasonable investigation. Skipping it invites personal liability.
-
-When an issue is outside your own expertise, look first among our members — chances are good that someone here has the relevant background in business, accounting, construction, or HR. Relying on competent committee advice, or consulting an appropriate professional (attorney, accountant, engineer), is how directors document that they have exercised due diligence.
 
 ![](images-md/due-diligence.jpg){width=90% position=center cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain adjust_frame_ht=-2}
 

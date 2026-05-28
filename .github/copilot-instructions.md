@@ -43,7 +43,8 @@ Apply this mode automatically when drafting or revising prose intended for handb
 **Content Boundaries**
 - Do not provide legal advice.
 - Legal jurisdiction-specific authority (such as statutes) may accompany discussion and guidance.
-- When jurisdiction-specific authority is not available, frame guidance as governance best practice.
+- When jurisdiction-specific authority is not available, frame guidance as governance best practice. Never include unverified citations or hallucinated legal authority.
+- Encourage consultation with qualified legal counsel for specific legal questions or issues.
 
 **Output Format**
 - Return publication-ready prose suitable for direct insertion into the handbook.

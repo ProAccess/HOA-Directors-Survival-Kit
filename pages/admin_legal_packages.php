@@ -286,6 +286,33 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             gap: 6px;
         }
 
+        .dep-link-specific {
+            color: <?php echo $color_dark_norm; ?> !important;
+            font-weight: 600;
+        }
+
+        .dep-link-us-default {
+            color: <?php echo $color_medium_norm; ?> !important;
+            font-weight: 600;
+        }
+
+        .dep-link-global-default {
+            color: <?php echo substr($color_light_norm, 0, 7); ?> !important;
+            font-weight: 600;
+        }
+
+        .lp-cell.dep-level-specific {
+            background: <?php echo $color_dark_norm; ?>;
+        }
+
+        .lp-cell.dep-level-us-default {
+            background: <?php echo $color_medium_norm; ?>;
+        }
+
+        .lp-cell.dep-level-global-default {
+            background: <?php echo substr($color_light_norm, 0, 7); ?>;
+        }
+
         .lp-coverage-table th {
             font-size: 12px;
             font-style: normal;
@@ -881,8 +908,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <div class="text-muted lp-legend mb-2">
                     <span class="lp-legend-item"><span class="lp-cell snippet-system"></span><span>system brief</span></span>
                     <span class="lp-legend-item"><span class="lp-cell section-system"></span><span>system full</span></span>
-                    <span class="lp-legend-item"><span class="lp-cell snippet-author"></span><span>author brief</span></span>
-                    <span class="lp-legend-item"><span class="lp-cell section-author"></span><span>author full</span></span>
                     <span class="lp-legend-item"><span class="lp-cell empty"></span><span>none</span></span>
                 </div>
 
@@ -1002,6 +1027,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <div id="depsSummary" class="text-muted mb-2"></div>
                 <div class="mb-3">
                     <h5 class="mb-2">Document → Resources</h5>
+                    <div class="border rounded p-2 mb-2" style="background:#f8f9fb">
+                        <div style="font-weight:600;margin-bottom:4px">Line Link Level Legend</div>
+                        <div class="lp-legend">
+                            <span class="lp-legend-item"><span class="lp-cell dep-level-specific"></span><span>specific jurisdiction</span></span>
+                            <span class="lp-legend-item"><span class="lp-cell dep-level-us-default"></span><span>us/default fallback</span></span>
+                            <span class="lp-legend-item"><span class="lp-cell dep-level-global-default"></span><span>global/default fallback</span></span>
+                        </div>
+                    </div>
                     <div id="depsDocWrap" class="lp-loading">Loading…</div>
                 </div>
                 <div>
@@ -1225,7 +1258,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     </div>
                     <div class="form-group mb-0">
                         <label><strong>Review Notes</strong> <small class="text-muted">(optional)</small></label>
-                        <textarea id="crDecisionNotes" class="form-control" rows="3" placeholder="Reason for acceptance, edits, rejection, or deferment…"></textarea>
+                        <textarea id="crDecisionNotes" class="form-control" rows="3" placeholder="Reason for acceptance, edits, rejection, or pending review…"></textarea>
                     </div>
                 </div>
                 <div class="modal-footer d-flex justify-content-between flex-wrap" style="gap:8px">
@@ -1252,8 +1285,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         const ENDPOINT = <?php echo json_encode($endpoint); ?>;
         const DEP_PATH_ROOTS = <?php echo json_encode($depPathRoots, JSON_UNESCAPED_SLASHES); ?>;
         let _activeReferencePreview = null;
+        let _previewJurisdiction = '';
 
-        async function call(action, params = {}) {
+        async function call(action, params = {}, options = {}) {
             const body = Object.assign({
                 action
             }, params);
@@ -1263,7 +1297,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify(body)
+                body: JSON.stringify(body),
+                signal: options.signal || undefined
             });
             const text = await resp.text();
             let data;
@@ -1475,6 +1510,26 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             } catch (e) {
                 document.getElementById('reviewTableWrap').innerHTML =
                     '<div class="alert alert-danger">' + escapeHtml(_friendlyActionError('review_status', e.message)) + '</div>';
+            }
+        }
+
+        async function initPreviewJurisdiction() {
+            try {
+                const stateAbbr = (window.fields && window.fields.state_abbr) ?
+                    String(window.fields.state_abbr.value ?? window.fields.state_abbr).trim() : '';
+                const data = await call('listJurisdictions', {
+                    state_abbr: stateAbbr
+                });
+                const list = (data.jurisdictions || []).slice();
+                const own = data.own ? String(data.own) : '';
+                const picked = _ecPickSpecificJurisdiction(list, own);
+                if (picked) {
+                    _previewJurisdiction = picked;
+                    depsLoaded = false;
+                    _depsLastLoadedAt = 0;
+                }
+            } catch (e) {
+                // Non-fatal: backend will fall back to ownJurisdiction() when needed.
             }
         }
 
@@ -1916,6 +1971,171 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         let _srcAccordionState = {};
         let _aiPhase0Loaded = false;
         let _activeCheckReview = null;
+        const _checkProgressIntervals = {};
+        const _checkAbortControllers = {};
+
+        function _safeStorageGet(key) {
+            try {
+                return window.localStorage ? localStorage.getItem(key) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function _safeStorageSet(key, value) {
+            try {
+                if (window.localStorage) localStorage.setItem(key, value);
+            } catch (e) {
+                // Ignore storage failures (private mode, blocked storage, etc.)
+            }
+        }
+
+        function _showVerificationWarningDialog(opts) {
+            const options = opts || {};
+            const title = String(options.title || 'Verification Warning');
+            const message = String(options.message || 'This operation may take a while.');
+            const showCheckbox = !!options.showCheckbox;
+            const checkboxLabel = String(options.checkboxLabel || "Don't show in the future.");
+            const suppressKey = String(options.suppressKey || '');
+
+            if (showCheckbox && suppressKey && _safeStorageGet(suppressKey) === '1') {
+                return Promise.resolve(true);
+            }
+
+            return new Promise(resolve => {
+                const modalId = 'lpVerifyWarningModal-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+                const checkboxHtml = showCheckbox ?
+                    '<div class="form-check mt-2">' +
+                    '<input class="form-check-input" type="checkbox" id="' + modalId + '-dontshow">' +
+                    '<label class="form-check-label" for="' + modalId + '-dontshow">' + escapeHtml(checkboxLabel) + '</label>' +
+                    '</div>' : '';
+
+                const html =
+                    '<div class="modal fade" id="' + modalId + '" tabindex="-1" role="dialog" aria-hidden="true">' +
+                    '<div class="modal-dialog modal-dialog-centered" role="document">' +
+                    '<div class="modal-content">' +
+                    '<div class="modal-header">' +
+                    '<h5 class="modal-title">' + escapeHtml(title) + '</h5>' +
+                    '<button type="button" class="close" data-dismiss="modal" aria-label="Close">' +
+                    '<span aria-hidden="true">&times;</span></button></div>' +
+                    '<div class="modal-body">' +
+                    '<p class="mb-2">' + escapeHtml(message) + '</p>' +
+                    checkboxHtml +
+                    '</div>' +
+                    '<div class="modal-footer">' +
+                    '<button type="button" class="btn btn-secondary" data-role="cancel">Cancel</button>' +
+                    '<button type="button" class="btn btn-primary" data-role="continue">Continue</button>' +
+                    '</div></div></div></div>';
+
+                const wrapper = document.createElement('div');
+                wrapper.innerHTML = html;
+                const modalEl = wrapper.firstChild;
+                document.body.appendChild(modalEl);
+
+                let resolved = false;
+                const done = proceed => {
+                    if (resolved) return;
+                    resolved = true;
+                    if (proceed && showCheckbox && suppressKey) {
+                        const cb = document.getElementById(modalId + '-dontshow');
+                        if (cb && cb.checked) _safeStorageSet(suppressKey, '1');
+                    }
+                    $('#' + modalId).modal('hide');
+                    resolve(!!proceed);
+                };
+
+                modalEl.querySelector('[data-role="cancel"]').addEventListener('click', () => done(false));
+                modalEl.querySelector('[data-role="continue"]').addEventListener('click', () => done(true));
+
+                $('#' + modalId).on('hidden.bs.modal', function() {
+                    if (!resolved) resolve(false);
+                    $(this).remove();
+                });
+
+                $('#' + modalId).modal({
+                    backdrop: 'static',
+                    keyboard: false,
+                    show: true
+                });
+            });
+        }
+
+        async function _confirmVerifyRun(jKey, mode, sourceIndex = null) {
+            if (mode === 'source') {
+                return _showVerificationWarningDialog({
+                    title: 'Verify Source',
+                    message: 'This may take a few minutes as AI must investigate each source, analyze it and, if necessary, synthesize new recommended language.',
+                    showCheckbox: true,
+                    checkboxLabel: "Don't show in the future.",
+                    suppressKey: 'lp_verify_source_warning_suppress',
+                });
+            }
+
+            return _showVerificationWarningDialog({
+                title: 'Verify All Sources',
+                message: 'This may take a few minutes as AI must investigate each source, analyze it and, if necessary, synthesize new recommended language.',
+                showCheckbox: false,
+            });
+        }
+
+        function _formatElapsed(ms) {
+            const totalSec = Math.max(0, Math.floor(ms / 1000));
+            const min = Math.floor(totalSec / 60);
+            const sec = totalSec % 60;
+            return String(min).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+        }
+
+        function _resolveRunningSourceLabel(jKey, sourceIndex) {
+            const state = _srcAccordionState[jKey] || {};
+            const src = Array.isArray(state.sources) ? state.sources[sourceIndex] : null;
+            if (src && src.citation) {
+                return String(src.citation);
+            }
+            return 'selected source';
+        }
+
+        function _setCheckStatusTicker(jKey, running, mode = 'all', sourceIndex = null) {
+            const safeId = _safeId(jKey);
+            const status = document.getElementById('verify-status-' + safeId);
+            const key = String(jKey || '');
+
+            if (_checkProgressIntervals[key]) {
+                clearInterval(_checkProgressIntervals[key]);
+                delete _checkProgressIntervals[key];
+            }
+
+            if (!status) return;
+            if (!running) {
+                status.innerHTML = '';
+                return;
+            }
+
+            const startedAt = Date.now();
+            const sourceLabel = mode === 'source' ? _resolveRunningSourceLabel(jKey, sourceIndex) : '';
+            const phases = mode === 'all' ? [
+                'Collecting source and topic context',
+                'Investigating authority and comparing language',
+                'Synthesizing candidate revisions',
+            ] : [
+                'Investigating source authority',
+                'Comparing source against current text',
+                'Synthesizing candidate revision',
+            ];
+
+            const render = () => {
+                const elapsed = Date.now() - startedAt;
+                const phase = phases[Math.min(phases.length - 1, Math.floor(elapsed / 15000))];
+                const where = mode === 'all' ?
+                    'all sources in ' + escapeHtml(jKey) :
+                    'source: ' + escapeHtml(sourceLabel);
+                const cancelBtn = '<button type="button" class="btn btn-sm btn-outline-danger ml-2" onclick="_cancelCheckRun(\'' + jKey + '\')">Cancel</button>';
+                status.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin"></i> ' +
+                    phase + ' (' + where + ') · elapsed ' + _formatElapsed(elapsed) + '</span>' + cancelBtn;
+            };
+
+            render();
+            _checkProgressIntervals[key] = setInterval(render, 1000);
+        }
 
         function _isCheckRunning(jKey) {
             return !!(_srcAccordionState[jKey] && _srcAccordionState[jKey].checkRunning);
@@ -1960,10 +2180,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 btn.disabled = disable;
                 btn.innerHTML = disable ? '<i class="fa fa-spinner fa-spin"></i> Running…' : '<i class="fa fa-robot"></i> Verify Source';
             });
-            if (status) {
-                status.innerHTML = runAll ?
-                    '<span class="text-info"><i class="fa fa-spinner fa-spin"></i> Verification in progress…</span>' :
-                    '';
+            _setCheckStatusTicker(jKey, !!running, mode, sourceIndex);
+        }
+
+        function _cancelCheckRun(jKey) {
+            const controller = _checkAbortControllers[jKey];
+            if (controller) {
+                controller.abort();
             }
         }
 
@@ -2168,12 +2391,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 checkRun.records.filter(r => (r.decision || '') === 'deferred').length :
                 0;
             const totalCount = checkRun && Array.isArray(checkRun.records) ? checkRun.records.length : 0;
+            const runStatus = checkRun && checkRun.status ? String(checkRun.status) : '';
+            const matchedCategory = checkRun && checkRun.category ? String(checkRun.category) : '';
 
             h += '<div class="border rounded p-2 mb-2" style="background:#f8f9fb">' +
                 '<div class="d-flex flex-wrap align-items-center justify-content-between" style="gap:8px">' +
                 '<div style="font-size:0.9em">' +
                 '<strong>Verification:</strong> ' +
                 (checkedAt ? ('last run ' + escapeHtml(checkedAt)) : 'no run yet') +
+                (runStatus ? (' &middot; status: ' + escapeHtml(runStatus)) : '') +
+                (matchedCategory ? (' &middot; matched category: ' + escapeHtml(matchedCategory)) : '') +
                 (totalCount ? (' &middot; ' + pendingCount + ' pending of ' + totalCount) : '') +
                 '</div>' +
                 '<div class="d-flex" style="gap:6px">' +
@@ -2183,7 +2410,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<i class="fa fa-list"></i> View Results</button>' +
                 '</div></div>' +
                 '<div id="verify-status-' + safeId + '" style="font-size:0.85em;margin-top:4px">' + (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin"></i> Verification in progress…</span>' : '') + '</div>' +
-                '<div id="check-panel-' + safeId + '" style="display:none;margin-top:8px"></div>' +
+                '<div id="check-panel-host-' + safeId + '" style="margin-top:8px"></div>' +
                 '</div>';
 
             h += '<div class="d-flex align-items-center mb-2" style="gap:8px">' +
@@ -2202,10 +2429,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const thisSourceRunning = isRunning && runMode === 'source' && runSourceIndex === i;
                 const disableSourceButton = isRunningAll || thisSourceRunning;
                 h += '<div class="lp-source-card ' + st + '">' +
+                    '<div class="d-flex align-items-center justify-content-between mb-1" style="gap:8px">' +
+                    '<strong>' + escapeHtml(s.citation) + '</strong>' +
+                    '<button type="button" class="btn btn-sm btn-link p-0" onclick="_toggleSourceResults(\'' + jKey + '\',' + i + ', true)">Show/Hide</button>' +
+                    '</div>' +
                     '<div id="' + formId + '-view">' +
                     '<div class="d-flex justify-content-between align-items-start">' +
                     '<div style="flex:1">' +
-                    '<div class="citation">' + escapeHtml(s.citation) + '</div>';
+                    '';
                 if (s.url) h += '<div class="url"><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' +
                     escapeHtml(s.url) + ' <i class="fa fa-external-link-alt" style="font-size:0.8em"></i></a></div>';
                 h += '<div class="meta">verified: ' + fmtDate(s.last_verified) +
@@ -2245,8 +2476,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<button class="btn btn-sm btn-secondary" onclick="_srcCancelEdit(\'' + jKey + '\',' + i + ')">' +
                     'Cancel</button>' +
                     '</div></div>' +
+                    '</div>' +
+                    '<div id="' + formId + '-results" style="display:none;margin-top:8px;margin-left:10pt;padding-left:10pt;padding-bottom:8px;border-bottom:1px solid #000"></div>' +
                     '</div>';
             });
+
+            h += '<div id="check-panel-' + safeId + '" style="display:none;margin-top:8px"></div>';
 
             // New-source form (hidden until + Add Source clicked)
             h += '<div id="src-new-' + safeId + '" style="display:none;margin-top:12px" class="lp-source-card">' +
@@ -2269,6 +2504,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '</div></div>';
 
             body.innerHTML = h;
+            const stateAfter = _srcAccordionState[jKey] || {};
+            if (stateAfter.activeSourcePanel !== undefined && stateAfter.activeSourcePanel !== null) {
+                _moveCheckPanelToHost(jKey, stateAfter.activeSourcePanel);
+            } else {
+                _moveCheckPanelToHost(jKey, null);
+            }
             applyControlTooltips(document.getElementById('tab-sources'));
         }
 
@@ -2414,9 +2655,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // Dashboard summary with statistics
             let h = '<div class="border rounded p-2 mb-2" style="background:#f9f9f9;font-size:0.85em">' +
                 '<div class="font-weight-bold mb-2">Summary</div>' +
+                '<div class="mb-2">' +
+                '<strong>Matched category:</strong> ' + escapeHtml(String(run.category || 'n/a')) +
+                '</div>' +
                 '<div class="d-flex flex-wrap" style="gap:16px">' +
                 '<div><strong>Total:</strong> ' + (run.records ? run.records.length : 0) + '</div>' +
-                '<div><strong>Deferred:</strong> <span id="stat-deferred-' + safeId + '">—</span></div>' +
+                '<div><strong>Pending:</strong> <span id="stat-deferred-' + safeId + '">—</span></div>' +
                 '<div><strong>Accepted:</strong> <span id="stat-accepted-' + safeId + '">—</span></div>' +
                 '<div><strong>Accepted w/ edits:</strong> <span id="stat-edited-' + safeId + '">—</span></div>' +
                 '<div><strong>Rejected:</strong> <span id="stat-rejected-' + safeId + '">—</span></div>' +
@@ -2438,7 +2682,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<label class="mb-0" for="check-filter-' + safeId + '" style="font-size:0.85em">Decision:</label>' +
                 '<select id="check-filter-' + safeId + '" class="form-control form-control-sm" style="width:160px" onchange="_setCheckFilter(\'' + jKey + '\', this.value)">' +
                 '<option value=""' + (filterVal === '' ? ' selected' : '') + '>All</option>' +
-                '<option value="deferred"' + (filterVal === 'deferred' ? ' selected' : '') + '>Deferred</option>' +
+                '<option value="deferred"' + (filterVal === 'deferred' ? ' selected' : '') + '>Pending</option>' +
                 '<option value="accepted"' + (filterVal === 'accepted' ? ' selected' : '') + '>Accepted</option>' +
                 '<option value="accepted_with_edits"' + (filterVal === 'accepted_with_edits' ? ' selected' : '') + '>Accepted w/ edits</option>' +
                 '<option value="rejected"' + (filterVal === 'rejected' ? ' selected' : '') + '>Rejected</option>' +
@@ -2449,7 +2693,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // Bulk action buttons
             h += '<div class="d-flex flex-wrap mb-2" style="gap:6px">' +
                 '<label style="font-size:0.85em;margin-right:12px"><input type="checkbox" id="check-select-all-' + safeId + '" onchange="_toggleSelectAll(\'' + jKey + '\')" /> Select all in view</label>' +
-                '<button class="btn btn-sm btn-outline-secondary" onclick="_bulkUpdateDecision(\'' + jKey + '\', \'deferred\')">Defer Selected</button>' +
+                '<button class="btn btn-sm btn-outline-secondary" onclick="_bulkUpdateDecision(\'' + jKey + '\', \'deferred\')">Mark Pending Selected</button>' +
                 '<button class="btn btn-sm btn-outline-danger" onclick="_bulkUpdateDecision(\'' + jKey + '\', \'rejected\')">Reject Selected</button>' +
                 '<button class="btn btn-sm btn-outline-success" onclick="_bulkUpdateDecision(\'' + jKey + '\', \'accepted\')">Accept Selected</button>' +
                 '<button class="btn btn-sm btn-success" onclick="_bulkUpdateDecision(\'' + jKey + '\', \'accepted_with_edits\')">Accept w/ Edits</button>' +
@@ -2472,12 +2716,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             h += '<div class="table-responsive"><table class="table table-sm table-bordered mb-0" style="font-size:0.88em">' +
                 '<thead class="thead-light"><tr>' +
                 '<th style="width:40px"><input type="checkbox" class="check-select-row" data-safeId="' + safeId + '" /></th>' +
-                '<th>Topic</th><th>Type</th><th>Recommendation</th><th>Decision</th><th>Confidence</th><th>Checked</th><th>Action</th>' +
+                '<th>Topic</th><th>Brief/Full</th><th>Recommendation</th><th>Decision</th><th>Confidence</th><th>Checked</th><th>Action</th>' +
                 '</tr></thead><tbody>';
             for (const r of records) {
                 const topic = (r.entity && r.entity.topic_key) ? r.entity.topic_key : '';
                 const typ = (r.entity && r.entity.type) ? r.entity.type : '';
+                const typLabel = typ === 'section' ? 'Full' : (typ === 'snippet' ? 'Brief' : typ);
                 const dec = r.decision || '';
+                const decLabel = dec === 'deferred' ? 'Pending' : dec;
                 const changed = (r.previous_text || '') !== (r.recommended_text || '');
                 const changeBadge = changed ?
                     '<span class="badge badge-warning">Changed</span>' :
@@ -2486,9 +2732,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 h += '<tr data-record-id="' + escapeHtml(recordId) + '">' +
                     '<td><input type="checkbox" class="check-row-cb" data-record-id="' + escapeHtml(recordId) + '" /></td>' +
                     '<td><code>' + escapeHtml(topic) + '</code></td>' +
-                    '<td>' + escapeHtml(typ) + '</td>' +
+                    '<td>' + escapeHtml(typLabel) + '</td>' +
                     '<td>' + changeBadge + '</td>' +
-                    '<td>' + escapeHtml(dec) + '</td>' +
+                    '<td>' + escapeHtml(decLabel) + '</td>' +
                     '<td>' + escapeHtml(String(r.confidence ?? '')) + '</td>' +
                     '<td>' + escapeHtml(r.checked_at || '') + '</td>' +
                     '<td>';
@@ -2752,13 +2998,78 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
-        function _toggleCheckPanel(jKey) {
+        function _moveCheckPanelToHost(jKey, sourceIndex = null) {
             const safeId = _safeId(jKey);
             const panel = document.getElementById('check-panel-' + safeId);
+            if (!panel) return null;
+
+            const hostId = sourceIndex === null ?
+                'check-panel-host-' + safeId :
+                ('src-' + safeId + '-' + sourceIndex + '-results');
+            const host = document.getElementById(hostId);
+            if (!host) return panel;
+            if (panel.parentElement !== host) {
+                host.appendChild(panel);
+            }
+            return panel;
+        }
+
+        function _hideAllSourceResultHosts(jKey) {
+            const safeId = _safeId(jKey);
+            const hosts = document.querySelectorAll('[id^="src-' + safeId + '-"][id$="-results"]');
+            hosts.forEach(h => {
+                h.style.display = 'none';
+            });
+        }
+
+        function _toggleSourceResults(jKey, sourceIndex, scrollToPanel = false) {
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            const safeId = _safeId(jKey);
+            const host = document.getElementById('src-' + safeId + '-' + sourceIndex + '-results');
+            const panel = _moveCheckPanelToHost(jKey, sourceIndex);
+            if (!host || !panel) return;
+
+            const isOpen = host.style.display !== 'none' && panel.style.display !== 'none' && state.activeSourcePanel === sourceIndex;
+            if (isOpen) {
+                host.style.display = 'none';
+                panel.style.display = 'none';
+                state.activeSourcePanel = null;
+                return;
+            }
+
+            _hideAllSourceResultHosts(jKey);
+            state.activeSourcePanel = sourceIndex;
+            host.style.display = 'block';
+            panel.style.display = 'block';
+            _refreshCheckPanel(jKey);
+            if (scrollToPanel) {
+                host.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'nearest'
+                });
+            }
+        }
+
+        function _toggleCheckPanel(jKey, scrollToPanel = false) {
+            const safeId = _safeId(jKey);
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            const panel = _moveCheckPanelToHost(jKey, null);
             if (!panel) return;
+
+            _hideAllSourceResultHosts(jKey);
+            state.activeSourcePanel = null;
+
             const show = panel.style.display === 'none';
             panel.style.display = show ? 'block' : 'none';
-            if (show) _refreshCheckPanel(jKey);
+            if (show) {
+                _refreshCheckPanel(jKey);
+                if (scrollToPanel) {
+                    panel.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'nearest'
+                    });
+                }
+            }
         }
 
         async function _refreshCheckPanel(jKey) {
@@ -2802,11 +3113,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 };
                 _renderJurisdictionBody(jKey);
                 if (openPanel) {
-                    const safeId = _safeId(jKey);
-                    const panel = document.getElementById('check-panel-' + safeId);
-                    if (panel) {
-                        panel.style.display = 'block';
-                        await _refreshCheckPanel(jKey);
+                    const stateAfter = _srcAccordionState[jKey] || {};
+                    if (stateAfter.activeSourcePanel !== undefined && stateAfter.activeSourcePanel !== null) {
+                        _toggleSourceResults(jKey, stateAfter.activeSourcePanel, true);
+                    } else {
+                        _toggleCheckPanel(jKey, true);
                     }
                 }
             } catch (e) {
@@ -2816,37 +3127,57 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         async function _runJurisdictionCheck(jKey) {
             if (_isCheckRunning(jKey)) return;
+            const proceed = await _confirmVerifyRun(jKey, 'all');
+            if (!proceed) return;
             const layer = document.getElementById('sourcesLayer').value;
+            const controller = new AbortController();
+            _checkAbortControllers[jKey] = controller;
             _setCheckRunning(jKey, true, 'all', null);
             try {
                 const r = await call('runSourceValidityCheck', {
                     jurisdiction: jKey,
                     layer
+                }, {
+                    signal: controller.signal
                 });
                 alert('Verification run completed. Records: ' + (r.record_count || 0));
                 await _loadCheckResults(jKey, true);
             } catch (e) {
-                alert(_friendlyActionError('check_run', e.message));
+                if (String(e && e.name || '') !== 'AbortError') {
+                    alert(_friendlyActionError('check_run', e.message));
+                }
             } finally {
+                delete _checkAbortControllers[jKey];
                 _setCheckRunning(jKey, false);
             }
         }
 
         async function _runSourceCheck(jKey, sourceIndex) {
             if (_isCheckRunning(jKey)) return;
+            const proceed = await _confirmVerifyRun(jKey, 'source', sourceIndex);
+            if (!proceed) return;
             const layer = document.getElementById('sourcesLayer').value;
+            _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
+            _srcAccordionState[jKey].activeSourcePanel = sourceIndex;
+            const controller = new AbortController();
+            _checkAbortControllers[jKey] = controller;
             _setCheckRunning(jKey, true, 'source', sourceIndex);
             try {
                 const r = await call('runSourceValidityCheck', {
                     jurisdiction: jKey,
                     layer,
                     source_index: sourceIndex
+                }, {
+                    signal: controller.signal
                 });
                 alert('Verification run completed. Records: ' + (r.record_count || 0));
                 await _loadCheckResults(jKey, true);
             } catch (e) {
-                alert(_friendlyActionError('check_run', e.message));
+                if (String(e && e.name || '') !== 'AbortError') {
+                    alert(_friendlyActionError('check_run', e.message));
+                }
             } finally {
+                delete _checkAbortControllers[jKey];
                 _setCheckRunning(jKey, false);
             }
         }
@@ -2962,9 +3293,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         let _depsLoadInFlight = false;
 
         function _depsTimedCall(force, timeoutMs = 12000) {
+            const depsJurisdiction = (_ecState && _ecState.jurisdiction) ? _ecState.jurisdiction : (_previewJurisdiction || '');
             return Promise.race([
                 call('getDependencyIndex', {
                     force: force ? 1 : 0,
+                    jurisdiction: depsJurisdiction,
                 }),
                 new Promise((_, reject) => {
                     setTimeout(() => reject(new Error('Dependency index request timed out.')), timeoutMs);
@@ -3025,16 +3358,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return r + '/' + p;
         }
 
-        function _dependencyLineLink(scope, relPath, line, topicKey = '', label = '', sourceTab = 'deps') {
+        function _dependencyLineLink(scope, relPath, line, topicKey = '', label = '', sourceTab = 'deps', jurisdictionKey = '') {
             if (!relPath || !line) return '';
             const text = label || ('L' + line);
             const escScope = encodeURIComponent(String(scope || 'author'));
             const escPath = encodeURIComponent(String(relPath || ''));
             const escTopic = encodeURIComponent(String(topicKey || ''));
             const escSourceTab = encodeURIComponent(String(sourceTab || 'deps'));
+            const escJurisdiction = encodeURIComponent(String(jurisdictionKey || ''));
             const lineNum = parseInt(line, 10) || 1;
             const linkId = _depLinkId(scope || 'author', relPath, lineNum, topicKey || '');
-            return '<a id="' + linkId + '" href="#" onclick="return openReferencePreviewFromLink(\'' + escScope + '\',\'' + escPath + '\',' + lineNum + ',\'' + escTopic + '\',\'' + escSourceTab + '\');">' + escapeHtml(text) + '</a>';
+            const jKey = String(jurisdictionKey || '').toLowerCase().trim();
+            const levelClass = (jKey === 'us/default') ? 'dep-link-us-default' : (jKey === 'global/default' ? 'dep-link-global-default' : 'dep-link-specific');
+            return '<a id="' + linkId + '" class="' + levelClass + '" href="#" onclick="return openReferencePreviewFromLink(\'' + escScope + '\',\'' + escPath + '\',' + lineNum + ',\'' + escTopic + '\',\'' + escSourceTab + '\',\'' + escJurisdiction + '\');">' + escapeHtml(text) + '</a>';
         }
 
         // Generate a stable DOM id for a dependency link so we can return to it.
@@ -3066,6 +3402,21 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     expression: String(m[0] || ''),
                 });
             }
+
+            const canonical = /\{legalContent\("([^"]+)"(?:\s*,\s*"([^"]+)")?(?:\s*,\s*"([^"]+)")?\)\}/g;
+            while ((m = canonical.exec(line)) !== null) {
+                const topicKey = String(m[1] || '');
+                if (topicKeyFilter && topicKey !== topicKeyFilter) continue;
+                let variant = String(m[2] || '').toLowerCase();
+                if (variant !== 'brief' && variant !== 'full') {
+                    variant = /_full$/.test(topicKey) ? 'full' : 'brief';
+                }
+                refs.push({
+                    kind: variant === 'full' ? 'section' : 'snippet',
+                    topic_key: topicKey,
+                    expression: String(m[0] || ''),
+                });
+            }
             return refs;
         }
 
@@ -3074,13 +3425,35 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (!ap || !Array.isArray(ap.lines)) return null;
             const topicFilter = String(ap.topic_key || '');
 
+            // Prefer the exact resolved reference captured for the clicked target line.
+            if (ap.selected_ref && (!topicFilter || String(ap.selected_ref.topic_key || '') === topicFilter)) {
+                return ap.selected_ref;
+            }
+
+            // Prefer backend-resolved metadata so Edit can target the actual
+            // source tier/jurisdiction that provided preview content.
+            const pickResolved = row => {
+                if (!row || !Array.isArray(row.resolved_refs)) return null;
+                const items = row.resolved_refs.filter(r => {
+                    if (!r) return false;
+                    if (topicFilter && String(r.topic_key || '') !== topicFilter) return false;
+                    return true;
+                });
+                if (!items.length) return null;
+                return items[0];
+            };
+
             const targetLine = ap.lines.find(r => Number(r.line) === Number(ap.line));
             if (targetLine) {
+                const resolvedRef = pickResolved(targetLine);
+                if (resolvedRef) return resolvedRef;
                 const refs = _parseLegalRefsInLine(targetLine.text || '', topicFilter);
                 if (refs.length) return refs[0];
             }
 
             for (const row of ap.lines) {
+                const resolvedRef = pickResolved(row);
+                if (resolvedRef) return resolvedRef;
                 const refs = _parseLegalRefsInLine(row.text || '', topicFilter);
                 if (refs.length) return refs[0];
             }
@@ -3099,8 +3472,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
             btn.disabled = false;
-            btn.textContent = ref.kind === 'section' ? 'Edit Full' : 'Edit Brief';
-            btn.title = 'Open ' + ref.kind + ' editor for ' + ref.topic_key;
+            btn.textContent = ref.kind === 'section' ? 'Edit Full Insert' : 'Edit Brief Insert';
+            const kindLabel = ref.kind === 'section' ? 'Full Insert' : 'Brief Insert';
+            btn.title = 'Open ' + kindLabel + ' editor for ' + ref.topic_key;
         }
 
         async function openReferenceEditFromPreview() {
@@ -3147,19 +3521,24 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 source_tab: ap.source_tab || 'deps',
             };
 
-            await _ecOpenCell(kind, topicKey, _ecState.jurisdiction);
+            const resolvedJKey = String(ref.resolved_jurisdiction || '').trim();
+            const preferredJKey = _ecState.jurisdiction || _previewJurisdiction || '';
+            const targetJKey = preferredJKey || resolvedJKey;
+
+            await _ecOpenCell(kind, topicKey, targetJKey);
         }
 
-        function openReferencePreviewFromLink(scopeEnc, pathEnc, line, topicEnc, sourceTabEnc) {
+        function openReferencePreviewFromLink(scopeEnc, pathEnc, line, topicEnc, sourceTabEnc, jurisdictionEnc = '') {
             const scope = decodeURIComponent(scopeEnc || 'author');
             const relPath = decodeURIComponent(pathEnc || '');
             const topicKey = decodeURIComponent(topicEnc || '');
             const sourceTab = decodeURIComponent(sourceTabEnc || 'deps');
-            openReferencePreview(scope, relPath, line, topicKey, sourceTab);
+            const jurisdiction = decodeURIComponent(jurisdictionEnc || '');
+            openReferencePreview(scope, relPath, line, topicKey, sourceTab, jurisdiction);
             return false;
         }
 
-        async function openReferencePreview(scope, relPath, line, topicKey = '', sourceTab = 'deps') {
+        async function openReferencePreview(scope, relPath, line, topicKey = '', sourceTab = 'deps', jurisdiction = '') {
             const pane = document.getElementById('refPreviewPane');
             const overlay = document.getElementById('refPreviewOverlay');
             const body = document.getElementById('refPreviewBody');
@@ -3177,7 +3556,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     line,
                     topic_key: topicKey,
                     radius: 12,
+                    jurisdiction: jurisdiction || _previewJurisdiction || '',
                 });
+
+                const effectiveJurisdiction = String(data.jurisdiction || jurisdiction || '').trim();
 
                 _activeReferencePreview = {
                     scope,
@@ -3185,12 +3567,23 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     line: data.line || line,
                     topic_key: topicKey || data.topic_key || '',
                     source_tab: sourceTab || 'deps',
+                    jurisdiction: effectiveJurisdiction,
+                    selected_ref: null,
                     lines: Array.isArray(data.lines) ? data.lines : [],
                 };
+
+                const targetRow = _activeReferencePreview.lines.find(r => Number(r.line) === Number(_activeReferencePreview.line));
+                if (targetRow && Array.isArray(targetRow.resolved_refs) && targetRow.resolved_refs.length) {
+                    const selected = targetRow.resolved_refs.find(r => !topicKey || String(r.topic_key || '') === String(topicKey)) || targetRow.resolved_refs[0];
+                    if (selected) {
+                        _activeReferencePreview.selected_ref = selected;
+                    }
+                }
 
                 meta.innerHTML =
                     '<strong>' + escapeHtml(relPath) + '</strong> ' +
                     '<span class="ml-2">(' + escapeHtml(scope) + ')</span>' +
+                    (effectiveJurisdiction ? ' <span class="ml-2 badge badge-info" title="Jurisdiction key used for preview legalContent resolution">Resolved jurisdiction: ' + escapeHtml(effectiveJurisdiction) + '</span>' : '') +
                     ' <span class="ml-2">Target line: ' + escapeHtml(String(data.line || line)) + '</span>';
 
                 if (!Array.isArray(data.lines) || !data.lines.length) {
@@ -3205,12 +3598,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     for (const ref of items) {
                         const resolved = !!ref.resolved;
                         const kind = String(ref.kind || 'snippet');
+                        const kindLabel = kind === 'section' ? 'Full Insert' : 'Brief Insert';
                         const classes = ['lp-ref-resolved', kind];
                         if (!resolved) classes.push('missing');
                         const version = String(ref.version || '').trim();
                         const jurisdiction = String(ref.jurisdiction || '').trim();
                         const metaBits = [
-                            'Resolved ' + kind,
+                            'Resolved ' + kindLabel,
                             ref.topic_key ? ('topic ' + ref.topic_key) : '',
                             jurisdiction,
                             version,
@@ -3367,18 +3761,28 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (!docs.length) {
                 docWrap.innerHTML = '<p class="text-muted">No matching documents.</p>';
             } else {
+                const resolvedJForDocLine = (doc, topicKey, lineNum) => {
+                    const refs = Array.isArray(doc?.references) ? doc.references : [];
+                    const hit = refs.find(r => String(r.topic_key || '') === String(topicKey || '') && Number(r.line || 0) === Number(lineNum || 0));
+                    return String(hit?.resolved_jurisdiction || '').trim();
+                };
+
                 let h = '<div class="table-responsive"><table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
                     '<th>Document</th><th>Scope</th><th>Refs</th><th>Brief</th><th>Full</th><th>Topics (with lines)</th></tr></thead><tbody>';
                 for (const d of docs) {
-                    const topicLinesHtml = sortByTopic
-                        ? (d.topics_summary || []).map(t => {
-                            const links = (t.lines || []).map(line => _dependencyLineLink(d.scope || '', d.path || '', line, t.topic_key || '', 'L' + line)).join('|');
+                    const topicLinesHtml = sortByTopic ?
+                        (d.topics_summary || []).map(t => {
+                            const links = (t.lines || []).map(line => {
+                                const resolvedJ = resolvedJForDocLine(d, t.topic_key || '', line);
+                                return _dependencyLineLink(d.scope || '', d.path || '', line, t.topic_key || '', 'L' + line, 'deps', resolvedJ || _previewJurisdiction || '');
+                            }).join('|');
                             return '<span><code>' + escapeHtml(t.topic_key || '') + '</code>@' + (links || escapeHtml((t.lines || []).join('|'))) + '</span>';
-                        }).join(', ')
-                        : (d.references || []).map(ref => {
+                        }).join(', ') :
+                        (d.references || []).map(ref => {
                             const topicKey = ref.topic_key || '';
                             const line = parseInt(ref.line || 0, 10) || 0;
-                            const link = line ? _dependencyLineLink(d.scope || '', d.path || '', line, topicKey, 'L' + line) : '';
+                            const resolvedJ = String(ref.resolved_jurisdiction || '').trim();
+                            const link = line ? _dependencyLineLink(d.scope || '', d.path || '', line, topicKey, 'L' + line, 'deps', resolvedJ || _previewJurisdiction || '') : '';
                             return '<span><code>' + escapeHtml(topicKey) + '</code>@' + (link || escapeHtml('L' + line)) + '</span>';
                         }).join(', ');
                     h += '<tr>' +
@@ -3409,7 +3813,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         lastCategory = category;
                     }
                     const docLinesHtml = (r.documents || []).map(d => {
-                        const links = (d.lines || []).map(line => _dependencyLineLink(d.scope || '', d.path || '', line, r.topic_key || '', 'L' + line)).join('|');
+                        const links = (d.lines || []).map(line => {
+                            const refs = Array.isArray(d?.references) ? d.references : [];
+                            const hit = refs.find(ref => String(ref.topic_key || '') === String(r.topic_key || '') && Number(ref.line || 0) === Number(line || 0));
+                            const resolvedJ = String(hit?.resolved_jurisdiction || '').trim();
+                            return _dependencyLineLink(d.scope || '', d.path || '', line, r.topic_key || '', 'L' + line, 'deps', resolvedJ || _previewJurisdiction || '');
+                        }).join('|');
                         return '<span>' + escapeHtml(d.path || d.document_id || '') + '@' + (links || escapeHtml((d.lines || []).join('|'))) + '</span>';
                     }).join(', ');
                     h += '<tr>' +
@@ -3460,9 +3869,27 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
+        const _depsSortPrefKey = 'legalPackagesDepsSortByTopic';
+        const _depsSortCheckbox = document.getElementById('depsSortByTopic');
+        try {
+            const storedDepsSort = localStorage.getItem(_depsSortPrefKey);
+            if (storedDepsSort === '0' || storedDepsSort === '1') {
+                _depsSortCheckbox.checked = storedDepsSort === '1';
+            }
+        } catch (e) {
+            // localStorage unavailable; keep default checkbox state.
+        }
+
         document.getElementById('btnRefreshDeps').addEventListener('click', () => loadDependencyIndex(true));
         document.getElementById('depsDocFilter').addEventListener('input', _renderDepsTables);
-        document.getElementById('depsSortByTopic').addEventListener('change', _renderDepsTables);
+        document.getElementById('depsSortByTopic').addEventListener('change', () => {
+            try {
+                localStorage.setItem(_depsSortPrefKey, _depsSortCheckbox.checked ? '1' : '0');
+            } catch (e) {
+                // localStorage unavailable; ignore.
+            }
+            _renderDepsTables();
+        });
         document.getElementById('btnExportDepsDocsCsv').addEventListener('click', () => {
             if (!_depsData) {
                 alert('Dependency data is not loaded yet.');
@@ -3783,6 +4210,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             depByTopic: new Map(),
             pendingCreate: null,
             pendingTransfer: null,
+            pendingFallbackCreate: null,
             editor: null,
             returnToPreviewAfterSave: null,
             returnToPreviewOnCancel: null,
@@ -3882,11 +4310,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         async function ecLoadJurisdictions() {
             try {
-                const data = await call('listJurisdictions');
+                const stateAbbr = (window.fields && window.fields.state_abbr) ?
+                    String(window.fields.state_abbr.value ?? window.fields.state_abbr).trim() : '';
+                const data = await call('listJurisdictions', {
+                    state_abbr: stateAbbr
+                });
                 const list = (data.jurisdictions || []).slice();
                 _ecState.jurisdictions = list;
                 if (list.length) {
                     _ecState.jurisdiction = _ecPickSpecificJurisdiction(list, data.own ? String(data.own) : '');
+                    _previewJurisdiction = _ecState.jurisdiction || _previewJurisdiction;
                     _ecSyncLevelLabels(_ecState.jurisdiction);
                     ecLoadContentGrid(_ecState.jurisdiction);
                 }
@@ -4000,6 +4433,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (existing) existing.remove();
             _ecState.pendingCreate = null;
             _ecState.pendingTransfer = null;
+            _ecState.pendingFallbackCreate = null;
 
             const rtnOnCancel = _ecState.returnToPreviewOnCancel;
             const suppress = !!_ecState.suppressReturnOnClose;
@@ -4024,13 +4458,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
+        function _ecDismissDialogOverlayOnly() {
+            const existing = document.getElementById('ecDialogOverlay');
+            if (existing) existing.remove();
+        }
+
         function _ecShowDialog({
             title,
             bodyHtml,
             buttons,
             width = 'min(96vw, 1100px)'
         }) {
-            _ecCloseDialog();
+            // Replace any currently-open dialog frame without triggering
+            // cancel-flow side effects or clearing pending create state.
+            _ecDismissDialogOverlayOnly();
 
             const overlay = document.createElement('div');
             overlay.id = 'ecDialogOverlay';
@@ -4085,6 +4526,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             footer.style.gap = '8px';
             footer.style.padding = '12px 16px';
             footer.style.borderTop = '1px solid #dee2e6';
+            let defaultBtn = null;
             (buttons || []).forEach(button => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
@@ -4092,6 +4534,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 btn.textContent = button.text || 'OK';
                 btn.addEventListener('click', button.onClick);
                 footer.appendChild(btn);
+                if (!defaultBtn && button.default) {
+                    defaultBtn = btn;
+                }
             });
 
             panel.appendChild(header);
@@ -4102,6 +4547,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 if (event.target === overlay) _ecCloseDialog();
             });
             document.body.appendChild(overlay);
+            if (defaultBtn) {
+                setTimeout(() => defaultBtn.focus(), 0);
+            }
             return overlay;
         }
 
@@ -4151,7 +4599,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (!docs.length) return '<span class="text-muted">—</span>';
 
             return docs.map(d => {
-                const links = (d.lines || []).map(line => _dependencyLineLink(d.scope || '', d.path || '', line, topicKey, 'L' + line, 'edit-content')).join('|');
+                const links = (d.lines || []).map(line => _dependencyLineLink(d.scope || '', d.path || '', line, topicKey, 'L' + line, 'edit-content', _ecState.jurisdiction || _previewJurisdiction || '')).join('|');
                 const markers = [];
                 if ((d.snippet_refs || 0) > 0) markers.push('<span class="badge badge-light border mr-1">Brief</span>');
                 if ((d.section_refs || 0) > 0) markers.push('<span class="badge badge-light border">Full</span>');
@@ -4247,8 +4695,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return [{
                     label: 'Legal Package',
                     options: [
-                        fn('{legalSnippet("' + tk + '")}', 'Insert a brief legal text block for this topic from the active jurisdiction chain.', 'Example: {legalSnippet("' + tk + '")}'),
-                        fn('{legalSection("' + tk + '")}', 'Insert a full legal section for this topic from the active jurisdiction chain.', 'Example: {legalSection("' + tk + '")}'),
+                        fn('{insertBrief("' + tk + '")}', 'Insert a brief legal text block for this topic from the active jurisdiction chain.', 'Example: {insertBrief("' + tk + '")}'),
+                        fn('{insertFull("' + tk + '")}', 'Insert a full legal section for this topic from the active jurisdiction chain.', 'Example: {insertFull("' + tk + '")}'),
                         fn('{legalExists("' + tk + '")}', 'Return true/false indicating whether legal content exists for this topic.', 'Example: {ifThen(legalExists("' + tk + '"), "Available", "Missing")}'),
                         fn('{legalVersion("' + tk + '")}', 'Return legal package version/effective metadata for provenance display.', 'Example: {legalVersion("' + tk + '")}'),
                     ],
@@ -4602,8 +5050,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         async function _ecOpenCell(kind, topicKey, targetJKey) {
             const jKey = targetJKey || _ecState.jurisdiction;
             const layer = _ecCurrentLayer();
-            const label = kind === 'snippet' ? 'snippet' : 'section';
+            const label = kind === 'snippet' ? 'Brief' : 'Full';
             const otherKind = _ecOtherKind(kind);
+            const otherLabel = otherKind === 'snippet' ? 'Brief' : 'Full';
+
+            const fallbackTargets = (() => {
+                const parts = String(jKey || '').split('/');
+                const country = parts[0] || 'us';
+                const region = parts[1] || 'default';
+                const list = [];
+                if (region !== 'default') list.push(country + '/default');
+                if ((country + '/default') !== 'global/default') list.push('global/default');
+                return list;
+            })();
 
             try {
                 const current = await _ecLoadCellFile(kind, topicKey, layer, jKey);
@@ -4627,10 +5086,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             content: other.content,
                         };
                         _ecShowDialog({
-                            title: 'Create ' + kind + ' (or Transfer)?',
-                            bodyHtml: '<p>This topic already has a ' + escapeHtml(otherKind) + ' in the <strong>' + escapeHtml(layer) + '</strong> layer.</p>' +
-                                '<p>You can create a new <strong>' + escapeHtml(label) + '</strong> while keeping the existing ' + escapeHtml(otherKind) + '.</p>' +
-                                '<p>Or choose <em>Transfer</em> to convert the existing ' + escapeHtml(otherKind) + ' into a ' + escapeHtml(label) + ' and delete the original.</p>' +
+                            title: 'Create ' + label + ' (or Transfer)?',
+                            bodyHtml: '<p>This topic already has a <strong>' + escapeHtml(otherLabel) + '</strong> Insert in the <strong>' + escapeHtml(layer) + '</strong> layer.</p>' +
+                                '<p>You can create a new <strong>' + escapeHtml(label) + '</strong> Insert while keeping the existing <strong>' + escapeHtml(otherLabel) + '</strong> Insert.</p>' +
+                                '<p>Or choose <em>Transfer</em> to convert the existing <strong>' + escapeHtml(otherLabel) + '</strong> into <strong>' + escapeHtml(label) + '</strong> and delete the original.</p>' +
                                 '<p class="text-muted mb-0">Topic: <strong>' + escapeHtml(topicKey) + '</strong></p>',
                             buttons: [{
                                     text: 'Cancel',
@@ -4638,9 +5097,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                     onClick: _ecCloseDialog,
                                 },
                                 {
-                                    text: 'Create Additional',
+                                    text: 'Create Additional ' + label,
                                     class: 'btn btn-primary',
                                     onClick: _ecBeginCellEdit,
+                                    default: true,
                                 },
                                 {
                                     text: 'Transfer and Delete',
@@ -4658,20 +5118,66 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         jurisdiction: jKey,
                         layer,
                     };
+
+                    let fallbackSeed = null;
+                    for (const fbJKey of fallbackTargets) {
+                        const fb = await _ecLoadCellFile(kind, topicKey, layer, fbJKey);
+                        if (fb.exists) {
+                            fallbackSeed = {
+                                sourceJurisdiction: fbJKey,
+                                content: fb.content || '',
+                            };
+                            break;
+                        }
+                    }
+
+                    if (fallbackSeed) {
+                        _ecState.pendingFallbackCreate = {
+                            kind,
+                            topicKey,
+                            jurisdiction: jKey,
+                            layer,
+                            sourceJurisdiction: fallbackSeed.sourceJurisdiction,
+                            content: fallbackSeed.content,
+                        };
+                    } else {
+                        _ecState.pendingFallbackCreate = null;
+                    }
+
+                    const createButtons = [{
+                        text: 'Cancel',
+                        class: 'btn btn-secondary',
+                        onClick: _ecCloseDialog,
+                    }];
+
+                    if (_ecState.pendingFallbackCreate) {
+                        createButtons.push({
+                            text: 'Create Blank',
+                            class: 'btn btn-outline-secondary',
+                            onClick: _ecBeginCellEdit,
+                        });
+                        createButtons.push({
+                            text: 'Create from Fallback',
+                            class: 'btn btn-primary',
+                            onClick: _ecBeginCellCreateFromFallback,
+                            default: true,
+                        });
+                    } else {
+                        createButtons.push({
+                            text: 'Create Blank',
+                            class: 'btn btn-primary',
+                            onClick: _ecBeginCellEdit,
+                            default: true,
+                        });
+                    }
+
                     _ecShowDialog({
-                        title: 'Create ' + label + '?',
-                        bodyHtml: '<p>No ' + escapeHtml(label) + ' exists for <strong>' + escapeHtml(topicKey) + '</strong> in <strong>' + escapeHtml(jKey) + '</strong> (' + escapeHtml(layer) + ' layer).</p><p>Create one now?</p>',
-                        buttons: [{
-                                text: 'Cancel',
-                                class: 'btn btn-secondary',
-                                onClick: _ecCloseDialog,
-                            },
-                            {
-                                text: 'Create',
-                                class: 'btn btn-primary',
-                                onClick: _ecBeginCellEdit,
-                            },
-                        ]
+                        title: 'Create ' + label + ' Insert?',
+                        bodyHtml: '<p>No <strong>' + escapeHtml(label) + '</strong> Insert exists for <strong>' + escapeHtml(topicKey) + '</strong> in <strong>' + escapeHtml(jKey) + '</strong> (' + escapeHtml(layer) + ' layer).</p>' +
+                            (_ecState.pendingFallbackCreate ?
+                                '<p class="mb-0">A fallback <strong>' + escapeHtml(label) + '</strong> Insert is available in <strong>' + escapeHtml(_ecState.pendingFallbackCreate.sourceJurisdiction) + '</strong>.</p>' :
+                                '<p class="mb-0">Create one now?</p>'),
+                        buttons: createButtons
                     });
                     return;
                 }
@@ -4685,12 +5191,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     isNew: false,
                 });
             } catch (e) {
-                alert('Failed to load ' + label + ': ' + (e.message || String(e)));
+                alert('Failed to load ' + label + ' Insert: ' + (e.message || String(e)));
             }
         }
 
         function _ecBeginCellEdit() {
-            const pending = _ecState.pendingCreate;
+            const pending = _ecState.pendingCreate ? Object.assign({}, _ecState.pendingCreate) : null;
+            _ecState.suppressReturnOnClose = true;
             _ecCloseDialog();
             if (!pending) return;
             _ecLaunchEditor({
@@ -4704,7 +5211,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         function _ecBeginCellTransfer() {
-            const pending = _ecState.pendingTransfer;
+            const pending = _ecState.pendingTransfer ? Object.assign({}, _ecState.pendingTransfer) : null;
+            _ecState.suppressReturnOnClose = true;
             _ecCloseDialog();
             if (!pending) return;
             _ecLaunchEditor({
@@ -4718,10 +5226,25 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             });
         }
 
+        function _ecBeginCellCreateFromFallback() {
+            const pending = _ecState.pendingFallbackCreate ? Object.assign({}, _ecState.pendingFallbackCreate) : null;
+            _ecState.suppressReturnOnClose = true;
+            _ecCloseDialog();
+            if (!pending) return;
+            _ecLaunchEditor({
+                kind: pending.kind,
+                topicKey: pending.topicKey,
+                jurisdiction: pending.jurisdiction,
+                layer: pending.layer,
+                content: pending.content || '',
+                isNew: true,
+            });
+        }
+
         function _ecLaunchEditor(ctx) {
             _ecState.editor = ctx;
-            const label = ctx.kind === 'snippet' ? 'snippet' : 'section';
-            const title = (ctx.isNew ? 'Create ' : 'Edit ') + label + ' • ' + ctx.topicKey;
+            const label = ctx.kind === 'snippet' ? 'Brief' : 'Full';
+            const title = (ctx.isNew ? 'Create ' : 'Edit ') + label + ' Insert • ' + ctx.topicKey;
             const levels = _ecAllLevelDefs(_ecState.jurisdiction);
             const levelOptions = levels.map(level => {
                 const selected = String(level.key || '') === String(ctx.jurisdiction || '') ? ' selected' : '';
@@ -4787,7 +5310,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const updateMeta = (exists) => {
                         if (lbl) lbl.textContent = String(ctx.jurisdiction || _ecState.jurisdiction || '');
                         if (status) {
-                            status.textContent = exists ? '' : ('No existing ' + (ctx.kind === 'section' ? 'section' : 'snippet') + ' at this level; saving will create one.');
+                            status.textContent = exists ? '' : ('No existing ' + (ctx.kind === 'section' ? 'Full Insert' : 'Brief Insert') + ' at this level; saving will create one.');
                         }
                     };
 
@@ -4894,11 +5417,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const [snippetData, sectionData] = await Promise.all([
                         call('listContent', {
                             jurisdiction: level.key,
-                            type: 'snippet'
+                            type: 'snippet',
+                            exact: 1
                         }),
                         call('listContent', {
                             jurisdiction: level.key,
-                            type: 'section'
+                            type: 'section',
+                            exact: 1
                         }),
                     ]);
                     const rows = _mergeEcInventory(snippetData.items || [], sectionData.items || []);
@@ -4922,7 +5447,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                 if (!_depsData) {
                     try {
-                        _depsData = await call('getDependencyIndex');
+                        _depsData = await call('getDependencyIndex', {
+                            jurisdiction: _ecState.jurisdiction || _previewJurisdiction || ''
+                        });
                         depsLoaded = true;
                     } catch (err) {
                         _depsData = null;
@@ -4947,6 +5474,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         // Initial load
         applyControlTooltips(document);
+        initPreviewJurisdiction();
         loadReviewStatus();
 
         // -- BACK-NAVIGATION GUARD -------------------------------------------

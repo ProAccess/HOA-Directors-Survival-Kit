@@ -16,7 +16,7 @@ namespace HOAKit;
  * This class replaces the static $stateKeyMap previously in LegalPackageResolver
  * and is used by:
  *   - LegalPackageResolver (resolves jurisdiction-specific legal content)
- *   - TemplateExpressionHandler (legalSnippet / legalSection / legalExists / legalVersion)
+ *   - TemplateExpressionHandler (insertBrief / insertFull / legalExists / legalVersion)
  *   - Profile form rendering (country / state dropdowns sourced from this registry)
  *
  * Fallback semantics for keyFromProfile():

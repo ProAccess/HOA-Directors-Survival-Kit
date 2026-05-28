@@ -79,17 +79,13 @@ When we become Board members, we acquire the responsibilities described in {ifTh
 
 If the Board and/or members feel that a rule or a particular provision of our Bylaws or {docs_abbrev} is unfair, not in our members’ interest and not otherwise justified or required by our lenders or city or the law, we can change it. Both our Bylaws and {docs_abbrev} have provisions for amendment. But we do not have the option of non-enforcement or of inconsistent, arbitrary or capricious enforcement.
 
-As fiduciaries, we must serve all homeowners' interests, not our own. We must avoid conflicts of interest or the appearance of them. When a vote affects you personally, recuse yourself.
-
 {legalSnippet("fiduciary/duty_of_loyalty")}
+
+### You are obligated to study and investigate: Due diligence
 
 As fiduciaries, we also have a duty to exercise *due diligence* in the conduct of our members’ business. This means we are not allowed to treat our collective business as casually as some of us may conduct our personal business. We must exercise good care, as a reasonable person would in protecting others’ interests, applying generally accepted standards and practices of prudent business management.
 
 {legalSnippet("fiduciary/due_diligence")}
-
-### You are obligated to study and investigate to ensure decisions are informed
-
-Decisions cannot rest on impressions, intuition, or personal values alone. {ifThen(state == "California", "California Corporations Code Section 7231 requires", "Directors must demonstrate")} *due diligence* through reasonable investigation. Failure invites personal liability.
 
 When facing unfamiliar issues, we can consult members with relevant expertise—business management, accounting, construction, or HR. We demonstrate due diligence by relying on such advice or consulting appropriate professionals: attorneys, accountants, or engineers.
 

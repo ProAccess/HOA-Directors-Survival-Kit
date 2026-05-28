@@ -102,7 +102,7 @@ author_complete: George Markle, Author, HOA Directors Survival Kit
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: docx
+preferred_format: html
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'
@@ -185,7 +185,7 @@ You'll learn a lot, too. Most directors are surprised by how much. Over the cour
 
 You'll also develop a practical familiarity with the regulations, statutes, and case law that govern common interest developments. If you've never served in public office before, expect a Board term to quietly change how you view government at every level — and how you view the people who run for it.
 
-Serving alongside other directors tends to forge real friendships. You'll share wins and losses, weighty issues and merely odd ones, and a few moments you'll still be laughing about years from now. For most directors, the relationships built around the Board table are among the most lasting rewards of service at Redwood Acres.
+Serving alongside other directors tends to forge lasting friendships. You'll share wins and losses, weighty issues and merely odd ones, and a few moments you'll still be laughing about years from now. For most directors, the relationships built around the Board table are among the most lasting rewards of service at Redwood Acres.
 
 # Our mission
 
@@ -259,19 +259,13 @@ The moment you take your seat, you inherit the duties set out in California Corp
 
 If a rule or a provision of our Bylaws or CC&Rs is genuinely unfair, contrary to members' interests, and not required by our lenders, the city, or the law, we can change it. Both documents include amendment procedures. What we cannot do is simply ignore a rule, or enforce it inconsistently, arbitrarily, or selectively.
 
-As fiduciaries, we serve all homeowners' interests, not our own. Avoid conflicts of interest — and the appearance of them. When a vote affects you personally, recuse yourself.
-
 Directors must place the interests of Redwood Acres and its members above personal interests, disclose any material conflict promptly, and recuse from deliberation and voting where impartiality could reasonably be questioned. Transactions involving directors or related parties should be reviewed under a documented conflict procedure and approved only when fair to the association and compliant with governing documents and applicable law.
+
+### You are obligated to study and investigate: Due diligence
 
 A fiduciary also owes a duty of *due diligence*. That means we cannot run the Association's business as casually as we might run our own. We exercise the care a reasonable person would when protecting someone else's interests, and we apply the generally accepted standards and practices of prudent business management.
 
 Directors should make decisions only after reasonable inquiry and review of relevant facts, alternatives, and risks. Reliance on qualified professionals (for example, legal counsel, accountants, engineers, reserve specialists, and management experts) is generally appropriate when issues exceed ordinary board expertise, provided the board evaluates advice in good faith and documents key assumptions in meeting records.
-
-### You are obligated to study and investigate to ensure decisions are informed
-
-Important decisions cannot rest on impressions, intuition, or personal preference. California Corporations Code Section 7231 requires *due diligence* through reasonable investigation. Skipping it invites personal liability.
-
-When an issue is outside your own expertise, look first among our members — chances are good that someone here has the relevant background in business, accounting, construction, or HR. Relying on competent committee advice, or consulting an appropriate professional (attorney, accountant, engineer), is how directors document that they have exercised due diligence.
 
 ![](images-md/due-diligence.jpg){width=90% position=center cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain adjust_frame_ht=-2}
 
@@ -1668,8 +1662,7 @@ Member records often include sensitive information — home addresses, payment h
 At every Board transition, the outgoing Board ensures that records are passed forward intact. At every change of Community Manager, insist on a documented records transfer with an inventory; recovering complete records from a departing manager has been the source of more disputes than almost any other transition issue.If the Association ever changes management arrangement (self-managed to professional, or vice versa), plan the records transition months in advance.
 
 ___
-\
-ewpage
+\newpage
 
 # Dispute resolution — IDR and ADR{#dispute_resolution}
 
@@ -1866,8 +1859,7 @@ Minutes — not recordings — are the legal record of what was decided. If a re
 Virtual meetings should not become a barrier for members without internet access or with limited technical comfort. A telephone dial-in option, in-person attendance for hybrid meetings, and patient onboarding for first-time virtual attendees keep the door open for everyone.
 
 ___
-\
-ewpage
+\newpage
 
 # Emergency preparedness{#emergency_preparedness}
 
@@ -1957,7 +1949,7 @@ In an emergency, directors making good-faith decisions to protect the Associatio
 
 California Corporations Code § 7231(c) provides that a director of Redwood Acres who performs the duties of director in good faith, in a manner the director believes to be in the best interests of the corporation, and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances, *shall have no liability based upon any alleged failure to discharge the person's obligations as a director*.
 
-In addition, the California Supreme Court in *Lamden v. La Jolla Shores Clubdominium Homeowners Assn.* (1999) 21 Cal.4th 249 established a rule of judicial deference: where a duly constituted board exercises discretion within the scope of its authority under the governing documents, in good faith, with reasonable investigation, and in what the board reasonably believes to be the best interests of the association and its members, courts will defer to that decision. This deference applies most clearly to ordinary maintenance and repair decisions; it is narrower for decisions that affect protected member rights.
+In addition, the California Supreme Court in *Lamden v. La Jolla Shores Club Condominium Homeowners Assn.* (1999) 21 Cal.4th 249 established a rule of judicial deference: where a duly constituted board exercises discretion within the scope of its authority under the governing documents, in good faith, with reasonable investigation, and in what the board reasonably believes to be the best interests of the association and its members, courts will defer to that decision. This deference applies most clearly to ordinary maintenance and repair decisions; it is narrower for decisions that affect protected member rights.
 
 The rule does **not** protect directors who fail to disclose a material conflict of interest, who act without reasonable inquiry, who act in bad faith, or who knowingly violate the Davis-Stirling Act, the Corporations Code, or Redwood Acres's governing documents.
 
@@ -2064,8 +2056,8 @@ A common Annual Meeting pitfall: members who skip regular meetings may arrive wi
 Few investments in community goodwill yield a better return than this one. Recognition repays itself many times over in future volunteer commitment. As a volunteer-driven organization, our awards program is not optional — it's essential.
 
 Traditionally, toward the end of our Annual Meeting we have presented awards to
-* retiring Board and committee volunteers who have contributed at least a full two year term of service with good effort.
-* volunteers who have made especially notable contributions.
+- retiring Board and committee volunteers who have contributed at least a full two year term of service with good effort.
+- volunteers who have made especially notable contributions.
 
 You may wish to read the charter for our Awards Committee in the Committees Handbook section of this Directors' binder. (And don't forget: if someone on the Awards Committee deserves an award, make sure an *unofficial* awards committee takes care of it.)
 

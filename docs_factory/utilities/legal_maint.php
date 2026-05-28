@@ -274,24 +274,31 @@ function ownJurisdiction(array $params = []): string
  * For a given jurisdiction key, return the full inventory of all topic keys
  * defined in the manifest, annotated with which tier provides the winning file.
  */
-function buildContentInventory(string $jKey, string $suffix): array
+function buildContentInventory(string $jKey, string $suffix, bool $includeFallback = true): array
 {
     $manifest  = loadManifest();
     $categories = $manifest['topic_categories'] ?? [];
     $sBase = systemBase() . '/jurisdictions';
     $aBase = authorBase() . '/jurisdictions';
 
-    // Resolution chain (author preferred)
-    // country/region e.g. us/ca → country/default e.g. us/default → global/default
+    // Resolution chain (author preferred). For exact matrix views, callers can
+    // disable fallback so only the explicit jurisdiction key is considered.
     [$country, $region] = explode('/', $jKey . '/') + ['', ''];
-    $chain = [
-        'author:'   . $jKey                            => $aBase . '/' . $jKey,
-        'author:'   . ($country ? $country . '/default' : '') => $aBase . '/' . ($country ? $country . '/default' : ''),
-        'author:global/default'                        => $aBase . '/global/default',
-        'system:'   . $jKey                            => $sBase . '/' . $jKey,
-        'system:'   . ($country ? $country . '/default' : '') => $sBase . '/' . ($country ? $country . '/default' : ''),
-        'system:global/default'                        => $sBase . '/global/default',
-    ];
+    if ($includeFallback) {
+        $chain = [
+            'author:'   . $jKey                            => $aBase . '/' . $jKey,
+            'author:'   . ($country ? $country . '/default' : '') => $aBase . '/' . ($country ? $country . '/default' : ''),
+            'author:global/default'                        => $aBase . '/global/default',
+            'system:'   . $jKey                            => $sBase . '/' . $jKey,
+            'system:'   . ($country ? $country . '/default' : '') => $sBase . '/' . ($country ? $country . '/default' : ''),
+            'system:global/default'                        => $sBase . '/global/default',
+        ];
+    } else {
+        $chain = [
+            'author:' . $jKey => $aBase . '/' . $jKey,
+            'system:' . $jKey => $sBase . '/' . $jKey,
+        ];
+    }
 
     $variant = $suffix === '.section.md' ? 'full' : 'brief';
     $inventory = [];
@@ -390,7 +397,7 @@ function resolveLegalFilePath(string $base, string $jKey, string $topicKey, stri
     return ['full' => null, 'rel' => $canonicalRel, 'cat' => $cat, 'sub' => $sub, 'isCanonical' => true];
 }
 
-/** Return template roots to scan for legalSnippet/legalSection usage. */
+/** Return template roots to scan for insertBrief/insertFull usage. */
 function dependencyTemplateRoots(): array
 {
     $roots = [];
@@ -411,17 +418,17 @@ function dependencyTemplateRoots(): array
     return $roots;
 }
 
-/** Parse legalSnippet/legalSection/legalContent references from a markdown-like file. */
+/** Parse insertBrief/insertFull/legalContent references from a markdown-like file. */
 function parseLegalReferences(string $content): array
 {
     $refs = [];
     $lines = preg_split('/\r\n|\n|\r/', $content);
     foreach ($lines as $idx => $line) {
-        // Legacy forms: {legalSnippet("topic")} and {legalSection("topic")}
-        if (preg_match_all('/\{legal(Snippet|Section)\("([^"]+)"\)\}/', $line, $m, PREG_SET_ORDER)) {
+        // Brief/full insert forms: {insertBrief("topic")} and {insertFull("topic")}
+        if (preg_match_all('/\{(insertBrief|insertFull)\("([^"]+)"\)\}/', $line, $m, PREG_SET_ORDER)) {
             foreach ($m as $hit) {
                 $refs[] = [
-                    'kind' => strtolower((string)$hit[1]) === 'section' ? 'section' : 'snippet',
+                    'kind' => strtolower((string)$hit[1]) === 'insertfull' ? 'section' : 'snippet',
                     'topic_key' => (string)$hit[2],
                     'line' => $idx + 1,
                 ];
@@ -449,18 +456,18 @@ function parseLegalReferences(string $content): array
     return $refs;
 }
 
-/** Parse legalSnippet/legalSection/legalContent references from a single line of template text. */
+/** Parse insertBrief/insertFull/legalContent references from a single line of template text. */
 function parseLegalReferencesFromLine(string $line, string $topicKeyFilter = ''): array
 {
     $refs = [];
-    if (preg_match_all('/\{legal(Snippet|Section)\("([^"]+)"\)\}/', $line, $m, PREG_SET_ORDER)) {
+    if (preg_match_all('/\{(insertBrief|insertFull)\("([^"]+)"\)\}/', $line, $m, PREG_SET_ORDER)) {
         foreach ($m as $hit) {
             $hitTopic = (string)($hit[2] ?? '');
             if ($topicKeyFilter !== '' && $hitTopic !== $topicKeyFilter) {
                 continue;
             }
             $refs[] = [
-                'kind' => strtolower((string)$hit[1]) === 'section' ? 'section' : 'snippet',
+                'kind' => strtolower((string)$hit[1]) === 'insertfull' ? 'section' : 'snippet',
                 'topic_key' => $hitTopic,
                 'expression' => (string)($hit[0] ?? ''),
             ];
@@ -491,7 +498,7 @@ function parseLegalReferencesFromLine(string $line, string $topicKeyFilter = '')
 }
 
 /** Build resolved legal content previews for references embedded in preview lines. */
-function buildResolvedLegalPreviews(array $rows, string $topicKeyFilter = ''): array
+function buildResolvedLegalPreviews(array $rows, string $topicKeyFilter = '', string $forcedJurisdiction = ''): array
 {
     $author = authorBase();
     $system = systemBase();
@@ -500,7 +507,8 @@ function buildResolvedLegalPreviews(array $rows, string $topicKeyFilter = ''): a
     }
 
     $resolver = new LegalPackageResolver($author, $system);
-    $jKey = ownJurisdiction();
+    $forcedJKey = preg_replace('/[^a-z0-9_\-\/]/', '', strtolower(trim($forcedJurisdiction)));
+    $jKey = $forcedJKey !== '' ? $forcedJKey : ownJurisdiction();
 
     foreach ($rows as &$row) {
         $lineText = (string)($row['text'] ?? '');
@@ -517,6 +525,14 @@ function buildResolvedLegalPreviews(array $rows, string $topicKeyFilter = ''): a
             $content = $kind === 'section'
                 ? $resolver->section($hitTopic, $jKey)
                 : $resolver->snippet($hitTopic, $jKey);
+            $version = $resolver->version($hitTopic, $jKey);
+
+            // Derive actual resolved jurisdiction from version label when available,
+            // e.g. "us.default v1.0 eff.2025-01-01" -> "us/default".
+            $resolvedJurisdiction = $jKey;
+            if (preg_match('/^([a-z0-9]+)\.([a-z0-9_\-]+)\s+v/i', (string)$version, $vm)) {
+                $resolvedJurisdiction = strtolower($vm[1] . '/' . $vm[2]);
+            }
 
             $resolved[] = [
                 'kind' => $kind,
@@ -525,7 +541,8 @@ function buildResolvedLegalPreviews(array $rows, string $topicKeyFilter = ''): a
                 'resolved_content' => (string)$content,
                 'resolved' => trim((string)$content) !== '',
                 'jurisdiction' => $jKey,
-                'version' => $resolver->version($hitTopic, $jKey),
+                'resolved_jurisdiction' => $resolvedJurisdiction,
+                'version' => $version,
             ];
         }
         $row['resolved_refs'] = $resolved;
@@ -536,10 +553,80 @@ function buildResolvedLegalPreviews(array $rows, string $topicKeyFilter = ''): a
 }
 
 /** Build bidirectional dependency index for templates and legal resources. */
-function buildDependencyIndex(): array
+function buildDependencyIndex(string $jurisdiction = ''): array
 {
     $documents = [];
     $resources = []; // topic_key => aggregate
+
+    $author = authorBase();
+    $system = systemBase();
+    $activeJKey = preg_replace('/[^a-z0-9_\-\/]/', '', strtolower(trim($jurisdiction)));
+    if ($activeJKey === '') {
+        $activeJKey = ownJurisdiction();
+    }
+
+    $fallbackChainFor = static function (string $jKey): array {
+        $jKey = strtolower(trim($jKey));
+        if ($jKey === '') $jKey = 'global/default';
+        $chain = [$jKey];
+        $parts = explode('/', $jKey, 2);
+        $country = $parts[0] ?? 'global';
+        $region = $parts[1] ?? 'default';
+        if ($region !== 'default') {
+            $chain[] = $country . '/default';
+        }
+        if (!in_array('global/default', $chain, true)) {
+            $chain[] = 'global/default';
+        }
+        return array_values(array_unique($chain));
+    };
+
+    $resolveReferenceJurisdiction = static function (string $topicKey, string $kind, string $jKey) use ($author, $system, $fallbackChainFor): string {
+        $variant = strtolower(trim($kind)) === 'section' ? 'full' : 'brief';
+        $cleanTopic = preg_replace('/[^a-zA-Z0-9_\-\/]/', '', (string)$topicKey);
+        if ($cleanTopic === '' || str_contains($cleanTopic, '..') || str_starts_with($cleanTopic, '/')) {
+            return $jKey;
+        }
+
+        $parts = explode('/', $cleanTopic);
+        $last = end($parts);
+        if (preg_match('/^(.*)_(brief|full)$/', (string)$last, $m)) {
+            $parts[count($parts) - 1] = (string)$m[1];
+            $cleanTopic = implode('/', $parts);
+            $variant = strtolower((string)$m[2]) === 'full' ? 'full' : 'brief';
+        }
+
+        $suffixes = $variant === 'full'
+            ? [
+                ['topic' => $cleanTopic . '_full', 'suffix' => '.md'],
+                ['topic' => $cleanTopic, 'suffix' => '_legacy_section.md'],
+                ['topic' => $cleanTopic, 'suffix' => '.section.md'],
+            ]
+            : [
+                ['topic' => $cleanTopic . '_brief', 'suffix' => '.md'],
+                ['topic' => $cleanTopic, 'suffix' => '_legacy_snippet.md'],
+                ['topic' => $cleanTopic, 'suffix' => '.snippet.md'],
+            ];
+
+        $layers = [];
+        if ($author !== '') $layers[] = rtrim($author, '/');
+        if ($system !== '') $layers[] = rtrim($system, '/');
+        if (empty($layers)) return $jKey;
+
+        foreach ($layers as $base) {
+            foreach ($fallbackChainFor($jKey) as $fKey) {
+                $dir = $base . '/jurisdictions/' . $fKey . '/';
+                foreach ($suffixes as $def) {
+                    $path = $dir . $def['topic'] . $def['suffix'];
+                    if (is_readable($path)) {
+                        return $fKey;
+                    }
+                }
+            }
+        }
+
+        return $jKey;
+    };
 
     foreach (dependencyTemplateRoots() as $rootInfo) {
         $scope = $rootInfo['scope'];
@@ -574,6 +661,8 @@ function buildDependencyIndex(): array
             $topics = [];
             $topicsMeta = [];
             foreach ($refs as $r) {
+                $resolvedJurisdiction = $resolveReferenceJurisdiction((string)($r['topic_key'] ?? ''), (string)($r['kind'] ?? 'snippet'), $activeJKey);
+
                 if ($r['kind'] === 'section') $sectionRefs++;
                 else $snippetRefs++;
                 $topics[$r['topic_key']] = true;
@@ -582,6 +671,7 @@ function buildDependencyIndex(): array
                     'topic_key' => $r['topic_key'],
                     'kind' => $r['kind'],
                     'line' => (int)($r['line'] ?? 0),
+                    'resolved_jurisdiction' => $resolvedJurisdiction,
                 ];
 
                 if (!isset($topicsMeta[$r['topic_key']])) {
@@ -615,12 +705,19 @@ function buildDependencyIndex(): array
                         'scope' => $scope,
                         'path' => str_replace('\\', '/', $rel),
                         'lines' => [],
+                        'references' => [],
                         'ref_count' => 0,
                         'snippet_refs' => 0,
                         'section_refs' => 0,
                     ];
                 }
                 $resources[$r['topic_key']]['docs'][$docId]['lines'][] = (int)($r['line'] ?? 0);
+                $resources[$r['topic_key']]['docs'][$docId]['references'][] = [
+                    'topic_key' => $r['topic_key'],
+                    'kind' => $r['kind'],
+                    'line' => (int)($r['line'] ?? 0),
+                    'resolved_jurisdiction' => $resolvedJurisdiction,
+                ];
                 $resources[$r['topic_key']]['docs'][$docId]['ref_count']++;
                 if ($r['kind'] === 'section') $resources[$r['topic_key']]['docs'][$docId]['section_refs']++;
                 else $resources[$r['topic_key']]['docs'][$docId]['snippet_refs']++;
@@ -665,6 +762,13 @@ function buildDependencyIndex(): array
         foreach ($docs as &$doc) {
             $doc['lines'] = array_values(array_unique(array_filter($doc['lines'] ?? [])));
             sort($doc['lines'], SORT_NUMERIC);
+            if (!empty($doc['references']) && is_array($doc['references'])) {
+                usort($doc['references'], static function ($a, $b) {
+                    $r = ((int)($a['line'] ?? 0)) <=> ((int)($b['line'] ?? 0));
+                    if ($r !== 0) return $r;
+                    return strcasecmp((string)($a['topic_key'] ?? ''), (string)($b['topic_key'] ?? ''));
+                });
+            }
         }
         unset($doc);
 
@@ -704,7 +808,7 @@ function buildDependencyIndex(): array
 }
 
 /** Return dependency index with lightweight file cache to avoid repeated full scans. */
-function getDependencyIndexCached(bool $force = false): array
+function getDependencyIndexCached(bool $force = false, string $jurisdiction = ''): array
 {
     $cacheDir = systemBase() . '/cache';
     if (!is_dir($cacheDir)) {
@@ -712,7 +816,11 @@ function getDependencyIndexCached(bool $force = false): array
     }
 
     $uid = (int)($_SESSION['uid'] ?? 0);
-    $cacheFile = $cacheDir . '/dependency_index_uid_' . $uid . '.json';
+    $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', strtolower(trim($jurisdiction)));
+    if ($jKey === '') {
+        $jKey = ownJurisdiction();
+    }
+    $cacheFile = $cacheDir . '/dependency_index_uid_' . $uid . '_j_' . str_replace('/', '__', $jKey) . '.json';
     $ttlSeconds = 300; // 5 minutes
 
     if (!$force && is_file($cacheFile)) {
@@ -728,7 +836,7 @@ function getDependencyIndexCached(bool $force = false): array
         }
     }
 
-    $data = buildDependencyIndex();
+    $data = buildDependencyIndex($jKey);
     @file_put_contents($cacheFile, json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
     return $data;
 }
@@ -743,7 +851,7 @@ function getDependencyScopeRoot(string $scope): string
     return '';
 }
 
-function getTemplateReferencePreview(string $scope, string $relPath, int $line, string $topicKey = '', int $radius = 8): array
+function getTemplateReferencePreview(string $scope, string $relPath, int $line, string $topicKey = '', int $radius = 8, string $jurisdiction = ''): array
 {
     $scope = ($scope === 'system') ? 'system' : 'author';
 
@@ -859,13 +967,14 @@ function getTemplateReferencePreview(string $scope, string $relPath, int $line, 
         ];
     }
 
-    $lines = buildResolvedLegalPreviews($lines, $topicKey);
+    $lines = buildResolvedLegalPreviews($lines, $topicKey, $jurisdiction);
 
     return [
         'ok' => true,
         'scope' => $resolvedScope,
         'path' => str_replace('\\', '/', $cleanRel),
         'topic_key' => $topicKey,
+        'jurisdiction' => $jurisdiction !== '' ? strtolower($jurisdiction) : ownJurisdiction(),
         'line' => $line,
         'start_line' => $start,
         'end_line' => $end,
@@ -908,6 +1017,24 @@ function saveCheckRun(string $jKey, string $layer, array $run): void
     @file_put_contents($path, json_encode($run, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 }
 
+function checkRunIsSameDay(array $run): bool
+{
+    $checkedAt = trim((string)($run['checked_at'] ?? ''));
+    if ($checkedAt === '') return false;
+
+    try {
+        $runDate = new DateTimeImmutable($checkedAt);
+        return $runDate->format('Y-m-d') === (new DateTimeImmutable('now'))->format('Y-m-d');
+    } catch (Exception $e) {
+        return false;
+    }
+}
+
+function buildCheckRecordKey(array $item, string $type): string
+{
+    return (string)($item['topic_key'] ?? '') . '|' . $type;
+}
+
 function pickPilotCategory(array $manifest, string $requested = ''): string
 {
     $cats = array_keys($manifest['topic_categories'] ?? []);
@@ -915,6 +1042,145 @@ function pickPilotCategory(array $manifest, string $requested = ''): string
         return $requested;
     }
     return $cats[0] ?? 'fiduciary';
+}
+
+function normalizeSourceContextText(array $source): string
+{
+    $parts = [];
+    foreach (['citation', 'notes', 'url'] as $key) {
+        $value = trim((string)($source[$key] ?? ''));
+        if ($value !== '') {
+            $parts[] = $value;
+        }
+    }
+    $text = strtolower(trim(implode(' ', $parts)));
+    $text = preg_replace('/\s+/', ' ', $text);
+    return trim((string)$text);
+}
+
+function tokenizeSourceContext(string $text): array
+{
+    $tokens = preg_split('/[^a-z0-9]+/', strtolower($text), -1, PREG_SPLIT_NO_EMPTY);
+    if (!is_array($tokens)) return [];
+    $stop = array_flip(['and', 'or', 'the', 'of', 'for', 'with', 'common', 'interest', 'development', 'act', 'code', 'civil', 'section', 'se', 'seq', 'law', 'california']);
+    $filtered = [];
+    foreach ($tokens as $token) {
+        if (strlen($token) < 3) continue;
+        if (isset($stop[$token])) continue;
+        $filtered[] = $token;
+    }
+    return array_values(array_unique($filtered));
+}
+
+function inferCategoryForSourceContext(array $manifest, string $sourceContext, string $fallbackCategory = ''): string
+{
+    $categories = $manifest['topic_categories'] ?? [];
+    if (empty($categories)) {
+        return $fallbackCategory !== '' ? $fallbackCategory : '';
+    }
+
+    $context = strtolower($sourceContext);
+    $tokens = tokenizeSourceContext($context);
+    $section = '';
+    if (preg_match('/§\s*([0-9]{3,5}[a-z]?)/i', $sourceContext, $m)) {
+        $section = strtolower((string)$m[1]);
+    }
+
+    $bestCategory = $fallbackCategory;
+    $bestScore = -1;
+
+    foreach ($categories as $cat => $catData) {
+        $score = 0;
+        $catLabel = strtolower((string)($catData['label'] ?? $cat));
+        if ($catLabel !== '' && str_contains($context, $catLabel)) {
+            $score += 3;
+        }
+
+        foreach (($catData['topic_keys'] ?? []) as $subKey => $desc) {
+            $haystack = strtolower($cat . ' ' . $subKey . ' ' . (string)$desc);
+            if ($section !== '' && preg_match('/\b' . preg_quote($section, '/') . '\b/', $haystack)) {
+                $score += 4;
+            }
+            foreach ($tokens as $token) {
+                if (str_contains($haystack, $token)) {
+                    $score++;
+                }
+            }
+        }
+
+        if ($score > $bestScore) {
+            $bestScore = $score;
+            $bestCategory = (string)$cat;
+        }
+    }
+
+    return $bestScore > 0 ? $bestCategory : ($fallbackCategory !== '' ? $fallbackCategory : pickPilotCategory($manifest));
+}
+
+function scoreInventoryItemAgainstSource(array $item, array $tokens, string $context): int
+{
+    $haystack = strtolower(trim((string)($item['topic_key'] ?? '') . ' ' . (string)($item['sub_key'] ?? '') . ' ' . (string)($item['description'] ?? '')));
+    $score = 0;
+
+    if ($haystack === '') {
+        return 0;
+    }
+
+    if (preg_match('/§\s*([0-9]{3,5}[a-z]?)/i', $context, $m)) {
+        $section = strtolower((string)$m[1]);
+        if ($section !== '' && str_contains($context, $section) && str_contains($haystack, $section)) {
+            $score += 4;
+        }
+    }
+
+    foreach ($tokens as $token) {
+        if (str_contains($haystack, $token)) {
+            $score++;
+        }
+    }
+
+    return $score;
+}
+
+function filterInventoryForSourceContext(array $inventory, string $sourceContext, string $fallbackCategory = ''): array
+{
+    $context = normalizeSourceContextText(['citation' => $sourceContext]);
+    $tokens = tokenizeSourceContext($context);
+    if ($context === '' || empty($tokens)) {
+        return $inventory;
+    }
+
+    $scored = [];
+    foreach ($inventory as $item) {
+        $score = scoreInventoryItemAgainstSource($item, $tokens, $context);
+        if ($fallbackCategory !== '' && (string)($item['category'] ?? '') !== $fallbackCategory) {
+            continue;
+        }
+        if ($score > 0) {
+            $item['source_match_score'] = $score;
+            $scored[] = $item;
+        }
+    }
+
+    if (!empty($scored)) {
+        usort($scored, function ($a, $b) {
+            $r = ((int)($b['source_match_score'] ?? 0)) <=> ((int)($a['source_match_score'] ?? 0));
+            if ($r !== 0) return $r;
+            return strcasecmp((string)($a['topic_key'] ?? ''), (string)($b['topic_key'] ?? ''));
+        });
+        return $scored;
+    }
+
+    if ($fallbackCategory !== '') {
+        $categoryOnly = array_values(array_filter($inventory, static function ($item) use ($fallbackCategory) {
+            return (string)($item['category'] ?? '') === $fallbackCategory;
+        }));
+        if (!empty($categoryOnly)) {
+            return $categoryOnly;
+        }
+    }
+
+    return $inventory;
 }
 
 function normalizeSourcesForCheck(array $rules): array
@@ -939,6 +1205,126 @@ function normalizeSourcesForCheck(array $rules): array
         if (!empty($s['notes'])) $entry['notes'] = (string)$s['notes'];
         return $entry;
     }, $sources);
+}
+
+function enrichSourcesForCheck(string $jKey, string $layer, array $sources): array
+{
+    if ($jKey === '' || empty($sources)) {
+        return $sources;
+    }
+
+    // Author layer often has citation-only placeholders. Borrow system URLs for
+    // matching citations so AI can perform a real source-grounded comparison.
+    if ($layer !== 'author') {
+        return $sources;
+    }
+
+    $systemRules = loadRulesJson($jKey, 'system');
+    $systemSources = is_array($systemRules['sources'] ?? null) ? $systemRules['sources'] : [];
+    if (empty($systemSources)) {
+        return $sources;
+    }
+
+    $normalizeCitation = static function (string $citation): string {
+        $c = strtolower(trim($citation));
+        $c = preg_replace('/\([^)]*\)/', '', $c);
+        $c = preg_replace('/\s+/', ' ', (string)$c);
+        return trim((string)$c);
+    };
+
+    $extractSection = static function (string $citation): string {
+        if (preg_match('/§\s*([0-9][0-9a-z\-]*)/i', $citation, $m)) {
+            return strtolower((string)$m[1]);
+        }
+        return '';
+    };
+
+    $byCitation = [];
+    $bySection = [];
+    foreach ($systemSources as $sys) {
+        if (!is_array($sys)) continue;
+        $sysCitation = (string)($sys['citation'] ?? '');
+        $sysUrl = trim((string)($sys['url'] ?? ''));
+        if ($sysCitation === '' || $sysUrl === '') continue;
+
+        $norm = $normalizeCitation($sysCitation);
+        if ($norm !== '' && !isset($byCitation[$norm])) {
+            $byCitation[$norm] = $sys;
+        }
+
+        $sec = $extractSection($sysCitation);
+        if ($sec !== '' && !isset($bySection[$sec])) {
+            $bySection[$sec] = $sys;
+        }
+    }
+
+    foreach ($sources as &$src) {
+        if (!is_array($src)) continue;
+        $url = trim((string)($src['url'] ?? ''));
+        if ($url !== '') continue;
+
+        $citation = (string)($src['citation'] ?? '');
+        $match = null;
+
+        $norm = $normalizeCitation($citation);
+        if ($norm !== '' && isset($byCitation[$norm])) {
+            $match = $byCitation[$norm];
+        }
+
+        if ($match === null) {
+            $sec = $extractSection($citation);
+            if ($sec !== '' && isset($bySection[$sec])) {
+                $match = $bySection[$sec];
+            }
+        }
+
+        if ($match !== null) {
+            $src['url'] = (string)($match['url'] ?? '');
+            if (empty($src['notes'])) {
+                $src['notes'] = 'URL inherited from system source for AI authority comparison.';
+            }
+        }
+    }
+    unset($src);
+
+    return $sources;
+}
+
+function fetchSourceExcerptForRecommendation(array $source, int $maxChars = 4000): string
+{
+    $url = trim((string)($source['url'] ?? ''));
+    if ($url === '' || !preg_match('~^https?://~i', $url)) {
+        return '';
+    }
+
+    $context = stream_context_create([
+        'http' => [
+            'timeout' => 8,
+            'user_agent' => 'HOA-Directors-Survival-Kit/1.0',
+        ],
+        'https' => [
+            'timeout' => 8,
+            'user_agent' => 'HOA-Directors-Survival-Kit/1.0',
+        ],
+    ]);
+
+    $raw = @file_get_contents($url, false, $context);
+    if ($raw === false || trim($raw) === '') {
+        return '';
+    }
+
+    $text = strip_tags($raw);
+    $text = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $text = preg_replace('/[ \t]+/', ' ', $text);
+    $text = preg_replace('/\s*\n\s*/', "\n", $text);
+    $text = trim((string)$text);
+
+    if ($text === '') {
+        return '';
+    }
+
+    $limit = max(200, $maxChars);
+    return function_exists('mb_substr') ? mb_substr($text, 0, $limit) : substr($text, 0, $limit);
 }
 
 function buildDeterministicRecommendation(string $previousText, array $item, array $sourcesConsulted, array $rules): array
@@ -997,6 +1383,8 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
 {
     global $anthropic_api_key, $ai_model, $ai_legal_model, $anthropic_api_base, $anthropic_timeout_secs;
 
+    $fallbackReason = '';
+
     $modelForLegal = trim((string)($ai_legal_model ?? ''));
     if ($modelForLegal === '') {
         $modelForLegal = (string)$ai_model;
@@ -1012,6 +1400,10 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
             );
 
             $firstSource = $sourcesConsulted[0] ?? [];
+            $sourceExcerpt = fetchSourceExcerptForRecommendation($firstSource);
+            if ($sourceExcerpt !== '') {
+                $firstSource['source_excerpt'] = $sourceExcerpt;
+            }
             $topicType = (string)($item['type'] ?? 'content');
             $claudeResult = $client->generateRecommendation($previousText, $firstSource, $topicType);
 
@@ -1027,14 +1419,21 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
                     'request_id' => $claudeResult['request_id'] ?? '',
                 ];
             }
+            $fallbackReason = trim((string)($claudeResult['error'] ?? ''));
         } catch (Exception $e) {
+            $fallbackReason = trim((string)$e->getMessage());
         }
     }
 
-    return buildDeterministicRecommendation($previousText, $item, $sourcesConsulted, $rules);
+    $deterministic = buildDeterministicRecommendation($previousText, $item, $sourcesConsulted, $rules);
+    $deterministic['source'] = 'deterministic';
+    if ($fallbackReason !== '') {
+        $deterministic['notes'] = trim((string)($deterministic['notes'] ?? '')) . ' Fallback reason: Claude comparison unavailable (' . $fallbackReason . ').';
+    }
+    return $deterministic;
 }
 
-function buildPlaceholderCheckRecords(string $jKey, string $layer, string $category, array $rules, array $manifest, string $topicKeyFilter = ''): array
+function buildPlaceholderCheckRecords(string $jKey, string $layer, string $category, array $rules, array $manifest, string $topicKeyFilter = '', array $existingRun = [], ?int $sourceIndex = null, string $sourceContext = ''): array
 {
     global $ai_provider, $ai_model, $ai_legal_model, $ai_prompt_version;
 
@@ -1046,10 +1445,35 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
     $snippetInv = buildContentInventory($jKey, '.snippet.md');
     $sectionInv = buildContentInventory($jKey, '.section.md');
     $inv = array_merge($snippetInv, $sectionInv);
+    if ($sourceContext !== '') {
+        $inv = filterInventoryForSourceContext($inv, $sourceContext, $category);
+    }
     $sourcesConsulted = normalizeSourcesForCheck($rules);
+    $sourcesConsulted = enrichSourcesForCheck($jKey, $layer, $sourcesConsulted);
+    if ($sourceIndex !== null && array_key_exists($sourceIndex, $sourcesConsulted)) {
+        $sourcesConsulted = [$sourcesConsulted[$sourceIndex]];
+    }
 
     $records = [];
+    $processed = [];
+    if (!empty($existingRun['records']) && is_array($existingRun['records'])) {
+        foreach ($existingRun['records'] as $existingRecord) {
+            if (!is_array($existingRecord)) continue;
+            $existingType = (string)($existingRecord['entity']['type'] ?? 'snippet');
+            $existingKey = (string)($existingRecord['entity']['topic_key'] ?? '') . '|' . $existingType;
+            if ($existingKey !== '|') {
+                $processed[$existingKey] = true;
+                $records[] = $existingRecord;
+            }
+        }
+    }
+
+    $aborted = false;
     foreach ($inv as $item) {
+        if (function_exists('connection_aborted') && connection_aborted()) {
+            $aborted = true;
+            break;
+        }
         if (($item['category'] ?? '') !== $category || empty($item['found']) || empty($item['full_path'])) {
             continue;
         }
@@ -1063,6 +1487,10 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
             || str_ends_with($fullPath, '_legacy_section.md')
             || str_ends_with($fullPath, '_full.md')
         ) ? 'section' : 'snippet';
+        $recordKey = buildCheckRecordKey($item, $type);
+        if (isset($processed[$recordKey])) {
+            continue;
+        }
         $previousText = @file_get_contents($item['full_path']);
         if ($previousText === false) $previousText = '';
         $item['type'] = $type;
@@ -1109,9 +1537,31 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
                 'notes' => 'No external fetch performed in Phase 1 skeleton mode.'
             ]],
         ];
+
+        $processed[$recordKey] = true;
+        $currentRun = $existingRun;
+        $currentRun['run_id'] = (string)($currentRun['run_id'] ?? '');
+        $currentRun['checked_at'] = (string)($currentRun['checked_at'] ?? date('c'));
+        $currentRun['jurisdiction'] = $jKey;
+        $currentRun['level'] = $layer;
+        $currentRun['category'] = $category;
+        $currentRun['topic_key'] = $topicKeyFilter;
+        $currentRun['source_index'] = $existingRun['source_index'] ?? null;
+        $currentRun['status'] = 'running';
+        $currentRun['records'] = $records;
+        $currentRun['record_count'] = count($records);
+        $currentRun['completed_count'] = count($records);
+        $currentRun['total_count'] = count($inv);
+        $currentRun['updated_at'] = date('c');
+        saveCheckRun($jKey, $layer, $currentRun);
     }
 
-    return $records;
+    return [
+        'records' => $records,
+        'aborted' => $aborted,
+        'processed_count' => count($records),
+        'total_count' => count($inv),
+    ];
 }
 
 // ============================================================================
@@ -1145,7 +1595,8 @@ switch ($action) {
     case 'getDependencyIndex': {
             requireLegalMaint();
             $force = !empty($params['force']) && (string)$params['force'] !== '0';
-            jsonExit(getDependencyIndexCached($force));
+            $jurisdiction = preg_replace('/[^a-z0-9_\-\/]/', '', strtolower(trim((string)($params['jurisdiction'] ?? ''))));
+            jsonExit(getDependencyIndexCached($force, $jurisdiction));
         }
 
     case 'getTemplateReferencePreview': {
@@ -1155,8 +1606,9 @@ switch ($action) {
             $line = (int)($params['line'] ?? 1);
             $topicKey = trim((string)($params['topic_key'] ?? ''));
             $radius = (int)($params['radius'] ?? 10);
+            $jurisdiction = preg_replace('/[^a-z0-9_\-\/]/', '', strtolower(trim((string)($params['jurisdiction'] ?? ''))));
 
-            $preview = getTemplateReferencePreview($scope, $path, $line, $topicKey, $radius);
+            $preview = getTemplateReferencePreview($scope, $path, $line, $topicKey, $radius, $jurisdiction);
             if (!empty($preview['error'])) {
                 jsonExit(['error' => $preview['error']], 400);
             }
@@ -1239,6 +1691,68 @@ switch ($action) {
                 if ($catFromTopic !== '') $category = $catFromTopic;
             }
             $rules = loadRulesJson($jKey, $layer);
+            $sourcesForRequest = normalizeSourcesForCheck($rules);
+            $sourcesForRequest = enrichSourcesForCheck($jKey, $layer, $sourcesForRequest);
+            $sourceContext = '';
+            if ($sourceIndex !== null && array_key_exists($sourceIndex, $sourcesForRequest) && is_array($sourcesForRequest[$sourceIndex])) {
+                $sourceContext = normalizeSourceContextText($sourcesForRequest[$sourceIndex]);
+                if ($sourceContext !== '') {
+                    $category = inferCategoryForSourceContext($manifest, $sourceContext, $category);
+                }
+            }
+            $existingRun = loadCheckRun($jKey, $layer);
+            $existingIsFresh = !empty($existingRun) && checkRunIsSameDay($existingRun);
+            $existingSourceIndex = (isset($existingRun['source_index']) && is_numeric($existingRun['source_index'])) ? (int)$existingRun['source_index'] : null;
+            $sameRunScope = !empty($existingRun)
+                && ((string)($existingRun['category'] ?? '') === $category)
+                && ((string)($existingRun['topic_key'] ?? '') === $topicKey)
+                && ($existingSourceIndex === $sourceIndex);
+            $resuming = $sameRunScope && (($existingRun['status'] ?? '') !== 'completed') && $existingIsFresh;
+
+            $existingCount = (int)($existingRun['record_count'] ?? 0);
+            if ($sameRunScope && ($existingRun['status'] ?? '') === 'completed' && $existingIsFresh && $existingCount > 0) {
+                jsonExit([
+                    'ok' => true,
+                    'run_id' => $existingRun['run_id'] ?? '',
+                    'checked_at' => $existingRun['checked_at'] ?? '',
+                    'status' => 'completed',
+                    'jurisdiction' => $jKey,
+                    'level' => $layer,
+                    'category' => $existingRun['category'] ?? $category,
+                    'topic_key' => $existingRun['topic_key'] ?? $topicKey,
+                    'source_index' => $existingRun['source_index'] ?? $sourceIndex,
+                    'record_count' => (int)($existingRun['record_count'] ?? 0),
+                    'processed_count' => (int)($existingRun['completed_count'] ?? $existingRun['record_count'] ?? 0),
+                    'total_count' => (int)($existingRun['total_count'] ?? $existingRun['record_count'] ?? 0),
+                    'resumed' => false,
+                    'fresh' => true,
+                ]);
+            }
+
+            if (!$resuming) {
+                $existingRun = [
+                    'run_id' => 'run_' . substr(hash('sha256', $jKey . '|' . $layer . '|' . microtime(true)), 0, 16),
+                    'checked_at' => date('c'),
+                    'jurisdiction' => $jKey,
+                    'level' => $layer,
+                    'category' => $category,
+                    'topic_key' => $topicKey,
+                    'source_index' => $sourceIndex,
+                    'record_count' => 0,
+                    'completed_count' => 0,
+                    'total_count' => 0,
+                    'status' => 'running',
+                    'records' => [],
+                ];
+            } else {
+                $existingRun['status'] = 'running';
+                $existingRun['category'] = $category;
+                $existingRun['topic_key'] = $topicKey;
+                $existingRun['source_index'] = $sourceIndex;
+                $existingRun['updated_at'] = date('c');
+            }
+
+            saveCheckRun($jKey, $layer, $existingRun);
 
             appendAuditLog('aiCheckStarted', [
                 'jurisdiction' => $jKey,
@@ -1248,18 +1762,18 @@ switch ($action) {
                 'source_index' => $sourceIndex,
             ]);
 
-            $records = buildPlaceholderCheckRecords($jKey, $layer, $category, $rules, $manifest, $topicKey);
-            $run = [
-                'run_id' => 'run_' . substr(hash('sha256', $jKey . '|' . $layer . '|' . microtime(true)), 0, 16),
-                'checked_at' => date('c'),
-                'jurisdiction' => $jKey,
-                'level' => $layer,
-                'category' => $category,
-                'topic_key' => $topicKey,
-                'source_index' => $sourceIndex,
-                'record_count' => count($records),
-                'records' => $records,
-            ];
+            $result = buildPlaceholderCheckRecords($jKey, $layer, $category, $rules, $manifest, $topicKey, $existingRun, $sourceIndex, $sourceContext);
+            $records = $result['records'] ?? [];
+            $run = $existingRun;
+            $run['record_count'] = count($records);
+            $run['completed_count'] = count($records);
+            $run['total_count'] = $result['total_count'] ?? count($records);
+            $run['records'] = $records;
+            $run['status'] = !empty($result['aborted']) ? 'canceled' : 'completed';
+            $run['updated_at'] = date('c');
+            if (!empty($result['aborted'])) {
+                $run['canceled_at'] = date('c');
+            }
             saveCheckRun($jKey, $layer, $run);
 
             appendAuditLog('aiCheckCompleted', [
@@ -1269,18 +1783,23 @@ switch ($action) {
                 'topic_key' => $topicKey,
                 'source_index' => $sourceIndex,
                 'record_count' => count($records),
+                'status' => $run['status'],
             ]);
 
             jsonExit([
                 'ok' => true,
                 'run_id' => $run['run_id'],
                 'checked_at' => $run['checked_at'],
+                'status' => $run['status'],
                 'jurisdiction' => $jKey,
                 'level' => $layer,
                 'category' => $category,
                 'topic_key' => $topicKey,
                 'source_index' => $sourceIndex,
                 'record_count' => count($records),
+                'processed_count' => $run['completed_count'] ?? count($records),
+                'total_count' => $run['total_count'] ?? count($records),
+                'resumed' => $resuming,
             ]);
         }
 
@@ -1318,6 +1837,10 @@ switch ($action) {
                 'exists' => true,
                 'run_id' => $run['run_id'] ?? '',
                 'checked_at' => $run['checked_at'] ?? '',
+                'status' => $run['status'] ?? 'completed',
+                'record_count' => (int)($run['record_count'] ?? count($records)),
+                'processed_count' => (int)($run['completed_count'] ?? count($records)),
+                'total_count' => (int)($run['total_count'] ?? count($records)),
                 'jurisdiction' => $jKey,
                 'level' => $layer,
                 'category' => $run['category'] ?? '',
@@ -1685,7 +2208,8 @@ switch ($action) {
             requireLegalMaint();
             $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? 'us/default');
             $type  = ($params['type'] ?? 'snippet') === 'section' ? '.section.md' : '.snippet.md';
-            $items = buildContentInventory($jKey, $type);
+            $exact = !empty($params['exact']) && (string)$params['exact'] !== '0';
+            $items = buildContentInventory($jKey, $type, !$exact);
             // Strip server-side full_path before sending to client
             $safe = array_map(function ($item) {
                 unset($item['full_path']);

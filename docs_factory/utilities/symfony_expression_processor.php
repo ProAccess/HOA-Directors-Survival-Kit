@@ -81,7 +81,7 @@ try {
             error_log("📁 Template directory set for include() resolution: " . $context['templateDir']);
         }
 
-        // Wire up legal package resolver so legalSnippet/legalSection/legalExists/legalVersion
+        // Wire up legal package resolver so insertBrief/insertFull/legalExists/legalVersion
         // work in Test & Debug (same resolver as the publish path in convert_md.php).
         $authorIdForLegal = $_SESSION['author_id'] ?? ($_SESSION['user_id'] ?? null);
         $authorLegalBase  = $authorIdForLegal

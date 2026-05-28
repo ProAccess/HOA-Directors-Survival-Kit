@@ -14,10 +14,10 @@ toc: true
 toc_depth: 3
 toc-own-page: 'no'
 index:
-  enabled: false        # set true to append an index at end of docx/pdf output
-  columns: 2            # number of columns in the rendered index
-  headings: true        # include A, B, C... letter section headings
-  heading_style: ''     # Word style for letter headings (blank = Word default)
+  enabled: true
+  columns: 2
+  headings: true
+  heading_style: ''
 book: 'no'
 papersize: Letter
 geometry: left=1in,right=1in,top=1in,bottom=1in,footskip=0.4in
@@ -181,13 +181,13 @@ Ideally, the person chosen as editor should be the person most intimate with the
 
 # Welcome to our Board of Directors
 
-Welcome — and thank you. By stepping forward to serve, you've taken on a role that genuinely shapes daily life at Redwood Acres. The decisions you'll help make over the next year or two will affect what your neighbors see when they walk out their front door, how secure they feel about their largest financial asset, and how confident they are that the people running this place know what they're doing. That's not a small thing.
+Welcome — and thank you for stepping forward to serve. You've taken on a role that affects the daily lives of everyone who lives at Redwood Acres and helps to protect what for many members is the single largest investment they will ever make. The decisions you'll help make over the next year or two will affect what your neighbors see when they walk out their front door, how secure they feel about their largest financial asset, and how confident they are that the people running this place know what they're doing. That's not a small thing.
 
 You'll learn a lot, too. Most directors are surprised by how much. Over the course of a term you'll pick up working skills in running a small business, reading financial statements, planning and overseeing construction and maintenance projects, negotiating, mediating disputes, and dealing constructively with City of Mountain View officials — and now and then with neighboring associations. None of this requires that you arrive an expert. It does require that you be willing to learn, and we will help.
 
 You'll also develop a practical familiarity with the regulations, statutes, and case law that govern common interest developments. If you've never served in public office before, expect a Board term to quietly change how you view government at every level — and how you view the people who run for it.
 
-Serving alongside other directors tends to forge real friendships. You'll share wins and losses, weighty issues and merely odd ones, and a few moments you'll still be laughing about years from now. For most directors, the relationships built around the Board table are among the most lasting rewards of service at Redwood Acres.
+Serving alongside other directors tends to forge lasting friendships. You'll share wins and losses, weighty issues and merely odd ones, and a few moments you'll still be laughing about years from now. For most directors, the relationships built around the Board table are among the most lasting rewards of service at Redwood Acres.
 
 # Our mission
 
@@ -260,8 +260,6 @@ This hybrid character — part corporation, part mini-government — creates a g
 The moment you take your seat, you inherit the duties set out in California Corporations Code for directors of a non-profit mutual benefit corporation. Those duties stack on top of the ones already imposed by our CC&Rs, Bylaws, rules, and architectural regulations. Ignoring or under-enforcing any of them can expose us — individually and collectively — to lawsuits. If we let enforcement slide long enough, we can even lose the right to enforce at all, under the doctrine of *estoppel*. And losing an enforcement remedy we were obligated to protect is, itself, grounds to be sued.
 
 If a rule or a provision of our Bylaws or CC&Rs is genuinely unfair, contrary to members' interests, and not required by our lenders, the city, or the law, we can change it. Both documents include amendment procedures. What we cannot do is simply ignore a rule, or enforce it inconsistently, arbitrarily, or selectively.
-
-As fiduciaries, we serve all homeowners' interests, not our own. Avoid conflicts of interest — and the appearance of them. When a vote affects you personally, recuse yourself.
 
 Directors must place the interests of Redwood Acres and its members above personal interests, disclose any material conflict promptly, and recuse from deliberation and voting where impartiality could reasonably be questioned. Transactions involving directors or related parties should be reviewed under a documented conflict procedure and approved only when fair to the association and compliant with governing documents and applicable law.
 
@@ -1389,7 +1387,7 @@ The AC evaluates applications against published architectural standards (in the 
 - **Documented** — the decision and its rationale recorded in writing.
 - **Timely** — issued within the period our governing documents and applicable law require.
 
-California Civil Code §4765(a)(1) requires Redwood Acres to adopt an architectural review procedure that is **expeditious**. The statute does not set a specific universal deadline; the timeframe must be defined in Redwood Acres's adopted procedure and must be reasonable given the nature of the request.
+California Civil Code §4765(a)(1) requires we adopt an architectural review procedure that is **expeditious**. The statute does not set a specific universal deadline; the timeframe must be defined in our adopted procedure, derived from our governing documents, and must be reasonable given the nature of the request.
 
 If the adopted procedure (or CC&Rs) provides that an application is deemed approved when the deciding body does not act within the stated period, that consequence applies. If no such consequence is stated, an unreasonable delay may nonetheless support a member's claim that the procedure was not "fair, reasonable, and expeditious" as required by §4765.
 
@@ -1680,8 +1678,7 @@ Member records often include sensitive information — home addresses, payment h
 At every Board transition, the outgoing Board ensures that records are passed forward intact. At every change of Community Manager, insist on a documented records transfer with an inventory; recovering complete records from a departing manager has been the source of more disputes than almost any other transition issue.If the Association ever changes management arrangement (self-managed to professional, or vice versa), plan the records transition months in advance.
 
 ___
-\
-ewpage
+\newpage
 
 # Dispute resolution — IDR and ADR{#dispute_resolution}
 
@@ -1878,8 +1875,7 @@ Minutes — not recordings — are the legal record of what was decided. If a re
 Virtual meetings should not become a barrier for members without internet access or with limited technical comfort. A telephone dial-in option, in-person attendance for hybrid meetings, and patient onboarding for first-time virtual attendees keep the door open for everyone.
 
 ___
-\
-ewpage
+\newpage
 
 # Emergency preparedness{#emergency_preparedness}
 
@@ -1969,7 +1965,7 @@ In an emergency, directors making good-faith decisions to protect the Associatio
 
 California Corporations Code § 7231(c) provides that a director of Redwood Acres who performs the duties of director in good faith, in a manner the director believes to be in the best interests of the corporation, and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances, *shall have no liability based upon any alleged failure to discharge the person's obligations as a director*.
 
-In addition, the California Supreme Court in *Lamden v. La Jolla Shores Clubdominium Homeowners Assn.* (1999) 21 Cal.4th 249 established a rule of judicial deference: where a duly constituted board exercises discretion within the scope of its authority under the governing documents, in good faith, with reasonable investigation, and in what the board reasonably believes to be the best interests of the association and its members, courts will defer to that decision. This deference applies most clearly to ordinary maintenance and repair decisions; it is narrower for decisions that affect protected member rights.
+In addition, the California Supreme Court in *Lamden v. La Jolla Shores Club Condominium Homeowners Assn.* (1999) 21 Cal.4th 249 established a rule of judicial deference: where a duly constituted board exercises discretion within the scope of its authority under the governing documents, in good faith, with reasonable investigation, and in what the board reasonably believes to be the best interests of the association and its members, courts will defer to that decision. This deference applies most clearly to ordinary maintenance and repair decisions; it is narrower for decisions that affect protected member rights.
 
 The rule does **not** protect directors who fail to disclose a material conflict of interest, who act without reasonable inquiry, who act in bad faith, or who knowingly violate the Davis-Stirling Act, the Corporations Code, or Redwood Acres's governing documents.
 
@@ -2076,8 +2072,8 @@ A common Annual Meeting pitfall: members who skip regular meetings may arrive wi
 Few investments in community goodwill yield a better return than this one. Recognition repays itself many times over in future volunteer commitment. As a volunteer-driven organization, our awards program is not optional — it's essential.
 
 Traditionally, toward the end of our Annual Meeting we have presented awards to
-* retiring Board and committee volunteers who have contributed at least a full two year term of service with good effort.
-* volunteers who have made especially notable contributions.
+- retiring Board and committee volunteers who have contributed at least a full two year term of service with good effort.
+- volunteers who have made especially notable contributions.
 
 You may wish to read the charter for our Awards Committee in the Committees Handbook section of this Directors' binder. (And don't forget: if someone on the Awards Committee deserves an award, make sure an *unofficial* awards committee takes care of it.)
 

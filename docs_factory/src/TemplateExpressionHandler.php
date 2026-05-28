@@ -577,21 +577,13 @@ class TemplateExpressionHandler
         );
         $this->availableFunctions[] = 'legalContent';
 
-        // legalSnippet — compatibility alias to legalContent(..., "brief", ...)
+        // insertBrief — convenience wrapper for legalContent(..., "brief", ...)
         $this->expressionLanguage->register(
-            'legalSnippet',
+            'insertBrief',
             function ($topicKey, $fallbackKey = '""') {
-                return sprintf('legalSnippet(%s, %s)', $topicKey, $fallbackKey);
+                return sprintf('insertBrief(%s, %s)', $topicKey, $fallbackKey);
             },
             function ($arguments, $topicKey, $fallbackKey = '') {
-                $aliasMode = $this->getLegalAliasMode();
-                if ($aliasMode === 'error') {
-                    throw new \RuntimeException('legalSnippet() is disabled in strict mode. Use legalContent(topicKey, "brief", fallbackKey) instead.');
-                }
-                if (!$this->warnedLegacyLegalSnippet) {
-                    error_log('⚠️ DEPRECATION: legalSnippet() is deprecated. Use legalContent(topicKey, "brief", fallbackKey) instead.');
-                    $this->warnedLegacyLegalSnippet = true;
-                }
                 if ($this->legalResolver === null) return '';
                 $country   = (string)($this->availableVariables['country']    ?? '');
                 $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
@@ -599,23 +591,15 @@ class TemplateExpressionHandler
                 return $this->legalResolver->content((string)$topicKey, $jKey, 'brief', (string)$fallbackKey);
             }
         );
-        $this->availableFunctions[] = 'legalSnippet';
+        $this->availableFunctions[] = 'insertBrief';
 
-        // legalSection — compatibility alias to legalContent(..., "full", ...)
+        // insertFull — convenience wrapper for legalContent(..., "full", ...)
         $this->expressionLanguage->register(
-            'legalSection',
+            'insertFull',
             function ($topicKey, $fallbackKey = '""') {
-                return sprintf('legalSection(%s, %s)', $topicKey, $fallbackKey);
+                return sprintf('insertFull(%s, %s)', $topicKey, $fallbackKey);
             },
             function ($arguments, $topicKey, $fallbackKey = '') {
-                $aliasMode = $this->getLegalAliasMode();
-                if ($aliasMode === 'error') {
-                    throw new \RuntimeException('legalSection() is disabled in strict mode. Use legalContent(topicKey, "full", fallbackKey) instead.');
-                }
-                if (!$this->warnedLegacyLegalSection) {
-                    error_log('⚠️ DEPRECATION: legalSection() is deprecated. Use legalContent(topicKey, "full", fallbackKey) instead.');
-                    $this->warnedLegacyLegalSection = true;
-                }
                 if ($this->legalResolver === null) return '';
                 $country   = (string)($this->availableVariables['country']    ?? '');
                 $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
@@ -623,7 +607,7 @@ class TemplateExpressionHandler
                 return $this->legalResolver->content((string)$topicKey, $jKey, 'full', (string)$fallbackKey);
             }
         );
-        $this->availableFunctions[] = 'legalSection';
+        $this->availableFunctions[] = 'insertFull';
 
         // legalExists — returns true if any tier has content for this topic+jurisdiction
         $this->expressionLanguage->register(
@@ -691,7 +675,7 @@ class TemplateExpressionHandler
     }
 
     /**
-     * Attach the legal package resolver used by legalContent/legalSnippet/legalSection/legalExists/legalVersion.
+     * Attach the legal package resolver used by legalContent/insertBrief/insertFull/legalExists/legalVersion.
      * Must be called after construction, before processTemplate(), when legal optimization is active.
      */
     public function setLegalPackageResolver(LegalPackageResolver $resolver): void
