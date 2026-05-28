@@ -1,1 +1,0 @@
-When the governing documents grant the association authority to review exterior modifications, that authority must be exercised through a written procedure, applied consistently to all members, and based on standards stated in advance. A board cannot enforce architectural standards that have not been adopted and made available to members.

@@ -126,7 +126,7 @@ function authorBase(): string
 }
 
 /**
- * Resolve a relative topic path (e.g. "jurisdictions/us/ca/fiduciary/standard_of_care.snippet.md")
+ * Resolve a relative topic path (e.g. "jurisdictions/us/ca/fiduciary/standard_of_care_brief.md")
  * against a layer base and verify it stays within that base.
  */
 function safePath(string $base, string $relative): string|false
@@ -274,7 +274,7 @@ function ownJurisdiction(array $params = []): string
  * For a given jurisdiction key, return the full inventory of all topic keys
  * defined in the manifest, annotated with which tier provides the winning file.
  */
-function buildContentInventory(string $jKey, string $suffix, bool $includeFallback = true): array
+function buildContentInventory(string $jKey, string $variant, bool $includeFallback = true): array
 {
     $manifest  = loadManifest();
     $categories = $manifest['topic_categories'] ?? [];
@@ -300,15 +300,13 @@ function buildContentInventory(string $jKey, string $suffix, bool $includeFallba
         ];
     }
 
-    $variant = $suffix === '.section.md' ? 'full' : 'brief';
+    $variant = $variant === 'section' ? 'full' : 'brief';
     $inventory = [];
     foreach ($categories as $cat => $catData) {
         $keys = array_keys($catData['topic_keys'] ?? []);
         foreach ($keys as $sub) {
             $topicKey = $cat . '/' . $sub;
             $canonicalFilename = $sub . '_' . $variant . '.md';
-            $legacyFilename = $sub . ($variant === 'full' ? '_legacy_section.md' : '_legacy_snippet.md');
-            $legacyCompatFilename = $sub . $suffix;
             $found    = null;
             $tier     = null;
             foreach ($chain as $tierLabel => $dir) {
@@ -316,18 +314,6 @@ function buildContentInventory(string $jKey, string $suffix, bool $includeFallba
                 $canonicalCandidate = $dir . '/' . $cat . '/' . $canonicalFilename;
                 if (file_exists($canonicalCandidate)) {
                     $found = $canonicalCandidate;
-                    $tier  = $tierLabel;
-                    break;
-                }
-                $legacyCandidate = $dir . '/' . $cat . '/' . $legacyFilename;
-                if (file_exists($legacyCandidate)) {
-                    $found = $legacyCandidate;
-                    $tier  = $tierLabel;
-                    break;
-                }
-                $legacyCompatCandidate = $dir . '/' . $cat . '/' . $legacyCompatFilename;
-                if (file_exists($legacyCompatCandidate)) {
-                    $found = $legacyCompatCandidate;
                     $tier  = $tierLabel;
                     break;
                 }
@@ -340,11 +326,7 @@ function buildContentInventory(string $jKey, string $suffix, bool $includeFallba
                 'found'       => $found !== null,
                 'tier'        => $tier,          // e.g. "author:us/ca" or "system:global/default"
                 'full_path'   => $found,         // absolute path on server (not sent to client)
-                'has_author'  => (
-                    file_exists($aBase . '/' . $jKey . '/' . $cat . '/' . $canonicalFilename)
-                    || file_exists($aBase . '/' . $jKey . '/' . $cat . '/' . $legacyFilename)
-                    || file_exists($aBase . '/' . $jKey . '/' . $cat . '/' . $legacyCompatFilename)
-                ),
+                'has_author'  => file_exists($aBase . '/' . $jKey . '/' . $cat . '/' . $canonicalFilename),
             ];
         }
     }
@@ -361,11 +343,6 @@ function legalCanonicalFilename(string $sub, string $type): string
     return $sub . '_' . legalVariantFromType($type) . '.md';
 }
 
-function legalLegacySuffix(string $type): string
-{
-    return $type === 'section' ? '_legacy_section.md' : '_legacy_snippet.md';
-}
-
 function resolveLegalFilePath(string $base, string $jKey, string $topicKey, string $type): array
 {
     $parts = explode('/', $topicKey);
@@ -379,19 +356,6 @@ function resolveLegalFilePath(string $base, string $jKey, string $topicKey, stri
     $canonicalFull = safePath($base, $canonicalRel);
     if ($canonicalFull !== false && file_exists($canonicalFull)) {
         return ['full' => $canonicalFull, 'rel' => $canonicalRel, 'cat' => $cat, 'sub' => $sub, 'isCanonical' => true];
-    }
-
-    $legacyRel = 'jurisdictions/' . $jKey . '/' . $cat . '/' . $sub . legalLegacySuffix($type);
-    $legacyFull = safePath($base, $legacyRel);
-    if ($legacyFull !== false && file_exists($legacyFull)) {
-        return ['full' => $legacyFull, 'rel' => $legacyRel, 'cat' => $cat, 'sub' => $sub, 'isCanonical' => false];
-    }
-
-    // Backward compatibility: original legacy suffixes.
-    $legacyCompatRel = 'jurisdictions/' . $jKey . '/' . $cat . '/' . $sub . ($type === 'section' ? '.section.md' : '.snippet.md');
-    $legacyCompatFull = safePath($base, $legacyCompatRel);
-    if ($legacyCompatFull !== false && file_exists($legacyCompatFull)) {
-        return ['full' => $legacyCompatFull, 'rel' => $legacyCompatRel, 'cat' => $cat, 'sub' => $sub, 'isCanonical' => false];
     }
 
     return ['full' => null, 'rel' => $canonicalRel, 'cat' => $cat, 'sub' => $sub, 'isCanonical' => true];
@@ -597,16 +561,8 @@ function buildDependencyIndex(string $jurisdiction = ''): array
         }
 
         $suffixes = $variant === 'full'
-            ? [
-                ['topic' => $cleanTopic . '_full', 'suffix' => '.md'],
-                ['topic' => $cleanTopic, 'suffix' => '_legacy_section.md'],
-                ['topic' => $cleanTopic, 'suffix' => '.section.md'],
-            ]
-            : [
-                ['topic' => $cleanTopic . '_brief', 'suffix' => '.md'],
-                ['topic' => $cleanTopic, 'suffix' => '_legacy_snippet.md'],
-                ['topic' => $cleanTopic, 'suffix' => '.snippet.md'],
-            ];
+            ? [['topic' => $cleanTopic . '_full', 'suffix' => '.md']]
+            : [['topic' => $cleanTopic . '_brief', 'suffix' => '.md']];
 
         $layers = [];
         if ($author !== '') $layers[] = rtrim($author, '/');
@@ -1381,7 +1337,7 @@ function buildDeterministicRecommendation(string $previousText, array $item, arr
 
 function buildRecommendationWithClaudeFallback(string $previousText, array $item, array $sourcesConsulted, array $rules): array
 {
-    global $anthropic_api_key, $ai_model, $ai_legal_model, $anthropic_api_base, $anthropic_timeout_secs;
+    global $anthropic_api_key, $ai_model, $ai_legal_model, $ai_model_strategy, $anthropic_api_base, $anthropic_timeout_secs;
 
     $fallbackReason = '';
 
@@ -1396,7 +1352,8 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
                 (string)$anthropic_api_key,
                 (string)$modelForLegal,
                 (string)$anthropic_api_base,
-                (int)$anthropic_timeout_secs
+                (int)$anthropic_timeout_secs,
+                (string)$ai_model_strategy
             );
 
             $firstSource = $sourcesConsulted[0] ?? [];
@@ -1442,8 +1399,8 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         $modelForLegal = (string)$ai_model;
     }
 
-    $snippetInv = buildContentInventory($jKey, '.snippet.md');
-    $sectionInv = buildContentInventory($jKey, '.section.md');
+    $snippetInv = buildContentInventory($jKey, 'snippet');
+    $sectionInv = buildContentInventory($jKey, 'section');
     $inv = array_merge($snippetInv, $sectionInv);
     if ($sourceContext !== '') {
         $inv = filterInventoryForSourceContext($inv, $sourceContext, $category);
@@ -1482,11 +1439,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         }
 
         $fullPath = (string)$item['full_path'];
-        $type = (
-            str_ends_with($fullPath, '.section.md')
-            || str_ends_with($fullPath, '_legacy_section.md')
-            || str_ends_with($fullPath, '_full.md')
-        ) ? 'section' : 'snippet';
+        $type = str_ends_with($fullPath, '_full.md') ? 'section' : 'snippet';
         $recordKey = buildCheckRecordKey($item, $type);
         if (isset($processed[$recordKey])) {
             continue;
@@ -1618,7 +1571,7 @@ switch ($action) {
     case 'getAIPhase0Status': {
             requireLegalMaint();
             global $ai_provider, $ai_model, $ai_prompt_version, $ai_soft_budget_alert_usd,
-                $ai_default_schedule, $ai_legal_model, $anthropic_api_key, $anthropic_api_base, $anthropic_timeout_secs;
+                $ai_default_schedule, $ai_legal_model, $ai_model_strategy, $anthropic_api_key, $anthropic_api_base, $anthropic_timeout_secs;
 
             $effectiveDefaultModel = (string)$ai_model;
             $effectiveLegalModel = trim((string)$ai_legal_model);
@@ -1630,6 +1583,7 @@ switch ($action) {
                 'provider' => (string)$ai_provider,
                 'model' => (string)$ai_model,
                 'legal_model' => (string)$ai_legal_model,
+                'model_strategy' => (string)$ai_model_strategy,
                 'effective_model' => $effectiveDefaultModel,
                 'effective_legal_model' => $effectiveLegalModel,
                 'prompt_version' => (string)$ai_prompt_version,
@@ -1645,13 +1599,14 @@ switch ($action) {
             // Restricted to system legal maintainers because this validates privileged infrastructure.
             requireSystemLegalMaint();
             global $anthropic_api_key, $ai_model, $anthropic_api_base, $anthropic_timeout_secs,
-                $ai_provider, $ai_prompt_version;
+                $ai_provider, $ai_prompt_version, $ai_model_strategy;
 
             $client = new AnthropicClient(
                 (string)$anthropic_api_key,
                 (string)$ai_model,
                 (string)$anthropic_api_base,
-                (int)$anthropic_timeout_secs
+                (int)$anthropic_timeout_secs,
+                (string)$ai_model_strategy
             );
 
             $result = $client->testConnection();
@@ -2207,7 +2162,7 @@ switch ($action) {
     case 'listContent': {
             requireLegalMaint();
             $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? 'us/default');
-            $type  = ($params['type'] ?? 'snippet') === 'section' ? '.section.md' : '.snippet.md';
+            $type  = ($params['type'] ?? 'snippet') === 'section' ? 'section' : 'snippet';
             $exact = !empty($params['exact']) && (string)$params['exact'] !== '0';
             $items = buildContentInventory($jKey, $type, !$exact);
             // Strip server-side full_path before sending to client
@@ -2409,19 +2364,16 @@ switch ($action) {
             foreach ([$sBase, $aBase] as $base) {
                 if (!is_dir($base)) continue;
                 $candidates = array_merge(
-                    glob($base . '/*/*/*.{snippet,section}.md', GLOB_BRACE) ?: [],
-                    glob($base . '/*/*/*_legacy_snippet.md') ?: [],
-                    glob($base . '/*/*/*_legacy_section.md') ?: [],
                     glob($base . '/*/*/*_brief.md') ?: [],
                     glob($base . '/*/*/*_full.md') ?: []
                 );
                 foreach ($candidates as $file) {
                     $rel   = str_replace($base . '/', '', $file);
-                    // rel = jurisdiction/cat/sub.snippet.md  or country/region/cat/sub.section.md
+                    // rel = jurisdiction/cat/sub_brief.md or country/region/cat/sub_full.md
                     $parts = explode('/', $rel);
                     if (count($parts) >= 4) {
                         $cat = $parts[count($parts) - 2];
-                        $sub = preg_replace('/(\.(snippet|section)\.md|_(legacy_snippet|legacy_section|brief|full)\.md)$/', '', $parts[count($parts) - 1]);
+                        $sub = preg_replace('/_(brief|full)\.md$/', '', $parts[count($parts) - 1]);
                         $k   = $cat . '/' . $sub;
                         if (!in_array($k, $diskKeys)) $diskKeys[] = $k;
                     }
@@ -2489,9 +2441,6 @@ switch ($action) {
                 $sBase = systemBase() . '/jurisdictions/' . $seedFrom;
                 if (is_dir($sBase)) {
                     $seedFiles = array_merge(
-                        glob($sBase . '/*/*.{snippet,section}.md', GLOB_BRACE) ?: [],
-                        glob($sBase . '/*/*_legacy_snippet.md') ?: [],
-                        glob($sBase . '/*/*_legacy_section.md') ?: [],
                         glob($sBase . '/*/*_brief.md') ?: [],
                         glob($sBase . '/*/*_full.md') ?: []
                     );

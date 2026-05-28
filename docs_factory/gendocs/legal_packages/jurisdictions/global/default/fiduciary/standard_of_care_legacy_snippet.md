@@ -1,1 +1,0 @@
-As a director, you are a fiduciary — legally obligated to exercise reasonable care, act in good faith, and serve the interests of all members. This means making informed decisions, avoiding conflicts of interest, and following your association's governing documents and applicable law. When in doubt on significant matters, consult a qualified professional.

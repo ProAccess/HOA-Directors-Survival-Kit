@@ -1,1 +1,0 @@
-The election inspector should be independent, neutral, and responsible for receiving ballots, confirming eligibility, supervising tabulation in an open setting, certifying results, and preserving election materials for the legally required challenge period.

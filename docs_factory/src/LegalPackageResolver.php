@@ -15,9 +15,9 @@ namespace HOAKit;
  *   author:us/ca  → author:us/default → author:global/default
  *   → base:us/ca  → base:us/default  → base:global/default → ""
  *
- * Content classes (determined by file suffix, not by folder):
- *   {topic}.snippet.md  - Class A: short inline insert (a sentence to a paragraph)
- *   {topic}.section.md  - Class B: full section block (multi-paragraph, heading-level content)
+ * Content classes (determined by canonical file suffix, not by folder):
+ *   {topic}_brief.md  - Class A: short inline insert (a sentence to a paragraph)
+ *   {topic}_full.md   - Class B: full section block (multi-paragraph, heading-level content)
  *
  * Topic key format: "category/sub_key"
  *   e.g. "open_meeting/notice_requirement", "corp_structure/quasi_government"
@@ -63,9 +63,6 @@ class LegalPackageResolver
      *   category/topic_key_brief.md
      *   category/topic_key_full.md
      *
-     * Transitional fallback file style:
-     *   category/topic_key.snippet.md
-     *   category/topic_key.section.md
      */
     public function content(string $topicKey, string $jKey, string $variant = 'brief', string $fallbackKey = ''): string
     {
@@ -276,24 +273,14 @@ class LegalPackageResolver
     }
 
     /**
-     * Resolve a canonical variant first, then legacy suffix fallback.
+     * Resolve canonical variant content.
      */
     private function resolveVariant(string $baseTopic, string $variant, string $jKey): array
     {
         $variant = $this->normalizeVariant($variant);
 
         // Canonical: category/topic_key_brief.md or category/topic_key_full.md
-        [$content, $path] = $this->resolveAny($baseTopic . '_' . $variant, ['.md'], $jKey);
-        if ($path !== null) {
-            return [$content, $path];
-        }
-
-        // Transitional fallback: explicitly renamed legacy files first,
-        // then original legacy suffixes for backward compatibility.
-        $legacySuffixes = $variant === 'full'
-            ? ['_legacy_section.md', '.section.md']
-            : ['_legacy_snippet.md', '.snippet.md'];
-        return $this->resolveAny($baseTopic, $legacySuffixes, $jKey);
+        return $this->resolveAny($baseTopic . '_' . $variant, ['.md'], $jKey);
     }
 
     /**
@@ -328,27 +315,12 @@ class LegalPackageResolver
         if ($detectedVariant !== null) {
             $variant = $this->normalizeVariant($detectedVariant);
             $canonicalPath = $dir . $baseTopic . '_' . $variant . '.md';
-            if (file_exists($canonicalPath)) {
-                return true;
-            }
-            $legacyPaths = $variant === 'full'
-                ? [$dir . $baseTopic . '_legacy_section.md', $dir . $baseTopic . '.section.md']
-                : [$dir . $baseTopic . '_legacy_snippet.md', $dir . $baseTopic . '.snippet.md'];
-            foreach ($legacyPaths as $legacyPath) {
-                if (file_exists($legacyPath)) {
-                    return true;
-                }
-            }
-            return false;
+            return file_exists($canonicalPath);
         }
 
         $paths = [
             $dir . $baseTopic . '_brief.md',
             $dir . $baseTopic . '_full.md',
-            $dir . $baseTopic . '_legacy_snippet.md',
-            $dir . $baseTopic . '_legacy_section.md',
-            $dir . $baseTopic . '.snippet.md',
-            $dir . $baseTopic . '.section.md',
         ];
         foreach ($paths as $path) {
             if (file_exists($path)) {

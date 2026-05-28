@@ -1,1 +1,0 @@
-When regular assessment increases are proposed, the Board should verify threshold limits, required member notices, and any member-approval triggers under governing documents and applicable law, and document that compliance in meeting records before implementation.

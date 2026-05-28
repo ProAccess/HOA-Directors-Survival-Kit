@@ -1,3 +1,0 @@
-California Civil Code §4765(a)(1) requires {assn_name} to adopt an architectural review procedure that is **expeditious**. The statute does not set a specific universal deadline; the timeframe must be defined in {assn_name}'s adopted procedure and must be reasonable given the nature of the request.
-
-If the adopted procedure (or {docs_abbrev}) provides that an application is deemed approved when the deciding body does not act within the stated period, that consequence applies. If no such consequence is stated, an unreasonable delay may nonetheless support a member's claim that the procedure was not "fair, reasonable, and expeditious" as required by §4765.

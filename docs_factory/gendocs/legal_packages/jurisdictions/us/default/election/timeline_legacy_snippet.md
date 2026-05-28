@@ -1,1 +1,0 @@
-Election administration should follow a written timeline that includes nomination notice, candidate statement deadlines, ballot package distribution, return deadline, open meeting tabulation, and timely publication of certified results.

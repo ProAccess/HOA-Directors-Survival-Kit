@@ -1,1 +1,0 @@
-Architectural decisions should be made within a reasonable time after a complete application is received. A clear deadline — set by the governing documents, by board policy, or by statute — protects both the member (who needs to plan and contract for the work) and the association (whose silence may otherwise be treated as approval).

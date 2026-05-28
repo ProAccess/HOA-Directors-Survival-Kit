@@ -1,1 +1,0 @@
-Board meetings must be open to members with reasonable advance notice. Your governing documents and applicable state law specify the required notice period and permitted delivery methods. Closed (executive) sessions are restricted to specific topics defined by your governing documents or state statute.

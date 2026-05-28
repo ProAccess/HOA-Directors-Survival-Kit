@@ -1,1 +1,0 @@
-Reserve studies should be performed and updated on a regular cycle to estimate remaining useful life and replacement costs for major common-area components. Boards should use current reserve-study recommendations when building budgets and disclosure packages so reserve planning reflects actual condition, inflation, and project timing.

@@ -10,13 +10,16 @@ class AnthropicClient
 {
     private string $apiKey;
     private string $model;
+    private string $modelStrategy;
     private string $baseUrl;
     private int $timeoutSecs;
 
-    public function __construct(string $apiKey, string $model, string $baseUrl = 'https://api.anthropic.com/v1', int $timeoutSecs = 30)
+    public function __construct(string $apiKey, string $model, string $baseUrl = 'https://api.anthropic.com/v1', int $timeoutSecs = 30, string $modelStrategy = 'configured')
     {
         $this->apiKey = trim($apiKey);
         $this->model = trim($model);
+        $strategy = strtolower(trim($modelStrategy));
+        $this->modelStrategy = $strategy === 'latest_family' ? 'latest_family' : 'configured';
         $this->baseUrl = rtrim(trim($baseUrl), '/');
         $this->timeoutSecs = max(5, $timeoutSecs);
     }
@@ -57,6 +60,7 @@ class AnthropicClient
             'request_id' => $result['request_id'] ?? '',
             'provider' => 'anthropic',
             'model' => (string)($result['model'] ?? $this->model),
+            'model_strategy' => $this->modelStrategy,
             'error' => $ok ? '' : ($result['error'] ?? 'Anthropic connection test failed.'),
         ];
     }
@@ -222,16 +226,7 @@ class AnthropicClient
     private function postJsonWithModelFallback(string $path, array $payload): array
     {
         $family = $this->inferModelFamily($this->model);
-        $candidates = [$this->model];
-
-        foreach ($this->knownFamilyFallbacks($family) as $m) {
-            if (!in_array($m, $candidates, true)) $candidates[] = $m;
-        }
-
-        $latestFamilyModel = $this->latestModelForFamily($family);
-        if ($latestFamilyModel !== '' && !in_array($latestFamilyModel, $candidates, true)) {
-            $candidates[] = $latestFamilyModel;
-        }
+        $candidates = $this->buildModelCandidates($family);
 
         $lastError = [
             'http_status' => 0,
@@ -261,6 +256,32 @@ class AnthropicClient
         }
 
         return $lastError;
+    }
+
+    private function buildModelCandidates(string $family): array
+    {
+        $candidates = [];
+        $latestFamilyModel = $this->latestModelForFamily($family);
+
+        if ($this->modelStrategy === 'latest_family' && $latestFamilyModel !== '') {
+            $candidates[] = $latestFamilyModel;
+        }
+
+        $candidates[] = $this->model;
+
+        foreach ($this->knownFamilyFallbacks($family) as $m) {
+            $candidates[] = $m;
+        }
+
+        if ($this->modelStrategy !== 'latest_family' && $latestFamilyModel !== '') {
+            $candidates[] = $latestFamilyModel;
+        }
+
+        $candidates = array_values(array_filter(array_unique(array_map('strval', $candidates)), static function ($m) {
+            return trim((string)$m) !== '';
+        }));
+
+        return $candidates;
     }
 
     private function inferModelFamily(string $model): string

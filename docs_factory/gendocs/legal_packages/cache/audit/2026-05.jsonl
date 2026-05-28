@@ -96,3 +96,5 @@
 {"ts":"2026-05-28T19:05:58+00:00","uid":1,"email":"georgemarkle@icloud.com","event":"aiCheckCompleted","details":{"jurisdiction":"us/ca","layer":"system","category":"arc","topic_key":"","source_index":2,"record_count":1,"status":"completed"}}
 {"ts":"2026-05-28T19:26:32+00:00","uid":1,"email":"georgemarkle@icloud.com","event":"aiCheckStarted","details":{"jurisdiction":"us/ca","layer":"system","category":"open_meeting","topic_key":"","source_index":3}}
 {"ts":"2026-05-28T19:26:48+00:00","uid":1,"email":"georgemarkle@icloud.com","event":"aiCheckCompleted","details":{"jurisdiction":"us/ca","layer":"system","category":"open_meeting","topic_key":"","source_index":3,"record_count":2,"status":"completed"}}
+{"ts":"2026-05-28T20:02:12+00:00","uid":1,"email":"georgemarkle@icloud.com","event":"aiCheckStarted","details":{"jurisdiction":"us/ca","layer":"system","category":"election","topic_key":"","source_index":1}}
+{"ts":"2026-05-28T20:02:39+00:00","uid":1,"email":"georgemarkle@icloud.com","event":"aiCheckCompleted","details":{"jurisdiction":"us/ca","layer":"system","category":"election","topic_key":"","source_index":1,"record_count":5,"status":"completed"}}

@@ -33,6 +33,10 @@ $admin_email = "georgemarkle@icloud.com"; // Administrator's (super-user's) emai
 $ai_provider = "anthropic";
 $ai_model = getenv('ANTHROPIC_MODEL') ?: "claude-sonnet-4-5";
 $ai_legal_model = getenv('AI_LEGAL_MODEL') ?: "claude-opus-4-7";
+$ai_model_strategy = strtolower(trim((string)(getenv('AI_MODEL_STRATEGY') ?: 'configured')));
+if ($ai_model_strategy !== 'latest_family' && $ai_model_strategy !== 'configured') {
+    $ai_model_strategy = 'configured';
+}
 $ai_prompt_version = getenv('AI_PROMPT_VERSION') ?: "1.0";
 $ai_soft_budget_alert_usd = (float)(getenv('AI_SOFT_BUDGET_ALERT_USD') ?: 5.0);
 $ai_default_schedule = "annual_jan_1";

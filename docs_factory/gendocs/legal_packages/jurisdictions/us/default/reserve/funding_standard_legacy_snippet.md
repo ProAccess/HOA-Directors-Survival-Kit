@@ -1,1 +1,0 @@
-Reserve contributions should be set to keep long-term replacement obligations on a defensible funding path and to reduce reliance on deferred maintenance or special assessments. Reducing reserves for short-term political convenience increases future financial and legal risk; funding decisions should be tied to reserve-study assumptions and documented in board records.

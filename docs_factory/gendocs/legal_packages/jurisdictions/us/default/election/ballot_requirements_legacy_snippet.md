@@ -1,1 +1,0 @@
-Election ballots should be distributed and returned using a process that protects ballot secrecy, verifies voter eligibility, and preserves a clear chain of custody through tabulation and retention periods required by governing documents and applicable law.

@@ -1,1 +1,0 @@
-Board and member votes are valid only when quorum requirements in {docs_abbrev} and Bylaws are satisfied. If quorum is not present, the meeting may proceed for discussion but binding action should be deferred until quorum is restored or a properly noticed follow-up meeting is held, as permitted by governing documents and applicable law.

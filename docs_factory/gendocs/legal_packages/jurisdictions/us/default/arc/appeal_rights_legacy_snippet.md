@@ -1,3 +1,0 @@
-Most US state common-interest statutes require that an association's architectural review procedure include a meaningful opportunity for the member to be heard before a denial becomes final. The mechanism varies — reconsideration by the architectural committee, appeal to the board, or both — but the underlying requirement is consistent: an applicant denied without an opportunity to address the deciding body has a strong basis for challenge.
-
-A written denial that explains the basis for the decision, identifies the standards relied on, and describes the appeal route is the single most effective protection against later challenge. A denial that says only "denied" or "does not fit the community character" invites dispute.
