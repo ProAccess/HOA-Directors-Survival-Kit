@@ -1,0 +1,3 @@
+California Civil Code §5600 requires {assn_name} to levy regular and special assessments sufficient to perform obligations under the governing documents and applicable law.
+
+The same section also limits assessments and fees to amounts necessary to defray those costs. In practice, the board should tie assessment decisions to documented budget and reserve needs and keep that basis clear in meeting records.

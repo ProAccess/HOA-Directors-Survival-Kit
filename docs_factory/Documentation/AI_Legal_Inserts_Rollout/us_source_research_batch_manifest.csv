@@ -1,0 +1,15 @@
+batch_id,row_count,priority_profile,jurisdiction_count
+batch_001,150,"high=150; medium=0",4
+batch_002,150,"high=150; medium=0",5
+batch_003,150,"high=150; medium=0",5
+batch_004,150,"high=150; medium=0",5
+batch_005,150,"high=150; medium=0",5
+batch_006,150,"high=150; medium=0",5
+batch_007,150,"high=150; medium=0",5
+batch_008,150,"high=150; medium=0",5
+batch_009,150,"high=150; medium=0",5
+batch_010,150,"high=150; medium=0",5
+batch_011,150,"high=150; medium=0",5
+batch_012,150,"high=150; medium=0",5
+batch_013,150,"high=150; medium=0",5
+batch_014,26,"high=26; medium=0",1

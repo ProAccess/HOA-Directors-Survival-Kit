@@ -31,9 +31,9 @@ $admin_email = "georgemarkle@icloud.com"; // Administrator's (super-user's) emai
 // AI verification (Phase 0 foundation)
 // -----------------------------------------------------------------------------
 $ai_provider = "anthropic";
-$ai_model = getenv('ANTHROPIC_MODEL') ?: "claude-sonnet-4-5";
+$ai_model = getenv('ANTHROPIC_MODEL') ?: "claude-sonnet-4-6";
 $ai_legal_model = getenv('AI_LEGAL_MODEL') ?: "claude-opus-4-7";
-$ai_model_strategy = strtolower(trim((string)(getenv('AI_MODEL_STRATEGY') ?: 'configured')));
+$ai_model_strategy = strtolower(trim((string)(getenv('AI_MODEL_STRATEGY') ?: 'latest_family')));
 if ($ai_model_strategy !== 'latest_family' && $ai_model_strategy !== 'configured') {
     $ai_model_strategy = 'configured';
 }

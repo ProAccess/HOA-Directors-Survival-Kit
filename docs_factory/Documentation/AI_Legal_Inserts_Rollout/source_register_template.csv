@@ -1,0 +1,4 @@
+jurisdiction_key,topic_key,source_priority,authority_type,binding_level,citation,url,publisher_or_court,effective_date,notes,source_status,confidence,last_verified
+us/ca,open_meeting/notice_requirement,1,statute,binding,"California Civil Code section ...",https://...,California Legislature,2026-01-01,"Primary controlling authority",active,high,2026-05-28
+us/default,open_meeting/notice_requirement,1,best_practice,non_binding,"CAI Best Practice: Board Meetings",https://...,Community Associations Institute,,"Use only when no federal authority exists",active,medium,2026-05-28
+global/default,open_meeting/notice_requirement,1,best_practice,non_binding,"CAI guidance and comparative practice",https://...,Community Associations Institute,,"Global fallback",active,medium,2026-05-28

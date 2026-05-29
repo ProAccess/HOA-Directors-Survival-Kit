@@ -1,0 +1,3 @@
+California Civil Code §5605 limits assessment increases the board may adopt without member approval. As a general rule, board-approved regular assessment increases above the annual statutory cap, and aggregate special assessments above the statutory budget percentage, require a member vote unless a statutory exception applies.
+
+Before adopting an increase, {assn_name} should verify calculations against the statute, state any applicable exception, and document that analysis in board minutes and budget disclosures.

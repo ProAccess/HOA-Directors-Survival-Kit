@@ -390,6 +390,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             text-align: center;
         }
 
+        .check-bulk-btn:disabled {
+            cursor: not-allowed !important;
+            pointer-events: none;
+            opacity: 0.65;
+        }
+
         .lp-source-card {
             background: #f8f9fa;
             border-left: 4px solid #3498db;
@@ -397,6 +403,37 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             margin-bottom: 8px;
             border-radius: 0 4px 4px 0;
             text-align: left;
+        }
+
+        .fa-spinner.fa-spin {
+            transform: scale(1.2);
+            transform-origin: center center;
+            display: inline-block;
+        }
+
+        .lp-source-card.verify-active {
+            border: 2px solid #2e86de;
+            box-shadow: 0 0 0 2px rgba(46, 134, 222, 0.2);
+            background: #eef6ff;
+            animation: verifyPulse 1.8s ease-in-out infinite;
+            will-change: background-color, box-shadow;
+        }
+
+        @keyframes verifyPulse {
+            0% {
+                background-color: #eef6ff;
+                box-shadow: 0 0 0 0 rgba(46, 134, 222, 0.20);
+            }
+
+            50% {
+                background-color: #dcecff;
+                box-shadow: 0 0 0 4px rgba(46, 134, 222, 0.14);
+            }
+
+            100% {
+                background-color: #eef6ff;
+                box-shadow: 0 0 0 0 rgba(46, 134, 222, 0.20);
+            }
         }
 
         .lp-source-card .citation {
@@ -730,50 +767,50 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         <ul class="nav nav-tabs" id="lpTabs" role="tablist">
             <li class="nav-item">
                 <a class="nav-link active" data-toggle="tab" href="#tab-review" role="tab"
-                    title="Review jurisdiction status, verification dates, and source freshness.">
+                    title="See which jurisdictions are current, due soon, or overdue, then record author or attorney review decisions.">
                     <i class="fa fa-calendar-check"></i> Sources &amp; Review
                 </a>
             </li>
             <?php if ($show_coverage_matrix_tab): ?>
                 <li class="nav-item">
                     <a class="nav-link" data-toggle="tab" href="#tab-coverage" role="tab"
-                        title="Compare topic coverage across jurisdictions in a matrix view.">
+                        title="Compare which brief insert and full insert topic files exist across jurisdictions so you can spot missing coverage and author overrides.">
                         <i class="fa fa-th"></i> Coverage Matrix
                     </a>
                 </li>
             <?php endif; ?>
             <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#tab-edit-content" role="tab"
-                    title="Edit topic content by jurisdiction level.">
+                    title="Open legal topic content by jurisdiction tier and edit or create brief insert and full insert content directly.">
                     <i class="fa fa-edit"></i> Edit by Topic
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#tab-deps" role="tab"
-                    title="Trace topic references across documents and resources.">
+                    title="Trace where legal topics are referenced in documents and templates before changing source content that may affect downstream files.">
                     <i class="fa fa-project-diagram"></i> Edit by Dependencies
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#tab-sources" role="tab"
-                    title="Manage citation sources and run AI-assisted source checks.">
+                    title="Maintain jurisdiction source lists, run source verification, and review suggested legal content updates.">
                     <i class="fa fa-link"></i> Sources
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#tab-cache" role="tab"
-                    title="Inspect or clear legal maintenance cache artifacts.">
+                    title="Inspect cached legal-maintenance artifacts and clear them when you need a clean rerun without changing content files.">
                     <i class="fa fa-database"></i> Cache
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#tab-audit" role="tab"
-                    title="Review the history of legal maintenance actions.">
+                    title="Review the timestamped history of legal-maintenance actions to confirm who changed what and when.">
                     <i class="fa fa-history"></i> Audit Log
                 </a>
             </li>
             <li class="nav-item ml-auto">
-                <button class="btn btn-sm btn-success mt-2" data-toggle="modal" data-target="#addJurisdictionModal" title="Open the wizard for adding a new jurisdiction.">
+                <button class="btn btn-sm btn-success mt-2" data-toggle="modal" data-target="#addJurisdictionModal" title="Open the jurisdiction setup wizard to add a new country or subdivision and optionally seed it from fallback content.">
                     <i class="fa fa-plus"></i> Add Jurisdiction
                 </button>
             </li>
@@ -838,10 +875,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <div id="coverageSummary" class="d-flex flex-wrap mb-3" style="gap:10px"></div>
                 <div class="text-muted lp-legend">
                     Each cell shows what's available for a topic in a jurisdiction:
-                    <span class="lp-legend-item"><span class="lp-cell snippet-system"></span><span>system brief</span></span>
-                    <span class="lp-legend-item"><span class="lp-cell section-system"></span><span>system full</span></span>
-                    <span class="lp-legend-item"><span class="lp-cell snippet-author"></span><span>author brief</span></span>
-                    <span class="lp-legend-item"><span class="lp-cell section-author"></span><span>author full</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell snippet-system"></span><span>system brief insert</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell section-system"></span><span>system full insert</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell snippet-author"></span><span>author brief insert</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell section-author"></span><span>author full insert</span></span>
                     <span class="lp-legend-item"><span class="lp-cell empty"></span><span>none.</span></span>
                 </div>
                 <div id="coverageWrap" class="lp-loading">Loading…</div>
@@ -883,14 +920,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <!-- Mode controls bar -->
                 <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
                     <div class="d-flex flex-wrap align-items-center" style="gap:18px">
-                        <div class="form-check" title="Unchecked: edits modify system base content (requires system permission). Checked: edits create/modify author-layer overrides only.">
+                        <div class="form-check" title="Unchecked means edits apply directly to the shared system base and require system permission. Checked means edits create or update only your author-layer override.">
                             <input class="form-check-input" type="checkbox" id="ecEditAuthorLevel">
                             <label class="form-check-label" for="ecEditAuthorLevel">
                                 <strong>Edit Author Override</strong>
                                 <span id="ecEditAuthorLevelHint" class="text-muted" style="font-size:0.85em">(unchecked = edit System base)</span>
                             </label>
                         </div>
-                        <div class="form-check" title="When checked, clicking a cell opens an AI Review & Edit dialog. Setting is remembered between sessions.">
+                        <div class="form-check" title="When enabled, clicking a cell opens an AI Review and Edit workflow before manual editing begins. This preference is remembered between sessions.">
                             <input class="form-check-input" type="checkbox" id="ecAIReview">
                             <label class="form-check-label" for="ecAIReview">
                                 <strong>Precede Edits with AI Review</strong>
@@ -906,8 +943,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <div id="ecSummary" class="d-flex flex-wrap mb-2" style="gap:10px"></div>
 
                 <div class="text-muted lp-legend mb-2">
-                    <span class="lp-legend-item"><span class="lp-cell snippet-system"></span><span>system brief</span></span>
-                    <span class="lp-legend-item"><span class="lp-cell section-system"></span><span>system full</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell snippet-system"></span><span>system brief insert</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell section-system"></span><span>system full insert</span></span>
                     <span class="lp-legend-item"><span class="lp-cell empty"></span><span>none</span></span>
                 </div>
 
@@ -959,7 +996,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <i class="fa fa-trash"></i> Clear All Cache Entries
                     </button>
                     <span class="text-muted ml-2" style="font-size:0.85em">
-                        Removes AI zone cache only. Brief/full files are not affected.
+                        Removes AI zone cache only. Brief/full insert files are not affected.
                     </span>
                 </div>
             </div>
@@ -1052,7 +1089,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <h5 class="lp-ref-preview-title">Template Reference Preview</h5>
                 <div id="refPreviewMeta" class="lp-ref-preview-meta">Click a line marker to preview context.</div>
             </div>
-            <button class="btn btn-sm" id="btnRefPreviewClose" onclick="closeReferencePreview()" aria-label="Close preview" title="Close preview"><i class="fa fa-times"></i></button>
+            <button class="btn btn-sm" id="btnRefPreviewClose" onclick="closeReferencePreview()" aria-label="Close preview" title="Close this reference preview and return to the dependency view without leaving the current page."><i class="fa fa-times"></i></button>
         </div>
         <div id="refPreviewBody" class="lp-ref-preview-body">
             <div class="text-muted px-3">No reference selected.</div>
@@ -1169,7 +1206,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             <option value="global/default">global/default (generic principles)</option>
                         </select>
                         <small class="form-text text-muted">
-                            If selected, copies all brief/full files from the chosen jurisdiction
+                            If selected, copies all brief/full insert files from the chosen jurisdiction
                             as a starting point for the new one. Edit them to add jurisdiction-specific
                             statute citations.
                         </small>
@@ -1252,7 +1289,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             <textarea id="crRecommendedText" class="form-control" rows="12" readonly></textarea>
                         </div>
                         <div class="form-group col-md-4">
-                            <label><strong>Accepted Text</strong></label>
+                            <label id="crAcceptedLabel"><strong>Accepted Text</strong></label>
                             <textarea id="crAcceptedText" class="form-control" rows="12"></textarea>
                         </div>
                     </div>
@@ -1318,7 +1355,53 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         function fmtDate(s) {
-            return s ? escapeHtml(s) : '<span class="text-muted">—</span>';
+            if (!s) return '<span class="text-muted">—</span>';
+            const raw = String(s).trim();
+            if (!raw) return '<span class="text-muted">—</span>';
+
+            // Preserve plain YYYY-MM-DD values as-is to avoid timezone date shifts.
+            if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+                return escapeHtml(raw);
+            }
+
+            // For full timestamps (ISO/other parseable formats), show local time.
+            const dt = new Date(raw);
+            if (!Number.isNaN(dt.getTime())) {
+                const localText = dt.toLocaleString(undefined, {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false,
+                    timeZoneName: 'short'
+                });
+                return escapeHtml(localText);
+            }
+
+            return escapeHtml(raw);
+        }
+
+        function fmtDateText(s) {
+            if (!s) return '—';
+            const raw = String(s).trim();
+            if (!raw) return '—';
+            if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+            const dt = new Date(raw);
+            if (!Number.isNaN(dt.getTime())) {
+                return dt.toLocaleString(undefined, {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false,
+                    timeZoneName: 'short'
+                });
+            }
+            return raw;
         }
 
         function _normalizeTooltipText(text) {
@@ -1331,13 +1414,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             coverageJurisdictions: 'Choose up to five jurisdictions to compare side by side.',
             coverageCategoryFilter: 'Narrow the coverage matrix to one topic category.',
             coverageTopicFilter: 'Search the coverage matrix by topic key, description, or keyword.',
-            ecCategoryFilter: 'Narrow the Edit by Topic table to one topic category.',
-            ecTopicFilter: 'Search the Edit by Topic table by topic key, description, or keyword.',
-            ecLevelSpecific: 'Show or hide the specific-jurisdiction column group.',
-            ecLevelUsDefault: 'Show or hide the US-wide default column group.',
-            ecLevelGlobalDefault: 'Show or hide the global default column group.',
-            ecEditAuthorLevel: 'Switch between editing the system base and creating author overrides.',
-            ecAIReview: 'Ask for an AI review before you save any edits.',
+            ecCategoryFilter: 'Limit the Edit by Topic grid to one legal topic category so you can work through a narrower slice of content.',
+            ecTopicFilter: 'Filter the Edit by Topic grid by topic key, description, or keyword to jump straight to the legal content you want to inspect.',
+            ecLevelSpecific: 'Show or hide the column group for the currently selected specific jurisdiction.',
+            ecLevelUsDefault: 'Show or hide the fallback content from us/default so you can compare jurisdiction-specific text against the US baseline.',
+            ecLevelGlobalDefault: 'Show or hide the fallback content from global/default so you can compare jurisdiction-specific text against the global baseline.',
+            ecEditAuthorLevel: 'Toggle between editing the shared system baseline and creating or updating your personal author-layer override.',
+            ecAIReview: 'When enabled, opening a content cell starts with an AI review workflow before you edit. Leave it off for direct manual editing.',
             btnAIRefreshStatus: 'Reload the AI provider and connection status.',
             btnAITestConnection: 'Run a live connection test against the AI provider.',
             sourcesLayer: 'Choose whether you are viewing the system base or the author override layer.',
@@ -1346,16 +1429,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             auditJurisdiction: 'Filter the audit log down to one jurisdiction.',
             auditLimit: 'Choose how many audit log entries to show at once.',
             btnRefreshAudit: 'Reload the audit log using the current filters.',
-            depsDocFilter: 'Filter the dependency tables by document, topic, or keyword.',
-            depsSortByTopic: 'Group document references by topic instead of line order.',
-            btnRefreshDeps: 'Reload the dependency index from the source files.',
-            btnExportDepsDocsCsv: 'Download the Document → Resources table as CSV.',
-            btnExportDepsResCsv: 'Download the Resource → Documents table as CSV.',
-            btnRefCancel: 'Close the reference preview without leaving the page.',
-            btnRefCopyLocator: 'Copy the current file locator to the clipboard.',
-            btnRefEditLegal: 'Open the matching brief or full item in Edit by Topic.',
-            btnRefOpenEditor: 'Open the referenced template file in the editor.',
-            btnRefPreviewClose: 'Close the reference preview pane.',
+            depsDocFilter: 'Filter both dependency tables by document name, topic key, or keyword so you can focus on a smaller set of references.',
+            depsSortByTopic: 'Re-group the Document → Resources table by topic instead of keeping references in document line order.',
+            btnRefreshDeps: 'Rebuild the dependency view from the current files so recent template or legal-content changes are reflected here.',
+            btnExportDepsDocsCsv: 'Download the current Document → Resources dependency table as a CSV file for review or spreadsheet analysis.',
+            btnExportDepsResCsv: 'Download the current Resource → Documents dependency table as a CSV file for review or spreadsheet analysis.',
+            btnRefCancel: 'Close the reference preview and return to the dependency tables without opening any editor or changing tabs.',
+            btnRefCopyLocator: 'Copy the current file-and-line locator so you can paste it into notes, chat, or another review workflow.',
+            btnRefEditLegal: 'Open the matching legal brief or full insert in Edit by Topic so you can modify the resolved legal content behind this reference.',
+            btnRefOpenEditor: 'Open the referenced template file in the editor at the relevant location so you can inspect or edit the calling template.',
+            btnRefPreviewClose: 'Close the side preview pane and return to the dependency view without navigating away from this page.',
             newJCountrySelect: 'Choose an existing country or start adding a new one.',
             newJCountryNewCode: 'Enter a two-letter ISO 3166-1 country code.',
             newJCountryNewLabel: 'Enter the display name for the new country.',
@@ -1380,10 +1463,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             crRecommendedText: 'Text recommended by the AI review.',
             crAcceptedText: 'Edit the text to accept it, or keep the recommendation as-is.',
             crDecisionNotes: 'Add notes explaining why you accepted, edited, deferred, or rejected the suggestion.',
-            btnCRDefer: 'Defer this suggested update for later review.',
-            btnCRReject: 'Reject this suggested update.',
-            btnCRAccept: 'Accept the suggested update as written.',
-            btnCRAcceptEdits: 'Accept the suggestion with your edited text.',
+            btnCRDefer: 'Leave this suggestion pending for later review. Use this when you need more research or want to revisit the recommendation later.',
+            btnCRReject: 'Reject this suggested update and record that the recommendation should not be applied in its current form.',
+            btnCRAccept: 'Accept the suggested update exactly as recommended and mark the record as settled for this review cycle.',
+            btnCRAcceptEdits: 'Accept this suggestion with operator edits. Use this when the recommendation is directionally correct but needs wording changes before approval.',
         };
 
         function applyControlTooltips(root = document) {
@@ -1394,6 +1477,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 let tip = '';
                 if (el.id && _controlTooltipOverrides[el.id]) {
                     tip = _controlTooltipOverrides[el.id];
+                }
+
+                // Preserve authored explanatory titles unless an explicit override exists.
+                if (!tip && el.getAttribute('title')) {
+                    tip = el.getAttribute('title');
                 }
 
                 if (!tip && el.getAttribute('aria-label')) {
@@ -1446,7 +1534,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 case 'source_stamp':
                     return 'Unable to stamp source review right now.';
                 case 'check_run':
-                    return 'Unable to run source verification right now.';
+                    return rawMessage ? ('Unable to run source verification right now.\n\nDetails: ' + rawMessage) : 'Unable to run source verification right now.';
                 case 'check_results':
                     return 'Unable to load verification results right now.';
                 case 'check_dismiss':
@@ -1621,16 +1709,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<td>' + r.source_count + '</td>' +
                     '<td>' +
                     '<button class="btn btn-sm btn-outline-success mr-1" ' +
-                    'title="Click to stamp this as reviewed and approved by the author." ' +
+                    'title="Record that you have personally reviewed this jurisdiction package today. This updates the package review date and bumps its version." ' +
                     'onclick="markVerified(\'' + r.jurisdiction + '\',\'' + r.layer + '\')">' +
                     '<i class="fa fa-check"></i> Stamp Author Reviewed</button>' +
                     '<button class="btn btn-sm btn-outline-primary" ' +
-                    'title="Click to stamp this as reviewed and approved by an attorney." ' +
+                    'title="Record an attorney review event in the audit log without changing package files or bumping the package version." ' +
                     'onclick="openAttorneyReview(\'' + r.jurisdiction + '\',\'' + r.layer +
                     '\',\'' + escapeHtml(r.jurisdiction_label).replace(/'/g, "\\'") + '\')">' +
                     '<i class="fa fa-gavel"></i> Stamp Attorney Reviewed</button>' +
                     '<button class="btn btn-sm btn-outline-info ml-1" ' +
-                    'title="Open this jurisdiction in Sources for source maintenance and verification." ' +
+                    'title="Jump to this jurisdiction in the Sources tab so you can review citations, run verification, and inspect suggested updates." ' +
                     'onclick="openJurisdictionInSources(\'' + r.jurisdiction + '\')">' +
                     '<i class="fa fa-link"></i> Manage in Sources</button>' +
                     '</td></tr>';
@@ -1833,8 +1921,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             summary.innerHTML =
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Jurisdictions:</strong> ' + jurisdictions.length + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Topics:</strong> ' + matrix.length + '</div>' +
-                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Missing brief:</strong> ' + missingSnippet + '</div>' +
-                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Missing full:</strong> ' + missingSection + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Missing brief insert:</strong> ' + missingSnippet + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Missing full insert:</strong> ' + missingSection + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:210px"><strong>Author overrides:</strong> ' + authorOverrides + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:210px"><strong>Total cells:</strong> ' + totalCells + '</div>';
         }
@@ -1917,16 +2005,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const hasAuthSection = cell.section === 'author';
 
                     h += '<td class="sub-col">' +
-                        '<span class="lp-cell ' + (hasSysSnippet ? 'snippet-system' : 'empty') + '" title="system brief"></span>' +
+                        '<span class="lp-cell ' + (hasSysSnippet ? 'snippet-system' : 'empty') + '" title="System-layer brief insert content exists for this topic in this jurisdiction."></span>' +
                         '</td>';
                     h += '<td class="sub-col">' +
-                        '<span class="lp-cell ' + (hasSysSection ? 'section-system' : 'empty') + '" title="system full"></span>' +
+                        '<span class="lp-cell ' + (hasSysSection ? 'section-system' : 'empty') + '" title="System-layer full insert content exists for this topic in this jurisdiction."></span>' +
                         '</td>';
                     h += '<td class="sub-col">' +
-                        '<span class="lp-cell ' + (hasAuthSnippet ? 'snippet-author' : 'empty') + '" title="author brief"></span>' +
+                        '<span class="lp-cell ' + (hasAuthSnippet ? 'snippet-author' : 'empty') + '" title="Author-layer brief insert override exists for this topic in this jurisdiction."></span>' +
                         '</td>';
                     h += '<td class="sub-col' + (i < jurisdictions.length - 1 ? ' group-end' : '') + '">' +
-                        '<span class="lp-cell ' + (hasAuthSection ? 'section-author' : 'empty') + '" title="author full"></span>' +
+                        '<span class="lp-cell ' + (hasAuthSection ? 'section-author' : 'empty') + '" title="Author-layer full insert override exists for this topic in this jurisdiction."></span>' +
                         '</td>';
                 }
                 h += '</tr>';
@@ -2094,9 +2182,28 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return 'selected source';
         }
 
+        function _clearSourceActiveFrame(jKey) {
+            const safeId = _safeId(jKey);
+            document.querySelectorAll('[id^="source-card-' + safeId + '-"]').forEach(el => {
+                el.classList.remove('verify-active');
+            });
+        }
+
+        function _setSourceActiveFrame(jKey, sourceIndex) {
+            const safeId = _safeId(jKey);
+            _clearSourceActiveFrame(jKey);
+            if (sourceIndex === null || sourceIndex === undefined) return;
+            const card = document.getElementById('source-card-' + safeId + '-' + sourceIndex);
+            if (card) {
+                card.classList.add('verify-active');
+            }
+        }
+
         function _setCheckStatusTicker(jKey, running, mode = 'all', sourceIndex = null) {
             const safeId = _safeId(jKey);
             const status = document.getElementById('verify-status-' + safeId);
+            const allHeadStatus = document.getElementById('verify-all-status-head-' + safeId);
+            const allPaneStatus = document.getElementById('verify-all-status-pane-' + safeId);
             const key = String(jKey || '');
 
             if (_checkProgressIntervals[key]) {
@@ -2107,6 +2214,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (!status) return;
             if (!running) {
                 status.innerHTML = '';
+                if (allHeadStatus) allHeadStatus.innerHTML = '';
+                if (allPaneStatus) allPaneStatus.innerHTML = '';
+                _clearSourceActiveFrame(jKey);
+                // Clear any per-source inline activity labels.
+                document.querySelectorAll('[id^="verify-source-status-' + safeId + '-"]').forEach(el => {
+                    el.innerHTML = '';
+                });
                 return;
             }
 
@@ -2128,9 +2242,32 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const where = mode === 'all' ?
                     'all sources in ' + escapeHtml(jKey) :
                     'source: ' + escapeHtml(sourceLabel);
-                const cancelBtn = '<button type="button" class="btn btn-sm btn-outline-danger ml-2" onclick="_cancelCheckRun(\'' + jKey + '\')">Cancel</button>';
-                status.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin"></i> ' +
-                    phase + ' (' + where + ') · elapsed ' + _formatElapsed(elapsed) + '</span>' + cancelBtn;
+                const cancelBtn = '<button type="button" class="btn btn-sm btn-outline-danger" onclick="_cancelCheckRun(\'' + jKey + '\')">Cancel</button>';
+                // Progress text is shown inline beside the running button; this row is reserved for controls.
+                status.innerHTML = '<div style="text-align:right">' + cancelBtn + '</div>';
+
+                if (mode === 'all') {
+                    const state = _srcAccordionState[jKey] || {};
+                    const sources = Array.isArray(state.sources) ? state.sources : [];
+                    const estIndex = sources.length > 0 ? Math.min(sources.length - 1, Math.floor(elapsed / 12000)) : null;
+                    _setSourceActiveFrame(jKey, estIndex);
+
+                    const estLabel = (estIndex !== null && sources[estIndex] && sources[estIndex].citation) ?
+                        (' · source ' + (estIndex + 1) + '/' + sources.length) : '';
+                    const allMsg = '<span class="text-info"><i class="fa fa-spinner fa-spin"></i> ' + phase + ' · ' + _formatElapsed(elapsed) + '</span>';
+                    if (allHeadStatus) allHeadStatus.innerHTML = allMsg + '<span class="text-muted" style="margin-left:4px">' + estLabel + '</span>';
+                    if (allPaneStatus) allPaneStatus.innerHTML = allMsg + '<span class="text-muted" style="margin-left:4px">' + estLabel + '</span>';
+                }
+
+                // If running a single source, also show concise activity beside that source's button.
+                if (mode === 'source' && sourceIndex !== null) {
+                    _setSourceActiveFrame(jKey, sourceIndex);
+                    const srcStatus = document.getElementById('verify-source-status-' + safeId + '-' + sourceIndex);
+                    if (srcStatus) {
+                        srcStatus.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin"></i> ' +
+                            phase + ' · ' + _formatElapsed(elapsed) + '</span>';
+                    }
+                }
             };
 
             render();
@@ -2286,9 +2423,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<span class="juris-meta" id="' + safeId + '-meta"></span>' +
                     '</div>' +
                     '<div onclick="event.stopPropagation()">' +
+                    '<span id="verify-all-status-head-' + safeId + '" style="font-size:0.82em;min-width:260px;text-align:right;display:inline-block;margin-right:6px">' +
+                    (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin"></i> Starting…</span>' : '') +
+                    '</span>' +
                     '<button class="btn btn-sm btn-outline-info" ' +
                     'id="verify-all-head-' + safeId + '" ' + (isRunningAll ? 'disabled ' : '') +
-                    'title="Run a verification pass for this jurisdiction" ' +
+                    'title="Run a jurisdiction-wide verification pass for every source under this level. Use this when you want to inspect all source citations at once rather than checking one source manually." ' +
                     'onclick="_runJurisdictionCheck(\'' + j + '\')">' +
                     (isRunningAll ? '<i class="fa fa-spinner fa-spin"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Sources') + '</button>' +
                     '</div>' +
@@ -2366,7 +2506,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (meta) {
                 meta.textContent = (rules.jurisdiction_label ? rules.jurisdiction_label + ' · ' : '') +
                     'v' + (rules.version || '?') + ' · ' +
-                    'verified: ' + (rules.last_verified || '—') + ' · ' +
+                    'verified: ' + fmtDateText(rules.last_verified) + ' · ' +
                     sources.length + ' source' + (sources.length === 1 ? '' : 's');
             }
 
@@ -2398,15 +2538,18 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<div class="d-flex flex-wrap align-items-center justify-content-between" style="gap:8px">' +
                 '<div style="font-size:0.9em">' +
                 '<strong>Verification:</strong> ' +
-                (checkedAt ? ('last run ' + escapeHtml(checkedAt)) : 'no run yet') +
+                (checkedAt ? ('last run ' + fmtDate(checkedAt)) : 'no run yet') +
                 (runStatus ? (' &middot; status: ' + escapeHtml(runStatus)) : '') +
                 (matchedCategory ? (' &middot; matched category: ' + escapeHtml(matchedCategory)) : '') +
                 (totalCount ? (' &middot; ' + pendingCount + ' pending of ' + totalCount) : '') +
                 '</div>' +
                 '<div class="d-flex" style="gap:6px">' +
-                '<button class="btn btn-sm btn-outline-info" id="verify-all-' + safeId + '" ' + (isRunningAll ? 'disabled ' : '') + 'onclick="_runJurisdictionCheck(\'' + jKey + '\')">' +
+                '<span id="verify-all-status-pane-' + safeId + '" style="font-size:0.82em;min-width:260px;text-align:right;display:inline-block;align-self:center">' +
+                (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin"></i> Starting…</span>' : '') +
+                '</span>' +
+                '<button class="btn btn-sm btn-outline-info" title="Run a jurisdiction-wide verification pass for every source under this level. Use this when you want to inspect all source citations at once rather than checking one source manually." id="verify-all-' + safeId + '" ' + (isRunningAll ? 'disabled ' : '') + 'onclick="_runJurisdictionCheck(\'' + jKey + '\')">' +
                 (isRunningAll ? '<i class="fa fa-spinner fa-spin"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Sources') + '</button>' +
-                '<button class="btn btn-sm btn-outline-secondary" onclick="_toggleCheckPanel(\'' + jKey + '\')">' +
+                '<button class="btn btn-sm btn-outline-secondary" title="Show the current review results panel for this jurisdiction, including pending, accepted, rejected, and auto-applicable records." onclick="_toggleCheckPanel(\'' + jKey + '\')">' +
                 '<i class="fa fa-list"></i> View Results</button>' +
                 '</div></div>' +
                 '<div id="verify-status-' + safeId + '" style="font-size:0.85em;margin-top:4px">' + (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin"></i> Verification in progress…</span>' : '') + '</div>' +
@@ -2415,7 +2558,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             h += '<div class="d-flex align-items-center mb-2" style="gap:8px">' +
                 '<h5 class="mb-0">Sources (' + sources.length + ')</h5>' +
-                '<button class="btn btn-sm btn-outline-success" onclick="_srcAddNew(\'' + jKey + '\')">' +
+                '<button class="btn btn-sm btn-outline-success" title="Add a new citation source entry for this jurisdiction so it can be reviewed and verified later." onclick="_srcAddNew(\'' + jKey + '\')">' +
                 '<i class="fa fa-plus"></i> Add Source</button>' +
                 '</div>';
 
@@ -2427,11 +2570,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const st = staleness(s.last_verified);
                 const formId = 'src-' + safeId + '-' + i;
                 const thisSourceRunning = isRunning && runMode === 'source' && runSourceIndex === i;
-                const disableSourceButton = isRunningAll || thisSourceRunning;
-                h += '<div class="lp-source-card ' + st + '">' +
+                const sessionVerified = !!((state.sessionVerifiedSources || {})[String(i)]);
+                const disableSourceButton = isRunningAll || thisSourceRunning || sessionVerified;
+                const verifySourceLabel = sessionVerified ? 'Verified' : 'Mark as Verified';
+                const verifySourceTitle = sessionVerified ?
+                    'This source has already been marked verified in this session. Edit the source to re-enable manual verification.' :
+                    'Mark this source as manually verified for this session without running AI verification. Use this after you personally review the source.';
+                h += '<div id="source-card-' + safeId + '-' + i + '" class="lp-source-card ' + st + '">' +
                     '<div class="d-flex align-items-center justify-content-between mb-1" style="gap:8px">' +
                     '<strong>' + escapeHtml(s.citation) + '</strong>' +
-                    '<button type="button" class="btn btn-sm btn-link p-0" onclick="_toggleSourceResults(\'' + jKey + '\',' + i + ', true)">Show/Hide</button>' +
+                    '<button type="button" class="btn btn-sm btn-link p-0" title="Show or hide the verification results associated with this source without leaving the current jurisdiction." onclick="_toggleSourceResults(\'' + jKey + '\',' + i + ', true)">Show/Hide</button>' +
                     '</div>' +
                     '<div id="' + formId + '-view">' +
                     '<div class="d-flex justify-content-between align-items-start">' +
@@ -2443,15 +2591,18 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     ' &middot; last change-check: ' + fmtDate(s.last_change_check);
                 if (s.notes) h += ' &middot; ' + escapeHtml(s.notes);
                 h += '</div></div>' +
-                    '<div class="ml-2 d-flex flex-wrap" style="gap:4px">' +
-                    '<button class="btn btn-sm btn-outline-info" data-verify-source-j="' + safeId + '" data-verify-source-i="' + i + '" ' + (disableSourceButton ? 'disabled ' : '') + 'title="Run a verification pass focused on this source" ' +
+                    '<div class="ml-2 d-flex align-items-center flex-wrap" style="gap:6px">' +
+                    '<span id="verify-source-status-' + safeId + '-' + i + '" style="font-size:0.82em;min-width:260px;text-align:right">' +
+                    (thisSourceRunning ? '<span class="text-info"><i class="fa fa-spinner fa-spin"></i> Starting…</span>' : '') +
+                    '</span>' +
+                    '<button class="btn btn-sm btn-outline-info" data-verify-source-j="' + safeId + '" data-verify-source-i="' + i + '" ' + (disableSourceButton ? 'disabled ' : '') + 'title="Run AI verification for only this source. It checks authority, compares current insert text, and generates suggested updates if needed." ' +
                     'onclick="_runSourceCheck(\'' + jKey + '\',' + i + ')">' +
                     (disableSourceButton ? '<i class="fa fa-spinner fa-spin"></i> Running…' : '<i class="fa fa-robot"></i> Verify Source') + '</button>' +
-                    '<button class="btn btn-sm btn-outline-success" title="Mark as verified today" ' +
-                    'onclick="_srcMarkVerified(\'' + jKey + '\',' + i + ')"><i class="fa fa-check"></i> Verified now</button>' +
-                    '<button class="btn btn-sm btn-outline-primary" title="Edit this source" ' +
+                    '<button class="btn btn-sm btn-outline-success" ' + (sessionVerified ? 'disabled ' : '') + 'title="' + verifySourceTitle + '" ' +
+                    'onclick="_srcMarkVerified(\'' + jKey + '\',' + i + ')"><i class="fa fa-check"></i> ' + verifySourceLabel + '</button>' +
+                    '<button class="btn btn-sm btn-outline-primary" title="Edit this source citation, URL, or notes. Saving changes will re-enable manual verification for this source in the current session." ' +
                     'onclick="_srcStartEdit(\'' + jKey + '\',' + i + ')"><i class="fa fa-edit"></i> Edit</button>' +
-                    '<button class="btn btn-sm btn-outline-danger" title="Delete this source" ' +
+                    '<button class="btn btn-sm btn-outline-danger" title="Delete this source from this jurisdiction\'s rules file. This cannot be undone from the current screen." ' +
                     'onclick="_srcDelete(\'' + jKey + '\',' + i + ')"><i class="fa fa-trash"></i></button>' +
                     '</div></div></div>' +
                     '<div id="' + formId + '-edit" style="display:none;margin-top:8px">' +
@@ -2528,6 +2679,70 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return 'lp-acc-' + jKey.replace(/[^a-z0-9]/gi, '-');
         }
 
+        function _getSessionVerifiedSources(jKey) {
+            _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
+            _srcAccordionState[jKey].sessionVerifiedSources = _srcAccordionState[jKey].sessionVerifiedSources || {};
+            return _srcAccordionState[jKey].sessionVerifiedSources;
+        }
+
+        function _markSessionVerifiedSources(jKey, indexes = []) {
+            const map = _getSessionVerifiedSources(jKey);
+            indexes.forEach(idx => {
+                map[String(idx)] = true;
+            });
+        }
+
+        function _clearSessionVerifiedSource(jKey, index) {
+            const map = _getSessionVerifiedSources(jKey);
+            delete map[String(index)];
+        }
+
+        function _isRecordSettledForSession(record) {
+            if (!record || !record.decision) return false;
+            if (!['accepted', 'accepted_with_edits', 'rejected'].includes(String(record.decision))) return false;
+            const reviewedAt = String(record.reviewed_at || '').trim();
+            const checkedAt = String(record.checked_at || '').trim();
+            if (!reviewedAt) return false;
+            if (!checkedAt) return true;
+            const reviewedTs = Date.parse(reviewedAt);
+            const checkedTs = Date.parse(checkedAt);
+            if (Number.isNaN(reviewedTs) || Number.isNaN(checkedTs)) return true;
+            return reviewedTs >= checkedTs;
+        }
+
+        function _setCheckReviewActionState(record) {
+            const settled = _isRecordSettledForSession(record);
+            const accepted = record && ['accepted', 'accepted_with_edits'].includes(String(record.decision || ''));
+            const acceptedLabel = document.getElementById('crAcceptedLabel');
+            const acceptedText = document.getElementById('crAcceptedText');
+            const btnDefer = document.getElementById('btnCRDefer');
+            const btnReject = document.getElementById('btnCRReject');
+            const btnAccept = document.getElementById('btnCRAccept');
+            const btnAcceptEdits = document.getElementById('btnCRAcceptEdits');
+            const defaultTitles = {
+                btnCRDefer: 'Leave this suggestion pending for later review. Use this when you need more research or want to revisit the recommendation later.',
+                btnCRReject: 'Reject this suggested update and record that the recommendation should not be applied in its current form.',
+                btnCRAccept: 'Accept the suggested update exactly as recommended and mark the record as settled for this review cycle.',
+                btnCRAcceptEdits: 'Accept this suggestion with operator edits. Use this when the recommendation is directionally correct but needs wording changes before approval.'
+            };
+
+            if (acceptedLabel) {
+                acceptedLabel.innerHTML = accepted ?
+                    '<span class="text-success mr-2" style="font-size:1.35em;font-weight:700;vertical-align:-1px">✓</span><strong>Accepted Text</strong>' :
+                    '<strong>Accepted Text</strong>';
+            }
+
+            if (acceptedText) {
+                acceptedText.readOnly = !!settled;
+            }
+
+            [btnDefer, btnReject, btnAccept, btnAcceptEdits].forEach(btn => {
+                if (!btn) return;
+                btn.disabled = !!settled;
+                btn.title = settled ? 'This review result is already settled for the current session because no newer verification has changed it.' : (defaultTitles[btn.id] || '');
+            });
+        }
+
         function _srcAddNew(jKey) {
             const safeId = _safeId(jKey);
             const f = document.getElementById('src-new-' + safeId);
@@ -2593,6 +2808,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 url: (document.getElementById(formId + '-url').value || '').trim(),
                 notes: (document.getElementById(formId + '-notes').value || '').trim(),
             });
+            _clearSessionVerifiedSource(jKey, i);
             await _srcPersist(jKey);
         }
 
@@ -2601,6 +2817,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const s = state.sources[i];
             if (!confirm('Delete source "' + (s.citation || '(unnamed)') + '"?\nThis cannot be undone.')) return;
             state.sources.splice(i, 1);
+            state.sessionVerifiedSources = {};
             await _srcPersist(jKey);
         }
 
@@ -2612,6 +2829,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     layer,
                     source_index: i
                 });
+                _markSessionVerifiedSources(jKey, [i]);
                 await _loadJurisdictionSources(jKey);
             } catch (e) {
                 alert(_friendlyActionError('source_stamp', e.message));
@@ -2666,12 +2884,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<div><strong>Rejected:</strong> <span id="stat-rejected-' + safeId + '">—</span></div>' +
                 '</div>' +
                 '<div style="margin-top:6px;border-top:1px solid #ddd;padding-top:6px">' +
-                '<div><strong>Auto-applicable (conf ≥ 0.7, delta ≤ 150 chars):</strong> <span id="stat-auto-' + safeId + '">Loading…</span></div>' +
+                '<div><strong>Auto-applicable (conf ≥ 0.7, delta ≤ 2000 chars):</strong> <span id="stat-auto-' + safeId + '">Loading…</span></div>' +
                 '</div>' +
                 '<div style="margin-top:6px;border-top:1px solid #ddd;padding-top:6px">' +
-                '<button class="btn btn-sm btn-primary" id="btn-apply-' + safeId + '" onclick="_applyAcceptedDecisions(\'' + jKey + '\')">' +
-                '<i class="fa fa-check-double"></i> Apply Accepted Changes to Brief/Full</button>' +
-                ' <span class="text-muted" style="font-size:0.8em">Writes accepted text back to canonical _brief.md / _full.md files</span>' +
+                '<button class="btn btn-sm btn-primary" id="btn-apply-' + safeId + '" title="Write accepted text back to canonical brief/full insert files, bump the package version, and mark applied records in this check run." onclick="_applyAcceptedDecisions(\'' + jKey + '\')">' +
+                '<i class="fa fa-check-double"></i> Apply Accepted Changes to Brief/Full Inserts</button>' +
+                ' <span class="text-muted" style="font-size:0.8em">Writes accepted text back to canonical _brief.md / _full.md insert files</span>' +
                 '</div>' +
                 '</div>';
 
@@ -2691,12 +2909,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '</div>';
 
             // Bulk action buttons
-            h += '<div class="d-flex flex-wrap mb-2" style="gap:6px">' +
+            const showBulkActions = records.length > 1;
+            h += '<div id="bulk-actions-' + safeId + '" class="d-flex flex-wrap mb-2" style="gap:6px;' + (showBulkActions ? '' : 'display:none;') + '">' +
                 '<label style="font-size:0.85em;margin-right:12px"><input type="checkbox" id="check-select-all-' + safeId + '" onchange="_toggleSelectAll(\'' + jKey + '\')" /> Select all in view</label>' +
-                '<button class="btn btn-sm btn-outline-secondary" onclick="_bulkUpdateDecision(\'' + jKey + '\', \'deferred\')">Mark Pending Selected</button>' +
-                '<button class="btn btn-sm btn-outline-danger" onclick="_bulkUpdateDecision(\'' + jKey + '\', \'rejected\')">Reject Selected</button>' +
-                '<button class="btn btn-sm btn-outline-success" onclick="_bulkUpdateDecision(\'' + jKey + '\', \'accepted\')">Accept Selected</button>' +
-                '<button class="btn btn-sm btn-success" onclick="_bulkUpdateDecision(\'' + jKey + '\', \'accepted_with_edits\')">Accept w/ Edits</button>' +
+                '<button class="btn btn-sm btn-outline-secondary check-bulk-btn" data-safeid="' + safeId + '" disabled onclick="_bulkUpdateDecision(\'' + jKey + '\', \'deferred\')">Return Selected to Pending</button>' +
+                '<button class="btn btn-sm btn-outline-danger check-bulk-btn" data-safeid="' + safeId + '" disabled onclick="_bulkUpdateDecision(\'' + jKey + '\', \'rejected\')">Reject Selected</button>' +
+                '<button class="btn btn-sm btn-outline-success check-bulk-btn" data-safeid="' + safeId + '" disabled onclick="_bulkUpdateDecision(\'' + jKey + '\', \'accepted\')">Accept Selected</button>' +
                 '</div>';
 
             // Auto-apply rules panel
@@ -2707,26 +2925,29 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<label>Min confidence: <input type="number" id="auto-conf-' + safeId + '" class="form-control-sm" style="width:80px" min="0" max="1" step="0.05" value="0.7" /></label>' +
                 '</div>' +
                 '<div>' +
-                '<label>Max change size: <input type="number" id="auto-delta-' + safeId + '" class="form-control-sm" style="width:100px" min="0" max="500" step="10" value="150" /> chars</label>' +
+                '<label>Max change size: <input type="number" id="auto-delta-' + safeId + '" class="form-control-sm" style="width:100px" min="0" max="5000" step="50" value="2000" /> chars</label>' +
                 '</div>' +
-                '<button class="btn btn-sm btn-primary" onclick="_autoApplyMatching(\'' + jKey + '\', \'' + safeId + '\')">Auto-apply matching records</button>' +
+                '<button class="btn btn-sm btn-primary" title="Automatically mark matching pending records as accepted using the confidence and max-change-size thresholds shown above." onclick="_autoApplyMatching(\'' + jKey + '\', \'' + safeId + '\')">Auto-apply matching records</button>' +
                 '</div>' +
                 '</div>';
 
             h += '<div class="table-responsive"><table class="table table-sm table-bordered mb-0" style="font-size:0.88em">' +
                 '<thead class="thead-light"><tr>' +
                 '<th style="width:40px"><input type="checkbox" class="check-select-row" data-safeId="' + safeId + '" /></th>' +
-                '<th>Topic</th><th>Brief/Full</th><th>Recommendation</th><th>Decision</th><th>Confidence</th><th>Checked</th><th>Action</th>' +
+                '<th>Topic</th><th>Insert Type</th><th>Recommendation</th><th>Decision</th><th>Confidence</th><th>Checked</th><th>Action</th>' +
                 '</tr></thead><tbody>';
             for (const r of records) {
                 const topic = (r.entity && r.entity.topic_key) ? r.entity.topic_key : '';
                 const typ = (r.entity && r.entity.type) ? r.entity.type : '';
-                const typLabel = typ === 'section' ? 'Full' : (typ === 'snippet' ? 'Brief' : typ);
+                const typLabel = typ === 'section' ? 'Full insert' : (typ === 'snippet' ? 'Brief insert' : typ);
                 const dec = r.decision || '';
-                const decLabel = dec === 'deferred' ? 'Pending' : dec;
+                const decLabel = dec === 'deferred' ? 'Pending' : dec.replace(/_/g, ' ');
                 const changed = (r.previous_text || '') !== (r.recommended_text || '');
+                const isAcceptedDecision = dec === 'accepted' || dec === 'accepted_with_edits';
+                const showDecisionCheck = changed && (dec === 'accepted' || dec === 'accepted_with_edits');
+                const decisionDisplay = (showDecisionCheck ? '<span class="text-success mr-1" title="Text changed">✓</span>' : '') + escapeHtml(decLabel);
                 const changeBadge = changed ?
-                    '<span class="badge badge-warning">Changed</span>' :
+                    (isAcceptedDecision ? '<span class="badge badge-light border">Change accepted</span>' : '<span class="badge badge-warning">Change recommended</span>') :
                     '<span class="badge badge-secondary">Unchanged</span>';
                 const recordId = r.record_id || '';
                 h += '<tr data-record-id="' + escapeHtml(recordId) + '">' +
@@ -2734,11 +2955,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<td><code>' + escapeHtml(topic) + '</code></td>' +
                     '<td>' + escapeHtml(typLabel) + '</td>' +
                     '<td>' + changeBadge + '</td>' +
-                    '<td>' + escapeHtml(decLabel) + '</td>' +
+                    '<td>' + decisionDisplay + '</td>' +
                     '<td>' + escapeHtml(String(r.confidence ?? '')) + '</td>' +
-                    '<td>' + escapeHtml(r.checked_at || '') + '</td>' +
+                    '<td>' + fmtDate(r.checked_at || '') + '</td>' +
                     '<td>';
-                h += '<button class="btn btn-sm btn-outline-primary mr-1" ' +
+                h += '<button class="btn btn-sm btn-outline-primary mr-1" title="Open the full review dialog for this topic to compare previous vs recommended text, adjust accepted text, and set decision notes." ' +
                     'onclick="_openCheckReview(\'' + jKey + '\',\'' + recordId + '\')">Review</button>';
                 if (dec === 'deferred') {
                     h += '<button class="btn btn-sm btn-outline-secondary" ' +
@@ -2758,6 +2979,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 selectAllCb.addEventListener('change', function() {
                     const checks = panel.querySelectorAll('.check-row-cb');
                     checks.forEach(cb => cb.checked = selectAllCb.checked);
+                    _updateCheckBulkActionState(safeId);
                 });
             }
 
@@ -2770,7 +2992,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         selectAllCb.checked = (all > 0 && checked === all);
                         selectAllCb.indeterminate = (checked > 0 && checked < all);
                     }
+                    _updateCheckBulkActionState(safeId);
                 });
+            });
+
+            _updateCheckBulkActionState(safeId);
+        }
+
+        function _updateCheckBulkActionState(safeId) {
+            const panel = document.getElementById('check-panel-' + safeId);
+            if (!panel) return;
+            const checked = panel.querySelectorAll('.check-row-cb:checked').length;
+            panel.querySelectorAll('.check-bulk-btn[data-safeid="' + safeId + '"]').forEach(btn => {
+                btn.disabled = checked === 0;
             });
         }
 
@@ -2837,7 +3071,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const confInput = document.getElementById('auto-conf-' + safeId);
             const deltaInput = document.getElementById('auto-delta-' + safeId);
             const minConf = parseFloat(confInput.value) || 0.7;
-            const maxDelta = parseInt(deltaInput.value) || 150;
+            const maxDelta = parseInt(deltaInput.value) || 2000;
 
             // Find eligible records: deferred, meets confidence, change size within limit
             const eligible = [];
@@ -2962,10 +3196,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             document.getElementById('crTopicDisplay').textContent =
                 ((record.entity && record.entity.topic_key) ? record.entity.topic_key : '') +
                 ((record.entity && record.entity.type) ? ' (' + record.entity.type + ')' : '');
-            document.getElementById('crPreviousText').value = record.previous_text || '';
+            const acceptedBaseline = record.accepted_text || record.recommended_text || record.previous_text || '';
+            const previousForDisplay = (record.decision === 'accepted' || record.decision === 'accepted_with_edits') ? acceptedBaseline : (record.previous_text || '');
+            document.getElementById('crPreviousText').value = previousForDisplay;
             document.getElementById('crRecommendedText').value = record.recommended_text || '';
             document.getElementById('crAcceptedText').value = record.accepted_text || record.recommended_text || '';
             document.getElementById('crDecisionNotes').value = record.decision_notes || '';
+            _setCheckReviewActionState(record);
             $('#checkReviewModal').modal('show');
         }
 
@@ -3136,12 +3373,21 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             try {
                 const r = await call('runSourceValidityCheck', {
                     jurisdiction: jKey,
-                    layer
+                    layer,
+                    force: true,
+                    verify_all: true
                 }, {
                     signal: controller.signal
                 });
-                alert('Verification run completed. Records: ' + (r.record_count || 0));
+                await _stampVerifiedDatesAfterRun(jKey, 'all', null);
+                const stateBeforeReload = _srcAccordionState[jKey] || {};
+                const sourceCount = Array.isArray(stateBeforeReload.sources) ? stateBeforeReload.sources.length : 0;
+                _markSessionVerifiedSources(jKey, Array.from({
+                    length: sourceCount
+                }, (_, idx) => idx));
+                await _loadJurisdictionSources(jKey);
                 await _loadCheckResults(jKey, true);
+                alert('Verification complete. ' + (r.record_count || 0) + ' suggested update(s) ready for review.');
             } catch (e) {
                 if (String(e && e.name || '') !== 'AbortError') {
                     alert(_friendlyActionError('check_run', e.message));
@@ -3170,8 +3416,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }, {
                     signal: controller.signal
                 });
-                alert('Verification run completed. Records: ' + (r.record_count || 0));
+                await _stampVerifiedDatesAfterRun(jKey, 'source', sourceIndex);
+                _markSessionVerifiedSources(jKey, [sourceIndex]);
+                await _loadJurisdictionSources(jKey);
                 await _loadCheckResults(jKey, true);
+                alert('Source verification complete. ' + (r.record_count || 0) + ' suggested update(s) ready for review.');
             } catch (e) {
                 if (String(e && e.name || '') !== 'AbortError') {
                     alert(_friendlyActionError('check_run', e.message));
@@ -3180,6 +3429,41 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 delete _checkAbortControllers[jKey];
                 _setCheckRunning(jKey, false);
             }
+        }
+
+        async function _stampVerifiedDatesAfterRun(jKey, mode = 'all', sourceIndex = null) {
+            const layer = document.getElementById('sourcesLayer').value;
+            const state = _srcAccordionState[jKey] || {};
+            const sources = Array.isArray(state.sources) ? state.sources : [];
+
+            const indexes = [];
+            if (mode === 'source' && Number.isInteger(sourceIndex)) {
+                indexes.push(sourceIndex);
+            } else {
+                for (let i = 0; i < sources.length; i++) indexes.push(i);
+            }
+
+            let stamped = 0;
+            let failed = 0;
+            for (const idx of indexes) {
+                try {
+                    await call('markSourceVerified', {
+                        jurisdiction: jKey,
+                        layer,
+                        source_index: idx
+                    });
+                    stamped++;
+                } catch (e) {
+                    // Non-fatal: run may still be valid even if one source stamp fails.
+                    failed++;
+                }
+            }
+
+            return {
+                attempted: indexes.length,
+                stamped,
+                failed,
+            };
         }
 
         async function _dismissCheckRecord(jKey, recordId) {
@@ -3243,7 +3527,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         document.getElementById('btnClearCache').addEventListener('click', async () => {
-            if (!confirm('Clear ALL AI zone cache entries? Brief/full files are NOT affected.')) return;
+            if (!confirm('Clear ALL AI zone cache entries? Brief/full insert files are NOT affected.')) return;
             try {
                 const r = await call('clearCache');
                 alert('Cleared ' + r.deleted_files + ' cache file(s).');
@@ -3272,7 +3556,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 let h = '<div style="max-height:60vh; overflow-y:auto; border:1px solid #dee2e6; border-radius:4px">';
                 for (const e of data.entries) {
                     h += '<div class="lp-audit-row">' +
-                        '<span class="ts">' + escapeHtml(e.ts) + '</span> ' +
+                        '<span class="ts">' + fmtDate(e.ts) + '</span> ' +
                         '<span class="event">' + escapeHtml(e.event) + '</span> ' +
                         '<span>by uid=' + e.uid + ' (' + escapeHtml(e.email) + ')</span><br>' +
                         '<span style="color:#666">' + escapeHtml(JSON.stringify(e.details)) + '</span>' +
@@ -3626,7 +3910,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const classes = ['lp-ref-line'];
                     if (row.is_target) classes.push('target');
                     if (row.has_topic_ref) classes.push('topic');
-                    html += '<div class="' + classes.join(' ') + '" ondblclick="openReferenceInEditorAtLine(' + escapeHtml(String(row.line)) + ')" title="Double-click to open this line in editor">' +
+                    html += '<div class="' + classes.join(' ') + '" ondblclick="openReferenceInEditorAtLine(' + escapeHtml(String(row.line)) + ')" title="Double-click to open the template editor at this exact line so you can inspect or revise the reference in context.">' +
                         '<div class="num">L' + escapeHtml(String(row.line)) + '</div>' +
                         '<div>' + escapeHtml(String(row.text || '')) + '</div>' +
                         '</div>';
@@ -3768,7 +4052,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 };
 
                 let h = '<div class="table-responsive"><table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
-                    '<th>Document</th><th>Scope</th><th>Refs</th><th>Brief</th><th>Full</th><th>Topics (with lines)</th></tr></thead><tbody>';
+                    '<th>Document</th><th>Scope</th><th>Refs</th><th>Brief Insert</th><th>Full Insert</th><th>Topics (with lines)</th></tr></thead><tbody>';
                 for (const d of docs) {
                     const topicLinesHtml = sortByTopic ?
                         (d.topics_summary || []).map(t => {
@@ -3803,7 +4087,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 resWrap.innerHTML = '<p class="text-muted">No matching resources.</p>';
             } else {
                 let h = '<div class="table-responsive"><table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
-                    '<th>Topic key</th><th>Docs</th><th>Refs</th><th>Brief</th><th>Full</th><th>Documents</th></tr></thead><tbody>';
+                    '<th>Topic key</th><th>Docs</th><th>Refs</th><th>Brief Insert</th><th>Full Insert</th><th>Documents</th></tr></thead><tbody>';
                 let lastCategory = null;
                 for (const r of displayResources) {
                     const topicKey = String(r.topic_key || '');
@@ -4554,7 +4838,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         function _ecCellActionText(kind, isExisting) {
-            const label = kind === 'snippet' ? 'brief' : 'full';
+            const label = kind === 'snippet' ? 'brief insert' : 'full insert';
             return isExisting ? 'Edit ' + label : 'Create ' + label;
         }
 
@@ -4601,8 +4885,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return docs.map(d => {
                 const links = (d.lines || []).map(line => _dependencyLineLink(d.scope || '', d.path || '', line, topicKey, 'L' + line, 'edit-content', _ecState.jurisdiction || _previewJurisdiction || '')).join('|');
                 const markers = [];
-                if ((d.snippet_refs || 0) > 0) markers.push('<span class="badge badge-light border mr-1">Brief</span>');
-                if ((d.section_refs || 0) > 0) markers.push('<span class="badge badge-light border">Full</span>');
+                if ((d.snippet_refs || 0) > 0) markers.push('<span class="badge badge-light border mr-1">Brief Insert</span>');
+                if ((d.section_refs || 0) > 0) markers.push('<span class="badge badge-light border">Full Insert</span>');
                 const scopeTag = (d.scope || '') === 'system' ? '[S]' : '[A]';
                 return '<span>' + escapeHtml(scopeTag + ' ' + (d.path || d.document_id || '')) +
                     (markers.length ? ' ' + markers.join('') : '') +
@@ -4946,8 +5230,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             summary.innerHTML =
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:170px"><strong>Jurisdiction levels:</strong> ' + levels.length + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:150px"><strong>Topics:</strong> ' + topicRows.length + '</div>' +
-                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Missing brief:</strong> ' + missingSnippet + '</div>' +
-                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Missing full:</strong> ' + missingSection + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Missing brief insert:</strong> ' + missingSnippet + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Missing full insert:</strong> ' + missingSection + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Author overrides:</strong> ' + authorOverrides + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:170px"><strong>Total cells:</strong> ' + totalCells + '</div>';
         }
@@ -4976,7 +5260,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             let h = '<div class="table-responsive"><table class="table table-sm lp-coverage-table"><thead class="thead-light"><tr>' +
                 '<th class="topic-cell" rowspan="2">Topic</th>' +
-                '<th rowspan="2">Docs</th><th rowspan="2">Refs</th><th rowspan="2">Brief</th><th rowspan="2">Full</th><th rowspan="2">Documents</th>';
+                '<th rowspan="2">Docs</th><th rowspan="2">Refs</th><th rowspan="2">Brief Insert</th><th rowspan="2">Full Insert</th><th rowspan="2">Documents</th>';
             selectedLevels.forEach((level, idx) => {
                 const dividerClass = idx < selectedLevels.length - 1 ? ' jurisdiction-divider' : '';
                 const fullLabel = String(level.label || level.key || '');
@@ -4987,7 +5271,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             });
             h += '</tr><tr>';
             selectedLevels.forEach((level, idx) => {
-                h += '<th class="sub-col ec-box-head">Brief</th><th class="sub-col ec-box-head' + (idx < selectedLevels.length - 1 ? ' group-end' : '') + '">Full</th>';
+                h += '<th class="sub-col ec-box-head">Brief Insert</th><th class="sub-col ec-box-head' + (idx < selectedLevels.length - 1 ? ' group-end' : '') + '">Full Insert</th>';
             });
             h += '</tr></thead><tbody>';
 
@@ -5050,9 +5334,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         async function _ecOpenCell(kind, topicKey, targetJKey) {
             const jKey = targetJKey || _ecState.jurisdiction;
             const layer = _ecCurrentLayer();
-            const label = kind === 'snippet' ? 'Brief' : 'Full';
+            const label = kind === 'snippet' ? 'Brief Insert' : 'Full Insert';
             const otherKind = _ecOtherKind(kind);
-            const otherLabel = otherKind === 'snippet' ? 'Brief' : 'Full';
+            const otherLabel = otherKind === 'snippet' ? 'Brief Insert' : 'Full Insert';
 
             const fallbackTargets = (() => {
                 const parts = String(jKey || '').split('/');
@@ -5243,7 +5527,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         function _ecLaunchEditor(ctx) {
             _ecState.editor = ctx;
-            const label = ctx.kind === 'snippet' ? 'Brief' : 'Full';
+            const label = ctx.kind === 'snippet' ? 'Brief Insert' : 'Full Insert';
             const title = (ctx.isNew ? 'Create ' : 'Edit ') + label + ' Insert • ' + ctx.topicKey;
             const levels = _ecAllLevelDefs(_ecState.jurisdiction);
             const levelOptions = levels.map(level => {

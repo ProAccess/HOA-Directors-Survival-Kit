@@ -38,13 +38,12 @@ Apply this mode automatically when drafting or revising prose intended for handb
 **Style Constraints**
 - Use plain English, active voice, concrete examples, and concise paragraphs.
 - Emphasize actionable guidance and decision-quality thinking.
-- Avoid jargon unless explained.
+- Avoid jargon unless explained
 
 **Content Boundaries**
 - Do not provide legal advice.
 - Legal jurisdiction-specific authority (such as statutes) may accompany discussion and guidance.
 - When jurisdiction-specific authority is not available, frame guidance as governance best practice. Never include unverified citations or hallucinated legal authority.
-- Encourage consultation with qualified legal counsel for specific legal questions or issues.
 
 **Output Format**
 - Return publication-ready prose suitable for direct insertion into the handbook.

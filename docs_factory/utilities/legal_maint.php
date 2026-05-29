@@ -47,6 +47,7 @@
 session_start();
 error_reporting(0);
 ini_set('display_errors', 0);
+@set_time_limit(0);
 
 include_once('../config.php');
 require_once __DIR__ . '/../../vendor/autoload.php';
@@ -1246,6 +1247,42 @@ function enrichSourcesForCheck(string $jKey, string $layer, array $sources): arr
     return $sources;
 }
 
+/**
+ * Stamp source-level verification fields in rules.json.
+ *
+ * - verifyAll=true stamps all sources
+ * - otherwise stamps sourceIndex when provided
+ * - when sourceIndex is null and verifyAll=false, stamps all sources
+ *   (safe default for jurisdiction-wide checks)
+ */
+function stampRulesSourceVerificationDates(string $jKey, string $layer, ?int $sourceIndex = null, bool $verifyAll = false): int
+{
+    if ($jKey === '') return 0;
+    $basePath = $layer === 'system' ? systemBase() : authorBase();
+    $rulesPath = $basePath . '/jurisdictions/' . $jKey . '/rules.json';
+    if (!is_file($rulesPath)) return 0;
+
+    $rulesDoc = json_decode((string)@file_get_contents($rulesPath), true);
+    if (!is_array($rulesDoc) || !is_array($rulesDoc['sources'] ?? null)) {
+        return 0;
+    }
+
+    $timestamp = date('c');
+    $updated = 0;
+    foreach ($rulesDoc['sources'] as $idx => &$src) {
+        if (!is_array($src)) continue;
+        $shouldStamp = $verifyAll || $sourceIndex === null || $idx === $sourceIndex;
+        if (!$shouldStamp) continue;
+        $src['last_change_check'] = $timestamp;
+        $src['last_verified'] = $timestamp;
+        $updated++;
+    }
+    unset($src);
+
+    @file_put_contents($rulesPath, json_encode($rulesDoc, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+    return $updated;
+}
+
 function fetchSourceExcerptForRecommendation(array $source, int $maxChars = 4000): string
 {
     $url = trim((string)($source['url'] ?? ''));
@@ -1426,7 +1463,14 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
     }
 
     $aborted = false;
+    $eligibleTotal = 0;
     foreach ($inv as $item) {
+        if (($item['category'] ?? '') === $category && !empty($item['found']) && !empty($item['full_path'])) {
+            if ($topicKeyFilter === '' || (($item['topic_key'] ?? '') === $topicKeyFilter)) {
+                $eligibleTotal++;
+            }
+        }
+
         if (function_exists('connection_aborted') && connection_aborted()) {
             $aborted = true;
             break;
@@ -1513,7 +1557,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         'records' => $records,
         'aborted' => $aborted,
         'processed_count' => count($records),
-        'total_count' => count($inv),
+        'total_count' => $eligibleTotal,
     ];
 }
 
@@ -1573,11 +1617,28 @@ switch ($action) {
             global $ai_provider, $ai_model, $ai_prompt_version, $ai_soft_budget_alert_usd,
                 $ai_default_schedule, $ai_legal_model, $ai_model_strategy, $anthropic_api_key, $anthropic_api_base, $anthropic_timeout_secs;
 
-            $effectiveDefaultModel = (string)$ai_model;
-            $effectiveLegalModel = trim((string)$ai_legal_model);
-            if ($effectiveLegalModel === '') {
-                $effectiveLegalModel = $effectiveDefaultModel;
+            $modelForLegal = trim((string)$ai_legal_model);
+            if ($modelForLegal === '') {
+                $modelForLegal = (string)$ai_model;
             }
+
+            $defaultClient = new AnthropicClient(
+                (string)$anthropic_api_key,
+                (string)$ai_model,
+                (string)$anthropic_api_base,
+                (int)$anthropic_timeout_secs,
+                (string)$ai_model_strategy
+            );
+            $effectiveDefaultModel = $defaultClient->resolveEffectiveModel();
+
+            $legalClient = new AnthropicClient(
+                (string)$anthropic_api_key,
+                (string)$modelForLegal,
+                (string)$anthropic_api_base,
+                (int)$anthropic_timeout_secs,
+                (string)$ai_model_strategy
+            );
+            $effectiveLegalModel = $legalClient->resolveEffectiveModel();
 
             jsonExit([
                 'provider' => (string)$ai_provider,
@@ -1632,6 +1693,8 @@ switch ($action) {
             $topicKey = preg_replace('/[^a-z0-9_\-\/]/', '', (string)($params['topic_key'] ?? ''));
             $sourceIndexRaw = $params['source_index'] ?? null;
             $sourceIndex = is_numeric($sourceIndexRaw) ? (int)$sourceIndexRaw : null;
+            $forceRun = !empty($params['force']);
+            $verifyAllRequested = !empty($params['verify_all']);
 
             if ($layer === 'system') requireSystemLegalMaint();
             if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
@@ -1655,17 +1718,32 @@ switch ($action) {
                     $category = inferCategoryForSourceContext($manifest, $sourceContext, $category);
                 }
             }
+
+            // If no explicit scope is provided (no source_index/topic/category), treat as Verify All.
+            // This keeps behavior correct even if a stale frontend omits verify_all.
+            $hasExplicitScope = !($sourceIndex === null && $topicKey === '' && $requestedCategory === '');
+            $verifyAll = !$hasExplicitScope || ($verifyAllRequested && !$hasExplicitScope);
+            $categoriesToRun = [];
+            if ($verifyAll) {
+                $categoriesToRun = array_keys($manifest['topic_categories'] ?? []);
+            }
+            if (empty($categoriesToRun)) {
+                $categoriesToRun = [$category];
+            }
+
+            $scopeCategory = $verifyAll ? 'all' : $category;
             $existingRun = loadCheckRun($jKey, $layer);
             $existingIsFresh = !empty($existingRun) && checkRunIsSameDay($existingRun);
             $existingSourceIndex = (isset($existingRun['source_index']) && is_numeric($existingRun['source_index'])) ? (int)$existingRun['source_index'] : null;
             $sameRunScope = !empty($existingRun)
-                && ((string)($existingRun['category'] ?? '') === $category)
+                && ((string)($existingRun['category'] ?? '') === $scopeCategory)
                 && ((string)($existingRun['topic_key'] ?? '') === $topicKey)
                 && ($existingSourceIndex === $sourceIndex);
-            $resuming = $sameRunScope && (($existingRun['status'] ?? '') !== 'completed') && $existingIsFresh;
+            $resuming = !$forceRun && $sameRunScope && (($existingRun['status'] ?? '') !== 'completed') && $existingIsFresh;
 
             $existingCount = (int)($existingRun['record_count'] ?? 0);
-            if ($sameRunScope && ($existingRun['status'] ?? '') === 'completed' && $existingIsFresh && $existingCount > 0) {
+            if (!$forceRun && $sameRunScope && ($existingRun['status'] ?? '') === 'completed' && $existingIsFresh && $existingCount > 0) {
+                $stamped = stampRulesSourceVerificationDates($jKey, $layer, $sourceIndex, $verifyAll);
                 jsonExit([
                     'ok' => true,
                     'run_id' => $existingRun['run_id'] ?? '',
@@ -1673,7 +1751,7 @@ switch ($action) {
                     'status' => 'completed',
                     'jurisdiction' => $jKey,
                     'level' => $layer,
-                    'category' => $existingRun['category'] ?? $category,
+                    'category' => $existingRun['category'] ?? $scopeCategory,
                     'topic_key' => $existingRun['topic_key'] ?? $topicKey,
                     'source_index' => $existingRun['source_index'] ?? $sourceIndex,
                     'record_count' => (int)($existingRun['record_count'] ?? 0),
@@ -1681,6 +1759,7 @@ switch ($action) {
                     'total_count' => (int)($existingRun['total_count'] ?? $existingRun['record_count'] ?? 0),
                     'resumed' => false,
                     'fresh' => true,
+                    'stamped_sources' => $stamped,
                 ]);
             }
 
@@ -1690,7 +1769,7 @@ switch ($action) {
                     'checked_at' => date('c'),
                     'jurisdiction' => $jKey,
                     'level' => $layer,
-                    'category' => $category,
+                    'category' => $scopeCategory,
                     'topic_key' => $topicKey,
                     'source_index' => $sourceIndex,
                     'record_count' => 0,
@@ -1701,7 +1780,7 @@ switch ($action) {
                 ];
             } else {
                 $existingRun['status'] = 'running';
-                $existingRun['category'] = $category;
+                $existingRun['category'] = $scopeCategory;
                 $existingRun['topic_key'] = $topicKey;
                 $existingRun['source_index'] = $sourceIndex;
                 $existingRun['updated_at'] = date('c');
@@ -1712,33 +1791,57 @@ switch ($action) {
             appendAuditLog('aiCheckStarted', [
                 'jurisdiction' => $jKey,
                 'layer' => $layer,
-                'category' => $category,
+                'category' => $scopeCategory,
                 'topic_key' => $topicKey,
                 'source_index' => $sourceIndex,
+                'force' => $forceRun,
+                'verify_all' => $verifyAll,
             ]);
 
-            $result = buildPlaceholderCheckRecords($jKey, $layer, $category, $rules, $manifest, $topicKey, $existingRun, $sourceIndex, $sourceContext);
-            $records = $result['records'] ?? [];
+            $records = [];
+            $totalCount = 0;
+            $aborted = false;
+            $runSeed = $existingRun;
+            foreach ($categoriesToRun as $catToRun) {
+                $runSeed['records'] = $records;
+                $result = buildPlaceholderCheckRecords($jKey, $layer, (string)$catToRun, $rules, $manifest, $topicKey, $runSeed, $sourceIndex, $sourceContext);
+                $records = $result['records'] ?? $records;
+                $totalCount += (int)($result['total_count'] ?? 0);
+                if (!empty($result['aborted'])) {
+                    $aborted = true;
+                    break;
+                }
+            }
+
             $run = $existingRun;
             $run['record_count'] = count($records);
             $run['completed_count'] = count($records);
-            $run['total_count'] = $result['total_count'] ?? count($records);
+            $run['total_count'] = $totalCount > 0 ? $totalCount : count($records);
             $run['records'] = $records;
-            $run['status'] = !empty($result['aborted']) ? 'canceled' : 'completed';
+            $run['status'] = $aborted ? 'canceled' : 'completed';
             $run['updated_at'] = date('c');
-            if (!empty($result['aborted'])) {
+            if ($aborted) {
                 $run['canceled_at'] = date('c');
             }
             saveCheckRun($jKey, $layer, $run);
 
+            // Stamp source-level verification metadata so source boxes reflect recent checks.
+            // For Verify All, stamp all sources; for Verify Source, stamp only that source index.
+            $stamped = 0;
+            if ($run['status'] === 'completed') {
+                $stamped = stampRulesSourceVerificationDates($jKey, $layer, $sourceIndex, $verifyAll);
+            }
+
             appendAuditLog('aiCheckCompleted', [
                 'jurisdiction' => $jKey,
                 'layer' => $layer,
-                'category' => $category,
+                'category' => $scopeCategory,
                 'topic_key' => $topicKey,
                 'source_index' => $sourceIndex,
                 'record_count' => count($records),
                 'status' => $run['status'],
+                'force' => $forceRun,
+                'verify_all' => $verifyAll,
             ]);
 
             jsonExit([
@@ -1748,13 +1851,14 @@ switch ($action) {
                 'status' => $run['status'],
                 'jurisdiction' => $jKey,
                 'level' => $layer,
-                'category' => $category,
+                'category' => $scopeCategory,
                 'topic_key' => $topicKey,
                 'source_index' => $sourceIndex,
                 'record_count' => count($records),
                 'processed_count' => $run['completed_count'] ?? count($records),
                 'total_count' => $run['total_count'] ?? count($records),
                 'resumed' => $resuming,
+                'stamped_sources' => $stamped,
             ]);
         }
 
@@ -1776,6 +1880,18 @@ switch ($action) {
                     'records' => [],
                     'count' => 0,
                 ]);
+            }
+
+            // Accuracy guard: if a run has been "running" without updates for too long,
+            // mark it failed so the UI does not present a stale in-progress status.
+            if (($run['status'] ?? '') === 'running') {
+                $lastTouch = strtotime((string)($run['updated_at'] ?? $run['checked_at'] ?? ''));
+                if ($lastTouch !== false && (time() - $lastTouch) > 600) {
+                    $run['status'] = 'failed';
+                    $run['error'] = 'stale_run_timeout';
+                    $run['updated_at'] = date('c');
+                    saveCheckRun($jKey, $layer, $run);
+                }
             }
 
             $records = $run['records'] ?? [];
@@ -2131,7 +2247,7 @@ switch ($action) {
                 if ($prevText !== $recText) {
                     $changed++;
                     $delta = strlen($recText) - strlen($prevText);
-                    if ($dec === 'deferred' && $conf >= 0.7 && abs($delta) <= 150) {
+                    if ($dec === 'deferred' && $conf >= 0.7 && abs($delta) <= 2000) {
                         $autoApplicable++;
                     }
                 } else {
@@ -2725,7 +2841,9 @@ switch ($action) {
             if (!is_array($sources[$idx])) {
                 jsonExit(['error' => 'Source entry must be an object.'], 400);
             }
-            $sources[$idx]['last_verified'] = date('Y-m-d');
+            $timestamp = date('c');
+            $sources[$idx]['last_verified'] = $timestamp;
+            $sources[$idx]['last_change_check'] = $timestamp;
             $existing['sources'] = $sources;
             file_put_contents($path, json_encode($existing, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 
@@ -2735,7 +2853,11 @@ switch ($action) {
                 'source_index' => $idx,
                 'citation'     => $sources[$idx]['citation'] ?? '',
             ]);
-            jsonExit(['ok' => true, 'last_verified' => $sources[$idx]['last_verified']]);
+            jsonExit([
+                'ok' => true,
+                'last_verified' => $sources[$idx]['last_verified'],
+                'last_change_check' => $sources[$idx]['last_change_check'] ?? '',
+            ]);
         }
 
     case 'markJurisdictionVerified': {

@@ -1,0 +1,3 @@
+California Civil Code §5310 requires {assn_name} to distribute an annual policy statement in the statutory annual reporting window. The statement must include required policy disclosures, including assessment-collection and lien-enforcement practices, discipline policy information, and dispute-resolution summaries.
+
+Before distribution, the board should confirm the statement reflects current operating policies and current statutory references.

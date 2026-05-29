@@ -1,10 +1,3 @@
-California Civil Code §4935 permits the Board to meet in closed executive session only for specific topics:
+California Civil Code §4935 allows the board to adjourn to, or meet solely in, executive session for limited subjects, including litigation, formation of contracts with third parties, member discipline, personnel matters, and certain member assessment-payment matters.
 
-- Pending or threatened litigation
-- Formation of contracts with third parties
-- Member discipline hearings
-- Personnel matters
-- Assessment collection disputes with a member
-- Any matter the disclosure of which would constitute an invasion of privacy
-
-The Board must announce the general nature of the executive session topic before adjourning to closed session. Matters not on this list must be addressed in open session.
+When required by statute, the board must use executive session for those subjects. Matters discussed in executive session must be generally noted in the minutes of the next meeting that is open to the membership.

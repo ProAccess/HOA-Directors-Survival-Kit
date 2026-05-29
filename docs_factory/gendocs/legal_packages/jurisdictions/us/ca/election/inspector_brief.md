@@ -1,0 +1,3 @@
+California Civil Code §5110 requires {assn_name} to appoint one or three independent third parties as inspectors of elections.
+
+The statute defines independence standards and assigns inspectors core duties, including receiving ballots, determining validity, counting and tabulating votes, and administering election procedures. Associations should confirm inspector independence before appointment and retain election records as required by law and election rules.

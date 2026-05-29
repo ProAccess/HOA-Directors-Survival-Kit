@@ -1,1 +1,3 @@
-California Civil Code §§5900–5920 require {assn_name} to provide a fair, reasonable, and expeditious procedure for resolving disputes between the association and a member, without charge to the member. If {assn_name} has not adopted its own procedure, the default procedure described in §5915 applies. Either side may request IDR by written notice, and any resolution reached must be reduced to writing and signed by both parties to be enforceable.
+California Civil Code §§5900-5920 require {assn_name} to provide a fair, reasonable, and expeditious internal dispute resolution process for association-member disputes, without charging the member a participation fee.
+
+Under §5910, the process must include written invocation, prompt deadlines, required association participation when member-invoked, and a way for both sides to explain their positions. If the association has not adopted its own compliant procedure, the default process in §5915 applies.

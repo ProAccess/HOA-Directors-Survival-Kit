@@ -1,0 +1,3 @@
+California Civil Code §5855 requires written pre-hearing notice before discipline or reimbursement charges, including the meeting date, time, place, and the nature of the alleged violation or damage.
+
+Members must be given an opportunity to be heard, and the board must provide written post-decision notice within the statutory timeline. A disciplinary action is not effective unless §5855 due-process requirements are satisfied.

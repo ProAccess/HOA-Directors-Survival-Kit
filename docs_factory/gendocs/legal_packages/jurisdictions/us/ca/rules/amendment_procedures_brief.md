@@ -1,0 +1,3 @@
+California Civil Code §4360 sets the baseline process for covered operating rule changes: general notice of proposed text at least 28 days before board action, board consideration of member comments at a meeting, and post-adoption notice within 15 days.
+
+Emergency rules may be adopted without advance notice only for imminent health or safety threats, or imminent risk of substantial economic loss, and are time-limited by statute. {assn_name} should maintain a written rule-change record showing each procedural step.

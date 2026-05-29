@@ -1,0 +1,3 @@
+California Civil Code §5550 requires {assn_name} to conduct a reasonably competent and diligent reserve-study visual inspection at least once every three years, with annual board review and needed adjustments.
+
+At minimum, the study must identify relevant major components, estimate remaining useful life and repair or replacement costs, estimate annual reserve contributions, and provide a reserve funding plan. Reserve planning should stay aligned with annual budget and disclosure obligations under §§5300 and 5310.

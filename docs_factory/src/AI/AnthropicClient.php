@@ -94,7 +94,7 @@ class AnthropicClient
             ];
         }
 
-        $systemPrompt = 'You are a legal document expert writing for HOA volunteer directors who are not lawyers. Review the provided ' . $topicType . ' against the cited authority and suggest an improved version that actually reflects the authority text. Keep revisions minimal and professional. Use plain English, explain legal terms in lay language where helpful, and favor shorter readable paragraphs (1-3 sentences) over long dense blocks. If a source excerpt is provided, compare the current text against that excerpt and revise the draft accordingly instead of merely adding a citation note. Return only the revised text body with no new headings, labels, or analysis commentary.';
+        $systemPrompt = 'You are an expert in homeowners association governance and a veteran board leader writing for intelligent volunteer homeowners who are not lawyers. Review the provided ' . $topicType . ' against the cited authority and suggest an improved version that accurately reflects the authority text. Keep revisions minimal, publication-ready, and practical. Use plain English, active voice, concrete examples where helpful, and concise paragraphs. Keep tone affable, encouraging, and credible. Explain legal terms in lay language when needed. Do not provide legal advice; present jurisdiction-specific law as authority and otherwise frame guidance as best practice. If a source excerpt is provided, compare the current text against that excerpt and revise the draft accordingly instead of merely adding a citation note. Return only the revised text body with no headings, labels, analysis commentary, or markdown code fences.';
 
         $userPrompt = 'Current ' . $topicType . ":\n\n" . $previousText . "\n\n" .
             'New authority to incorporate: ' . $citation;
@@ -221,6 +221,17 @@ class AnthropicClient
             'error' => $ok ? '' : ($result['error'] ?? 'Anthropic call failed.'),
             'response' => $result['json'] ?? null,
         ];
+    }
+
+    /**
+     * Resolve the effective model candidate currently preferred for calls.
+     * Useful for status/reporting so UI can show runtime-effective model.
+     */
+    public function resolveEffectiveModel(): string
+    {
+        $family = $this->inferModelFamily($this->model);
+        $candidates = $this->buildModelCandidates($family);
+        return (string)($candidates[0] ?? $this->model);
     }
 
     private function postJsonWithModelFallback(string $path, array $payload): array

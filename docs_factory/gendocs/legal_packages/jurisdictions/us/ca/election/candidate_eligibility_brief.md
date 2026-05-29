@@ -1,0 +1,3 @@
+California Civil Code §5105 governs candidate qualification and disqualification standards in association election rules. Associations may apply eligibility requirements allowed by statute, including specified qualification and disqualification criteria.
+
+The statute also requires due-process protections before disqualification and prohibits unreasonable nomination barriers. {assn_name} should apply eligibility criteria consistently and document qualification and disqualification decisions in writing.

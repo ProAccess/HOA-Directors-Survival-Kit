@@ -1,38 +1,38 @@
 {
-    "run_id": "run_46e66b245e32af89",
-    "checked_at": "2026-05-28T20:02:12+00:00",
+    "run_id": "run_703a49e0db502c3e",
+    "checked_at": "2026-05-29T20:06:39+00:00",
     "jurisdiction": "us/ca",
     "level": "system",
-    "category": "election",
+    "category": "corp_structure",
     "topic_key": "",
-    "source_index": 1,
-    "record_count": 5,
-    "completed_count": 5,
-    "total_count": 10,
+    "source_index": 0,
+    "record_count": 1,
+    "completed_count": 1,
+    "total_count": 1,
     "status": "completed",
     "records": [
         {
-            "record_id": "chk_7f6f543433fd8795934f",
-            "checked_at": "2026-05-28T20:02:17+00:00",
+            "record_id": "chk_157b8bf74c0b8f8866ff",
+            "checked_at": "2026-05-29T20:06:47+00:00",
             "jurisdiction": "us/ca",
             "level": "system",
             "entity": {
-                "type": "snippet",
-                "topic_key": "election/inspector",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/election/inspector_brief.md"
+                "type": "section",
+                "topic_key": "corp_structure/quasi_government",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/corp_structure/quasi_government_full.md"
             },
             "sources_consulted": [
                 {
-                    "citation": "California Civil Code \u00a74040 (Individual notice elections)",
-                    "consulted_at": "2026-05-28T20:02:12+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
+                    "citation": "California Civil Code \u00a74000 et seq. (Davis-Stirling Common Interest Development Act)",
+                    "consulted_at": "2026-05-29T20:06:39+00:00",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displayexpandedbranch.xhtml?tocCode=CIV&division=4.&title=&part=&chapter=&article=",
                     "change_effective_date": "2025-01-01",
-                    "notes": "Member election to receive general notices by individual delivery."
+                    "notes": "Core HOA statute. Review CAI-CLAC legislative updates each December for changes effective January 1."
                 }
             ],
-            "previous_text": "The election inspector should be independent, neutral, and responsible for receiving ballots, confirming eligibility, supervising tabulation in an open setting, certifying results, and preserving election materials for the legally required challenge period.",
-            "recommended_text": "The election inspector should be independent and neutral. Their duties include receiving ballots, confirming voter eligibility, supervising tabulation in an open setting, certifying results, and preserving election materials for the legally required challenge period.\n\nWhen the inspector or the association needs to send election-related notices to an individual member (for example, ballot materials or candidate information), those notices must be delivered using the member's preferred delivery method on file, as required by Civil Code \u00a74040. This means the inspector should coordinate with the association to confirm each member's chosen delivery method before sending any individual notice.",
-            "accepted_text": "The election inspector should be independent and neutral. Their duties include receiving ballots, confirming voter eligibility, supervising tabulation in an open setting, certifying results, and preserving election materials for the legally required challenge period.\n\nWhen the inspector or the association needs to send election-related notices to an individual member (for example, ballot materials or candidate information), those notices must be delivered using the member's preferred delivery method on file, as required by Civil Code \u00a74040. This means the inspector should coordinate with the association to confirm each member's chosen delivery method before sending any individual notice.",
+            "previous_text": "Although {assn_name} is a nonprofit mutual benefit *corporation*, it is important to understand that the Legislature intended associations like ours to operate much like a *mini-government*. California courts have described community associations as *quasi-governmental* entities \u2014 small, democratic bodies that perform many of the functions of a municipal government, complete with expectations of transparency and respect for members' free-speech rights.\n\nThis makes us very different from most *businesses*. The Legislature reinforced that difference through both the Corporations Code and the Davis-Stirling Common Interest Development Act (California Civil Code \u00a74000 and following), which together govern how associations like ours must operate.\n\nHere's a practical example. Many businesses tightly control information to protect the company's *image* with shareholders and the public. For a homeowners association, that kind of secrecy can cross a legal line. A board that imposes such restrictions may improperly limit members' rights to speak freely on community issues and may run afoul of the openness and transparency requirements built into the Davis-Stirling Act.\n\nThe same goes for how the board makes decisions. If directors decide matters by email, or otherwise deliberate on association business outside a properly noticed meeting, that can violate the Open Meeting Act \u2014 a requirement that ordinary businesses simply don't face. When in doubt, bring the discussion into a noticed meeting where members can observe; it protects both the board and the community.",
+            "recommended_text": "Although {assn_name} is a nonprofit mutual benefit *corporation*, it helps to understand that the Legislature expects associations like ours to operate in many ways like a *mini-government*. California courts have often described community associations as performing *quasi-governmental* functions \u2014 we are small, democratic bodies that handle services and responsibilities resembling those of a local government, with corresponding expectations of fairness, transparency, and respect for members' rights.\n\nThis makes us very different from most *businesses*. Two bodies of law shape how we operate: the Corporations Code, which governs us as a nonprofit corporation, and the Davis-Stirling Common Interest Development Act (California Civil Code \u00a74000 and following), which sets the rules specific to common interest developments like ours.\n\nHere's a practical example. Many businesses tightly control information to protect the company's *image* with shareholders and the public. For a homeowners association, that kind of secrecy can cross a legal line. A board that imposes such restrictions may improperly limit members' ability to speak freely on community issues and may run afoul of the openness and access requirements built into the Davis-Stirling Act.\n\nThe same goes for how the board makes decisions. If directors decide matters by email, or otherwise deliberate on association business outside a properly noticed meeting, that can violate the Act's open-meeting rules \u2014 a requirement that ordinary businesses simply don't face. When in doubt, bring the discussion into a noticed meeting where members can observe; it protects both the board and the community.",
+            "accepted_text": "Although {assn_name} is a nonprofit mutual benefit *corporation*, it helps to understand that the Legislature expects associations like ours to operate in many ways like a *mini-government*. California courts have often described community associations as performing *quasi-governmental* functions \u2014 we are small, democratic bodies that handle services and responsibilities resembling those of a local government, with corresponding expectations of fairness, transparency, and respect for members' rights.\n\nThis makes us very different from most *businesses*. Two bodies of law shape how we operate: the Corporations Code, which governs us as a nonprofit corporation, and the Davis-Stirling Common Interest Development Act (California Civil Code \u00a74000 and following), which sets the rules specific to common interest developments like ours.\n\nHere's a practical example. Many businesses tightly control information to protect the company's *image* with shareholders and the public. For a homeowners association, that kind of secrecy can cross a legal line. A board that imposes such restrictions may improperly limit members' ability to speak freely on community issues and may run afoul of the openness and access requirements built into the Davis-Stirling Act.\n\nThe same goes for how the board makes decisions. If directors decide matters by email, or otherwise deliberate on association business outside a properly noticed meeting, that can violate the Act's open-meeting rules \u2014 a requirement that ordinary businesses simply don't face. When in doubt, bring the discussion into a noticed meeting where members can observe; it protects both the board and the community.",
             "risk_classification": "substantive",
             "confidence": 0.75,
             "decision": "deferred",
@@ -42,205 +42,9 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "system"
             },
-            "reviewed_at": "2026-05-28T20:02:17+00:00",
+            "reviewed_at": "2026-05-29T20:06:47+00:00",
             "provider": "anthropic",
-            "model": "claude-opus-4-7",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": false,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ]
-        },
-        {
-            "record_id": "chk_35c43be2e32bce7ce284",
-            "checked_at": "2026-05-28T20:02:23+00:00",
-            "jurisdiction": "us/ca",
-            "level": "system",
-            "entity": {
-                "type": "snippet",
-                "topic_key": "election/quorum",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/election/quorum_brief.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "California Civil Code \u00a74040 (Individual notice elections)",
-                    "consulted_at": "2026-05-28T20:02:12+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Member election to receive general notices by individual delivery."
-                }
-            ],
-            "previous_text": "Board and member votes are valid only when quorum requirements in {docs_abbrev} and Bylaws are satisfied. If quorum is not present, the meeting may proceed for discussion but binding action should be deferred until quorum is restored or a properly noticed follow-up meeting is held, as permitted by governing documents and applicable law.",
-            "recommended_text": "Board and member votes are valid only when the quorum requirements in the {docs_abbrev} and Bylaws are satisfied. If quorum is not present, the meeting may proceed for discussion, but binding action should be deferred until quorum is restored or a properly noticed follow-up meeting is held.\n\nWhen a vote or action requires individual notice to members (for example, notice of a members' meeting or ballot), the association must deliver that notice using the delivery method each member has selected under Civil Code \u00a74041 (typically email or U.S. mail). See Civ. Code \u00a74040. If a member has not provided a valid preferred delivery method, the association must deliver the notice by first-class mail to the member's address on file. Keeping member contact preferences current is therefore essential to ensuring that noticed meetings and votes are valid.",
-            "accepted_text": "Board and member votes are valid only when the quorum requirements in the {docs_abbrev} and Bylaws are satisfied. If quorum is not present, the meeting may proceed for discussion, but binding action should be deferred until quorum is restored or a properly noticed follow-up meeting is held.\n\nWhen a vote or action requires individual notice to members (for example, notice of a members' meeting or ballot), the association must deliver that notice using the delivery method each member has selected under Civil Code \u00a74041 (typically email or U.S. mail). See Civ. Code \u00a74040. If a member has not provided a valid preferred delivery method, the association must deliver the notice by first-class mail to the member's address on file. Keeping member contact preferences current is therefore essential to ensuring that noticed meetings and votes are valid.",
-            "risk_classification": "substantive",
-            "confidence": 0.75,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on source authority.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "system"
-            },
-            "reviewed_at": "2026-05-28T20:02:23+00:00",
-            "provider": "anthropic",
-            "model": "claude-opus-4-7",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": false,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ]
-        },
-        {
-            "record_id": "chk_31bb3f78ed7fa1e5dd61",
-            "checked_at": "2026-05-28T20:02:28+00:00",
-            "jurisdiction": "us/ca",
-            "level": "system",
-            "entity": {
-                "type": "snippet",
-                "topic_key": "election/timeline",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/election/timeline_brief.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "California Civil Code \u00a74040 (Individual notice elections)",
-                    "consulted_at": "2026-05-28T20:02:12+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Member election to receive general notices by individual delivery."
-                }
-            ],
-            "previous_text": "Election administration should follow a written timeline that includes nomination notice, candidate statement deadlines, ballot package distribution, return deadline, open meeting tabulation, and timely publication of certified results.",
-            "recommended_text": "Election administration should follow a written timeline that includes nomination notice, candidate statement deadlines, ballot package distribution, return deadline, open meeting tabulation, and timely publication of certified results.\n\nWhen the timeline calls for sending notices or ballot materials to members individually, the association must use the delivery method each member has selected under Civil Code \u00a74041 (for example, mail or email). (Cal. Civ. Code \u00a74040(a)(1).)\n\nIf a member has not provided a valid delivery preference, the association must fall back to the default method specified by statute, so directors should confirm the membership delivery list is current well before each mailing deadline in the timeline. (Cal. Civ. Code \u00a74040(a)(2).)",
-            "accepted_text": "Election administration should follow a written timeline that includes nomination notice, candidate statement deadlines, ballot package distribution, return deadline, open meeting tabulation, and timely publication of certified results.\n\nWhen the timeline calls for sending notices or ballot materials to members individually, the association must use the delivery method each member has selected under Civil Code \u00a74041 (for example, mail or email). (Cal. Civ. Code \u00a74040(a)(1).)\n\nIf a member has not provided a valid delivery preference, the association must fall back to the default method specified by statute, so directors should confirm the membership delivery list is current well before each mailing deadline in the timeline. (Cal. Civ. Code \u00a74040(a)(2).)",
-            "risk_classification": "substantive",
-            "confidence": 0.75,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on source authority.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "system"
-            },
-            "reviewed_at": "2026-05-28T20:02:28+00:00",
-            "provider": "anthropic",
-            "model": "claude-opus-4-7",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": false,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ]
-        },
-        {
-            "record_id": "chk_662657f3240e73e20767",
-            "checked_at": "2026-05-28T20:02:34+00:00",
-            "jurisdiction": "us/ca",
-            "level": "system",
-            "entity": {
-                "type": "snippet",
-                "topic_key": "election/ballot_requirements",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/election/ballot_requirements_brief.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "California Civil Code \u00a74040 (Individual notice elections)",
-                    "consulted_at": "2026-05-28T20:02:12+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Member election to receive general notices by individual delivery."
-                }
-            ],
-            "previous_text": "Election ballots should be distributed and returned using a process that protects ballot secrecy, verifies voter eligibility, and preserves a clear chain of custody through tabulation and retention periods required by governing documents and applicable law.",
-            "recommended_text": "Election ballots should be distributed and returned using a process that protects ballot secrecy, verifies voter eligibility, and preserves a clear chain of custody through tabulation and retention periods required by governing documents and applicable law.\n\nWhen the governing documents or law require the association to send ballot materials or election notices by \"individual delivery\" or \"individual notice,\" the association must send them using the delivery method each member has selected under Civil Code \u00a74041 (for example, mail to a designated address or email if the member has opted in). If a member has not provided a valid delivery preference, the association must use the default method allowed by \u00a74041.\n\nDirectors should confirm that the association maintains a current roster of each member's chosen delivery method and update it whenever a member submits a change in writing.",
-            "accepted_text": "Election ballots should be distributed and returned using a process that protects ballot secrecy, verifies voter eligibility, and preserves a clear chain of custody through tabulation and retention periods required by governing documents and applicable law.\n\nWhen the governing documents or law require the association to send ballot materials or election notices by \"individual delivery\" or \"individual notice,\" the association must send them using the delivery method each member has selected under Civil Code \u00a74041 (for example, mail to a designated address or email if the member has opted in). If a member has not provided a valid delivery preference, the association must use the default method allowed by \u00a74041.\n\nDirectors should confirm that the association maintains a current roster of each member's chosen delivery method and update it whenever a member submits a change in writing.",
-            "risk_classification": "substantive",
-            "confidence": 0.75,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on source authority.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "system"
-            },
-            "reviewed_at": "2026-05-28T20:02:34+00:00",
-            "provider": "anthropic",
-            "model": "claude-opus-4-7",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": false,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ]
-        },
-        {
-            "record_id": "chk_cb27e398505aa3140be8",
-            "checked_at": "2026-05-28T20:02:39+00:00",
-            "jurisdiction": "us/ca",
-            "level": "system",
-            "entity": {
-                "type": "snippet",
-                "topic_key": "election/candidate_eligibility",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/election/candidate_eligibility_brief.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "California Civil Code \u00a74040 (Individual notice elections)",
-                    "consulted_at": "2026-05-28T20:02:12+00:00",
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Member election to receive general notices by individual delivery."
-                }
-            ],
-            "previous_text": "Candidate eligibility standards should be objective, published in advance, and applied uniformly to all nominees, with any disqualification decision documented under the association's election rules and governing documents.",
-            "recommended_text": "Candidate eligibility standards should be objective, published in advance, and applied uniformly to all nominees, with any disqualification decision documented under the association's election rules and governing documents.\n\nWhen the association notifies candidates or members about eligibility decisions, nominations, or other election matters that the Davis-Stirling Act requires to be sent by \"individual notice,\" the notice must go out using the delivery method each member has chosen under Civil Code \u00a74041 (for example, email or U.S. mail). See Cal. Civ. Code \u00a74040. If a member has not provided a valid delivery preference, the association must fall back to the default method allowed by statute, so it is important to keep member contact preferences current in your records.",
-            "accepted_text": "Candidate eligibility standards should be objective, published in advance, and applied uniformly to all nominees, with any disqualification decision documented under the association's election rules and governing documents.\n\nWhen the association notifies candidates or members about eligibility decisions, nominations, or other election matters that the Davis-Stirling Act requires to be sent by \"individual notice,\" the notice must go out using the delivery method each member has chosen under Civil Code \u00a74041 (for example, email or U.S. mail). See Cal. Civ. Code \u00a74040. If a member has not provided a valid delivery preference, the association must fall back to the default method allowed by statute, so it is important to keep member contact preferences current in your records.",
-            "risk_classification": "substantive",
-            "confidence": 0.75,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on source authority.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "system"
-            },
-            "reviewed_at": "2026-05-28T20:02:39+00:00",
-            "provider": "anthropic",
-            "model": "claude-opus-4-7",
+            "model": "claude-opus-4-8",
             "prompt_version": "1.0",
             "token_usage": {
                 "input_tokens": 0,
@@ -257,5 +61,5 @@
             ]
         }
     ],
-    "updated_at": "2026-05-28T20:02:39+00:00"
+    "updated_at": "2026-05-29T20:06:47+00:00"
 }

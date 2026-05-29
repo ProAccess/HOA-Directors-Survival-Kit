@@ -1,1 +1,3 @@
-Under California Civil Code §§5300 and 5310, {assn_name} must distribute two annual disclosures to every member: the **Annual Budget Report** (§5300) and the **Annual Policy Statement** (§5310). Both must be distributed not less than 30 nor more than 90 days before the end of the fiscal year. Member access to records is also governed by Civil Code §§5200–5240.
+Under California Civil Code §§5300 and 5310, {assn_name} must distribute two annual disclosures to members: the Annual Budget Report (§5300) and the Annual Policy Statement (§5310).
+
+Both reports are generally distributed 30 to 90 days before fiscal year end and must include the statute's required content categories. Member record access remains governed by §§5200-5240.
