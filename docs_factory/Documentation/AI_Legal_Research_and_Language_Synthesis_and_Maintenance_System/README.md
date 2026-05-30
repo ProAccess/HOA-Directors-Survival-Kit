@@ -1,0 +1,57 @@
+# AI Legal Research, Language Synthesis, and Maintenance System
+
+This documentation set explains the legal inserts subsystem and preserves the technical reference needed to maintain it safely.
+
+User-facing legal inserts instructions are now treated as chapter content for the overall app user guide so authors and attorneys can see legal insert workflows in the same guide as template creation and customization workflows.
+
+## Start Here
+
+- Read the app-level user guide for integrated end-user and author workflows.
+- Read the technical guide in this folder if your main job is maintaining the subsystem, extending behavior, debugging architecture issues, or onboarding future developers.
+
+## Documents In This Set
+
+- [Technical Guide](./Technical_Guide.md) — Architecture and maintenance reference for coders and system maintainers.
+- [Legal Inserts User Guide Chapter Draft](./Legal_Inserts_User_Guide.md) — Chapter material intended to be merged into the overall app User Guide.
+- [App User Guide](../App_User_Guide.md) — Primary user-facing guide where the legal inserts chapter belongs.
+
+## Companion Diagrams
+
+The following non-copy diagram sources are intended to support this documentation set:
+
+- [legal_packages_architecture.drawio](../Legal_Packages_Diagrams/legal_packages_architecture.drawio)
+- [legal_packages_architecture_simplified.drawio](../Legal_Packages_Diagrams/legal_packages_architecture_simplified.drawio)
+- [legal_packages_filesystem_tree.drawio](../Legal_Packages_Diagrams/legal_packages_filesystem_tree.drawio)
+- [legal_packages_ai_review_workflow.drawio](../Legal_Packages_Diagrams/legal_packages_ai_review_workflow.drawio)
+
+Additional diagrams may be added later if a specific workflow or architecture step still feels too abstract after prose revision.
+
+## Core Source Material
+
+These manuals are being built from the strongest existing references in the repository:
+
+- [docs_factory/gendocs/legal_packages/README.md](../../gendocs/legal_packages/README.md)
+- [docs_factory/Documentation/AI_Phase0_Operator_Runbook.md](../AI_Phase0_Operator_Runbook.md)
+- [docs_factory/Documentation/Jurisdiction_Author_System_Layers_Diagram.md](../Jurisdiction_Author_System_Layers_Diagram.md)
+- [docs_factory/Documentation/AI_Legal_Inserts_Rollout/Rollout_Workflow.md](../AI_Legal_Inserts_Rollout/Rollout_Workflow.md)
+- [docs_factory/Documentation/AI_Legal_Inserts_Rollout/AI_Research_Prompt_Pack.md](../AI_Legal_Inserts_Rollout/AI_Research_Prompt_Pack.md)
+- [docs_factory/Documentation/AI_Legal_Inserts_Rollout/AI_Research_Output_Merge_Guide.md](../AI_Legal_Inserts_Rollout/AI_Research_Output_Merge_Guide.md)
+- [docs_factory/Documentation/AI_Legal_Inserts_Rollout/Utility_Inventory.md](../AI_Legal_Inserts_Rollout/Utility_Inventory.md)
+
+## Documentation Strategy
+
+This set is intended to become the stable reference point for the subsystem. Existing rollout notes, prompt packs, and operational references remain valuable, but they are source material and appendices, not the main narrative.
+
+## Source Assimilation Rule
+
+When importing material from previously created documents into this set or into the app-level user guide:
+
+1. Validate that the source text still matches current implementation and terminology.
+2. Merge the validated material into the canonical destination document.
+3. If a source file is substantially absorbed, delete that file as clutter rather than maintaining duplicate prose in two places.
+4. Retain only genuinely distinct source files (for example: active runbooks, schemas, or appendix references).
+
+The long-term goal is simple:
+
+- one integrated app user guide that helps capable operators and authors do the work correctly
+- one technical guide that helps capable maintainers understand and evolve the subsystem safely

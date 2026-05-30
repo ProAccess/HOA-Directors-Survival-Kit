@@ -2928,6 +2928,73 @@ switch ($action) {
             jsonExit(['entries' => $entries, 'count' => count($entries)]);
         }
 
+    case 'getAuditStorageStats': {
+            requireLegalMaint();
+
+            maintainAuditLogArchives();
+
+            $auditDir = systemBase() . '/cache/audit';
+            $archiveDir = $auditDir . '/archive';
+
+            $activeFiles = 0;
+            $activeBytes = 0;
+            $activeOldest = null;
+            $activeNewest = null;
+
+            if (is_dir($auditDir)) {
+                foreach (glob($auditDir . '/*.jsonl') ?: [] as $f) {
+                    if (!preg_match('/\d{4}-\d{2}\.jsonl$/', basename($f))) continue;
+                    $activeFiles++;
+                    $sz = @filesize($f) ?: 0;
+                    $activeBytes += $sz;
+                    $mt = @filemtime($f);
+                    if ($mt) {
+                        if ($activeOldest === null || $mt < $activeOldest) $activeOldest = $mt;
+                        if ($activeNewest === null || $mt > $activeNewest) $activeNewest = $mt;
+                    }
+                }
+            }
+
+            $archivedFiles = 0;
+            $archivedBytes = 0;
+            $archivedOldest = null;
+            $archivedNewest = null;
+            $archivedYears = [];
+
+            if (is_dir($archiveDir)) {
+                foreach (glob($archiveDir . '/audit-*.jsonl*') ?: [] as $f) {
+                    $archivedFiles++;
+                    $sz = @filesize($f) ?: 0;
+                    $archivedBytes += $sz;
+                    $mt = @filemtime($f);
+                    if ($mt) {
+                        if ($archivedOldest === null || $mt < $archivedOldest) $archivedOldest = $mt;
+                        if ($archivedNewest === null || $mt > $archivedNewest) $archivedNewest = $mt;
+                    }
+                    if (preg_match('/audit-(\d{4})\.jsonl(?:\.gz)?$/', basename($f), $m)) {
+                        $archivedYears[] = (int)$m[1];
+                    }
+                }
+            }
+
+            $archivedYears = array_values(array_unique($archivedYears));
+            sort($archivedYears);
+
+            jsonExit([
+                'active_files' => $activeFiles,
+                'active_bytes' => $activeBytes,
+                'active_oldest' => $activeOldest ? date('c', $activeOldest) : '',
+                'active_newest' => $activeNewest ? date('c', $activeNewest) : '',
+                'archived_files' => $archivedFiles,
+                'archived_bytes' => $archivedBytes,
+                'archived_oldest' => $archivedOldest ? date('c', $archivedOldest) : '',
+                'archived_newest' => $archivedNewest ? date('c', $archivedNewest) : '',
+                'archived_years' => $archivedYears,
+                'total_files' => $activeFiles + $archivedFiles,
+                'total_bytes' => $activeBytes + $archivedBytes,
+            ]);
+        }
+
     case 'getCacheStats': {
             requireLegalMaint();
             $cacheDir = systemBase() . '/cache';
@@ -2962,6 +3029,132 @@ switch ($action) {
 // AUDIT LOG (append-only JSONL files, one per month)
 // ============================================================================
 
+/**
+ * Consolidate completed years of monthly audit logs into yearly archives.
+ *
+ * Active logs stay as monthly JSONL for the current year.
+ * Prior years are appended into /cache/audit/archive/audit-YYYY.jsonl.gz
+ * (or .jsonl when zlib is unavailable), then source monthly files are removed.
+ */
+function maintainAuditLogArchives(): void
+{
+    $dir = systemBase() . '/cache/audit';
+    if (!is_dir($dir)) return;
+
+    $monthlyFiles = glob($dir . '/*.jsonl');
+    if (!$monthlyFiles) return;
+
+    $currentYear = (int)date('Y');
+    $byYear = [];
+    foreach ($monthlyFiles as $f) {
+        $base = basename($f);
+        if (!preg_match('/^(\d{4})-\d{2}\.jsonl$/', $base, $m)) continue;
+        $year = (int)$m[1];
+        if ($year >= $currentYear) continue;
+        $byYear[$year][] = $f;
+    }
+    if (empty($byYear)) return;
+
+    $archiveDir = $dir . '/archive';
+    if (!is_dir($archiveDir)) {
+        @mkdir($archiveDir, 0775, true);
+    }
+
+    ksort($byYear);
+    foreach ($byYear as $year => $files) {
+        sort($files);
+        $ok = true;
+
+        if (function_exists('gzopen')) {
+            $archivePath = $archiveDir . '/audit-' . $year . '.jsonl.gz';
+            $gz = @gzopen($archivePath, 'ab9');
+            if ($gz === false) {
+                continue;
+            }
+
+            foreach ($files as $src) {
+                $in = @fopen($src, 'rb');
+                if ($in === false) {
+                    $ok = false;
+                    break;
+                }
+                while (!feof($in)) {
+                    $chunk = fgets($in);
+                    if ($chunk === false) break;
+                    if (@gzwrite($gz, $chunk) === false) {
+                        $ok = false;
+                        break;
+                    }
+                }
+                @fclose($in);
+                if (!$ok) break;
+            }
+            @gzclose($gz);
+        } else {
+            $archivePath = $archiveDir . '/audit-' . $year . '.jsonl';
+            $out = @fopen($archivePath, 'ab');
+            if ($out === false) {
+                continue;
+            }
+
+            foreach ($files as $src) {
+                $in = @fopen($src, 'rb');
+                if ($in === false) {
+                    $ok = false;
+                    break;
+                }
+                while (!feof($in)) {
+                    $chunk = fgets($in);
+                    if ($chunk === false) break;
+                    if (@fwrite($out, $chunk) === false) {
+                        $ok = false;
+                        break;
+                    }
+                }
+                @fclose($in);
+                if (!$ok) break;
+            }
+            @fclose($out);
+        }
+
+        if (!$ok) continue;
+
+        foreach ($files as $src) {
+            @unlink($src);
+        }
+    }
+}
+
+/**
+ * Read a single audit log file newest-first and append matching entries to $out.
+ */
+function readAuditFileNewestFirst(string $path, bool $isGzip, string $jurisdictionFilter, int $limit, array &$out): void
+{
+    if (count($out) >= $limit) return;
+
+    $lines = [];
+    if ($isGzip) {
+        if (!function_exists('gzfile')) return;
+        $tmp = @gzfile($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        if (is_array($tmp)) $lines = $tmp;
+    } else {
+        $tmp = @file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        if (is_array($tmp)) $lines = $tmp;
+    }
+    if (empty($lines)) return;
+
+    for ($i = count($lines) - 1; $i >= 0; $i--) {
+        $obj = json_decode($lines[$i], true);
+        if (!is_array($obj)) continue;
+        if ($jurisdictionFilter !== '') {
+            $j = $obj['details']['jurisdiction'] ?? '';
+            if ($j !== $jurisdictionFilter) continue;
+        }
+        $out[] = $obj;
+        if (count($out) >= $limit) return;
+    }
+}
+
 /** Append a single audit entry. Best-effort; never throws on failure. */
 function appendAuditLog(string $event, array $details): void
 {
@@ -2978,6 +3171,9 @@ function appendAuditLog(string $event, array $details): void
         'details' => $details,
     ];
     @file_put_contents($path, json_encode($entry, JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND | LOCK_EX);
+
+    // Keep audit storage bounded by consolidating completed years.
+    maintainAuditLogArchives();
 }
 
 /**
@@ -2988,25 +3184,29 @@ function readAuditLog(int $limit, string $jurisdictionFilter = ''): array
 {
     $dir = systemBase() . '/cache/audit';
     if (!is_dir($dir)) return [];
-    $files = glob($dir . '/*.jsonl');
-    if (!$files) return [];
+
+    maintainAuditLogArchives();
+
+    $files = glob($dir . '/*.jsonl') ?: [];
     rsort($files);  // most recent month first
 
     $out = [];
     foreach ($files as $f) {
-        $lines = @file($f, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-        if (!$lines) continue;
-        // Read this file's lines newest-first
-        for ($i = count($lines) - 1; $i >= 0; $i--) {
-            $obj = json_decode($lines[$i], true);
-            if (!is_array($obj)) continue;
-            if ($jurisdictionFilter !== '') {
-                $j = $obj['details']['jurisdiction'] ?? '';
-                if ($j !== $jurisdictionFilter) continue;
-            }
-            $out[] = $obj;
+        readAuditFileNewestFirst($f, false, $jurisdictionFilter, $limit, $out);
+        if (count($out) >= $limit) return $out;
+    }
+
+    // If recent monthly files do not satisfy the limit, continue into yearly archives.
+    $archiveDir = $dir . '/archive';
+    if (is_dir($archiveDir)) {
+        $archives = glob($archiveDir . '/audit-*.jsonl*') ?: [];
+        rsort($archives); // newest year first
+        foreach ($archives as $a) {
+            $isGzip = str_ends_with($a, '.gz');
+            readAuditFileNewestFirst($a, $isGzip, $jurisdictionFilter, $limit, $out);
             if (count($out) >= $limit) return $out;
         }
     }
+
     return $out;
 }

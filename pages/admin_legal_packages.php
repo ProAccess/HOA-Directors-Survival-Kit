@@ -765,12 +765,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         <!-- TAB NAV -->
         <ul class="nav nav-tabs" id="lpTabs" role="tablist">
-            <li class="nav-item">
-                <a class="nav-link active" data-toggle="tab" href="#tab-review" role="tab"
-                    title="See which jurisdictions are current, due soon, or overdue, then record author or attorney review decisions.">
-                    <i class="fa fa-calendar-check"></i> Sources &amp; Review
-                </a>
-            </li>
             <?php if ($show_coverage_matrix_tab): ?>
                 <li class="nav-item">
                     <a class="nav-link" data-toggle="tab" href="#tab-coverage" role="tab"
@@ -789,6 +783,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <a class="nav-link" data-toggle="tab" href="#tab-deps" role="tab"
                     title="Trace where legal topics are referenced in documents and templates before changing source content that may affect downstream files.">
                     <i class="fa fa-project-diagram"></i> Edit by Dependencies
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" data-toggle="tab" href="#tab-review" role="tab"
+                    title="See which jurisdictions are current, due soon, or overdue, then record author or attorney review decisions.">
+                    <i class="fa fa-calendar-check"></i> Sources &amp; Review
                 </a>
             </li>
             <li class="nav-item">
@@ -1003,6 +1003,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             <!-- ====== AUDIT LOG TAB ====== -->
             <div class="tab-pane fade" id="tab-audit" role="tabpanel">
+                <div id="auditStorageStatsWrap" class="mb-3 lp-loading">Loading audit storage stats…</div>
                 <div class="d-flex flex-wrap align-items-end mb-3" style="gap:10px">
                     <div style="min-width:260px;max-width:340px">
                         <label for="auditJurisdiction" class="mb-1">
@@ -3538,11 +3539,54 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         });
 
         // -- AUDIT LOG -------------------------------------------------------------
+        function _formatBytes(bytes) {
+            const n = Number(bytes || 0);
+            if (!Number.isFinite(n) || n <= 0) return '0 B';
+            const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+            let v = n;
+            let i = 0;
+            while (v >= 1024 && i < units.length - 1) {
+                v /= 1024;
+                i++;
+            }
+            return (i === 0 ? String(Math.round(v)) : v.toFixed(1)) + ' ' + units[i];
+        }
+
+        async function loadAuditStorageStats() {
+            const wrap = document.getElementById('auditStorageStatsWrap');
+            if (!wrap) return;
+            wrap.innerHTML = '<div class="lp-loading">Loading audit storage stats…</div>';
+            try {
+                const data = await call('getAuditStorageStats');
+                const years = Array.isArray(data.archived_years) && data.archived_years.length ?
+                    data.archived_years.join(', ') : 'none';
+
+                wrap.innerHTML =
+                    '<div class="border rounded p-2" style="background:#f8f9fb">' +
+                    '<div class="font-weight-bold mb-2">Audit Storage</div>' +
+                    '<div class="d-flex flex-wrap" style="gap:18px;font-size:0.9em">' +
+                    '<div><strong>Active monthly files:</strong> ' + escapeHtml(String(data.active_files || 0)) + '</div>' +
+                    '<div><strong>Active size:</strong> ' + escapeHtml(_formatBytes(data.active_bytes || 0)) + '</div>' +
+                    '<div><strong>Archived yearly files:</strong> ' + escapeHtml(String(data.archived_files || 0)) + '</div>' +
+                    '<div><strong>Archive size:</strong> ' + escapeHtml(_formatBytes(data.archived_bytes || 0)) + '</div>' +
+                    '<div><strong>Total:</strong> ' + escapeHtml(_formatBytes(data.total_bytes || 0)) + '</div>' +
+                    '</div>' +
+                    '<div class="text-muted mt-1" style="font-size:0.84em">' +
+                    'Active range: ' + fmtDate(data.active_oldest || '') + ' to ' + fmtDate(data.active_newest || '') +
+                    ' · Archived years: ' + escapeHtml(years) +
+                    '</div>' +
+                    '</div>';
+            } catch (e) {
+                wrap.innerHTML = '<div class="alert alert-danger">' + escapeHtml(_friendlyActionError('audit_load', e.message)) + '</div>';
+            }
+        }
+
         async function loadAudit() {
             const limit = parseInt(document.getElementById('auditLimit').value, 10) || 100;
             const jKey = document.getElementById('auditJurisdiction').value;
             const wrap = document.getElementById('auditWrap');
             wrap.innerHTML = '<div class="lp-loading">Loading…</div>';
+            loadAuditStorageStats();
             try {
                 const data = await call('getAuditLog', {
                     limit,
