@@ -56,6 +56,21 @@ The Sources tab lets you:
 3. run source-by-source or jurisdiction-wide verification
 4. review suggested insert updates generated from verification findings
 
+Important status behavior:
+
+1. If verification produces one or more suggested updates, the source verification timestamp can be auto-stamped for that run.
+2. If verification produces zero suggested updates, the source is not auto-marked verified.
+3. In a zero-suggestion run, use `Mark as Verified` only after manual source review confirms the citation URL and authority text are valid for your workflow.
+4. In the source card UI, session provenance badges clarify how a source reached verified state in the current session:
+	- `Verified by AI` = verification run produced suggestions and auto-stamped verification.
+	- `Verified manually` = operator clicked `Mark as Verified`.
+5. Source cards also show an explicit verification-state badge:
+	- `Not verified yet` (neutral blue)
+	- `Timestamp only (no check result yet)` (neutral blue)
+	- `Verified current` (green)
+	- `Stale` (yellow)
+	- `Overdue` (red)
+
 ### Suggested Changes
 
 Verification does not automatically rewrite your legal content. Instead, it creates review records.
@@ -106,6 +121,13 @@ This means a human reviewer accepted the recommendation. The insert file may sti
 ### Verified
 
 In the Sources workflow, verified means the source has been reviewed and its verification timestamp has been updated. It does not automatically mean every related insert file changed.
+
+Also note:
+
+1. A run with zero suggested updates does not by itself set verified status.
+2. Zero suggested updates can mean no matching insert files exist yet, or that the source URL is not directly extractable (for example, a gateway/index page).
+3. A source with no verification date is shown as `Not verified yet` in neutral blue (not overdue red).
+4. A source with a fresh verification timestamp but no persisted check result evidence is shown as `Timestamp only (no check result yet)`, not `Verified current`.
 
 ### Pending
 

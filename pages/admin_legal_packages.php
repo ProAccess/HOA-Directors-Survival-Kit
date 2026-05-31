@@ -377,6 +377,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             text-align: left;
         }
 
+        .lp-admin-table tr.nation-boundary td {
+            border-top: 2pt solid #000 !important;
+        }
+
         .lp-admin-table .ec-level-sep {
             border-left: 1pt solid #cccccc !important;
         }
@@ -409,6 +413,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             transform: scale(1.2);
             transform-origin: center center;
             display: inline-block;
+        }
+
+        .verify-spinner.fa-spinner.fa-spin {
+            transform: scale(1.5);
         }
 
         .lp-source-card.verify-active {
@@ -452,12 +460,106 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             margin-top: 4px;
         }
 
+        .lp-source-toggle {
+            border-radius: 4px;
+            padding: 2px 4px;
+            transition: background-color 120ms ease-in-out;
+        }
+
+        .lp-source-toggle:hover,
+        .lp-source-toggle:focus {
+            background: rgba(0, 0, 0, 0.06);
+        }
+
+        .lp-source-toggle .source-caret {
+            color: #000;
+            min-width: 10px;
+            transition: transform 0.18s ease;
+            transform-origin: center;
+        }
+
+        .lp-source-card.source-open .source-caret {
+            transform: rotate(90deg);
+        }
+
+        .lp-source-provenance {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 1px 7px;
+            border-radius: 10px;
+            font-size: 0.76em;
+            font-weight: 600;
+            border: 1px solid #d6eaf8;
+            color: #1f618d;
+            background: #ebf5fb;
+            vertical-align: middle;
+        }
+
+        .lp-source-provenance.manual {
+            border-color: #d5f5e3;
+            color: #196f3d;
+            background: #eafaf1;
+        }
+
+        .lp-source-provenance.ai {
+            border-color: #d6eaf8;
+            color: #1f618d;
+            background: #ebf5fb;
+        }
+
+        .lp-source-status-badge {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 1px 7px;
+            border-radius: 10px;
+            font-size: 0.76em;
+            font-weight: 600;
+            vertical-align: middle;
+            border: 1px solid #d6dbdf;
+            color: #566573;
+            background: #f8f9f9;
+        }
+
+        .lp-source-status-badge.not-verified {
+            border-color: #d6eaf8;
+            color: #1f618d;
+            background: #ebf5fb;
+        }
+
+        .lp-source-status-badge.timestamp-only {
+            border-color: #d6eaf8;
+            color: #1f618d;
+            background: #ebf5fb;
+        }
+
+        .lp-source-status-badge.verified {
+            border-color: #d5f5e3;
+            color: #196f3d;
+            background: #eafaf1;
+        }
+
+        .lp-source-status-badge.stale {
+            border-color: #f9e79f;
+            color: #7d6608;
+            background: #fef9e7;
+        }
+
+        .lp-source-status-badge.overdue {
+            border-color: #f5b7b1;
+            color: #922b21;
+            background: #fdecea;
+        }
+
         .lp-source-card.stale {
             border-left-color: #d4ac0d;
         }
 
         .lp-source-card.overdue {
             border-left-color: #c0392b;
+        }
+
+        .lp-source-card.verified {
+            border-left-color: #27ae60;
         }
 
         .lp-audit-row {
@@ -688,6 +790,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             overflow: hidden;
         }
 
+        .lp-accordion-item.nation-boundary {
+            margin-top: 2pt;
+            border-top: 2pt solid #000;
+        }
+
+        .lp-accordion-item.nation-boundary .lp-accordion-head {
+            border-top: 2pt solid #000;
+        }
+
         .lp-accordion-head {
             display: flex;
             align-items: center;
@@ -826,6 +937,28 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <strong>Stamp Attorney Reviewed</strong> after an external attorney review;
                     this records an audit event but does <em>not</em> bump the version.
                 </p>
+                <div class="d-flex flex-wrap align-items-end mb-3" style="gap:12px">
+                    <div style="min-width:240px;max-width:340px;flex:1">
+                        <label for="reviewJurisdictionFilter" class="mb-1"><strong>Filter jurisdictions:</strong></label>
+                        <input id="reviewJurisdictionFilter" class="form-control form-control-sm" placeholder="e.g. us, california, canada">
+                    </div>
+                    <div>
+                        <label for="reviewLayer" class="mb-1"><strong>Level:</strong></label>
+                        <select id="reviewLayer" class="form-control form-control-sm" style="width:170px">
+                            <option value="system">System base</option>
+                            <option value="author">Author override</option>
+                        </select>
+                    </div>
+                    <div style="min-width:140px;max-width:180px">
+                        <label for="reviewAuthorUid" class="mb-1"><strong>Author user_ID:</strong></label>
+                        <input type="number" min="1" step="1" id="reviewAuthorUid" class="form-control form-control-sm" style="width:96px" value="<?php echo (int)($_SESSION['uid'] ?? 0); ?>" disabled>
+                    </div>
+                    <div>
+                        <button class="btn btn-sm btn-outline-secondary" id="btnReviewRefreshFilters" title="Refresh review table with current layer filters.">
+                            <i class="fa fa-sync"></i> Apply Filters
+                        </button>
+                    </div>
+                </div>
                 <div id="reviewTableWrap" class="lp-loading">Loading…</div>
             </div>
 
@@ -1321,6 +1454,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // Legal Packages Admin — client logic
         // ===========================================================================
         const ENDPOINT = <?php echo json_encode($endpoint); ?>;
+        const CURRENT_ADMIN_UID = <?php echo (int)($_SESSION['uid'] ?? 0); ?>;
         const DEP_PATH_ROOTS = <?php echo json_encode($depPathRoots, JSON_UNESCAPED_SLASHES); ?>;
         let _activeReferencePreview = null;
         let _previewJurisdiction = '';
@@ -1426,6 +1560,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             btnAITestConnection: 'Run a live connection test against the AI provider.',
             sourcesLayer: 'Choose whether you are viewing the system base or the author override layer.',
             sourcesFilter: 'Filter the Sources accordion by jurisdiction name or code.',
+            reviewLayer: 'Choose whether Sources & Review shows system base rows or author override rows.',
+            reviewJurisdictionFilter: 'Filter the Sources & Review table by jurisdiction name or code.',
+            reviewAuthorUid: 'When Level is Author override, enter the author user_ID whose override layer you want to inspect.',
             btnClearCache: 'Clear AI cache entries without touching the legal content files.',
             auditJurisdiction: 'Filter the audit log down to one jurisdiction.',
             auditLimit: 'Choose how many audit log entries to show at once.',
@@ -1588,9 +1725,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         let _reviewRows = [];
         let _coverageData = null;
 
+        function _reviewStatusFilterParams() {
+            const layer = String(document.getElementById('reviewLayer')?.value || 'system');
+            const uidRaw = String(document.getElementById('reviewAuthorUid')?.value || '').trim();
+            const uid = uidRaw === '' ? CURRENT_ADMIN_UID : parseInt(uidRaw, 10);
+            return {
+                review_layer: (layer === 'author') ? 'author' : 'system',
+                author_uid: Number.isFinite(uid) && uid > 0 ? uid : CURRENT_ADMIN_UID,
+            };
+        }
+
         async function loadReviewStatus() {
             try {
-                const data = await call('getReviewStatus');
+                const data = await call('getReviewStatus', _reviewStatusFilterParams());
                 _reviewRows = data.rows || [];
                 renderReviewBanner(data.rows);
                 renderReviewTable(data.rows);
@@ -1625,8 +1772,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function renderReviewBanner(rows) {
             const overdue = rows.filter(r => r.status === 'overdue');
             const dueSoon = rows.filter(r => r.status === 'due_soon');
+            const unknown = rows.filter(r => r.status === 'unknown');
             const banner = document.getElementById('reviewBanner');
-            if (overdue.length === 0 && dueSoon.length === 0) {
+            if (overdue.length === 0 && dueSoon.length === 0 && unknown.length === 0) {
                 banner.innerHTML = '<div class="lp-banner current"><i class="fa fa-check-circle"></i> ' +
                     'All jurisdictions are current.</div>';
                 return;
@@ -1644,13 +1792,34 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     dueSoon.map(r => escapeHtml(r.jurisdiction_label) + ' (' + r.layer + ')').join(', ') +
                     '</div>';
             }
+            if (unknown.length) {
+                html += '<div class="lp-banner upcoming"><strong><i class="fa fa-question-circle"></i> ' +
+                    unknown.length + ' jurisdiction(s) have no review record yet:</strong> ' +
+                    unknown.map(r => escapeHtml(r.jurisdiction_label) + ' (' + r.layer + ')').join(', ') +
+                    '</div>';
+            }
             banner.innerHTML = html;
         }
 
         function renderReviewTable(rows) {
-            if (!rows.length) {
+            const filterText = String(document.getElementById('reviewJurisdictionFilter')?.value || '').trim().toLowerCase();
+            let filteredRows = rows;
+            if (filterText) {
+                filteredRows = rows.filter(r => {
+                    const haystack = [
+                        r.jurisdiction,
+                        r.jurisdiction_label,
+                        r.jurisdiction_title,
+                        r.country_label,
+                        r.region_label,
+                    ].map(v => String(v || '').toLowerCase()).join(' ');
+                    return haystack.includes(filterText);
+                });
+            }
+
+            if (!filteredRows.length) {
                 document.getElementById('reviewTableWrap').innerHTML =
-                    '<p class="text-muted">No jurisdictions found.</p>';
+                    '<p class="text-muted">No jurisdictions found for current filter.</p>';
                 return;
             }
 
@@ -1658,6 +1827,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const layerText = r.layer === 'system' ?
                     'System layer (kit-wide baseline).' :
                     'Author layer (your overrides on top of system baseline).';
+
+                const countryRegion = (r.jurisdiction_title && String(r.jurisdiction_title).trim()) ?
+                    String(r.jurisdiction_title).trim() :
+                    String(r.jurisdiction_label || r.jurisdiction || '').trim();
 
                 const dayText = r.days_until_due === null ?
                     'Next review date not set.' :
@@ -1684,7 +1857,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }
 
                 return [
-                    r.jurisdiction_label + ' (' + r.jurisdiction + ')',
+                    countryRegion + ' (' + r.jurisdiction + ')',
                     layerText,
                     'Version ' + (r.version || 'n/a') + '.',
                     dayText,
@@ -1696,11 +1869,21 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             let h = '<table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
                 '<th>Jurisdiction</th><th>Layer</th><th>Version</th><th>Last verified</th>' +
                 '<th>Next review</th><th>Days</th><th>Status</th><th>Sources</th><th></th></tr></thead><tbody>';
-            for (const r of rows) {
-                h += '<tr title="' + escapeHtml(rowTooltip(r)) + '">' +
-                    '<td><strong>' + escapeHtml(r.jurisdiction_label) + '</strong> ' +
+            for (const r of filteredRows) {
+                const rowAuthorUid = Number.isFinite(parseInt(r.author_uid, 10)) ? parseInt(r.author_uid, 10) : null;
+                const nonSelfAuthorRow = r.layer === 'author' && rowAuthorUid !== null && rowAuthorUid !== CURRENT_ADMIN_UID;
+                const disabledAttr = nonSelfAuthorRow ? ' disabled' : '';
+                const actionTitle = nonSelfAuthorRow ?
+                    ('Read-only while viewing author ' + rowAuthorUid + ' overrides. Switch Author user_ID to your own (' + CURRENT_ADMIN_UID + ') to apply stamps.') :
+                    'Record that you have personally reviewed this jurisdiction package today. This updates the package review date and bumps its version.';
+                const countryLabel = String(r.country_label || '').trim();
+                const regionLabel = String(r.region_label || '').trim();
+                const primaryLine = (countryLabel && regionLabel) ? (countryLabel + ' — ' + regionLabel) : String(r.jurisdiction_label || r.jurisdiction || '');
+                const isNationBoundary = r.jurisdiction !== 'global/default' && /\/default$/.test(String(r.jurisdiction || ''));
+                h += '<tr class="' + (isNationBoundary ? 'nation-boundary' : '') + '" title="' + escapeHtml(rowTooltip(r)) + '">' +
+                    '<td><strong>' + escapeHtml(primaryLine) + '</strong><br>' +
                     '<small class="text-muted">' + escapeHtml(r.jurisdiction) + '</small></td>' +
-                    '<td>' + escapeHtml(r.layer) + '</td>' +
+                    '<td>' + escapeHtml(r.layer) + (rowAuthorUid ? (' <small class="text-muted">uid ' + rowAuthorUid + '</small>') : '') + '</td>' +
                     '<td>' + escapeHtml(r.version) + '</td>' +
                     '<td>' + fmtDate(r.last_verified) + '</td>' +
                     '<td>' + fmtDate(r.next_review_due) + '</td>' +
@@ -1710,11 +1893,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<td>' + r.source_count + '</td>' +
                     '<td>' +
                     '<button class="btn btn-sm btn-outline-success mr-1" ' +
-                    'title="Record that you have personally reviewed this jurisdiction package today. This updates the package review date and bumps its version." ' +
+                    'title="' + escapeHtml(actionTitle) + '" ' + disabledAttr + ' ' +
                     'onclick="markVerified(\'' + r.jurisdiction + '\',\'' + r.layer + '\')">' +
                     '<i class="fa fa-check"></i> Stamp Author Reviewed</button>' +
                     '<button class="btn btn-sm btn-outline-primary" ' +
-                    'title="Record an attorney review event in the audit log without changing package files or bumping the package version." ' +
+                    'title="' + escapeHtml(nonSelfAuthorRow ? ('Read-only while viewing author ' + rowAuthorUid + ' overrides.') : 'Record an attorney review event in the audit log without changing package files or bumping the package version.') + '" ' + disabledAttr + ' ' +
                     'onclick="openAttorneyReview(\'' + r.jurisdiction + '\',\'' + r.layer +
                     '\',\'' + escapeHtml(r.jurisdiction_label).replace(/'/g, "\\'") + '\')">' +
                     '<i class="fa fa-gavel"></i> Stamp Attorney Reviewed</button>' +
@@ -1792,6 +1975,29 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             } catch (e) {
                 alert(_friendlyActionError('attorney_stamp', e.message));
             }
+        });
+
+        document.getElementById('reviewLayer').addEventListener('change', () => {
+            const enabled = document.getElementById('reviewLayer').value === 'author';
+            const authorInput = document.getElementById('reviewAuthorUid');
+            authorInput.disabled = !enabled;
+            if (!enabled) authorInput.value = String(CURRENT_ADMIN_UID || '');
+            loadReviewStatus();
+        });
+
+        document.getElementById('btnReviewRefreshFilters').addEventListener('click', () => {
+            loadReviewStatus();
+        });
+
+        document.getElementById('reviewAuthorUid').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                loadReviewStatus();
+            }
+        });
+
+        document.getElementById('reviewJurisdictionFilter').addEventListener('input', () => {
+            renderReviewTable(_reviewRows || []);
         });
 
         // -- COVERAGE MATRIX -------------------------------------------------------
@@ -2026,12 +2232,30 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         // -- SOURCES (rules.json editor) -------------------------------------------
-        // Custom jurisdiction sort: global/default first, us/default second, rest alphabetical.
+        // Custom jurisdiction sort: global/default first, us/default second,
+        // us states next, then other nations' defaults and subdivisions.
+        // This mirrors the shared backend order used by Sources & Review.
+        function _jurisdictionSortBucket(jKey) {
+            const parts = String(jKey || '').toLowerCase().split('/', 2);
+            const country = parts[0] || '';
+            const region = parts[1] || '';
+            if (country === 'global' && region === 'default') return [0, '', 0, ''];
+            if (country === 'us' && region === 'default') return [1, 'us', 0, ''];
+            if (country === 'us' && region !== 'default') return [1, 'us', 1, region];
+            if (region === 'default') return [2, country, 0, ''];
+            return [2, country, 1, region];
+        }
+
         function _sortJurisdictionsForSources(list) {
-            const top = ['global/default', 'us/default'];
-            const head = top.filter(k => list.includes(k));
-            const tail = list.filter(k => !top.includes(k)).sort((a, b) => a.localeCompare(b));
-            return [...head, ...tail];
+            return (list || []).slice().sort((a, b) => {
+                const ra = _jurisdictionSortBucket(a);
+                const rb = _jurisdictionSortBucket(b);
+                for (let i = 0; i < ra.length; i++) {
+                    if (ra[i] === rb[i]) continue;
+                    return String(ra[i]).localeCompare(String(rb[i]));
+                }
+                return String(a || '').localeCompare(String(b || ''));
+            });
         }
 
         // Populate audit-tab dropdown only; Sources tab uses an accordion now.
@@ -2149,6 +2373,57 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             });
         }
 
+        function _showSourceReverifyDialog() {
+            return new Promise(resolve => {
+                const modalId = 'lpSourceReverifyModal-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+                const html =
+                    '<div class="modal fade" id="' + modalId + '" tabindex="-1" role="dialog" aria-hidden="true">' +
+                    '<div class="modal-dialog modal-dialog-centered" role="document">' +
+                    '<div class="modal-content">' +
+                    '<div class="modal-header">' +
+                    '<h5 class="modal-title">Verify Source Again?</h5>' +
+                    '<button type="button" class="close" data-dismiss="modal" aria-label="Close">' +
+                    '<span aria-hidden="true">&times;</span></button></div>' +
+                    '<div class="modal-body">' +
+                    '<p class="mb-2">Existing source verification results from today are already available for this source. Verify again?</p>' +
+                    '<p class="mb-0 text-muted" style="font-size:0.9em">Choose <strong>No</strong> to reopen existing results without rerunning.</p>' +
+                    '</div>' +
+                    '<div class="modal-footer">' +
+                    '<button type="button" class="btn btn-secondary" data-role="cancel">Cancel</button>' +
+                    '<button type="button" class="btn btn-outline-primary" data-role="no">No</button>' +
+                    '<button type="button" class="btn btn-primary" data-role="yes">Yes</button>' +
+                    '</div></div></div></div>';
+
+                const wrapper = document.createElement('div');
+                wrapper.innerHTML = html;
+                const modalEl = wrapper.firstChild;
+                document.body.appendChild(modalEl);
+
+                let resolved = false;
+                const done = choice => {
+                    if (resolved) return;
+                    resolved = true;
+                    $('#' + modalId).modal('hide');
+                    resolve(choice);
+                };
+
+                modalEl.querySelector('[data-role="cancel"]').addEventListener('click', () => done('cancel'));
+                modalEl.querySelector('[data-role="no"]').addEventListener('click', () => done('no'));
+                modalEl.querySelector('[data-role="yes"]').addEventListener('click', () => done('yes'));
+
+                $('#' + modalId).on('hidden.bs.modal', function() {
+                    if (!resolved) resolve('cancel');
+                    $(this).remove();
+                });
+
+                $('#' + modalId).modal({
+                    backdrop: 'static',
+                    keyboard: false,
+                    show: true
+                });
+            });
+        }
+
         async function _confirmVerifyRun(jKey, mode, sourceIndex = null) {
             if (mode === 'source') {
                 return _showVerificationWarningDialog({
@@ -2255,9 +2530,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                     const estLabel = (estIndex !== null && sources[estIndex] && sources[estIndex].citation) ?
                         (' · source ' + (estIndex + 1) + '/' + sources.length) : '';
-                    const allMsg = '<span class="text-info"><i class="fa fa-spinner fa-spin"></i> ' + phase + ' · ' + _formatElapsed(elapsed) + '</span>';
+                    const allMsg = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> ' + phase + ' · ' + _formatElapsed(elapsed) + '</span>';
                     if (allHeadStatus) allHeadStatus.innerHTML = allMsg + '<span class="text-muted" style="margin-left:4px">' + estLabel + '</span>';
                     if (allPaneStatus) allPaneStatus.innerHTML = allMsg + '<span class="text-muted" style="margin-left:4px">' + estLabel + '</span>';
+
+                    document.querySelectorAll('[id^="verify-source-status-' + safeId + '-"]').forEach(el => {
+                        el.innerHTML = '';
+                    });
+                    if (estIndex !== null) {
+                        const estStatus = document.getElementById('verify-source-status-' + safeId + '-' + estIndex);
+                        if (estStatus) {
+                            estStatus.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Running…</span>';
+                        }
+                    }
                 }
 
                 // If running a single source, also show concise activity beside that source's button.
@@ -2265,7 +2550,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     _setSourceActiveFrame(jKey, sourceIndex);
                     const srcStatus = document.getElementById('verify-source-status-' + safeId + '-' + sourceIndex);
                     if (srcStatus) {
-                        srcStatus.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin"></i> ' +
+                        srcStatus.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> ' +
                             phase + ' · ' + _formatElapsed(elapsed) + '</span>';
                     }
                 }
@@ -2277,6 +2562,33 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         function _isCheckRunning(jKey) {
             return !!(_srcAccordionState[jKey] && _srcAccordionState[jKey].checkRunning);
+        }
+
+        function _isSameDayIso(dateText) {
+            const text = String(dateText || '').trim();
+            if (text === '') return false;
+            const dt = new Date(text);
+            if (Number.isNaN(dt.getTime())) return false;
+            const now = new Date();
+            return dt.getFullYear() === now.getFullYear() &&
+                dt.getMonth() === now.getMonth() &&
+                dt.getDate() === now.getDate();
+        }
+
+        function _hasFreshSourceScopedResults(jKey, sourceIndex) {
+            const state = _srcAccordionState[jKey] || {};
+            const run = state.checkRun || null;
+            if (!run || String(run.status || '') !== 'completed') return false;
+
+            const records = Array.isArray(run.records) ? run.records : [];
+            if (records.length === 0) return false;
+
+            const scoped = records.filter(r => Number.isInteger(r && r.source_index) && r.source_index === sourceIndex);
+            if (scoped.length === 0) {
+                return Number.isInteger(run.source_index) && run.source_index === sourceIndex && _isSameDayIso(run.checked_at);
+            }
+
+            return scoped.some(r => _isSameDayIso(r && r.checked_at)) || _isSameDayIso(run.checked_at);
         }
 
         function _isCheckRunningAll(jKey) {
@@ -2302,7 +2614,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const runAll = !!running && mode === 'all';
             const runSource = !!running && mode === 'source';
 
-            const allLabel = runAll ? '<i class="fa fa-spinner fa-spin"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Sources';
+            const allLabel = runAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Sources';
             if (headBtn) {
                 headBtn.disabled = runAll;
                 headBtn.innerHTML = allLabel;
@@ -2316,7 +2628,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const thisSourceRunning = runSource && btnIndex === sourceIndex;
                 const disable = runAll || thisSourceRunning;
                 btn.disabled = disable;
-                btn.innerHTML = disable ? '<i class="fa fa-spinner fa-spin"></i> Running…' : '<i class="fa fa-robot"></i> Verify Source';
+                btn.innerHTML = thisSourceRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify Source';
             });
             _setCheckStatusTicker(jKey, !!running, mode, sourceIndex);
         }
@@ -2415,7 +2727,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const safeId = 'lp-acc-' + j.replace(/[^a-z0-9]/gi, '-');
                 const isOpen = !!(_srcAccordionState[j] && _srcAccordionState[j].open);
                 const isRunningAll = _isCheckRunningAll(j);
-                h += '<div class="lp-accordion-item' + (isOpen ? ' open' : '') +
+                const isNationBoundary = j !== 'global/default' && /\/default$/.test(String(j || ''));
+                h += '<div class="lp-accordion-item' + (isOpen ? ' open' : '') + (isNationBoundary ? ' nation-boundary' : '') +
                     '" id="' + safeId + '" data-jurisdiction="' + escapeHtml(j) + '">' +
                     '<div class="lp-accordion-head" onclick="_toggleJurisdiction(\'' + j + '\')">' +
                     '<div>' +
@@ -2425,13 +2738,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '</div>' +
                     '<div onclick="event.stopPropagation()">' +
                     '<span id="verify-all-status-head-' + safeId + '" style="font-size:0.82em;min-width:260px;text-align:right;display:inline-block;margin-right:6px">' +
-                    (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin"></i> Starting…</span>' : '') +
+                    (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Starting…</span>' : '') +
                     '</span>' +
                     '<button class="btn btn-sm btn-outline-info" ' +
                     'id="verify-all-head-' + safeId + '" ' + (isRunningAll ? 'disabled ' : '') +
                     'title="Run a jurisdiction-wide verification pass for every source under this level. Use this when you want to inspect all source citations at once rather than checking one source manually." ' +
                     'onclick="_runJurisdictionCheck(\'' + j + '\')">' +
-                    (isRunningAll ? '<i class="fa fa-spinner fa-spin"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Sources') + '</button>' +
+                    (isRunningAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Sources') + '</button>' +
                     '</div>' +
                     '</div>' +
                     '<div class="lp-accordion-body" id="' + safeId + '-body">' +
@@ -2528,12 +2841,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             const checkRun = state.checkRun || null;
             const checkedAt = checkRun ? (checkRun.checked_at || '') : '';
+            const checkRunRecords = checkRun && Array.isArray(checkRun.records) ? checkRun.records : [];
+            const hasAnyCheckEvidence = checkRunRecords.length > 0;
+            const checkRunSourceIndex = (checkRun && Number.isInteger(checkRun.source_index)) ? checkRun.source_index : null;
+            const recordsCarrySourceIndex = hasAnyCheckEvidence && checkRunRecords.some(r => Number.isInteger(r && r.source_index));
             const pendingCount = checkRun && Array.isArray(checkRun.records) ?
                 checkRun.records.filter(r => (r.decision || '') === 'deferred').length :
                 0;
             const totalCount = checkRun && Array.isArray(checkRun.records) ? checkRun.records.length : 0;
             const runStatus = checkRun && checkRun.status ? String(checkRun.status) : '';
             const matchedCategory = checkRun && checkRun.category ? String(checkRun.category) : '';
+            const canVerifyAll = sources.length > 0;
+            const verifyAllTitle = canVerifyAll ?
+                'Run a jurisdiction-wide verification pass for every source under this level. Use this when you want to inspect all source citations at once rather than checking one source manually.' :
+                'No sources are configured for this jurisdiction in the selected level. Add a source first.';
 
             h += '<div class="border rounded p-2 mb-2" style="background:#f8f9fb">' +
                 '<div class="d-flex flex-wrap align-items-center justify-content-between" style="gap:8px">' +
@@ -2546,14 +2867,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '</div>' +
                 '<div class="d-flex" style="gap:6px">' +
                 '<span id="verify-all-status-pane-' + safeId + '" style="font-size:0.82em;min-width:260px;text-align:right;display:inline-block;align-self:center">' +
-                (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin"></i> Starting…</span>' : '') +
+                (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Starting…</span>' : '') +
                 '</span>' +
-                '<button class="btn btn-sm btn-outline-info" title="Run a jurisdiction-wide verification pass for every source under this level. Use this when you want to inspect all source citations at once rather than checking one source manually." id="verify-all-' + safeId + '" ' + (isRunningAll ? 'disabled ' : '') + 'onclick="_runJurisdictionCheck(\'' + jKey + '\')">' +
-                (isRunningAll ? '<i class="fa fa-spinner fa-spin"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Sources') + '</button>' +
+                '<button class="btn btn-sm btn-outline-info" title="' + escapeHtml(verifyAllTitle) + '" id="verify-all-' + safeId + '" ' + ((isRunningAll || !canVerifyAll) ? 'disabled ' : '') + 'onclick="_runJurisdictionCheck(\'' + jKey + '\')">' +
+                (isRunningAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Sources') + '</button>' +
                 '<button class="btn btn-sm btn-outline-secondary" title="Show the current review results panel for this jurisdiction, including pending, accepted, rejected, and auto-applicable records." onclick="_toggleCheckPanel(\'' + jKey + '\')">' +
                 '<i class="fa fa-list"></i> View Results</button>' +
                 '</div></div>' +
-                '<div id="verify-status-' + safeId + '" style="font-size:0.85em;margin-top:4px">' + (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin"></i> Verification in progress…</span>' : '') + '</div>' +
+                '<div id="verify-status-' + safeId + '" style="font-size:0.85em;margin-top:4px">' + (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Verification in progress…</span>' : '') + '</div>' +
                 '<div id="check-panel-host-' + safeId + '" style="margin-top:8px"></div>' +
                 '</div>';
 
@@ -2569,18 +2890,55 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             sources.forEach((s, i) => {
                 const st = staleness(s.last_verified);
+                const hasVerifiedDate = !!String(s.last_verified || '').trim();
+                const sourceTopicKeys = Array.isArray(s.topic_keys) ? s.topic_keys.filter(Boolean) : [];
+                const sourcePanelOpen = state.activeSourcePanel === i;
+                const sourceHasCheckEvidence = (() => {
+                    if (!hasAnyCheckEvidence) return false;
+
+                    if (recordsCarrySourceIndex) {
+                        return checkRunRecords.some(r => Number.isInteger(r && r.source_index) && r.source_index === i);
+                    }
+
+                    if (Number.isInteger(checkRunSourceIndex)) {
+                        return checkRunSourceIndex === i;
+                    }
+
+                    return true;
+                })();
+
+                let stateKey = st || 'not-verified';
+                if (stateKey === 'verified' && hasVerifiedDate && !sourceHasCheckEvidence) {
+                    stateKey = 'timestamp-only';
+                }
                 const formId = 'src-' + safeId + '-' + i;
                 const thisSourceRunning = isRunning && runMode === 'source' && runSourceIndex === i;
                 const sessionVerified = !!((state.sessionVerifiedSources || {})[String(i)]);
+                const sessionVerifyMode = _sessionVerifiedSourceMode(jKey, i);
+                const verifyModeLabel = sessionVerifyMode === 'ai' ? 'Verified by AI' : 'Verified manually';
+                const verificationStateLabel = stateKey === 'overdue' ? 'Overdue' :
+                    (stateKey === 'stale' ? 'Stale' :
+                        (stateKey === 'verified' ? 'Verified current' :
+                            (stateKey === 'timestamp-only' ? 'Timestamp only (no check result yet)' : 'Not verified yet')));
+                const verificationStateBadge = '<span class="lp-source-status-badge ' + stateKey + '">' +
+                    escapeHtml(verificationStateLabel) +
+                    '</span>';
+                const provenanceBadge = sessionVerified ?
+                    '<span class="lp-source-provenance ' + (sessionVerifyMode === 'ai' ? 'ai' : 'manual') + '">' +
+                    escapeHtml(verifyModeLabel) +
+                    '</span>' :
+                    '';
                 const disableSourceButton = isRunningAll || thisSourceRunning || sessionVerified;
                 const verifySourceLabel = sessionVerified ? 'Verified' : 'Mark as Verified';
                 const verifySourceTitle = sessionVerified ?
                     'This source has already been marked verified in this session. Edit the source to re-enable manual verification.' :
                     'Mark this source as manually verified for this session without running AI verification. Use this after you personally review the source.';
-                h += '<div id="source-card-' + safeId + '-' + i + '" class="lp-source-card ' + st + '">' +
+                h += '<div id="source-card-' + safeId + '-' + i + '" class="lp-source-card ' + stateKey + (sourcePanelOpen ? ' source-open' : '') + '">' +
                     '<div class="d-flex align-items-center justify-content-between mb-1" style="gap:8px">' +
+                    '<div class="d-flex align-items-center lp-source-toggle" style="gap:8px;flex:1;cursor:pointer" title="Show or hide this source\'s verification results." onclick="_toggleSourceResults(\'' + jKey + '\',' + i + ', true)">' +
+                    '<i class="fa source-caret fa-caret-right"></i>' +
                     '<strong>' + escapeHtml(s.citation) + '</strong>' +
-                    '<button type="button" class="btn btn-sm btn-link p-0" title="Show or hide the verification results associated with this source without leaving the current jurisdiction." onclick="_toggleSourceResults(\'' + jKey + '\',' + i + ', true)">Show/Hide</button>' +
+                    '</div>' +
                     '</div>' +
                     '<div id="' + formId + '-view">' +
                     '<div class="d-flex justify-content-between align-items-start">' +
@@ -2591,14 +2949,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 h += '<div class="meta">verified: ' + fmtDate(s.last_verified) +
                     ' &middot; last change-check: ' + fmtDate(s.last_change_check);
                 if (s.notes) h += ' &middot; ' + escapeHtml(s.notes);
-                h += '</div></div>' +
+                if (sourceTopicKeys.length) h += ' &middot; Expected topics: ' + sourceTopicKeys.map(t => '<code>' + escapeHtml(t) + '</code>').join(', ');
+                h += verificationStateBadge + provenanceBadge + '</div></div>' +
                     '<div class="ml-2 d-flex align-items-center flex-wrap" style="gap:6px">' +
                     '<span id="verify-source-status-' + safeId + '-' + i + '" style="font-size:0.82em;min-width:260px;text-align:right">' +
-                    (thisSourceRunning ? '<span class="text-info"><i class="fa fa-spinner fa-spin"></i> Starting…</span>' : '') +
+                    (thisSourceRunning ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Starting…</span>' : '') +
                     '</span>' +
                     '<button class="btn btn-sm btn-outline-info" data-verify-source-j="' + safeId + '" data-verify-source-i="' + i + '" ' + (disableSourceButton ? 'disabled ' : '') + 'title="Run AI verification for only this source. It checks authority, compares current insert text, and generates suggested updates if needed." ' +
                     'onclick="_runSourceCheck(\'' + jKey + '\',' + i + ')">' +
-                    (disableSourceButton ? '<i class="fa fa-spinner fa-spin"></i> Running…' : '<i class="fa fa-robot"></i> Verify Source') + '</button>' +
+                    (thisSourceRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify Source') + '</button>' +
                     '<button class="btn btn-sm btn-outline-success" ' + (sessionVerified ? 'disabled ' : '') + 'title="' + verifySourceTitle + '" ' +
                     'onclick="_srcMarkVerified(\'' + jKey + '\',' + i + ')"><i class="fa fa-check"></i> ' + verifySourceLabel + '</button>' +
                     '<button class="btn btn-sm btn-outline-primary" title="Edit this source citation, URL, or notes. Saving changes will re-enable manual verification for this source in the current session." ' +
@@ -2666,13 +3025,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         function staleness(s) {
-            if (!s) return 'overdue';
+            if (!s) return '';
             const d = new Date(s);
-            if (isNaN(d)) return 'overdue';
+            if (isNaN(d)) return '';
             const days = (Date.now() - d) / 86400000;
             if (days > 365) return 'overdue';
             if (days > 180) return 'stale';
-            return '';
+            return 'verified';
         }
 
         // -- per-source actions -----------------------------------------------------
@@ -2686,16 +3045,32 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return _srcAccordionState[jKey].sessionVerifiedSources;
         }
 
-        function _markSessionVerifiedSources(jKey, indexes = []) {
+        function _getSessionVerifiedSourceModes(jKey) {
+            _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
+            _srcAccordionState[jKey].sessionVerifiedSourceModes = _srcAccordionState[jKey].sessionVerifiedSourceModes || {};
+            return _srcAccordionState[jKey].sessionVerifiedSourceModes;
+        }
+
+        function _markSessionVerifiedSources(jKey, indexes = [], mode = 'manual') {
             const map = _getSessionVerifiedSources(jKey);
+            const modeMap = _getSessionVerifiedSourceModes(jKey);
+            const verifiedMode = mode === 'ai' ? 'ai' : 'manual';
             indexes.forEach(idx => {
                 map[String(idx)] = true;
+                modeMap[String(idx)] = verifiedMode;
             });
+        }
+
+        function _sessionVerifiedSourceMode(jKey, index) {
+            const modeMap = _getSessionVerifiedSourceModes(jKey);
+            return String(modeMap[String(index)] || '').trim();
         }
 
         function _clearSessionVerifiedSource(jKey, index) {
             const map = _getSessionVerifiedSources(jKey);
+            const modeMap = _getSessionVerifiedSourceModes(jKey);
             delete map[String(index)];
+            delete modeMap[String(index)];
         }
 
         function _isRecordSettledForSession(record) {
@@ -2819,6 +3194,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (!confirm('Delete source "' + (s.citation || '(unnamed)') + '"?\nThis cannot be undone.')) return;
             state.sources.splice(i, 1);
             state.sessionVerifiedSources = {};
+            state.sessionVerifiedSourceModes = {};
             await _srcPersist(jKey);
         }
 
@@ -2830,7 +3206,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     layer,
                     source_index: i
                 });
-                _markSessionVerifiedSources(jKey, [i]);
+                _markSessionVerifiedSources(jKey, [i], 'manual');
                 await _loadJurisdictionSources(jKey);
             } catch (e) {
                 alert(_friendlyActionError('source_stamp', e.message));
@@ -2869,7 +3245,25 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             const filterVal = state.checkFilter || '';
             const panelRecords = Array.isArray(state.checkPanelRecords) ? state.checkPanelRecords : run.records;
-            const records = panelRecords.slice(0, 100);
+            const activeSourceIndex = Number.isInteger(state.activeSourcePanel) ? state.activeSourcePanel : null;
+            const canFilterBySource = panelRecords.some(r => Number.isInteger(r && r.source_index));
+            const filteredRecords = (activeSourceIndex !== null && canFilterBySource) ?
+                panelRecords.filter(r => Number.isInteger(r && r.source_index) && r.source_index === activeSourceIndex) :
+                panelRecords;
+            const records = filteredRecords.slice(0, 100);
+            const decisionStats = {
+                deferred: filteredRecords.filter(r => (r.decision || '') === 'deferred').length,
+                accepted: filteredRecords.filter(r => (r.decision || '') === 'accepted').length,
+                accepted_with_edits: filteredRecords.filter(r => (r.decision || '') === 'accepted_with_edits').length,
+                rejected: filteredRecords.filter(r => (r.decision || '') === 'rejected').length,
+            };
+            const autoApplicableCount = filteredRecords.filter(r => {
+                const conf = Number(r.confidence || 0);
+                const prevLen = String(r.previous_text || '').length;
+                const recLen = String(r.recommended_text || '').length;
+                const delta = Math.abs(recLen - prevLen);
+                return conf >= 0.7 && delta <= 2000;
+            }).length;
 
             // Dashboard summary with statistics
             let h = '<div class="border rounded p-2 mb-2" style="background:#f9f9f9;font-size:0.85em">' +
@@ -2877,8 +3271,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<div class="mb-2">' +
                 '<strong>Matched category:</strong> ' + escapeHtml(String(run.category || 'n/a')) +
                 '</div>' +
+                (activeSourceIndex !== null ? '<div class="mb-2"><strong>Source scope:</strong> ' + escapeHtml(String((state.sources && state.sources[activeSourceIndex] && state.sources[activeSourceIndex].citation) ? state.sources[activeSourceIndex].citation : ('Source #' + (activeSourceIndex + 1)))) + '</div>' : '') +
                 '<div class="d-flex flex-wrap" style="gap:16px">' +
-                '<div><strong>Total:</strong> ' + (run.records ? run.records.length : 0) + '</div>' +
+                '<div><strong>Total:</strong> ' + (records.length || 0) + '</div>' +
                 '<div><strong>Pending:</strong> <span id="stat-deferred-' + safeId + '">—</span></div>' +
                 '<div><strong>Accepted:</strong> <span id="stat-accepted-' + safeId + '">—</span></div>' +
                 '<div><strong>Accepted w/ edits:</strong> <span id="stat-edited-' + safeId + '">—</span></div>' +
@@ -2896,7 +3291,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             // Filter + Batch controls
             h += '<div class="d-flex flex-wrap align-items-center justify-content-between mb-2" style="gap:8px">' +
-                '<div class="text-muted" style="font-size:0.85em">Showing ' + records.length + ' result(s)</div>' +
+                '<div class="text-muted" style="font-size:0.85em">Showing ' + records.length + ' result(s)' + (activeSourceIndex !== null && canFilterBySource ? ' for the selected source' : '') + '</div>' +
                 '<div class="d-flex align-items-center" style="gap:6px">' +
                 '<label class="mb-0" for="check-filter-' + safeId + '" style="font-size:0.85em">Decision:</label>' +
                 '<select id="check-filter-' + safeId + '" class="form-control form-control-sm" style="width:160px" onchange="_setCheckFilter(\'' + jKey + '\', this.value)">' +
@@ -2971,8 +3366,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             h += '</tbody></table></div>';
             panel.innerHTML = h;
 
-            // Load and display statistics
-            _loadAndDisplayCheckStatistics(jKey, safeId);
+            document.getElementById('stat-deferred-' + safeId).textContent = decisionStats.deferred;
+            document.getElementById('stat-accepted-' + safeId).textContent = decisionStats.accepted;
+            document.getElementById('stat-edited-' + safeId).textContent = decisionStats.accepted_with_edits;
+            document.getElementById('stat-rejected-' + safeId).textContent = decisionStats.rejected;
+            document.getElementById('stat-auto-' + safeId).textContent = autoApplicableCount + ' record(s)';
 
             // Wire up select-all checkbox
             const selectAllCb = document.getElementById('check-select-all-' + safeId);
@@ -3006,25 +3404,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const checked = panel.querySelectorAll('.check-row-cb:checked').length;
             panel.querySelectorAll('.check-bulk-btn[data-safeid="' + safeId + '"]').forEach(btn => {
                 btn.disabled = checked === 0;
-            });
-        }
-
-        function _loadAndDisplayCheckStatistics(jKey, safeId) {
-            const layer = document.getElementById('sourcesLayer').value;
-            call('getCheckStatistics', {
-                jurisdiction: jKey,
-                layer
-            }).then(data => {
-                if (!data.statistics) return;
-                const stats = data.statistics;
-                const byDec = stats.by_decision || {};
-                document.getElementById('stat-deferred-' + safeId).textContent = (byDec['deferred'] || 0);
-                document.getElementById('stat-accepted-' + safeId).textContent = (byDec['accepted'] || 0);
-                document.getElementById('stat-edited-' + safeId).textContent = (byDec['accepted_with_edits'] || 0);
-                document.getElementById('stat-rejected-' + safeId).textContent = (byDec['rejected'] || 0);
-                document.getElementById('stat-auto-' + safeId).textContent = (stats.auto_applicable_count || 0) + ' record(s)';
-            }).catch(e => {
-                // Silent fail for stats
             });
         }
 
@@ -3258,6 +3637,21 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             hosts.forEach(h => {
                 h.style.display = 'none';
             });
+            const cards = document.querySelectorAll('[id^="source-card-' + safeId + '-"]');
+            cards.forEach(card => {
+                card.classList.remove('source-open');
+            });
+        }
+
+        function _setSourceCaretState(jKey, sourceIndex, isOpen) {
+            const safeId = _safeId(jKey);
+            const card = document.getElementById('source-card-' + safeId + '-' + sourceIndex);
+            if (!card) return;
+            if (isOpen) {
+                card.classList.add('source-open');
+            } else {
+                card.classList.remove('source-open');
+            }
         }
 
         function _toggleSourceResults(jKey, sourceIndex, scrollToPanel = false) {
@@ -3272,6 +3666,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 host.style.display = 'none';
                 panel.style.display = 'none';
                 state.activeSourcePanel = null;
+                _setSourceCaretState(jKey, sourceIndex, false);
                 return;
             }
 
@@ -3279,7 +3674,30 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             state.activeSourcePanel = sourceIndex;
             host.style.display = 'block';
             panel.style.display = 'block';
+            _setSourceCaretState(jKey, sourceIndex, true);
             _refreshCheckPanel(jKey);
+            if (scrollToPanel) {
+                host.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'nearest'
+                });
+            }
+        }
+
+        function _showSourceResults(jKey, sourceIndex, scrollToPanel = false) {
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            const safeId = _safeId(jKey);
+            const host = document.getElementById('src-' + safeId + '-' + sourceIndex + '-results');
+            const panel = _moveCheckPanelToHost(jKey, sourceIndex);
+            if (!host || !panel) return;
+
+            _hideAllSourceResultHosts(jKey);
+            state.activeSourcePanel = sourceIndex;
+            host.style.display = 'block';
+            panel.style.display = 'block';
+            _setSourceCaretState(jKey, sourceIndex, true);
+            _refreshCheckPanel(jKey);
+
             if (scrollToPanel) {
                 host.scrollIntoView({
                     behavior: 'smooth',
@@ -3365,10 +3783,25 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         async function _runJurisdictionCheck(jKey) {
             if (_isCheckRunning(jKey)) return;
+            if (!_srcAccordionState[jKey] || !Array.isArray(_srcAccordionState[jKey].sources)) {
+                await _loadJurisdictionSources(jKey);
+            }
+            const preState = _srcAccordionState[jKey] || {};
+            const preSources = Array.isArray(preState.sources) ? preState.sources : [];
+            if (preSources.length === 0) {
+                alert('No sources are configured for ' + jKey + ' in this level. Add at least one source before running verification.');
+                return;
+            }
             const proceed = await _confirmVerifyRun(jKey, 'all');
             if (!proceed) return;
             const layer = document.getElementById('sourcesLayer').value;
             const controller = new AbortController();
+            let timedOut = false;
+            const timeoutMs = 600000; // 10 minutes for Verify All
+            const timeoutId = setTimeout(() => {
+                timedOut = true;
+                controller.abort();
+            }, timeoutMs);
             _checkAbortControllers[jKey] = controller;
             _setCheckRunning(jKey, true, 'all', null);
             try {
@@ -3380,20 +3813,32 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }, {
                     signal: controller.signal
                 });
-                await _stampVerifiedDatesAfterRun(jKey, 'all', null);
-                const stateBeforeReload = _srcAccordionState[jKey] || {};
-                const sourceCount = Array.isArray(stateBeforeReload.sources) ? stateBeforeReload.sources.length : 0;
-                _markSessionVerifiedSources(jKey, Array.from({
-                    length: sourceCount
-                }, (_, idx) => idx));
+                const count = (r.record_count || 0);
+                if (count > 0) {
+                    await _stampVerifiedDatesAfterRun(jKey, 'all', null);
+                    const stateBeforeReload = _srcAccordionState[jKey] || {};
+                    const sourceCount = Array.isArray(stateBeforeReload.sources) ? stateBeforeReload.sources.length : 0;
+                    _markSessionVerifiedSources(jKey, Array.from({
+                        length: sourceCount
+                    }, (_, idx) => idx), 'ai');
+                }
                 await _loadJurisdictionSources(jKey);
                 await _loadCheckResults(jKey, true);
-                alert('Verification complete. ' + (r.record_count || 0) + ' suggested update(s) ready for review.');
+                if (count === 0) {
+                    alert('Verification completed but produced 0 suggested updates.\n\nNo sources were auto-marked Verified in this run. Use Mark as Verified only after manual source review.');
+                } else {
+                    alert('Verification complete. ' + count + ' suggested update(s) ready for review.');
+                }
             } catch (e) {
-                if (String(e && e.name || '') !== 'AbortError') {
+                if (String(e && e.name || '') === 'AbortError') {
+                    if (timedOut) {
+                        alert('Verification timed out after 10 minutes. The request was canceled so the UI does not remain stuck. You can retry after narrowing scope (Verify Source) or run again later.');
+                    }
+                } else {
                     alert(_friendlyActionError('check_run', e.message));
                 }
             } finally {
+                clearTimeout(timeoutId);
                 delete _checkAbortControllers[jKey];
                 _setCheckRunning(jKey, false);
             }
@@ -3401,12 +3846,31 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         async function _runSourceCheck(jKey, sourceIndex) {
             if (_isCheckRunning(jKey)) return;
+            if (_hasFreshSourceScopedResults(jKey, sourceIndex)) {
+                const reverifyChoice = await _showSourceReverifyDialog();
+                if (reverifyChoice === 'cancel') {
+                    return;
+                }
+                if (reverifyChoice === 'no') {
+                    _showSourceResults(jKey, sourceIndex, true);
+                    return;
+                }
+            }
             const proceed = await _confirmVerifyRun(jKey, 'source', sourceIndex);
             if (!proceed) return;
             const layer = document.getElementById('sourcesLayer').value;
             _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
+            const priorState = _srcAccordionState[jKey];
+            const priorCheckRun = priorState.checkRun ? JSON.parse(JSON.stringify(priorState.checkRun)) : null;
+            const priorCheckPanelRecords = Array.isArray(priorState.checkPanelRecords) ? JSON.parse(JSON.stringify(priorState.checkPanelRecords)) : null;
             _srcAccordionState[jKey].activeSourcePanel = sourceIndex;
             const controller = new AbortController();
+            let timedOut = false;
+            const timeoutMs = 180000; // 3 minutes for single-source verify
+            const timeoutId = setTimeout(() => {
+                timedOut = true;
+                controller.abort();
+            }, timeoutMs);
             _checkAbortControllers[jKey] = controller;
             _setCheckRunning(jKey, true, 'source', sourceIndex);
             try {
@@ -3417,16 +3881,62 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }, {
                     signal: controller.signal
                 });
-                await _stampVerifiedDatesAfterRun(jKey, 'source', sourceIndex);
-                _markSessionVerifiedSources(jKey, [sourceIndex]);
-                await _loadJurisdictionSources(jKey);
-                await _loadCheckResults(jKey, true);
-                alert('Source verification complete. ' + (r.record_count || 0) + ' suggested update(s) ready for review.');
+                const count = (r.record_count || 0);
+                if (count > 0) {
+                    await _stampVerifiedDatesAfterRun(jKey, 'source', sourceIndex);
+                    _markSessionVerifiedSources(jKey, [sourceIndex], 'ai');
+                }
+                if (count === 0) {
+                    const state = _srcAccordionState[jKey] || {};
+                    let restored = false;
+
+                    const preservedRun = priorCheckRun && Array.isArray(priorCheckRun.records) && priorCheckRun.records.length > 0 ? priorCheckRun : null;
+                    if (preservedRun) {
+                        state.checkRun = preservedRun;
+                        state.checkPanelRecords = priorCheckPanelRecords && priorCheckPanelRecords.length > 0 ? priorCheckPanelRecords : preservedRun.records;
+                        restored = true;
+                    } else {
+                        try {
+                            const existing = await call('getCheckResults', {
+                                jurisdiction: jKey,
+                                layer,
+                                limit: 200
+                            });
+                            if (existing && existing.exists && Array.isArray(existing.records) && existing.records.length > 0) {
+                                state.checkRun = existing;
+                                state.checkPanelRecords = existing.records;
+                                restored = true;
+                            }
+                        } catch (ignore) {
+                            // Fall through to neutral no-records notice.
+                        }
+                    }
+
+                    state.checkFilter = state.checkFilter || '';
+                    state.activeSourcePanel = sourceIndex;
+                    _renderJurisdictionBody(jKey);
+
+                    if (restored) {
+                        _toggleSourceResults(jKey, sourceIndex, true);
+                        alert('Source verification completed with 0 new suggestions. Showing existing synthesized topic/subtopic results for this source where available.');
+                    } else {
+                        alert('Source verification completed with 0 new suggestions.\n\nThis source currently did not map to any topic/subtopic keys under source-scoped verification, and there are no existing synthesized records stored for this source yet.');
+                    }
+                } else {
+                    await _loadJurisdictionSources(jKey);
+                    await _loadCheckResults(jKey, true);
+                    alert('Source verification complete. ' + count + ' suggested update(s) ready for review.');
+                }
             } catch (e) {
-                if (String(e && e.name || '') !== 'AbortError') {
+                if (String(e && e.name || '') === 'AbortError') {
+                    if (timedOut) {
+                        alert('Source verification timed out after 3 minutes. The request was canceled so the UI does not remain stuck. Please retry or use Verify All for a full pass.');
+                    }
+                } else {
                     alert(_friendlyActionError('check_run', e.message));
                 }
             } finally {
+                clearTimeout(timeoutId);
                 delete _checkAbortControllers[jKey];
                 _setCheckRunning(jKey, false);
             }

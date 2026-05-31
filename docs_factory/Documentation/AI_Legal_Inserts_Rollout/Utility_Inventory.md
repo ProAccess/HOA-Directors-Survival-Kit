@@ -17,12 +17,29 @@
   - Coverage planning template by jurisdiction/topic.
 - source_register_template.csv
   - Source provenance register template.
+- apply_priority1_section_level_sources.php
+  - Reusable second-pass utility that upgrades Priority-1 queue rows from chapter-level defaults to section-level source drafts where stable mappings are known.
+  - Current mapped states: FL, TX, NV, CO, AZ, VA, NC, WA, OR, UT.
+  - Command: /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/apply_priority1_section_level_sources.php
+  - Input/output: updates docs_factory/Documentation/AI_Legal_Inserts_Rollout/us_source_research_queue_priority1.csv in place.
+  - Result semantics: writes section-level draft citations/URLs plus explicit human-review note; does not mark legal conclusions as final.
+- import_priority1_queue_to_rules.php
+  - Reusable bridge utility that imports queue-derived source entries into legal package rules.json files so Sources and Sources & Review tabs display source counts per jurisdiction.
+  - Command: /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/import_priority1_queue_to_rules.php
+  - Input/output: reads docs_factory/Documentation/AI_Legal_Inserts_Rollout/us_source_research_queue_priority1.csv and creates/updates docs_factory/gendocs/legal_packages/jurisdictions/{country}/{region}/rules.json.
+  - Result semantics: merges source entries by citation+url, preserves existing rules metadata where present, writes draft-source notes for human legal review.
 - jurisdiction_research_scope.csv
   - Current approved jurisdiction scope (all US + selected CAI countries).
 - ai_research_queue.csv
   - Master jurisdiction-topic research backlog.
 - ai_research_batch_manifest.csv
   - Batch slicing map for staged AI execution.
+- State_Portal_Map_Pilot_2026-05-30.md
+  - 50-state portal pattern map with profiled statuses, blockers, and confidence scoring.
+  - Primary reference for choosing deterministic chapter/section crawl paths by jurisdiction.
+- us_priority1_state_statute_url_pack.md
+  - Priority-1 state source URL pack with continuation-batch feedback for navigation stability.
+  - Companion quick-reference for operator source seeding and jurisdiction onboarding.
 
 ## Ephemeral (Regenerate As Needed)
 - ai_research_batch_*.csv

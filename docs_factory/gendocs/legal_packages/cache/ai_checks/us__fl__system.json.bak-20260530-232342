@@ -1,0 +1,1017 @@
+{
+    "run_id": "run_6578c4ffb0a1d8c4",
+    "checked_at": "2026-05-31T06:02:43+00:00",
+    "jurisdiction": "us/fl",
+    "level": "system",
+    "category": "all",
+    "topic_key": "",
+    "source_index": null,
+    "record_count": 20,
+    "completed_count": 20,
+    "total_count": 18,
+    "status": "completed",
+    "records": [
+        {
+            "record_id": "chk_b25e4f59e6b16179849b",
+            "source_index": 2,
+            "checked_at": "2026-05-31T05:16:50+00:00",
+            "jurisdiction": "us/fl",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "arc/approval_authority",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/arc/approval_authority_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.303, 720.306, 718.111, 718.112",
+                    "consulted_at": "2026-05-31T05:16:42+00:00",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.303 | https://www.flsenate.gov/Laws/Statutes/2025/720.306 | https://www.flsenate.gov/Laws/Statutes/2025/718.111 | https://www.flsenate.gov/Laws/Statutes/2025/718.112",
+                    "change_effective_date": "2026-05-30",
+                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review."
+                }
+            ],
+            "previous_text": "In most US states, an association's authority to review exterior modifications derives from its declaration (CC&Rs) or equivalent recorded covenants. The authority typically must be exercised through a written procedure, applied consistently among similarly-situated owners, and judged against standards adopted in advance and made available to members.\n\nMany state common-interest statutes additionally require that architectural review procedures be **fair, reasonable, and in writing**, that decisions be made in good faith and not arbitrarily, and that members have a meaningful opportunity to appeal a denial. Decisions made without an adopted standard, or applied unevenly, are vulnerable to challenge regardless of the technical authority granted by the governing documents.\n",
+            "recommended_text": "In most US states, an association's authority to review exterior modifications derives from its declaration (CC&Rs) or equivalent recorded covenants. The authority typically must be exercised through a written procedure, applied consistently among similarly-situated owners, and judged against standards adopted in advance and made available to members.\n\nMany state common-interest statutes additionally require that architectural review procedures be **fair, reasonable, and in writing**, that decisions be made in good faith and not arbitrarily, and that members have a meaningful opportunity to appeal a denial. Decisions made without an adopted standard, or applied unevenly, are vulnerable to challenge regardless of the technical authority granted by the governing documents.\n\nFlorida illustrates how these principles play out in practice. For homeowners' associations, the governing documents must be recorded, and the association is bound by the procedures and standards its declaration establishes (see Fla. Stat. \u00a7 720.303). Florida law also gives members specific participation rights\u2014such as the right to attend board meetings, to speak on agenda items, and to access official records\u2014that affect how an architectural review committee must operate and document its decisions (see Fla. Stat. \u00a7 720.306). Condominium associations face parallel requirements: the official-records and access rules of Fla. Stat. \u00a7 718.111, together with the meeting, notice, and member-participation provisions of Fla. Stat. \u00a7 718.112, shape how boards and their committees conduct business and create a record that members can review. The practical lesson is the same across both statutory schemes\u2014adopt clear standards in advance, follow your own written procedures, keep good records, and apply your rules evenhandedly. (These Florida provisions reflect statutory text effective May 30, 2026; confirm the current version before relying on it.)",
+            "accepted_text": "In most US states, an association's authority to review exterior modifications derives from its declaration (CC&Rs) or equivalent recorded covenants. The authority typically must be exercised through a written procedure, applied consistently among similarly-situated owners, and judged against standards adopted in advance and made available to members.\n\nMany state common-interest statutes additionally require that architectural review procedures be **fair, reasonable, and in writing**, that decisions be made in good faith and not arbitrarily, and that members have a meaningful opportunity to appeal a denial. Decisions made without an adopted standard, or applied unevenly, are vulnerable to challenge regardless of the technical authority granted by the governing documents.\n\nFlorida illustrates how these principles play out in practice. For homeowners' associations, the governing documents must be recorded, and the association is bound by the procedures and standards its declaration establishes (see Fla. Stat. \u00a7 720.303). Florida law also gives members specific participation rights\u2014such as the right to attend board meetings, to speak on agenda items, and to access official records\u2014that affect how an architectural review committee must operate and document its decisions (see Fla. Stat. \u00a7 720.306). Condominium associations face parallel requirements: the official-records and access rules of Fla. Stat. \u00a7 718.111, together with the meeting, notice, and member-participation provisions of Fla. Stat. \u00a7 718.112, shape how boards and their committees conduct business and create a record that members can review. The practical lesson is the same across both statutory schemes\u2014adopt clear standards in advance, follow your own written procedures, keep good records, and apply your rules evenhandedly. (These Florida provisions reflect statutory text effective May 30, 2026; confirm the current version before relying on it.)",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-31T05:16:50+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_2fec5db8cbaa75828425",
+            "source_index": 1,
+            "checked_at": "2026-05-31T05:17:55+00:00",
+            "jurisdiction": "us/fl",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "arc/approval_authority",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/arc/approval_authority_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.308, 718.116",
+                    "consulted_at": "2026-05-31T05:17:49+00:00",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.308 | https://www.flsenate.gov/Laws/Statutes/2025/718.116",
+                    "change_effective_date": "2026-05-30",
+                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review."
+                }
+            ],
+            "previous_text": "In most US states, an association's authority to review exterior modifications derives from its declaration (CC&Rs) or equivalent recorded covenants. The authority typically must be exercised through a written procedure, applied consistently among similarly-situated owners, and judged against standards adopted in advance and made available to members.\n\nMany state common-interest statutes additionally require that architectural review procedures be **fair, reasonable, and in writing**, that decisions be made in good faith and not arbitrarily, and that members have a meaningful opportunity to appeal a denial. Decisions made without an adopted standard, or applied unevenly, are vulnerable to challenge regardless of the technical authority granted by the governing documents.\n",
+            "recommended_text": "In most US states, an association's authority to review exterior modifications derives from its declaration (CC&Rs) or equivalent recorded covenants. The authority typically must be exercised through a written procedure, applied consistently among similarly-situated owners, and judged against standards adopted in advance and made available to members.\n\nMany state common-interest statutes additionally require that architectural review procedures be **fair, reasonable, and in writing**, that decisions be made in good faith and not arbitrarily, and that members have a meaningful opportunity to appeal a denial. Decisions made without an adopted standard, or applied unevenly, are vulnerable to challenge regardless of the technical authority granted by the governing documents.\n\nThe cited Florida authority addresses assessments and collection rather than architectural review, so it does not directly govern modification approvals. Fla. Stat. \u00a7 720.308 sets the rules for how homeowners' associations levy and collect assessments and fees, and Fla. Stat. \u00a7 718.116 governs assessment liability and lien procedures for condominium associations. Boards in Florida should look to these statutes for guidance on funding and enforcing assessments, and to their own governing documents and any applicable architectural-review provisions for the standards that control exterior modifications.",
+            "accepted_text": "In most US states, an association's authority to review exterior modifications derives from its declaration (CC&Rs) or equivalent recorded covenants. The authority typically must be exercised through a written procedure, applied consistently among similarly-situated owners, and judged against standards adopted in advance and made available to members.\n\nMany state common-interest statutes additionally require that architectural review procedures be **fair, reasonable, and in writing**, that decisions be made in good faith and not arbitrarily, and that members have a meaningful opportunity to appeal a denial. Decisions made without an adopted standard, or applied unevenly, are vulnerable to challenge regardless of the technical authority granted by the governing documents.\n\nThe cited Florida authority addresses assessments and collection rather than architectural review, so it does not directly govern modification approvals. Fla. Stat. \u00a7 720.308 sets the rules for how homeowners' associations levy and collect assessments and fees, and Fla. Stat. \u00a7 718.116 governs assessment liability and lien procedures for condominium associations. Boards in Florida should look to these statutes for guidance on funding and enforcing assessments, and to their own governing documents and any applicable architectural-review provisions for the standards that control exterior modifications.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-31T05:17:55+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_0bb45e4da3ae6093d7ab",
+            "source_index": 0,
+            "checked_at": "2026-05-31T06:02:52+00:00",
+            "jurisdiction": "us/fl",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "fiduciary/standard_of_care",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/fiduciary/standard_of_care_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
+                    "consulted_at": "2026-05-31T06:02:43+00:00",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
+                    "change_effective_date": "2026-05-30",
+                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review."
+                }
+            ],
+            "previous_text": "As a director, you are a fiduciary and are expected to exercise reasonable care, act in good faith, and serve the interests of the association as a whole.\n\nIn practical terms, this means you should:\n\n- Make informed decisions by reviewing relevant facts and alternatives before voting.\n- Disclose conflicts of interest and recuse when impartiality could reasonably be questioned.\n- Follow governing documents and applicable law consistently, not personal preference.\n- Seek qualified professional advice when a decision involves legal, financial, engineering, reserve, or other technical risk.\n\nWhen significant uncertainty exists, document the board's process and rationale in meeting records and consult qualified counsel in your jurisdiction.\n",
+            "recommended_text": "As a director, you are a fiduciary and are expected to exercise reasonable care, act in good faith, and serve the interests of the association as a whole.\n\nIn practical terms, this means you should:\n\n- Make informed decisions by reviewing relevant facts and alternatives before voting.\n- Disclose conflicts of interest and recuse when impartiality could reasonably be questioned.\n- Follow governing documents and applicable law consistently, not personal preference.\n- Seek qualified professional advice when a decision involves legal, financial, engineering, reserve, or other technical risk.\n\nFlorida law also draws clear boundaries around two areas that often come up at the board table. In homeowners associations, the board's authority over architectural decisions and the construction, alteration, or improvement of parcels and improvements is limited to what the governing documents actually grant (Fla. Stat. \u00a7 720.3035). The board cannot manufacture review authority it was never given, and where the documents do grant that authority, the board must apply the standards in the documents objectively and consistently from one owner to the next.\n\nIn condominiums, owners generally have a right to make approved alterations and additions at their own expense, and material alterations or substantial additions to the common elements require owner approval as set out in the declaration\u2014or, if the declaration is silent, by the percentage of voting interests required by statute (Fla. Stat. \u00a7 718.113). In short, know whether a given decision is yours to make, and follow the approval path your documents and the statute require.\n\nWhen significant uncertainty exists, document the board's process and rationale in meeting records and consult qualified counsel in your jurisdiction.",
+            "accepted_text": "As a director, you are a fiduciary and are expected to exercise reasonable care, act in good faith, and serve the interests of the association as a whole.\n\nIn practical terms, this means you should:\n\n- Make informed decisions by reviewing relevant facts and alternatives before voting.\n- Disclose conflicts of interest and recuse when impartiality could reasonably be questioned.\n- Follow governing documents and applicable law consistently, not personal preference.\n- Seek qualified professional advice when a decision involves legal, financial, engineering, reserve, or other technical risk.\n\nFlorida law also draws clear boundaries around two areas that often come up at the board table. In homeowners associations, the board's authority over architectural decisions and the construction, alteration, or improvement of parcels and improvements is limited to what the governing documents actually grant (Fla. Stat. \u00a7 720.3035). The board cannot manufacture review authority it was never given, and where the documents do grant that authority, the board must apply the standards in the documents objectively and consistently from one owner to the next.\n\nIn condominiums, owners generally have a right to make approved alterations and additions at their own expense, and material alterations or substantial additions to the common elements require owner approval as set out in the declaration\u2014or, if the declaration is silent, by the percentage of voting interests required by statute (Fla. Stat. \u00a7 718.113). In short, know whether a given decision is yours to make, and follow the approval path your documents and the statute require.\n\nWhen significant uncertainty exists, document the board's process and rationale in meeting records and consult qualified counsel in your jurisdiction.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-31T06:02:52+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_b01d73ccdee8916c1481",
+            "source_index": 0,
+            "checked_at": "2026-05-31T06:02:59+00:00",
+            "jurisdiction": "us/fl",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "open_meeting/notice_requirement",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/open_meeting/notice_requirement_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
+                    "consulted_at": "2026-05-31T06:02:52+00:00",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
+                    "change_effective_date": "2026-05-30",
+                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review."
+                }
+            ],
+            "previous_text": "Board meetings should be open to members with reasonable advance notice. Your governing documents and applicable law in your jurisdiction control the required notice period, delivery methods, and agenda-handling requirements.\n\nAt minimum, boards should maintain a consistent process for:\n\n- Providing written notice by approved channels.\n- Giving enough advance time for member awareness and participation.\n- Identifying agenda topics before action is taken.\n\nExecutive-session meetings should be limited to permitted confidential topics under governing documents and applicable law.\n",
+            "recommended_text": "Board meetings should be open to members with reasonable advance notice. Your governing documents and applicable law in your jurisdiction control the required notice period, delivery methods, and agenda-handling requirements.\n\nAt minimum, boards should maintain a consistent process for:\n\n- Providing written notice by approved channels.\n- Giving enough advance time for member awareness and participation.\n- Identifying agenda topics before action is taken.\n\nExecutive-session meetings should be limited to permitted confidential topics under governing documents and applicable law.\n\nThe statutes cited here address related governance topics but do not set the open-meeting and notice rules described above. Florida Statute \u00a7 720.3035 concerns a homeowners association board's authority over architectural and design decisions\u2014essentially limiting the board to powers expressly granted in the governing documents when reviewing exterior changes, additions, or modifications to a parcel. Florida Statute \u00a7 718.113 governs the maintenance, alteration, and improvement of condominium common elements, including rules for material alterations and certain owner-installed items. If your community is a homeowners association or condominium in Florida, review these provisions for their specific subject matter, and consult your declaration, bylaws, and the meeting and notice statutes that actually apply to your association type for the open-meeting requirements above.",
+            "accepted_text": "Board meetings should be open to members with reasonable advance notice. Your governing documents and applicable law in your jurisdiction control the required notice period, delivery methods, and agenda-handling requirements.\n\nAt minimum, boards should maintain a consistent process for:\n\n- Providing written notice by approved channels.\n- Giving enough advance time for member awareness and participation.\n- Identifying agenda topics before action is taken.\n\nExecutive-session meetings should be limited to permitted confidential topics under governing documents and applicable law.\n\nThe statutes cited here address related governance topics but do not set the open-meeting and notice rules described above. Florida Statute \u00a7 720.3035 concerns a homeowners association board's authority over architectural and design decisions\u2014essentially limiting the board to powers expressly granted in the governing documents when reviewing exterior changes, additions, or modifications to a parcel. Florida Statute \u00a7 718.113 governs the maintenance, alteration, and improvement of condominium common elements, including rules for material alterations and certain owner-installed items. If your community is a homeowners association or condominium in Florida, review these provisions for their specific subject matter, and consult your declaration, bylaws, and the meeting and notice statutes that actually apply to your association type for the open-meeting requirements above.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-31T06:02:59+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_c2d40871c9248d9ac135",
+            "source_index": 0,
+            "checked_at": "2026-05-31T06:03:06+00:00",
+            "jurisdiction": "us/fl",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "open_meeting/executive_session",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/open_meeting/executive_session_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
+                    "consulted_at": "2026-05-31T06:02:52+00:00",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
+                    "change_effective_date": "2026-05-30",
+                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review."
+                }
+            ],
+            "previous_text": "Executive session should be limited to topics typically protected from open-session discussion, such as litigation strategy, privileged legal advice, personnel matters, member discipline, contract negotiations, and delinquency/payment-plan discussions. The board should avoid deciding ordinary governance matters in executive session and should record executive-session actions in a manner consistent with governing documents and applicable law.",
+            "recommended_text": "Executive session should be limited to topics typically protected from open-session discussion, such as litigation strategy, privileged legal advice, personnel matters, member discipline, contract negotiations, and delinquency/payment-plan discussions. The board should avoid deciding ordinary governance matters in executive session and should record executive-session actions in a manner consistent with governing documents and applicable law.\n\nKeep in mind that the cited Florida statutes address related but distinct subjects: Fla. Stat. \u00a7 720.3035 sets out the scope of an association's authority over the architectural review and exterior modification of parcels and improvements, while Fla. Stat. \u00a7 718.113 governs the maintenance, alterations, and improvements of condominium common elements and association property. Neither statute defines the permissible topics for executive (closed) session, so the list above reflects best practice rather than a direct statutory mandate. Boards should consult their governing documents and the open-meeting and recordkeeping provisions that actually apply to their community type before closing a meeting or limiting member access to minutes.",
+            "accepted_text": "Executive session should be limited to topics typically protected from open-session discussion, such as litigation strategy, privileged legal advice, personnel matters, member discipline, contract negotiations, and delinquency/payment-plan discussions. The board should avoid deciding ordinary governance matters in executive session and should record executive-session actions in a manner consistent with governing documents and applicable law.\n\nKeep in mind that the cited Florida statutes address related but distinct subjects: Fla. Stat. \u00a7 720.3035 sets out the scope of an association's authority over the architectural review and exterior modification of parcels and improvements, while Fla. Stat. \u00a7 718.113 governs the maintenance, alterations, and improvements of condominium common elements and association property. Neither statute defines the permissible topics for executive (closed) session, so the list above reflects best practice rather than a direct statutory mandate. Boards should consult their governing documents and the open-meeting and recordkeeping provisions that actually apply to their community type before closing a meeting or limiting member access to minutes.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-31T06:03:06+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_5969a4c47204b7f527d2",
+            "source_index": 0,
+            "checked_at": "2026-05-31T06:03:12+00:00",
+            "jurisdiction": "us/fl",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "open_meeting/minutes_requirement",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/open_meeting/minutes_requirement_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
+                    "consulted_at": "2026-05-31T06:02:52+00:00",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
+                    "change_effective_date": "2026-05-30",
+                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review."
+                }
+            ],
+            "previous_text": "Open-meeting minutes should capture the agenda items considered, motions made, vote outcomes, and adopted actions with enough clarity for members to understand decisions. Minutes should be prepared promptly, approved per board process, and made available to members within the timelines required by governing documents and applicable law.",
+            "recommended_text": "Open-meeting minutes should capture the agenda items considered, motions made, vote outcomes, and adopted actions with enough clarity for members to understand decisions. Minutes should be prepared promptly, approved per board process, and made available to members within the timelines required by governing documents and applicable law.\n\nKeep in mind that the authority cited here\u2014Florida Statutes sections 720.3035 and 718.113\u2014addresses architectural and exterior modification controls and material alterations or improvements to common areas, not the content or handling of meeting minutes. Section 720.3035 confirms that a homeowners' association's authority to review and approve plans, specifications, exterior modifications, or other architectural decisions extends only as far as the governing documents specifically authorize, and it requires consistent application of objective standards. Section 718.113 governs maintenance of condominium common elements and the approval thresholds for material alterations or substantial additions. If your goal is to document architectural review or alteration decisions, your minutes should reflect the specific standard applied and the authority relied upon, so members can see that the board acted within the limits these statutes set.",
+            "accepted_text": "Open-meeting minutes should capture the agenda items considered, motions made, vote outcomes, and adopted actions with enough clarity for members to understand decisions. Minutes should be prepared promptly, approved per board process, and made available to members within the timelines required by governing documents and applicable law.\n\nKeep in mind that the authority cited here\u2014Florida Statutes sections 720.3035 and 718.113\u2014addresses architectural and exterior modification controls and material alterations or improvements to common areas, not the content or handling of meeting minutes. Section 720.3035 confirms that a homeowners' association's authority to review and approve plans, specifications, exterior modifications, or other architectural decisions extends only as far as the governing documents specifically authorize, and it requires consistent application of objective standards. Section 718.113 governs maintenance of condominium common elements and the approval thresholds for material alterations or substantial additions. If your goal is to document architectural review or alteration decisions, your minutes should reflect the specific standard applied and the authority relied upon, so members can see that the board acted within the limits these statutes set.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-31T06:03:12+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_2d5d6493e04c88ed1c77",
+            "source_index": 0,
+            "checked_at": "2026-05-31T06:03:15+00:00",
+            "jurisdiction": "us/fl",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "election/timeline",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/election/timeline_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
+                    "consulted_at": "2026-05-31T06:03:12+00:00",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
+                    "change_effective_date": "2026-05-30",
+                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review."
+                }
+            ],
+            "previous_text": "Election administration should follow a written timeline that includes nomination notice, candidate statement deadlines, ballot package distribution, return deadline, open meeting tabulation, and timely publication of certified results.",
+            "recommended_text": "Election administration should follow a written timeline that includes nomination notice, candidate statement deadlines, ballot package distribution, return deadline, open meeting tabulation, and timely publication of certified results. Keep this schedule consistent with your governing documents and any applicable statutory notice and meeting requirements for your community type.",
+            "accepted_text": "Election administration should follow a written timeline that includes nomination notice, candidate statement deadlines, ballot package distribution, return deadline, open meeting tabulation, and timely publication of certified results. Keep this schedule consistent with your governing documents and any applicable statutory notice and meeting requirements for your community type.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-31T06:03:15+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_287c5c07dbb20b6de3b6",
+            "source_index": 0,
+            "checked_at": "2026-05-31T06:03:23+00:00",
+            "jurisdiction": "us/fl",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "election/ballot_requirements",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/election/ballot_requirements_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
+                    "consulted_at": "2026-05-31T06:03:12+00:00",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
+                    "change_effective_date": "2026-05-30",
+                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review."
+                }
+            ],
+            "previous_text": "Election ballots should be distributed and returned using a process that protects ballot secrecy, verifies voter eligibility, and preserves a clear chain of custody through tabulation and retention periods required by governing documents and applicable law.",
+            "recommended_text": "Election ballots should be distributed and returned using a process that protects ballot secrecy, verifies voter eligibility, and preserves a clear chain of custody through tabulation and the retention periods required by your governing documents and applicable law. Build that process around two practical steps: a sealed inner ballot envelope that keeps the vote anonymous, and an outer envelope the voter signs so the association can confirm the voter is eligible before the inner envelope is ever opened. Keep the signed outer envelopes, the ballots, and any related records as official records so members can later verify the count.\n\nWorth noting: the Florida statutes that most directly govern association elections and authority address voting and architectural decisions rather than the mechanics of ballot envelopes and chain of custody, so treat the citations to Fla. Stat. \u00a7\u00a7 720.3035 and 718.113 as background context on board powers rather than as the source of these balloting procedures. Section 718.113, for example, concerns maintenance and alterations of condominium common elements, not election ballot handling. When you adopt ballot procedures, anchor them in your bylaws and any election rules your community has properly adopted, and confirm the specific statutory provisions that apply to your association type before relying on them.",
+            "accepted_text": "Election ballots should be distributed and returned using a process that protects ballot secrecy, verifies voter eligibility, and preserves a clear chain of custody through tabulation and the retention periods required by your governing documents and applicable law. Build that process around two practical steps: a sealed inner ballot envelope that keeps the vote anonymous, and an outer envelope the voter signs so the association can confirm the voter is eligible before the inner envelope is ever opened. Keep the signed outer envelopes, the ballots, and any related records as official records so members can later verify the count.\n\nWorth noting: the Florida statutes that most directly govern association elections and authority address voting and architectural decisions rather than the mechanics of ballot envelopes and chain of custody, so treat the citations to Fla. Stat. \u00a7\u00a7 720.3035 and 718.113 as background context on board powers rather than as the source of these balloting procedures. Section 718.113, for example, concerns maintenance and alterations of condominium common elements, not election ballot handling. When you adopt ballot procedures, anchor them in your bylaws and any election rules your community has properly adopted, and confirm the specific statutory provisions that apply to your association type before relying on them.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-31T06:03:23+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_fe32eeac9ae661971ff0",
+            "source_index": 0,
+            "checked_at": "2026-05-31T06:03:26+00:00",
+            "jurisdiction": "us/fl",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "election/inspector",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/election/inspector_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
+                    "consulted_at": "2026-05-31T06:03:12+00:00",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
+                    "change_effective_date": "2026-05-30",
+                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review."
+                }
+            ],
+            "previous_text": "The election inspector should be independent, neutral, and responsible for receiving ballots, confirming eligibility, supervising tabulation in an open setting, certifying results, and preserving election materials for the legally required challenge period.",
+            "recommended_text": "The election inspector should be independent, neutral, and responsible for receiving ballots, confirming voter eligibility, supervising tabulation in an open setting where any member may observe, certifying the results, and preserving the ballots and related election materials for the required retention period so members can review them if a result is challenged.",
+            "accepted_text": "The election inspector should be independent, neutral, and responsible for receiving ballots, confirming voter eligibility, supervising tabulation in an open setting where any member may observe, certifying the results, and preserving the ballots and related election materials for the required retention period so members can review them if a result is challenged.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-31T06:03:26+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_5df04947c1da9e0e7a9b",
+            "source_index": 0,
+            "checked_at": "2026-05-31T06:03:35+00:00",
+            "jurisdiction": "us/fl",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "election/quorum",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/election/quorum_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
+                    "consulted_at": "2026-05-31T06:03:12+00:00",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
+                    "change_effective_date": "2026-05-30",
+                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review."
+                }
+            ],
+            "previous_text": "Board and member votes are valid only when quorum requirements in {docs_abbrev} and Bylaws are satisfied. If quorum is not present, the meeting may proceed for discussion but binding action should be deferred until quorum is restored or a properly noticed follow-up meeting is held, as permitted by governing documents and applicable law.",
+            "recommended_text": "Board and member votes are valid only when the quorum requirements in your governing documents and Bylaws are satisfied. If a quorum is not present, the meeting may proceed for discussion, but binding action should wait until a quorum is restored or a properly noticed follow-up meeting is held, as permitted by your governing documents and applicable law.\n\nWhen the association does take action, keep in mind that Florida law limits the board's authority in important ways. For example, decisions about modifications to a parcel or to the exterior of buildings and improvements\u2014such as approving owner alterations or changing the appearance of common elements\u2014must follow the standards and procedures in your declaration and Florida law, rather than being decided on an ad hoc basis. Under Fla. Stat. \u00a7 720.3035, an association's architectural review authority is generally limited to the powers expressly described in the declaration or other published rules and guidelines, so the board cannot enforce requirements it has not properly adopted and shared with owners. (Condominium associations face comparable limits on material alterations and improvements under Fla. Stat. \u00a7 718.113.)\n\nAs a best practice, before voting on any matter touching architectural standards or exterior changes, confirm that the action falls within the authority your governing documents actually grant and that any guidelines being applied have been adopted and made available to members.",
+            "accepted_text": "Board and member votes are valid only when the quorum requirements in your governing documents and Bylaws are satisfied. If a quorum is not present, the meeting may proceed for discussion, but binding action should wait until a quorum is restored or a properly noticed follow-up meeting is held, as permitted by your governing documents and applicable law.\n\nWhen the association does take action, keep in mind that Florida law limits the board's authority in important ways. For example, decisions about modifications to a parcel or to the exterior of buildings and improvements\u2014such as approving owner alterations or changing the appearance of common elements\u2014must follow the standards and procedures in your declaration and Florida law, rather than being decided on an ad hoc basis. Under Fla. Stat. \u00a7 720.3035, an association's architectural review authority is generally limited to the powers expressly described in the declaration or other published rules and guidelines, so the board cannot enforce requirements it has not properly adopted and shared with owners. (Condominium associations face comparable limits on material alterations and improvements under Fla. Stat. \u00a7 718.113.)\n\nAs a best practice, before voting on any matter touching architectural standards or exterior changes, confirm that the action falls within the authority your governing documents actually grant and that any guidelines being applied have been adopted and made available to members.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-31T06:03:35+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_7abb65bd946b85c70481",
+            "source_index": 0,
+            "checked_at": "2026-05-31T06:03:40+00:00",
+            "jurisdiction": "us/fl",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "election/candidate_eligibility",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/election/candidate_eligibility_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
+                    "consulted_at": "2026-05-31T06:03:12+00:00",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
+                    "change_effective_date": "2026-05-30",
+                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review."
+                }
+            ],
+            "previous_text": "Candidate eligibility standards should be objective, published in advance, and applied uniformly to all nominees, with any disqualification decision documented under the association's election rules and governing documents.",
+            "recommended_text": "Candidate eligibility standards should be objective, published in advance, and applied uniformly to all nominees, with any disqualification decision documented under the association's election rules and governing documents. Keep in mind that Florida law limits how far an association can go in restricting who may serve. The board's authority over architectural and structural matters, for example, is defined by statute rather than left to unfettered discretion (see Fla. Stat. \u00a7 718.113), and an association's broader powers to adopt and enforce standards are similarly bounded by the governing documents and the limits set out in Fla. Stat. \u00a7 720.3035. As a best practice, confirm that any eligibility requirement you adopt is actually authorized by your governing documents and consistent with these statutes before you apply it to disqualify a candidate.",
+            "accepted_text": "Candidate eligibility standards should be objective, published in advance, and applied uniformly to all nominees, with any disqualification decision documented under the association's election rules and governing documents. Keep in mind that Florida law limits how far an association can go in restricting who may serve. The board's authority over architectural and structural matters, for example, is defined by statute rather than left to unfettered discretion (see Fla. Stat. \u00a7 718.113), and an association's broader powers to adopt and enforce standards are similarly bounded by the governing documents and the limits set out in Fla. Stat. \u00a7 720.3035. As a best practice, confirm that any eligibility requirement you adopt is actually authorized by your governing documents and consistent with these statutes before you apply it to disqualify a candidate.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-31T06:03:40+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_46d7604ed9d795e2334e",
+            "source_index": 0,
+            "checked_at": "2026-05-31T06:03:47+00:00",
+            "jurisdiction": "us/fl",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "reserve/funding_standard",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/reserve/funding_standard_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
+                    "consulted_at": "2026-05-31T06:03:40+00:00",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
+                    "change_effective_date": "2026-05-30",
+                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review."
+                }
+            ],
+            "previous_text": "Reserve contributions should be set to keep long-term replacement obligations on a defensible funding path and to reduce reliance on deferred maintenance or special assessments. Reducing reserves for short-term political convenience increases future financial and legal risk; funding decisions should be tied to reserve-study assumptions and documented in board records.",
+            "recommended_text": "Reserve contributions should be set to keep long-term replacement obligations on a defensible funding path and to reduce reliance on deferred maintenance or special assessments. Reducing reserves for short-term convenience increases future financial and legal risk, so funding decisions should be tied to reserve-study assumptions and documented in board records.\n\nKeep in mind that Florida law limits how far a board can go on its own. Under Fla. Stat. \u00a7 720.3035, a community association's architectural and exterior modification authority must stay within the powers granted by the governing documents, and a board cannot reach beyond what those documents and the statute allow. Separately, Fla. Stat. \u00a7 718.113 governs maintenance of common elements in condominiums, including material alterations and the use of reserve and operating funds, and it restricts the board's discretion to redirect those funds without proper authorization. As a practical matter, that means reserve and funding decisions are not purely a matter of board preference; they must align with both your governing documents and the applicable statute. When in doubt about how these provisions apply to a specific funding choice, confirm the requirements with association counsel before acting.",
+            "accepted_text": "Reserve contributions should be set to keep long-term replacement obligations on a defensible funding path and to reduce reliance on deferred maintenance or special assessments. Reducing reserves for short-term convenience increases future financial and legal risk, so funding decisions should be tied to reserve-study assumptions and documented in board records.\n\nKeep in mind that Florida law limits how far a board can go on its own. Under Fla. Stat. \u00a7 720.3035, a community association's architectural and exterior modification authority must stay within the powers granted by the governing documents, and a board cannot reach beyond what those documents and the statute allow. Separately, Fla. Stat. \u00a7 718.113 governs maintenance of common elements in condominiums, including material alterations and the use of reserve and operating funds, and it restricts the board's discretion to redirect those funds without proper authorization. As a practical matter, that means reserve and funding decisions are not purely a matter of board preference; they must align with both your governing documents and the applicable statute. When in doubt about how these provisions apply to a specific funding choice, confirm the requirements with association counsel before acting.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-31T06:03:47+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_99c71cc51383f674a60c",
+            "source_index": 0,
+            "checked_at": "2026-05-31T06:03:53+00:00",
+            "jurisdiction": "us/fl",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "assessments/regular_assessment_procedures",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/assessments/regular_assessment_procedures_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
+                    "consulted_at": "2026-05-31T06:03:47+00:00",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
+                    "change_effective_date": "2026-05-30",
+                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review."
+                }
+            ],
+            "previous_text": "Regular assessments should be set through the annual budget process using documented operating and reserve needs, then noticed to members in the manner and timeframe required by governing documents and applicable law before the rate takes effect.",
+            "recommended_text": "Regular assessments should be set through the annual budget process using documented operating and reserve needs, then noticed to members in the manner and timeframe required by governing documents and applicable law before the rate takes effect. Keep in mind that an association's authority over assessments, architectural decisions, and similar matters is bounded by its governing documents. In Florida, for example, statute confirms that an association may only enforce architectural and design standards that are expressly authorized by, and consistent with, the recorded declaration and other governing documents (Fla. Stat. \u00a7 720.3035), and it limits the ability to bar certain owner improvements\u2014such as hurricane protection that meets applicable building codes\u2014even where the board would otherwise have approval authority (Fla. Stat. \u00a7 718.113). Build your assessment and budget practices on the powers your documents actually grant, not on assumptions about what the board can require.",
+            "accepted_text": "Regular assessments should be set through the annual budget process using documented operating and reserve needs, then noticed to members in the manner and timeframe required by governing documents and applicable law before the rate takes effect. Keep in mind that an association's authority over assessments, architectural decisions, and similar matters is bounded by its governing documents. In Florida, for example, statute confirms that an association may only enforce architectural and design standards that are expressly authorized by, and consistent with, the recorded declaration and other governing documents (Fla. Stat. \u00a7 720.3035), and it limits the ability to bar certain owner improvements\u2014such as hurricane protection that meets applicable building codes\u2014even where the board would otherwise have approval authority (Fla. Stat. \u00a7 718.113). Build your assessment and budget practices on the powers your documents actually grant, not on assumptions about what the board can require.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-31T06:03:53+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_017291cbd1f9a5671693",
+            "source_index": 0,
+            "checked_at": "2026-05-31T06:03:58+00:00",
+            "jurisdiction": "us/fl",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "assessments/special_assessment_procedures",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/assessments/special_assessment_procedures_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
+                    "consulted_at": "2026-05-31T06:03:47+00:00",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
+                    "change_effective_date": "2026-05-30",
+                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review."
+                }
+            ],
+            "previous_text": "Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, amount calculation basis, legal authority, required notices, and member approval where governing documents or applicable law require a vote.",
+            "recommended_text": "Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, the basis for calculating the amount, the legal authority supporting the assessment, the required notices to members, and member approval where your governing documents or applicable law require a vote. Tie each assessment to a specific, identified need\u2014for example, replacing a failed roof or funding a court-ordered repair. Keep in mind that your board's authority to levy assessments and approve material alterations or improvements is not unlimited: in Florida, statutes such as Fla. Stat. \u00a7 720.3035 (homeowners' associations) and Fla. Stat. \u00a7 718.113 (condominiums) place limits on what boards can do without specific approval. As a best practice, confirm the scope of your board's authority before levying any special assessment, and document the vote and notice steps you followed.",
+            "accepted_text": "Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, the basis for calculating the amount, the legal authority supporting the assessment, the required notices to members, and member approval where your governing documents or applicable law require a vote. Tie each assessment to a specific, identified need\u2014for example, replacing a failed roof or funding a court-ordered repair. Keep in mind that your board's authority to levy assessments and approve material alterations or improvements is not unlimited: in Florida, statutes such as Fla. Stat. \u00a7 720.3035 (homeowners' associations) and Fla. Stat. \u00a7 718.113 (condominiums) place limits on what boards can do without specific approval. As a best practice, confirm the scope of your board's authority before levying any special assessment, and document the vote and notice steps you followed.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-31T06:03:58+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_11f9b439fa85a7ed02c5",
+            "source_index": 0,
+            "checked_at": "2026-05-31T06:04:08+00:00",
+            "jurisdiction": "us/fl",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "assessments/assessment_increase_rules",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/assessments/assessment_increase_rules_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
+                    "consulted_at": "2026-05-31T06:03:47+00:00",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
+                    "change_effective_date": "2026-05-30",
+                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review."
+                }
+            ],
+            "previous_text": "When regular assessment increases are proposed, the Board should verify threshold limits, required member notices, and any member-approval triggers under governing documents and applicable law, and document that compliance in meeting records before implementation.",
+            "recommended_text": "When the Board proposes a regular assessment increase, it should first confirm the scope of its authority under the governing documents. In Florida, an association's power to set assessments and adopt budgets is limited by the declaration, articles, and bylaws, and a board cannot act beyond the authority those documents grant (see Fla. Stat. \u00a7 720.3035). Before implementation, the Board should verify any dollar or percentage caps on increases, the member notices required, and whether the proposed increase triggers a membership vote or other approval under the governing documents and applicable law. For example, if the declaration caps annual increases at a set percentage without a member vote, the Board must either stay within that cap or secure the required approval. Document this compliance review in the meeting minutes so the record shows the Board confirmed its authority and followed the proper notice and approval steps.",
+            "accepted_text": "When the Board proposes a regular assessment increase, it should first confirm the scope of its authority under the governing documents. In Florida, an association's power to set assessments and adopt budgets is limited by the declaration, articles, and bylaws, and a board cannot act beyond the authority those documents grant (see Fla. Stat. \u00a7 720.3035). Before implementation, the Board should verify any dollar or percentage caps on increases, the member notices required, and whether the proposed increase triggers a membership vote or other approval under the governing documents and applicable law. For example, if the declaration caps annual increases at a set percentage without a member vote, the Board must either stay within that cap or secure the required approval. Document this compliance review in the meeting minutes so the record shows the Board confirmed its authority and followed the proper notice and approval steps.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-31T06:04:08+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_e245dabec21b9300a5b1",
+            "source_index": 0,
+            "checked_at": "2026-05-31T06:04:14+00:00",
+            "jurisdiction": "us/fl",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "rules/amendment_procedures",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/rules/amendment_procedures_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
+                    "consulted_at": "2026-05-31T06:04:08+00:00",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
+                    "change_effective_date": "2026-05-30",
+                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review."
+                }
+            ],
+            "previous_text": "Operating rules should be adopted and amended through a transparent process that includes draft publication, member comment opportunity, board consideration of comments, formal adoption at a properly noticed meeting, and timely publication of the final rule set.",
+            "recommended_text": "Operating rules should be adopted and amended through a transparent process that includes draft publication, member comment opportunity, board consideration of comments, formal adoption at a properly noticed meeting, and timely publication of the final rule set. Keep in mind that an association's authority over architectural changes and the exterior appearance of homes is not unlimited. Under Florida law, a homeowners' association may not enforce architectural or design standards that conflict with the governing documents, and any such standards must be applied consistently and in good faith (Fla. Stat. \u00a7 720.3035). For condominiums, the law similarly protects certain owner improvements\u2014for example, an owner generally may install approved hurricane protection, and the association may not refuse consent for it, though the association may adopt reasonable specifications governing such installations (Fla. Stat. \u00a7 718.113). When drafting or amending rules in these areas, confirm that your proposed standards fall within the scope your governing documents and these statutes actually allow before putting them out for comment.",
+            "accepted_text": "Operating rules should be adopted and amended through a transparent process that includes draft publication, member comment opportunity, board consideration of comments, formal adoption at a properly noticed meeting, and timely publication of the final rule set. Keep in mind that an association's authority over architectural changes and the exterior appearance of homes is not unlimited. Under Florida law, a homeowners' association may not enforce architectural or design standards that conflict with the governing documents, and any such standards must be applied consistently and in good faith (Fla. Stat. \u00a7 720.3035). For condominiums, the law similarly protects certain owner improvements\u2014for example, an owner generally may install approved hurricane protection, and the association may not refuse consent for it, though the association may adopt reasonable specifications governing such installations (Fla. Stat. \u00a7 718.113). When drafting or amending rules in these areas, confirm that your proposed standards fall within the scope your governing documents and these statutes actually allow before putting them out for comment.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-31T06:04:14+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_3b2be77d3526bce2174c",
+            "source_index": 0,
+            "checked_at": "2026-05-31T06:04:22+00:00",
+            "jurisdiction": "us/fl",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "rules/enforcement_consistency",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/rules/enforcement_consistency_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
+                    "consulted_at": "2026-05-31T06:04:08+00:00",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
+                    "change_effective_date": "2026-05-30",
+                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review."
+                }
+            ],
+            "previous_text": "Rules should be enforced uniformly and in good faith. Selective, arbitrary, or capricious enforcement can undermine legal enforceability, increase dispute risk, and expose the association to claims of unfair treatment.",
+            "recommended_text": "Rules should be enforced uniformly and in good faith. Selective, arbitrary, or capricious enforcement can undermine legal enforceability, increase dispute risk, and expose the association to claims of unfair treatment.\n\nKeep in mind that the authority to make and enforce rules has limits, especially when it comes to alterations and improvements. In Florida, statutes set the boundaries for how associations approve, deny, and review changes that owners want to make to their property. For homeowners' associations, Fla. Stat. \u00a7 720.3035 spells out the association's authority over architectural and aesthetic standards\u2014what it can require, the criteria it must apply, and the records it must keep when reviewing an owner's request. For condominiums, Fla. Stat. \u00a7 718.113 governs material alterations and improvements to the common elements and a unit owner's ability to make certain changes, such as installing approved hurricane protection.\n\nThe practical takeaway: tie every approval or denial to a written standard and apply that standard consistently. For example, if your guidelines specify approved fence heights and materials, hold each owner to the same criteria rather than making case-by-case exceptions that are hard to defend. Document the reasons for each decision. Consistent, standards-based decisions are easier to uphold and far less likely to spark a dispute.\n\n(These Florida provisions, as revised, take effect May 30, 2026. Confirm the current statutory language and your governing documents, and consult your association's attorney before applying them to a specific situation.)",
+            "accepted_text": "Rules should be enforced uniformly and in good faith. Selective, arbitrary, or capricious enforcement can undermine legal enforceability, increase dispute risk, and expose the association to claims of unfair treatment.\n\nKeep in mind that the authority to make and enforce rules has limits, especially when it comes to alterations and improvements. In Florida, statutes set the boundaries for how associations approve, deny, and review changes that owners want to make to their property. For homeowners' associations, Fla. Stat. \u00a7 720.3035 spells out the association's authority over architectural and aesthetic standards\u2014what it can require, the criteria it must apply, and the records it must keep when reviewing an owner's request. For condominiums, Fla. Stat. \u00a7 718.113 governs material alterations and improvements to the common elements and a unit owner's ability to make certain changes, such as installing approved hurricane protection.\n\nThe practical takeaway: tie every approval or denial to a written standard and apply that standard consistently. For example, if your guidelines specify approved fence heights and materials, hold each owner to the same criteria rather than making case-by-case exceptions that are hard to defend. Document the reasons for each decision. Consistent, standards-based decisions are easier to uphold and far less likely to spark a dispute.\n\n(These Florida provisions, as revised, take effect May 30, 2026. Confirm the current statutory language and your governing documents, and consult your association's attorney before applying them to a specific situation.)",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-31T06:04:22+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_3b4c5f244568639aa36d",
+            "source_index": 0,
+            "checked_at": "2026-05-31T06:04:31+00:00",
+            "jurisdiction": "us/fl",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "disclosure/annual_disclosure",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/disclosure/annual_disclosure_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
+                    "consulted_at": "2026-05-31T06:04:22+00:00",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
+                    "change_effective_date": "2026-05-30",
+                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review."
+                }
+            ],
+            "previous_text": "Most US state common-interest statutes require an annual disclosure to members covering, at minimum, the operating budget, the reserve study summary, the insurance summary, the assessment-collection and lien policy, and the procedures for dispute resolution. The exact content list, the deadline, and the manner of delivery vary by jurisdiction.\n",
+            "recommended_text": "Most US state common-interest statutes require an annual disclosure to members covering, at minimum, the operating budget, the reserve study summary, the insurance summary, the assessment-collection and lien policy, and the procedures for dispute resolution. The exact content list, the deadline, and the manner of delivery vary by jurisdiction, so always confirm your own state's requirements before relying on a general checklist.\n\nThe cited Florida statutes, however, address narrower topics than this general disclosure rule. Section 720.3035 governs an association's authority over architectural and exterior changes to homes\u2014it confirms that a homeowners association may review and approve alterations only to the extent its declaration or other recorded governing documents clearly authorize that authority, and it limits the association from exceeding the powers spelled out in those documents. Section 718.113, which applies to condominiums rather than homeowners associations, addresses maintenance of the common elements and the rules for owners who want to make material alterations or attach items (such as hurricane shutters or storm-protection products) to their units or the common elements. Neither section is the source of Florida's annual member-disclosure obligations, so do not cite them for that purpose; look instead to the financial-reporting and budget provisions elsewhere in Chapters 718 and 720.",
+            "accepted_text": "Most US state common-interest statutes require an annual disclosure to members covering, at minimum, the operating budget, the reserve study summary, the insurance summary, the assessment-collection and lien policy, and the procedures for dispute resolution. The exact content list, the deadline, and the manner of delivery vary by jurisdiction, so always confirm your own state's requirements before relying on a general checklist.\n\nThe cited Florida statutes, however, address narrower topics than this general disclosure rule. Section 720.3035 governs an association's authority over architectural and exterior changes to homes\u2014it confirms that a homeowners association may review and approve alterations only to the extent its declaration or other recorded governing documents clearly authorize that authority, and it limits the association from exceeding the powers spelled out in those documents. Section 718.113, which applies to condominiums rather than homeowners associations, addresses maintenance of the common elements and the rules for owners who want to make material alterations or attach items (such as hurricane shutters or storm-protection products) to their units or the common elements. Neither section is the source of Florida's annual member-disclosure obligations, so do not cite them for that purpose; look instead to the financial-reporting and budget provisions elsewhere in Chapters 718 and 720.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-31T06:04:31+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_73be8e2ed32be5151ef1",
+            "source_index": 0,
+            "checked_at": "2026-05-31T06:04:41+00:00",
+            "jurisdiction": "us/fl",
+            "level": "system",
+            "entity": {
+                "type": "section",
+                "topic_key": "disclosure/annual_disclosure",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/disclosure/annual_disclosure_full.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
+                    "consulted_at": "2026-05-31T06:04:22+00:00",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
+                    "change_effective_date": "2026-05-30",
+                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review."
+                }
+            ],
+            "previous_text": "Most US state common-interest statutes require associations to provide members with one or more annual disclosures. Although the contents vary, the typical package includes:\n\n- **Operating budget** for the upcoming fiscal year, with comparison to the prior year;\n- **Reserve study summary** or equivalent, showing reserve balances, contributions, and projected funding adequacy;\n- **Insurance summary**, identifying the carriers, coverage limits, deductibles, and any material gaps;\n- **Assessment and collection policy**, including the schedule of fines and the procedure for late payments and liens;\n- **Dispute resolution procedures** (internal dispute resolution and any pre-litigation alternative dispute resolution requirements);\n- **Notice and electronic-delivery preferences** that members may elect.\n\nMember-record inspection rights are typically separate from the annual disclosure: members may, on request and within statutory timeframes, inspect or obtain copies of specified records, subject to reasonable redaction. Personal information about other members, attorney-client privileged material, and certain personnel matters are typically excluded from the inspection right.\n\nBecause deadlines, delivery methods, and the precise content list vary substantially by state, associations should confirm the current requirements with counsel and document each annual disclosure in the association's records.\n",
+            "recommended_text": "Most US state common-interest statutes require associations to provide members with one or more annual disclosures. Although the contents vary, the typical package includes:\n\n- **Operating budget** for the upcoming fiscal year, with comparison to the prior year;\n- **Reserve study summary** or equivalent, showing reserve balances, contributions, and projected funding adequacy;\n- **Insurance summary**, identifying the carriers, coverage limits, deductibles, and any material gaps;\n- **Assessment and collection policy**, including the schedule of fines and the procedure for late payments and liens;\n- **Dispute resolution procedures** (internal dispute resolution and any pre-litigation alternative dispute resolution requirements);\n- **Notice and electronic-delivery preferences** that members may elect.\n\nMember-record inspection rights are typically separate from the annual disclosure: members may, on request and within statutory timeframes, inspect or obtain copies of specified records, subject to reasonable redaction. Personal information about other members, attorney-client privileged material, and certain personnel matters are typically excluded from the inspection right.\n\nFlorida illustrates how detailed these rules can get. For homeowners' associations, Fla. Stat. \u00a7 720.3035 spells out the scope\u2014and the limits\u2014of the association's authority to review and approve changes to a parcel owner's plans for construction, additions, or alterations. In plain terms, the association may only enforce architectural and design standards that are actually contained in the governing documents, and where those documents give the board discretion to approve or deny a change, the board cannot use that discretion in an arbitrary, capricious, or selectively enforced way. This is a useful reminder that an association's power over an owner's property is only as broad as the recorded rules that create it.\n\nOn the condominium side, Fla. Stat. \u00a7 718.113 governs the maintenance, alteration, and improvement of the common elements. Among other things, it requires the association to maintain the common elements, allows owners to install certain protections like hurricane shutters and impact-resistant glass subject to board-adopted specifications, and limits when an association can prevent such installations. The statute also restricts material alterations or substantial additions to the common elements without the membership approval percentage stated in the declaration (or, if the declaration is silent, approval of 75 percent of the total voting interests).\n\nBecause deadlines, delivery methods, and the precise content list vary substantially by state\u2014and because provisions like Florida's took effect May 30, 2026\u2014associations should conf",
+            "accepted_text": "Most US state common-interest statutes require associations to provide members with one or more annual disclosures. Although the contents vary, the typical package includes:\n\n- **Operating budget** for the upcoming fiscal year, with comparison to the prior year;\n- **Reserve study summary** or equivalent, showing reserve balances, contributions, and projected funding adequacy;\n- **Insurance summary**, identifying the carriers, coverage limits, deductibles, and any material gaps;\n- **Assessment and collection policy**, including the schedule of fines and the procedure for late payments and liens;\n- **Dispute resolution procedures** (internal dispute resolution and any pre-litigation alternative dispute resolution requirements);\n- **Notice and electronic-delivery preferences** that members may elect.\n\nMember-record inspection rights are typically separate from the annual disclosure: members may, on request and within statutory timeframes, inspect or obtain copies of specified records, subject to reasonable redaction. Personal information about other members, attorney-client privileged material, and certain personnel matters are typically excluded from the inspection right.\n\nFlorida illustrates how detailed these rules can get. For homeowners' associations, Fla. Stat. \u00a7 720.3035 spells out the scope\u2014and the limits\u2014of the association's authority to review and approve changes to a parcel owner's plans for construction, additions, or alterations. In plain terms, the association may only enforce architectural and design standards that are actually contained in the governing documents, and where those documents give the board discretion to approve or deny a change, the board cannot use that discretion in an arbitrary, capricious, or selectively enforced way. This is a useful reminder that an association's power over an owner's property is only as broad as the recorded rules that create it.\n\nOn the condominium side, Fla. Stat. \u00a7 718.113 governs the maintenance, alteration, and improvement of the common elements. Among other things, it requires the association to maintain the common elements, allows owners to install certain protections like hurricane shutters and impact-resistant glass subject to board-adopted specifications, and limits when an association can prevent such installations. The statute also restricts material alterations or substantial additions to the common elements without the membership approval percentage stated in the declaration (or, if the declaration is silent, approval of 75 percent of the total voting interests).\n\nBecause deadlines, delivery methods, and the precise content list vary substantially by state\u2014and because provisions like Florida's took effect May 30, 2026\u2014associations should conf",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-31T06:04:41+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_1cd3dc0fc75c4504d2b5",
+            "source_index": 0,
+            "checked_at": "2026-05-31T06:04:49+00:00",
+            "jurisdiction": "us/fl",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "arc/approval_authority",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/arc/approval_authority_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
+                    "consulted_at": "2026-05-31T06:04:41+00:00",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
+                    "change_effective_date": "2026-05-30",
+                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review."
+                }
+            ],
+            "previous_text": "In most US states, an association's authority to review exterior modifications derives from its declaration (CC&Rs) or equivalent recorded covenants. The authority typically must be exercised through a written procedure, applied consistently among similarly-situated owners, and judged against standards adopted in advance and made available to members.\n\nMany state common-interest statutes additionally require that architectural review procedures be **fair, reasonable, and in writing**, that decisions be made in good faith and not arbitrarily, and that members have a meaningful opportunity to appeal a denial. Decisions made without an adopted standard, or applied unevenly, are vulnerable to challenge regardless of the technical authority granted by the governing documents.\n",
+            "recommended_text": "In most US states, an association's authority to review exterior modifications derives from its declaration (CC&Rs) or equivalent recorded covenants. The authority typically must be exercised through a written procedure, applied consistently among similarly-situated owners, and judged against standards adopted in advance and made available to members.\n\nFlorida illustrates how state law sharpens these expectations. For homeowners' associations, Fla. Stat. \u00a7 720.3035 confirms that an association's architectural authority is limited to the specific restrictions, rules, and design criteria set out in the governing documents. The association may not enforce a standard that is not expressly authorized there, and an owner who follows the published criteria is entitled to approval. For condominiums, Fla. Stat. \u00a7 718.113 governs material alterations and additions to the common elements and the procedures the association must follow.\n\nAs a matter of good practice everywhere, architectural review should be **fair, reasonable, and in writing**, decisions should be made in good faith rather than arbitrarily, and members should have a meaningful opportunity to appeal a denial. For example, denying one owner's tan storm shutters while approving identical shutters next door invites a successful challenge. Decisions made without an adopted standard, or applied unevenly, are vulnerable regardless of the technical authority granted by the governing documents.",
+            "accepted_text": "In most US states, an association's authority to review exterior modifications derives from its declaration (CC&Rs) or equivalent recorded covenants. The authority typically must be exercised through a written procedure, applied consistently among similarly-situated owners, and judged against standards adopted in advance and made available to members.\n\nFlorida illustrates how state law sharpens these expectations. For homeowners' associations, Fla. Stat. \u00a7 720.3035 confirms that an association's architectural authority is limited to the specific restrictions, rules, and design criteria set out in the governing documents. The association may not enforce a standard that is not expressly authorized there, and an owner who follows the published criteria is entitled to approval. For condominiums, Fla. Stat. \u00a7 718.113 governs material alterations and additions to the common elements and the procedures the association must follow.\n\nAs a matter of good practice everywhere, architectural review should be **fair, reasonable, and in writing**, decisions should be made in good faith rather than arbitrarily, and members should have a meaningful opportunity to appeal a denial. For example, denying one owner's tan storm shutters while approving identical shutters next door invites a successful challenge. Decisions made without an adopted standard, or applied unevenly, are vulnerable regardless of the technical authority granted by the governing documents.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-05-31T06:04:49+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        }
+    ],
+    "last_source_index": 0,
+    "updated_at": "2026-05-31T06:04:49+00:00"
+}

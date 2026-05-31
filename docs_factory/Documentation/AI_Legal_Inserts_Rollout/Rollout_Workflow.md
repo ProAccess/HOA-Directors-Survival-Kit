@@ -42,6 +42,38 @@ Regenerated files:
 - ai_research_queue.csv
 - ai_research_batch_manifest.csv
 
+## Priority-1 Section-Level Draft Utility
+Run this utility to upgrade the Priority-1 queue from chapter defaults to section-level draft sources where stable mappings are known:
+
+```bash
+/Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/apply_priority1_section_level_sources.php
+```
+
+Current mapped states:
+- FL, TX, NV, CO, AZ, VA, NC, WA, OR, UT
+
+Post-run quick validation:
+
+```bash
+ruby -rcsv -e 'f="docs_factory/Documentation/AI_Legal_Inserts_Rollout/us_source_research_queue_priority1.csv"; rows=CSV.read(f, headers:true); %w[us/fl us/tx us/nv us/co us/az us/va us/nc us/wa us/or us/ut].each{|j| subset=rows.select{|r| r["jurisdiction_key"]==j}; section=subset.count{|r| r["source_notes"].to_s.include?("Section-level")}; puts "#{j} rows=#{subset.size} section_level=#{section}" }'
+```
+
+## Queue-to-Rules Import Utility
+Run this utility after queue updates when you want Sources and Sources & Review tabs to show source counts from the latest queue work:
+
+```bash
+/Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/import_priority1_queue_to_rules.php
+```
+
+This imports queue source rows into jurisdiction `rules.json` files under:
+- `docs_factory/gendocs/legal_packages/jurisdictions/{country}/{region}/rules.json`
+
+Quick verification:
+
+```bash
+ruby -rjson -e 'Dir["docs_factory/gendocs/legal_packages/jurisdictions/us/{az,co,fl,nc,nv,or,tx,ut,va,wa}/rules.json"].sort.each{|p| j=JSON.parse(File.read(p)); puts "#{File.basename(File.dirname(p))}: sources=#{(j["sources"]||[]).size} version=#{j["version"]}" }'
+```
+
 ## Step 1: Topic/Subtopic Applicability
 For each jurisdiction and topic key:
 - mark one of: local_authority, us_federal_only, best_practice_only, not_applicable

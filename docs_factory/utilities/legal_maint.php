@@ -126,6 +126,20 @@ function authorBase(): string
     return realpath($path) ?: $path;
 }
 
+/** Absolute path to a specific author's legal packages layer (read-only helper). */
+function authorBaseForUid(int $uid): string
+{
+    if ($uid <= 0) return '';
+    $path = __DIR__ . '/../authorfiles/' . $uid . '/legal_packages';
+    $legacy = __DIR__ . '/../authorfiles/' . $uid . '/templates/legal_packages';
+    if (!is_dir($path) && is_dir($legacy)) {
+        // Read path only: do not migrate here.
+        $path = $legacy;
+    }
+    if (!is_dir($path)) return '';
+    return realpath($path) ?: $path;
+}
+
 /**
  * Resolve a relative topic path (e.g. "jurisdictions/us/ca/fiduciary/standard_of_care_brief.md")
  * against a layer base and verify it stays within that base.
@@ -161,9 +175,51 @@ function loadManifest(): array
     return is_array($data) ? $data : [];
 }
 
+/**
+ * Human-friendly labels for a jurisdiction key.
+ * Returns [country_label, region_label, title_label].
+ */
+function jurisdictionDisplayParts(string $jKey): array
+{
+    $parts = explode('/', strtolower(trim($jKey)), 2);
+    $country = $parts[0] ?? '';
+    $region = $parts[1] ?? '';
+
+    if ($country === 'global' && $region === 'default') {
+        return ['Global', 'All jurisdictions', 'Global — all jurisdictions'];
+    }
+
+    $countryLabel = Jurisdictions::countryLabel($country);
+    if ($countryLabel === '') {
+        $countryLabel = strtoupper($country ?: 'unknown');
+    }
+    if ($country === 'us') {
+        $countryLabel = 'United States';
+    }
+
+    if ($region === 'default') {
+        $regionLabel = 'General';
+        return [$countryLabel, $regionLabel, $countryLabel . ' — ' . $regionLabel];
+    }
+
+    $regionLabel = Jurisdictions::subdivisionLabel($country, $region);
+    if ($regionLabel === '') {
+        $regionLabel = strtoupper($region ?: 'default');
+    }
+
+    return [$countryLabel, $regionLabel, $countryLabel . ' — ' . $regionLabel];
+}
+
 function loadRulesJson(string $jKey, string $layer): array
 {
     $base = $layer === 'system' ? systemBase() : authorBase();
+    return loadRulesJsonFromBase($jKey, $base);
+}
+
+/** Load and normalize rules.json from an explicit base path. */
+function loadRulesJsonFromBase(string $jKey, string $base): array
+{
+    if ($base === '') return [];
     $path = $base . '/jurisdictions/' . $jKey . '/rules.json';
     if (!file_exists($path)) return [];
     $data = json_decode(file_get_contents($path), true);
@@ -171,10 +227,18 @@ function loadRulesJson(string $jKey, string $layer): array
 
     // Normalize sources to the canonical object schema.
     // Source entries are object-only: { citation, url, last_verified,
-    // last_change_check, content_hash, notes }.
+    // last_change_check, content_hash, notes, topic_keys[] }.
     if (isset($data['sources']) && is_array($data['sources'])) {
         $data['sources'] = array_map(function ($s) {
             if (is_array($s)) {
+                $topicKeys = [];
+                if (isset($s['topic_keys']) && is_array($s['topic_keys'])) {
+                    $topicKeys = array_values(array_filter(array_map(static function ($key) {
+                        return trim((string)$key);
+                    }, $s['topic_keys']), static function ($key) {
+                        return $key !== '';
+                    }));
+                }
                 return [
                     'citation'          => (string)($s['citation'] ?? ''),
                     'url'               => (string)($s['url'] ?? ''),
@@ -182,9 +246,10 @@ function loadRulesJson(string $jKey, string $layer): array
                     'last_change_check' => (string)($s['last_change_check'] ?? ''),
                     'content_hash'      => (string)($s['content_hash'] ?? ''),
                     'notes'             => (string)($s['notes'] ?? ''),
+                    'topic_keys'        => $topicKeys,
                 ];
             }
-            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'content_hash' => '', 'notes' => ''];
+            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => []];
         }, $data['sources']);
     }
 
@@ -196,6 +261,17 @@ function allJurisdictions(): array
 {
     $manifest = loadManifest();
     $known = array_keys($manifest['supported_jurisdictions'] ?? []);
+
+    // The manifest only describes package readiness. For admin visibility,
+    // also include the registry-backed jurisdiction universe so newly added
+    // states/provinces appear immediately even before their package folders
+    // are populated.
+    foreach (Jurisdictions::countries() as $countryCode => $countryLabel) {
+        $known[] = $countryCode . '/default';
+        foreach (array_keys(Jurisdictions::subdivisions($countryCode)) as $subCode) {
+            $known[] = $countryCode . '/' . $subCode;
+        }
+    }
 
     // Also scan author layer for any additional jurisdictions the author has
     $aBase = authorBase();
@@ -220,24 +296,47 @@ function allJurisdictions(): array
 
     // Sort: 'global/default' first, then any '*/default' fallbacks (alphabetized
     // by country), then specific jurisdictions alphabetized by display label.
-    // This puts the broadest/most-frequently-used items at the top of dropdowns
-    // and tables instead of forcing the user to scroll past every state.
+    // New ordering:
+    //   global/default
+    //   us/default
+    //   us/{states}
+    //   {nation}/default
+    //   {nation}/{states/provinces}
+    // This keeps US jurisdictions near the top while still grouping all other
+    // nations consistently for easy filtering and review.
     usort($result, function ($a, $b) {
         $rank = function ($k) {
-            if ($k === 'global/default') return 0;
-            if (str_ends_with($k, '/default')) return 1;
-            return 2;
+            $parts = explode('/', strtolower((string)$k), 2);
+            $country = $parts[0] ?? '';
+            $region = $parts[1] ?? '';
+
+            if ($country === 'global' && $region === 'default') return [0, '', 0, ''];
+            if ($country === 'us' && $region === 'default') return [1, 'us', 0, ''];
+            if ($country === 'us' && $region !== 'default') return [1, 'us', 1, $region];
+            if ($region === 'default') return [2, $country, 0, ''];
+            return [2, $country, 1, $region];
         };
         $ra = $rank($a['key']);
         $rb = $rank($b['key']);
-        if ($ra !== $rb) return $ra <=> $rb;
-        // Tie-break: alphabetical by jurisdiction key for default tier,
-        // alphabetical by label for specific jurisdictions.
-        if ($ra === 1) return strcasecmp($a['key'], $b['key']);
-        return strcasecmp($a['label'], $b['label']);
+        for ($i = 0; $i < 4; $i++) {
+            if ($ra[$i] === $rb[$i]) continue;
+            return strcasecmp((string)$ra[$i], (string)$rb[$i]);
+        }
+
+        // Tie-break: keep the canonical key order stable for identical ranks.
+        return strcasecmp($a['key'], $b['key']);
     });
 
-    return $result;
+    // Remove duplicate jurisdiction keys while preserving the first sorted row.
+    $unique = [];
+    $seen = [];
+    foreach ($result as $row) {
+        if (isset($seen[$row['key']])) continue;
+        $seen[$row['key']] = true;
+        $unique[] = $row;
+    }
+
+    return $unique;
 }
 
 /** Derive the user's "own" jurisdiction from their profile state */
@@ -987,9 +1086,13 @@ function checkRunIsSameDay(array $run): bool
     }
 }
 
-function buildCheckRecordKey(array $item, string $type): string
+function buildCheckRecordKey(array $item, string $type, ?int $sourceIndex = null): string
 {
-    return (string)($item['topic_key'] ?? '') . '|' . $type;
+    $key = (string)($item['topic_key'] ?? '') . '|' . $type;
+    if ($sourceIndex !== null) {
+        $key .= '|src:' . $sourceIndex;
+    }
+    return $key;
 }
 
 function pickPilotCategory(array $manifest, string $requested = ''): string
@@ -1005,6 +1108,38 @@ function normalizeSourceContextText(array $source): string
 {
     $parts = [];
     foreach (['citation', 'notes', 'url'] as $key) {
+        $value = trim((string)($source[$key] ?? ''));
+        if ($value !== '') {
+            $parts[] = $value;
+        }
+    }
+    $text = strtolower(trim(implode(' ', $parts)));
+    $text = preg_replace('/\s+/', ' ', $text);
+    return trim((string)$text);
+}
+
+function sourceTopicKeysForSource(array $source): array
+{
+    $keys = $source['topic_keys'] ?? [];
+    if (!is_array($keys) || empty($keys)) {
+        return [];
+    }
+
+    $clean = [];
+    foreach ($keys as $key) {
+        $value = preg_replace('/[^a-z0-9_\-\/]/i', '', strtolower(trim((string)$key)));
+        if ($value !== '') {
+            $clean[] = $value;
+        }
+    }
+
+    return array_values(array_unique($clean));
+}
+
+function normalizeSourceSignalText(array $source): string
+{
+    $parts = [];
+    foreach (['citation', 'url'] as $key) {
         $value = trim((string)($source[$key] ?? ''));
         if ($value !== '') {
             $parts[] = $value;
@@ -1160,6 +1295,13 @@ function normalizeSourcesForCheck(array $rules): array
         if (!empty($rules['effective_date'])) $entry['change_effective_date'] = (string)$rules['effective_date'];
         if (!empty($s['content_hash'])) $entry['snapshot_hash'] = (string)$s['content_hash'];
         if (!empty($s['notes'])) $entry['notes'] = (string)$s['notes'];
+        if (!empty($s['topic_keys']) && is_array($s['topic_keys'])) {
+            $entry['topic_keys'] = array_values(array_filter(array_map(static function ($key) {
+                return trim((string)$key);
+            }, $s['topic_keys']), static function ($key) {
+                return $key !== '';
+            }));
+        }
         return $entry;
     }, $sources);
 }
@@ -1427,7 +1569,7 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
     return $deterministic;
 }
 
-function buildPlaceholderCheckRecords(string $jKey, string $layer, string $category, array $rules, array $manifest, string $topicKeyFilter = '', array $existingRun = [], ?int $sourceIndex = null, string $sourceContext = ''): array
+function buildPlaceholderCheckRecords(string $jKey, string $layer, string $category, array $rules, array $manifest, string $topicKeyFilter = '', array $existingRun = [], ?int $sourceIndex = null, string $sourceContext = '', bool $strictSourceMatch = false): array
 {
     global $ai_provider, $ai_model, $ai_legal_model, $ai_prompt_version;
 
@@ -1439,13 +1581,29 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
     $snippetInv = buildContentInventory($jKey, 'snippet');
     $sectionInv = buildContentInventory($jKey, 'section');
     $inv = array_merge($snippetInv, $sectionInv);
-    if ($sourceContext !== '') {
-        $inv = filterInventoryForSourceContext($inv, $sourceContext, $category);
-    }
+
     $sourcesConsulted = normalizeSourcesForCheck($rules);
     $sourcesConsulted = enrichSourcesForCheck($jKey, $layer, $sourcesConsulted);
+    $sourceTopicKeys = [];
     if ($sourceIndex !== null && array_key_exists($sourceIndex, $sourcesConsulted)) {
-        $sourcesConsulted = [$sourcesConsulted[$sourceIndex]];
+        $selectedSource = $sourcesConsulted[$sourceIndex];
+        $sourcesConsulted = [$selectedSource];
+        $sourceTopicKeys = sourceTopicKeysForSource(is_array($selectedSource) ? $selectedSource : []);
+    }
+
+    if (!empty($sourceTopicKeys)) {
+        $allowedTopics = array_fill_keys($sourceTopicKeys, true);
+        $inv = array_values(array_filter($inv, static function ($item) use ($allowedTopics) {
+            $topicKey = strtolower(trim((string)($item['topic_key'] ?? '')));
+            return $topicKey !== '' && isset($allowedTopics[$topicKey]);
+        }));
+    } elseif ($sourceContext !== '') {
+        $inv = filterInventoryForSourceContext($inv, $sourceContext, $category);
+        if ($strictSourceMatch) {
+            $inv = array_values(array_filter($inv, static function ($item) {
+                return ((int)($item['source_match_score'] ?? 0)) > 0;
+            }));
+        }
     }
 
     $records = [];
@@ -1454,7 +1612,9 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         foreach ($existingRun['records'] as $existingRecord) {
             if (!is_array($existingRecord)) continue;
             $existingType = (string)($existingRecord['entity']['type'] ?? 'snippet');
-            $existingKey = (string)($existingRecord['entity']['topic_key'] ?? '') . '|' . $existingType;
+            $existingTopic = (string)($existingRecord['entity']['topic_key'] ?? '');
+            $existingSourceIndex = isset($existingRecord['source_index']) && is_numeric($existingRecord['source_index']) ? (int)$existingRecord['source_index'] : null;
+            $existingKey = buildCheckRecordKey(['topic_key' => $existingTopic], $existingType, $existingSourceIndex);
             if ($existingKey !== '|') {
                 $processed[$existingKey] = true;
                 $records[] = $existingRecord;
@@ -1484,7 +1644,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
 
         $fullPath = (string)$item['full_path'];
         $type = str_ends_with($fullPath, '_full.md') ? 'section' : 'snippet';
-        $recordKey = buildCheckRecordKey($item, $type);
+        $recordKey = buildCheckRecordKey($item, $type, $sourceIndex);
         if (isset($processed[$recordKey])) {
             continue;
         }
@@ -1497,6 +1657,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         $recordId = 'chk_' . substr(hash('sha256', $jKey . '|' . $layer . '|' . $item['topic_key'] . '|' . $type . '|' . microtime(true)), 0, 20);
         $records[] = [
             'record_id' => $recordId,
+            'source_index' => $sourceIndex,
             'checked_at' => $checkedAt,
             'jurisdiction' => $jKey,
             'level' => $layer,
@@ -1723,16 +1884,36 @@ switch ($action) {
             // This keeps behavior correct even if a stale frontend omits verify_all.
             $hasExplicitScope = !($sourceIndex === null && $topicKey === '' && $requestedCategory === '');
             $verifyAll = !$hasExplicitScope || ($verifyAllRequested && !$hasExplicitScope);
+
+            // Fast-fail for empty jurisdictions: verify-all requires at least one source.
+            if ($verifyAll && count($sourcesForRequest) === 0) {
+                jsonExit(['error' => 'No sources are configured for this jurisdiction and level. Add at least one source before running verification.'], 400);
+            }
+
+            $runSingleSourceFullCoverage = !$verifyAll && $sourceIndex !== null && $topicKey === '';
+            $strictSourceMatch = $runSingleSourceFullCoverage;
+
             $categoriesToRun = [];
-            if ($verifyAll) {
+            if ($verifyAll || $runSingleSourceFullCoverage) {
                 $categoriesToRun = array_keys($manifest['topic_categories'] ?? []);
             }
             if (empty($categoriesToRun)) {
                 $categoriesToRun = [$category];
             }
 
-            $scopeCategory = $verifyAll ? 'all' : $category;
+            $sourceIndexesToRun = [$sourceIndex];
+            $sourceContextsByIndex = [$sourceIndex => $sourceContext];
+            if ($verifyAll && count($sourcesForRequest) > 0) {
+                $sourceIndexesToRun = array_keys($sourcesForRequest);
+                $sourceContextsByIndex = [];
+                foreach ($sourcesForRequest as $idx => $srcRow) {
+                    $sourceContextsByIndex[(int)$idx] = normalizeSourceContextText(is_array($srcRow) ? $srcRow : []);
+                }
+            }
+
+            $scopeCategory = ($verifyAll || $runSingleSourceFullCoverage) ? 'all' : $category;
             $existingRun = loadCheckRun($jKey, $layer);
+            $previousRunSnapshot = $existingRun;
             $existingIsFresh = !empty($existingRun) && checkRunIsSameDay($existingRun);
             $existingSourceIndex = (isset($existingRun['source_index']) && is_numeric($existingRun['source_index'])) ? (int)$existingRun['source_index'] : null;
             $sameRunScope = !empty($existingRun)
@@ -1799,17 +1980,42 @@ switch ($action) {
             ]);
 
             $records = [];
+            if (!$verifyAll && $sourceIndex !== null && !empty($previousRunSnapshot['records']) && is_array($previousRunSnapshot['records'])) {
+                foreach ($previousRunSnapshot['records'] as $existingRecord) {
+                    if (!is_array($existingRecord)) continue;
+                    $existingRecordSourceIndex = isset($existingRecord['source_index']) && is_numeric($existingRecord['source_index']) ? (int)$existingRecord['source_index'] : null;
+                    if ($existingRecordSourceIndex === $sourceIndex) {
+                        continue;
+                    }
+                    $records[] = $existingRecord;
+                }
+            }
             $totalCount = 0;
             $aborted = false;
             $runSeed = $existingRun;
-            foreach ($categoriesToRun as $catToRun) {
-                $runSeed['records'] = $records;
-                $result = buildPlaceholderCheckRecords($jKey, $layer, (string)$catToRun, $rules, $manifest, $topicKey, $runSeed, $sourceIndex, $sourceContext);
-                $records = $result['records'] ?? $records;
-                $totalCount += (int)($result['total_count'] ?? 0);
-                if (!empty($result['aborted'])) {
-                    $aborted = true;
-                    break;
+            $runSeed['records'] = $records;
+            foreach ($sourceIndexesToRun as $sourceIndexToRun) {
+                $sourceContextToRun = (string)($sourceContextsByIndex[$sourceIndexToRun] ?? '');
+                foreach ($categoriesToRun as $catToRun) {
+                    $runSeed['records'] = $records;
+                    $result = buildPlaceholderCheckRecords(
+                        $jKey,
+                        $layer,
+                        (string)$catToRun,
+                        $rules,
+                        $manifest,
+                        $topicKey,
+                        $runSeed,
+                        is_int($sourceIndexToRun) ? $sourceIndexToRun : null,
+                        $sourceContextToRun,
+                        $strictSourceMatch
+                    );
+                    $records = $result['records'] ?? $records;
+                    $totalCount += (int)($result['total_count'] ?? 0);
+                    if (!empty($result['aborted'])) {
+                        $aborted = true;
+                        break 2;
+                    }
                 }
             }
 
@@ -1818,17 +2024,38 @@ switch ($action) {
             $run['completed_count'] = count($records);
             $run['total_count'] = $totalCount > 0 ? $totalCount : count($records);
             $run['records'] = $records;
+            if (!$verifyAll && !empty($records) && array_filter($records, static function ($record) {
+                return isset($record['source_index']) && $record['source_index'] !== null;
+            })) {
+                $run['source_index'] = null;
+                $run['last_source_index'] = $sourceIndex;
+            }
             $run['status'] = $aborted ? 'canceled' : 'completed';
             $run['updated_at'] = date('c');
             if ($aborted) {
                 $run['canceled_at'] = date('c');
+            }
+
+            $preservedPreviousRun = false;
+            if (!$verifyAll && $sourceIndex !== null && count($records) === 0) {
+                if (!empty($previousRunSnapshot['records']) && is_array($previousRunSnapshot['records']) && count($previousRunSnapshot['records']) > 0) {
+                    $run = $previousRunSnapshot;
+                    $run['updated_at'] = date('c');
+                    $run['last_zero_source_check'] = [
+                        'checked_at' => date('c'),
+                        'source_index' => $sourceIndex,
+                        'category' => $scopeCategory,
+                        'topic_key' => $topicKey,
+                    ];
+                    $preservedPreviousRun = true;
+                }
             }
             saveCheckRun($jKey, $layer, $run);
 
             // Stamp source-level verification metadata so source boxes reflect recent checks.
             // For Verify All, stamp all sources; for Verify Source, stamp only that source index.
             $stamped = 0;
-            if ($run['status'] === 'completed') {
+            if (!$preservedPreviousRun && $run['status'] === 'completed') {
                 $stamped = stampRulesSourceVerificationDates($jKey, $layer, $sourceIndex, $verifyAll);
             }
 
@@ -1844,6 +2071,13 @@ switch ($action) {
                 'verify_all' => $verifyAll,
             ]);
 
+            $sourceRecordCount = count($records);
+            if (!$verifyAll && $sourceIndex !== null) {
+                $sourceRecordCount = count(array_filter($records, static function ($record) use ($sourceIndex) {
+                    return isset($record['source_index']) && is_numeric($record['source_index']) && (int)$record['source_index'] === $sourceIndex;
+                }));
+            }
+
             jsonExit([
                 'ok' => true,
                 'run_id' => $run['run_id'],
@@ -1854,9 +2088,10 @@ switch ($action) {
                 'category' => $scopeCategory,
                 'topic_key' => $topicKey,
                 'source_index' => $sourceIndex,
-                'record_count' => count($records),
-                'processed_count' => $run['completed_count'] ?? count($records),
-                'total_count' => $run['total_count'] ?? count($records),
+                'record_count' => $sourceRecordCount,
+                'source_record_count' => $sourceRecordCount,
+                'processed_count' => $sourceRecordCount,
+                'total_count' => $sourceRecordCount,
                 'resumed' => $resuming,
                 'stamped_sources' => $stamped,
             ]);
@@ -2730,16 +2965,28 @@ switch ($action) {
             requireLegalMaint();
             $today = new DateTimeImmutable('today');
             $rows  = [];
+            $reviewLayer = strtolower(trim((string)($params['review_layer'] ?? 'system')));
+            $includeSystem = ($reviewLayer !== 'author');
+            $includeAuthor = ($reviewLayer === 'author');
+            $selectedAuthorUid = isset($params['author_uid']) && is_numeric($params['author_uid'])
+                ? (int)$params['author_uid']
+                : (int)($_SESSION['uid'] ?? 0);
+            if ($selectedAuthorUid <= 0) {
+                $selectedAuthorUid = (int)($_SESSION['uid'] ?? 0);
+            }
+            $selectedAuthorBase = authorBaseForUid($selectedAuthorUid);
             foreach (allJurisdictions() as $j) {
                 $jKey = $j['key'];
+                [$countryLabel, $regionLabel, $titleLabel] = jurisdictionDisplayParts($jKey);
                 $sys  = loadRulesJson($jKey, 'system');
-                $auth = loadRulesJson($jKey, 'author');
-                foreach (['system' => $sys, 'author' => $auth] as $layer => $rules) {
-                    if (!$rules) continue;
+
+                // Include system rows when Sources & Review is in system level.
+                foreach ($includeSystem ? ['system' => $sys] : [] as $layer => $rules) {
+                    $hasRules = is_array($rules) && !empty($rules);
                     $due = $rules['next_review_due'] ?? '';
                     $daysUntilDue = null;
                     $status = 'unknown';
-                    if ($due) {
+                    if ($hasRules && $due) {
                         try {
                             $dueDate      = new DateTimeImmutable($due);
                             $daysUntilDue = (int)$today->diff($dueDate)->format('%r%a');
@@ -2754,6 +3001,9 @@ switch ($action) {
                     $rows[] = [
                         'jurisdiction'        => $jKey,
                         'jurisdiction_label'  => $rules['jurisdiction_label'] ?? $j['label'],
+                        'country_label'       => $countryLabel,
+                        'region_label'        => $regionLabel,
+                        'jurisdiction_title'  => $titleLabel,
                         'layer'               => $layer,
                         'version'             => $rules['version'] ?? '',
                         'last_verified'       => $rules['last_verified'] ?? '',
@@ -2761,7 +3011,46 @@ switch ($action) {
                         'days_until_due'      => $daysUntilDue,
                         'status'              => $status,
                         'source_count'        => is_array($rules['sources'] ?? null) ? count($rules['sources']) : 0,
+                        'author_uid'          => null,
                     ];
+                }
+
+                // Optional overlay: only show author rows when explicitly
+                // requested and only for jurisdictions with actual overrides.
+                if ($includeAuthor && $selectedAuthorBase !== '') {
+                    $auth = loadRulesJsonFromBase($jKey, $selectedAuthorBase);
+                    if (!empty($auth)) {
+                        $due = $auth['next_review_due'] ?? '';
+                        $daysUntilDue = null;
+                        $status = 'unknown';
+                        if ($due) {
+                            try {
+                                $dueDate      = new DateTimeImmutable($due);
+                                $daysUntilDue = (int)$today->diff($dueDate)->format('%r%a');
+                                if ($daysUntilDue < 0)         $status = 'overdue';
+                                else if ($daysUntilDue <= 30)  $status = 'due_soon';
+                                else if ($daysUntilDue <= 90)  $status = 'upcoming';
+                                else                            $status = 'current';
+                            } catch (\Exception $e) {
+                                // leave defaults
+                            }
+                        }
+                        $rows[] = [
+                            'jurisdiction'        => $jKey,
+                            'jurisdiction_label'  => $auth['jurisdiction_label'] ?? $j['label'],
+                            'country_label'       => $countryLabel,
+                            'region_label'        => $regionLabel,
+                            'jurisdiction_title'  => $titleLabel,
+                            'layer'               => 'author',
+                            'version'             => $auth['version'] ?? '',
+                            'last_verified'       => $auth['last_verified'] ?? '',
+                            'next_review_due'     => $due,
+                            'days_until_due'      => $daysUntilDue,
+                            'status'              => $status,
+                            'source_count'        => is_array($auth['sources'] ?? null) ? count($auth['sources']) : 0,
+                            'author_uid'          => $selectedAuthorUid,
+                        ];
+                    }
                 }
             }
             // Sort: overdue first, then due_soon, upcoming, current; within
@@ -2769,16 +3058,28 @@ switch ($action) {
             // jurisdictions; ties by jurisdiction label.
             $statusRank = ['overdue' => 0, 'due_soon' => 1, 'upcoming' => 2, 'current' => 3, 'unknown' => 4];
             $jurisRank  = function ($k) {
-                if ($k === 'global/default') return 0;
-                if (str_ends_with($k, '/default')) return 1;
-                return 2;
+                $parts = explode('/', strtolower((string)$k), 2);
+                $country = $parts[0] ?? '';
+                $region = $parts[1] ?? '';
+
+                if ($country === 'global' && $region === 'default') return [0, '', 0, ''];
+                if ($country === 'us' && $region === 'default') return [1, 'us', 0, ''];
+                if ($country === 'us' && $region !== 'default') return [1, 'us', 1, $region];
+                if ($region === 'default') return [2, $country, 0, ''];
+                return [2, $country, 1, $region];
             };
             usort($rows, function ($a, $b) use ($statusRank, $jurisRank) {
                 $r = ($statusRank[$a['status']] ?? 9) <=> ($statusRank[$b['status']] ?? 9);
                 if ($r !== 0) return $r;
-                $jr = $jurisRank($a['jurisdiction']) <=> $jurisRank($b['jurisdiction']);
-                if ($jr !== 0) return $jr;
-                return strcasecmp($a['jurisdiction_label'], $b['jurisdiction_label']);
+                $ra = $jurisRank($a['jurisdiction']);
+                $rb = $jurisRank($b['jurisdiction']);
+                for ($i = 0; $i < 4; $i++) {
+                    if ($ra[$i] === $rb[$i]) continue;
+                    return strcasecmp((string)$ra[$i], (string)$rb[$i]);
+                }
+                $aTitle = (string)($a['jurisdiction_title'] ?? $a['jurisdiction_label'] ?? $a['jurisdiction'] ?? '');
+                $bTitle = (string)($b['jurisdiction_title'] ?? $b['jurisdiction_label'] ?? $b['jurisdiction'] ?? '');
+                return strcasecmp($aTitle, $bTitle);
             });
             jsonExit(['rows' => $rows, 'as_of' => $today->format('Y-m-d')]);
         }
