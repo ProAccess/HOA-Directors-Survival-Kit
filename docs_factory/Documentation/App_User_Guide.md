@@ -157,6 +157,43 @@ Current chapter draft content is maintained at:
 
 That chapter should be merged into this guide once the app-wide chapter sequence is finalized.
 
+## Template Function QA: ifThenElse
+
+Use this quick checklist when validating `ifThenElse(cond1, value1, cond2, value2, ..., elseValue)` in templates.
+
+### Core Behavior Checks
+
+1. First true condition wins.
+Example: `{ifThenElse(1 == 1, "A", 2 == 2, "B", "Z")}`
+Expected: `A`
+
+2. Second condition used when first is false.
+Example: `{ifThenElse(1 == 2, "A", 2 == 2, "B", "Z")}`
+Expected: `B`
+
+3. Else value used when no condition matches.
+Example: `{ifThenElse(1 == 2, "A", 2 == 3, "B", "Z")}`
+Expected: `Z`
+
+4. No else value returns empty string when no condition matches.
+Example: `{ifThenElse(1 == 2, "A", 2 == 3, "B")}`
+Expected: empty output
+
+5. Optional single-pair form works.
+Example: `{ifThenElse(num_homes > 0, "Has homes")}`
+Expected: `Has homes` if true, empty if false
+
+### HOA-Focused Examples
+
+1. State branching:
+`{ifThenElse(state_abbr == "CA", "Davis-Stirling", state_abbr == "FL", "Florida statutes", "state law")}`
+
+2. Size tiering:
+`{ifThenElse(num_homes >= 500, "Large", num_homes >= 150, "Medium", "Small")}`
+
+3. Nested conditional:
+`{ifThenElse(has_pool, ifThenElse(num_homes > 200, "Large pool community", "Pool community"), "No pool")}`
+
 ## Drafting Roadmap For Remaining Chapters
 
 ### Chapter 4: Create Document Or Create Template

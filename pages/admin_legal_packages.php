@@ -609,6 +609,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             font-style: italic;
         }
 
+        #ecJurisdiction optgroup {
+            color: #1f2d3d;
+            font-weight: 700;
+        }
+
+        #ecJurisdiction option {
+            color: #111;
+        }
+
         /* Right slide-in reference preview pane */
         .lp-ref-preview-overlay {
             position: fixed;
@@ -938,16 +947,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     this records an audit event but does <em>not</em> bump the version.
                 </p>
                 <div class="d-flex flex-wrap align-items-end mb-3" style="gap:12px">
-                    <div style="min-width:240px;max-width:340px;flex:1">
-                        <label for="reviewJurisdictionFilter" class="mb-1"><strong>Filter jurisdictions:</strong></label>
-                        <input id="reviewJurisdictionFilter" class="form-control form-control-sm" placeholder="e.g. us, california, canada">
-                    </div>
                     <div>
                         <label for="reviewLayer" class="mb-1"><strong>Level:</strong></label>
                         <select id="reviewLayer" class="form-control form-control-sm" style="width:170px">
                             <option value="system">System base</option>
                             <option value="author">Author override</option>
                         </select>
+                    </div>
+                    <div style="min-width:120px;max-width:180px;flex:1">
+                        <label for="reviewJurisdictionFilter" class="mb-1"><strong>Filter jurisdictions:</strong></label>
+                        <input id="reviewJurisdictionFilter" class="form-control form-control-sm" placeholder="e.g. us, california, canada">
                     </div>
                     <div style="min-width:140px;max-width:180px">
                         <label for="reviewAuthorUid" class="mb-1"><strong>Author user_ID:</strong></label>
@@ -1020,6 +1029,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             <!-- ====== EDIT CONTENT TAB ====== -->
             <div class="tab-pane fade" id="tab-edit-content" role="tabpanel">
                 <div class="d-flex flex-wrap align-items-end mb-3" style="gap:12px">
+                    <div style="min-width:130px;max-width:180px;flex:1">
+                        <label for="ecJurisdiction" class="mb-1"><strong>Specific jurisdiction:</strong></label>
+                        <select id="ecJurisdiction" class="form-control form-control-sm" style="width:100%"></select>
+                    </div>
                     <div>
                         <label for="ecCategoryFilter" class="mb-1"><strong>Category:</strong></label>
                         <select id="ecCategoryFilter" class="form-control form-control-sm" style="width:170px">
@@ -1041,7 +1054,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         </label>
                         <label class="mb-0" for="ecLevelUsDefault">
                             <input type="checkbox" id="ecLevelUsDefault" checked>
-                            <span>US-wide default (us/default)</span>
+                            <span id="ecLevelUsDefaultLabel">Nation default</span>
                         </label>
                         <label class="mb-0" for="ecLevelGlobalDefault">
                             <input type="checkbox" id="ecLevelGlobalDefault" checked>
@@ -1112,7 +1125,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             <option value="author">Author override</option>
                         </select>
                     </div>
-                    <div style="flex:1;min-width:220px;max-width:360px">
+                    <div style="flex:1;min-width:120px;max-width:180px">
                         <label for="sourcesFilter" class="mb-1"><strong>Filter jurisdictions:</strong></label>
                         <input type="text" id="sourcesFilter" class="form-control form-control-sm"
                             placeholder="Type to filter (e.g., us, global, ca)…">
@@ -1202,7 +1215,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <div style="font-weight:600;margin-bottom:4px">Line Link Level Legend</div>
                         <div class="lp-legend">
                             <span class="lp-legend-item"><span class="lp-cell dep-level-specific"></span><span>specific jurisdiction</span></span>
-                            <span class="lp-legend-item"><span class="lp-cell dep-level-us-default"></span><span>us/default fallback</span></span>
+                            <span class="lp-legend-item"><span class="lp-cell dep-level-us-default"></span><span>nation/default fallback</span></span>
                             <span class="lp-legend-item"><span class="lp-cell dep-level-global-default"></span><span>global/default fallback</span></span>
                         </div>
                     </div>
@@ -1336,7 +1349,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <label>Seed content from <small class="text-muted">(optional)</small></label>
                         <select id="newJSeed" class="form-control">
                             <option value="">— Start empty —</option>
-                            <option value="us/default">us/default (US-general fallback)</option>
                             <option value="global/default">global/default (generic principles)</option>
                         </select>
                         <small class="form-text text-muted">
@@ -1549,10 +1561,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             coverageJurisdictions: 'Choose up to five jurisdictions to compare side by side.',
             coverageCategoryFilter: 'Narrow the coverage matrix to one topic category.',
             coverageTopicFilter: 'Search the coverage matrix by topic key, description, or keyword.',
+            ecJurisdiction: 'Choose which specific jurisdiction appears in the Edit by Topic grid when the Specific jurisdiction level is enabled.',
             ecCategoryFilter: 'Limit the Edit by Topic grid to one legal topic category so you can work through a narrower slice of content.',
             ecTopicFilter: 'Filter the Edit by Topic grid by topic key, description, or keyword to jump straight to the legal content you want to inspect.',
             ecLevelSpecific: 'Show or hide the column group for the currently selected specific jurisdiction.',
-            ecLevelUsDefault: 'Show or hide the fallback content from us/default so you can compare jurisdiction-specific text against the US baseline.',
+            ecLevelUsDefault: 'Show or hide the nation-level default fallback for the selected jurisdiction (for example us/default or ca/default).',
             ecLevelGlobalDefault: 'Show or hide the fallback content from global/default so you can compare jurisdiction-specific text against the global baseline.',
             ecEditAuthorLevel: 'Toggle between editing the shared system baseline and creating or updating your personal author-layer override.',
             ecAIReview: 'When enabled, opening a content cell starts with an AI review workflow before you edit. Leave it off for direct manual editing.',
@@ -2023,10 +2036,22 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (fromSourcesFilter && validKeys.has(fromSourcesFilter)) return fromSourcesFilter;
 
             // Prefer first non-default jurisdiction as a practical "current" working context.
-            const firstSpecific = (jurisdictions || []).find(j => j.key !== 'us/default' && j.key !== 'global/default');
+            const firstSpecific = (jurisdictions || []).find(j => {
+                const key = String(j.key || '');
+                return key && !key.endsWith('/default');
+            });
             if (firstSpecific) return firstSpecific.key;
 
             return (jurisdictions && jurisdictions.length) ? jurisdictions[0].key : '';
+        }
+
+        function _nationDefaultForJurisdiction(jKey, jurisdictions = []) {
+            const key = String(jKey || '').toLowerCase();
+            const country = (key.split('/')[0] || 'us').trim();
+            const candidate = (country || 'us') + '/default';
+            const hasCandidate = (jurisdictions || []).some(j => String(j.key || '').toLowerCase() === candidate);
+            if (hasCandidate) return candidate;
+            return 'us/default';
         }
 
         function initCoverageControls({
@@ -2055,9 +2080,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const currentKey = _preferredCoverageJurisdiction(jurisdictions);
             if (currentKey) single.value = currentKey;
 
-            // Default to compare mode using: current jurisdiction, US default, Global default.
+            // Default to compare mode using: current jurisdiction, nation default, Global default.
             if (modeSel) modeSel.value = 'compare';
-            const defaults = [currentKey, 'us/default', 'global/default']
+            const defaults = [currentKey, _nationDefaultForJurisdiction(currentKey, jurisdictions), 'global/default']
                 .filter((k, idx, arr) => k && arr.indexOf(k) === idx);
             for (const opt of multi.options) {
                 opt.selected = defaults.includes(opt.value);
@@ -2241,12 +2266,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const region = parts[1] || '';
             if (country === 'global' && region === 'default') return [0, '', 0, ''];
             if (country === 'us' && region === 'default') return [1, 'us', 0, ''];
-            if (country === 'us' && region !== 'default') return [1, 'us', 1, region];
+            if (country === 'us' && region !== 'default') return [1, 'us', 1, ''];
             if (region === 'default') return [2, country, 0, ''];
-            return [2, country, 1, region];
+            return [2, country, 1, ''];
         }
 
-        function _sortJurisdictionsForSources(list) {
+        function _sortJurisdictionsForSources(list, titleMap = null) {
             return (list || []).slice().sort((a, b) => {
                 const ra = _jurisdictionSortBucket(a);
                 const rb = _jurisdictionSortBucket(b);
@@ -2254,15 +2279,30 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     if (ra[i] === rb[i]) continue;
                     return String(ra[i]).localeCompare(String(rb[i]));
                 }
+
+                const map = titleMap && typeof titleMap.get === 'function' ? titleMap : null;
+                const ta = map ? String(map.get(String(a || '')) || '') : '';
+                const tb = map ? String(map.get(String(b || '')) || '') : '';
+                if (ta || tb) {
+                    const cmp = ta.localeCompare(tb);
+                    if (cmp !== 0) return cmp;
+                }
+
                 return String(a || '').localeCompare(String(b || ''));
             });
         }
 
         // Populate audit-tab dropdown only; Sources tab uses an accordion now.
         function populateJurisdictionDropdowns(reviewRows) {
-            _allJurisdictions = _sortJurisdictionsForSources(
-                Array.from(new Set(reviewRows.map(r => r.jurisdiction)))
-            );
+            const list = Array.from(new Set(reviewRows.map(r => r.jurisdiction)));
+            const titleMap = new Map();
+            (reviewRows || []).forEach(r => {
+                const key = String((r && r.jurisdiction) || '');
+                if (!key || titleMap.has(key)) return;
+                const title = String((r && (r.jurisdiction_title || r.jurisdiction_label || r.jurisdiction)) || key);
+                titleMap.set(key, title);
+            });
+            _allJurisdictions = _sortJurisdictionsForSources(list, titleMap);
 
             // Audit tab dropdown still uses a select.
             const aJ = document.getElementById('auditJurisdiction');
@@ -4008,6 +4048,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         document.getElementById('coverageJurisdictions').addEventListener('change', refreshCoverageView);
         document.getElementById('coverageCategoryFilter').addEventListener('change', refreshCoverageView);
         document.getElementById('coverageTopicFilter').addEventListener('input', refreshCoverageView);
+        document.getElementById('ecJurisdiction').addEventListener('change', (e) => {
+            const next = String(e.target.value || '').trim();
+            if (!next || next === _ecState.jurisdiction) return;
+            _ecState.jurisdiction = next;
+            _previewJurisdiction = next;
+            _ecSyncLevelLabels(next);
+            ecLoadContentGrid(next);
+        });
         document.getElementById('ecCategoryFilter').addEventListener('change', _renderEcGrid);
         document.getElementById('ecTopicFilter').addEventListener('input', _renderEcGrid);
         document.getElementById('ecLevelSpecific').addEventListener('change', _renderEcGrid);
@@ -4207,7 +4255,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const lineNum = parseInt(line, 10) || 1;
             const linkId = _depLinkId(scope || 'author', relPath, lineNum, topicKey || '');
             const jKey = String(jurisdictionKey || '').toLowerCase().trim();
-            const levelClass = (jKey === 'us/default') ? 'dep-link-us-default' : (jKey === 'global/default' ? 'dep-link-global-default' : 'dep-link-specific');
+            const levelClass = (jKey.endsWith('/default') && jKey !== 'global/default') ? 'dep-link-us-default' : (jKey === 'global/default' ? 'dep-link-global-default' : 'dep-link-specific');
             return '<a id="' + linkId + '" class="' + levelClass + '" href="#" onclick="return openReferencePreviewFromLink(\'' + escScope + '\',\'' + escPath + '\',' + lineNum + ',\'' + escTopic + '\',\'' + escSourceTab + '\',\'' + escJurisdiction + '\');">' + escapeHtml(text) + '</a>';
         }
 
@@ -4797,6 +4845,40 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         const SENTINEL_NEW = '__new__';
         let _registryCache = null; // { countries: [{code, label, subdivisions: [{code,label}]}, ...] }
 
+        function _countryLabelFromRegistry(countryCode) {
+            const code = String(countryCode || '').toLowerCase();
+            const countries = (_registryCache && Array.isArray(_registryCache.countries)) ? _registryCache.countries : [];
+            const hit = countries.find(c => String(c.code || '').toLowerCase() === code);
+            if (hit && hit.label) return String(hit.label);
+            if (code === 'us') return 'United States';
+            if (code === 'ca') return 'Canada';
+            if (code === 'au') return 'Australia';
+            if (code === 'uk') return 'United Kingdom';
+            return code ? code.toUpperCase() : 'Selected country';
+        }
+
+        function _setNewJSeedOptions(countryCode) {
+            const sel = document.getElementById('newJSeed');
+            if (!sel) return;
+
+            const code = String(countryCode || '').toLowerCase();
+            const nationDefault = code ? (code + '/default') : '';
+            const nationLabel = _countryLabelFromRegistry(code);
+
+            let html = '<option value="">— Start empty —</option>';
+            if (nationDefault && code !== 'global') {
+                html += '<option value="' + nationDefault + '">' + nationDefault + ' (' + nationLabel + ' general fallback)</option>';
+            }
+            html += '<option value="global/default">global/default (generic principles)</option>';
+            sel.innerHTML = html;
+
+            if (nationDefault && code !== 'global') {
+                sel.value = nationDefault;
+            } else {
+                sel.value = 'global/default';
+            }
+        }
+
         async function loadRegistryIntoModal() {
             const csel = document.getElementById('newJCountrySelect');
             csel.innerHTML = '<option value="">— Loading registry —</option>';
@@ -4826,6 +4908,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             document.getElementById('newJSubdivisionNewIso').value = '';
             document.getElementById('newJLabel').value = '';
             document.getElementById('newJKeyPreview').textContent = '—';
+            _setNewJSeedOptions('us');
         }
 
         function onCountryChange() {
@@ -4846,10 +4929,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<option value="default">Country-level fallback (no specific region)</option>' +
                     `<option value="${SENTINEL_NEW}">+ Add new region…</option>`;
                 document.getElementById('newJCountryNewCode').focus();
+                _setNewJSeedOptions('');
             } else {
                 newForm.style.display = 'none';
                 if (!code) {
                     subSel.innerHTML = '<option value="">— Select a country first —</option>';
+                    _setNewJSeedOptions('');
                 } else {
                     const country = (_registryCache?.countries || []).find(c => c.code === code);
                     const subs = country ? (country.subdivisions || []) : [];
@@ -4862,6 +4947,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     }
                     opts.push(`<option value="${SENTINEL_NEW}">+ Add new region…</option>`);
                     subSel.innerHTML = opts.join('');
+                    _setNewJSeedOptions(code);
                 }
             }
             updateKeyPreview();
@@ -4904,6 +4990,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         document.getElementById('newJSubdivisionSelect').addEventListener('change', onSubdivisionChange);
         ['newJCountryNewCode', 'newJSubdivisionNewCode']
         .forEach(id => document.getElementById(id).addEventListener('input', updateKeyPreview));
+        document.getElementById('newJCountryNewCode').addEventListener('input', () => {
+            const cSel = document.getElementById('newJCountrySelect').value;
+            if (cSel === SENTINEL_NEW) {
+                const cNew = document.getElementById('newJCountryNewCode').value.trim().toLowerCase();
+                _setNewJSeedOptions(cNew);
+            }
+        });
         $('#addJurisdictionModal').on('show.bs.modal', loadRegistryIntoModal);
 
         document.getElementById('btnCreateJurisdiction').addEventListener('click', async () => {
@@ -5133,13 +5226,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         function _ecPickSpecificJurisdiction(list, ownKey) {
             const validKeys = new Set((list || []).map(j => j && j.key).filter(Boolean));
-            if (ownKey && validKeys.has(ownKey) && ownKey !== 'us/default' && ownKey !== 'global/default' && !String(ownKey).endsWith('/default')) {
+            if (ownKey && validKeys.has(ownKey) && !String(ownKey).endsWith('/default')) {
                 return ownKey;
             }
 
             const firstSpecific = (list || []).find(j => {
                 const key = j && j.key ? String(j.key) : '';
-                return key && key !== 'us/default' && key !== 'global/default' && !key.endsWith('/default');
+                return key && !key.endsWith('/default');
             });
             if (firstSpecific && firstSpecific.key) return String(firstSpecific.key);
 
@@ -5158,12 +5251,120 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 if (list.length) {
                     _ecState.jurisdiction = _ecPickSpecificJurisdiction(list, data.own ? String(data.own) : '');
                     _previewJurisdiction = _ecState.jurisdiction || _previewJurisdiction;
+                    _ecPopulateJurisdictionSelector();
                     _ecSyncLevelLabels(_ecState.jurisdiction);
                     ecLoadContentGrid(_ecState.jurisdiction);
                 }
             } catch (e) {
                 document.getElementById('ecGridWrap').innerHTML =
                     '<div class="alert alert-danger">Failed to load jurisdictions: ' + escapeHtml(e.message || String(e)) + '</div>';
+            }
+        }
+
+        function _ecPopulateJurisdictionSelector() {
+            const sel = document.getElementById('ecJurisdiction');
+            if (!sel) return;
+
+            const jurisdictionMap = new Map(((_ecState.jurisdictions || [])
+                .filter(j => j && j.key)
+                .map(j => [String(j.key), j])));
+
+            const countryNameFromLabel = (labelText, countryCode) => {
+                const label = String(labelText || '').trim();
+                if (!label) return '';
+                const parts = label.split(/\s+[—-]\s+/);
+                if (parts.length > 1) {
+                    const first = String(parts[0] || '').trim();
+                    if (first && first.toLowerCase() !== String(countryCode || '').toLowerCase()) {
+                        return first;
+                    }
+                }
+                return '';
+            };
+
+            const countryNameForCode = (countryCode) => {
+                const code = String(countryCode || '').toLowerCase();
+                if (code === 'global') return 'Global';
+
+                const defaultEntry = jurisdictionMap.get(code + '/default');
+                const fromDefault = countryNameFromLabel(defaultEntry && defaultEntry.label, code);
+                if (fromDefault) return fromDefault;
+
+                for (const [jKey, entry] of jurisdictionMap.entries()) {
+                    if (!jKey.startsWith(code + '/')) continue;
+                    const fromEntry = countryNameFromLabel(entry && entry.label, code);
+                    if (fromEntry) return fromEntry;
+                }
+
+                const fallbackMap = {
+                    us: 'United States',
+                    ca: 'Canada',
+                    au: 'Australia',
+                    uk: 'United Kingdom'
+                };
+                if (fallbackMap[code]) return fallbackMap[code];
+
+                // Prefer full country names from ISO code when available.
+                try {
+                    if (typeof Intl !== 'undefined' && typeof Intl.DisplayNames === 'function') {
+                        const regionCode = code === 'uk' ? 'GB' : code.toUpperCase();
+                        const display = new Intl.DisplayNames(['en'], {
+                            type: 'region'
+                        }).of(regionCode);
+                        if (display && display !== regionCode) {
+                            return display;
+                        }
+                    }
+                } catch (e) {
+                    // Ignore and fall back.
+                }
+
+                // Last-resort fallback: title-case the code instead of raw uppercase.
+                return code ? (code.charAt(0).toUpperCase() + code.slice(1).toLowerCase()) : 'Unknown';
+            };
+
+            const optionLabelForKey = (key) => {
+                const textKey = String(key || '');
+                const usStateMatch = textKey.match(/^us\/([a-z]{2})$/i);
+                if (usStateMatch) {
+                    return String(usStateMatch[1] || '').toUpperCase();
+                }
+
+                if (/\/default$/i.test(textKey)) {
+                    return 'Default';
+                }
+
+                let label = _ecJurisdictionLabel(textKey) || textKey;
+                const parts = String(label).split(/\s+[—-]\s+/);
+                if (parts.length > 1) {
+                    label = String(parts[parts.length - 1] || label).trim() || label;
+                }
+                return label;
+            };
+
+            const sortedKeys = _sortJurisdictionsForSources((_ecState.jurisdictions || []).map(j => j && j.key).filter(Boolean));
+            sel.innerHTML = '';
+
+            const groups = new Map();
+            sortedKeys.forEach(key => {
+                const countryCode = String(key || '').split('/')[0] || 'unknown';
+                if (!groups.has(countryCode)) {
+                    const group = document.createElement('optgroup');
+                    group.label = countryNameForCode(countryCode);
+                    groups.set(countryCode, group);
+                }
+
+                const opt = document.createElement('option');
+                opt.value = key;
+                const label = optionLabelForKey(key);
+                opt.textContent = label + ' (' + key + ')';
+                groups.get(countryCode).appendChild(opt);
+            });
+
+            groups.forEach(group => sel.appendChild(group));
+
+            if (_ecState.jurisdiction) {
+                sel.value = _ecState.jurisdiction;
             }
         }
 
@@ -5230,6 +5431,22 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         function _ecAllLevelDefs(selectedJKey) {
+            const keyText = String(selectedJKey || '');
+            const countryCode = (keyText.split('/')[0] || 'us').toLowerCase();
+            const nationDefaultKey = countryCode + '/default';
+
+            let nationLabel = _ecJurisdictionLabel(nationDefaultKey);
+            if (!nationLabel || nationLabel === nationDefaultKey) {
+                if (countryCode === 'us') nationLabel = 'United States';
+                else if (countryCode === 'global') nationLabel = 'Global';
+                else nationLabel = countryCode.toUpperCase();
+            } else {
+                const parts = String(nationLabel).split(/\s+[—-]\s+/);
+                if (parts.length > 1) {
+                    nationLabel = String(parts[0] || nationLabel).trim() || nationLabel;
+                }
+            }
+
             return [{
                     id: 'specific',
                     key: selectedJKey,
@@ -5238,8 +5455,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 },
                 {
                     id: 'us_default',
-                    key: 'us/default',
-                    label: _ecJurisdictionLabel('us/default') || 'US-wide default',
+                    key: nationDefaultKey,
+                    label: nationLabel + ' default',
                     checkboxId: 'ecLevelUsDefault',
                 },
                 {
@@ -5263,6 +5480,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (specificLabel) {
                 const lbl = _ecJurisdictionLabel(selectedJKey) || 'Specific jurisdiction';
                 specificLabel.textContent = 'Specific: ' + lbl + ' (' + selectedJKey + ')';
+            }
+
+            const nationDefaultLabel = document.getElementById('ecLevelUsDefaultLabel');
+            if (nationDefaultLabel) {
+                const nation = _ecAllLevelDefs(selectedJKey).find(level => level.id === 'us_default');
+                if (nation) {
+                    nationDefaultLabel.textContent = nation.label + ' (' + nation.key + ')';
+                }
             }
         }
 
@@ -6246,6 +6471,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (!jKey) {
                 wrap.innerHTML = '<p class="text-muted">Select a jurisdiction to load content.</p>';
                 return;
+            }
+
+            const jSel = document.getElementById('ecJurisdiction');
+            if (jSel && jSel.value !== jKey) {
+                jSel.value = jKey;
             }
 
             wrap.innerHTML = '<div class="lp-loading">Loading content inventory…</div>';

@@ -1462,6 +1462,122 @@ function fetchSourceExcerptForRecommendation(array $source, int $maxChars = 4000
     return function_exists('mb_substr') ? mb_substr($text, 0, $limit) : substr($text, 0, $limit);
 }
 
+function loadTemplateVariableCatalogForAIContext(): array
+{
+    static $catalog = null;
+    if ($catalog !== null) {
+        return $catalog;
+    }
+
+    $catalog = [];
+    $path = __DIR__ . '/../formfields.json';
+    if (!is_file($path)) {
+        return $catalog;
+    }
+
+    $json = @file_get_contents($path);
+    $data = json_decode((string)$json, true);
+    if (!is_array($data)) {
+        return $catalog;
+    }
+
+    foreach ($data as $key => $entry) {
+        if ($key === 'setup') {
+            // Ignore app setup/config section for template-brief synthesis context.
+            continue;
+        }
+        if (!is_array($entry)) continue;
+
+        $label = trim((string)($entry['label'] ?? $key));
+        $help = trim((string)($entry['hlpMsg'] ?? ''));
+        $type = trim((string)($entry['type'] ?? ''));
+
+        if ($help !== '' && function_exists('mb_substr') && mb_strlen($help) > 300) {
+            $help = mb_substr($help, 0, 300) . '...';
+        } elseif ($help !== '' && strlen($help) > 300) {
+            $help = substr($help, 0, 300) . '...';
+        }
+
+        $catalog[$key] = [
+            'label' => $label,
+            'description' => $help,
+            'type' => $type,
+        ];
+    }
+
+    return $catalog;
+}
+
+function topicContextFieldMap(): array
+{
+    return [
+        'assessments' => ['annual_budget', 'dues_monthly', 'dues_frequency', 'num_homes'],
+        'reserve' => ['reserve_amount', 'annual_budget', 'num_homes'],
+        'election' => ['num_directors', 'quorum', 'num_homes', 'board_elections'],
+        'open_meeting' => ['meeting_frequency', 'board_meeting_schedule', 'num_directors'],
+        'arc' => ['assn_type', 'dwelling_type', 'num_homes'],
+        'enforcement' => ['assn_type', 'num_homes'],
+        'disclosure' => ['assn_type', 'state_abbr', 'num_homes'],
+        'corp_structure' => ['assn_type', 'incorporated', 'num_directors'],
+        'fiduciary' => ['assn_type', 'num_directors'],
+        'rules' => ['assn_type', 'num_homes'],
+    ];
+}
+
+function loadFormfieldDescriptionsForKeys(array $keys): array
+{
+    $catalog = loadTemplateVariableCatalogForAIContext();
+
+    $result = [];
+    foreach ($keys as $key) {
+        if (!isset($catalog[$key])) continue;
+        $result[$key] = $catalog[$key];
+    }
+
+    return $result;
+}
+
+function buildRecommendationContext(array $item, array $rules, string $jKey, string $layer): array
+{
+    $category = (string)($item['category'] ?? '');
+    $topicKey = (string)($item['topic_key'] ?? '');
+
+    $catalog = loadTemplateVariableCatalogForAIContext();
+    $allFieldDescriptions = $catalog;
+
+    $priorityKeys = [
+        'assn_ID',
+        'assn_name',
+        'formal_name',
+        'assn_type',
+        'dwelling_type',
+        'num_homes',
+        'num_directors',
+        'state_abbr',
+        'country',
+        'incorporated',
+    ];
+
+    $topicMap = topicContextFieldMap();
+    $topicKeys = $topicMap[$category] ?? [];
+
+    $priorityFieldDescriptions = loadFormfieldDescriptionsForKeys(array_values(array_unique(array_merge($priorityKeys, $topicKeys))));
+    $topicFieldDescriptions = loadFormfieldDescriptionsForKeys($topicKeys);
+
+    return [
+        'jurisdiction' => $jKey,
+        'layer' => $layer,
+        'category' => $category,
+        'topic_key' => $topicKey,
+        'priority_field_descriptions' => $priorityFieldDescriptions,
+        'topic_field_descriptions' => $topicFieldDescriptions,
+        'field_descriptions' => $allFieldDescriptions,
+        'profile_values_included' => false,
+        'ignore_sections' => ['setup'],
+        'rules_effective_date' => (string)($rules['effective_date'] ?? ''),
+    ];
+}
+
 function buildDeterministicRecommendation(string $previousText, array $item, array $sourcesConsulted, array $rules): array
 {
     $text = str_replace(["\r\n", "\r"], "\n", $previousText);
@@ -1514,7 +1630,7 @@ function buildDeterministicRecommendation(string $previousText, array $item, arr
     ];
 }
 
-function buildRecommendationWithClaudeFallback(string $previousText, array $item, array $sourcesConsulted, array $rules): array
+function buildRecommendationWithClaudeFallback(string $previousText, array $item, array $sourcesConsulted, array $rules, array $recommendationContext = []): array
 {
     global $anthropic_api_key, $ai_model, $ai_legal_model, $ai_model_strategy, $anthropic_api_base, $anthropic_timeout_secs;
 
@@ -1541,7 +1657,7 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
                 $firstSource['source_excerpt'] = $sourceExcerpt;
             }
             $topicType = (string)($item['type'] ?? 'content');
-            $claudeResult = $client->generateRecommendation($previousText, $firstSource, $topicType);
+            $claudeResult = $client->generateRecommendation($previousText, $firstSource, $topicType, 800, $recommendationContext);
 
             if ($claudeResult['ok']) {
                 return [
@@ -1651,7 +1767,8 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         $previousText = @file_get_contents($item['full_path']);
         if ($previousText === false) $previousText = '';
         $item['type'] = $type;
-        $recommendation = buildRecommendationWithClaudeFallback($previousText, $item, $sourcesConsulted, $rules);
+        $recommendationContext = buildRecommendationContext($item, $rules, $jKey, $layer);
+        $recommendation = buildRecommendationWithClaudeFallback($previousText, $item, $sourcesConsulted, $rules, $recommendationContext);
 
         $checkedAt = date('c');
         $recordId = 'chk_' . substr(hash('sha256', $jKey . '|' . $layer . '|' . $item['topic_key'] . '|' . $type . '|' . microtime(true)), 0, 20);
@@ -3053,9 +3170,9 @@ switch ($action) {
                     }
                 }
             }
-            // Sort: overdue first, then due_soon, upcoming, current; within
-            // each status, defaults (global/default, */default) before specific
-            // jurisdictions; ties by jurisdiction label.
+            // Sort: jurisdiction-first so country/region ordering remains stable.
+            // Defaults (global/default, */default) come before specific jurisdictions.
+            // Status is used only as a late tie-breaker.
             $statusRank = ['overdue' => 0, 'due_soon' => 1, 'upcoming' => 2, 'current' => 3, 'unknown' => 4];
             $jurisRank  = function ($k) {
                 $parts = explode('/', strtolower((string)$k), 2);
@@ -3064,13 +3181,11 @@ switch ($action) {
 
                 if ($country === 'global' && $region === 'default') return [0, '', 0, ''];
                 if ($country === 'us' && $region === 'default') return [1, 'us', 0, ''];
-                if ($country === 'us' && $region !== 'default') return [1, 'us', 1, $region];
+                if ($country === 'us' && $region !== 'default') return [1, 'us', 1, ''];
                 if ($region === 'default') return [2, $country, 0, ''];
-                return [2, $country, 1, $region];
+                return [2, $country, 1, ''];
             };
             usort($rows, function ($a, $b) use ($statusRank, $jurisRank) {
-                $r = ($statusRank[$a['status']] ?? 9) <=> ($statusRank[$b['status']] ?? 9);
-                if ($r !== 0) return $r;
                 $ra = $jurisRank($a['jurisdiction']);
                 $rb = $jurisRank($b['jurisdiction']);
                 for ($i = 0; $i < 4; $i++) {
@@ -3079,7 +3194,13 @@ switch ($action) {
                 }
                 $aTitle = (string)($a['jurisdiction_title'] ?? $a['jurisdiction_label'] ?? $a['jurisdiction'] ?? '');
                 $bTitle = (string)($b['jurisdiction_title'] ?? $b['jurisdiction_label'] ?? $b['jurisdiction'] ?? '');
-                return strcasecmp($aTitle, $bTitle);
+                $titleCmp = strcasecmp($aTitle, $bTitle);
+                if ($titleCmp !== 0) return $titleCmp;
+
+                $statusCmp = ($statusRank[$a['status']] ?? 9) <=> ($statusRank[$b['status']] ?? 9);
+                if ($statusCmp !== 0) return $statusCmp;
+
+                return strcasecmp((string)($a['layer'] ?? ''), (string)($b['layer'] ?? ''));
             });
             jsonExit(['rows' => $rows, 'as_of' => $today->format('Y-m-d')]);
         }

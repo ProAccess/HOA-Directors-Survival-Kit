@@ -379,6 +379,50 @@ class TemplateExpressionHandler
         );
         $this->availableFunctions[] = 'ifThen';
 
+        // ifThenElse function - chained conditional logic with optional final else
+        // Usage: ifThenElse(cond1, val1, cond2, val2, ..., elseValue?)
+        // Example: ifThenElse(zip > 94000, "Northern CA", zip > 90000, "Central CA", "Southern CA")
+        $this->expressionLanguage->register(
+            'ifThenElse',
+            function (...$args) {
+                $argCount = count($args);
+                if ($argCount < 2) {
+                    return '""';
+                }
+
+                $hasElse = ($argCount % 2) === 1;
+                $elseExpr = $hasElse ? $args[$argCount - 1] : '""';
+                $pairLimit = $hasElse ? $argCount - 1 : $argCount;
+
+                $compiled = $elseExpr;
+                for ($i = $pairLimit - 2; $i >= 0; $i -= 2) {
+                    $condition = $args[$i];
+                    $value = $args[$i + 1];
+                    $compiled = sprintf('(%s ? %s : %s)', $condition, $value, $compiled);
+                }
+
+                return $compiled;
+            },
+            function ($arguments, ...$args) {
+                $argCount = count($args);
+                if ($argCount < 2) {
+                    return '';
+                }
+
+                $hasElse = ($argCount % 2) === 1;
+                $pairLimit = $hasElse ? $argCount - 1 : $argCount;
+
+                for ($i = 0; $i < $pairLimit; $i += 2) {
+                    if (!empty($args[$i])) {
+                        return $args[$i + 1];
+                    }
+                }
+
+                return $hasElse ? $args[$argCount - 1] : '';
+            }
+        );
+        $this->availableFunctions[] = 'ifThenElse';
+
         // include function - includes the contents of a file
         $this->expressionLanguage->register(
             'include',

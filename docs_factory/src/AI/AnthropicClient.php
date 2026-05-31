@@ -69,7 +69,7 @@ class AnthropicClient
      * Generate a legal-text recommendation based on current text, source, and metadata.
      * Returns suggested text alongside confidence and classification for the review system.
      */
-    public function generateRecommendation(string $previousText, array $sourceConsulted = [], string $topicType = 'content', int $maxTokens = 800): array
+    public function generateRecommendation(string $previousText, array $sourceConsulted = [], string $topicType = 'content', int $maxTokens = 800, array $recommendationContext = []): array
     {
         if (!$this->isConfigured()) {
             return [
@@ -94,7 +94,7 @@ class AnthropicClient
             ];
         }
 
-        $systemPrompt = 'You are an expert in homeowners association governance and a veteran board leader writing for intelligent volunteer homeowners who are not lawyers. Review the provided ' . $topicType . ' against the cited authority and suggest an improved version that accurately reflects the authority text. Keep revisions minimal, publication-ready, and practical. Use plain English, active voice, concrete examples where helpful, and concise paragraphs. Keep tone affable, encouraging, and credible. Explain legal terms in lay language when needed. Do not provide legal advice; present jurisdiction-specific law as authority and otherwise frame guidance as best practice. If a source excerpt is provided, compare the current text against that excerpt and revise the draft accordingly instead of merely adding a citation note. Return only the revised text body with no headings, labels, analysis commentary, or markdown code fences.';
+        $systemPrompt = 'You are an expert in homeowners association governance and a veteran board leader writing for intelligent volunteer homeowners who are not lawyers. Review the provided ' . $topicType . ' against the cited authority and suggest an improved version that accurately reflects the authority text. Keep revisions minimal, publication-ready, and practical. Use plain English, active voice, concrete examples where helpful, and concise paragraphs. Keep tone affable, encouraging, and credible. Explain legal terms in lay language when needed. Do not provide legal advice; present jurisdiction-specific law as authority and otherwise frame guidance as best practice. If a source excerpt is provided, compare the current text against that excerpt and revise the draft accordingly instead of merely adding a citation note. Use provided variable catalog context (from formfields) as authoritative for variable names and meanings. Do not assume a specific association profile value unless explicitly provided. Avoid narrative branching prose like "if your association is X... if Y..."; when conditional customization is needed, express it with ifThenElse(cond1, value1, cond2, value2, ..., elseValue). Ignore setup/configuration variables when composing user-facing brief text. Return only the revised text body with no headings, labels, analysis commentary, or markdown code fences.';
 
         $userPrompt = 'Current ' . $topicType . ":\n\n" . $previousText . "\n\n" .
             'New authority to incorporate: ' . $citation;
@@ -106,6 +106,10 @@ class AnthropicClient
         }
         if ($effectiveDate !== '') {
             $userPrompt .= "\nEffective date: " . $effectiveDate;
+        }
+        $contextBlock = $this->formatRecommendationContextForPrompt($recommendationContext);
+        if ($contextBlock !== '') {
+            $userPrompt .= "\n\nCustomization context (template variable catalog and topic guidance):\n" . $contextBlock;
         }
         $userPrompt .= "\n\nProvide only the revised " . $topicType . " text for direct insertion into a document. Do not include headings such as Analysis/Revised Snippet, and do not include explanatory notes. If the current text already matches the authority, return the unchanged text body only. Otherwise, rewrite the affected language to align with the authority.";
 
@@ -183,6 +187,105 @@ class AnthropicClient
             }
         }
 
+        return $text;
+    }
+
+    private function formatRecommendationContextForPrompt(array $context): string
+    {
+        if (empty($context)) return '';
+
+        $parts = [];
+        $meta = [];
+        foreach (['jurisdiction', 'layer', 'category', 'topic_key', 'rules_effective_date'] as $key) {
+            if (!empty($context[$key])) {
+                $meta[] = $key . ': ' . $this->stringifyPromptContextValue($context[$key]);
+            }
+        }
+        if (!empty($meta)) {
+            $parts[] = '[Meta]\n- ' . implode("\n- ", $meta);
+        }
+
+        $priority = is_array($context['priority_field_descriptions'] ?? null) ? $context['priority_field_descriptions'] : [];
+        if (!empty($priority)) {
+            $lines = [];
+            foreach ($priority as $k => $metaDesc) {
+                if (!is_array($metaDesc)) continue;
+                $label = trim((string)($metaDesc['label'] ?? $k));
+                $type = trim((string)($metaDesc['type'] ?? ''));
+                $desc = trim((string)($metaDesc['description'] ?? ''));
+                $line = $k . ' (' . $label . ')';
+                if ($type !== '') {
+                    $line .= ' [type=' . $type . ']';
+                }
+                if ($desc !== '') {
+                    $line .= ': ' . $this->stringifyPromptContextValue($desc);
+                }
+                $lines[] = $line;
+            }
+            if (!empty($lines)) {
+                $parts[] = '[Priority variables for this topic]\n- ' . implode("\n- ", $lines);
+            }
+        }
+
+        $topicFields = is_array($context['topic_field_descriptions'] ?? null) ? $context['topic_field_descriptions'] : [];
+        if (!empty($topicFields)) {
+            $lines = [];
+            foreach ($topicFields as $k => $metaDesc) {
+                if (!is_array($metaDesc)) continue;
+                $label = trim((string)($metaDesc['label'] ?? $k));
+                $type = trim((string)($metaDesc['type'] ?? ''));
+                $desc = trim((string)($metaDesc['description'] ?? ''));
+                $line = $k . ' (' . $label . ')';
+                if ($type !== '') {
+                    $line .= ' [type=' . $type . ']';
+                }
+                if ($desc !== '') {
+                    $line .= ': ' . $this->stringifyPromptContextValue($desc);
+                }
+                $lines[] = $line;
+            }
+            if (!empty($lines)) {
+                $parts[] = '[Topic-scoped variables]\n- ' . implode("\n- ", $lines);
+            }
+        }
+
+        $descriptions = is_array($context['field_descriptions'] ?? null) ? $context['field_descriptions'] : [];
+        if (!empty($descriptions)) {
+            $lines = [];
+            foreach ($descriptions as $k => $metaDesc) {
+                if (!is_array($metaDesc)) continue;
+                $label = trim((string)($metaDesc['label'] ?? $k));
+                $desc = trim((string)($metaDesc['description'] ?? ''));
+                $type = trim((string)($metaDesc['type'] ?? ''));
+                $line = $k . ' (' . $label . ')';
+                if ($type !== '') {
+                    $line .= ' [type=' . $type . ']';
+                }
+                if ($desc !== '') {
+                    $line .= ': ' . $this->stringifyPromptContextValue($desc);
+                }
+                $lines[] = $line;
+            }
+            if (!empty($lines)) {
+                $parts[] = '[Variable catalog (all profile fields excluding setup)]\n- ' . implode("\n- ", $lines);
+            }
+        }
+
+        $text = implode("\n\n", $parts);
+        if (strlen($text) > 3000) {
+            $text = substr($text, 0, 3000) . "\n...";
+        }
+        return $text;
+    }
+
+    private function stringifyPromptContextValue($value): string
+    {
+        if (is_bool($value)) return $value ? 'true' : 'false';
+        if (is_int($value) || is_float($value)) return (string)$value;
+        if (is_array($value)) return json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?: '';
+
+        $text = trim((string)$value);
+        $text = preg_replace('/\s+/', ' ', $text);
         return $text;
     }
 

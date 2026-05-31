@@ -984,6 +984,22 @@ function getUnifiedTemplateFunctions(): array
             ],
             'phpImplementation' => 'numberToWords',
             'jsImplementation' => 'return "[numberToWords requires full template processing]";'
+        ],
+
+        'ifThenElse' => [
+            'name' => 'ifThenElse',
+            'signature' => 'ifThenElse(cond1, value1, cond2, value2, ..., elseValue)',
+            'description' => 'Checks condition/value pairs in order and returns the first matching value, with optional final else value.',
+            'example' => 'ifThenElse(zip > 94000, "Northern CA", zip > 90000, "Central CA", "Southern CA")',
+            'parameters' => [
+                ['name' => 'cond1', 'type' => 'boolean', 'description' => 'First condition'],
+                ['name' => 'value1', 'type' => 'any', 'description' => 'Returned when first condition is true'],
+                ['name' => 'cond2', 'type' => 'boolean', 'description' => 'Optional second condition'],
+                ['name' => 'value2', 'type' => 'any', 'description' => 'Returned when second condition is true'],
+                ['name' => 'elseValue', 'type' => 'any', 'description' => 'Optional fallback when no conditions match']
+            ],
+            'phpImplementation' => 'ifThenElse',
+            'jsImplementation' => 'if (arguments.length < 2) return ""; const args = Array.from(arguments); const hasElse = args.length % 2 === 1; const pairLimit = hasElse ? args.length - 1 : args.length; for (let i = 0; i < pairLimit; i += 2) { if (args[i]) return args[i + 1]; } return hasElse ? args[args.length - 1] : "";'
         ]
     ];
 }

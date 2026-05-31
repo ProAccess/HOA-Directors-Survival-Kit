@@ -6990,6 +6990,24 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 function ifThen(condition, trueValue, falseValue = '') {
                     return condition ? trueValue : falseValue;
                 }
+
+                /**
+                 * ifThenElse() - Chained conditional logic with optional final else value
+                 * Usage: ifThenElse(cond1, val1, cond2, val2, ..., elseValue)
+                 */
+                function ifThenElse(...args) {
+                    if (!args || args.length < 2) {
+                        return '';
+                    }
+                    const hasElse = (args.length % 2) === 1;
+                    const pairLimit = hasElse ? args.length - 1 : args.length;
+                    for (let i = 0; i < pairLimit; i += 2) {
+                        if (args[i]) {
+                            return args[i + 1];
+                        }
+                    }
+                    return hasElse ? args[args.length - 1] : '';
+                }
                 
                 /**
                  * let() - Runtime variable assignment
@@ -10635,6 +10653,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         const _functions = [
             ['{ifThen(condition, "Text_if_true", "Text_if_false")}', 'Conditional text. If condition evaluates to true, returns first text; if false, returns second text. The third parameter is optional (defaults to empty string). E.g., {ifThen(state_abbr == "CA", "the Davis-Stirling Act", "our state regulations governing residential common interest developments")} or simply {ifThen(has_pool, "Pool maintenance is required")} for true-only conditions.'],
+            ['{ifThenElse(cond1, "value1", cond2, "value2", ..., "else_value")}', 'Use condition/value pairs in left-to-right order. Returns the value paired with the first true condition. If no condition is true, returns the optional final else value (or empty string if omitted). E.g., {ifThenElse(state_abbr == "CA", "the Davis-Stirling Act", state_abbr == "FL", "Florida statutes", "our state regulations")}.'],
             ['{include("filename")}', 'Includes the contents of a file at this location. Always includes even if duplicate. Silent if file not found. E.g., include("myfile.md")'],
             ['{includeOnce("filename")}', 'Includes the contents of a file only once per evaluation. If already included, skips silently. Silent if file not found. Useful for shared value definitions. E.g., includeOnce("shared_values.md")'],
             ['{require("filename")}', 'Includes the contents of a file at this location. Always includes even if duplicate. Shows ERROR if file not found. E.g., require("required_section.md")'],
