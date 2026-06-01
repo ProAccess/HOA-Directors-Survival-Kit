@@ -2,10 +2,6 @@
  
 # Welcome to our Board of Directors
 
-{yearsSince(2050)}
-
-That statute {ifThenElse(yearsSince(2026)<0, "will go", "went")} into effect January 1, 2040.
-
 Welcome — and thank you for stepping forward to serve. You've taken on a role that affects the daily lives of everyone who lives at {assn_name} and helps to protect what for many members is the single largest investment they will ever make. The decisions you'll help make over the next year or two will affect what your neighbors see when they walk out their front door, how secure they feel about their largest financial asset, and how confident they are that the people running this place know what they're doing. That's not a small thing.
 
 You'll learn a lot, too. Most directors are surprised by how much. Over the course of a term you'll pick up working skills in running a small business, reading financial statements, planning and overseeing construction and maintenance projects, negotiating, mediating disputes, and dealing constructively with City of {city} officials — and now and then with neighboring associations. None of this requires that you arrive an expert. It does require that you be willing to learn, and we will help.
@@ -86,13 +82,13 @@ The moment you take your seat, you inherit the duties set out in {ifThen(state =
 
 If a rule or a provision of our Bylaws or {docs_abbrev} is genuinely unfair, contrary to members' interests, and not required by our lenders, the city, or the law, we can change it. Both documents include amendment procedures. What we cannot do is simply ignore a rule, or enforce it inconsistently, arbitrarily, or selectively.
 
-{legalContent("fiduciary/duty_of_loyalty", "brief")}
+{insert("fiduciary/duty_of_loyalty")}
 
 ### You are obligated to study and investigate: Due diligence
 
 A fiduciary also owes a duty of *due diligence*. That means we cannot run the Association's business as casually as we might run our own. We exercise the care a reasonable person would when protecting someone else's interests, and we apply the generally accepted standards and practices of prudent business management.
 
-{legalContent("fiduciary/due_diligence", "brief")}
+{insert("fiduciary/due_diligence")}
 
 ![](images-md/due-diligence.jpg){width=90% position=center cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain adjust_frame_ht=-2}
 
@@ -205,7 +201,7 @@ Before each meeting, review the materials and do whatever background reading the
 
 Once you're on the Board, make every effort to attend every meeting. The occasional miss is unavoidable, but absences pile costs onto everyone else: they limit your contribution, force colleagues to re-explain things, and — if enough of us miss — can break quorum and cancel the meeting outright. That is not fair to the directors who showed up or to the members who depend on us.
 
-{legalContent("election/quorum", "brief")}
+{insert("election/quorum")}
 
 ### At the meeting
 
@@ -221,9 +217,9 @@ Vigorous debate is healthy. It is most useful when you **know your facts** — a
 
 Transparency laws require proper notice for every meeting. {ifThen(state === "California", "California Civil Code 4935", "State law")} and our Bylaws permit closed executive sessions only for specific topics: litigation, contracts, member discipline, personnel matters, and assessment-payment disputes. Directors cannot close a meeting on a whim. Minutes of every open meeting must be recorded and made available to members.
 
-{legalContent("open_meeting/executive_session", "brief")}
+{insert("open_meeting/executive_session")}
 
-{legalContent("open_meeting/minutes_requirement", "brief")}
+{insert("open_meeting/minutes_requirement")}
 
 ### Support each other
 
@@ -235,7 +231,7 @@ Commendations cost nothing and extend volunteer service measurably. *Find every 
 
 Officers are normally elected just after Board election results are in. When the Board has changed significantly, though, consider reopening every officer seat and reassigning roles to the best-qualified directors regardless of who held which title last year.
 
-{legalContent("election/candidate_eligibility", "brief")}
+{insert("election/candidate_eligibility")}
 
 Avoid the tradition of automatically elevating the Vice President to President. HOA Boards turn over frequently; elect whoever is best equipped for each role this year, not whoever is *next in line*.
 
@@ -691,7 +687,7 @@ Each year, the Board must adopt a budget for the coming fiscal year. The Treasur
 
 {ifThen(state === "California", "California Civil Code § 5300 requires that our annual budget disclosure package — including the pro forma operating budget, the current reserve funding plan summary, and the required Level I or Level II reserves summary — be distributed to all members at least 30 to 60 days before the start of each fiscal year.")}
 
-{legalContent("assessments/regular_assessment_procedures", "brief")}
+{insert("assessments/regular_assessment_procedures")}
 
 A sound budget process includes:
 
@@ -700,7 +696,7 @@ A sound budget process includes:
 - **Reserve contribution** — Determine the required annual deposit to reserves based on the current reserves study (see below). This is not discretionary; it is the amount necessary to keep reserves on a sound funding trajectory.
 - **Assessment calculation** — Divide total projected operating costs plus reserve contributions by {num_homes} {dwelling_type}s to arrive at the required monthly assessment per unit. If an increase results, apply any advance notice requirements under our governing documents and {state} law before the new rate takes effect.
 
-{legalContent("assessments/assessment_increase_rules", "brief")}
+{insert("assessments/assessment_increase_rules")}
 
 ### Annual budget format
 
@@ -868,13 +864,13 @@ A reserves study is not something that should be attempted by lay directors as i
 
 We should commission a professional reserves study at least every {ifThen(state === "California", "three years, as required by California Civil Code § 5550. A paper (Type II) update may be substituted in intervening years provided a full on-site study was completed within the prior three-year window.", "three to five years, or sooner if significant common-area work has been completed or is anticipated.")} The Treasurer is responsible for ensuring the study is scheduled on time and that its funding recommendations are incorporated into the budget.
 
-{legalContent("reserve/study_requirement", "brief")}
+{insert("reserve/study_requirement")}
 
 ### Funding must not be compromised
 
 Reserve funding is not optional. Voices will always argue against dues increases, and cutting reserve contributions may seem a convenient way to quiet dissension—but it is a fiduciary failure with inevitable consequences. History offers examples ranging from property value declines to catastrophic structural failures caused by directors sacrificing long-term health for short-term political ease. Do not compromise reserve funding.
 
-{legalContent("reserve/funding_standard", "brief")}
+{insert("reserve/funding_standard")}
 
 ### Reserve funding summary
 
@@ -921,7 +917,7 @@ A fully funded reserves position means the Association has accumulated, at this 
 
 When reserves are underfunded and a major repair cannot be deferred, the Board may be forced to levy a *special assessment* — a one-time charge against all members over and above regular assessments. Special assessments are among the most unpopular actions a Board can take and are almost always a consequence of years of inadequate reserve funding. Keeping reserves properly funded is the most effective way to ensure we never need one.
 
-{legalContent("assessments/special_assessment_procedures", "brief")}
+{insert("assessments/special_assessment_procedures")}
 
 {ifThen(state === "California", "Under California Civil Code § 5605, a special assessment exceeding 5% of the current fiscal year's budgeted gross expenses requires *member approval by majority vote* before it may be levied. Consult our attorney before proceeding with any special assessment.")}
 
@@ -1152,7 +1148,7 @@ Our {docs_abbrev} grant the Association authority over exterior modifications vi
 - Ensure changes comply with city ordinances, building codes, and our governing documents.
 - Give members a predictable process so they know what is allowed and how to seek approval.
 
-{legalContent("arc/approval_authority", "brief")}
+{insert("arc/approval_authority")}
 
 ## Our review structure
 
@@ -1185,7 +1181,7 @@ The {arc_abbrev} evaluates applications against published architectural standard
 - **Documented** — the decision and its rationale recorded in writing.
 - **Timely** — issued within the period our governing documents and applicable law require.
 
-{legalContent("arc/decision_timeline", "brief")}
+{insert("arc/decision_timeline")}
 
 When the {arc_abbrev} approves an application, the approval should specify any conditions (for example, completion deadlines, color codes, or matching existing materials). When it denies an application, the denial must state the specific standard the proposal does not meet, so the member can either appeal or revise and resubmit.
 
@@ -1193,7 +1189,7 @@ When the {arc_abbrev} approves an application, the approval should specify any c
 
 A member whose application is denied may appeal to the Board.
 
-{legalContent("arc/appeal_rights", "brief")}
+{insert("arc/appeal_rights")}
 
 The Board hears the appeal at a properly noticed meeting and may:
 
@@ -1406,7 +1402,7 @@ Some records have minimum retention periods set by statute or governing document
 - **Per statute or governing documents** — Election materials (ballots, envelopes, receipt logs, tabulation worksheets) for the period required for election challenges.
 - **Through warranty plus a margin** — Capital project records (specifications, contracts, change orders, inspection reports, lien releases).
 
-{legalContent("disclosure/annual_disclosure", "brief")}
+{insert("disclosure/annual_disclosure")}
 
 Adopt a written records-retention policy and review it every few years. The Secretary{ifThen(!hasText(mg_type, "self"), " and our " + mg_reference, "")} are jointly responsible for ensuring records are filed in the correct categories and retained for the required period.
 
@@ -1425,7 +1421,7 @@ For most associations, records exist in a mix of:
 
 Members generally have a statutory right to inspect and copy specified Association records. The exact list of accessible records, the response timeframes, the format in which records must be provided, and what may be redacted vary by jurisdiction.
 
-{legalContent("disclosure/annual_disclosure", "full")}
+{insert("disclosure/annual_disclosure")}
 
 A few principles that apply broadly:
 
@@ -1482,7 +1478,7 @@ The President or a director with diplomatic skills usually handles these convers
 
 IDR is a structured but informal process for members and the Association to resolve disagreements before they escalate further. Either side may request IDR.
 
-{legalContent("enforcement/idrs", "full")}
+{insert("enforcement/idrs")}
 
 A workable IDR process generally includes:
 
@@ -1501,13 +1497,13 @@ ADR engages a neutral third party. The two main forms are:
 - **Mediation.** A trained mediator helps the parties negotiate their own resolution. The mediator does not decide; the parties do. Mediated agreements that are reduced to writing become enforceable contracts.
 - **Arbitration.** A trained arbitrator hears evidence and renders a decision. Arbitration may be binding (the decision is final, with very limited appeal) or non-binding (either party may proceed to court if dissatisfied). Read your governing documents and any ADR clause carefully — "arbitration" means very different things in different contracts.
 
-{legalContent("enforcement/adrs", "full")}
+{insert("enforcement/adrs")}
 
 ## When ADR is required before suit
 
 Many jurisdictions require the parties to attempt ADR before filing certain types of HOA lawsuits. The categories typically covered include enforcement of governing documents, election challenges, and disputes over the meaning of the {docs_abbrev}.
 
-{legalContent("enforcement/idrs", "brief")}
+{insert("enforcement/idrs")}
 
 Check with counsel before initiating or responding to litigation; failure to satisfy a pre-suit ADR requirement can result in dismissal or recovery of the other side's legal fees.
 
@@ -1553,7 +1549,7 @@ Whether the Association may hold a meeting entirely online, or only as a hybrid 
 - The state statutes governing common interest developments;
 - The notice provided to members for that specific meeting.
 
-{legalContent("open_meeting/notice_requirement", "brief")}
+{insert("open_meeting/notice_requirement")}
 
 When the governing documents are silent and the statute permits, the Board may adopt a policy describing when virtual or hybrid meetings will be used. That policy then becomes the consistent basis for future meetings.
 
@@ -1687,7 +1683,7 @@ Update the plan and the contact list. File the debrief with the Board records. E
 
 In an emergency, directors making good-faith decisions to protect the Association are generally protected by the business judgment rule and by D&O insurance — *provided* they act within the scope of their authority and in compliance with the governing documents. The plan described above is part of how directors stay within that protection.
 
-{legalContent("fiduciary/business_judgment", "brief")}
+{insert("fiduciary/business_judgment")}
 
 ___
 \newpage
@@ -1980,9 +1976,9 @@ Annual Meeting — {formal_name}{style align=center}\
 
 **Instructions**: Record your vote below. We use a *cumulative* system of voting for candidates. This means each household has a total of [Number of Board openings this election] votes that may be allocated as the homeowner(s) chooses. For example, you may cast one vote for each candidate, or all votes for a single candidate, or any other combination you choose so long as the total number of votes you cast does not exceed the total allowed.
 
-{legalContent("election/timeline", "brief")}
+{insert("election/timeline")}
 
-{legalContent("election/ballot_requirements", "brief")}
+{insert("election/ballot_requirements")}
 
 * Seal your ballot within the envelope marked *Ballot*
 * Seal the ballot envelope within the enclosed mailing envelope. Include no identifying information.
@@ -2033,7 +2029,7 @@ This is the largest of the envelopes, for mailing out the annual election compon
 
 To ensure fair elections, our Board appoints an Election Inspector{ifThen(state == "California", " in accordance with California Civil Code § 5105, which applies to\n\n- board elections.\n- any required voting for assessments.\n- voting required by the governing documents for amendments to the governing documents.\n- voting on granting exclusive use for any common area.", ".")}
 
-{legalContent("election/inspector", "brief")}
+{insert("election/inspector")}
 
 ### Election Inspector(s) must be an independent third party
 
@@ -2301,7 +2297,7 @@ When problems do occur, published rules provide the basis for resolution, legall
 
 To ensure fairness, we follow a documented process for rules creation consistent with our Bylaws, member participation requirements, and state law. That process is described in our policy *Guidelines for Rules Creation/Modification*, located in the *Policies* section of this Directors' binder. The policy's objectives are:
 
-{legalContent("rules/amendment_procedures", "brief")}
+{insert("rules/amendment_procedures")}
 
 * to ensure transparency and ability of members to review and comment during the process.
 * to ensure rules are reasonable; they should not be unnecessarily restrictive and there should be a good reason for their existence.
@@ -2327,7 +2323,7 @@ Before enforcement can take place, *rules must be published.* A court will requi
 
 We are required to be uniform in administering enforcement. This usually means we cannot treat one member differently from another — even a director. Consistency is a test that may be applied should enforcement be challenged and inconsistency may compromise the association's case. We must not allow ourselves to be in a position wherein a judge rules a certain rule is not enforceable because the administrative authority was *arbitrary or capricious* in its enforcement.
 
-{legalContent("rules/enforcement_consistency", "brief")}
+{insert("rules/enforcement_consistency")}
 
 ### Enforcement must be careful and deliberate
 

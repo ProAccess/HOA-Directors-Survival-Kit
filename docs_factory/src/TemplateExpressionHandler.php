@@ -621,6 +621,24 @@ class TemplateExpressionHandler
         );
         $this->availableFunctions[] = 'legalContent';
 
+        // insert — transition alias for the unified insert concept.
+        // During migration this resolves via legalContent(..., "insert", ...),
+        // which the resolver treats as the canonical short-form insert behavior.
+        $this->expressionLanguage->register(
+            'insert',
+            function ($topicKey, $fallbackKey = '""') {
+                return sprintf('insert(%s, %s)', $topicKey, $fallbackKey);
+            },
+            function ($arguments, $topicKey, $fallbackKey = '') {
+                if ($this->legalResolver === null) return '';
+                $country   = (string)($this->availableVariables['country']    ?? '');
+                $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
+                $jKey = $this->legalResolver::jurisdictionKeyFromProfile($country, $stateAbbr);
+                return $this->legalResolver->content((string)$topicKey, $jKey, 'insert', (string)$fallbackKey);
+            }
+        );
+        $this->availableFunctions[] = 'insert';
+
         // insertBrief — convenience wrapper for legalContent(..., "brief", ...)
         $this->expressionLanguage->register(
             'insertBrief',

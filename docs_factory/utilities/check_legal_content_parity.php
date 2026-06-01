@@ -10,6 +10,7 @@ declare(strict_types=1);
  *   topic_key.section.md
  *
  * Canonical:
+ *   topic_key_insert.md
  *   topic_key_brief.md
  *   topic_key_full.md
  *
@@ -82,15 +83,25 @@ foreach ($roots as $rootInfo) {
         if ($baseName === null || $baseName === '') {
             continue;
         }
-        $canonicalPath = $file->getPath() . '/' . $baseName . '_' . $variant . '.md';
+        $canonicalCandidates = [
+            $file->getPath() . '/' . $baseName . '_insert.md',
+            $file->getPath() . '/' . $baseName . '_' . $variant . '.md',
+        ];
+        $canonicalPath = '';
+        foreach ($canonicalCandidates as $candidate) {
+            if (file_exists($candidate)) {
+                $canonicalPath = $candidate;
+                break;
+            }
+        }
 
-        if (!file_exists($canonicalPath)) {
+        if ($canonicalPath === '') {
             $summary['missing_canonical']++;
             $issues[] = [
                 'type' => 'missing_canonical',
                 'scope' => $scope,
                 'legacy' => $legacyPath,
-                'canonical' => $canonicalPath,
+                'canonical' => $file->getPath() . '/' . $baseName . '_insert.md',
             ];
             continue;
         }
@@ -130,6 +141,19 @@ $orphanCanonical = 0;
 foreach ($roots as $rootInfo) {
     $scope = $rootInfo['scope'];
     $root = $rootInfo['path'];
+    foreach (glob($root . '/*/*/*_insert.md') ?: [] as $canonical) {
+        $legacyBrief = preg_replace('/_insert\.md$/', '.snippet.md', $canonical);
+        $legacyFull  = preg_replace('/_insert\.md$/', '.section.md', $canonical);
+        if (($legacyBrief !== null && file_exists($legacyBrief)) || ($legacyFull !== null && file_exists($legacyFull))) {
+            continue;
+        }
+        $orphanCanonical++;
+        $issues[] = [
+            'type' => 'canonical_without_legacy',
+            'scope' => $scope,
+            'canonical' => $canonical,
+        ];
+    }
     foreach (glob($root . '/*/*/*_brief.md') ?: [] as $canonical) {
         $legacy = preg_replace('/_brief\.md$/', '.snippet.md', $canonical);
         if ($legacy !== null && !file_exists($legacy)) {

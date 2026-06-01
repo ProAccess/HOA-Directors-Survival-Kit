@@ -15,6 +15,16 @@ This workflow is designed for US states plus selected non-US country/province ju
 
 If a local or us/default topic has no valid authority, leave it blank and rely on fallback resolution.
 
+## Terminology Transition
+During the migration to a unified insert model, admin-facing UI may refer to content modules as **Transformers** or **Jurisdiction Transformers**.
+
+Use the following naming convention in rollout materials and tooltips:
+1. **Transformer** - compact column and menu label for authorized admins.
+2. **Jurisdiction Transformer** - fuller explanatory term used in help text and onboarding.
+3. **insert** - internal technical concept and compatibility layer name during the transition.
+
+Keep brief/full terminology only where needed for backward compatibility or historical references.
+
 ## End-to-End Process
 1. Build topic/subtopic applicability map for each jurisdiction.
 2. Build source register per jurisdiction and topic.

@@ -19,25 +19,30 @@ declare(strict_types=1);
  *   php migrate_legal_content_variants.php
  *   php migrate_legal_content_variants.php --apply
  *   php migrate_legal_content_variants.php --apply --copy
+ *   php migrate_legal_content_variants.php --apply --to-insert
  *
  * Behavior:
  * - Dry-run: report planned operations only.
  * - --apply: rename source files to canonical names.
  * - --copy: copy source files to canonical names (source retained).
+ * - --to-insert: migrate legacy files to *_insert.md instead of *_brief.md/_full.md.
  */
 
-$opts = getopt('', ['apply', 'copy', 'help']);
+$opts = getopt('', ['apply', 'copy', 'to-insert', 'help']);
 
 if (isset($opts['help'])) {
     echo "Usage: php migrate_legal_content_variants.php [--apply] [--copy]\n";
+    echo "                     [--to-insert]\n";
     echo "  (default)      Dry-run; no filesystem changes\n";
     echo "  --apply        Perform file operations\n";
     echo "  --copy         Copy instead of rename (requires --apply to take effect)\n";
+    echo "  --to-insert     Target *_insert.md instead of *_brief.md/_full.md\n";
     exit(0);
 }
 
 $apply = isset($opts['apply']);
 $copyMode = isset($opts['copy']);
+$toInsert = isset($opts['to-insert']);
 
 $repoRoot = dirname(__DIR__, 2);
 $systemBase = $repoRoot . '/docs_factory/gendocs/legal_packages/jurisdictions';
@@ -105,7 +110,8 @@ foreach ($roots as $rootInfo) {
             continue;
         }
 
-        $targetName = $base . '_' . $variant . '.md';
+        $targetVariant = $toInsert ? 'insert' : $variant;
+        $targetName = $base . '_' . $targetVariant . '.md';
         $targetPath = $file->getPath() . '/' . $targetName;
 
         $ops[] = [
@@ -140,7 +146,8 @@ foreach ($ops as $op) {
         continue;
     }
 
-    echo "[PLAN {$variant}] [{$scope}] {$source} => {$target}\n";
+    $planVariant = $toInsert ? 'insert' : $variant;
+    echo "[PLAN {$planVariant}] [{$scope}] {$source} => {$target}\n";
 
     if (!$apply) {
         continue;

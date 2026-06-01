@@ -288,9 +288,13 @@ function allJurisdictions(): array
     $result = [];
     $labels = $manifest['supported_jurisdictions'] ?? [];
     foreach ($known as $jKey) {
+        [$countryLabel, $regionLabel, $titleLabel] = jurisdictionDisplayParts($jKey);
+        $manifestLabel = trim((string)($labels[$jKey] ?? ''));
+        $useCanonical = ($manifestLabel === '' || $manifestLabel === $jKey || strpos($manifestLabel, '/') !== false);
+
         $result[] = [
             'key'   => $jKey,
-            'label' => $labels[$jKey] ?? $jKey,
+            'label' => $useCanonical ? $titleLabel : $manifestLabel,
         ];
     }
 
@@ -482,13 +486,26 @@ function dependencyTemplateRoots(): array
     return $roots;
 }
 
-/** Parse insertBrief/insertFull/legalContent references from a markdown-like file. */
+/** Parse insert/insertBrief/insertFull/legalContent references from a markdown-like file. */
 function parseLegalReferences(string $content): array
 {
     $refs = [];
     $lines = preg_split('/\r\n|\n|\r/', $content);
     foreach ($lines as $idx => $line) {
-        // Brief/full insert forms: {insertBrief("topic")} and {insertFull("topic")}
+        // Unified + legacy insert forms.
+        if (preg_match_all('/\{insert\("([^"]+)"(?:\s*,\s*"([^"]+)")?\)\}/', $line, $mInsert, PREG_SET_ORDER)) {
+            foreach ($mInsert as $hit) {
+                $refs[] = [
+                    // Keep legacy kind labels for compatibility with existing reporting fields.
+                    'kind' => 'snippet',
+                    'topic_key' => (string)$hit[1],
+                    'line' => $idx + 1,
+                    'variant' => 'insert',
+                ];
+            }
+        }
+
+        // Legacy brief/full insert forms: {insertBrief("topic")} and {insertFull("topic")}
         if (preg_match_all('/\{(insertBrief|insertFull)\("([^"]+)"\)\}/', $line, $m, PREG_SET_ORDER)) {
             foreach ($m as $hit) {
                 $refs[] = [
@@ -504,7 +521,7 @@ function parseLegalReferences(string $content): array
             foreach ($m2 as $hit) {
                 $topic = (string)($hit[1] ?? '');
                 $variant = strtolower((string)($hit[2] ?? ''));
-                if ($variant !== 'brief' && $variant !== 'full') {
+                if ($variant !== 'brief' && $variant !== 'full' && $variant !== 'insert') {
                     $variant = preg_match('/_full$/', $topic) ? 'full' : 'brief';
                 }
                 $refs[] = [
@@ -520,10 +537,26 @@ function parseLegalReferences(string $content): array
     return $refs;
 }
 
-/** Parse insertBrief/insertFull/legalContent references from a single line of template text. */
+/** Parse insert/insertBrief/insertFull/legalContent references from a single line of template text. */
 function parseLegalReferencesFromLine(string $line, string $topicKeyFilter = ''): array
 {
     $refs = [];
+    if (preg_match_all('/\{insert\("([^"]+)"(?:\s*,\s*"([^"]+)")?\)\}/', $line, $mInsert, PREG_SET_ORDER)) {
+        foreach ($mInsert as $hit) {
+            $hitTopic = (string)($hit[1] ?? '');
+            if ($topicKeyFilter !== '' && $hitTopic !== $topicKeyFilter) {
+                continue;
+            }
+            $refs[] = [
+                // Keep legacy kind labels for compatibility with existing reporting fields.
+                'kind' => 'snippet',
+                'topic_key' => $hitTopic,
+                'expression' => (string)($hit[0] ?? ''),
+                'variant' => 'insert',
+            ];
+        }
+    }
+
     if (preg_match_all('/\{(insertBrief|insertFull)\("([^"]+)"\)\}/', $line, $m, PREG_SET_ORDER)) {
         foreach ($m as $hit) {
             $hitTopic = (string)($hit[2] ?? '');
@@ -545,7 +578,7 @@ function parseLegalReferencesFromLine(string $line, string $topicKeyFilter = '')
                 continue;
             }
             $variant = strtolower((string)($hit[2] ?? ''));
-            if ($variant !== 'brief' && $variant !== 'full') {
+            if ($variant !== 'brief' && $variant !== 'full' && $variant !== 'insert') {
                 $variant = preg_match('/_full$/', $hitTopic) ? 'full' : 'brief';
             }
             $refs[] = [

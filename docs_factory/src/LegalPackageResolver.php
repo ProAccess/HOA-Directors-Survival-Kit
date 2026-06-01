@@ -16,8 +16,9 @@ namespace HOAKit;
  *   → base:us/ca  → base:us/default  → base:global/default → ""
  *
  * Content classes (determined by canonical file suffix, not by folder):
- *   {topic}_brief.md  - Class A: short inline insert (a sentence to a paragraph)
- *   {topic}_full.md   - Class B: full section block (multi-paragraph, heading-level content)
+ *   {topic}_insert.md - Canonical unified insert
+ *   {topic}_brief.md  - Legacy short inline insert (compatibility alias)
+ *   {topic}_full.md   - Legacy longer section block (compatibility alias)
  *
  * Topic key format: "category/sub_key"
  *   e.g. "open_meeting/notice_requirement", "corp_structure/quasi_government"
@@ -53,13 +54,15 @@ class LegalPackageResolver
     // -------------------------------------------------------------------------
 
     /**
-     * Resolve legal content using canonical brief/full variants.
+     * Resolve legal content using canonical insert/brief/full variants.
      *
      * Canonical key style:
+     *   category/topic_key_insert
      *   category/topic_key_brief
      *   category/topic_key_full
      *
      * Canonical file style:
+     *   category/topic_key_insert.md
      *   category/topic_key_brief.md
      *   category/topic_key_full.md
      *
@@ -84,7 +87,7 @@ class LegalPackageResolver
     }
 
     /**
-     * Resolve and return a snippet (Class A) for the given topic key.
+     * Resolve and return an insert for the given topic key.
      *
      * @param string $topicKey     e.g. "open_meeting/notice_requirement"
      * @param string $jKey         Jurisdiction key e.g. "us/ca" (from jurisdictionKey())
@@ -93,11 +96,11 @@ class LegalPackageResolver
      */
     public function snippet(string $topicKey, string $jKey, string $fallbackKey = ''): string
     {
-        return $this->content($topicKey, $jKey, 'brief', $fallbackKey);
+        return $this->content($topicKey, $jKey, 'insert', $fallbackKey);
     }
 
     /**
-     * Resolve and return a section (Class B) for the given topic key.
+     * Resolve and return a longer insert-compatible block for the given topic key.
      *
      * @param string $topicKey     e.g. "corp_structure/quasi_government"
      * @param string $jKey         Jurisdiction key e.g. "us/ca"
@@ -106,7 +109,7 @@ class LegalPackageResolver
      */
     public function section(string $topicKey, string $jKey, string $fallbackKey = ''): string
     {
-        return $this->content($topicKey, $jKey, 'full', $fallbackKey);
+        return $this->content($topicKey, $jKey, 'insert', $fallbackKey);
     }
 
     /**
@@ -118,13 +121,15 @@ class LegalPackageResolver
      */
     public function exists(string $topicKey, string $jKey): bool
     {
-        [$baseTopic, $detectedVariant] = $this->parseTopicVariant($topicKey, 'brief');
+        [$baseTopic, $detectedVariant] = $this->parseTopicVariant($topicKey, 'insert');
 
         if ($detectedVariant !== null) {
             [, $path] = $this->resolveVariant($baseTopic, $detectedVariant, $jKey);
             return $path !== null;
         }
 
+        [, $insertPath] = $this->resolveVariant($baseTopic, 'insert', $jKey);
+        if ($insertPath !== null) return true;
         [, $briefPath] = $this->resolveVariant($baseTopic, 'brief', $jKey);
         if ($briefPath !== null) return true;
         [, $fullPath] = $this->resolveVariant($baseTopic, 'full', $jKey);
@@ -143,7 +148,7 @@ class LegalPackageResolver
     {
         $fallbacks = $this->fallbackChain($jKey);
         $layers    = [$this->authorLayerBase, $this->systemLayerBase];
-        [$baseTopic, $detectedVariant] = $this->parseTopicVariant($topicKey, 'brief');
+        [$baseTopic, $detectedVariant] = $this->parseTopicVariant($topicKey, 'insert');
 
         foreach ($layers as $base) {
             foreach ($fallbacks as $fKey) {
@@ -278,9 +283,20 @@ class LegalPackageResolver
     private function resolveVariant(string $baseTopic, string $variant, string $jKey): array
     {
         $variant = $this->normalizeVariant($variant);
+        $searchOrder = match ($variant) {
+            'insert' => ['insert', 'brief', 'full'],
+            'full' => ['insert', 'full', 'brief'],
+            default => ['insert', 'brief', 'full'],
+        };
 
-        // Canonical: category/topic_key_brief.md or category/topic_key_full.md
-        return $this->resolveAny($baseTopic . '_' . $variant, ['.md'], $jKey);
+        foreach ($searchOrder as $candidateVariant) {
+            $result = $this->resolveAny($baseTopic . '_' . $candidateVariant, ['.md'], $jKey);
+            if ($result[0] !== null) {
+                return $result;
+            }
+        }
+
+        return [null, null];
     }
 
     /**
@@ -297,7 +313,7 @@ class LegalPackageResolver
         $parts = explode('/', $cleanTopic);
         $last = end($parts);
 
-        if (preg_match('/^(.*)_(brief|full)$/', (string)$last, $m)) {
+        if (preg_match('/^(.*)_(insert|brief|full)$/', (string)$last, $m)) {
             $parts[count($parts) - 1] = $m[1];
             return [implode('/', $parts), $this->normalizeVariant($m[2])];
         }
@@ -307,7 +323,10 @@ class LegalPackageResolver
 
     private function normalizeVariant(string $variant): string
     {
-        return strtolower(trim($variant)) === 'full' ? 'full' : 'brief';
+        $variant = strtolower(trim($variant));
+        if ($variant === 'insert') return 'insert';
+        if ($variant === 'full') return 'full';
+        return 'brief';
     }
 
     private function topicExistsAtTier(string $dir, string $baseTopic, ?string $detectedVariant): bool
@@ -319,6 +338,7 @@ class LegalPackageResolver
         }
 
         $paths = [
+            $dir . $baseTopic . '_insert.md',
             $dir . $baseTopic . '_brief.md',
             $dir . $baseTopic . '_full.md',
         ];

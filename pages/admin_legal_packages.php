@@ -268,6 +268,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             /* $color_dark_dev */
         }
 
+        .lp-cell.transformer-system {
+            background: <?php echo substr($color_light_norm, 0, 7); ?>;
+            /* unified transformer color in Edit by Topic */
+        }
+
+        .lp-cell.transformer-author {
+            background: <?php echo substr($color_light_dev, 0, 7); ?>;
+            /* unified author-layer transformer color in Edit by Topic */
+        }
+
         .lp-cell.empty {
             background: #ecf0f1;
             border: 1px solid #d6dbdf;
@@ -888,14 +898,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             <?php if ($show_coverage_matrix_tab): ?>
                 <li class="nav-item">
                     <a class="nav-link" data-toggle="tab" href="#tab-coverage" role="tab"
-                        title="Compare which brief insert and full insert topic files exist across jurisdictions so you can spot missing coverage and author overrides.">
+                        title="Compare which Jurisdiction Transformer files exist across jurisdictions so you can spot missing coverage and author overrides.">
                         <i class="fa fa-th"></i> Coverage Matrix
                     </a>
                 </li>
             <?php endif; ?>
             <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#tab-edit-content" role="tab"
-                    title="Open legal topic content by jurisdiction tier and edit or create brief insert and full insert content directly.">
+                    title="Open legal topic content by jurisdiction tier and edit or create Jurisdiction Transformer content directly.">
                     <i class="fa fa-edit"></i> Edit by Topic
                 </a>
             </li>
@@ -1017,10 +1027,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <div id="coverageSummary" class="d-flex flex-wrap mb-3" style="gap:10px"></div>
                 <div class="text-muted lp-legend">
                     Each cell shows what's available for a topic in a jurisdiction:
-                    <span class="lp-legend-item"><span class="lp-cell snippet-system"></span><span>system brief insert</span></span>
-                    <span class="lp-legend-item"><span class="lp-cell section-system"></span><span>system full insert</span></span>
-                    <span class="lp-legend-item"><span class="lp-cell snippet-author"></span><span>author brief insert</span></span>
-                    <span class="lp-legend-item"><span class="lp-cell section-author"></span><span>author full insert</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell snippet-system"></span><span>system transformer (brief)</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell section-system"></span><span>system transformer (full)</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell snippet-author"></span><span>author transformer (brief)</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell section-author"></span><span>author transformer (full)</span></span>
                     <span class="lp-legend-item"><span class="lp-cell empty"></span><span>none.</span></span>
                 </div>
                 <div id="coverageWrap" class="lp-loading">Loading…</div>
@@ -1089,8 +1099,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <div id="ecSummary" class="d-flex flex-wrap mb-2" style="gap:10px"></div>
 
                 <div class="text-muted lp-legend mb-2">
-                    <span class="lp-legend-item"><span class="lp-cell snippet-system"></span><span>system brief insert</span></span>
-                    <span class="lp-legend-item"><span class="lp-cell section-system"></span><span>system full insert</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell transformer-system"></span><span>system transformer</span></span>
                     <span class="lp-legend-item"><span class="lp-cell empty"></span><span>none</span></span>
                 </div>
 
@@ -1142,7 +1151,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <i class="fa fa-trash"></i> Clear All Cache Entries
                     </button>
                     <span class="text-muted ml-2" style="font-size:0.85em">
-                        Removes AI zone cache only. Brief/full insert files are not affected.
+                        Removes AI zone cache only. Jurisdiction Transformer files are not affected.
                     </span>
                 </div>
             </div>
@@ -1352,7 +1361,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             <option value="global/default">global/default (generic principles)</option>
                         </select>
                         <small class="form-text text-muted">
-                            If selected, copies all brief/full insert files from the chosen jurisdiction
+                            If selected, copies all Jurisdiction Transformer files from the chosen jurisdiction
                             as a starting point for the new one. Edit them to add jurisdiction-specific
                             statute citations.
                         </small>
@@ -1587,7 +1596,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             btnExportDepsResCsv: 'Download the current Resource → Documents dependency table as a CSV file for review or spreadsheet analysis.',
             btnRefCancel: 'Close the reference preview and return to the dependency tables without opening any editor or changing tabs.',
             btnRefCopyLocator: 'Copy the current file-and-line locator so you can paste it into notes, chat, or another review workflow.',
-            btnRefEditLegal: 'Open the matching legal brief or full insert in Edit by Topic so you can modify the resolved legal content behind this reference.',
+            btnRefEditLegal: 'Open the matching Jurisdiction Transformer in Edit by Topic so you can modify the resolved legal content behind this reference.',
             btnRefOpenEditor: 'Open the referenced template file in the editor at the relevant location so you can inspect or edit the calling template.',
             btnRefPreviewClose: 'Close the side preview pane and return to the dependency view without navigating away from this page.',
             newJCountrySelect: 'Choose an existing country or start adding a new one.',
@@ -2153,8 +2162,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             summary.innerHTML =
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Jurisdictions:</strong> ' + jurisdictions.length + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Topics:</strong> ' + matrix.length + '</div>' +
-                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Missing brief insert:</strong> ' + missingSnippet + '</div>' +
-                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Missing full insert:</strong> ' + missingSection + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:220px"><strong>Missing transformer (brief):</strong> ' + missingSnippet + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:220px"><strong>Missing transformer (full):</strong> ' + missingSection + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:210px"><strong>Author overrides:</strong> ' + authorOverrides + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:210px"><strong>Total cells:</strong> ' + totalCells + '</div>';
         }
@@ -2237,16 +2246,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const hasAuthSection = cell.section === 'author';
 
                     h += '<td class="sub-col">' +
-                        '<span class="lp-cell ' + (hasSysSnippet ? 'snippet-system' : 'empty') + '" title="System-layer brief insert content exists for this topic in this jurisdiction."></span>' +
+                        '<span class="lp-cell ' + (hasSysSnippet ? 'snippet-system' : 'empty') + '" title="System-layer transformer content (brief) exists for this topic in this jurisdiction."></span>' +
                         '</td>';
                     h += '<td class="sub-col">' +
-                        '<span class="lp-cell ' + (hasSysSection ? 'section-system' : 'empty') + '" title="System-layer full insert content exists for this topic in this jurisdiction."></span>' +
+                        '<span class="lp-cell ' + (hasSysSection ? 'section-system' : 'empty') + '" title="System-layer transformer content (full) exists for this topic in this jurisdiction."></span>' +
                         '</td>';
                     h += '<td class="sub-col">' +
-                        '<span class="lp-cell ' + (hasAuthSnippet ? 'snippet-author' : 'empty') + '" title="Author-layer brief insert override exists for this topic in this jurisdiction."></span>' +
+                        '<span class="lp-cell ' + (hasAuthSnippet ? 'snippet-author' : 'empty') + '" title="Author-layer transformer override (brief) exists for this topic in this jurisdiction."></span>' +
                         '</td>';
                     h += '<td class="sub-col' + (i < jurisdictions.length - 1 ? ' group-end' : '') + '">' +
-                        '<span class="lp-cell ' + (hasAuthSection ? 'section-author' : 'empty') + '" title="Author-layer full insert override exists for this topic in this jurisdiction."></span>' +
+                        '<span class="lp-cell ' + (hasAuthSection ? 'section-author' : 'empty') + '" title="Author-layer transformer override (full) exists for this topic in this jurisdiction."></span>' +
                         '</td>';
                 }
                 h += '</tr>';
@@ -3323,9 +3332,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<div><strong>Auto-applicable (conf ≥ 0.7, delta ≤ 2000 chars):</strong> <span id="stat-auto-' + safeId + '">Loading…</span></div>' +
                 '</div>' +
                 '<div style="margin-top:6px;border-top:1px solid #ddd;padding-top:6px">' +
-                '<button class="btn btn-sm btn-primary" id="btn-apply-' + safeId + '" title="Write accepted text back to canonical brief/full insert files, bump the package version, and mark applied records in this check run." onclick="_applyAcceptedDecisions(\'' + jKey + '\')">' +
-                '<i class="fa fa-check-double"></i> Apply Accepted Changes to Brief/Full Inserts</button>' +
-                ' <span class="text-muted" style="font-size:0.8em">Writes accepted text back to canonical _brief.md / _full.md insert files</span>' +
+                '<button class="btn btn-sm btn-primary" id="btn-apply-' + safeId + '" title="Write accepted text back to canonical Jurisdiction Transformer files, bump the package version, and mark applied records in this check run." onclick="_applyAcceptedDecisions(\'' + jKey + '\')">' +
+                '<i class="fa fa-check-double"></i> Apply Accepted Transformer Changes</button>' +
+                ' <span class="text-muted" style="font-size:0.8em">Writes accepted text back to canonical transformer files (_insert.md, with _brief.md/_full.md compatibility)</span>' +
                 '</div>' +
                 '</div>';
 
@@ -3370,12 +3379,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             h += '<div class="table-responsive"><table class="table table-sm table-bordered mb-0" style="font-size:0.88em">' +
                 '<thead class="thead-light"><tr>' +
                 '<th style="width:40px"><input type="checkbox" class="check-select-row" data-safeId="' + safeId + '" /></th>' +
-                '<th>Topic</th><th>Insert Type</th><th>Recommendation</th><th>Decision</th><th>Confidence</th><th>Checked</th><th>Action</th>' +
+                '<th>Topic</th><th>Transformer Type</th><th>Recommendation</th><th>Decision</th><th>Confidence</th><th>Checked</th><th>Action</th>' +
                 '</tr></thead><tbody>';
             for (const r of records) {
                 const topic = (r.entity && r.entity.topic_key) ? r.entity.topic_key : '';
                 const typ = (r.entity && r.entity.type) ? r.entity.type : '';
-                const typLabel = typ === 'section' ? 'Full insert' : (typ === 'snippet' ? 'Brief insert' : typ);
+                const typLabel = typ === 'section' ? 'Transformer (full)' : (typ === 'snippet' ? 'Transformer (brief)' : typ);
                 const dec = r.decision || '';
                 const decLabel = dec === 'deferred' ? 'Pending' : dec.replace(/_/g, ' ');
                 const changed = (r.previous_text || '') !== (r.recommended_text || '');
@@ -4086,7 +4095,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         document.getElementById('btnClearCache').addEventListener('click', async () => {
-            if (!confirm('Clear ALL AI zone cache entries? Brief/full insert files are NOT affected.')) return;
+            if (!confirm('Clear ALL AI zone cache entries? Jurisdiction Transformer files are NOT affected.')) return;
             try {
                 const r = await call('clearCache');
                 alert('Cleared ' + r.deleted_files + ' cache file(s).');
@@ -4289,12 +4298,23 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 });
             }
 
+            const insertExpr = /\{insert\("([^"]+)"(?:\s*,\s*"([^"]+)")?\)\}/g;
+            while ((m = insertExpr.exec(line)) !== null) {
+                const topicKey = String(m[1] || '');
+                if (topicKeyFilter && topicKey !== topicKeyFilter) continue;
+                refs.push({
+                    kind: 'snippet',
+                    topic_key: topicKey,
+                    expression: String(m[0] || ''),
+                });
+            }
+
             const canonical = /\{legalContent\("([^"]+)"(?:\s*,\s*"([^"]+)")?(?:\s*,\s*"([^"]+)")?\)\}/g;
             while ((m = canonical.exec(line)) !== null) {
                 const topicKey = String(m[1] || '');
                 if (topicKeyFilter && topicKey !== topicKeyFilter) continue;
                 let variant = String(m[2] || '').toLowerCase();
-                if (variant !== 'brief' && variant !== 'full') {
+                if (variant !== 'brief' && variant !== 'full' && variant !== 'insert') {
                     variant = /_full$/.test(topicKey) ? 'full' : 'brief';
                 }
                 refs.push({
@@ -4358,8 +4378,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
             btn.disabled = false;
-            btn.textContent = ref.kind === 'section' ? 'Edit Full Insert' : 'Edit Brief Insert';
-            const kindLabel = ref.kind === 'section' ? 'Full Insert' : 'Brief Insert';
+            btn.textContent = 'Edit Transformer';
+            const kindLabel = 'Transformer';
             btn.title = 'Open ' + kindLabel + ' editor for ' + ref.topic_key;
         }
 
@@ -4484,7 +4504,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     for (const ref of items) {
                         const resolved = !!ref.resolved;
                         const kind = String(ref.kind || 'snippet');
-                        const kindLabel = kind === 'section' ? 'Full Insert' : 'Brief Insert';
+                        const kindLabel = 'Transformer';
                         const classes = ['lp-ref-resolved', kind];
                         if (!resolved) classes.push('missing');
                         const version = String(ref.version || '').trim();
@@ -4654,7 +4674,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 };
 
                 let h = '<div class="table-responsive"><table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
-                    '<th>Document</th><th>Scope</th><th>Refs</th><th>Brief Insert</th><th>Full Insert</th><th>Topics (with lines)</th></tr></thead><tbody>';
+                    '<th>Document</th><th>Scope</th><th>Refs</th><th>Transformer</th><th>Topics (with lines)</th></tr></thead><tbody>';
                 for (const d of docs) {
                     const topicLinesHtml = sortByTopic ?
                         (d.topics_summary || []).map(t => {
@@ -4675,8 +4695,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         '<td>' + escapeHtml(d.path || d.document_id || '') + '</td>' +
                         '<td>' + escapeHtml(d.scope || '') + '</td>' +
                         '<td>' + escapeHtml(String(d.reference_count || 0)) + '</td>' +
-                        '<td>' + escapeHtml(String(d.snippet_refs || 0)) + '</td>' +
-                        '<td>' + escapeHtml(String(d.section_refs || 0)) + '</td>' +
+                        '<td>' + escapeHtml(String((d.snippet_refs || 0) + (d.section_refs || 0))) + '</td>' +
                         '<td style="font-size:0.85em">' + topicLinesHtml + '</td>' +
                         '</tr>';
                 }
@@ -4689,13 +4708,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 resWrap.innerHTML = '<p class="text-muted">No matching resources.</p>';
             } else {
                 let h = '<div class="table-responsive"><table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
-                    '<th>Topic key</th><th>Docs</th><th>Refs</th><th>Brief Insert</th><th>Full Insert</th><th>Documents</th></tr></thead><tbody>';
+                    '<th>Topic key</th><th>Docs</th><th>Refs</th><th>Transformer</th><th>Documents</th></tr></thead><tbody>';
                 let lastCategory = null;
                 for (const r of displayResources) {
                     const topicKey = String(r.topic_key || '');
                     const category = topicKey.split('/')[0] || '';
                     if (category !== lastCategory) {
-                        h += '<tr style="background:#ecf0f1"><td colspan="6"><strong>' + escapeHtml(category || 'Uncategorized') + '</strong></td></tr>';
+                        h += '<tr style="background:#ecf0f1"><td colspan="5"><strong>' + escapeHtml(category || 'Uncategorized') + '</strong></td></tr>';
                         lastCategory = category;
                     }
                     const docLinesHtml = (r.documents || []).map(d => {
@@ -4711,8 +4730,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         '<td><code>' + escapeHtml(r.topic_key || '') + '</code></td>' +
                         '<td>' + escapeHtml(String(r.docs_count || 0)) + '</td>' +
                         '<td>' + escapeHtml(String(r.ref_count || 0)) + '</td>' +
-                        '<td>' + escapeHtml(String(r.snippet_refs || 0)) + '</td>' +
-                        '<td>' + escapeHtml(String(r.section_refs || 0)) + '</td>' +
+                        '<td>' + escapeHtml(String((r.snippet_refs || 0) + (r.section_refs || 0))) + '</td>' +
                         '<td style="font-size:0.85em">' + docLinesHtml + '</td>' +
                         '</tr>';
                 }
@@ -4789,13 +4807,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 d.scope || '',
                 d.path || '',
                 d.reference_count || 0,
-                d.snippet_refs || 0,
-                d.section_refs || 0,
+                (d.snippet_refs || 0) + (d.section_refs || 0),
                 d.unique_topics_count || 0,
                 (d.topics_summary || []).map(t => t.topic_key + '@L' + (t.lines || []).join('|')).join('; '),
             ]);
             _downloadCsv('dependency_document_to_resources.csv', [
-                'document_id', 'scope', 'path', 'reference_count', 'brief_refs', 'full_refs', 'unique_topics_count', 'topics_with_lines'
+                'document_id', 'scope', 'path', 'reference_count', 'transformer_refs', 'unique_topics_count', 'topics_with_lines'
             ], rows);
         });
         document.getElementById('btnExportDepsResCsv').addEventListener('click', () => {
@@ -4810,12 +4827,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 r.topic_key || '',
                 r.docs_count || 0,
                 r.ref_count || 0,
-                r.snippet_refs || 0,
-                r.section_refs || 0,
+                (r.snippet_refs || 0) + (r.section_refs || 0),
                 (r.documents || []).map(d => (d.document_id || '') + '@L' + (d.lines || []).join('|')).join('; '),
             ]);
             _downloadCsv('dependency_resource_to_documents.csv', [
-                'topic_key', 'docs_count', 'ref_count', 'brief_refs', 'full_refs', 'documents_with_lines'
+                'topic_key', 'docs_count', 'ref_count', 'transformer_refs', 'documents_with_lines'
             ], rows);
         });
 
@@ -5411,8 +5427,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         function _ecCellClass(cell, kind) {
             if (!cell || !cell.found) return 'empty';
-            if (cell.tier && cell.tier.indexOf('author:') === 0) return kind === 'snippet' ? 'snippet-author' : 'section-author';
-            return kind === 'snippet' ? 'snippet-system' : 'section-system';
+            if (cell.tier && cell.tier.indexOf('author:') === 0) return 'transformer-author';
+            return 'transformer-system';
         }
 
         function _ecCellTitle(cell, kind) {
@@ -5430,39 +5446,153 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return jKey || '';
         }
 
+        function _ecDisplayNameForJKey(jKey) {
+            const key = String(jKey || '').trim().toLowerCase();
+            const parts = key.split('/');
+            const country = String(parts[0] || 'global');
+            const region = String(parts[1] || 'default');
+            const countryCode = country === 'global' ? 'GLOBAL' : country.toUpperCase();
+
+            const countryNames = {
+                us: 'United States',
+                au: 'Australia',
+                ca: 'Canada',
+                uk: 'United Kingdom'
+            };
+
+            const usStateNames = {
+                al: 'Alabama',
+                ak: 'Alaska',
+                az: 'Arizona',
+                ar: 'Arkansas',
+                ca: 'California',
+                co: 'Colorado',
+                ct: 'Connecticut',
+                de: 'Delaware',
+                fl: 'Florida',
+                ga: 'Georgia',
+                hi: 'Hawaii',
+                id: 'Idaho',
+                il: 'Illinois',
+                in: 'Indiana',
+                ia: 'Iowa',
+                ks: 'Kansas',
+                ky: 'Kentucky',
+                la: 'Louisiana',
+                me: 'Maine',
+                md: 'Maryland',
+                ma: 'Massachusetts',
+                mi: 'Michigan',
+                mn: 'Minnesota',
+                ms: 'Mississippi',
+                mo: 'Missouri',
+                mt: 'Montana',
+                ne: 'Nebraska',
+                nv: 'Nevada',
+                nh: 'New Hampshire',
+                nj: 'New Jersey',
+                nm: 'New Mexico',
+                ny: 'New York',
+                nc: 'North Carolina',
+                nd: 'North Dakota',
+                oh: 'Ohio',
+                ok: 'Oklahoma',
+                or: 'Oregon',
+                pa: 'Pennsylvania',
+                ri: 'Rhode Island',
+                sc: 'South Carolina',
+                sd: 'South Dakota',
+                tn: 'Tennessee',
+                tx: 'Texas',
+                ut: 'Utah',
+                vt: 'Vermont',
+                va: 'Virginia',
+                wa: 'Washington',
+                wv: 'West Virginia',
+                wi: 'Wisconsin',
+                wy: 'Wyoming',
+                dc: 'District of Columbia'
+            };
+
+            const auSubdivisionNames = {
+                nsw: 'New South Wales',
+                vic: 'Victoria',
+                qld: 'Queensland',
+                sa: 'South Australia',
+                wa: 'Western Australia',
+                tas: 'Tasmania',
+                nt: 'Northern Territory',
+                act: 'Australian Capital Territory'
+            };
+
+            const caSubdivisionNames = {
+                ab: 'Alberta',
+                bc: 'British Columbia',
+                mb: 'Manitoba',
+                nb: 'New Brunswick',
+                nl: 'Newfoundland and Labrador',
+                ns: 'Nova Scotia',
+                nt: 'Northwest Territories',
+                nu: 'Nunavut',
+                on: 'Ontario',
+                pe: 'Prince Edward Island',
+                qc: 'Quebec',
+                sk: 'Saskatchewan',
+                yt: 'Yukon'
+            };
+
+            const subdivisionMaps = {
+                us: usStateNames,
+                au: auSubdivisionNames,
+                ca: caSubdivisionNames
+            };
+
+            const countryName = country === 'global' ? 'Global' : (countryNames[country] || country.toUpperCase());
+
+            if (country === 'global' && region === 'default') {
+                return 'Global default (' + countryCode + ')';
+            }
+
+            if (region === 'default') {
+                return countryName + ' default (' + countryCode + ')';
+            }
+
+            const subdivisionName = subdivisionMaps[country] && subdivisionMaps[country][region] ? subdivisionMaps[country][region] : '';
+            if (subdivisionName) {
+                return subdivisionName + ' (' + countryCode + ')';
+            }
+
+            const rawLabel = _ecJurisdictionLabel(key) || key;
+            const partsLabel = String(rawLabel).split(/\s+[—-]\s+/);
+            const normalized = partsLabel.length > 1 ? String(partsLabel[partsLabel.length - 1] || '').trim() : String(rawLabel).trim();
+            if (normalized && normalized.toLowerCase() !== key) {
+                return normalized + ' (' + countryCode + ')';
+            }
+
+            return region.toUpperCase() + ' (' + countryCode + ')';
+        }
+
         function _ecAllLevelDefs(selectedJKey) {
             const keyText = String(selectedJKey || '');
             const countryCode = (keyText.split('/')[0] || 'us').toLowerCase();
             const nationDefaultKey = countryCode + '/default';
 
-            let nationLabel = _ecJurisdictionLabel(nationDefaultKey);
-            if (!nationLabel || nationLabel === nationDefaultKey) {
-                if (countryCode === 'us') nationLabel = 'United States';
-                else if (countryCode === 'global') nationLabel = 'Global';
-                else nationLabel = countryCode.toUpperCase();
-            } else {
-                const parts = String(nationLabel).split(/\s+[—-]\s+/);
-                if (parts.length > 1) {
-                    nationLabel = String(parts[0] || nationLabel).trim() || nationLabel;
-                }
-            }
-
             return [{
                     id: 'specific',
                     key: selectedJKey,
-                    label: _ecJurisdictionLabel(selectedJKey) || 'Specific jurisdiction',
+                    label: _ecDisplayNameForJKey(selectedJKey) || 'Specific jurisdiction',
                     checkboxId: 'ecLevelSpecific',
                 },
                 {
                     id: 'us_default',
                     key: nationDefaultKey,
-                    label: nationLabel + ' default',
+                    label: _ecDisplayNameForJKey(nationDefaultKey),
                     checkboxId: 'ecLevelUsDefault',
                 },
                 {
                     id: 'global_default',
                     key: 'global/default',
-                    label: _ecJurisdictionLabel('global/default') || 'Global default',
+                    label: _ecDisplayNameForJKey('global/default'),
                     checkboxId: 'ecLevelGlobalDefault',
                 },
             ];
@@ -5478,15 +5608,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _ecSyncLevelLabels(selectedJKey) {
             const specificLabel = document.getElementById('ecLevelSpecificLabel');
             if (specificLabel) {
-                const lbl = _ecJurisdictionLabel(selectedJKey) || 'Specific jurisdiction';
-                specificLabel.textContent = 'Specific: ' + lbl + ' (' + selectedJKey + ')';
+                const lbl = _ecDisplayNameForJKey(selectedJKey) || 'Specific jurisdiction';
+                specificLabel.textContent = 'Specific: ' + lbl;
             }
 
             const nationDefaultLabel = document.getElementById('ecLevelUsDefaultLabel');
             if (nationDefaultLabel) {
                 const nation = _ecAllLevelDefs(selectedJKey).find(level => level.id === 'us_default');
                 if (nation) {
-                    nationDefaultLabel.textContent = nation.label + ' (' + nation.key + ')';
+                    nationDefaultLabel.textContent = nation.label;
                 }
             }
         }
@@ -5617,7 +5747,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         function _ecCellActionText(kind, isExisting) {
-            const label = kind === 'snippet' ? 'brief insert' : 'full insert';
+            const label = 'transformer';
             return isExisting ? 'Edit ' + label : 'Create ' + label;
         }
 
@@ -5664,8 +5794,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return docs.map(d => {
                 const links = (d.lines || []).map(line => _dependencyLineLink(d.scope || '', d.path || '', line, topicKey, 'L' + line, 'edit-content', _ecState.jurisdiction || _previewJurisdiction || '')).join('|');
                 const markers = [];
-                if ((d.snippet_refs || 0) > 0) markers.push('<span class="badge badge-light border mr-1">Brief Insert</span>');
-                if ((d.section_refs || 0) > 0) markers.push('<span class="badge badge-light border">Full Insert</span>');
+                if (((d.snippet_refs || 0) + (d.section_refs || 0)) > 0) markers.push('<span class="badge badge-light border mr-1">Transformer</span>');
                 const scopeTag = (d.scope || '') === 'system' ? '[S]' : '[A]';
                 return '<span>' + escapeHtml(scopeTag + ' ' + (d.path || d.document_id || '')) +
                     (markers.length ? ' ' + markers.join('') : '') +
@@ -5969,8 +6098,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const levels = Array.isArray(selectedLevels) ? selectedLevels : [];
             const topicRows = Array.isArray(rows) ? rows : [];
 
-            let missingSnippet = 0;
-            let missingSection = 0;
+            let missingTransformer = 0;
             let authorOverrides = 0;
 
             for (const row of topicRows) {
@@ -5996,21 +6124,22 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         tier: ''
                     };
 
-                    if (!snippet.found) missingSnippet++;
-                    if (!section.found) missingSection++;
+                    const hasTransformer = !!(snippet.found || section.found);
+                    if (!hasTransformer) missingTransformer++;
 
-                    if (snippet.found && String(snippet.tier || '').indexOf('author:') === 0) authorOverrides++;
-                    if (section.found && String(section.tier || '').indexOf('author:') === 0) authorOverrides++;
+                    const hasAuthorOverride =
+                        (snippet.found && String(snippet.tier || '').indexOf('author:') === 0) ||
+                        (section.found && String(section.tier || '').indexOf('author:') === 0);
+                    if (hasAuthorOverride) authorOverrides++;
                 }
             }
 
-            const totalCells = topicRows.length * levels.length * 2;
+            const totalCells = topicRows.length * levels.length;
 
             summary.innerHTML =
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:170px"><strong>Jurisdiction levels:</strong> ' + levels.length + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:150px"><strong>Topics:</strong> ' + topicRows.length + '</div>' +
-                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Missing brief insert:</strong> ' + missingSnippet + '</div>' +
-                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Missing full insert:</strong> ' + missingSection + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:220px"><strong>Missing transformer:</strong> ' + missingTransformer + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Author overrides:</strong> ' + authorOverrides + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:170px"><strong>Total cells:</strong> ' + totalCells + '</div>';
         }
@@ -6022,6 +6151,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 wrap.innerHTML = '<p class="text-muted">Select a jurisdiction to load content.</p>';
                 return;
             }
+
+            const _ecFormatLevelHeader = (level) => _ecDisplayNameForJKey(String(level && level.key ? level.key : ''));
 
             const selectedLevels = _ecSelectedLevelDefs(_ecState.jurisdiction);
             const rows = _ecFilteredRows();
@@ -6039,40 +6170,34 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             let h = '<div class="table-responsive"><table class="table table-sm lp-coverage-table"><thead class="thead-light"><tr>' +
                 '<th class="topic-cell" rowspan="2">Topic</th>' +
-                '<th rowspan="2">Docs</th><th rowspan="2">Refs</th><th rowspan="2">Brief Insert</th><th rowspan="2">Full Insert</th><th rowspan="2">Documents</th>';
-            selectedLevels.forEach((level, idx) => {
-                const dividerClass = idx < selectedLevels.length - 1 ? ' jurisdiction-divider' : '';
-                const fullLabel = String(level.label || level.key || '');
-                const parts = fullLabel.split(/\s+[—-]\s+/);
-                const shortLabel = String(parts[0] || fullLabel).trim() || fullLabel;
-                const detailLabel = parts.length > 1 ? String(parts.slice(1).join(' — ')).trim() : fullLabel;
-                h += '<th class="jurisdiction-col' + dividerClass + '" colspan="2" title="' + escapeHtml(detailLabel) + '">' + escapeHtml(shortLabel) + '</th>';
-            });
+                '<th rowspan="2">Docs</th><th rowspan="2">Refs</th><th rowspan="2">Transformers</th><th rowspan="2">Documents</th>';
+            h += '<th class="jurisdiction-col" colspan="' + String(selectedLevels.length) + '">Jurisdiction Transformers</th>';
             h += '</tr><tr>';
             selectedLevels.forEach((level, idx) => {
-                h += '<th class="sub-col ec-box-head">Brief Insert</th><th class="sub-col ec-box-head' + (idx < selectedLevels.length - 1 ? ' group-end' : '') + '">Full Insert</th>';
+                const dividerClass = idx < selectedLevels.length - 1 ? ' jurisdiction-divider' : '';
+                const displayLabel = _ecFormatLevelHeader(level);
+                const titleLabel = String(level.label || level.key || displayLabel);
+                h += '<th class="jurisdiction-col' + dividerClass + '" title="' + escapeHtml(titleLabel) + '">' + escapeHtml(displayLabel) + '</th>';
             });
             h += '</tr></thead><tbody>';
 
             let lastCat = null;
             for (const row of rows) {
                 if (row.category !== lastCat) {
-                    h += '<tr style="background:#ecf0f1"><td colspan="' + String(6 + selectedLevels.length * 2) + '"><strong>' + escapeHtml(row.category || '') + '</strong></td></tr>';
+                    h += '<tr style="background:#ecf0f1"><td colspan="' + String(5 + selectedLevels.length) + '"><strong>' + escapeHtml(row.category || '') + '</strong></td></tr>';
                     lastCat = row.category;
                 }
 
                 const dep = _ecDependencyForTopic(row.topic_key);
                 const depDocs = dep ? (dep.docs_count || 0) : 0;
                 const depRefs = dep ? (dep.ref_count || 0) : 0;
-                const depSnip = dep ? (dep.snippet_refs || 0) : 0;
-                const depSec = dep ? (dep.section_refs || 0) : 0;
+                const depTransformer = dep ? ((dep.snippet_refs || 0) + (dep.section_refs || 0)) : 0;
 
                 h += '<tr>' +
                     '<td class="topic-cell" title="' + escapeHtml(row.description || '') + '"><code>' + escapeHtml(row.sub_key || '') + '</code></td>' +
                     '<td>' + escapeHtml(String(depDocs)) + '</td>' +
                     '<td>' + escapeHtml(String(depRefs)) + '</td>' +
-                    '<td>' + escapeHtml(String(depSnip)) + '</td>' +
-                    '<td>' + escapeHtml(String(depSec)) + '</td>' +
+                    '<td>' + escapeHtml(String(depTransformer)) + '</td>' +
                     '<td style="font-size:0.85em">' + _ecDependencyDocsHtml(row.topic_key) + '</td>';
 
                 selectedLevels.forEach((level, idx) => {
@@ -6100,8 +6225,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         found: false,
                         tier: ''
                     };
-                    h += '<td class="sub-col ec-box-cell">' + _ecCellButtonHtml(levelRow, 'snippet', snippet, level) + '</td>';
-                    h += '<td class="sub-col ec-box-cell' + (idx < selectedLevels.length - 1 ? ' group-end' : '') + '">' + _ecCellButtonHtml(levelRow, 'section', section, level) + '</td>';
+                    const preferredKind = snippet.found ? 'snippet' : (section.found ? 'section' : 'snippet');
+                    const preferredCell = snippet.found ? snippet : section;
+                    h += '<td class="sub-col ec-box-cell' + (idx < selectedLevels.length - 1 ? ' group-end' : '') + '">' + _ecCellButtonHtml(levelRow, preferredKind, preferredCell, level) + '</td>';
                 });
 
                 h += '</tr>';
@@ -6113,9 +6239,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         async function _ecOpenCell(kind, topicKey, targetJKey) {
             const jKey = targetJKey || _ecState.jurisdiction;
             const layer = _ecCurrentLayer();
-            const label = kind === 'snippet' ? 'Brief Insert' : 'Full Insert';
+            const label = 'Transformer';
             const otherKind = _ecOtherKind(kind);
-            const otherLabel = otherKind === 'snippet' ? 'Brief Insert' : 'Full Insert';
+            const otherLabel = 'Transformer';
 
             const fallbackTargets = (() => {
                 const parts = String(jKey || '').split('/');
@@ -6306,7 +6432,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         function _ecLaunchEditor(ctx) {
             _ecState.editor = ctx;
-            const label = ctx.kind === 'snippet' ? 'Brief Insert' : 'Full Insert';
+            const label = 'Transformer';
             const title = (ctx.isNew ? 'Create ' : 'Edit ') + label + ' Insert • ' + ctx.topicKey;
             const levels = _ecAllLevelDefs(_ecState.jurisdiction);
             const levelOptions = levels.map(level => {
@@ -6373,7 +6499,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const updateMeta = (exists) => {
                         if (lbl) lbl.textContent = String(ctx.jurisdiction || _ecState.jurisdiction || '');
                         if (status) {
-                            status.textContent = exists ? '' : ('No existing ' + (ctx.kind === 'section' ? 'Full Insert' : 'Brief Insert') + ' at this level; saving will create one.');
+                            status.textContent = exists ? '' : 'No existing Transformer at this level; saving will create one.';
                         }
                     };
 
