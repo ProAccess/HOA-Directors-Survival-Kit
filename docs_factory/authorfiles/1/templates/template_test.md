@@ -15,8 +15,9 @@
  
 # Welcome to our Board of Directors
 
-Davis-Stirling
-Condominium association type.
+-24
+
+That statute went into effect January 1, 2040.
 
 Welcome — and thank you for stepping forward to serve. You've taken on a role that affects the daily lives of everyone who lives at Redwood Acres and helps to protect what for many members is the single largest investment they will ever make. The decisions you'll help make over the next year or two will affect what your neighbors see when they walk out their front door, how secure they feel about their largest financial asset, and how confident they are that the people running this place know what they're doing. That's not a small thing.
 

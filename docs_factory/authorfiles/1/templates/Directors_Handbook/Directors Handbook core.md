@@ -2,6 +2,10 @@
  
 # Welcome to our Board of Directors
 
+{yearsSince(2050)}
+
+That statute {ifThenElse(yearsSince(2026)<0, "will go", "went")} into effect January 1, 2040.
+
 Welcome — and thank you for stepping forward to serve. You've taken on a role that affects the daily lives of everyone who lives at {assn_name} and helps to protect what for many members is the single largest investment they will ever make. The decisions you'll help make over the next year or two will affect what your neighbors see when they walk out their front door, how secure they feel about their largest financial asset, and how confident they are that the people running this place know what they're doing. That's not a small thing.
 
 You'll learn a lot, too. Most directors are surprised by how much. Over the course of a term you'll pick up working skills in running a small business, reading financial statements, planning and overseeing construction and maintenance projects, negotiating, mediating disputes, and dealing constructively with City of {city} officials — and now and then with neighboring associations. None of this requires that you arrive an expert. It does require that you be willing to learn, and we will help.
