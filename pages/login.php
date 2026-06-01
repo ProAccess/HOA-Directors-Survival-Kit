@@ -61,6 +61,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 			error_log("LOGIN DEBUG: Attempting login for email: " . $email);
 			$sql = "SELECT users.uid, users.pw_hash, users.login_email,
 					user_info.name_first, user_info.name_last,
+					user_info.state_abr,
 					user_info.enable_author_mode,
 					user_info.enable_legal_maint,
 					user_info.enable_system_legal_maint
@@ -99,6 +100,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 						$_SESSION['user_name_first'] = $row['name_first'] ?? 'User'; // Get user name (handle NULL)
 						$_SESSION['user_name_last'] = $row['name_last'] ?? ''; // Get user name (handle NULL)
 						$_SESSION['user_name'] = trim($_SESSION['user_name_first'] . " " . $_SESSION['user_name_last']);
+						$stateAbbr = strtolower(trim((string)($row['state_abr'] ?? '')));
+						if ($stateAbbr !== '') {
+							$_SESSION['state_abbr'] = $stateAbbr;
+							$_SESSION['state_abr'] = $stateAbbr; // Backward-compatible alias
+							unset($_SESSION['own_jurisdiction']); // Recompute from current login context
+						} else {
+							unset($_SESSION['state_abbr'], $_SESSION['state_abr'], $_SESSION['own_jurisdiction']);
+						}
 						$_SESSION['last_activity'] = time(); // Update the last activity time
 						$_SESSION['login'] = 1; // User is logged in
 						$loginErr = ""; // No error

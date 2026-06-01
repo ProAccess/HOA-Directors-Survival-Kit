@@ -51,6 +51,26 @@ if ($_is_admin_email) {
 
 $has_system_legal_maint = !empty($_SESSION['enable_system_legal_maint']);
 
+$current_user_state_abbr = strtolower(trim((string)($_SESSION['state_abbr'] ?? $_SESSION['state_abr'] ?? '')));
+if ($current_user_state_abbr === '' && !empty($_SESSION['uid']) && isset($conn) && $conn instanceof mysqli) {
+    $stateStmt = $conn->prepare("SELECT state_abr FROM user_info WHERE uid = ? LIMIT 1");
+    if ($stateStmt) {
+        $uid = (int)$_SESSION['uid'];
+        $stateStmt->bind_param('i', $uid);
+        if ($stateStmt->execute()) {
+            $stateResult = $stateStmt->get_result();
+            if ($stateResult && ($stateRow = $stateResult->fetch_assoc())) {
+                $current_user_state_abbr = strtolower(trim((string)($stateRow['state_abr'] ?? '')));
+                if ($current_user_state_abbr !== '') {
+                    $_SESSION['state_abbr'] = $current_user_state_abbr;
+                    $_SESSION['state_abr'] = $current_user_state_abbr;
+                }
+            }
+        }
+        $stateStmt->close();
+    }
+}
+
 // SOFT DEPRECATION FLAG: Coverage Matrix tab button is hidden by default while
 // Edit Content parity is validated in production workflows.
 // Keep this pane/functions intact for now; full removal should happen only after
@@ -336,6 +356,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             max-width: 150px;
         }
 
+        .lp-coverage-table th.ec-jurisdiction-group-head {
+            font-size: calc(12px + 2pt);
+        }
+
         .lp-coverage-table th.sub-col,
         .lp-coverage-table td.sub-col {
             width: 40px;
@@ -366,6 +390,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         .lp-coverage-table th.ec-box-head,
         .lp-coverage-table td.ec-box-cell {
+            text-align: center;
+        }
+
+        .lp-coverage-table th.ec-metric-col,
+        .lp-coverage-table td.ec-metric-col {
             text-align: center;
         }
 
@@ -892,6 +921,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         <!-- ANNUAL REVIEW BANNER (filled by JS) -->
         <div id="reviewBanner"></div>
+        <div id="initializedJurisdictionIndicator" class="alert alert-light py-2 px-3 mb-2" style="display:none"></div>
 
         <!-- TAB NAV -->
         <ul class="nav nav-tabs" id="lpTabs" role="tablist">
@@ -1476,6 +1506,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // ===========================================================================
         const ENDPOINT = <?php echo json_encode($endpoint); ?>;
         const CURRENT_ADMIN_UID = <?php echo (int)($_SESSION['uid'] ?? 0); ?>;
+        const CURRENT_USER_STATE_ABBR = <?php echo json_encode($current_user_state_abbr); ?>;
         const DEP_PATH_ROOTS = <?php echo json_encode($depPathRoots, JSON_UNESCAPED_SLASHES); ?>;
         let _activeReferencePreview = null;
         let _previewJurisdiction = '';
@@ -1558,6 +1589,46 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 });
             }
             return raw;
+        }
+
+        function getCurrentUserStateAbbr() {
+            const fromFields = (window.fields && window.fields.state_abbr) ?
+                String(window.fields.state_abbr.value ?? window.fields.state_abbr).trim() : '';
+            if (fromFields) return fromFields;
+            return String(CURRENT_USER_STATE_ABBR || '').trim();
+        }
+
+        function _jurisdictionLabelFromList(list, jKey) {
+            const key = String(jKey || '').toLowerCase();
+            const match = (list || []).find(j => String(j?.key || '').toLowerCase() === key);
+            if (!match) return String(jKey || '');
+            return String(match.label || match.key || jKey || '');
+        }
+
+        function renderInitializedJurisdictionIndicator(jKey, list = []) {
+            const el = document.getElementById('initializedJurisdictionIndicator');
+            if (!el) return;
+
+            const key = String(jKey || '').trim();
+            if (!key) {
+                el.className = 'alert alert-warning py-2 px-3 mb-2';
+                el.innerHTML = '<strong>Initialized jurisdiction:</strong> unavailable (using server fallback).';
+                el.style.display = '';
+                return;
+            }
+
+            const label = _jurisdictionLabelFromList(list, key);
+            const loweredKey = key.toLowerCase();
+            const isGlobalDefault = loweredKey === 'global/default';
+            const isCountryDefault = !isGlobalDefault && loweredKey.endsWith('/default');
+            const isFallback = isGlobalDefault || isCountryDefault;
+
+            el.className = 'alert ' + (isFallback ? 'alert-warning' : 'alert-success') + ' py-2 px-3 mb-2';
+            el.innerHTML = '<strong>Initialized jurisdiction:</strong> ' +
+                escapeHtml(label) + ' ' +
+                '<span class="text-muted">(' + escapeHtml(key) + ')</span>' +
+                (isFallback ? ' <span class="ml-2"><strong>Fallback</strong></span>' : ' <span class="ml-2"><strong>Specific</strong></span>');
+            el.style.display = '';
         }
 
         function _normalizeTooltipText(text) {
@@ -1773,8 +1844,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         async function initPreviewJurisdiction() {
             try {
-                const stateAbbr = (window.fields && window.fields.state_abbr) ?
-                    String(window.fields.state_abbr.value ?? window.fields.state_abbr).trim() : '';
+                const stateAbbr = getCurrentUserStateAbbr();
                 const data = await call('listJurisdictions', {
                     state_abbr: stateAbbr
                 });
@@ -1783,11 +1853,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const picked = _ecPickSpecificJurisdiction(list, own);
                 if (picked) {
                     _previewJurisdiction = picked;
+                    renderInitializedJurisdictionIndicator(picked, list);
                     depsLoaded = false;
                     _depsLastLoadedAt = 0;
+                } else {
+                    renderInitializedJurisdictionIndicator('', list);
                 }
             } catch (e) {
                 // Non-fatal: backend will fall back to ownJurisdiction() when needed.
+                renderInitializedJurisdictionIndicator('', []);
             }
         }
 
@@ -5257,8 +5331,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         async function ecLoadJurisdictions() {
             try {
-                const stateAbbr = (window.fields && window.fields.state_abbr) ?
-                    String(window.fields.state_abbr.value ?? window.fields.state_abbr).trim() : '';
+                const stateAbbr = getCurrentUserStateAbbr();
                 const data = await call('listJurisdictions', {
                     state_abbr: stateAbbr
                 });
@@ -5267,6 +5340,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 if (list.length) {
                     _ecState.jurisdiction = _ecPickSpecificJurisdiction(list, data.own ? String(data.own) : '');
                     _previewJurisdiction = _ecState.jurisdiction || _previewJurisdiction;
+                    renderInitializedJurisdictionIndicator(_previewJurisdiction, list);
                     _ecPopulateJurisdictionSelector();
                     _ecSyncLevelLabels(_ecState.jurisdiction);
                     ecLoadContentGrid(_ecState.jurisdiction);
@@ -6168,10 +6242,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
 
+            const templateColumnLabel = 'Templates for author <?php echo (int)($_SESSION['uid'] ?? 0); ?>';
+
             let h = '<div class="table-responsive"><table class="table table-sm lp-coverage-table"><thead class="thead-light"><tr>' +
                 '<th class="topic-cell" rowspan="2">Topic</th>' +
-                '<th rowspan="2">Docs</th><th rowspan="2">Refs</th><th rowspan="2">Transformers</th><th rowspan="2">Documents</th>';
-            h += '<th class="jurisdiction-col" colspan="' + String(selectedLevels.length) + '">Jurisdiction Transformers</th>';
+                '<th class="ec-metric-col" rowspan="2">Docs</th><th class="ec-metric-col" rowspan="2">Refs</th><th class="ec-metric-col" rowspan="2">Transformers</th><th rowspan="2">' + escapeHtml(templateColumnLabel) + '</th>';
+            h += '<th class="jurisdiction-col ec-jurisdiction-group-head" colspan="' + String(selectedLevels.length) + '">Jurisdiction Transformers</th>';
             h += '</tr><tr>';
             selectedLevels.forEach((level, idx) => {
                 const dividerClass = idx < selectedLevels.length - 1 ? ' jurisdiction-divider' : '';
@@ -6195,9 +6271,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                 h += '<tr>' +
                     '<td class="topic-cell" title="' + escapeHtml(row.description || '') + '"><code>' + escapeHtml(row.sub_key || '') + '</code></td>' +
-                    '<td>' + escapeHtml(String(depDocs)) + '</td>' +
-                    '<td>' + escapeHtml(String(depRefs)) + '</td>' +
-                    '<td>' + escapeHtml(String(depTransformer)) + '</td>' +
+                    '<td class="ec-metric-col">' + escapeHtml(String(depDocs)) + '</td>' +
+                    '<td class="ec-metric-col">' + escapeHtml(String(depRefs)) + '</td>' +
+                    '<td class="ec-metric-col">' + escapeHtml(String(depTransformer)) + '</td>' +
                     '<td style="font-size:0.85em">' + _ecDependencyDocsHtml(row.topic_key) + '</td>';
 
                 selectedLevels.forEach((level, idx) => {

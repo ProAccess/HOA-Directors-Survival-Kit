@@ -347,9 +347,11 @@ function allJurisdictions(): array
 function ownJurisdiction(array $params = []): string
 {
     // 1. state_abbr passed directly from JS (most reliable — profile already loaded client-side).
-    $stateAbbr = trim((string)($params['state_abbr'] ?? ''));
+    $stateAbbr = trim((string)($params['state_abbr'] ?? $params['state_abr'] ?? ''));
     if ($stateAbbr !== '') {
         $jKey = LegalPackageResolver::jurisdictionKey($stateAbbr);
+        $_SESSION['state_abbr'] = strtolower($stateAbbr);
+        $_SESSION['state_abr'] = strtolower($stateAbbr);
         $_SESSION['own_jurisdiction'] = $jKey;
         return $jKey;
     }
@@ -360,8 +362,11 @@ function ownJurisdiction(array $params = []): string
     }
 
     // 3. state_abbr already in session (set by convert_md.php or save_json_profile.php).
-    if (!empty($_SESSION['state_abbr'])) {
-        $jKey = LegalPackageResolver::jurisdictionKey($_SESSION['state_abbr']);
+    $sessionStateAbbr = trim((string)($_SESSION['state_abbr'] ?? $_SESSION['state_abr'] ?? ''));
+    if ($sessionStateAbbr !== '') {
+        $jKey = LegalPackageResolver::jurisdictionKey($sessionStateAbbr);
+        $_SESSION['state_abbr'] = strtolower($sessionStateAbbr);
+        $_SESSION['state_abr'] = strtolower($sessionStateAbbr);
         $_SESSION['own_jurisdiction'] = $jKey;
         return $jKey;
     }
