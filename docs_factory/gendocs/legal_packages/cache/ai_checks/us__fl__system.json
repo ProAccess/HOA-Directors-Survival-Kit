@@ -1,6 +1,6 @@
 {
-    "run_id": "run_110c1761596dabdb",
-    "checked_at": "2026-05-31T07:53:30+00:00",
+    "run_id": "run_104349900addf248",
+    "checked_at": "2026-06-01T21:37:06+00:00",
     "jurisdiction": "us/fl",
     "level": "system",
     "category": "all",
@@ -8,7 +8,7 @@
     "source_index": null,
     "record_count": 12,
     "completed_count": 12,
-    "total_count": 2,
+    "total_count": 3,
     "status": "completed",
     "records": [
         {
@@ -382,171 +382,6 @@
             ]
         },
         {
-            "record_id": "chk_72707fd36da3ee16b32b",
-            "source_index": 1,
-            "checked_at": "2026-05-31T07:52:07+00:00",
-            "jurisdiction": "us/fl",
-            "level": "system",
-            "entity": {
-                "type": "snippet",
-                "topic_key": "assessments/regular_assessment_procedures",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/assessments/regular_assessment_procedures_brief.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "Fla. Stat. \u00a7\u00a7 720.308, 718.116",
-                    "consulted_at": "2026-05-31T07:51:44+00:00",
-                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.308 | https://www.flsenate.gov/Laws/Statutes/2025/718.116",
-                    "change_effective_date": "2026-05-30",
-                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
-                    "topic_keys": [
-                        "assessments/regular_assessment_procedures",
-                        "assessments/special_assessment_procedures",
-                        "assessments/assessment_increase_rules"
-                    ]
-                }
-            ],
-            "previous_text": "Regular assessments should be set through the annual budget process using documented operating and reserve needs, then noticed to members in the manner and timeframe required by governing documents and applicable law before the rate takes effect.",
-            "recommended_text": "Regular assessments should be set through the annual budget process using documented operating and reserve needs, then noticed to members in the manner and timeframe required by governing documents and applicable law before the rate takes effect. For Florida homeowners' associations, Fla. Stat. \u00a7 720.308 requires that assessments be sufficient to meet the association's expenses and, unless the governing documents provide otherwise, that they be shared in equal proportions among the parcels. Watch your declaration for any cap on how much the board can raise assessments without a membership vote, and confirm the notice and meeting requirements your documents impose before adopting the budget.\n\nKeep in mind that an owner who falls behind owes more than just the unpaid amount. Under the comparable condominium provision, Fla. Stat. \u00a7 718.116, a delinquent owner is liable for the assessment plus interest, late fees, and reasonable attorney's fees and costs of collection\u2014a useful benchmark for how seriously unpaid assessments are treated and why prompt, well-documented billing matters. Check your own governing documents for the specific interest rate, late fees, and lien procedures that apply to your community.",
-            "accepted_text": "Regular assessments should be set through the annual budget process using documented operating and reserve needs, then noticed to members in the manner and timeframe required by governing documents and applicable law before the rate takes effect. For Florida homeowners' associations, Fla. Stat. \u00a7 720.308 requires that assessments be sufficient to meet the association's expenses and, unless the governing documents provide otherwise, that they be shared in equal proportions among the parcels. Watch your declaration for any cap on how much the board can raise assessments without a membership vote, and confirm the notice and meeting requirements your documents impose before adopting the budget.\n\nKeep in mind that an owner who falls behind owes more than just the unpaid amount. Under the comparable condominium provision, Fla. Stat. \u00a7 718.116, a delinquent owner is liable for the assessment plus interest, late fees, and reasonable attorney's fees and costs of collection\u2014a useful benchmark for how seriously unpaid assessments are treated and why prompt, well-documented billing matters. Check your own governing documents for the specific interest rate, late fees, and lien procedures that apply to your community.",
-            "risk_classification": "substantive",
-            "confidence": 0.75,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on source authority.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "system"
-            },
-            "reviewed_at": "2026-05-31T07:52:07+00:00",
-            "provider": "anthropic",
-            "model": "claude-opus-4-8",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": false,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ]
-        },
-        {
-            "record_id": "chk_54e0d373d4165559e7b7",
-            "source_index": 1,
-            "checked_at": "2026-05-31T07:52:13+00:00",
-            "jurisdiction": "us/fl",
-            "level": "system",
-            "entity": {
-                "type": "snippet",
-                "topic_key": "assessments/special_assessment_procedures",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/assessments/special_assessment_procedures_brief.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "Fla. Stat. \u00a7\u00a7 720.308, 718.116",
-                    "consulted_at": "2026-05-31T07:51:44+00:00",
-                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.308 | https://www.flsenate.gov/Laws/Statutes/2025/718.116",
-                    "change_effective_date": "2026-05-30",
-                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
-                    "topic_keys": [
-                        "assessments/regular_assessment_procedures",
-                        "assessments/special_assessment_procedures",
-                        "assessments/assessment_increase_rules"
-                    ]
-                }
-            ],
-            "previous_text": "Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, amount calculation basis, legal authority, required notices, and member approval where governing documents or applicable law require a vote.",
-            "recommended_text": "Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, the basis for calculating the amount, the legal authority for levying it, the required notices, and member approval where your governing documents require a vote. For Florida homeowners' associations, the authority to set assessments comes from the declaration and bylaws, and Florida law requires that assessments be levied against all parcels in the proportions or percentages those documents provide (Fla. Stat. \u00a7 720.308). If your declaration does not specify how shares are calculated, the statute directs that assessments be divided equally among all parcels. Document which provision you are relying on so members can see that the assessment is being applied fairly and consistently.\n\nKeep in mind that the process can differ by community type. Condominium associations operate under a separate statute (Fla. Stat. \u00a7 718.116), which addresses how condominium assessments are levied and enforced, including liability for unpaid amounts. Confirm which statute governs your community before relying on either one.",
-            "accepted_text": "Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, the basis for calculating the amount, the legal authority for levying it, the required notices, and member approval where your governing documents require a vote. For Florida homeowners' associations, the authority to set assessments comes from the declaration and bylaws, and Florida law requires that assessments be levied against all parcels in the proportions or percentages those documents provide (Fla. Stat. \u00a7 720.308). If your declaration does not specify how shares are calculated, the statute directs that assessments be divided equally among all parcels. Document which provision you are relying on so members can see that the assessment is being applied fairly and consistently.\n\nKeep in mind that the process can differ by community type. Condominium associations operate under a separate statute (Fla. Stat. \u00a7 718.116), which addresses how condominium assessments are levied and enforced, including liability for unpaid amounts. Confirm which statute governs your community before relying on either one.",
-            "risk_classification": "substantive",
-            "confidence": 0.75,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on source authority.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "system"
-            },
-            "reviewed_at": "2026-05-31T07:52:13+00:00",
-            "provider": "anthropic",
-            "model": "claude-opus-4-8",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": false,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ]
-        },
-        {
-            "record_id": "chk_8c3dadf0ae883339111c",
-            "source_index": 1,
-            "checked_at": "2026-05-31T07:52:20+00:00",
-            "jurisdiction": "us/fl",
-            "level": "system",
-            "entity": {
-                "type": "snippet",
-                "topic_key": "assessments/assessment_increase_rules",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/assessments/assessment_increase_rules_brief.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "Fla. Stat. \u00a7\u00a7 720.308, 718.116",
-                    "consulted_at": "2026-05-31T07:51:44+00:00",
-                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.308 | https://www.flsenate.gov/Laws/Statutes/2025/718.116",
-                    "change_effective_date": "2026-05-30",
-                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
-                    "topic_keys": [
-                        "assessments/regular_assessment_procedures",
-                        "assessments/special_assessment_procedures",
-                        "assessments/assessment_increase_rules"
-                    ]
-                }
-            ],
-            "previous_text": "When regular assessment increases are proposed, the Board should verify threshold limits, required member notices, and any member-approval triggers under governing documents and applicable law, and document that compliance in meeting records before implementation.",
-            "recommended_text": "When regular assessment increases are proposed, the Board should verify any threshold limits, required member notices, and member-approval triggers set out in the governing documents and applicable law, then document that compliance in the meeting records before implementation. For Florida homeowners' associations, assessments are governed primarily by the budget and assessment provisions in Fla. Stat. \u00a7 720.308, which ties an association's power to levy assessments to the governing documents and addresses how shared expenses are allocated. (Note that Fla. Stat. \u00a7 718.116 applies to condominium associations under Chapter 718, not to HOAs under Chapter 720, so confirm which chapter governs your community before relying on either statute.)\n\nAs a practical matter, read your declaration and bylaws first: they often cap how much the regular assessment can rise in a given year without a membership vote, or require advance written notice of the new amount. Build those steps into your budget timeline so the increase takes effect cleanly and your records show exactly how the Board met each requirement.",
-            "accepted_text": "When regular assessment increases are proposed, the Board should verify any threshold limits, required member notices, and member-approval triggers set out in the governing documents and applicable law, then document that compliance in the meeting records before implementation. For Florida homeowners' associations, assessments are governed primarily by the budget and assessment provisions in Fla. Stat. \u00a7 720.308, which ties an association's power to levy assessments to the governing documents and addresses how shared expenses are allocated. (Note that Fla. Stat. \u00a7 718.116 applies to condominium associations under Chapter 718, not to HOAs under Chapter 720, so confirm which chapter governs your community before relying on either statute.)\n\nAs a practical matter, read your declaration and bylaws first: they often cap how much the regular assessment can rise in a given year without a membership vote, or require advance written notice of the new amount. Build those steps into your budget timeline so the increase takes effect cleanly and your records show exactly how the Board met each requirement.",
-            "risk_classification": "substantive",
-            "confidence": 0.75,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on source authority.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "system"
-            },
-            "reviewed_at": "2026-05-31T07:52:20+00:00",
-            "provider": "anthropic",
-            "model": "claude-opus-4-8",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": false,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ]
-        },
-        {
             "record_id": "chk_01ef184d642f0b9464cd",
             "source_index": 2,
             "checked_at": "2026-05-31T07:53:41+00:00",
@@ -655,8 +490,173 @@
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
             ]
+        },
+        {
+            "record_id": "chk_0408eecb919bc123799d",
+            "source_index": 1,
+            "checked_at": "2026-06-01T21:37:18+00:00",
+            "jurisdiction": "us/fl",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "assessments/regular_assessment_procedures",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/assessments/regular_assessment_procedures_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.308, 718.116",
+                    "consulted_at": "2026-06-01T21:37:07+00:00",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.308 | https://www.flsenate.gov/Laws/Statutes/2025/718.116",
+                    "change_effective_date": "2026-05-30",
+                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
+                    "topic_keys": [
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "assessments/assessment_increase_rules"
+                    ]
+                }
+            ],
+            "previous_text": "Regular assessments should be set through the annual budget process using documented operating and reserve needs, then noticed to members in the manner and timeframe required by governing documents and applicable law before the rate takes effect.",
+            "recommended_text": "Regular assessments should be set through the annual budget process using documented operating and reserve needs, then noticed to members in the manner and timeframe required by your governing documents and applicable law before the rate takes effect. For Florida homeowners' associations, Fla. Stat. \u00a7 720.308 confirms that assessments must be set in an amount sufficient to fund the association's expenses, and it limits the board to that purpose\u2014so you cannot levy a regular assessment higher than needed to operate the community and meet your reserve obligations. If your governing documents are silent, assessments are shared in equal proportions among all parcels. Keep your budget records clear enough to show how each line item supports the rate you adopt.\n\nCollection authority matters too. Under Fla. Stat. \u00a7 720.308, unpaid regular assessments accrue interest at the rate set in your governing documents (or 18% per year if they are silent), and your documents may also allow a late fee. That same statute gives the association a lien on each parcel to secure unpaid assessments, interest, late fees, and the costs of collection. Condominium associations have a parallel framework under Fla. Stat. \u00a7 718.116, which likewise establishes joint owner liability for assessments, the priority of the association's lien, and the obligations of a unit owner\u2014and any new owner\u2014for amounts that come due. Knowing these tools in advance helps your board budget realistically and collect fairly.\n\nThese statutes {ifThenElse(yearsSince(2026)<0, \"take\", \"took\")} effect in their current 2025 form, with the cited provisions {ifThenElse(yearsSince(2026)<0, \"applying\", \"applicable\")} as of May 30, 2026; confirm the current text before relying on specific figures, since the legislature updates these sections from time to time.",
+            "accepted_text": "Regular assessments should be set through the annual budget process using documented operating and reserve needs, then noticed to members in the manner and timeframe required by your governing documents and applicable law before the rate takes effect. For Florida homeowners' associations, Fla. Stat. \u00a7 720.308 confirms that assessments must be set in an amount sufficient to fund the association's expenses, and it limits the board to that purpose\u2014so you cannot levy a regular assessment higher than needed to operate the community and meet your reserve obligations. If your governing documents are silent, assessments are shared in equal proportions among all parcels. Keep your budget records clear enough to show how each line item supports the rate you adopt.\n\nCollection authority matters too. Under Fla. Stat. \u00a7 720.308, unpaid regular assessments accrue interest at the rate set in your governing documents (or 18% per year if they are silent), and your documents may also allow a late fee. That same statute gives the association a lien on each parcel to secure unpaid assessments, interest, late fees, and the costs of collection. Condominium associations have a parallel framework under Fla. Stat. \u00a7 718.116, which likewise establishes joint owner liability for assessments, the priority of the association's lien, and the obligations of a unit owner\u2014and any new owner\u2014for amounts that come due. Knowing these tools in advance helps your board budget realistically and collect fairly.\n\nThese statutes {ifThenElse(yearsSince(2026)<0, \"take\", \"took\")} effect in their current 2025 form, with the cited provisions {ifThenElse(yearsSince(2026)<0, \"applying\", \"applicable\")} as of May 30, 2026; confirm the current text before relying on specific figures, since the legislature updates these sections from time to time.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-06-01T21:37:18+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_cfa9bda56e276ef28249",
+            "source_index": 1,
+            "checked_at": "2026-06-01T21:37:27+00:00",
+            "jurisdiction": "us/fl",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "assessments/special_assessment_procedures",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/assessments/special_assessment_procedures_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.308, 718.116",
+                    "consulted_at": "2026-06-01T21:37:07+00:00",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.308 | https://www.flsenate.gov/Laws/Statutes/2025/718.116",
+                    "change_effective_date": "2026-05-30",
+                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
+                    "topic_keys": [
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "assessments/assessment_increase_rules"
+                    ]
+                }
+            ],
+            "previous_text": "Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, amount calculation basis, legal authority, required notices, and member approval where governing documents or applicable law require a vote.",
+            "recommended_text": "Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, the basis for calculating the amount, your legal authority to levy it, required notices, and member approval where your governing documents or applicable law require a vote. For Florida community associations, the governing documents and statute set the ground rules. Under Florida law, \"special assessment\" means any assessment levied against members other than the regular assessment required by the recorded declaration or budget, and the funds collected must be used only for the specific purpose stated in the notice. So once you tell members what the money is for, you cannot quietly redirect it to something else; if a surplus remains after the stated purpose is met, handle it as your governing documents direct (for example, by applying it toward future assessments or returning it to members).\n\nBe sure your notice and meeting procedures match what your declaration and bylaws require, since those documents often add their own approval thresholds and notice timing on top of the statute. Keep clear records of the purpose, the calculation, the notice you sent, and the vote, so the assessment is defensible if a member later questions it.\n\nThese requirements appear in Fla. Stat. \u00a7\u00a7 720.308 and 718.116, with the current version {ifThenElse(yearsSince(2026)<0, \"taking\", \"having taken\")} effect May 30, 2026\u2014so confirm you are working from the version in force when you act.",
+            "accepted_text": "Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, the basis for calculating the amount, your legal authority to levy it, required notices, and member approval where your governing documents or applicable law require a vote. For Florida community associations, the governing documents and statute set the ground rules. Under Florida law, \"special assessment\" means any assessment levied against members other than the regular assessment required by the recorded declaration or budget, and the funds collected must be used only for the specific purpose stated in the notice. So once you tell members what the money is for, you cannot quietly redirect it to something else; if a surplus remains after the stated purpose is met, handle it as your governing documents direct (for example, by applying it toward future assessments or returning it to members).\n\nBe sure your notice and meeting procedures match what your declaration and bylaws require, since those documents often add their own approval thresholds and notice timing on top of the statute. Keep clear records of the purpose, the calculation, the notice you sent, and the vote, so the assessment is defensible if a member later questions it.\n\nThese requirements appear in Fla. Stat. \u00a7\u00a7 720.308 and 718.116, with the current version {ifThenElse(yearsSince(2026)<0, \"taking\", \"having taken\")} effect May 30, 2026\u2014so confirm you are working from the version in force when you act.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-06-01T21:37:27+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_9390a6ae123c77327902",
+            "source_index": 1,
+            "checked_at": "2026-06-01T21:37:35+00:00",
+            "jurisdiction": "us/fl",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "assessments/assessment_increase_rules",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/assessments/assessment_increase_rules_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.308, 718.116",
+                    "consulted_at": "2026-06-01T21:37:07+00:00",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.308 | https://www.flsenate.gov/Laws/Statutes/2025/718.116",
+                    "change_effective_date": "2026-05-30",
+                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
+                    "topic_keys": [
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "assessments/assessment_increase_rules"
+                    ]
+                }
+            ],
+            "previous_text": "When regular assessment increases are proposed, the Board should verify threshold limits, required member notices, and any member-approval triggers under governing documents and applicable law, and document that compliance in meeting records before implementation.",
+            "recommended_text": "When the Board proposes an increase to regular assessments, confirm the rules before you act. Florida's Homeowners' Association Act ({ifThenElse(yearsSince(2026)<0, \"will govern\", \"governs\")} assessment authority under Fla. Stat. \u00a7 720.308) requires that assessments be set in the manner provided in your governing documents, so start there: check for any cap on annual increases, the notice you must give members, and whether a member vote is required before a particular increase takes effect.\n\nA few practical points to keep in mind:\n\n- Your declaration or bylaws may limit how much regular assessments can rise in a single year, or may require approval by a stated percentage of members above that limit. Verify the exact threshold in your documents.\n- Section 720.308 ties the Board's assessment power to the governing documents and the budget process, so make sure any increase flows from a properly noticed and adopted budget.\n- For condominium associations, the comparable assessment and collection rules appear in Fla. Stat. \u00a7 718.116; confirm which statute applies to your community before relying on either.\n\nOnce you have verified the threshold limits, the required member notices, and any member-approval triggers, document that review in your meeting minutes before the increase is implemented. A short record showing the Board checked the governing documents and applicable law protects the association if an assessment is later questioned.",
+            "accepted_text": "When the Board proposes an increase to regular assessments, confirm the rules before you act. Florida's Homeowners' Association Act ({ifThenElse(yearsSince(2026)<0, \"will govern\", \"governs\")} assessment authority under Fla. Stat. \u00a7 720.308) requires that assessments be set in the manner provided in your governing documents, so start there: check for any cap on annual increases, the notice you must give members, and whether a member vote is required before a particular increase takes effect.\n\nA few practical points to keep in mind:\n\n- Your declaration or bylaws may limit how much regular assessments can rise in a single year, or may require approval by a stated percentage of members above that limit. Verify the exact threshold in your documents.\n- Section 720.308 ties the Board's assessment power to the governing documents and the budget process, so make sure any increase flows from a properly noticed and adopted budget.\n- For condominium associations, the comparable assessment and collection rules appear in Fla. Stat. \u00a7 718.116; confirm which statute applies to your community before relying on either.\n\nOnce you have verified the threshold limits, the required member notices, and any member-approval triggers, document that review in your meeting minutes before the increase is implemented. A short record showing the Board checked the governing documents and applicable law protects the association if an assessment is later questioned.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-06-01T21:37:35+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
         }
     ],
-    "last_source_index": 2,
-    "updated_at": "2026-05-31T07:53:47+00:00"
+    "last_source_index": 1,
+    "updated_at": "2026-06-01T21:37:35+00:00"
 }

@@ -146,7 +146,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
 <head>
     <meta charset="UTF-8">
-    <title>Legal Packages — Admin</title>
+    <title>Jurisdiction Transformers — Admin</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="../css/bootstrap-4.4.1.css">
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
@@ -211,15 +211,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             background: #eafaf1;
             border: 1px solid #a9dfbf;
             color: #186a3b;
-        }
-
-        .lp-review-unknown-collapsible summary {
-            cursor: pointer;
-            outline: none;
-        }
-
-        .lp-review-unknown-collapsible[open] summary {
-            margin-bottom: 6px;
         }
 
         .lp-status-pill {
@@ -922,7 +913,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 <body>
     <div class="lp-page-head">
         <div class="container-fluid d-flex justify-content-between align-items-center">
-            <h1><i class="fa fa-balance-scale"></i> Legal Packages — Administration</h1>
+            <h1><i class="fa fa-balance-scale"></i> Jurisdiction Transformers — Administration</h1>
             <div>
                 <a href="admin.php"><i class="fa fa-arrow-left"></i> Admin Dashboard</a>
                 &nbsp;|&nbsp;
@@ -967,7 +958,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             </li>
             <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#tab-deps" role="tab"
-                    title="Trace where legal topics are referenced in templates before changing source content that may affect downstream files.">
+                    title="Trace where legal topics are referenced in documents and templates before changing source content that may affect downstream files.">
                     <i class="fa fa-project-diagram"></i> Edit by Dependencies
                 </a>
             </li>
@@ -1142,13 +1133,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                 <div id="ecSummary" class="d-flex flex-wrap mb-2" style="gap:10px"></div>
 
-                <div class="border rounded p-2 mb-2" style="background:#f8f9fb">
-                    <div style="font-weight:600;margin-bottom:4px">Line Link Level Legend</div>
-                    <div class="lp-legend">
-                        <span class="lp-legend-item"><span class="lp-cell dep-level-specific"></span><span>specific jurisdiction</span></span>
-                        <span class="lp-legend-item"><span class="lp-cell dep-level-us-default"></span><span>nation/default fallback</span></span>
-                        <span class="lp-legend-item"><span class="lp-cell dep-level-global-default"></span><span>global/default fallback</span></span>
-                    </div>
+                <div class="text-muted lp-legend mb-2">
+                    <span class="lp-legend-item"><span class="lp-cell transformer-system"></span><span>system transformer</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell empty"></span><span>none</span></span>
                 </div>
 
                 <div id="ecGridWrap" class="lp-loading">Select a jurisdiction to load content.</div>
@@ -1236,11 +1223,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             <div class="tab-pane fade" id="tab-deps" role="tabpanel">
                 <p class="text-muted">
                     Bidirectional mapping of legal-resource usage:
-                    <strong>Template → Resources</strong> and <strong>Resource → Templates</strong>.
+                    <strong>Document → Resources</strong> and <strong>Resource → Documents</strong>.
                 </p>
                 <div class="d-flex flex-wrap align-items-end mb-3" style="gap:10px">
                     <div style="min-width:280px;max-width:420px;flex:1">
-                        <label for="depsDocFilter" class="mb-1"><strong>Filter templates/resources:</strong></label>
+                        <label for="depsDocFilter" class="mb-1"><strong>Filter documents/resources:</strong></label>
                         <input id="depsDocFilter" class="form-control form-control-sm" placeholder="e.g. Directors_Handbook, fiduciary, open_meeting">
                     </div>
                     <div class="form-check mb-0" style="padding-left:1.5rem;min-width:180px">
@@ -1256,7 +1243,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     </div>
                     <div>
                         <button class="btn btn-sm btn-outline-secondary" id="btnExportDepsDocsCsv">
-                            <i class="fa fa-download"></i> Export Templates CSV
+                            <i class="fa fa-download"></i> Export Docs CSV
                         </button>
                     </div>
                     <div>
@@ -1267,7 +1254,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 </div>
                 <div id="depsSummary" class="text-muted mb-2"></div>
                 <div class="mb-3">
-                    <h5 class="mb-2">Template → Resources</h5>
+                    <h5 class="mb-2">Document → Resources</h5>
                     <div class="border rounded p-2 mb-2" style="background:#f8f9fb">
                         <div style="font-weight:600;margin-bottom:4px">Line Link Level Legend</div>
                         <div class="lp-legend">
@@ -1279,7 +1266,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <div id="depsDocWrap" class="lp-loading">Loading…</div>
                 </div>
                 <div>
-                    <h5 class="mb-2">Resource → Templates</h5>
+                    <h5 class="mb-2">Resource → Documents</h5>
                     <div id="depsResWrap" class="lp-loading">Loading…</div>
                 </div>
             </div>
@@ -1678,11 +1665,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             auditJurisdiction: 'Filter the audit log down to one jurisdiction.',
             auditLimit: 'Choose how many audit log entries to show at once.',
             btnRefreshAudit: 'Reload the audit log using the current filters.',
-            depsDocFilter: 'Filter both dependency tables by template name, topic key, or keyword so you can focus on a smaller set of references.',
-            depsSortByTopic: 'Re-group the Template → Resources table by topic instead of keeping references in template line order.',
+            depsDocFilter: 'Filter both dependency tables by document name, topic key, or keyword so you can focus on a smaller set of references.',
+            depsSortByTopic: 'Re-group the Document → Resources table by topic instead of keeping references in document line order.',
             btnRefreshDeps: 'Rebuild the dependency view from the current files so recent template or legal-content changes are reflected here.',
-            btnExportDepsDocsCsv: 'Download the current Template → Resources dependency table as a CSV file for review or spreadsheet analysis.',
-            btnExportDepsResCsv: 'Download the current Resource → Templates dependency table as a CSV file for review or spreadsheet analysis.',
+            btnExportDepsDocsCsv: 'Download the current Document → Resources dependency table as a CSV file for review or spreadsheet analysis.',
+            btnExportDepsResCsv: 'Download the current Resource → Documents dependency table as a CSV file for review or spreadsheet analysis.',
             btnRefCancel: 'Close the reference preview and return to the dependency tables without opening any editor or changing tabs.',
             btnRefCopyLocator: 'Copy the current file-and-line locator so you can paste it into notes, chat, or another review workflow.',
             btnRefEditLegal: 'Open the matching Jurisdiction Transformer in Edit by Topic so you can modify the resolved legal content behind this reference.',
@@ -1883,6 +1870,23 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
+        let _unknownReviewListExpanded = false;
+
+        function _toggleUnknownReviewList() {
+            _unknownReviewListExpanded = !_unknownReviewListExpanded;
+            const body = document.getElementById('unknown-review-list-body');
+            const btn = document.getElementById('unknown-review-list-toggle');
+            if (body) {
+                body.style.display = _unknownReviewListExpanded ? 'block' : 'none';
+            }
+            if (btn) {
+                btn.setAttribute('aria-expanded', _unknownReviewListExpanded ? 'true' : 'false');
+                btn.innerHTML = _unknownReviewListExpanded ?
+                    '<i class="fa fa-caret-down"></i> Hide list' :
+                    '<i class="fa fa-caret-right"></i> Show list';
+            }
+        }
+
         function renderReviewBanner(rows) {
             const overdue = rows.filter(r => r.status === 'overdue');
             const dueSoon = rows.filter(r => r.status === 'due_soon');
@@ -1907,12 +1911,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '</div>';
             }
             if (unknown.length) {
-                html += '<div class="lp-banner upcoming">' +
-                    '<details class="lp-review-unknown-collapsible">' +
-                    '<summary><strong><i class="fa fa-question-circle"></i> ' +
-                    unknown.length + ' jurisdiction(s) have no review record yet</strong></summary>' +
-                    '<div>' + unknown.map(r => escapeHtml(r.jurisdiction_label) + ' (' + r.layer + ')').join(', ') + '</div>' +
-                    '</details>' +
+                const unknownList = unknown.map(r => escapeHtml(r.jurisdiction_label) + ' (' + r.layer + ')').join(', ');
+                html += '<div class="lp-banner upcoming"><strong><i class="fa fa-question-circle"></i> ' +
+                    unknown.length + ' jurisdiction(s) have no review record yet.</strong> ' +
+                    '<button id="unknown-review-list-toggle" class="btn btn-link btn-sm p-0 ml-1 align-baseline" ' +
+                    'type="button" aria-expanded="' + (_unknownReviewListExpanded ? 'true' : 'false') + '" ' +
+                    'onclick="_toggleUnknownReviewList()">' +
+                    (_unknownReviewListExpanded ? '<i class="fa fa-caret-down"></i> Hide list' : '<i class="fa fa-caret-right"></i> Show list') +
+                    '</button>' +
+                    '<div id="unknown-review-list-body" style="display:' + (_unknownReviewListExpanded ? 'block' : 'none') + ';margin-top:6px">' +
+                    unknownList +
+                    '</div>' +
                     '</div>';
             }
             banner.innerHTML = html;
@@ -4756,11 +4765,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             });
 
             summary.innerHTML =
-                '<strong>Templates:</strong> ' + docs.length +
+                '<strong>Documents:</strong> ' + docs.length +
                 ' <span class="ml-3"><strong>Resources:</strong> ' + resources.length + '</span>';
 
             if (!docs.length) {
-                docWrap.innerHTML = '<p class="text-muted">No matching templates.</p>';
+                docWrap.innerHTML = '<p class="text-muted">No matching documents.</p>';
             } else {
                 const resolvedJForDocLine = (doc, topicKey, lineNum) => {
                     const refs = Array.isArray(doc?.references) ? doc.references : [];
@@ -4769,7 +4778,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 };
 
                 let h = '<div class="table-responsive"><table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
-                    '<th>Template</th><th>Scope</th><th class="dep-metric-col">Refs</th><th class="dep-metric-col">Transformers</th><th>Topics (with lines)</th></tr></thead><tbody>';
+                    '<th>Document</th><th>Scope</th><th class="dep-metric-col">Refs</th><th class="dep-metric-col">Transformer</th><th>Topics (with lines)</th></tr></thead><tbody>';
                 for (const d of docs) {
                     const topicLinesHtml = sortByTopic ?
                         (d.topics_summary || []).map(t => {
@@ -4803,7 +4812,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 resWrap.innerHTML = '<p class="text-muted">No matching resources.</p>';
             } else {
                 let h = '<div class="table-responsive"><table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
-                    '<th>Topic key</th><th class="dep-metric-col">Templates</th><th class="dep-metric-col">Refs</th><th class="dep-metric-col">Transformers</th><th>Templates</th></tr></thead><tbody>';
+                    '<th>Topic key</th><th class="dep-metric-col">Docs</th><th class="dep-metric-col">Refs</th><th class="dep-metric-col">Transformer</th><th>Documents</th></tr></thead><tbody>';
                 let lastCategory = null;
                 for (const r of displayResources) {
                     const topicKey = String(r.topic_key || '');
@@ -4906,8 +4915,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 d.unique_topics_count || 0,
                 (d.topics_summary || []).map(t => t.topic_key + '@L' + (t.lines || []).join('|')).join('; '),
             ]);
-            _downloadCsv('dependency_template_to_resources.csv', [
-                'template_id', 'scope', 'path', 'reference_count', 'transformer_refs', 'unique_topics_count', 'topics_with_lines'
+            _downloadCsv('dependency_document_to_resources.csv', [
+                'document_id', 'scope', 'path', 'reference_count', 'transformer_refs', 'unique_topics_count', 'topics_with_lines'
             ], rows);
         });
         document.getElementById('btnExportDepsResCsv').addEventListener('click', () => {
@@ -4925,8 +4934,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 (r.snippet_refs || 0) + (r.section_refs || 0),
                 (r.documents || []).map(d => (d.document_id || '') + '@L' + (d.lines || []).join('|')).join('; '),
             ]);
-            _downloadCsv('dependency_resource_to_templates.csv', [
-                'topic_key', 'templates_count', 'ref_count', 'transformer_refs', 'templates_with_lines'
+            _downloadCsv('dependency_resource_to_documents.csv', [
+                'topic_key', 'docs_count', 'ref_count', 'transformer_refs', 'documents_with_lines'
             ], rows);
         });
 
@@ -5520,13 +5529,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             });
         }
 
-        function _ecCellClass(cell, kind, levelDef = null) {
+        function _ecCellClass(cell, kind) {
             if (!cell || !cell.found) return 'empty';
-
-            const levelKey = String(levelDef && levelDef.key ? levelDef.key : '').toLowerCase().trim();
-            if (levelKey === 'global/default') return 'dep-level-global-default';
-            if (levelKey.endsWith('/default')) return 'dep-level-us-default';
-            return 'dep-level-specific';
+            if (cell.tier && cell.tier.indexOf('author:') === 0) return 'transformer-author';
+            return 'transformer-system';
         }
 
         function _ecCellTitle(cell, kind) {
@@ -5873,7 +5879,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _ecCellButtonHtml(row, kind, cell, levelDef) {
             const isExisting = !!(cell && cell.found);
             const label = isExisting ? _ecCellActionText(kind, true) : _ecCellActionText(kind, false);
-            const className = 'lp-cell lp-cell-button ' + _ecCellClass(cell, kind, levelDef);
+            const className = 'lp-cell lp-cell-button ' + _ecCellClass(cell, kind);
             const title = label + ' for ' + (row.sub_key || row.topic_key || 'topic') + ' in ' + (levelDef.label || levelDef.key);
             const handler = '_ecOpenCell(' + JSON.stringify(kind) + ',' + JSON.stringify(row.topic_key) + ',' + JSON.stringify(levelDef.key) + ')';
             return '<button type="button" class="' + className + '" title="' + escapeHtml(title) + '" aria-label="' + escapeHtml(title) + '" onclick=\'' + handler + '\'></button>';
@@ -6270,7 +6276,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             let h = '<div class="table-responsive"><table class="table table-sm lp-coverage-table"><thead class="thead-light"><tr>' +
                 '<th class="topic-cell" rowspan="2">Topic</th>' +
-                '<th class="ec-metric-col" rowspan="2">Templates</th><th class="ec-metric-col" rowspan="2">Refs</th><th class="ec-metric-col" rowspan="2">Transformers</th><th rowspan="2">' + escapeHtml(templateColumnLabel) + '</th>';
+                '<th class="ec-metric-col" rowspan="2">Docs</th><th class="ec-metric-col" rowspan="2">Refs</th><th class="ec-metric-col" rowspan="2">Transformers</th><th rowspan="2">' + escapeHtml(templateColumnLabel) + '</th>';
             h += '<th class="jurisdiction-col ec-jurisdiction-group-head" colspan="' + String(selectedLevels.length) + '">Jurisdiction Transformers</th>';
             h += '</tr><tr>';
             selectedLevels.forEach((level, idx) => {

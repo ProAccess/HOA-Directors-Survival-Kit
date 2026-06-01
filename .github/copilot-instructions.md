@@ -38,12 +38,12 @@ Apply this mode automatically when drafting or revising prose intended for handb
 **Style Constraints**
 - Use plain English, active voice, concrete examples, and concise paragraphs.
 - Emphasize actionable guidance and decision-quality thinking.
-- Avoid jargon unless explained
+- Avoid jargon unless explained.
 
 **Content Boundaries**
 - Do not provide legal advice.
 - Legal jurisdiction-specific authority (such as statutes) may accompany discussion and guidance.
-- When jurisdiction-specific authority is not available, frame guidance as governance best practice. Never include unverified citations or hallucinated legal authority.
+- When jurisdiction-specific authority is not available, frame guidance as governance best practice.
 
 **Output Format**
 - Return publication-ready prose suitable for direct insertion into the handbook.
@@ -356,9 +356,6 @@ The file browser in `edit.php` operates in multiple modes:
 - Any project documentation created by agents or developers must be stored under `docs_factory/Documentation/`.
 - Single-file docs may be placed directly in `docs_factory/Documentation/`.
 - Multi-file docs (for example, a markdown file plus images/attachments) should be organized in a dedicated subfolder under `docs_factory/Documentation/`.
-- For markdown docs that reference companion images, diagrams, or exported assets, keep the `.md` file and its assets together in one dedicated subfolder under `docs_factory/Documentation/`.
-- Source diagram files (`.drawio`) for legal package architecture/workflow/filesystem must be kept in `docs_factory/Documentation/Legal_Packages_Diagrams/`.
-- Do not keep active diagram source files in `docs_factory/` root; move them into the Documentation hierarchy.
 - Avoid creating project documentation files in root folders or feature code folders unless explicitly requested.
 
 ## Development Workflow Commands

@@ -1,124 +1,57 @@
-# Jurisdiction Selector Orientation Maps
+# Jurisdiction and Author/System Layers - Quick Diagram
 
-This page is a practical orientation aid for two different editors:
+This one-page map is meant for new contributors. It separates two often-confused stacks:
 
-- Authors editing template layer content
-- Authorized attorneys editing system layer content
+- legal authority layers (what controls decisions), and
+- author/system layers (where work is authored, tested, and published).
 
-Both editors work with the same three selector levels:
-
-1. Specific jurisdiction
-2. US default
-3. Global default
-
-The same selector applies to both content types:
-
-- Snippets (small reusable text blocks)
-- Sections (larger assembled document blocks)
-
-## Author Layer Map (Template Editing)
+## Layer Diagram
 
 ```mermaid
-flowchart LR
-    subgraph S[Level Selector Visible to Author]
-        L1[Specific jurisdiction]
-        L2[US default]
-        L3[Global default]
+flowchart TD
+    subgraph A[Authority Stack - Highest to Lowest]
+        A1[Federal law]
+        A2[State statutes]
+        A3[County and city ordinances]
+        A4[Recorded HOA governing docs\nCC&Rs and Bylaws]
+        A5[Board-adopted rules and standards]
+        A6[Handbooks, policies, procedures]
+        A1 --> A2 --> A3 --> A4 --> A5 --> A6
     end
 
-    subgraph SN[Snippets in Author Layer]
-        SN1[Snippet set: Specific jurisdiction]
-        SN2[Snippet set: US default]
-        SN3[Snippet set: Global default]
+    subgraph B[Author and System Stack - Draft to Delivery]
+        B1[authorfiles\nAuthor working templates]
+        B2[Test Publish\nAuthor mode validation and conversion]
+        B3[publications/authors\nPublished template catalog source]
+        B4[userfiles\nUser-instantiated copies and edits]
+        B5[Final output\nDOCX, PDF, HTML exports]
+        B1 --> B2 --> B3 --> B4 --> B5
     end
 
-    subgraph SE[Sections in Author Layer]
-        SE1[Section set: Specific jurisdiction]
-        SE2[Section set: US default]
-        SE3[Section set: Global default]
-    end
-
-    L1 --> SN1
-    L2 --> SN2
-    L3 --> SN3
-
-    L1 --> SE1
-    L2 --> SE2
-    L3 --> SE3
-
-    SN1 --> E1[Effective template output]
-    SN2 --> E1
-    SN3 --> E1
-    SE1 --> E1
-    SE2 --> E1
-    SE3 --> E1
-
-    N1[Author chooses one level at a time\nand edits snippets or sections for that level]
-    N1 -.guidance.-> S
+    B2 -.uses.-> C1[profiler_form.php\nmain entry point]
+    B2 -.uses.-> C2[publish.php\npublish UI and properties]
+    B2 -.calls.-> C3[convert_md.php\nR and Pandoc conversion]
 ```
 
-### Author Reading Notes
+## Object Notes
 
-| Selector Level | What author edits | Typical use |
+| Object | What it controls | Practical note |
 | --- | --- | --- |
-| Specific jurisdiction | Snippets and sections scoped to one jurisdiction | Override defaults when local law/practice differs |
-| US default | Shared baseline snippets and sections for US contexts | Common language used by many jurisdictions |
-| Global default | Most general fallback snippets and sections | Universal starter content when nothing else is defined |
+| Federal law | Highest-level legal constraints | Rarely HOA-specific, but always preempts lower layers. |
+| State statutes | Core HOA operating law | Most day-to-day legal obligations come from here. |
+| County/city ordinances | Local requirements | Can affect enforcement, safety, permits, and operations. |
+| CC&Rs and Bylaws | Recorded contract and governance rules | Must align with higher law; board cannot ignore these. |
+| Board rules/standards | Operational behavior and architecture standards | Must be reasonable, published, and consistently enforced. |
+| Handbooks/policies | Implementation guidance | Useful and important, but subordinate to all higher layers. |
+| authorfiles | Author drafting workspace | Where templates and support files are actively developed. |
+| Test Publish | Validation and conversion test stage | Catches expression, YAML, and formatting issues before release. |
+| publications/authors | Published template source | What users pull from when creating documents. |
+| userfiles | User-owned document instances | User edits happen here; do not assume these are template sources. |
+| convert_md.php | Conversion engine path | Handles RMarkdown/Pandoc execution and filter wiring. |
 
-## Attorney/System Layer Map (System Editing)
+## Rule of Thumb
 
-```mermaid
-flowchart LR
-    subgraph S2[Level Selector Visible to Authorized Attorney]
-        A1[Specific jurisdiction]
-        A2[US default]
-        A3[Global default]
-    end
+When in doubt:
 
-    subgraph ASN[Snippets in System Layer]
-        ASN1[System snippet set: Specific jurisdiction]
-        ASN2[System snippet set: US default]
-        ASN3[System snippet set: Global default]
-    end
-
-    subgraph ASE[Sections in System Layer]
-        ASE1[System section set: Specific jurisdiction]
-        ASE2[System section set: US default]
-        ASE3[System section set: Global default]
-    end
-
-    A1 --> ASN1
-    A2 --> ASN2
-    A3 --> ASN3
-
-    A1 --> ASE1
-    A2 --> ASE2
-    A3 --> ASE3
-
-    ASN1 --> E2[Effective system-layer output]
-    ASN2 --> E2
-    ASN3 --> E2
-    ASE1 --> E2
-    ASE2 --> E2
-    ASE3 --> E2
-
-    N2[Authorized attorney chooses one level at a time\nand edits system snippets or system sections for that level]
-    N2 -.guidance.-> S2
-```
-
-### Attorney Reading Notes
-
-| Selector Level | What attorney edits | Typical use |
-| --- | --- | --- |
-| Specific jurisdiction | System snippets and sections for one jurisdiction | Jurisdiction-specific legal language maintenance |
-| US default | Shared US-level system text | Cross-jurisdiction legal baseline updates |
-| Global default | Universal system fallback text | Platform-wide legal baseline where no jurisdiction/default override exists |
-
-## Quick Mental Model
-
-Use the same process in both maps:
-
-1. Pick one selector level.
-2. Choose content type (snippet or section).
-3. Edit only within that level and type.
-4. Repeat at another level only when you intend a broader or narrower override.
+1. Resolve legal conflicts using the Authority Stack (top-down).
+2. Resolve file/source confusion using the Author/System Stack (left-to-right).

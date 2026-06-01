@@ -15,10 +15,6 @@
  
 # Welcome to our Board of Directors
 
--24
-
-That statute went into effect January 1, 2040.
-
 Welcome — and thank you for stepping forward to serve. You've taken on a role that affects the daily lives of everyone who lives at Redwood Acres and helps to protect what for many members is the single largest investment they will ever make. The decisions you'll help make over the next year or two will affect what your neighbors see when they walk out their front door, how secure they feel about their largest financial asset, and how confident they are that the people running this place know what they're doing. That's not a small thing.
 
 You'll learn a lot, too. Most directors are surprised by how much. Over the course of a term you'll pick up working skills in running a small business, reading financial statements, planning and overseeing construction and maintenance projects, negotiating, mediating disputes, and dealing constructively with City of Mountain View officials — and now and then with neighboring associations. None of this requires that you arrive an expert. It does require that you be willing to learn, and we will help.
@@ -914,7 +910,7 @@ Reserve contributions should be set to keep long-term replacement obligations on
 
 ### Reserve funding summary
 
-Notice the **annual reserve contribution** calculated in the reserve study report is divided by 12 and transferred to one of the last lines in the budget: **Monthly Reserve Transfer.** In this example, the budgeted reserve transfer equals *$64,900 annually*, or about *$5,408 per month* total, which is approximately *$36 per home per month*.
+Notice the **annual reserve contribution** calculated in the reserve study report is divided by 12 and transferred to one of the last lines in the budget: **Monthly Reserve Transfer.** In this example, the budgeted reserve transfer equals *$64,900 annually*, or about *$[EVAL: commafy(reserve_transfer_monthly_example)] per month* total, which is approximately *$[EVAL: commafy(reserve_transfer_monthly_per_home_example)] per home per month*.
 
 \newpage
 
@@ -924,9 +920,9 @@ Notice the **annual reserve contribution** calculated in the reserve study repor
 
 | Component / Basis | Est. Life | Est. Remain. Life | Replacement Cost | % Funded | Annual Funding | % Transfer |
 | ----------- | -: | --: | ---: | --: | --: | --: |
-| **Roofs** - 13 residential building envelope(s) | 25 | 18 | 177,461 | 28% | 7,098 | 10.9% |
-| **Siding** - 13 residential building envelope(s) | 30 | 20 | 152,109 | 33.3% | 5,070 | 7.8% |
-| **Balconies** - 150 dwelling-facing balcony/deck structures | 25 | 16 | 76,055 | 36% | 3,042 | 4.7% |
+| **Roofs** - [EVAL: reserve_roofs_basis_example] | [EVAL: reserve_roofs_estimated_life_example] | [EVAL: reserve_roofs_remaining_life_example] | [EVAL: commafy(round(reserve_roofs_replacement_cost_example, 0))] | [EVAL: round(reserve_roofs_percent_funded_example, 1)]% | [EVAL: commafy(reserve_roofs_annual_example)] | [EVAL: round(reserve_roofs_pct_example, 1)]% |
+| **Siding** - [EVAL: reserve_siding_basis_example] | [EVAL: reserve_siding_estimated_life_example] | [EVAL: reserve_siding_remaining_life_example] | [EVAL: commafy(round(reserve_siding_replacement_cost_example, 0))] | [EVAL: round(reserve_siding_percent_funded_example, 1)]% | [EVAL: commafy(reserve_siding_annual_example)] | [EVAL: round(reserve_siding_pct_example, 1)]% |
+| **Balconies** - [EVAL: reserve_balconies_basis_example] | [EVAL: reserve_balconies_estimated_life_example] | [EVAL: reserve_balconies_remaining_life_example] | [EVAL: commafy(round(reserve_balconies_replacement_cost_example, 0))] | 36% | 3,042 | 4.7% |
 | **Asphalt** - Streets, drives, and parking | 20 | 12 | 101,406 | 40% | 5,070 | 7.8% |
 | **Sidewalks** - Sidewalks and paths | 35 | 25 | 141,969 | 28.6% | 4,056 | 6.3% |
 | **Underground Pipes** - Common-area underground water, sewer, and drainage lines | 40 | 30 | 162,250 | 25% | 4,056 | 6.3% |
@@ -1451,9 +1447,29 @@ Some records have minimum retention periods set by statute or governing document
 - **Per statute or governing documents** — Election materials (ballots, envelopes, receipt logs, tabulation worksheets) for the period required for election challenges.
 - **Through warranty plus a margin** — Capital project records (specifications, contracts, change orders, inspection reports, lien releases).
 
-Under California Civil Code §§5300 and 5310, Redwood Acres must distribute two annual disclosures to members: the Annual Budget Report (§5300) and the Annual Policy Statement (§5310).
+Redwood Acres is required to distribute two annual disclosure packages to every member, both governed by the Davis-Stirling Act:
 
-Both reports are generally distributed 30 to 90 days before fiscal year end and must include the statute's required content categories. Member record access remains governed by §§5200-5240.
+**Annual Budget Report — California Civil Code §5300.** Distributed not less than 30 nor more than 90 days before the end of the fiscal year. Required contents include:
+
+- The pro forma operating budget for the upcoming fiscal year (revenues and expenses by category, on an accrual basis);
+- A summary of Redwood Acres's reserves and reserve study, in the format specified by §5300(b)(2)–(4);
+- A statement of net funded reserves, the funding plan, and the percentage funded;
+- A summary of Redwood Acres's insurance policies (carrier, type, policy limit, deductible) per §5300(b)(9);
+- The procedures used to calculate and establish reserves and the assessment increases, if any, anticipated to fund them.
+
+**Annual Policy Statement — California Civil Code §5310.** Distributed in the same 30–90 day window. Required contents include:
+
+- The name and address of the person designated to receive official communications;
+- A statement explaining members' rights under §4040 to elect to receive general notices by individual delivery (and the procedure to make that election);
+- A statement of members' rights to inspect association records under §§5200–5240;
+- The Redwood Acres policy on assessment collection, including the schedule of monetary penalties and the procedure for imposing them, as required by §5310(a)(7) and §5855;
+- A description of internal dispute resolution procedures (§§5910, 5915);
+- A summary of any alternative dispute resolution procedures applicable before litigation (§§5925–5965);
+- A description of the architectural rules, if any, and the rule-enforcement procedure.
+
+Member-record inspection rights are governed by Civil Code §§5200–5240. Redwood Acres must respond to a written request to inspect or copy records within the statutory timeframes (generally 10 business days for current-year records and 30 calendar days for older records under §5210). Reasonable redactions are permitted to protect member personal information and privileged material; charges for copying must comply with §5205(g)–(h).
+
+Failure to provide a required disclosure does not generally invalidate the budget or assessment, but it can support member claims for relief and, in egregious cases, for monetary damages under §5235.
 
 
 Adopt a written records-retention policy and review it every few years. The Secretary and our Community Manager are jointly responsible for ensuring records are filed in the correct categories and retained for the required period.
@@ -1628,9 +1644,28 @@ The recipient has 30 days to accept, reject, or remain silent. Silence at the en
 
 Many jurisdictions require the parties to attempt ADR before filing certain types of HOA lawsuits. The categories typically covered include enforcement of governing documents, election challenges, and disputes over the meaning of the CC&Rs.
 
-California Civil Code §§5900-5920 require Redwood Acres to provide a fair, reasonable, and expeditious internal dispute resolution process for association-member disputes, without charging the member a participation fee.
+Internal Dispute Resolution (IDR) for Redwood Acres is governed by California Civil Code §§5900–5920. The statute requires Redwood Acres to provide a **fair, reasonable, and expeditious** procedure for resolving disputes between the association and a member, free of charge to the member. The procedure is referred to in the statute as "meet and confer."
 
-Under §5910, the process must include written invocation, prompt deadlines, required association participation when member-invoked, and a way for both sides to explain their positions. If the association has not adopted its own compliant procedure, the default process in §5915 applies.
+**Required elements (§§5910, 5915).** Redwood Acres must adopt an IDR procedure that, at minimum:
+
+- Allows either side to request IDR by written notice describing the dispute and the desired resolution;
+- Provides for a meeting between the member and a designated representative of the association in good faith and within a reasonable time;
+- Reduces any resolution to a written agreement, signed by both parties, which is enforceable in court if the resolution is consistent with the law and the governing documents.
+
+**Default procedure (§5915).** If Redwood Acres has not adopted a procedure, the default procedure stated in §5915 applies. Under the default:
+
+- A party requesting IDR must do so in writing, describing the dispute and the requested resolution;
+- The other party must respond within a reasonable time, typically by offering to meet;
+- The meeting itself must give both sides an opportunity to be heard;
+- A resolution, if reached, must be reduced to writing and signed by the member and the board representative authorized to bind Redwood Acres.
+
+**Annual disclosure (§5310).** Redwood Acres's annual policy statement must describe the IDR procedure or refer to §§5900–5920 and provide a copy on request.
+
+**Relationship to other proceedings.** IDR does not replace the disciplinary-hearing process required by §5855 before Redwood Acres imposes a fine or other discipline for a rule violation, although the parties may use IDR to attempt to resolve the underlying dispute. IDR is also distinct from the pre-litigation Alternative Dispute Resolution (ADR) procedures required by §§5925–5965 for certain types of civil claims.
+
+**Member's right to representation.** A member is entitled to be assisted at IDR by an attorney or other representative at the member's expense; the association's representative may likewise have counsel present.
+
+**Enforceability.** A written, signed IDR resolution is enforceable in California Superior Court as a contract. An oral resolution, or a resolution that is not reduced to writing, is not.
 
 
 Check with counsel before initiating or responding to litigation; failure to satisfy a pre-suit ADR requirement can result in dismissal or recovery of the other side's legal fees.

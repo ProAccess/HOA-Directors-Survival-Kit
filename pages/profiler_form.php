@@ -7093,6 +7093,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     return _resolveLegal('legalContent', topicKey, variant, fallbackKey);
                 }
 
+                function insert(topicKey, fallbackKey = '') {
+                    return legalContent(topicKey, 'insert', fallbackKey);
+                }
+
                 function insertBrief(topicKey, fallbackKey = '') {
                     return legalContent(topicKey, 'brief', fallbackKey);
                 }
