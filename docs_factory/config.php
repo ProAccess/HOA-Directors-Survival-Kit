@@ -524,7 +524,7 @@ $color_inactive = "#999"; // Color for inactive files
 $color_dev = "#884f00"; // Color indicating development-related files
 
 // Normal mode colors (blue theme) - HSB: 210°, 68%, 37% base
-$color_dark_norm = "#1e3a5f";      // HSB: 210°, 68%, 37% - Dark blue for headers, primary elements (restored to original dark version)
+$color_dark_norm = "hsl(214, 67%, 35%)";      // HSB: 210°, 68%, 37% - Dark blue for headers, primary elements (restored to original dark version)
 $color_medium_norm = "#3a7adbff";    // HSB: 210°, 72%, 63% - Medium blue for secondary elements  
 $color_light_norm = "#7fbbffff";     // HSB: 210°, 67%, 89% - Light blue for accents, highlights
 $color_lightest_norm = "#e8f2ff";  // HSB: 210°, 10%, 100% - Very light blue background for black text
