@@ -231,8 +231,6 @@ Commendations cost nothing and extend volunteer service measurably. *Find every 
 
 Officers are normally elected just after Board election results are in. When the Board has changed significantly, though, consider reopening every officer seat and reassigning roles to the best-qualified directors regardless of who held which title last year.
 
-{insert("election/candidate_eligibility")}
-
 Avoid the tradition of automatically elevating the Vice President to President. HOA Boards turn over frequently; elect whoever is best equipped for each role this year, not whoever is *next in line*.
 
 ### Officer roles at a glance
@@ -1703,6 +1701,8 @@ Preparation starts months ahead, as the Periodic Calendar and [Directors' Duties
 Appoint an ad hoc Nominating Committee to develop a slate of qualified candidates — one for each opening. (See the Nominating Committee charter in our Committees' Handbook.)
 
 Send members a notice announcing Board openings and inviting anyone interested in running to submit their name and a brief biographical or campaign statement of up to (for example) 200 words.
+
+{insert("election/candidate_eligibility")}
 
 ### Two months before the meeting
 

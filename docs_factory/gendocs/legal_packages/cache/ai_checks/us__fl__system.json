@@ -1,6 +1,6 @@
 {
-    "run_id": "run_104349900addf248",
-    "checked_at": "2026-06-01T21:37:06+00:00",
+    "run_id": "run_5d33f19af856c343",
+    "checked_at": "2026-06-02T07:03:34+00:00",
     "jurisdiction": "us/fl",
     "level": "system",
     "category": "all",
@@ -199,171 +199,6 @@
                 "role": "system"
             },
             "reviewed_at": "2026-05-31T07:37:42+00:00",
-            "provider": "anthropic",
-            "model": "claude-opus-4-8",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": false,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ]
-        },
-        {
-            "record_id": "chk_48b99d636b0057958277",
-            "source_index": 0,
-            "checked_at": "2026-05-31T07:51:04+00:00",
-            "jurisdiction": "us/fl",
-            "level": "system",
-            "entity": {
-                "type": "snippet",
-                "topic_key": "arc/approval_authority",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/arc/approval_authority_brief.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
-                    "consulted_at": "2026-05-31T07:50:52+00:00",
-                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
-                    "change_effective_date": "2026-05-30",
-                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
-                    "topic_keys": [
-                        "arc/approval_authority",
-                        "arc/decision_timeline",
-                        "arc/appeal_rights"
-                    ]
-                }
-            ],
-            "previous_text": "In most US states, an association's authority to review exterior modifications derives from its declaration (CC&Rs) or equivalent recorded covenants. The authority typically must be exercised through a written procedure, applied consistently among similarly-situated owners, and judged against standards adopted in advance and made available to members.\n\nMany state common-interest statutes additionally require that architectural review procedures be **fair, reasonable, and in writing**, that decisions be made in good faith and not arbitrarily, and that members have a meaningful opportunity to appeal a denial. Decisions made without an adopted standard, or applied unevenly, are vulnerable to challenge regardless of the technical authority granted by the governing documents.\n",
-            "recommended_text": "In most US states, an association's authority to review exterior modifications derives from its declaration (CC&Rs) or equivalent recorded covenants. The authority typically must be exercised through a written procedure, applied consistently among similarly-situated owners, and judged against standards adopted in advance and made available to members.\n\nMany state common-interest statutes additionally require that architectural review procedures be **fair, reasonable, and in writing**, that decisions be made in good faith and not arbitrarily, and that members have a meaningful opportunity to appeal a denial. Decisions made without an adopted standard, or applied unevenly, are vulnerable to challenge regardless of the technical authority granted by the governing documents.\n\nFlorida illustrates how specific these requirements can be. For homeowners' associations, Fla. Stat. \u00a7 720.3035 confirms that an association's architectural review authority is governed by the standards and procedures set out in the declaration and other published rules and guidelines\u2014but only to the extent those standards are stated \"with sufficient detail and specificity\" in the recorded governing documents. In plain terms, the association cannot deny a change based on vague, unwritten preferences; the criteria a board or committee applies must already appear in the documents owners can read. The same statute also protects certain owner rights\u2014for example, it limits an association's ability to prevent a homeowner from installing, displaying, or storing items on their own property that are not visible from the parcel's frontage, the adjacent parcels, an adjacent common area, or a community golf course.\n\nFor condominiums, Fla. Stat. \u00a7 718.113 governs alterations and improvements and generally reserves material changes to the common elements to the membership rather than the board acting alone, except as the declaration provides. It also creates affirmative owner protections\u2014such as the right to install approved hurricane protection consistent with specifications the board adopts, and the right to display a portable, removable U.S. flag in a respectful manner. These provisions take effect May 30, 2026, so Florida boards should confirm their review standards are written with the required detail and that their procedures account for these statutory owner rights well before that date.",
-            "accepted_text": "In most US states, an association's authority to review exterior modifications derives from its declaration (CC&Rs) or equivalent recorded covenants. The authority typically must be exercised through a written procedure, applied consistently among similarly-situated owners, and judged against standards adopted in advance and made available to members.\n\nMany state common-interest statutes additionally require that architectural review procedures be **fair, reasonable, and in writing**, that decisions be made in good faith and not arbitrarily, and that members have a meaningful opportunity to appeal a denial. Decisions made without an adopted standard, or applied unevenly, are vulnerable to challenge regardless of the technical authority granted by the governing documents.\n\nFlorida illustrates how specific these requirements can be. For homeowners' associations, Fla. Stat. \u00a7 720.3035 confirms that an association's architectural review authority is governed by the standards and procedures set out in the declaration and other published rules and guidelines\u2014but only to the extent those standards are stated \"with sufficient detail and specificity\" in the recorded governing documents. In plain terms, the association cannot deny a change based on vague, unwritten preferences; the criteria a board or committee applies must already appear in the documents owners can read. The same statute also protects certain owner rights\u2014for example, it limits an association's ability to prevent a homeowner from installing, displaying, or storing items on their own property that are not visible from the parcel's frontage, the adjacent parcels, an adjacent common area, or a community golf course.\n\nFor condominiums, Fla. Stat. \u00a7 718.113 governs alterations and improvements and generally reserves material changes to the common elements to the membership rather than the board acting alone, except as the declaration provides. It also creates affirmative owner protections\u2014such as the right to install approved hurricane protection consistent with specifications the board adopts, and the right to display a portable, removable U.S. flag in a respectful manner. These provisions take effect May 30, 2026, so Florida boards should confirm their review standards are written with the required detail and that their procedures account for these statutory owner rights well before that date.",
-            "risk_classification": "substantive",
-            "confidence": 0.75,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on source authority.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "system"
-            },
-            "reviewed_at": "2026-05-31T07:51:04+00:00",
-            "provider": "anthropic",
-            "model": "claude-opus-4-8",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": false,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ]
-        },
-        {
-            "record_id": "chk_fc1e886b05f1f853136b",
-            "source_index": 0,
-            "checked_at": "2026-05-31T07:51:12+00:00",
-            "jurisdiction": "us/fl",
-            "level": "system",
-            "entity": {
-                "type": "snippet",
-                "topic_key": "arc/decision_timeline",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/arc/decision_timeline_brief.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
-                    "consulted_at": "2026-05-31T07:50:52+00:00",
-                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
-                    "change_effective_date": "2026-05-30",
-                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
-                    "topic_keys": [
-                        "arc/approval_authority",
-                        "arc/decision_timeline",
-                        "arc/appeal_rights"
-                    ]
-                }
-            ],
-            "previous_text": "Most US state common-interest statutes, and most well-drafted CC&Rs, require an architectural decision within a defined period after a complete application is received \u2014 typically 30 to 60 days. Some jurisdictions provide that an application is deemed approved if the association does not act within the stated period; others require an explicit decision and treat silence as nothing more than a procedural failure.\n\nThe deadline ordinarily runs from the date the application is **complete**, not from the date it is first submitted. Requesting additional information from the applicant is appropriate, but the association should respond promptly and not use information requests to extend the timeline indefinitely.\n",
-            "recommended_text": "Most US state common-interest statutes, and most well-drafted CC&Rs, require an architectural decision within a defined period after a complete application is received \u2014 typically 30 to 60 days. Some jurisdictions provide that an application is deemed approved if the association does not act within the stated period; others require an explicit decision and treat silence as nothing more than a procedural failure.\n\nThe deadline ordinarily runs from the date the application is **complete**, not from the date it is first submitted. Requesting additional information from the applicant is appropriate, but the association should respond promptly and not use information requests to extend the timeline indefinitely.\n\nFlorida illustrates how detailed these statutes can be. As a best practice, boards there should keep in mind that an association's authority over what owners build or change on their parcels comes from the governing documents, and the architectural review provisions must be applied within the boundaries those documents set (see Fla. Stat. \u00a7 720.3035). The statute confirms that an association's review of plans, specifications, and improvements is limited to the standards actually stated in the declaration or other recorded governing documents \u2014 a board cannot invent new criteria on the fly or apply them inconsistently from one owner to the next. The companion condominium provision (Fla. Stat. \u00a7 718.113) similarly channels material alterations and improvements to common elements through procedures set in the declaration. The practical lesson for any board, in Florida or elsewhere, is the same: write clear standards into your documents, apply them evenly, and decide promptly.",
-            "accepted_text": "Most US state common-interest statutes, and most well-drafted CC&Rs, require an architectural decision within a defined period after a complete application is received \u2014 typically 30 to 60 days. Some jurisdictions provide that an application is deemed approved if the association does not act within the stated period; others require an explicit decision and treat silence as nothing more than a procedural failure.\n\nThe deadline ordinarily runs from the date the application is **complete**, not from the date it is first submitted. Requesting additional information from the applicant is appropriate, but the association should respond promptly and not use information requests to extend the timeline indefinitely.\n\nFlorida illustrates how detailed these statutes can be. As a best practice, boards there should keep in mind that an association's authority over what owners build or change on their parcels comes from the governing documents, and the architectural review provisions must be applied within the boundaries those documents set (see Fla. Stat. \u00a7 720.3035). The statute confirms that an association's review of plans, specifications, and improvements is limited to the standards actually stated in the declaration or other recorded governing documents \u2014 a board cannot invent new criteria on the fly or apply them inconsistently from one owner to the next. The companion condominium provision (Fla. Stat. \u00a7 718.113) similarly channels material alterations and improvements to common elements through procedures set in the declaration. The practical lesson for any board, in Florida or elsewhere, is the same: write clear standards into your documents, apply them evenly, and decide promptly.",
-            "risk_classification": "substantive",
-            "confidence": 0.75,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on source authority.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "system"
-            },
-            "reviewed_at": "2026-05-31T07:51:12+00:00",
-            "provider": "anthropic",
-            "model": "claude-opus-4-8",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": false,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ]
-        },
-        {
-            "record_id": "chk_07eea5d741425c04f9d7",
-            "source_index": 0,
-            "checked_at": "2026-05-31T07:51:19+00:00",
-            "jurisdiction": "us/fl",
-            "level": "system",
-            "entity": {
-                "type": "snippet",
-                "topic_key": "arc/appeal_rights",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/arc/appeal_rights_brief.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
-                    "consulted_at": "2026-05-31T07:50:52+00:00",
-                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
-                    "change_effective_date": "2026-05-30",
-                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
-                    "topic_keys": [
-                        "arc/approval_authority",
-                        "arc/decision_timeline",
-                        "arc/appeal_rights"
-                    ]
-                }
-            ],
-            "previous_text": "Most US state common-interest statutes require that an association's architectural review procedure include a meaningful opportunity for the member to be heard before a denial becomes final. The mechanism varies \u2014 reconsideration by the architectural committee, appeal to the board, or both \u2014 but the underlying requirement is consistent: an applicant denied without an opportunity to address the deciding body has a strong basis for challenge.\n\nA written denial that explains the basis for the decision, identifies the standards relied on, and describes the appeal route is the single most effective protection against later challenge. A denial that says only \"denied\" or \"does not fit the community character\" invites dispute.\n",
-            "recommended_text": "Many states' common-interest statutes call for an architectural review process that gives the homeowner a genuine chance to be heard before a denial becomes final. The mechanism varies \u2014 reconsideration by the architectural committee, appeal to the board, or both \u2014 but the principle is consistent: an applicant denied without any opportunity to address the deciding body has a strong basis for challenge.\n\nFlorida is a useful illustration of how specific these requirements can become. Under Fla. Stat. \u00a7 720.3035, a homeowners' association's authority to review and approve plans is limited to the architectural standards actually spelled out in the recorded governing documents, and the association may not enforce a standard it has not properly adopted and published. In other words, the deciding body must point to a written standard the homeowner could have known about in advance \u2014 not an unwritten sense of \"community character.\" For condominiums, Fla. Stat. \u00a7 718.113 governs alterations and improvements to common elements and units, again tying the association's authority to its declaration and adopted rules. (These provisions take effect May 30, 2026, so confirm the current statutory text before relying on it.)\n\nThe practical lesson holds everywhere: a written denial that explains the basis for the decision, identifies the specific standard relied on, and describes the appeal route is the single most effective protection against a later challenge. A denial that says only \"denied\" or \"does not fit the community character\" invites dispute \u2014 and, in a state like Florida, may not survive a challenge at all if no adopted standard supports it.",
-            "accepted_text": "Many states' common-interest statutes call for an architectural review process that gives the homeowner a genuine chance to be heard before a denial becomes final. The mechanism varies \u2014 reconsideration by the architectural committee, appeal to the board, or both \u2014 but the principle is consistent: an applicant denied without any opportunity to address the deciding body has a strong basis for challenge.\n\nFlorida is a useful illustration of how specific these requirements can become. Under Fla. Stat. \u00a7 720.3035, a homeowners' association's authority to review and approve plans is limited to the architectural standards actually spelled out in the recorded governing documents, and the association may not enforce a standard it has not properly adopted and published. In other words, the deciding body must point to a written standard the homeowner could have known about in advance \u2014 not an unwritten sense of \"community character.\" For condominiums, Fla. Stat. \u00a7 718.113 governs alterations and improvements to common elements and units, again tying the association's authority to its declaration and adopted rules. (These provisions take effect May 30, 2026, so confirm the current statutory text before relying on it.)\n\nThe practical lesson holds everywhere: a written denial that explains the basis for the decision, identifies the specific standard relied on, and describes the appeal route is the single most effective protection against a later challenge. A denial that says only \"denied\" or \"does not fit the community character\" invites dispute \u2014 and, in a state like Florida, may not survive a challenge at all if no adopted standard supports it.",
-            "risk_classification": "substantive",
-            "confidence": 0.75,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on source authority.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "system"
-            },
-            "reviewed_at": "2026-05-31T07:51:19+00:00",
             "provider": "anthropic",
             "model": "claude-opus-4-8",
             "prompt_version": "1.0",
@@ -655,8 +490,173 @@
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
             ]
+        },
+        {
+            "record_id": "chk_5a094372daea94ede1f2",
+            "source_index": 0,
+            "checked_at": "2026-06-02T07:03:50+00:00",
+            "jurisdiction": "us/fl",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "arc/approval_authority",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/arc/approval_authority_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
+                    "consulted_at": "2026-06-02T07:03:34+00:00",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
+                    "change_effective_date": "2026-05-30",
+                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
+                    "topic_keys": [
+                        "arc/approval_authority",
+                        "arc/decision_timeline",
+                        "arc/appeal_rights"
+                    ]
+                }
+            ],
+            "previous_text": "In most US states, an association's authority to review exterior modifications derives from its declaration (CC&Rs) or equivalent recorded covenants. The authority typically must be exercised through a written procedure, applied consistently among similarly-situated owners, and judged against standards adopted in advance and made available to members.\n\nMany state common-interest statutes additionally require that architectural review procedures be **fair, reasonable, and in writing**, that decisions be made in good faith and not arbitrarily, and that members have a meaningful opportunity to appeal a denial. Decisions made without an adopted standard, or applied unevenly, are vulnerable to challenge regardless of the technical authority granted by the governing documents.\n",
+            "recommended_text": "In most US states, an association's authority to review exterior modifications derives from its declaration (CC&Rs) or equivalent recorded covenants. The authority typically must be exercised through a written procedure, applied consistently among similarly-situated owners, and judged against standards adopted in advance and made available to members.\n\nMany state common-interest statutes additionally require that architectural review procedures be **fair, reasonable, and in writing**, that decisions be made in good faith and not arbitrarily, and that members have a meaningful opportunity to appeal a denial. Decisions made without an adopted standard, or applied unevenly, are vulnerable to challenge regardless of the technical authority granted by the governing documents.\n\nIn Florida, these principles are reinforced by statute. For planned developments, Fla. Stat. \u00a7 720.3035 confirms that an association's architectural review authority is limited to the standards and procedures actually set out in the governing documents. The association (or any committee acting on its behalf) may review only those matters expressly authorized, and it must apply its adopted standards uniformly. Owners who follow the published criteria are entitled to approval, so a board cannot deny an application based on unwritten preferences or shifting expectations.\n\nFor condominiums, Fla. Stat. \u00a7 718.113 governs material alterations and additions to the common elements and provides the framework for approving changes to a unit's exterior appearance, including the level of owner approval required when the declaration is silent. {ifThenElse(yearsSince(2026)<0 || (yearsSince(2026)==0 && monthNum(2026,5,30)>0), \"The current versions of these statutes take effect\", \"These statutes took effect\")} {ifThenElse(yearsSince(2026)<0, \"May 30, 2026\", \"in 2026\")}, so confirm you are working from the latest text and read it alongside {ifThen(valueExists(assn_name), assn_name + \"'s\", \"your association's\")} governing documents.\n\nBecause yours is a {assn_type}, focus first on {ifThenElse(hasText(assn_type, \"condo\"), \"Fla. Stat. \u00a7 718.113 and your declaration's provisions on alterations to units and common elements\", hasText(assn_type, \"planned\"), \"Fla. Stat. \u00a7 720.3035 and the architectural standards recorded in your declaration\", \"the Florida statute that matches your association's legal form, read together with your recorded governing documents\")}. None of this is a substitute for legal advice; when an application raises a",
+            "accepted_text": "In most US states, an association's authority to review exterior modifications derives from its declaration (CC&Rs) or equivalent recorded covenants. The authority typically must be exercised through a written procedure, applied consistently among similarly-situated owners, and judged against standards adopted in advance and made available to members.\n\nMany state common-interest statutes additionally require that architectural review procedures be **fair, reasonable, and in writing**, that decisions be made in good faith and not arbitrarily, and that members have a meaningful opportunity to appeal a denial. Decisions made without an adopted standard, or applied unevenly, are vulnerable to challenge regardless of the technical authority granted by the governing documents.\n\nIn Florida, these principles are reinforced by statute. For planned developments, Fla. Stat. \u00a7 720.3035 confirms that an association's architectural review authority is limited to the standards and procedures actually set out in the governing documents. The association (or any committee acting on its behalf) may review only those matters expressly authorized, and it must apply its adopted standards uniformly. Owners who follow the published criteria are entitled to approval, so a board cannot deny an application based on unwritten preferences or shifting expectations.\n\nFor condominiums, Fla. Stat. \u00a7 718.113 governs material alterations and additions to the common elements and provides the framework for approving changes to a unit's exterior appearance, including the level of owner approval required when the declaration is silent. {ifThenElse(yearsSince(2026)<0 || (yearsSince(2026)==0 && monthNum(2026,5,30)>0), \"The current versions of these statutes take effect\", \"These statutes took effect\")} {ifThenElse(yearsSince(2026)<0, \"May 30, 2026\", \"in 2026\")}, so confirm you are working from the latest text and read it alongside {ifThen(valueExists(assn_name), assn_name + \"'s\", \"your association's\")} governing documents.\n\nBecause yours is a {assn_type}, focus first on {ifThenElse(hasText(assn_type, \"condo\"), \"Fla. Stat. \u00a7 718.113 and your declaration's provisions on alterations to units and common elements\", hasText(assn_type, \"planned\"), \"Fla. Stat. \u00a7 720.3035 and the architectural standards recorded in your declaration\", \"the Florida statute that matches your association's legal form, read together with your recorded governing documents\")}. None of this is a substitute for legal advice; when an application raises a",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-06-02T07:03:50+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_ed8a7f0add5e8a36ae4b",
+            "source_index": 0,
+            "checked_at": "2026-06-02T07:03:59+00:00",
+            "jurisdiction": "us/fl",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "arc/decision_timeline",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/arc/decision_timeline_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
+                    "consulted_at": "2026-06-02T07:03:34+00:00",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
+                    "change_effective_date": "2026-05-30",
+                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
+                    "topic_keys": [
+                        "arc/approval_authority",
+                        "arc/decision_timeline",
+                        "arc/appeal_rights"
+                    ]
+                }
+            ],
+            "previous_text": "Most US state common-interest statutes, and most well-drafted CC&Rs, require an architectural decision within a defined period after a complete application is received \u2014 typically 30 to 60 days. Some jurisdictions provide that an application is deemed approved if the association does not act within the stated period; others require an explicit decision and treat silence as nothing more than a procedural failure.\n\nThe deadline ordinarily runs from the date the application is **complete**, not from the date it is first submitted. Requesting additional information from the applicant is appropriate, but the association should respond promptly and not use information requests to extend the timeline indefinitely.\n",
+            "recommended_text": "Most US state common-interest statutes, and most well-drafted CC&Rs, require an architectural decision within a defined period after a complete application is received \u2014 typically 30 to 60 days. Some jurisdictions provide that an application is deemed approved if the association does not act within the stated period; others require an explicit decision and treat silence as nothing more than a procedural failure.\n\nIn Florida, {ifThenElse(hasText(assn_type, \"condo\"), \"the condominium statute (Fla. Stat. \u00a7 718.113) governs alterations and improvements to the common elements and association property\", \"the homeowners' association statute (Fla. Stat. \u00a7 720.3035) governs the architectural review and approval process\")}. {ifThenElse(hasText(assn_type, \"condo\"), \"It does not impose a fixed statutory decision deadline, so your declaration and bylaws control the timeline and any deemed-approval rule.\", \"Section 720.3035 confirms that the association's authority to review and approve plans is limited to the standards actually written in the governing documents, and it requires the association to apply those standards consistently. While it does not set a single universal decision deadline, any timeline stated in your governing documents controls and should be followed precisely.\")} {ifThenElse(yearsSince(2026)<0 || (yearsSince(2026)==0 && monthNum()<5), \"These provisions, as cited, take\", \"These provisions, as cited, took\")} effect May 30, 2026.\n\nThe deadline ordinarily runs from the date the application is **complete**, not from the date it is first submitted. Requesting additional information from the applicant is appropriate, but the association should respond promptly and not use information requests to extend the timeline indefinitely.",
+            "accepted_text": "Most US state common-interest statutes, and most well-drafted CC&Rs, require an architectural decision within a defined period after a complete application is received \u2014 typically 30 to 60 days. Some jurisdictions provide that an application is deemed approved if the association does not act within the stated period; others require an explicit decision and treat silence as nothing more than a procedural failure.\n\nIn Florida, {ifThenElse(hasText(assn_type, \"condo\"), \"the condominium statute (Fla. Stat. \u00a7 718.113) governs alterations and improvements to the common elements and association property\", \"the homeowners' association statute (Fla. Stat. \u00a7 720.3035) governs the architectural review and approval process\")}. {ifThenElse(hasText(assn_type, \"condo\"), \"It does not impose a fixed statutory decision deadline, so your declaration and bylaws control the timeline and any deemed-approval rule.\", \"Section 720.3035 confirms that the association's authority to review and approve plans is limited to the standards actually written in the governing documents, and it requires the association to apply those standards consistently. While it does not set a single universal decision deadline, any timeline stated in your governing documents controls and should be followed precisely.\")} {ifThenElse(yearsSince(2026)<0 || (yearsSince(2026)==0 && monthNum()<5), \"These provisions, as cited, take\", \"These provisions, as cited, took\")} effect May 30, 2026.\n\nThe deadline ordinarily runs from the date the application is **complete**, not from the date it is first submitted. Requesting additional information from the applicant is appropriate, but the association should respond promptly and not use information requests to extend the timeline indefinitely.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-06-02T07:03:59+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_08c5ddaa2818f2546991",
+            "source_index": 0,
+            "checked_at": "2026-06-02T07:04:09+00:00",
+            "jurisdiction": "us/fl",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "arc/appeal_rights",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/arc/appeal_rights_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Fla. Stat. \u00a7\u00a7 720.3035, 718.113",
+                    "consulted_at": "2026-06-02T07:03:34+00:00",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.3035 | https://www.flsenate.gov/Laws/Statutes/2025/718.113",
+                    "change_effective_date": "2026-05-30",
+                    "notes": "Section-level draft mapping for FL; verify exact subsection applicability during human legal review.",
+                    "topic_keys": [
+                        "arc/approval_authority",
+                        "arc/decision_timeline",
+                        "arc/appeal_rights"
+                    ]
+                }
+            ],
+            "previous_text": "Most US state common-interest statutes require that an association's architectural review procedure include a meaningful opportunity for the member to be heard before a denial becomes final. The mechanism varies \u2014 reconsideration by the architectural committee, appeal to the board, or both \u2014 but the underlying requirement is consistent: an applicant denied without an opportunity to address the deciding body has a strong basis for challenge.\n\nA written denial that explains the basis for the decision, identifies the standards relied on, and describes the appeal route is the single most effective protection against later challenge. A denial that says only \"denied\" or \"does not fit the community character\" invites dispute.\n",
+            "recommended_text": "Most US state common-interest statutes require that an association's architectural review procedure include a meaningful opportunity for the member to be heard before a denial becomes final. The mechanism varies \u2014 reconsideration by the architectural committee, appeal to the board, or both \u2014 but the underlying requirement is consistent: an applicant denied without an opportunity to address the deciding body has a strong basis for challenge.\n\nIn Florida, this protection is built into statute. For planned developments, Fla. Stat. \u00a7 720.3035 confirms that an association's architectural authority is limited to the standards actually set out in the recorded governing documents, and it bars the association or its review committee from enforcing requirements that are not expressed there. For condominiums, Fla. Stat. \u00a7 718.113 governs material alterations and the association's control over changes to common elements and units. Together, these statutes mean a Florida {dwelling_type} owner is entitled to have an application measured against the written, published standards \u2014 not against unstated preferences or vague notions of \"community character.\" {ifThenElse(yearsSince(2026)<0, \"The current version of these provisions takes\", \"The current version of these provisions took\")} effect May 30, 2026.\n\nA written denial that explains the basis for the decision, identifies the standards relied on, and describes the appeal route is the single most effective protection against later challenge. A denial that says only \"denied\" or \"does not fit the community character\" invites dispute \u2014 and, in Florida, may exceed the authority the statute actually grants {ifThen(valueExists(assn_name), assn_name, \"your association\")}.",
+            "accepted_text": "Most US state common-interest statutes require that an association's architectural review procedure include a meaningful opportunity for the member to be heard before a denial becomes final. The mechanism varies \u2014 reconsideration by the architectural committee, appeal to the board, or both \u2014 but the underlying requirement is consistent: an applicant denied without an opportunity to address the deciding body has a strong basis for challenge.\n\nIn Florida, this protection is built into statute. For planned developments, Fla. Stat. \u00a7 720.3035 confirms that an association's architectural authority is limited to the standards actually set out in the recorded governing documents, and it bars the association or its review committee from enforcing requirements that are not expressed there. For condominiums, Fla. Stat. \u00a7 718.113 governs material alterations and the association's control over changes to common elements and units. Together, these statutes mean a Florida {dwelling_type} owner is entitled to have an application measured against the written, published standards \u2014 not against unstated preferences or vague notions of \"community character.\" {ifThenElse(yearsSince(2026)<0, \"The current version of these provisions takes\", \"The current version of these provisions took\")} effect May 30, 2026.\n\nA written denial that explains the basis for the decision, identifies the standards relied on, and describes the appeal route is the single most effective protection against later challenge. A denial that says only \"denied\" or \"does not fit the community character\" invites dispute \u2014 and, in Florida, may exceed the authority the statute actually grants {ifThen(valueExists(assn_name), assn_name, \"your association\")}.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-06-02T07:04:09+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
         }
     ],
-    "last_source_index": 1,
-    "updated_at": "2026-06-01T21:37:35+00:00"
+    "last_source_index": 0,
+    "updated_at": "2026-06-02T07:04:09+00:00"
 }

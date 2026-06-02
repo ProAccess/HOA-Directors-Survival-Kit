@@ -3097,8 +3097,18 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<div class="d-flex justify-content-between align-items-start">' +
                     '<div style="flex:1">' +
                     '';
-                if (s.url) h += '<div class="url"><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' +
-                    escapeHtml(s.url) + ' <i class="fa fa-external-link-alt" style="font-size:0.8em"></i></a></div>';
+                if (s.url) {
+                    const urlParts = String(s.url || '')
+                        .split(/\s*\|\s*/)
+                        .map(u => String(u || '').trim())
+                        .filter(Boolean);
+                    const urlLinks = (urlParts.length ? urlParts : [String(s.url || '').trim()])
+                        .filter(Boolean)
+                        .map(u => '<a href="' + escapeHtml(u) + '" target="_blank" rel="noopener">' +
+                            escapeHtml(u) + ' <i class="fa fa-external-link-alt" style="font-size:0.8em"></i></a>')
+                        .join('<span class="text-muted"> | </span>');
+                    h += '<div class="url">' + urlLinks + '</div>';
+                }
                 h += '<div class="meta">verified: ' + fmtDate(s.last_verified) +
                     ' &middot; last change-check: ' + fmtDate(s.last_change_check);
                 if (s.notes) h += ' &middot; ' + escapeHtml(s.notes);

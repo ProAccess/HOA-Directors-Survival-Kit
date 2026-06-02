@@ -3111,6 +3111,35 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // Initialize author mode UI state
             updateAuthorModeUI(isAuthorMode());
 
+            // Reliability pass: in normal mode, attempt profile auto-load after
+            // the UI and mode state are initialized to avoid startup timing races.
+            (async function autoLoadNormalModeProfileAfterInit() {
+                try {
+                    if (isAuthorMode()) return;
+
+                    const assn_ID = loadCookie();
+                    if (!assn_ID || assn_ID.length < 14) {
+                        updateButtonStates("profile");
+                        return;
+                    }
+
+                    const success = await loadJsonProfile(assn_ID);
+                    if (success) {
+                        checkSectionsVerified(false);
+                        await genVerify(assn_ID);
+                    } else {
+                        isProfileComplete = false;
+                        isDocGenerated = false;
+                        updateButtonStates(currentActiveActivity || "profile");
+                    }
+                } catch (autoLoadErr) {
+                    console.error("Normal-mode post-init profile auto-load failed:", autoLoadErr);
+                    isProfileComplete = false;
+                    isDocGenerated = false;
+                    updateButtonStates(currentActiveActivity || "profile");
+                }
+            })();
+
             // Ensure publication metadata fields always exist for expression evaluation
             if (typeof initializeDefaultPublicationMetadata === 'function') {
                 initializeDefaultPublicationMetadata();
@@ -11803,7 +11832,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             // Get association ID for directory access
-            const assn_ID = fields.assn_ID?.value || create_assn_ID();
+            const assn_ID = resolveProfileAssociationId();
             if (!assn_ID || assn_ID.length < 14) {
                 if (errorDiv) errorDiv.innerHTML = "You must enter a valid physical address and formal name before saving test profiles.";
                 return;
@@ -12007,8 +12036,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             console.log('showTestProfileDialog: Function called - CODE VERSION: 2024-11-22-17:00');
             try {
                 // Get current association ID for profile access
-                let assn_ID = fields.assn_ID?.value || create_assn_ID();
-                console.log('showTestProfileDialog: assn_ID from fields/create:', assn_ID);
+                let assn_ID = resolveProfileAssociationId();
+                console.log('showTestProfileDialog: assn_ID from resolver:', assn_ID);
 
                 // In author mode, if we don't have a proper assn_ID, use a test ID
                 if (!assn_ID || assn_ID.length < 14) {
@@ -12517,14 +12546,15 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             const fromFields = (typeof fields !== 'undefined' && fields && fields.assn_ID) ?
                 fields.assn_ID.value :
                 '';
-            let fromCreate = '';
-            try {
-                fromCreate = (typeof create_assn_ID === 'function') ? create_assn_ID() : '';
-            } catch (e) {
-                fromCreate = '';
-            }
+
+            // IMPORTANT: Do NOT call create_assn_ID() here because it mutates
+            // formsdata.setup.assn_ID and writes cookie/localStorage as a side effect.
+            // In author mode, that can overwrite the user's normal-mode profile ID.
+            const fromCookie = (typeof loadCookie === 'function') ? (loadCookie() || '') : '';
+            const fromLocalStorage = localStorage.getItem('assn_ID') || '';
+
             // In author mode, backend uses author_id from session and only requires non-empty assn_ID.
-            return fromFields || fromCreate || '1';
+            return fromFields || fromCookie || fromLocalStorage || '1';
         }
 
         async function populateGlobalProfileSelector() {
@@ -12540,11 +12570,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 // In author mode, server uses author_id from session, not assn_ID
                 // We just need to pass a non-empty string to satisfy server validation
                 const assn_ID_from_fields = fields.assn_ID?.value;
-                const assn_ID_from_create = create_assn_ID();
                 const assn_ID = resolveProfileAssociationId();
 
                 console.log('🔍 assn_ID from fields:', assn_ID_from_fields);
-                console.log('🔍 assn_ID from create_assn_ID():', assn_ID_from_create);
                 console.log('🔍 Final assn_ID used:', assn_ID);
 
                 const profiles = await getTestProfiles(assn_ID);

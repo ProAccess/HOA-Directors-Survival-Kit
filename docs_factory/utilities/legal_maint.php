@@ -58,6 +58,7 @@ use HOAKit\LegalPackageResolver;
 use HOAKit\Jurisdictions;
 use HOAKit\JurisdictionSync;
 use HOAKit\AI\AnthropicClient;
+use HOAKit\TemplateExpressionHandler;
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -1465,8 +1466,22 @@ function stampRulesSourceVerificationDates(string $jKey, string $layer, ?int $so
 
 function fetchSourceExcerptForRecommendation(array $source, int $maxChars = 4000): string
 {
-    $url = trim((string)($source['url'] ?? ''));
-    if ($url === '' || !preg_match('~^https?://~i', $url)) {
+    $rawUrl = trim((string)($source['url'] ?? ''));
+    if ($rawUrl === '') {
+        return '';
+    }
+
+    $urlCandidates = array_values(array_filter(array_map(static function ($u) {
+        return trim((string)$u);
+    }, preg_split('/\s*\|\s*/', $rawUrl) ?: []), static function ($u) {
+        return $u !== '' && preg_match('~^https?://~i', $u);
+    }));
+
+    if (empty($urlCandidates) && preg_match('~^https?://~i', $rawUrl)) {
+        $urlCandidates = [$rawUrl];
+    }
+
+    if (empty($urlCandidates)) {
         return '';
     }
 
@@ -1481,8 +1496,15 @@ function fetchSourceExcerptForRecommendation(array $source, int $maxChars = 4000
         ],
     ]);
 
-    $raw = @file_get_contents($url, false, $context);
-    if ($raw === false || trim($raw) === '') {
+    $raw = '';
+    foreach ($urlCandidates as $url) {
+        $candidate = @file_get_contents($url, false, $context);
+        if ($candidate !== false && trim((string)$candidate) !== '') {
+            $raw = (string)$candidate;
+            break;
+        }
+    }
+    if ($raw === '') {
         return '';
     }
 
@@ -1519,28 +1541,61 @@ function loadTemplateVariableCatalogForAIContext(): array
         return $catalog;
     }
 
-    foreach ($data as $key => $entry) {
-        if ($key === 'setup') {
+    foreach ($data as $sectionKey => $sectionDef) {
+        if ((string)$sectionKey === 'setup') {
             // Ignore app setup/config section for template-brief synthesis context.
             continue;
         }
-        if (!is_array($entry)) continue;
+        if (!is_array($sectionDef)) continue;
 
-        $label = trim((string)($entry['label'] ?? $key));
-        $help = trim((string)($entry['hlpMsg'] ?? ''));
-        $type = trim((string)($entry['type'] ?? ''));
+        foreach ($sectionDef as $fieldKey => $fieldDef) {
+            if (!is_string($fieldKey) || !is_array($fieldDef)) continue;
+            if ($fieldKey === 'setup' || str_starts_with($fieldKey, 'section_') || str_starts_with($fieldKey, '_')) continue;
+            if (!array_key_exists('type', $fieldDef)) continue;
 
-        if ($help !== '' && function_exists('mb_substr') && mb_strlen($help) > 300) {
-            $help = mb_substr($help, 0, 300) . '...';
-        } elseif ($help !== '' && strlen($help) > 300) {
-            $help = substr($help, 0, 300) . '...';
+            if (isset($catalog[$fieldKey])) continue;
+
+            $label = trim((string)($fieldDef['label'] ?? $fieldKey));
+            $help = trim((string)($fieldDef['hlpMsg'] ?? $fieldDef['helpMsg'] ?? $fieldDef['description'] ?? ''));
+            $type = trim((string)($fieldDef['type'] ?? ''));
+
+            if ($help !== '' && function_exists('mb_substr') && mb_strlen($help) > 300) {
+                $help = mb_substr($help, 0, 300) . '...';
+            } elseif ($help !== '' && strlen($help) > 300) {
+                $help = substr($help, 0, 300) . '...';
+            }
+
+            $catalog[$fieldKey] = [
+                'label' => $label,
+                'description' => $help,
+                'type' => $type,
+            ];
         }
+    }
 
-        $catalog[$key] = [
-            'label' => $label,
-            'description' => $help,
-            'type' => $type,
-        ];
+    ksort($catalog);
+
+    return $catalog;
+}
+
+function loadTemplateFunctionCatalogForAIContext(): array
+{
+    static $catalog = null;
+    if ($catalog !== null) {
+        return $catalog;
+    }
+
+    $catalog = [];
+    try {
+        $handler = new TemplateExpressionHandler();
+        $functions = array_values(array_unique(array_filter(array_map('strval', $handler->getAvailableFunctions()), static function ($name) {
+            return trim((string)$name) !== '';
+        })));
+        sort($functions, SORT_NATURAL | SORT_FLAG_CASE);
+        $catalog = $functions;
+    } catch (\Throwable $e) {
+        // Keep recommendation context resilient even if function catalog discovery fails.
+        $catalog = [];
     }
 
     return $catalog;
@@ -1607,6 +1662,7 @@ function buildRecommendationContext(array $item, array $rules, string $jKey, str
         'layer' => $layer,
         'category' => $category,
         'topic_key' => $topicKey,
+        'function_catalog' => loadTemplateFunctionCatalogForAIContext(),
         'priority_field_descriptions' => $priorityFieldDescriptions,
         'topic_field_descriptions' => $topicFieldDescriptions,
         'field_descriptions' => $allFieldDescriptions,

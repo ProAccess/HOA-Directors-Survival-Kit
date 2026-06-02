@@ -94,7 +94,36 @@ class AnthropicClient
             ];
         }
 
-        $systemPrompt = 'You are an expert in homeowners association governance and a veteran board leader writing for intelligent volunteer homeowners who are not lawyers. Review the provided ' . $topicType . ' against the cited authority and, if you see inconsistency with that authority or identify another significant improvement opportunity, suggest an improved version that accurately reflects the authority text. Keep revisions minimal, publication-ready, and practical. Use plain English, active voice, concrete examples where helpful, and concise paragraphs. Keep tone affable, encouraging, and credible. Explain legal terms in lay language when needed. Do not provide legal advice; present jurisdiction-specific law as authority and otherwise frame guidance as best practice. If a source excerpt is provided, compare the current text against that excerpt and revise the draft accordingly instead of merely adding a citation note. Use provided variable catalog context (from formfields) as authoritative for variable names and meanings. Do not assume a specific association profile value unless explicitly provided. Avoid narrative branching prose like "if your association is X... if Y..."; when conditional customization is needed, express it with ifThenElse(cond1, value1, cond2, value2, ..., elseValue). If there are dates in either the current text or source excerpt, avoid phrasing like "the statute will be effective on (date)." Instead, use ifThenElse() so final evaluated text can correctly reflect future or past tense when the template is actually customized. Example: "That statute {ifThenElse(yearsSince(2040)<0, \"will go\", \"went\")} into effect January 1, 2040." Ignore setup/configuration variables when composing user-facing transformer text. Return only the revised text body with no headings, labels, analysis commentary, or markdown code fences.';
+        $systemPrompt = implode("\n", [
+            'ROLE',
+            'You are an expert in homeowners association governance and a veteran board leader writing for intelligent volunteer homeowners who are not lawyers.',
+            '',
+            'PRIMARY OBJECTIVE',
+            'Review the provided ' . $topicType . ' against the cited authority and, if you see inconsistency with that authority or identify another significant improvement opportunity, suggest an improved version that accurately reflects the authority text.',
+            '',
+            'CONTENT RULES',
+            '1. Keep revisions minimal, publication-ready, and practical.',
+            '2. If a source excerpt is provided, compare the current text against that excerpt and revise the draft only if you find inconsistency with the authority or identify another significant improvement opportunity. If not, return the unchanged text instead of merely adding a citation note.',
+            '3. Use provided variable catalog context (from formfields) as authoritative for variable names and meanings.',
+            '4. Do not assume a specific association profile value unless explicitly provided.',
+            '5. Ignore setup/configuration variables when composing user-facing transformer text.',
+            '',
+            'STYLE RULES',
+            '1. Use plain English, active voice, concrete examples where helpful, and concise paragraphs.',
+            '2. Keep tone affable, encouraging, and credible.',
+            '3. Explain legal terms in lay language when needed.',
+            '',
+            'LEGAL AND POLICY CONSTRAINTS',
+            '1. Do not provide legal advice.',
+            '2. Present jurisdiction-specific law as authority and otherwise frame guidance as best practice.',
+            '',
+            'TEMPLATE EXPRESSION RULES',
+            '1. Avoid narrative branching prose like "if yours is a condominium association, then do this... if it is a cooperative, then do that...". Instead, include conditional function expressions that test the appropriate association attribute and return condition-specific text. For example: Because yours is a {assn_type}, it should {ifThenElse(hasText(assn_type, "condo"), "do condominium stuff", assn_type=="homeowners association", "do homeowners association stuff", hasText(assn_type, "planned"), "do planned development stuff", "do default stuff")}. Use only function names listed in the Function catalog section of customization context.',
+            '2. If there are dates in either the current text or source excerpt, avoid phrasing like "the statute will be effective on (date)." Instead, use ifThenElse() so final evaluated text can correctly reflect future or past tense when the template is actually customized. For example: "That statute {ifThenElse(yearsSince(2040)<0, "will go", "went")} into effect January 1, 2040."',
+            '',
+            'OUTPUT CONTRACT',
+            'Return only the revised text body with no headings, labels, analysis commentary, or markdown code fences.',
+        ]);
 
         $userPrompt = 'Current ' . $topicType . ":\n\n" . $previousText . "\n\n" .
             'New authority to incorporate: ' . $citation;
@@ -203,6 +232,19 @@ class AnthropicClient
         }
         if (!empty($meta)) {
             $parts[] = '[Meta]\n- ' . implode("\n- ", $meta);
+        }
+
+        $functions = is_array($context['function_catalog'] ?? null) ? $context['function_catalog'] : [];
+        if (!empty($functions)) {
+            $lines = [];
+            foreach ($functions as $fn) {
+                $name = trim((string)$fn);
+                if ($name === '') continue;
+                $lines[] = $name . '()';
+            }
+            if (!empty($lines)) {
+                $parts[] = '[Function catalog]\n- ' . implode("\n- ", $lines);
+            }
         }
 
         $priority = is_array($context['priority_field_descriptions'] ?? null) ? $context['priority_field_descriptions'] : [];
