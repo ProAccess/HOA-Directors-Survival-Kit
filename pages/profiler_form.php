@@ -155,6 +155,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 isLoggedIn: <?php echo json_encode(isset($_SESSION['login']) && $_SESSION['login'] == true); ?>,
                 authorId: "<?php echo isset($_SESSION['author_id']) ? $_SESSION['author_id'] : ''; ?>",
                 isAuthorMode: <?php echo json_encode(isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode']); ?>,
+                isAdmin: <?php echo json_encode(isset($_SESSION['user_type']) && (int)$_SESSION['user_type'] === USER_TYPE_ADMIN); ?>,
                 userEmail: "<?php echo isset($_SESSION['user_email']) ? $_SESSION['user_email'] : ''; ?>"
             }
         };
@@ -3038,11 +3039,23 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // 🔧 Cmd+S handler is now in DOMContentLoaded below - removed early handler
         // The early handler wasn't working because Safari blocks the "S" keydown event
 
+        function canAccessSetupSection() {
+            try {
+                const isAdmin = window.HOA_CONFIG?.session?.isAdmin === true;
+                return isAdmin;
+            } catch (error) {
+                console.warn('canAccessSetupSection check failed:', error);
+                return false;
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', function() { // When document is loaded
             document.addEventListener('keydown', function(event) { // When key is pressed
                 if (event.ctrlKey && event.shiftKey && event.key === 'P') { // Detect Ctrl-Shift-P key combination for Setup mode
                     event.preventDefault();
-                    showAccordionTab("setup", false); // Toggle visibility of setup section
+                    if (canAccessSetupSection()) {
+                        showAccordionTab("setup"); // Toggle visibility of setup section
+                    }
                     return false;
 
                 } else if ((event.metaKey || event.ctrlKey) && event.key === 's') { // Detect Cmd-S (Mac) or Ctrl-S (PC/Linux)
@@ -4119,7 +4132,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         //layout: layout // Make layout available to Vue instance
                     },
                     mounted: function() {
-                        showAccordionTab("setup", false); // Hide setup section
+                        showAccordionTab("setup", !canAccessSetupSection()); // Show for admin/author, hide for normal users
                     }
                 })
 

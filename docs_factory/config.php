@@ -25,7 +25,86 @@ $site_name = "Directors' Survival Kit"; // Name of site
 define('OUR_AUTHOR_ID', '1');  // Our own author ID for published templates
 $service_email = "service@proaccess.com"; // Service email
 $noreply_email = "no-reply@proaccess.com"; // No reply email
-$admin_email = "georgemarkle@icloud.com"; // Administrator's (super-user's) email.
+$admin_email = "georgemarkle@icloud.com"; // Legacy contact/admin email (no longer used for role authorization).
+
+// User role codes (users.user_type)
+if (!defined('USER_TYPE_USER')) define('USER_TYPE_USER', 0);
+if (!defined('USER_TYPE_ADMIN')) define('USER_TYPE_ADMIN', 1);
+if (!defined('USER_TYPE_MANAGER')) define('USER_TYPE_MANAGER', 2); // Reserved for future role expansion.
+
+/**
+ * Get a human-friendly label for a numeric user_type.
+ *
+ * @param mixed $userType Numeric role code from users.user_type
+ * @return string Human-readable role label
+ */
+function getUserTypeLabel($userType)
+{
+    $roleCode = (int)$userType;
+
+    switch ($roleCode) {
+        case USER_TYPE_ADMIN:
+            return 'Admin';
+        case USER_TYPE_MANAGER:
+            return 'Manager';
+        case USER_TYPE_USER:
+        default:
+            return 'User';
+    }
+}
+
+/**
+ * Get admin-screen role options with labels and descriptions.
+ *
+ * @return array<int, array{label:string, description:string}>
+ */
+function getUserTypeRoleOptions(): array
+{
+    return [
+        0 => [
+            'label' => '0 - User',
+            'description' => 'Standard account with normal app access.'
+        ],
+        1 => [
+            'label' => '1 - Admin',
+            'description' => 'Full site administration access.'
+        ],
+        2 => [
+            'label' => '2 - Manager',
+            'description' => 'Reserved for a future manager role.'
+        ],
+        3 => [
+            'label' => '3 - Reserved',
+            'description' => 'Available for future role expansion.'
+        ],
+        4 => [
+            'label' => '4 - Reserved',
+            'description' => 'Available for future role expansion.'
+        ],
+        5 => [
+            'label' => '5 - Reserved',
+            'description' => 'Available for future role expansion.'
+        ],
+        6 => [
+            'label' => '6 - Reserved',
+            'description' => 'Available for future role expansion.'
+        ],
+        7 => [
+            'label' => '7 - Reserved',
+            'description' => 'Available for future role expansion.'
+        ],
+        8 => [
+            'label' => '8 - Reserved',
+            'description' => 'Available for future role expansion.'
+        ],
+        9 => [
+            'label' => '9 - Reserved',
+            'description' => 'Available for future role expansion.'
+        ],
+    ];
+}
+
+$user_type_role_options = getUserTypeRoleOptions();
 
 // -----------------------------------------------------------------------------
 // AI verification (Phase 0 foundation)

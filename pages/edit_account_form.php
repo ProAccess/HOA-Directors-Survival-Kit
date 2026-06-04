@@ -187,9 +187,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") { // If form submitted
             $hash = genHash($password1, $login_email);
 
             // Insert into users table
-            $sql_users = "INSERT INTO users (login_email, pw_hash) VALUES (?, ?)";
+            $sql_users = "INSERT INTO users (login_email, pw_hash, user_type) VALUES (?, ?, ?)";
             $stmt_users = mysqli_prepare($conn, $sql_users);
-            mysqli_stmt_bind_param($stmt_users, "ss", $login_email, $hash);
+            $user_type = USER_TYPE_USER;
+            mysqli_stmt_bind_param($stmt_users, "ssi", $login_email, $hash, $user_type);
 
             if (mysqli_stmt_execute($stmt_users)) {
                 $uid = mysqli_insert_id($conn);

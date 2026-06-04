@@ -3,8 +3,8 @@
    ADMIN.PHP - SITE ADMINISTRATION DASHBOARD
    ========================================================================
    
-   SECURITY:
-   - Admin-only access (verified against $admin_email from config.php)
+    SECURITY:
+    - Admin-only access (verified via users.user_type role code)
    - Session-based authentication required
    - Standalone page (not included in profiler_form.php)
    
@@ -43,8 +43,25 @@ if (!isset($_SESSION['login']) || !$_SESSION['login']) {
     exit;
 }
 
-// Verify admin email
-if (!isset($_SESSION['user_email']) || $_SESSION['user_email'] !== $admin_email) {
+// Refresh role from database to avoid stale-session admin access.
+$currentUid = (int)($_SESSION['uid'] ?? 0);
+if ($currentUid > 0) {
+    $roleStmt = $conn->prepare('SELECT user_type FROM users WHERE uid = ? LIMIT 1');
+    if ($roleStmt) {
+        $roleStmt->bind_param('i', $currentUid);
+        if ($roleStmt->execute()) {
+            $roleResult = $roleStmt->get_result();
+            if ($roleResult && ($roleRow = $roleResult->fetch_assoc())) {
+                $_SESSION['user_type'] = (int)($roleRow['user_type'] ?? USER_TYPE_USER);
+                $_SESSION['is_admin'] = ($_SESSION['user_type'] === USER_TYPE_ADMIN) ? 1 : 0;
+            }
+        }
+        $roleStmt->close();
+    }
+}
+
+// Verify admin role
+if (!isset($_SESSION['user_type']) || (int)$_SESSION['user_type'] !== USER_TYPE_ADMIN) {
     // Not an admin - redirect to main app
     header("Location: /pages/profiler_form.php");
     exit;
@@ -413,22 +430,49 @@ class AdminDashboard
 }
 
 // ============================================================================
-// USER PERMISSIONS: Handle POST toggle for legal_maint flags
+// USER PERMISSIONS: Handle POST updates for role + legal_maint flags
 // ============================================================================
 $perm_message = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_user_perms'])) {
     $uid = (int)($_POST['uid'] ?? 0);
     if ($uid > 0) {
+        $user_type = isset($_POST['user_type']) ? (int)$_POST['user_type'] : USER_TYPE_USER;
+        if ($user_type < 0) $user_type = 0;
+        if ($user_type > 9) $user_type = 9; // Single-digit role code for future expansion.
+
+        $current_uid = (int)($_SESSION['uid'] ?? 0);
+        $self_role_locked = ($uid === $current_uid);
+        $self_role_notice = '';
+        if ($self_role_locked && $user_type !== USER_TYPE_ADMIN) {
+            // Safety guard: prevent admins from demoting their own account.
+            $user_type = USER_TYPE_ADMIN;
+            $self_role_notice = ' Your own role is locked to admin.';
+        }
+
         $enable_author   = isset($_POST['enable_author_mode'])        ? 1 : 0;
         $enable_legal    = isset($_POST['enable_legal_maint'])         ? 1 : 0;
         $enable_sys_legal = isset($_POST['enable_system_legal_maint']) ? 1 : 0;
-        $stmt = $conn->prepare(
-            'UPDATE user_info SET enable_author_mode=?, enable_legal_maint=?, enable_system_legal_maint=? WHERE uid=?'
-        );
-        $stmt->bind_param('iiii', $enable_author, $enable_legal, $enable_sys_legal, $uid);
-        $stmt->execute();
-        $stmt->close();
-        $perm_message = 'Permissions updated for user #' . $uid . '.';
+
+        $conn->begin_transaction();
+        try {
+            $stmtInfo = $conn->prepare(
+                'UPDATE user_info SET enable_author_mode=?, enable_legal_maint=?, enable_system_legal_maint=? WHERE uid=?'
+            );
+            $stmtInfo->bind_param('iiii', $enable_author, $enable_legal, $enable_sys_legal, $uid);
+            $stmtInfo->execute();
+            $stmtInfo->close();
+
+            $stmtUser = $conn->prepare('UPDATE users SET user_type=? WHERE uid=?');
+            $stmtUser->bind_param('ii', $user_type, $uid);
+            $stmtUser->execute();
+            $stmtUser->close();
+
+            $conn->commit();
+            $perm_message = 'Permissions and role updated for user #' . $uid . ' (user_type=' . $user_type . ').' . $self_role_notice;
+        } catch (Throwable $e) {
+            $conn->rollback();
+            $perm_message = 'Unable to update user #' . $uid . ': ' . $e->getMessage();
+        }
     }
 }
 
@@ -436,6 +480,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_user_perms']))
 $users_for_perms = [];
 $result = $conn->query(
     'SELECT u.uid, u.login_email, ui.name_first, ui.name_last, ui.organization,
+            IFNULL(u.user_type, 0) AS user_type,
             IFNULL(ui.enable_author_mode, 0) AS enable_author_mode,
             IFNULL(ui.enable_legal_maint, 0) AS enable_legal_maint,
             IFNULL(ui.enable_system_legal_maint, 0) AS enable_system_legal_maint
@@ -758,6 +803,7 @@ $stats = $dashboard->getStatistics();
                         </div>
                     <?php endif; ?>
                     <p class="text-muted" style="font-size:0.88em">
+                        <strong>Role (user_type)</strong> &mdash; Account-level access code stored in <code>users.user_type</code>.<br>
                         <strong>Author Mode</strong> &mdash; User can create and test templates.<br>
                         <strong>Legal Maint</strong> &mdash; Author can create/edit files in their own jurisdiction legal packages (attorney permission).<br>
                         <strong>System Legal Maint</strong> &mdash; User can also edit the system-base legal package layer (kit maintainer only).
@@ -770,6 +816,7 @@ $stats = $dashboard->getStatistics();
                                     <th>Name</th>
                                     <th>Email</th>
                                     <th>Organization</th>
+                                    <th class="text-center">Role<br>(0-9)</th>
                                     <th class="text-center">Author<br>Mode</th>
                                     <th class="text-center">Legal<br>Maint</th>
                                     <th class="text-center">System Legal<br>Maint</th>
@@ -777,17 +824,34 @@ $stats = $dashboard->getStatistics();
                                 </tr>
                             </thead>
                             <tbody>
+                                <?php $roleOptions = $user_type_role_options ?? []; ?>
                                 <?php foreach ($users_for_perms as $u): ?>
                                     <tr>
                                         <?php $permFormId = 'permForm_' . (int)$u['uid']; ?>
+                                        <?php $isSelfRow = ((int)$u['uid'] === (int)($_SESSION['uid'] ?? 0)); ?>
                                         <form id="<?php echo $permFormId; ?>" method="POST" action="" style="display:none;">
                                             <input type="hidden" name="update_user_perms" value="1">
                                             <input type="hidden" name="uid" value="<?php echo (int)$u['uid']; ?>">
+                                            <?php if ($isSelfRow): ?>
+                                                <input type="hidden" name="user_type" value="<?php echo USER_TYPE_ADMIN; ?>">
+                                            <?php endif; ?>
                                         </form>
                                         <td><?php echo (int)$u['uid']; ?></td>
                                         <td><?php echo htmlspecialchars(trim($u['name_first'] . ' ' . $u['name_last'])); ?></td>
                                         <td><?php echo htmlspecialchars($u['login_email']); ?></td>
                                         <td><?php echo htmlspecialchars($u['organization'] ?? '&mdash;'); ?></td>
+                                        <td class="text-center">
+                                            <select name="user_type" form="<?php echo $permFormId; ?>" class="form-control form-control-sm" style="min-width: 180px; display: inline-block;" <?php echo $isSelfRow ? 'disabled' : ''; ?>>
+                                                <?php foreach ($roleOptions as $roleValue => $roleInfo): ?>
+                                                    <option value="<?php echo (int)$roleValue; ?>" <?php echo ((int)$u['user_type'] === (int)$roleValue) ? 'selected' : ''; ?> title="<?php echo htmlspecialchars($roleInfo['description']); ?>">
+                                                        <?php echo htmlspecialchars($roleInfo['label']); ?>
+                                                    </option>
+                                                <?php endforeach; ?>
+                                            </select>
+                                            <?php if ($isSelfRow): ?>
+                                                <div class="text-muted" style="font-size:0.75em;">locked (you)</div>
+                                            <?php endif; ?>
+                                        </td>
                                         <td class="text-center">
                                             <input type="checkbox" name="enable_author_mode" form="<?php echo $permFormId; ?>"
                                                 <?php echo $u['enable_author_mode'] ? 'checked' : ''; ?>>

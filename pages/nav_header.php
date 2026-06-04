@@ -105,6 +105,29 @@
 
                 echo "<li><a class='nav-link nav-item' href='{$login_url}'>Login/New account</a></li></ul>";
             } else {
+                // Refresh role from DB when possible so menu reflects current role changes
+                // without requiring a logout/login cycle.
+                if (isset($_SESSION['uid']) && (int)$_SESSION['uid'] > 0) {
+                    if (!isset($conn) || !($conn instanceof mysqli)) {
+                        @include_once(__DIR__ . '/../Connections/hoa_kit_db.php');
+                    }
+                    if (isset($conn) && ($conn instanceof mysqli)) {
+                        $uidForRole = (int)$_SESSION['uid'];
+                        $roleStmt = $conn->prepare('SELECT user_type FROM users WHERE uid = ? LIMIT 1');
+                        if ($roleStmt) {
+                            $roleStmt->bind_param('i', $uidForRole);
+                            if ($roleStmt->execute()) {
+                                $roleResult = $roleStmt->get_result();
+                                if ($roleResult && ($roleRow = $roleResult->fetch_assoc())) {
+                                    $_SESSION['user_type'] = (int)($roleRow['user_type'] ?? USER_TYPE_USER);
+                                    $_SESSION['is_admin'] = ($_SESSION['user_type'] === USER_TYPE_ADMIN) ? 1 : 0;
+                                }
+                            }
+                            $roleStmt->close();
+                        }
+                    }
+                }
+
                 echo ("<ul class='nav navbar-nav navbar-right'>");
 
                 echo ("<li class='dropdown nav-item'>                
@@ -116,8 +139,9 @@
                 }
                 echo ("<img src=" . $url_path_kit_images . "logged-in-50.svg " . " width=26px style='padding-bottom: 4px;'> " . $display_name . "</a>");
                 echo ("<div class='dropdown-menu dropdown-menu-right'>");
-                switch ($_SESSION['user_type']) {
-                    case "user":
+                $roleCode = isset($_SESSION['user_type']) ? (int)$_SESSION['user_type'] : USER_TYPE_USER;
+                switch ($roleCode) {
+                    case USER_TYPE_USER:
                         echo ("<a class='dropdown-item' href='/pages/edit_account_form.php'>Edit Account Info</a>");
                         echo ("<a class='dropdown-item' href='/pages/pw_reset_request.php'>Change Password</a>");
                         if (!empty($_SESSION['enable_legal_maint']) || !empty($_SESSION['enable_system_legal_maint'])) {
@@ -127,7 +151,7 @@
                         echo "<div class='dropdown-divider'></div>";
                         echo "<a class='dropdown-item' href='/pages/logout.php'>Logout</a>";
                         break;
-                    case "admin":
+                    case USER_TYPE_ADMIN:
                         echo "<a class='dropdown-item' href='/pages/edit_account_form.php'>Edit Account Info</a>";
                         echo "<a class='dropdown-item' href='/pages/pw_reset_request.php'>Change Password</a>";
                         echo "<div class='dropdown-divider'></div>";

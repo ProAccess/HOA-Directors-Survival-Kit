@@ -42,12 +42,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 			$emailErr = "<span style='color:red'>Your e-mail address appears to be in an incorrect format</span>";
 		}
 	}
-	/* 	if ($email == $admin_email) {
-		$superUser = true;
-	} else {
-		$superUser = false;
-	}
- */
+	// Admin authorization is role-based via users.user_type (not email-based).
 	if (empty($_POST["login_pw"])) {
 		$login_pwErr = "<span style='color:red'>Password is required</span>";
 	} else {
@@ -59,7 +54,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 	if ($formError === "") { // If no errors process form
 		if (strlen($email . $login_pw) > 0) { // If an entry already has been made
 			error_log("LOGIN DEBUG: Attempting login for email: " . $email);
-			$sql = "SELECT users.uid, users.pw_hash, users.login_email,
+			$sql = "SELECT users.uid, users.pw_hash, users.login_email, users.user_type,
 					user_info.name_first, user_info.name_last,
 					user_info.state_abr,
 					user_info.enable_author_mode,
@@ -84,11 +79,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 						error_log("LOGIN DEBUG: Setting session variables...");
 						$_SESSION['uid'] = $row['uid']; // Store the user ID
 						$_SESSION['user_email'] = $row['login_email']; // Get user e-mail
-						if ($_SESSION['user_email'] == $admin_email) {
-							$_SESSION['user_type'] = "admin";	// This is an admin
-						} else {
-							$_SESSION['user_type'] = "user";	// This is an end user
-						}
+						$_SESSION['user_type'] = (int)($row['user_type'] ?? USER_TYPE_USER); // Role from users.user_type
+						$_SESSION['is_admin'] = ($_SESSION['user_type'] === USER_TYPE_ADMIN) ? 1 : 0; // Backward-compatible helper
 						// SIMPLIFIED ARCHITECTURE: author_id is now just the uid (user ID)
 						// We keep the author_id variable name throughout the codebase for consistency,
 						// but it's populated from uid instead of a separate calculated field

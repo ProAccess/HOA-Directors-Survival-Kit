@@ -17,7 +17,7 @@
    already enforces $_SESSION['enable_legal_maint'] and (for system-tier writes)
    $_SESSION['enable_system_legal_maint'].
 
-   This page is admin-gated by $admin_email match (same as admin.php).
+    This page is admin-gated by users.user_type role code (same as admin.php).
    ======================================================================== */
 
 error_reporting(E_ALL);
@@ -28,23 +28,23 @@ if (session_status() === PHP_SESSION_NONE) session_start();
 include_once("../docs_factory/config.php");
 include_once("../Connections/hoa_kit_db.php");
 
-// ---- Auth: admin email, OR any user with legal-maint or system-legal-maint ----
-// NOTE: admin.php (user management, site stats) remains admin-email-only.
+// ---- Auth: admin role, OR any user with legal-maint or system-legal-maint ----
+// NOTE: admin.php (user management, site stats) remains admin-role-only.
 // This page is a content-editing tool, not a site-admin tool.
 if (!isset($_SESSION['login']) || !$_SESSION['login']) {
     $_SESSION['intended_url'] = $_SERVER['REQUEST_URI'];
     header("Location: /pages/login.php");
     exit;
 }
-$_is_admin_email  = isset($_SESSION['user_email']) && $_SESSION['user_email'] === $admin_email;
+$_is_admin_role   = isset($_SESSION['user_type']) && (int)$_SESSION['user_type'] === USER_TYPE_ADMIN;
 $_has_legal_maint = !empty($_SESSION['enable_legal_maint']) || !empty($_SESSION['enable_system_legal_maint']);
-if (!$_is_admin_email && !$_has_legal_maint) {
+if (!$_is_admin_role && !$_has_legal_maint) {
     header("Location: /pages/profiler_form.php");
     exit;
 }
 
 // Admin gets both flags automatically; legal-maint users keep their own flags.
-if ($_is_admin_email) {
+if ($_is_admin_role) {
     $_SESSION['enable_legal_maint']        = 1;
     $_SESSION['enable_system_legal_maint'] = 1;
 }
