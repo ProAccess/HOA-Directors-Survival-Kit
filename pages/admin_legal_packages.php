@@ -2806,7 +2806,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 ' <strong class="ml-2">Legal model:</strong> ' + escapeHtml(data.legal_model || '—') +
                 ' <strong class="ml-2">Effective legal:</strong> ' + escapeHtml(data.effective_legal_model || data.legal_model || data.model || '—') +
                 ' <strong class="ml-2">Prompt:</strong> ' + escapeHtml(data.prompt_version || '—') +
-                ' <strong class="ml-2">Soft budget:</strong> $' + escapeHtml(String(data.soft_budget_alert_usd ?? '—')) +
                 '<br><span class="text-muted">API base: ' + escapeHtml(data.api_base || '—') +
                 ' · timeout: ' + escapeHtml(String(data.timeout_secs ?? '—')) + 's' +
                 ' · schedule: ' + escapeHtml(data.default_schedule || '—') + '</span>';

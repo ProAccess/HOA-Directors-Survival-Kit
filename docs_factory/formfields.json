@@ -189,7 +189,7 @@
       "placeholder": "Last name",
       "type": "text",
       "width": "cf_size_small",
-      "hlpMsg": "Enter your last name here.",
+      "hlpMsg": "Your last name",
       "errCheck": "{requireFieldLength(name_last, 2, \"Last Name is a required field.\")}"
     },
     "positionID": {
@@ -2803,7 +2803,7 @@
             }
           ]
         },
-        "Planned Unit Development": {
+        "Homeowners Association": {
           "auto_fills": [
             {
               "source_column": 3,
@@ -2862,8 +2862,8 @@
           ]
         }
       },
-      "hlpMsg": "The legal form of {ifThen(valueExists(assn_name), formal_name, 'your association')}. It may be one of, but not limited to, the following:  1) Condominium Development, 2) Cooperative Development, 3) Planned Development, or 4) Mixed use Development. (If your state has designated the Association as \"Planned Unit Development,\" this should be \"Planned Development.\")",
-      "errCheck": "{requireFieldLength(assn_type, 2, \"Please enter the legal form of \" + ifThen(valueExists(assn_name), assn_name, \"your association\") + \". It may be one of, but not limited to, the following: 1) Condominium, 2) Cooperative, 3) Planned Development, or 4) Mixed use. (If your state has designated the Association as Planned Unit Development, select Planned Development.)\")}"
+      "hlpMsg": "The type of development as defined in your governing documents. It may be one of the following: 1) Condominium Development, 2) Cooperative Development, 3) Planned (Unit) Development (in some states known as Homeowners Association), 4) Homeowners Association, or 5) Mixed use Development.",
+      "errCheck": "{requireFieldLength(assn_type, 2, \"Please enter the legal form of \" + ifThen(valueExists(assn_name), assn_name, \"your association\") + \". It may be one of the following: 1) Condominium, 2) Cooperative, 3) Planned (Unit) Development, 4) Homeowners Association, or 5) Mixed use. (If your state has designated the Association as Planned Unit Development, select Planned Development.)\")}"
     },
     "incorporated": {
       "placeholder": "Incorporated",

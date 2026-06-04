@@ -100,7 +100,7 @@
   "supported_jurisdictions": {
     "global/default": "Generic fallback for all jurisdictions — content should apply broadly",
     "us/default":     "US-wide fallback — content applicable to most US states",
-    "us/ca":          "California — Davis-Stirling Act, Corporations Code §7210 et seq."
+    "us/ca":          "California"
   },
 
   "jurisdiction_key_mapping": {

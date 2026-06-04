@@ -1986,7 +1986,7 @@ switch ($action) {
 
     case 'getAIPhase0Status': {
             requireLegalMaint();
-            global $ai_provider, $ai_model, $ai_prompt_version, $ai_soft_budget_alert_usd,
+            global $ai_provider, $ai_model, $ai_prompt_version,
                 $ai_default_schedule, $ai_legal_model, $ai_model_strategy, $anthropic_api_key, $anthropic_api_base, $anthropic_timeout_secs;
 
             $modelForLegal = trim((string)$ai_legal_model);
@@ -2020,7 +2020,6 @@ switch ($action) {
                 'effective_model' => $effectiveDefaultModel,
                 'effective_legal_model' => $effectiveLegalModel,
                 'prompt_version' => (string)$ai_prompt_version,
-                'soft_budget_alert_usd' => (float)$ai_soft_budget_alert_usd,
                 'default_schedule' => (string)$ai_default_schedule,
                 'configured' => !empty($anthropic_api_key),
                 'api_base' => (string)$anthropic_api_base,

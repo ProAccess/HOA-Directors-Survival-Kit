@@ -38,7 +38,7 @@ if ($ai_model_strategy !== 'latest_family' && $ai_model_strategy !== 'configured
     $ai_model_strategy = 'configured';
 }
 $ai_prompt_version = getenv('AI_PROMPT_VERSION') ?: "1.0";
-$ai_soft_budget_alert_usd = (float)(getenv('AI_SOFT_BUDGET_ALERT_USD') ?: 5.0);
+$ai_soft_budget_alert_usd = (float)(getenv('AI_SOFT_BUDGET_ALERT_USD') ?: 10.0);
 $ai_default_schedule = "annual_jan_1";
 
 // Legal content alias enforcement (pre-release default is strict fail-fast).

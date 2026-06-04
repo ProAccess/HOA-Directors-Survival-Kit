@@ -39,7 +39,7 @@ services:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-4-20250514}
       AI_PROMPT_VERSION: ${AI_PROMPT_VERSION:-1.0}
-      AI_SOFT_BUDGET_ALERT_USD: ${AI_SOFT_BUDGET_ALERT_USD:-5.0}
+      AI_SOFT_BUDGET_ALERT_USD: ${AI_SOFT_BUDGET_ALERT_USD:-10.0}
       ANTHROPIC_API_BASE: ${ANTHROPIC_API_BASE:-https://api.anthropic.com/v1}
       ANTHROPIC_TIMEOUT_SECS: ${ANTHROPIC_TIMEOUT_SECS:-30}
     ports:
@@ -137,7 +137,7 @@ Create `.env.example` with placeholders.
 | `ANTHROPIC_API_KEY` | Phase 0+ | AI provider key | `sk-ant-...` |
 | `ANTHROPIC_MODEL` | Phase 0+ | AI model id | `claude-sonnet-4-20250514` |
 | `AI_PROMPT_VERSION` | Phase 0+ | Prompt tracking | `1.0` |
-| `AI_SOFT_BUDGET_ALERT_USD` | Phase 0+ | Soft budget alert threshold | `5.0` |
+| `AI_SOFT_BUDGET_ALERT_USD` | Phase 0+ | Soft budget alert threshold | `10.0` |
 | `ANTHROPIC_API_BASE` | Optional | API base override | `https://api.anthropic.com/v1` |
 | `ANTHROPIC_TIMEOUT_SECS` | Optional | Request timeout | `30` |
 
