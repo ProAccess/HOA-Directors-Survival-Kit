@@ -154,6 +154,18 @@ $max_expression_size = 1000; // Maximum size of expressions in characters
 $max_doc_eval_time_secs = 240; // Maximum time to evaluate document expressions in seconds (4 minutes)
 $auto_save_interval_mins = 0; // Auto-save interval in minutes; 0 to disable
 
+// Governing-document AI-assisted field completion (AI-only; regex extraction retired)
+$governing_suggestions_config = [
+    // Minimum AI confidence required to auto-complete an EMPTY field.
+    // The AI is instructed to omit unknowns, so anything it returns is a real
+    // reading; this floor simply guards against low-confidence guesses. Empty
+    // is safer than wrong — a field below this floor is left blank for the user.
+    'min_confidence' => 0.5,
+    // Prominent banner shown above the form once one or more empty fields have
+    // been completed from an AI analysis of the user's uploaded documents.
+    'banner_message' => 'Some fields below may have been completed from an AI analysis of your uploaded documents. AI can make mistakes, so please review each completed field and make corrections as needed. Then proceed to complete the remaining fields. You may click the "Save Profile" button at any time to save your entries.',
+];
+
 $template_hoainfo_simple = "{formal_name}; {assn_type} association with {num_homes} {dwelling_type}s; {num_directors} directors";
 $template_hoainfo = "{formal_name}{incorporated ? ', a ' + state + ' corporation' : ''}; {assn_type} association with {num_homes} {dwelling_type}s; {num_directors} directors";
 

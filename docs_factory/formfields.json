@@ -175,6 +175,25 @@
       "section_default_label_align": "left",
       "section_default_label_width": "150px"
     },
+    "ccr_upload": {
+      "starts_new_group": true,
+      "placeholder": "Upload CC&Rs",
+      "label": "CC&Rs file",
+      "type": "file",
+      "accept": ".pdf,.docx,.rtf,.txt",
+      "upload_target": "governing_docs/",
+      "width": "cf_size_larger",
+      "hlpMsg": "Upload your CC&Rs (Covenants, Conditions and Restrictions) document. Accepted formats: PDF, DOCX, RTF, TXT."
+    },
+    "bylaws_upload": {
+      "placeholder": "Upload Bylaws",
+      "label": "Bylaws file",
+      "type": "file",
+      "accept": ".pdf,.docx,.rtf,.txt",
+      "upload_target": "governing_docs/",
+      "width": "cf_size_larger",
+      "hlpMsg": "Upload your Bylaws document. Accepted formats: PDF, DOCX, RTF, TXT."
+    },
     "docs_name": {
       "starts_new_group": true,
       "placeholder": "Primary governing document",
@@ -252,8 +271,6 @@
           "11",
           "12"
         ],
-        "item 0": "Select one...",
-        "item 1": "──────",
         "January": [
         ],
         "February": [
@@ -303,8 +320,6 @@
           "11",
           "12"
         ],
-        "item 0": "Select one...",
-        "item 1": "──────",
         "January": [
         ],
         "February": [

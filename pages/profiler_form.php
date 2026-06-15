@@ -146,6 +146,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             verbose: <?php echo json_encode($verbose ?? false); ?>,
             // Template evaluation configuration
             maxDocEvalTimeSecs: <?php echo $max_doc_eval_time_secs; ?>, // Maximum time for document expression evaluation
+            governingSuggestions: <?php echo json_encode($governing_suggestions_config ?? []); ?>,
             defaults: {
                 edu_org: <?php echo json_encode($default_edu_org ?? ''); ?>,
                 edu_org_abbrev: <?php echo json_encode(($default_edu_org_abbrev ?? $default_edut_org_abbrev ?? '')); ?>
@@ -2686,6 +2687,32 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         .dev-mode-toggle input[type="checkbox"] {
             cursor: pointer;
         }
+
+        /* Governing document processing spinner (independent of Bootstrap spinner classes) */
+        .governing-status-spinner {
+            width: 1.5rem;
+            height: 1.5rem;
+            border: 0.2em solid rgba(176, 102, 20, 0.22);
+            border-top-color: #b06614;
+            border-right-color: #8a4f0e;
+            border-radius: 50%;
+            display: inline-block;
+            box-sizing: border-box;
+            animation: governing-status-spin 0.65s linear infinite;
+            margin-left: auto;
+            flex: 0 0 auto;
+            filter: drop-shadow(0 0 2px rgba(176, 102, 20, 0.55));
+        }
+
+        @keyframes governing-status-spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
     </style>
 </head>
 
@@ -2886,6 +2913,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 <div style="clear: both; position: relative;">
                     <div id="errMsgID_btn_save_profile" class="errMsg" style="position: absolute; top: -5px; left: 0; z-index: 10; color: green; font-size: 0.9em;"></div>
                     <div id="errMsgID_btn_load_profile" class="errMsg" style="position: absolute; top: -5px; left: 200px; z-index: 10; color: red; font-size: 0.9em;"></div>
+                </div>
+
+                <!-- AI-assisted completion notice: shown once one or more empty
+                     fields have been completed from an AI analysis of uploaded
+                     governing documents. Honest, non-blocking guidance to verify. -->
+                <div v-if="aiCompletedFields.length > 0" role="status" style="clear:both; margin-top: 12px; border: 1px solid #e0b651; border-left: 5px solid #e0a020; background: #fff8e8; border-radius: 8px; padding: 12px 14px; color: #5a4a1f; font-size: 0.95em; line-height: 1.45;">
+                    <span style="font-weight: 700; margin-right: 4px;">Please review:</span>{{ governingBannerMessage }}
                 </div>
 
                 <div style="clear: both" id="form-fields">
@@ -3262,6 +3296,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             _column = [];
             const opts = [];
             for (const opt in optionsToIterate) {
+                // Skip internal metadata keys so they never appear in the
+                // visible option list (e.g., '_columns').
+                if (opt === '_columns' || opt === '_select_column' || opt === '_record_column') {
+                    continue;
+                }
                 const entry = optionsToIterate[opt];
                 if (typeof entry === 'string' || typeof entry === 'boolean') {
                     opts.push(entry);
@@ -3731,6 +3770,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     data() {
                         return {
                             inputValue: "",
+                            comboOpen: false, // combobox panel visibility
+                            comboFilter: '', // text the user is typing in the combobox
+                            comboDirty: false, // true once user types while panel is open
+                            // comboTop/Left/Width removed — panel is a body-level DOM portal
                         };
                     },
                     props: {
@@ -4002,6 +4045,144 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             return validation_result; // Return validation result
                         },
 
+                        // ── Custom combobox helpers for select_smart ─────────────────────────
+                        // The dropdown is rendered as a raw DOM div appended directly to
+                        // document.body, so it is completely outside the form's stacking
+                        // context — the same effective scheme as the native <datalist> it
+                        // replaces. No z-index changes are needed inside the form at all.
+
+                        comboFilteredOpts: function() {
+                            if (!this.comboDirty) {
+                                return this.fld.opts || [];
+                            }
+                            const q = (this.comboFilter || '').toLowerCase();
+                            const opts = this.fld.opts || [];
+                            if (!q) return opts;
+                            return opts.filter(o => String(o).toLowerCase().includes(q));
+                        },
+
+                        onComboFocus: function() {
+                            this.comboFilter = this.fld.value || '';
+                            this.comboDirty = false;
+                            this.comboOpen = true;
+                            this._comboCreatePortal();
+                        },
+
+                        onComboInput: function(event) {
+                            this.comboFilter = event.target.value;
+                            this.comboDirty = true;
+                            this.fld.value = event.target.value; // Allow free-text values
+                            this.comboOpen = true;
+                            this._comboRefreshPortal();
+                        },
+
+                        onComboKeydown: function(event) {
+                            if (event.key === 'Escape') {
+                                this.comboOpen = false;
+                                this.comboFilter = '';
+                                this.comboDirty = false;
+                                this._comboDestroyPortal();
+                                return;
+                            }
+                            if (event.key === 'Enter') {
+                                event.preventDefault();
+                                this.comboOpen = false;
+                                this._comboDestroyPortal();
+                                this.process_smart_select();
+                                this.comboFilter = '';
+                                this.comboDirty = false;
+                            }
+                        },
+
+                        onComboBlur: function() {
+                            setTimeout(() => {
+                                // Commit typed text (including custom values not in options).
+                                if (this.comboDirty) {
+                                    this.fld.value = this.comboFilter;
+                                }
+                                this.comboOpen = false;
+                                this.comboDirty = false;
+                                this.process_smart_select();
+                                this.comboFilter = '';
+                                this._comboDestroyPortal();
+                            }, 180);
+                        },
+
+                        selectComboOption: function(opt) {
+                            this.fld.value = opt;
+                            this.comboOpen = false;
+                            this.comboFilter = '';
+                            this._comboDestroyPortal();
+                            this.process_smart_select();
+                        },
+
+                        _comboCreatePortal: function() {
+                            this._comboDestroyPortal();
+                            const input = document.getElementById('input_' + this.fldname);
+                            if (!input) return;
+                            const rect = input.getBoundingClientRect();
+                            const panel = document.createElement('div');
+                            panel.setAttribute('data-combo-portal', this.fldname);
+                            Object.assign(panel.style, {
+                                position: 'fixed',
+                                top: rect.bottom + 'px',
+                                left: rect.left + 'px',
+                                width: rect.width + 'px',
+                                background: '#fff',
+                                border: '1px solid #bbb',
+                                borderRadius: '4px',
+                                maxHeight: '220px',
+                                overflowY: 'auto',
+                                zIndex: '99999',
+                                boxShadow: '0 3px 8px rgba(0,0,0,.15)',
+                                fontFamily: 'inherit',
+                                fontSize: '1rem'
+                            });
+                            document.body.appendChild(panel);
+                            this._comboPortal = panel;
+                            this._comboRefreshPortal();
+                        },
+
+                        _comboRefreshPortal: function() {
+                            const panel = this._comboPortal;
+                            if (!panel) return;
+                            const opts = this.comboFilteredOpts();
+                            const current = this.fld.value;
+                            const self = this;
+                            panel.innerHTML = '';
+                            if (opts.length === 0) {
+                                const empty = document.createElement('div');
+                                empty.textContent = 'No matching options';
+                                empty.style.cssText = 'padding:8px 10px;color:#999;font-size:0.9em;';
+                                panel.appendChild(empty);
+                                return;
+                            }
+                            opts.forEach(function(opt) {
+                                const div = document.createElement('div');
+                                div.textContent = opt;
+                                div.style.cssText = 'padding:8px 10px;cursor:pointer;font-size:0.97em;';
+                                div.style.background = (opt === current) ? '#e8f2ff' : 'transparent';
+                                div.addEventListener('mouseover', function() {
+                                    div.style.background = '#f0f0f0';
+                                });
+                                div.addEventListener('mouseout', function() {
+                                    div.style.background = (opt === current) ? '#e8f2ff' : 'transparent';
+                                });
+                                div.addEventListener('mousedown', function(e) {
+                                    e.preventDefault();
+                                    self.selectComboOption(opt);
+                                });
+                                panel.appendChild(div);
+                            });
+                        },
+
+                        _comboDestroyPortal: function() {
+                            if (this._comboPortal) {
+                                this._comboPortal.remove();
+                                this._comboPortal = null;
+                            }
+                        },
+
                         /*                         clean_input: function(data) { // Safeguard input
                                                     if (data === undefined) {
                                                         data = "";
@@ -4029,10 +4210,132 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             console.log("Button function called");
                             return true; // Return result
                         },
+
+                        openFilePicker() {
+                            if (this.$refs.fileInput) {
+                                this.$refs.fileInput.click();
+                            }
+                        },
+
+                        onFileDragOver() {
+                            this.$set(this.fld, 'isDragOver', true);
+                        },
+
+                        onFileDragLeave() {
+                            this.$set(this.fld, 'isDragOver', false);
+                        },
+
+                        async onFileDrop(event) {
+                            this.$set(this.fld, 'isDragOver', false);
+                            const dropped = event.dataTransfer?.files?.[0];
+                            if (dropped) {
+                                await this.uploadSelectedFile(dropped);
+                            }
+                        },
+
+                        async onFileSelected(event) {
+                            const selected = event.target?.files?.[0];
+                            if (selected) {
+                                await this.uploadSelectedFile(selected);
+                            }
+                        },
+
+                        async uploadSelectedFile(file) {
+                            const accept = (this.fld.accept || '').toLowerCase();
+                            if (accept.length > 0) {
+                                const allowed = accept.split(',').map(x => x.trim()).filter(Boolean);
+                                const lowerName = file.name.toLowerCase();
+                                const matchesAllowed = allowed.some(ext => lowerName.endsWith(ext));
+                                if (!matchesAllowed) {
+                                    this.$set(this.fld, 'uploadStatus', 'Unsupported format. Use PDF, DOCX, RTF, or TXT.');
+                                    return;
+                                }
+                            }
+
+                            const assn_ID = (typeof getAssnID === 'function') ? getAssnID() : '';
+                            if (!assn_ID) {
+                                this.$set(this.fld, 'uploadStatus', 'Cannot upload: association ID unavailable. Save profile first.');
+                                return;
+                            }
+
+                            const formData = new FormData();
+                            formData.append('action', 'uploadFile');
+                            formData.append('assn_ID', assn_ID);
+                            formData.append('pathFile', this.fld.upload_target || 'governing_docs/');
+                            formData.append('fileToUpload', file);
+
+                            const fileUtilsUrl = window.HOA_CONFIG?.url_path_file_utils || '../docs_factory/utilities/file_functions.php';
+                            this.$set(this.fld, 'uploading', true);
+                            this.$set(this.fld, 'uploadStatus', 'Uploading...');
+
+                            try {
+                                const response = await fetch(fileUtilsUrl, {
+                                    method: 'POST',
+                                    body: formData
+                                });
+
+                                const result = await response.json();
+                                const target = (this.fld.upload_target || 'governing_docs/').replace(/^\//, '');
+                                this.fld.value = target + file.name;
+                                if (!response.ok) {
+                                    const duplicateExists = response.status === 409 || String(result.error || '').toLowerCase().includes('already exists');
+                                    if (!duplicateExists) {
+                                        throw new Error(result.error || ('Upload failed (' + response.status + ')'));
+                                    }
+                                }
+
+                                this.$set(this.fld, 'uploadStatus', response.ok ? 'Processing...' : 'File exists already. Processing existing file...');
+
+                                const processResult = await this.processGoverningDocumentByPath(this.fld.value, fileUtilsUrl, assn_ID);
+                                if (Array.isArray(processResult.suggestions) && processResult.suggestions.length > 0 && this.$root && typeof this.$root.addGoverningSuggestions === 'function') {
+                                    this.$root.addGoverningSuggestions(processResult.suggestions);
+                                }
+                                if (this.$root && typeof this.$root.persistProfileIfReady === 'function') {
+                                    this.$root.persistProfileIfReady();
+                                }
+
+                                this.$set(this.fld, 'uploading', false);
+                                this.$set(this.fld, 'uploadStatus', 'Analyzed (' + (processResult.characters || 0) + ' chars). Review the form below.');
+                            } catch (error) {
+                                this.$set(this.fld, 'uploading', false);
+                                this.$set(this.fld, 'uploadStatus', error.message || 'Upload failed.');
+                            }
+                        },
+
+                        async processGoverningDocumentByPath(relativePath, fileUtilsUrl, assn_ID) {
+                            const processForm = new FormData();
+                            processForm.append('action', 'processGoverningDocument');
+                            processForm.append('assn_ID', assn_ID);
+                            processForm.append('pathFile', relativePath);
+
+                            const processResponse = await fetch(fileUtilsUrl, {
+                                method: 'POST',
+                                body: processForm
+                            });
+
+                            const processResult = await processResponse.json();
+                            if (!processResponse.ok || processResult.error) {
+                                throw new Error(processResult.error || ('Processing failed (' + processResponse.status + ')'));
+                            }
+                            return processResult;
+                        },
+
+                        shouldShowProcessingSpinner(statusText, isUploading) {
+                            if (isUploading === true) return true;
+                            const text = String(statusText || '').toLowerCase();
+                            return text.includes('processing') || text.includes('uploading');
+                        },
                     },
 
                     mounted: function() {
-                        // Component mounted - no additional setup needed for select_smart fields
+                        // Component mounted - no additional setup needed for select_smart fields.
+                        // (Governing documents are no longer re-analyzed automatically on
+                        // load; AI runs only when a document is uploaded, and results are
+                        // persisted via the profile save.)
+                    },
+
+                    beforeDestroy: function() {
+                        this._comboDestroyPortal(); // clean up any open body-level panel
                     },
 
                     template: `<div v-if="fld.type === \'heading\'" :class="fld.style" style="padding-top:16px">{{fld.text}}</div> 
@@ -4051,16 +4354,68 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             </tooltip-item>
                         </div> 
 
-                        <!-- This select dropdown uses html-5 datalist method
-                        Included "onmouseover="focus()" because Firefox doesn't show dropdown menu at first. -->
+                        <!-- Custom combobox replacing html-5 datalist.
+                             Dropdown is a raw DOM div appended to document.body (_comboCreatePortal),
+                             so it shares the same effective z-index scheme as the native datalist:
+                             nothing special is needed inside the form itself. -->
                         <div class="relative" :class="fld.width" v-else-if="fld.type === \'select_smart\'" style="padding-top:12px">
                             <tooltip-item :text="getHelp()">
-                                <input onmouseover="focus();" :id="\'input_\' + fldname" :name="\'input_\' + fldname" v-model="fld.value" placeholder=" " class="input-base" :class="{ \'has-value\': fld.value && fld.value.trim() !== \'\' }" @change="process_smart_select" style="z-index: 1" :list="\'list_\' + fldname" /><label :for="\'input_\' + fldname" class="floating-label">{{fldLabel}}</label> 
+                                <input
+                                    :id="\'input_\' + fldname"
+                                    :name="\'input_\' + fldname"
+                                    :value="comboOpen ? comboFilter : fld.value"
+                                    placeholder=" "
+                                    class="input-base"
+                                    :class="{ \'has-value\': fld.value && fld.value.trim() !== \'\' }"
+                                    @focus="onComboFocus"
+                                    @input="onComboInput"
+                                    @keydown="onComboKeydown"
+                                    @blur="onComboBlur"
+                                    autocomplete="off"
+                                    style="z-index:1"
+                                /><label :for="\'input_\' + fldname" class="floating-label">{{fldLabel}}</label>
                             </tooltip-item>
-                            <datalist :id="\'list_\' + fldname" autocomplete="on"> 
-                                <option v-for="(opt, index) in fld.opts" :class="\'list_item\'" :key="index" :value="opt">{{opt}}</option> 
-                            </datalist>
                         </div> 
+
+                        <!-- Checkbox -->
+                        <div v-else-if="fld.type === 'file'" :class="fld.width" style="padding-top:12px">
+                            <tooltip-item :text="getHelp()">
+                                <div
+                                    class="governing-upload-dropzone"
+                                    :style="{
+                                        border: fld.isDragOver ? '2px solid #2f6db3' : '1.5px dashed #9aa8b6',
+                                        borderRadius: '8px',
+                                        padding: '10px 12px',
+                                        background: fld.isDragOver ? '#eef5ff' : '#fbfcfe',
+                                        cursor: 'pointer'
+                                    }"
+                                    @click="openFilePicker"
+                                    @dragover.prevent="onFileDragOver"
+                                    @dragleave.prevent="onFileDragLeave"
+                                    @drop.prevent="onFileDrop"
+                                >
+                                    <input
+                                        ref="fileInput"
+                                        type="file"
+                                        :accept="fld.accept || '.pdf,.docx,.rtf,.txt'"
+                                        style="display:none"
+                                        @change="onFileSelected"
+                                    />
+                                    <div style="font-weight:600; color:#2f3b4a;">{{ fld.placeholder || 'Upload file' }}</div>
+                                    <div style="font-size:0.86em; color:#66798a; margin-top:2px;">Drag/drop or click to browse (PDF, DOCX, RTF, TXT)</div>
+                                    <div v-if="fld.value" style="font-size:0.85em; color:#2f6db3; margin-top:6px;">Current file: {{ fld.value }}</div>
+                                    <div v-if="fld.uploadStatus" style="font-size:0.84em; margin-top:6px; color:#4d5f70; display:flex; align-items:center; gap:6px; min-height:1.6rem;">
+                                        <span>{{ fld.uploadStatus }}</span>
+                                        <span
+                                            v-if="shouldShowProcessingSpinner(fld.uploadStatus, fld.uploading)"
+                                            class="governing-status-spinner"
+                                            role="status"
+                                            aria-label="Processing"
+                                        ></span>
+                                    </div>
+                                </div>
+                            </tooltip-item>
+                        </div>
 
                         <!-- Checkbox -->
                         <div v-else-if="fld.type === \'checkbox\'" style="position: relative; top: 14px"><span v-for="(opt,i) in fld.options" :key="opt.name">
@@ -4121,10 +4476,177 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     components: {
                         //InputSection: InputSection,
                     },
-                    methods: {},
+                    methods: {
+                        // Complete EMPTY profile fields from an AI analysis of the
+                        // user's uploaded governing documents. Never overwrites a
+                        // value already present (user-entered or completed from a
+                        // prior document). Records each completed field so the
+                        // review banner can prompt the user to verify.
+                        addGoverningSuggestions(suggestions) {
+                            if (!Array.isArray(suggestions) || suggestions.length === 0) return;
+                            const minConfidence = Number(this.governingMinConfidence ?? 0.5);
+                            const completedThisCall = [];
+
+                            for (const s of suggestions) {
+                                if (!s || !s.field || typeof fields[s.field] === 'undefined') continue;
+
+                                const targetField = fields[s.field];
+                                const confidence = Number(s.confidence || 0);
+                                const incomingValue = (s.value == null) ? '' : s.value;
+                                const isCheckboxField = (targetField.type === 'checkbox' || targetField.type === 'checkbox_h');
+                                const currentValue = (targetField.value == null) ? '' : String(targetField.value);
+                                const hasExistingCheckboxSelection = isCheckboxField && targetField.options && typeof targetField.options === 'object' ?
+                                    Object.values(targetField.options).some(v => !!v) :
+                                    false;
+
+                                // Only complete empty fields; never overwrite existing input.
+                                if (currentValue !== '' || hasExistingCheckboxSelection) continue;
+                                // Respect the confidence floor (empty is safer than wrong).
+                                if (confidence < minConfidence) continue;
+                                if (String(incomingValue) === '') continue;
+
+                                let changed = false;
+                                if (isCheckboxField) {
+                                    const boolValue = (typeof incomingValue === 'boolean') ?
+                                        incomingValue :
+                                        ['true', 'yes', '1', 'y', 'on', 'checked'].includes(String(incomingValue).trim().toLowerCase());
+
+                                    if (targetField.options && typeof targetField.options === 'object') {
+                                        const optionKeys = Object.keys(targetField.options);
+                                        if (optionKeys.length === 1) {
+                                            targetField.options[optionKeys[0]] = boolValue;
+                                            changed = true;
+                                        } else if (typeof incomingValue === 'string' && optionKeys.includes(incomingValue)) {
+                                            for (const k of optionKeys) targetField.options[k] = false;
+                                            targetField.options[incomingValue] = boolValue;
+                                            changed = true;
+                                        }
+                                    }
+                                    targetField.value = boolValue;
+                                    changed = changed || boolValue === true;
+                                } else {
+                                    targetField.value = s.value;
+                                    changed = true;
+                                }
+
+                                if (changed) {
+                                    completedThisCall.push(s.field);
+                                }
+
+                                const label = targetField.placeholder || targetField.label || s.field;
+                                if (!this.aiCompletedFields.some(f => f.field === s.field)) {
+                                    this.aiCompletedFields.push({
+                                        field: s.field,
+                                        label
+                                    });
+                                }
+                            }
+
+                            // Second pass: replay the form's native auto-fills for each
+                            // field we just completed. Programmatic value assignment does
+                            // NOT trigger the auto-fills that a user's dropdown selection
+                            // would (e.g., state_abbr -> full state name, which the unique
+                            // association ID depends on). Done after all AI values are set
+                            // so parent fields (e.g., country) are available to dependents.
+                            for (const name of completedThisCall) {
+                                this.applyFieldAutoFills(name);
+                            }
+                        },
+
+                        // Apply the form's native auto-fills for a single select_smart
+                        // field whose value was just set programmatically (e.g., by AI).
+                        // Mirrors the auto-fill behavior of the InputSection's
+                        // process_smart_select, reusing buildSmartSelectFieldOpts to build
+                        // the option column matrix, so completing a field also populates
+                        // its declared dependent fields. Only fills empty destinations
+                        // unless the auto_fill sets overwrite. Returns the fields filled.
+                        applyFieldAutoFills(fieldName) {
+                            const fld = fields[fieldName];
+                            if (!fld || fld.type !== 'select_smart' || !fld.options) return [];
+                            const value = (fld.value == null) ? '' : String(fld.value);
+                            if (value === '') return [];
+
+                            // Resolve parent value (for depends_on grouping) and (re)build
+                            // the column matrix the auto-fills draw their sources from.
+                            let parentValue = '';
+                            if (fld.depends_on) {
+                                const parent = fields[fld.depends_on];
+                                parentValue = parent ? (parent.value || parent.default_value || '') : '';
+                            }
+                            if (typeof buildSmartSelectFieldOpts === 'function') {
+                                try {
+                                    buildSmartSelectFieldOpts(fld, parentValue);
+                                } catch (e) {}
+                            }
+                            const cols = (fld.options && fld.options._columns) ? fld.options._columns : [];
+                            const recordCol = (fld.options && fld.options._record_column) ?? 0;
+
+                            // Locate the column row for the current recorded value.
+                            let rowIndex = -1;
+                            for (let r = 0; r < cols.length; r++) {
+                                if (cols[r][recordCol] === value || cols[r][0] === value) {
+                                    rowIndex = r;
+                                    break;
+                                }
+                            }
+                            if (rowIndex === -1) return [];
+                            const key = cols[rowIndex][0];
+
+                            // Read this option's auto_fills (handle depends_on grouping).
+                            let optionEntry;
+                            if (fld.depends_on) {
+                                const group = fld.options[String(parentValue).toLowerCase()];
+                                optionEntry = (group && typeof group === 'object') ? group[key] : undefined;
+                            } else {
+                                optionEntry = fld.options[key];
+                            }
+                            const autofills = (optionEntry && Array.isArray(optionEntry.auto_fills)) ? optionEntry.auto_fills : [];
+
+                            const filled = [];
+                            for (const af of autofills) {
+                                const dest = af.dest_field ?? '';
+                                const overwrite = !!af.overwrite;
+                                if (dest === '' || typeof fields[dest] === 'undefined') continue;
+                                const source = cols[rowIndex][af.source_column];
+                                if (source === undefined) continue;
+                                const destCurrent = (fields[dest].value == null) ? '' : String(fields[dest].value);
+                                if (destCurrent === '' || overwrite) {
+                                    fields[dest].value = source;
+                                    filled.push({
+                                        field: dest,
+                                        value: source
+                                    });
+                                }
+                            }
+                            return filled;
+                        },
+
+
+                        // After AI completes empty fields from an uploaded document,
+                        // persist the profile automatically IF it is already saveable
+                        // (a unique association ID can be formed from address + zip +
+                        // formal name + state). Governing documents such as CC&Rs
+                        // rarely contain a street address or ZIP, so this is often
+                        // deferred until the user completes the remaining fields and
+                        // saves — the review banner guides them to do exactly that.
+                        persistProfileIfReady() {
+                            if (!this.aiCompletedFields || this.aiCompletedFields.length === 0) return;
+                            // Author mode uses named test profiles (with prompts); skip.
+                            if (typeof isAuthorMode === 'function' && isAuthorMode()) return;
+                            const id = (typeof create_assn_ID === 'function') ? create_assn_ID() : '';
+                            if (!id || id.length < 14) return; // Not enough info yet to form a unique ID.
+                            if (typeof saveJsonProfile === 'function') saveJsonProfile(fields);
+                        }
+                    },
+
                     data: {
                         formsdata: formsdata, // Make forms data available to Vue instance
                         fields: fields, // Make fields available to Vue instance
+                        // Fields completed from an AI analysis of uploaded governing
+                        // documents (drives the review banner), plus AI-fill config.
+                        aiCompletedFields: [],
+                        governingMinConfidence: Number(window.HOA_CONFIG?.governingSuggestions?.min_confidence ?? 0.5),
+                        governingBannerMessage: (window.HOA_CONFIG?.governingSuggestions?.banner_message) || 'Some fields below may have been completed from an AI analysis of your uploaded documents. AI can make mistakes so please review each completed field and make corrections as needed. Then proceed to complete the remaining fields. You may click the "Save Profile" button at any time to save your entries.',
                         default_label_width: "",
                         lastSaved: null, // Record time of profile save
                         lastSavedDate: null,
@@ -11744,7 +12266,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             if (errorDiv) errorDiv.innerHTML = '';
 
             //assn_ID = create_assn_ID() ?? ""; // Get unique associaton id
-            assn_ID = create_assn_ID(); // Get unique associaton id
+            // create_assn_ID() returns undefined when required fields are not yet
+            // filled; coalesce to "" so the length check below is safe and the
+            // missing-fields alert (else branch) is reached instead of throwing.
+            assn_ID = create_assn_ID() ?? ""; // Get unique associaton id
             console.log('saveUserProfile: Generated assn_ID:', assn_ID);
 
             if (assn_ID.length >= 14) { // Require at least this many characters for unique identifier
@@ -11815,6 +12340,54 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 console.log('  zip:', fields.zip?.value || 'undefined');
                 console.log('  address1:', fields.address1?.value || 'undefined');
                 console.log('  formal_name:', fields.formal_name?.value || 'undefined');
+
+                // Identify exactly which required fields are still missing so the
+                // alert can guide the user. These are the inputs create_assn_ID()
+                // needs to form the unique association identifier.
+                const requiredForSave = [{
+                        name: 'formal_name',
+                        label: 'Formal name',
+                        minLen: 6
+                    },
+                    {
+                        name: 'address1',
+                        label: 'Street address',
+                        minLen: 3
+                    },
+                    {
+                        name: 'state',
+                        label: 'State',
+                        minLen: 3
+                    },
+                    {
+                        name: 'zip',
+                        label: 'ZIP/postal code',
+                        minLen: 5
+                    }
+                ];
+                const missing = requiredForSave.filter(f => {
+                    const v = fields[f.name]?.value ?? '';
+                    return String(v).trim().length < f.minLen;
+                }).map(f => f.label);
+
+                const missingList = missing.length ?
+                    '<ul style="margin: 8px 0 0 18px; padding: 0;">' +
+                    missing.map(l => '<li>' + l + '</li>').join('') + '</ul>' :
+                    '';
+
+                const alertMessage =
+                    'Before your profile can be saved, please provide the association\u2019s name and physical address. ' +
+                    'These are used to create a unique identifier for your association.' +
+                    (missingList ? '<p style="margin: 10px 0 0 0;">Still needed:</p>' + missingList : '');
+
+                if (typeof showAlert === 'function') {
+                    showAlert({
+                        message: alertMessage,
+                        title: 'Profile not yet saved',
+                        type: 'warning'
+                    });
+                }
+
                 const errorDiv = document.getElementById('errMsgID_btn_save_profile');
                 if (errorDiv) errorDiv.innerHTML = msg;
             }

@@ -11,6 +11,12 @@ include_once("../config.php"); // Include globals;
 // Include package & publish utilities
 include_once(__DIR__ . "/package_publish.php");
 
+// AI client autoload (optional at runtime; extraction falls back gracefully if unavailable)
+$aiAutoloadPath = __DIR__ . '/../../vendor/autoload.php';
+if (file_exists($aiAutoloadPath)) {
+    require_once $aiAutoloadPath;
+}
+
 // Handle GET requests for file serving (e.g., images)
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $action = $_GET['action'] ?? '';
@@ -418,11 +424,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 exit;
             }
         }
-        // Ensure target directory exists (it should, if navigated correctly)
+        // Ensure target directory exists; create for first-time profile document uploads.
         if (!is_dir($targetDirectoryFullPath)) {
-            http_response_code(404);
-            echo json_encode(['error' => 'Target directory not found.']);
-            exit;
+            if (!mkdir($targetDirectoryFullPath, 0777, true)) {
+                http_response_code(404);
+                echo json_encode(['error' => 'Target directory not found and could not be created.']);
+                exit;
+            }
         }
         // Sanitize filename (important!)
         $fileName = basename($file['name']);
@@ -440,8 +448,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             echo json_encode(['error' => 'File size exceeds the maximum limit of ' . $max_file_size_mb . 'mb.']);
             exit;
         }
-        $allowedMimeTypes = ['text/plain', 'text/markdown', 'image/jpeg', 'image/jpg', 'image/gif', 'image/png', 'image/apng', 'image/svg', 'image/tif', 'image/tiff', 'image/ico', 'image/webp'];
-        $allowedTextExtensions = ['txt', 'md', 'rmd', 'markdown']; // Add extensions you consider plain text
+        $allowedMimeTypes = [
+            'text/plain',
+            'text/markdown',
+            'image/jpeg',
+            'image/jpg',
+            'image/gif',
+            'image/png',
+            'image/apng',
+            'image/svg',
+            'image/tif',
+            'image/tiff',
+            'image/ico',
+            'image/webp',
+            'application/pdf',
+            'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'application/rtf',
+            'text/rtf',
+            'application/msword'
+        ];
+        $allowedTextExtensions = ['txt', 'md', 'rmd', 'markdown', 'pdf', 'docx', 'rtf', 'doc']; // Allow governing-doc formats too
 
         $fileExtension = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
         $isAllowedType = false;
@@ -461,7 +487,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$isAllowedType) {
             http_response_code(415); // Unsupported Media Type
             error_log("Unsupported file type. Reported by browser: " . $file['type'] . ", Filename: " . $fileName . ", Extension: " . $fileExtension); // Log details
-            echo json_encode(['error' => 'Unsupported file type. Must be a plain text (e.g., .txt, .md, .rmd) or image file.']);
+            echo json_encode(['error' => 'Unsupported file type. Must be text/image or governing document (.pdf, .docx, .rtf, .txt).']);
             exit;
         }
 
@@ -472,6 +498,67 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             http_response_code(500);
             echo json_encode(['error' => 'Failed to move uploaded file. Check permissions.']);
         }
+        exit;
+    } elseif ($action === 'processGoverningDocument') {
+        header('Content-Type: application/json');
+
+        $relativeDocPath = validatePath($pathFile ?? '');
+        if (empty($relativeDocPath)) {
+            http_response_code(400);
+            echo json_encode(['error' => 'Missing governing document path.']);
+            exit;
+        }
+
+        $fullDocPath = $rel_pages_base_dir . $relativeDocPath;
+        $realDocPath = realpath($fullDocPath);
+        $realBasePath = realpath($rel_pages_base_dir);
+
+        if (!$realDocPath || !$realBasePath || strpos($realDocPath, $realBasePath) !== 0 || !is_file($realDocPath)) {
+            http_response_code(404);
+            echo json_encode(['error' => 'Governing document not found.']);
+            exit;
+        }
+
+        $extractResult = extractGoverningDocumentText($realDocPath);
+        $chunks = chunkTextForGoverningDocs($extractResult['text']);
+
+        // AI-only extraction: the procedural/regex extractor was retired because
+        // it matched surface patterns (e.g., any "<number> units" line) rather
+        // than meaning, producing unreliable values. AI reads the document text
+        // and omits unknowns. Results are canonicalized/auto-filled against
+        // formfields.json so values align with the profile form's options.
+        $aiSuggestions = buildGoverningDocSuggestionsWithAI($extractResult['text'], basename($realDocPath));
+        $suggestions = enrichSuggestionsFromFormfields($aiSuggestions);
+
+        $minConfidence = (float)($governing_suggestions_config['min_confidence'] ?? 0.5);
+
+        $analysisPayload = [
+            'source_file' => basename($realDocPath),
+            'source_relative_path' => $relativeDocPath,
+            'processed_at' => date('c'),
+            'mime_type' => mime_content_type($realDocPath) ?: 'unknown',
+            'bytes' => filesize($realDocPath) ?: 0,
+            'extractor' => $extractResult['extractor'],
+            'warnings' => $extractResult['warnings'],
+            'characters' => strlen($extractResult['text']),
+            'min_confidence' => $minConfidence,
+            'chunks' => $chunks,
+            'suggestions' => $suggestions
+        ];
+
+        $analysisFile = dirname($realDocPath) . '/' . pathinfo($realDocPath, PATHINFO_FILENAME) . '.analysis.json';
+        file_put_contents($analysisFile, json_encode($analysisPayload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+
+        echo json_encode([
+            'success' => true,
+            'source_file' => basename($realDocPath),
+            'characters' => $analysisPayload['characters'],
+            'extractor' => $extractResult['extractor'],
+            'warnings' => $extractResult['warnings'],
+            'min_confidence' => $minConfidence,
+            'suggestions' => $suggestions,
+            'analysis_file' => basename($analysisFile)
+        ]);
         exit;
     } elseif ($action === 'moveFile') {
         $sourcePathRelative =  $pathFile;
@@ -2429,6 +2516,890 @@ function getCurrentAuthorID()
 
     $author_id = $_SESSION['author_id'];
     return $author_id;
+}
+
+/**
+ * Extract normalized text from an uploaded governing document.
+ * Supports txt/rtf/docx/pdf with best-effort extraction.
+ */
+function extractGoverningDocumentText(string $fullPath): array
+{
+    $ext = strtolower(pathinfo($fullPath, PATHINFO_EXTENSION));
+    $warnings = [];
+    $extractor = 'plain';
+    $text = '';
+
+    if ($ext === 'txt' || $ext === 'md' || $ext === 'markdown') {
+        $extractor = 'text';
+        $text = (string)file_get_contents($fullPath);
+    } elseif ($ext === 'rtf') {
+        $extractor = 'rtf';
+        $raw = (string)file_get_contents($fullPath);
+        $raw = preg_replace('/\\\\par[d]?\b/i', "\n", $raw);
+        $raw = preg_replace('/\\\\[a-z]+-?\d*\s?/i', ' ', $raw);
+        $raw = str_replace(['{', '}'], ' ', $raw);
+        $text = html_entity_decode(strip_tags($raw));
+    } elseif ($ext === 'docx') {
+        $extractor = 'docx';
+        if (class_exists('ZipArchive')) {
+            $zip = new ZipArchive();
+            if ($zip->open($fullPath) === true) {
+                $xml = $zip->getFromName('word/document.xml');
+                $zip->close();
+                if ($xml !== false) {
+                    $xml = str_replace('</w:p>', "\n", $xml);
+                    $text = html_entity_decode(strip_tags($xml));
+                } else {
+                    $warnings[] = 'DOCX parsed but word/document.xml not found.';
+                }
+            } else {
+                $warnings[] = 'DOCX extraction failed to open archive.';
+            }
+        } else {
+            $warnings[] = 'DOCX extraction unavailable: ZipArchive not enabled.';
+        }
+    } elseif ($ext === 'pdf') {
+        $extractor = 'pdf';
+        $pdftotext = trim((string)shell_exec('command -v pdftotext 2>/dev/null'));
+        if ($pdftotext !== '') {
+            $tmpOut = tempnam(sys_get_temp_dir(), 'govpdf_');
+            $cmd = escapeshellcmd($pdftotext) . ' -layout ' . escapeshellarg($fullPath) . ' ' . escapeshellarg($tmpOut);
+            shell_exec($cmd . ' 2>/dev/null');
+            $text = (string)@file_get_contents($tmpOut);
+            @unlink($tmpOut);
+        } else {
+            $gsBin = trim((string)shell_exec('command -v gs 2>/dev/null'));
+            if ($gsBin !== '') {
+                $tmpOut = tempnam(sys_get_temp_dir(), 'govpdf_');
+                $cmd = escapeshellcmd($gsBin) . ' -q -dBATCH -dNOPAUSE -sDEVICE=txtwrite -sOutputFile=' . escapeshellarg($tmpOut) . ' ' . escapeshellarg($fullPath);
+                shell_exec($cmd . ' 2>/dev/null');
+                $text = (string)@file_get_contents($tmpOut);
+                @unlink($tmpOut);
+                if (trim($text) === '') {
+                    $warnings[] = 'PDF extraction via Ghostscript produced no text.';
+                }
+            } else {
+                $warnings[] = 'PDF extraction unavailable: pdftotext and Ghostscript not installed.';
+            }
+        }
+    } else {
+        $warnings[] = 'Unsupported extraction format: ' . $ext;
+    }
+
+    $text = preg_replace('/\r\n|\r/', "\n", (string)$text);
+    $text = preg_replace('/[ \t]+/', ' ', $text);
+    $text = preg_replace('/\n{3,}/', "\n\n", $text);
+    $text = trim((string)$text);
+
+    return [
+        'text' => $text,
+        'extractor' => $extractor,
+        'warnings' => $warnings
+    ];
+}
+
+/**
+ * Split extracted text into manageable chunks for downstream AI processing.
+ */
+function chunkTextForGoverningDocs(string $text, int $chunkSize = 1500, int $maxChunks = 40): array
+{
+    if ($text === '') {
+        return [];
+    }
+
+    $chunks = [];
+    $offset = 0;
+    $length = strlen($text);
+    $index = 0;
+
+    while ($offset < $length && $index < $maxChunks) {
+        $slice = substr($text, $offset, $chunkSize);
+        if ($slice === false || $slice === '') {
+            break;
+        }
+
+        $chunks[] = [
+            'chunk_id' => $index + 1,
+            'start_offset' => $offset,
+            'end_offset' => $offset + strlen($slice),
+            'text' => trim($slice)
+        ];
+
+        $offset += strlen($slice);
+        $index++;
+    }
+
+    return $chunks;
+}
+
+/**
+ * Canonical list of profile fields the governing-document extractors may populate.
+ * Shared by the AI extractor and the formfields enrichment pass.
+ */
+function governingExtractionAllowedFields(): array
+{
+    return [
+        'docs_name',
+        'docs_abbrev',
+        'num_directors',
+        'yrs_dir_term',
+        'month_annual_meeting',
+        'month_fiscal_start',
+        'yr_built',
+        'yr_assn',
+        'has_seal',
+        'arc_name',
+        'arc_abbrev',
+        'arc_article',
+        'num_homes',
+        'assn_type',
+        'dwelling_type',
+        'formal_name',
+        'assn_name',
+        'address1',
+        'city',
+        'state_abbr',
+        'zip',
+        'country',
+        'incorporated'
+    ];
+}
+
+/**
+ * Normalize a string for tolerant comparison (lowercase, alphanumeric only).
+ */
+function normalizeForMatch(string $value): string
+{
+    return preg_replace('/[^a-z0-9]+/', '', strtolower(trim($value)));
+}
+
+/**
+ * Enrich extracted suggestions using structured knowledge in formfields.json.
+ *
+ * Two deterministic passes that benefit BOTH the regex and AI extractors:
+ *   1. Canonicalization: when an extracted value genuinely matches one of a
+ *      field's common option values, snap it to that exact option key (e.g.,
+ *      "Condominium" -> "Condominium Development") so it aligns with the form's
+ *      dropdown when applied. Options are treated as common values, NOT a closed
+ *      allow-list: values that do not clearly match an option are left exactly
+ *      as extracted (the document's actual value wins).
+ *   2. Related-field auto-fill: when a field's selected option declares
+ *      auto_fills in formfields.json, derive the related field values (e.g.,
+ *      assn_type "Condominium Development" implies dwelling_type "unit",
+ *      docs_name "Declaration of Condominium", docs_abbrev "Declaration").
+ *      Derived values are only added when the related field is not already
+ *      present (respecting the form's overwrite:false intent).
+ *
+ * The 'setup' section is ignored. Unknown/unmatched values are left untouched.
+ *
+ * @param array $suggestions Merged suggestion rows.
+ * @return array Suggestions with canonicalized values plus any derived rows.
+ */
+function enrichSuggestionsFromFormfields(array $suggestions): array
+{
+    $formFieldsPath = __DIR__ . '/../formfields.json';
+    if (!is_file($formFieldsPath)) {
+        return $suggestions;
+    }
+    $json = json_decode((string)file_get_contents($formFieldsPath), true);
+    if (!is_array($json)) {
+        return $suggestions;
+    }
+
+    $allowed = array_flip(governingExtractionAllowedFields());
+    $metaKeys = ['_select_column', '_record_column', 'option_labels', 'depends_on'];
+    // Trailing words that may be omitted in source text but appear in the option key.
+    $fillerSuffixes = ['development', 'association'];
+
+    $optionKeysByField = []; // field => [canonical option key, ...]
+    $autoFillRules = [];     // field => [normalizedOptionKey => [[dest_field, value], ...]]
+
+    foreach ($json as $sectionKey => $section) {
+        if ($sectionKey === 'setup' || !is_array($section)) {
+            continue;
+        }
+        foreach ($section as $fieldKey => $def) {
+            if (!is_array($def) || !isset($allowed[$fieldKey])) {
+                continue;
+            }
+            if (!isset($def['options']) || !is_array($def['options'])) {
+                continue;
+            }
+            // Skip parent-grouped fields (e.g., state_abbr depends_on country):
+            // their options are nested by parent value, not a flat value list,
+            // so flat canonicalization/auto-fill would mishandle them.
+            if (isset($def['depends_on'])) {
+                continue;
+            }
+            $opts = $def['options'];
+
+            // List-style options: simple value examples, no auto_fills.
+            if (array_is_list($opts)) {
+                foreach ($opts as $o) {
+                    if (is_string($o) && $o !== '') {
+                        $optionKeysByField[$fieldKey][] = $o;
+                    }
+                }
+                continue;
+            }
+
+            // Object-style options: keys are canonical values; may carry auto_fills.
+            $labels = (isset($opts['option_labels']) && is_array($opts['option_labels']))
+                ? array_values($opts['option_labels'])
+                : [];
+            foreach ($opts as $optKey => $optVal) {
+                if (in_array($optKey, $metaKeys, true) || !is_string($optKey) || $optKey === '') {
+                    continue;
+                }
+                $optionKeysByField[$fieldKey][] = $optKey;
+
+                if (is_array($optVal) && isset($optVal['auto_fills']) && is_array($optVal['auto_fills'])) {
+                    $rules = [];
+                    foreach ($optVal['auto_fills'] as $af) {
+                        $dest = $af['dest_field'] ?? null;
+                        $srcCol = $af['source_column'] ?? null;
+                        if (!is_string($dest) || $dest === $fieldKey || !isset($allowed[$dest])) {
+                            continue;
+                        }
+                        // source_column is 1-based against option_labels.
+                        $idx = is_numeric($srcCol) ? ((int)$srcCol - 1) : -1;
+                        if ($idx < 0 || !isset($labels[$idx]) || !is_string($labels[$idx]) || $labels[$idx] === '') {
+                            continue;
+                        }
+                        $rules[] = [$dest, (string)$labels[$idx]];
+                    }
+                    if (!empty($rules)) {
+                        $autoFillRules[$fieldKey][normalizeForMatch($optKey)] = $rules;
+                    }
+                }
+            }
+        }
+    }
+
+    // Pass 1: canonicalize values to known option keys.
+    foreach ($suggestions as &$s) {
+        $field = (string)($s['field'] ?? '');
+        if ($field === '' || empty($optionKeysByField[$field])) {
+            continue;
+        }
+        $val = $s['value'] ?? null;
+        if (!is_string($val) || $val === '') {
+            continue;
+        }
+        $nVal = normalizeForMatch($val);
+        if ($nVal === '') {
+            continue;
+        }
+
+        $canonical = null;
+        foreach ($optionKeysByField[$field] as $key) {
+            if (normalizeForMatch($key) === $nVal) {
+                $canonical = $key;
+                break;
+            }
+        }
+        if ($canonical === null) {
+            // Tolerant match: option key with a trailing filler word removed.
+            foreach ($optionKeysByField[$field] as $key) {
+                $nKey = normalizeForMatch($key);
+                foreach ($fillerSuffixes as $suf) {
+                    $nSuf = normalizeForMatch($suf);
+                    if ($nSuf !== '' && str_ends_with($nKey, $nSuf)) {
+                        $core = substr($nKey, 0, -strlen($nSuf));
+                        if ($core !== '' && $core === $nVal) {
+                            $canonical = $key;
+                            break 2;
+                        }
+                    }
+                }
+            }
+        }
+        if ($canonical !== null && $canonical !== $val) {
+            $s['canonicalized_from'] = $val;
+            $s['value'] = $canonical;
+            $reason = trim((string)($s['reason'] ?? ''));
+            $s['reason'] = trim($reason . ' (normalized to profile option "' . $canonical . '")');
+        }
+    }
+    unset($s);
+
+    // Index present fields (post-canonicalization) to respect overwrite:false.
+    $presentFields = [];
+    foreach ($suggestions as $s) {
+        $f = (string)($s['field'] ?? '');
+        if ($f !== '') {
+            $presentFields[$f] = true;
+        }
+    }
+
+    // Pass 2: derive related fields from auto_fills.
+    $additions = [];
+    foreach ($suggestions as $s) {
+        $field = (string)($s['field'] ?? '');
+        $val = $s['value'] ?? null;
+        if ($field === '' || !is_string($val) || $val === '') {
+            continue;
+        }
+        $nVal = normalizeForMatch($val);
+        if (!isset($autoFillRules[$field][$nVal])) {
+            continue;
+        }
+        $srcConf = (float)($s['confidence'] ?? 0);
+        $derivedConf = max(0.5, round($srcConf - 0.05, 2));
+        foreach ($autoFillRules[$field][$nVal] as [$dest, $destVal]) {
+            if (isset($presentFields[$dest])) {
+                continue;
+            }
+            $presentFields[$dest] = true;
+            $additions[] = [
+                'field' => $dest,
+                'value' => $destVal,
+                'confidence' => $derivedConf,
+                'tier' => ($derivedConf >= 0.8 ? 'green' : 'yellow'),
+                'source_file' => $s['source_file'] ?? '',
+                'reason' => 'Derived from ' . $field . ' = "' . $val . '" via association profile field relationships.',
+                'extraction_source' => 'formfields_autofill'
+            ];
+        }
+    }
+
+    return array_merge($suggestions, $additions);
+}
+
+/**
+ * Strip template expressions ({...}, including simple nesting) from help text
+ * so AI prompts receive clean, readable field descriptions.
+ */
+function stripTemplateExpressions(string $text): string
+{
+    $result = '';
+    $depth = 0;
+    $len = strlen($text);
+    for ($i = 0; $i < $len; $i++) {
+        $ch = $text[$i];
+        if ($ch === '{') {
+            $depth++;
+            continue;
+        }
+        if ($ch === '}') {
+            if ($depth > 0) {
+                $depth--;
+            }
+            continue;
+        }
+        if ($depth === 0) {
+            $result .= $ch;
+        }
+    }
+    return trim(preg_replace('/\s+/', ' ', $result));
+}
+
+/**
+ * Build per-field guidance for AI extraction from formfields.json.
+ * Uses each field's hlpMsg (authoritative description), options (treated as
+ * common/typical values, NOT a closed allow-list), and auto_fills (related
+ * fields). The 'setup' section is ignored.
+ *
+ * @param array $allowedFields Field keys the AI is permitted to populate.
+ * @return string Newline-delimited guidance, ordered to match $allowedFields.
+ */
+function loadGoverningFieldGuidance(array $allowedFields): string
+{
+    $formFieldsPath = __DIR__ . '/../formfields.json';
+    if (!is_file($formFieldsPath)) {
+        return '';
+    }
+
+    $json = json_decode((string)file_get_contents($formFieldsPath), true);
+    if (!is_array($json)) {
+        return '';
+    }
+
+    $metaKeys = ['_select_column', '_record_column', 'option_labels', 'depends_on'];
+    $allowedLookup = array_flip($allowedFields);
+    $guidanceByField = [];
+
+    foreach ($json as $sectionKey => $section) {
+        if ($sectionKey === 'setup' || !is_array($section)) {
+            continue;
+        }
+
+        foreach ($section as $fieldKey => $fieldDef) {
+            if (!is_array($fieldDef) || !isset($allowedLookup[$fieldKey]) || isset($guidanceByField[$fieldKey])) {
+                continue;
+            }
+
+            // Description: prefer hlpMsg (stripped of template expressions).
+            $desc = '';
+            if (!empty($fieldDef['hlpMsg']) && is_string($fieldDef['hlpMsg'])) {
+                $desc = stripTemplateExpressions($fieldDef['hlpMsg']);
+            } elseif (!empty($fieldDef['placeholder']) && is_string($fieldDef['placeholder'])) {
+                $desc = (string)$fieldDef['placeholder'];
+            } elseif (!empty($fieldDef['label']) && is_string($fieldDef['label'])) {
+                $desc = (string)$fieldDef['label'];
+            }
+            $desc = trim(preg_replace('/\s+/', ' ', $desc));
+            if (mb_strlen($desc) > 320) {
+                $desc = mb_substr($desc, 0, 317) . '...';
+            }
+
+            // Common value examples + related fields from options/auto_fills.
+            // NOTE: options are treated as typical/common values, not a closed
+            // allow-list. hlpMsg (the description above) is the authoritative
+            // guidance; the document's actual value is preferred when it differs.
+            // Skip parent-grouped fields (depends_on) whose options are nested
+            // by parent value rather than a flat list (e.g., state_abbr).
+            $examples = [];
+            $related = [];
+            if (isset($fieldDef['options']) && is_array($fieldDef['options']) && !isset($fieldDef['depends_on'])) {
+                $opts = $fieldDef['options'];
+                if (array_is_list($opts)) {
+                    foreach ($opts as $o) {
+                        if (is_string($o) && $o !== '') {
+                            $examples[] = $o;
+                        }
+                    }
+                } else {
+                    foreach ($opts as $optKey => $optVal) {
+                        if (in_array($optKey, $metaKeys, true) || !is_string($optKey) || $optKey === '') {
+                            continue;
+                        }
+                        $examples[] = $optKey;
+                        if (is_array($optVal) && isset($optVal['auto_fills']) && is_array($optVal['auto_fills'])) {
+                            foreach ($optVal['auto_fills'] as $af) {
+                                $dest = $af['dest_field'] ?? null;
+                                if (is_string($dest) && $dest !== $fieldKey && isset($allowedLookup[$dest])) {
+                                    $related[$dest] = true;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if (count($examples) > 12) {
+                $examples = array_slice($examples, 0, 12);
+            }
+
+            $line = '- ' . $fieldKey;
+            if ($desc !== '') {
+                $line .= ': ' . $desc;
+            }
+            if (!empty($examples)) {
+                $line .= ' (common values: ' . implode('; ', $examples) . ')';
+            }
+            if (!empty($related)) {
+                $line .= ' (related fields: ' . implode(', ', array_keys($related)) . ')';
+            }
+            $guidanceByField[$fieldKey] = $line;
+        }
+    }
+
+    if (empty($guidanceByField)) {
+        return '';
+    }
+
+    // Preserve allowedFields ordering.
+    $lines = [];
+    foreach ($allowedFields as $f) {
+        if (isset($guidanceByField[$f])) {
+            $lines[] = $guidanceByField[$f];
+        }
+    }
+
+    return implode("\n", $lines);
+}
+
+/**
+ * Deterministic fallback rules for fields that are known to be brittle in raw
+ * extraction. These rules run AFTER AI extraction and only fill fields the AI
+ * omitted, so AI remains primary while this section improves coverage.
+ *
+ * Current rules:
+ * - incorporated: if corporation/incorporation cues appear near the
+ *   association name (or the word "association" when a name is unavailable),
+ *   set incorporated=true.
+ * - arc_name: detect canonical architectural committee names when explicitly
+ *   stated in the document (Architectural Control Committee / Architectural
+ *   Review Committee / Architectural Committee).
+ * - arc_article: if ARTICLE/SECTION <id> appears near ARCHITECTURAL
+ *   COMMITTEE/ARCHITECTURAL REVIEW/ARCHITECTURAL CONTROL, return
+ *   "Article <id>" or "Section <id>".
+ *
+ * @param string $text Governing document extracted text.
+ * @param string $sourceFile Source filename for suggestion metadata.
+ * @param array $existingFields Set-like map of fields already extracted.
+ * @return array Fallback suggestion rows in the same shape as AI rows.
+ */
+function buildProblematicFieldFallbackSuggestions(string $text, string $sourceFile, array $existingFields, array $existingValues = []): array
+{
+    $fallback = [];
+
+    if (!isset($existingFields['incorporated'])) {
+        $incFound = false;
+        $formalName = '';
+        if (isset($existingValues['formal_name']) && is_string($existingValues['formal_name'])) {
+            $formalName = trim((string)$existingValues['formal_name']);
+        }
+        $informalName = '';
+        if ($formalName === '' && isset($existingValues['assn_name']) && is_string($existingValues['assn_name'])) {
+            $informalName = trim((string)$existingValues['assn_name']);
+        }
+
+        if ($formalName !== '') {
+            $nameRx = preg_quote($formalName, '/');
+            $incFound =
+                preg_match('/' . $nameRx . '[\s,]{0,50}\b(?:inc\.?|incorporated|corporation)\b/i', $text) ||
+                preg_match('/\b(?:inc\.?|incorporated|corporation)\b[\s,]{0,50}' . $nameRx . '/i', $text);
+        } elseif ($informalName !== '') {
+            $nameRx = preg_quote($informalName, '/');
+            $incFound =
+                preg_match('/' . $nameRx . '[\s,]{0,50}\b(?:inc\.?|incorporated|corporation)\b/i', $text) ||
+                preg_match('/\b(?:inc\.?|incorporated|corporation)\b[\s,]{0,50}' . $nameRx . '/i', $text);
+        }
+
+        if (!$incFound) {
+            // Fallback when no association name was extracted: look for
+            // incorporation cues near the association noun itself.
+            $incFound =
+                preg_match('/\bassociation\b[\s,]{0,50}\b(?:inc\.?|incorporated|corporation)\b/i', $text) ||
+                preg_match('/\b(?:inc\.?|incorporated|corporation)\b[\s,]{0,50}\bassociation\b/i', $text);
+        }
+
+        if ($incFound) {
+            $fallback[] = [
+                'field' => 'incorporated',
+                'value' => true,
+                'confidence' => 0.78,
+                'tier' => 'yellow',
+                'source_file' => $sourceFile,
+                'reason' => 'Deterministic fallback matched incorporation terms (corporation/inc./incorporated) near association naming.',
+                'extraction_source' => 'fallback_rule'
+            ];
+            $existingFields['incorporated'] = true;
+        }
+    }
+
+    if (!isset($existingFields['arc_name'])) {
+        $arcName = null;
+        if (preg_match('/\barchitectural\s+control\s+committee\b/i', $text)) {
+            $arcName = 'Architectural Control Committee';
+        } elseif (preg_match('/\barchitectural\s+review\s+committee\b/i', $text)) {
+            $arcName = 'Architectural Review Committee';
+        } elseif (preg_match('/\barchitectural\s+committee\b/i', $text)) {
+            $arcName = 'Architectural Committee';
+        }
+
+        if ($arcName !== null) {
+            $fallback[] = [
+                'field' => 'arc_name',
+                'value' => $arcName,
+                'confidence' => 0.8,
+                'tier' => 'green',
+                'source_file' => $sourceFile,
+                'reason' => 'Deterministic fallback matched explicit architectural committee naming in governing text.',
+                'extraction_source' => 'fallback_rule'
+            ];
+            $existingFields['arc_name'] = true;
+        }
+    }
+
+    if (!isset($existingFields['arc_article'])) {
+        $match = [];
+        $found =
+            preg_match('/\b(article|section)\s+([0-9]{1,2}|[ivxlcdm]{1,8})\b[\s\S]{0,260}\barchitectural\s+(?:committee|review|control)\b/i', $text, $match) ||
+            preg_match('/\barchitectural\s+(?:committee|review|control)\b[\s\S]{0,260}\b(article|section)\s+([0-9]{1,2}|[ivxlcdm]{1,8})\b/i', $text, $match);
+
+        if ($found) {
+            $type = ucfirst(strtolower((string)$match[1]));
+            $rawId = trim((string)$match[2]);
+            $id = ctype_digit($rawId) ? $rawId : strtoupper($rawId);
+
+            $fallback[] = [
+                'field' => 'arc_article',
+                'value' => $type . ' ' . $id,
+                'confidence' => 0.74,
+                'tier' => 'yellow',
+                'source_file' => $sourceFile,
+                'reason' => 'Deterministic fallback matched ARTICLE/SECTION heading near architectural committee/review/control language.',
+                'extraction_source' => 'fallback_rule'
+            ];
+        }
+    }
+
+    return $fallback;
+}
+
+/**
+ * AI-assisted extraction pass for governing document suggestions.
+ * Returns normalized suggestion rows compatible with frontend handling.
+ */
+function buildGoverningDocSuggestionsWithAI(string $text, string $sourceFile): array
+{
+    global $anthropic_api_key, $ai_model, $ai_model_strategy, $anthropic_api_base, $anthropic_timeout_secs;
+
+    if (trim($text) === '') {
+        return [];
+    }
+
+    if (!class_exists('HOAKit\\AI\\AnthropicClient')) {
+        return [];
+    }
+
+    if (empty($anthropic_api_key) || empty($ai_model)) {
+        return [];
+    }
+
+    $allowedFields = governingExtractionAllowedFields();
+
+    $systemLines = [
+        'You extract HOA profile values from governing documents.',
+        'Return ONLY JSON in this exact shape:',
+        '{"suggestions":[{"field":"...","value":"...","confidence":0.0,"reason":"..."}]}',
+        'Use only these field keys: ' . implode(', ', $allowedFields) . '.',
+        'Confidence must be between 0 and 1.',
+        'If unknown, omit the field instead of guessing.',
+        'For month fields, return full month name (January..December).',
+        'For has_seal, return true or false as JSON boolean.',
+        'For incorporated, return true or false as JSON boolean.',
+        'For numeric fields, return plain numeric string values.',
+        'For arc_name, if the document explicitly names ARCHITECTURAL CONTROL COMMITTEE, ARCHITECTURAL REVIEW COMMITTEE, or ARCHITECTURAL COMMITTEE, return that exact canonical name.',
+        'For arc_article, if a heading like ARTICLE/SECTION <id> appears near ARCHITECTURAL COMMITTEE, ARCHITECTURAL REVIEW, or ARCHITECTURAL CONTROL, return Article <id> or Section <id>.'
+    ];
+
+    $fieldGuidance = loadGoverningFieldGuidance($allowedFields);
+    if ($fieldGuidance !== '') {
+        $systemLines[] = '';
+        $systemLines[] = 'Field definitions and guidance follow. The description for each field is your primary, authoritative guidance for what to extract and how to phrase it.';
+        $systemLines[] = 'Any "common values" listed are typical examples only, NOT a closed list of permitted values. If the document clearly indicates a different value, return the document\'s actual value rather than forcing it to match a listed example.';
+        $systemLines[] = '"Related fields" note other fields that commonly share information with this one.';
+        $systemLines[] = $fieldGuidance;
+    }
+
+    $system = implode("\n", $systemLines);
+
+    $textForModel = mb_substr($text, 0, 45000);
+    $user = "Source file: " . $sourceFile . "\n\nExtract profile suggestions from:\n" . $textForModel;
+
+    try {
+        $client = new \HOAKit\AI\AnthropicClient(
+            (string)$anthropic_api_key,
+            (string)$ai_model,
+            (string)$anthropic_api_base,
+            (int)$anthropic_timeout_secs,
+            (string)$ai_model_strategy
+        );
+
+        $result = $client->createMessage(
+            [['role' => 'user', 'content' => $user]],
+            $system,
+            1400,
+            0.1
+        );
+
+        if (empty($result['ok']) || !is_array($result['response'] ?? null)) {
+            return [];
+        }
+
+        $raw = trim((string)($result['response']['content'][0]['text'] ?? ''));
+        if ($raw === '') {
+            return [];
+        }
+
+        $raw = preg_replace('/^```[a-zA-Z0-9_-]*\s*/', '', $raw);
+        $raw = preg_replace('/\s*```\s*$/', '', (string)$raw);
+        $decoded = json_decode((string)$raw, true);
+
+        if (!is_array($decoded) || !is_array($decoded['suggestions'] ?? null)) {
+            return [];
+        }
+
+        $normalized = [];
+        foreach ($decoded['suggestions'] as $s) {
+            $field = trim((string)($s['field'] ?? ''));
+            if ($field === '' || !in_array($field, $allowedFields, true)) {
+                continue;
+            }
+
+            $value = $s['value'] ?? null;
+            if ($value === null || $value === '') {
+                continue;
+            }
+
+            if ($field === 'has_seal' || $field === 'incorporated') {
+                if (is_string($value)) {
+                    $value = in_array(strtolower(trim($value)), ['true', 'yes', '1'], true);
+                } else {
+                    $value = (bool)$value;
+                }
+            }
+
+            $confidence = (float)($s['confidence'] ?? 0);
+            $confidence = max(0.0, min(1.0, $confidence));
+
+            $normalized[] = [
+                'field' => $field,
+                'value' => $value,
+                'confidence' => $confidence,
+                'tier' => ($confidence >= 0.8 ? 'green' : 'yellow'),
+                'source_file' => $sourceFile,
+                'reason' => trim((string)($s['reason'] ?? 'AI extracted from governing text.')),
+                'extraction_source' => 'ai'
+            ];
+        }
+
+        $existingFields = [];
+        $existingValues = [];
+        foreach ($normalized as $row) {
+            $f = (string)($row['field'] ?? '');
+            if ($f !== '') {
+                $existingFields[$f] = true;
+                $existingValues[$f] = $row['value'] ?? null;
+            }
+        }
+
+        $fallback = buildProblematicFieldFallbackSuggestions($text, $sourceFile, $existingFields, $existingValues);
+        foreach ($fallback as $row) {
+            $normalized[] = $row;
+        }
+
+        return $normalized;
+    } catch (Throwable $e) {
+        error_log('buildGoverningDocSuggestionsWithAI failed: ' . $e->getMessage());
+        return [];
+    }
+}
+
+/**
+ * Merge regex and AI suggestions into one primary value per field, with the
+ * losing candidate retained as a reviewable alternative.
+ *
+ * Tie-breaking per field (when regex and AI disagree):
+ *   1. Clear winner: if one source's confidence exceeds the other by at least
+ *      $supersedeDelta, that source becomes the primary.
+ *   2. Near-tie (gap < $supersedeDelta): $nearTiePrefer decides the primary
+ *      ('ai' by default, since AI reads the document text with a citation while
+ *      regex confidences are hand-tuned pattern-reliability priors that are not
+ *      directly comparable). Set to 'regex' to prefer the procedural value.
+ *   3. Equal values: keep the higher-confidence row, drop the duplicate.
+ *
+ * Output ordering: each field's primary is emitted BEFORE its alternative so the
+ * frontend auto-applies the primary on empty fields and surfaces the alternative
+ * for review (gated by the frontend conflict-review thresholds). Alternatives are
+ * tagged with is_alternative=true and alternative_to=<source> for clarity.
+ *
+ * @param array  $regexSuggestions Procedural/regex suggestion rows.
+ * @param array  $aiSuggestions    AI suggestion rows.
+ * @param float  $supersedeDelta   Confidence gap required for a clear winner.
+ * @param string $nearTiePrefer    'ai' or 'regex' — primary source in near-ties.
+ * @return array Ordered, deduped suggestion rows (primary then alternative per field).
+ */
+function mergeGoverningSuggestions(array $regexSuggestions, array $aiSuggestions, float $supersedeDelta = 0.08, string $nearTiePrefer = 'ai'): array
+{
+    // Highest-confidence candidate per field for each source.
+    $bestBySource = static function (array $rows): array {
+        $best = [];
+        foreach ($rows as $s) {
+            $field = (string)($s['field'] ?? '');
+            if ($field === '') {
+                continue;
+            }
+            $conf = (float)($s['confidence'] ?? 0);
+            if (!isset($best[$field]) || $conf > (float)($best[$field]['confidence'] ?? 0)) {
+                $best[$field] = $s;
+            }
+        }
+        return $best;
+    };
+
+    $bestRegex = $bestBySource($regexSuggestions);
+    $bestAi = $bestBySource($aiSuggestions);
+
+    // Preserve a stable field order: regex fields first (in encounter order),
+    // then any AI-only fields.
+    $fieldOrder = [];
+    foreach ($regexSuggestions as $s) {
+        $f = (string)($s['field'] ?? '');
+        if ($f !== '' && !in_array($f, $fieldOrder, true)) {
+            $fieldOrder[] = $f;
+        }
+    }
+    foreach ($aiSuggestions as $s) {
+        $f = (string)($s['field'] ?? '');
+        if ($f !== '' && !in_array($f, $fieldOrder, true)) {
+            $fieldOrder[] = $f;
+        }
+    }
+
+    $preferAi = (strtolower($nearTiePrefer) !== 'regex');
+
+    $tagAlternative = static function (array $row, string $primarySource): array {
+        $row['is_alternative'] = true;
+        $row['alternative_to'] = $primarySource;
+        return $row;
+    };
+
+    $merged = [];
+    foreach ($fieldOrder as $field) {
+        $rx = $bestRegex[$field] ?? null;
+        $ai = $bestAi[$field] ?? null;
+
+        // Only one source present for this field.
+        if ($rx === null) {
+            $merged[] = $ai;
+            continue;
+        }
+        if ($ai === null) {
+            $merged[] = $rx;
+            continue;
+        }
+
+        $rxConf = (float)($rx['confidence'] ?? 0);
+        $aiConf = (float)($ai['confidence'] ?? 0);
+        $rxValue = (string)($rx['value'] ?? '');
+        $aiValue = (string)($ai['value'] ?? '');
+
+        // Same value from both sources: keep the higher-confidence row only.
+        if (normalizeForMatch($rxValue) === normalizeForMatch($aiValue)) {
+            $merged[] = ($aiConf >= $rxConf) ? $ai : $rx;
+            continue;
+        }
+
+        // Values differ: choose a primary, retain the other as an alternative.
+        if ($aiConf >= $rxConf + $supersedeDelta) {
+            $primary = $ai;
+            $alt = $tagAlternative($rx, 'ai');
+        } elseif ($rxConf >= $aiConf + $supersedeDelta) {
+            $primary = $rx;
+            $alt = $tagAlternative($ai, 'regex');
+        } elseif ($preferAi) {
+            // Near-tie: prefer AI (document-grounded) as primary.
+            $primary = $ai;
+            $alt = $tagAlternative($rx, 'ai');
+        } else {
+            $primary = $rx;
+            $alt = $tagAlternative($ai, 'regex');
+        }
+
+        $merged[] = $primary; // Primary first so the frontend auto-applies it.
+        $merged[] = $alt;      // Alternative after, surfaced for review.
+    }
+
+    // Dedupe by field|value (keeps first occurrence, i.e., primary over alternative).
+    $seen = [];
+    $out = [];
+    foreach ($merged as $row) {
+        if (!is_array($row)) {
+            continue;
+        }
+        $key = (string)($row['field'] ?? '') . '|' . (string)($row['value'] ?? '');
+        if ($key === '|' || isset($seen[$key])) {
+            continue;
+        }
+        $seen[$key] = true;
+        $out[] = $row;
+    }
+
+    return $out;
 }
 
 /**
