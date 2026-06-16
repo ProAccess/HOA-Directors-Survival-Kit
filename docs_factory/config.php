@@ -163,7 +163,7 @@ $governing_suggestions_config = [
     'min_confidence' => 0.5,
     // Prominent banner shown above the form once one or more empty fields have
     // been completed from an AI analysis of the user's uploaded documents.
-    'banner_message' => 'Some fields below may have been completed from an AI analysis of your uploaded documents. AI can make mistakes, so please review each completed field and make corrections as needed. Then proceed to complete the remaining fields. You may click the "Save Profile" button at any time to save your entries.',
+    'banner_message' => 'Some fields below may have been completed from an AI analysis of your uploaded documents. AI can make mistakes so please review each completed field and make corrections as needed. Then proceed to complete the remaining fields. You may click the "Save Profile" button at any time to save your entries.',
 ];
 
 $template_hoainfo_simple = "{formal_name}; {assn_type} association with {num_homes} {dwelling_type}s; {num_directors} directors";

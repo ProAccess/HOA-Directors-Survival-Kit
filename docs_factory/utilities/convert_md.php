@@ -226,6 +226,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $needsTemporaryFile = false;
     $temporaryFile = null;
     $originalInputPath = $markdown_path_file;
+    $docxCoverPrependedInSource = false;
+    $docxUseZipCoverPrependOnly = true;
 
     // --- Palette extraction (front matter + companion YAML) for downstream use ---
     $palette = [
@@ -245,6 +247,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'enabled' => null,
         'output_pdf' => null,
         'output_png' => null,
+        'output_jpg' => null,
+        'output_jpeg' => null,
+        'output_path' => null,
         'output_svg' => null,
         'template' => null
     ];
@@ -259,6 +264,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 [
                     'output_pdf' => 'output_pdf',
                     'output_png' => 'output_png',
+                    'output_jpg' => 'output_jpg',
+                    'output_jpeg' => 'output_jpeg',
+                    'output_path' => 'output_path',
                     'output_svg' => 'output_svg',
                     'template' => 'template'
                 ] as $key => $yamlKey
@@ -838,6 +846,121 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             // DOCX via RMarkdown: apply reference palette/template through reference_docx
             if ($format === 'word_document' || $outputFileExtension === 'docx') {
+                // DOCX cover fallback: prepend cover image into markdown before render.
+                // This is more resilient than post-zip XML insertion across Word variants.
+                $docxCoverContent = file_get_contents($rInputPath);
+                $docxCoverTitleBlockFilter = null;
+                if ($docxCoverContent !== false && strpos($docxCoverContent, 'DOCX_COVER_PREPEND') === false) {
+                    $docDir = dirname($originalInputPath);
+                    $coverEnabled = ($coverMeta['enabled'] === null) ? true : $coverMeta['enabled'];
+                    if ($coverEnabled) {
+                        cover_log('DOCX pre-render cover enabled; evaluating candidates from ' . $docDir);
+                        $coverCandidates = [];
+
+                        // Strongest signal: explicit output_path from cover composer.
+                        if (!empty($coverMeta['output_path'])) {
+                            $coverCandidates[] = (string)$coverMeta['output_path'];
+                        }
+
+                        // Prefer concrete local files in this template/document cover folder.
+                        if (!empty($coverMeta['template'])) {
+                            $templateName = basename((string)$coverMeta['template']);
+                            if ($templateName !== '') {
+                                $coverCandidates[] = 'cover/' . $templateName;
+                                $coverCandidates[] = 'cover/' . preg_replace('/\.svg$/i', '.jpg', $templateName);
+                                $coverCandidates[] = 'cover/' . preg_replace('/\.svg$/i', '.jpeg', $templateName);
+                                $coverCandidates[] = 'cover/' . preg_replace('/\.svg$/i', '.png', $templateName);
+                            }
+                        }
+
+                        // DOCX should use raster assets, not SVG.
+                        $coverCandidates[] = $coverMeta['output_jpg'] ?? null;
+                        $coverCandidates[] = $coverMeta['output_jpeg'] ?? null;
+                        $coverCandidates[] = $coverMeta['output_png'] ?? null;
+
+                        // Prefer a concrete file in the local cover/ folder when template name is available.
+                        // If we only have PDF, try sibling raster names first, then rasterize page 1 later.
+                        if (!empty($coverMeta['output_pdf'])) {
+                            $pdfVal = (string)$coverMeta['output_pdf'];
+                            $coverCandidates[] = preg_replace('/\.pdf$/i', '.jpg', $pdfVal);
+                            $coverCandidates[] = preg_replace('/\.pdf$/i', '.jpeg', $pdfVal);
+                            $coverCandidates[] = preg_replace('/\.pdf$/i', '.png', $pdfVal);
+                        }
+
+                        $resolvedCover = null;
+                        $resolvedCoverSource = null;
+                        foreach ($coverCandidates as $candidate) {
+                            if (!$candidate) {
+                                continue;
+                            }
+                            $resolved = resolve_cover_path((string)$candidate, $docDir);
+                            if ($resolved && file_exists($resolved)) {
+                                $resolvedCover = $resolved;
+                                $resolvedCoverSource = (string)$candidate;
+                                break;
+                            }
+                        }
+
+                        if ($resolvedCover && !$docxUseZipCoverPrependOnly) {
+                            cover_log('DOCX pre-render cover resolved: source=' . ($resolvedCoverSource ?: 'unknown') . ' local=' . $resolvedCover);
+                            // Keep paths relative to the source markdown folder when possible.
+                            $coverRel = $resolvedCover;
+                            $docPrefix = rtrim($docDir, '/') . '/';
+                            if (strpos($resolvedCover, $docPrefix) === 0) {
+                                $coverRel = substr($resolvedCover, strlen($docPrefix));
+                            }
+                            $coverRel = str_replace(' ', '%20', $coverRel);
+
+                            $coverBlock = "<!-- DOCX_COVER_PREPEND -->\n\n![](" . $coverRel . "){width=100%}\n\n\\newpage\n\n";
+
+                            if (preg_match('/^---\s*\r?\n[\s\S]*?\r?\n---\s*\r?\n/', $docxCoverContent, $fm)) {
+                                $insPos = strlen($fm[0]);
+                                $docxCoverContent = substr($docxCoverContent, 0, $insPos) . $coverBlock . substr($docxCoverContent, $insPos);
+                            } else {
+                                $docxCoverContent = $coverBlock . $docxCoverContent;
+                            }
+
+                            if (!$needsTemporaryFile) {
+                                $safeBasename = preg_replace('/[ <>()|\\:&;#?*"]/', '_', basename($markdown_path_file));
+                                $docxCoverTemp = dirname($markdown_path_file) . '/' . 'docx_cover_' . $safeBasename;
+                                if (copy($rInputPath, $docxCoverTemp)) {
+                                    $needsTemporaryFile = true;
+                                    $temporaryFile = $docxCoverTemp;
+                                    $rInputPath = $docxCoverTemp;
+                                }
+                            }
+
+                            if (file_put_contents($rInputPath, $docxCoverContent) !== false) {
+                                log_verbose_msg('DOCX cover pre-render prepend applied from: ' . basename($resolvedCover));
+                                cover_log('DOCX pre-render cover block written to ' . $rInputPath);
+                                $docxCoverPrependedInSource = true;
+
+                                // Remove Pandoc's generated title block for DOCX so the cover image
+                                // becomes page 1 instead of being pushed behind the metadata title page.
+                                $docxCoverTitleBlockFilter = tempnam(sys_get_temp_dir(), 'docx_cover_title_');
+                                if ($docxCoverTitleBlockFilter !== false) {
+                                    $docxCoverTitleBlockFilter .= '.lua';
+                                    $docxCoverTitleBlockLua = <<<LUA
+function TitleBlock(el)
+  if FORMAT == 'docx' then
+    return {}
+  end
+end
+LUA;
+                                    if (file_put_contents($docxCoverTitleBlockFilter, $docxCoverTitleBlockLua) === false) {
+                                        $docxCoverTitleBlockFilter = null;
+                                    }
+                                }
+                            }
+                        } elseif ($resolvedCover) {
+                            cover_log('DOCX pre-render cover resolved but deferred to ZIP-level prepend: source=' . ($resolvedCoverSource ?: 'unknown') . ' local=' . $resolvedCover);
+                        } else {
+                            cover_log('DOCX pre-render cover resolution failed; no eligible local file found.');
+                            log_verbose_msg('DOCX cover requested but no cover asset could be resolved for pre-render prepend.');
+                        }
+                    }
+                }
+
                 // Ensure rsvg-convert is discoverable so Pandoc can rasterize SVGs for DOCX
                 $rsvgCandidates = [
                     '/opt/homebrew/bin/rsvg-convert',
@@ -1389,6 +1512,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $docxPandocArgs = $pandocArgs;
                 $docxPandocArgs[] = '--metadata=author=';
                 $docxPandocArgs[] = '--metadata=author-meta=';
+                if (!empty($docxCoverTitleBlockFilter)) {
+                    $docxPandocArgs[] = '--lua-filter=' . $docxCoverTitleBlockFilter;
+                }
                 $pandocArgsList = "c('" . implode("','", array_map("addslashes", $docxPandocArgs)) . "')";
 
                 if ($selectedRef) {
@@ -2238,10 +2364,11 @@ $(document).ready(function() {
 
             // Sanitize DOCX XML to escape bare ampersands that can corrupt Word docs
             if ($outputFileExtension === 'docx') {
-                log_debug_msg('Cover prepend not implemented for DOCX/HTML; skipping cover for this format.');
                 $docxPath = isset($actualOutputPath) ? $actualOutputPath : (dirname($markdown_path_file) . '/' . $actualOutputFileName);
                 $actualOutputPath = $docxPath;
                 if (file_exists($docxPath)) {
+                    $coverEnabled = ($coverMeta['enabled'] === null) ? true : $coverMeta['enabled'];
+                    $docDir = dirname($originalInputPath);
                     $zip = new ZipArchive();
                     if ($zip->open($docxPath) === true) {
                         $xmlParts = ['word/document.xml', 'word/footnotes.xml', 'word/endnotes.xml', 'word/comments.xml'];
@@ -2251,6 +2378,306 @@ $(document).ready(function() {
                                 $sanitized = preg_replace('/&(?![a-zA-Z0-9#]+;)/', '&amp;', $xml);
                                 if ($sanitized !== $xml) {
                                     $zip->addFromString($part, $sanitized);
+                                }
+                            }
+                        }
+
+                        // Un-bold revision date fields in headers.
+                        $headerParts = [];
+                        for ($i = 0; $i < $zip->numFiles; $i++) {
+                            $name = $zip->getNameIndex($i);
+                            if (preg_match('#^word/header\d+\.xml$#', (string)$name)) {
+                                $headerParts[] = $name;
+                            }
+                        }
+                        foreach ($headerParts as $headerPart) {
+                            $headerXml = $zip->getFromName($headerPart);
+                            if ($headerXml === false) continue;
+                            $headerDom = new DOMDocument();
+                            if (!@$headerDom->loadXML($headerXml)) continue;
+                            $hx = new DOMXPath($headerDom);
+                            $hx->registerNamespace('w', 'http://schemas.openxmlformats.org/wordprocessingml/2006/main');
+                            $dateRuns = $hx->query('//w:fldSimple[contains(@w:instr,"DOCPROPERTY") and contains(@w:instr,"date")]//w:r');
+                            if ($dateRuns) {
+                                foreach ($dateRuns as $run) {
+                                    $rPr = $hx->query('w:rPr', $run)->item(0);
+                                    if (!$rPr) {
+                                        $rPr = $headerDom->createElementNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main', 'w:rPr');
+                                        $run->insertBefore($rPr, $run->firstChild);
+                                    }
+                                    $b = $hx->query('w:b', $rPr)->item(0);
+                                    if (!$b) {
+                                        $b = $headerDom->createElementNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main', 'w:b');
+                                        $rPr->appendChild($b);
+                                    }
+                                    $b->setAttributeNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main', 'w:val', 'false');
+                                    $bCs = $hx->query('w:bCs', $rPr)->item(0);
+                                    if (!$bCs) {
+                                        $bCs = $headerDom->createElementNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main', 'w:bCs');
+                                        $rPr->appendChild($bCs);
+                                    }
+                                    $bCs->setAttributeNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main', 'w:val', 'false');
+                                }
+                                $zip->addFromString($headerPart, $headerDom->saveXML());
+                            }
+                        }
+
+                        // Main DOCX structure updates: optional cover prepend and page numbering sections.
+                        $documentXml = $zip->getFromName('word/document.xml');
+                        $relsXml = $zip->getFromName('word/_rels/document.xml.rels');
+                        if ($documentXml !== false && $relsXml !== false) {
+                            $docDom = new DOMDocument();
+                            $relsDom = new DOMDocument();
+                            if (@$docDom->loadXML($documentXml) && @$relsDom->loadXML($relsXml)) {
+                                $wx = new DOMXPath($docDom);
+                                $wx->registerNamespace('w', 'http://schemas.openxmlformats.org/wordprocessingml/2006/main');
+                                $rx = new DOMXPath($relsDom);
+                                $rx->registerNamespace('pr', 'http://schemas.openxmlformats.org/package/2006/relationships');
+
+                                $body = $wx->query('/w:document/w:body')->item(0);
+                                $finalSectPr = $wx->query('/w:document/w:body/w:sectPr')->item(0);
+
+                                if ($body && $finalSectPr) {
+                                    $firstBodyChild = null;
+                                    foreach ($body->childNodes as $child) {
+                                        if ($child->nodeType === XML_ELEMENT_NODE && !($child->localName === 'sectPr' && $child->namespaceURI === 'http://schemas.openxmlformats.org/wordprocessingml/2006/main')) {
+                                            $firstBodyChild = $child;
+                                            break;
+                                        }
+                                    }
+
+                                    $createSectPrParagraph = function (DOMDocument $dom, DOMNode $sectPrNode) {
+                                        $p = $dom->createElementNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main', 'w:p');
+                                        $pPr = $dom->createElementNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main', 'w:pPr');
+                                        $pPr->appendChild($sectPrNode);
+                                        $p->appendChild($pPr);
+                                        return $p;
+                                    };
+
+                                    $setPgNumType = function (DOMDocument $dom, DOMXPath $xpath, DOMElement $sectPr, $start, $fmt = null) {
+                                        $pgNum = $xpath->query('w:pgNumType', $sectPr)->item(0);
+                                        if (!$pgNum) {
+                                            $pgNum = $dom->createElementNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main', 'w:pgNumType');
+                                            $sectPr->appendChild($pgNum);
+                                        }
+                                        $pgNum->setAttributeNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main', 'w:start', (string)$start);
+                                        if ($fmt !== null && $fmt !== '') {
+                                            $pgNum->setAttributeNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main', 'w:fmt', $fmt);
+                                        } else {
+                                            $pgNum->removeAttributeNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main', 'fmt');
+                                            $pgNum->removeAttribute('w:fmt');
+                                        }
+                                    };
+
+                                    $setSectionType = function (DOMDocument $dom, DOMXPath $xpath, DOMElement $sectPr, $typeVal) {
+                                        $typeNode = $xpath->query('w:type', $sectPr)->item(0);
+                                        if (!$typeNode) {
+                                            $typeNode = $dom->createElementNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main', 'w:type');
+                                            $sectPr->insertBefore($typeNode, $sectPr->firstChild);
+                                        }
+                                        $typeNode->setAttributeNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main', 'w:val', $typeVal);
+                                    };
+
+                                    // TOC section: lowercase roman numerals. Content section: restart at arabic 1.
+                                    $tocSectionNode = $wx->query('//w:sdt[w:sdtContent//w:instrText[contains(.,"TOC ")] or w:sdtPr//w:docPartGallery[@w:val="Table of Contents"]]')->item(0);
+                                    if ($tocSectionNode) {
+                                        $tocSectPr = $finalSectPr->cloneNode(true);
+                                        $setSectionType($docDom, $wx, $tocSectPr, 'nextPage');
+                                        $setPgNumType($docDom, $wx, $tocSectPr, 1, 'lowerRoman');
+
+                                        // Replace first page-break paragraph after TOC with a section break paragraph.
+                                        $refNode = $tocSectionNode->nextSibling;
+                                        while ($refNode && $refNode->nodeType !== XML_ELEMENT_NODE) {
+                                            $refNode = $refNode->nextSibling;
+                                        }
+                                        $removedBreak = false;
+                                        if ($refNode && $refNode->nodeType === XML_ELEMENT_NODE && $refNode->localName === 'p') {
+                                            $hasPageBreak = ($wx->query('.//w:br[@w:type="page"]', $refNode)->length > 0);
+                                            if ($hasPageBreak) {
+                                                $nextRef = $refNode->nextSibling;
+                                                $body->removeChild($refNode);
+                                                $refNode = $nextRef;
+                                                while ($refNode && $refNode->nodeType !== XML_ELEMENT_NODE) {
+                                                    $refNode = $refNode->nextSibling;
+                                                }
+                                                $removedBreak = true;
+                                            }
+                                        }
+                                        $sectBreakP = $createSectPrParagraph($docDom, $tocSectPr);
+                                        if ($refNode) {
+                                            $body->insertBefore($sectBreakP, $refNode);
+                                        } else {
+                                            $body->insertBefore($sectBreakP, $finalSectPr);
+                                        }
+
+                                        $setPgNumType($docDom, $wx, $finalSectPr, 1, null);
+                                        if ($removedBreak) {
+                                            log_debug_msg('DOCX TOC section break inserted; page break after TOC replaced with section break.');
+                                        }
+                                    }
+
+                                    // Optional cover prepend for DOCX (prefer PNG/JPG; fall back to PDF first-page raster).
+                                    if ($coverEnabled && $firstBodyChild && !$docxCoverPrependedInSource) {
+                                        $coverImagePath = null;
+                                        $coverImageExt = null;
+
+                                        $pickCoverImage = function () use (&$coverMeta, $docDir) {
+                                            $candidates = [];
+                                            if (!empty($coverMeta['output_path'])) {
+                                                $candidates[] = (string)$coverMeta['output_path'];
+                                            }
+                                            if (!empty($coverMeta['template'])) {
+                                                $templateName = basename((string)$coverMeta['template']);
+                                                if ($templateName !== '') {
+                                                    $candidates[] = 'cover/' . $templateName;
+                                                    $candidates[] = 'cover/' . preg_replace('/\.svg$/i', '.jpg', $templateName);
+                                                    $candidates[] = 'cover/' . preg_replace('/\.svg$/i', '.jpeg', $templateName);
+                                                    $candidates[] = 'cover/' . preg_replace('/\.svg$/i', '.png', $templateName);
+                                                }
+                                            }
+                                            // DOCX prefers raster inputs.
+                                            $candidates[] = $coverMeta['output_jpg'] ?? null;
+                                            $candidates[] = $coverMeta['output_jpeg'] ?? null;
+                                            $candidates[] = $coverMeta['output_png'] ?? null;
+                                            foreach ($candidates as $c) {
+                                                if (!$c) continue;
+                                                $p = resolve_cover_path($c, $docDir);
+                                                if ($p && file_exists($p)) return $p;
+                                            }
+                                            return null;
+                                        };
+
+                                        $coverImagePath = $pickCoverImage();
+                                        if ($coverImagePath) {
+                                            $coverImageExt = strtolower(pathinfo($coverImagePath, PATHINFO_EXTENSION));
+                                        } elseif (!empty($coverMeta['output_pdf'])) {
+                                            $coverPdfPath = resolve_cover_path($coverMeta['output_pdf'], $docDir);
+                                            if ($coverPdfPath && file_exists($coverPdfPath)) {
+                                                $tmpJpg = tempnam(sys_get_temp_dir(), 'cover_docx_');
+                                                if ($tmpJpg) {
+                                                    $tmpJpgPath = $tmpJpg . '.jpg';
+                                                    @unlink($tmpJpgPath);
+                                                    $cmds = [
+                                                        'magick -density 200 ' . escapeshellarg($coverPdfPath . '[0]') . ' -quality 95 ' . escapeshellarg($tmpJpgPath),
+                                                        'convert -density 200 ' . escapeshellarg($coverPdfPath . '[0]') . ' -quality 95 ' . escapeshellarg($tmpJpgPath),
+                                                        'gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=jpeg -dFirstPage=1 -dLastPage=1 -r200 -sOutputFile=' . escapeshellarg($tmpJpgPath) . ' ' . escapeshellarg($coverPdfPath)
+                                                    ];
+                                                    foreach ($cmds as $cmd) {
+                                                        $out = [];
+                                                        $ret = 1;
+                                                        exec($cmd . ' 2>&1', $out, $ret);
+                                                        if ($ret === 0 && file_exists($tmpJpgPath) && filesize($tmpJpgPath) > 0) {
+                                                            $coverImagePath = $tmpJpgPath;
+                                                            $coverImageExt = 'jpg';
+                                                            break;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+
+                                        if ($coverImagePath && in_array($coverImageExt, ['png', 'jpg', 'jpeg'], true)) {
+                                            $mediaExt = ($coverImageExt === 'jpeg') ? 'jpg' : $coverImageExt;
+                                            $mediaTarget = 'word/media/cover_prepend.' . $mediaExt;
+                                            if ($zip->addFile($coverImagePath, $mediaTarget)) {
+                                                // Ensure content type exists for image extension.
+                                                $ctXml = $zip->getFromName('[Content_Types].xml');
+                                                if ($ctXml !== false) {
+                                                    $ctDom = new DOMDocument();
+                                                    if (@$ctDom->loadXML($ctXml)) {
+                                                        $ctx = new DOMXPath($ctDom);
+                                                        $ctx->registerNamespace('ct', 'http://schemas.openxmlformats.org/package/2006/content-types');
+                                                        $exists = $ctx->query('/ct:Types/ct:Default[translate(@Extension,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="' . $mediaExt . '"]')->item(0);
+                                                        if (!$exists) {
+                                                            $types = $ctx->query('/ct:Types')->item(0);
+                                                            if ($types) {
+                                                                $d = $ctDom->createElementNS('http://schemas.openxmlformats.org/package/2006/content-types', 'Default');
+                                                                $d->setAttribute('Extension', $mediaExt);
+                                                                $d->setAttribute('ContentType', $mediaExt === 'png' ? 'image/png' : 'image/jpeg');
+                                                                $types->appendChild($d);
+                                                                $zip->addFromString('[Content_Types].xml', $ctDom->saveXML());
+                                                            }
+                                                        }
+                                                    }
+                                                }
+
+                                                // Add relationship.
+                                                $relsRoot = $relsDom->documentElement;
+                                                $usedIds = [];
+                                                foreach ($rx->query('/pr:Relationships/pr:Relationship') as $relNode) {
+                                                    $id = (string)$relNode->getAttribute('Id');
+                                                    if (preg_match('/^rId(\d+)$/', $id, $mId)) {
+                                                        $usedIds[] = (int)$mId[1];
+                                                    }
+                                                }
+                                                $nextRid = empty($usedIds) ? 1000 : (max($usedIds) + 1);
+                                                $coverRid = 'rId' . $nextRid;
+                                                $newRel = $relsDom->createElementNS('http://schemas.openxmlformats.org/package/2006/relationships', 'Relationship');
+                                                $newRel->setAttribute('Id', $coverRid);
+                                                $newRel->setAttribute('Type', 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/image');
+                                                $newRel->setAttribute('Target', 'media/cover_prepend.' . $mediaExt);
+                                                $relsRoot->appendChild($newRel);
+
+                                                // Compute max drawing size from FULL page metrics.
+                                                // For the cover we intentionally ignore document margins
+                                                // so the image can occupy as much of page 1 as possible.
+                                                $pgSz = $wx->query('w:pgSz', $finalSectPr)->item(0);
+                                                $pageW = $pgSz ? (int)$pgSz->getAttributeNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main', 'w') : 12240;
+                                                $pageH = $pgSz ? (int)$pgSz->getAttributeNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main', 'h') : 15840;
+                                                $maxWtw = max(1000, $pageW);
+                                                $maxHtw = max(1000, $pageH);
+                                                $maxWemu = $maxWtw * 635;
+                                                $maxHemu = $maxHtw * 635;
+
+                                                $imgInfo = @getimagesize($coverImagePath);
+                                                $imgW = $imgInfo[0] ?? 1;
+                                                $imgH = $imgInfo[1] ?? 1;
+                                                $ratio = ($imgH > 0) ? ($imgW / $imgH) : 1;
+                                                $cx = $maxWemu;
+                                                $cy = (int)round($cx / max($ratio, 0.01));
+                                                if ($cy > $maxHemu) {
+                                                    $cy = $maxHemu;
+                                                    $cx = (int)round($cy * $ratio);
+                                                }
+
+                                                $coverXml = '<w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline><wp:extent cx="' . $cx . '" cy="' . $cy . '"/><wp:docPr id="7001" name="Cover" descr="Cover"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="7002" name="Cover"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="' . $coverRid . '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' . $cx . '" cy="' . $cy . '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
+                                                $coverPara = $docDom->createDocumentFragment();
+                                                if ($coverPara->appendXML($coverXml)) {
+                                                    // End the cover with a dedicated section break that
+                                                    // gives page 1 zero margins. The following section
+                                                    // continues with the normal document geometry.
+                                                    $coverSectPr = $finalSectPr->cloneNode(true);
+                                                    $coverTypeNode = $wx->query('w:type', $coverSectPr)->item(0);
+                                                    if (!$coverTypeNode) {
+                                                        $coverTypeNode = $docDom->createElementNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main', 'w:type');
+                                                        $coverSectPr->insertBefore($coverTypeNode, $coverSectPr->firstChild);
+                                                    }
+                                                    $coverTypeNode->setAttributeNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main', 'w:val', 'nextPage');
+
+                                                    $coverPgMar = $wx->query('w:pgMar', $coverSectPr)->item(0);
+                                                    if (!$coverPgMar) {
+                                                        $coverPgMar = $docDom->createElementNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main', 'w:pgMar');
+                                                        $coverSectPr->appendChild($coverPgMar);
+                                                    }
+                                                    foreach (['top', 'right', 'bottom', 'left', 'header', 'footer', 'gutter'] as $attr) {
+                                                        $coverPgMar->setAttributeNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main', 'w:' . $attr, '0');
+                                                    }
+
+                                                    $coverBreak = $docDom->createElementNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main', 'w:p');
+                                                    $coverBreakPr = $docDom->createElementNS('http://schemas.openxmlformats.org/wordprocessingml/2006/main', 'w:pPr');
+                                                    $coverBreakPr->appendChild($coverSectPr);
+                                                    $coverBreak->appendChild($coverBreakPr);
+
+                                                    $body->insertBefore($coverBreak, $firstBodyChild);
+                                                    $body->insertBefore($coverPara, $coverBreak);
+                                                    log_debug_msg('DOCX cover page prepended from: ' . basename($coverImagePath));
+                                                }
+                                                $zip->addFromString('word/_rels/document.xml.rels', $relsDom->saveXML());
+                                            }
+                                        }
+                                    }
+
+                                    $zip->addFromString('word/document.xml', $docDom->saveXML());
                                 }
                             }
                         }
@@ -2312,6 +2739,14 @@ $(document).ready(function() {
             log_debug_msg("Cleaned up temporary file: $temporaryFile");
         } else {
             error_log("convert_md.php: WARNING - Failed to clean up temporary file: $temporaryFile");
+        }
+    }
+
+    if (isset($docxCoverTitleBlockFilter) && $docxCoverTitleBlockFilter && file_exists($docxCoverTitleBlockFilter)) {
+        if (unlink($docxCoverTitleBlockFilter)) {
+            log_debug_msg("Cleaned up DOCX title-block filter: $docxCoverTitleBlockFilter");
+        } else {
+            error_log("convert_md.php: WARNING - Failed to clean up DOCX title-block filter: $docxCoverTitleBlockFilter");
         }
     }
 

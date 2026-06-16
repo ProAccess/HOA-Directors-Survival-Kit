@@ -4508,8 +4508,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 let changed = false;
                                 if (isCheckboxField) {
                                     const boolValue = (typeof incomingValue === 'boolean') ?
-                                        incomingValue :
-                                        ['true', 'yes', '1', 'y', 'on', 'checked'].includes(String(incomingValue).trim().toLowerCase());
+                                        incomingValue : ['true', 'yes', '1', 'y', 'on', 'checked'].includes(String(incomingValue).trim().toLowerCase());
 
                                     if (targetField.options && typeof targetField.options === 'object') {
                                         const optionKeys = Object.keys(targetField.options);
@@ -4646,7 +4645,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         // documents (drives the review banner), plus AI-fill config.
                         aiCompletedFields: [],
                         governingMinConfidence: Number(window.HOA_CONFIG?.governingSuggestions?.min_confidence ?? 0.5),
-                        governingBannerMessage: (window.HOA_CONFIG?.governingSuggestions?.banner_message) || 'Some fields below may have been completed from an AI analysis of your uploaded documents. AI can make mistakes so please review each completed field and make corrections as needed. Then proceed to complete the remaining fields. You may click the "Save Profile" button at any time to save your entries.',
+                        governingBannerMessage: window.HOA_CONFIG.governingSuggestions.banner_message,
                         default_label_width: "",
                         lastSaved: null, // Record time of profile save
                         lastSavedDate: null,

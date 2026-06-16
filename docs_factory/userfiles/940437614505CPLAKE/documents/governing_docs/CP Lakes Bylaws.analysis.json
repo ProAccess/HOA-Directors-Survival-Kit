@@ -1,7 +1,7 @@
 {
     "source_file": "CP Lakes Bylaws.pdf",
     "source_relative_path": "governing_docs/CP Lakes Bylaws.pdf",
-    "processed_at": "2026-06-15T16:52:05+00:00",
+    "processed_at": "2026-06-16T11:39:42+00:00",
     "mime_type": "application/pdf",
     "bytes": 96491,
     "extractor": "pdf",
@@ -140,7 +140,7 @@
             "confidence": 0.85,
             "tier": "green",
             "source_file": "CP Lakes Bylaws.pdf",
-            "reason": "The informal name used throughout the document is 'Cypress Point Lakes Association,' shortened to 'Cypress Point Lakes.'",
+            "reason": "The community is commonly referred to as 'Cypress Point Lakes' throughout the document.",
             "extraction_source": "ai"
         },
         {
@@ -149,7 +149,7 @@
             "confidence": 0.95,
             "tier": "green",
             "source_file": "CP Lakes Bylaws.pdf",
-            "reason": "The principal governing document presented is titled 'BYLAWS OF CYPRESS POINTS LAKES ASSOCIATION, INC.'",
+            "reason": "The principal governing document presented is titled 'BYLAWS' of the Association.",
             "extraction_source": "ai"
         },
         {
@@ -158,7 +158,7 @@
             "confidence": 0.95,
             "tier": "green",
             "source_file": "CP Lakes Bylaws.pdf",
-            "reason": "The document is referred to simply as 'Bylaws' throughout the text.",
+            "reason": "The document is consistently referred to simply as 'Bylaws' throughout.",
             "extraction_source": "ai"
         },
         {
@@ -207,51 +207,6 @@
             "extraction_source": "ai"
         },
         {
-            "field": "city",
-            "value": "Mountain View",
-            "confidence": 0.99,
-            "tier": "green",
-            "source_file": "CP Lakes Bylaws.pdf",
-            "reason": "Article I states 'The principal office of the Association shall be located at Mountain View, Santa Clara County, California.'",
-            "extraction_source": "ai"
-        },
-        {
-            "field": "state_abbr",
-            "value": "CA",
-            "confidence": 0.99,
-            "tier": "green",
-            "source_file": "CP Lakes Bylaws.pdf",
-            "reason": "Article I specifies the principal office is in Santa Clara County, California.",
-            "extraction_source": "ai"
-        },
-        {
-            "field": "country",
-            "value": "us",
-            "confidence": 0.99,
-            "tier": "green",
-            "source_file": "CP Lakes Bylaws.pdf",
-            "reason": "The Association is located in California, United States.",
-            "extraction_source": "ai"
-        },
-        {
-            "field": "assn_type",
-            "value": "Condominium Development",
-            "confidence": 0.97,
-            "tier": "green",
-            "source_file": "CP Lakes Bylaws.pdf",
-            "reason": "Article 2.1 references an 'Enabling Declaration Establishing A Plan For Condominium Ownership' and Article 12.2 references the 'California Condominium Act.'",
-            "extraction_source": "ai"
-        },
-        {
-            "field": "dwelling_type",
-            "value": "unit",
-            "confidence": 0.95,
-            "tier": "green",
-            "source_file": "CP Lakes Bylaws.pdf",
-            "reason": "The document consistently refers to individual properties as 'units' (e.g., 'condominium units').",
-            "extraction_source": "ai"
-        },
-        {
             "field": "arc_name",
             "value": "Architectural Control Committee",
             "confidence": 0.99,
@@ -266,7 +221,7 @@
             "confidence": 0.9,
             "tier": "green",
             "source_file": "CP Lakes Bylaws.pdf",
-            "reason": "The standard abbreviation for 'Architectural Control Committee' is 'ACC.'",
+            "reason": "The standard abbreviation for 'Architectural Control Committee' is 'ACC'.",
             "extraction_source": "ai"
         },
         {
@@ -275,7 +230,52 @@
             "confidence": 0.95,
             "tier": "green",
             "source_file": "CP Lakes Bylaws.pdf",
-            "reason": "The Architectural Control Committee is mentioned under Article IX (Committees) of the Bylaws.",
+            "reason": "The Architectural Control Committee is mentioned in Article IX (Committees) of the Bylaws.",
+            "extraction_source": "ai"
+        },
+        {
+            "field": "assn_type",
+            "value": "Condominium Development",
+            "confidence": 0.97,
+            "tier": "green",
+            "source_file": "CP Lakes Bylaws.pdf",
+            "reason": "Article 2.1 references an 'Enabling Declaration Establishing A Plan For Condominium Ownership' and Article 12.2 references the 'California Condominium Act,' indicating this is a condominium development.",
+            "extraction_source": "ai"
+        },
+        {
+            "field": "dwelling_type",
+            "value": "unit",
+            "confidence": 0.95,
+            "tier": "green",
+            "source_file": "CP Lakes Bylaws.pdf",
+            "reason": "The document consistently refers to individual residences as 'units' (e.g., 'condominium units').",
+            "extraction_source": "ai"
+        },
+        {
+            "field": "city",
+            "value": "Mountain View",
+            "confidence": 0.99,
+            "tier": "green",
+            "source_file": "CP Lakes Bylaws.pdf",
+            "reason": "Article I states 'The principal office of the Association shall be located at Mountain View, Santa Clara County, California.'",
+            "extraction_source": "ai"
+        },
+        {
+            "field": "state_abbr",
+            "value": "CA",
+            "confidence": 0.99,
+            "tier": "green",
+            "source_file": "CP Lakes Bylaws.pdf",
+            "reason": "Article I states the Association is located in Santa Clara County, California.",
+            "extraction_source": "ai"
+        },
+        {
+            "field": "country",
+            "value": "us",
+            "confidence": 0.99,
+            "tier": "green",
+            "source_file": "CP Lakes Bylaws.pdf",
+            "reason": "The Association is located in California, United States.",
             "extraction_source": "ai"
         },
         {
@@ -284,7 +284,7 @@
             "confidence": 0.99,
             "tier": "green",
             "source_file": "CP Lakes Bylaws.pdf",
-            "reason": "The Association name includes 'Inc.' and the document references 'Articles of Incorporation,' confirming it is incorporated.",
+            "reason": "The Association name includes 'Inc.' and Article XIII references 'the date of incorporation,' confirming it is incorporated.",
             "extraction_source": "ai"
         }
     ]

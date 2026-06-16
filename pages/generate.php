@@ -79,29 +79,37 @@
             btn.style.opacity = '0.6';
         });
 
-        // Open window immediately (synchronous with user click to avoid popup blocker)
-        // Start it tiny and off-screen, we'll resize/reposition after dialog
-        let newDocWindow = window.open("", "DocumentGeneration", `width=1,height=1,left=-3000,top=-3000,menubar=no,toolbar=no,resizable=yes,scrollbars=yes,location=no,status=no`);
-        if (!newDocWindow) { // Check if window opening was blocked
-            showAlert("Pop-up blocked! Please allow pop-ups for this site to generate documents.", "Pop-up Blocked", "error");
-            updateErrorMessage("Pop-up blocked. Please allow pop-ups.");
-            // Re-enable buttons on error
-            createButtons.forEach(btn => {
-                btn.disabled = false;
-                btn.style.opacity = '1';
-            });
-            return; // Stop execution if window failed to open
+        // Debug-only generation status window. In normal mode we keep all
+        // processing in-page and skip this popup entirely.
+        const showGenerationWindow = (window?.HOA_CONFIG?.debug === true);
+        let newDocWindow = null;
+
+        if (showGenerationWindow) {
+            // Open window immediately (synchronous with user click to avoid popup blocker)
+            // Start it tiny and off-screen; we'll resize/reposition after dialog.
+            newDocWindow = window.open("", "DocumentGeneration", `width=1,height=1,left=-3000,top=-3000,menubar=no,toolbar=no,resizable=yes,scrollbars=yes,location=no,status=no`);
+            if (!newDocWindow) { // Check if window opening was blocked
+                showAlert("Pop-up blocked! Please allow pop-ups for this site to generate documents.", "Pop-up Blocked", "error");
+                updateErrorMessage("Pop-up blocked. Please allow pop-ups.");
+                // Re-enable buttons on error
+                createButtons.forEach(btn => {
+                    btn.disabled = false;
+                    btn.style.opacity = '1';
+                });
+                return; // Stop execution if debug window failed to open
+            }
+            // Write blank content and minimize to dock to hide it completely
+            newDocWindow.document.write('<html><head><title>Preparing...</title></head><body></body></html>');
+            newDocWindow.blur();
+            try {
+                // Try to minimize the window (browser support varies)
+                newDocWindow.minimize?.();
+            } catch (e) {
+                // Ignore if minimize not supported
+            }
+            window.focus(); // Return focus to main window so dialog can receive it
         }
-        // Write blank content and minimize to dock to hide it completely
-        newDocWindow.document.write('<html><head><title>Preparing...</title></head><body></body></html>');
-        newDocWindow.blur();
-        try {
-            // Try to minimize the window (browser support varies)
-            newDocWindow.minimize?.();
-        } catch (e) {
-            // Ignore if minimize not supported
-        }
-        window.focus(); // Return focus to main window so dialog can receive it
+
         genDoc1(sel_pub_folder, sel_pub_filename, newDocWindow); // 5. Proceed to the next step, passing window handle
     };
 
@@ -343,7 +351,7 @@
 
     // Generate document
     async function genDoc1(sel_pub_folder_param, sel_pub_filename_param, newDocWindow_param) { // Use distinct parameter names
-        if (!newDocWindow_param || newDocWindow_param.closed) {
+        if (newDocWindow_param && newDocWindow_param.closed) {
             console.warn("genDoc1: Document window is closed or invalid.");
             return;
         }
@@ -468,36 +476,38 @@
 
                 Logger.verbose("✅ Template directory copied successfully:", copyResult.folderName);
 
-                // NOW resize, reposition, and populate the window (it was opened tiny and off-screen earlier)
-                const width = parseInt(window.innerWidth * 0.9);
-                const height = parseInt(window.innerHeight * 0.9);
-                const left = parseInt((window.innerWidth - width) / 2);
-                const top = parseInt((window.innerHeight - height) / 2);
+                // NOW resize, reposition, and populate the window (debug-only)
+                if (newDocWindow_param && !newDocWindow_param.closed) {
+                    const width = parseInt(window.innerWidth * 0.9);
+                    const height = parseInt(window.innerHeight * 0.9);
+                    const left = parseInt((window.innerWidth - width) / 2);
+                    const top = parseInt((window.innerHeight - height) / 2);
 
-                // Resize and move window to proper position with retry for reliability
-                const resizeWindow = () => {
+                    // Resize and move window to proper position with retry for reliability
+                    const resizeWindow = () => {
+                        try {
+                            newDocWindow_param.resizeTo(width, height);
+                            newDocWindow_param.moveTo(left, top);
+                            console.log(`Window resized to ${width}x${height} at position ${left},${top}`);
+                        } catch (e) {
+                            console.error("Error resizing window:", e);
+                        }
+                    };
+
+                    // Initial resize
+                    resizeWindow();
+
+                    // Retry resize after a short delay to overcome timing issues
+                    setTimeout(resizeWindow, 100);
+                    setTimeout(resizeWindow, 300);
+
                     try {
-                        newDocWindow_param.resizeTo(width, height);
-                        newDocWindow_param.moveTo(left, top);
-                        console.log(`Window resized to ${width}x${height} at position ${left},${top}`);
+                        newDocWindow_param.document.write(`<html><head><title>Document Generation</title><style>/* Basic styles */ body { font-family: sans-serif; } .genHeader { padding: 10px; background-color: #f0f0f0; } .genContent { padding: 10px; }</style></head><body><div class="genHeader"><h3 id="genStatusHdg">Loading Template...</h3><span id="genStatus">Processing template file: ${sel_pub_filename_param}...</span></div><div id="genDoc" class="genContent"></div></body></html>`);
                     } catch (e) {
-                        console.error("Error resizing window:", e);
+                        console.error("Error writing initial content to newDocWindow_param:", e);
+                        showAlert("Could not write to the document generation window. It might have been closed.", "Window Error", "error");
+                        return;
                     }
-                };
-
-                // Initial resize
-                resizeWindow();
-
-                // Retry resize after a short delay to overcome timing issues
-                setTimeout(resizeWindow, 100);
-                setTimeout(resizeWindow, 300);
-
-                try {
-                    newDocWindow_param.document.write(`<html><head><title>Document Generation</title><style>/* Basic styles */ body { font-family: sans-serif; } .genHeader { padding: 10px; background-color: #f0f0f0; } .genContent { padding: 10px; }</style></head><body><div class="genHeader"><h3 id="genStatusHdg">Loading Template...</h3><span id="genStatus">Processing template file: ${sel_pub_filename_param}...</span></div><div id="genDoc" class="genContent"></div></body></html>`);
-                } catch (e) {
-                    console.error("Error writing initial content to newDocWindow_param:", e);
-                    showAlert("Could not write to the document generation window. It might have been closed.", "Window Error", "error");
-                    return;
                 }
 
             } catch (copyError) {
@@ -529,14 +539,14 @@
                 try {
                     console.log(`Attempting to fetch template from: ${primaryUrl}`);
                     const response = await fetch(primaryUrl);
-                    if (!newDocWindow_param || newDocWindow_param.closed) throw new Error("Document window closed");
+                    if (newDocWindow_param && newDocWindow_param.closed) throw new Error("Document window closed");
 
                     if (response.ok) {
                         return response;
                     } else if (fallbackUrl && response.status === 404) {
                         console.warn(`⚠ Primary URL failed (404), trying fallback: ${fallbackUrl}`);
                         const fallbackResponse = await fetch(fallbackUrl);
-                        if (!newDocWindow_param || newDocWindow_param.closed) throw new Error("Document window closed");
+                        if (newDocWindow_param && newDocWindow_param.closed) throw new Error("Document window closed");
 
                         if (fallbackResponse.ok) {
                             return fallbackResponse;
@@ -551,7 +561,7 @@
                         console.warn(`⚠ Primary fetch failed, trying fallback: ${fallbackUrl}`);
                         try {
                             const fallbackResponse = await fetch(fallbackUrl);
-                            if (!newDocWindow_param || newDocWindow_param.closed) throw new Error("Document window closed");
+                            if (newDocWindow_param && newDocWindow_param.closed) throw new Error("Document window closed");
 
                             if (fallbackResponse.ok) {
                                 return fallbackResponse;
@@ -576,12 +586,12 @@
 
             tryFetchTemplate(templateUrl, null)
                 .then(response => {
-                    if (!newDocWindow_param || newDocWindow_param.closed) throw new Error("Document window closed");
+                    if (newDocWindow_param && newDocWindow_param.closed) throw new Error("Document window closed");
                     if (!response.ok) throw new Error(`HTTP error! status: ${response.status} for ${templateUrl}`);
                     return response.text();
                 })
                 .then(data => {
-                    if (!newDocWindow_param || newDocWindow_param.closed) throw new Error("Document window closed");
+                    if (newDocWindow_param && newDocWindow_param.closed) throw new Error("Document window closed");
 
                     if (data.length > 0) {
                         // Pass the USER'S template folder path (where files were copied)
@@ -628,9 +638,10 @@
         const isAuthorModeTestPublish = authorModeOptions?.isAuthorMode || false;
         const selectedProfile = authorModeOptions?.selectedProfile || null;
         const validationMode = authorModeOptions?.validationMode || false;
+        const requireDocWindow = (window?.HOA_CONFIG?.debug === true);
 
         // Check document window requirements - Author Mode Test Publish doesn't need a window
-        if (!templateTestMode && !isAuthorModeTestPublish && (!docWindow_param || docWindow_param.closed)) {
+        if (requireDocWindow && !templateTestMode && !isAuthorModeTestPublish && (!docWindow_param || docWindow_param.closed)) {
             console.warn("genDoc2: Document window closed or invalid at entry.");
             document.getElementById('pubGenErrMsg').innerHTML = "Document generation cancelled: Window closed.";
             return {
@@ -848,7 +859,7 @@
                 console.log(`🔍 DEBUG: Content includes "requireOnce": ${processedContent.includes('requireOnce')}`);
 
                 while ((matches = regex.exec(processedContent)) !== null) {
-                    if (!templateTestMode && !isAuthorModeTestPublish && (!docWindow_param || docWindow_param.closed)) {
+                    if (requireDocWindow && !templateTestMode && !isAuthorModeTestPublish && (!docWindow_param || docWindow_param.closed)) {
                         throw new Error("Document window closed during include processing.");
                     }
                     includesFoundThisPass = true;
@@ -912,7 +923,7 @@
             // --- Pass B: Process Expressions ---
             try {
                 // Check if document window is available for status updates (but allow template test mode and author mode to proceed)
-                if (!templateTestMode && !isAuthorModeTestPublish && (!docWindow_param || docWindow_param.closed)) {
+                if (requireDocWindow && !templateTestMode && !isAuthorModeTestPublish && (!docWindow_param || docWindow_param.closed)) {
                     throw new Error("Document window closed before resolving expressions.");
                 }
 
@@ -1096,12 +1107,16 @@
         // This section should NEVER be reached during template testing
 
         try {
-            if (!docWindow_param || docWindow_param.closed) {
+            if (requireDocWindow && (!docWindow_param || docWindow_param.closed)) {
                 throw new Error("Document window closed before final display and save operations.");
             }
 
-            docDisplayElement.innerHTML = textDisplay;
-            docWindow_param.document.getElementById('genStatus').innerHTML = "Saving processed document...";
+            if (docDisplayElement) {
+                docDisplayElement.innerHTML = textDisplay;
+            }
+            if (docWindow_param && !docWindow_param.closed) {
+                docWindow_param.document.getElementById('genStatus').innerHTML = "Saving processed document...";
+            }
 
             const assn_ID = fields.assn_ID.value;
             // Canonical output file name rule: folder name with underscores replaced by spaces, plus .md
@@ -1147,9 +1162,11 @@
                 const successTitle = `A draft of your <em>${sel_pub_name}</em> has been successfully created`;
                 const successMsg = "You can close this window or switch to the 'Edit Documents' tab to make further changes.";
 
-                docWindow_param.document.getElementById('genStatusHdg').innerHTML = successTitle;
-                docWindow_param.document.getElementById('genStatus').innerHTML = successMsg;
-                docWindow_param.focus();
+                if (docWindow_param && !docWindow_param.closed) {
+                    docWindow_param.document.getElementById('genStatusHdg').innerHTML = successTitle;
+                    docWindow_param.document.getElementById('genStatus').innerHTML = successMsg;
+                    docWindow_param.focus();
+                }
 
                 // Clear processing state
                 clearProcessingState();
@@ -1176,9 +1193,11 @@
                 const warningTitle = `Draft of <em>${sel_pub_name}</em> created with unprocessed files`;
                 const warningMsg = `<span style="color: #d00;">The following included file(s) contain template expression errors and were not processed:</span><br><br>${filesWithErrorsList}<br><br>Please fix the errors in these files and regenerate the document.`;
 
-                docWindow_param.document.getElementById('genStatusHdg').innerHTML = warningTitle;
-                docWindow_param.document.getElementById('genStatus').innerHTML = warningMsg;
-                docWindow_param.focus();
+                if (docWindow_param && !docWindow_param.closed) {
+                    docWindow_param.document.getElementById('genStatusHdg').innerHTML = warningTitle;
+                    docWindow_param.document.getElementById('genStatus').innerHTML = warningMsg;
+                    docWindow_param.focus();
+                }
 
                 // Clear processing state
                 clearProcessingState();
@@ -1193,9 +1212,11 @@
                 const errorTitle = `Draft of <em>${sel_pub_name}</em> created with errors`;
                 const errorMsg = "Errors found. See details above. Please correct the template or profile.";
 
-                docWindow_param.document.getElementById('genStatusHdg').innerHTML = errorTitle;
-                docWindow_param.document.getElementById('genStatus').innerHTML = errorMsg;
-                docWindow_param.focus();
+                if (docWindow_param && !docWindow_param.closed) {
+                    docWindow_param.document.getElementById('genStatusHdg').innerHTML = errorTitle;
+                    docWindow_param.document.getElementById('genStatus').innerHTML = errorMsg;
+                    docWindow_param.focus();
+                }
 
                 // Clear processing state
                 clearProcessingState();

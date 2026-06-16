@@ -6407,6 +6407,26 @@ setTimeout(() => {
         // Global flag to prevent multiple image dialogs
         var imageDialogInProgress = false;
 
+        function isImageDialogOpen() {
+            const nonModal = document.getElementById('nonModal_dialog');
+            const modal = document.getElementById('modal_dialog');
+            const imageTitleOpen = (dlg) => {
+                if (!dlg) return false;
+                const title = dlg.querySelector('.dialog-title');
+                return !!(title && /image/i.test((title.textContent || '').trim()));
+            };
+            return imageTitleOpen(nonModal) || imageTitleOpen(modal);
+        }
+
+        function clearImageDialogState() {
+            imageDialogInProgress = false;
+            window.selectedImagePath = null;
+            window.selectedImageName = null;
+            window.imageDialogCodeMirror = null;
+            window.imageDialogCursor = null;
+            window.imageDialogSelection = null;
+        }
+
         // Custom close function for image dialogs that resets the flag
         function closeImageDialog(event) {
             imageDialogInProgress = false;
@@ -6416,7 +6436,13 @@ setTimeout(() => {
         // Handler for Insert Image from File menu
         async function handleInsertImageFromMenu() {
             if (imageDialogInProgress) {
-                return;
+                // Recover from stale lock if previous dialog was closed via generic
+                // dialog controls (e.g., X button) without running closeImageDialog().
+                if (!isImageDialogOpen()) {
+                    clearImageDialogState();
+                } else {
+                    return;
+                }
             }
 
             if (!theEditor) {
@@ -6427,7 +6453,7 @@ setTimeout(() => {
 
             // Auto-save document if needed before image insertion
             if (!(await ensureDocumentSaved("image insertion"))) {
-                imageDialogInProgress = false;
+                clearImageDialogState();
                 return;
             }
 

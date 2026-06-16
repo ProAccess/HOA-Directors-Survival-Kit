@@ -102,7 +102,7 @@ author_complete: George Markle, Author, HOA Directors Survival Kit
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: html
+preferred_format: docx
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'
@@ -149,6 +149,10 @@ special_author_overrides:
 ---
 
 
+
+\newpage
+
+![](images-md/cover-example-1.jpg){width=100% h_padding=0px v_padding=0px cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
 
 \newpage
 
@@ -413,10 +417,6 @@ Commendations cost nothing and extend volunteer service measurably. *Find every 
 
 Officers are normally elected just after Board election results are in. When the Board has changed significantly, though, consider reopening every officer seat and reassigning roles to the best-qualified directors regardless of who held which title last year.
 
-California Civil Code §5105 governs candidate qualification and disqualification standards in association election rules. Associations may apply eligibility requirements allowed by statute, including specified qualification and disqualification criteria.
-
-The statute also requires due-process protections before disqualification and prohibits unreasonable nomination barriers. Redwood Acres should apply eligibility criteria consistently and document qualification and disqualification decisions in writing.
-
 Avoid the tradition of automatically elevating the Vice President to President. HOA Boards turn over frequently; elect whoever is best equipped for each role this year, not whoever is *next in line*.
 
 ### Officer roles at a glance
@@ -596,7 +596,7 @@ Things that keep meetings moving and productive:
 
 - Prepare a specific agenda for each meeting — not just "Call to Order, Unfinished Business, New Business." Draw items from the Activities Tracking Report, the Periodic Events Calendar, ongoing projects, and member requests. Consult the Community Manager for additional items. Keep a running list between meetings. (An [example agenda](#example_agenda) appears in [Directors' Topics](#directors_topics).)
 - Delegate complex or time-consuming topics to committees, or schedule separate meetings for them, rather than letting them swallow the regular agenda.
-- When you put a problem on the agenda, also propose a solution. Encourage other directors to do the same. Even if the proposal isn't adopted, it seeds the discussion and spares the Board the trap of drafting policies or letters on the spot — which produces poor results and unnecessarily long meetings.
+- When you put a problem onto the agenda, also propose a solution. Encourage other directors to do the same. Even if the proposal isn't adopted, it seeds the discussion and spares the Board the trap of drafting policies or letters on the spot — which produces poor results and unnecessarily long meetings.
 - Be familiar with the rules of procedure we've adopted. Now and then you'll need to invoke one to settle a procedural question or keep a meeting under control.
 - Meet with the manager mid-way between Board meetings to track the Activities Tracking Report.  at least once every 2-3 weeks.
 - Maintain the Periodic Events Calendar. Bring upcoming items to the Board's attention as needed, and move calendar entries onto the Activities Tracking Report when active follow-through is required.
@@ -2020,6 +2020,10 @@ Preparation starts months ahead, as the Periodic Calendar and [Directors' Duties
 Appoint an ad hoc Nominating Committee to develop a slate of qualified candidates — one for each opening. (See the Nominating Committee charter in our Committees' Handbook.)
 
 Send members a notice announcing Board openings and inviting anyone interested in running to submit their name and a brief biographical or campaign statement of up to (for example) 200 words.
+
+California Civil Code §5105 governs candidate qualification and disqualification standards in association election rules. Associations may apply eligibility requirements allowed by statute, including specified qualification and disqualification criteria.
+
+The statute also requires due-process protections before disqualification and prohibits unreasonable nomination barriers. Redwood Acres should apply eligibility criteria consistently and document qualification and disqualification decisions in writing.
 
 ### Two months before the meeting
 

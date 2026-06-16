@@ -1,7 +1,7 @@
 {
     "source_file": "CP Lakes CC&R's.pdf",
     "source_relative_path": "governing_docs/CP Lakes CC&R's.pdf",
-    "processed_at": "2026-06-15T16:50:09+00:00",
+    "processed_at": "2026-06-16T11:56:14+00:00",
     "mime_type": "application/pdf",
     "bytes": 359262,
     "extractor": "pdf",
@@ -254,19 +254,19 @@
         {
             "field": "docs_name",
             "value": "Enabling Declaration",
-            "confidence": 0.72,
-            "tier": "yellow",
+            "confidence": 0.85,
+            "tier": "green",
             "source_file": "CP Lakes CC&R's.pdf",
-            "reason": "The document is titled 'ENABLING DECLARATION ESTABLISHING A PLAN FOR CONDOMINIUM OWNERSHIP' and is referred to internally as 'this enabling Declaration' (Section 1.13).",
+            "reason": "The document is titled 'ENABLING DECLARATION ESTABLISHING A PLAN FOR CONDOMINIUM OWNERSHIP' and is referred to as 'this enabling Declaration' in Section 1.13.",
             "extraction_source": "ai"
         },
         {
             "field": "docs_abbrev",
             "value": "Declaration",
-            "confidence": 0.85,
+            "confidence": 0.9,
             "tier": "green",
             "source_file": "CP Lakes CC&R's.pdf",
-            "reason": "The document refers to itself as 'this Declaration' throughout, and Section 1.13 defines 'Declaration' as the short form.",
+            "reason": "Section 1.13 states: '\"Declaration\" shall mean and refer to this enabling Declaration.'",
             "extraction_source": "ai"
         },
         {
@@ -275,7 +275,7 @@
             "confidence": 0.95,
             "tier": "green",
             "source_file": "CP Lakes CC&R's.pdf",
-            "reason": "Section 1.3 states: 'Association shall mean and refer to C. P. Lakes Association, Inc., a California nonprofit corporation.'",
+            "reason": "Section 1.3 states: '\"Association\" shall mean and refer to C. P. Lakes Association, Inc., a California nonprofit corporation.'",
             "extraction_source": "ai"
         },
         {
@@ -284,16 +284,7 @@
             "confidence": 0.9,
             "tier": "green",
             "source_file": "CP Lakes CC&R's.pdf",
-            "reason": "The document header and footer repeatedly reference 'Cypress Point Lakes Association CC&R's', indicating the common name used for the association.",
-            "extraction_source": "ai"
-        },
-        {
-            "field": "num_homes",
-            "value": "302",
-            "confidence": 0.98,
-            "tier": "green",
-            "source_file": "CP Lakes CC&R's.pdf",
-            "reason": "Section 2.1 states 'twenty-five (25) two-story buildings containing a total of 302 residential units.'",
+            "reason": "The document header repeatedly references 'Cypress Point Lakes Association CC&R's', indicating the common name used for the association.",
             "extraction_source": "ai"
         },
         {
@@ -302,7 +293,7 @@
             "confidence": 0.98,
             "tier": "green",
             "source_file": "CP Lakes CC&R's.pdf",
-            "reason": "The document is an 'Enabling Declaration Establishing a Plan for Condominium Ownership' and references the California Condominium Act throughout.",
+            "reason": "The document establishes a plan for condominium ownership under the California Condominium Act, with 302 residential condominium units.",
             "extraction_source": "ai"
         },
         {
@@ -315,12 +306,21 @@
             "extraction_source": "ai"
         },
         {
+            "field": "num_homes",
+            "value": "302",
+            "confidence": 0.98,
+            "tier": "green",
+            "source_file": "CP Lakes CC&R's.pdf",
+            "reason": "Section 2.1 states: 'There exist twenty-five (25) two-story buildings containing a total of 302 residential units.'",
+            "extraction_source": "ai"
+        },
+        {
             "field": "city",
             "value": "Mountain View",
             "confidence": 0.98,
             "tier": "green",
             "source_file": "CP Lakes CC&R's.pdf",
-            "reason": "Introductory paragraph A states the property is 'located in the City of Mountain View, County of Santa Clara, State of California.'",
+            "reason": "Paragraph A states the property is 'located in the City of Mountain View, County of Santa Clara, State of California.'",
             "extraction_source": "ai"
         },
         {
@@ -329,7 +329,7 @@
             "confidence": 0.98,
             "tier": "green",
             "source_file": "CP Lakes CC&R's.pdf",
-            "reason": "The property is located in the State of California as stated in introductory paragraph A.",
+            "reason": "The property is located in the State of California.",
             "extraction_source": "ai"
         },
         {
@@ -338,7 +338,7 @@
             "confidence": 0.99,
             "tier": "green",
             "source_file": "CP Lakes CC&R's.pdf",
-            "reason": "The development is located in California, United States.",
+            "reason": "The property is located in California, United States.",
             "extraction_source": "ai"
         },
         {
@@ -356,7 +356,7 @@
             "confidence": 0.8,
             "tier": "green",
             "source_file": "CP Lakes CC&R's.pdf",
-            "reason": "The condominium plan was recorded November 13, 1979, and the map was filed October 12, 1979, indicating the association was formed around 1979.",
+            "reason": "The condominium plan was recorded on November 13, 1979, and the map was filed October 12, 1979, indicating the association was formed around 1979.",
             "extraction_source": "ai"
         },
         {

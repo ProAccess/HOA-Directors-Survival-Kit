@@ -247,6 +247,7 @@ That distinction matters most at the points where neighborly instincts and legal
 ### We're a hybrid of both a *Government* and a *Corporation*{keep_with_next=4}
 
 We do not operate like a typical business.
+Condominium
 
 ![We are a hybrid of a corporation and a government.](images-md/Law book collection.png){width=45%  position=float-right cap_text_style=italic adjust_frame_ht=-2}
 Although we are a Non-Profit, Mutual-Benefit *Corporation*, it is imperative we understand the legislature intended we be operated as a *mini-government*. A California Appeals Court and the California Supreme Court have determined homeowners associations are *quasi-governments, * like small, democratic, municipal governments with mandated transparency and freedom of speech.
@@ -263,15 +264,11 @@ If a rule or a provision of our Bylaws or CC&Rs is genuinely unfair, contrary to
 
 Directors must place the interests of Redwood Acres and its members above personal interests, disclose any material conflict promptly, and recuse from deliberation and voting where impartiality could reasonably be questioned. Transactions involving directors or related parties should be reviewed under a documented conflict procedure and approved only when fair to the association and compliant with governing documents and applicable law.
 
+### You are obligated to study and investigate: Due diligence
+
 A fiduciary also owes a duty of *due diligence*. That means we cannot run the Association's business as casually as we might run our own. We exercise the care a reasonable person would when protecting someone else's interests, and we apply the generally accepted standards and practices of prudent business management.
 
 Directors should make decisions only after reasonable inquiry and review of relevant facts, alternatives, and risks. Reliance on qualified professionals (for example, legal counsel, accountants, engineers, reserve specialists, and management experts) is generally appropriate when issues exceed ordinary board expertise, provided the board evaluates advice in good faith and documents key assumptions in meeting records.
-
-### You are obligated to study and investigate to ensure decisions are informed
-
-Important decisions cannot rest on impressions, intuition, or personal preference. California Corporations Code Section 7231 requires *due diligence* through reasonable investigation. Skipping it invites personal liability.
-
-When an issue is outside your own expertise, look first among our members — chances are good that someone here has the relevant background in business, accounting, construction, or HR. Relying on competent committee advice, or consulting an appropriate professional (attorney, accountant, engineer), is how directors document that they have exercised due diligence.
 
 ![](images-md/due-diligence.jpg){width=90% position=center cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain adjust_frame_ht=-2}
 
@@ -400,18 +397,13 @@ Vigorous debate is healthy. It is most useful when you **know your facts** — a
 
 Transparency laws require proper notice for every meeting. California Civil Code 4935 and our Bylaws permit closed executive sessions only for specific topics: litigation, contracts, member discipline, personnel matters, and assessment-payment disputes. Directors cannot close a meeting on a whim. Minutes of every open meeting must be recorded and made available to members.
 
-California Civil Code §4935 permits the Board to meet in closed executive session only for specific topics:
+California Civil Code §4935 allows the board to adjourn to, or meet solely in, executive session for limited subjects, including litigation, formation of contracts with third parties, member discipline, personnel matters, and certain member assessment-payment matters.
 
-- Pending or threatened litigation
-- Formation of contracts with third parties
-- Member discipline hearings
-- Personnel matters
-- Assessment collection disputes with a member
-- Any matter the disclosure of which would constitute an invasion of privacy
+When required by statute, the board must use executive session for those subjects. Matters discussed in executive session must be generally noted in the minutes of the next meeting that is open to the membership.
 
-The Board must announce the general nature of the executive session topic before adjourning to closed session. Matters not on this list must be addressed in open session.
+California Civil Code §4950 requires minutes, draft minutes marked as draft, or summary minutes of non-executive board meetings to be available to members within 30 days.
 
-Open-meeting minutes should capture the agenda items considered, motions made, vote outcomes, and adopted actions with enough clarity for members to understand decisions. Minutes should be prepared promptly, approved per board process, and made available to members within the timelines required by governing documents and applicable law.
+The annual policy statement must also notify members of their right to obtain board meeting minutes and how to do so. Redwood Acres should use a consistent posting or distribution workflow to meet this deadline every cycle.
 
 ### Support each other
 
@@ -422,8 +414,6 @@ Commendations cost nothing and extend volunteer service measurably. *Find every 
 ### Electing officers
 
 Officers are normally elected just after Board election results are in. When the Board has changed significantly, though, consider reopening every officer seat and reassigning roles to the best-qualified directors regardless of who held which title last year.
-
-Candidate eligibility standards should be objective, published in advance, and applied uniformly to all nominees, with any disqualification decision documented under the association's election rules and governing documents.
 
 Avoid the tradition of automatically elevating the Vice President to President. HOA Boards turn over frequently; elect whoever is best equipped for each role this year, not whoever is *next in line*.
 
@@ -604,7 +594,7 @@ Things that keep meetings moving and productive:
 
 - Prepare a specific agenda for each meeting — not just "Call to Order, Unfinished Business, New Business." Draw items from the Activities Tracking Report, the Periodic Events Calendar, ongoing projects, and member requests. Consult the Community Manager for additional items. Keep a running list between meetings. (An [example agenda](#example_agenda) appears in [Directors' Topics](#directors_topics).)
 - Delegate complex or time-consuming topics to committees, or schedule separate meetings for them, rather than letting them swallow the regular agenda.
-- When you put a problem on the agenda, also propose a solution. Encourage other directors to do the same. Even if the proposal isn't adopted, it seeds the discussion and spares the Board the trap of drafting policies or letters on the spot — which produces poor results and unnecessarily long meetings.
+- When you put a problem onto the agenda, also propose a solution. Encourage other directors to do the same. Even if the proposal isn't adopted, it seeds the discussion and spares the Board the trap of drafting policies or letters on the spot — which produces poor results and unnecessarily long meetings.
 - Be familiar with the rules of procedure we've adopted. Now and then you'll need to invoke one to settle a procedural question or keep a meeting under control.
 - Meet with the manager mid-way between Board meetings to track the Activities Tracking Report.  at least once every 2-3 weeks.
 - Maintain the Periodic Events Calendar. Bring upcoming items to the Board's attention as needed, and move calendar entries onto the Activities Tracking Report when active follow-through is required.
@@ -880,7 +870,9 @@ Each year, the Board must adopt a budget for the coming fiscal year. The Treasur
 
 California Civil Code § 5300 requires that our annual budget disclosure package — including the pro forma operating budget, the current reserve funding plan summary, and the required Level I or Level II reserves summary — be distributed to all members at least 30 to 60 days before the start of each fiscal year.
 
-Regular assessments should be set through the annual budget process using documented operating and reserve needs, then noticed to members in the manner and timeframe required by governing documents and applicable law before the rate takes effect.
+California Civil Code §5600 requires Redwood Acres to levy regular and special assessments sufficient to perform obligations under the governing documents and applicable law.
+
+The same section also limits assessments and fees to amounts necessary to defray those costs. In practice, the board should tie assessment decisions to documented budget and reserve needs and keep that basis clear in meeting records.
 
 A sound budget process includes:
 
@@ -889,7 +881,9 @@ A sound budget process includes:
 - **Reserve contribution** — Determine the required annual deposit to reserves based on the current reserves study (see below). This is not discretionary; it is the amount necessary to keep reserves on a sound funding trajectory.
 - **Assessment calculation** — Divide total projected operating costs plus reserve contributions by 150 condominium units to arrive at the required monthly assessment per unit. If an increase results, apply any advance notice requirements under our governing documents and California law before the new rate takes effect.
 
-When regular assessment increases are proposed, the Board should verify threshold limits, required member notices, and any member-approval triggers under governing documents and applicable law, and document that compliance in meeting records before implementation.
+California Civil Code §5605 limits assessment increases the board may adopt without member approval. As a general rule, board-approved regular assessment increases above the annual statutory cap, and aggregate special assessments above the statutory budget percentage, require a member vote unless a statutory exception applies.
+
+Before adopting an increase, Redwood Acres should verify calculations against the statute, state any applicable exception, and document that analysis in board minutes and budget disclosures.
 
 ### Annual budget format
 
@@ -1068,7 +1062,9 @@ A reserves study is not something that should be attempted by lay directors as i
 
 We should commission a professional reserves study at least every three years, as required by California Civil Code § 5550. A paper (Type II) update may be substituted in intervening years provided a full on-site study was completed within the prior three-year window. The Treasurer is responsible for ensuring the study is scheduled on time and that its funding recommendations are incorporated into the budget.
 
-Reserve studies should be performed and updated on a regular cycle to estimate remaining useful life and replacement costs for major common-area components. Boards should use current reserve-study recommendations when building budgets and disclosure packages so reserve planning reflects actual condition, inflation, and project timing.
+California Civil Code §5550 requires Redwood Acres to conduct a reasonably competent and diligent reserve-study visual inspection at least once every three years, with annual board review and needed adjustments.
+
+At minimum, the study must identify relevant major components, estimate remaining useful life and repair or replacement costs, estimate annual reserve contributions, and provide a reserve funding plan. Reserve planning should stay aligned with annual budget and disclosure obligations under §§5300 and 5310.
 
 ### Funding must not be compromised
 
@@ -1612,7 +1608,29 @@ Some records have minimum retention periods set by statute or governing document
 - **Per statute or governing documents** — Election materials (ballots, envelopes, receipt logs, tabulation worksheets) for the period required for election challenges.
 - **Through warranty plus a margin** — Capital project records (specifications, contracts, change orders, inspection reports, lien releases).
 
-Under California Civil Code §§5300 and 5310, Redwood Acres must distribute two annual disclosures to every member: the **Annual Budget Report** (§5300) and the **Annual Policy Statement** (§5310). Both must be distributed not less than 30 nor more than 90 days before the end of the fiscal year. Member access to records is also governed by Civil Code §§5200–5240.
+Redwood Acres is required to distribute two annual disclosure packages to every member, both governed by the Davis-Stirling Act:
+
+**Annual Budget Report — California Civil Code §5300.** Distributed not less than 30 nor more than 90 days before the end of the fiscal year. Required contents include:
+
+- The pro forma operating budget for the upcoming fiscal year (revenues and expenses by category, on an accrual basis);
+- A summary of Redwood Acres's reserves and reserve study, in the format specified by §5300(b)(2)–(4);
+- A statement of net funded reserves, the funding plan, and the percentage funded;
+- A summary of Redwood Acres's insurance policies (carrier, type, policy limit, deductible) per §5300(b)(9);
+- The procedures used to calculate and establish reserves and the assessment increases, if any, anticipated to fund them.
+
+**Annual Policy Statement — California Civil Code §5310.** Distributed in the same 30–90 day window. Required contents include:
+
+- The name and address of the person designated to receive official communications;
+- A statement explaining members' rights under §4040 to elect to receive general notices by individual delivery (and the procedure to make that election);
+- A statement of members' rights to inspect association records under §§5200–5240;
+- The Redwood Acres policy on assessment collection, including the schedule of monetary penalties and the procedure for imposing them, as required by §5310(a)(7) and §5855;
+- A description of internal dispute resolution procedures (§§5910, 5915);
+- A summary of any alternative dispute resolution procedures applicable before litigation (§§5925–5965);
+- A description of the architectural rules, if any, and the rule-enforcement procedure.
+
+Member-record inspection rights are governed by Civil Code §§5200–5240. Redwood Acres must respond to a written request to inspect or copy records within the statutory timeframes (generally 10 business days for current-year records and 30 calendar days for older records under §5210). Reasonable redactions are permitted to protect member personal information and privileged material; charges for copying must comply with §5205(g)–(h).
+
+Failure to provide a required disclosure does not generally invalidate the budget or assessment, but it can support member claims for relief and, in egregious cases, for monetary damages under §5235.
 
 Adopt a written records-retention policy and review it every few years. The Secretary and our Community Manager are jointly responsible for ensuring records are filed in the correct categories and retained for the required period.
 
@@ -1783,7 +1801,28 @@ The recipient has 30 days to accept, reject, or remain silent. Silence at the en
 
 Many jurisdictions require the parties to attempt ADR before filing certain types of HOA lawsuits. The categories typically covered include enforcement of governing documents, election challenges, and disputes over the meaning of the CC&Rs.
 
-California Civil Code §§5900–5920 require Redwood Acres to provide a fair, reasonable, and expeditious procedure for resolving disputes between the association and a member, without charge to the member. If Redwood Acres has not adopted its own procedure, the default procedure described in §5915 applies. Either side may request IDR by written notice, and any resolution reached must be reduced to writing and signed by both parties to be enforceable.
+Internal Dispute Resolution (IDR) for Redwood Acres is governed by California Civil Code §§5900–5920. The statute requires Redwood Acres to provide a **fair, reasonable, and expeditious** procedure for resolving disputes between the association and a member, free of charge to the member. The procedure is referred to in the statute as "meet and confer."
+
+**Required elements (§§5910, 5915).** Redwood Acres must adopt an IDR procedure that, at minimum:
+
+- Allows either side to request IDR by written notice describing the dispute and the desired resolution;
+- Provides for a meeting between the member and a designated representative of the association in good faith and within a reasonable time;
+- Reduces any resolution to a written agreement, signed by both parties, which is enforceable in court if the resolution is consistent with the law and the governing documents.
+
+**Default procedure (§5915).** If Redwood Acres has not adopted a procedure, the default procedure stated in §5915 applies. Under the default:
+
+- A party requesting IDR must do so in writing, describing the dispute and the requested resolution;
+- The other party must respond within a reasonable time, typically by offering to meet;
+- The meeting itself must give both sides an opportunity to be heard;
+- A resolution, if reached, must be reduced to writing and signed by the member and the board representative authorized to bind Redwood Acres.
+
+**Annual disclosure (§5310).** Redwood Acres's annual policy statement must describe the IDR procedure or refer to §§5900–5920 and provide a copy on request.
+
+**Relationship to other proceedings.** IDR does not replace the disciplinary-hearing process required by §5855 before Redwood Acres imposes a fine or other discipline for a rule violation, although the parties may use IDR to attempt to resolve the underlying dispute. IDR is also distinct from the pre-litigation Alternative Dispute Resolution (ADR) procedures required by §§5925–5965 for certain types of civil claims.
+
+**Member's right to representation.** A member is entitled to be assisted at IDR by an attorney or other representative at the member's expense; the association's representative may likewise have counsel present.
+
+**Enforceability.** A written, signed IDR resolution is enforceable in California Superior Court as a contract. An oral resolution, or a resolution that is not reduced to writing, is not.
 
 Check with counsel before initiating or responding to litigation; failure to satisfy a pre-suit ADR requirement can result in dismissal or recovery of the other side's legal fees.
 
@@ -1829,7 +1868,9 @@ Whether the Association may hold a meeting entirely online, or only as a hybrid 
 - The state statutes governing common interest developments;
 - The notice provided to members for that specific meeting.
 
-California Civil Code §4920 requires Redwood Acres to provide members with at least four days' advance written notice of any regular board meeting, and at least two days' notice of any special meeting. Notice must include the meeting agenda and may be delivered by mail, email (if the member has consented in writing), or posting in a prominent location within the development.
+California Civil Code §4920 requires Redwood Acres to give notice of the time and place of a board meeting at least four days before the meeting, except as provided by statute.
+
+For an emergency meeting under §4923, advance notice is not required. For a nonemergency meeting held solely in executive session, at least two days' notice is required. If governing documents require longer notice, that longer period controls where applicable. Notice must be given by general delivery under §4045 and must include the meeting agenda.
 
 When the governing documents are silent and the statute permits, the Board may adopt a policy describing when virtual or hybrid meetings will be used. That policy then becomes the consistent basis for future meetings.
 
@@ -1987,6 +2028,10 @@ Preparation starts months ahead, as the Periodic Calendar and [Directors' Duties
 Appoint an ad hoc Nominating Committee to develop a slate of qualified candidates — one for each opening. (See the Nominating Committee charter in our Committees' Handbook.)
 
 Send members a notice announcing Board openings and inviting anyone interested in running to submit their name and a brief biographical or campaign statement of up to (for example) 200 words.
+
+California Civil Code §5105 governs candidate qualification and disqualification standards in association election rules. Associations may apply eligibility requirements allowed by statute, including specified qualification and disqualification criteria.
+
+The statute also requires due-process protections before disqualification and prohibits unreasonable nomination barriers. Redwood Acres should apply eligibility criteria consistently and document qualification and disqualification decisions in writing.
 
 ### Two months before the meeting
 
@@ -2263,7 +2308,9 @@ November [day], [year]\
 
 Election administration should follow a written timeline that includes nomination notice, candidate statement deadlines, ballot package distribution, return deadline, open meeting tabulation, and timely publication of certified results.
 
-Election ballots should be distributed and returned using a process that protects ballot secrecy, verifies voter eligibility, and preserves a clear chain of custody through tabulation and retention periods required by governing documents and applicable law.
+California Civil Code §5105 requires election operating rules that preserve fairness and ballot integrity, including campaign-access parity, voting-procedure standards, and election-material retention requirements.
+
+The rules must also specify inspector-selection methods and related election administration controls. Redwood Acres should review and refresh election rules before each cycle to confirm they remain consistent with current statutory requirements.
 
 * Seal your ballot within the envelope marked *Ballot*
 * Seal the ballot envelope within the enclosed mailing envelope. Include no identifying information.
@@ -2319,7 +2366,9 @@ To ensure fair elections, our Board appoints an Election Inspector in accordance
 - voting required by the governing documents for amendments to the governing documents.
 - voting on granting exclusive use for any common area.
 
-The election inspector should be independent, neutral, and responsible for receiving ballots, confirming eligibility, supervising tabulation in an open setting, certifying results, and preserving election materials for the legally required challenge period.
+California Civil Code §5110 requires Redwood Acres to appoint one or three independent third parties as inspectors of elections.
+
+The statute defines independence standards and assigns inspectors core duties, including receiving ballots, determining validity, counting and tabulating votes, and administering election procedures. Associations should confirm inspector independence before appointment and retain election records as required by law and election rules.
 
 ### Election Inspector(s) must be an independent third party
 
@@ -2594,7 +2643,9 @@ When problems do occur, published rules provide the basis for resolution, legall
 
 To ensure fairness, we follow a documented process for rules creation consistent with our Bylaws, member participation requirements, and state law. That process is described in our policy *Guidelines for Rules Creation/Modification*, located in the *Policies* section of this Directors' binder. The policy's objectives are:
 
-Operating rules should be adopted and amended through a transparent process that includes draft publication, member comment opportunity, board consideration of comments, formal adoption at a properly noticed meeting, and timely publication of the final rule set.
+California Civil Code §4360 sets the baseline process for covered operating rule changes: general notice of proposed text at least 28 days before board action, board consideration of member comments at a meeting, and post-adoption notice within 15 days.
+
+Emergency rules may be adopted without advance notice only for imminent health or safety threats, or imminent risk of substantial economic loss, and are time-limited by statute. Redwood Acres should maintain a written rule-change record showing each procedural step.
 
 * to ensure transparency and ability of members to review and comment during the process.
 * to ensure rules are reasonable; they should not be unnecessarily restrictive and there should be a good reason for their existence.
