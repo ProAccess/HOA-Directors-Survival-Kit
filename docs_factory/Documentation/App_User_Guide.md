@@ -33,6 +33,10 @@ This guide is intentionally not constrained to a short format. It should be as l
 4. Create Document Or Create Template
 5. Edit Document Or Template
 6. Publish And Output Management
+   - 6a. Choosing an Output Format
+   - 6b. Adding a Cover Page (Normal Mode)
+   - 6c. Adding a Cover Page (Author Mode)
+   - 6d. Cover Fallback: What Happens If No Cover Is Found
 
 ### Part III: Legal Insert Operations
 
@@ -193,14 +197,120 @@ Expected: `Has homes` if true, empty if false
 
 3. Nested conditional:
 `{ifThenElse(has_pool, ifThenElse(num_homes > 200, "Large pool community", "Pool community"), "No pool")}`
+### Chapter 6: Publish And Output Management
 
+The Publish area is where you choose an output format, set document properties, configure optional features like a cover page, and produce your final file. The steps below walk through each part.
+
+---
+
+#### 6a. Choosing an Output Format
+
+When you click Publish, you will see options to generate your document as a PDF, Word file, or HTML preview. Choose the format that matches your intended use:
+
+- PDF — for sharing a final read-only document, printing, or binder inserts.
+- Word (.docx) — for sharing a document that others may still need to edit or annotate.
+- HTML — for a browser-viewable proof or online sharing.
+
+The system processes your current document and profile together to produce the output. You do not need to set up anything special for most documents; the defaults work for standard use.
+
+---
+
+#### 6b. Adding a Cover Page (Normal Mode)
+
+Your published document can include a cover page that fills the first page with a design image. This is optional, and you control it in Publication Properties.
+
+**How to add or change a cover:**
+
+1. In the Publish area, open Publication Properties.
+2. Find the Cover section and make sure **Include cover** is checked. If it is unchecked, no cover will appear in your output even if one is saved.
+3. Click **Select Cover**.
+4. A panel opens showing available cover images. Click the thumbnail of the cover you want.
+5. After clicking, look at the green status line just below the cover controls. It should now show the name of the file you chose, for example:
+   - *Saved cover: cover-example-2.png*
+6. If the status line does not update, try clicking the cover thumbnail again.
+7. Click **Save Publication Properties** to save your choice.
+8. Publish your document. The selected cover will appear as page 1.
+
+> **Important:** Saving Publication Properties is required. If you select a cover and close the window without saving, your selection will not be remembered.
+
+**If the wrong cover still appears in your output:**
+
+1. Open Publication Properties.
+2. Click Select Cover and click the correct thumbnail again.
+3. Confirm the status line updates.
+4. Save Publication Properties.
+5. Publish again.
+
+---
+
+#### 6c. Adding a Cover Page (Author Mode)
+
+Authors have the same cover selection ability as normal users, plus the ability to edit cover content and save updated versions for use in templates. The overall process is the same.
+
+**How to add or change a cover in Author Mode:**
+
+1. Make sure you are in Author Mode.
+2. Open Publish and then Publication Properties.
+3. In the Cover section, check **Include cover**.
+4. Click **Select Cover**.
+5. The panel shows two sections: covers already saved for this template (at the top), and shared cover designs you can draw from (below).
+6. Click the thumbnail of the cover you want.
+7. If you need to edit the cover design before using it, use the cover editing controls, make your changes, and then save the cover using the **Save Cover** button.
+8. Confirm the green status line shows your intended cover file.
+9. Click **Save Publication Properties**.
+10. Publish and check that page 1 of the output is your intended cover.
+
+> **Author tip:** After selecting or editing a cover, always confirm the status line before saving. This prevents accidentally publishing with an older cover design that was previously saved for the same template.
+
+---
+
+#### 6d. Cover Fallback: What Happens If No Cover Is Found
+
+The system looks for a cover file in a specific order. If it cannot find a usable file at one level, it automatically tries the next. Understanding this order helps you know where to look if the wrong cover appears.
+
+**In Normal Mode**, the system checks in this order:
+
+1. The cover you selected and saved in Publication Properties for this specific document.
+2. Cover files stored in the document's own cover folder:
+   `docs_factory/userfiles/{assn_ID}/documents/{Document_Name}/cover/`
+3. Cover templates you have saved to your user library:
+   `docs_factory/userfiles/{assn_ID}/cover_templates/`
+4. Shared global cover templates (last resort):
+   `docs_factory/publications/cover_templates/`
+
+**In Author Mode**, the system checks in this order:
+
+1. The cover you selected and saved in Publication Properties for this specific template or document.
+2. Cover files in the template's own cover folder (preferred location):
+   `docs_factory/authorfiles/{author_ID}/templates/{Template_Name}/cover/`
+3. Cover templates you have saved to your author template library:
+   `docs_factory/authorfiles/{author_ID}/cover_templates/`
+4. Shared global cover templates (last resort):
+   `docs_factory/publications/cover_templates/`
+
+**What this means in practice:**
+
+- Keep the covers you want for a given document or template in the document/template's own `cover/` folder. That ensures the right cover is found first.
+- If you have covers with similar names in multiple locations, the one found earliest in the order above wins, which can cause confusion.
+- If no usable cover file is found at any level, no cover page is added, even if Include cover is checked.
+
+**For full step-by-step detail and additional troubleshooting, see the standalone cover guides:**
+
+- [Normal User Cover Guide](./Cover_System/Cover_User_Guide_Normal_Mode.md)
+- [Author Mode Cover Guide](./Cover_System/Cover_User_Guide_Author_Mode.md)
+
+---
 ## Drafting Roadmap For Remaining Chapters
 
 ### Chapter 4: Create Document Or Create Template
 
 Describe document/template selection, startup decisions, and when to branch into authoring workflows.
 
-### Chapter 5: Edit Document Or Template
+### Chapter 6: Publish And Output Management
+
+See above for the full content of this chapter, including cover page setup for normal and author modes with fallback level explanations.
+
+### Chapter 7: Edit Document Or Template
 
 Describe editing behavior, expression-driven content expectations, and collaboration-safe editing patterns.
 

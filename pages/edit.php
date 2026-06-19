@@ -5992,9 +5992,10 @@ setTimeout(() => {
 
                 dialogHTML += `</div>`;
 
-                // Show the dialog as non-modal to allow users to display more images
+                // Default non-modal for editor usage, but allow callers (cover builder)
+                // to force modal so the picker appears above existing modal dialogs.
                 showDialog({
-                    modal: false,
+                    modal: !!window.imagePickerForceModal,
                     title: "Select Image to Insert",
                     dialogMsg: dialogHTML,
                     rightButtons: [{
@@ -6008,7 +6009,10 @@ setTimeout(() => {
                     }],
                     onOpen: () => {
                         // Ensure dialog body scrolls independently of the page
-                        const dlg = document.getElementById('nonModal_dialog');
+                        const dlg = document.getElementById('nonModal_dialog') || document.getElementById('modal_dialog');
+                        if (!dlg) {
+                            return;
+                        }
                         const resizeThumbs = () => {
                             if (!dlg) return;
                             const body = dlg.querySelector('.dialog-body');
@@ -6040,7 +6044,9 @@ setTimeout(() => {
                         // Attach a simple observer to resize thumbnails when the dialog size changes
                         if (window.ResizeObserver) {
                             const ro = new ResizeObserver(() => resizeThumbs());
-                            ro.observe(dlg);
+                            if (dlg instanceof Element) {
+                                ro.observe(dlg);
+                            }
                             dlg._thumbResizeObserver = ro;
                         }
                     }

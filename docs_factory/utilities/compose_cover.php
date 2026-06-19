@@ -55,6 +55,13 @@ $exportQuality = isset($payload['export_quality']) ? (float) $payload['export_qu
 $photoPathPayload = $payload['photo_path'] ?? null;
 $photoHrefPayload = $payload['photo_href'] ?? null;
 
+// Initialize output/cover paths early; merged-SVG localization callbacks may reference these.
+$outputDir = null;
+$outputUrlBase = null;
+$coverDir = null;
+$coverUrlBase = null;
+$safePub = $publication ? basename($publication) : null;
+
 // Normalize export quality for JPEG presets
 if ($exportQuality === null) {
     if ($exportFormat === 'jpeg-medium') $exportQuality = 60;
@@ -73,11 +80,6 @@ if ($exportQuality !== null) {
 // Enforce extension to match requested format
 $outExt = (strpos($exportFormat, 'jpeg') === 0 || $exportFormat === 'jpg' || $exportFormat === 'jpeg') ? 'jpg' : 'png';
 $outputName = preg_replace('/\.(png|jpg|jpeg)$/i', '', $outputName) . '.' . $outExt;
-
-// When a merged SVG is provided, it already contains background + elements; avoid double-drawing overlays
-if ($mergedSvg) {
-    $elements = [];
-}
 
 if (!$templateSource || !$templateName) {
     http_response_code(400);
@@ -106,7 +108,14 @@ if (!$bgPhotoPathOrUrl) {
     $bgPhotoPathOrUrl = $photoPathPayload ?: $photoHrefPayload;
 }
 
+// When a merged SVG is provided, it already contains background + elements;
+// clear overlays only after we captured any background-proxy image path.
 if ($mergedSvg) {
+    $elements = [];
+}
+
+if ($mergedSvg) {
+    error_log('[compose_cover] mergedSvg present; bgPhotoPathOrUrl=' . ($bgPhotoPathOrUrl ?: 'none'));
     // Use localized hrefs for rasterization, but preserve the original merged SVG for saving back to disk later
     $mergedSvgForRaster = localize_svg_image_hrefs($mergedSvg, function ($href) use (
         $isAuthorMode,
@@ -143,14 +152,32 @@ if ($mergedSvg) {
             if ($materializedPath === null && $materializedUrl === null) {
                 [$materializedPath, $materializedUrl, $materializedRel] = materialize_cover_photo($bgPhotoPathOrUrl, $outputDir, $outputUrlBase);
             }
-            if ($materializedPath) return $materializedPath;
+            if ($materializedPath) {
+                error_log('[compose_cover] bg materialized for raster: href=' . $href . ' -> ' . $materializedPath);
+                return $materializedPath;
+            }
+        }
+
+        // Early fallback: for relative hrefs inside merged SVG (e.g., ../images-md/*.jpg),
+        // resolve using explicit background photo metadata from payload.
+        if ($matchesBg && $bgPhotoPathOrUrl) {
+            $bgResolved = resolve_local_image($bgPhotoPathOrUrl, $isAuthorMode, $authorId, $userId, $url_base, $authorfiles_segment, $userfiles_segment, $path_authorfiles, $path_userfiles, $path_gendocs_abs, $path_cover_templates_global, $url_cover_templates_global);
+            if ($bgResolved && is_file($bgResolved)) {
+                error_log('[compose_cover] bg resolved from payload: href=' . $href . ' bg=' . $bgPhotoPathOrUrl . ' -> ' . $bgResolved);
+                return $bgResolved;
+            }
+            error_log('[compose_cover] merged bg unresolved: href=' . $href . ' bg=' . $bgPhotoPathOrUrl);
         }
 
         return resolve_local_image($href, $isAuthorMode, $authorId, $userId, $url_base, $authorfiles_segment, $userfiles_segment, $path_authorfiles, $path_userfiles, $path_gendocs_abs, $path_cover_templates_global, $url_cover_templates_global);
     });
+    // Enforce right-aligned fill for primary cover photo in raster path.
+    $mergedSvgForRaster = preg_replace('/(<image[^>]*id="photo-1"[^>]*preserveAspectRatio=")([^"]*)(")/i', '$1xMaxYMid slice$3', $mergedSvgForRaster, 1);
+    $mergedSvgForRaster = preg_replace('/(<image[^>]*id="photo-1"[^>]*\sx=")([^"]*)(")/i', '${1}0${3}', $mergedSvgForRaster, 1);
 
     $tmpSvg = tempnam(sys_get_temp_dir(), 'cover_merged_') . '.svg';
     file_put_contents($tmpSvg, $mergedSvgForRaster);
+    error_log('[compose_cover] mergedSvgForRaster localized: hasDataUri=' . (strpos($mergedSvgForRaster, 'data:image') !== false ? 'yes' : 'no') . ' tmpSvg=' . $tmpSvg);
     $templatePath = $tmpSvg;
     $templateExt = 'svg';
     $pdfSvgSourcePath = $tmpSvg; // localized + inlined assets for reliable PDF export
@@ -371,6 +398,10 @@ function resolve_local_image($pathOrUrl, $isAuthorMode, $authorId, $userId, $url
 {
     if (!$pathOrUrl) return null;
 
+    // Decode XML/HTML entities from SVG attrs (e.g., &amp; in query strings)
+    // so parse_url/parse_str can detect path=... parameters.
+    $pathOrUrl = html_entity_decode($pathOrUrl, ENT_QUOTES | ENT_XML1);
+
     // If a file_functions URL with path=... is provided, extract the path parameter for direct resolution
     $parsed = parse_url($pathOrUrl);
     if (!empty($parsed['query'])) {
@@ -379,6 +410,18 @@ function resolve_local_image($pathOrUrl, $isAuthorMode, $authorId, $userId, $url
             $pathOrUrl = $qs['path'];
         }
     }
+
+    // Normalize absolute HTTP(S) URLs to path form for filesystem mapping
+    // only after query extraction above.
+    if (preg_match('#^https?://#i', $pathOrUrl)) {
+        $u = parse_url($pathOrUrl);
+        if (!empty($u['path'])) {
+            $pathOrUrl = $u['path'];
+        }
+    }
+
+    // Normalize leading slash paths (e.g. /docs_factory/...).
+    $pathOrUrl = ltrim($pathOrUrl, '/');
 
     // Normalize common relative prefixes into absolute filesystem paths for direct file_exists checks
     $normPath = $pathOrUrl;
@@ -399,6 +442,27 @@ function resolve_local_image($pathOrUrl, $isAuthorMode, $authorId, $userId, $url
     // publications cover templates (global)
     if (strpos($normPath, 'publications/cover_templates/') === 0 && $path_cover_templates_global) {
         $candidate = rtrim($path_cover_templates_global, '/\\') . '/' . substr($normPath, strlen('publications/cover_templates/'));
+        if (is_file($candidate)) return $candidate;
+    }
+    // Author-mode publication-relative path (templates/...)
+    if ($isAuthorMode && $authorId && strpos($normPath, 'templates/') === 0 && $path_authorfiles) {
+        $candidate = rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/' . $normPath;
+        if (is_file($candidate)) return $candidate;
+    }
+    // Author-mode publication-relative path without templates/ prefix
+    // e.g., Directors_Handbook/images-md/meadow.jpg
+    if ($isAuthorMode && $authorId && strpos($normPath, 'templates/') !== 0 && strpos($normPath, 'documents/') !== 0 && $path_authorfiles) {
+        $candidate = rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/templates/' . $normPath;
+        if (is_file($candidate)) return $candidate;
+    }
+    // User-mode publication-relative path (documents/...)
+    if (!$isAuthorMode && $userId && strpos($normPath, 'documents/') === 0 && $path_userfiles) {
+        $candidate = rtrim($path_userfiles, '/\\') . '/' . $userId . '/' . $normPath;
+        if (is_file($candidate)) return $candidate;
+    }
+    // User-mode publication-relative path without documents/ prefix
+    if (!$isAuthorMode && $userId && strpos($normPath, 'templates/') !== 0 && strpos($normPath, 'documents/') !== 0 && $path_userfiles) {
+        $candidate = rtrim($path_userfiles, '/\\') . '/' . $userId . '/documents/' . $normPath;
         if (is_file($candidate)) return $candidate;
     }
 
@@ -470,11 +534,20 @@ function localize_svg_image_hrefs($svgString, callable $resolver)
     $images = $xpath->query('//svg:image');
 
     foreach ($images as $img) {
+        $imgId = (string)$img->getAttribute('id');
         $href = $img->getAttribute('href');
         if (!$href) {
             $href = $img->getAttribute('xlink:href');
         }
         if (!$href) continue;
+
+        // Keep the main cover photo anchored to the right and scaled to fill.
+        if (in_array($imgId, ['photo-1', 'photo_1', 'photo_x5F_1', 'photo_x5f_1', 'photo'], true)) {
+            $img->setAttribute('preserveAspectRatio', 'xMaxYMid slice');
+            if ($img->hasAttribute('x')) {
+                $img->setAttribute('x', '0');
+            }
+        }
 
         $localPath = $resolver($href);
         if (!$localPath) continue;
@@ -498,6 +571,77 @@ function localize_svg_image_hrefs($svgString, callable $resolver)
 
         $img->setAttribute('href', $replacement);
         $img->setAttribute('xlink:href', $replacement);
+    }
+
+    $out = $doc->saveXML();
+    libxml_clear_errors();
+    libxml_use_internal_errors($prevUse);
+    return $out ?: $svgString;
+}
+
+// Helper: rewrite saved SVG background image hrefs safely (without cascading string replacements)
+function rewrite_saved_svg_background_href($svgString, $replacementHref, $matchHints = [])
+{
+    if (!$svgString || !$replacementHref) return $svgString;
+
+    $prevUse = libxml_use_internal_errors(true);
+    $doc = new DOMDocument();
+    $doc->preserveWhiteSpace = true;
+    $doc->formatOutput = false;
+    if (!$doc->loadXML($svgString)) {
+        libxml_clear_errors();
+        libxml_use_internal_errors($prevUse);
+        return $svgString;
+    }
+
+    $xpath = new DOMXPath($doc);
+    $xpath->registerNamespace('svg', 'http://www.w3.org/2000/svg');
+    $images = $xpath->query('//svg:image');
+
+    $idTargets = ['photo-1', 'photo_1', 'photo_x5F_1', 'photo_x5f_1', 'photo'];
+    $hintStrings = [];
+    foreach ((array)$matchHints as $hint) {
+        if (!is_string($hint) || $hint === '') continue;
+        $hintStrings[] = $hint;
+    }
+
+    $updated = 0;
+    foreach ($images as $img) {
+        $id = strtolower((string)$img->getAttribute('id'));
+        $href = (string)$img->getAttribute('href');
+        if ($href === '') {
+            $href = (string)$img->getAttribute('xlink:href');
+        }
+
+        $shouldReplace = in_array($id, array_map('strtolower', $idTargets), true);
+        if (!$shouldReplace && $href !== '') {
+            foreach ($hintStrings as $hint) {
+                if ($hint !== '' && strpos($href, $hint) !== false) {
+                    $shouldReplace = true;
+                    break;
+                }
+            }
+        }
+
+        if ($shouldReplace) {
+            $img->setAttribute('href', $replacementHref);
+            $img->setAttribute('xlink:href', $replacementHref);
+            // Keep the main cover photo anchored to the right and scaled to fill.
+            if (in_array((string)$img->getAttribute('id'), $idTargets, true)) {
+                $img->setAttribute('preserveAspectRatio', 'xMaxYMid slice');
+                if ($img->hasAttribute('x')) {
+                    $img->setAttribute('x', '0');
+                }
+            }
+            $updated++;
+        }
+    }
+
+    // Last resort: if nothing matched, update the first image so saved covers don't retain broken hrefs.
+    if ($updated === 0 && $images->length > 0) {
+        $img = $images->item(0);
+        $img->setAttribute('href', $replacementHref);
+        $img->setAttribute('xlink:href', $replacementHref);
     }
 
     $out = $doc->saveXML();
@@ -1066,47 +1210,31 @@ try {
         $svgUrlBaseFinal = $coverUrlBase ?: $outputUrlBase;
         $svgPathCandidate = rtrim($svgDir, '/\\') . '/' . $svgName;
         $finalSvg = $mergedSvg;
-        // Normalize background href in saved SVG to a path relative to the saved SVG file location.
-        // This keeps background resolution portable and mode-agnostic.
+        // Enforce right-aligned fill for primary cover photo in saved SVG path.
+        $finalSvg = preg_replace('/(<image[^>]*id="photo-1"[^>]*preserveAspectRatio=")([^"]*)(")/i', '$1xMaxYMid slice$3', $finalSvg, 1);
+        $finalSvg = preg_replace('/(<image[^>]*id="photo-1"[^>]*\sx=")([^"]*)(")/i', '${1}0${3}', $finalSvg, 1);
+        // Normalize background href in saved SVG to a stable served URL.
+        // Relative paths break when SVG is loaded through file_functions.php (proxy URL base).
         $replacementHrefForSearch = $photoRelativePath ?: $photoLocalPath ?: $bgPhotoPathOrUrl;
-        $replacementHref = build_relative_href($svgDir, $photoLocalPath);
-        if (!$replacementHref && $photoLocalPath && $svgDir) {
-            // Common case fallback when both are under publication folders
-            $replacementHref = '../images-md/' . basename($photoLocalPath);
-        }
+        $replacementHref = $photoServedUrl ?: ($photoRelativePath ? ($url_base . ltrim($photoRelativePath, '/')) : null);
         if (!$replacementHref) {
-            $replacementHref = $photoServedUrl ?: ($photoRelativePath ? ($url_base . ltrim($photoRelativePath, '/')) : null);
+            // Last-resort fallback for unusual environments.
+            $replacementHref = build_relative_href($svgDir, $photoLocalPath);
         }
         if (!$replacementHref) {
             $replacementHref = $replacementHrefForSearch;
         }
 
         if ($replacementHref) {
-            // Replace any occurrence of the served URL variants
-            if ($photoServedUrl) {
-                $finalSvg = str_replace($photoServedUrl, $replacementHref, $finalSvg);
-            }
-            // Replace file_functions served URLs with the direct served href
             $servedBase = $url_base . $utilities_segment . 'file_functions.php';
-            if (strpos($finalSvg, $servedBase) !== false) {
-                $patterns = [];
-                // Fallback: any file_functions getFile with path param
-                $patterns[] = '~' . preg_quote($servedBase, '~') . '\?action=getFile&assn_ID=[^&]+&path=[^"\'> ]+~';
-                $patterns[] = '~' . preg_quote($servedBase, '~') . '\?action=getFile&amp;assn_ID=[^&]+&amp;path=[^"\'> ]+~';
-                foreach ($patterns as $pat) {
-                    $finalSvg = preg_replace($pat, $replacementHref, $finalSvg);
-                }
-            }
-            // Replace raw relative/local paths with served URL so browsers can load background in saved SVG
-            if ($photoRelativePath) {
-                $finalSvg = str_replace($photoRelativePath, $replacementHref, $finalSvg);
-            }
-            if ($bgPhotoPathOrUrl) {
-                $finalSvg = str_replace($bgPhotoPathOrUrl, $replacementHref, $finalSvg);
-            }
-            if ($replacementHrefForSearch && $replacementHrefForSearch !== $photoRelativePath) {
-                $finalSvg = str_replace($replacementHrefForSearch, $replacementHref, $finalSvg);
-            }
+            $finalSvg = rewrite_saved_svg_background_href($finalSvg, $replacementHref, [
+                $photoServedUrl,
+                $photoRelativePath,
+                $photoLocalPath,
+                $bgPhotoPathOrUrl,
+                $replacementHrefForSearch,
+                $servedBase
+            ]);
         }
         $written = file_put_contents($svgPathCandidate, $finalSvg);
         if ($written !== false) {

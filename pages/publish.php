@@ -9335,6 +9335,7 @@
             const activeTpl = currentCoverTemplate || svgPersistResult?.url || '';
             if (activeTpl) {
                 if (!yamlData.cover) yamlData.cover = {};
+                const oldTpl = (yamlData.cover.output_svg || yamlData.cover_template || '').split('?')[0];
                 const tplInfo = parseCoverTemplateLocation(activeTpl);
                 yamlData.cover.template = tplInfo.name || yamlData.cover.template || '';
                 yamlData.cover.template_source = tplInfo.source || yamlData.cover.template_source || '';
@@ -9344,12 +9345,17 @@
                 yamlData.cover.output_svg = activeTpl;
                 lastSavedCoverTemplate = activeTpl;
 
-                // If the active template changed from what was previously saved as output_svg,
-                // clear output_svg so re-open uses the correct template rather than the stale one.
-                const prevOutputSvg = (yamlData.cover.output_svg || '').split('?')[0];
+                // Template changed without composing a new cover: scrub stale prior asset paths
+                // and derive sibling assets from the selected template base.
                 const activeTplBase = activeTpl.split('?')[0];
-                if (prevOutputSvg && prevOutputSvg !== activeTplBase && !svgPersistResult) {
-                    delete yamlData.cover.output_svg;
+                const templateChanged = !!activeTplBase && oldTpl !== activeTplBase;
+                if (templateChanged && !svgPersistResult && !coverBuilderState.outputRasterUrl && !coverBuilderState.outputPath) {
+                    delete yamlData.cover.output_path;
+                    delete yamlData.cover.output_jpeg;
+                    const sibling = deriveCoverSiblingOutputUrls(activeTpl);
+                    if (sibling.png) yamlData.cover.output_png = sibling.png;
+                    if (sibling.jpg) yamlData.cover.output_jpg = sibling.jpg;
+                    if (sibling.pdf) yamlData.cover.output_pdf = sibling.pdf;
                 }
             }
 
@@ -11570,9 +11576,10 @@
                 }
                 // Detect photo frame from saved SVG (mirrors what seedElementsFromSvg does for shared templates)
                 if (!coverBuilderState.photoFrame) {
-                    const photoNode = bg.svgDoc.querySelector('#photo_1, #photo_x5F_1') ||
+                    const photoNode = bg.svgDoc.querySelector('#photo_1, #photo_x5F_1, #photo-1') ||
                         bg.svgDoc.getElementById('photo_1') ||
-                        bg.svgDoc.getElementById('photo_x5F_1');
+                        bg.svgDoc.getElementById('photo_x5F_1') ||
+                        bg.svgDoc.getElementById('photo-1');
                     if (photoNode) {
                         try {
                             const pbb = photoNode.getBBox();
@@ -11585,6 +11592,10 @@
                                 intrinsicHeight: parseFloat(photoNode.getAttribute('height')) || pbb.height || null,
                                 originalTransform: photoNode.getAttribute('transform') || ''
                             };
+                            // Record the actual node id so swaps target the right element.
+                            if (photoNode.id && !coverBuilderState.photoId) {
+                                coverBuilderState.photoId = photoNode.id;
+                            }
                             if (!coverBuilderState.photoHref) {
                                 const href = photoNode.getAttribute('href') || photoNode.getAttribute('xlink:href') || '';
                                 if (href) coverBuilderState.photoHref = href;
@@ -11625,7 +11636,8 @@
                     visible: true,
                     isBackgroundProxy: true,
                     locked: false,
-                    targetPhotoId: 'photo_x5F_1'
+                    // Use the detected photo element id so swaps hit the right node.
+                    targetPhotoId: coverBuilderState.photoId || 'photo_x5F_1'
                 };
                 coverBuilderState.elements.push(proxy);
                 coverBuilderState.elements = normalizeCoverElements(coverBuilderState.elements);
@@ -12084,7 +12096,7 @@
 
             window.selectCoverTemplateFromCard = function(card) {
                 if (card.getAttribute('aria-disabled') === 'true') return;
-                const url = card.getAttribute('data-preview') || card.getAttribute('data-url');
+                const url = card.getAttribute('data-url') || card.getAttribute('data-preview');
                 currentCoverTemplate = url || '';
                 lastSavedCoverTemplate = currentCoverTemplate;
                 // Keep in-memory YAML mirror in sync so the status bar shows the new selection immediately
@@ -12093,6 +12105,17 @@
                 fullYamlObjectForModal.cover.output_svg = currentCoverTemplate;
                 fullYamlObjectForModal.cover.template = (url || '').split('?')[0].split('/').pop();
                 fullYamlObjectForModal.cover.template_source = (card.getAttribute('data-source') || '').trim();
+                // Clear stale prior cover output fields so converter cannot keep using old assets.
+                delete fullYamlObjectForModal.cover.output_path;
+                delete fullYamlObjectForModal.cover.output_jpg;
+                delete fullYamlObjectForModal.cover.output_jpeg;
+                delete fullYamlObjectForModal.cover.output_png;
+                delete fullYamlObjectForModal.cover.output_pdf;
+
+                const sibling = deriveCoverSiblingOutputUrls(currentCoverTemplate);
+                if (sibling.png) fullYamlObjectForModal.cover.output_png = sibling.png;
+                if (sibling.jpg) fullYamlObjectForModal.cover.output_jpg = sibling.jpg;
+                if (sibling.pdf) fullYamlObjectForModal.cover.output_pdf = sibling.pdf;
                 fullYamlObjectForModal.cover_template = currentCoverTemplate;
                 coverPreviewCleared = false;
 
@@ -14162,9 +14185,12 @@
         const bg = coverBuilderState.background;
         if (!bg || !bg.svgDoc) return null;
         const photoId = coverBuilderState.photoId || 'photo_x5F_1';
-        let node = bg.svgDoc.querySelector(`#${photoId}`) || bg.svgDoc.getElementById(photoId);
+        let node = bg.svgDoc.querySelector(`#${CSS.escape(photoId)}`) || bg.svgDoc.getElementById(photoId);
         if (!node) {
-            node = bg.svgDoc.querySelector('#photo_1') || bg.svgDoc.getElementById('photo_1');
+            node = bg.svgDoc.querySelector('#photo_1, #photo_x5F_1, #photo-1') ||
+                bg.svgDoc.getElementById('photo_1') ||
+                bg.svgDoc.getElementById('photo_x5F_1') ||
+                bg.svgDoc.getElementById('photo-1');
         }
         if (!node) {
             node = bg.svgDoc.querySelector('image');
@@ -16443,9 +16469,43 @@
             }
         });
 
-        // Swap photo href on known ids
+        // Swap photo href on known ids (case/format resilient)
         const targetId = coverBuilderState.photoId || 'photo_x5F_1';
-        const photoNodes = doc.querySelectorAll(`image[id="${targetId}"]`);
+        const idCandidates = [
+            targetId,
+            'photo_x5F_1',
+            'photo_x5f_1',
+            'photo_1',
+            'photo-1',
+            'photo'
+        ];
+        const photoNodes = [];
+        const seen = new Set();
+        idCandidates.forEach((id) => {
+            const node = doc.getElementById(id);
+            if (node && node.tagName && node.tagName.toLowerCase() === 'image' && !seen.has(node)) {
+                seen.add(node);
+                photoNodes.push(node);
+            }
+        });
+
+        // Fallback: if no known id exists, use the first image element so selected
+        // photo still applies rather than leaving broken template href/questionmark.
+        if (!photoNodes.length) {
+            const firstImage = doc.querySelector('image');
+            if (firstImage) {
+                photoNodes.push(firstImage);
+                if (!coverBuilderState.photoId) {
+                    coverBuilderState.photoId = firstImage.getAttribute('id') || 'photo_1';
+                }
+            }
+        }
+
+        if (!photoNodes.length) {
+            console.warn('cover photo swap aborted: no image nodes found in svg');
+            return;
+        }
+
         photoNodes.forEach(img => {
             img.setAttributeNS('http://www.w3.org/1999/xlink', 'href', activeHref);
             img.setAttribute('href', activeHref);
@@ -16549,7 +16609,7 @@
         }
     }
 
-    function openCoverImageBrowser(targetId) {
+    async function openCoverImageBrowser(targetId) {
         if (!targetId) return;
         if (typeof showImageSelectionDialog !== 'function') {
             alert('Image picker is unavailable. Please upload/select images from the images-md folder via the editor and try again.');
@@ -16570,6 +16630,10 @@
         if (userId && pubFolder) {
             // Use project-relative path so get_image_path can resolve against base path
             window.coverPhotoPickerPath = `${pubFolder}/${imagesFolder}/`;
+        } else if (userId) {
+            // pubFolder not resolved: fall back to currentPath so the picker can still open.
+            const currentStoredPath = localStorage.getItem('currentPath') || '';
+            window.coverPhotoPickerPath = currentStoredPath || 'images-md/';
         }
 
         const desiredPath = window.coverPhotoPickerPath || null;
@@ -16638,7 +16702,12 @@
         if (typeof imageDialogInProgress !== 'undefined') {
             imageDialogInProgress = true;
         }
-        showImageSelectionDialog();
+        window.imagePickerForceModal = true;
+        try {
+            await showImageSelectionDialog();
+        } finally {
+            window.imagePickerForceModal = false;
+        }
     }
 
     function isMacPlatform() {
@@ -17485,9 +17554,20 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             source: null,
             name: null
         };
-        // Strip query/hash to avoid invalid filenames
-        const cleaned = url.split('#')[0].split('?')[0];
-        const name = cleaned.split('/').pop();
+        let cleaned = url.split('#')[0].split('?')[0];
+        let name = cleaned.split('/').pop();
+        try {
+            const u = new URL(url, window.location.origin);
+            const qPath = u.searchParams.get('path');
+            if (qPath) {
+                const decodedPath = decodeURIComponent(qPath);
+                const tail = decodedPath.split('/').pop();
+                if (tail) {
+                    name = tail;
+                    cleaned = decodedPath;
+                }
+            }
+        } catch (_e) {}
         if (cleaned.includes('/publications/cover_templates/')) return {
             source: 'shared',
             name
@@ -17504,6 +17584,45 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
         return {
             source: ctx.isAuthorMode ? 'author' : 'user',
             name
+        };
+    }
+
+    function deriveCoverSiblingOutputUrls(templateUrl, assnOverride = null) {
+        if (!templateUrl) return {
+            png: '',
+            jpg: '',
+            pdf: ''
+        };
+
+        const ctx = getCoverRuntimeContext();
+        const currentUserId = assnOverride || ctx.fileUserId;
+        const swapExt = (val, ext) => {
+            if (!val) return '';
+            return val.replace(/\.[^.\/\?]+(?:\?.*)?$/i, '.' + ext);
+        };
+
+        try {
+            const u = new URL(templateUrl, window.location.origin);
+            const qPath = u.searchParams.get('path');
+            if (qPath) {
+                const decodedPath = decodeURIComponent(qPath);
+                const pngPath = swapExt(decodedPath, 'png');
+                const jpgPath = swapExt(decodedPath, 'jpg');
+                const pdfPath = swapExt(decodedPath, 'pdf');
+                return {
+                    png: `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(pngPath)}`,
+                    jpg: `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(jpgPath)}`,
+                    pdf: `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(pdfPath)}`
+                };
+            }
+        } catch (_e) {}
+
+        const clean = templateUrl.split('#')[0].split('?')[0];
+        const base = clean.replace(/\.[^.\/]+$/i, '');
+        return {
+            png: base ? `${base}.png` : '',
+            jpg: base ? `${base}.jpg` : '',
+            pdf: base ? `${base}.pdf` : ''
         };
     }
 
@@ -18508,8 +18627,19 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
             // Cover builder state
             if (!formData.cover) formData.cover = {};
+            const tpl = parseCoverTemplateLocation(currentCoverTemplate || '');
+            if (currentCoverTemplate) {
+                formData.cover.template = tpl.name || formData.cover.template || '';
+                formData.cover.template_source = tpl.source || formData.cover.template_source || '';
+                formData.cover.output_svg = currentCoverTemplate;
+                // Avoid stale prior output_path from forcing the wrong cover.
+                delete formData.cover.output_path;
+                const sibling = deriveCoverSiblingOutputUrls(currentCoverTemplate);
+                formData.cover.output_png = sibling.png || formData.cover.output_png || '';
+                formData.cover.output_jpg = sibling.jpg || formData.cover.output_jpg || '';
+                formData.cover.output_pdf = sibling.pdf || formData.cover.output_pdf || '';
+            }
             if (coverBuilderState.outputPath || coverBuilderState.outputRasterUrl) {
-                const tpl = parseCoverTemplateLocation(currentCoverTemplate || '');
                 formData.cover.template = tpl.name || formData.cover.template || '';
                 formData.cover.template_source = tpl.source || formData.cover.template_source || '';
                 formData.cover.output_png = coverBuilderState.outputRasterUrl || formData.cover.output_png || '';

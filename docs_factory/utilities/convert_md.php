@@ -356,6 +356,173 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         return null;
     }
 
+    // Build a DOCX-friendly raster from an SVG cover while resolving image hrefs to local data URIs.
+    function rasterize_cover_svg_for_docx($svgPath, $docDir, $preferredPhotoPath = null)
+    {
+        if (!$svgPath || !file_exists($svgPath)) return null;
+        $svgXml = @file_get_contents($svgPath);
+        if ($svgXml === false || $svgXml === '') return null;
+        $inlinedCount = 0;
+        $missedCount = 0;
+
+        $prevUse = libxml_use_internal_errors(true);
+        $doc = new DOMDocument();
+        if (@$doc->loadXML($svgXml)) {
+            $xp = new DOMXPath($doc);
+            $xp->registerNamespace('svg', 'http://www.w3.org/2000/svg');
+            $images = $xp->query('//svg:image');
+            $preferredPhotoLocal = null;
+            if (!empty($preferredPhotoPath)) {
+                $preferredPhotoLocal = resolve_cover_path($preferredPhotoPath, $docDir);
+                if ((!$preferredPhotoLocal || !is_file($preferredPhotoLocal)) && defined('APP_ROOT')) {
+                    $appRoot = rtrim(APP_ROOT, '/');
+                    $candidatePreferred = $appRoot . '/docs_factory/' . ltrim($preferredPhotoPath, '/');
+                    if (is_file($candidatePreferred)) {
+                        $preferredPhotoLocal = $candidatePreferred;
+                    }
+                }
+            }
+            if ($images && $images->length) {
+                foreach ($images as $img) {
+                    $href = (string)$img->getAttribute('href');
+                    if ($href === '') $href = (string)$img->getAttribute('xlink:href');
+                    if ($href === '' || stripos($href, 'data:image') === 0) continue;
+
+                    $href = html_entity_decode(trim($href), ENT_QUOTES | ENT_XML1);
+                    // Recover malformed doubled URLs such as
+                    // https://host/https://host/docs_factory/...
+                    while (preg_match('#^https?://[^/]+/(https?://.+)$#i', $href, $mDup)) {
+                        $href = $mDup[1];
+                    }
+
+                    $imgId = strtolower((string)$img->getAttribute('id'));
+                    $isBgPhotoNode = in_array($imgId, ['photo-1', 'photo_1', 'photo_x5f_1', 'photo'], true);
+
+                    $local = null;
+                    // Explicit metadata wins for the main background photo.
+                    if ($isBgPhotoNode && $preferredPhotoLocal && is_file($preferredPhotoLocal)) {
+                        $local = $preferredPhotoLocal;
+                    }
+
+                    if (!$local || !is_file($local)) {
+                        $local = resolve_cover_path($href, $docDir);
+                    }
+
+                    // Resolve relative hrefs from SVG location first (../images-md/...)
+                    if ((!$local || !is_file($local)) && !preg_match('#^(?:https?:|/)#i', $href)) {
+                        $relCandidate = realpath(dirname($svgPath) . '/' . $href);
+                        if ($relCandidate && is_file($relCandidate)) {
+                            $local = $relCandidate;
+                        }
+                    }
+
+                    // Direct URL-path mapping fallback for docs_factory URLs.
+                    if ((!$local || !is_file($local)) && preg_match('#https?://[^/]+/(docs_factory/.+)$#i', $href, $mDf)) {
+                        $appRoot = defined('APP_ROOT') ? rtrim(APP_ROOT, '/') : '';
+                        if ($appRoot) {
+                            $candidate = $appRoot . '/' . ltrim($mDf[1], '/');
+                            if (is_file($candidate)) $local = $candidate;
+                        }
+                    }
+                    if ((!$local || !is_file($local)) && strpos($href, '/docs_factory/') === 0) {
+                        $appRoot = defined('APP_ROOT') ? rtrim(APP_ROOT, '/') : '';
+                        if ($appRoot) {
+                            $candidate = $appRoot . '/' . ltrim($href, '/');
+                            if (is_file($candidate)) $local = $candidate;
+                        }
+                    }
+
+                    // If href is a file_functions URL with a mode-relative path (templates/... or documents/...),
+                    // resolve it against the same author/user root as the SVG itself.
+                    if ((!$local || !is_file($local)) && preg_match('/[?&]path=([^&]+)/', $href, $mPath)) {
+                        $rawPath = urldecode($mPath[1]);
+                        if ($rawPath !== '') {
+                            $svgPathNorm = str_replace('\\', '/', $svgPath);
+                            $appRoot = defined('APP_ROOT') ? rtrim(APP_ROOT, '/') : '';
+
+                            if (strpos($rawPath, 'templates/') === 0 && preg_match('#/docs_factory/authorfiles/([0-9]+)/templates/[^/]+/cover/#', $svgPathNorm, $mAuth)) {
+                                $candidate = $appRoot . '/docs_factory/authorfiles/' . $mAuth[1] . '/' . $rawPath;
+                                if (is_file($candidate)) $local = $candidate;
+                            } elseif (strpos($rawPath, 'documents/') === 0 && preg_match('#/docs_factory/userfiles/([^/]+)/documents/[^/]+/cover/#', $svgPathNorm, $mUser)) {
+                                $candidate = $appRoot . '/docs_factory/userfiles/' . $mUser[1] . '/' . $rawPath;
+                                if (is_file($candidate)) $local = $candidate;
+                            }
+                        }
+                    }
+
+                    // Forced photo fallback: if this is the background photo node and href failed,
+                    // use explicit cover photo_path/photo_local_path metadata.
+                    if ((!$local || !is_file($local)) && $isBgPhotoNode && !empty($preferredPhotoPath)) {
+                        $local = resolve_cover_path($preferredPhotoPath, $docDir);
+                    }
+
+                    if (!$local || !is_file($local)) {
+                        $missedCount++;
+                        cover_log('DOCX rasterize: unresolved image href=' . $href . ' id=' . $imgId . ' svg=' . $svgPath);
+                        continue;
+                    }
+                    $bin = @file_get_contents($local);
+                    if ($bin === false || $bin === '') continue;
+                    // Write photo to a temp file and use file:// URI so magick can load it.
+                    $tmpPhoto = tempnam(sys_get_temp_dir(), 'cover_photo_') . '.' . strtolower(pathinfo($local, PATHINFO_EXTENSION));
+                    if (@file_put_contents($tmpPhoto, $bin) === false) continue;
+                    $photoFileUri = 'file://' . str_replace(' ', '%20', $tmpPhoto);
+                    $img->setAttribute('href', $photoFileUri);
+                    $img->setAttribute('xlink:href', $photoFileUri);
+                    $inlinedCount++;
+                }
+                $svgXml = $doc->saveXML();
+            }
+        }
+        cover_log('DOCX rasterize: svg=' . $svgPath . ' inlined=' . $inlinedCount . ' unresolved=' . $missedCount);
+        libxml_clear_errors();
+        libxml_use_internal_errors($prevUse);
+
+        $tmpSvgBase = tempnam(sys_get_temp_dir(), 'cover_docx_svg_');
+        if (!$tmpSvgBase) return null;
+        $tmpSvgPath = $tmpSvgBase . '.svg';
+        @unlink($tmpSvgPath);
+        if (@file_put_contents($tmpSvgPath, $svgXml) === false) {
+            @unlink($tmpSvgBase);
+            return null;
+        }
+
+        $tmpJpg = $tmpSvgBase . '.jpg';
+        $tmpPng = $tmpSvgBase . '.png';
+        $cmds = [
+            // magick handles embedded data-URI base64 images; prefer it first for DOCX cover.
+            '/opt/homebrew/bin/magick -density 600 ' . escapeshellarg($tmpSvgPath) . ' -quality 95 ' . escapeshellarg($tmpJpg),
+            'magick -density 600 ' . escapeshellarg($tmpSvgPath) . ' -quality 95 ' . escapeshellarg($tmpJpg),
+            '/opt/homebrew/bin/convert -density 600 ' . escapeshellarg($tmpSvgPath) . ' -quality 95 ' . escapeshellarg($tmpJpg),
+            'convert -density 600 ' . escapeshellarg($tmpSvgPath) . ' -quality 95 ' . escapeshellarg($tmpJpg),
+            // rsvg-convert fallback: may not handle embedded data URIs, but try anyway.
+            '/usr/local/bin/rsvg-convert --dpi-x 600 --dpi-y 600 -f png -o ' . escapeshellarg($tmpPng) . ' ' . escapeshellarg($tmpSvgPath),
+            'rsvg-convert --dpi-x 600 --dpi-y 600 -f png -o ' . escapeshellarg($tmpPng) . ' ' . escapeshellarg($tmpSvgPath)
+        ];
+
+        foreach ($cmds as $cmd) {
+            $out = [];
+            $ret = 1;
+            @exec($cmd . ' 2>&1', $out, $ret);
+            if (file_exists($tmpJpg) && filesize($tmpJpg) > 0) {
+                @unlink($tmpSvgPath);
+                @unlink($tmpSvgBase);
+                return ['path' => $tmpJpg, 'ext' => 'jpg'];
+            }
+            if (file_exists($tmpPng) && filesize($tmpPng) > 0) {
+                @unlink($tmpSvgPath);
+                @unlink($tmpSvgBase);
+                return ['path' => $tmpPng, 'ext' => 'png'];
+            }
+        }
+
+        @unlink($tmpSvgPath);
+        @unlink($tmpSvgBase);
+        @unlink($tmpJpg);
+        @unlink($tmpPng);
+        return null;
+    }
+
     foreach ($paletteSections as $section) {
         foreach ($palette as $k => $_) {
             if (empty($palette[$k]) && preg_match('/^\s*' . preg_quote($k, '/') . '\s*:\s*["\']?([#A-Fa-f0-9]{3,9})["\']?/m', $section, $mVal)) {
@@ -2112,22 +2279,32 @@ LUA;
                             $coverSrc = null;
                             $coverChoice = null;
                             if ($coverEnabled) {
+                                $jpgPath = resolve_cover_path_for_html($coverMeta['output_jpg'], $docDir);
                                 $svgPath = resolve_cover_path_for_html($coverMeta['output_svg'], $docDir);
                                 $pngPath = resolve_cover_path_for_html($coverMeta['output_png'], $docDir);
-                                if ($svgPath) {
+                                if ($jpgPath) {
+                                    $coverChoice = 'jpg';
+                                    $coverSrc = (strpos($coverMeta['output_jpg'] ?? '', 'http') === 0) ? ($coverMeta['output_jpg']) : ltrim(str_replace($docDir . '/', '', $jpgPath), '/');
+                                } elseif ($pngPath) {
+                                    $coverChoice = 'png';
+                                    $coverSrc = (strpos($coverMeta['output_png'] ?? '', 'http') === 0) ? ($coverMeta['output_png']) : ltrim(str_replace($docDir . '/', '', $pngPath), '/');
+                                } elseif ($svgPath) {
                                     $coverChoice = 'svg';
                                     // Prefer relative path when under the same directory
                                     $coverSrc = (strpos($coverMeta['output_svg'] ?? '', 'http') === 0) ? ($coverMeta['output_svg']) : ltrim(str_replace($docDir . '/', '', $svgPath), '/');
-                                } elseif ($pngPath) {
-                                    $coverChoice = 'bitmap';
-                                    $coverSrc = (strpos($coverMeta['output_png'] ?? '', 'http') === 0) ? ($coverMeta['output_png']) : ltrim(str_replace($docDir . '/', '', $pngPath), '/');
                                 }
 
                                 if ($coverSrc) {
+                                    if (strpos($htmlContent, 'id="cover-page"') !== false) {
+                                        cover_log('HTML cover block already present; skipping additional injection.');
+                                    } else {
+                                    // Remove legacy markdown-included cover image paragraph to avoid duplicate covers in HTML.
+                                    $htmlContent = preg_replace('/<p>\s*<img[^>]*(cover-example|cover[_\- ]?example|cover-example-\d+)[^>]*>\s*<\/p>/i', '', $htmlContent, 1);
                                     $coverHtml = '<div id="cover-page"><img src="' . htmlspecialchars($coverSrc, ENT_QUOTES) . '" alt="Cover" /></div>';
                                     // Insert cover immediately after <body>
                                     $htmlContent = preg_replace('/(<body[^>]*>)/i', '$1' . $coverHtml, $htmlContent, 1);
                                     cover_log('HTML cover injected using ' . $coverChoice . ' asset: ' . $coverSrc);
+                                    }
                                 } else {
                                     cover_log('HTML cover skipped (no cover asset resolved)');
                                 }
@@ -2521,24 +2698,27 @@ $(document).ready(function() {
                                         $coverImagePath = null;
                                         $coverImageExt = null;
 
+                                        // DOCX policy: use pre-composed raster assets only (no SVG rasterization in this path).
                                         $pickCoverImage = function () use (&$coverMeta, $docDir) {
                                             $candidates = [];
-                                            if (!empty($coverMeta['output_path'])) {
-                                                $candidates[] = (string)$coverMeta['output_path'];
-                                            }
+                                            // Strongest candidates first: explicit composed JPEG outputs.
+                                            $candidates[] = $coverMeta['output_jpg'] ?? null;
+                                            $candidates[] = $coverMeta['output_jpeg'] ?? null;
+                                            $candidates[] = $coverMeta['output_path'] ?? null;
+
+                                            // Then template-local raster siblings.
                                             if (!empty($coverMeta['template'])) {
                                                 $templateName = basename((string)$coverMeta['template']);
                                                 if ($templateName !== '') {
-                                                    $candidates[] = 'cover/' . $templateName;
                                                     $candidates[] = 'cover/' . preg_replace('/\.svg$/i', '.jpg', $templateName);
                                                     $candidates[] = 'cover/' . preg_replace('/\.svg$/i', '.jpeg', $templateName);
                                                     $candidates[] = 'cover/' . preg_replace('/\.svg$/i', '.png', $templateName);
                                                 }
                                             }
-                                            // DOCX prefers raster inputs.
-                                            $candidates[] = $coverMeta['output_jpg'] ?? null;
-                                            $candidates[] = $coverMeta['output_jpeg'] ?? null;
+
+                                            // Last raster fallback.
                                             $candidates[] = $coverMeta['output_png'] ?? null;
+
                                             foreach ($candidates as $c) {
                                                 if (!$c) continue;
                                                 $p = resolve_cover_path($c, $docDir);
@@ -2550,7 +2730,11 @@ $(document).ready(function() {
                                         $coverImagePath = $pickCoverImage();
                                         if ($coverImagePath) {
                                             $coverImageExt = strtolower(pathinfo($coverImagePath, PATHINFO_EXTENSION));
-                                        } elseif (!empty($coverMeta['output_pdf'])) {
+                                            cover_log('DOCX ZIP prepend: raster candidate selected ' . $coverImagePath . ' ext=' . $coverImageExt);
+                                        } else {
+                                            cover_log('DOCX ZIP prepend: no raster candidate found in output_jpg/output_path/template cover folder.');
+                                        }
+                                        if (!$coverImagePath && !empty($coverMeta['output_pdf'])) {
                                             $coverPdfPath = resolve_cover_path($coverMeta['output_pdf'], $docDir);
                                             if ($coverPdfPath && file_exists($coverPdfPath)) {
                                                 $tmpJpg = tempnam(sys_get_temp_dir(), 'cover_docx_');
@@ -2558,9 +2742,9 @@ $(document).ready(function() {
                                                     $tmpJpgPath = $tmpJpg . '.jpg';
                                                     @unlink($tmpJpgPath);
                                                     $cmds = [
-                                                        'magick -density 200 ' . escapeshellarg($coverPdfPath . '[0]') . ' -quality 95 ' . escapeshellarg($tmpJpgPath),
-                                                        'convert -density 200 ' . escapeshellarg($coverPdfPath . '[0]') . ' -quality 95 ' . escapeshellarg($tmpJpgPath),
-                                                        'gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=jpeg -dFirstPage=1 -dLastPage=1 -r200 -sOutputFile=' . escapeshellarg($tmpJpgPath) . ' ' . escapeshellarg($coverPdfPath)
+                                                        'magick -density 600 ' . escapeshellarg($coverPdfPath . '[0]') . ' -quality 95 ' . escapeshellarg($tmpJpgPath),
+                                                        'convert -density 600 ' . escapeshellarg($coverPdfPath . '[0]') . ' -quality 95 ' . escapeshellarg($tmpJpgPath),
+                                                        'gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=jpeg -dFirstPage=1 -dLastPage=1 -r600 -sOutputFile=' . escapeshellarg($tmpJpgPath) . ' ' . escapeshellarg($coverPdfPath)
                                                     ];
                                                     foreach ($cmds as $cmd) {
                                                         $out = [];
