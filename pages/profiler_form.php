@@ -13154,7 +13154,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             try {
                 // In author mode, server uses author_id from session, not assn_ID
                 // We just need to pass a non-empty string to satisfy server validation
-                const assn_ID_from_fields = fields.assn_ID?.value;
+                const assn_ID_from_fields = (typeof fields !== 'undefined' && fields && fields.assn_ID) ? fields.assn_ID.value : '';
                 const assn_ID = resolveProfileAssociationId();
 
                 console.log('🔍 assn_ID from fields:', assn_ID_from_fields);
@@ -13168,6 +13168,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 dropdown.innerHTML = '<option value="">-- Select Test Profile --</option>';
 
                 if (profiles && profiles.length > 0) {
+                    // Successful load: clear any transient retry counter.
+                    window._profileSelectorRetryCount = 0;
+
                     // Check for last selected profile from localStorage
                     const lastSelectedProfile = localStorage.getItem('lastSelectedTestProfile');
 
@@ -13215,6 +13218,17 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 updateProfileSelectorDisplay();
             } catch (error) {
                 console.error('Error populating global profile selector:', error);
+
+                // Startup/login can race field/session hydration. Retry briefly before showing hard failure.
+                const retryCount = window._profileSelectorRetryCount || 0;
+                if (isAuthorMode() && retryCount < 2) {
+                    window._profileSelectorRetryCount = retryCount + 1;
+                    console.warn(`Retrying global profile selector load (${window._profileSelectorRetryCount}/2)...`);
+                    setTimeout(() => populateGlobalProfileSelector(), 500);
+                    return;
+                }
+
+                window._profileSelectorRetryCount = 0;
                 dropdown.innerHTML = '<option value="">Error loading profiles</option>';
             }
         }

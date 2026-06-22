@@ -2652,8 +2652,8 @@
                             </div>
                             <input type="hidden" class="publish-format-select" value="${publishFormats[0]?.value || 'html'}" />
                             <div class="author-mode-text" style="margin: 0 0 6px 0; display: flex; align-items: center; gap: 6px;">
-                                <input type="checkbox" id="legalOpt_${templateId}" checked style="cursor: pointer; transform: scale(1.1);">
-                                <label for="legalOpt_${templateId}" style="margin: 0; font-size: 12px; cursor: pointer; color: #555;" title="Uncheck to skip jurisdiction legal optimization for faster test publishing">Legal optimization</label>
+                                <input type="checkbox" id="legalOpt_${templateId}" checked style="cursor: pointer; transform: scale(1.1);" data-toggle="tooltip" data-placement="top" title="When checked, optimizes language for a specific jurisdiction before publishing. Uncheck for faster test output without jurisdiction optimization.">
+                                <label for="legalOpt_${templateId}" style="margin: 0; font-size: 12px; cursor: pointer; color: #555;" data-toggle="tooltip" data-placement="top" title="When checked, optimizes language for a specific jurisdiction before publishing. Uncheck for faster test output without jurisdiction optimization.">Legal optimization</label>
                             </div>
                             <button class="dialog-button button-default" style="padding: 8px; font-size: 13px; width: 100%; box-sizing: border-box; margin: 0 0 8px 0; display: block;" 
                                     onclick="testPublishTemplate('${pubName}', '${rootMdFile}').catch(e => console.error('Error in testPublishTemplate:', e));" 
@@ -4878,84 +4878,106 @@
                     if (primaryErrors > 0) {
                         console.log(`Primary template validation failed: ${primaryErrors} errors found`);
 
-                        // 🆕 SMART ERROR ATTRIBUTION: Parse primary template to identify included files
-                        // Since errors were found during primary template evaluation (which includes all content),
-                        // the errors are likely in one of the included files
-                        console.log('🔍 Parsing primary template to identify included files with errors...');
-                        console.log('📋 Template content preview:', templateContent.substring(0, 200));
+                        // 🆕 FILTER EXPECTED ERRORS: During Phase 0 (before includes), "Can't find variable" errors
+                        // are expected because included files haven't been processed yet. Filter these out and
+                        // only report errors that are genuine syntax/logic issues.
+                        const filteredErrors = primaryErrorsArray.filter(err => {
+                            const errMsg = (err.message || err.error || '').toLowerCase();
+                            const isUndefinedVar = errMsg.includes("can't find variable") || 
+                                                 errMsg.includes('undefined variable') ||
+                                                 errMsg.includes('not defined');
+                            if (isUndefinedVar) {
+                                console.log(`  ℹ️ Filtered out expected undefined variable error (will be resolved by includes): ${err.message || err.error}`);
+                                return false; // Filter out
+                            }
+                            return true; // Keep other error types
+                        });
 
-                        const includeRegex = /\{(include|includeOnce|require|requireOnce)\(\s*["']([^"']+)["']\s*\)\}/g;
-                        let includeMatch;
-                        const includedFilesList = [];
+                        if (filteredErrors.length === 0) {
+                            console.log('✅ All primary template errors were undefined variables (expected before includes). Proceeding to Phase 1...');
+                            // Don't return early - continue to include processing
+                        } else {
+                            console.log(`Primary template validation failed: ${filteredErrors.length} genuine errors found`);
 
-                        while ((includeMatch = includeRegex.exec(templateContent)) !== null) {
-                            const includedFileName = includeMatch[2].trim();
-                            includedFilesList.push(includedFileName);
-                            console.log(`  📌 Found included file: ${includedFileName}`);
-                        }
+                            // 🆕 SMART ERROR ATTRIBUTION: Parse primary template to identify included files
+                            // Since errors were found during primary template evaluation (which includes all content),
+                            // the errors are likely in one of the included files
+                            console.log('🔍 Parsing primary template to identify included files with errors...');
+                            console.log('📋 Template content preview:', templateContent.substring(0, 200));
 
-                        console.log(`📊 Regex completed. Found ${includedFilesList.length} included files.`);
+                            const includeRegex = /\{(include|includeOnce|require|requireOnce)\(\s*["']([^"']+)["']\s*\)\}/g;
+                            let includeMatch;
+                            const includedFilesList = [];
 
-                        if (includedFilesList.length > 0) {
-                            console.log(`📊 Primary template includes ${includedFilesList.length} file(s). Checking which need validation...`);
-
-                            // Extract publication name from templateFolderPath for proper path construction
-                            const pubNameMatch = templateFolderPath.match(/templates\/([^\/]+)\//);
-                            const pubName = pubNameMatch ? pubNameMatch[1] : '';
-                            console.log(`📁 Extracted publication name: "${pubName}" from path: ${templateFolderPath}`);
-
-                            // Only add files that haven't been validated yet
-                            // Check validation status for each file
-                            let unvalidatedFiles = 0;
-                            for (const fileName of includedFilesList) {
-                                // Path should be: PublicationName/filename.md
-                                const filePath = pubName ? `${pubName}/${fileName}` : fileName;
-
-                                // Check if this file is already validated via Test & Debug
-                                const isValidated = isTemplateValidated(filePath);
-                                console.log(`📋 Checking ${filePath}: validated=${isValidated}`);
-
-                                if (!isValidated) {
-                                    // Only add unvalidated files to error list
-                                    console.log(`📊 Adding ${filePath} to error list (not yet validated)`);
-
-                                    validationResult.filesWithErrors.push({
-                                        filename: fileName,
-                                        errorCount: '?', // Unknown - errors found in combined content
-                                        errors: [{
-                                            error: 'Errors detected during combined template validation. Test this file individually to identify specific issues.'
-                                        }]
-                                    });
-                                    unvalidatedFiles++;
-                                } else {
-                                    console.log(`✅ Skipping ${filePath} - already validated in Test & Debug`);
-                                }
+                            while ((includeMatch = includeRegex.exec(templateContent)) !== null) {
+                                const includedFileName = includeMatch[2].trim();
+                                includedFilesList.push(includedFileName);
+                                console.log(`  📌 Found included file: ${includedFileName}`);
                             }
 
-                            console.log(`📊 Found ${unvalidatedFiles} unvalidated files out of ${includedFilesList.length} total`);
-                        } else {
-                            console.warn('⚠️ No included files found, but errors exist. This might be a primary template issue.');
+                            console.log(`📊 Regex completed. Found ${includedFilesList.length} included files.`);
+
+                            if (includedFilesList.length > 0) {
+                                console.log(`📊 Primary template includes ${includedFilesList.length} file(s). Checking which need validation...`);
+
+                                // Extract publication name from templateFolderPath for proper path construction
+                                const pubNameMatch = templateFolderPath.match(/templates\/([^\/]+)\//);
+                                const pubName = pubNameMatch ? pubNameMatch[1] : '';
+                                console.log(`📁 Extracted publication name: "${pubName}" from path: ${templateFolderPath}`);
+
+                                // Only add files that haven't been validated yet
+                                // Check validation status for each file
+                                let unvalidatedFiles = 0;
+                                for (const fileName of includedFilesList) {
+                                    // Path should be: PublicationName/filename.md
+                                    const filePath = pubName ? `${pubName}/${fileName}` : fileName;
+
+                                    // Check if this file is already validated via Test & Debug
+                                    const isValidated = isTemplateValidated(filePath);
+                                    console.log(`📋 Checking ${filePath}: validated=${isValidated}`);
+
+                                    if (!isValidated) {
+                                        // Only add unvalidated files to error list
+                                        console.log(`📊 Adding ${filePath} to error list (not yet validated)`);
+
+                                        validationResult.filesWithErrors.push({
+                                            filename: fileName,
+                                            errorCount: '?', // Unknown - errors found in combined content
+                                            errors: [{
+                                                error: 'Errors detected during combined template validation. Test this file individually to identify specific issues.'
+                                            }]
+                                        });
+                                        unvalidatedFiles++;
+                                    } else {
+                                        console.log(`✅ Skipping ${filePath} - already validated in Test & Debug`);
+                                    }
+                                }
+
+                                console.log(`📊 Found ${unvalidatedFiles} unvalidated files out of ${includedFilesList.length} total`);
+                            } else {
+                                console.warn('⚠️ No included files found, but errors exist. This might be a primary template issue.');
+                            }
+
+                            // Collect primary template errors
+                            for (let i = 0; i < filteredErrors.length; i++) {
+                                const error = filteredErrors[i];
+                                validationResult.expressionErrors.push({
+                                    phase: 'primary-template',
+                                    error: error.message || error.error || error,
+                                    expression: error.expression || 'unknown',
+                                    location: 'primary template file (before includes)'
+                                });
+                            }
+
+                            validationResult.totalErrors = filteredErrors.length;
+                            validationResult.success = false;
+
+                            // Return immediately - don't process includes if primary template has genuine errors
+                            console.log('❌ Stopping validation - primary template has genuine errors');
+                            console.log('🔍 EARLY RETURN - processedContent length:', validationResult.processedContent?.length || 0);
+                            console.log('🔍 EARLY RETURN - processedContent preview:', validationResult.processedContent?.substring(0, 200));
+                            return validationResult;
                         }
-
-                        // Collect primary template errors
-                        for (let i = 0; i < primaryErrorsArray.length; i++) {
-                            const error = primaryErrorsArray[i];
-                            validationResult.expressionErrors.push({
-                                phase: 'primary-template',
-                                error: error.message || error.error || error,
-                                expression: error.expression || 'unknown',
-                                location: 'primary template file (before includes)'
-                            });
-                        }
-
-                        validationResult.totalErrors = primaryErrors;
-                        validationResult.success = false;
-
-                        // Return immediately - don't process includes if primary template has errors
-                        console.log('❌ Stopping validation - primary template has errors');
-                        console.log('🔍 EARLY RETURN - processedContent length:', validationResult.processedContent?.length || 0);
-                        console.log('🔍 EARLY RETURN - processedContent preview:', validationResult.processedContent?.substring(0, 200));
-                        return validationResult;
                     } else {
                         Logger.debug('✅ Primary template validation passed - proceeding to includes');
                     }

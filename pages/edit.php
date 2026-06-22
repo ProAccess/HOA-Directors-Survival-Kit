@@ -15365,14 +15365,34 @@ You can test various expressions:
                             window.serverOnlyIssues = errorArray;
 
                             serverErrCount = serverResult.totalErrors || serverResult.errorCount || errorArray.length || 1;
-                            if (resultsPanel) {
+                            // 🚨 DIAGNOSIS: Server-side validation reports different counts than Publish
+                            // Sample the first 3 errors to diagnose what's being counted:
+                            const sampleErrors = errorArray.slice(0, 3);
+                            console.log("📋 SAMPLE ERRORS (first 3 of " + serverErrCount + "):", sampleErrors.map(e => ({
+                                error: (e.error || e.htmlErrorMessage || e.message || 'unknown').substring(0, 80),
+                                expression: (e.expression || e.fullMatch || '').substring(0, 50),
+                                filePath: e.filePath
+                            })));
+
+                            if (resultsPanel && errorCollection.totalErrors === 0 && serverErrCount > 0) {
+                                // Only show if main result is clean but server reports issues
+                                const sampleText = sampleErrors.length > 0
+                                    ? '<strong>Sample errors:</strong> ' + sampleErrors.map((e, i) => {
+                                        const errMsg = (e.error || e.htmlErrorMessage || e.message || 'unknown').substring(0, 100);
+                                        const exprPreview = (e.expression || e.fullMatch || '').substring(0, 40);
+                                        return `<br/>${i+1}. ${errMsg}${exprPreview ? ' [' + exprPreview + ']' : ''}`;
+                                    }).join('')
+                                    : '';
+
                                 const notice = document.createElement('div');
                                 notice.style.marginTop = '12px';
                                 notice.style.padding = '10px';
-                                notice.style.border = '1px solid #d9534f';
-                                notice.style.background = '#f9e6e6';
+                                notice.style.border = '1px solid #ffc107';
+                                notice.style.background = '#fff3cd';
                                 notice.style.borderRadius = '6px';
-                                notice.innerHTML = `❌ Server-side validation (same as Test Publish) found ${serverErrCount} issue(s). Fix them here and rerun Test & Debug.`;
+                                notice.style.color = '#856404';
+                                notice.style.fontSize = '0.9em';
+                                notice.innerHTML = `⚠️ Server validation found ${serverErrCount} issue(s), but template evaluates cleanly locally. ${sampleText}<br/><strong>Check browser console</strong> for full sample error details. If template publishes successfully, these can likely be safely ignored.`;
                                 resultsPanel.appendChild(notice);
                             }
 
@@ -17008,14 +17028,10 @@ You can test various expressions:
             // Reset initial scroll flag for a new render
             window._initialErrorScrollDone = false;
 
-            // Preserve last known server-only issues so prior messages remain visible if the server returns empty
-            if (serverOnlyIssues.length > 0) {
-                window._lastServerOnlyIssues = serverOnlyIssues;
-            }
+            // Keep server-only issues scoped to the current run so the banner does not show stale counts.
+            window._lastServerOnlyIssues = serverOnlyIssues;
 
-            let effectiveServerIssues = (serverOnlyIssues.length > 0)
-                ? serverOnlyIssues
-                : (Array.isArray(window._lastServerOnlyIssues) ? window._lastServerOnlyIssues : []);
+            let effectiveServerIssues = serverOnlyIssues;
 
             console.log("📄 BUILD RESULTS: serverOnlyIssues", serverOnlyIssues.length, serverOnlyIssues, "effective", effectiveServerIssues.length);
 
