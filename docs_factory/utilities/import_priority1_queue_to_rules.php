@@ -23,7 +23,7 @@ require_once $projectRoot . '/vendor/autoload.php';
 
 use HOAKit\Jurisdictions;
 
-$queuePath = $projectRoot . '/docs_factory/Documentation/AI_Legal_Inserts_Rollout/us_source_research_queue_priority1.csv';
+$queuePath = $projectRoot . '/docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/us_source_research_queue_priority1.csv';
 $rulesBase = $projectRoot . '/docs_factory/gendocs/legal_packages/jurisdictions';
 
 if (!is_file($queuePath)) {

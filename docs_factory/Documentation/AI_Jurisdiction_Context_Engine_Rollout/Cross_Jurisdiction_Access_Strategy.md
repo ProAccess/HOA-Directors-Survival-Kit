@@ -30,7 +30,7 @@ Optional:
 - --section-regex to parse non-standard citation formats.
 
 ## Example (California)
-- Seed: docs_factory/Documentation/AI_Legal_Inserts_Rollout/source_register_seed_ca.csv
+- Seed: docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/source_register_seed_ca.csv
 - Jurisdiction: us/ca
 - Anchor URL: Davis-Stirling expanded-branch
 - Section URL template: codes_displaySection CIV endpoint

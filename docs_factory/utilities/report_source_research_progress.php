@@ -9,7 +9,7 @@ declare(strict_types=1);
  *   /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/report_source_research_progress.php [queue.csv]
  */
 
-$defaultQueue = __DIR__ . '/../Documentation/AI_Legal_Inserts_Rollout/us_source_research_queue.csv';
+$defaultQueue = __DIR__ . '/../Documentation/AI_Jurisdiction_Context_Engine_Rollout/us_source_research_queue.csv';
 $queuePath = $argv[1] ?? $defaultQueue;
 
 if (!is_file($queuePath)) {

@@ -9,7 +9,7 @@ declare(strict_types=1);
  *   php docs_factory/utilities/apply_priority1_section_level_sources.php
  *
  * Input:
- *   docs_factory/Documentation/AI_Legal_Inserts_Rollout/us_source_research_queue_priority1.csv
+ *   docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/us_source_research_queue_priority1.csv
  *
  * Output:
  *   Overwrites the same CSV in place.
@@ -21,7 +21,7 @@ if ($repoRoot === false) {
     exit(1);
 }
 
-$queuePath = $repoRoot . '/Documentation/AI_Legal_Inserts_Rollout/us_source_research_queue_priority1.csv';
+$queuePath = $repoRoot . '/Documentation/AI_Jurisdiction_Context_Engine_Rollout/us_source_research_queue_priority1.csv';
 if (!is_file($queuePath)) {
     fwrite(STDERR, "Queue not found: {$queuePath}\n");
     exit(1);

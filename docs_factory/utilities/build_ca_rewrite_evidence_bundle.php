@@ -9,10 +9,10 @@ declare(strict_types=1);
  *   /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/build_ca_rewrite_evidence_bundle.php
  *
  * Input:
- *   docs_factory/Documentation/AI_Legal_Inserts_Rollout/CA_Access_Verification_Report.csv
+ *   docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/CA_Access_Verification_Report.csv
  *
  * Outputs:
- *   docs_factory/Documentation/AI_Legal_Inserts_Rollout/CA_Rewrite_Evidence_2026-05-28/
+ *   docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/CA_Rewrite_Evidence_2026-05-28/
  *     - index.csv
  *     - SUMMARY.md
  *     - excerpts/section_XXXX.md
@@ -24,14 +24,14 @@ if ($root === false) {
     exit(1);
 }
 
-$reportPath = $root . '/Documentation/AI_Legal_Inserts_Rollout/CA_Access_Verification_Report.csv';
+$reportPath = $root . '/Documentation/AI_Jurisdiction_Context_Engine_Rollout/CA_Access_Verification_Report.csv';
 if (!is_file($reportPath)) {
     fwrite(STDERR, "Missing report file: {$reportPath}\n");
     exit(1);
 }
 
 $dateTag = date('Y-m-d');
-$bundleDir = $root . '/Documentation/AI_Legal_Inserts_Rollout/CA_Rewrite_Evidence_' . $dateTag;
+$bundleDir = $root . '/Documentation/AI_Jurisdiction_Context_Engine_Rollout/CA_Rewrite_Evidence_' . $dateTag;
 $excerptsDir = $bundleDir . '/excerpts';
 if (!is_dir($excerptsDir) && !mkdir($excerptsDir, 0775, true) && !is_dir($excerptsDir)) {
     fwrite(STDERR, "Unable to create bundle directory: {$excerptsDir}\n");

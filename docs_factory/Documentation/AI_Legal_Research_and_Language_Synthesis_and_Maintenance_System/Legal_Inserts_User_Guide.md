@@ -1,4 +1,4 @@
-# Legal Inserts User Guide Chapter Draft
+# Context Entries User Guide Chapter Draft
 
 ## Placement Note
 
@@ -6,17 +6,17 @@ This document is chapter-draft content intended for inclusion in the overall app
 
 - [Directors' Survival Kit App User Guide](../App_User_Guide.md)
 
-It remains here temporarily so legal inserts material can be iterated without blocking app-wide guide assembly.
+It remains here temporarily so Context Entries material can be iterated without blocking app-wide guide assembly.
 
 ## Purpose
 
-This chapter is for people who operate legal insert workflows in the app. That includes authors, legal editors, and system operators who maintain sources, run verification, review suggested changes, and apply approved insert updates.
+This chapter is for people who operate Jurisdiction Context Engine workflows in the app. That includes authors, legal editors, and system operators who maintain sources, run verification, review suggested changes, and apply approved Context Entry updates.
 
-The goal is not to teach code. The goal is to help you make good decisions, understand what the system is doing, and move confidently from source review to approved legal insert content.
+The goal is not to teach code. The goal is to help you make good decisions, understand what the system is doing, and move confidently from source review to approved Context Entry content.
 
 ## What The System Does
 
-The legal inserts system stores reusable legal content in a structured library. Templates can then pull that content into published documents through a controlled fallback chain.
+The Jurisdiction Context Engine stores reusable legal content in a structured library. Templates can then pull that content into published documents through a controlled fallback chain.
 
 In plain terms, the system helps you do four things well:
 

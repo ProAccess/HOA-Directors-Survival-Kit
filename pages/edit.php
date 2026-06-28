@@ -15374,7 +15374,8 @@ You can test various expressions:
                                 filePath: e.filePath
                             })));
 
-                            if (resultsPanel && errorCollection.totalErrors === 0 && serverErrCount > 0) {
+                            const localErrorCountNow = Number(window?.templateDebugger?.totalErrors || 0);
+                            if (resultsPanel && localErrorCountNow === 0 && serverErrCount > 0) {
                                 // Only show if main result is clean but server reports issues
                                 const sampleText = sampleErrors.length > 0
                                     ? '<strong>Sample errors:</strong> ' + sampleErrors.map((e, i) => {

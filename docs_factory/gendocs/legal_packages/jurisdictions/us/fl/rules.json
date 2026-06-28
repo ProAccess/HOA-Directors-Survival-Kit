@@ -15,8 +15,8 @@
                 "arc/decision_timeline",
                 "arc/appeal_rights"
             ],
-            "last_verified": "2026-06-04T18:31:45+00:00",
-            "last_change_check": "2026-06-04T18:31:45+00:00",
+            "last_verified": "2026-06-28T16:28:28+00:00",
+            "last_change_check": "2026-06-28T16:28:28+00:00",
             "content_hash": ""
         },
         {
@@ -28,8 +28,8 @@
                 "assessments/special_assessment_procedures",
                 "assessments/assessment_increase_rules"
             ],
-            "last_verified": "2026-06-01T21:37:35+00:00",
-            "last_change_check": "2026-06-01T21:37:35+00:00",
+            "last_verified": "2026-06-28T16:28:28+00:00",
+            "last_change_check": "2026-06-28T16:28:28+00:00",
             "content_hash": ""
         },
         {
@@ -41,8 +41,8 @@
                 "open_meeting/member_participation",
                 "election/timeline"
             ],
-            "last_verified": "2026-05-31T07:53:47+00:00",
-            "last_change_check": "2026-05-31T07:53:47+00:00",
+            "last_verified": "2026-06-28T16:28:28+00:00",
+            "last_change_check": "2026-06-28T16:28:28+00:00",
             "content_hash": ""
         },
         {
@@ -54,8 +54,8 @@
                 "disclosure/resale_disclosure",
                 "corp_structure/transparency"
             ],
-            "last_verified": "2026-05-31T06:50:22+00:00",
-            "last_change_check": "2026-05-31T06:50:22+00:00",
+            "last_verified": "2026-06-28T16:28:28+00:00",
+            "last_change_check": "2026-06-28T16:28:28+00:00",
             "content_hash": ""
         },
         {
@@ -67,8 +67,8 @@
                 "reserve/disclosure",
                 "corp_structure/transparency"
             ],
-            "last_verified": "2026-05-31T07:37:42+00:00",
-            "last_change_check": "2026-05-31T07:37:42+00:00",
+            "last_verified": "2026-06-28T16:28:28+00:00",
+            "last_change_check": "2026-06-28T16:28:28+00:00",
             "content_hash": ""
         },
         {
@@ -80,8 +80,8 @@
                 "election/ballot_requirements",
                 "open_meeting/notice_requirement"
             ],
-            "last_verified": "2026-05-31T03:20:14+00:00",
-            "last_change_check": "2026-05-31T03:20:14+00:00",
+            "last_verified": "2026-06-28T16:28:28+00:00",
+            "last_change_check": "2026-06-28T16:28:28+00:00",
             "content_hash": ""
         },
         {
@@ -93,8 +93,8 @@
                 "enforcement/fine_schedule",
                 "enforcement/idrs"
             ],
-            "last_verified": "2026-05-31T03:20:14+00:00",
-            "last_change_check": "2026-05-31T03:20:14+00:00",
+            "last_verified": "2026-06-28T16:28:28+00:00",
+            "last_change_check": "2026-06-28T16:28:28+00:00",
             "content_hash": ""
         },
         {
@@ -106,8 +106,8 @@
                 "fiduciary/business_judgment",
                 "disclosure/annual_disclosure"
             ],
-            "last_verified": "2026-05-31T03:20:14+00:00",
-            "last_change_check": "2026-05-31T03:20:14+00:00",
+            "last_verified": "2026-06-28T16:28:28+00:00",
+            "last_change_check": "2026-06-28T16:28:28+00:00",
             "content_hash": ""
         },
         {
@@ -119,8 +119,8 @@
                 "open_meeting/member_participation",
                 "disclosure/resale_disclosure"
             ],
-            "last_verified": "2026-05-31T03:20:14+00:00",
-            "last_change_check": "2026-05-31T03:20:14+00:00",
+            "last_verified": "2026-06-28T16:28:28+00:00",
+            "last_change_check": "2026-06-28T16:28:28+00:00",
             "content_hash": ""
         },
         {
@@ -132,8 +132,8 @@
                 "enforcement/adrs",
                 "disclosure/assessment_disclosure"
             ],
-            "last_verified": "2026-05-31T03:20:14+00:00",
-            "last_change_check": "2026-05-31T03:20:14+00:00",
+            "last_verified": "2026-06-28T16:28:28+00:00",
+            "last_change_check": "2026-06-28T16:28:28+00:00",
             "content_hash": ""
         }
     ]

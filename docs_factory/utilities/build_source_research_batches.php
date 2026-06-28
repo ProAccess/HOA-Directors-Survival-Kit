@@ -9,9 +9,9 @@ declare(strict_types=1);
  *   php docs_factory/utilities/build_source_research_batches.php [batchSize]
  *
  * Outputs:
- *   docs_factory/Documentation/AI_Legal_Inserts_Rollout/us_source_research_queue.csv
- *   docs_factory/Documentation/AI_Legal_Inserts_Rollout/us_source_research_batch_manifest.csv
- *   docs_factory/Documentation/AI_Legal_Inserts_Rollout/us_source_research_batch_001.csv ...
+ *   docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/us_source_research_queue.csv
+ *   docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/us_source_research_batch_manifest.csv
+ *   docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/us_source_research_batch_001.csv ...
  */
 
 $repoRoot = realpath(__DIR__ . '/..');
@@ -20,7 +20,7 @@ if ($repoRoot === false) {
     exit(1);
 }
 
-$docDir = $repoRoot . '/Documentation/AI_Legal_Inserts_Rollout';
+$docDir = $repoRoot . '/Documentation/AI_Jurisdiction_Context_Engine_Rollout';
 $inQueue = $docDir . '/ai_research_queue.csv';
 $outQueue = $docDir . '/us_source_research_queue.csv';
 $outManifest = $docDir . '/us_source_research_batch_manifest.csv';

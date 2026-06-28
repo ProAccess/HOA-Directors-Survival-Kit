@@ -54,16 +54,16 @@ This guide is intentionally not constrained to a short format. It should be as l
 The Directors' Survival Kit is a profile-driven document system built for two parallel outcomes:
 
 1. helping HOA leaders produce governance documents that are practical and consistent
-2. helping authors and legal editors maintain reusable template content, including jurisdiction-sensitive legal insert material
+2. helping authors and legal editors maintain reusable template content, including jurisdiction-sensitive Context Entry material
 
 Most users experience the app as a sequence of activities across tabs and pages. Under the surface, those activities share profile data, template content, expression evaluation, and publishing output paths.
 
 At a practical level, the app supports two operational tracks:
 
 1. Normal mode track: create profile, choose documents, edit, publish
-2. Author mode track: create templates, test content, maintain legal inserts, and package publishing-ready template assets
+2. Author mode track: create templates, test content, maintain Context Entries, and package publishing-ready template assets
 
-The same person may move between both tracks depending on assignment. A board member may operate in Normal mode for document production, while the same person or an attorney may use Author mode for template and legal insert maintenance.
+The same person may move between both tracks depending on assignment. A board member may operate in Normal mode for document production, while the same person or an attorney may use Author mode for template and Context Entry maintenance.
 
 ### Activities At A Glance
 
@@ -74,23 +74,23 @@ This captures association context used throughout templates and expression-based
 Users select a publication/template or create new template content depending on mode.
 
 3. Edit
-Users edit markdown content and expression-driven content. In author workflows, this includes legal insert-aware authoring.
+Users edit markdown content and expression-driven content. In author workflows, this includes Context Entry-aware authoring.
 
 4. Publish
 Users produce deliverables in target formats.
 
-5. Legal Insert Operations
-Authors/operators maintain source citations, run verification checks, review suggested updates, and apply accepted insert changes.
+5. Context Entry Operations
+Authors/operators maintain source citations, run verification checks, review suggested updates, and apply accepted Context Entry changes.
 
-### Why Legal Inserts Belong In This User Guide
+### Why Context Entries Belong In This User Guide
 
-Legal insert work is not an isolated side system. It is part of real template-authoring and document-quality workflows. Authors and attorneys often need to combine three tasks in one session:
+Context Entry work is not an isolated side system. It is part of real template-authoring and document-quality workflows. Authors and attorneys often need to combine three tasks in one session:
 
 1. edit template structure
 2. adjust variables/functions and expression behavior
-3. maintain legal insert content and source validity
+3. maintain Context Entry content and source validity
 
-Because these tasks overlap in audience and execution, legal insert workflows are integrated as chapters in this overall guide rather than maintained as a disconnected user manual.
+Because these tasks overlap in audience and execution, Jurisdiction Context Engine workflows are integrated as chapters in this overall guide rather than maintained as a disconnected user manual.
 
 ## Chapter 2: Modes And Permissions
 
@@ -102,7 +102,7 @@ Normal mode is intended for day-to-day document creation, editing, and publishin
 
 ### Author Mode
 
-Author mode enables advanced workflows such as template development, legal insert operations, and other maintenance-oriented tooling.
+Author mode enables advanced workflows such as template development, Context Entry operations, and other maintenance-oriented tooling.
 
 Author mode is not just a visual preference. It changes available actions and expectations. For example, users may have access to legal insert maintenance interfaces and advanced content workflows that are hidden in Normal mode.
 
@@ -151,13 +151,13 @@ Use a simple maintenance cadence:
 
 This keeps template output dependable and reduces last-minute publish failures.
 
-## Legal Inserts Chapter Material
+## Context Entries Chapter Material
 
-Legal inserts should be integrated as a chapter in this overall user guide, not maintained as an isolated standalone user manual.
+Context Entries should be integrated as a chapter in this overall user guide, not maintained as an isolated standalone user manual.
 
 Current chapter draft content is maintained at:
 
-- [Legal Inserts User Guide Chapter Draft](./AI_Legal_Research_and_Language_Synthesis_and_Maintenance_System/Legal_Inserts_User_Guide.md)
+- [Context Entries User Guide Chapter Draft](./AI_Jurisdiction_Context_Engine/Context_Entries_User_Guide.md)
 
 That chapter should be merged into this guide once the app-wide chapter sequence is finalized.
 
@@ -332,7 +332,7 @@ Consolidate user-facing issue diagnosis, safe reset steps, and escalation guidan
 
 ### Chapter 11: Glossary
 
-Create shared definitions for terms such as brief insert, full insert, fallback, author layer, system layer, pending, accepted, and applied.
+Create shared definitions for terms such as Context Entry, fallback, author layer, system layer, pending, accepted, and applied.
 
 ## Relationship To Technical Documentation
 
@@ -340,4 +340,4 @@ User-facing workflows stay in this guide.
 
 Implementation architecture, resolver behavior, endpoint contracts, cache/audit internals, and maintenance guidance for coders remain in:
 
-- [AI Legal Research, Language Synthesis, and Maintenance Technical Guide](./AI_Legal_Research_and_Language_Synthesis_and_Maintenance_System/Technical_Guide.md)
+- [Jurisdiction Context Engine Technical Guide](./AI_Jurisdiction_Context_Engine/Technical_Guide.md)

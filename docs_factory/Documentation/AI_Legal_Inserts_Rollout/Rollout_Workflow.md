@@ -1,7 +1,7 @@
-# AI Legal Inserts Rollout Workflow
+# AI Jurisdiction Context Engine Rollout Workflow
 
 ## Purpose
-Use the same AI-assisted process used during development to scale legal inserts population across:
+Use the same AI-assisted process used during development to scale Context Entry population across:
 - local jurisdictions
 - us/default
 - global/default
@@ -15,15 +15,11 @@ This workflow is designed for US states plus selected non-US country/province ju
 
 If a local or us/default topic has no valid authority, leave it blank and rely on fallback resolution.
 
-## Terminology Transition
-During the migration to a unified insert model, admin-facing UI may refer to content modules as **Transformers** or **Jurisdiction Transformers**.
-
+## Terminology Standard
 Use the following naming convention in rollout materials and tooltips:
-1. **Transformer** - compact column and menu label for authorized admins.
-2. **Jurisdiction Transformer** - fuller explanatory term used in help text and onboarding.
-3. **insert** - internal technical concept and compatibility layer name during the transition.
-
-Keep brief/full terminology only where needed for backward compatibility or historical references.
+1. **Jurisdiction Context Engine** - system name.
+2. **Context Entry** - individual topic/subtopic content unit.
+3. **insert** - implementation detail for file/function compatibility where needed.
 
 ## End-to-End Process
 1. Build topic/subtopic applicability map for each jurisdiction.

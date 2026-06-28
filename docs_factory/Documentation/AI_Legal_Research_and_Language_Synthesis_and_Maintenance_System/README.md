@@ -1,19 +1,31 @@
 # AI Legal Research, Language Synthesis, and Maintenance System
 
-This documentation set explains the legal inserts subsystem and preserves the technical reference needed to maintain it safely.
+This documentation set explains the Jurisdiction Context Engine and preserves the technical reference needed to maintain it safely.
 
-User-facing legal inserts instructions are now treated as chapter content for the overall app user guide so authors and attorneys can see legal insert workflows in the same guide as template creation and customization workflows.
+User-facing Context Entry instructions are now treated as chapter content for the overall app user guide so authors and attorneys can see Jurisdiction Context Engine workflows in the same guide as template creation and customization workflows.
 
 ## Start Here
 
 - Read the app-level user guide for integrated end-user and author workflows.
 - Read the technical guide in this folder if your main job is maintaining the subsystem, extending behavior, debugging architecture issues, or onboarding future developers.
 
+## Canonical Maintainer Source
+
+For maintainers, [Technical Guide](./Technical_Guide.md) is the single canonical source for architecture contracts and safe change procedures.
+
+Before merging subsystem changes, run the [Release Gate Checklist (Do Not Ship If Any Item Fails)](./Technical_Guide.md#release-gate-checklist-do-not-ship-if-any-item-fails).
+
+To avoid fragmented or conflicting guidance:
+
+1. Treat rollout notes, prompt packs, and utility inventories as supporting references.
+2. Resolve any conflict in favor of the Technical Guide and then update supporting files.
+3. Add new maintainer-critical procedures to the Technical Guide first.
+
 ## Documents In This Set
 
 - [Technical Guide](./Technical_Guide.md) — Architecture and maintenance reference for coders and system maintainers.
-- [Legal Inserts User Guide Chapter Draft](./Legal_Inserts_User_Guide.md) — Chapter material intended to be merged into the overall app User Guide.
-- [App User Guide](../App_User_Guide.md) — Primary user-facing guide where the legal inserts chapter belongs.
+- [Context Entries User Guide Chapter Draft](./Legal_Inserts_User_Guide.md) — Chapter material intended to be merged into the overall app User Guide.
+- [App User Guide](../App_User_Guide.md) — Primary user-facing guide where the Context Entries chapter belongs.
 
 ## Companion Diagrams
 

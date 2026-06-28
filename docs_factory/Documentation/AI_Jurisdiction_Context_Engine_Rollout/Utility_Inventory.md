@@ -1,4 +1,4 @@
-# AI Legal Inserts Utility Inventory
+# Jurisdiction Context Engine Utility Inventory
 
 ## Keep (Reusable Core)
 - Rollout_Workflow.md
@@ -21,12 +21,12 @@
   - Reusable second-pass utility that upgrades Priority-1 queue rows from chapter-level defaults to section-level source drafts where stable mappings are known.
   - Current mapped states: FL, TX, NV, CO, AZ, VA, NC, WA, OR, UT.
   - Command: /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/apply_priority1_section_level_sources.php
-  - Input/output: updates docs_factory/Documentation/AI_Legal_Inserts_Rollout/us_source_research_queue_priority1.csv in place.
+  - Input/output: updates docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/us_source_research_queue_priority1.csv in place.
   - Result semantics: writes section-level draft citations/URLs plus explicit human-review note; does not mark legal conclusions as final.
 - import_priority1_queue_to_rules.php
   - Reusable bridge utility that imports queue-derived source entries into legal package rules.json files so Sources and Sources & Review tabs display source counts per jurisdiction.
   - Command: /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/import_priority1_queue_to_rules.php
-  - Input/output: reads docs_factory/Documentation/AI_Legal_Inserts_Rollout/us_source_research_queue_priority1.csv and creates/updates docs_factory/gendocs/legal_packages/jurisdictions/{country}/{region}/rules.json.
+  - Input/output: reads docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/us_source_research_queue_priority1.csv and creates/updates docs_factory/gendocs/legal_packages/jurisdictions/{country}/{region}/rules.json.
   - Result semantics: merges source entries by citation+url, preserves existing rules metadata where present, writes draft-source notes for human legal review.
 - jurisdiction_research_scope.csv
   - Current approved jurisdiction scope (all US + selected CAI countries).
@@ -79,14 +79,14 @@
   - /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/validate_ai_research_output_csv.php <output.csv>
 - Verify California source accessibility automatically:
   - /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/verify_ca_source_access.php
-  - Writes: docs_factory/Documentation/AI_Legal_Inserts_Rollout/CA_Access_Verification_Report.csv
+  - Writes: docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/CA_Access_Verification_Report.csv
 - Verify source accessibility for any jurisdiction (generic):
   - /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/verify_jurisdiction_source_access.php --seed=<seed_csv> --jurisdiction=<jurisdiction_key> --anchor-url=<expanded_branch_or_toc_url> --section-url-template=<url_with_{section}> --title-pattern=<title_with_{section}> --output=<report_csv>
-  - California example output: docs_factory/Documentation/AI_Legal_Inserts_Rollout/CA_Access_Verification_Report_Generic.csv
-  - Strategy reference: docs_factory/Documentation/AI_Legal_Inserts_Rollout/Cross_Jurisdiction_Access_Strategy.md
+  - California example output: docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/CA_Access_Verification_Report_Generic.csv
+  - Strategy reference: docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/Cross_Jurisdiction_Access_Strategy.md
 - Build California rewrite evidence bundle (retrieval-first):
   - /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/build_ca_rewrite_evidence_bundle.php
-  - Writes dated bundle folder: docs_factory/Documentation/AI_Legal_Inserts_Rollout/CA_Rewrite_Evidence_<YYYY-MM-DD>/
+  - Writes dated bundle folder: docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/CA_Rewrite_Evidence_<YYYY-MM-DD>/
   - Bundle contents: index.csv, SUMMARY.md, excerpts/section_*.md
 
 ## Verified Source Seed

@@ -12,12 +12,12 @@ declare(strict_types=1);
  *
  * Usage example (California):
  * /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/verify_jurisdiction_source_access.php \
- *   --seed=docs_factory/Documentation/AI_Legal_Inserts_Rollout/source_register_seed_ca.csv \
+ *   --seed=docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/source_register_seed_ca.csv \
  *   --jurisdiction=us/ca \
  *   --anchor-url='https://leginfo.legislature.ca.gov/faces/codes_displayexpandedbranch.xhtml?tocCode=CIV&division=4.&title=&part=5.&chapter=&article=' \
  *   --section-url-template='https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum={section}.&article=1.' \
  *   --title-pattern='California Code,  CIV {section}.' \
- *   --output=docs_factory/Documentation/AI_Legal_Inserts_Rollout/CA_Access_Verification_Report_Generic.csv
+ *   --output=docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/CA_Access_Verification_Report_Generic.csv
  */
 
 $options = getopt('', [

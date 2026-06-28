@@ -1,7 +1,7 @@
 # AI Research Prompt Pack
 
 ## Objective
-Use AI to perform jurisdiction-specific legal source research and then synthesize brief/full inserts by topic_key.
+Use AI to perform jurisdiction-specific legal source research and then synthesize Context Entries by topic_key.
 
 ## Prompt 1: Source Discovery and Ranking
 Use this per queue row from ai_research_queue.csv.
@@ -29,27 +29,24 @@ Required output fields:
 - confidence: high|medium|low
 - fallback_recommendation
 
-## Prompt 2: Insert Synthesis (Brief/Full)
+## Prompt 2: Context Entry Synthesis
 Only run when source_found=yes (or for approved best-practice sources in global/default).
 
 Input:
-- current brief text (if any)
-- current full text (if any)
+- current Context Entry text (if any)
 - selected source citation + source excerpt
 - jurisdiction_key
 - topic_key + topic description
 - target_layer
 
 Instructions:
-1. Produce a concise brief insert for inline use.
-2. Produce a fuller explanatory insert for section use.
-3. Keep language practical for volunteer directors.
-4. Avoid legal advice phrasing; present compliance-oriented governance guidance.
-5. If source does not support claim, do not invent.
+1. Produce one publication-ready Context Entry aligned to the selected authority.
+2. Keep language practical for volunteer directors.
+3. Avoid legal advice phrasing; present compliance-oriented governance guidance.
+4. If source does not support claim, do not invent.
 
 Required output:
-- draft_brief
-- draft_full
+- draft_context_entry
 - synthesis_notes
 - confidence
 
@@ -73,8 +70,7 @@ Update per-row columns:
 - source_citation
 - source_url
 - source_notes
-- draft_brief_status
-- draft_full_status
+- draft_context_entry_status
 - review_status
 - last_updated
 

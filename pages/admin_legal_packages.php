@@ -146,7 +146,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
 <head>
     <meta charset="UTF-8">
-    <title>Jurisdiction Transformers — Admin</title>
+    <title>Jurisdiction Context Engine — Admin</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="../css/bootstrap-4.4.1.css">
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
@@ -913,7 +913,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 <body>
     <div class="lp-page-head">
         <div class="container-fluid d-flex justify-content-between align-items-center">
-            <h1><i class="fa fa-balance-scale"></i> Jurisdiction Transformers — Administration</h1>
+            <h1><i class="fa fa-balance-scale"></i> Jurisdiction Context Engine — Administration</h1>
             <div>
                 <a href="admin.php"><i class="fa fa-arrow-left"></i> Admin Dashboard</a>
                 &nbsp;|&nbsp;
@@ -945,14 +945,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             <?php if ($show_coverage_matrix_tab): ?>
                 <li class="nav-item">
                     <a class="nav-link" data-toggle="tab" href="#tab-coverage" role="tab"
-                        title="Compare which Jurisdiction Transformer files exist across jurisdictions so you can spot missing coverage and author overrides.">
+                        title="Compare which Context Entry files exist across jurisdictions so you can spot missing coverage and author overrides.">
                         <i class="fa fa-th"></i> Coverage Matrix
                     </a>
                 </li>
             <?php endif; ?>
             <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#tab-edit-content" role="tab"
-                    title="Open legal topic content by jurisdiction tier and edit or create Jurisdiction Transformer content directly.">
+                    title="Open legal topic content by jurisdiction tier and edit or create Context Entry content directly.">
                     <i class="fa fa-edit"></i> Edit by Topic
                 </a>
             </li>
@@ -1062,10 +1062,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <div id="coverageSummary" class="d-flex flex-wrap mb-3" style="gap:10px"></div>
                 <div class="text-muted lp-legend">
                     Each cell shows what's available for a topic in a jurisdiction:
-                    <span class="lp-legend-item"><span class="lp-cell snippet-system"></span><span>system transformer (brief)</span></span>
-                    <span class="lp-legend-item"><span class="lp-cell section-system"></span><span>system transformer (full)</span></span>
-                    <span class="lp-legend-item"><span class="lp-cell snippet-author"></span><span>author transformer (brief)</span></span>
-                    <span class="lp-legend-item"><span class="lp-cell section-author"></span><span>author transformer (full)</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell snippet-system"></span><span>system Context Entry</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell section-system"></span><span>system Context Entry</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell snippet-author"></span><span>author Context Entry</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell section-author"></span><span>author Context Entry</span></span>
                     <span class="lp-legend-item"><span class="lp-cell empty"></span><span>none.</span></span>
                 </div>
                 <div id="coverageWrap" class="lp-loading">Loading…</div>
@@ -1134,7 +1134,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <div id="ecSummary" class="d-flex flex-wrap mb-2" style="gap:10px"></div>
 
                 <div class="text-muted lp-legend mb-2">
-                    <span class="lp-legend-item"><span class="lp-cell transformer-system"></span><span>system transformer</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell transformer-system"></span><span>system Context Entry</span></span>
                     <span class="lp-legend-item"><span class="lp-cell empty"></span><span>none</span></span>
                 </div>
 
@@ -1186,7 +1186,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <i class="fa fa-trash"></i> Clear All Cache Entries
                     </button>
                     <span class="text-muted ml-2" style="font-size:0.85em">
-                        Removes AI zone cache only. Jurisdiction Transformer files are not affected.
+                        Removes AI zone cache only. Context Entry files are not affected.
                     </span>
                 </div>
             </div>
@@ -1396,7 +1396,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             <option value="global/default">global/default (generic principles)</option>
                         </select>
                         <small class="form-text text-muted">
-                            If selected, copies all Jurisdiction Transformer files from the chosen jurisdiction
+                            If selected, copies all Context Entry files from the chosen jurisdiction
                             as a starting point for the new one. Edit them to add jurisdiction-specific
                             statute citations.
                         </small>
@@ -1672,7 +1672,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             btnExportDepsResCsv: 'Download the current Resource → Documents dependency table as a CSV file for review or spreadsheet analysis.',
             btnRefCancel: 'Close the reference preview and return to the dependency tables without opening any editor or changing tabs.',
             btnRefCopyLocator: 'Copy the current file-and-line locator so you can paste it into notes, chat, or another review workflow.',
-            btnRefEditLegal: 'Open the matching Jurisdiction Transformer in Edit by Topic so you can modify the resolved legal content behind this reference.',
+            btnRefEditLegal: 'Open the matching Context Entry in Edit by Topic so you can modify the resolved legal content behind this reference.',
             btnRefOpenEditor: 'Open the referenced template file in the editor at the relevant location so you can inspect or edit the calling template.',
             btnRefPreviewClose: 'Close the side preview pane and return to the dependency view without navigating away from this page.',
             newJCountrySelect: 'Choose an existing country or start adding a new one.',
@@ -2266,8 +2266,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             summary.innerHTML =
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Jurisdictions:</strong> ' + jurisdictions.length + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Topics:</strong> ' + matrix.length + '</div>' +
-                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:220px"><strong>Missing transformer (brief):</strong> ' + missingSnippet + '</div>' +
-                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:220px"><strong>Missing transformer (full):</strong> ' + missingSection + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:220px"><strong>Missing Context Entry:</strong> ' + missingSnippet + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:220px"><strong>Missing Context Entry:</strong> ' + missingSection + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:210px"><strong>Author overrides:</strong> ' + authorOverrides + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:210px"><strong>Total cells:</strong> ' + totalCells + '</div>';
         }
@@ -2350,16 +2350,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const hasAuthSection = cell.section === 'author';
 
                     h += '<td class="sub-col">' +
-                        '<span class="lp-cell ' + (hasSysSnippet ? 'snippet-system' : 'empty') + '" title="System-layer transformer content (brief) exists for this topic in this jurisdiction."></span>' +
+                        '<span class="lp-cell ' + (hasSysSnippet ? 'snippet-system' : 'empty') + '" title="System-layer Context Entry content exists for this topic in this jurisdiction."></span>' +
                         '</td>';
                     h += '<td class="sub-col">' +
-                        '<span class="lp-cell ' + (hasSysSection ? 'section-system' : 'empty') + '" title="System-layer transformer content (full) exists for this topic in this jurisdiction."></span>' +
+                        '<span class="lp-cell ' + (hasSysSection ? 'section-system' : 'empty') + '" title="System-layer Context Entry content exists for this topic in this jurisdiction."></span>' +
                         '</td>';
                     h += '<td class="sub-col">' +
-                        '<span class="lp-cell ' + (hasAuthSnippet ? 'snippet-author' : 'empty') + '" title="Author-layer transformer override (brief) exists for this topic in this jurisdiction."></span>' +
+                        '<span class="lp-cell ' + (hasAuthSnippet ? 'snippet-author' : 'empty') + '" title="Author-layer Context Entry override exists for this topic in this jurisdiction."></span>' +
                         '</td>';
                     h += '<td class="sub-col' + (i < jurisdictions.length - 1 ? ' group-end' : '') + '">' +
-                        '<span class="lp-cell ' + (hasAuthSection ? 'section-author' : 'empty') + '" title="Author-layer transformer override (full) exists for this topic in this jurisdiction."></span>' +
+                        '<span class="lp-cell ' + (hasAuthSection ? 'section-author' : 'empty') + '" title="Author-layer Context Entry override exists for this topic in this jurisdiction."></span>' +
                         '</td>';
                 }
                 h += '</tr>';
@@ -3445,9 +3445,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<div><strong>Auto-applicable (conf ≥ 0.7, delta ≤ 2000 chars):</strong> <span id="stat-auto-' + safeId + '">Loading…</span></div>' +
                 '</div>' +
                 '<div style="margin-top:6px;border-top:1px solid #ddd;padding-top:6px">' +
-                '<button class="btn btn-sm btn-primary" id="btn-apply-' + safeId + '" title="Write accepted text back to canonical Jurisdiction Transformer files, bump the package version, and mark applied records in this check run." onclick="_applyAcceptedDecisions(\'' + jKey + '\')">' +
-                '<i class="fa fa-check-double"></i> Apply Accepted Transformer Changes</button>' +
-                ' <span class="text-muted" style="font-size:0.8em">Writes accepted text back to canonical transformer files (_insert.md, with _brief.md/_full.md compatibility)</span>' +
+                '<button class="btn btn-sm btn-primary" id="btn-apply-' + safeId + '" title="Write accepted text back to canonical Context Entry files, bump the package version, and mark applied records in this check run." onclick="_applyAcceptedDecisions(\'' + jKey + '\')">' +
+                '<i class="fa fa-check-double"></i> Apply Accepted Context Entry Changes</button>' +
+                ' <span class="text-muted" style="font-size:0.8em">Writes accepted text back to canonical Context Entry files (_insert.md)</span>' +
                 '</div>' +
                 '</div>';
 
@@ -3492,12 +3492,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             h += '<div class="table-responsive"><table class="table table-sm table-bordered mb-0" style="font-size:0.88em">' +
                 '<thead class="thead-light"><tr>' +
                 '<th style="width:40px"><input type="checkbox" class="check-select-row" data-safeId="' + safeId + '" /></th>' +
-                '<th>Topic</th><th>Transformer Type</th><th>Recommendation</th><th>Decision</th><th>Confidence</th><th>Checked</th><th>Action</th>' +
+                '<th>Topic</th><th>Context Entry Type</th><th>Recommendation</th><th>Decision</th><th>Confidence</th><th>Checked</th><th>Action</th>' +
                 '</tr></thead><tbody>';
             for (const r of records) {
                 const topic = (r.entity && r.entity.topic_key) ? r.entity.topic_key : '';
                 const typ = (r.entity && r.entity.type) ? r.entity.type : '';
-                const typLabel = typ === 'section' ? 'Transformer (full)' : (typ === 'snippet' ? 'Transformer (brief)' : typ);
+                const typLabel = typ === 'section' ? 'Context Entry' : (typ === 'snippet' ? 'Context Entry' : typ);
                 const dec = r.decision || '';
                 const decLabel = dec === 'deferred' ? 'Pending' : dec.replace(/_/g, ' ');
                 const changed = (r.previous_text || '') !== (r.recommended_text || '');
@@ -4208,7 +4208,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         document.getElementById('btnClearCache').addEventListener('click', async () => {
-            if (!confirm('Clear ALL AI zone cache entries? Jurisdiction Transformer files are NOT affected.')) return;
+            if (!confirm('Clear ALL AI zone cache entries? Context Entry files are NOT affected.')) return;
             try {
                 const r = await call('clearCache');
                 alert('Cleared ' + r.deleted_files + ' cache file(s).');
@@ -4491,8 +4491,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
             btn.disabled = false;
-            btn.textContent = 'Edit Transformer';
-            const kindLabel = 'Transformer';
+            btn.textContent = 'Edit Context Entry';
+            const kindLabel = 'Context Entry';
             btn.title = 'Open ' + kindLabel + ' editor for ' + ref.topic_key;
         }
 
@@ -4617,7 +4617,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     for (const ref of items) {
                         const resolved = !!ref.resolved;
                         const kind = String(ref.kind || 'snippet');
-                        const kindLabel = 'Transformer';
+                        const kindLabel = 'Context Entry';
                         const classes = ['lp-ref-resolved', kind];
                         if (!resolved) classes.push('missing');
                         const version = String(ref.version || '').trim();
@@ -4787,7 +4787,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 };
 
                 let h = '<div class="table-responsive"><table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
-                    '<th>Document</th><th>Scope</th><th class="dep-metric-col">Refs</th><th class="dep-metric-col">Transformer</th><th>Topics (with lines)</th></tr></thead><tbody>';
+                    '<th>Document</th><th>Scope</th><th class="dep-metric-col">Refs</th><th class="dep-metric-col">Context Entries</th><th>Topics (with lines)</th></tr></thead><tbody>';
                 for (const d of docs) {
                     const topicLinesHtml = sortByTopic ?
                         (d.topics_summary || []).map(t => {
@@ -4821,7 +4821,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 resWrap.innerHTML = '<p class="text-muted">No matching resources.</p>';
             } else {
                 let h = '<div class="table-responsive"><table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
-                    '<th>Topic key</th><th class="dep-metric-col">Docs</th><th class="dep-metric-col">Refs</th><th class="dep-metric-col">Transformer</th><th>Documents</th></tr></thead><tbody>';
+                    '<th>Topic key</th><th class="dep-metric-col">Docs</th><th class="dep-metric-col">Refs</th><th class="dep-metric-col">Context Entries</th><th>Documents</th></tr></thead><tbody>';
                 let lastCategory = null;
                 for (const r of displayResources) {
                     const topicKey = String(r.topic_key || '');
@@ -5860,7 +5860,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         function _ecCellActionText(kind, isExisting) {
-            const label = 'transformer';
+            const label = 'Context Entry';
             return isExisting ? 'Edit ' + label : 'Create ' + label;
         }
 
@@ -5907,7 +5907,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return docs.map(d => {
                 const links = (d.lines || []).map(line => _dependencyLineLink(d.scope || '', d.path || '', line, topicKey, 'L' + line, 'edit-content', _ecState.jurisdiction || _previewJurisdiction || '')).join('|');
                 const markers = [];
-                if (((d.snippet_refs || 0) + (d.section_refs || 0)) > 0) markers.push('<span class="badge badge-light border mr-1">Transformer</span>');
+                if (((d.snippet_refs || 0) + (d.section_refs || 0)) > 0) markers.push('<span class="badge badge-light border mr-1">Context Entry</span>');
                 const scopeTag = (d.scope || '') === 'system' ? '[S]' : '[A]';
                 return '<span>' + escapeHtml(scopeTag + ' ' + (d.path || d.document_id || '')) +
                     (markers.length ? ' ' + markers.join('') : '') +
@@ -6252,7 +6252,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             summary.innerHTML =
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:170px"><strong>Jurisdiction levels:</strong> ' + levels.length + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:150px"><strong>Topics:</strong> ' + topicRows.length + '</div>' +
-                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:220px"><strong>Missing transformer:</strong> ' + missingTransformer + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:220px"><strong>Missing Context Entry:</strong> ' + missingTransformer + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Author overrides:</strong> ' + authorOverrides + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:170px"><strong>Total cells:</strong> ' + totalCells + '</div>';
         }
@@ -6285,8 +6285,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             let h = '<div class="table-responsive"><table class="table table-sm lp-coverage-table"><thead class="thead-light"><tr>' +
                 '<th class="topic-cell" rowspan="2">Topic</th>' +
-                '<th class="ec-metric-col" rowspan="2">Docs</th><th class="ec-metric-col" rowspan="2">Refs</th><th class="ec-metric-col" rowspan="2">Transformers</th><th rowspan="2">' + escapeHtml(templateColumnLabel) + '</th>';
-            h += '<th class="jurisdiction-col ec-jurisdiction-group-head" colspan="' + String(selectedLevels.length) + '">Jurisdiction Transformers</th>';
+                '<th class="ec-metric-col" rowspan="2">Docs</th><th class="ec-metric-col" rowspan="2">Refs</th><th class="ec-metric-col" rowspan="2">Context Entries</th><th rowspan="2">' + escapeHtml(templateColumnLabel) + '</th>';
+            h += '<th class="jurisdiction-col ec-jurisdiction-group-head" colspan="' + String(selectedLevels.length) + '">Jurisdiction Context Entries</th>';
             h += '</tr><tr>';
             selectedLevels.forEach((level, idx) => {
                 const dividerClass = idx < selectedLevels.length - 1 ? ' jurisdiction-divider' : '';
@@ -6354,9 +6354,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         async function _ecOpenCell(kind, topicKey, targetJKey) {
             const jKey = targetJKey || _ecState.jurisdiction;
             const layer = _ecCurrentLayer();
-            const label = 'Transformer';
+            const label = 'Context Entry';
             const otherKind = _ecOtherKind(kind);
-            const otherLabel = 'Transformer';
+            const otherLabel = 'Context Entry';
 
             const fallbackTargets = (() => {
                 const parts = String(jKey || '').split('/');
@@ -6547,7 +6547,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         function _ecLaunchEditor(ctx) {
             _ecState.editor = ctx;
-            const label = 'Transformer';
+            const label = 'Context Entry';
             const title = (ctx.isNew ? 'Create ' : 'Edit ') + label + ' Insert • ' + ctx.topicKey;
             const levels = _ecAllLevelDefs(_ecState.jurisdiction);
             const levelOptions = levels.map(level => {
@@ -6614,7 +6614,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const updateMeta = (exists) => {
                         if (lbl) lbl.textContent = String(ctx.jurisdiction || _ecState.jurisdiction || '');
                         if (status) {
-                            status.textContent = exists ? '' : 'No existing Transformer at this level; saving will create one.';
+                            status.textContent = exists ? '' : 'No existing Context Entry at this level; saving will create one.';
                         }
                     };
 

@@ -9,10 +9,10 @@ declare(strict_types=1);
  *   /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/verify_ca_source_access.php
  *
  * Inputs:
- *   docs_factory/Documentation/AI_Legal_Inserts_Rollout/source_register_seed_ca.csv
+ *   docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/source_register_seed_ca.csv
  *
  * Outputs:
- *   docs_factory/Documentation/AI_Legal_Inserts_Rollout/CA_Access_Verification_Report.csv
+ *   docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/CA_Access_Verification_Report.csv
  */
 
 $root = realpath(__DIR__ . '/..');
@@ -21,8 +21,8 @@ if ($root === false) {
     exit(1);
 }
 
-$seedPath = $root . '/Documentation/AI_Legal_Inserts_Rollout/source_register_seed_ca.csv';
-$outPath = $root . '/Documentation/AI_Legal_Inserts_Rollout/CA_Access_Verification_Report.csv';
+$seedPath = $root . '/Documentation/AI_Jurisdiction_Context_Engine_Rollout/source_register_seed_ca.csv';
+$outPath = $root . '/Documentation/AI_Jurisdiction_Context_Engine_Rollout/CA_Access_Verification_Report.csv';
 
 $civAnchor = 'https://leginfo.legislature.ca.gov/faces/codes_displayexpandedbranch.xhtml?tocCode=CIV&division=4.&title=&part=5.&chapter=&article=';
 $corpAnchor = 'https://leginfo.legislature.ca.gov/faces/codes_displayexpandedbranch.xhtml?tocCode=CORP&division=2.&title=1.&part=3.&chapter=&article=';
