@@ -1,13 +1,13 @@
 {
-    "run_id": "run_703a49e0db502c3e",
-    "checked_at": "2026-05-29T20:06:39+00:00",
+    "run_id": "run_34646faaa8633fe0",
+    "checked_at": "2026-06-29T22:18:52+00:00",
     "jurisdiction": "us/ca",
     "level": "system",
-    "category": "corp_structure",
+    "category": "all",
     "topic_key": "",
-    "source_index": 0,
-    "record_count": 1,
-    "completed_count": 1,
+    "source_index": null,
+    "record_count": 2,
+    "completed_count": 2,
     "total_count": 1,
     "status": "completed",
     "records": [
@@ -59,7 +59,58 @@
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
             ]
+        },
+        {
+            "record_id": "chk_6eb74123a71f1f3dc5ae",
+            "source_index": 0,
+            "checked_at": "2026-06-29T22:19:00+00:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "section",
+                "topic_key": "corp_structure/quasi_government",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/corp_structure/quasi_government_full.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74000 et seq. (Davis-Stirling Common Interest Development Act)",
+                    "consulted_at": "2026-06-29T22:18:52+00:00",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displayexpandedbranch.xhtml?tocCode=CIV&division=4.&title=&part=&chapter=&article=",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Core HOA statute. Review CAI-CLAC legislative updates each December for changes effective January 1."
+                }
+            ],
+            "previous_text": "Although {assn_name} is a nonprofit mutual benefit *corporation*, it is important to understand that the Legislature intended associations like ours to operate much like a *mini-government*. California courts have described community associations as *quasi-governmental* entities \u2014 small, democratic bodies that perform many of the functions of a municipal government, complete with expectations of transparency and respect for members' free-speech rights.\n\nThis makes us very different from most *businesses*. The Legislature reinforced that difference through both the Corporations Code and the Davis-Stirling Common Interest Development Act (California Civil Code \u00a74000 and following), which together govern how associations like ours must operate.\n\nHere's a practical example. Many businesses tightly control information to protect the company's *image* with shareholders and the public. For a homeowners association, that kind of secrecy can cross a legal line. A board that imposes such restrictions may improperly limit members' rights to speak freely on community issues and may run afoul of the openness and transparency requirements built into the Davis-Stirling Act.\n\nThe same goes for how the board makes decisions. If directors decide matters by email, or otherwise deliberate on association business outside a properly noticed meeting, that can violate the Open Meeting Act \u2014 a requirement that ordinary businesses simply don't face. When in doubt, bring the discussion into a noticed meeting where members can observe; it protects both the board and the community.",
+            "recommended_text": "Although {assn_name} {ifThenElse(incorporated, \"is a nonprofit mutual benefit *corporation*\", \"operates as an unincorporated association\")}, it is important to understand that the Legislature intended associations like ours to operate much like a *mini-government*. California courts have described community associations as *quasi-governmental* entities \u2014 small, democratic bodies that perform many of the functions of a municipal government, complete with expectations of transparency and respect for members' free-speech rights.\n\nThis makes us very different from most *businesses*. The Legislature reinforced that difference through both the Corporations Code and the Davis-Stirling Common Interest Development Act (California Civil Code \u00a74000 and following), which together govern how associations like ours must operate.\n\nHere's a practical example. Many businesses tightly control information to protect the company's *image* with shareholders and the public. For a community association like ours, that kind of secrecy can cross a legal line. A board that imposes such restrictions may improperly limit members' rights to speak freely on community issues and may run afoul of the openness and transparency requirements built into the Davis-Stirling Act.\n\nThe same goes for how the board makes decisions. If directors decide matters by email, or otherwise deliberate on association business outside a properly noticed meeting, that can violate the Open Meeting Act (California Civil Code \u00a74900 and following) \u2014 a requirement that ordinary businesses simply don't face. When in doubt, bring the discussion into a noticed meeting where members can observe; it protects both the board and the community.",
+            "accepted_text": "Although {assn_name} {ifThenElse(incorporated, \"is a nonprofit mutual benefit *corporation*\", \"operates as an unincorporated association\")}, it is important to understand that the Legislature intended associations like ours to operate much like a *mini-government*. California courts have described community associations as *quasi-governmental* entities \u2014 small, democratic bodies that perform many of the functions of a municipal government, complete with expectations of transparency and respect for members' free-speech rights.\n\nThis makes us very different from most *businesses*. The Legislature reinforced that difference through both the Corporations Code and the Davis-Stirling Common Interest Development Act (California Civil Code \u00a74000 and following), which together govern how associations like ours must operate.\n\nHere's a practical example. Many businesses tightly control information to protect the company's *image* with shareholders and the public. For a community association like ours, that kind of secrecy can cross a legal line. A board that imposes such restrictions may improperly limit members' rights to speak freely on community issues and may run afoul of the openness and transparency requirements built into the Davis-Stirling Act.\n\nThe same goes for how the board makes decisions. If directors decide matters by email, or otherwise deliberate on association business outside a properly noticed meeting, that can violate the Open Meeting Act (California Civil Code \u00a74900 and following) \u2014 a requirement that ordinary businesses simply don't face. When in doubt, bring the discussion into a noticed meeting where members can observe; it protects both the board and the community.",
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-06-29T22:20:32+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
         }
     ],
-    "updated_at": "2026-05-29T20:06:47+00:00"
+    "last_source_index": 0,
+    "updated_at": "2026-06-29T22:19:00+00:00"
 }
