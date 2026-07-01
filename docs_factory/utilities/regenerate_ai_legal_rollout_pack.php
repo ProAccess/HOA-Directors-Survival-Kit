@@ -22,6 +22,7 @@ if ($repoRoot === false) {
 
 $registryPath = $repoRoot . '/jurisdictions/registry.json';
 $manifestPath = $repoRoot . '/gendocs/legal_packages/manifest.json';
+$catalogPath = $repoRoot . '/gendocs/legal_packages/context_entry_catalog.json';
 $docDir = $repoRoot . '/Documentation/AI_Jurisdiction_Context_Engine_Rollout';
 $scopePath = $docDir . '/jurisdiction_research_scope.csv';
 $queuePath = $docDir . '/ai_research_queue.csv';
@@ -158,6 +159,41 @@ $manifestRaw = @file_get_contents($manifestPath);
 $manifest = is_string($manifestRaw) ? json_decode($manifestRaw, true) : null;
 $topicCategories = is_array($manifest['topic_categories'] ?? null) ? $manifest['topic_categories'] : [];
 
+$catalogRaw = @file_get_contents($catalogPath);
+$catalog = is_string($catalogRaw) ? json_decode($catalogRaw, true) : null;
+$catalogDefaults = is_array($catalog['defaults'] ?? null) ? $catalog['defaults'] : [];
+$catalogCategoryDefaults = is_array($catalog['category_defaults'] ?? null) ? $catalog['category_defaults'] : [];
+$catalogTopicOverrides = is_array($catalog['topic_overrides'] ?? null) ? $catalog['topic_overrides'] : [];
+
+$resolveParams = static function (string $topicKey, string $category) use ($catalogDefaults, $catalogCategoryDefaults, $catalogTopicOverrides): array {
+    $params = $catalogDefaults;
+    if (isset($catalogCategoryDefaults[$category]) && is_array($catalogCategoryDefaults[$category])) {
+        $params = array_merge($params, $catalogCategoryDefaults[$category]);
+    }
+    if (isset($catalogTopicOverrides[$topicKey]) && is_array($catalogTopicOverrides[$topicKey])) {
+        $params = array_merge($params, $catalogTopicOverrides[$topicKey]);
+    }
+    return [
+        'entry_purpose' => (string)($params['entry_purpose'] ?? ''),
+        'placement_mode' => (string)($params['placement_mode'] ?? 'flexible'),
+        'target_length_words_min' => (string)((int)($params['target_length_words_min'] ?? 80)),
+        'target_length_words_max' => (string)((int)($params['target_length_words_max'] ?? 220)),
+        'structure_hint' => (string)($params['structure_hint'] ?? 'single_paragraph'),
+        'must_include' => implode('; ', array_values(array_filter(array_map('strval', is_array($params['must_include'] ?? null) ? $params['must_include'] : []), static function ($v) {
+            return trim((string)$v) !== '';
+        }))),
+        'must_avoid' => implode('; ', array_values(array_filter(array_map('strval', is_array($params['must_avoid'] ?? null) ? $params['must_avoid'] : []), static function ($v) {
+            return trim((string)$v) !== '';
+        }))),
+        'allow_conditionals' => !empty($params['allow_conditionals']) ? 'yes' : 'no',
+        'conditional_max_per_entry' => (string)((int)($params['conditional_max_per_entry'] ?? 2)),
+        'require_branch_self_check' => !empty($params['require_branch_self_check']) ? 'yes' : 'no',
+        'variable_focus' => implode('; ', array_values(array_filter(array_map('strval', is_array($params['variable_focus'] ?? null) ? $params['variable_focus'] : []), static function ($v) {
+            return trim((string)$v) !== '';
+        }))),
+    ];
+};
+
 $topics = [];
 foreach ($topicCategories as $category => $categoryData) {
     $topicKeys = is_array($categoryData['topic_keys'] ?? null) ? $categoryData['topic_keys'] : [];
@@ -167,6 +203,7 @@ foreach ($topicCategories as $category => $categoryData) {
             'category' => (string)$category,
             'topic_description' => (string)$description,
             'category_description' => (string)($categoryData['description'] ?? ''),
+            'context_params' => $resolveParams($category . '/' . $subKey, (string)$category),
         ];
     }
 }
@@ -182,6 +219,17 @@ $queueHeader = [
     'category',
     'topic_description',
     'category_description',
+    'entry_purpose',
+    'placement_mode',
+    'target_length_words_min',
+    'target_length_words_max',
+    'structure_hint',
+    'must_include',
+    'must_avoid',
+    'allow_conditionals',
+    'conditional_max_per_entry',
+    'require_branch_self_check',
+    'variable_focus',
     'ai_research_status',
     'ai_research_priority',
     'authority_type_expected',
@@ -189,8 +237,7 @@ $queueHeader = [
     'source_citation',
     'source_url',
     'source_notes',
-    'draft_brief_status',
-    'draft_full_status',
+    'draft_context_entry_status',
     'target_layer',
     'fallback_policy',
     'review_status',
@@ -243,6 +290,17 @@ foreach (array_slice($scopeRows, 1) as $scopeRow) {
             $topic['category'],
             $topic['topic_description'],
             $topic['category_description'],
+            (string)($topic['context_params']['entry_purpose'] ?? ''),
+            (string)($topic['context_params']['placement_mode'] ?? 'flexible'),
+            (string)($topic['context_params']['target_length_words_min'] ?? '80'),
+            (string)($topic['context_params']['target_length_words_max'] ?? '220'),
+            (string)($topic['context_params']['structure_hint'] ?? 'single_paragraph'),
+            (string)($topic['context_params']['must_include'] ?? ''),
+            (string)($topic['context_params']['must_avoid'] ?? ''),
+            (string)($topic['context_params']['allow_conditionals'] ?? 'yes'),
+            (string)($topic['context_params']['conditional_max_per_entry'] ?? '2'),
+            (string)($topic['context_params']['require_branch_self_check'] ?? 'yes'),
+            (string)($topic['context_params']['variable_focus'] ?? ''),
             'ready_for_ai_research',
             $priority,
             $expectedAuthority,
@@ -250,7 +308,6 @@ foreach (array_slice($scopeRows, 1) as $scopeRow) {
             '',
             '',
             '',
-            'pending',
             'pending',
             $targetLayer,
             (string)$scopeRecord['fallback_policy'],
@@ -274,15 +331,18 @@ fclose($queueFile);
 
 $priorityOrder = ['high' => 1, 'medium' => 2, 'low' => 3];
 usort($queueRows, static function (array $a, array $b) use ($priorityOrder): int {
-    $pa = $priorityOrder[$a[11]] ?? 9;
-    $pb = $priorityOrder[$b[11]] ?? 9;
+    $priorityIdx = 22;
+    $jurisdictionIdx = 0;
+    $topicKeyIdx = 6;
+    $pa = $priorityOrder[$a[$priorityIdx] ?? ''] ?? 9;
+    $pb = $priorityOrder[$b[$priorityIdx] ?? ''] ?? 9;
     if ($pa !== $pb) {
         return $pa <=> $pb;
     }
-    if ($a[0] !== $b[0]) {
-        return strcmp((string)$a[0], (string)$b[0]);
+    if (($a[$jurisdictionIdx] ?? '') !== ($b[$jurisdictionIdx] ?? '')) {
+        return strcmp((string)($a[$jurisdictionIdx] ?? ''), (string)($b[$jurisdictionIdx] ?? ''));
     }
-    return strcmp((string)$a[6], (string)$b[6]);
+    return strcmp((string)($a[$topicKeyIdx] ?? ''), (string)($b[$topicKeyIdx] ?? ''));
 });
 
 $batches = [];
@@ -293,8 +353,8 @@ foreach ($queueRows as $index => $row) {
         $batches[$batchId] = ['rows' => 0, 'high' => 0, 'medium' => 0, 'jurisdictions' => []];
     }
     $batches[$batchId]['rows']++;
-    if ($row[11] === 'high') $batches[$batchId]['high']++;
-    if ($row[11] === 'medium') $batches[$batchId]['medium']++;
+    if (($row[22] ?? '') === 'high') $batches[$batchId]['high']++;
+    if (($row[22] ?? '') === 'medium') $batches[$batchId]['medium']++;
     $batches[$batchId]['jurisdictions'][$row[0]] = true;
 }
 

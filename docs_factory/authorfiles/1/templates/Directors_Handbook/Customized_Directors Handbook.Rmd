@@ -163,13 +163,13 @@ special_author_overrides:
 ___
 \newpage
 
-### This is a customized draft of Cypress Point Lakes Directors Handbook
+### This is a customized draft of Redwood Acres Directors Handbook
 
-Because each community is unique, it is impossible to anticipate every highly specific requirement when developing an intelligent automated document generation system. Although information provided about Cypress Point Lakes enabled substantial customization during the generation process, this material should not be regarded as complete or final. Rather, this is a ***starter*** draft—ready for your volunteer association members to review and then further refine for your association. Your Board may wish to designate an editor to make such changes.
+Because each community is unique, it is impossible to anticipate every highly specific requirement when developing an intelligent automated document generation system. Although information provided about Redwood Acres enabled substantial customization during the generation process, this material should not be regarded as complete or final. Rather, this is a ***starter*** draft—ready for your volunteer association members to review and then further refine for your association. Your Board may wish to designate an editor to make such changes.
 
 #### Appoint an editor
 
-Since Cypress Point Lakes has been in operation for forty six years, your collective experience enables you to tune this draft into a superior handbook.
+Since Redwood Acres has been in operation for twenty years, your collective experience enables you to tune this draft into a superior handbook.
 
 Ideally, the person chosen as editor should be the person most intimate with the affairs, management and history of your association---possibly the President or other senior or retired Board member or other experienced and trusted association member. This editor would be responsible to submit subsequent drafts for comments and suggestions by the Board prior to its approval for publishing.
 
@@ -179,30 +179,30 @@ Ideally, the person chosen as editor should be the person most intimate with the
 
 # Welcome to our Board of Directors
 
-Welcome — and thank you for stepping forward to serve. You've taken on a role that affects the daily lives of everyone who lives at Cypress Point Lakes and helps to protect what for many members is the single largest investment they will ever make. The decisions you'll help make over the next year or two will affect what your neighbors see when they walk out their front door, how secure they feel about their largest financial asset, and how confident they are that the people running this place know what they're doing. That's not a small thing.
+Welcome — and thank you for stepping forward to serve. You've taken on a role that affects the daily lives of everyone who lives at Redwood Acres and helps to protect what for many members is the single largest investment they will ever make. The decisions you'll help make over the next year or two will affect what your neighbors see when they walk out their front door, how secure they feel about their largest financial asset, and how confident they are that the people running this place know what they're doing. That's not a small thing.
 
 You'll learn a lot, too. Most directors are surprised by how much. Over the course of a two-year term you'll pick up working skills in running a small business, reading financial statements, planning and overseeing construction and maintenance projects, negotiating, mediating disputes, and dealing constructively with City of Mountain View officials — and now and then with neighboring associations. None of this requires that you arrive an expert. It does require that you be willing to learn, and this document and senior directors will help.
 
 You'll also develop a practical familiarity with the regulations, statutes, and case law that govern common interest developments. If you've never served in public office before, expect a Board term to quietly change how you view government at every level — and how you view the people who run for it.
 
-Serving alongside other directors tends to forge lasting friendships. You'll share wins and losses, weighty issues and merely odd ones, and a few moments you'll still be laughing about years from now. For most directors, the relationships built around the Board table are among the most lasting rewards of service at Cypress Point Lakes.
+Serving alongside other directors tends to forge lasting friendships. You'll share wins and losses, weighty issues and merely odd ones, and a few moments you'll still be laughing about years from now. For most directors, the relationships built around the Board table are among the most lasting rewards of service at Redwood Acres.
 
 # Our mission
 
-C. P. Lakes Association is a non-profit mutual benefit corporation recognized by the State of California. Our mission is simple to state but surprisingly demanding to carry out: *to preserve, protect, and enhance our investment.*
+Redwood Acres Homeowners Association is a non-profit mutual benefit corporation recognized by the State of California. Our mission is simple to state but surprisingly demanding to carry out: *to preserve, protect, and enhance our investment.*
 
 That investment is, for most of us, the largest one we'll ever make — and its value rests primarily on our *property values*. Property values move in response to many forces, some inside our *fence line* and some well outside it. We can manage most of the internal forces directly. We can influence many of the external ones if we pay attention.
 
 ## Managing internal factors
 
-Most of our work as a Board is internal: looking after our assets and tending to the living environment we share.
+Most of our work as a Board is internal: managing our assets and tending to the living environment we share.
 
 ### Managing our assets
 
 ![](images-md/hoa-finances-homes-piggybank.jpg){width=45% position=float-left cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=italic cap_label_style=plain   adjust_frame_ht=-1}
-Our financial assets include operating and reserve funds held in bank checking, savings, and Certificates of Deposit. Our physical assets include sidewalks, buildings, exterior lighting, children's play equipment, trees and landscaping, and the rest of the common-area inventory.
+Our financial assets include operating and reserve funds held in bank checking, savings, and Certificates of Deposit. Our physical assets include street, curbs, sidewalks, buildings, exterior lighting, children's play equipment, trees and landscaping, and the rest of the common-area inventory.
 
-Our budget is how we *keep score*. We begin preparing it in June and approve and mail it to homeowners in August. Budget preparation has three moving parts: estimating next year's operating expenses, updating projected remaining life and eventual replacement cost for each physical asset, and from those two figures determining how much must be set aside in reserves. With operating expenses and reserve contributions in hand, we can calculate dues.
+Our budget is how we *keep score*. We begin preparing it in September and approve and mail it to homeowners in November. Budget preparation has three moving parts: estimating next year's operating expenses, updating projected remaining life and eventual replacement cost for each physical asset, and from those two figures determining how much must be set aside in reserves. With operating expenses and reserve contributions in hand, we can calculate dues.
 
 At every Board meeting we take up the maintenance decisions in front of us — painting, sealing, cleaning, repairs, landscaping — and we approve fund transfers and CD investments. We stay grounded by reviewing two financial reports: the income statement (income and expenses) and the balance sheet (assets and liabilities). Our treasurer or Community Manager walks us through both and compares actual results to budget.
 
@@ -213,7 +213,7 @@ At the same meetings, we also tend to the everyday quality of life here: rules, 
 We adopt and enforce rules to protect each member's interest in the quiet enjoyment of their property. Mutual respect for those rights is what keeps the community pleasant to live in, and a pleasant community is a meaningful part of what people pay for when they buy here.
 
 ![Neighborhood events provide numerous benefits!](images-md/neighborhood-picnic.png){position=float-right width=50%}
-Architectural standards protect us from exterior changes that could erode property values. Our Architectural Control Committee reviews homeowner improvement applications and grants routine approvals. The Board steps in only on appeals — granting a variance, denying one, or amending the standards themselves when the rules no longer fit the community they were written for.
+Architectural standards protect us from exterior changes that could erode property values. Our Architectural Committee reviews homeowner improvement applications and grants routine approvals. The Board steps in only on appeals — granting a variance, denying one, or amending the standards themselves when the rules no longer fit the community they were written for.
 
 Community events — summer picnics, holiday gatherings, the small celebration after the Annual Meeting — pay real dividends. Homeowners who know their neighbors invest more in the community, generate fewer conflicts, and cooperate more readily when conflicts do arise. These gatherings are also where we spot the next round of Board and committee candidates.
 
@@ -245,7 +245,7 @@ That distinction matters most at the points where neighborly instincts and legal
 ### We're a hybrid of both a *Government* and a *Corporation*{keep_with_next=4}
 
 ![We are a hybrid of a corporation and a government.](images-md/Law book collection.png){width=45%  position=float-right cap_text_style=italic adjust_frame_ht=-2}
-Although Cypress Point Lakes is a nonprofit mutual benefit *corporation*, it is important to understand that the Legislature intended associations like ours to operate much like a *mini-government*. California courts have described community associations as *quasi-governmental* entities — small, democratic bodies that perform many of the functions of a municipal government, complete with expectations of transparency and respect for members' free-speech rights.
+Although Redwood Acres is a nonprofit mutual benefit *corporation*, it is important to understand that the Legislature intended associations like ours to operate much like a *mini-government*. California courts have described community associations as *quasi-governmental* entities — small, democratic bodies that perform many of the functions of a municipal government, complete with expectations of transparency and respect for members' free-speech rights.
 
 This makes us very different from most *businesses*. The Legislature reinforced that difference through both the Corporations Code and the Davis-Stirling Common Interest Development Act (California Civil Code §4000 and following), which together govern how associations like ours must operate.
 
@@ -257,11 +257,11 @@ This hybrid character — part corporation, part mini-government — creates a g
 
 ### You are now a fiduciary
 
-The moment you take your seat, you inherit the duties set out in California Corporations Code for directors of a non-profit mutual benefit corporation. Those duties stack on top of the ones already imposed by our Declaration, Bylaws, rules, and architectural regulations. Ignoring or under-enforcing any of them can expose us — individually and collectively — to lawsuits. If we let enforcement slide long enough, we can even lose the right to enforce at all, under the doctrine of *estoppel*. And losing an enforcement remedy we were obligated to protect is, itself, grounds to be sued.
+The moment you take your seat, you inherit the duties set out in California statutes for community association directors. Those duties stack on top of the ones already imposed by our CC&Rs, Bylaws, rules, and architectural regulations. Ignoring or under-enforcing any of them can expose us — individually and collectively — to lawsuits. If we let enforcement slide long enough, we can even lose the right to enforce at all, under the doctrine of *estoppel*. And losing an enforcement remedy we were obligated to protect is, itself, grounds to be sued.
 
-If a rule or a provision of our Bylaws or Declaration is genuinely unfair, contrary to members' interests, and not required by our lenders, the city, or the law, we can change it. Both documents include amendment procedures. What we cannot do is simply ignore a rule, or enforce it inconsistently, arbitrarily, or selectively.
+If a rule or a provision of our Bylaws or CC&Rs is genuinely unfair, contrary to members' interests, and not required by our lenders, the city, or the law, we can change it. Both documents include amendment procedures. What we cannot do is simply ignore a rule, or enforce it inconsistently, arbitrarily, or selectively.
 
-Directors must place the interests of Cypress Point Lakes and its members above personal interests, disclose any material conflict promptly, and recuse from deliberation and voting where impartiality could reasonably be questioned. Transactions involving directors or related parties should be reviewed under a documented conflict procedure and approved only when fair to the association and compliant with governing documents and applicable law.
+Directors must place the interests of Redwood Acres and its members above personal interests, disclose any material conflict promptly, and recuse from deliberation and voting where impartiality could reasonably be questioned. Transactions involving directors or related parties should be reviewed under a documented conflict procedure and approved only when fair to the association and compliant with governing documents and applicable law.
 
 ### You are obligated to study and investigate: Due diligence
 
@@ -275,7 +275,7 @@ Directors should make decisions only after reasonable inquiry and review of rele
 
 Failing to meet our obligations can cause real trouble. Lawsuits against homeowners associations are not unusual, and they are markedly more common against associations that are poorly run or inattentive. We do carry D&O (directors' and officers') liability insurance, but a suit can still raise premiums and consume time, energy, and money in ways the policy won't reimburse — and there are exclusions.
 
-When in doubt about your duties, consult our Declaration or Bylaws, or the applicable laws, most of which are readily available online. By the end of their fourth year, directors are expected to have read and be reasonably familiar with the Davis-Stirling Act (beginning at California Civil Code Section 4000) and with the Corporations Code provisions for non-profit mutual benefit corporations beginning at Section 7210. 
+When in doubt about your duties, consult our CC&Rs or Bylaws, or the applicable laws, most of which are readily available online. By the end of their fourth year, directors are expected to have read and be reasonably familiar with the Davis-Stirling Act (beginning at California Civil Code Section 4000) and with the Corporations Code provisions for non-profit mutual benefit corporations beginning at Section 7210. 
 
 When a significant legal question comes up, the President — or another director the Board has authorized — should consult our attorney. Whoever attends should circulate a summary back to the Board. (For especially sensitive matters, our attorney may recommend against putting the substance in writing, since documents held outside the attorney's office can be subpoenaed and selectively quoted.)
 
@@ -304,7 +304,7 @@ Stay alert to fairness in three senses at once — legal, political, and social.
 
 ### Member education
 
-Most upset residents are operating on a faulty understanding of their rights or of the Association's authority. Patient, diplomatic listening defuses the great majority of those situations. Lead with the *why* behind a rule, not just the *what*. Frame our Bylaws and Declaration as instruments that balance individual and collective interests — instruments that protect every member, including the one who's currently unhappy with us.
+Most upset residents are operating on a faulty understanding of their rights or of the Association's authority. Patient, diplomatic listening defuses the great majority of those situations. Lead with the *why* behind a rule, not just the *what*. Frame our Bylaws and CC&Rs as instruments that balance individual and collective interests — instruments that protect every member, including the one who's currently unhappy with us.
 
 We educate members through
 
@@ -338,7 +338,7 @@ Board membership rotates; the Association's business does not. Projects start un
 - Skim Board minutes from the previous year
 - Walk the property with someone who knows it — current issues become a lot clearer when you can see them
 - **Read this Director's Orientation** and skim the **Topics** section
-- **Become familiar with our Bylaws and Declaration.** Read them through, mark what you don't understand, and learn to find your way around them. Plan to know them well by the end of your first year — as a director, you are responsible for seeing that they are followed
+- **Become familiar with our Bylaws and CC&Rs.** Read them through, mark what you don't understand, and learn to find your way around them. Plan to know them well by the end of your first year — as a director, you are responsible for seeing that they are followed
 
 ![](images-md/logo-CAI.png){position=float-right width=30%}
 Review CAI periodicals for articles on HOA management best practices and new laws. (If you're not receiving them soon after joining, ask our Community Manager.) And plan to attend at least one educational seminar or webinar in your first year. The good ones do two things at once: they show you the real complexity of HOA management, and they hand you knowledge you can put to work the following Tuesday.
@@ -357,7 +357,7 @@ Use this checklist to get your footing without feeling overwhelmed. None of it r
 
 **Days 30–60**
 
-- Read our Bylaws and Declaration once through. Mark anything you don't fully follow and ask a returning director.
+- Read our Bylaws and CC&Rs once through. Mark anything you don't fully follow and ask a returning director.
 - Sit in on at least one committee meeting that interests you.
 - Read the most recent monthly Treasurer's report and ask your questions while it's still fresh.
 - Attend an CAI webinar or read a recent CAI article on a topic relevant to our community.
@@ -369,7 +369,7 @@ Use this checklist to get your footing without feeling overwhelmed. None of it r
 - Read the [*Ethics — Conflict of interest*](#ethics_conflicts) chapter and disclose any potential conflicts to the Board.
 - Pick one improvement you'd like to champion during your term.
 
-By the end of your first year you should be comfortable with our Bylaws and Declaration, our budget and reserves position, and our enforcement procedures. You don't need to memorize them — you need to know where to find what you need, fast.
+By the end of your first year you should be comfortable with our Bylaws and CC&Rs, our budget and reserves position, and our enforcement procedures. You don't need to memorize them — you need to know where to find what you need, fast.
 
 ## Board meetings{keep_with_next=6}
 
@@ -381,7 +381,7 @@ Before each meeting, review the materials and do whatever background reading the
 
 Once you're on the Board, make every effort to attend every meeting. The occasional miss is unavoidable, but absences pile costs onto everyone else: they limit your contribution, force colleagues to re-explain things, and — if enough of us miss — can break quorum and cancel the meeting outright. That is not fair to the directors who showed up or to the members who depend on us.
 
-Board and member votes are valid only when quorum requirements in Declaration and Bylaws are satisfied. If quorum is not present, the meeting may proceed for discussion but binding action should be deferred until quorum is restored or a properly noticed follow-up meeting is held, as permitted by governing documents and applicable law.
+Board and member votes are valid only when quorum requirements in CC&Rs and Bylaws are satisfied. If quorum is not present, the meeting may proceed for discussion but binding action should be deferred until quorum is restored or a properly noticed follow-up meeting is held, as permitted by governing documents and applicable law.
 
 ### At the meeting
 
@@ -402,7 +402,7 @@ When required by statute, the board must use executive session for those subject
 
 California Civil Code §4950 requires minutes, draft minutes marked as draft, or summary minutes of non-executive board meetings to be available to members within 30 days.
 
-The annual policy statement must also notify members of their right to obtain board meeting minutes and how to do so. Cypress Point Lakes should use a consistent posting or distribution workflow to meet this deadline every cycle.
+The annual policy statement must also notify members of their right to obtain board meeting minutes and how to do so. Redwood Acres should use a consistent posting or distribution workflow to meet this deadline every cycle.
 
 ### Support each other
 
@@ -448,7 +448,7 @@ Discard or ignore them and we pay the cost twice: once when we lose what they ca
 
 - **Reserves Funding Analysis** — Tracks the remaining useful life of each major physical component, giving us visibility into future funding needs and supporting our annual reserve allocation.
 - **Preventive Maintenance Plan** — A plan, prepared and overseen by our Grounds and Maintenance Committee, for maintaining our common physical assets. It typically includes an inventory of major components and checklists describing maintenance tasks and frequencies for our contractors. We periodically engage outside professionals to study our physical assets and contribute to this plan.
-- **Forms and letter templates** — These include the Architectural Control Committee forms, *Courtesy Reminder* and *Vehicle Violation* notices, the *Request to correct condition*, and various letter and notice templates. Most are kept in computer files for easy editing. Examples appear under [*Directors' Topics*](#directors_topics) toward the back of this section. Many of these forms look unremarkable but were drafted with care — some include subtle language that protects us legally. If you revise one, treat it like the legal document it quietly is.
+- **Forms and letter templates** — These include the Architectural Committee forms, *Courtesy Reminder* and *Vehicle Violation* notices, the *Request to correct condition*, and various letter and notice templates. Most are kept in computer files for easy editing. Examples appear under [*Directors' Topics*](#directors_topics) toward the back of this section. Many of these forms look unremarkable but were drafted with care — some include subtle language that protects us legally. If you revise one, treat it like the legal document it quietly is.
 
 ### Our experience resources — valuable institutional knowledge{keep_with_next=8}
 
@@ -463,7 +463,7 @@ Our Community Manager is one of our most valuable experience resources. A primar
 
 #### Our committee resources
 
-With 302 condominium units, Cypress Point Lakes has substantial talent within walking distance. Don't hesitate to knock on doors to recruit it.
+With 150 condominium units, Redwood Acres has substantial talent within walking distance. Don't hesitate to knock on doors to recruit it.
 
 Recruiting volunteers is only the start; talent has to be managed. Managing committees well means:
 
@@ -473,7 +473,7 @@ Recruiting volunteers is only the start; talent has to be managed. Managing comm
 - giving committee work visibility through the newsletter and website and at the Annual Meeting
 - thanking committee members publicly through the newsletter, the website, and our awards program at the Annual Meeting (see the charter for our Awards Committee in the Committees Handbook section)
 
-Helping volunteers succeed on committees pays compound interest: we get their direct contributions, they learn how Cypress Point Lakes works, and we develop the bench of future Board candidates.
+Helping volunteers succeed on committees pays compound interest: we get their direct contributions, they learn how Redwood Acres works, and we develop the bench of future Board candidates.
 
 A fuller discussion of recruiting and retaining committee volunteers, along with committee charters, lives in the Committees Handbook section of this Directors' Binder.
 
@@ -481,7 +481,7 @@ A fuller discussion of recruiting and retaining committee volunteers, along with
 
 Every director should know that this body of management assets exists — written tools and experienced members alike. Use them. The President has primary responsibility for knowing what we have and where it lives. Most of it is documented in this Directors' Binder and in computer files set up for easy updating and republishing.
 
-*Build upon what we have rather than reinvent the wheel — keep Cypress Point Lakes moving forward rather than in circles. Make full and constructive use of our written tools and our experience resources.*
+*Build upon what we have rather than reinvent the wheel — keep Redwood Acres moving forward rather than in circles. Make full and constructive use of our written tools and our experience resources.*
 
 ![](images-md/divider-decoration.svg){width=100px fill=accent-dark}
 
@@ -519,11 +519,11 @@ A tabbed section is included in this Director's Binder for this kind of material
 
 ## Conflicts in authority
 
-This handbook is subordinate to the Declaration (Declaration of Condominium), Bylaws, other governing documents of C. P. Lakes Association, and applicable city and state laws. Where any inconsistency exists, federal, CA, county, Mountain View, Declaration, and Cypress Point Lakes rules take precedence, in that order. Have this handbook reviewed by our attorney every two to four years and whenever we plan substantive changes.
+This handbook is subordinate to the CC&Rs (Covenants, Conditions and Restrictions), Bylaws, other governing documents of Redwood Acres Homeowners Association, and applicable city and state laws. Where any inconsistency exists, federal, CA, county, Mountain View, CC&Rs, and Redwood Acres rules take precedence, in that order. Have this handbook reviewed by our attorney every two to four years and whenever we plan substantive changes.
 
 ## Important notice of reliance
 
-This handbook reflects the practical experience of current and former Board and committee members of Cypress Point Lakes and other community associations. The contributions are offered as lay perspectives on community association management — none of the contributors is acting as a legal, accounting, or other professional. Consult appropriate professionals in the normal course of operations and before implementing any major change.
+This handbook reflects the practical experience of current and former Board and committee members of Redwood Acres and other community associations. The contributions are offered as lay perspectives on community association management — none of the contributors is acting as a legal, accounting, or other professional. Consult appropriate professionals in the normal course of operations and before implementing any major change.
 
 ![](images-md/divider-decoration.svg){width=100px fill=accent-dark}
 
@@ -539,7 +539,7 @@ This handbook reflects the practical experience of current and former Board and 
 
 The previous orientation section gave you an overview of our responsibilities as directors.
 
-This section gets specific: it covers the *how-to* methods we, as a Board, use to manage Cypress Point Lakes. The intent is to pass to succeeding Boards the actual nuts-and-bolts approaches we've developed and refined over time. Topics include:
+This section gets specific: it covers the *how-to* methods we, as a Board, use to manage Redwood Acres. The intent is to pass to succeeding Boards the actual nuts-and-bolts approaches we've developed and refined over time. Topics include:
 
 - Duties of officers and directors
 - Regular meeting agenda
@@ -610,7 +610,7 @@ A month-by-month schedule of activities the President typically attends to appea
 
 - Represent the Association with outside parties — contractors, the city, our attorney.
 - Ensure standing and ad-hoc committees are appointed as needed. Recruit volunteers for them and for special projects. From time to time, the Board may also need to remove a volunteer from a committee position.
-- Visit and welcome new homeowners. Make them feel welcome, explain how everyone contributes to managing Cypress Point Lakes, give them a copy of the Residents' Handbook if they don't already have one, and invite them to attend a meeting. A warm first impression can shape their relationship with the Association for years.
+- Visit and welcome new homeowners. Make them feel welcome, explain how everyone contributes to managing Redwood Acres, give them a copy of the Residents' Handbook if they don't already have one, and invite them to attend a meeting. A warm first impression can shape their relationship with the Association for years.
 - When residents complain about each other, an informal private conversation with each party often resolves the issue without Board involvement — which carries its own risks of precedent, liability, and friction. The President, or another director with diplomatic skills, should handle minor conflicts this way first.
 
 ### President's Inventory
@@ -643,7 +643,7 @@ Once or twice each month, our Community Manager will send you vendors' invoices 
 - Analyze trends in expense and reserve account activity, and keep an eye on budget versus actual.
 - Initiate and see through the annual budget process.
 - Review the audit report.
-- Provide visibility into our financial affairs through newsletter and website articles and through reports at Board meetings and the Annual Meeting in September.
+- Provide visibility into our financial affairs through newsletter and website articles and through reports at Board meetings and the Annual Meeting in November.
 
 As with every director, the Treasurer should also volunteer for other tasks and projects as they arise.
 
@@ -708,7 +708,7 @@ Our Community Manager maintains the complete set of Association records off site
 - All newsletters we have ever published
 - Copies of all letters and notices we have ever sent to members
 - Copies of key correspondence (letters to members, vendors, etc.) — noting that the President and Community Manager also keep files
-- The Cypress Point Lakes corporate seal (if we have one). Use it to emboss important documents — amendments, ballot tally sheets — and to emboss gold foil seals on certificates of appreciation that an awards committee prepares for valued volunteers. We present those certificates at our Annual Meeting in September.
+- The Redwood Acres corporate seal (if we have one). Use it to emboss important documents — amendments, ballot tally sheets — and to emboss gold foil seals on certificates of appreciation that an awards committee prepares for valued volunteers. We present those certificates at our Annual Meeting in November.
 
 Many of these records — especially newsletters, correspondence, and notices — serve as legal evidence that notice requirements were met. Keep everything neat and organized for your successor.
 
@@ -754,7 +754,7 @@ An example agenda appears below. The standard sections:
 
 **Adjournment**
 
-**Policy on member participation at Board meetings** — State the policy clearly to prevent misunderstandings in an association of 302 condominium units. The Board may not act on matters introduced the same evening. Publish this policy on the website and in the newsletter periodically.
+**Policy on member participation at Board meetings** — State the policy clearly to prevent misunderstandings. The Board may not act on matters introduced the same evening. Publish this policy on the website and in the newsletter periodically.
 
 Consider including, regularly or occasionally, a reminder of refreshments after the meeting. (See the charter for our Social Committee.) That small touch gives attending members a chance to visit with directors and neighbors afterward in a more relaxed setting.
 
@@ -767,7 +767,7 @@ ___
 
 **Agenda — Regular Meeting of Board of Directors**{#agenda_reg_mtg style align=center size=1.2em}
 
-C. P. Lakes Association{style align=center}\
+Redwood Acres Homeowners Association{style align=center}\
 [Date and Time]\
 [Address of meeting or meeting site login information]
 
@@ -823,7 +823,7 @@ ___
 
 ![](images-md/Example-sticker-200.png){width=70px position=float-right}\  
 
-**Cypress Point Lakes Activities Tracking Report — [Date]**{style align=center}\
+**Redwood Acres Activities Tracking Report — [Date]**{style align=center}\
 
 <br><br>
 
@@ -842,7 +842,7 @@ ___
 | 21 | 5 | | monthly | Sarah + G&M Cmtee. | Walk-through inspection of neighborhood |
 | | | | | | |
 | | | | | | ***Completed*** |
-| 22 | 5 | | | Sarah | Deck constructed without ACC application. Get ACC application from 340. |
+| 22 | 5 | | | Sarah | Deck constructed without AC application. Get AC application from 340. |
 | 23 | 5 | | 3/10/2026 | Sarah | Lamps 28, 29, 34 out. Replace. |
 | 24 | 3 | | 5/1/2026 | Sarah | Dead plants at 147 still not removed or replaced. Send notice if not corrected by 5/31. |
 ___
@@ -850,7 +850,7 @@ ___
 
 # Financial management and reserves{#financial_management}
 
-Sound financial management is among the most important responsibilities of a Board of Directors. The financial health of Cypress Point Lakes directly affects the condition of our common areas, our ability to fulfill legal obligations, and ultimately the property values of every condominium unit in our community. This chapter provides an overview of our financial structure and the key practices we use to manage it well.
+Sound financial management is among the most important responsibilities of a Board of Directors. The financial health of Redwood Acres directly affects the condition of our common areas, our ability to fulfill legal obligations, and ultimately the property values of every condominium unit in our community. This chapter provides an overview of our financial structure and the key practices we use to manage it well.
 
 ## Our financial structure
 
@@ -869,7 +869,7 @@ Each year, the Board must adopt a budget for the coming fiscal year. The Treasur
 
 California Civil Code § 5300 requires that our annual budget disclosure package — including the pro forma operating budget, the current reserve funding plan summary, and the required Level I or Level II reserves summary — be distributed to all members at least 30 to 60 days before the start of each fiscal year.
 
-California Civil Code §5600 requires Cypress Point Lakes to levy regular and special assessments sufficient to perform obligations under the governing documents and applicable law.
+California Civil Code §5600 requires Redwood Acres to levy regular and special assessments sufficient to perform obligations under the governing documents and applicable law.
 
 The same section also limits assessments and fees to amounts necessary to defray those costs. In practice, the board should tie assessment decisions to documented budget and reserve needs and keep that basis clear in meeting records.
 
@@ -878,11 +878,11 @@ A sound budget process includes:
 - **Review of actuals** — Compare each prior-year budget line against actual expenditures. Unexplained variances should be investigated before rolling numbers forward.
 - **Vendor contract review** — Confirm current contract amounts and anticipated increases, and solicit bids where contracts are expiring.
 - **Reserve contribution** — Determine the required annual deposit to reserves based on the current reserves study (see below). This is not discretionary; it is the amount necessary to keep reserves on a sound funding trajectory.
-- **Assessment calculation** — Divide total projected operating costs plus reserve contributions by 302 condominium units to arrive at the required monthly assessment per unit. If an increase results, apply any advance notice requirements under our governing documents and California law before the new rate takes effect.
+- **Assessment calculation** — Divide total projected operating costs plus reserve contributions by 150 condominium units to arrive at the required monthly assessment per unit. If an increase results, apply any advance notice requirements under our governing documents and California law before the new rate takes effect.
 
 California Civil Code §5605 limits assessment increases the board may adopt without member approval. As a general rule, board-approved regular assessment increases above the annual statutory cap, and aggregate special assessments above the statutory budget percentage, require a member vote unless a statutory exception applies.
 
-Before adopting an increase, Cypress Point Lakes should verify calculations against the statute, state any applicable exception, and document that analysis in board minutes and budget disclosures.
+Before adopting an increase, Redwood Acres should verify calculations against the statute, state any applicable exception, and document that analysis in board minutes and budget disclosures.
 
 ### Annual budget format
 
@@ -890,7 +890,7 @@ You'll notice the main budget table below is followed by two pie charts, importa
 
 Should we ever acquire additional assets such as carports, private roads, gates, elevators, or special mechanical systems, we should add dedicated lines for their recurring operating and repair costs, and ensure corresponding reserve components are included in the reserves study.
 
-(The format below does not contain real data but is illustrative only to show recommended formatting of a real operating budget and reserve transfer schedule. As it is only an example, the data is based upon these assumptions: Homes=302; Monthly dues per home=600; 2026-2027 Assessment revenue estimate =2,174,400; Budget target=220,000)
+(The format below does not contain real data but is illustrative only to show recommended formatting of a real operating budget and reserve transfer schedule. As it is only an example, the data is based upon these assumptions: Homes=150; Monthly dues per home=650; 2026-2027 Assessment revenue estimate =1,170,000; Budget target=220,000)
 
 \newpage
 
@@ -940,7 +940,7 @@ Should we ever acquire additional assets such as carports, private roads, gates,
 
 ---
 
-The pie chart below illustrates the approximate percentage distribution across major budget categories for Cypress Point Lakes:
+The pie chart below illustrates the approximate percentage distribution across major budget categories for Redwood Acres:
 
 ```{r budget-pie, echo=FALSE, message=FALSE, warning=FALSE, fig.width=6, fig.height=4, fig.align='center', out.width='80%'}
 library(ggplot2)
@@ -1051,7 +1051,7 @@ A reserves study is not something that should be attempted by lay directors as i
 
 We should commission a professional reserves study at least every three years, as required by California Civil Code § 5550. A paper (Type II) update may be substituted in intervening years provided a full on-site study was completed within the prior three-year window. The Treasurer is responsible for ensuring the study is scheduled on time and that its funding recommendations are incorporated into the budget.
 
-California Civil Code §5550 requires Cypress Point Lakes to conduct a reasonably competent and diligent reserve-study visual inspection at least once every three years, with annual board review and needed adjustments.
+California Civil Code §5550 requires Redwood Acres to conduct a reasonably competent and diligent reserve-study visual inspection at least once every three years, with annual board review and needed adjustments.
 
 At minimum, the study must identify relevant major components, estimate remaining useful life and repair or replacement costs, estimate annual reserve contributions, and provide a reserve funding plan. Reserve planning should stay aligned with annual budget and disclosure obligations under §§5300 and 5310.
 
@@ -1063,7 +1063,7 @@ Reserve contributions should be set to keep long-term replacement obligations on
 
 ### Reserve funding summary
 
-Notice the **annual reserve contribution** calculated in the reserve study report is divided by 12 and transferred to one of the last lines in the budget: **Monthly Reserve Transfer.** In this example, the budgeted reserve transfer equals *$64,900 annually*, or about *$5,408 per month* total, which is approximately *$18 per home per month*.
+Notice the **annual reserve contribution** calculated in the reserve study report is divided by 12 and transferred to one of the last lines in the budget: **Monthly Reserve Transfer.** In this example, the budgeted reserve transfer equals *$64,900 annually*, or about *$5,408 per month* total, which is approximately *$36 per home per month*.
 
 \newpage
 
@@ -1073,27 +1073,27 @@ Notice the **annual reserve contribution** calculated in the reserve study repor
 
 | Component / Basis | Est. Life | Est. Remain. Life | Replacement Cost | % Funded | Annual Funding | % Transfer |
 | ----------- | -: | --: | ---: | --: | --: | --: |
-| **Roofs** - 38 residential building envelope(s) | 25 | 18 | 186,189 | 28% | 7,448 | 11.5% |
-| **Siding** - 38 residential building envelope(s) | 30 | 20 | 159,590 | 33.3% | 5,320 | 8.2% |
-| **Balconies** - 302 dwelling-facing balcony/deck structures | 25 | 16 | 79,795 | 36% | 3,192 | 4.9% |
-| **Asphalt** - Streets, drives, and parking | 20 | 12 | 106,393 | 40% | 5,320 | 8.2% |
-| **Sidewalks** - Sidewalks and paths | 35 | 25 | 148,951 | 28.6% | 4,256 | 6.6% |
-| **Underground Pipes** - Common-area underground water, sewer, and drainage lines | 40 | 30 | 170,230 | 25% | 4,256 | 6.6% |
-| **Pool Pump** - 2 pool circulation pump assembly(ies) | 15 | 10 | 31,918 | 33.3% | 2,128 | 3.3% |
-| **Pool Filter** - 2 pool filtration vessel(s) | 12 | 8 | 19,151 | 33.3% | 1,596 | 2.5% |
-| **Pool Furniture** - Pool deck furniture, shade fixtures, and accessories | 12 | 7 | 12,767 | 41.7% | 1,064 | 1.6% |
-| **Pool Replaster** - 2 pool shell finish/plaster cycle(s) | 15 | 12 | 47,877 | 20% | 3,192 | 4.9% |
-| **Tennis Court Resurfacing** - 2 tennis court(s) | 10 | 6 | 21,279 | 40% | 2,128 | 3.3% |
-| **Tennis Court Replacement** - 2 tennis court(s) | 30 | 20 | 47,877 | 33.3% | 1,596 | 2.5% |
-| **Clubhouse Roof** - 1 Clubhouse roof system(s) | 30 | 20 | 79,795 | 33.3% | 2,660 | 4.1% |
-| **Clubhouse Windows/Siding** - 1 Clubhouse window and siding assembly(ies) | 25 | 15 | 53,197 | 40% | 2,128 | 3.3% |
-| **Clubhouse Refurbishment** - 1 clubhouse facility(ies) | 20 | 15 | 63,836 | 25% | 3,192 | 4.9% |
-| **Fences & Gates** - Perimeter fencing, pedestrian gates, and vehicle gates | 25 | 18 | 93,094 | 28% | 3,724 | 5.7% |
-| **Elevator Systems** - Not applicable for this profile | 30 | 20 | 0 | 33.3% | 0 | 0% |
-| **Laundry Equipment** - 4 laundry room(s) | 15 | 10 | 31,918 | 33.3% | 2,128 | 3.3% |
-| **Lighting** - Common-area poles, bollards, fixtures, and control components | 20 | 12 | 63,836 | 40% | 3,192 | 4.9% |
-| **Irrigation** - Controllers, valves, mains/laterals, and irrigation appurtenances | 25 | 15 | 106,393 | 40% | 4,256 | 6.6% |
-| **Signage** - Monument, directional, and regulatory sign assemblies | 20 | 12 | 42,557 | 40% | 2,128 | 3.3% |
+| **Roofs** - 13 residential building envelope(s) | 25 | 18 | 177,461 | 28% | 7,098 | 10.9% |
+| **Siding** - 13 residential building envelope(s) | 30 | 20 | 152,109 | 33.3% | 5,070 | 7.8% |
+| **Balconies** - 150 dwelling-facing balcony/deck structures | 25 | 16 | 76,055 | 36% | 3,042 | 4.7% |
+| **Asphalt** - Streets, drives, and parking | 20 | 12 | 101,406 | 40% | 5,070 | 7.8% |
+| **Sidewalks** - Sidewalks and paths | 35 | 25 | 141,969 | 28.6% | 4,056 | 6.3% |
+| **Underground Pipes** - Common-area underground water, sewer, and drainage lines | 40 | 30 | 162,250 | 25% | 4,056 | 6.3% |
+| **Pool Pump** - 1 pool circulation pump assembly(ies) | 15 | 10 | 30,422 | 33.3% | 2,028 | 3.1% |
+| **Pool Filter** - 1 pool filtration vessel(s) | 12 | 8 | 18,253 | 33.3% | 1,521 | 2.3% |
+| **Pool Furniture** - Pool deck furniture, shade fixtures, and accessories | 12 | 7 | 12,169 | 41.7% | 1,014 | 1.6% |
+| **Pool Replaster** - 1 pool shell finish/plaster cycle(s) | 15 | 12 | 45,633 | 20% | 3,042 | 4.7% |
+| **Tennis Court Resurfacing** - 2 tennis court(s) | 10 | 6 | 20,281 | 40% | 2,028 | 3.1% |
+| **Tennis Court Replacement** - 2 tennis court(s) | 30 | 20 | 45,633 | 33.3% | 1,521 | 2.3% |
+| **Clubhouse Roof** - 1 Clubhouse roof system(s) | 30 | 20 | 76,055 | 33.3% | 2,535 | 3.9% |
+| **Clubhouse Windows/Siding** - 1 Clubhouse window and siding assembly(ies) | 25 | 15 | 50,703 | 40% | 2,028 | 3.1% |
+| **Clubhouse Refurbishment** - 1 clubhouse facility(ies) | 20 | 15 | 60,844 | 25% | 3,042 | 4.7% |
+| **Fences & Gates** - Perimeter fencing, pedestrian gates, and vehicle gates | 25 | 18 | 88,730 | 28% | 3,549 | 5.5% |
+| **Elevator Systems** - 2 elevator system(s) | 30 | 20 | 91,266 | 33.3% | 3,042 | 4.7% |
+| **Laundry Equipment** - 3 laundry room(s) | 15 | 10 | 30,422 | 33.3% | 2,028 | 3.1% |
+| **Lighting** - Common-area poles, bollards, fixtures, and control components | 20 | 12 | 60,844 | 40% | 3,042 | 4.7% |
+| **Irrigation** - Controllers, valves, mains/laterals, and irrigation appurtenances | 25 | 15 | 101,406 | 40% | 4,056 | 6.3% |
+| **Signage** - Monument, directional, and regulatory sign assemblies | 20 | 12 | 40,563 | 40% | 2,028 | 3.1% |
 | **Total annual reserve contribution** |  |  |  |  | **64,900** | **100%** |
 
 This example is *not* a complete reserve study but rather a short example. A real study should include all major reserve components, current condition data, and current replacement pricing.
@@ -1139,7 +1139,7 @@ Use this quick sequence each month:
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
 
-Example Monthly Income Statement for Cypress Point Lakes{style align=center size=1.2em weight=bold}
+Example Monthly Income Statement for Redwood Acres{style align=center size=1.2em weight=bold}
 
 | Acct # | Income Statement Line | Monthly Actual | YTD Actual (6 mos) | Annual Budget |
 | ---: | ---- | ---: | ---: | ---: |
@@ -1178,7 +1178,7 @@ Directors should also check whether operating cash is adequate for near-term bil
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
 
-Example Balance Sheet Snapshot for Cypress Point Lakes{style align=center size=1.2em weight=bold}
+Example Balance Sheet Snapshot for Redwood Acres{style align=center size=1.2em weight=bold}
 
 | Acct # | Balance Sheet Line | Amount |
 | ---: | ---- | ---: |
@@ -1235,7 +1235,7 @@ California Civil Code § 5205 requires that the Association make specified finan
 
 An independent review of our finances provides credibility and catches errors that internal review may miss.
 
-California Corporations Code § 8321 requires that an incorporated association with gross revenues of $75, 000 or more in a fiscal year prepare a *reviewed* financial statement within 120 days of the fiscal year-end and distribute it to any member on request. Associations with revenues of $150, 000 or more must obtain an independent *audit*. We should confirm each year which threshold applies to Cypress Point Lakes.
+California Corporations Code § 8321 requires that an incorporated association with gross revenues of $75, 000 or more in a fiscal year prepare a *reviewed* financial statement within 120 days of the fiscal year-end and distribute it to any member on request. Associations with revenues of $150, 000 or more must obtain an independent *audit*. We should confirm each year which threshold applies to Redwood Acres.
 
 The Treasurer is responsible for engaging a qualified CPA, ensuring the report is received and reviewed by the full Board, and filing it in the Association's permanent financial records.
 
@@ -1330,20 +1330,20 @@ Few areas generate more friction between Boards and members than architectural r
 
 ## Why we have architectural review
 
-Our Declaration grant the Association authority over exterior modifications visible from common areas or neighboring properties. The purpose is not aesthetic policing for its own sake — it is to:
+Our CC&Rs grant the Association authority over exterior modifications visible from common areas or neighboring properties. The purpose is not aesthetic policing for its own sake — it is to:
 
-- Protect property values across all 302 condominium units by maintaining a coherent appearance.
+- Protect property values across all 150 condominium units by maintaining a coherent appearance.
 - Prevent modifications that would damage common-area components or shift maintenance obligations onto the Association.
 - Ensure changes comply with city ordinances, building codes, and our governing documents.
 - Give members a predictable process so they know what is allowed and how to seek approval.
 
-Cypress Point Lakes's authority to review exterior modifications derives from Declaration and is also governed by California Civil Code §4765, which requires the association to adopt a procedure for receiving and considering applications that is **fair, reasonable, and expeditious**. The procedure must be in writing, must require a written explanation for any denial, must provide the requesting member an opportunity to be heard (either through reconsideration by the deciding body or by appeal to the Board), and must result in a decision that is consistent with any governing provision of law.
+Redwood Acres's authority to review exterior modifications derives from CC&Rs and is also governed by California Civil Code §4765, which requires the association to adopt a procedure for receiving and considering applications that is **fair, reasonable, and expeditious**. The procedure must be in writing, must require a written explanation for any denial, must provide the requesting member an opportunity to be heard (either through reconsideration by the deciding body or by appeal to the Board), and must result in a decision that is consistent with any governing provision of law.
 
 Civil Code §4765(b) further requires the association to provide members, in the annual policy statement, a description of any current architectural rules and the procedures used to enforce them.
 
 ## Our review structure
 
-Our Architectural Control Committee (ACC) is the body that reviews architectural applications. Article 8 of our Declaration establishes its authority. The Board oversees the ACC, hears appeals, grants variances on rejected applications when warranted, and approves changes to architectural standards.
+Our Architectural Committee (AC) is the body that reviews architectural applications. Article 8 of our CC&Rs establishes its authority. The Board oversees the AC, hears appeals, grants variances on rejected applications when warranted, and approves changes to architectural standards.
 
 Committee members are appointed by the Board. We seek members with relevant skill (architecture, construction, landscaping, or careful judgment about visual harmony) and a track record of fair-minded service.
 
@@ -1361,11 +1361,11 @@ For any significant exterior modification, members must submit an application *b
 - Air conditioning units or other visible mechanical equipment
 - Storage sheds and outbuildings
 
-The member submits the application with sufficient documentation — drawings, dimensions, materials, colors, and a site plan — to allow the ACC to render an informed decision.
+The member submits the application with sufficient documentation — drawings, dimensions, materials, colors, and a site plan — to allow the AC to render an informed decision.
 
 ## Decision standards and timeline
 
-The ACC evaluates applications against published architectural standards (in the *Architectural Standards* section of the Residents' Handbook), not against personal taste. Decisions should be:
+The AC evaluates applications against published architectural standards (in the *Architectural Standards* section of the Residents' Handbook), not against personal taste. Decisions should be:
 
 - **Reasonable** — supported by an articulable standard.
 - **Consistent** — similar projects produce similar decisions.
@@ -1374,21 +1374,21 @@ The ACC evaluates applications against published architectural standards (in the
 
 California Civil Code §4765(a)(1) requires we adopt an architectural review procedure that is **expeditious**. The statute does not set a specific universal deadline; the timeframe must be defined in our adopted procedure, derived from our governing documents, and must be reasonable given the nature of the request.
 
-If the adopted procedure (or Declaration) provides that an application is deemed approved when the deciding body does not act within the stated period, that consequence applies. If no such consequence is stated, an unreasonable delay may nonetheless support a member's claim that the procedure was not "fair, reasonable, and expeditious" as required by §4765.
+If the adopted procedure (or CC&Rs) provides that an application is deemed approved when the deciding body does not act within the stated period, that consequence applies. If no such consequence is stated, an unreasonable delay may nonetheless support a member's claim that the procedure was not "fair, reasonable, and expeditious" as required by §4765.
 
-When the ACC approves an application, the approval should specify any conditions (for example, completion deadlines, color codes, or matching existing materials). When it denies an application, the denial must state the specific standard the proposal does not meet, so the member can either appeal or revise and resubmit.
+When the AC approves an application, the approval should specify any conditions (for example, completion deadlines, color codes, or matching existing materials). When it denies an application, the denial must state the specific standard the proposal does not meet, so the member can either appeal or revise and resubmit.
 
 ## Appeals and variances
 
 A member whose application is denied may appeal to the Board.
 
-California Civil Code §4765(a)(5) requires Cypress Point Lakes's architectural review procedure to provide a member with the opportunity to be heard, orally or in writing, before a denied application becomes final. If the adopted procedure does not provide for reconsideration by the body that initially denied the application, the member must be permitted to appeal to Cypress Point Lakes's Board of Directors.
+California Civil Code §4765(a)(5) requires Redwood Acres's architectural review procedure to provide a member with the opportunity to be heard, orally or in writing, before a denied application becomes final. If the adopted procedure does not provide for reconsideration by the body that initially denied the application, the member must be permitted to appeal to Redwood Acres's Board of Directors.
 
 Civil Code §4765(a)(4) requires that any decision on a proposed change be made in good faith and may not be unreasonable, arbitrary, or capricious; the decision must be consistent with any governing provision of law and must comply with the procedural requirements of the section. A written explanation of the decision is required.
 
 The Board hears the appeal at a properly noticed meeting and may:
 
-- Affirm the ACC's decision.
+- Affirm the AC's decision.
 - Reverse the decision.
 - Grant a *variance* — an exception to a standard for a specific property when strict application would create unfair hardship and the variance does not damage community interests.
 
@@ -1403,11 +1403,11 @@ When exterior work has been done without prior approval, follow the same enforce
 - **Aesthetic-only denials.** A denial based purely on personal taste, without reference to a published standard, will not survive a member challenge.
 - **Inconsistent treatment.** If a similar modification was approved last year, denying this year's creates exposure. Track decisions; when standards change, update the published standards before denying on the new basis.
 - **Silent timeouts.** Failing to act within the required period may result in the application being deemed approved by default. Track every application from receipt to decision.
-- **Conflicts of interest.** A ACC member should recuse from review of their own application, a relative's, or a neighbor's where a personal interest exists. See [*Ethics — Conflict of interest*](#ethics_conflicts).
+- **Conflicts of interest.** A AC member should recuse from review of their own application, a relative's, or a neighbor's where a personal interest exists. See [*Ethics — Conflict of interest*](#ethics_conflicts).
 
 ## Keeping standards current
 
-Review architectural standards every two to three years. Materials, technologies, and aesthetics evolve; standards that don't evolve produce more appeals and more variances. The ACC should propose updates; the Board adopts changes through the rules-modification process described in the Policies section of this binder.
+Review architectural standards every two to three years. Materials, technologies, and aesthetics evolve; standards that don't evolve produce more appeals and more variances. The AC should propose updates; the Board adopts changes through the rules-modification process described in the Policies section of this binder.
 
 ___
 \newpage
@@ -1577,7 +1577,7 @@ Good records are the memory of the Association. They protect the Board from chal
 
 The Association maintains, at minimum, the following records:
 
-- **Governing documents.** Declaration, Bylaws, Articles of Incorporation, recorded amendments, plat maps.
+- **Governing documents.** CC&Rs, Bylaws, Articles of Incorporation, recorded amendments, plat maps.
 - **Meeting records.** Notices, agendas, minutes (open and executive session), and supporting materials for Board, committee, and member meetings.
 - **Financial records.** Annual budgets, monthly financial statements, general ledger, bank statements and reconciliations, paid invoices, tax returns, audits or reviews, and the reserves study.
 - **Membership records.** Current owner names and addresses, voting eligibility, delinquency records.
@@ -1597,14 +1597,14 @@ Some records have minimum retention periods set by statute or governing document
 - **Per statute or governing documents** — Election materials (ballots, envelopes, receipt logs, tabulation worksheets) for the period required for election challenges.
 - **Through warranty plus a margin** — Capital project records (specifications, contracts, change orders, inspection reports, lien releases).
 
-Cypress Point Lakes is required to distribute two annual disclosure packages to every member, both governed by the Davis-Stirling Act:
+Redwood Acres is required to distribute two annual disclosure packages to every member, both governed by the Davis-Stirling Act:
 
 **Annual Budget Report — California Civil Code §5300.** Distributed not less than 30 nor more than 90 days before the end of the fiscal year. Required contents include:
 
 - The pro forma operating budget for the upcoming fiscal year (revenues and expenses by category, on an accrual basis);
-- A summary of Cypress Point Lakes's reserves and reserve study, in the format specified by §5300(b)(2)–(4);
+- A summary of Redwood Acres's reserves and reserve study, in the format specified by §5300(b)(2)–(4);
 - A statement of net funded reserves, the funding plan, and the percentage funded;
-- A summary of Cypress Point Lakes's insurance policies (carrier, type, policy limit, deductible) per §5300(b)(9);
+- A summary of Redwood Acres's insurance policies (carrier, type, policy limit, deductible) per §5300(b)(9);
 - The procedures used to calculate and establish reserves and the assessment increases, if any, anticipated to fund them.
 
 **Annual Policy Statement — California Civil Code §5310.** Distributed in the same 30–90 day window. Required contents include:
@@ -1612,12 +1612,12 @@ Cypress Point Lakes is required to distribute two annual disclosure packages to 
 - The name and address of the person designated to receive official communications;
 - A statement explaining members' rights under §4040 to elect to receive general notices by individual delivery (and the procedure to make that election);
 - A statement of members' rights to inspect association records under §§5200–5240;
-- The Cypress Point Lakes policy on assessment collection, including the schedule of monetary penalties and the procedure for imposing them, as required by §5310(a)(7) and §5855;
+- The Redwood Acres policy on assessment collection, including the schedule of monetary penalties and the procedure for imposing them, as required by §5310(a)(7) and §5855;
 - A description of internal dispute resolution procedures (§§5910, 5915);
 - A summary of any alternative dispute resolution procedures applicable before litigation (§§5925–5965);
 - A description of the architectural rules, if any, and the rule-enforcement procedure.
 
-Member-record inspection rights are governed by Civil Code §§5200–5240. Cypress Point Lakes must respond to a written request to inspect or copy records within the statutory timeframes (generally 10 business days for current-year records and 30 calendar days for older records under §5210). Reasonable redactions are permitted to protect member personal information and privileged material; charges for copying must comply with §5205(g)–(h).
+Member-record inspection rights are governed by Civil Code §§5200–5240. Redwood Acres must respond to a written request to inspect or copy records within the statutory timeframes (generally 10 business days for current-year records and 30 calendar days for older records under §5210). Reasonable redactions are permitted to protect member personal information and privileged material; charges for copying must comply with §5205(g)–(h).
 
 Failure to provide a required disclosure does not generally invalidate the budget or assessment, but it can support member claims for relief and, in egregious cases, for monetary damages under §5235.
 
@@ -1638,14 +1638,14 @@ For most associations, records exist in a mix of:
 
 Members generally have a statutory right to inspect and copy specified Association records. The exact list of accessible records, the response timeframes, the format in which records must be provided, and what may be redacted vary by jurisdiction.
 
-Cypress Point Lakes is required to distribute two annual disclosure packages to every member, both governed by the Davis-Stirling Act:
+Redwood Acres is required to distribute two annual disclosure packages to every member, both governed by the Davis-Stirling Act:
 
 **Annual Budget Report — California Civil Code §5300.** Distributed not less than 30 nor more than 90 days before the end of the fiscal year. Required contents include:
 
 - The pro forma operating budget for the upcoming fiscal year (revenues and expenses by category, on an accrual basis);
-- A summary of Cypress Point Lakes's reserves and reserve study, in the format specified by §5300(b)(2)–(4);
+- A summary of Redwood Acres's reserves and reserve study, in the format specified by §5300(b)(2)–(4);
 - A statement of net funded reserves, the funding plan, and the percentage funded;
-- A summary of Cypress Point Lakes's insurance policies (carrier, type, policy limit, deductible) per §5300(b)(9);
+- A summary of Redwood Acres's insurance policies (carrier, type, policy limit, deductible) per §5300(b)(9);
 - The procedures used to calculate and establish reserves and the assessment increases, if any, anticipated to fund them.
 
 **Annual Policy Statement — California Civil Code §5310.** Distributed in the same 30–90 day window. Required contents include:
@@ -1653,12 +1653,12 @@ Cypress Point Lakes is required to distribute two annual disclosure packages to 
 - The name and address of the person designated to receive official communications;
 - A statement explaining members' rights under §4040 to elect to receive general notices by individual delivery (and the procedure to make that election);
 - A statement of members' rights to inspect association records under §§5200–5240;
-- The Cypress Point Lakes policy on assessment collection, including the schedule of monetary penalties and the procedure for imposing them, as required by §5310(a)(7) and §5855;
+- The Redwood Acres policy on assessment collection, including the schedule of monetary penalties and the procedure for imposing them, as required by §5310(a)(7) and §5855;
 - A description of internal dispute resolution procedures (§§5910, 5915);
 - A summary of any alternative dispute resolution procedures applicable before litigation (§§5925–5965);
 - A description of the architectural rules, if any, and the rule-enforcement procedure.
 
-Member-record inspection rights are governed by Civil Code §§5200–5240. Cypress Point Lakes must respond to a written request to inspect or copy records within the statutory timeframes (generally 10 business days for current-year records and 30 calendar days for older records under §5210). Reasonable redactions are permitted to protect member personal information and privileged material; charges for copying must comply with §5205(g)–(h).
+Member-record inspection rights are governed by Civil Code §§5200–5240. Redwood Acres must respond to a written request to inspect or copy records within the statutory timeframes (generally 10 business days for current-year records and 30 calendar days for older records under §5210). Reasonable redactions are permitted to protect member personal information and privileged material; charges for copying must comply with §5205(g)–(h).
 
 Failure to provide a required disclosure does not generally invalidate the budget or assessment, but it can support member claims for relief and, in egregious cases, for monetary damages under §5235.
 
@@ -1689,7 +1689,7 @@ ___
 
 # Dispute resolution — IDR and ADR{#dispute_resolution}
 
-Disputes are inevitable in any community of 302 condominium units. Most dissolve quickly with patient, fair handling. The remainder — if not addressed through a sound process — can consume Board time, drain Association funds, and damage neighbor relationships for years. A documented dispute-resolution path protects everyone.
+Disputes are inevitable in any community of 150 condominium units. Most dissolve quickly with patient, fair handling. The remainder — if not addressed through a sound process — can consume Board time, drain Association funds, and damage neighbor relationships for years. A documented dispute-resolution path protects everyone.
 
 ## Three layers of resolution
 
@@ -1717,24 +1717,24 @@ The President or a director with diplomatic skills usually handles these convers
 
 IDR is a structured but informal process for members and the Association to resolve disagreements before they escalate further. Either side may request IDR.
 
-Internal Dispute Resolution (IDR) for Cypress Point Lakes is governed by California Civil Code §§5900–5920. The statute requires Cypress Point Lakes to provide a **fair, reasonable, and expeditious** procedure for resolving disputes between the association and a member, free of charge to the member. The procedure is referred to in the statute as "meet and confer."
+Internal Dispute Resolution (IDR) for Redwood Acres is governed by California Civil Code §§5900–5920. The statute requires Redwood Acres to provide a **fair, reasonable, and expeditious** procedure for resolving disputes between the association and a member, free of charge to the member. The procedure is referred to in the statute as "meet and confer."
 
-**Required elements (§§5910, 5915).** Cypress Point Lakes must adopt an IDR procedure that, at minimum:
+**Required elements (§§5910, 5915).** Redwood Acres must adopt an IDR procedure that, at minimum:
 
 - Allows either side to request IDR by written notice describing the dispute and the desired resolution;
 - Provides for a meeting between the member and a designated representative of the association in good faith and within a reasonable time;
 - Reduces any resolution to a written agreement, signed by both parties, which is enforceable in court if the resolution is consistent with the law and the governing documents.
 
-**Default procedure (§5915).** If Cypress Point Lakes has not adopted a procedure, the default procedure stated in §5915 applies. Under the default:
+**Default procedure (§5915).** If Redwood Acres has not adopted a procedure, the default procedure stated in §5915 applies. Under the default:
 
 - A party requesting IDR must do so in writing, describing the dispute and the requested resolution;
 - The other party must respond within a reasonable time, typically by offering to meet;
 - The meeting itself must give both sides an opportunity to be heard;
-- A resolution, if reached, must be reduced to writing and signed by the member and the board representative authorized to bind Cypress Point Lakes.
+- A resolution, if reached, must be reduced to writing and signed by the member and the board representative authorized to bind Redwood Acres.
 
-**Annual disclosure (§5310).** Cypress Point Lakes's annual policy statement must describe the IDR procedure or refer to §§5900–5920 and provide a copy on request.
+**Annual disclosure (§5310).** Redwood Acres's annual policy statement must describe the IDR procedure or refer to §§5900–5920 and provide a copy on request.
 
-**Relationship to other proceedings.** IDR does not replace the disciplinary-hearing process required by §5855 before Cypress Point Lakes imposes a fine or other discipline for a rule violation, although the parties may use IDR to attempt to resolve the underlying dispute. IDR is also distinct from the pre-litigation Alternative Dispute Resolution (ADR) procedures required by §§5925–5965 for certain types of civil claims.
+**Relationship to other proceedings.** IDR does not replace the disciplinary-hearing process required by §5855 before Redwood Acres imposes a fine or other discipline for a rule violation, although the parties may use IDR to attempt to resolve the underlying dispute. IDR is also distinct from the pre-litigation Alternative Dispute Resolution (ADR) procedures required by §§5925–5965 for certain types of civil claims.
 
 **Member's right to representation.** A member is entitled to be assisted at IDR by an attorney or other representative at the member's expense; the association's representative may likewise have counsel present.
 
@@ -1757,7 +1757,7 @@ ADR engages a neutral third party. The two main forms are:
 - **Mediation.** A trained mediator helps the parties negotiate their own resolution. The mediator does not decide; the parties do. Mediated agreements that are reduced to writing become enforceable contracts.
 - **Arbitration.** A trained arbitrator hears evidence and renders a decision. Arbitration may be binding (the decision is final, with very limited appeal) or non-binding (either party may proceed to court if dissatisfied). Read your governing documents and any ADR clause carefully — "arbitration" means very different things in different contracts.
 
-Alternative Dispute Resolution (ADR) for Cypress Point Lakes is governed by California Civil Code §§5925–5965. The statute imposes a **pre-litigation ADR requirement** for certain civil actions between the association and a member, and is distinct from the Internal Dispute Resolution (IDR) procedures of §§5900–5920.
+Alternative Dispute Resolution (ADR) for Redwood Acres is governed by California Civil Code §§5925–5965. The statute imposes a **pre-litigation ADR requirement** for certain civil actions between the association and a member, and is distinct from the Internal Dispute Resolution (IDR) procedures of §§5900–5920.
 
 **Covered claims (§5925).** The pre-litigation ADR requirement applies to any "enforcement action" — defined to include civil actions in which declaratory, injunctive, or writ relief is sought in connection with the enforcement of the governing documents, the Davis-Stirling Act, or the Nonprofit Mutual Benefit Corporation Law. It applies in either direction (association-vs.-member or member-vs.-association). Actions for monetary damages of $10,000 or less, small-claims actions, assessment-collection actions, and certain other categories are **excluded** from the requirement (§5925(b)).
 
@@ -1774,13 +1774,13 @@ The recipient has 30 days to accept, reject, or remain silent. Silence at the en
 
 **Certificate of compliance (§5950).** When filing an enforcement action subject to §5925, the plaintiff must file a **Certificate of Compliance** stating that ADR was completed, was rejected by the other side, or was attempted in good faith and the other side did not respond. Failure to file the certificate is grounds for the court to refuse to set the matter for trial; the court may also award attorneys' fees against a party who unreasonably refused ADR (§5960).
 
-**Annual disclosure (§5965).** Cypress Point Lakes's annual policy statement must include a summary of these ADR provisions or a copy of §5965 itself, with notice that ADR is generally required before suit.
+**Annual disclosure (§5965).** Redwood Acres's annual policy statement must include a summary of these ADR provisions or a copy of §5965 itself, with notice that ADR is generally required before suit.
 
 **Distinction from IDR.** IDR (§§5900–5920) is internal to the association, free of charge, and does not require a neutral third party. Pre-litigation ADR (§§5925–5965) involves an outside neutral, typically requires shared costs, and is mandatory before suit on covered claims. Completing IDR does not satisfy the pre-litigation ADR requirement.
 
 **Practical guidance:**
 
-- Whoever represents Cypress Point Lakes in ADR must have a pre-agreed settlement range. Returning to the Board to ratify each tentative agreement frustrates mediation and is treated as bad faith by experienced mediators.
+- Whoever represents Redwood Acres in ADR must have a pre-agreed settlement range. Returning to the Board to ratify each tentative agreement frustrates mediation and is treated as bad faith by experienced mediators.
 - Mediation communications are confidential under California Evidence Code §§1115–1128. Preserve that confidentiality.
 - A mediated settlement, once reduced to writing and signed, is enforceable as a contract; a binding arbitration award is enforceable through court confirmation under California Code of Civil Procedure §§1285 et seq.
 - Coordinate with the association's insurance carrier before committing to any settlement that may affect coverage.
@@ -1788,26 +1788,26 @@ The recipient has 30 days to accept, reject, or remain silent. Silence at the en
 
 ## When ADR is required before suit
 
-Many jurisdictions require the parties to attempt ADR before filing certain types of HOA lawsuits. The categories typically covered include enforcement of governing documents, election challenges, and disputes over the meaning of the Declaration.
+Many jurisdictions require the parties to attempt ADR before filing certain types of HOA lawsuits. The categories typically covered include enforcement of governing documents, election challenges, and disputes over the meaning of the CC&Rs.
 
-Internal Dispute Resolution (IDR) for Cypress Point Lakes is governed by California Civil Code §§5900–5920. The statute requires Cypress Point Lakes to provide a **fair, reasonable, and expeditious** procedure for resolving disputes between the association and a member, free of charge to the member. The procedure is referred to in the statute as "meet and confer."
+Internal Dispute Resolution (IDR) for Redwood Acres is governed by California Civil Code §§5900–5920. The statute requires Redwood Acres to provide a **fair, reasonable, and expeditious** procedure for resolving disputes between the association and a member, free of charge to the member. The procedure is referred to in the statute as "meet and confer."
 
-**Required elements (§§5910, 5915).** Cypress Point Lakes must adopt an IDR procedure that, at minimum:
+**Required elements (§§5910, 5915).** Redwood Acres must adopt an IDR procedure that, at minimum:
 
 - Allows either side to request IDR by written notice describing the dispute and the desired resolution;
 - Provides for a meeting between the member and a designated representative of the association in good faith and within a reasonable time;
 - Reduces any resolution to a written agreement, signed by both parties, which is enforceable in court if the resolution is consistent with the law and the governing documents.
 
-**Default procedure (§5915).** If Cypress Point Lakes has not adopted a procedure, the default procedure stated in §5915 applies. Under the default:
+**Default procedure (§5915).** If Redwood Acres has not adopted a procedure, the default procedure stated in §5915 applies. Under the default:
 
 - A party requesting IDR must do so in writing, describing the dispute and the requested resolution;
 - The other party must respond within a reasonable time, typically by offering to meet;
 - The meeting itself must give both sides an opportunity to be heard;
-- A resolution, if reached, must be reduced to writing and signed by the member and the board representative authorized to bind Cypress Point Lakes.
+- A resolution, if reached, must be reduced to writing and signed by the member and the board representative authorized to bind Redwood Acres.
 
-**Annual disclosure (§5310).** Cypress Point Lakes's annual policy statement must describe the IDR procedure or refer to §§5900–5920 and provide a copy on request.
+**Annual disclosure (§5310).** Redwood Acres's annual policy statement must describe the IDR procedure or refer to §§5900–5920 and provide a copy on request.
 
-**Relationship to other proceedings.** IDR does not replace the disciplinary-hearing process required by §5855 before Cypress Point Lakes imposes a fine or other discipline for a rule violation, although the parties may use IDR to attempt to resolve the underlying dispute. IDR is also distinct from the pre-litigation Alternative Dispute Resolution (ADR) procedures required by §§5925–5965 for certain types of civil claims.
+**Relationship to other proceedings.** IDR does not replace the disciplinary-hearing process required by §5855 before Redwood Acres imposes a fine or other discipline for a rule violation, although the parties may use IDR to attempt to resolve the underlying dispute. IDR is also distinct from the pre-litigation Alternative Dispute Resolution (ADR) procedures required by §§5925–5965 for certain types of civil claims.
 
 **Member's right to representation.** A member is entitled to be assisted at IDR by an attorney or other representative at the member's expense; the association's representative may likewise have counsel present.
 
@@ -1857,7 +1857,7 @@ Whether the Association may hold a meeting entirely online, or only as a hybrid 
 - The state statutes governing common interest developments;
 - The notice provided to members for that specific meeting.
 
-California Civil Code §4920 requires Cypress Point Lakes to give notice of the time and place of a board meeting at least four days before the meeting, except as provided by statute.
+California Civil Code §4920 requires Redwood Acres to give notice of the time and place of a board meeting at least four days before the meeting, except as provided by statute.
 
 For an emergency meeting under §4923, advance notice is not required. For a nonemergency meeting held solely in executive session, at least two days' notice is required. If governing documents require longer notice, that longer period controls where applicable. Notice must be given by general delivery under §4045 and must include the meeting agenda.
 
@@ -1993,18 +1993,18 @@ Update the plan and the contact list. File the debrief with the Board records. E
 
 In an emergency, directors making good-faith decisions to protect the Association are generally protected by the business judgment rule and by D&O insurance — *provided* they act within the scope of their authority and in compliance with the governing documents. The plan described above is part of how directors stay within that protection.
 
-California Corporations Code § 7231(c) provides that a director of Cypress Point Lakes who performs the duties of director in good faith, in a manner the director believes to be in the best interests of the corporation, and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances, *shall have no liability based upon any alleged failure to discharge the person's obligations as a director*.
+California Corporations Code § 7231(c) provides that a director of Redwood Acres who performs the duties of director in good faith, in a manner the director believes to be in the best interests of the corporation, and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances, *shall have no liability based upon any alleged failure to discharge the person's obligations as a director*.
 
 In addition, the California Supreme Court in *Lamden v. La Jolla Shores Club Condominium Homeowners Assn.* (1999) 21 Cal.4th 249 established a rule of judicial deference: where a duly constituted board exercises discretion within the scope of its authority under the governing documents, in good faith, with reasonable investigation, and in what the board reasonably believes to be the best interests of the association and its members, courts will defer to that decision. This deference applies most clearly to ordinary maintenance and repair decisions; it is narrower for decisions that affect protected member rights.
 
-The rule does **not** protect directors who fail to disclose a material conflict of interest, who act without reasonable inquiry, who act in bad faith, or who knowingly violate the Davis-Stirling Act, the Corporations Code, or Cypress Point Lakes's governing documents.
+The rule does **not** protect directors who fail to disclose a material conflict of interest, who act without reasonable inquiry, who act in bad faith, or who knowingly violate the Davis-Stirling Act, the Corporations Code, or Redwood Acres's governing documents.
 
 ___
 \newpage
 
 # Our Annual Meeting and Elections
 
-The Annual Meeting and Elections are *the big event* — often the only meeting many homeowners attend, and the one where many form their lasting impression of how well the Board operates. Our Bylaws require us to hold it in September.
+The Annual Meeting and Elections are *the big event* — often the only meeting many homeowners attend, and the one where many form their lasting impression of how well the Board operates. Our Bylaws require us to hold it in November.
 
 For the elections component, larger associations may want to engage a professional *elections service* to manage ballots, notifications, and Inspector duties. If so, engage them at least four to six months in advance.
 
@@ -2020,7 +2020,7 @@ Send members a notice announcing Board openings and inviting anyone interested i
 
 California Civil Code §5105 governs candidate qualification and disqualification standards in association election rules. Associations may apply eligibility requirements allowed by statute, including specified qualification and disqualification criteria.
 
-The statute also requires due-process protections before disqualification and prohibits unreasonable nomination barriers. Cypress Point Lakes should apply eligibility criteria consistently and document qualification and disqualification decisions in writing.
+The statute also requires due-process protections before disqualification and prohibits unreasonable nomination barriers. Redwood Acres should apply eligibility criteria consistently and document qualification and disqualification decisions in writing.
 
 ### Two months before the meeting
 
@@ -2028,7 +2028,7 @@ Appoint an Awards Committee. (See the charter in our Committees' Handbook.)
 
 Appoint one or three Election Inspectors to oversee election fairness. Inspectors must be independent third parties — not related to candidates or Board members, and not employed by or under contract with the Association (unless expressly authorized as neutral by the Board). Duties are defined under California Civil Code § 5110. A [full list of Inspector duties](#page_election_inspectors) appears later in this section.
 
-About the same time we appoint 3 or so pairs of ballot counters (a reader and a tally marker in each pair) to assist the Election Inspectors(s) in counting ballots. They, too, should be independent third parties, unrelated to candidates or Board members and not employed by the Association.
+About the same time we appoint 2 or so pairs of ballot counters (a reader and a tally marker in each pair) to assist the Election Inspectors(s) in counting ballots. They, too, should be independent third parties, unrelated to candidates or Board members and not employed by the Association.
 
 ### At least forty-five days before the meeting
 
@@ -2119,7 +2119,7 @@ The/an Election Inspector announces that counting and tabulation will begin and 
 
 By this point the Election Inspector(s) should have removed inner ballot envelopes from any mailing envelopes containing voter identification. The inner envelopes may also have been sorted into piles for any ballot counters the Inspector(s) plan to use.
 
-For an association our size, the Election Inspector(s) may find it useful to have three pairs of ballot counters to assist in counting ballots. These should be independent third parties, unrelated to candidates or Board members; additionally, they should not be a person or part of a business entity who is currently employed or under contract to the association for any paid services unless expressly authorized and deemed neutral and without conflict of interest by the Board of Directors. In pairs, one person can open and read ballots to the other, who tallies the votes onto a [Ballots Tabulation Worksheet](#ballot_tab_worksheet). Results from multiple worksheets can then be aggregated onto a single summary sheet.
+For an association our size, the Election Inspector(s) may find it useful to have two pairs of ballot counters to assist in counting ballots. These should be independent third parties, unrelated to candidates or Board members; additionally, they should not be a person or part of a business entity who is currently employed or under contract to the association for any paid services unless expressly authorized and deemed neutral and without conflict of interest by the Board of Directors. In pairs, one person can open and read ballots to the other, who tallies the votes onto a [Ballots Tabulation Worksheet](#ballot_tab_worksheet). 
 
 The President may announce a recess for refreshments while ballots are counted. This lets members witness the counting — important for demonstrating transparency — while also giving everyone a chance to socialize.
 
@@ -2161,14 +2161,14 @@ ___
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
 
-**C. P. Lakes Association**{style align=center size=1.2em}
+**Redwood Acres Homeowners Association**{style align=center size=1.2em}
 
-c/o Community Management Services, 1935 Dry Creek Rd., Ste. 203; Campbell, California 95008\
+c/o Community Services, 505 Sixtyseventh St; Springfield, California 95008\
 
 <br>
 
 **Re: Our Annual Meeting, Board Elections and Social\
-September [day], [year]**
+November [day], [year]**
 
 <br>
 
@@ -2176,7 +2176,7 @@ Dear Neighbor:
 
 Our Annual Meeting, Board Elections and Social will be here soon. Please mark your calendar and plan to attend and show our volunteers who have been working for us all year we support them. Even if you haven't attended regular meetings before, you won't want to miss this important annual event.
 
-This year, our Cypress Point Lakes Annual Meeting, elections and social will be on September [day], [year] from [suggested: 7-to-10 PM]. We'll be meeting at [location]. Those attending online can do so via [meeting login information].
+This year, our Redwood Acres Annual Meeting, elections and social will be on November [day], [year] from [suggested: 7-to-10 PM]. We'll be meeting at [location]. Those attending online can do so via [meeting login information].
 
  We will be electing [number] Directors to our Board for two year terms and will briefly review our finances, accomplishments for the year, current issues affecting us such as [most significant issues here], and plans for future projects. We'll also say "Thanks" to a few of our neighbors who have made notable contributions for us this year. Afterwards we'll have a social.
 
@@ -2207,8 +2207,8 @@ ___
 
 **Agenda**{style align=center size=1.2em}
 
-Annual Meeting — C. P. Lakes Association{style align=center}\
-September [day], [year]\
+Annual Meeting — Redwood Acres Homeowners Association{style align=center}\
+November [day], [year]\
 [Address of meeting]\
 [Online meeting login information]
 
@@ -2257,8 +2257,8 @@ ___
 **Statements by Candidates for Board of Directors**{style align=center size=1.2em}
 
 Annual Meeting and Elections{style align=center}\
-C. P. Lakes Association\
-September [day], [year]
+Redwood Acres Homeowners Association\
+November [day], [year]
 
 <br>
 
@@ -2270,7 +2270,7 @@ Candidates for this year's elections include Greg McManus, Linda Olson and Jim B
 
 **Greg McManus** # 220
 
-I bought a condominium unit here at Cypress Point Lakes in 2010 and have very much enjoyed living here. I have served on our Board for the past year and on the Architectural Committee for the two years preceding that. I am keenly interested in the appearance of our neighborhood and in maintaining the quality and uniqueness that attracted me here. As a Board member, I would continue to help the Board protect our property values and represent the interests of our community.
+I bought a condominium unit here at Redwood Acres in 2010 and have very much enjoyed living here. I have served on our Board for the past year and on the Architectural Committee for the two years preceding that. I am keenly interested in the appearance of our neighborhood and in maintaining the quality and uniqueness that attracted me here. As a Board member, I would continue to help the Board protect our property values and represent the interests of our community.
 
 **Linda Olson** # 156
 
@@ -2278,7 +2278,7 @@ I am presently employed as accounting supervisor for a local manufacturing firm,
 
 **Jim Barton** # 132
 
-Jim has lived in Mountain View for eight years and has enjoyed watching Mountain View develop and the downtown area be renovated. He and Jane have two children: Linda, four years old and Janine, 16 months old. He has previously served 4 years on our Board. A registered Professional Engineer, Jim is a project manager for a nearby mechanical engineering and contracting firm. He told us "I would be pleased to fulfill my duty and take my turn helping to manage Cypress Point Lakes."
+Jim has lived in Mountain View for eight years and has enjoyed watching Mountain View develop and the downtown area be renovated. He and Jane have two children: Linda, four years old and Janine, 16 months old. He has previously served 4 years on our Board. A registered Professional Engineer, Jim is a project manager for a nearby mechanical engineering and contracting firm. He told us "I would be pleased to fulfill my duty and take my turn helping to manage Redwood Acres."
 
 ___
 \newpage
@@ -2289,8 +2289,8 @@ ___
 
 **Secret Ballot**{style align=center size=1.2em}
 
-Annual Meeting — C. P. Lakes Association{style align=center}\
-September [day], [year]\
+Annual Meeting — Redwood Acres Homeowners Association{style align=center}\
+November [day], [year]\
 [Meeting location]
 
 **Instructions**: Record your vote below. We use a *cumulative* system of voting for candidates. This means each household has a total of [Number of Board openings this election] votes that may be allocated as the homeowner(s) chooses. For example, you may cast one vote for each candidate, or all votes for a single candidate, or any other combination you choose so long as the total number of votes you cast does not exceed the total allowed.
@@ -2299,7 +2299,7 @@ Election administration should follow a written timeline that includes nominatio
 
 California Civil Code §5105 requires election operating rules that preserve fairness and ballot integrity, including campaign-access parity, voting-procedure standards, and election-material retention requirements.
 
-The rules must also specify inspector-selection methods and related election administration controls. Cypress Point Lakes should review and refresh election rules before each cycle to confirm they remain consistent with current statutory requirements.
+The rules must also specify inspector-selection methods and related election administration controls. Redwood Acres should review and refresh election rules before each cycle to confirm they remain consistent with current statutory requirements.
 
 * Seal your ballot within the envelope marked *Ballot*
 * Seal the ballot envelope within the enclosed mailing envelope. Include no identifying information.
@@ -2355,7 +2355,7 @@ To ensure fair elections, our Board appoints an Election Inspector in accordance
 - voting required by the governing documents for amendments to the governing documents.
 - voting on granting exclusive use for any common area.
 
-California Civil Code §5110 requires Cypress Point Lakes to appoint one or three independent third parties as inspectors of elections.
+California Civil Code §5110 requires Redwood Acres to appoint one or three independent third parties as inspectors of elections.
 
 The statute defines independence standards and assigns inspectors core duties, including receiving ballots, determining validity, counting and tabulating votes, and administering election procedures. Associations should confirm inspector independence before appointment and retain election records as required by law and election rules.
 
@@ -2406,8 +2406,8 @@ ___
 
 **Ballots Receipt Log**{style align=center size=1.2em}
 
-Annual Meeting Elections — C. P. Lakes Association{style align=center}\
-September [day], [year]
+Annual Meeting Elections — Redwood Acres Homeowners Association{style align=center}\
+November [day], [year]
 
 Using a prepared list of eligible voters helps to ensure only one vote is received from each eligible voting interest.
 
@@ -2440,8 +2440,8 @@ ___
 
 **Ballots Tabulation Worksheet**{style align=center size=1.2em}
 
-Annual Meeting Elections for C. P. Lakes Association{style align=center}\
-September [day], [year]
+Annual Meeting Elections for Redwood Acres Homeowners Association{style align=center}\
+November [day], [year]
 
 &nbsp; 
 
@@ -2487,18 +2487,18 @@ Note, California Corporate Code § 8321 specifically requires that an incorporat
 ___
 \newpage
 
-## Cypress Point Lakes 2026 Annual Report
+## Redwood Acres 2026 Annual Report
 
 \
 
 ![](images-md/Example-sticker-200.png){width=80px position=float-right}
-Completing our 46 year as an Association closes a busy period for us. Our most significant accomplishments for 2026 describe what is mostly involved in restructuring a business — and the product reflects the quality time some of our neighbors have given to make it happen.
+Completing our 20 year as an Association closes a busy period for us. Our most significant accomplishments for 2026 describe what is mostly involved in restructuring a business — and the product reflects the quality time some of our neighbors have given to make it happen.
 
 ### Our new look
 
 No matter how well run, almost any organization can benefit periodically by taking a fresh look at the way it manages itself. This year we reviewed some management tools developed and used by other associations and compared them with our own. Thanks to the talent we've been fortunate to have had on previous Boards and committees, we found our practices and procedures compared quite favorably and were far superior to many. Nonetheless, we were determined to undertake a healthy checkup. The result is some new policies and further improvements in the ways we manage our association.
 
-As part of our organizational refurbishment, we've crafted a new Directors' Handbook. It includes an orientation for new Board members, descriptions of directors' duties, charters for our current committees and those we may appoint in the future, management tools, forms and letters, control documents such as our periodic events calendar and activities tracking report, and reference sections for our policies, rules, architectural standards, Bylaws and Declaration.
+As part of our organizational refurbishment, we've crafted a new Directors' Handbook. It includes an orientation for new Board members, descriptions of directors' duties, charters for our current committees and those we may appoint in the future, management tools, forms and letters, control documents such as our periodic events calendar and activities tracking report, and reference sections for our policies, rules, architectural standards, Bylaws and CC&Rs.
 
 You may have seen some changes as a result of our efforts. A few of them are described below.
 
@@ -2518,15 +2518,15 @@ We very much depend upon volunteers in our organization. At our 2026 Annual Meet
 
 In May, we drafted and approved a set of guidelines for Rules Creation and Modification. These guidelines ensure for openness and member participa tion in creating or modifying our rules. Following those guidelines, we drafted, published, held hearings for, and passed a set of rules we feel are fair and should address many of the problems common for a community like ours.
 
-### Amendments to Declaration
+### Amendments to CC&Rs
 
-In January we passed much-needed amendments to our Bylaws and Declaration. As a result, we have *plugged some loopholes, * eliminated a couple of unfair provisions and brought it more up to date with California state law as well as contemporary lifestyles:
+In January we passed much-needed amendments to our Bylaws and CC&Rs. As a result, we have *plugged some loopholes, * eliminated a couple of unfair provisions and brought it more up to date with California state law as well as contemporary lifestyles:
 
-01. An application for approval by the Architectural Control Committee now needn't be mailed to the official address of the Association — one may simply give it directly to the ACC chair person or Board President.
+01. An application for approval by the Architectural Committee now needn't be mailed to the official address of the Association — one may simply give it directly to the AC chair person or Board President.
 
-02. The provision allowing the chair the power to approve an architectural application has been eliminated. Now, applications will always be acted upon by the Architectural Control Committee, better ensuring balanced and fair consideration of each application.
+02. The provision allowing the chair the power to approve an architectural application has been eliminated. Now, applications will always be acted upon by the Architectural Committee, better ensuring balanced and fair consideration of each application.
 
-03. It is no longer a violation of the Declaration for a writer, artist, computer programmer, consultant, or other person whose work is completely unobtrusive — to work at home.
+03. It is no longer a violation of the CC&Rs for a writer, artist, computer programmer, consultant, or other person whose work is completely unobtrusive — to work at home.
 
 04. We may now appoint non-directors to committees.
 
@@ -2534,7 +2534,7 @@ In January we passed much-needed amendments to our Bylaws and Declaration. As a 
 
 ### Master Plan
 
-Now, our big project is the Master Plan. It includes our architectural standards for exterior improvements and policies relating to our Architectural Review process. A draft has been completed. Once approved, it should help our Architectural Control Committee in administering prudent controls to protect our property values. 
+Now, our big project is the Master Plan. It includes our architectural standards for exterior improvements and policies relating to our Architectural Review process. A draft has been completed. Once approved, it should help our Architectural Committee in administering prudent controls to protect our property values. 
 
 ### Socials Great Success!
 
@@ -2558,7 +2558,7 @@ In April we approved a new charter for our newsletter committee. Since then we'v
 
 ### The Future
 
-*You* are the future of Cypress Point Lakes. Our future depends upon your participation. If we are content to assume others will manage it in our best interest, we may be robbing ourselves. We will always depend upon member participation, upon the initiative of those who will attend Board meetings, serve on committees or the Board, involve themselves directly to ensure we are soundly managed, anticipate and minimize problems, engineer sound solutions, plan our finances, provide good communications with our membership and ensure the continued good health of our investments.
+*You* are the future of Redwood Acres. Our future depends upon your participation. If we are content to assume others will manage it in our best interest, we may be robbing ourselves. We will always depend upon member participation, upon the initiative of those who will attend Board meetings, serve on committees or the Board, involve themselves directly to ensure we are soundly managed, anticipate and minimize problems, engineer sound solutions, plan our finances, provide good communications with our membership and ensure the continued good health of our investments.
 
 Karen Mason
 President
@@ -2571,9 +2571,9 @@ ___
 
 Included in the back of this report you will find an income statement and a balance sheet as of the end of the fiscal year and a statement of changes in financial position for the fiscal year.
 
-During 2026, our Board worked hard to maintain the sound financial position of the Association. As a fifty five year-old development, our cash outlays have been primarily to pay for maintenance, common area utilities and administrative expenses of the Association. However, it is crucial to our long term property values that we also continue to accumulate adequate reserves. Over the last fifty five years we have steadily added to our reserves so we will have funds available when needed to replace or make substantial repairs to our common areas. As we close new 2026, we carry forward substantial assets, key components of which break down as illustrated in figure "Our Assets."
+During 2026, our Board worked hard to maintain the sound financial position of the Association. As a twenty one year-old development, our cash outlays have been primarily to pay for maintenance, common area utilities and administrative expenses of the Association. However, it is crucial to our long term property values that we also continue to accumulate adequate reserves. Over the last twenty one years we have steadily added to our reserves so we will have funds available when needed to replace or make substantial repairs to our common areas. As we close new 2026, we carry forward substantial assets, key components of which break down as illustrated in figure "Our Assets."
 
-In developing the budget for 2027, a copy of which members received in August, our Board focused upon two principal goals:
+In developing the budget for 2027, a copy of which members received in November, our Board focused upon two principal goals:
 
 01. Ensure that expenses of the current period are well-considered, giving our Association the best value for the dollar; and
 
@@ -2583,7 +2583,7 @@ The new budget requires a monthly assessment increase of $24 which is needed pri
 
 ### Expenses
 
-The budget was prepared using actual cost information from the Association's financial statements through September, 2026. Expenses for 2027 are expected to increase by about 4% for each homeowner. The most significant increases are 220000 to cover state and federal taxes on interest earned on cash balances held in our reserve accounts, $3, 500 for professional fees and an estimated 220000 increase in insurance costs. These increases, fortunately, are partially offset by a 220000 reduction in utility costs re-estimated for 2027 based on actual 2026 costs which we have been able to hold down to a level significantly below that originally budgeted.
+The budget was prepared using actual cost information from the Association's financial statements through December, 2026. Expenses for 2027 are expected to increase by about 4% for each homeowner. The most significant increases are 220000 to cover state and federal taxes on interest earned on cash balances held in our reserve accounts, $3, 500 for professional fees and an estimated 220000 increase in insurance costs. These increases, fortunately, are partially offset by a 220000 reduction in utility costs re-estimated for 2027 based on actual 2026 costs which we have been able to hold down to a level significantly below that originally budgeted.
 
 ### Reserves
 
@@ -2591,7 +2591,7 @@ Healthy reserve balances play a crucial role in maintaining the property values 
 
 We use a two-step process in determining the budget allocation for a particular reserve fund item, such as asphalt or lighting. First, the total amount needed for an item is calculated using the average of actual quotation information presented by companies that repair, replace or service the particular reserve fund item. Next, the incremental annual budget is determined by dividing the unfunded balance of the reserve needed by the number of years remaining prior to the planned repair, replacement or service.
 
-At our Annual Meeting in September, homeowners were presented an overview of the problems we have had with some of our physical assets and our plans to deal with them. As a part of this plan, our 2027 budget supplements our existing reserve for asphalt slurry seal on a five year cycle with a new reserve for a complete asphalt resurfacing. 2027 funding for the new reserve will be 220000 equating to about $6.25 monthly for each homeowner.
+At our Annual Meeting in November, homeowners were presented an overview of the problems we have had with some of our physical assets and our plans to deal with them. As a part of this plan, our 2027 budget supplements our existing reserve for asphalt slurry seal on a five year cycle with a new reserve for a complete asphalt resurfacing. 2027 funding for the new reserve will be 220000 equating to about $6.25 monthly for each homeowner.
 
 The Board welcomes any and all comments and sug gestions that will help us manage your money more effectively. Please join us at board meetings and make your thoughts known.
 
@@ -2604,14 +2604,14 @@ ___
 
 ### Statement of Records Location
 
-Corporate books and records, including names and addresses of our current members, are located at Community Management Services, 1935 Dry Creek Rd., Ste. 203, Campbell, California 95008. They may be examined by members by appointment during normal business hours.
+Corporate books and records, including names and addresses of our current members, are located at Community Services, 505 Sixtyseventh St, Springfield, California 95008. They may be examined by members by appointment during normal business hours.
 
 ___
 \newpage
 
 # Rules creation and enforcement{#rules_enforcement}
 
-In addition to restrictions specifically described in our Declaration, that document also authorizes the Board of Directors to create additional rules.
+In addition to restrictions specifically described in our CC&Rs, that document also authorizes the Board of Directors to create additional rules.
 
 We have two general classes of Board-adopted rules:
 
@@ -2626,7 +2626,7 @@ Most of us would like to believe we can get by without rules — and mostly we c
 
 Most of the value of rules lies in *prevention*. When members know what the rules are, they're better sensitized to each other's rights and interests — and problems are less likely to occur in the first place.
 
-When problems do occur, published rules provide the basis for resolution, legally if necessary. Under the authority of our Declaration, our Bylaws, and the laws of California, our rules are enforceable in court.
+When problems do occur, published rules provide the basis for resolution, legally if necessary. Under the authority of our CC&Rs, our Bylaws, and the laws of California, our rules are enforceable in court.
 
 ## Creating rules
 
@@ -2634,7 +2634,7 @@ To ensure fairness, we follow a documented process for rules creation consistent
 
 California Civil Code §4360 sets the baseline process for covered operating rule changes: general notice of proposed text at least 28 days before board action, board consideration of member comments at a meeting, and post-adoption notice within 15 days.
 
-Emergency rules may be adopted without advance notice only for imminent health or safety threats, or imminent risk of substantial economic loss, and are time-limited by statute. Cypress Point Lakes should maintain a written rule-change record showing each procedural step.
+Emergency rules may be adopted without advance notice only for imminent health or safety threats, or imminent risk of substantial economic loss, and are time-limited by statute. Redwood Acres should maintain a written rule-change record showing each procedural step.
 
 * to ensure transparency and ability of members to review and comment during the process.
 * to ensure rules are reasonable; they should not be unnecessarily restrictive and there should be a good reason for their existence.
@@ -2674,9 +2674,9 @@ If you ever defend the Association in court over a contested enforcement action,
 
 ### Our enforcement procedure
 
-Our Bylaws, Declaration, and state law define due process requirements for enforcement. The flowchart below (*Guidelines for Rules Enforcement*) translates those requirements into practical steps—a concise reference that is more likely to be followed consistently. Further detail follows the chart in *Enforcement tools*.
+Our Bylaws, CC&Rs, and state law define due process requirements for enforcement. The flowchart below (*Guidelines for Rules Enforcement*) translates those requirements into practical steps—a concise reference that is more likely to be followed consistently. Further detail follows the chart in *Enforcement tools*.
 
-## Guidelines for Rules Enforcement — C. P. Lakes Association
+## Guidelines for Rules Enforcement — Redwood Acres Homeowners Association
 
 ### Enforcement tools
 
@@ -2722,9 +2722,9 @@ We use this form for all non-vehicle rule violations. It takes an educational ap
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
 
-**C. P. Lakes Association**{style align=center color=accent size=1.2em}
+**Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
 
-c/o Community Management Services; 1935 Dry Creek Rd., Ste. 203; Campbell, California 95008 ; tdominguez@communitymanagement.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+c/o Community Services; 505 Sixtyseventh St; Springfield, California 95008 ; margesimpson@communityservices.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 <br>
 
@@ -2737,7 +2737,7 @@ Re: [alleged violation]
 
 Dear [owner of record:]
 
-The value of your condominium unit, one of your most important investments, can be affected significantly by the appearance of and activities around other condominium units in our neighborhood. That is why our Declaration (Declaration of Condominium ), which you agreed to abide by when purchasing your condominium unit, provides important means for protecting your investment — for preserving the quality of our environment and appearance of our neighborhood. It does this by requiring each of us to  comply with our rules and standards — created in a fair and open process in which all members may participate.
+The value of your condominium unit, one of your most important investments, can be affected significantly by the appearance of and activities around other condominium units in our neighborhood. That is why our CC&Rs (Covenants, Conditions and Restrictions ), which you agreed to abide by when purchasing your condominium unit, provides important means for protecting your investment — for preserving the quality of our environment and appearance of our neighborhood. It does this by requiring each of us to  comply with our rules and standards — created in a fair and open process in which all members may participate.
 
 Your neighbors would appreciate your attention to the following. Please review your Residents' Handbook for a description of our maintenance obligations,  rules, architectural standards and approval procedures and take the steps indicated below:
 
@@ -2745,7 +2745,7 @@ Your neighbors would appreciate your attention to the following. Please review y
 
 ![](images-md/checkbox-24.png){width=12px .inline-icon} **Condition of non-conformance**  — Activities, objects and/or conditions exist on your property not in conformance with our rules, architectural or maintenance standards. We would very much appreciate your correcting them within ![](images-md/line_1px.png){width=50px height=1px style="vertical-align:baseline" .inline-icon} days of the date at the top of this notice.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} **Application Required** — A change may have been made to your property that requires approval, but no application has been received. Before making any significant exterior change to property, our Declaration require that a homeowner submit an application to the Architectural Control Committee and obtain approval through the Architectural Review process. (Please see "The Architectural Review Process" in your Residents' Handbook.) Please complete and submit an application with drawings within two weeks of the date at the top of this notice. This is *important*. Making a modification without prior approval may result in changes having to be undone at the homeowner's expense. Your neighbors on our Architectural Control Committee look forward to working with you on your project. The exterior change requiring approval is described below.
+![](images-md/checkbox-24.png){width=12px .inline-icon} **Application Required** — A change may have been made to your property that requires approval, but no application has been received. Before making any significant exterior change to property, our CC&Rs require that a homeowner submit an application to the Architectural Committee and obtain approval through the Architectural Review process. (Please see "The Architectural Review Process" in your Residents' Handbook.) Please complete and submit an application with drawings within two weeks of the date at the top of this notice. This is *important*. Making a modification without prior approval may result in changes having to be undone at the homeowner's expense. Your neighbors on our Architectural Committee look forward to working with you on your project. The exterior change requiring approval is described below.
 
 **Explanation:**
 
@@ -2781,15 +2781,15 @@ Thank you for helping us. For correspondence or answers to questions, please con
 
 ### Final notice to correct condition
 
-We send whichever one of these is appropriate should the previous *Request to correct condition* notices be ignored. We send the *Final notice to submit application* if the infraction is the construction of an exterior improvement without approval by the Architectural Control Committee. Otherwise, we send the *Final notice to correct condition.* These notices clearly indicate that we are on the course for enforcement action if necessary to elicit compliance.
+We send whichever one of these is appropriate should the previous *Request to correct condition* notices be ignored. We send the *Final notice to submit application* if the infraction is the construction of an exterior improvement without approval by the Architectural Committee. Otherwise, we send the *Final notice to correct condition.* These notices clearly indicate that we are on the course for enforcement action if necessary to elicit compliance.
 
 \newpage
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
 
-**C. P. Lakes Association**{style align=center color=accent size=1.2em}
+**Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
 
-c/o Community Management Services; 1935 Dry Creek Rd., Ste. 203; Campbell, California 95008 ; tdominguez@communitymanagement.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+c/o Community Services; 505 Sixtyseventh St; Springfield, California 95008 ; margesimpson@communityservices.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 ***Final notice to correct condition*** 
 
@@ -2798,13 +2798,13 @@ Notice date: [date of notice]
 To: [owner of condominium unit]
 Re: [alleged violation]
 
-A consequence of living in a high-density Condominium is that some of our actions may affect others. Therefore, before purchasing your condominium unit, you may have been required by California, Mountain View, and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the CC&R's, Bylaws and rules of C. P. Lakes Association. This was intended to protect all parties.
+A consequence of living in a high-density Condominium is that some of our actions may affect others. Therefore, before purchasing your condominium unit, you may have been required by California, Mountain View, and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the CC&R's, Bylaws and rules of Redwood Acres Homeowners Association. This was intended to protect all parties.
 
-We each received a copy of our Declaration and Bylaws before purchasing our condominium unit s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents' Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your condominium unit.
+We each received a copy of our CC&Rs and Bylaws before purchasing our condominium unit s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents' Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your condominium unit.
 
 Just as each of us is legally obligated to abide by our rules, collectively we are obligated to enforce them. We have been trying very hard to meet our obligations but you must also do your part. On [date(s) previous notice(s) sent] we requested that you correct the problem described below. However, the violation remains uncorrected.
 
-**IMPORTANT NOTICE:** Any or all of the following may be put into effect if the following condition is not corrected within 15 days of the date at the top of this letter, or as of any other date indicated below: Pursuant to our Bylaws and established policies, fines may be levied against your property up to $200 for *each* violation or month or partial month during which your property is in violation, and other penalties may be imposed as described in our Bylaws and Declaration including, but not limited to, suspension of voting rights, restrictions on use of common facilities, recovery of any damages and/or injunctive relief sought through the court. You may bear the costs for any of these enforcement actions.
+**IMPORTANT NOTICE:** Any or all of the following may be put into effect if the following condition is not corrected within 15 days of the date at the top of this letter, or as of any other date indicated below: Pursuant to our Bylaws and established policies, fines may be levied against your property up to $200 for *each* violation or month or partial month during which your property is in violation, and other penalties may be imposed as described in our Bylaws and CC&Rs including, but not limited to, suspension of voting rights, restrictions on use of common facilities, recovery of any damages and/or injunctive relief sought through the court. You may bear the costs for any of these enforcement actions.
 
 The violation is described as:
 
@@ -2830,9 +2830,9 @@ Board of Directors
 
 ![](images-md/Example-sticker-200.png){width=80px position=float-right}\  
 
-**C. P. Lakes Association**{style align=center color=accent size=1.2em}
+**Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
 
-c/o Community Management Services; 1935 Dry Creek Rd., Ste. 203; Campbell, California 95008 ; tdominguez@communitymanagement.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+c/o Community Services; 505 Sixtyseventh St; Springfield, California 95008 ; margesimpson@communityservices.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 ***Final notice to submit application***
 
@@ -2841,11 +2841,11 @@ Notice date: [date of notice]
 To: [owner of condominium unit]
 Re: [alleged violation]
 
-Because of our high-density living environment and our common design elements, our property values may be impacted by exterior changes residents may make to their condominium unit s. Therefore, our lenders, the California Department of Real Estate and the City of Mountain View required that certain protections against uncontrolled changes be provided, to run with the land as Declaration of Condominium (Declaration ). Article 8 of our Declaration prescribes a process through which exterior modifications are reviewed for compatibility with architectural standards approved by our Board of Directors.
+Because of our high-density living environment and our common design elements, our property values may be impacted by exterior changes residents may make to their condominium unit s. Therefore, our lenders, the California Department of Real Estate and the City of Mountain View required that certain protections against uncontrolled changes be provided, to run with the land as Covenants, Conditions and Restrictions (CC&Rs ). Article 8 of our CC&Rs prescribes a process through which exterior modifications are reviewed for compatibility with architectural standards approved by our Board of Directors.
 
-As part of the review process, a member must submit an application for approval of exterior modifications to a condominium unit. In addition to having been informed of this requirement before purchasing your condominium unit, you have since also received additional notices in the form of letters, ACC guidelines, newsletter articles and your Residents' Handbook. Additionally, before purchasing your condominium unit, you signed a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the Declaration, rules, regulations and other Association governing documents. Just as you are legally obligated to abide by our review process, collectively we are obligated to enforce it. We have been trying very hard to meet our obligation to maintain this process but you must also do your part. On [date(s) previous notice(s) sent] we sent you a notice of the requirement to submit an application for approval of an improvement you have made to your condominium unit exterior. We still have not received your completed application.
+As part of the review process, a member must submit an application for approval of exterior modifications to a condominium unit. In addition to having been informed of this requirement before purchasing your condominium unit, you have since also received additional notices in the form of letters, AC guidelines, newsletter articles and your Residents' Handbook. Additionally, before purchasing your condominium unit, you signed a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the CC&Rs, rules, regulations and other Association governing documents. Just as you are legally obligated to abide by our review process, collectively we are obligated to enforce it. We have been trying very hard to meet our obligation to maintain this process but you must also do your part. On [date(s) previous notice(s) sent] we sent you a notice of the requirement to submit an application for approval of an improvement you have made to your condominium unit exterior. We still have not received your completed application.
 
-**IMPORTANT NOTICE:** Any or all of the following may be put into effect if we have not received your completed application within 15 days of the date at the top of this letter: Fines may be levied for each month during which an application has not been received: $40 1st mo., $80 2nd mo., $120 3rd mo., $160 4th mo., and $200 each month thereafter. A notice of non-compliance may be filed with the County Recorder against your property, possibly affecting its marketability. Injunctive relief may be sought through the court, forcing removal of modifications. As provided in the Declaration, you may bear the costs of any or all of these enforcement actions.
+**IMPORTANT NOTICE:** Any or all of the following may be put into effect if we have not received your completed application within 15 days of the date at the top of this letter: Fines may be levied for each month during which an application has not been received: $40 1st mo., $80 2nd mo., $120 3rd mo., $160 4th mo., and $200 each month thereafter. A notice of non-compliance may be filed with the County Recorder against your property, possibly affecting its marketability. Injunctive relief may be sought through the court, forcing removal of modifications. As provided in the CC&Rs, you may bear the costs of any or all of these enforcement actions.
 
 Thank you for your prompt attention to this. Your neighbors have always welcomed and encouraged your attendance at Board and committee meetings. We have found that our *openness* policy has been very effective in preventing problems and misunderstandings. As always, we invite your attendance so that you may learn more about your homeowners association.
 
@@ -2869,9 +2869,9 @@ Our Bylaws may have specific requirements for delivery of this notice. We must e
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
 
-**C. P. Lakes Association**{style align=center color=accent size=1.2em}
+**Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
 
-c/o Community Management Services; 1935 Dry Creek Rd., Ste. 203; Campbell, California 95008 ; tdominguez@communitymanagement.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+c/o Community Services; 505 Sixtyseventh St; Springfield, California 95008 ; margesimpson@communityservices.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 ***Notice of hearing*** 
 Notice date: [date of notice]
@@ -2879,13 +2879,13 @@ Notice date: [date of notice]
 To: [owner of condominium unit]
 Re: [alleged violation]
 
-A consequence of living in a high-density Condominium is that some of our actions may affect others. Therefore, before purchasing your condominium unit, you were required by the State, City and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by the CC&R's, Bylaws and rules of C. P. Lakes Association. This was intended to protect all parties.
+A consequence of living in a high-density Condominium is that some of our actions may affect others. Therefore, before purchasing your condominium unit, you were required by the State, City and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by the CC&R's, Bylaws and rules of Redwood Acres Homeowners Association. This was intended to protect all parties.
 
-We each received a copy of our Declaration and Bylaws before purchasing our condominium unit s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents' Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your condominium unit.
+We each received a copy of our CC&Rs and Bylaws before purchasing our condominium unit s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents' Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your condominium unit.
 
 Just as each of us is legally obligated to abide by our rules, collectively we are obligated to enforce them. We have been trying very hard to meet our obligations but you must also do your part. Although we have sent you notices to correct the problem described below, the violation remains uncorrected.
 
-**An Association rule or a provision of our governing documents may have been violated that relates to your condominium unit. You are requested to attend a hearing before the **C. P. Lakes Association ** Board of Directors to show why a fine should not be levied against your property or other penalties imposed for a violation described as follows:**
+**An Association rule or a provision of our governing documents may have been violated that relates to your condominium unit. You are requested to attend a hearing before the **Redwood Acres Homeowners Association ** Board of Directors to show why a fine should not be levied against your property or other penalties imposed for a violation described as follows:**
 
 [description of alleged violation(s)]
 
@@ -2980,7 +2980,7 @@ Gather names of management companies in the area. Request information and client
 
 **Critical:** Insist that the specific person who would be *our* manager attend the interview — not just company principals who won't be managing our account. Space presentations 30 to 45 minutes apart.
 
-As an association with 302 condominium units, we are an attractive account. Smaller associations may pay more per household, but quality management remains a sound investment. *This is not a search for the lowest fee.* A single mistake — or failure to act — by an incompetent manager can cost far more than any fee savings. Select for best *value*.
+Smaller associations may pay more per household, but quality management remains a sound investment. *This is not a search for the lowest fee.* A single mistake — or failure to act — by an incompetent manager can cost far more than any fee savings. Select for best *value*.
 
 ## Be good to our manager
 
@@ -2996,7 +2996,7 @@ Below is a form that has been used successfully by other homeowners associations
 
 ### Prospective Association Management Rating Survey{.unlisted}
 
-**C. P. Lakes Association**
+**Redwood Acres Homeowners Association**
 
 Date: ![](images-md/line_1px.png){width=150px height=1px style="vertical-align:baseline" .inline-icon}
 
@@ -3016,7 +3016,7 @@ Survey taken by: ![](images-md/line_1px.png){width=400px height=1px style="verti
 | Administration of contractors and employees | 1 | 2 | 3 | 4 | 5 |
 | Obtaining bidding for maintenance, painting, common area repairs, landscape maintenance, etc. | 1 | 2 | 3 | 4 | 5 |
 | Response to emergencies | 1 | 2 | 3 | 4 | 5 |
-| Response and handling of problems with renters, Declaration and ACC violations | 1 | 2 | 3 | 4 | 5 |
+| Response and handling of problems with renters, CC&Rs and AC violations | 1 | 2 | 3 | 4 | 5 |
 | **FISCAL AND ACCOUNTING SERVICES:** | | | | | |
 | Assistance with budget preparation | 1 | 2 | 3 | 4 | 5 |
 | Monthly financials — accuracy, completeness, timeliness | 1 | 2 | 3 | 4 | 5 |

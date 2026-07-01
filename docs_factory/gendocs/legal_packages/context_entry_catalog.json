@@ -1,0 +1,168 @@
+{
+    "schema_version": "1.0",
+    "description": "Canonical Context Entry guidance catalog used by queue generation, AI recommendation context, and review UI parameter display. allow_conditionals, conditional_max_per_entry, and require_branch_self_check are internal AI safety guardrails only — they are not exposed for editing in the review UI, and the AI should otherwise use conditionals whenever they improve accuracy.",
+    "defaults": {
+        "entry_purpose": "Provide jurisdiction-grounded HOA governance guidance that is publication-ready for volunteer directors.",
+        "placement_mode": "flexible",
+        "target_length_words_min": 80,
+        "target_length_words_max": 220,
+        "structure_hint": "single_paragraph",
+        "must_include": [
+            "jurisdiction-appropriate authority framing",
+            "plain-English governance guidance"
+        ],
+        "must_avoid": [
+            "legal advice phrasing",
+            "fabricated citations",
+            "dangling conditional clauses"
+        ],
+        "allow_conditionals": true,
+        "conditional_max_per_entry": 3,
+        "require_branch_self_check": true,
+        "variable_focus": []
+    },
+    "category_defaults": {
+        "assessments": {
+            "entry_purpose": "Explain assessment authority, limits, and board/member approval boundaries.",
+            "placement_mode": "standalone",
+            "target_length_words_min": 120,
+            "target_length_words_max": 260,
+            "structure_hint": "single_paragraph",
+            "variable_focus": [
+                "annual_budget",
+                "dues_monthly",
+                "dues_frequency",
+                "num_homes"
+            ]
+        },
+        "reserve": {
+            "entry_purpose": "Explain reserve study and reserve funding expectations with practical board implications.",
+            "placement_mode": "standalone",
+            "target_length_words_min": 120,
+            "target_length_words_max": 260,
+            "structure_hint": "single_paragraph",
+            "variable_focus": [
+                "reserve_amount",
+                "annual_budget",
+                "num_homes"
+            ]
+        },
+        "election": {
+            "entry_purpose": "Explain election procedure, eligibility, notice, and ballot integrity expectations.",
+            "placement_mode": "standalone",
+            "target_length_words_min": 120,
+            "target_length_words_max": 280,
+            "structure_hint": "single_paragraph",
+            "variable_focus": [
+                "num_directors",
+                "quorum",
+                "num_homes",
+                "board_elections"
+            ]
+        },
+        "open_meeting": {
+            "entry_purpose": "Explain board meeting notice, agenda, and open meeting transparency obligations.",
+            "placement_mode": "standalone",
+            "target_length_words_min": 110,
+            "target_length_words_max": 250,
+            "structure_hint": "single_paragraph",
+            "variable_focus": [
+                "meeting_frequency",
+                "board_meeting_schedule",
+                "num_directors"
+            ]
+        },
+        "arc": {
+            "entry_purpose": "Explain architectural review standards, timelines, and due process expectations.",
+            "placement_mode": "standalone",
+            "target_length_words_min": 110,
+            "target_length_words_max": 250,
+            "structure_hint": "single_paragraph",
+            "variable_focus": [
+                "assn_type",
+                "dwelling_type",
+                "num_homes"
+            ]
+        },
+        "enforcement": {
+            "entry_purpose": "Explain compliance, notice, hearing, and remedy workflows with procedural fairness.",
+            "placement_mode": "standalone",
+            "target_length_words_min": 120,
+            "target_length_words_max": 280,
+            "structure_hint": "single_paragraph",
+            "variable_focus": [
+                "assn_type",
+                "num_homes"
+            ]
+        },
+        "disclosure": {
+            "entry_purpose": "Explain recurring disclosure obligations and delivery expectations.",
+            "placement_mode": "standalone",
+            "target_length_words_min": 110,
+            "target_length_words_max": 250,
+            "structure_hint": "single_paragraph",
+            "variable_focus": [
+                "assn_type",
+                "state_abbr",
+                "num_homes"
+            ]
+        },
+        "corp_structure": {
+            "entry_purpose": "Clarify corporate form and governance consequences for directors and members.",
+            "placement_mode": "flexible",
+            "target_length_words_min": 90,
+            "target_length_words_max": 230,
+            "structure_hint": "single_paragraph",
+            "variable_focus": [
+                "assn_type",
+                "incorporated",
+                "num_directors"
+            ]
+        },
+        "fiduciary": {
+            "entry_purpose": "Explain board fiduciary duties, standard of care, and conflict safeguards.",
+            "placement_mode": "standalone",
+            "target_length_words_min": 110,
+            "target_length_words_max": 260,
+            "structure_hint": "single_paragraph",
+            "variable_focus": [
+                "assn_type",
+                "num_directors"
+            ]
+        },
+        "rules": {
+            "entry_purpose": "Explain rule-adoption authority, notice, and enforceability constraints.",
+            "placement_mode": "standalone",
+            "target_length_words_min": 100,
+            "target_length_words_max": 240,
+            "structure_hint": "single_paragraph",
+            "variable_focus": [
+                "assn_type",
+                "num_homes"
+            ]
+        }
+    },
+    "topic_overrides": {
+        "corp_structure/quasi_government": {
+            "entry_purpose": "Explain quasi-governmental governance expectations while preserving legal precision.",
+            "placement_mode": "standalone",
+            "target_length_words_min": 110,
+            "target_length_words_max": 260,
+            "structure_hint": "single_paragraph",
+            "must_include": [
+                "distinction from ordinary for-profit corporations",
+                "member transparency and governance accountability context"
+            ],
+            "must_avoid": [
+                "fragmentary conditional clauses",
+                "overstated municipal-government equivalence"
+            ],
+            "variable_focus": [
+                "incorporated",
+                "formal_name",
+                "assn_type",
+                "num_directors"
+            ]
+        }
+    }
+}

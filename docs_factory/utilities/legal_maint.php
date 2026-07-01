@@ -448,6 +448,87 @@ function legalVariantFromType(string $type): string
     return $type === 'section' ? 'full' : 'brief';
 }
 
+/**
+ * Build exactly one canonical entry per topic key for a jurisdiction, resolving
+ * legacy _brief.md/_full.md file variants down to a single winning file.
+ *
+ * This replaces the older pattern of merging separate 'snippet' and 'section'
+ * inventories (which surfaced two review records for the same topic key when
+ * both variants existed anywhere in the fallback chain). Under the unified
+ * Context Entry model there is one entry per topic key per jurisdiction level;
+ * at most one legacy variant is kept as the resolved file, preferring the
+ * fuller ("_full") variant when both exist at the same tier.
+ */
+function buildUnifiedCanonicalInventory(string $jKey, bool $includeFallback = true): array
+{
+    $manifest  = loadManifest();
+    $categories = $manifest['topic_categories'] ?? [];
+    $sBase = systemBase() . '/jurisdictions';
+    $aBase = authorBase() . '/jurisdictions';
+
+    [$country] = explode('/', $jKey . '/') + [''];
+    if ($includeFallback) {
+        $chain = [
+            'author:'   . $jKey                            => $aBase . '/' . $jKey,
+            'author:'   . ($country ? $country . '/default' : '') => $aBase . '/' . ($country ? $country . '/default' : ''),
+            'author:global/default'                        => $aBase . '/global/default',
+            'system:'   . $jKey                            => $sBase . '/' . $jKey,
+            'system:'   . ($country ? $country . '/default' : '') => $sBase . '/' . ($country ? $country . '/default' : ''),
+            'system:global/default'                        => $sBase . '/global/default',
+        ];
+    } else {
+        $chain = [
+            'author:' . $jKey => $aBase . '/' . $jKey,
+            'system:' . $jKey => $sBase . '/' . $jKey,
+        ];
+    }
+
+    $inventory = [];
+    foreach ($categories as $cat => $catData) {
+        $keys = array_keys($catData['topic_keys'] ?? []);
+        foreach ($keys as $sub) {
+            $topicKey = $cat . '/' . $sub;
+            $found  = null;
+            $tier   = null;
+            $type   = null;
+
+            foreach ($chain as $tierLabel => $dir) {
+                if (!$dir) continue;
+                $fullCandidate  = $dir . '/' . $cat . '/' . $sub . '_full.md';
+                $briefCandidate = $dir . '/' . $cat . '/' . $sub . '_brief.md';
+
+                // Prefer the fuller variant when both exist at the same tier.
+                if (file_exists($fullCandidate)) {
+                    $found = $fullCandidate;
+                    $tier  = $tierLabel;
+                    $type  = 'section';
+                    break;
+                }
+                if (file_exists($briefCandidate)) {
+                    $found = $briefCandidate;
+                    $tier  = $tierLabel;
+                    $type  = 'snippet';
+                    break;
+                }
+            }
+
+            $inventory[] = [
+                'topic_key'   => $topicKey,
+                'category'    => $cat,
+                'sub_key'     => $sub,
+                'description' => $catData['topic_keys'][$sub] ?? '',
+                'found'       => $found !== null,
+                'tier'        => $tier,
+                'full_path'   => $found,
+                'type'        => $type,
+                'has_author'  => file_exists($aBase . '/' . $jKey . '/' . $cat . '/' . $sub . '_full.md')
+                    || file_exists($aBase . '/' . $jKey . '/' . $cat . '/' . $sub . '_brief.md'),
+            ];
+        }
+    }
+    return $inventory;
+}
+
 function legalCanonicalFilename(string $sub, string $type): string
 {
     return $sub . '_' . legalVariantFromType($type) . '.md';
@@ -1134,6 +1215,46 @@ function buildCheckRecordKey(array $item, string $type, ?int $sourceIndex = null
     return $key;
 }
 
+/**
+ * Collapse check records to at most one per topic key (+ source index) under
+ * the unified Context Entry model. Legacy runs generated before this model
+ * (when 'snippet' and 'section' variants were tracked as separate records)
+ * may still contain duplicates for the same topic key; this keeps only the
+ * most recently reviewed/checked record for each, so the review UI always
+ * shows exactly one entry per topic key regardless of when the run was
+ * originally created.
+ */
+function dedupeCheckRecordsByTopicKey(array $records): array
+{
+    $bestByKey = [];
+    $order = [];
+    foreach ($records as $record) {
+        if (!is_array($record)) continue;
+        $topicKey = (string)($record['entity']['topic_key'] ?? '');
+        if ($topicKey === '') continue;
+        $sourceIndex = isset($record['source_index']) && is_numeric($record['source_index']) ? (int)$record['source_index'] : null;
+        $dedupeKey = $topicKey . '|' . ($sourceIndex ?? '');
+
+        if (!isset($bestByKey[$dedupeKey])) {
+            $bestByKey[$dedupeKey] = $record;
+            $order[] = $dedupeKey;
+            continue;
+        }
+
+        $currentTs = strtotime((string)($record['reviewed_at'] ?? $record['checked_at'] ?? '')) ?: 0;
+        $bestTs = strtotime((string)($bestByKey[$dedupeKey]['reviewed_at'] ?? $bestByKey[$dedupeKey]['checked_at'] ?? '')) ?: 0;
+        if ($currentTs > $bestTs) {
+            $bestByKey[$dedupeKey] = $record;
+        }
+    }
+
+    $out = [];
+    foreach ($order as $dedupeKey) {
+        $out[] = $bestByKey[$dedupeKey];
+    }
+    return $out;
+}
+
 function pickPilotCategory(array $manifest, string $requested = ''): string
 {
     $cats = array_keys($manifest['topic_categories'] ?? []);
@@ -1603,6 +1724,7 @@ function loadTemplateFunctionCatalogForAIContext(): array
 
 function topicContextFieldMap(): array
 {
+    // Legacy fallback map retained for safety if catalog parameters are missing.
     return [
         'assessments' => ['annual_budget', 'dues_monthly', 'dues_frequency', 'num_homes'],
         'reserve' => ['reserve_amount', 'annual_budget', 'num_homes'],
@@ -1616,6 +1738,186 @@ function topicContextFieldMap(): array
         'rules' => ['assn_type', 'num_homes'],
     ];
 }
+
+function loadContextEntryCatalog(): array
+{
+    static $catalog = null;
+    if ($catalog !== null) {
+        return $catalog;
+    }
+
+    $catalogPath = __DIR__ . '/../gendocs/legal_packages/context_entry_catalog.json';
+    if (!is_file($catalogPath)) {
+        $catalog = [];
+        return $catalog;
+    }
+
+    $raw = @file_get_contents($catalogPath);
+    $data = is_string($raw) ? json_decode($raw, true) : null;
+    $catalog = is_array($data) ? $data : [];
+    return $catalog;
+}
+
+function mergeContextEntryParams(array $base, array $overlay): array
+{
+    foreach ($overlay as $k => $v) {
+        $base[$k] = $v;
+    }
+    return $base;
+}
+
+function resolveContextEntryParameters(string $topicKey, string $category): array
+{
+    $catalog = loadContextEntryCatalog();
+    $defaults = is_array($catalog['defaults'] ?? null) ? $catalog['defaults'] : [];
+    $categoryDefaults = is_array($catalog['category_defaults'][$category] ?? null) ? $catalog['category_defaults'][$category] : [];
+    $topicOverrides = is_array($catalog['topic_overrides'][$topicKey] ?? null) ? $catalog['topic_overrides'][$topicKey] : [];
+
+    $resolved = mergeContextEntryParams($defaults, $categoryDefaults);
+    $resolved = mergeContextEntryParams($resolved, $topicOverrides);
+
+    // Normalize expected field types for downstream UI/editor behavior.
+    $resolved['entry_purpose'] = trim((string)($resolved['entry_purpose'] ?? ''));
+    $resolved['placement_mode'] = trim((string)($resolved['placement_mode'] ?? 'flexible'));
+    $resolved['target_length_words_min'] = (int)($resolved['target_length_words_min'] ?? 80);
+    $resolved['target_length_words_max'] = (int)($resolved['target_length_words_max'] ?? 220);
+    $resolved['structure_hint'] = trim((string)($resolved['structure_hint'] ?? 'single_paragraph'));
+    $resolved['must_include'] = array_values(array_filter(array_map('strval', is_array($resolved['must_include'] ?? null) ? $resolved['must_include'] : []), static function ($v) {
+        return trim((string)$v) !== '';
+    }));
+    $resolved['must_avoid'] = array_values(array_filter(array_map('strval', is_array($resolved['must_avoid'] ?? null) ? $resolved['must_avoid'] : []), static function ($v) {
+        return trim((string)$v) !== '';
+    }));
+    $resolved['allow_conditionals'] = !empty($resolved['allow_conditionals']);
+    $resolved['conditional_max_per_entry'] = (int)($resolved['conditional_max_per_entry'] ?? 2);
+    $resolved['require_branch_self_check'] = !empty($resolved['require_branch_self_check']);
+    $resolved['variable_focus'] = array_values(array_filter(array_map('strval', is_array($resolved['variable_focus'] ?? null) ? $resolved['variable_focus'] : []), static function ($v) {
+        return trim((string)$v) !== '';
+    }));
+
+    return $resolved;
+}
+
+/**
+ * Fields the operator can edit through the review UI. allow_conditionals,
+ * conditional_max_per_entry, and require_branch_self_check are intentionally
+ * excluded: they are internal AI safety guardrails, not user-facing authoring
+ * decisions, so the UI never collects or overwrites them.
+ */
+function userEditableContextEntryParamKeys(): array
+{
+    return [
+        'entry_purpose',
+        'placement_mode',
+        'target_length_words_min',
+        'target_length_words_max',
+        'structure_hint',
+        'must_include',
+        'must_avoid',
+        'variable_focus',
+    ];
+}
+
+function filterUserEditableContextEntryParams(array $params): array
+{
+    $out = [];
+    foreach (userEditableContextEntryParamKeys() as $key) {
+        if (!array_key_exists($key, $params)) continue;
+        $out[$key] = $params[$key];
+    }
+    if (isset($out['target_length_words_min'])) {
+        $out['target_length_words_min'] = (int)$out['target_length_words_min'];
+    }
+    if (isset($out['target_length_words_max'])) {
+        $out['target_length_words_max'] = (int)$out['target_length_words_max'];
+    }
+    foreach (['must_include', 'must_avoid', 'variable_focus'] as $listKey) {
+        if (!isset($out[$listKey])) continue;
+        $out[$listKey] = array_values(array_filter(array_map(static function ($v) {
+            return trim((string)$v);
+        }, is_array($out[$listKey]) ? $out[$listKey] : []), static function ($v) {
+            return $v !== '';
+        }));
+    }
+    if (isset($out['entry_purpose'])) {
+        $out['entry_purpose'] = trim((string)$out['entry_purpose']);
+    }
+    if (isset($out['placement_mode'])) {
+        $out['placement_mode'] = trim((string)$out['placement_mode']);
+    }
+    if (isset($out['structure_hint'])) {
+        $out['structure_hint'] = trim((string)$out['structure_hint']);
+    }
+    return $out;
+}
+
+function normalizeContextEntryParametersForStorage(array $params): array
+{
+    return [
+        'entry_purpose' => trim((string)($params['entry_purpose'] ?? '')),
+        'placement_mode' => trim((string)($params['placement_mode'] ?? 'flexible')),
+        'target_length_words_min' => (int)($params['target_length_words_min'] ?? 0),
+        'target_length_words_max' => (int)($params['target_length_words_max'] ?? 0),
+        'structure_hint' => trim((string)($params['structure_hint'] ?? 'single_paragraph')),
+        'must_include' => array_values(array_filter(array_map(static function ($v) {
+            return trim((string)$v);
+        }, is_array($params['must_include'] ?? null) ? $params['must_include'] : []), static function ($v) {
+            return $v !== '';
+        })),
+        'must_avoid' => array_values(array_filter(array_map(static function ($v) {
+            return trim((string)$v);
+        }, is_array($params['must_avoid'] ?? null) ? $params['must_avoid'] : []), static function ($v) {
+            return $v !== '';
+        })),
+        'allow_conditionals' => !empty($params['allow_conditionals']),
+        'conditional_max_per_entry' => (int)($params['conditional_max_per_entry'] ?? 0),
+        'require_branch_self_check' => !empty($params['require_branch_self_check']),
+        'variable_focus' => array_values(array_filter(array_map(static function ($v) {
+            return trim((string)$v);
+        }, is_array($params['variable_focus'] ?? null) ? $params['variable_focus'] : []), static function ($v) {
+            return $v !== '';
+        })),
+    ];
+}
+
+/**
+ * Merge only user-editable fields into the topic's catalog override. Internal
+ * AI safety guardrail fields (allow_conditionals, conditional_max_per_entry,
+ * require_branch_self_check) are never written here, so they always continue
+ * to resolve from category/global defaults (or whatever an architect has set
+ * directly in the catalog file) regardless of what the review UI submits.
+ */
+function saveContextEntryCatalogTopicOverride(string $topicKey, array $editableParams): bool
+{
+    $catalogPath = __DIR__ . '/../gendocs/legal_packages/context_entry_catalog.json';
+    $raw = @file_get_contents($catalogPath);
+    $catalog = is_string($raw) ? json_decode($raw, true) : null;
+    if (!is_array($catalog)) {
+        $catalog = [
+            'schema_version' => '1.0',
+            'defaults' => [],
+            'category_defaults' => [],
+            'topic_overrides' => [],
+        ];
+    }
+    if (!is_array($catalog['topic_overrides'] ?? null)) {
+        $catalog['topic_overrides'] = [];
+    }
+
+    $existingOverride = is_array($catalog['topic_overrides'][$topicKey] ?? null) ? $catalog['topic_overrides'][$topicKey] : [];
+    $editable = filterUserEditableContextEntryParams($editableParams);
+    foreach ($editable as $k => $v) {
+        $existingOverride[$k] = $v;
+    }
+    $catalog['topic_overrides'][$topicKey] = $existingOverride;
+
+    $encoded = json_encode($catalog, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    if (!is_string($encoded) || $encoded === '') {
+        return false;
+    }
+    return @file_put_contents($catalogPath, $encoded . "\n") !== false;
+}
+
 
 function loadFormfieldDescriptionsForKeys(array $keys): array
 {
@@ -1634,6 +1936,7 @@ function buildRecommendationContext(array $item, array $rules, string $jKey, str
 {
     $category = (string)($item['category'] ?? '');
     $topicKey = (string)($item['topic_key'] ?? '');
+    $contextEntryParameters = resolveContextEntryParameters($topicKey, $category);
 
     $catalog = loadTemplateVariableCatalogForAIContext();
     $allFieldDescriptions = $catalog;
@@ -1652,7 +1955,10 @@ function buildRecommendationContext(array $item, array $rules, string $jKey, str
     ];
 
     $topicMap = topicContextFieldMap();
-    $topicKeys = $topicMap[$category] ?? [];
+    $topicKeys = $contextEntryParameters['variable_focus'] ?? [];
+    if (!is_array($topicKeys) || empty($topicKeys)) {
+        $topicKeys = $topicMap[$category] ?? [];
+    }
 
     $priorityFieldDescriptions = loadFormfieldDescriptionsForKeys(array_values(array_unique(array_merge($priorityKeys, $topicKeys))));
     $topicFieldDescriptions = loadFormfieldDescriptionsForKeys($topicKeys);
@@ -1669,6 +1975,8 @@ function buildRecommendationContext(array $item, array $rules, string $jKey, str
         'profile_values_included' => false,
         'ignore_sections' => ['setup'],
         'rules_effective_date' => (string)($rules['effective_date'] ?? ''),
+        'topic_description' => (string)($item['description'] ?? ''),
+        'context_entry_parameters' => $contextEntryParameters,
     ];
 }
 
@@ -1788,9 +2096,10 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         $modelForLegal = (string)$ai_model;
     }
 
-    $snippetInv = buildContentInventory($jKey, 'snippet');
-    $sectionInv = buildContentInventory($jKey, 'section');
-    $inv = array_merge($snippetInv, $sectionInv);
+    // Unified Context Entry model: exactly one record per topic key per
+    // jurisdiction, resolving legacy _brief.md/_full.md variants to a single
+    // winning file instead of surfacing both as separate review records.
+    $inv = buildUnifiedCanonicalInventory($jKey);
 
     $sourcesConsulted = normalizeSourcesForCheck($rules);
     $sourcesConsulted = enrichSourcesForCheck($jKey, $layer, $sourcesConsulted);
@@ -1819,8 +2128,13 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
     $records = [];
     $processed = [];
     if (!empty($existingRun['records']) && is_array($existingRun['records'])) {
-        foreach ($existingRun['records'] as $existingRecord) {
-            if (!is_array($existingRecord)) continue;
+        // Collapse any pre-existing duplicate records for the same topic key
+        // (legacy runs may still carry both a 'snippet' and 'section' record
+        // from before the unified single-entry model). Keep the most recently
+        // reviewed/checked record per topic key + source index.
+        $deduped = dedupeCheckRecordsByTopicKey($existingRun['records']);
+
+        foreach ($deduped as $existingRecord) {
             $existingType = (string)($existingRecord['entity']['type'] ?? 'snippet');
             $existingTopic = (string)($existingRecord['entity']['topic_key'] ?? '');
             $existingSourceIndex = isset($existingRecord['source_index']) && is_numeric($existingRecord['source_index']) ? (int)$existingRecord['source_index'] : null;
@@ -1853,7 +2167,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         }
 
         $fullPath = (string)$item['full_path'];
-        $type = str_ends_with($fullPath, '_full.md') ? 'section' : 'snippet';
+        $type = (string)($item['type'] ?? (str_ends_with($fullPath, '_full.md') ? 'section' : 'snippet'));
         $recordKey = buildCheckRecordKey($item, $type, $sourceIndex);
         if (isset($processed[$recordKey])) {
             continue;
@@ -1881,6 +2195,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
             'previous_text' => $previousText,
             'recommended_text' => $recommendation['text'],
             'accepted_text' => $recommendation['text'],
+            'context_entry_parameters' => (array)($recommendationContext['context_entry_parameters'] ?? []),
             'risk_classification' => $recommendation['risk'],
             'confidence' => $recommendation['confidence'],
             'decision' => 'deferred',
@@ -2339,7 +2654,16 @@ switch ($action) {
                 }
             }
 
-            $records = $run['records'] ?? [];
+            $records = dedupeCheckRecordsByTopicKey($run['records'] ?? []);
+            foreach ($records as &$record) {
+                $hasParams = is_array($record['context_entry_parameters'] ?? null) && !empty($record['context_entry_parameters']);
+                if ($hasParams) continue;
+                $topicKey = (string)($record['entity']['topic_key'] ?? '');
+                if ($topicKey === '' || !str_contains($topicKey, '/')) continue;
+                $categoryFromTopic = explode('/', $topicKey, 2)[0];
+                $record['context_entry_parameters'] = resolveContextEntryParameters($topicKey, $categoryFromTopic);
+            }
+            unset($record);
             if ($decisionFilter !== '') {
                 $records = array_values(array_filter($records, function ($r) use ($decisionFilter) {
                     return (($r['decision'] ?? '') === $decisionFilter);
@@ -2418,6 +2742,7 @@ switch ($action) {
             $decision = trim((string)($params['decision'] ?? ''));
             $acceptedText = (string)($params['accepted_text'] ?? '');
             $decisionNotes = trim((string)($params['decision_notes'] ?? ''));
+            $contextEntryParams = $params['context_entry_parameters'] ?? null;
 
             if ($layer === 'system') requireSystemLegalMaint();
             if ($jKey === '' || $recordId === '') jsonExit(['error' => 'Missing jurisdiction or record_id.'], 400);
@@ -2448,6 +2773,26 @@ switch ($action) {
                 $record['decision'] = $decision;
                 $record['accepted_text'] = $acceptedText;
                 $record['decision_notes'] = $decisionNotes;
+                if (is_array($contextEntryParams)) {
+                    // The review UI only submits user-editable fields (purpose,
+                    // placement, length, structure, must-include/avoid, variable
+                    // focus). Internal AI safety guardrails (allow_conditionals,
+                    // conditional_max_per_entry, require_branch_self_check) are
+                    // resolved from the catalog baseline and never taken from
+                    // the client, so a form that no longer collects them can't
+                    // zero them out.
+                    $topicForOverride = (string)($record['entity']['topic_key'] ?? '');
+                    $categoryForOverride = ($topicForOverride !== '' && str_contains($topicForOverride, '/'))
+                        ? explode('/', $topicForOverride, 2)[0]
+                        : '';
+                    $baseline = resolveContextEntryParameters($topicForOverride, $categoryForOverride);
+                    $editable = filterUserEditableContextEntryParams($contextEntryParams);
+                    $merged = array_merge($baseline, $editable);
+                    $record['context_entry_parameters'] = normalizeContextEntryParametersForStorage($merged);
+                    if ($topicForOverride !== '') {
+                        saveContextEntryCatalogTopicOverride($topicForOverride, $editable);
+                    }
+                }
                 $record['reviewed_by'] = [
                     'uid' => (int)($_SESSION['uid'] ?? 0),
                     'email' => (string)($_SESSION['user_email'] ?? ''),

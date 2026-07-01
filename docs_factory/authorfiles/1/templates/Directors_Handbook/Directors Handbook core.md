@@ -18,7 +18,7 @@ That investment is, for most of us, the largest one we'll ever make — and its 
 
 ## Managing internal factors
 
-Most of our work as a Board is internal: looking after our assets and tending to the living environment we share.
+Most of our work as a Board is internal: managing our assets and tending to the living environment we share.
 
 ### Managing our assets
 
@@ -75,7 +75,7 @@ This hybrid character — part corporation, part mini-government — creates a g
 
 ### You are now a fiduciary
 
-The moment you take your seat, you inherit the duties set out in {ifThen(state === "California", "California Corporations Code for directors of a non-profit mutual benefit corporation.", state + " Corporations Code for directors.")} Those duties stack on top of the ones already imposed by our {docs_abbrev}, Bylaws, rules, and architectural regulations. Ignoring or under-enforcing any of them can expose us — individually and collectively — to lawsuits. If we let enforcement slide long enough, we can even lose the right to enforce at all, under the doctrine of *estoppel*. And losing an enforcement remedy we were obligated to protect is, itself, grounds to be sued.
+The moment you take your seat, you inherit the duties set out in {state + " statutes for community association directors."} Those duties stack on top of the ones already imposed by our {docs_abbrev}, Bylaws, rules, and architectural regulations. Ignoring or under-enforcing any of them can expose us — individually and collectively — to lawsuits. If we let enforcement slide long enough, we can even lose the right to enforce at all, under the doctrine of *estoppel*. And losing an enforcement remedy we were obligated to protect is, itself, grounds to be sued.
 
 If a rule or a provision of our Bylaws or {docs_abbrev} is genuinely unfair, contrary to members' interests, and not required by our lenders, the city, or the law, we can change it. Both documents include amendment procedures. What we cannot do is simply ignore a rule, or enforce it inconsistently, arbitrarily, or selectively.
 

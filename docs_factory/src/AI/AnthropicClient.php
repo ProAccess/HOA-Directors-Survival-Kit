@@ -238,6 +238,27 @@ class AnthropicClient
             $parts[] = '[Meta]\n- ' . implode("\n- ", $meta);
         }
 
+        $entryParams = is_array($context['context_entry_parameters'] ?? null) ? $context['context_entry_parameters'] : [];
+        if (!empty($entryParams)) {
+            $lines = [];
+            foreach ($entryParams as $k => $v) {
+                if (is_array($v)) {
+                    $flat = array_values(array_filter(array_map(static function ($item) {
+                        return trim((string)$item);
+                    }, $v), static function ($item) {
+                        return $item !== '';
+                    }));
+                    $v = implode('; ', $flat);
+                }
+                $val = $this->stringifyPromptContextValue($v);
+                if ($val === '') continue;
+                $lines[] = $k . ': ' . $val;
+            }
+            if (!empty($lines)) {
+                $parts[] = '[Context Entry composition parameters]\n- ' . implode("\n- ", $lines);
+            }
+        }
+
         $functions = is_array($context['function_catalog'] ?? null) ? $context['function_catalog'] : [];
         if (!empty($functions)) {
             $lines = [];

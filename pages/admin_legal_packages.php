@@ -1487,6 +1487,53 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <label><strong>Review Notes</strong> <small class="text-muted">(optional)</small></label>
                         <textarea id="crDecisionNotes" class="form-control" rows="3" placeholder="Reason for acceptance, edits, rejection, or pending review…"></textarea>
                     </div>
+                    <div class="border rounded p-2 mt-3" style="background:#f8f9fb">
+                        <div class="mb-2"><strong>Context Entry Parameters</strong> <small class="text-muted">(editable)</small></div>
+                        <div class="form-row">
+                            <div class="form-group col-md-12">
+                                <label><strong>Entry Purpose</strong></label>
+                                <textarea id="crParamPurpose" class="form-control" rows="2"></textarea>
+                            </div>
+                            <div class="form-group col-md-3">
+                                <label><strong>Placement Mode</strong></label>
+                                <select id="crParamPlacement" class="form-control">
+                                    <option value="inline">inline</option>
+                                    <option value="standalone">standalone</option>
+                                    <option value="flexible">flexible</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-md-3">
+                                <label><strong>Length Min (words)</strong></label>
+                                <input id="crParamMinWords" type="number" min="0" class="form-control">
+                            </div>
+                            <div class="form-group col-md-3">
+                                <label><strong>Length Max (words)</strong></label>
+                                <input id="crParamMaxWords" type="number" min="0" class="form-control">
+                            </div>
+                            <div class="form-group col-md-3">
+                                <label><strong>Structure Hint</strong></label>
+                                <select id="crParamStructure" class="form-control">
+                                    <option value="single_sentence">single_sentence</option>
+                                    <option value="single_paragraph">single_paragraph</option>
+                                    <option value="multi_paragraph">multi_paragraph</option>
+                                    <option value="list">list</option>
+                                    <option value="mixed">mixed</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label><strong>Must Include</strong> <small class="text-muted">(one per line)</small></label>
+                                <textarea id="crParamMustInclude" class="form-control" rows="3"></textarea>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label><strong>Must Avoid</strong> <small class="text-muted">(one per line)</small></label>
+                                <textarea id="crParamMustAvoid" class="form-control" rows="3"></textarea>
+                            </div>
+                            <div class="form-group col-md-12">
+                                <label><strong>Variable Focus</strong> <small class="text-muted">(one per line \u2014 profile fields the AI should treat as most relevant to this entry)</small></label>
+                                <textarea id="crParamVariableFocus" class="form-control" rows="3"></textarea>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="modal-footer d-flex justify-content-between flex-wrap" style="gap:8px">
                     <div class="text-muted" style="font-size:0.85em">Accepted text may match the recommendation or include operator edits.</div>
@@ -3722,6 +3769,41 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return runRecords.find(r => (r.record_id || '') === recordId) || null;
         }
 
+        function _splitLinesToList(text) {
+            return String(text || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        }
+
+        function _setCheckReviewParamsInForm(params) {
+            const p = params || {};
+            document.getElementById('crParamPurpose').value = String(p.entry_purpose || '');
+            document.getElementById('crParamPlacement').value = String(p.placement_mode || 'flexible');
+            document.getElementById('crParamMinWords').value = String(p.target_length_words_min || '');
+            document.getElementById('crParamMaxWords').value = String(p.target_length_words_max || '');
+            document.getElementById('crParamStructure').value = String(p.structure_hint || 'single_paragraph');
+            document.getElementById('crParamMustInclude').value = Array.isArray(p.must_include) ? p.must_include.join('\n') : String(p.must_include || '');
+            document.getElementById('crParamMustAvoid').value = Array.isArray(p.must_avoid) ? p.must_avoid.join('\n') : String(p.must_avoid || '');
+            document.getElementById('crParamVariableFocus').value = Array.isArray(p.variable_focus) ? p.variable_focus.join('\n') : String(p.variable_focus || '');
+        }
+
+        // Note: allow_conditionals, conditional_max_per_entry, and
+        // require_branch_self_check are internal AI safety guardrails, not
+        // user-facing authoring decisions. They are intentionally not
+        // collected here; the server resolves them from the catalog baseline
+        // (context_entry_catalog.json) and preserves them regardless of what
+        // this form submits.
+        function _getCheckReviewParamsFromForm() {
+            return {
+                entry_purpose: document.getElementById('crParamPurpose').value.trim(),
+                placement_mode: document.getElementById('crParamPlacement').value,
+                target_length_words_min: Number(document.getElementById('crParamMinWords').value || 0),
+                target_length_words_max: Number(document.getElementById('crParamMaxWords').value || 0),
+                structure_hint: document.getElementById('crParamStructure').value,
+                must_include: _splitLinesToList(document.getElementById('crParamMustInclude').value),
+                must_avoid: _splitLinesToList(document.getElementById('crParamMustAvoid').value),
+                variable_focus: _splitLinesToList(document.getElementById('crParamVariableFocus').value),
+            };
+        }
+
         function _openCheckReview(jKey, recordId) {
             const record = _findCheckRecord(jKey, recordId);
             if (!record) {
@@ -3744,6 +3826,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             document.getElementById('crRecommendedText').value = record.recommended_text || '';
             document.getElementById('crAcceptedText').value = record.accepted_text || record.recommended_text || '';
             document.getElementById('crDecisionNotes').value = record.decision_notes || '';
+            _setCheckReviewParamsInForm(record.context_entry_parameters || {});
             _setCheckReviewActionState(record);
             $('#checkReviewModal').modal('show');
         }
@@ -3755,6 +3838,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const layer = document.getElementById('sourcesLayer').value;
             const acceptedText = document.getElementById('crAcceptedText').value;
             const decisionNotes = document.getElementById('crDecisionNotes').value;
+            const contextEntryParams = _getCheckReviewParamsFromForm();
 
             if ((decision === 'accepted' || decision === 'accepted_with_edits') && !acceptedText.trim()) {
                 alert('Accepted text is required for accepted decisions.');
@@ -3769,6 +3853,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     decision,
                     accepted_text: acceptedText,
                     decision_notes: decisionNotes,
+                    context_entry_parameters: contextEntryParams,
                 });
                 $('#checkReviewModal').modal('hide');
                 await _loadCheckResults(jKey, true);

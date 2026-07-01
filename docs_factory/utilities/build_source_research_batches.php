@@ -40,7 +40,7 @@ if ($h === false) {
     fwrite(STDERR, "Unable to read input queue.\n");
     exit(1);
 }
-$header = fgetcsv($h);
+$header = fgetcsv($h, 0, ',', '"', '');
 if (!is_array($header)) {
     fclose($h);
     fwrite(STDERR, "Invalid CSV header in input queue.\n");
@@ -48,14 +48,13 @@ if (!is_array($header)) {
 }
 
 $rows = [];
-while (($r = fgetcsv($h)) !== false) {
+while (($r = fgetcsv($h, 0, ',', '"', '')) !== false) {
     $rec = array_combine($header, $r);
     if (!is_array($rec)) continue;
     if (($rec['country_code'] ?? '') !== 'us') continue;
 
     // Source-first execution: keep research fields, drop draft generation intent.
-    $rec['draft_brief_status'] = 'pending';
-    $rec['draft_full_status'] = 'pending';
+    $rec['draft_context_entry_status'] = 'pending';
     $rec['review_status'] = 'pending_human_review';
     $rec['ai_research_status'] = 'ready_for_ai_research';
 

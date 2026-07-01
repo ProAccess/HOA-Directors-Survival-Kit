@@ -84,25 +84,56 @@
             "type": "string",
             "maxLength": 4000
           },
-          "confidence": {
+          "entry_purpose": {
             "type": "string",
-            "enum": ["high", "medium", "low"]
+            "maxLength": 4000
           },
-          "draft_brief": {
+          "placement_mode": {
             "type": "string",
-            "maxLength": 20000
+            "enum": ["inline", "standalone", "flexible"]
           },
-          "draft_full": {
+          "target_length_words_min": {
+            "type": ["integer", "string"]
+          },
+          "target_length_words_max": {
+            "type": ["integer", "string"]
+          },
+          "structure_hint": {
+            "type": "string",
+            "enum": ["single_sentence", "single_paragraph", "multi_paragraph", "list", "mixed"]
+          },
+          "must_include": {
+            "type": ["string", "array"],
+            "items": { "type": "string" }
+          },
+          "must_avoid": {
+            "type": ["string", "array"],
+            "items": { "type": "string" }
+          },
+          "allow_conditionals": {
+            "type": ["boolean", "string"]
+          },
+          "conditional_max_per_entry": {
+            "type": ["integer", "string"]
+          },
+          "require_branch_self_check": {
+            "type": ["boolean", "string"]
+          },
+          "variable_focus": {
+            "type": ["string", "array"],
+            "items": { "type": "string" }
+          },
+          "draft_context_entry": {
             "type": "string",
             "maxLength": 60000
           },
-          "draft_brief_status": {
+          "draft_context_entry_status": {
             "type": "string",
             "enum": ["pending", "generated", "not_applicable", "needs_revision"]
           },
-          "draft_full_status": {
+          "confidence": {
             "type": "string",
-            "enum": ["pending", "generated", "not_applicable", "needs_revision"]
+            "enum": ["high", "medium", "low"]
           },
           "fallback_recommendation": {
             "type": "string",
@@ -146,8 +177,7 @@
             "then": {
               "properties": {
                 "authority_type_actual": { "const": "none_found" },
-                "draft_brief_status": { "enum": ["not_applicable", "pending"] },
-                "draft_full_status": { "enum": ["not_applicable", "pending"] }
+                "draft_context_entry_status": { "enum": ["not_applicable", "pending"] }
               }
             }
           }
