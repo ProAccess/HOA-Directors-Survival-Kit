@@ -31,10 +31,10 @@ To avoid fragmented or conflicting guidance:
 
 The following non-copy diagram sources are intended to support this documentation set:
 
-- [legal_packages_architecture.drawio](../Legal_Packages_Diagrams/legal_packages_architecture.drawio)
-- [legal_packages_architecture_simplified.drawio](../Legal_Packages_Diagrams/legal_packages_architecture_simplified.drawio)
-- [legal_packages_filesystem_tree.drawio](../Legal_Packages_Diagrams/legal_packages_filesystem_tree.drawio)
-- [legal_packages_ai_review_workflow.drawio](../Legal_Packages_Diagrams/legal_packages_ai_review_workflow.drawio)
+- [legal_packages_architecture.drawio](../../Jurisdiction%20Context%20System%20Diagrams/legal_packages_architecture.drawio)
+- [legal_packages_architecture_simplified.drawio](../../Jurisdiction%20Context%20System%20Diagrams/legal_packages_architecture_simplified.drawio)
+- [legal_packages_filesystem_tree.drawio](../../Jurisdiction%20Context%20System%20Diagrams/legal_packages_filesystem_tree.drawio)
+- [legal_packages_ai_review_workflow.drawio](../../Jurisdiction%20Context%20System%20Diagrams/legal_packages_ai_review_workflow.drawio)
 
 Additional diagrams may be added later if a specific workflow or architecture step still feels too abstract after prose revision.
 

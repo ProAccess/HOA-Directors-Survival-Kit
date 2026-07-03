@@ -23,6 +23,7 @@
  *   getDependencyIndex – bidirectional mapping: document->resources and resource->documents
  *   getTemplateReferencePreview – read-only contextual preview lines for a template file/line
  *   createJurisdiction      – create a new jurisdiction (optionally seeded from another)
+ *   createTopicSubtopic     – add a new manifest topic/subtopic and optional catalog guidance
  *
  *   --- Admin dashboard (Phase 1) ---
  *   getReviewStatus         – per-jurisdiction last_verified / next_review_due summary
@@ -42,6 +43,10 @@
  *   getCheckResults         – fetch persisted check run records for a jurisdiction
  *   dismissCheckResult      – mark one record as dismissed (decision=rejected)
  *   updateCheckResultDecision – save operator review decision/text for one check record
+ *
+ *   --- Rollout maintenance (Phase 2) ---
+ *   regenerateRolloutArtifacts – rebuild jurisdiction_research_scope.csv, ai_research_queue.csv, ai_research_batch_manifest.csv
+ *   buildSourceResearchBatches – generate us_source_research_queue.csv and batch slice files from ai_research_queue.csv
  */
 
 session_start();
@@ -174,6 +179,422 @@ function loadManifest(): array
     if (!file_exists($path)) return [];
     $data = json_decode(file_get_contents($path), true);
     return is_array($data) ? $data : [];
+}
+
+function saveManifest(array $manifest): bool
+{
+    $path = systemBase() . '/manifest.json';
+    $json = json_encode($manifest, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    if (!is_string($json) || $json === '') {
+        return false;
+    }
+    return @file_put_contents($path, $json . "\n") !== false;
+}
+
+function ensureCatalogCategoryDefaults(string $categoryKey, string $categoryDescription = '', string $seedCategoryKey = ''): bool
+{
+    $catalogPath = __DIR__ . '/../gendocs/legal_packages/context_entry_catalog.json';
+    $raw = @file_get_contents($catalogPath);
+    $catalog = is_string($raw) ? json_decode($raw, true) : null;
+    if (!is_array($catalog)) {
+        return false;
+    }
+
+    if (!is_array($catalog['defaults'] ?? null)) {
+        $catalog['defaults'] = [];
+    }
+    if (!is_array($catalog['category_defaults'] ?? null)) {
+        $catalog['category_defaults'] = [];
+    }
+
+    if (!isset($catalog['category_defaults'][$categoryKey]) || !is_array($catalog['category_defaults'][$categoryKey])) {
+        $seed = [];
+        if ($seedCategoryKey !== '' && isset($catalog['category_defaults'][$seedCategoryKey]) && is_array($catalog['category_defaults'][$seedCategoryKey])) {
+            $seed = $catalog['category_defaults'][$seedCategoryKey];
+        }
+
+        $entry = array_merge($catalog['defaults'], $seed);
+        if ($categoryDescription !== '' && empty($entry['entry_purpose'])) {
+            $entry['entry_purpose'] = $categoryDescription;
+        }
+        $catalog['category_defaults'][$categoryKey] = $entry;
+    }
+
+    $encoded = json_encode($catalog, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    if (!is_string($encoded) || $encoded === '') {
+        return false;
+    }
+    return @file_put_contents($catalogPath, $encoded . "\n") !== false;
+}
+
+function performRolloutArtifactRegeneration(int $batchSize = 150): array
+{
+    $base = systemBase();
+    $registryPath = $base . '/jurisdictions/registry.json';
+    $manifestPath = $base . '/gendocs/legal_packages/manifest.json';
+    $catalogPath = $base . '/gendocs/legal_packages/context_entry_catalog.json';
+    $docDir = $base . '/Documentation/AI_Jurisdiction_Context_Engine_Rollout';
+    $scopePath = $docDir . '/jurisdiction_research_scope.csv';
+    $queuePath = $docDir . '/ai_research_queue.csv';
+    $batchManifestPath = $docDir . '/ai_research_batch_manifest.csv';
+
+    if (!is_dir($docDir) && !mkdir($docDir, 0775, true)) {
+        return ['error' => 'Unable to create output directory'];
+    }
+
+    $registryRaw = @file_get_contents($registryPath);
+    $registry = is_string($registryRaw) ? json_decode($registryRaw, true) : null;
+    $countries = is_array($registry['countries'] ?? null) ? $registry['countries'] : [];
+
+    // Build scope rows
+    $scopeCountries = [
+        'us' => 'United States',
+        'ca' => 'Canada',
+        'za' => 'South Africa',
+        'au' => 'Australia',
+        'ae' => 'United Arab Emirates',
+        'es' => 'Spain',
+        'gb' => 'United Kingdom',
+    ];
+
+    $scopeRows = [
+        [
+            'jurisdiction_key',
+            'country_code',
+            'region_code',
+            'country_label',
+            'region_label',
+            'in_registry',
+            'source_research_status',
+            'fallback_policy',
+            'notes'
+        ]
+    ];
+    $scopeRows[] = [
+        'global/default',
+        'global',
+        'default',
+        'Global',
+        'Default',
+        'yes',
+        'best_practice',
+        'n/a',
+        'Global best-practice fallback'
+    ];
+    $scopeRows[] = [
+        'us/default',
+        'us',
+        'default',
+        'United States',
+        'Default',
+        'yes',
+        'federal_or_us_wide_only',
+        'fallback_to_global_default_when_blank',
+        'Middle fallback layer for US'
+    ];
+
+    foreach ($scopeCountries as $countryCode => $countryLabel) {
+        if ($countryCode === 'us') {
+            continue;
+        } elseif (!isset($countries[$countryCode])) {
+            $scopeRows[] = [
+                $countryCode . '/default',
+                $countryCode,
+                'default',
+                $countryLabel,
+                'Default',
+                'no',
+                'pending_registry_setup',
+                'fallback_to_global_default_when_blank',
+                'Country requested but not present in registry'
+            ];
+            continue;
+        }
+
+        $resolvedCountryLabel = (string)($countries[$countryCode]['label'] ?? $countryLabel);
+        $scopeRows[] = [
+            $countryCode . '/default',
+            $countryCode,
+            'default',
+            $resolvedCountryLabel,
+            'Default',
+            'yes',
+            'country_default_review',
+            'fallback_to_global_default_when_blank',
+            'Country-level fallback row'
+        ];
+
+        $subdivisions = $countries[$countryCode]['subdivisions'] ?? [];
+        if (!is_array($subdivisions)) {
+            continue;
+        }
+        ksort($subdivisions);
+
+        foreach ($subdivisions as $subCode => $entry) {
+            $regionLabel = (string)($entry['label'] ?? $subCode);
+            $status = $countryCode === 'us' ? 'research_required' : 'research_optional_by_priority';
+            $notes = $countryCode === 'us'
+                ? 'Include state even when no authority found; rely on fallbacks if blank'
+                : 'Include because country is in CAI scope list';
+
+            $scopeRows[] = [
+                $countryCode . '/' . $subCode,
+                $countryCode,
+                (string)$subCode,
+                (string)($countries[$countryCode]['label'] ?? $countryLabel),
+                $regionLabel,
+                'yes',
+                $status,
+                'local_blank_falls_to_country_default_then_global_default',
+                $notes,
+            ];
+        }
+    }
+
+    $scopeFile = @fopen($scopePath, 'w');
+    if (!$scopeFile) {
+        return ['error' => 'Unable to write scope file'];
+    }
+    foreach ($scopeRows as $row) {
+        fputcsv($scopeFile, $row, ',', '"', '');
+    }
+    fclose($scopeFile);
+
+    // Load manifest and catalog
+    $manifestRaw = @file_get_contents($manifestPath);
+    $manifest = is_string($manifestRaw) ? json_decode($manifestRaw, true) : null;
+    $topicCategories = is_array($manifest['topic_categories'] ?? null) ? $manifest['topic_categories'] : [];
+
+    $catalogRaw = @file_get_contents($catalogPath);
+    $catalog = is_string($catalogRaw) ? json_decode($catalogRaw, true) : null;
+    $catalogDefaults = is_array($catalog['defaults'] ?? null) ? $catalog['defaults'] : [];
+    $catalogCategoryDefaults = is_array($catalog['category_defaults'] ?? null) ? $catalog['category_defaults'] : [];
+    $catalogTopicOverrides = is_array($catalog['topic_overrides'] ?? null) ? $catalog['topic_overrides'] : [];
+
+    $resolveParams = static function (string $topicKey, string $category) use ($catalogDefaults, $catalogCategoryDefaults, $catalogTopicOverrides): array {
+        $params = $catalogDefaults;
+        if (isset($catalogCategoryDefaults[$category]) && is_array($catalogCategoryDefaults[$category])) {
+            $params = array_merge($params, $catalogCategoryDefaults[$category]);
+        }
+        if (isset($catalogTopicOverrides[$topicKey]) && is_array($catalogTopicOverrides[$topicKey])) {
+            $params = array_merge($params, $catalogTopicOverrides[$topicKey]);
+        }
+        $mustInclude = implode('; ', array_values(array_filter(array_map('strval', is_array($params['must_include'] ?? null) ? $params['must_include'] : []), static function ($v) {
+            return trim((string)$v) !== '';
+        })));
+        $mustAvoid = implode('; ', array_values(array_filter(array_map('strval', is_array($params['must_avoid'] ?? null) ? $params['must_avoid'] : []), static function ($v) {
+            return trim((string)$v) !== '';
+        })));
+        $varFocus = implode('; ', array_values(array_filter(array_map('strval', is_array($params['variable_focus'] ?? null) ? $params['variable_focus'] : []), static function ($v) {
+            return trim((string)$v) !== '';
+        })));
+
+        return [
+            'entry_purpose' => (string)($params['entry_purpose'] ?? ''),
+            'placement_mode' => (string)($params['placement_mode'] ?? 'flexible'),
+            'target_length_words_min' => (string)((int)($params['target_length_words_min'] ?? 80)),
+            'target_length_words_max' => (string)((int)($params['target_length_words_max'] ?? 220)),
+            'structure_hint' => (string)($params['structure_hint'] ?? 'single_paragraph'),
+            'must_include' => $mustInclude,
+            'must_avoid' => $mustAvoid,
+            'allow_conditionals' => !empty($params['allow_conditionals']) ? 'yes' : 'no',
+            'conditional_max_per_entry' => (string)((int)($params['conditional_max_per_entry'] ?? 2)),
+            'require_branch_self_check' => !empty($params['require_branch_self_check']) ? 'yes' : 'no',
+            'variable_focus' => $varFocus,
+        ];
+    };
+
+    $topics = [];
+    foreach ($topicCategories as $category => $categoryData) {
+        $topicKeys = is_array($categoryData['topic_keys'] ?? null) ? $categoryData['topic_keys'] : [];
+        foreach ($topicKeys as $subKey => $description) {
+            $topics[] = [
+                'topic_key' => $category . '/' . $subKey,
+                'category' => (string)$category,
+                'topic_description' => (string)$description,
+                'category_description' => (string)($categoryData['description'] ?? ''),
+                'context_params' => $resolveParams($category . '/' . $subKey, (string)$category),
+            ];
+        }
+    }
+
+    $queueHeader = [
+        'jurisdiction_key',
+        'country_code',
+        'region_code',
+        'country_label',
+        'region_label',
+        'in_registry',
+        'topic_key',
+        'category',
+        'topic_description',
+        'category_description',
+        'entry_purpose',
+        'placement_mode',
+        'target_length_words_min',
+        'target_length_words_max',
+        'structure_hint',
+        'must_include',
+        'must_avoid',
+        'allow_conditionals',
+        'conditional_max_per_entry',
+        'require_branch_self_check',
+        'variable_focus',
+        'ai_research_status',
+        'ai_research_priority',
+        'authority_type_expected',
+        'source_found',
+        'source_citation',
+        'source_url',
+        'source_notes',
+        'draft_context_entry_status',
+        'target_layer',
+        'fallback_policy',
+        'review_status',
+        'owner',
+        'last_updated'
+    ];
+
+    $today = date('Y-m-d');
+    $queueRows = [];
+
+    foreach (array_slice($scopeRows, 1) as $scopeRow) {
+        $scopeRecord = array_combine($scopeRows[0], $scopeRow);
+        if (!is_array($scopeRecord)) {
+            continue;
+        }
+
+        $jKey = (string)$scopeRecord['jurisdiction_key'];
+        $countryCode = (string)$scopeRecord['country_code'];
+        $regionCode = (string)$scopeRecord['region_code'];
+        if ($jKey === '' || $jKey === 'global/default') {
+            continue;
+        }
+
+        $targetLayer = 'local';
+        $expectedAuthority = 'local_or_subnational';
+        $priority = 'medium';
+
+        if ($jKey === 'us/default') {
+            $targetLayer = 'us_default';
+            $expectedAuthority = 'us_federal_or_us_wide';
+            $priority = 'high';
+        } elseif ($regionCode === 'default') {
+            $targetLayer = 'country_default';
+            $expectedAuthority = 'country_wide_or_best_practice';
+        } elseif ($countryCode === 'us') {
+            $targetLayer = 'local';
+            $expectedAuthority = 'state_or_local';
+            $priority = 'high';
+        }
+
+        foreach ($topics as $topic) {
+            $queueRows[] = [
+                $jKey,
+                $countryCode,
+                $regionCode,
+                (string)$scopeRecord['country_label'],
+                (string)$scopeRecord['region_label'],
+                (string)$scopeRecord['in_registry'],
+                $topic['topic_key'],
+                $topic['category'],
+                $topic['topic_description'],
+                $topic['category_description'],
+                (string)($topic['context_params']['entry_purpose'] ?? ''),
+                (string)($topic['context_params']['placement_mode'] ?? 'flexible'),
+                (string)($topic['context_params']['target_length_words_min'] ?? '80'),
+                (string)($topic['context_params']['target_length_words_max'] ?? '220'),
+                (string)($topic['context_params']['structure_hint'] ?? 'single_paragraph'),
+                (string)($topic['context_params']['must_include'] ?? ''),
+                (string)($topic['context_params']['must_avoid'] ?? ''),
+                (string)($topic['context_params']['allow_conditionals'] ?? 'yes'),
+                (string)($topic['context_params']['conditional_max_per_entry'] ?? '2'),
+                (string)($topic['context_params']['require_branch_self_check'] ?? 'yes'),
+                (string)($topic['context_params']['variable_focus'] ?? ''),
+                'ready_for_ai_research',
+                $priority,
+                $expectedAuthority,
+                '',
+                '',
+                '',
+                '',
+                'pending',
+                $targetLayer,
+                (string)$scopeRecord['fallback_policy'],
+                'pending_human_review',
+                '',
+                $today,
+            ];
+        }
+    }
+
+    $queueFile = @fopen($queuePath, 'w');
+    if (!$queueFile) {
+        return ['error' => 'Unable to write queue file'];
+    }
+    fputcsv($queueFile, $queueHeader, ',', '"', '');
+    foreach ($queueRows as $row) {
+        fputcsv($queueFile, $row, ',', '"', '');
+    }
+    fclose($queueFile);
+
+    // Sort and batch
+    $priorityOrder = ['high' => 1, 'medium' => 2, 'low' => 3];
+    usort($queueRows, static function (array $a, array $b) use ($priorityOrder): int {
+        $pa = $priorityOrder[$a[22] ?? ''] ?? 9;
+        $pb = $priorityOrder[$b[22] ?? ''] ?? 9;
+        if ($pa !== $pb) return $pa <=> $pb;
+        if (($a[0] ?? '') !== ($b[0] ?? '')) return strcmp((string)($a[0] ?? ''), (string)($b[0] ?? ''));
+        return strcmp((string)($a[6] ?? ''), (string)($b[6] ?? ''));
+    });
+
+    $batches = [];
+    foreach ($queueRows as $index => $row) {
+        $batchNumber = intdiv($index, $batchSize) + 1;
+        if (!isset($batches[$batchNumber])) {
+            $batches[$batchNumber] = [];
+        }
+        $batches[$batchNumber][] = $row;
+    }
+
+    $batchManifestRows = [
+        ['batch_id', 'batch_number', 'row_count', 'jurisdictions', 'topics', 'start_priority', 'end_priority']
+    ];
+    foreach ($batches as $batchNum => $batchRows) {
+        $jurisdictions = array_unique(array_map(static fn($r) => $r[0], $batchRows));
+        $topicKeys = array_unique(array_map(static fn($r) => $r[6], $batchRows));
+        $priorities = array_unique(array_map(static fn($r) => $r[22], $batchRows));
+        $batchManifestRows[] = [
+            'batch_' . str_pad((string)$batchNum, 3, '0', STR_PAD_LEFT),
+            (string)$batchNum,
+            (string)count($batchRows),
+            (string)count($jurisdictions),
+            (string)count($topicKeys),
+            (string)(min($priorities) ?? 'unknown'),
+            (string)(max($priorities) ?? 'unknown'),
+        ];
+    }
+
+    $batchManifestFile = @fopen($batchManifestPath, 'w');
+    if (!$batchManifestFile) {
+        return ['error' => 'Unable to write batch manifest'];
+    }
+    foreach ($batchManifestRows as $row) {
+        fputcsv($batchManifestFile, $row, ',', '"', '');
+    }
+    fclose($batchManifestFile);
+
+    return [
+        'ok' => true,
+        'scope_rows' => count($scopeRows) - 1,
+        'queue_rows' => count($queueRows),
+        'batches_created' => count($batches),
+        'artifacts' => [
+            'jurisdiction_research_scope.csv',
+            'ai_research_queue.csv',
+            'ai_research_batch_manifest.csv'
+        ]
+    ];
 }
 
 /**
@@ -3367,6 +3788,120 @@ switch ($action) {
             jsonExit(['ok' => true, 'jurisdiction' => $jKey, 'layer' => $layer]);
         }
 
+    case 'createTopicSubtopic': {
+            requireSystemLegalMaint();
+
+            $categoryKey = strtolower(trim((string)($params['category_key'] ?? '')));
+            $subKey = strtolower(trim((string)($params['sub_key'] ?? '')));
+            $topicDescription = trim((string)($params['topic_description'] ?? ''));
+            $categoryDescription = trim((string)($params['category_description'] ?? ''));
+            $seedCategoryKey = strtolower(trim((string)($params['seed_category_key'] ?? '')));
+
+            if (!preg_match('/^[a-z0-9_\-]+$/', $categoryKey)) {
+                jsonExit(['error' => 'category_key is required and must be lowercase letters/numbers/_/-.'], 400);
+            }
+            if (!preg_match('/^[a-z0-9_\-]+$/', $subKey)) {
+                jsonExit(['error' => 'sub_key is required and must be lowercase letters/numbers/_/-.'], 400);
+            }
+            if ($topicDescription === '') {
+                jsonExit(['error' => 'topic_description is required.'], 400);
+            }
+
+            $manifest = loadManifest();
+            if (!is_array($manifest) || !is_array($manifest['topic_categories'] ?? null)) {
+                jsonExit(['error' => 'manifest.json could not be loaded.'], 500);
+            }
+
+            $topicCategories = $manifest['topic_categories'];
+            $isNewCategory = !isset($topicCategories[$categoryKey]);
+            if ($isNewCategory && $categoryDescription === '') {
+                jsonExit(['error' => 'category_description is required when creating a new category.'], 400);
+            }
+
+            if ($isNewCategory) {
+                $topicCategories[$categoryKey] = [
+                    'description' => $categoryDescription,
+                    'topic_keys' => [],
+                ];
+            }
+
+            if (!is_array($topicCategories[$categoryKey]['topic_keys'] ?? null)) {
+                $topicCategories[$categoryKey]['topic_keys'] = [];
+            }
+
+            if (isset($topicCategories[$categoryKey]['topic_keys'][$subKey])) {
+                jsonExit(['error' => 'topic key already exists: ' . $categoryKey . '/' . $subKey], 409);
+            }
+
+            $topicCategories[$categoryKey]['topic_keys'][$subKey] = $topicDescription;
+
+            // Keep deterministic order for cleaner diffs.
+            ksort($topicCategories);
+            foreach ($topicCategories as &$catData) {
+                if (is_array($catData['topic_keys'] ?? null)) {
+                    ksort($catData['topic_keys']);
+                }
+            }
+            unset($catData);
+
+            $manifest['topic_categories'] = $topicCategories;
+            if (!saveManifest($manifest)) {
+                jsonExit(['error' => 'Failed to save manifest.json'], 500);
+            }
+
+            // Ensure category defaults exist in catalog for new categories.
+            if (!ensureCatalogCategoryDefaults($categoryKey, $categoryDescription, $seedCategoryKey)) {
+                jsonExit(['error' => 'Topic was added to manifest, but catalog defaults update failed.'], 500);
+            }
+
+            $topicKey = $categoryKey . '/' . $subKey;
+            $topicOverride = [];
+            if (isset($params['entry_purpose']) && trim((string)$params['entry_purpose']) !== '') {
+                $topicOverride['entry_purpose'] = trim((string)$params['entry_purpose']);
+            }
+            if (isset($params['placement_mode']) && trim((string)$params['placement_mode']) !== '') {
+                $topicOverride['placement_mode'] = trim((string)$params['placement_mode']);
+            }
+            if (isset($params['target_length_words_min']) && (string)$params['target_length_words_min'] !== '') {
+                $topicOverride['target_length_words_min'] = (int)$params['target_length_words_min'];
+            }
+            if (isset($params['target_length_words_max']) && (string)$params['target_length_words_max'] !== '') {
+                $topicOverride['target_length_words_max'] = (int)$params['target_length_words_max'];
+            }
+            if (isset($params['structure_hint']) && trim((string)$params['structure_hint']) !== '') {
+                $topicOverride['structure_hint'] = trim((string)$params['structure_hint']);
+            }
+            if (isset($params['must_include']) && is_array($params['must_include'])) {
+                $topicOverride['must_include'] = $params['must_include'];
+            }
+            if (isset($params['must_avoid']) && is_array($params['must_avoid'])) {
+                $topicOverride['must_avoid'] = $params['must_avoid'];
+            }
+            if (isset($params['variable_focus']) && is_array($params['variable_focus'])) {
+                $topicOverride['variable_focus'] = $params['variable_focus'];
+            }
+
+            if (!empty($topicOverride)) {
+                if (!saveContextEntryCatalogTopicOverride($topicKey, $topicOverride)) {
+                    jsonExit(['error' => 'Topic was added to manifest, but topic override update failed.'], 500);
+                }
+            }
+
+            appendAuditLog('createTopicSubtopic', [
+                'topic_key' => $topicKey,
+                'category_key' => $categoryKey,
+                'sub_key' => $subKey,
+                'category_created' => $isNewCategory,
+                'seed_category_key' => $seedCategoryKey !== '' ? $seedCategoryKey : null,
+            ]);
+
+            jsonExit([
+                'ok' => true,
+                'topic_key' => $topicKey,
+                'category_created' => $isNewCategory,
+            ]);
+        }
+
     case 'listRegistry': {
             // Read-only view of the jurisdiction registry. Used by the admin UI
             // to populate cascading country/subdivision dropdowns.
@@ -3878,6 +4413,173 @@ switch ($action) {
                 'bytes'  => $bytes,
                 'oldest' => $oldest ? date('Y-m-d H:i', $oldest) : '',
                 'newest' => $newest ? date('Y-m-d H:i', $newest) : '',
+            ]);
+        }
+
+        // ── ROLLOUT MAINTENANCE (Phase 2) ────────────────────────────────────────
+
+    case 'regenerateRolloutArtifacts': {
+            requireSystemLegalMaint();
+            $batchSize = isset($params['batch_size']) && is_numeric($params['batch_size'])
+                ? max(25, (int)$params['batch_size'])
+                : 150;
+
+            $result = performRolloutArtifactRegeneration($batchSize);
+            if (!empty($result['error'])) {
+                jsonExit(['error' => $result['error']], 500);
+            }
+
+            appendAuditLog('regenerateRolloutArtifacts', [
+                'batch_size' => $batchSize,
+                'scope_rows' => $result['scope_rows'] ?? 0,
+                'queue_rows' => $result['queue_rows'] ?? 0,
+                'batches_created' => $result['batches_created'] ?? 0,
+                'artifacts_updated' => $result['artifacts'] ?? [],
+            ]);
+        }
+
+    case 'buildSourceResearchBatches': {
+            requireSystemLegalMaint();
+            $batchSize = isset($params['batch_size']) && is_numeric($params['batch_size'])
+                ? max(25, (int)$params['batch_size'])
+                : 150;
+
+            $docDir = systemBase() . '/Documentation/AI_Jurisdiction_Context_Engine_Rollout';
+            $inQueue = $docDir . '/ai_research_queue.csv';
+            if (!file_exists($inQueue)) {
+                jsonExit(['error' => 'ai_research_queue.csv not found. Regenerate rollout artifacts first.'], 404);
+            }
+
+            // Read main queue, filter US rows, batch them
+            $h = @fopen($inQueue, 'r');
+            if (!$h) {
+                jsonExit(['error' => 'Unable to read ai_research_queue.csv'], 500);
+            }
+
+            $header = @fgetcsv($h, 0, ',', '"', '');
+            if (!is_array($header)) {
+                @fclose($h);
+                jsonExit(['error' => 'Invalid CSV header in ai_research_queue.csv'], 400);
+            }
+
+            $rows = [];
+            while (($row = @fgetcsv($h, 0, ',', '"', '')) !== false) {
+                if (!is_array($row)) continue;
+                $rec = @array_combine($header, $row);
+                if (!is_array($rec)) continue;
+                if (($rec['country_code'] ?? '') !== 'us') continue;
+
+                $rec['draft_context_entry_status'] = 'pending';
+                $rec['review_status'] = 'pending_human_review';
+                $rec['ai_research_status'] = 'ready_for_ai_research';
+                $rows[] = $rec;
+            }
+            @fclose($h);
+
+            // Sort by priority
+            $priorityOrder = ['high' => 1, 'medium' => 2, 'low' => 3];
+            usort($rows, static function (array $a, array $b) use ($priorityOrder): int {
+                $pa = $priorityOrder[$a['ai_research_priority'] ?? ''] ?? 9;
+                $pb = $priorityOrder[$b['ai_research_priority'] ?? ''] ?? 9;
+                if ($pa !== $pb) return $pa <=> $pb;
+                if (($a['jurisdiction_key'] ?? '') !== ($b['jurisdiction_key'] ?? '')) {
+                    return strcmp((string)($a['jurisdiction_key'] ?? ''), (string)($b['jurisdiction_key'] ?? ''));
+                }
+                return strcmp((string)($a['topic_key'] ?? ''), (string)($b['topic_key'] ?? ''));
+            });
+
+            // Write US source research queue
+            $outQueue = $docDir . '/us_source_research_queue.csv';
+            $out = @fopen($outQueue, 'w');
+            if (!$out) {
+                jsonExit(['error' => 'Unable to write us_source_research_queue.csv'], 500);
+            }
+            @fputcsv($out, $header, ',', '"', '');
+            foreach ($rows as $rec) {
+                $outRow = [];
+                foreach ($header as $col) {
+                    $outRow[] = $rec[$col] ?? '';
+                }
+                @fputcsv($out, $outRow, ',', '"', '');
+            }
+            @fclose($out);
+
+            // Write batch slices
+            $outManifest = $docDir . '/us_source_research_batch_manifest.csv';
+            $batchManifestRows = [
+                ['batch_id', 'batch_number', 'row_count', 'jurisdictions', 'topics', 'start_priority', 'end_priority']
+            ];
+
+            $batches = [];
+            foreach ($rows as $index => $row) {
+                $batchNumber = intdiv($index, $batchSize) + 1;
+                if (!isset($batches[$batchNumber])) {
+                    $batches[$batchNumber] = [];
+                }
+                $batches[$batchNumber][] = $row;
+            }
+
+            foreach ($batches as $batchNum => $batchRows) {
+                $batchFileName = 'us_source_research_batch_' . str_pad((string)$batchNum, 3, '0', STR_PAD_LEFT) . '.csv';
+                $batchPath = $docDir . '/' . $batchFileName;
+                $batchFile = @fopen($batchPath, 'w');
+                if (!$batchFile) {
+                    jsonExit(['error' => "Unable to write batch file: $batchFileName"], 500);
+                }
+                @fputcsv($batchFile, $header, ',', '"', '');
+                foreach ($batchRows as $rec) {
+                    $outRow = [];
+                    foreach ($header as $col) {
+                        $outRow[] = $rec[$col] ?? '';
+                    }
+                    @fputcsv($batchFile, $outRow, ',', '"', '');
+                }
+                @fclose($batchFile);
+
+                $jurisdictions = count(array_unique(array_map(static fn($r) => $r['jurisdiction_key'] ?? '', $batchRows)));
+                $topics = count(array_unique(array_map(static fn($r) => $r['topic_key'] ?? '', $batchRows)));
+                $priorities = array_map(static fn($r) => $r['ai_research_priority'] ?? '', $batchRows);
+                $batchManifestRows[] = [
+                    'batch_' . str_pad((string)$batchNum, 3, '0', STR_PAD_LEFT),
+                    (string)$batchNum,
+                    (string)count($batchRows),
+                    (string)$jurisdictions,
+                    (string)$topics,
+                    (string)(min($priorities) ?? 'unknown'),
+                    (string)(max($priorities) ?? 'unknown'),
+                ];
+            }
+
+            $manifestFile = @fopen($outManifest, 'w');
+            if (!$manifestFile) {
+                jsonExit(['error' => 'Unable to write us_source_research_batch_manifest.csv'], 500);
+            }
+            foreach ($batchManifestRows as $row) {
+                @fputcsv($manifestFile, $row, ',', '"', '');
+            }
+            @fclose($manifestFile);
+
+            $batchFilesList = [];
+            for ($i = 1; $i <= count($batches); $i++) {
+                $batchFilesList[] = 'us_source_research_batch_' . str_pad((string)$i, 3, '0', STR_PAD_LEFT) . '.csv';
+            }
+
+            appendAuditLog('buildSourceResearchBatches', [
+                'batch_size' => $batchSize,
+                'us_rows_processed' => count($rows),
+                'batches_generated' => count($batches),
+            ]);
+
+            jsonExit([
+                'ok' => true,
+                'timestamp' => date('Y-m-d H:i:s'),
+                'batch_size' => $batchSize,
+                'us_rows_total' => count($rows),
+                'batches_generated' => count($batches),
+                'artifacts_updated' => array_merge([
+                    'us_source_research_queue.csv',
+                    'us_source_research_batch_manifest.csv'
+                ], $batchFilesList),
             ]);
         }
 

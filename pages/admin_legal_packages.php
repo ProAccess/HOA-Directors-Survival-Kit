@@ -975,9 +975,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 </a>
             </li>
             <li class="nav-item ml-auto">
-                <button class="btn btn-sm btn-success mt-2" data-toggle="modal" data-target="#addJurisdictionModal" title="Open the jurisdiction setup wizard to add a new country or subdivision and optionally seed it from fallback content.">
-                    <i class="fa fa-plus"></i> Add Jurisdiction
-                </button>
+                <div class="d-flex" style="gap:6px; margin-top:8px;">
+                    <button class="btn btn-sm btn-outline-primary" data-toggle="modal" data-target="#addTopicSubtopicModal" title="Add a new category/subtopic key to the Jurisdiction Context Engine taxonomy and seed optional composition guidance.">
+                        <i class="fa fa-plus"></i> Add Topic/Subtopic
+                    </button>
+                    <button class="btn btn-sm btn-success" data-toggle="modal" data-target="#addJurisdictionModal" title="Open the jurisdiction setup wizard to add a new country or subdivision and optionally seed it from fallback content.">
+                        <i class="fa fa-plus"></i> Add Jurisdiction
+                    </button>
+                </div>
             </li>
         </ul>
 
@@ -1143,6 +1148,38 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             <!-- ====== SOURCES TAB ====== -->
             <div class="tab-pane fade" id="tab-sources" role="tabpanel">
+                <div class="border rounded p-2 mb-3" style="background:#f0f8ff">
+                    <div class="d-flex flex-wrap align-items-start justify-content-between mb-2" style="gap:12px">
+                        <div style="flex:1">
+                            <strong><i class="fa fa-cogs"></i> Rollout Artifacts Management</strong>
+                            <small class="text-muted d-block mt-1">Rebuild planning queue and batch manifests when taxonomy or jurisdiction scope changes. Start here after adding new topics or jurisdictions.</small>
+                        </div>
+                    </div>
+                    <div id="rolloutStatusWrap" class="d-flex flex-wrap align-items-end" style="gap:12px; margin-bottom:12px">
+                        <div>
+                            <label for="rolloutBatchProfile" class="mb-1"><strong>Batch Size Profile:</strong></label>
+                            <select id="rolloutBatchProfile" class="form-control form-control-sm" style="width:200px">
+                                <option value="75">Compact (75 rows/batch) — easier review</option>
+                                <option value="150" selected>Standard (150 rows/batch) — balanced</option>
+                                <option value="250">Large (250 rows/batch) — faster throughput</option>
+                            </select>
+                            <small class="text-muted d-block mt-1">Choose a profile or leave custom:</small>
+                            <input type="number" id="rolloutBatchCustom" class="form-control form-control-sm mt-1" placeholder="Custom size (25–5000)" min="25" max="5000" style="width:160px">
+                        </div>
+                        <div>
+                            <button class="btn btn-sm btn-outline-primary" id="btnRegenerateRollout" title="Regenerate jurisdiction_research_scope.csv, ai_research_queue.csv, and ai_research_batch_manifest.csv from current manifest and jurisdictions. Requires system permission.">
+                                <i class="fa fa-refresh"></i> Regenerate Rollout
+                            </button>
+                        </div>
+                        <div>
+                            <button class="btn btn-sm btn-outline-info" id="btnBuildSourceBatches" title="Create US source-research batch files from the main ai_research_queue.csv for iterative source research execution.">
+                                <i class="fa fa-cubes"></i> Build Source Batches
+                            </button>
+                        </div>
+                    </div>
+                    <div id="rolloutResultWrap" class="text-muted" style="font-size:0.85em; display:none"></div>
+                </div>
+
                 <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
                     <div class="d-flex flex-wrap align-items-center justify-content-between" style="gap:8px">
                         <div>
@@ -1294,6 +1331,110 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             </div>
         </div>
     </aside>
+
+    <!-- ============ ADD TOPIC/SUBTOPIC MODAL ============ -->
+    <div class="modal fade" id="addTopicSubtopicModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document" style="max-width:800px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add Topic/Subtopic</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <small class="text-muted d-block mb-2">
+                        Adds a new taxonomy key to <code>manifest.json</code> and optional
+                        composition guidance to <code>context_entry_catalog.json</code>.
+                    </small>
+                    <div class="form-row">
+                        <div class="form-group col-6">
+                            <label>Category key <span class="text-danger">*</span></label>
+                            <input type="text" id="newTopicCategory" class="form-control" placeholder="open_meeting" style="text-transform:lowercase">
+                            <small class="text-muted">lowercase letters, numbers, underscore, hyphen</small>
+                        </div>
+                        <div class="form-group col-6">
+                            <label>Subtopic key <span class="text-danger">*</span></label>
+                            <input type="text" id="newTopicSubKey" class="form-control" placeholder="notice_requirement" style="text-transform:lowercase">
+                            <small class="text-muted">lowercase letters, numbers, underscore, hyphen</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Topic description <span class="text-danger">*</span></label>
+                        <textarea id="newTopicDescription" class="form-control" rows="2" placeholder="e.g., Required advance notice period and delivery method for board meetings"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Category description <small class="text-muted">(required for new category)</small></label>
+                        <textarea id="newTopicCategoryDescription" class="form-control" rows="2" placeholder="e.g., Board meeting transparency, notice, executive session rules"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Seed category defaults from <small class="text-muted">(optional)</small></label>
+                        <input type="text" id="newTopicSeedCategory" class="form-control" placeholder="e.g. open_meeting">
+                    </div>
+
+                    <div class="border rounded p-2" style="background:#f8f9fb">
+                        <div class="mb-2"><strong>Optional Topic Guidance</strong></div>
+                        <div class="form-group mb-2">
+                            <label>Entry purpose</label>
+                            <textarea id="newTopicEntryPurpose" class="form-control" rows="2" placeholder="e.g., Explain board meeting notice, agenda, and open meeting transparency obligations."></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-4 mb-2">
+                                <label>Placement mode</label>
+                                <select id="newTopicPlacementMode" class="form-control">
+                                    <option value="">(inherit defaults)</option>
+                                    <option value="inline">inline</option>
+                                    <option value="standalone">standalone</option>
+                                    <option value="flexible">flexible</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-4 mb-2">
+                                <label>Min words</label>
+                                <input type="number" min="0" id="newTopicMinWords" class="form-control" placeholder="110">
+                            </div>
+                            <div class="form-group col-4 mb-2">
+                                <label>Max words</label>
+                                <input type="number" min="0" id="newTopicMaxWords" class="form-control" placeholder="250">
+                            </div>
+                        </div>
+                        <div class="form-group mb-2">
+                            <label>Structure hint</label>
+                            <select id="newTopicStructureHint" class="form-control">
+                                <option value="">(inherit defaults)</option>
+                                <option value="single_sentence">single_sentence</option>
+                                <option value="single_paragraph">single_paragraph</option>
+                                <option value="multi_paragraph">multi_paragraph</option>
+                                <option value="list">list</option>
+                                <option value="mixed">mixed</option>
+                            </select>
+                        </div>
+                        <div class="form-group mb-2">
+                            <label>Must include <small class="text-muted">(one per line)</small></label>
+                            <textarea id="newTopicMustInclude" class="form-control" rows="2" placeholder="e.g., Notice deadline (e.g., 7 days before meeting)&#10;Delivery method (email, mail, or hand delivery)&#10;Public access details"></textarea>
+                        </div>
+                        <div class="form-group mb-0">
+                            <label>Must avoid <small class="text-muted">(one per line)</small></label>
+                            <textarea id="newTopicMustAvoid" class="form-control" rows="2" placeholder="e.g., Vague language like 'may' or 'should'&#10;Contradicting state law requirements&#10;Assuming knowledge of internal procedures"></textarea>
+                        </div>
+                        <div class="form-group mb-0 mt-2">
+                            <label>Variable focus <small class="text-muted">(one per line)</small></label>
+                            <textarea id="newTopicVariableFocus" class="form-control" rows="2" placeholder="e.g., association_name&#10;state_statute_reference&#10;notice_deadline_days"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group mb-0 mt-2">
+                        <small class="text-muted">Resolved key: <code id="newTopicKeyPreview">—</code></small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button class="btn btn-primary" id="btnCreateTopicSubtopic">
+                        <i class="fa fa-plus"></i> Create
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- ============ ADD JURISDICTION MODAL ============ -->
     <!--
@@ -1709,6 +1850,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             reviewJurisdictionFilter: 'Filter the Sources & Review table by jurisdiction name or code.',
             reviewAuthorUid: 'When Level is Author override, enter the author user_ID whose override layer you want to inspect.',
             btnClearCache: 'Clear AI cache entries without touching the legal content files.',
+            rolloutBatchProfile: 'Select a batch-size profile for regenerating rollout artifacts (Compact/Standard/Large) or leave empty to use a custom value.',
+            rolloutBatchCustom: 'Enter a custom batch size (25–5000 rows per batch). Overrides any selected profile. Leave empty to use the profile.',
+            btnRegenerateRollout: 'Rebuild jurisdiction_research_scope.csv, ai_research_queue.csv, and ai_research_batch_manifest.csv from the current manifest and jurisdictions. Use after adding topics or jurisdictions.',
+            btnBuildSourceBatches: 'Create US-specific source research batch files from the main ai_research_queue.csv for iterative source research. Requires ai_research_queue.csv to exist.',
             auditJurisdiction: 'Filter the audit log down to one jurisdiction.',
             auditLimit: 'Choose how many audit log entries to show at once.',
             btnRefreshAudit: 'Reload the audit log using the current filters.',
@@ -3539,12 +3684,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             h += '<div class="table-responsive"><table class="table table-sm table-bordered mb-0" style="font-size:0.88em">' +
                 '<thead class="thead-light"><tr>' +
                 '<th style="width:40px"><input type="checkbox" class="check-select-row" data-safeId="' + safeId + '" /></th>' +
-                '<th>Topic</th><th>Context Entry Type</th><th>Recommendation</th><th>Decision</th><th>Confidence</th><th>Checked</th><th>Action</th>' +
+                '<th>Topic</th><th>Recommendation</th><th>Decision</th><th>Confidence</th><th>Checked</th><th>Action</th>' +
                 '</tr></thead><tbody>';
             for (const r of records) {
                 const topic = (r.entity && r.entity.topic_key) ? r.entity.topic_key : '';
-                const typ = (r.entity && r.entity.type) ? r.entity.type : '';
-                const typLabel = typ === 'section' ? 'Context Entry' : (typ === 'snippet' ? 'Context Entry' : typ);
                 const dec = r.decision || '';
                 const decLabel = dec === 'deferred' ? 'Pending' : dec.replace(/_/g, ' ');
                 const changed = (r.previous_text || '') !== (r.recommended_text || '');
@@ -3558,7 +3701,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 h += '<tr data-record-id="' + escapeHtml(recordId) + '">' +
                     '<td><input type="checkbox" class="check-row-cb" data-record-id="' + escapeHtml(recordId) + '" /></td>' +
                     '<td><code>' + escapeHtml(topic) + '</code></td>' +
-                    '<td>' + escapeHtml(typLabel) + '</td>' +
                     '<td>' + changeBadge + '</td>' +
                     '<td>' + decisionDisplay + '</td>' +
                     '<td>' + escapeHtml(String(r.confidence ?? '')) + '</td>' +
@@ -3730,7 +3872,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             let msg = 'Apply accepted text to ' + preview.applied_count + ' file(s)?\n\n';
             for (const f of preview.applied) {
                 const delta = f.delta >= 0 ? ('+' + f.delta) : String(f.delta);
-                msg += '• ' + f.topic_key + ' (' + f.type + ')  [' + delta + ' chars]\n';
+                msg += '• ' + f.topic_key + '  [' + delta + ' chars]\n';
             }
             if (preview.skipped_count > 0) {
                 msg += '\n' + preview.skipped_count + ' record(s) will be skipped (already current or missing text).';
@@ -3817,9 +3959,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             document.getElementById('crJurisdiction').value = jKey;
             document.getElementById('crRecordId').value = recordId;
+            // entity.type ('snippet'|'section') is an internal file-mechanics
+            // detail (which legacy _brief.md/_full.md variant was resolved on
+            // disk), not a user-facing distinction under the unified Context
+            // Entry model, so it is intentionally not shown here.
             document.getElementById('crTopicDisplay').textContent =
-                ((record.entity && record.entity.topic_key) ? record.entity.topic_key : '') +
-                ((record.entity && record.entity.type) ? ' (' + record.entity.type + ')' : '');
+                (record.entity && record.entity.topic_key) ? record.entity.topic_key : '';
             const acceptedBaseline = record.accepted_text || record.recommended_text || record.previous_text || '';
             const previousForDisplay = (record.decision === 'accepted' || record.decision === 'accepted_with_edits') ? acceptedBaseline : (record.previous_text || '');
             document.getElementById('crPreviousText').value = previousForDisplay;
@@ -4378,6 +4523,90 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
         document.getElementById('btnRefreshAudit').addEventListener('click', loadAudit);
+
+        // -- ROLLOUT ARTIFACTS ----────────────────────────────────────────────
+        document.getElementById('rolloutBatchProfile').addEventListener('change', function() {
+            document.getElementById('rolloutBatchCustom').value = '';
+        });
+        document.getElementById('rolloutBatchCustom').addEventListener('input', function() {
+            document.getElementById('rolloutBatchProfile').value = '';
+        });
+
+        document.getElementById('btnRegenerateRollout').addEventListener('click', async () => {
+            const profileVal = document.getElementById('rolloutBatchProfile').value;
+            const customVal = document.getElementById('rolloutBatchCustom').value.trim();
+            let batchSize = 150;
+            if (customVal && /^\d+$/.test(customVal)) {
+                batchSize = Math.max(25, Math.min(5000, parseInt(customVal, 10)));
+            } else if (profileVal) {
+                batchSize = parseInt(profileVal, 10);
+            }
+
+            const resultWrap = document.getElementById('rolloutResultWrap');
+            const btn = document.currentTarget || document.getElementById('btnRegenerateRollout');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Regenerating…';
+            resultWrap.textContent = '';
+            resultWrap.style.display = 'none';
+
+            try {
+                const result = await call('regenerateRolloutArtifacts', {
+                    batch_size: batchSize
+                });
+                let msg = `<strong>✓ Regeneration completed</strong><br>`;
+                msg += `Batch size: ${result.batch_size}<br>`;
+                msg += `Scope rows: ${result.scope_rows} | Queue rows: ${result.queue_rows} | Batches: ${result.batches_created}<br>`;
+                msg += `Artifacts: ${(result.artifacts_updated || []).join(', ')}<br>`;
+                resultWrap.innerHTML = msg;
+                resultWrap.style.display = 'block';
+                resultWrap.className = 'text-success';
+            } catch (e) {
+                resultWrap.innerHTML = `<strong style="color:#dc3545">✗ Error:</strong> ${escapeHtml(e.message)}`;
+                resultWrap.style.display = 'block';
+                resultWrap.className = 'text-danger';
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa fa-refresh"></i> Regenerate Rollout';
+            }
+        });
+
+        document.getElementById('btnBuildSourceBatches').addEventListener('click', async () => {
+            const profileVal = document.getElementById('rolloutBatchProfile').value;
+            const customVal = document.getElementById('rolloutBatchCustom').value.trim();
+            let batchSize = 150;
+            if (customVal && /^\d+$/.test(customVal)) {
+                batchSize = Math.max(25, Math.min(5000, parseInt(customVal, 10)));
+            } else if (profileVal) {
+                batchSize = parseInt(profileVal, 10);
+            }
+
+            const resultWrap = document.getElementById('rolloutResultWrap');
+            const btn = document.currentTarget || document.getElementById('btnBuildSourceBatches');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Building…';
+            resultWrap.textContent = '';
+            resultWrap.style.display = 'none';
+
+            try {
+                const result = await call('buildSourceResearchBatches', {
+                    batch_size: batchSize
+                });
+                let msg = `<strong>✓ Source batch files created</strong><br>`;
+                msg += `Batch size: ${result.batch_size}<br>`;
+                msg += `US rows: ${result.us_rows_total} | Batches generated: ${result.batches_generated}<br>`;
+                msg += `Artifacts: ${(result.artifacts_updated || []).join(', ')}<br>`;
+                resultWrap.innerHTML = msg;
+                resultWrap.style.display = 'block';
+                resultWrap.className = 'text-success';
+            } catch (e) {
+                resultWrap.innerHTML = `<strong style="color:#dc3545">✗ Error:</strong> ${escapeHtml(e.message)}`;
+                resultWrap.style.display = 'block';
+                resultWrap.className = 'text-danger';
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa fa-cubes"></i> Build Source Batches';
+            }
+        });
 
         // -- DEPENDENCY INDEX -----------------------------------------------------
         let depsLoaded = false;
@@ -5199,6 +5428,18 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             document.getElementById('newJKeyPreview').textContent = key;
         }
 
+        function updateTopicKeyPreview() {
+            const category = String(document.getElementById('newTopicCategory')?.value || '').trim().toLowerCase();
+            const sub = String(document.getElementById('newTopicSubKey')?.value || '').trim().toLowerCase();
+            const key = (category && sub) ? `${category}/${sub}` : '—';
+            const el = document.getElementById('newTopicKeyPreview');
+            if (el) el.textContent = key;
+        }
+
+        function _splitNewTopicLines(text) {
+            return String(text || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        }
+
         // Wire up dropdown events
         document.getElementById('newJCountrySelect').addEventListener('change', onCountryChange);
         document.getElementById('newJSubdivisionSelect').addEventListener('change', onSubdivisionChange);
@@ -5212,6 +5453,104 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         });
         $('#addJurisdictionModal').on('show.bs.modal', loadRegistryIntoModal);
+
+        ['newTopicCategory', 'newTopicSubKey'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('input', () => {
+                    el.value = el.value.toLowerCase();
+                    updateTopicKeyPreview();
+                });
+            }
+        });
+        $('#addTopicSubtopicModal').on('show.bs.modal', () => {
+            updateTopicKeyPreview();
+        });
+
+        document.getElementById('btnCreateTopicSubtopic').addEventListener('click', async () => {
+            const categoryKey = document.getElementById('newTopicCategory').value.trim().toLowerCase();
+            const subKey = document.getElementById('newTopicSubKey').value.trim().toLowerCase();
+            const topicDescription = document.getElementById('newTopicDescription').value.trim();
+            const categoryDescription = document.getElementById('newTopicCategoryDescription').value.trim();
+            const seedCategoryKey = document.getElementById('newTopicSeedCategory').value.trim().toLowerCase();
+
+            const entryPurpose = document.getElementById('newTopicEntryPurpose').value.trim();
+            const placementMode = document.getElementById('newTopicPlacementMode').value;
+            const minWords = document.getElementById('newTopicMinWords').value;
+            const maxWords = document.getElementById('newTopicMaxWords').value;
+            const structureHint = document.getElementById('newTopicStructureHint').value;
+            const mustInclude = _splitNewTopicLines(document.getElementById('newTopicMustInclude').value);
+            const mustAvoid = _splitNewTopicLines(document.getElementById('newTopicMustAvoid').value);
+            const variableFocus = _splitNewTopicLines(document.getElementById('newTopicVariableFocus').value);
+
+            if (!/^[a-z0-9_-]+$/.test(categoryKey)) {
+                alert('Category key is required and must use lowercase letters, numbers, underscore, or hyphen.');
+                return;
+            }
+            if (!/^[a-z0-9_-]+$/.test(subKey)) {
+                alert('Subtopic key is required and must use lowercase letters, numbers, underscore, or hyphen.');
+                return;
+            }
+            if (!topicDescription) {
+                alert('Topic description is required.');
+                return;
+            }
+            if (minWords && maxWords && Number(minWords) > Number(maxWords)) {
+                alert('Min words cannot be greater than max words.');
+                return;
+            }
+
+            const topicKey = `${categoryKey}/${subKey}`;
+            const ok = confirm(
+                `Create new topic key ${topicKey}?\n\n` +
+                `This updates manifest taxonomy (system-wide) and may update context entry catalog guidance.`
+            );
+            if (!ok) return;
+
+            const btn = document.getElementById('btnCreateTopicSubtopic');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Working…';
+
+            try {
+                const payload = {
+                    category_key: categoryKey,
+                    sub_key: subKey,
+                    topic_description: topicDescription,
+                    category_description: categoryDescription,
+                    seed_category_key: seedCategoryKey,
+                };
+                if (entryPurpose) payload.entry_purpose = entryPurpose;
+                if (placementMode) payload.placement_mode = placementMode;
+                if (minWords !== '') payload.target_length_words_min = Number(minWords);
+                if (maxWords !== '') payload.target_length_words_max = Number(maxWords);
+                if (structureHint) payload.structure_hint = structureHint;
+                if (mustInclude.length) payload.must_include = mustInclude;
+                if (mustAvoid.length) payload.must_avoid = mustAvoid;
+                if (variableFocus.length) payload.variable_focus = variableFocus;
+
+                await call('createTopicSubtopic', payload);
+                $('#addTopicSubtopicModal').modal('hide');
+                alert('Created topic key ' + topicKey + '.\n\nNext: run regenerate_ai_legal_rollout_pack.php to refresh queue artifacts.');
+
+                // Refresh active views that depend on manifest taxonomy.
+                coverageLoaded = false;
+                try {
+                    if (document.querySelector('#tab-coverage.active, #tab-coverage.show')) {
+                        await loadCoverage();
+                    }
+                } catch (_) {}
+                try {
+                    if (_ecState && _ecState.initialised) {
+                        _ecState.initialised = false;
+                    }
+                } catch (_) {}
+            } catch (e) {
+                alert(_friendlyActionError('create_topic_subtopic', e.message));
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa fa-plus"></i> Create';
+            }
+        });
 
         document.getElementById('btnCreateJurisdiction').addEventListener('click', async () => {
             const cSel = document.getElementById('newJCountrySelect').value;

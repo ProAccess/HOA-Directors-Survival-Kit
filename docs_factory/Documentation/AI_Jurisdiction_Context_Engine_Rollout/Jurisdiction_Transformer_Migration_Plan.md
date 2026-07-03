@@ -1,4 +1,4 @@
-# Jurisdiction Transformer Migration Plan
+L# Jurisdiction Transformer Migration Plan
 
 ## Purpose
 Migrate the legal insert system away from the brief/full split toward one unified insert concept, with the user-facing shorthand **Transformer** and the fuller phrase **Jurisdiction Transformer** where space allows.

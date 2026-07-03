@@ -163,6 +163,91 @@
                 "assn_type",
                 "num_directors"
             ]
+        },
+        "open_meeting/notice_requirement": {
+            "entry_purpose": "Explain board meeting notice, agenda, and open meeting transparency obligations.",
+            "placement_mode": "standalone",
+            "target_length_words_min": 110,
+            "target_length_words_max": 250,
+            "structure_hint": "single_paragraph",
+            "must_include": [
+                "jurisdiction-appropriate authority framing",
+                "plain-English governance guidance"
+            ],
+            "must_avoid": [
+                "legal advice phrasing",
+                "fabricated citations",
+                "dangling conditional clauses"
+            ],
+            "variable_focus": [
+                "meeting_frequency",
+                "board_meeting_schedule",
+                "num_directors"
+            ]
+        },
+        "election/quorum": {
+            "entry_purpose": "Explain election procedure, eligibility, notice, and ballot integrity expectations.",
+            "placement_mode": "standalone",
+            "target_length_words_min": 120,
+            "target_length_words_max": 280,
+            "structure_hint": "multi_paragraph",
+            "must_include": [
+                "jurisdiction-appropriate authority framing",
+                "plain-English governance guidance"
+            ],
+            "must_avoid": [
+                "legal advice phrasing",
+                "fabricated citations",
+                "dangling conditional clauses"
+            ],
+            "variable_focus": [
+                "num_directors",
+                "quorum",
+                "num_homes",
+                "board_elections"
+            ]
+        },
+        "election/timeline": {
+            "entry_purpose": "Explain election procedure, eligibility, notice, and ballot integrity expectations.",
+            "placement_mode": "standalone",
+            "target_length_words_min": 120,
+            "target_length_words_max": 280,
+            "structure_hint": "multi_paragraph",
+            "must_include": [
+                "jurisdiction-appropriate authority framing",
+                "plain-English governance guidance"
+            ],
+            "must_avoid": [
+                "legal advice phrasing",
+                "fabricated citations",
+                "dangling conditional clauses"
+            ],
+            "variable_focus": [
+                "num_directors",
+                "quorum",
+                "num_homes",
+                "board_elections"
+            ]
+        },
+        "enforcement/due_process": {
+            "entry_purpose": "Explain compliance, notice, hearing, and remedy workflows with procedural fairness.",
+            "placement_mode": "standalone",
+            "target_length_words_min": 120,
+            "target_length_words_max": 280,
+            "structure_hint": "single_paragraph",
+            "must_include": [
+                "jurisdiction-appropriate authority framing",
+                "plain-English governance guidance"
+            ],
+            "must_avoid": [
+                "legal advice phrasing",
+                "fabricated citations",
+                "dangling conditional clauses"
+            ],
+            "variable_focus": [
+                "assn_type",
+                "num_homes"
+            ]
         }
     }
 }

@@ -327,6 +327,49 @@ This chapter is the mandatory procedure set for maintainers.
 4. Add local jurisdiction overrides only where justified by authority differences.
 5. Verify resolver returns expected content across fallback chain.
 
+### 5.1A Topic/Subtopic Admission Rule
+
+Use this rule before creating a new topic key. The goal is to keep the taxonomy broad enough to support multiple handbook types, but controlled enough to avoid drift and duplication.
+
+#### Create a new topic/subtopic only when all of the following are true
+
+1. The legal development introduces a concept, procedure, or obligation that cannot be expressed cleanly within an existing topic key.
+2. Reusing an existing key would blur meaning, hide an important distinction, or make source maintenance ambiguous.
+3. The new key is likely to be reusable across more than one document or template, even if its first use appears in a single handbook.
+4. You can state the new key's purpose in one clear sentence.
+
+#### Do not create a new key when any of the following is true
+
+1. The issue is only a jurisdiction-specific variation of an existing topic.
+2. The issue is just a stronger or weaker source under an existing topic.
+3. The issue is a wording preference rather than a distinct governance/legal concept.
+4. The issue can be handled with a source update, Context Entry parameter adjustment, or local override under an existing key.
+
+#### Required review questions before admission
+
+1. Is this truly a new legal/governance concept, or is it a sub-case of an existing key?
+2. Would a maintainer reasonably know where to look for this issue under the current taxonomy?
+3. Will this new key simplify future maintenance, or only increase fragmentation?
+4. Does this key need system-base coverage, or should it begin as a local override only?
+
+#### Required evidence for adding a key
+
+At minimum, record:
+
+1. The triggering authority or legislative development.
+2. The reason existing keys were insufficient.
+3. The intended purpose of the new key.
+4. The expected fallback behavior if local jurisdiction text is absent.
+
+#### Implementation sequence after approval
+
+1. Add the key to manifest taxonomy.
+2. Add its composition defaults to [docs_factory/gendocs/legal_packages/context_entry_catalog.json](../../gendocs/legal_packages/context_entry_catalog.json).
+3. Regenerate queue and rollout artifacts.
+4. Add baseline `global/default` content if appropriate.
+5. Add `us/default` content only when genuine US-wide treatment is justified.
+6. Add jurisdiction-specific overrides only where local authority materially differs.
+
 ### 5.2 Add Or Expand A Jurisdiction
 
 1. Create or update `rules.json` with citation metadata for the jurisdiction.
@@ -349,6 +392,61 @@ Before committing a change:
 2. Confirm fallback impact (`us/default` and `global/default` behavior).
 3. Confirm author-layer vs system-layer write intent.
 4. Confirm operator workflow impact in Sources and Review UI.
+
+### 5.5 Admin UI Workflow: Regenerate Rollout Artifacts
+
+**Location**: [pages/admin_legal_packages.php](../../../pages/admin_legal_packages.php) — Sources tab → Rollout Artifacts Management section.
+
+**When to use**:
+- After adding new topic/subtopic keys via the "Add Topic/Subtopic" modal.
+- After creating new jurisdictions.
+- Periodically after system-wide taxonomy or jurisdiction scope changes.
+
+**Operator workflow**:
+
+1. **Navigate to Rollout Artifacts Management**
+   - Open admin → Sources tab.
+   - Find the "Rollout Artifacts Management" card at the top (blue background).
+
+2. **Choose batch size**
+   - Select a profile: **Compact** (75) for detailed review, **Standard** (150) for balanced processing, **Large** (250) for fast throughput.
+   - OR enter a custom size (25–5000) in the custom field. This overrides any selected profile.
+
+3. **Regenerate Rollout Artifacts**
+   - Click **"Regenerate Rollout"** button.
+   - Wait for completion (typically seconds to ~30 seconds depending on scope).
+   - Result shows: batch size, topic count, jurisdiction count, estimated queue rows and batches.
+   - Green success banner confirms regeneration completed.
+
+4. **Build Source Research Batches (optional, US-focused)**
+   - After regeneration, optionally click **"Build Source Batches"**.
+   - This creates `us_source_research_queue.csv` and batch slice files for iterative US source research.
+   - Result shows: batch size, US row count, number of batches generated.
+
+**Output artifacts** (regenerated in `docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/`):
+
+- `jurisdiction_research_scope.csv` — jurisdictions and research status.
+- `ai_research_queue.csv` — all topic × jurisdiction work items with composition guidance.
+- `ai_research_batch_manifest.csv` — batch grouping and metadata.
+- `us_source_research_queue.csv` — US-only source research rows (after "Build Source Batches").
+- `us_source_research_batch_001.csv`, `batch_002.csv`, etc. — US source research batch slices.
+
+**Audit trail**: Every regeneration is logged in the audit log with operator name, timestamp, batch size, and scope metrics.
+
+**What happens under the hood**:
+- Reads `manifest.json` for topic taxonomy.
+- Reads `context_entry_catalog.json` for composition guidance.
+- Reads `registry.json` for jurisdiction scope.
+- Generates `jurisdiction_research_scope.csv` with all in-scope jurisdictions and fallback policies.
+- Generates `ai_research_queue.csv` with all topic × jurisdiction work items, enriched with composition parameters.
+- Sorts queue by priority (US/default first, then by jurisdiction, then by topic).
+- Batches queue rows into `ai_research_batch_manifest.csv` for tracking and planning.
+
+**Troubleshooting**:
+
+- **"ai_research_queue.csv not found"** → Run "Regenerate Rollout" first before "Build Source Batches".
+- **Batches look too large/small** → Adjust batch size profile or enter custom size and regenerate.
+- **Results don't reflect recent changes** → Confirm that new topics/jurisdictions were actually saved to manifest/registry.
 
 ## Chapter 6: Source Maintenance And Review Lifecycle
 
@@ -451,5 +549,5 @@ Use this checklist for PR review and release readiness. If any item fails, stop 
 - [docs_factory/gendocs/legal_packages/README.md](../../gendocs/legal_packages/README.md)
 - [docs/project-summary.md](../../../docs/project-summary.md)
 - [Utility Inventory](../AI_Jurisdiction_Context_Engine_Rollout/Utility_Inventory.md)
-- [legal_packages_architecture.drawio](../Legal_Packages_Diagrams/legal_packages_architecture.drawio)
-- [legal_packages_ai_review_workflow.drawio](../Legal_Packages_Diagrams/legal_packages_ai_review_workflow.drawio)
+- [legal_packages_architecture.drawio](../../Jurisdiction%20Context%20System%20Diagrams/legal_packages_architecture.drawio)
+- [legal_packages_ai_review_workflow.drawio](../../Jurisdiction%20Context%20System%20Diagrams/legal_packages_ai_review_workflow.drawio)

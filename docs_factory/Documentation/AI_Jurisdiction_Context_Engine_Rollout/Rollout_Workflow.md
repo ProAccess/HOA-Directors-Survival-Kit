@@ -144,4 +144,4 @@ When preparing full system documentation in:
 - docs_factory/Documentation/AI_Jurisdiction_Context_Engine/Technical_Guide.md
 
 Include diagrams from:
-- docs_factory/Documentation/Legal_Packages_Diagrams/
+- docs_factory/Jurisdiction Context System Diagrams/

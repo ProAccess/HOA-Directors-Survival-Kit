@@ -1,14 +1,14 @@
 {
-    "run_id": "run_b55958794364c359",
-    "checked_at": "2026-07-01T19:22:35+00:00",
+    "run_id": "run_3bb691b593cf6980",
+    "checked_at": "2026-07-01T22:25:55+00:00",
     "jurisdiction": "us/ca",
     "level": "system",
     "category": "all",
     "topic_key": "",
     "source_index": null,
-    "record_count": 2,
-    "completed_count": 2,
-    "total_count": 1,
+    "record_count": 14,
+    "completed_count": 14,
+    "total_count": 12,
     "status": "completed",
     "records": [
         {
@@ -133,8 +133,903 @@
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
             ]
+        },
+        {
+            "record_id": "chk_009a4c7825819ace56ce",
+            "source_index": 1,
+            "checked_at": "2026-07-01T22:26:00+00:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "open_meeting/notice_requirement",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/open_meeting/notice_requirement_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74040 (Individual notice elections)",
+                    "consulted_at": "2026-07-01T22:25:55+00:00",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Member election to receive general notices by individual delivery."
+                }
+            ],
+            "previous_text": "California Civil Code \u00a74920 requires {assn_name} to give notice of the time and place of a board meeting at least four days before the meeting, except as provided by statute.\n\nFor an emergency meeting under \u00a74923, advance notice is not required. For a nonemergency meeting held solely in executive session, at least two days' notice is required. If governing documents require longer notice, that longer period controls where applicable. Notice must be given by general delivery under \u00a74045 and must include the meeting agenda.\n",
+            "recommended_text": "California Civil Code \u00a74920 requires {assn_name} to give notice of the time and place of a board meeting at least four days before the meeting, except as provided by statute.\n\nFor an emergency meeting under \u00a74923, advance notice is not required. For a nonemergency meeting held solely in executive session, at least two days' notice is required. If our governing documents require longer notice, that longer period controls where applicable. Notice must be given by general delivery under \u00a74045 and must include the meeting agenda. Keep in mind, though, that any member may elect to receive individual notices\u2014rather than general delivery\u2014by requesting a preferred delivery method under \u00a74040. When a member makes that election, we should honor it by delivering notices to that member through the method they have chosen.",
+            "accepted_text": "California Civil Code \u00a74920 requires {assn_name} to give notice of the time and place of a board meeting at least four days before the meeting, except as provided by statute.\n\nFor an emergency meeting under \u00a74923, advance notice is not required. For a nonemergency meeting held solely in executive session, at least two days' notice is required. If our governing documents require longer notice, that longer period controls where applicable. Notice must be given by general delivery under \u00a74045 and must include the meeting agenda. Keep in mind, though, that any member may elect to receive individual notices\u2014rather than general delivery\u2014by requesting a preferred delivery method under \u00a74040. When a member makes that election, we should honor it by delivering notices to that member through the method they have chosen.",
+            "context_entry_parameters": {
+                "entry_purpose": "Explain board meeting notice, agenda, and open meeting transparency obligations.",
+                "placement_mode": "standalone",
+                "target_length_words_min": 110,
+                "target_length_words_max": 250,
+                "structure_hint": "single_paragraph",
+                "must_include": [
+                    "jurisdiction-appropriate authority framing",
+                    "plain-English governance guidance"
+                ],
+                "must_avoid": [
+                    "legal advice phrasing",
+                    "fabricated citations",
+                    "dangling conditional clauses"
+                ],
+                "allow_conditionals": true,
+                "conditional_max_per_entry": 3,
+                "require_branch_self_check": true,
+                "variable_focus": [
+                    "meeting_frequency",
+                    "board_meeting_schedule",
+                    "num_directors"
+                ]
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-07-01T22:26:00+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_5b561431b1d293122498",
+            "source_index": 1,
+            "checked_at": "2026-07-01T22:26:08+00:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "election/inspector",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/election/inspector_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74040 (Individual notice elections)",
+                    "consulted_at": "2026-07-01T22:26:00+00:00",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Member election to receive general notices by individual delivery."
+                }
+            ],
+            "previous_text": "California Civil Code \u00a75110 requires {assn_name} to appoint one or three independent third parties as inspectors of elections.\n\nThe statute defines independence standards and assigns inspectors core duties, including receiving ballots, determining validity, counting and tabulating votes, and administering election procedures. Associations should confirm inspector independence before appointment and retain election records as required by law and election rules.",
+            "recommended_text": "California Civil Code \u00a75110 requires {assn_name} to appoint one or three independent third parties as inspectors of elections.\n\nThe statute defines independence standards and assigns inspectors core duties, including receiving ballots, determining validity, counting and tabulating votes, and administering election procedures. Our association should confirm inspector independence before appointment and retain election records as required by law and our election rules.\n\nWhen an election calls for individual notice to members\u2014such as delivering ballots or election materials\u2014California Civil Code \u00a74040 governs how we must send those communications. Under that statute, when any provision requires delivery by \"individual delivery\" or \"individual notice,\" we must use the delivery method each member has chosen under Section 4041 (for example, mail to a designated address or email to an address the member has provided). If a member has not given us a valid delivery method, the law directs how we default that delivery, so keeping accurate, up-to-date member contact preferences is essential to running a clean election. As a practical matter, our board should confirm each member's preferred delivery method well before ballots go out, so no one is inadvertently left off the notice list and every eligible voter has a fair opportunity to participate.",
+            "accepted_text": "California Civil Code \u00a75110 requires {assn_name} to appoint one or three independent third parties as inspectors of elections.\n\nThe statute defines independence standards and assigns inspectors core duties, including receiving ballots, determining validity, counting and tabulating votes, and administering election procedures. Our association should confirm inspector independence before appointment and retain election records as required by law and our election rules.\n\nWhen an election calls for individual notice to members\u2014such as delivering ballots or election materials\u2014California Civil Code \u00a74040 governs how we must send those communications. Under that statute, when any provision requires delivery by \"individual delivery\" or \"individual notice,\" we must use the delivery method each member has chosen under Section 4041 (for example, mail to a designated address or email to an address the member has provided). If a member has not given us a valid delivery method, the law directs how we default that delivery, so keeping accurate, up-to-date member contact preferences is essential to running a clean election. As a practical matter, our board should confirm each member's preferred delivery method well before ballots go out, so no one is inadvertently left off the notice list and every eligible voter has a fair opportunity to participate.",
+            "context_entry_parameters": {
+                "entry_purpose": "Explain election procedure, eligibility, notice, and ballot integrity expectations.",
+                "placement_mode": "standalone",
+                "target_length_words_min": 120,
+                "target_length_words_max": 280,
+                "structure_hint": "single_paragraph",
+                "must_include": [
+                    "jurisdiction-appropriate authority framing",
+                    "plain-English governance guidance"
+                ],
+                "must_avoid": [
+                    "legal advice phrasing",
+                    "fabricated citations",
+                    "dangling conditional clauses"
+                ],
+                "allow_conditionals": true,
+                "conditional_max_per_entry": 3,
+                "require_branch_self_check": true,
+                "variable_focus": [
+                    "num_directors",
+                    "quorum",
+                    "num_homes",
+                    "board_elections"
+                ]
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-07-01T22:26:08+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_39d61a5c68a16b2d4a6e",
+            "source_index": 1,
+            "checked_at": "2026-07-01T22:26:16+00:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "election/quorum",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/election/quorum_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74040 (Individual notice elections)",
+                    "consulted_at": "2026-07-01T22:26:00+00:00",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Member election to receive general notices by individual delivery."
+                }
+            ],
+            "previous_text": "Board and member votes are valid only when quorum requirements in {docs_abbrev} and Bylaws are satisfied. If quorum is not present, the meeting may proceed for discussion but binding action should be deferred until quorum is restored or a properly noticed follow-up meeting is held, as permitted by governing documents and applicable law.",
+            "recommended_text": "Board and member votes are valid only when the quorum requirements in {docs_abbrev} and Bylaws are satisfied. If quorum is not present, the meeting may proceed for discussion, but binding action should be deferred until quorum is restored or a properly noticed follow-up meeting is held, as permitted by our governing documents and applicable law.\n\nNotice matters just as much as quorum. When our governing documents or applicable law call for delivery of election materials, ballots, or meeting notices by \"individual delivery\" or \"individual notice,\" we should send those materials using the delivery method each member has chosen. Under California Civil Code \u00a74040, which {ifThenElse(yearsSince(2025)<0, \"will take\", \"took\")} effect January 1, 2025, an association must deliver such documents according to the member's preferred delivery method. If a member has not provided a valid delivery method, the statute directs how the association should proceed, so keeping our membership records current is essential to sound election practice.\n\nAs a practical matter, we should confirm well before any vote that our roster reflects each member's up-to-date contact information and delivery preference. Doing so protects the integrity of our elections, reduces the risk of a challenge based on defective notice, and ensures that every one of our {num_homes} homes has a fair opportunity to participate. When quorum and proper notice are both satisfied, the outcome of a vote stands on solid footing.",
+            "accepted_text": "Board and member votes are valid only when the quorum requirements in {docs_abbrev} and Bylaws are satisfied. If quorum is not present, the meeting may proceed for discussion, but binding action should be deferred until quorum is restored or a properly noticed follow-up meeting is held, as permitted by our governing documents and applicable law.\n\nNotice matters just as much as quorum. When our governing documents or applicable law call for delivery of election materials, ballots, or meeting notices by \"individual delivery\" or \"individual notice,\" we should send those materials using the delivery method each member has chosen. Under California Civil Code \u00a74040, which {ifThenElse(yearsSince(2025)<0, \"will take\", \"took\")} effect January 1, 2025, an association must deliver such documents according to the member's preferred delivery method. If a member has not provided a valid delivery method, the statute directs how the association should proceed, so keeping our membership records current is essential to sound election practice.\n\nAs a practical matter, we should confirm well before any vote that our roster reflects each member's up-to-date contact information and delivery preference. Doing so protects the integrity of our elections, reduces the risk of a challenge based on defective notice, and ensures that every one of our {num_homes} homes has a fair opportunity to participate. When quorum and proper notice are both satisfied, the outcome of a vote stands on solid footing.",
+            "context_entry_parameters": {
+                "entry_purpose": "Explain election procedure, eligibility, notice, and ballot integrity expectations.",
+                "placement_mode": "standalone",
+                "target_length_words_min": 120,
+                "target_length_words_max": 280,
+                "structure_hint": "multi_paragraph",
+                "must_include": [
+                    "jurisdiction-appropriate authority framing",
+                    "plain-English governance guidance"
+                ],
+                "must_avoid": [
+                    "legal advice phrasing",
+                    "fabricated citations",
+                    "dangling conditional clauses"
+                ],
+                "allow_conditionals": true,
+                "conditional_max_per_entry": 3,
+                "require_branch_self_check": true,
+                "variable_focus": [
+                    "num_directors",
+                    "quorum",
+                    "num_homes",
+                    "board_elections"
+                ]
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-07-01T22:26:16+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_fd188898d7b05dc3c60a",
+            "source_index": 1,
+            "checked_at": "2026-07-01T22:26:24+00:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "election/timeline",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/election/timeline_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74040 (Individual notice elections)",
+                    "consulted_at": "2026-07-01T22:26:00+00:00",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Member election to receive general notices by individual delivery."
+                }
+            ],
+            "previous_text": "Election administration should follow a written timeline that includes nomination notice, candidate statement deadlines, ballot package distribution, return deadline, open meeting tabulation, and timely publication of certified results.",
+            "recommended_text": "Election administration should follow a written timeline that includes nomination notice, candidate statement deadlines, ballot package distribution, return deadline, open meeting tabulation, and timely publication of certified results. When any step in that timeline calls for us to give members \"individual notice\" or \"individual delivery\" of an election document, California Civil Code \u00a74040 governs how we must deliver it. Under that statute, we deliver each such document using the delivery method the member has chosen under Section 4041\u2014for example, email or another electronic method if the member has opted in, or mailing and personal delivery otherwise. If a member has not provided a valid delivery method, the statute directs us to deliver by mail to the member's address, so keeping our membership contact records current is an important part of running a clean election.\n\nBecause ours is a {assn_type}, these individual-notice rules apply to the election communications our members are entitled to receive throughout the process, from the nomination stage through publication of results. Building the required delivery methods into our written timeline helps ensure that every eligible member is properly notified and that our ballot process stays transparent and defensible.",
+            "accepted_text": "Election administration should follow a written timeline that includes nomination notice, candidate statement deadlines, ballot package distribution, return deadline, open meeting tabulation, and timely publication of certified results. \n\nWhen any step in that timeline calls for us to give members \"individual notice\" or \"individual delivery\" of an election document, California Civil Code \u00a74040 governs how we must deliver it. Under that statute, we deliver each such document using the delivery method the member has chosen under Section 4041\u2014for example, email or another electronic method if the member has opted in, or mailing and personal delivery otherwise. If a member has not provided a valid delivery method, the statute directs us to deliver by mail to the member's address, so keeping our membership contact records current is an important part of running a clean election.\n\nBecause ours is a {assn_type}, these individual-notice rules apply to the election communications our members are entitled to receive throughout the process, from the nomination stage through publication of results. Building the required delivery methods into our written timeline helps ensure that every eligible member is properly notified and that our ballot process stays transparent and defensible.",
+            "context_entry_parameters": {
+                "entry_purpose": "Explain election procedure, eligibility, notice, and ballot integrity expectations.",
+                "placement_mode": "standalone",
+                "target_length_words_min": 120,
+                "target_length_words_max": 280,
+                "structure_hint": "multi_paragraph",
+                "must_include": [
+                    "jurisdiction-appropriate authority framing",
+                    "plain-English governance guidance"
+                ],
+                "must_avoid": [
+                    "legal advice phrasing",
+                    "fabricated citations",
+                    "dangling conditional clauses"
+                ],
+                "allow_conditionals": true,
+                "conditional_max_per_entry": 3,
+                "require_branch_self_check": true,
+                "variable_focus": [
+                    "num_directors",
+                    "quorum",
+                    "num_homes",
+                    "board_elections"
+                ]
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "accepted_with_edits",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-07-01T22:34:58+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_420746022f60799f047f",
+            "source_index": 1,
+            "checked_at": "2026-07-01T22:26:31+00:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "election/ballot_requirements",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/election/ballot_requirements_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74040 (Individual notice elections)",
+                    "consulted_at": "2026-07-01T22:26:00+00:00",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Member election to receive general notices by individual delivery."
+                }
+            ],
+            "previous_text": "California Civil Code \u00a75105 requires election operating rules that preserve fairness and ballot integrity, including campaign-access parity, voting-procedure standards, and election-material retention requirements.\n\nThe rules must also specify inspector-selection methods and related election administration controls. {assn_name} should review and refresh election rules before each cycle to confirm they remain consistent with current statutory requirements.",
+            "recommended_text": "California Civil Code \u00a75105 requires election operating rules that preserve fairness and ballot integrity, including campaign-access parity, voting-procedure standards, and election-material retention requirements. The rules must also specify inspector-selection methods and related election administration controls.\n\nClosely tied to these election duties is our obligation to give proper notice. When the law requires \"individual delivery\" or \"individual notice\" of an election document, California Civil Code \u00a74040 directs that we deliver it using the method each member has chosen under \u00a74041. If a member has not designated a valid delivery method, we fall back to the default methods the statute allows\u2014so it pays to keep each member's delivery preference current in our records. In practice, that means confirming how each owner wants to receive ballots and election materials well before an election, and honoring email delivery only where a member has affirmatively opted in.\n\n{assn_name} should review and refresh our election rules and member delivery preferences before each cycle to confirm they remain consistent with current statutory requirements.",
+            "accepted_text": "California Civil Code \u00a75105 requires election operating rules that preserve fairness and ballot integrity, including campaign-access parity, voting-procedure standards, and election-material retention requirements. The rules must also specify inspector-selection methods and related election administration controls.\n\nClosely tied to these election duties is our obligation to give proper notice. When the law requires \"individual delivery\" or \"individual notice\" of an election document, California Civil Code \u00a74040 directs that we deliver it using the method each member has chosen under \u00a74041. If a member has not designated a valid delivery method, we fall back to the default methods the statute allows\u2014so it pays to keep each member's delivery preference current in our records. In practice, that means confirming how each owner wants to receive ballots and election materials well before an election, and honoring email delivery only where a member has affirmatively opted in.\n\n{assn_name} should review and refresh our election rules and member delivery preferences before each cycle to confirm they remain consistent with current statutory requirements.",
+            "context_entry_parameters": {
+                "entry_purpose": "Explain election procedure, eligibility, notice, and ballot integrity expectations.",
+                "placement_mode": "standalone",
+                "target_length_words_min": 120,
+                "target_length_words_max": 280,
+                "structure_hint": "single_paragraph",
+                "must_include": [
+                    "jurisdiction-appropriate authority framing",
+                    "plain-English governance guidance"
+                ],
+                "must_avoid": [
+                    "legal advice phrasing",
+                    "fabricated citations",
+                    "dangling conditional clauses"
+                ],
+                "allow_conditionals": true,
+                "conditional_max_per_entry": 3,
+                "require_branch_self_check": true,
+                "variable_focus": [
+                    "num_directors",
+                    "quorum",
+                    "num_homes",
+                    "board_elections"
+                ]
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-07-01T22:26:31+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_2ece03352197c8668f43",
+            "source_index": 1,
+            "checked_at": "2026-07-01T22:26:39+00:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "election/candidate_eligibility",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/election/candidate_eligibility_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74040 (Individual notice elections)",
+                    "consulted_at": "2026-07-01T22:26:00+00:00",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Member election to receive general notices by individual delivery."
+                }
+            ],
+            "previous_text": "California Civil Code \u00a75105 governs candidate qualification and disqualification standards in association election rules. Associations may apply eligibility requirements allowed by statute, including specified qualification and disqualification criteria.\n\nThe statute also requires due-process protections before disqualification and prohibits unreasonable nomination barriers. {assn_name} should apply eligibility criteria consistently and document qualification and disqualification decisions in writing.",
+            "recommended_text": "California Civil Code \u00a75105 governs candidate qualification and disqualification standards in association election rules. Our association may apply eligibility requirements allowed by statute, including specified qualification and disqualification criteria. The statute also requires due-process protections before disqualification and prohibits unreasonable nomination barriers. {assn_name} should apply eligibility criteria consistently and document qualification and disqualification decisions in writing.\n\nBecause our election materials must reach every member reliably, we should also follow California Civil Code \u00a74040, which sets the rules for \"individual delivery\" or \"individual notice.\" Whenever a statute requires us to deliver an election document this way\u2014such as a nomination notice or ballot mailing\u2014we must send it using the delivery method each member has chosen under Section 4041 (for example, by mail or, where a member has opted in, by email). If a member has not provided a valid delivery method, \u00a74040 directs us to fall back on the statute's default methods, so no one is left uninformed. These \u00a74040 provisions {ifThenElse(yearsSince(2025)<0, \"will take\", \"took\")} effect January 1, 2025. As a practical matter, we should keep our membership contact records current and confirm each member's preferred delivery method well before an election so every homeowner receives timely notice and a fair chance to participate.",
+            "accepted_text": "California Civil Code \u00a75105 governs candidate qualification and disqualification standards in association election rules. Our association may apply eligibility requirements allowed by statute, including specified qualification and disqualification criteria. The statute also requires due-process protections before disqualification and prohibits unreasonable nomination barriers. {assn_name} should apply eligibility criteria consistently and document qualification and disqualification decisions in writing.\n\nBecause our election materials must reach every member reliably, we should also follow California Civil Code \u00a74040, which sets the rules for \"individual delivery\" or \"individual notice.\" Whenever a statute requires us to deliver an election document this way\u2014such as a nomination notice or ballot mailing\u2014we must send it using the delivery method each member has chosen under Section 4041 (for example, by mail or, where a member has opted in, by email). If a member has not provided a valid delivery method, \u00a74040 directs us to fall back on the statute's default methods, so no one is left uninformed. These \u00a74040 provisions {ifThenElse(yearsSince(2025)<0, \"will take\", \"took\")} effect January 1, 2025. As a practical matter, we should keep our membership contact records current and confirm each member's preferred delivery method well before an election so every homeowner receives timely notice and a fair chance to participate.",
+            "context_entry_parameters": {
+                "entry_purpose": "Explain election procedure, eligibility, notice, and ballot integrity expectations.",
+                "placement_mode": "standalone",
+                "target_length_words_min": 120,
+                "target_length_words_max": 280,
+                "structure_hint": "single_paragraph",
+                "must_include": [
+                    "jurisdiction-appropriate authority framing",
+                    "plain-English governance guidance"
+                ],
+                "must_avoid": [
+                    "legal advice phrasing",
+                    "fabricated citations",
+                    "dangling conditional clauses"
+                ],
+                "allow_conditionals": true,
+                "conditional_max_per_entry": 3,
+                "require_branch_self_check": true,
+                "variable_focus": [
+                    "num_directors",
+                    "quorum",
+                    "num_homes",
+                    "board_elections"
+                ]
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-07-01T22:26:39+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_af4506d8a85f98050b85",
+            "source_index": 1,
+            "checked_at": "2026-07-01T22:26:46+00:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "enforcement/due_process",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/enforcement/due_process_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74040 (Individual notice elections)",
+                    "consulted_at": "2026-07-01T22:26:39+00:00",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Member election to receive general notices by individual delivery."
+                }
+            ],
+            "previous_text": "California Civil Code \u00a75855 requires written pre-hearing notice before discipline or reimbursement charges, including the meeting date, time, place, and the nature of the alleged violation or damage.\n\nMembers must be given an opportunity to be heard, and the board must provide written post-decision notice within the statutory timeline. A disciplinary action is not effective unless \u00a75855 due-process requirements are satisfied.",
+            "recommended_text": "California Civil Code \u00a75855 requires written pre-hearing notice before our board imposes discipline or reimbursement charges. That notice must state the meeting date, time, and place, and describe the nature of the alleged violation or damage. Members must be given an opportunity to be heard, and the board must provide written notice of any disciplinary decision within the statutory timeline. A disciplinary action is not effective unless these \u00a75855 due-process requirements are satisfied.\n\nBecause timely notice depends on reliable delivery, \u00a74040 lets each member choose how to receive documents that the law requires be sent by \"individual delivery\" or \"individual notice.\" When a member has designated a preferred delivery method under \u00a74041, our association must send these notices using that method. If a member has not provided a valid delivery method, \u00a74040 directs the association to fall back on the statute's default delivery rules. As a practical matter, keeping each member's delivery preference current in our records helps ensure that hearing notices, decision letters, and similar communications actually reach the intended recipient\u2014an important part of the procedural fairness \u00a75855 is designed to protect.",
+            "accepted_text": "California Civil Code \u00a75855 requires written pre-hearing notice before our board imposes discipline or reimbursement charges. That notice must state the meeting date, time, and place, and describe the nature of the alleged violation or damage. \n\nMembers must be given an opportunity to be heard, and the board must provide written notice of any disciplinary decision within the statutory timeline. A disciplinary action is not effective unless these \u00a75855 due-process requirements are satisfied.\n\nBecause timely notice depends on reliable delivery, \u00a74040 lets each member choose how to receive documents that the law requires be sent by \"individual delivery\" or \"individual notice.\" When a member has designated a preferred delivery method under \u00a74041, our association must send these notices using that method. If a member has not provided a valid delivery method, \u00a74040 directs the association to fall back on the statute's default delivery rules. As a practical matter, keeping each member's delivery preference current in our records helps ensure that hearing notices, decision letters, and similar communications actually reach the intended recipient\u2014an important part of the procedural fairness \u00a75855 is designed to protect.",
+            "context_entry_parameters": {
+                "entry_purpose": "Explain compliance, notice, hearing, and remedy workflows with procedural fairness.",
+                "placement_mode": "standalone",
+                "target_length_words_min": 120,
+                "target_length_words_max": 280,
+                "structure_hint": "single_paragraph",
+                "must_include": [
+                    "jurisdiction-appropriate authority framing",
+                    "plain-English governance guidance"
+                ],
+                "must_avoid": [
+                    "legal advice phrasing",
+                    "fabricated citations",
+                    "dangling conditional clauses"
+                ],
+                "allow_conditionals": true,
+                "conditional_max_per_entry": 3,
+                "require_branch_self_check": true,
+                "variable_focus": [
+                    "assn_type",
+                    "num_homes"
+                ]
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "accepted_with_edits",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-07-01T22:39:49+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_52122b6bfad2cae75766",
+            "source_index": 1,
+            "checked_at": "2026-07-01T22:26:54+00:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "assessments/assessment_increase_rules",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/assessments/assessment_increase_rules_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74040 (Individual notice elections)",
+                    "consulted_at": "2026-07-01T22:26:46+00:00",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Member election to receive general notices by individual delivery."
+                }
+            ],
+            "previous_text": "California Civil Code \u00a75605 limits assessment increases the board may adopt without member approval. As a general rule, board-approved regular assessment increases above the annual statutory cap, and aggregate special assessments above the statutory budget percentage, require a member vote unless a statutory exception applies.\n\nBefore adopting an increase, {assn_name} should verify calculations against the statute, state any applicable exception, and document that analysis in board minutes and budget disclosures.",
+            "recommended_text": "California Civil Code \u00a75605 limits assessment increases the board may adopt without member approval. As a general rule, board-approved regular assessment increases above the annual statutory cap, and aggregate special assessments above the statutory budget percentage, require a member vote unless a statutory exception applies.\n\nBefore adopting an increase, {assn_name} should verify calculations against the statute, state any applicable exception, and document that analysis in board minutes and budget disclosures. Because the notices that accompany an assessment increase often must be sent by \"individual delivery\" or \"individual notice,\" we should also honor each member's chosen delivery method. Under California Civil Code \u00a74040, when the law requires individual delivery, the association must deliver the document using the preferred method the member has designated under Section 4041. In plain terms, if a homeowner has asked to receive notices by email rather than mail (or the reverse), we must follow that preference. This delivery rule {ifThenElse(yearsSince(2025)<0, \"will take\", \"took\")} effect January 1, 2025. To stay compliant, we should keep an up-to-date record of each member's preferred delivery method and confirm that our notices of assessment increases go out accordingly.",
+            "accepted_text": "California Civil Code \u00a75605 limits assessment increases the board may adopt without member approval. As a general rule, board-approved regular assessment increases above the annual statutory cap, and aggregate special assessments above the statutory budget percentage, require a member vote unless a statutory exception applies.\n\nBefore adopting an increase, {assn_name} should verify calculations against the statute, state any applicable exception, and document that analysis in board minutes and budget disclosures. Because the notices that accompany an assessment increase often must be sent by \"individual delivery\" or \"individual notice,\" we should also honor each member's chosen delivery method. Under California Civil Code \u00a74040, when the law requires individual delivery, the association must deliver the document using the preferred method the member has designated under Section 4041. In plain terms, if a homeowner has asked to receive notices by email rather than mail (or the reverse), we must follow that preference. This delivery rule {ifThenElse(yearsSince(2025)<0, \"will take\", \"took\")} effect January 1, 2025. To stay compliant, we should keep an up-to-date record of each member's preferred delivery method and confirm that our notices of assessment increases go out accordingly.",
+            "context_entry_parameters": {
+                "entry_purpose": "Explain assessment authority, limits, and board/member approval boundaries.",
+                "placement_mode": "standalone",
+                "target_length_words_min": 120,
+                "target_length_words_max": 260,
+                "structure_hint": "single_paragraph",
+                "must_include": [
+                    "jurisdiction-appropriate authority framing",
+                    "plain-English governance guidance"
+                ],
+                "must_avoid": [
+                    "legal advice phrasing",
+                    "fabricated citations",
+                    "dangling conditional clauses"
+                ],
+                "allow_conditionals": true,
+                "conditional_max_per_entry": 3,
+                "require_branch_self_check": true,
+                "variable_focus": [
+                    "annual_budget",
+                    "dues_monthly",
+                    "dues_frequency",
+                    "num_homes"
+                ]
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-07-01T22:26:54+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_64e6c66fcb36f5dbff3e",
+            "source_index": 1,
+            "checked_at": "2026-07-01T22:27:02+00:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "assessments/regular_assessment_procedures",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/assessments/regular_assessment_procedures_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74040 (Individual notice elections)",
+                    "consulted_at": "2026-07-01T22:26:46+00:00",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Member election to receive general notices by individual delivery."
+                }
+            ],
+            "previous_text": "California Civil Code \u00a75600 requires {assn_name} to levy regular and special assessments sufficient to perform obligations under the governing documents and applicable law.\n\nThe same section also limits assessments and fees to amounts necessary to defray those costs. In practice, the board should tie assessment decisions to documented budget and reserve needs and keep that basis clear in meeting records.",
+            "recommended_text": "California Civil Code \u00a75600 requires {assn_name} to levy regular and special assessments sufficient to perform obligations under the governing documents and applicable law. The same section also limits assessments and fees to amounts necessary to defray those costs. In practice, the board should tie assessment decisions to documented budget and reserve needs and keep that basis clear in meeting records.\n\nWhen we send assessment-related documents that the law requires be delivered by \"individual delivery\" or \"individual notice,\" California Civil Code \u00a74040 tells us how to reach each member. Under that section, we must deliver the document using the delivery method the member has chosen under Section 4041\u2014which may be email or another electronic method a member has elected. If a member has not given us a valid delivery method, we default to the traditional options the statute allows, such as mailing to the member's address in our records or, where no address is on file, delivering to the member's separate interest. Because assessment and budget notices are among the communications members most need to receive on time, it is good practice for us to keep an up-to-date record of each member's preferred delivery method and to honor those elections consistently.",
+            "accepted_text": "California Civil Code \u00a75600 requires {assn_name} to levy regular and special assessments sufficient to perform obligations under the governing documents and applicable law. The same section also limits assessments and fees to amounts necessary to defray those costs. In practice, the board should tie assessment decisions to documented budget and reserve needs and keep that basis clear in meeting records.\n\nWhen we send assessment-related documents that the law requires be delivered by \"individual delivery\" or \"individual notice,\" California Civil Code \u00a74040 tells us how to reach each member. Under that section, we must deliver the document using the delivery method the member has chosen under Section 4041\u2014which may be email or another electronic method a member has elected. If a member has not given us a valid delivery method, we default to the traditional options the statute allows, such as mailing to the member's address in our records or, where no address is on file, delivering to the member's separate interest. Because assessment and budget notices are among the communications members most need to receive on time, it is good practice for us to keep an up-to-date record of each member's preferred delivery method and to honor those elections consistently.",
+            "context_entry_parameters": {
+                "entry_purpose": "Explain assessment authority, limits, and board/member approval boundaries.",
+                "placement_mode": "standalone",
+                "target_length_words_min": 120,
+                "target_length_words_max": 260,
+                "structure_hint": "single_paragraph",
+                "must_include": [
+                    "jurisdiction-appropriate authority framing",
+                    "plain-English governance guidance"
+                ],
+                "must_avoid": [
+                    "legal advice phrasing",
+                    "fabricated citations",
+                    "dangling conditional clauses"
+                ],
+                "allow_conditionals": true,
+                "conditional_max_per_entry": 3,
+                "require_branch_self_check": true,
+                "variable_focus": [
+                    "annual_budget",
+                    "dues_monthly",
+                    "dues_frequency",
+                    "num_homes"
+                ]
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-07-01T22:27:02+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_bda408232bdc2adef436",
+            "source_index": 1,
+            "checked_at": "2026-07-01T22:27:08+00:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "assessments/special_assessment_procedures",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/assessments/special_assessment_procedures_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74040 (Individual notice elections)",
+                    "consulted_at": "2026-07-01T22:26:46+00:00",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Member election to receive general notices by individual delivery."
+                }
+            ],
+            "previous_text": "Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, amount calculation basis, legal authority, required notices, and member approval where governing documents or applicable law require a vote.",
+            "recommended_text": "Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, a clear basis for calculating the amount, the legal authority for the charge, the required notices to members, and member approval where our governing documents or applicable law require a vote. In California, when the law requires that a document be delivered to a member by \"individual delivery\" or \"individual notice\"\u2014as it often does for assessment-related notices\u2014the association must send it using the delivery method each member has chosen under California Civil Code \u00a74041 (for example, a mailing address or, if the member has opted in, an email address). If a member has not given a valid delivery method, the law directs the association to deliver the document by mail to the property address or another address the member has on file. Because our records drive whether members actually receive these notices, we should confirm that each household's preferred delivery information is current before issuing any special assessment notice. Keeping that information accurate protects both the members' right to be informed and the validity of the assessment process.",
+            "accepted_text": "Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, a clear basis for calculating the amount, the legal authority for the charge, the required notices to members, and member approval where our governing documents or applicable law require a vote. In California, when the law requires that a document be delivered to a member by \"individual delivery\" or \"individual notice\"\u2014as it often does for assessment-related notices\u2014the association must send it using the delivery method each member has chosen under California Civil Code \u00a74041 (for example, a mailing address or, if the member has opted in, an email address). If a member has not given a valid delivery method, the law directs the association to deliver the document by mail to the property address or another address the member has on file. Because our records drive whether members actually receive these notices, we should confirm that each household's preferred delivery information is current before issuing any special assessment notice. Keeping that information accurate protects both the members' right to be informed and the validity of the assessment process.",
+            "context_entry_parameters": {
+                "entry_purpose": "Explain assessment authority, limits, and board/member approval boundaries.",
+                "placement_mode": "standalone",
+                "target_length_words_min": 120,
+                "target_length_words_max": 260,
+                "structure_hint": "single_paragraph",
+                "must_include": [
+                    "jurisdiction-appropriate authority framing",
+                    "plain-English governance guidance"
+                ],
+                "must_avoid": [
+                    "legal advice phrasing",
+                    "fabricated citations",
+                    "dangling conditional clauses"
+                ],
+                "allow_conditionals": true,
+                "conditional_max_per_entry": 3,
+                "require_branch_self_check": true,
+                "variable_focus": [
+                    "annual_budget",
+                    "dues_monthly",
+                    "dues_frequency",
+                    "num_homes"
+                ]
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-07-01T22:27:08+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_f31d28dd40db36c461e7",
+            "source_index": 1,
+            "checked_at": "2026-07-01T22:27:21+00:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "section",
+                "topic_key": "corp_structure/quasi_government",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/corp_structure/quasi_government_full.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74040 (Individual notice elections)",
+                    "consulted_at": "2026-07-01T22:27:08+00:00",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Member election to receive general notices by individual delivery."
+                }
+            ],
+            "previous_text": "Although {assn_name} is a nonprofit mutual benefit *corporation*, it is important to understand that the Legislature intended associations like ours to operate much like a *mini-government*. California courts have described community associations as *quasi-governmental* entities \u2014 small, democratic bodies that perform many of the functions of a municipal government, complete with expectations of transparency and respect for members' free-speech rights.\n\nThis makes us very different from most *businesses*. The Legislature reinforced that difference through both the Corporations Code and the Davis-Stirling Common Interest Development Act (California Civil Code \u00a74000 and following), which together govern how associations like ours must operate.\n\nHere's a practical example. Many businesses tightly control information to protect the company's *image* with shareholders and the public. For a homeowners association, that kind of secrecy can cross a legal line. A board that imposes such restrictions may improperly limit members' rights to speak freely on community issues and may run afoul of the openness and transparency requirements built into the Davis-Stirling Act.\n\nThe same goes for how the board makes decisions. If directors decide matters by email, or otherwise deliberate on association business outside a properly noticed meeting, that can violate the Open Meeting Act \u2014 a requirement that ordinary businesses simply don't face. When in doubt, bring the discussion into a noticed meeting where members can observe; it protects both the board and the community.",
+            "recommended_text": "Although {assn_name} is a nonprofit mutual benefit *corporation*, it is important to understand that the Legislature intended associations like ours to operate much like a *mini-government*. California courts have described community associations as *quasi-governmental* entities \u2014 small, democratic bodies that perform some of the functions of a municipal government, complete with expectations of transparency and respect for members' free-speech rights. That comparison has limits, of course; we are not a city hall, and our authority reaches only as far as our governing documents and the law allow.\n\nThis still makes us very different from most *businesses*. The Legislature reinforced that difference through both the Corporations Code and the Davis-Stirling Common Interest Development Act (California Civil Code \u00a74000 and following), which together govern how associations like ours must operate.\n\nHere's a practical example. Many businesses tightly control information to protect the company's *image* with shareholders and the public. For our association, that kind of secrecy can cross a legal line. A board that imposes such restrictions may improperly limit members' rights to speak freely on community issues and may run afoul of the openness and transparency requirements built into the Davis-Stirling Act.\n\nThe same goes for how the board makes decisions. If directors decide matters by email, or otherwise deliberate on association business outside a properly noticed meeting, that can violate the Open Meeting Act \u2014 a requirement that ordinary businesses simply don't face. When in doubt, bring the discussion into a noticed meeting where members can observe; it protects both the board and the community.\n\nThese same accountability principles carry over to how we communicate with members. When the law requires us to give a member \"individual notice\" or \"individual delivery\" of a document, Civil Code \u00a74040 tells us we must honor the delivery method that member has chosen \u2014 for instance, email or regular mail \u2014 under the preferences described in \u00a74041. If a member hasn't provided a valid delivery method, the statute sets a default so no one is left uninformed. That {ifThenElse(yearsSince(2025)<0, \"requirement will take\", \"requirement took\")} effect January 1, 2025, and it reflects the broader idea running through everything above: like a small government answering to its constituents, we owe our members reliable, transparent communication rather than the guarded messaging typical of an ordinary company.",
+            "accepted_text": "Although {assn_name} is a nonprofit mutual benefit *corporation*, it is important to understand that the Legislature intended associations like ours to operate much like a *mini-government*. California courts have described community associations as *quasi-governmental* entities \u2014 small, democratic bodies that perform some of the functions of a municipal government, complete with expectations of transparency and respect for members' free-speech rights. That comparison has limits, of course; we are not a city hall, and our authority reaches only as far as our governing documents and the law allow.\n\nThis still makes us very different from most *businesses*. The Legislature reinforced that difference through both the Corporations Code and the Davis-Stirling Common Interest Development Act (California Civil Code \u00a74000 and following), which together govern how associations like ours must operate.\n\nHere's a practical example. Many businesses tightly control information to protect the company's *image* with shareholders and the public. For our association, that kind of secrecy can cross a legal line. A board that imposes such restrictions may improperly limit members' rights to speak freely on community issues and may run afoul of the openness and transparency requirements built into the Davis-Stirling Act.\n\nThe same goes for how the board makes decisions. If directors decide matters by email, or otherwise deliberate on association business outside a properly noticed meeting, that can violate the Open Meeting Act \u2014 a requirement that ordinary businesses simply don't face. When in doubt, bring the discussion into a noticed meeting where members can observe; it protects both the board and the community.\n\nThese same accountability principles carry over to how we communicate with members. When the law requires us to give a member \"individual notice\" or \"individual delivery\" of a document, Civil Code \u00a74040 tells us we must honor the delivery method that member has chosen \u2014 for instance, email or regular mail \u2014 under the preferences described in \u00a74041. If a member hasn't provided a valid delivery method, the statute sets a default so no one is left uninformed. That {ifThenElse(yearsSince(2025)<0, \"requirement will take\", \"requirement took\")} effect January 1, 2025, and it reflects the broader idea running through everything above: like a small government answering to its constituents, we owe our members reliable, transparent communication rather than the guarded messaging typical of an ordinary company.",
+            "context_entry_parameters": {
+                "entry_purpose": "Explain quasi-governmental governance expectations while preserving legal precision.",
+                "placement_mode": "standalone",
+                "target_length_words_min": 110,
+                "target_length_words_max": 260,
+                "structure_hint": "single_paragraph",
+                "must_include": [
+                    "distinction from ordinary for-profit corporations",
+                    "member transparency and governance accountability context"
+                ],
+                "must_avoid": [
+                    "fragmentary conditional clauses",
+                    "overstated municipal-government equivalence"
+                ],
+                "allow_conditionals": true,
+                "conditional_max_per_entry": 3,
+                "require_branch_self_check": true,
+                "variable_focus": [
+                    "incorporated",
+                    "formal_name",
+                    "assn_type",
+                    "num_directors"
+                ]
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-07-01T22:27:21+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_ef926f26bbfda7e9c128",
+            "source_index": 1,
+            "checked_at": "2026-07-01T22:27:29+00:00",
+            "jurisdiction": "us/ca",
+            "level": "system",
+            "entity": {
+                "type": "snippet",
+                "topic_key": "arc/appeal_rights",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/arc/appeal_rights_brief.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "California Civil Code \u00a74040 (Individual notice elections)",
+                    "consulted_at": "2026-07-01T22:27:21+00:00",
+                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
+                    "change_effective_date": "2025-01-01",
+                    "notes": "Member election to receive general notices by individual delivery."
+                }
+            ],
+            "previous_text": "California Civil Code \u00a74765(a)(5) requires {assn_name}'s architectural review procedure to provide a member with the opportunity to be heard, orally or in writing, before a denied application becomes final. If the adopted procedure does not provide for reconsideration by the body that initially denied the application, the member must be permitted to appeal to {assn_name}'s Board of Directors.\n\nCivil Code \u00a74765(a)(4) requires that any decision on a proposed change be made in good faith and may not be unreasonable, arbitrary, or capricious; the decision must be consistent with any governing provision of law and must comply with the procedural requirements of the section. A written explanation of the decision is required.\n",
+            "recommended_text": "California Civil Code \u00a74765(a)(5) requires {assn_name}'s architectural review procedure to provide a member with the opportunity to be heard, orally or in writing, before a denied application becomes final. If the adopted procedure does not provide for reconsideration by the body that initially denied the application, the member must be permitted to appeal to {assn_name}'s Board of Directors.\n\nCivil Code \u00a74765(a)(4) requires that any decision on a proposed change be made in good faith and may not be unreasonable, arbitrary, or capricious; the decision must be consistent with any governing provision of law and must comply with the procedural requirements of the section. A written explanation of the decision is required.\n\nWhen we send a member the required written decision, notice of an appeal opportunity, or any other document that our rules require to be delivered by \"individual delivery\" or \"individual notice,\" Civil Code \u00a74040 tells us how to do it. Under that statute, which {ifThenElse(yearsSince(2025)<0, \"will take\", \"took\")} effect January 1, 2025, we must use the delivery method that member has chosen under Section 4041 \u2014 for example, email or first-class mail. If a member has not given us a valid delivery method, we deliver the document by first-class mail or by another method the statute allows. As a practical matter, this means our architectural review correspondence should follow each member's stated delivery preference, so keeping our contact and preference records current helps us meet these due-process requirements for all {commafy(num_homes)} homes in our community.",
+            "accepted_text": "California Civil Code \u00a74765(a)(5) requires {assn_name}'s architectural review procedure to provide a member with the opportunity to be heard, orally or in writing, before a denied application becomes final. If the adopted procedure does not provide for reconsideration by the body that initially denied the application, the member must be permitted to appeal to {assn_name}'s Board of Directors.\n\nCivil Code \u00a74765(a)(4) requires that any decision on a proposed change be made in good faith and may not be unreasonable, arbitrary, or capricious; the decision must be consistent with any governing provision of law and must comply with the procedural requirements of the section. A written explanation of the decision is required.\n\nWhen we send a member the required written decision, notice of an appeal opportunity, or any other document that our rules require to be delivered by \"individual delivery\" or \"individual notice,\" Civil Code \u00a74040 tells us how to do it. Under that statute, which {ifThenElse(yearsSince(2025)<0, \"will take\", \"took\")} effect January 1, 2025, we must use the delivery method that member has chosen under Section 4041 \u2014 for example, email or first-class mail. If a member has not given us a valid delivery method, we deliver the document by first-class mail or by another method the statute allows. As a practical matter, this means our architectural review correspondence should follow each member's stated delivery preference, so keeping our contact and preference records current helps us meet these due-process requirements for all {commafy(num_homes)} homes in our community.",
+            "context_entry_parameters": {
+                "entry_purpose": "Explain architectural review standards, timelines, and due process expectations.",
+                "placement_mode": "standalone",
+                "target_length_words_min": 110,
+                "target_length_words_max": 250,
+                "structure_hint": "single_paragraph",
+                "must_include": [
+                    "jurisdiction-appropriate authority framing",
+                    "plain-English governance guidance"
+                ],
+                "must_avoid": [
+                    "legal advice phrasing",
+                    "fabricated citations",
+                    "dangling conditional clauses"
+                ],
+                "allow_conditionals": true,
+                "conditional_max_per_entry": 3,
+                "require_branch_self_check": true,
+                "variable_focus": [
+                    "assn_type",
+                    "dwelling_type",
+                    "num_homes"
+                ]
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-07-01T22:27:29+00:00",
+            "provider": "anthropic",
+            "model": "claude-opus-4-8",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
         }
     ],
-    "last_source_index": 0,
-    "updated_at": "2026-07-01T19:22:45+00:00"
+    "last_source_index": 1,
+    "updated_at": "2026-07-01T22:27:29+00:00"
 }

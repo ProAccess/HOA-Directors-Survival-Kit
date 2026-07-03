@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hoadirectorssurvivalkit.local/schemas/ai-review-log.schema.json",
   "title": "AI Review Log Record",
-  "description": "Schema for source-check and snippet/section recommendation review records.",
+  "description": "Schema for source-check and Context Entry recommendation review records. 'Context Entry' is the canonical unified content unit; entity.type ('snippet'|'section') is retained only as an internal detail reflecting which legacy file variant (_brief.md/_full.md) was resolved on disk.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -46,9 +46,13 @@
       "description": "Target content level for this review record.",
       "enum": ["system", "author"]
     },
+    "source_index": {
+      "type": ["integer", "null"],
+      "description": "Index into the jurisdiction's sources array this record was generated for, or null when not source-scoped."
+    },
     "entity": {
       "type": "object",
-      "description": "The snippet or section impacted by the source check.",
+      "description": "The Context Entry impacted by the source check.",
       "additionalProperties": false,
       "required": ["type", "topic_key", "path"],
       "properties": {
@@ -111,7 +115,7 @@
     },
     "previous_text": {
       "type": "string",
-      "description": "Original snippet/section language prior to suggested update."
+      "description": "Original Context Entry language prior to suggested update."
     },
     "recommended_text": {
       "type": "string",
@@ -138,6 +142,24 @@
     "decision_notes": {
       "type": "string",
       "description": "Optional reviewer notes for acceptance/rejection/defer rationale."
+    },
+    "context_entry_parameters": {
+      "type": "object",
+      "description": "Composition guidance resolved from the Context Entry catalog (docs_factory/gendocs/legal_packages/context_entry_catalog.json) for this topic key. entry_purpose, placement_mode, target_length_words_min/max, structure_hint, must_include, must_avoid, and variable_focus are user-editable via the review UI. allow_conditionals, conditional_max_per_entry, and require_branch_self_check are internal AI safety guardrails only and are never set by the review UI.",
+      "additionalProperties": false,
+      "properties": {
+        "entry_purpose": { "type": "string" },
+        "placement_mode": { "type": "string", "enum": ["inline", "standalone", "flexible"] },
+        "target_length_words_min": { "type": "integer", "minimum": 0 },
+        "target_length_words_max": { "type": "integer", "minimum": 0 },
+        "structure_hint": { "type": "string", "enum": ["single_sentence", "single_paragraph", "multi_paragraph", "list", "mixed"] },
+        "must_include": { "type": "array", "items": { "type": "string" } },
+        "must_avoid": { "type": "array", "items": { "type": "string" } },
+        "allow_conditionals": { "type": "boolean" },
+        "conditional_max_per_entry": { "type": "integer", "minimum": 0 },
+        "require_branch_self_check": { "type": "boolean" },
+        "variable_focus": { "type": "array", "items": { "type": "string" } }
+      }
     },
     "reviewed_by": {
       "type": "object",
