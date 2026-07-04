@@ -2232,6 +2232,75 @@
     /**
      * Original loadPublicationsForPublishing function renamed for internal use
      */
+    async function getManifestVariantsForTemplate(assn_ID, templateName) {
+        try {
+            const fd = new FormData();
+            fd.append('action', 'getPublicationsManifest');
+            fd.append('assn_ID', assn_ID);
+            fd.append('templateName', templateName);
+            appendExplicitModeFlags(fd);
+
+            const resp = await fetch(FILE_UTILS_URL, {
+                method: 'POST',
+                credentials: 'same-origin',
+                body: fd
+            });
+            if (!resp.ok) return null;
+            const data = await resp.json();
+            if (!data || !data.success) return null;
+            return data;
+        } catch (e) {
+            console.warn('Manifest fetch failed for template:', templateName, e);
+            return null;
+        }
+    }
+
+    function getSelectedRootMdFileForTemplate(templateName, fallbackRootFile = '') {
+        const row = document.querySelector(`#publish_publications_table tr[data-pub-name="${templateName}"]`);
+        const selectedPath = row ? (row.getAttribute('data-selected-md-file') || '') : '';
+        if (selectedPath && selectedPath.includes('/')) {
+            return selectedPath.split('/').pop();
+        }
+        if (selectedPath) return selectedPath;
+        return fallbackRootFile || (templateName.replace(/_/g, ' ') + '.md');
+    }
+
+    function bindPublicationVariantSelectionHandlers() {
+        const table = document.getElementById('publish_publications_table');
+        if (!table || table.dataset.variantHandlersBound === '1') return;
+
+        table.addEventListener('change', async (e) => {
+            const radio = e.target.closest('.publish-variant-radio');
+            if (!radio) return;
+
+            const templateName = radio.getAttribute('data-template-name') || '';
+            const entryFile = radio.getAttribute('data-entry-file') || '';
+            const fullEntryPath = radio.getAttribute('data-full-entry-path') || '';
+            const row = radio.closest('tr[data-pub-name]');
+            if (!templateName || !entryFile || !row) return;
+
+            const selectedPath = fullEntryPath || `${templateName}/${entryFile}`;
+            row.setAttribute('data-selected-md-file', selectedPath);
+            row.setAttribute('data-selected-publication-id', radio.value || '');
+
+            // Persist selection for this mode/template.
+            const fmt = row.querySelector('.publish-format-select')?.value || 'html';
+            savePublicationSelection(templateName, selectedPath, fmt);
+
+            // If YAML panel is visible for this template, reload YAML for the newly selected variant.
+            const yamlContainer = document.getElementById('yamlEditorControlsContainer');
+            const currentPub = yamlContainer ? yamlContainer.dataset.currentPubName : '';
+            if (yamlContainer && yamlContainer.classList.contains('yaml-form-visible') && currentPub === templateName) {
+                const assn_ID = fields?.assn_ID?.value || '';
+                if (assn_ID) {
+                    await loadYamlPropertiesToForm(assn_ID, templateName, selectedPath);
+                }
+            }
+        });
+
+        table.dataset.variantHandlersBound = '1';
+    }
+
     async function loadPublicationsForPublishingInternal() {
         // 🔄 PERSISTENCE FIX: Ensure validation tracking is initialized before building table
         console.log('TABLE BUILD: Checking validation tracking state when building publications table...', {
@@ -2370,6 +2439,7 @@
                 }
 
                 let publicationCellHTML = `<b>${displayName}</b>`;
+                const templateId = pubName.replace(/[^a-zA-Z0-9]/g, '_');
                 let defaultMdFile = '';
                 const pubDirResult = await getFileList(assn_ID, pubName);
 
@@ -2379,6 +2449,10 @@
                 let rowBackgroundColor = '';
                 let mdFiles = [];
                 let pubDirContents = null; // Declare in broader scope
+                let manifestHasVariants = false;
+                let manifestVariants = [];
+                let primaryPublicationId = '';
+                let selectedPublicationId = '';
 
                 if (pubDirResult && !pubDirResult.error) {
                     pubDirContents = pubDirResult.files; // Assign here
@@ -2428,8 +2502,30 @@
                         }
                     }
 
+                    const manifestResult = await getManifestVariantsForTemplate(assn_ID, pubName);
+                    manifestHasVariants = !!(
+                        manifestResult &&
+                        manifestResult.hasManifest &&
+                        Array.isArray(manifestResult.publications) &&
+                        manifestResult.publications.length > 0
+                    );
+                    manifestVariants = manifestHasVariants
+                        ? manifestResult.publications.filter(v => v && v.entry_file)
+                        : [];
+                    primaryPublicationId = manifestHasVariants
+                        ? (manifestResult.manifest?.primary_publication || '')
+                        : '';
+                    selectedPublicationId = primaryPublicationId;
+
                     if (mdFiles.length > 0) {
-                        defaultMdFile = pubName + "/" + mdFiles[0].name;
+                        let defaultEntryName = mdFiles[0].name;
+                        if (manifestHasVariants && primaryPublicationId) {
+                            const primaryPub = manifestVariants.find(v => v.id === primaryPublicationId);
+                            if (primaryPub && primaryPub.entry_file && mdFiles.some(f => f.name === primaryPub.entry_file)) {
+                                defaultEntryName = primaryPub.entry_file;
+                            }
+                        }
+                        defaultMdFile = pubName + "/" + defaultEntryName;
 
                         // 🆕 PHASE 2: Check validation status for template-level display
                         // This determines row background color and overall template status
@@ -2494,6 +2590,40 @@
                 // Add validation badge to publication cell HTML with data attribute for targeted updates
                 publicationCellHTML += `<span class="template-validation-badge" data-template-name="${pubName}">${validationBadge}</span>`;
 
+                if (manifestHasVariants && manifestVariants.length > 0) {
+                    // Ensure a selected publication id exists.
+                    if (!selectedPublicationId || !manifestVariants.some(v => v.id === selectedPublicationId)) {
+                        selectedPublicationId = manifestVariants[0].id || '';
+                    }
+
+                    const selectedPub = manifestVariants.find(v => v.id === selectedPublicationId) || manifestVariants[0];
+                    if (selectedPub && selectedPub.entry_file) {
+                        defaultMdFile = `${pubName}/${selectedPub.entry_file}`;
+                    }
+
+                    publicationCellHTML += `<div style="font-size: 90%; margin-top: 6px; padding: 6px 8px; border: 1px solid #d7dee8; border-radius: 4px; background: #f7fbff;">`;
+                    publicationCellHTML += `<div style="font-weight: 600; margin-bottom: 4px;">Publication variants</div>`;
+                    manifestVariants.forEach((variant, idx) => {
+                        const vid = variant.id || `variant_${idx}`;
+                        const vlabel = variant.label || variant.entry_file || vid;
+                        const vlabelDisplay = String(vlabel).replace(/_/g, ' ');
+                        const entryDisplay = String(variant.entry_file || '').replace(/_/g, ' ');
+                        const yamlDisplay = String(variant.yaml_file || '');
+                        const vdesc = variant.description ? `<span style="color:#666; font-size: 12px;">${variant.description}</span>` : '';
+                        const checked = vid === selectedPublicationId ? 'checked' : '';
+                        const fullEntryPath = `${pubName}/${variant.entry_file}`;
+                        const vmeta = variant.yaml_file ? `<span style="color:#777; font-size: 11px;">(${entryDisplay} · ${yamlDisplay})</span>` : `<span style="color:#777; font-size: 11px;">(${entryDisplay})</span>`;
+                        publicationCellHTML += `
+                            <label style="display:flex; align-items:center; gap:6px; margin:4px 0; cursor:pointer;">
+                                <input type="radio" style="margin:0; align-self:center;" class="publish-variant-radio" name="pubVariant_${templateId}" value="${vid}" data-template-name="${pubName}" data-entry-file="${variant.entry_file}" data-full-entry-path="${fullEntryPath}" ${checked}>
+                                <span>
+                                    <span style="font-weight:600;">${vlabelDisplay}</span> ${vmeta}<br>${vdesc}
+                                </span>
+                            </label>`;
+                    });
+                    publicationCellHTML += `</div>`;
+                }
+
                 publicationCellHTML += `<div style="font-size: 90%; margin-top: 5px;">`;
                 if (mdFiles.length > 0) {
                     publicationCellHTML += `${mdFiles.length} markdown file${mdFiles.length > 1 ? "s" : ""} found.`;
@@ -2537,7 +2667,7 @@
 
                     mdFiles.forEach((mdFile, index) => {
                         const filePath = pubName + "/" + mdFile.name; // Relative path for value
-                        if (index === 0) defaultMdFile = filePath;
+                        if (index === 0 && !manifestHasVariants) defaultMdFile = filePath;
 
                         // Simple file listing without radio buttons
                         publicationCellHTML += `<div class="markdown-file-entry" style="margin-top:3px;">`;
@@ -2628,13 +2758,14 @@
                 publicationCellHTML += `<div style="font-size: 90%; margin-top: 5px;">Publication folder contains ${imageCount > 0 ? imageCount : 'no'} image${imageCount > 1 ? "s" : ""}.</div>`;
 
                 // Create action buttons for this template
-                const templateId = pubName.replace(/[^a-zA-Z0-9]/g, '_');
-                const rootMdFile = pubName.replace(/_/g, ' ') + '.md';
+                const rootMdFile = (defaultMdFile && defaultMdFile.includes('/'))
+                    ? defaultMdFile.split('/').pop()
+                    : (pubName.replace(/_/g, ' ') + '.md');
 
                 const actionButtonsHTML = `
                     <div style="display: flex; flex-direction: column; gap: 8px;">
                         <button class="dialog-button" style="padding: 8px; font-size: 13px; width: 100%; box-sizing: border-box; margin: 0; border: 1px solid transparent;" 
-                                onclick="openPublicationInfoModal('${pubName}', '${rootMdFile}')" 
+                                onclick="openPublicationInfoModal('${pubName}', getSelectedRootMdFileForTemplate('${pubName}', '${rootMdFile}'))" 
                                 id="pubInfo_${templateId}">
                             📝 Enter Publication Info
                         </button>
@@ -2656,26 +2787,26 @@
                                 <label for="legalOpt_${templateId}" style="margin: 0; font-size: 12px; cursor: pointer; color: #555;" data-toggle="tooltip" data-placement="top" title="When checked, optimizes language for a specific jurisdiction before publishing. Uncheck for faster test output without jurisdiction optimization.">Legal optimization</label>
                             </div>
                             <button class="dialog-button button-default" style="padding: 8px; font-size: 13px; width: 100%; box-sizing: border-box; margin: 0 0 8px 0; display: block;" 
-                                    onclick="testPublishTemplate('${pubName}', '${rootMdFile}').catch(e => console.error('Error in testPublishTemplate:', e));" 
+                                    onclick="testPublishTemplate('${pubName}', getSelectedRootMdFileForTemplate('${pubName}', '${rootMdFile}')).catch(e => console.error('Error in testPublishTemplate:', e));" 
                                     id="testPublish_${templateId}">
                                 <span class="author-mode-text">🧪 Test Publish</span>
                                 <span class="normal-mode-text">📄 Publish</span>
                             </button>
                             <div style="display: flex; gap: 8px; width: 100%;">
                                 <button class="dialog-button" style="padding: 4px; font-size: 12px; box-sizing: border-box; flex: 1; margin: 0;" 
-                                        onclick="previewTemplate('${pubName}', '${rootMdFile}')" 
+                                        onclick="previewTemplate('${pubName}', getSelectedRootMdFileForTemplate('${pubName}', '${rootMdFile}'))" 
                                         id="preview_${templateId}">
                                     👁️ Preview
                                 </button>
                                 <button class="dialog-button" style="padding: 4px; font-size: 12px; box-sizing: border-box; flex: 1; margin: 0;" 
-                                        onclick="downloadTemplate('${pubName}', '${rootMdFile}')" 
+                                        onclick="downloadTemplate('${pubName}', getSelectedRootMdFileForTemplate('${pubName}', '${rootMdFile}'))" 
                                         id="download_${templateId}">
                                     <i class="fas fa-file-arrow-down" style="font-size: 14px;"></i> Download
                                 </button>
                             </div>
                         </div>
                         <button class="dialog-button button-default author-mode-text" style="padding: 8px; font-size: 13px; width: 100%; background: #28a745; color: white; box-sizing: border-box; margin: 0; border: 1px solid transparent;" 
-                                onclick="packageAndPublishTemplate('${pubName}', '${rootMdFile}')" 
+                            onclick="packageAndPublishTemplate('${pubName}', getSelectedRootMdFileForTemplate('${pubName}', '${rootMdFile}'))" 
                                 id="package_${templateId}" disabled
                                 data-toggle="tooltip"
                                 data-placement="bottom"
@@ -2689,7 +2820,8 @@
                     data-pub-title="${publicationTitle}"
                     data-pub-subtitle="${publicationSubtitle}" 
                     data-pub-author="${publicationAuthor}"
-                    data-selected-md-file="${rootMdFile}" 
+                    data-selected-md-file="${defaultMdFile || (pubName + '/' + rootMdFile)}" 
+                    data-selected-publication-id="${selectedPublicationId || ''}"
                     data-template-id="${templateId}"
                     style="border-bottom: 5px solid #183F71; background: ${rowBackgroundColor};">
                 <td style="vertical-align: top; text-align: left; padding: 10px;">
@@ -2717,6 +2849,7 @@
 
             // Initialize format dropdowns with tooltips and events
             initFormatDropdowns();
+            bindPublicationVariantSelectionHandlers();
 
             // Template row buttons don't require selection restoration - each button works independently
 
@@ -19215,6 +19348,73 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
             const selectedMdFile = `${templateName}/${rootMdFile}`;
             console.log(`📝 Template: ${templateName} -> ${selectedMdFile} (${selectedFormat})`);
+
+            // PHASE 0: Manifest preflight validation (manifest-first, legacy fallback)
+            // If _publications.json exists, it must validate successfully and the selected
+            // entry markdown must be registered in the manifest.
+            showProcessingStatusInTemplateRow(templateId,
+                '<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"> Checking publication manifest...',
+                '#007bff');
+
+            const manifestPreflight = await (async () => {
+                const fd = new FormData();
+                fd.append('action', 'getPublicationsManifestStatus');
+                fd.append('assn_ID', fields.assn_ID.value);
+                fd.append('templateName', templateName);
+                fd.append('selectedEntryFile', rootMdFile);
+                appendExplicitModeFlags(fd, isAuthorMode);
+
+                const response = await fetch(FILE_UTILS_URL, {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    body: fd
+                });
+                const data = await response.json();
+                if (!response.ok || !data.success) {
+                    throw new Error(data.error || `Manifest preflight failed (HTTP ${response.status})`);
+                }
+                return data;
+            })();
+
+            if (manifestPreflight.hasManifest && !(manifestPreflight.validation && manifestPreflight.validation.ok)) {
+                const errors = (manifestPreflight.validation && manifestPreflight.validation.errors) || ['Unknown manifest validation error.'];
+                const warnings = (manifestPreflight.validation && manifestPreflight.validation.warnings) || [];
+                const details = [];
+                details.push('Manifest validation failed. Please fix _publications.json before publishing.');
+                details.push('');
+                details.push('Errors:');
+                errors.forEach(e => details.push(`- ${e}`));
+                if (warnings.length > 0) {
+                    details.push('');
+                    details.push('Warnings:');
+                    warnings.forEach(w => details.push(`- ${w}`));
+                }
+
+                showProcessingStatusInTemplateRow(
+                    templateId,
+                    `❌ Cannot publish: invalid _publications.json (${errors.length} error${errors.length === 1 ? '' : 's'})`,
+                    '#dc3545'
+                );
+
+                const errMsgEl = document.getElementById('publish_pubGenErrMsg');
+                if (errMsgEl) {
+                    errMsgEl.innerHTML = '<b>Publication Manifest Error</b><br>' + details.map(x => x === '' ? '<br>' : `${x}<br>`).join('');
+                }
+                return;
+            }
+
+            if (manifestPreflight.hasManifest && !manifestPreflight.selectedEntryInManifest) {
+                showProcessingStatusInTemplateRow(
+                    templateId,
+                    '❌ Cannot publish: selected markdown is not registered in _publications.json',
+                    '#dc3545'
+                );
+                const errMsgEl = document.getElementById('publish_pubGenErrMsg');
+                if (errMsgEl) {
+                    errMsgEl.innerHTML = `<b>Publication registration error</b><br>${rootMdFile} is not listed as an entry_file in ${templateName}/_publications.json.<br>`;
+                }
+                return;
+            }
 
             // Show starting status with animation
             const startingMessage = isAuthorMode ? 'Starting Test Publish...' : 'Starting Publish...';

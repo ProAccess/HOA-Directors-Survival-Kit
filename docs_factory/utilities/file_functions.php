@@ -10,6 +10,7 @@ include_once("../config.php"); // Include globals;
 
 // Include package & publish utilities
 include_once(__DIR__ . "/package_publish.php");
+include_once(__DIR__ . "/publications_manifest.php");
 
 // AI client autoload (optional at runtime; extraction falls back gracefully if unavailable)
 $aiAutoloadPath = __DIR__ . '/../../vendor/autoload.php';
@@ -163,6 +164,427 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         echo json_encode($fileListResult); // Echo the JSON result
         exit; // Stop script after handling action
 
+    } elseif ($action === 'getPublicationsManifestStatus') {
+        header('Content-Type: application/json');
+
+        $templateName = $_POST['templateName'] ?? '';
+        $selectedEntryFile = $_POST['selectedEntryFile'] ?? '';
+
+        if (empty($templateName)) {
+            echo json_encode([
+                'success' => false,
+                'error' => 'Missing templateName parameter.'
+            ]);
+            exit;
+        }
+
+        $safeTemplateName = validatePath(str_replace($area_segment, '', $templateName));
+        $templatePath = $rel_pages_base_dir . $safeTemplateName;
+
+        // Ensure template folder stays inside allowed base path.
+        $realBase = realpath($rel_pages_base_dir);
+        $realTemplate = realpath($templatePath);
+        if ($realTemplate === false || $realBase === false || strpos($realTemplate, $realBase) !== 0) {
+            echo json_encode([
+                'success' => false,
+                'error' => 'Access denied: template path outside allowed directory.'
+            ]);
+            exit;
+        }
+
+        if (!is_dir($templatePath)) {
+            echo json_encode([
+                'success' => false,
+                'error' => 'Template directory not found.'
+            ]);
+            exit;
+        }
+
+        $manifest = loadPublicationsManifest($templatePath);
+        if ($manifest === null) {
+            // Legacy mode: no manifest yet, so publishing may proceed as before.
+            echo json_encode([
+                'success' => true,
+                'mode' => 'legacy',
+                'hasManifest' => false,
+                'validation' => [
+                    'ok' => true,
+                    'errors' => [],
+                    'warnings' => []
+                ]
+            ]);
+            exit;
+        }
+
+        $validation = validatePublicationsManifest($manifest, $templatePath);
+        $selectedEntryInManifest = true;
+        $selectedPublicationId = null;
+
+        if ($selectedEntryFile !== '') {
+            $selectedEntryInManifest = false;
+            foreach (($manifest['publications'] ?? []) as $pub) {
+                if (is_array($pub) && (($pub['entry_file'] ?? '') === $selectedEntryFile)) {
+                    $selectedEntryInManifest = true;
+                    $selectedPublicationId = $pub['id'] ?? null;
+                    break;
+                }
+            }
+            if (!$selectedEntryInManifest) {
+                $validation['ok'] = false;
+                $validation['errors'][] = "Selected entry file is not registered in _publications.json: {$selectedEntryFile}";
+            }
+        }
+
+        echo json_encode([
+            'success' => true,
+            'mode' => 'manifest',
+            'hasManifest' => true,
+            'primaryPublication' => $manifest['primary_publication'] ?? null,
+            'publicationsCount' => is_array($manifest['publications'] ?? null) ? count($manifest['publications']) : 0,
+            'selectedEntryInManifest' => $selectedEntryInManifest,
+            'selectedPublicationId' => $selectedPublicationId,
+            'validation' => $validation,
+        ]);
+        exit;
+    } elseif ($action === 'getPublicationsManifest') {
+        header('Content-Type: application/json');
+
+        $templateName = $_POST['templateName'] ?? '';
+        if (empty($templateName)) {
+            echo json_encode([
+                'success' => false,
+                'error' => 'Missing templateName parameter.'
+            ]);
+            exit;
+        }
+
+        $safeTemplateName = validatePath(str_replace($area_segment, '', $templateName));
+        $templatePath = $rel_pages_base_dir . $safeTemplateName;
+
+        $realBase = realpath($rel_pages_base_dir);
+        $realTemplate = realpath($templatePath);
+        if ($realTemplate === false || $realBase === false || strpos($realTemplate, $realBase) !== 0) {
+            echo json_encode([
+                'success' => false,
+                'error' => 'Access denied: template path outside allowed directory.'
+            ]);
+            exit;
+        }
+
+        if (!is_dir($templatePath)) {
+            echo json_encode([
+                'success' => false,
+                'error' => 'Template directory not found.'
+            ]);
+            exit;
+        }
+
+        $manifest = loadPublicationsManifest($templatePath);
+        if ($manifest === null) {
+            echo json_encode([
+                'success' => true,
+                'hasManifest' => false,
+                'manifest' => null,
+                'publications' => []
+            ]);
+            exit;
+        }
+
+        $validation = validatePublicationsManifest($manifest, $templatePath);
+        $pubs = [];
+        foreach (($manifest['publications'] ?? []) as $pub) {
+            if (!is_array($pub)) continue;
+            $pubs[] = [
+                'id' => (string)($pub['id'] ?? ''),
+                'label' => (string)($pub['label'] ?? ''),
+                'description' => (string)($pub['description'] ?? ''),
+                'entry_file' => (string)($pub['entry_file'] ?? ''),
+                'yaml_file' => (string)($pub['yaml_file'] ?? ''),
+                'type' => (string)($pub['type'] ?? ''),
+                'version' => (string)($pub['version'] ?? ''),
+                'last_published' => $pub['last_published'] ?? null,
+                'metadata' => is_array($pub['metadata'] ?? null) ? $pub['metadata'] : new stdClass(),
+            ];
+        }
+
+        echo json_encode([
+            'success' => true,
+            'hasManifest' => true,
+            'manifest' => [
+                'template_id' => (string)($manifest['template_id'] ?? ''),
+                'template_label' => (string)($manifest['template_label'] ?? ''),
+                'template_description' => (string)($manifest['template_description'] ?? ''),
+                'primary_publication' => (string)($manifest['primary_publication'] ?? ''),
+            ],
+            'publications' => $pubs,
+            'validation' => $validation,
+        ]);
+        exit;
+    } elseif ($action === 'getPublicationRegistration') {
+        header('Content-Type: application/json');
+
+        $inputPath = $_POST['pathFile'] ?? '';
+        if (empty($inputPath)) {
+            echo json_encode(['success' => false, 'error' => 'Missing pathFile parameter.']);
+            exit;
+        }
+
+        $relativePath = validatePath(str_replace($area_segment, '', $inputPath));
+        $entryFile = basename($relativePath);
+        $templateDirRel = trim(dirname($relativePath), '/');
+
+        if (!preg_match('/\.md$/i', $entryFile) || preg_match('/\.rmd$/i', $entryFile) || $entryFile === $untitledName || $templateDirRel === '' || $templateDirRel === '.') {
+            echo json_encode([
+                'success' => true,
+                'applicable' => false,
+                'registered' => false,
+                'reason' => 'Only saved markdown files inside a publication/template folder are eligible.'
+            ]);
+            exit;
+        }
+
+        $templatePath = $rel_pages_base_dir . rtrim($templateDirRel, '/');
+        $realBase = realpath($rel_pages_base_dir);
+        $realTemplate = realpath($templatePath);
+        if ($realBase === false || $realTemplate === false || strpos($realTemplate, $realBase) !== 0) {
+            echo json_encode(['success' => false, 'error' => 'Access denied: invalid template path.']);
+            exit;
+        }
+
+        $manifest = loadPublicationsManifest($templatePath);
+        if ($manifest === null) {
+            echo json_encode([
+                'success' => true,
+                'applicable' => true,
+                'hasManifest' => false,
+                'registered' => false,
+                'entry_file' => $entryFile,
+                'suggested_yaml_file' => derivePublicationYamlFilename($entryFile)
+            ]);
+            exit;
+        }
+
+        $registered = false;
+        $publication = null;
+        foreach (($manifest['publications'] ?? []) as $pub) {
+            if (is_array($pub) && (($pub['entry_file'] ?? '') === $entryFile)) {
+                $registered = true;
+                $publication = $pub;
+                break;
+            }
+        }
+
+        echo json_encode([
+            'success' => true,
+            'applicable' => true,
+            'hasManifest' => true,
+            'registered' => $registered,
+            'entry_file' => $entryFile,
+            'publication' => $publication,
+            'primary_publication' => $manifest['primary_publication'] ?? null,
+        ]);
+        exit;
+    } elseif ($action === 'setPublicationRegistration') {
+        header('Content-Type: application/json');
+
+        $inputPath = $_POST['pathFile'] ?? '';
+        $registerFlag = filter_var($_POST['registered'] ?? false, FILTER_VALIDATE_BOOLEAN);
+        $labelInput = trim((string)($_POST['label'] ?? ''));
+
+        if (empty($inputPath)) {
+            echo json_encode(['success' => false, 'error' => 'Missing pathFile parameter.']);
+            exit;
+        }
+
+        $relativePath = validatePath(str_replace($area_segment, '', $inputPath));
+        $entryFile = basename($relativePath);
+        $templateDirRel = trim(dirname($relativePath), '/');
+        if (!preg_match('/\.md$/i', $entryFile) || preg_match('/\.rmd$/i', $entryFile) || $entryFile === $untitledName || $templateDirRel === '' || $templateDirRel === '.') {
+            echo json_encode(['success' => false, 'error' => 'Only saved markdown files inside a publication/template folder are eligible.']);
+            exit;
+        }
+
+        $templatePath = $rel_pages_base_dir . rtrim($templateDirRel, '/');
+        $realBase = realpath($rel_pages_base_dir);
+        $realTemplate = realpath($templatePath);
+        if ($realBase === false || $realTemplate === false || strpos($realTemplate, $realBase) !== 0) {
+            echo json_encode(['success' => false, 'error' => 'Access denied: invalid template path.']);
+            exit;
+        }
+
+        $manifestPath = $templatePath . '/_publications.json';
+        $manifest = loadPublicationsManifest($templatePath);
+        if ($manifest === null) {
+            $folderName = basename($templatePath);
+            $manifest = [
+                'template_id' => preg_replace('/[^a-z0-9_]+/i', '_', strtolower((string)$folderName)),
+                'template_label' => str_replace('_', ' ', (string)$folderName),
+                'template_description' => '',
+                'primary_publication' => '',
+                'publications' => [],
+            ];
+        }
+
+        // Locate existing entry by markdown file.
+        $existingIdx = -1;
+        $existingPub = null;
+        foreach (($manifest['publications'] ?? []) as $idx => $pub) {
+            if (is_array($pub) && (($pub['entry_file'] ?? '') === $entryFile)) {
+                $existingIdx = $idx;
+                $existingPub = $pub;
+                break;
+            }
+        }
+
+        if ($registerFlag) {
+            $label = $labelInput !== '' ? $labelInput : pathinfo($entryFile, PATHINFO_FILENAME);
+            if ($existingIdx >= 0 && is_array($existingPub)) {
+                if ($labelInput !== '') {
+                    $manifest['publications'][$existingIdx]['label'] = $label;
+                }
+                if (empty($manifest['publications'][$existingIdx]['yaml_file'])) {
+                    $manifest['publications'][$existingIdx]['yaml_file'] = derivePublicationYamlFilename($entryFile);
+                }
+            } else {
+                $baseId = strtolower(trim((string)preg_replace('/[^a-z0-9]+/i', '-', pathinfo($entryFile, PATHINFO_FILENAME)), '-'));
+                if ($baseId === '') {
+                    $baseId = 'publication';
+                }
+                $candidateId = $baseId;
+                $n = 2;
+                $existingIds = array_map(static function ($p) {
+                    return is_array($p) ? (string)($p['id'] ?? '') : '';
+                }, $manifest['publications'] ?? []);
+                while (in_array($candidateId, $existingIds, true)) {
+                    $candidateId = $baseId . '-' . $n;
+                    $n++;
+                }
+
+                $manifest = addPublicationVariant($manifest, $candidateId, $label, $entryFile);
+                if (empty($manifest['primary_publication'])) {
+                    $manifest['primary_publication'] = $candidateId;
+                }
+            }
+
+            if (!savePublicationsManifest($templatePath, $manifest)) {
+                echo json_encode(['success' => false, 'error' => 'Failed to save _publications.json.']);
+                exit;
+            }
+
+            // Ensure YAML exists for this registered publication.
+            $yamlFile = null;
+            foreach (($manifest['publications'] ?? []) as $pub) {
+                if (is_array($pub) && (($pub['entry_file'] ?? '') === $entryFile)) {
+                    $yamlFile = (string)($pub['yaml_file'] ?? '');
+                    break;
+                }
+            }
+            if ($yamlFile === null || $yamlFile === '') {
+                $yamlFile = derivePublicationYamlFilename($entryFile);
+            }
+            $yamlFullPath = $templatePath . '/' . $yamlFile;
+            if (!file_exists($yamlFullPath)) {
+                $titleDefault = pathinfo($entryFile, PATHINFO_FILENAME);
+                $yamlContent = null;
+
+                // 1) Preferred seed: existing primary publication YAML in this template folder.
+                $primaryId = (string)($manifest['primary_publication'] ?? '');
+                if ($primaryId !== '') {
+                    foreach (($manifest['publications'] ?? []) as $pub) {
+                        if (!is_array($pub) || (($pub['id'] ?? '') !== $primaryId)) {
+                            continue;
+                        }
+                        $primaryEntry = (string)($pub['entry_file'] ?? '');
+                        $primaryYaml = (string)($pub['yaml_file'] ?? '');
+                        if ($primaryEntry !== '' && $primaryYaml !== '' && $primaryEntry !== $entryFile && $primaryYaml !== $yamlFile) {
+                            $primaryYamlPath = $templatePath . '/' . $primaryYaml;
+                            if (file_exists($primaryYamlPath)) {
+                                $seed = @file_get_contents($primaryYamlPath);
+                                if (is_string($seed) && $seed !== '') {
+                                    $yamlContent = $seed;
+                                }
+                            }
+                        }
+                        break;
+                    }
+                }
+
+                // 2) Fallback seed: generic R header template.
+                $yamlTemplatePath = APP_ROOT . '/docs_factory/gendocs/R_header.yaml';
+                if (file_exists($yamlTemplatePath)) {
+                    $templateContent = @file_get_contents($yamlTemplatePath);
+                    if ((!is_string($yamlContent) || $yamlContent === '') && is_string($templateContent) && $templateContent !== '') {
+                        $authorId = $_SESSION['author_id'] ?? '';
+                        $yamlContent = str_replace(
+                            ['${title}', '${subtitle}', '${author}', '${author_id}', '${date}'],
+                            [$titleDefault, '', '', (string)$authorId, date('F j, Y')],
+                            $templateContent
+                        );
+                    }
+                }
+                if (!is_string($yamlContent) || $yamlContent === '') {
+                    $safeTitle = str_replace('"', '\\"', (string)$titleDefault);
+                    $yamlContent = "---\n" .
+                        "title: \"{$safeTitle}\"\n" .
+                        "output:\n  html_document:\n    toc: true\n  pdf_document:\n    toc: true\n" .
+                        "---\n";
+                }
+                @file_put_contents($yamlFullPath, $yamlContent);
+            }
+
+            echo json_encode([
+                'success' => true,
+                'registered' => true,
+                'entry_file' => $entryFile,
+                'yaml_file' => $yamlFile,
+                'manifest_file' => basename($manifestPath),
+            ]);
+            exit;
+        }
+
+        // Unregister path
+        if ($existingIdx < 0 || !is_array($existingPub)) {
+            echo json_encode([
+                'success' => true,
+                'registered' => false,
+                'message' => 'Entry was not registered.'
+            ]);
+            exit;
+        }
+
+        $removedYaml = (string)($existingPub['yaml_file'] ?? '');
+        $manifest = removePublicationVariant($manifest, (string)($existingPub['id'] ?? ''));
+
+        $remaining = is_array($manifest['publications'] ?? null) ? count($manifest['publications']) : 0;
+        if ($remaining === 0) {
+            @unlink($manifestPath);
+        } else {
+            if (!savePublicationsManifest($templatePath, $manifest)) {
+                echo json_encode(['success' => false, 'error' => 'Failed to save _publications.json after unregister.']);
+                exit;
+            }
+        }
+
+        if ($removedYaml !== '') {
+            $stillReferenced = false;
+            foreach (($manifest['publications'] ?? []) as $pub) {
+                if (is_array($pub) && (($pub['yaml_file'] ?? '') === $removedYaml)) {
+                    $stillReferenced = true;
+                    break;
+                }
+            }
+            if (!$stillReferenced) {
+                @unlink($templatePath . '/' . $removedYaml);
+            }
+        }
+
+        echo json_encode([
+            'success' => true,
+            'registered' => false,
+            'entry_file' => $entryFile,
+            'yaml_removed' => $removedYaml,
+        ]);
+        exit;
     } elseif ($action === 'openFile') {
         // Validate the path to prevent directory traversal
         $pathFile = validatePath($pathFile);

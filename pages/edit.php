@@ -2,6 +2,7 @@
 session_start();
 include_once("../docs_factory/config.php"); // Include globals
 include_once("../docs_factory/utilities/secure.php"); // Include security functions
+include_once("../docs_factory/utilities/publications_manifest.php"); // Include publication manifest helpers
 include_once("../Connections/hoa_kit_db.php");
 
 // Initialize variables from config if needed
@@ -998,7 +999,21 @@ if (!isset($imageFormats)) {
                 </div><br>
             </div>
 
-            <div style="float:left; padding-right:10px"><button class="dialog-button button-default" onclick="handleAiEnhanceClick()"
+            <div id="publicationToggleContainer" style="float:left; padding-right:10px; margin-top:4px; display:flex; align-items:center; gap:6px;">
+                <label for="publicationRegistrationCheckbox" style="margin:0; font-size: 12px; cursor:pointer;"
+                    data-toggle="tooltip"
+                    data-placement="top"
+                    title="Register this as a primary publication file, selectable for publication. (Not for chapters, sections, appendices, etc., that may be included in a publication.)">
+                    Primary Publication
+                </label>
+                <input type="checkbox" id="publicationRegistrationCheckbox" style="transform: scale(1.15); cursor:pointer;" disabled
+                    data-toggle="tooltip"
+                    data-placement="top"
+                    title="Register this as a primary publication file, selectable for publication. (Not for chapters, sections, appendices, etc., that may be included in a publication.)">
+                <span id="publicationRegistrationStatus" style="font-size: 11px; color:#777; white-space: nowrap;">Not available</span>
+            </div>
+
+                <div id="aiEnhanceButtonContainer" style="float:left; padding-right:10px; display:none;"><button class="dialog-button button-default" onclick="handleAiEnhanceClick()"
                     data-toggle="tooltip"
                     data-placement="top"
                     title="After you have reviewed your document and made obvious changes, click to submit your document for analysis and optimization by an artificial intelligence agent. You may click now for more information without activating this feature."><span class="fa fa-mortar-board"></span>&nbsp;AI Enhance...</button>
@@ -1110,6 +1125,12 @@ if (!isset($imageFormats)) {
                         syncTestProfileDropdowns(globalProfileDropdown.value);
                     }
                 });
+            }
+
+            const publicationCheckbox = document.getElementById('publicationRegistrationCheckbox');
+            if (publicationCheckbox) {
+                publicationCheckbox.addEventListener('change', handlePublicationRegistrationToggle);
+                refreshPublicationRegistrationCheckbox();
             }
 
             window.addEventListener('resize', () => { // Add resize listener with debounce
@@ -5688,6 +5709,13 @@ setTimeout(() => {
                     showCurrentFileElement.innerHTML = currentFile;
                 }
 
+                // Refresh publication registration checkbox for the currently active file.
+                setTimeout(() => {
+                    if (typeof refreshPublicationRegistrationCheckbox === 'function') {
+                        refreshPublicationRegistrationCheckbox();
+                    }
+                }, 0);
+
                 // Clear last saved timestamp when switching files (since we don't know when the loaded file was last saved)
                 if (newFile && newFile !== "<?php echo $untitledName ?>") {
                     // For a real file, we don't have save timestamp info, so clear it
@@ -5701,6 +5729,177 @@ setTimeout(() => {
             } catch (e) {
                 console.error("Error updating file state:", e);
             }
+        }
+
+        let publicationCheckboxUpdating = false;
+
+        function getCurrentPathFileForPublicationToggle() {
+            const fromGlobal = String(currentPathFile || '').trim();
+            const fromStorage = String(localStorage.getItem('currentPathFile') || '').trim();
+            const path = fromGlobal || fromStorage;
+            return path.replace(/^\/+/, '');
+        }
+
+        function setPublicationCheckboxUiState({
+            enabled,
+            checked,
+            title,
+            statusText,
+            statusColor
+        }) {
+            const checkbox = document.getElementById('publicationRegistrationCheckbox');
+            const label = document.querySelector('label[for="publicationRegistrationCheckbox"]');
+            const statusEl = document.getElementById('publicationRegistrationStatus');
+            if (!checkbox) return;
+
+            publicationCheckboxUpdating = true;
+            checkbox.disabled = !enabled;
+            checkbox.checked = !!checked;
+            publicationCheckboxUpdating = false;
+
+            if (statusEl) {
+                statusEl.textContent = statusText || (enabled ? (checked ? 'Registered' : 'Not registered') : 'Not available');
+                statusEl.style.color = statusColor || (enabled ? (checked ? '#2e7d32' : '#777') : '#999');
+            }
+        }
+
+        async function refreshPublicationRegistrationCheckbox() {
+            const checkbox = document.getElementById('publicationRegistrationCheckbox');
+            if (!checkbox) return;
+
+            const assn_ID = fields?.assn_ID?.value;
+            const pathFile = getCurrentPathFileForPublicationToggle();
+            const areaSegment = getCurrentAreaSegment();
+
+            // Only apply toggle behavior to saved markdown files under template/document folders.
+            if (!assn_ID || !pathFile || !pathFile.toLowerCase().endsWith('.md') || pathFile.toLowerCase().endsWith('.rmd') || pathFile === areaSegment + "<?php echo $untitledName ?>") {
+                setPublicationCheckboxUiState({
+                    enabled: false,
+                    checked: false,
+                    title: 'Open a saved markdown file to register it as a publication entry.',
+                    statusText: 'Not available',
+                    statusColor: '#999'
+                });
+                return;
+            }
+
+            try {
+                const fd = new FormData();
+                fd.append('action', 'getPublicationRegistration');
+                fd.append('assn_ID', assn_ID);
+                fd.append('pathFile', pathFile);
+
+                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                    method: 'POST',
+                    body: fd
+                });
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    throw new Error(result.error || 'Failed to read publication registration state.');
+                }
+
+                if (!result.applicable) {
+                    setPublicationCheckboxUiState({
+                        enabled: false,
+                        checked: false,
+                        title: result.reason || 'This file is not eligible for publication registration.',
+                        statusText: 'Not eligible',
+                        statusColor: '#999'
+                    });
+                    return;
+                }
+
+                const registered = !!result.registered;
+                const yamlFile = result.publication?.yaml_file || result.suggested_yaml_file || '';
+                const titleText = registered ?
+                    `Registered in _publications.json${yamlFile ? ` (${yamlFile})` : ''}` :
+                    `Not registered. Checking this will add it to _publications.json${yamlFile ? ` and create ${yamlFile}` : ''}.`;
+
+                setPublicationCheckboxUiState({
+                    enabled: true,
+                    checked: registered,
+                    title: titleText,
+                    statusText: registered ? 'Registered' : 'Not registered',
+                    statusColor: registered ? '#2e7d32' : '#777'
+                });
+            } catch (err) {
+                console.error('Publication registration refresh failed:', err);
+                setPublicationCheckboxUiState({
+                    enabled: false,
+                    checked: false,
+                    title: 'Unable to determine publication registration state.',
+                    statusText: 'Unavailable',
+                    statusColor: '#b71c1c'
+                });
+            }
+        }
+
+        async function handlePublicationRegistrationToggle() {
+            const checkbox = document.getElementById('publicationRegistrationCheckbox');
+            if (!checkbox || publicationCheckboxUpdating) return;
+
+            const assn_ID = fields?.assn_ID?.value;
+            const pathFile = getCurrentPathFileForPublicationToggle();
+            if (!assn_ID || !pathFile) {
+                await refreshPublicationRegistrationCheckbox();
+                return;
+            }
+
+            const targetState = !!checkbox.checked;
+            let ok = true;
+            if (targetState) {
+                ok = confirm(
+                    "Set this markdown file as a Publication?\n" +
+                    "This will make it selectable as a publication and allow setting its publication properties."
+                );
+            } else {
+                ok = confirm(
+                    "WARNING: This will remove its publication registration and properties."
+                );
+            }
+
+            if (!ok) {
+                await refreshPublicationRegistrationCheckbox();
+                return;
+            }
+
+            setPublicationCheckboxUiState({
+                enabled: false,
+                checked: targetState,
+                title: 'Updating publication registration...',
+                statusText: 'Updating...',
+                statusColor: '#1565c0'
+            });
+
+            try {
+                const entryLabel = (currentFile || pathFile.split('/').pop() || '').replace(/\.md$/i, '');
+                const fd = new FormData();
+                fd.append('action', 'setPublicationRegistration');
+                fd.append('assn_ID', assn_ID);
+                fd.append('pathFile', pathFile);
+                fd.append('registered', targetState ? 'true' : 'false');
+                fd.append('label', entryLabel);
+
+                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                    method: 'POST',
+                    body: fd
+                });
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    throw new Error(result.error || 'Failed to update publication registration.');
+                }
+
+                if (typeof showAlert === 'function') {
+                    showAlert(targetState ? 'Publication entry registered.' : 'Publication entry removed.', 'Publication', 'success');
+                }
+            } catch (err) {
+                console.error('Publication registration update failed:', err);
+                alert('Publication registration update failed: ' + err.message);
+            }
+
+            await refreshPublicationRegistrationCheckbox();
         }
 
         /**
