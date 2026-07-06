@@ -1305,16 +1305,17 @@
             // Show form immediately, then populate
             yamlFormContainer.classList.add('yaml-form-visible');
 
-            // Determine which YAML to load: from the RMD file or a separate _YAML.yaml file.
+            // Determine which YAML to load for the selected markdown/variant.
             const isRmd = isMarkdownFile(specificSelectedFileRelativePath);
             const fileDetails = getFileDetails(specificSelectedFileRelativePath);
             const rmdBaseName = fileDetails.baseName.replace(/\.(rmd|md)$/, '');
-            const yamlFileName = `${publicationName}_YAML.yaml`;
-            const yamlPathToFetch = `${publicationName}/${yamlFileName}`;
+            const yamlPathToFetch = specificSelectedFileRelativePath ?
+                resolveYamlPathForMarkdown(specificSelectedFileRelativePath) :
+                getSelectedYamlPathForTemplate(publicationName);
 
             yamlFormContainer.dataset.currentPubName = publicationName;
             yamlFormContainer.dataset.currentYamlFile = yamlPathToFetch;
-            yamlDataSourceInfo = isRmd ? `RMD front matter for ${publicationName}` : `shared _YAML.yaml for ${publicationName}`;
+            yamlDataSourceInfo = isRmd ? `RMD front matter for ${publicationName}` : `${yamlPathToFetch}`;
 
             // Fetch YAML data from server (which creates it from template if it doesn't exist)
             const formData = new FormData();
@@ -2265,6 +2266,38 @@
         return fallbackRootFile || (templateName.replace(/_/g, ' ') + '.md');
     }
 
+    function getSelectedYamlPathForTemplate(templateName, fallbackYamlPath = '') {
+        const row = document.querySelector(`#publish_publications_table tr[data-pub-name="${templateName}"]`);
+        const selectedYaml = row ? (row.getAttribute('data-selected-yaml-file') || '') : '';
+        if (selectedYaml) return selectedYaml;
+        return fallbackYamlPath || `${templateName}/${templateName}_YAML.yaml`;
+    }
+
+    function resolveYamlPathForMarkdown(markdownFilePath) {
+        const normalizedMd = String(markdownFilePath || '').trim();
+        if (!normalizedMd) return '';
+        const parts = normalizedMd.split('/');
+        const publicationName = parts[0] || '';
+        if (!publicationName) return '';
+
+        const row = document.querySelector(`#publish_publications_table tr[data-pub-name="${publicationName}"]`);
+        if (!row) return `${publicationName}/${publicationName}_YAML.yaml`;
+
+        const selectedMd = row.getAttribute('data-selected-md-file') || '';
+        const selectedYaml = row.getAttribute('data-selected-yaml-file') || '';
+        if (selectedMd === normalizedMd && selectedYaml) {
+            return selectedYaml;
+        }
+
+        const radio = row.querySelector(`.publish-variant-radio[data-full-entry-path="${normalizedMd.replace(/"/g, '&quot;')}"]`);
+        if (radio) {
+            const yamlFile = radio.getAttribute('data-yaml-file') || '';
+            if (yamlFile) return `${publicationName}/${yamlFile}`;
+        }
+
+        return selectedYaml || `${publicationName}/${publicationName}_YAML.yaml`;
+    }
+
     function bindPublicationVariantSelectionHandlers() {
         const table = document.getElementById('publish_publications_table');
         if (!table || table.dataset.variantHandlersBound === '1') return;
@@ -2276,12 +2309,16 @@
             const templateName = radio.getAttribute('data-template-name') || '';
             const entryFile = radio.getAttribute('data-entry-file') || '';
             const fullEntryPath = radio.getAttribute('data-full-entry-path') || '';
+            const yamlFile = radio.getAttribute('data-yaml-file') || '';
             const row = radio.closest('tr[data-pub-name]');
             if (!templateName || !entryFile || !row) return;
 
             const selectedPath = fullEntryPath || `${templateName}/${entryFile}`;
             row.setAttribute('data-selected-md-file', selectedPath);
             row.setAttribute('data-selected-publication-id', radio.value || '');
+            if (yamlFile) {
+                row.setAttribute('data-selected-yaml-file', `${templateName}/${yamlFile}`);
+            }
 
             // Persist selection for this mode/template.
             const fmt = row.querySelector('.publish-format-select')?.value || 'html';
@@ -2453,6 +2490,7 @@
                 let manifestVariants = [];
                 let primaryPublicationId = '';
                 let selectedPublicationId = '';
+                let defaultYamlFile = `${pubName}/${pubName}_YAML.yaml`;
 
                 if (pubDirResult && !pubDirResult.error) {
                     pubDirContents = pubDirResult.files; // Assign here
@@ -2599,6 +2637,9 @@
                     const selectedPub = manifestVariants.find(v => v.id === selectedPublicationId) || manifestVariants[0];
                     if (selectedPub && selectedPub.entry_file) {
                         defaultMdFile = `${pubName}/${selectedPub.entry_file}`;
+                        if (selectedPub.yaml_file) {
+                            defaultYamlFile = `${pubName}/${selectedPub.yaml_file}`;
+                        }
                     }
 
                     publicationCellHTML += `<div style="font-size: 90%; margin-top: 6px; padding: 6px 8px; border: 1px solid #d7dee8; border-radius: 4px; background: #f7fbff;">`;
@@ -2615,7 +2656,7 @@
                         const vmeta = variant.yaml_file ? `<span style="color:#777; font-size: 11px;">(${entryDisplay} · ${yamlDisplay})</span>` : `<span style="color:#777; font-size: 11px;">(${entryDisplay})</span>`;
                         publicationCellHTML += `
                             <label style="display:flex; align-items:center; gap:6px; margin:4px 0; cursor:pointer;">
-                                <input type="radio" style="margin:0; align-self:center;" class="publish-variant-radio" name="pubVariant_${templateId}" value="${vid}" data-template-name="${pubName}" data-entry-file="${variant.entry_file}" data-full-entry-path="${fullEntryPath}" ${checked}>
+                                <input type="radio" style="margin:0; align-self:center;" class="publish-variant-radio" name="pubVariant_${templateId}" value="${vid}" data-template-name="${pubName}" data-entry-file="${variant.entry_file}" data-full-entry-path="${fullEntryPath}" data-yaml-file="${variant.yaml_file || ''}" ${checked}>
                                 <span>
                                     <span style="font-weight:600;">${vlabelDisplay}</span> ${vmeta}<br>${vdesc}
                                 </span>
@@ -2821,6 +2862,7 @@
                     data-pub-subtitle="${publicationSubtitle}" 
                     data-pub-author="${publicationAuthor}"
                     data-selected-md-file="${defaultMdFile || (pubName + '/' + rootMdFile)}" 
+                    data-selected-yaml-file="${defaultYamlFile}"
                     data-selected-publication-id="${selectedPublicationId || ''}"
                     data-template-id="${templateId}"
                     style="border-bottom: 5px solid #183F71; background: ${rowBackgroundColor};">
@@ -3342,8 +3384,8 @@
         }
     }
 
-    async function ensureYamlExists(assn_ID, publicationName) {
-        const yamlPathToFetch = `${publicationName}/${publicationName}_YAML.yaml`;
+    async function ensureYamlExists(assn_ID, publicationName, markdownFilePath = '') {
+        const yamlPathToFetch = markdownFilePath ? resolveYamlPathForMarkdown(markdownFilePath) : getSelectedYamlPathForTemplate(publicationName);
 
         // Check if the YAML file exists and create it if it doesn't
         const formData = new FormData();
@@ -3379,8 +3421,7 @@
         const publicationName = fileDetails.dirName;
         const authorModeActive = getCurrentModeForStorage() === 'author';
 
-        // Always use the shared YAML file for consistency
-        const sharedYamlFileForMdSource = `${publicationName}/${publicationName}_YAML.yaml`;
+        const selectedYamlFileForMdSource = resolveYamlPathForMarkdown(pub.markdownFile) || `${publicationName}/${publicationName}_YAML.yaml`;
         const generatedRmdOutputPath = `${fileDetails.dirName}/${fileDetails.baseName}${PUBLISH_CONFIG.temp_suffixes.generated}`;
 
         // Call the shared utility to prepare the file
@@ -3388,7 +3429,7 @@
         prepareMdFormData.append('action', 'prepareRmdFile');
         prepareMdFormData.append('assn_ID', assn_ID);
         prepareMdFormData.append('markdownFileRelativePath', pub.markdownFile);
-        prepareMdFormData.append('yamlFileRelativePath', sharedYamlFileForMdSource);
+        prepareMdFormData.append('yamlFileRelativePath', selectedYamlFileForMdSource);
         prepareMdFormData.append('outputRmdFileRelativePath', generatedRmdOutputPath);
         prepareMdFormData.append('isAuthorMode', authorModeActive ? 'true' : 'false');
         prepareMdFormData.append('forceAuthorMode', authorModeActive ? 'true' : 'false');
@@ -3821,7 +3862,7 @@
         try {
             console.log(`🔧 ensureYamlExists starting for ${publicationName}`);
             // Ensure YAML file exists and is fully written
-            await ensureYamlExists(assn_ID, publicationName);
+            await ensureYamlExists(assn_ID, publicationName, markdownFile);
             console.log(`✅ ensureYamlExists completed for ${publicationName}`);
             const propsContainer = document.getElementById('yamlEditorControlsContainer');
             let rmdPathForConversion = null;
@@ -9116,10 +9157,11 @@
     /**
      * Load the complete YAML object from file (preserves all fields)
      */
-    async function loadFullYamlObject(assn_ID, publicationName) {
+    async function loadFullYamlObject(assn_ID, publicationName, specificSelectedFileRelativePath = '') {
         try {
-            const yamlFileName = `${publicationName}_YAML.yaml`;
-            const yamlPathToFetch = `${publicationName}/${yamlFileName}`;
+            const yamlPathToFetch = specificSelectedFileRelativePath ?
+                resolveYamlPathForMarkdown(specificSelectedFileRelativePath) :
+                getSelectedYamlPathForTemplate(publicationName);
 
             const formData = new FormData();
             formData.append('assn_ID', assn_ID);
@@ -9192,13 +9234,14 @@
 
         try {
             // Load existing YAML data for this template
-            const yamlData = await loadYamlData(assn_ID, templateName, selectedMdFile);
+            let yamlData = await loadYamlData(assn_ID, templateName, selectedMdFile);
+            yamlData = await ensurePublicationPropertiesAuthorDefaults(yamlData);
 
             // Store extracted fields for form population
             originalYamlDataForModal = yamlData;
 
             // Also load and store the complete YAML object for saving
-            fullYamlObjectForModal = await loadFullYamlObject(assn_ID, templateName);
+            fullYamlObjectForModal = await loadFullYamlObject(assn_ID, templateName, selectedMdFile);
             if (fullYamlObjectForModal && fullYamlObjectForModal.cover_template) {
                 lastSavedCoverTemplate = fullYamlObjectForModal.cover_template;
             }
@@ -9483,6 +9526,35 @@
                 const trimmed = val.trim().toLowerCase();
                 return trimmed.startsWith('data:image') ? '' : val;
             };
+            const coverAssetStem = (raw) => {
+                if (!raw || typeof raw !== 'string') return '';
+                try {
+                    const decoded = decodeURIComponent(raw.split('?')[0].split('/').pop() || '');
+                    return decoded.replace(/\.(svg|png|jpg|jpeg|pdf)$/i, '').trim().toLowerCase();
+                } catch (_e) {
+                    return String(raw || '').replace(/\.(svg|png|jpg|jpeg|pdf)$/i, '').trim().toLowerCase();
+                }
+            };
+            const replaceExtPreservingQuery = (url, ext) => {
+                if (!url) return '';
+                const parts = String(url).split('?');
+                const base = parts[0].replace(/\.[^.\/]+$/i, `.${ext}`);
+                return parts.length > 1 ? `${base}?${parts.slice(1).join('?')}` : base;
+            };
+            const normalizePossiblyEncodedPath = (raw) => {
+                if (!raw || typeof raw !== 'string') return raw || '';
+                let val = raw.trim();
+                for (let i = 0; i < 3; i++) {
+                    try {
+                        const dec = decodeURIComponent(val);
+                        if (dec === val) break;
+                        val = dec;
+                    } catch (_e) {
+                        break;
+                    }
+                }
+                return val;
+            };
 
             // Always update cover.template / cover.template_source when any template is selected,
             // even if the cover hasn't been edited (dirty=false). Without this, re-opening the
@@ -9507,6 +9579,9 @@
                 if (templateChanged && !svgPersistResult && !coverBuilderState.outputRasterUrl && !coverBuilderState.outputPath) {
                     delete yamlData.cover.output_path;
                     delete yamlData.cover.output_jpeg;
+                    delete yamlData.cover.output_jpg;
+                    delete yamlData.cover.output_png;
+                    delete yamlData.cover.output_pdf;
                     const sibling = deriveCoverSiblingOutputUrls(activeTpl);
                     if (sibling.png) yamlData.cover.output_png = sibling.png;
                     if (sibling.jpg) yamlData.cover.output_jpg = sibling.jpg;
@@ -9536,22 +9611,44 @@
                     const rel = isAuthor ? `templates/${pub}/images-md/${base}` : `${pub}/images-md/${base}`;
                     return rel;
                 };
-                const photoPathRaw = coverBuilderState.photoLocalPath || coverBuilderState.photoHref || '';
-                const photoPathRel = stripDataImageUrl(relativizePhotoPath(ensureDocLocalPhotoPath(photoPathRaw)));
+                const photoPathRaw = normalizePossiblyEncodedPath(coverBuilderState.photoLocalPath || coverBuilderState.photoHref || '');
+                const photoPathRel = stripDataImageUrl(normalizePossiblyEncodedPath(relativizePhotoPath(ensureDocLocalPhotoPath(photoPathRaw))));
                 if (photoPathRel) {
                     yamlData.cover.photo_path = photoPathRel;
                 }
-                const cleanPhotoHref = stripDataImageUrl(coverBuilderState.photoHref);
+                const cleanPhotoHref = stripDataImageUrl(normalizePossiblyEncodedPath(coverBuilderState.photoHref));
                 if (cleanPhotoHref) {
                     yamlData.cover.photo_href = cleanPhotoHref; // backward compat
                 }
-                const cleanPhotoLocalPath = stripDataImageUrl(coverBuilderState.photoLocalPath);
+                const cleanPhotoLocalPath = stripDataImageUrl(normalizePossiblyEncodedPath(coverBuilderState.photoLocalPath));
                 if (cleanPhotoLocalPath) {
                     yamlData.cover.photo_local_path = cleanPhotoLocalPath; // backward compat
                 }
                 if (coverBuilderState.photoId) {
                     yamlData.cover.photo_id = coverBuilderState.photoId;
                 }
+            }
+
+            // Canonicalize output family to the selected/saved SVG stem and drop mismatched stale values.
+            if (yamlData.cover && yamlData.cover.output_svg) {
+                const svgStem = coverAssetStem(yamlData.cover.output_svg);
+                const outPngStem = coverAssetStem(yamlData.cover.output_png || '');
+                const outPathStem = coverAssetStem(yamlData.cover.output_path || '');
+                const outPdfStem = coverAssetStem(yamlData.cover.output_pdf || '');
+                const outJpgStem = coverAssetStem(yamlData.cover.output_jpg || yamlData.cover.output_jpeg || '');
+
+                if (svgStem && outPngStem && outPngStem !== svgStem) delete yamlData.cover.output_png;
+                if (svgStem && outPathStem && outPathStem !== svgStem) delete yamlData.cover.output_path;
+                if (svgStem && outPdfStem && outPdfStem !== svgStem) delete yamlData.cover.output_pdf;
+                if (svgStem && outJpgStem && outJpgStem !== svgStem) {
+                    delete yamlData.cover.output_jpg;
+                    delete yamlData.cover.output_jpeg;
+                }
+
+                // Always enforce sibling URLs by extension from output_svg for consistency.
+                yamlData.cover.output_png = replaceExtPreservingQuery(yamlData.cover.output_svg, 'png');
+                yamlData.cover.output_jpg = replaceExtPreservingQuery(yamlData.cover.output_svg, 'jpg');
+                yamlData.cover.output_pdf = replaceExtPreservingQuery(yamlData.cover.output_svg, 'pdf');
             }
 
             // Sectionator settings
@@ -9577,8 +9674,9 @@
             console.log('🔍 DEBUG: YAML includes author_byline:', yamlString.includes('author_byline'));
 
             // Save directly using saveYamlString action
-            const yamlFileName = `${lastSelection.publicationName}_YAML.yaml`;
-            const yamlPathToSave = `${lastSelection.publicationName}/${yamlFileName}`;
+            const yamlPathToSave = lastSelection.selectedMdFile ?
+                resolveYamlPathForMarkdown(lastSelection.selectedMdFile) :
+                getSelectedYamlPathForTemplate(lastSelection.publicationName);
 
             const saveFormData = new FormData();
             saveFormData.append('action', 'saveYamlString');
@@ -9666,7 +9764,7 @@
         photoLocalPath: '',
         photoId: '',
         photoSwapCache: null,
-        exportFormat: 'png-24',
+        exportFormat: 'jpeg-high',
         exportQuality: null,
         previewZoom: 1,
         lastPreviewUrl: '',
@@ -10703,6 +10801,15 @@
 
         // Cover builder state (if present in YAML)
         const fileUtilsUrl = window.fileUtilsUrl || "<?php echo $url_path_file_utils; ?>";
+        const coverAssetStem = (raw) => {
+            if (!raw || typeof raw !== 'string') return '';
+            try {
+                const decoded = decodeURIComponent(raw.split('?')[0].split('/').pop() || '');
+                return decoded.replace(/\.(svg|png|jpg|jpeg|pdf)$/i, '').trim().toLowerCase();
+            } catch (_e) {
+                return String(raw || '').replace(/\.(svg|png|jpg|jpeg|pdf)$/i, '').trim().toLowerCase();
+            }
+        };
         const buildServedPhotoUrl = (path) => {
             if (!path) return '';
             if (/^https?:/i.test(path) || path.startsWith('data:')) return path;
@@ -10717,6 +10824,22 @@
         setCoverCollapse(coverEnabled);
         // Keep collapse state in sync with saved flag
 
+        const normalizePossiblyEncodedPath = (raw) => {
+            if (!raw || typeof raw !== 'string') return raw || '';
+            let val = raw.trim();
+            // Decode repeatedly to collapse accidental double encoding (%2520 -> %20 -> space)
+            for (let i = 0; i < 3; i++) {
+                try {
+                    const dec = decodeURIComponent(val);
+                    if (dec === val) break;
+                    val = dec;
+                } catch (_e) {
+                    break;
+                }
+            }
+            return val;
+        };
+
         coverAssetExistenceCache.clear();
 
         if (fullYamlObjectForModal && fullYamlObjectForModal.cover) {
@@ -10726,18 +10849,36 @@
             coverBuilderState.outputPath = fullYamlObjectForModal.cover.output_path || '';
             coverBuilderState.outputPdf = fullYamlObjectForModal.cover.output_pdf || '';
             coverBuilderState.outputPdfPath = fullYamlObjectForModal.cover.output_pdf_path || '';
-            const storedPath = fullYamlObjectForModal.cover.photo_path || fullYamlObjectForModal.cover.photo_local_path || '';
-            const storedHref = fullYamlObjectForModal.cover.photo_href || '';
+            const storedPath = normalizePossiblyEncodedPath(fullYamlObjectForModal.cover.photo_path || fullYamlObjectForModal.cover.photo_local_path || '');
+            const storedHref = normalizePossiblyEncodedPath(fullYamlObjectForModal.cover.photo_href || '');
             coverBuilderState.photoLocalPath = storedPath || '';
             // Prefer doc-local served URL when a path exists; otherwise fall back to stored href
             const docLocalHref = storedPath ? buildServedPhotoUrl(storedPath) : '';
             coverBuilderState.photoHref = docLocalHref || storedHref;
             coverBuilderState.photoId = fullYamlObjectForModal.cover.photo_id || '';
-            coverBuilderState.exportFormat = fullYamlObjectForModal.cover.export_format || coverBuilderState.exportFormat || 'png-24';
+            coverBuilderState.exportFormat = fullYamlObjectForModal.cover.export_format || coverBuilderState.exportFormat || 'jpeg-high';
             coverBuilderState.exportQuality = fullYamlObjectForModal.cover.export_quality || getExportQualityForFormat(coverBuilderState.exportFormat);
             coverBuilderState.authorOmitBylinePermission = !!(fullYamlObjectForModal.cover.author_omit_byline_permission || fullYamlObjectForModal.author_omit_byline_permission);
             coverBuilderState.savedSvgUrl = fullYamlObjectForModal.cover.output_svg || coverBuilderState.savedSvgUrl;
             coverBuilderState.savedSvgPath = fullYamlObjectForModal.cover.output_svg_path || coverBuilderState.savedSvgPath;
+
+            // If a raster/PDF output family doesn't match the currently saved SVG family,
+            // treat it as stale and ignore it. This prevents old cover-example-1.png
+            // values from resurfacing when the selected template is cover-example-2.svg.
+            const currentSvgStem = coverAssetStem(coverBuilderState.savedSvgUrl || coverBuilderState.savedSvgPath);
+            if (currentSvgStem) {
+                if (coverBuilderState.outputRasterUrl && coverAssetStem(coverBuilderState.outputRasterUrl) !== currentSvgStem) {
+                    coverBuilderState.outputRasterUrl = '';
+                    coverBuilderState.outputRasterPngUrl = '';
+                    coverBuilderState.outputRasterJpgUrl = '';
+                }
+                if (coverBuilderState.outputPath && coverAssetStem(coverBuilderState.outputPath) !== currentSvgStem) {
+                    coverBuilderState.outputPath = '';
+                }
+                if (coverBuilderState.outputPdf && coverAssetStem(coverBuilderState.outputPdf) !== currentSvgStem) {
+                    coverBuilderState.outputPdf = '';
+                }
+            }
             // If sibling PDF/JPG exist but weren't stored in YAML, derive them from the SVG URL/path
             const deriveSiblingAsset = (src, ext) => {
                 if (!src) return '';
@@ -10794,7 +10935,7 @@
             coverBuilderState.photoHref = '';
             coverBuilderState.photoLocalPath = '';
             coverBuilderState.photoId = '';
-            coverBuilderState.exportFormat = coverBuilderState.exportFormat || 'png-24';
+            coverBuilderState.exportFormat = coverBuilderState.exportFormat || 'jpeg-high';
             coverBuilderState.exportQuality = getExportQualityForFormat(coverBuilderState.exportFormat);
             coverBuilderState.authorOmitBylinePermission = false;
             coverBuilderState.savedSvgUrl = '';
@@ -10818,7 +10959,7 @@
         // Sync export format dropdown with state
         const exportSel = document.getElementById('coverExportFormatSelect');
         if (exportSel) {
-            exportSel.value = coverBuilderState.exportFormat || 'png-24';
+            exportSel.value = coverBuilderState.exportFormat || 'jpeg-high';
         }
         const omitChk = document.getElementById('modal_authorOmitBylinePermission');
         if (omitChk) omitChk.checked = !!coverBuilderState.authorOmitBylinePermission;
@@ -12266,19 +12407,18 @@
                 delete fullYamlObjectForModal.cover.output_jpeg;
                 delete fullYamlObjectForModal.cover.output_png;
                 delete fullYamlObjectForModal.cover.output_pdf;
-
-                const sibling = deriveCoverSiblingOutputUrls(currentCoverTemplate);
-                if (sibling.png) fullYamlObjectForModal.cover.output_png = sibling.png;
-                if (sibling.jpg) fullYamlObjectForModal.cover.output_jpg = sibling.jpg;
-                if (sibling.pdf) fullYamlObjectForModal.cover.output_pdf = sibling.pdf;
                 fullYamlObjectForModal.cover_template = currentCoverTemplate;
                 coverPreviewCleared = false;
 
                 // Reset cover builder state so previous template’s overlays/positions don’t leak into the new template
                 coverBuilderState.elements = [];
-                coverBuilderState.photoHref = '';
-                coverBuilderState.photoLocalPath = '';
-                coverBuilderState.photoId = '';
+                // Preserve photo metadata across template switches; users expect subtitle/line edits
+                // to keep the chosen background photo unless they explicitly change/remove it.
+                const existingPhotoPath = fullYamlObjectForModal?.cover?.photo_path || fullYamlObjectForModal?.cover?.photo_local_path || '';
+                const existingPhotoHref = fullYamlObjectForModal?.cover?.photo_href || '';
+                coverBuilderState.photoHref = existingPhotoHref || coverBuilderState.photoHref || '';
+                coverBuilderState.photoLocalPath = existingPhotoPath || coverBuilderState.photoLocalPath || '';
+                coverBuilderState.photoId = fullYamlObjectForModal?.cover?.photo_id || coverBuilderState.photoId || '';
                 coverBuilderState.outputRasterUrl = '';
                 coverBuilderState.outputPath = '';
                 coverBuilderState.savedSvgUrl = '';
@@ -12550,7 +12690,7 @@
             selectedIds: [],
             aspectLocked: true,
             seededFromSvg: false,
-            exportFormat: 'png-24',
+            exportFormat: 'jpeg-high',
             exportQuality: null,
             previewZoom: 1,
             lastPreviewUrl: '',
@@ -14267,7 +14407,7 @@
     }
 
     function handleCoverExportFormatChange(val) {
-        coverBuilderState.exportFormat = val || 'png-24';
+        coverBuilderState.exportFormat = val || 'jpeg-high';
         coverBuilderState.exportQuality = getExportQualityForFormat(coverBuilderState.exportFormat);
         coverBuilderState.dirty = true;
     }
@@ -18213,7 +18353,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             yamlData.cover.author_omit_byline_permission = !!coverBuilderState.authorOmitBylinePermission;
         }
 
-        const exportFormat = coverBuilderState.exportFormat || 'png-24';
+        const exportFormat = coverBuilderState.exportFormat || 'jpeg-high';
         const exportQuality = coverBuilderState.exportQuality != null ? coverBuilderState.exportQuality : getExportQualityForFormat(exportFormat);
         const exportExt = exportFormat.startsWith('jpeg') ? 'jpg' : 'png';
         const chosenBase = (chosenName || '').replace(/\.(svg|pdf|png|jpg|jpeg)$/i, '') || 'cover_composed';
@@ -18247,7 +18387,24 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
         let composeOverwrite = !!overwriteApproved;
 
+        const normalizePossiblyEncodedPath = (raw) => {
+            if (!raw || typeof raw !== 'string') return raw || '';
+            let val = raw.trim();
+            for (let i = 0; i < 3; i++) {
+                try {
+                    const dec = decodeURIComponent(val);
+                    if (dec === val) break;
+                    val = dec;
+                } catch (_e) {
+                    break;
+                }
+            }
+            return val;
+        };
+
         const sendComposeRequest = async () => {
+            const yamlPhotoPath = (yamlData && yamlData.cover && (yamlData.cover.photo_path || yamlData.cover.photo_local_path)) || '';
+            const yamlPhotoHref = (yamlData && yamlData.cover && yamlData.cover.photo_href) || '';
             const payload = {
                 template_source: tpl.source,
                 template_name: tpl.name,
@@ -18259,8 +18416,8 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 publication: publicationName,
                 merged_svg: mergedSvg || null,
                 force_overwrite: composeOverwrite,
-                photo_path: coverBuilderState.photoLocalPath || '',
-                photo_href: coverBuilderState.photoHref || ''
+                photo_path: normalizePossiblyEncodedPath(coverBuilderState.photoLocalPath || yamlPhotoPath || ''),
+                photo_href: normalizePossiblyEncodedPath(coverBuilderState.photoHref || yamlPhotoHref || '')
             };
             if (window?.HOA_CONFIG?.debug) {
                 console.debug('compose payload', {
@@ -18343,6 +18500,17 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             const servedPdf = data.pdf ? (toServedCoverUrl(data.pdf) || data.pdf) : '';
             const servedSvg = data.svg ? (toServedCoverUrl(data.svg) || data.svg) : '';
 
+            const clearCoverOutputFamily = (coverObj) => {
+                if (!coverObj || typeof coverObj !== 'object') return;
+                delete coverObj.output_png;
+                delete coverObj.output_jpg;
+                delete coverObj.output_jpeg;
+                delete coverObj.output_pdf;
+                delete coverObj.output_path;
+                delete coverObj.output_svg;
+                delete coverObj.output_svg_path;
+            };
+
             // New compose → reset existence cache so buttons re-evaluate with fresh assets
             coverAssetExistenceCache.clear();
             const assignRaster = (url) => {
@@ -18358,6 +18526,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             coverBuilderState.outputPdfPath = data.pdf_path || coverBuilderState.outputPdfPath;
             if (!fullYamlObjectForModal) fullYamlObjectForModal = {};
             fullYamlObjectForModal.cover = fullYamlObjectForModal.cover || {};
+            clearCoverOutputFamily(fullYamlObjectForModal.cover);
             if (data.png) {
                 const low = data.png.toLowerCase();
                 if (low.endsWith('.png')) fullYamlObjectForModal.cover.output_png = data.png;
@@ -18460,6 +18629,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             // Persist into fullYamlObjectForModal so Save will capture it
             if (!fullYamlObjectForModal) fullYamlObjectForModal = {};
             fullYamlObjectForModal.cover = fullYamlObjectForModal.cover || {};
+            clearCoverOutputFamily(fullYamlObjectForModal.cover);
             fullYamlObjectForModal.cover.template = tpl.name;
             fullYamlObjectForModal.cover.template_source = tpl.source;
 
@@ -18783,6 +18953,15 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             // Cover builder state
             if (!formData.cover) formData.cover = {};
             const tpl = parseCoverTemplateLocation(currentCoverTemplate || '');
+            const coverAssetStem = (raw) => {
+                if (!raw || typeof raw !== 'string') return '';
+                try {
+                    const decoded = decodeURIComponent(raw.split('?')[0].split('/').pop() || '');
+                    return decoded.replace(/\.(svg|png|jpg|jpeg|pdf)$/i, '').trim().toLowerCase();
+                } catch (_e) {
+                    return String(raw || '').replace(/\.(svg|png|jpg|jpeg|pdf)$/i, '').trim().toLowerCase();
+                }
+            };
             if (currentCoverTemplate) {
                 formData.cover.template = tpl.name || formData.cover.template || '';
                 formData.cover.template_source = tpl.source || formData.cover.template_source || '';
@@ -18795,10 +18974,30 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 formData.cover.output_pdf = sibling.pdf || formData.cover.output_pdf || '';
             }
             if (coverBuilderState.outputPath || coverBuilderState.outputRasterUrl) {
+                const templateStem = coverAssetStem(currentCoverTemplate || formData.cover.output_svg || '');
+                const rasterStem = coverAssetStem(coverBuilderState.outputRasterUrl || '');
+                const pathStem = coverAssetStem(coverBuilderState.outputPath || '');
                 formData.cover.template = tpl.name || formData.cover.template || '';
                 formData.cover.template_source = tpl.source || formData.cover.template_source || '';
-                formData.cover.output_png = coverBuilderState.outputRasterUrl || formData.cover.output_png || '';
-                formData.cover.output_path = coverBuilderState.outputPath || formData.cover.output_path || '';
+                if (!templateStem || !rasterStem || rasterStem === templateStem) {
+                    formData.cover.output_png = coverBuilderState.outputRasterUrl || formData.cover.output_png || '';
+                }
+                if (!templateStem || !pathStem || pathStem === templateStem) {
+                    formData.cover.output_path = coverBuilderState.outputPath || formData.cover.output_path || '';
+                }
+            }
+
+            // Canonicalize output family so all output_* siblings match output_svg basename.
+            const replaceExtPreservingQuery = (url, ext) => {
+                if (!url) return '';
+                const parts = String(url).split('?');
+                const base = parts[0].replace(/\.[^.\/]+$/i, `.${ext}`);
+                return parts.length > 1 ? `${base}?${parts.slice(1).join('?')}` : base;
+            };
+            if (formData.cover.output_svg) {
+                formData.cover.output_png = replaceExtPreservingQuery(formData.cover.output_svg, 'png');
+                formData.cover.output_jpg = replaceExtPreservingQuery(formData.cover.output_svg, 'jpg');
+                formData.cover.output_pdf = replaceExtPreservingQuery(formData.cover.output_svg, 'pdf');
             }
 
             // Save all data at once
@@ -18813,6 +19012,59 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             console.error('❌ Error saving publication properties:', error);
             alert(`Error saving publication properties: ${error.message}`);
         }
+    }
+
+    async function getCurrentUserPublicationInfo() {
+        try {
+            const assn_ID = fields?.assn_ID?.value;
+            if (!assn_ID) return null;
+
+            const formData = new FormData();
+            formData.append('action', 'getUserInfo');
+            formData.append('assn_ID', assn_ID);
+
+            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                method: 'POST',
+                body: formData
+            });
+
+            if (!response.ok) return null;
+
+            const result = await response.json();
+            if (!result.success || !result.data) return null;
+
+            const user = result.data;
+            const nameParts = [user.prefix, user.name_first, user.name_last, user.suffix]
+                .map(value => String(value || '').trim())
+                .filter(Boolean);
+
+            return {
+                author: nameParts.join(' ').trim() || String(user.email_author || '').trim(),
+                prefix: String(user.prefix || '').trim(),
+                suffix: String(user.suffix || '').trim(),
+                position: String(user.position || '').trim(),
+                organization: String(user.organization || '').trim()
+            };
+        } catch (error) {
+            console.warn('Could not load current user publication info:', error);
+            return null;
+        }
+    }
+
+    async function ensurePublicationPropertiesAuthorDefaults(yamlData) {
+        const fallback = await getCurrentUserPublicationInfo();
+        if (!fallback) return yamlData;
+
+        const next = { ...(yamlData || {}) };
+        if (!next.author && fallback.author) next.author = fallback.author;
+        if (!next.authorPrefix && fallback.prefix) next.authorPrefix = fallback.prefix;
+        if (!next.authorSuffix && fallback.suffix) next.authorSuffix = fallback.suffix;
+        if (!next.authorPosition && fallback.position) next.authorPosition = fallback.position;
+        if (!next.authorOrganization && fallback.organization) next.authorOrganization = fallback.organization;
+        if (!next.authorByline && fallback.author) next.authorByline = fallback.author;
+        if (!next.authorComplete && fallback.author) next.authorComplete = fallback.author;
+        if (!next.byline && fallback.author) next.byline = fallback.author;
+        return next;
     }
 
     /**
@@ -18837,21 +19089,22 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
                 // Load current YAML data once
                 const currentData = await loadYamlData(assn_ID, lastSelection.publicationName, null);
+                const currentDataWithDefaults = await ensurePublicationPropertiesAuthorDefaults(currentData);
 
                 // Update all fields in the loaded data object
                 if (userData.name) {
                     document.getElementById('modal_yamlAuthor').value = userData.name;
-                    currentData.author = userData.name;
+                    currentDataWithDefaults.author = userData.name;
                 }
 
                 if (userData.position) {
                     document.getElementById('modal_yamlAuthorPosition').value = userData.position;
-                    currentData.author_position = userData.position;
+                    currentDataWithDefaults.author_position = userData.position;
                 }
 
                 if (userData.organization) {
                     document.getElementById('modal_yamlAuthorOrganization').value = userData.organization;
-                    currentData.author_organization = userData.organization;
+                    currentDataWithDefaults.author_organization = userData.organization;
                 }
 
                 // Set current date in spelled-out format (e.g., "November 18, 2025")
@@ -18863,10 +19116,10 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 };
                 const currentDate = now.toLocaleDateString('en-US', options);
                 document.getElementById('modal_yamlDate').value = currentDate;
-                currentData.date = currentDate;
+                currentDataWithDefaults.date = currentDate;
 
                 // Save all changes in ONE operation to avoid race conditions
-                await saveAllYamlData(assn_ID, lastSelection.publicationName, currentData);
+                await saveAllYamlData(assn_ID, lastSelection.publicationName, currentDataWithDefaults);
                 console.log('✅ All autofilled fields saved together');
 
                 // Update author preview
@@ -18885,8 +19138,9 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
      */
     async function loadYamlData(assn_ID, publicationName, specificSelectedFileRelativePath) {
         try {
-            const yamlFileName = `${publicationName}_YAML.yaml`;
-            const yamlPathToFetch = `${publicationName}/${yamlFileName}`;
+            const yamlPathToFetch = specificSelectedFileRelativePath ?
+                resolveYamlPathForMarkdown(specificSelectedFileRelativePath) :
+                getSelectedYamlPathForTemplate(publicationName);
 
             console.log(`📄 Loading YAML data for modal: ${yamlPathToFetch}`);
 
@@ -19018,8 +19272,10 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
      */
     async function saveIndividualYamlField(assn_ID, publicationName, fieldName, value) {
         try {
-            const yamlFileName = `${publicationName}_YAML.yaml`;
-            const yamlPathToFetch = `${publicationName}/${yamlFileName}`;
+            const selectedMd = getLastPublicationSelection()?.selectedMdFile || '';
+            const yamlPathToFetch = selectedMd ?
+                resolveYamlPathForMarkdown(selectedMd) :
+                getSelectedYamlPathForTemplate(publicationName);
 
             // Map JavaScript field names to YAML field names
             const fieldNameMap = {
@@ -19097,8 +19353,10 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
      */
     async function saveAllYamlData(assn_ID, publicationName, yamlData) {
         try {
-            const yamlFileName = `${publicationName}_YAML.yaml`;
-            const yamlPathToFetch = `${publicationName}/${yamlFileName}`;
+            const selectedMd = getLastPublicationSelection()?.selectedMdFile || '';
+            const yamlPathToFetch = selectedMd ?
+                resolveYamlPathForMarkdown(selectedMd) :
+                getSelectedYamlPathForTemplate(publicationName);
 
             // 🎯 CRITICAL FIX: Load the full YAML file to preserve structure (especially output: section)
             console.log(`🔍 Loading full YAML file to preserve structure: ${yamlPathToFetch}`);
@@ -19189,8 +19447,35 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 fullYamlObj.cover = fullYamlObj.cover || {};
                 fullYamlObj.cover.template = yamlData.cover.template || fullYamlObj.cover.template || '';
                 fullYamlObj.cover.template_source = yamlData.cover.template_source || fullYamlObj.cover.template_source || '';
-                fullYamlObj.cover.output_png = '';
+                // output_* fields represent a composed/saved cover asset family, not
+                // just a selected template. Clear stale values first and only write
+                // them back if we actually have fresh composed assets.
+                delete fullYamlObj.cover.output_png;
+                delete fullYamlObj.cover.output_jpg;
+                delete fullYamlObj.cover.output_jpeg;
+                delete fullYamlObj.cover.output_pdf;
+                delete fullYamlObj.cover.output_path;
+                delete fullYamlObj.cover.output_svg;
+
+                if (yamlData.cover.output_png) fullYamlObj.cover.output_png = yamlData.cover.output_png;
+                if (yamlData.cover.output_jpg) fullYamlObj.cover.output_jpg = yamlData.cover.output_jpg;
+                if (yamlData.cover.output_jpeg) fullYamlObj.cover.output_jpeg = yamlData.cover.output_jpeg;
+                if (yamlData.cover.output_pdf) fullYamlObj.cover.output_pdf = yamlData.cover.output_pdf;
                 if (yamlData.cover.output_path) fullYamlObj.cover.output_path = yamlData.cover.output_path;
+                if (yamlData.cover.output_svg) fullYamlObj.cover.output_svg = yamlData.cover.output_svg;
+
+                // Canonicalize sibling outputs to the output_svg stem when present.
+                const replaceExtPreservingQuery = (url, ext) => {
+                    if (!url) return '';
+                    const parts = String(url).split('?');
+                    const base = parts[0].replace(/\.[^.\/]+$/i, `.${ext}`);
+                    return parts.length > 1 ? `${base}?${parts.slice(1).join('?')}` : base;
+                };
+                if (fullYamlObj.cover.output_svg) {
+                    fullYamlObj.cover.output_png = replaceExtPreservingQuery(fullYamlObj.cover.output_svg, 'png');
+                    fullYamlObj.cover.output_jpg = replaceExtPreservingQuery(fullYamlObj.cover.output_svg, 'jpg');
+                    fullYamlObj.cover.output_pdf = replaceExtPreservingQuery(fullYamlObj.cover.output_svg, 'pdf');
+                }
                 if (authorBylineVal) {
                     fullYamlObj.cover.byline = authorBylineVal;
                 }

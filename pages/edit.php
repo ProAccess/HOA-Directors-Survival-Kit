@@ -9733,6 +9733,7 @@ setTimeout(() => {
             const publicationTitle = document.getElementById('publicationTitle')?.value.trim();
             const publicationSubtitle = document.getElementById('publicationSubtitle')?.value.trim();
             const publicationAuthor = document.getElementById('publicationAuthor')?.value.trim();
+            const resolvedPublicationAuthor = publicationAuthor || await getFallbackPublicationAuthor(assn_ID);
 
             if (!publicationFileName) {
                 alert('Please enter a publication file name.');
@@ -9798,7 +9799,7 @@ setTimeout(() => {
                         folderName,
                         publicationTitle,
                         publicationSubtitle,
-                        publicationAuthor
+                        resolvedPublicationAuthor
                     );
 
                     if (yamlResult.success) {
@@ -9809,7 +9810,7 @@ setTimeout(() => {
                             markdownFileName,
                             publicationTitle,
                             publicationSubtitle,
-                            publicationAuthor
+                            resolvedPublicationAuthor
                         );
 
                         if (markdownResult.success) {
@@ -9856,6 +9857,37 @@ setTimeout(() => {
             } catch (error) {
                 console.error('Error creating publication:', error);
                 alert('Error creating publication folder. Please try again.');
+            }
+        }
+
+        async function getFallbackPublicationAuthor(assnID) {
+            try {
+                if (!assnID) return '';
+
+                const formData = new FormData();
+                formData.append('action', 'getUserInfo');
+                formData.append('assn_ID', assnID);
+
+                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) return '';
+
+                const result = await response.json();
+                if (!result.success || !result.data) return '';
+
+                const user = result.data;
+                const parts = [user.prefix, user.name_first, user.name_last, user.suffix]
+                    .map(value => String(value || '').trim())
+                    .filter(Boolean);
+
+                const authorName = parts.join(' ').trim();
+                return authorName || String(user.email_author || '').trim();
+            } catch (error) {
+                console.warn('Could not load fallback author from user record:', error);
+                return '';
             }
         }
 

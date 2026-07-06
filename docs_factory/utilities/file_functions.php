@@ -18,6 +18,60 @@ if (file_exists($aiAutoloadPath)) {
     require_once $aiAutoloadPath;
 }
 
+function getPublicationAuthorFallbackFromUserRecord(string $fallback = ''): string
+{
+    if (!isset($_SESSION['login']) || !$_SESSION['login']) {
+        return $fallback;
+    }
+
+    $userEmail = $_SESSION['user_email'] ?? '';
+    if ($userEmail === '') {
+        return $fallback;
+    }
+
+    try {
+        include_once(APP_ROOT . '/hoa_kit_db.php');
+
+        if (!isset($conn) || !($conn instanceof mysqli)) {
+            return $fallback;
+        }
+
+        $stmt = $conn->prepare("SELECT name_first, name_last, prefix, suffix FROM user_info WHERE email_author = ?");
+        if (!$stmt) {
+            return $fallback;
+        }
+
+        $stmt->bind_param('s', $userEmail);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        if (!$result || $result->num_rows === 0) {
+            $stmt->close();
+            return $fallback;
+        }
+
+        $userInfo = $result->fetch_assoc() ?: [];
+        $stmt->close();
+
+        $parts = [];
+        foreach (['prefix', 'name_first', 'name_last', 'suffix'] as $key) {
+            $value = trim((string)($userInfo[$key] ?? ''));
+            if ($value !== '') {
+                $parts[] = $value;
+            }
+        }
+
+        $authorName = trim(implode(' ', $parts));
+        if ($authorName !== '') {
+            return $authorName;
+        }
+
+        return $fallback;
+    } catch (Throwable $e) {
+        error_log('getPublicationAuthorFallbackFromUserRecord error: ' . $e->getMessage());
+        return $fallback;
+    }
+}
+
 // Handle GET requests for file serving (e.g., images)
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $action = $_GET['action'] ?? '';
@@ -1865,9 +1919,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Remove any leading area segment from the path (same fix as other actions)
         if ($yamlFileRelativePath) {
             $yamlFileRelativePath = str_replace($area_segment, "", $yamlFileRelativePath);
-            if (str_ends_with($yamlFileRelativePath, '_YAML.txt')) {
-                $yamlFileRelativePath = preg_replace('/_YAML\.txt$/', '_YAML.yaml', $yamlFileRelativePath);
-            }
         }
 
         header('Content-Type: application/json');
@@ -1891,16 +1942,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // Convert format:parameter to format.parameter
             //$yamlContent = convert_format_indicators($yamlContent);
-        } else if (str_ends_with($yamlFileRelativePath, '_YAML.yaml')) {
-            // Backward compatibility: fall back to legacy .txt if .yaml missing
-            $legacyPath = $rel_pages_base_dir . validatePath(str_replace('_YAML.yaml', '_YAML.txt', $yamlFileRelativePath));
-            if (file_exists($legacyPath)) {
-                $yamlContent = file_get_contents($legacyPath);
-                if ($yamlContent === false) {
-                    echo json_encode(['success' => false, 'message' => 'Could not read legacy YAML file.']);
-                    exit;
-                }
-            }
         } else {
             // File doesn't exist, create it from the template
             if (!file_exists($templatePath)) {
@@ -1915,11 +1956,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // Get author_id from session (for author mode)
             $author_id = $_SESSION['author_id'] ?? '';
+            $authorFallback = $publicationAuthor !== '' ? $publicationAuthor : getPublicationAuthorFallbackFromUserRecord('');
 
             // Replace placeholders
             $yamlContent = str_replace(
                 ['${title}', '${subtitle}', '${author}', '${author_id}', '${date}'],
-                [$publicationTitle, $publicationSubtitle, $publicationAuthor, $author_id, date('F j, Y')],
+                [$publicationTitle, $publicationSubtitle, $authorFallback, $author_id, date('F j, Y')],
                 $templateContent
             );
 
@@ -1937,11 +1979,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $is_template = true;
         }
 
+        // Ensure author fields are populated from the user record when the YAML itself does not provide them.
+        $authorFallback = getPublicationAuthorFallbackFromUserRecord($publicationAuthor);
+        if ($authorFallback !== '' && is_string($yamlContent) && $yamlContent !== '') {
+            $parsedYaml = null;
+            try {
+                if (preg_match('/^---\s*[\r\n]+(.*?)[\r\n]+---\s*$/s', $yamlContent, $matches)) {
+                    $parsedYaml = yaml_parse($matches[1]);
+                }
+            } catch (Throwable $e) {
+                $parsedYaml = null;
+            }
+            if (is_array($parsedYaml) && empty($parsedYaml['author']) && empty($parsedYaml['author_prefix']) && empty($parsedYaml['author_suffix']) && empty($parsedYaml['author_position']) && empty($parsedYaml['author_organization'])) {
+                // Return the YAML content as-is, but the client can use these fallbacks in the modal.
+                // We include a hint payload so the UI can prefill blanks without mutating the file.
+                $authorHint = $authorFallback;
+            }
+        }
+
         echo json_encode([
             'success' => true,
             'data' => $yamlContent,
             'is_template' => $is_template,
-            'yaml_content' => $yamlContent // For compatibility with some client-side logic
+            'yaml_content' => $yamlContent, // For compatibility with some client-side logic
+            'author_hint' => $authorHint ?? ''
         ]);
         exit;
     } elseif ($action === 'saveYamlData') {

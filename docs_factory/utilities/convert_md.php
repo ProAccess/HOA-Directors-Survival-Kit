@@ -313,7 +313,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $candidate = ltrim($candidate, '/');
         $appRoot = defined('APP_ROOT') ? rtrim(APP_ROOT, '/') : null;
-        $variants = [$candidate, urldecode($candidate)];
+        $variants = [$candidate];
+        $decoded = $candidate;
+        for ($i = 0; $i < 3; $i++) {
+            $next = urldecode($decoded);
+            if ($next === $decoded) break;
+            $decoded = $next;
+            $variants[] = $decoded;
+        }
         $paths = [];
         foreach ($variants as $cand) {
             if ($appRoot) $paths[] = $appRoot . '/' . $cand;
@@ -341,7 +348,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $candidate = ltrim($candidate, '/');
         $appRoot = defined('APP_ROOT') ? rtrim(APP_ROOT, '/') : null;
-        $variants = [$candidate, urldecode($candidate)];
+        $variants = [$candidate];
+        $decoded = $candidate;
+        for ($i = 0; $i < 3; $i++) {
+            $next = urldecode($decoded);
+            if ($next === $decoded) break;
+            $decoded = $next;
+            $variants[] = $decoded;
+        }
         $paths = [];
         foreach ($variants as $cand) {
             if ($appRoot) $paths[] = $appRoot . '/' . $cand;
@@ -582,6 +596,74 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         @unlink($mergeOut);
         return false;
+    }
+
+    function convert_cover_asset_to_pdf($assetPath)
+    {
+        if (!$assetPath || !file_exists($assetPath)) return null;
+
+        $ext = strtolower((string) pathinfo($assetPath, PATHINFO_EXTENSION));
+        if ($ext === 'pdf') {
+            return ['path' => $assetPath, 'is_temp' => false];
+        }
+
+        $tmpPdf = tempnam(sys_get_temp_dir(), 'cover_pdf_') . '.pdf';
+        @unlink($tmpPdf);
+
+        $cmds = [];
+        if (in_array($ext, ['png', 'jpg', 'jpeg'], true)) {
+            $cmds = [
+                '/opt/homebrew/bin/magick ' . escapeshellarg($assetPath) . ' ' . escapeshellarg($tmpPdf),
+                'magick ' . escapeshellarg($assetPath) . ' ' . escapeshellarg($tmpPdf),
+                '/opt/homebrew/bin/convert ' . escapeshellarg($assetPath) . ' ' . escapeshellarg($tmpPdf),
+                'convert ' . escapeshellarg($assetPath) . ' ' . escapeshellarg($tmpPdf),
+            ];
+        } elseif ($ext === 'svg') {
+            $cmds = [
+                '/usr/local/bin/rsvg-convert -f pdf -o ' . escapeshellarg($tmpPdf) . ' ' . escapeshellarg($assetPath),
+                'rsvg-convert -f pdf -o ' . escapeshellarg($tmpPdf) . ' ' . escapeshellarg($assetPath),
+                '/opt/homebrew/bin/magick -density 300 ' . escapeshellarg($assetPath) . ' ' . escapeshellarg($tmpPdf),
+                'magick -density 300 ' . escapeshellarg($assetPath) . ' ' . escapeshellarg($tmpPdf),
+            ];
+        }
+
+        foreach ($cmds as $cmd) {
+            $out = [];
+            $ret = 1;
+            @exec($cmd . ' 2>&1', $out, $ret);
+            if ($ret === 0 && file_exists($tmpPdf) && filesize($tmpPdf) > 0) {
+                return ['path' => $tmpPdf, 'is_temp' => true];
+            }
+        }
+
+        @unlink($tmpPdf);
+        return null;
+    }
+
+    function resolve_cover_pdf_for_prepend($coverMeta, $docDir)
+    {
+        // Prefer raster-derived cover assets first (often freshest with photo), then explicit PDF.
+        $candidates = [
+            $coverMeta['output_png'] ?? null,
+            $coverMeta['output_jpg'] ?? null,
+            $coverMeta['output_jpeg'] ?? null,
+            $coverMeta['output_path'] ?? null,
+            $coverMeta['output_pdf'] ?? null,
+            $coverMeta['output_svg'] ?? null,
+        ];
+
+        foreach ($candidates as $cand) {
+            if (!$cand) continue;
+            $resolved = resolve_cover_path($cand, $docDir);
+            if (!$resolved || !file_exists($resolved)) continue;
+
+            $pdf = convert_cover_asset_to_pdf($resolved);
+            if ($pdf && !empty($pdf['path'])) {
+                return $pdf;
+            }
+        }
+
+        return null;
     }
 
     // Default palette for conversions (aligns to green docx theme)
@@ -838,6 +920,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         log_debug_msg("Created temporary file '$temporaryFile' for '$markdown_path_file'");
     } else {
         $rInputPath = $markdown_path_file;
+    }
+
+    // If a custom cover will be prepended, suppress template titlepage rendering
+    // to avoid duplicate cover pages in the final PDF.
+    if (($format === 'pdf_document' || $outputFileExtension === 'pdf') && (($coverMeta['enabled'] === null) ? true : (bool)$coverMeta['enabled'])) {
+        $content = @file_get_contents($rInputPath);
+        if ($content !== false) {
+            $patched = false;
+
+            // Force titlepage to boolean false.
+            if (preg_match('/^titlepage\s*:\s*.+$/m', $content)) {
+                $content = preg_replace('/^titlepage\s*:\s*.+$/m', 'titlepage: false', $content);
+                $patched = true;
+            } elseif (preg_match('/^(---\s*\r?\n)/', $content)) {
+                $content = preg_replace('/^(---\s*\r?\n)/', "\\1titlepage: false\n", $content, 1);
+                $patched = true;
+            }
+
+            // Remove titlepage-background so missing assets do not break PDF build when titlepage is off.
+            if (preg_match('/^titlepage-background\s*:\s*.+$/m', $content)) {
+                $content = preg_replace('/^titlepage-background\s*:\s*.+$/m', '# titlepage-background disabled when cover_enabled is true', $content);
+                $patched = true;
+            }
+
+            if ($patched) {
+                @file_put_contents($rInputPath, $content);
+            }
+        }
     }
 
     // For PDF outputs, ensure eisvogel heading-color follows accent palette and map titlepage colors.
@@ -2298,12 +2408,12 @@ LUA;
                                     if (strpos($htmlContent, 'id="cover-page"') !== false) {
                                         cover_log('HTML cover block already present; skipping additional injection.');
                                     } else {
-                                    // Remove legacy markdown-included cover image paragraph to avoid duplicate covers in HTML.
-                                    $htmlContent = preg_replace('/<p>\s*<img[^>]*(cover-example|cover[_\- ]?example|cover-example-\d+)[^>]*>\s*<\/p>/i', '', $htmlContent, 1);
-                                    $coverHtml = '<div id="cover-page"><img src="' . htmlspecialchars($coverSrc, ENT_QUOTES) . '" alt="Cover" /></div>';
-                                    // Insert cover immediately after <body>
-                                    $htmlContent = preg_replace('/(<body[^>]*>)/i', '$1' . $coverHtml, $htmlContent, 1);
-                                    cover_log('HTML cover injected using ' . $coverChoice . ' asset: ' . $coverSrc);
+                                        // Remove legacy markdown-included cover image paragraph to avoid duplicate covers in HTML.
+                                        $htmlContent = preg_replace('/<p>\s*<img[^>]*(cover-example|cover[_\- ]?example|cover-example-\d+)[^>]*>\s*<\/p>/i', '', $htmlContent, 1);
+                                        $coverHtml = '<div id="cover-page"><img src="' . htmlspecialchars($coverSrc, ENT_QUOTES) . '" alt="Cover" /></div>';
+                                        // Insert cover immediately after <body>
+                                        $htmlContent = preg_replace('/(<body[^>]*>)/i', '$1' . $coverHtml, $htmlContent, 1);
+                                        cover_log('HTML cover injected using ' . $coverChoice . ' asset: ' . $coverSrc);
                                     }
                                 } else {
                                     cover_log('HTML cover skipped (no cover asset resolved)');
@@ -2529,12 +2639,21 @@ $(document).ready(function() {
                 $coverEnabled = ($coverMeta['enabled'] === null) ? true : $coverMeta['enabled'];
                 cover_log('Cover prepend check: enabled=' . ($coverEnabled ? 'true' : 'false') . ' finalPdf=' . (file_exists($finalPdfPath) ? 'exists' : 'missing') . ' path=' . $finalPdfPath);
                 if ($coverEnabled && file_exists($finalPdfPath)) {
-                    $coverPdf = resolve_cover_path($coverMeta['output_pdf'], $docDir);
-                    cover_log('Resolved cover PDF path: ' . ($coverPdf ?: 'none'));
-                    if ($coverPdf && merge_cover_pdf($coverPdf, $finalPdfPath)) {
+                    $coverPdfInfo = resolve_cover_pdf_for_prepend($coverMeta, $docDir);
+                    $coverPdf = $coverPdfInfo['path'] ?? null;
+                    cover_log('Resolved cover prepend PDF path: ' . ($coverPdf ?: 'none'));
+                    $merged = false;
+                    if ($coverPdf) {
+                        $merged = merge_cover_pdf($coverPdf, $finalPdfPath);
+                    }
+                    if ($merged) {
                         cover_log('Cover PDF prepended successfully: ' . basename($coverPdf));
                     } else {
                         cover_log('Cover PDF merge skipped or failed (cover=' . ($coverPdf ?: 'none') . ').');
+                    }
+
+                    if (!empty($coverPdfInfo['is_temp']) && !empty($coverPdfInfo['path'])) {
+                        @unlink($coverPdfInfo['path']);
                     }
                 }
             }

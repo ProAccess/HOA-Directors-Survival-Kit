@@ -1,0 +1,48 @@
+{
+    "template_id": "hoa_directors_survival_kit",
+    "template_label": "HOA Directors Survival Kit",
+    "template_description": "",
+    "primary_publication": "hoa-directors-survival-kit-authors-guide",
+    "publications": [
+        {
+            "id": "hoa-directors-survival-kit-authors-guide",
+            "label": "HOA Directors Survival Kit - Authors Guide",
+            "description": "",
+            "entry_file": "HOA Directors Survival Kit - Authors Guide.md",
+            "yaml_file": "HOA_Directors_Survival_Kit_Authors_Guide_YAML.yaml",
+            "type": "publication",
+            "intended_for": [],
+            "version": "1.0.0",
+            "last_published": null,
+            "created": "2026-07-05T01:56:49+00:00",
+            "created_by": 1,
+            "metadata": {
+                "accent_color": "#5cac34",
+                "preferred_format": "html",
+                "number_sections": false,
+                "toc": true,
+                "index_enabled": false
+            }
+        },
+        {
+            "id": "hoa-directors-survival-kit-administrators-guide",
+            "label": "HOA Directors Survival Kit - Administrators Guide",
+            "description": "",
+            "entry_file": "HOA Directors Survival Kit - Administrators Guide.md",
+            "yaml_file": "HOA_Directors_Survival_Kit_Administrators_Guide_YAML.yaml",
+            "type": "publication",
+            "intended_for": [],
+            "version": "1.0.0",
+            "last_published": null,
+            "created": "2026-07-05T02:14:40+00:00",
+            "created_by": 1,
+            "metadata": {
+                "accent_color": "#5cac34",
+                "preferred_format": "html",
+                "number_sections": false,
+                "toc": true,
+                "index_enabled": false
+            }
+        }
+    ]
+}

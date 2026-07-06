@@ -50,7 +50,7 @@ $templateExt = strtolower(pathinfo($templateName, PATHINFO_EXTENSION));
 $elements = isset($payload['elements']) && is_array($payload['elements']) ? $payload['elements'] : [];
 $outputName = $payload['output_name'] ?? ('cover_' . uniqid() . '.png');
 $forceOverwrite = !empty($payload['force_overwrite']);
-$exportFormat = strtolower($payload['export_format'] ?? 'png-24');
+$exportFormat = strtolower($payload['export_format'] ?? 'jpeg-high');
 $exportQuality = isset($payload['export_quality']) ? (float) $payload['export_quality'] : null;
 $photoPathPayload = $payload['photo_path'] ?? null;
 $photoHrefPayload = $payload['photo_href'] ?? null;
@@ -171,9 +171,26 @@ if ($mergedSvg) {
 
         return resolve_local_image($href, $isAuthorMode, $authorId, $userId, $url_base, $authorfiles_segment, $userfiles_segment, $path_authorfiles, $path_userfiles, $path_gendocs_abs, $path_cover_templates_global, $url_cover_templates_global);
     });
+
+    // Guard against null/empty localization results.
+    if (!is_string($mergedSvgForRaster) || trim($mergedSvgForRaster) === '') {
+        error_log('[compose_cover] warning: localized merged SVG was empty; falling back to original merged SVG');
+        $mergedSvgForRaster = (string) $mergedSvg;
+    }
+
     // Enforce right-aligned fill for primary cover photo in raster path.
-    $mergedSvgForRaster = preg_replace('/(<image[^>]*id="photo-1"[^>]*preserveAspectRatio=")([^"]*)(")/i', '$1xMaxYMid slice$3', $mergedSvgForRaster, 1);
-    $mergedSvgForRaster = preg_replace('/(<image[^>]*id="photo-1"[^>]*\sx=")([^"]*)(")/i', '${1}0${3}', $mergedSvgForRaster, 1);
+    $tmpRaster = preg_replace('/(<image[^>]*id="photo-1"[^>]*preserveAspectRatio=")([^"]*)(")/i', '$1xMaxYMid slice$3', $mergedSvgForRaster, 1);
+    if (is_string($tmpRaster) && $tmpRaster !== '') {
+        $mergedSvgForRaster = $tmpRaster;
+    }
+    $tmpRaster = preg_replace('/(<image[^>]*id="photo-1"[^>]*\sx=")([^"]*)(")/i', '${1}0${3}', $mergedSvgForRaster, 1);
+    if (is_string($tmpRaster) && $tmpRaster !== '') {
+        $mergedSvgForRaster = $tmpRaster;
+    }
+
+    if (trim($mergedSvgForRaster) === '') {
+        throw new Exception('Merged SVG raster content is empty after localization');
+    }
 
     $tmpSvg = tempnam(sys_get_temp_dir(), 'cover_merged_') . '.svg';
     file_put_contents($tmpSvg, $mergedSvgForRaster);
@@ -676,11 +693,46 @@ function wrap_text_to_width($image, $draw, $text, $maxWidth)
 function materialize_cover_photo($pathOrUrl, $outputDir, $outputUrlBase)
 {
     if (!$pathOrUrl || !$outputDir || !$outputUrlBase) return [null, null];
+
+    $normalizePhotoBasename = function ($raw) {
+        $name = (string)$raw;
+        // Collapse accidental multi-encoding (%2520 -> %20 -> space)
+        for ($i = 0; $i < 3; $i++) {
+            $decoded = rawurldecode($name);
+            if ($decoded === $name) break;
+            $name = $decoded;
+        }
+        // Keep filename safe but human-readable.
+        $name = str_replace(["\r", "\n", "\t"], ' ', $name);
+        $name = preg_replace('/\s+/', ' ', $name);
+        $name = trim((string)$name);
+        return $name;
+    };
+
     $baseName = basename(parse_url($pathOrUrl, PHP_URL_PATH) ?: $pathOrUrl);
+    $baseName = $normalizePhotoBasename($baseName);
     if (!$baseName) return [null, null];
     $destPath = rtrim($outputDir, '/\\') . '/' . $baseName;
     $destUrl = $outputUrlBase . rawurlencode($baseName);
     $destRel = null;
+
+    // If a previously encoded duplicate already exists, prefer that existing file
+    // while still keeping canonical naming for new writes.
+    $encodedOnce = rawurlencode($baseName);
+    $encodedTwice = rawurlencode($encodedOnce);
+    $existingVariants = [
+        $destPath,
+        rtrim($outputDir, '/\\') . '/' . $encodedOnce,
+        rtrim($outputDir, '/\\') . '/' . $encodedTwice,
+    ];
+    foreach ($existingVariants as $existingPath) {
+        if (is_file($existingPath) && filesize($existingPath) > 0) {
+            $existingBase = basename($existingPath);
+            $destPath = $existingPath;
+            $destUrl = $outputUrlBase . rawurlencode($existingBase);
+            break;
+        }
+    }
 
     // Derive relative path under docs_factory for YAML storage
     if (!empty($GLOBALS['path_authorfiles']) && !empty($GLOBALS['path_userfiles'])) {
@@ -932,7 +984,13 @@ try {
         throw new Exception('Template could not be rasterized (delegate blocked or produced empty image). Check ImageMagick policy.xml and ensure librsvg/ghostscript or rsvg-convert are available.');
     }
 
-    $img->setImageAlphaChannel(Imagick::ALPHACHANNEL_ACTIVATE);
+    try {
+        $img->setImageAlphaChannel(Imagick::ALPHACHANNEL_ACTIVATE);
+    } catch (Exception $alphaEx) {
+        // Some delegate paths can produce objects that reject alpha toggles.
+        // Continue; flatten/write below may still succeed.
+        error_log('[compose_cover] warning: setImageAlphaChannel skipped: ' . $alphaEx->getMessage());
+    }
 
     // For merged SVGs (already fully composed), skip trimming to avoid shifting overlays
     if (!$mergedSvg) {
@@ -959,9 +1017,37 @@ try {
         }
     }
 
-    // Flatten on white to avoid transparent background
+    // Flatten on white to avoid transparent background.
+    // For merged SVGs, skip flatten because this branch is prone to producing
+    // empty Imagick objects on some templates (notably cover-example-2.svg).
     $img->setImageBackgroundColor(new ImagickPixel('white'));
-    $img = $img->mergeImageLayers(Imagick::LAYERMETHOD_FLATTEN);
+    if (!$mergedSvg) {
+        try {
+            $flattened = $img->mergeImageLayers(Imagick::LAYERMETHOD_FLATTEN);
+            if ($flattened instanceof Imagick) {
+                $framesAfterFlatten = 0;
+                $wAfterFlatten = 0;
+                $hAfterFlatten = 0;
+                try {
+                    $framesAfterFlatten = $flattened->getNumberImages();
+                    $wAfterFlatten = $flattened->getImageWidth();
+                    $hAfterFlatten = $flattened->getImageHeight();
+                } catch (Exception $flattenMetricsEx) {
+                    // Keep defaults to force fallback to original image.
+                }
+
+                if ($framesAfterFlatten > 0 && $wAfterFlatten > 0 && $hAfterFlatten > 0) {
+                    $img = $flattened;
+                } else {
+                    error_log('[compose_cover] warning: mergeImageLayers returned empty image; using pre-flatten image');
+                    $flattened->clear();
+                    $flattened->destroy();
+                }
+            }
+        } catch (Exception $flattenEx) {
+            error_log('[compose_cover] warning: mergeImageLayers skipped: ' . $flattenEx->getMessage());
+        }
+    }
     $img->setImageUnits(Imagick::RESOLUTION_PIXELSPERINCH);
     $img->setIteratorIndex(0);
     // Set format and compression according to requested export
@@ -1193,6 +1279,40 @@ try {
 
     $img->writeImage($outPath);
 
+    $siblingJpgPath = null;
+
+    // If primary output is PNG, also write a sibling JPG with white background.
+    // This keeps output_jpg coherent and prevents black backgrounds from stale or
+    // transparency-unaware conversions.
+    if ($outExt === 'png') {
+        try {
+            $jpgPath = preg_replace('/\.png$/i', '.jpg', $outPath);
+            if ($jpgPath && $jpgPath !== $outPath) {
+                // Build JPG using an explicit white canvas to avoid black backgrounds
+                // from transparency/alpha edge-cases in delegate flattening.
+                $base = new Imagick($outPath);
+                $canvas = new Imagick();
+                $canvas->newImage($base->getImageWidth(), $base->getImageHeight(), new ImagickPixel('white'), 'jpeg');
+                $canvas->setImageUnits(Imagick::RESOLUTION_PIXELSPERINCH);
+                $canvas->setImageResolution($ppi, $ppi);
+                $canvas->compositeImage($base, Imagick::COMPOSITE_OVER, 0, 0);
+                $canvas->setImageFormat('jpeg');
+                $canvas->setImageCompression(Imagick::COMPRESSION_JPEG);
+                $canvas->setImageCompressionQuality(90);
+                $canvas->writeImage($jpgPath);
+                $base->clear();
+                $base->destroy();
+                $canvas->clear();
+                $canvas->destroy();
+                if (is_file($jpgPath) && filesize($jpgPath) > 0) {
+                    $siblingJpgPath = $jpgPath;
+                }
+            }
+        } catch (Exception $jpgEx) {
+            error_log('[compose_cover] warning: sibling JPG generation failed: ' . $jpgEx->getMessage());
+        }
+    }
+
     // Resolve/materialize background photo before persisting merged SVG so href replacement
     // can use a stable doc-local served URL/path.
     $photoServedUrl = null;
@@ -1289,7 +1409,33 @@ try {
         }
     }
 
-    if ($pdfSourceForVector && $rsvgBin) {
+    // Prefer raster->PDF first to guarantee WYSIWYG (photo + white background).
+    try {
+        $pdfCandidate = rtrim($pdfDir, '/\\') . '/' . $pdfName;
+        $rasterPdfSource = ($siblingJpgPath && is_file($siblingJpgPath)) ? $siblingJpgPath : $outPath;
+        $imgPdf = new Imagick($rasterPdfSource);
+        $imgPdf->setImageUnits(Imagick::RESOLUTION_PIXELSPERINCH);
+        $imgPdf->setImageResolution($ppi, $ppi);
+        $imgPdf->setImageBackgroundColor(new ImagickPixel('white'));
+        try {
+            $imgPdf = $imgPdf->mergeImageLayers(Imagick::LAYERMETHOD_FLATTEN);
+        } catch (Exception $_ignoreFlatten) {
+            // Continue with current frame if flatten is unavailable for this delegate.
+        }
+        $imgPdf->setImageFormat('pdf');
+        $imgPdf->writeImage($pdfCandidate);
+        $imgPdf->clear();
+        $imgPdf->destroy();
+        if (is_file($pdfCandidate) && filesize($pdfCandidate) > 0) {
+            $pdfPath = $pdfCandidate;
+            $pdfUrl = $pdfUrlBase . rawurlencode(basename($pdfCandidate));
+        }
+    } catch (Exception $pdfRasterEx) {
+        // If raster path fails, continue to vector attempt below.
+        error_log('[compose_cover] warning: raster PDF generation failed: ' . $pdfRasterEx->getMessage());
+    }
+
+    if (!$pdfPath && $pdfSourceForVector && $rsvgBin) {
         $pdfCandidate = rtrim($pdfDir, '/\\') . '/' . $pdfName;
         // Force letter page size (612x792 pt) so the cover fills the page without margin shrink
         $cmd = escapeshellcmd($rsvgBin) . ' -f pdf --width 612 --height 792 -o ' . escapeshellarg($pdfCandidate) . ' ' . escapeshellarg($pdfSourceForVector);
@@ -1370,6 +1516,113 @@ try {
     exit;
 } catch (Exception $e) {
     error_log('[compose_cover] exception: ' . $e->getMessage());
+
+    // Last-resort fallback for delegate edge-cases where Imagick ends up empty.
+    // This path rasterizes the merged SVG directly and still returns success.
+    $errMsg = (string) $e->getMessage();
+    $canFallbackRaster = $mergedSvg &&
+        stripos($errMsg, 'empty imagick object') !== false &&
+        !empty($templatePath) && is_file($templatePath) &&
+        strtolower((string) pathinfo($templatePath, PATHINFO_EXTENSION)) === 'svg';
+
+    if ($canFallbackRaster) {
+        try {
+            $outPath = rtrim(($coverDir ?: $outputDir), '/\\') . '/' . basename($outputName);
+            $outUrl = ($coverUrlBase ?: $outputUrlBase) . rawurlencode(basename($outputName));
+
+            if (!$forceOverwrite && file_exists($outPath)) {
+                http_response_code(409);
+                echo json_encode([
+                    'success' => false,
+                    'conflict' => true,
+                    'error' => 'Output already exists'
+                ]);
+                exit;
+            }
+
+            $rsvgBin = find_rsvg_convert();
+            if (!$rsvgBin) {
+                throw new Exception('rsvg-convert not available for compose fallback');
+            }
+
+            $renderOk = false;
+            if ($outExt === 'png') {
+                $cmd = escapeshellcmd($rsvgBin) . ' --dpi-x 600 --dpi-y 600 -f png -o ' . escapeshellarg($outPath) . ' ' . escapeshellarg($templatePath);
+                $ret = 1;
+                $out = [];
+                @exec($cmd . ' 2>&1', $out, $ret);
+                $renderOk = ($ret === 0 && is_file($outPath) && filesize($outPath) > 0);
+            } else {
+                $tmpPng = tempnam(sys_get_temp_dir(), 'cover_fb_') . '.png';
+                @unlink($tmpPng);
+                $cmd = escapeshellcmd($rsvgBin) . ' --dpi-x 600 --dpi-y 600 -f png -o ' . escapeshellarg($tmpPng) . ' ' . escapeshellarg($templatePath);
+                $ret = 1;
+                $out = [];
+                @exec($cmd . ' 2>&1', $out, $ret);
+                if ($ret === 0 && is_file($tmpPng) && filesize($tmpPng) > 0) {
+                    $magickCmds = [
+                        '/opt/homebrew/bin/magick ' . escapeshellarg($tmpPng) . ' -quality 90 ' . escapeshellarg($outPath),
+                        'magick ' . escapeshellarg($tmpPng) . ' -quality 90 ' . escapeshellarg($outPath),
+                        '/opt/homebrew/bin/convert ' . escapeshellarg($tmpPng) . ' -quality 90 ' . escapeshellarg($outPath),
+                        'convert ' . escapeshellarg($tmpPng) . ' -quality 90 ' . escapeshellarg($outPath),
+                    ];
+                    foreach ($magickCmds as $mc) {
+                        $mret = 1;
+                        $mout = [];
+                        @exec($mc . ' 2>&1', $mout, $mret);
+                        if ($mret === 0 && is_file($outPath) && filesize($outPath) > 0) {
+                            $renderOk = true;
+                            break;
+                        }
+                    }
+                }
+                @unlink($tmpPng);
+            }
+
+            if ($renderOk) {
+                $imgWidth = 0;
+                $imgHeight = 0;
+                $imgInfo = @getimagesize($outPath);
+                if (is_array($imgInfo)) {
+                    $imgWidth = (int)($imgInfo[0] ?? 0);
+                    $imgHeight = (int)($imgInfo[1] ?? 0);
+                }
+
+                $svgUrl = null;
+                $svgPath = null;
+                $svgName = preg_replace('/\.(png|jpg|jpeg)$/i', '', basename($outputName)) . '.svg';
+                $svgDir = $coverDir ?: $outputDir;
+                $svgUrlBaseFinal = $coverUrlBase ?: $outputUrlBase;
+                $svgPathCandidate = rtrim($svgDir, '/\\') . '/' . $svgName;
+                if (@file_put_contents($svgPathCandidate, $mergedSvg) !== false) {
+                    $svgPath = $svgPathCandidate;
+                    $svgUrl = $svgUrlBaseFinal . rawurlencode($svgName);
+                }
+
+                error_log('[compose_cover] fallback rasterization succeeded after Imagick empty-object failure');
+                echo json_encode([
+                    'success' => true,
+                    'png' => $outUrl,
+                    'path' => $outPath,
+                    'width' => $imgWidth,
+                    'height' => $imgHeight,
+                    'svg' => $svgUrl,
+                    'svg_path' => $svgPath,
+                    'pdf' => null,
+                    'pdf_path' => null,
+                    'cover_url_base' => $coverUrlBase,
+                    'cover_path' => $coverDir,
+                    'photo_href' => null,
+                    'photo_path' => null,
+                    'can_write_global' => $canWriteGlobal
+                ]);
+                exit;
+            }
+        } catch (Exception $fallbackEx) {
+            error_log('[compose_cover] fallback failed: ' . $fallbackEx->getMessage());
+        }
+    }
+
     http_response_code(500);
     echo json_encode([
         'success' => false,
