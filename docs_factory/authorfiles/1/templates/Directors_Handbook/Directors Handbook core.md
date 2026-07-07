@@ -1,5 +1,7 @@
 {requireOnce("calculated_values.md")}
- 
+
+\newpage
+
 # Welcome to our Board of Directors
 
 Welcome — and thank you for stepping forward to serve. You've taken on a role that affects the daily lives of everyone who lives at {assn_name} and helps to protect what for many members is the single largest investment they will ever make. The decisions you'll help make over the next {ifThen(yrs_dir_term<3, "year or two", "few years")} will affect what your neighbors see when they walk out their front door, how secure they feel about their largest financial asset, and how confident they are that the people running this place know what they're doing. That's not a small thing.
@@ -39,7 +41,7 @@ We adopt and enforce rules to protect each member's interest in the quiet enjoym
 ![Neighborhood events provide numerous benefits!](images-md/neighborhood-picnic.png){position=float-right width=50%}
 Architectural standards protect us from exterior changes that could erode property values. Our {arc_name} reviews homeowner improvement applications and grants routine approvals. The Board steps in only on appeals — granting a variance, denying one, or amending the standards themselves when the rules no longer fit the community they were written for.
 
-Community events — summer picnics, holiday gatherings, the small celebration after the Annual Meeting — pay real dividends. Homeowners who know their neighbors invest more in the community, generate fewer conflicts, and cooperate more readily when conflicts do arise. These gatherings are also where we spot the next round of Board and committee candidates.
+Community events — summer picnics, holiday gatherings, the small celebration after the Annual Meeting — pay real dividends. Homeowners who know their neighbors invest more in the community, generate fewer conflicts, and cooperate more readily when conflicts do arise. These gatherings are also a good oportunity to spot promising talent for drafting onto future boards and committees.
 
 ## Managing external factors
 
@@ -49,12 +51,12 @@ We can also help shape the legal environment we operate in. Supporting HOA educa
 
 # The environment
 
-As a director you operate in a layered environment — business, legal, political, and social — and each layer has its own expectations. Knowing which one you're in at any given moment is most of the job.
+As a director you operate in a layered environment — business, legal, political, and social — and each layer has its own expectations. Knowing which one you're in at any given moment is an important part of the job.
 
 ## The business environment
 
 ![Stepping into the role of 'Director' means a whole new way of decision-making.](images-md/crossing-fiduciary-bridge.jpg){width=50% position=float-left adjust_frame_ht=-2}
-Few new HOA directors arrive with formal business-management experience, and that's fine — but it does create a common trap. The natural instinct is to manage Association business the way one manages personal affairs: informally, by instinct, and in whatever order things come up. The complexity of the issues and the fiduciary duties attached to them call for a more disciplined approach.
+Few new HOA directors arrive with formal business-management experience, and that's fine — but it does create a common trap. The natural instinct is to manage Association business the way one manages personal affairs: informally, by instinct, and in whatever order things come up. However, the complexity of the issues and the fiduciary duties attached to them call for a more disciplined approach.
 
 Professionals in every field — doctors, accountants, engineers, public officials — stay current through journals, newsletters, and conferences. As HOA directors we have the same obligation: to follow accepted practices and standards for community association management. We do that primarily through {ifThen(valueExists(edu_org_abbrev), edu_org_abbrev, "HOA industry")} publications and events.
 
@@ -95,7 +97,7 @@ Failing to meet our obligations can cause real trouble. Lawsuits against homeown
 
 When in doubt about your duties, consult our {docs_abbrev} or Bylaws, or the applicable laws, most of which are readily available online. {ifThen(state === "California", "By the end of their fourth year, directors are expected to have read and be reasonably familiar with the Davis-Stirling Act (beginning at California Civil Code Section 4000) and with the Corporations Code provisions for non-profit mutual benefit corporations beginning at Section 7210. ", "")}
 
-When a significant legal question comes up, the President — or another director the Board has authorized — should consult our attorney. Whoever attends should circulate a summary back to the Board. (For especially sensitive matters, our attorney may recommend against putting the substance in writing, since documents held outside the attorney's office can be subpoenaed and selectively quoted.)
+When a significant legal question comes up, the President — or another director the Board has authorized — should consult our attorney. Normally, whoever attends the meeting should convey the substance to other directors. (For especially sensitive matters, our attorney may recommend against putting the substance in writing, since documents held outside the attorney's office can be subpoenaed.)
 
 Budget for these consultations under *Legal Services* or *Professional Services*.
 
@@ -103,12 +105,12 @@ Budget for these consultations under *Legal Services* or *Professional Services*
 
 ### The mini-government dilemma
 
-Some homeowners expect the Board to operate the way neighbors might over the back fence — informally, by consensus, splitting the difference. That expectation is understandable, and it sets up real friction the first time directors have to enforce a rule uniformly against someone they know personally. We manage that friction through four habits:
+Some homeowners expect the Board to operate the way neighbors might over the back fence — informally, by consensus, splitting the difference. That expectation is understandable, and it may set up real friction or awkwardness the first time directors have to enforce a rule uniformly against someone they know personally. We manage that through these means:
 
-* fairness
-* education
+- fairness
+- education
 {ifThen(!hasText(mg_type, "self"), "- administrative insulation")}
-* participation
+- participation
 
 ### Fairness
 
@@ -116,23 +118,23 @@ Stay alert to fairness in three senses at once — legal, political, and social.
 
 *Legally,* our actions must be defensible: consistent with the law, reasonable in scope, and applied uniformly. Written and published rules, standards, and procedures strengthen our position significantly. Have our attorney review the rules and the enforcement procedure periodically to confirm they still comply with {state} law.
 
-*Politically,* protect the Board/homeowner relationship. We will need member support down the road — for an amendment, a special assessment, a lawsuit, or simply to fill the next round of committee seats. A gentle, informative first contact almost always works; most people cooperate once they understand the *why*.
+*Politically,* protect the Board/homeowner relationship. We will need member support down the road — for an amendment, a special assessment, a lawsuit, or simply to fill the next round of board or committee seats. A gentle, informative first contact almost always works; most people cooperate once they understand the *why*.
 
 *Socially,* craft rules that you yourself would want to live under — the kind of community you would want to come home to — while honoring the collective obligations we all signed up for.
 
 ### Member education
 
-Most upset residents are operating on a faulty understanding of their rights or of the Association's authority. Patient, diplomatic listening defuses the great majority of those situations. Lead with the *why* behind a rule, not just the *what*. Frame our Bylaws and {docs_abbrev} as instruments that balance individual and collective interests — instruments that protect every member, including the one who's currently unhappy with us.
+When residents become upset with a policy or board action, often they are operating on a faulty understanding of their rights or of the Association's authority. Patient, diplomatic listening defuses the great majority of those situations. Lead with the *why* behind a rule, not just the *what*. Frame our Bylaws and {docs_abbrev} as instruments that balance individual and collective interests — instruments that protect every member, including the one who's currently unhappy with us.
 
 We educate members through
 
-* our newsletter
-* our website
-* our Residents' Handbook
-* notices and letters
-* the way we relate to homeowners at meetings
-* our committees
-* neighbor-to-neighbor conversations
+- our newsletter
+- our website
+- our Residents' Handbook
+- notices and letters
+- the way we relate to homeowners at meetings
+- our committees
+- neighbor-to-neighbor conversations
 
 Our newsletter and website carry most of the weight. For many residents these are the only face of the Association they will ever see. Both are covered in more depth under *Newsletter & Website Committee* in the Committees Handbook section.
 
@@ -153,12 +155,12 @@ Board membership rotates; the Association's business does not. Projects start un
 - Attend a few Board meetings to learn what's on our plate and how we run
 - Skim Board minutes from the previous year
 - Walk the property with someone who knows it — current issues become a lot clearer when you can see them
-- **Read this Director's Orientation** and skim the **Topics** section
-- **Become familiar with our Bylaws and {docs_abbrev}.** Read them through, mark what you don't understand, and learn to find your way around them. Plan to know them well by the end of your first year — as a director, you are responsible for seeing that they are followed
+- *Read this Director's Orientation* and skim the *Topics* section
+- *Become familiar with our Bylaws and {docs_abbrev}.* Read them through, mark what you don't understand, and learn to find your way around them. Plan to know them well by the end of your first year — as a director, you are responsible for seeing that they are followed.
 
 ![]({edu_org_logo}){position=float-right width=30%}
 
-Review {ifThen(valueExists(edu_org_abbrev), edu_org_abbrev + " periodicals for articles on HOA management best practices and new laws. (If you're not receiving them soon after joining, ask our " + acting_secretary + ".) ", "directors' educational publications. ")}And plan to attend at least one educational seminar or webinar in your first year. The good ones do two things at once: they show you the real complexity of HOA management, and they hand you knowledge you can put to work the following Tuesday.
+Review {ifThen(valueExists(edu_org_abbrev), edu_org_abbrev + " periodicals for articles on HOA management best practices and new laws. (If you're not receiving them soon after joining, ask our " + acting_secretary + ".) ", "directors' educational publications. ")}And plan to attend at least one educational seminar or webinar in your first year. The good ones do two things at once: they show you the real complexity of HOA management, and they hand you knowledge you can put to work immediately.
 
 ### Your first 90 days
 
@@ -196,7 +198,7 @@ Before each meeting, review the materials and do whatever background reading the
 
 ### Attend!
 
-Once you're on the Board, make every effort to attend every meeting. The occasional miss is unavoidable, but absences pile costs onto everyone else: they limit your contribution, force colleagues to re-explain things, and — if enough of us miss — can break quorum and cancel the meeting outright. That is not fair to the directors who showed up or to the members who depend on us.
+Once you're on the Board, make every effort to attend every meeting. The occasional miss is unavoidable, but absences pile costs onto everyone else: they limit your contribution, force colleagues to re-explain things, and — if enough of us miss — can break quorum and cancel the meeting outright. That is not fair to the directors who showed up or to the members who depend upon us.
 
 {insert("election/quorum")}
 
@@ -226,9 +228,9 @@ Commendations cost nothing and extend volunteer service measurably. *Find every 
 
 ### Electing officers
 
-Officers are normally elected just after Board election results are in. When the Board has changed significantly, though, consider reopening every officer seat and reassigning roles to the best-qualified directors regardless of who held which title last year.
+Officers are normally elected just after Board election results are in. When the Board has changed significantly, though, consider reopening every officer seat and reassigning roles to the best-qualified directors regardless of who held which title last term.
 
-Avoid the tradition of automatically elevating the Vice President to President. HOA Boards turn over frequently; elect whoever is best equipped for each role this year, not whoever is *next in line*.
+Some boards adopt the *tradition* of automatically elevating the Vice President to President. However, there may be times when the Board is dealing with a set of difficult issues requiring close executive attention and oversight, possibly litigation or other comple issue, in which case the Board should ensure the individual it deems most qualified is sitting in the President's chair, at least until such issues have resolved.
 
 ### Officer roles at a glance
 
@@ -331,7 +333,7 @@ A tabbed section is included in this Director's Binder for this kind of material
 
 ## Conflicts in authority
 
-This handbook is subordinate to the {docs_abbrev} ({docs_name}), Bylaws, other governing documents of {formal_name}, and applicable city and state laws. Where any inconsistency exists, federal, {state_abbr}, county, {city}, {docs_abbrev}, and {assn_name} rules take precedence, in that order. Have this handbook reviewed by our attorney every two to four years and whenever we plan substantive changes.
+This handbook is subordinate to the {docs_abbrev} ({docs_name}), Bylaws, other governing documents of {formal_name}, and applicable city and state laws. Where any inconsistency exists, federal, {state}, county, {city}, {docs_abbrev}, and {assn_name} rules take precedence, in that order. Have this handbook reviewed by our attorney every two to four years and whenever we plan substantive changes.
 
 ## Important notice of reliance
 

@@ -118,7 +118,6 @@ cover_enabled: true
 byline: George Markle, Author, HOA Directors Survival Kit
 author_byline: George Markle, Author, HOA Directors Survival Kit
 cover:
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
   template: cover-example-1.svg
   template_source: author
   export_format: jpeg-high
@@ -130,9 +129,10 @@ cover:
   photo_local_path: docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
   byline: George Markle, Author, HOA Directors Survival Kit
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.png
-  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
-  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.pdf
   output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
+  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.pdf
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
 cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
 special_author_overrides:
   enabled: false

@@ -1187,23 +1187,27 @@ function buildDependencyIndex(string $jurisdiction = ''): array
     };
 
     $resolveReferenceJurisdiction = static function (string $topicKey, string $kind, string $jKey) use ($author, $system, $fallbackChainFor): string {
-        $variant = strtolower(trim($kind)) === 'section' ? 'full' : 'brief';
+        // Resolve by jurisdiction tier only. The dependency color should not
+        // depend on legacy snippet/section or brief/full distinctions.
         $cleanTopic = preg_replace('/[^a-zA-Z0-9_\-\/]/', '', (string)$topicKey);
         if ($cleanTopic === '' || str_contains($cleanTopic, '..') || str_starts_with($cleanTopic, '/')) {
             return $jKey;
         }
 
+        // Legacy filenames may still carry suffixes on disk, but the resolver
+        // now treats them as implementation detail only.
         $parts = explode('/', $cleanTopic);
         $last = end($parts);
         if (preg_match('/^(.*)_(brief|full)$/', (string)$last, $m)) {
             $parts[count($parts) - 1] = (string)$m[1];
             $cleanTopic = implode('/', $parts);
-            $variant = strtolower((string)$m[2]) === 'full' ? 'full' : 'brief';
         }
 
-        $suffixes = $variant === 'full'
-            ? [['topic' => $cleanTopic . '_full', 'suffix' => '.md']]
-            : [['topic' => $cleanTopic . '_brief', 'suffix' => '.md']];
+        $suffixes = [
+            ['topic' => $cleanTopic, 'suffix' => '.md'],
+            ['topic' => $cleanTopic . '_full', 'suffix' => '.md'],
+            ['topic' => $cleanTopic . '_brief', 'suffix' => '.md'],
+        ];
 
         $layers = [];
         if ($author !== '') $layers[] = rtrim($author, '/');

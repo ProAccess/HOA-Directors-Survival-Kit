@@ -81,11 +81,11 @@ header-includes:
 editor_options:
   markdown:
     wrap: 90
-title: HOA Directors Survival Kit
-subtitle: Author's Guide
+title: '{assn_name} Directors Handbook'
+subtitle: An orientation and guide for operating {assn_name}
 author: George Markle
 author_id: '1'
-date: July 5, 2026
+date: Rev. May 1, 2026
 cover:
   template: cover-example-2.svg
   template_source: author
@@ -96,12 +96,13 @@ cover:
   photo_path: templates/HOA_Directors_Survival_Kit/images-md/Pool and gazebo panorama.jpg
   photo_local_path: docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/images-md/Pool and gazebo panorama.jpg
   photo_id: photo-1
+  byline: George Markle, Author, HOA Directors Survival Kit
   output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-2.jpg
   output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-2.pdf
   output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-2.svg
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-2.png
   output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-2.jpg
-description: ''
+description: As a new director, where do you start? The Directors' Handbook explores key concepts as well as practical &ldquo;how to&rdquo; information in a well-organized orientation. Existing material can easily be integrated to provide a customized reference for future directors. This will become key document infrastructure, that you can edit and augment as your compendium of invaluable <em>institutional knowledge essential for a successful business.</em>
 author_prefix: ''
 author_suffix: ''
 author_position: Author
@@ -111,7 +112,7 @@ author_omit_byline_permission: false
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: pdf
+preferred_format: html
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'
@@ -122,7 +123,7 @@ accent_palette:
   accent-light: '#99e673'
   accent-lighter: '#d2f2c2'
   accent-lightest: '#eeffe6'
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-2.svg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
 cover_enabled: true
 byline: George Markle, Author, HOA Directors Survival Kit
 special_author_overrides:
@@ -138,7 +139,7 @@ special_author_overrides:
     gas: 9
     telecom: 3
 index:
-  enabled: false
+  enabled: true
   columns: 2
   headings: true
   heading_style: ''

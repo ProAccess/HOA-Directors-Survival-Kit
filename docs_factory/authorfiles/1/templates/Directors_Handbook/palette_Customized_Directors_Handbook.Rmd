@@ -7,7 +7,7 @@ author: George Markle
 author_id: '1'
 date: Rev. May 1, 2026
 titlepage: false
-titlepage-background: ../../../../publications/images-common/title-page.pdf
+# titlepage-background disabled when cover_enabled is true
 titlepage-rule-color: 5cac34
 titlepage-rule-height: '3'
 toc: true
@@ -120,7 +120,6 @@ cover_enabled: true
 byline: George Markle, Author, HOA Directors Survival Kit
 author_byline: George Markle, Author, HOA Directors Survival Kit
 cover:
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
   template: cover-example-1.svg
   template_source: author
   export_format: jpeg-high
@@ -132,9 +131,10 @@ cover:
   photo_local_path: docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
   byline: George Markle, Author, HOA Directors Survival Kit
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.png
-  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
-  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.pdf
   output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
+  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.pdf
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
 cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
 special_author_overrides:
   enabled: false
@@ -179,6 +179,8 @@ Ideally, the person chosen as editor should be the person most intimate with the
 
 \newpage
 
+\newpage
+
 # Welcome to our Board of Directors
 
 Welcome — and thank you for stepping forward to serve. You've taken on a role that affects the daily lives of everyone who lives at Redwood Acres and helps to protect what for many members is the single largest investment they will ever make. The decisions you'll help make over the next year or two will affect what your neighbors see when they walk out their front door, how secure they feel about their largest financial asset, and how confident they are that the people running this place know what they're doing. That's not a small thing.
@@ -217,7 +219,7 @@ We adopt and enforce rules to protect each member's interest in the quiet enjoym
 ![Neighborhood events provide numerous benefits!](images-md/neighborhood-picnic.png){position=float-right width=50%}
 Architectural standards protect us from exterior changes that could erode property values. Our Architectural Committee reviews homeowner improvement applications and grants routine approvals. The Board steps in only on appeals — granting a variance, denying one, or amending the standards themselves when the rules no longer fit the community they were written for.
 
-Community events — summer picnics, holiday gatherings, the small celebration after the Annual Meeting — pay real dividends. Homeowners who know their neighbors invest more in the community, generate fewer conflicts, and cooperate more readily when conflicts do arise. These gatherings are also where we spot the next round of Board and committee candidates.
+Community events — summer picnics, holiday gatherings, the small celebration after the Annual Meeting — pay real dividends. Homeowners who know their neighbors invest more in the community, generate fewer conflicts, and cooperate more readily when conflicts do arise. These gatherings are also a good oportunity to spot promising talent for drafting onto future boards and committees.
 
 ## Managing external factors
 

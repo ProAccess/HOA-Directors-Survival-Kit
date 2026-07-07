@@ -268,34 +268,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             outline-offset: 2px;
         }
 
-        .lp-cell.snippet-system {
-            background: <?php echo substr($color_light_norm, 0, 7); ?>;
-            /* $color_light_norm */
+        .lp-cell.level-local {
+            background: <?php echo $color_dark_norm; ?>;
         }
 
-        .lp-cell.section-system {
+        .lp-cell.level-us-default {
             background: <?php echo $color_medium_norm; ?>;
-            /* $color_medium_norm */
         }
 
-        .lp-cell.snippet-author {
-            background: <?php echo substr($color_light_dev, 0, 7); ?>;
-            /* $color_light_dev */
-        }
-
-        .lp-cell.section-author {
-            background: <?php echo $color_dark_dev; ?>;
-            /* $color_dark_dev */
-        }
-
-        .lp-cell.transformer-system {
+        .lp-cell.level-global-default {
             background: <?php echo substr($color_light_norm, 0, 7); ?>;
-            /* unified transformer color in Edit by Topic */
-        }
-
-        .lp-cell.transformer-author {
-            background: <?php echo substr($color_light_dev, 0, 7); ?>;
-            /* unified author-layer transformer color in Edit by Topic */
         }
 
         .lp-cell.empty {
@@ -1067,10 +1049,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <div id="coverageSummary" class="d-flex flex-wrap mb-3" style="gap:10px"></div>
                 <div class="text-muted lp-legend">
                     Each cell shows what's available for a topic in a jurisdiction:
-                    <span class="lp-legend-item"><span class="lp-cell snippet-system"></span><span>system Context Entry</span></span>
-                    <span class="lp-legend-item"><span class="lp-cell section-system"></span><span>system Context Entry</span></span>
-                    <span class="lp-legend-item"><span class="lp-cell snippet-author"></span><span>author Context Entry</span></span>
-                    <span class="lp-legend-item"><span class="lp-cell section-author"></span><span>author Context Entry</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell level-local"></span><span>local jurisdiction</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell level-us-default"></span><span>nation/default fallback</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell level-global-default"></span><span>global/default fallback</span></span>
                     <span class="lp-legend-item"><span class="lp-cell empty"></span><span>none.</span></span>
                 </div>
                 <div id="coverageWrap" class="lp-loading">Loading…</div>
@@ -1100,7 +1081,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <div><strong>Display Jurisdiction Levels:</strong></div>
                         <label class="mb-0" for="ecLevelSpecific">
                             <input type="checkbox" id="ecLevelSpecific" checked>
-                            <span id="ecLevelSpecificLabel">Specific jurisdiction</span>
+                            <span id="ecLevelSpecificLabel">Local jurisdiction</span>
                         </label>
                         <label class="mb-0" for="ecLevelUsDefault">
                             <input type="checkbox" id="ecLevelUsDefault" checked>
@@ -1108,7 +1089,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         </label>
                         <label class="mb-0" for="ecLevelGlobalDefault">
                             <input type="checkbox" id="ecLevelGlobalDefault" checked>
-                            <span>Global default (global/default)</span>
+                            <span>Global default</span>
                         </label>
                     </div>
                 </div>
@@ -1139,7 +1120,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <div id="ecSummary" class="d-flex flex-wrap mb-2" style="gap:10px"></div>
 
                 <div class="text-muted lp-legend mb-2">
-                    <span class="lp-legend-item"><span class="lp-cell transformer-system"></span><span>system Context Entry</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell level-local"></span><span>local jurisdiction</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell level-us-default"></span><span>nation/default fallback</span></span>
+                    <span class="lp-legend-item"><span class="lp-cell level-global-default"></span><span>global/default fallback</span></span>
                     <span class="lp-legend-item"><span class="lp-cell empty"></span><span>none</span></span>
                 </div>
 
@@ -2432,24 +2415,25 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             };
         }
 
+        function _coverageHasAnyContextEntry(cellPayload) {
+            // Backend payload still exposes legacy keys (snippet/section).
+            // UI semantics are now unified: any present entry means "Context Entry exists".
+            return !!(cellPayload && (cellPayload.snippet || cellPayload.section));
+        }
+
         function renderCoverageSummary({
             jurisdictions,
             matrix
         }) {
-            let missingSnippet = 0;
-            let missingSection = 0;
-            let authorOverrides = 0;
+            let missingEntries = 0;
 
             for (const row of matrix) {
                 for (const j of jurisdictions) {
-                    const cell = row.cells[j.key] || {
+                    const cellPayload = row.cells[j.key] || {
                         snippet: null,
                         section: null
                     };
-                    if (!cell.snippet) missingSnippet++;
-                    if (!cell.section) missingSection++;
-                    if (cell.snippet === 'author') authorOverrides++;
-                    if (cell.section === 'author') authorOverrides++;
+                    if (!_coverageHasAnyContextEntry(cellPayload)) missingEntries++;
                 }
             }
 
@@ -2458,9 +2442,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             summary.innerHTML =
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Jurisdictions:</strong> ' + jurisdictions.length + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:180px"><strong>Topics:</strong> ' + matrix.length + '</div>' +
-                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:220px"><strong>Missing Context Entry:</strong> ' + missingSnippet + '</div>' +
-                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:220px"><strong>Missing Context Entry:</strong> ' + missingSection + '</div>' +
-                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:210px"><strong>Author overrides:</strong> ' + authorOverrides + '</div>' +
+                '<div class="border rounded p-2" style="background:#f8f9fb;min-width:220px"><strong>Missing Context Entries:</strong> ' + missingEntries + '</div>' +
                 '<div class="border rounded p-2" style="background:#f8f9fb;min-width:210px"><strong>Total cells:</strong> ' + totalCells + '</div>';
         }
 
@@ -2487,44 +2469,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 document.getElementById('coverageWrap').innerHTML = '<p class="text-muted">No topics in manifest.</p>';
                 return;
             }
-            const subCols = [{
-                    key: 'sys_snippet',
-                    label: 'S-Br'
-                },
-                {
-                    key: 'sys_section',
-                    label: 'S-Fl'
-                },
-                {
-                    key: 'auth_snippet',
-                    label: 'A-Br'
-                },
-                {
-                    key: 'auth_section',
-                    label: 'A-Fl'
-                }
-            ];
 
             let h = '<div class="table-responsive"><table class="table table-sm lp-coverage-table"><thead>' +
                 '<tr><th class="topic-cell" rowspan="2">Topic</th>';
             for (let i = 0; i < jurisdictions.length; i++) {
                 const j = jurisdictions[i];
                 const dividerClass = i < jurisdictions.length - 1 ? ' jurisdiction-divider' : '';
-                h += '<th class="jurisdiction-col' + dividerClass + '" colspan="4">' + escapeHtml(j.label) + '</th>';
-            }
-            h += '</tr><tr>';
-            for (let i = 0; i < jurisdictions.length; i++) {
-                for (let si = 0; si < subCols.length; si++) {
-                    const s = subCols[si];
-                    const dividerClass = (si === subCols.length - 1 && i < jurisdictions.length - 1) ? ' group-end' : '';
-                    h += '<th class="sub-col' + dividerClass + '" title="' + escapeHtml(s.label) + '">' + escapeHtml(s.label) + '</th>';
-                }
+                h += '<th class="jurisdiction-col' + dividerClass + '" colspan="1">' + escapeHtml(j.label) + '</th>';
             }
             h += '</tr></thead><tbody>';
             let lastCat = null;
             for (const row of matrix) {
                 if (row.category !== lastCat) {
-                    h += '<tr style="background:#ecf0f1"><td class="topic-cell" colspan="' + (jurisdictions.length * 4 + 1) +
+                    h += '<tr style="background:#ecf0f1"><td class="topic-cell" colspan="' + (jurisdictions.length + 1) +
                         '"><strong>' + escapeHtml(row.category) + '</strong></td></tr>';
                     lastCat = row.category;
                 }
@@ -2532,26 +2489,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<code>' + escapeHtml(row.sub) + '</code></td>';
                 for (let i = 0; i < jurisdictions.length; i++) {
                     const j = jurisdictions[i];
-                    const cell = row.cells[j.key] || {
+                    const cellPayload = row.cells[j.key] || {
                         snippet: null,
                         section: null
                     };
-                    const hasSysSnippet = cell.snippet === 'system';
-                    const hasSysSection = cell.section === 'system';
-                    const hasAuthSnippet = cell.snippet === 'author';
-                    const hasAuthSection = cell.section === 'author';
+                    const hasContent = _coverageHasAnyContextEntry(cellPayload);
+                    const tierClass = (() => {
+                        const key = String(j.key || '').toLowerCase().trim();
+                        if (key === 'global/default') return 'level-global-default';
+                        if (key.endsWith('/default')) return 'level-us-default';
+                        return 'level-local';
+                    })();
 
-                    h += '<td class="sub-col">' +
-                        '<span class="lp-cell ' + (hasSysSnippet ? 'snippet-system' : 'empty') + '" title="System-layer Context Entry content exists for this topic in this jurisdiction."></span>' +
-                        '</td>';
-                    h += '<td class="sub-col">' +
-                        '<span class="lp-cell ' + (hasSysSection ? 'section-system' : 'empty') + '" title="System-layer Context Entry content exists for this topic in this jurisdiction."></span>' +
-                        '</td>';
-                    h += '<td class="sub-col">' +
-                        '<span class="lp-cell ' + (hasAuthSnippet ? 'snippet-author' : 'empty') + '" title="Author-layer Context Entry override exists for this topic in this jurisdiction."></span>' +
-                        '</td>';
                     h += '<td class="sub-col' + (i < jurisdictions.length - 1 ? ' group-end' : '') + '">' +
-                        '<span class="lp-cell ' + (hasAuthSection ? 'section-author' : 'empty') + '" title="Author-layer Context Entry override exists for this topic in this jurisdiction."></span>' +
+                        '<span class="lp-cell ' + (hasContent ? tierClass : 'empty') + '" title="' + escapeHtml(j.label + ' ' + (hasContent ? 'Context Entry exists for this topic.' : 'has no Context Entry for this topic.')) + '"></span>' +
                         '</td>';
                 }
                 h += '</tr>';
@@ -5962,15 +5913,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             });
         }
 
-        function _ecCellClass(cell, kind) {
-            if (!cell || !cell.found) return 'empty';
-            if (cell.tier && cell.tier.indexOf('author:') === 0) return 'transformer-author';
-            return 'transformer-system';
+        function _ecJurisdictionLevelClass(jKey) {
+            const key = String(jKey || '').toLowerCase().trim();
+            if (!key) return 'empty';
+            if (key === 'global/default') return 'level-global-default';
+            if (key.endsWith('/default')) return 'level-us-default';
+            return 'level-local';
         }
 
-        function _ecCellTitle(cell, kind) {
-            if (!cell || !cell.found) return 'No ' + kind + ' file found';
-            return cell.tier + ' ' + kind + ' file';
+        function _ecCellTitle(cell, levelDef) {
+            if (!cell || !cell.found) return 'No Context Entry found';
+            return String(levelDef?.label || levelDef?.key || 'Jurisdiction') + ' Context Entry';
         }
 
         function _ecCurrentLayer() {
@@ -6145,8 +6098,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _ecSyncLevelLabels(selectedJKey) {
             const specificLabel = document.getElementById('ecLevelSpecificLabel');
             if (specificLabel) {
-                const lbl = _ecDisplayNameForJKey(selectedJKey) || 'Specific jurisdiction';
-                specificLabel.textContent = 'Specific: ' + lbl;
+                const lbl = _ecDisplayNameForJKey(selectedJKey) || 'Local jurisdiction';
+                specificLabel.textContent = 'Local: ' + lbl;
             }
 
             const nationDefaultLabel = document.getElementById('ecLevelUsDefaultLabel');
@@ -6764,9 +6717,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         found: false,
                         tier: ''
                     };
-                    const preferredKind = snippet.found ? 'snippet' : (section.found ? 'section' : 'snippet');
                     const preferredCell = snippet.found ? snippet : section;
-                    h += '<td class="sub-col ec-box-cell' + (idx < selectedLevels.length - 1 ? ' group-end' : '') + '">' + _ecCellButtonHtml(levelRow, preferredKind, preferredCell, level) + '</td>';
+                    const levelClass = _ecJurisdictionLevelClass(level.key);
+                    const title = _ecCellTitle(preferredCell, level);
+                    const isExisting = !!(preferredCell && preferredCell.found);
+                    const label = isExisting ? 'Edit Context Entry' : 'Create Context Entry';
+                    const handler = '_ecOpenCell(' + JSON.stringify('snippet') + ',' + JSON.stringify(row.topic_key) + ',' + JSON.stringify(level.key) + ')';
+                    h += '<td class="sub-col ec-box-cell' + (idx < selectedLevels.length - 1 ? ' group-end' : '') + '">' +
+                        '<button type="button" class="lp-cell lp-cell-button ' + levelClass + '" title="' + escapeHtml(label + ' for ' + (row.sub_key || row.topic_key || 'topic') + ' in ' + (level.label || level.key)) + '" aria-label="' + escapeHtml(label + ' for ' + (row.sub_key || row.topic_key || 'topic') + ' in ' + (level.label || level.key)) + '" onclick=\'' + handler + '\'></button>' +
+                        '</td>';
                 });
 
                 h += '</tr>';

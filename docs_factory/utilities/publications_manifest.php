@@ -153,7 +153,6 @@ function addPublicationVariant(
     $newEntry = [
         'id' => $id,
         'label' => $label,
-        'description' => '',
         'entry_file' => $entryFile,
         'yaml_file' => $yamlFile,
         // Optional classification only; publish flow is driven by entry_file + yaml_file.
@@ -163,13 +162,6 @@ function addPublicationVariant(
         'last_published' => null,
         'created' => $now,
         'created_by' => $_SESSION['login'] ?? '1',
-        'metadata' => [
-            'accent_color' => '#5cac34',
-            'preferred_format' => 'html',
-            'number_sections' => false,
-            'toc' => true,
-            'index_enabled' => false,
-        ],
     ];
 
     if (!is_array($manifest['publications'])) {
@@ -264,10 +256,15 @@ function validatePublicationsManifest(array $manifest, string $templatePath = ''
         }
         $yamlFiles[strtolower($yamlFile)] = true;
 
-        // Optional classification metadata.
+        // Optional classification fields.
         $type = (string)($pub['type'] ?? '');
         if ($type !== '' && $type !== 'publication') {
             $errors[] = "{$prefix}.type must be 'publication' (or omitted)";
+        }
+
+        // Enforce single source of truth: render/publication properties belong in YAML only.
+        if (array_key_exists('metadata', $pub)) {
+            $errors[] = "{$prefix}.metadata is not allowed; move publication/render settings to the publication YAML file";
         }
 
         if ($templatePath !== '') {

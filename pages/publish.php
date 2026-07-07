@@ -2298,6 +2298,167 @@
         return selectedYaml || `${publicationName}/${publicationName}_YAML.yaml`;
     }
 
+    function getCatalogMetadataForSelection(templateName, selectedMdFile = '') {
+        const row = document.querySelector(`#publish_publications_table tr[data-pub-name="${templateName}"]`);
+        if (!row) return null;
+
+        const selectedId = row.getAttribute('data-selected-publication-id') || '';
+        const normalizedMd = String(selectedMdFile || row.getAttribute('data-selected-md-file') || '').trim();
+
+        let radio = null;
+        if (selectedId) {
+            radio = row.querySelector(`.publish-variant-radio[value="${selectedId}"]`);
+        }
+        if (!radio && normalizedMd) {
+            radio = row.querySelector(`.publish-variant-radio[data-full-entry-path="${normalizedMd.replace(/"/g, '&quot;')}"]`);
+        }
+        if (!radio) {
+            radio = row.querySelector('.publish-variant-radio:checked') || row.querySelector('.publish-variant-radio');
+        }
+        if (!radio) return null;
+
+        const entryFile = radio.getAttribute('data-entry-file') || '';
+        const yamlFile = radio.getAttribute('data-yaml-file') || '';
+        const fullEntryPath = radio.getAttribute('data-full-entry-path') || `${templateName}/${entryFile}`;
+
+        return {
+            pubId: radio.value || '',
+            label: radio.getAttribute('data-variant-label') || '',
+            entryFile,
+            fullEntryPath,
+            yamlFile,
+            fullYamlPath: yamlFile ? `${templateName}/${yamlFile}` : `${templateName}/${templateName}_YAML.yaml`,
+        };
+    }
+
+    function computeCatalogSyncStatus(catalogMeta, yamlData) {
+        const norm = (v) => String(v || '').replace(/\s+/g, ' ').trim().toLowerCase();
+        if (!catalogMeta) {
+            return {
+                inSync: true,
+                mismatches: [],
+            };
+        }
+
+        const mismatches = [];
+        if (catalogMeta.label && yamlData && yamlData.title && norm(catalogMeta.label) !== norm(yamlData.title)) {
+            mismatches.push('Label vs Title');
+        }
+
+        return {
+            inSync: mismatches.length === 0,
+            mismatches,
+        };
+    }
+
+    function refreshCatalogSyncBadgeFromForm() {
+        const panel = document.getElementById('modal_catalogSyncPanel');
+        const badge = document.getElementById('modal_catalogSyncBadge');
+        if (!panel || !badge) return;
+
+        const templateName = panel.getAttribute('data-template-name') || '';
+        const selectedMdFile = panel.getAttribute('data-selected-md-file') || '';
+        const catalogMeta = getCatalogMetadataForSelection(templateName, selectedMdFile);
+        const yamlData = {
+            title: (document.getElementById('modal_yamlTitle')?.value || '').trim(),
+        };
+        const syncStatus = computeCatalogSyncStatus(catalogMeta, yamlData);
+        const inSync = syncStatus.inSync;
+        const mismatchText = inSync ? '' : ` • ${syncStatus.mismatches.join(', ')}`;
+        badge.textContent = `${inSync ? 'In Sync' : 'Out of Sync'}${mismatchText}`;
+        badge.style.color = inSync ? '#2e7d32' : '#c96b00';
+        badge.style.borderColor = inSync ? '#2e7d32' : '#c96b00';
+        badge.style.background = inSync ? '#e8f5e9' : '#fff3e0';
+    }
+
+    function toggleCatalogMetadataEditor(show) {
+        const editor = document.getElementById('modal_catalogEditor');
+        if (!editor) return;
+        editor.style.display = show ? 'block' : 'none';
+    }
+
+    async function saveCatalogMetadataInline() {
+        const panel = document.getElementById('modal_catalogSyncPanel');
+        if (!panel) return;
+
+        const templateName = panel.getAttribute('data-template-name') || '';
+        const pubId = panel.getAttribute('data-pub-id') || '';
+        const selectedMdFile = panel.getAttribute('data-selected-md-file') || '';
+        const assn_ID = fields?.assn_ID?.value || '';
+        if (!templateName || !pubId || !assn_ID) {
+            alert('Catalog context is incomplete. Please reopen Publication Properties.');
+            return;
+        }
+
+        const label = (document.getElementById('modal_catalogEditLabel')?.value || '').trim();
+        const entryFile = (document.getElementById('modal_catalogEditEntryFile')?.value || '').trim();
+        const yamlFile = (document.getElementById('modal_catalogEditYamlFile')?.value || '').trim();
+        const renameFiles = !!document.getElementById('modal_catalogRenameFiles')?.checked;
+
+        const fd = new FormData();
+        fd.append('action', 'updatePublicationManifest');
+        fd.append('assn_ID', assn_ID);
+        fd.append('templateName', templateName);
+        fd.append('pubId', pubId);
+        fd.append('label', label);
+        fd.append('entry_file', entryFile);
+        fd.append('yaml_file', yamlFile);
+        fd.append('renameFiles', renameFiles ? 'true' : 'false');
+        appendExplicitModeFlags(fd);
+
+        try {
+            const resp = await fetch(FILE_UTILS_URL, {
+                method: 'POST',
+                credentials: 'same-origin',
+                body: fd,
+            });
+            const result = await resp.json();
+            if (!resp.ok || !result.success) {
+                throw new Error(result.error || `HTTP ${resp.status}`);
+            }
+
+            // Update panel display values
+            const updated = result.publication || {};
+            document.getElementById('modal_catalogLabel').textContent = updated.label || '(none)';
+            document.getElementById('modal_catalogEntryFile').textContent = updated.entry_file || '(none)';
+            document.getElementById('modal_catalogYamlFile').textContent = updated.yaml_file || '(none)';
+
+            // Update row/radio attributes so subsequent actions are consistent.
+            const row = document.querySelector(`#publish_publications_table tr[data-pub-name="${templateName}"]`);
+            const radio = row ? row.querySelector(`.publish-variant-radio[value="${pubId}"]`) : null;
+            if (radio) {
+                if (updated.entry_file) {
+                    const fullEntryPath = `${templateName}/${updated.entry_file}`;
+                    radio.setAttribute('data-entry-file', updated.entry_file);
+                    radio.setAttribute('data-full-entry-path', fullEntryPath);
+                    if (selectedMdFile && radio.checked) {
+                        row?.setAttribute('data-selected-md-file', fullEntryPath);
+                        panel.setAttribute('data-selected-md-file', fullEntryPath);
+                    }
+                }
+                if (updated.yaml_file) {
+                    radio.setAttribute('data-yaml-file', updated.yaml_file);
+                    if (radio.checked) {
+                        row?.setAttribute('data-selected-yaml-file', `${templateName}/${updated.yaml_file}`);
+                    }
+                }
+                if (updated.label !== undefined) {
+                    radio.setAttribute('data-variant-label', updated.label);
+                }
+            }
+
+            if (Array.isArray(result.warnings) && result.warnings.length) {
+                alert(`Catalog saved with warnings:\n- ${result.warnings.join('\n- ')}`);
+            }
+
+            toggleCatalogMetadataEditor(false);
+            refreshCatalogSyncBadgeFromForm();
+        } catch (error) {
+            console.error('Failed to update catalog metadata:', error);
+            alert(`Failed to update catalog metadata: ${error.message}`);
+        }
+    }
+
     function bindPublicationVariantSelectionHandlers() {
         const table = document.getElementById('publish_publications_table');
         if (!table || table.dataset.variantHandlersBound === '1') return;
@@ -2647,6 +2808,7 @@
                     manifestVariants.forEach((variant, idx) => {
                         const vid = variant.id || `variant_${idx}`;
                         const vlabel = variant.label || variant.entry_file || vid;
+                        const vlabelAttr = String(vlabel || '').replace(/"/g, '&quot;');
                         const vlabelDisplay = String(vlabel).replace(/_/g, ' ');
                         const entryDisplay = String(variant.entry_file || '').replace(/_/g, ' ');
                         const yamlDisplay = String(variant.yaml_file || '');
@@ -2656,7 +2818,7 @@
                         const vmeta = variant.yaml_file ? `<span style="color:#777; font-size: 11px;">(${entryDisplay} · ${yamlDisplay})</span>` : `<span style="color:#777; font-size: 11px;">(${entryDisplay})</span>`;
                         publicationCellHTML += `
                             <label style="display:flex; align-items:center; gap:6px; margin:4px 0; cursor:pointer;">
-                                <input type="radio" style="margin:0; align-self:center;" class="publish-variant-radio" name="pubVariant_${templateId}" value="${vid}" data-template-name="${pubName}" data-entry-file="${variant.entry_file}" data-full-entry-path="${fullEntryPath}" data-yaml-file="${variant.yaml_file || ''}" ${checked}>
+                                <input type="radio" style="margin:0; align-self:center;" class="publish-variant-radio" name="pubVariant_${templateId}" value="${vid}" data-template-name="${pubName}" data-entry-file="${variant.entry_file}" data-full-entry-path="${fullEntryPath}" data-yaml-file="${variant.yaml_file || ''}" data-variant-label="${vlabelAttr}" ${checked}>
                                 <span>
                                     <span style="font-weight:600;">${vlabelDisplay}</span> ${vmeta}<br>${vdesc}
                                 </span>
@@ -9246,8 +9408,13 @@
                 lastSavedCoverTemplate = fullYamlObjectForModal.cover_template;
             }
 
+            window._publicationModalContext = {
+                templateName,
+                selectedMdFile,
+            };
+
             // Create the modal content with the Publication Properties form
-            const modalContent = createPublicationPropertiesModalContent(templateName, selectedFormat, yamlData);
+            const modalContent = createPublicationPropertiesModalContent(templateName, selectedFormat, yamlData, selectedMdFile);
 
             // Show the modal dialog using the shared dialog system
             if (typeof showDialog === 'function') {
@@ -9282,13 +9449,14 @@
                 }
 
                 // Update cover text when dialog fields change
-                const textFields = ['modal_yamlTitle', 'modal_yamlSubtitle', 'modal_yamlDate'];
+                const textFields = ['modal_yamlTitle', 'modal_yamlSubtitle', 'modal_yamlDate', 'modal_yamlDescription'];
                 textFields.forEach(id => {
                     const el = document.getElementById(id);
                     if (el) {
                         el.addEventListener('input', async () => {
                             await applyCoverTextFromDialog();
                             renderCoverOverlay(coverBuilderState.background);
+                            refreshCatalogSyncBadgeFromForm();
                         });
                     }
                 });
@@ -9307,6 +9475,7 @@
                 setTimeout(() => {
                     initializePublicationPropertiesForm(yamlData);
                     attachCoverUndoListeners();
+                    refreshCatalogSyncBadgeFromForm();
                     // Re-render swatches after async cover template load may have settled
                     setTimeout(() => updateAccentSwatches(), 600);
                 }, 100);
@@ -10110,11 +10279,60 @@
     /**
      * Create the HTML content for the Publication Properties modal
      */
-    function createPublicationPropertiesModalContent(templateName, selectedFormat, yamlData) {
+    function createPublicationPropertiesModalContent(templateName, selectedFormat, yamlData, selectedMdFile = '') {
         const displayName = templateName.replace(/_/g, ' ');
+        const catalogMeta = getCatalogMetadataForSelection(templateName, selectedMdFile);
+        const syncStatus = computeCatalogSyncStatus(catalogMeta, yamlData);
+        const badgeColor = syncStatus.inSync ? '#2e7d32' : '#c96b00';
+        const badgeBg = syncStatus.inSync ? '#e8f5e9' : '#fff3e0';
+        const badgeLabel = syncStatus.inSync ? 'In Sync' : 'Out of Sync';
+        const mismatchText = syncStatus.inSync ? '' : ` • ${syncStatus.mismatches.join(', ')}`;
+        const catalogLabel = String(catalogMeta?.label || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const catalogEntry = String(catalogMeta?.entryFile || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const catalogYaml = String(catalogMeta?.yamlFile || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const catalogId = String(catalogMeta?.pubId || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
         return `
             <div style="height: 100%; overflow-y: auto; padding: 10px;">
+                <div id="modal_catalogSyncPanel" style="font-size:0.78em; color:#444; background:#f6f7f9; border:1px solid #dfe3e8; border-radius:6px; padding:8px 10px; margin-bottom:10px;"
+                     data-template-name="${templateName}" data-selected-md-file="${selectedMdFile}" data-pub-id="${catalogId}">
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                        <div style="font-weight:600;">Catalog Metadata (from _publications.json)</div>
+                        <div>
+                            <span id="modal_catalogSyncBadge" style="display:inline-block; padding:2px 8px; border-radius:10px; border:1px solid ${badgeColor}; color:${badgeColor}; background:${badgeBg}; font-weight:600;">${badgeLabel}${mismatchText}</span>
+                            <button class="dialog-button" type="button" style="padding:2px 8px; font-size:0.78em; margin-left:8px;" onclick="toggleCatalogMetadataEditor(true)">Edit</button>
+                        </div>
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px 12px;">
+                        <div><b>ID:</b> <span id="modal_catalogPubId">${catalogId || '(none)'}</span></div>
+                        <div><b>Primary File Name:</b> <span id="modal_catalogEntryFile">${catalogEntry || '(none)'}</span></div>
+                        <div><b>Label:</b> <span id="modal_catalogLabel">${catalogLabel || '(none)'}</span></div>
+                        <div><b>YAML:</b> <span id="modal_catalogYamlFile">${catalogYaml || '(none)'}</span></div>
+                    </div>
+                    <div id="modal_catalogEditor" style="display:none; margin-top:8px; border-top:1px solid #ddd; padding-top:8px;">
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                            <div>
+                                <label style="display:block; font-weight:600; margin-bottom:3px;">Label</label>
+                                <input type="text" id="modal_catalogEditLabel" style="width:100%; padding:6px; border:1px solid #ccc; border-radius:4px;" value="${catalogLabel}">
+                            </div>
+                            <div>
+                                <label style="display:block; font-weight:600; margin-bottom:3px;">Primary File Name (advanced)</label>
+                                <input type="text" id="modal_catalogEditEntryFile" style="width:100%; padding:6px; border:1px solid #ccc; border-radius:4px;" value="${catalogEntry}">
+                            </div>
+                            <div>
+                                <label style="display:block; font-weight:600; margin-bottom:3px;">YAML File (advanced)</label>
+                                <input type="text" id="modal_catalogEditYamlFile" style="width:100%; padding:6px; border:1px solid #ccc; border-radius:4px;" value="${catalogYaml}">
+                            </div>
+                        </div>
+                        <div style="margin-top:8px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                            <label style="margin:0; font-size:0.88em;"><input type="checkbox" id="modal_catalogRenameFiles"> Also rename underlying files on disk</label>
+                            <div>
+                                <button class="dialog-button" type="button" style="padding:3px 8px; font-size:0.82em;" onclick="toggleCatalogMetadataEditor(false)">Cancel</button>
+                                <button class="dialog-button button-default" type="button" style="padding:3px 8px; font-size:0.82em;" onclick="saveCatalogMetadataInline()">Save Catalog</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <div style="margin-bottom: 15px;">
                     <div style="padding: 10px; border-radius: 4px; margin-bottom: 15px;">
                         <button id="modal_autofillButton" class="dialog-button"
@@ -10528,6 +10746,16 @@
                                                 <i class="far fa-image" aria-hidden="true"></i>
                                                 <span style="font-size:12px;">Change Photo</span>
                                             </button>
+                                        </div>
+                                        <div id="coverInlinePhotoChooser" style="display:none; border:1px solid #ddd; border-radius:6px; background:#fff; margin-top:8px;">
+                                            <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 10px; border-bottom:1px solid #eee; background:#fff;">
+                                                <div style="font-weight:600; font-size:0.85em;">Choose Photo</div>
+                                                <div style="display:flex; gap:6px; align-items:center;">
+                                                    <button class="btn btn-light btn-sm" type="button" style="padding:2px 8px; font-size:11px;" onclick="refreshInlineCoverPhotoChooser()">Refresh</button>
+                                                    <button class="btn btn-light btn-sm" type="button" style="padding:2px 8px; font-size:11px;" onclick="toggleInlineCoverPhotoChooser(false)">Close</button>
+                                                </div>
+                                            </div>
+                                            <div id="coverInlinePhotoChooserGrid" style="max-height:260px; overflow:auto; padding:8px; background:#fff;"></div>
                                         </div>
                                         <div style="display:flex; flex-direction:column; gap:6px;">
                                             <div>
@@ -16443,7 +16671,104 @@
     function changeCoverPhoto() {
         const targetId = ensureUserPhotoElement();
         if (!targetId) return;
-        openCoverImageBrowser(targetId);
+        coverBuilderState.photoTargetId = targetId;
+        toggleInlineCoverPhotoChooser(true);
+        refreshInlineCoverPhotoChooser();
+    }
+
+    function toggleInlineCoverPhotoChooser(show) {
+        const panel = document.getElementById('coverInlinePhotoChooser');
+        if (!panel) return;
+        panel.style.display = show ? 'block' : 'none';
+    }
+
+    function renderInlineCoverPhotoChooserItems(items = []) {
+        const grid = document.getElementById('coverInlinePhotoChooserGrid');
+        if (!grid) return;
+        if (!Array.isArray(items) || items.length === 0) {
+            grid.innerHTML = '<div style="padding:12px; color:#666; font-size:0.85em;">No images found in images-md.</div>';
+            return;
+        }
+
+        const html = items.map((item) => {
+            const name = String(item.name || 'image');
+            const safeName = name.replace(/"/g, '&quot;');
+            const safePath = String(item.path || '').replace(/"/g, '&quot;');
+            const safeUrl = String(item.url || '').replace(/"/g, '&quot;');
+            return `
+                <button type="button" class="btn btn-light" title="${safeName}" onclick="selectInlineCoverPhoto('${safePath}', '${safeName}', '${safeUrl}')"
+                        style="text-align:left; border:1px solid #ddd; border-radius:4px; padding:6px; background:#fff; cursor:pointer;">
+                    <div style="width:100%; height:64px; border:1px solid #eee; border-radius:3px; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#fafafa;">
+                        <img src="${safeUrl}" alt="${safeName}" style="max-width:100%; max-height:100%; object-fit:contain;" />
+                    </div>
+                    <div style="font-size:11px; color:#333; margin-top:4px; word-break:break-word;">${safeName}</div>
+                </button>
+            `;
+        }).join('');
+
+        grid.innerHTML = `<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(120px, 1fr)); gap:8px;">${html}</div>`;
+    }
+
+    async function refreshInlineCoverPhotoChooser() {
+        const grid = document.getElementById('coverInlinePhotoChooserGrid');
+        if (!grid) return;
+        grid.innerHTML = '<div style="padding:10px; color:#666; font-size:0.85em;">Loading images...</div>';
+
+        try {
+            const fileUtilsUrl = (window.HOA_CONFIG && window.HOA_CONFIG.url_path_file_utils) ? window.HOA_CONFIG.url_path_file_utils : '<?php echo $url_path_file_utils; ?>';
+            const isAuthorMode = (localStorage.getItem('isAuthorMode') || '').toLowerCase() === 'true';
+            const selection = typeof getLastPublicationSelection === 'function' ? getLastPublicationSelection() : null;
+            const pubFolder = selection?.publicationName || null;
+            const authorId = window.HOA_CONFIG?.session?.authorId || window.HOA_CONFIG?.session?.uid || (typeof getAuthorID === 'function' ? getAuthorID() : null) || (typeof COVER_SESSION_USER_ID !== 'undefined' ? COVER_SESSION_USER_ID : null);
+            const assnId = (fields && fields.assn_ID && fields.assn_ID.value) ? fields.assn_ID.value : (typeof getAssnID === 'function' ? getAssnID() : '');
+            const userId = isAuthorMode ? authorId : assnId;
+
+            const imagesPath = (pubFolder ? `${pubFolder}/images-md/` : 'images-md/');
+            const list = await getFileList(userId, imagesPath);
+            const files = Array.isArray(list?.files) ? list.files : [];
+            const imageFiles = files.filter(f => {
+                const nm = String(f?.name || '').toLowerCase();
+                return nm && !nm.startsWith('.') && /\.(png|jpg|jpeg|gif|webp|svg)$/i.test(nm);
+            });
+
+            const items = imageFiles.map(f => {
+                const fullPath = imagesPath + f.name;
+                const url = `${fileUtilsUrl}?action=getFile&assn_ID=${encodeURIComponent(userId || '')}&path=${encodeURIComponent(fullPath)}`;
+                return {
+                    name: f.name,
+                    path: fullPath,
+                    url,
+                };
+            });
+
+            renderInlineCoverPhotoChooserItems(items);
+        } catch (err) {
+            grid.innerHTML = `<div style="padding:10px; color:#b00; font-size:0.85em;">Unable to load images: ${err.message}</div>`;
+        }
+    }
+
+    async function selectInlineCoverPhoto(absPath, fileName, href) {
+        const targetId = coverBuilderState.photoTargetId || ensureUserPhotoElement();
+        const el = coverBuilderState.elements.find(e => e.id === targetId);
+        if (!el) return;
+
+        const lower = String(href || '').toLowerCase();
+        if (lower.endsWith('.svg')) {
+            const converted = await convertSvgImageToShape(el, href);
+            if (!converted) {
+                el.imagePath = href;
+            }
+        } else {
+            el.imagePath = href;
+        }
+
+        coverBuilderState.photoHref = href;
+        coverBuilderState.photoLocalPath = absPath;
+        coverRebuildBackgroundSvg(href, el, 'change-photo-inline');
+        renderCoverOverlay(coverBuilderState.background);
+        renderCoverElementList();
+        pushCoverHistory();
+        toggleInlineCoverPhotoChooser(false);
     }
 
     function addCoverTextElement(inheritCurrentFont = false) {

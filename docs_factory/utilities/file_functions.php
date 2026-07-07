@@ -351,13 +351,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pubs[] = [
                 'id' => (string)($pub['id'] ?? ''),
                 'label' => (string)($pub['label'] ?? ''),
-                'description' => (string)($pub['description'] ?? ''),
                 'entry_file' => (string)($pub['entry_file'] ?? ''),
                 'yaml_file' => (string)($pub['yaml_file'] ?? ''),
                 'type' => (string)($pub['type'] ?? ''),
                 'version' => (string)($pub['version'] ?? ''),
                 'last_published' => $pub['last_published'] ?? null,
-                'metadata' => is_array($pub['metadata'] ?? null) ? $pub['metadata'] : new stdClass(),
             ];
         }
 
@@ -371,6 +369,142 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'primary_publication' => (string)($manifest['primary_publication'] ?? ''),
             ],
             'publications' => $pubs,
+            'validation' => $validation,
+        ]);
+        exit;
+    } elseif ($action === 'updatePublicationManifest') {
+        header('Content-Type: application/json');
+
+        $templateName = $_POST['templateName'] ?? '';
+        $pubId = trim((string)($_POST['pubId'] ?? ''));
+        $label = trim((string)($_POST['label'] ?? ''));
+        $entryFileInput = trim((string)($_POST['entry_file'] ?? ''));
+        $yamlFileInput = trim((string)($_POST['yaml_file'] ?? ''));
+        $renameFiles = filter_var($_POST['renameFiles'] ?? false, FILTER_VALIDATE_BOOLEAN);
+
+        if ($templateName === '' || $pubId === '') {
+            echo json_encode(['success' => false, 'error' => 'Missing templateName or pubId.']);
+            exit;
+        }
+
+        $safeTemplateName = validatePath(str_replace($area_segment, '', $templateName));
+        $templatePath = $rel_pages_base_dir . $safeTemplateName;
+
+        $realBase = realpath($rel_pages_base_dir);
+        $realTemplate = realpath($templatePath);
+        if ($realTemplate === false || $realBase === false || strpos($realTemplate, $realBase) !== 0) {
+            echo json_encode(['success' => false, 'error' => 'Access denied: template path outside allowed directory.']);
+            exit;
+        }
+        if (!is_dir($templatePath)) {
+            echo json_encode(['success' => false, 'error' => 'Template directory not found.']);
+            exit;
+        }
+
+        $manifest = loadPublicationsManifest($templatePath);
+        if ($manifest === null || !is_array($manifest['publications'] ?? null)) {
+            echo json_encode(['success' => false, 'error' => 'Manifest not found or invalid.']);
+            exit;
+        }
+
+        $idx = -1;
+        $existing = null;
+        foreach ($manifest['publications'] as $i => $pub) {
+            if (is_array($pub) && (string)($pub['id'] ?? '') === $pubId) {
+                $idx = $i;
+                $existing = $pub;
+                break;
+            }
+        }
+        if ($idx < 0 || !is_array($existing)) {
+            echo json_encode(['success' => false, 'error' => 'Publication not found in manifest.']);
+            exit;
+        }
+
+        $newEntryFile = basename($entryFileInput !== '' ? $entryFileInput : (string)($existing['entry_file'] ?? ''));
+        $newYamlFile = basename($yamlFileInput !== '' ? $yamlFileInput : (string)($existing['yaml_file'] ?? ''));
+        if (!preg_match('/\.md$/i', $newEntryFile) || preg_match('/\.rmd$/i', $newEntryFile)) {
+            echo json_encode(['success' => false, 'error' => 'entry_file must be a markdown .md file (not .Rmd).']);
+            exit;
+        }
+        if (!preg_match('/_YAML\.yaml$/', $newYamlFile)) {
+            echo json_encode(['success' => false, 'error' => 'yaml_file must end with _YAML.yaml.']);
+            exit;
+        }
+
+        foreach ($manifest['publications'] as $i => $pub) {
+            if (!is_array($pub) || $i === $idx) continue;
+            if (strcasecmp((string)($pub['entry_file'] ?? ''), $newEntryFile) === 0) {
+                echo json_encode(['success' => false, 'error' => "entry_file already used by another publication: {$newEntryFile}"]);
+                exit;
+            }
+            if (strcasecmp((string)($pub['yaml_file'] ?? ''), $newYamlFile) === 0) {
+                echo json_encode(['success' => false, 'error' => "yaml_file already used by another publication: {$newYamlFile}"]);
+                exit;
+            }
+        }
+
+        $oldEntryFile = (string)($existing['entry_file'] ?? '');
+        $oldYamlFile = (string)($existing['yaml_file'] ?? '');
+        $warnings = [];
+
+        if ($renameFiles) {
+            if ($newEntryFile !== $oldEntryFile) {
+                $oldEntryPath = $templatePath . '/' . $oldEntryFile;
+                $newEntryPath = $templatePath . '/' . $newEntryFile;
+                if (!file_exists($oldEntryPath)) {
+                    echo json_encode(['success' => false, 'error' => "Cannot rename entry_file: source not found ({$oldEntryFile})."]);
+                    exit;
+                }
+                if (file_exists($newEntryPath)) {
+                    echo json_encode(['success' => false, 'error' => "Cannot rename entry_file: target already exists ({$newEntryFile})."]);
+                    exit;
+                }
+                if (!@rename($oldEntryPath, $newEntryPath)) {
+                    echo json_encode(['success' => false, 'error' => "Failed to rename entry_file to {$newEntryFile}."]);
+                    exit;
+                }
+            }
+
+            if ($newYamlFile !== $oldYamlFile) {
+                $oldYamlPath = $templatePath . '/' . $oldYamlFile;
+                $newYamlPath = $templatePath . '/' . $newYamlFile;
+                if (!file_exists($oldYamlPath)) {
+                    echo json_encode(['success' => false, 'error' => "Cannot rename yaml_file: source not found ({$oldYamlFile})."]);
+                    exit;
+                }
+                if (file_exists($newYamlPath)) {
+                    echo json_encode(['success' => false, 'error' => "Cannot rename yaml_file: target already exists ({$newYamlFile})."]);
+                    exit;
+                }
+                if (!@rename($oldYamlPath, $newYamlPath)) {
+                    echo json_encode(['success' => false, 'error' => "Failed to rename yaml_file to {$newYamlFile}."]);
+                    exit;
+                }
+            }
+        } else {
+            if ($newEntryFile !== $oldEntryFile) {
+                $warnings[] = 'entry_file changed in manifest only (file not renamed on disk).';
+            }
+            if ($newYamlFile !== $oldYamlFile) {
+                $warnings[] = 'yaml_file changed in manifest only (file not renamed on disk).';
+            }
+        }
+
+        $manifest['publications'][$idx]['label'] = ($label !== '' ? $label : (string)($existing['label'] ?? ''));
+        $manifest['publications'][$idx]['entry_file'] = $newEntryFile;
+        $manifest['publications'][$idx]['yaml_file'] = $newYamlFile;
+
+        if (!savePublicationsManifest($templatePath, $manifest)) {
+            echo json_encode(['success' => false, 'error' => 'Failed to save _publications.json.']);
+            exit;
+        }
+
+        $validation = validatePublicationsManifest($manifest, $templatePath);
+        echo json_encode([
+            'success' => true,
+            'publication' => $manifest['publications'][$idx],
+            'warnings' => $warnings,
             'validation' => $validation,
         ]);
         exit;

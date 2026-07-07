@@ -1277,6 +1277,29 @@ try {
         exit;
     }
 
+    // JPEG cannot represent transparency. In merged-SVG compose flows we may keep
+    // alpha to avoid delegate failures, so force a white canvas composite for
+    // primary JPEG output to prevent black background fills.
+    if ($outExt === 'jpg') {
+        try {
+            $jpgCanvas = new Imagick();
+            $jpgCanvas->newImage($imgWidth, $imgHeight, new ImagickPixel('white'), 'jpeg');
+            $jpgCanvas->setImageUnits(Imagick::RESOLUTION_PIXELSPERINCH);
+            $jpgCanvas->setImageResolution($ppi, $ppi);
+            $jpgCanvas->compositeImage($img, Imagick::COMPOSITE_OVER, 0, 0);
+            $img->clear();
+            $img->destroy();
+            $img = $jpgCanvas;
+            $img->setImageFormat('jpeg');
+            $img->setImageCompression(Imagick::COMPRESSION_JPEG);
+            if ($exportQuality !== null) {
+                $img->setImageCompressionQuality((int) max(1, min(100, round($exportQuality * 100))));
+            }
+        } catch (Exception $jpegCanvasEx) {
+            error_log('[compose_cover] warning: primary JPEG white-canvas composite failed: ' . $jpegCanvasEx->getMessage());
+        }
+    }
+
     $img->writeImage($outPath);
 
     $siblingJpgPath = null;

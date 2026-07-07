@@ -7,7 +7,6 @@
         {
             "id": "directors-handbook",
             "label": "Directors_Handbook",
-            "description": "",
             "entry_file": "Directors Handbook.md",
             "yaml_file": "Directors_Handbook_YAML.yaml",
             "type": "publication",
@@ -18,14 +17,7 @@
             "version": "1.0.0",
             "last_published": null,
             "created": "2026-07-03T22:02:52+00:00",
-            "created_by": "1",
-            "metadata": {
-                "accent_color": "#5cac34",
-                "preferred_format": "html",
-                "number_sections": false,
-                "toc": true,
-                "index_enabled": false
-            }
+            "created_by": "1"
         }
     ]
 }

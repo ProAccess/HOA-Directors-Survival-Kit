@@ -910,6 +910,29 @@ if (!isset($imageFormats)) {
             flex-shrink: 0 !important;
         }
 
+        /* Force opaque full-width host layers for the image picker dialog. */
+        #modal_dialog.image-picker-dialog-active .modal-dialog,
+        #modal_dialog.image-picker-dialog-active .modal-content,
+        #modal_dialog.image-picker-dialog-active .modal-body,
+        #modal_dialog.image-picker-dialog-active #modal_dlgText,
+        #modal_dialog.image-picker-dialog-active #modal_dlg_message,
+        #nonModal_dialog.image-picker-dialog-active .dialog-body,
+        #nonModal_dialog.image-picker-dialog-active #modal_dlgText,
+        #nonModal_dialog.image-picker-dialog-active #modal_dlg_message {
+            background: #fff !important;
+            opacity: 1 !important;
+            box-shadow: inset 0 0 0 9999px #fff !important;
+        }
+
+        #modal_dialog.image-picker-dialog-active .modal-dialog,
+        #modal_dialog.image-picker-dialog-active .modal-body,
+        #modal_dialog.image-picker-dialog-active #modal_dlgText {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+        }
+
         /* Remove all the problematic modal-* CSS for non-modal dialogs */
         .non-modal-dialog .modal-content,
         .non-modal-dialog .modal-header,
@@ -6140,15 +6163,16 @@ setTimeout(() => {
 
                 // Build the dialog HTML
                 let dialogHTML = `
-                    <div style="margin: 5px 20px 20px 20px;">
-                        <div style="margin-bottom: 10px; font-style: italic; color: <?php echo $color_inactive; ?>;">
+                    <div id="imagePickerDialogRoot" style="margin:0; padding:0; width:100%; min-height:100%; box-sizing:border-box; background:#fff; opacity:1; position:relative;">
+                        <div id="imagePickerDialogInner" style="padding:5px 20px 20px 20px; margin:0; background:#fff; box-sizing:border-box;">
+                        <div style="padding: 0 0 10px 0; margin:0; font-style: italic; color: <?php echo $color_inactive; ?>; background:#fff;">
                             If desired image is not listed, click "Upload Image".
                         </div>
                 `;
 
                 if (imageFiles.length > 0) {
                     dialogHTML += `
-                        <div id="imageThumbContainer" style="border: 1px solid #ccc; border-radius: 4px; overflow-y: auto; overflow-x: hidden; padding: 10px; width: 100%;">
+                        <div id="imageThumbContainer" style="border: 1px solid #ccc; border-radius: 4px; overflow-y: auto; overflow-x: hidden; padding: 10px; width: 100%; background:#fff; opacity:1;">
                             <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px;">
                     `;
 
@@ -6189,7 +6213,7 @@ setTimeout(() => {
                     `;
                 }
 
-                dialogHTML += `</div>`;
+                dialogHTML += `</div></div>`;
 
                 // Default non-modal for editor usage, but allow callers (cover builder)
                 // to force modal so the picker appears above existing modal dialogs.
@@ -6205,51 +6229,138 @@ setTimeout(() => {
                         class: "dialog-button button-default",
                         text: "Upload Image",
                         onClick: "handleImageUploadFromSelection(event)"
-                    }],
-                    onOpen: () => {
-                        // Ensure dialog body scrolls independently of the page
-                        const dlg = document.getElementById('nonModal_dialog') || document.getElementById('modal_dialog');
-                        if (!dlg) {
-                            return;
-                        }
-                        const resizeThumbs = () => {
-                            if (!dlg) return;
-                            const body = dlg.querySelector('.dialog-body');
-                            const header = dlg.querySelector('.dialog-header');
-                            const footer = dlg.querySelector('.dialog-footer');
-                            const dlgRect = dlg.getBoundingClientRect();
-                            const headerH = header ? header.offsetHeight : 0;
-                            const footerH = footer ? footer.offsetHeight : 0;
-                            const bodyAvailable = Math.max(240, dlgRect.height - headerH - footerH);
+                    }]
+                });
 
-                            if (body) {
-                                // Fix the body height so the inner pane can size reliably
-                                body.style.setProperty('height', bodyAvailable + 'px', 'important');
-                                body.style.setProperty('max-height', bodyAvailable + 'px', 'important');
-                                body.style.setProperty('overflow', 'hidden', 'important');
-                            }
+                const applyImagePickerDialogLayout = () => {
+                    const modalDlg = document.getElementById('modal_dialog');
+                    const nonModalDlg = document.getElementById('nonModal_dialog');
+                    // Pick the active dialog deterministically. Cover builder forces modal.
+                    let dlg = null;
+                    if (window.imagePickerForceModal) {
+                        dlg = modalDlg || nonModalDlg;
+                    } else {
+                        const isVisible = (el) => !!(el && el.offsetParent !== null && getComputedStyle(el).display !== 'none' && getComputedStyle(el).visibility !== 'hidden');
+                        dlg = isVisible(nonModalDlg) ? nonModalDlg : (isVisible(modalDlg) ? modalDlg : (nonModalDlg || modalDlg));
+                    }
+                    if (!dlg) return;
 
-                            const thumb = dlg.querySelector('#imageThumbContainer');
-                            if (body && thumb) {
-                                const padding = 80; // Approximate padding and margins
-                                const thumbAvailable = Math.max(200, bodyAvailable - padding);
-                                thumb.style.setProperty('height', thumbAvailable + 'px', 'important');
-                                thumb.style.setProperty('max-height', thumbAvailable + 'px', 'important');
-                                thumb.style.setProperty('overflow-y', 'auto', 'important');
-                                thumb.style.setProperty('overflow-x', 'hidden', 'important');
-                            }
-                        };
-                        resizeThumbs();
-                        // Attach a simple observer to resize thumbnails when the dialog size changes
-                        if (window.ResizeObserver) {
-                            const ro = new ResizeObserver(() => resizeThumbs());
-                            if (dlg instanceof Element) {
-                                ro.observe(dlg);
-                            }
-                            dlg._thumbResizeObserver = ro;
+                    // Add a dialog-scoped class so CSS/inline overrides are deterministic.
+                    dlg.classList.add('image-picker-dialog-active');
+
+                    // Force opaque layers to avoid transparency artifacts while scrolling.
+                    dlg.style.setProperty('background', '#fff', 'important');
+                    dlg.style.setProperty('opacity', '1', 'important');
+
+                    const modalContent = dlg.querySelector('.modal-content');
+                    const modalDialog = dlg.querySelector('.modal-dialog');
+                    if (modalDialog) {
+                        modalDialog.style.setProperty('background', '#fff', 'important');
+                        modalDialog.style.setProperty('opacity', '1', 'important');
+                        modalDialog.style.setProperty('padding-left', '0', 'important');
+                        modalDialog.style.setProperty('padding-right', '0', 'important');
+                        modalDialog.style.setProperty('box-shadow', 'inset 0 0 0 9999px #fff', 'important');
+                    }
+                    if (modalContent) {
+                        modalContent.style.setProperty('background', '#fff', 'important');
+                        modalContent.style.setProperty('opacity', '1', 'important');
+                        modalContent.style.setProperty('box-shadow', 'inset 0 0 0 9999px #fff', 'important');
+                    }
+
+                    const modalTextHost = dlg.querySelector('#modal_dlgText, #nonModal_dlgText');
+                    if (modalTextHost) {
+                        modalTextHost.style.setProperty('background', '#fff', 'important');
+                        modalTextHost.style.setProperty('opacity', '1', 'important');
+                        modalTextHost.style.setProperty('padding', '0', 'important');
+                        modalTextHost.style.setProperty('box-shadow', 'inset 0 0 0 9999px #fff', 'important');
+                    }
+                    const modalMessageHost = dlg.querySelector('#modal_dlg_message, .dialog-message');
+                    if (modalMessageHost) {
+                        modalMessageHost.style.setProperty('background', '#fff', 'important');
+                        modalMessageHost.style.setProperty('opacity', '1', 'important');
+                        modalMessageHost.style.setProperty('box-shadow', 'inset 0 0 0 9999px #fff', 'important');
+                    }
+
+                    const body = dlg.querySelector('.dialog-body, .modal-body');
+                    const header = dlg.querySelector('.dialog-header, .modal-header');
+                    const footer = dlg.querySelector('.dialog-footer, .modal-footer');
+                    const dlgRect = dlg.getBoundingClientRect();
+                    const headerH = header ? header.offsetHeight : 0;
+                    const footerH = footer ? footer.offsetHeight : 0;
+                    const bodyAvailable = Math.max(240, dlgRect.height - headerH - footerH);
+
+                    if (body) {
+                        body.style.setProperty('height', bodyAvailable + 'px', 'important');
+                        body.style.setProperty('max-height', bodyAvailable + 'px', 'important');
+                        // Use a single scroll container (dialog body) to avoid nested-scroll
+                        // compositing artifacts that reveal side strips.
+                        body.style.setProperty('overflow-y', 'auto', 'important');
+                        body.style.setProperty('overflow-x', 'hidden', 'important');
+                        body.style.setProperty('background', '#fff', 'important');
+                        body.style.setProperty('opacity', '1', 'important');
+                        body.style.setProperty('padding', '0', 'important');
+                        body.style.setProperty('margin', '0', 'important');
+                        body.style.setProperty('overscroll-behavior', 'contain', 'important');
+                        body.style.setProperty('box-shadow', 'inset 0 0 0 9999px #fff', 'important');
+                    }
+
+                    const pickerRoot = dlg.querySelector('#imagePickerDialogRoot');
+                    if (pickerRoot) {
+                        pickerRoot.style.setProperty('background', '#fff', 'important');
+                        pickerRoot.style.setProperty('opacity', '1', 'important');
+                        pickerRoot.style.setProperty('width', '100%', 'important');
+                        pickerRoot.style.setProperty('min-height', '100%', 'important');
+                        pickerRoot.style.setProperty('padding', '0', 'important');
+                        pickerRoot.style.setProperty('box-shadow', 'inset 0 0 0 9999px #fff', 'important');
+
+                        // Bleed through body padding so white reaches edge-to-edge even
+                        // when modal/dialog bodies enforce internal gutters.
+                        const bodyHost = dlg.querySelector('.dialog-body, .modal-body');
+                        if (bodyHost) {
+                            const cs = window.getComputedStyle(bodyHost);
+                            const pt = parseFloat(cs.paddingTop || '0') || 0;
+                            const pr = parseFloat(cs.paddingRight || '0') || 0;
+                            const pb = parseFloat(cs.paddingBottom || '0') || 0;
+                            const pl = parseFloat(cs.paddingLeft || '0') || 0;
+                            pickerRoot.style.setProperty('margin', `${-pt}px ${-pr}px ${-pb}px ${-pl}px`, 'important');
+                            pickerRoot.style.setProperty('width', `calc(100% + ${pl + pr}px)`, 'important');
                         }
                     }
-                });
+
+                    const pickerInner = dlg.querySelector('#imagePickerDialogInner');
+                    if (pickerInner) {
+                        pickerInner.style.setProperty('background', '#fff', 'important');
+                        pickerInner.style.setProperty('opacity', '1', 'important');
+                        pickerInner.style.setProperty('box-shadow', 'inset 0 0 0 9999px #fff', 'important');
+                    }
+
+                    const thumb = dlg.querySelector('#imageThumbContainer');
+                    if (thumb) {
+                        // Disable nested scrolling; let modal/dialog body handle scrolling.
+                        thumb.style.setProperty('height', 'auto', 'important');
+                        thumb.style.setProperty('max-height', 'none', 'important');
+                        thumb.style.setProperty('overflow', 'visible', 'important');
+                        thumb.style.setProperty('background', '#fff', 'important');
+                        thumb.style.setProperty('opacity', '1', 'important');
+                        thumb.style.setProperty('width', '100%', 'important');
+                        thumb.style.setProperty('box-sizing', 'border-box', 'important');
+                        thumb.style.setProperty('box-shadow', 'inset 0 0 0 9999px #fff', 'important');
+                    }
+
+                    if (window.ResizeObserver && !dlg._thumbResizeObserver) {
+                        const ro = new ResizeObserver(() => applyImagePickerDialogLayout());
+                        if (dlg instanceof Element) {
+                            ro.observe(dlg);
+                        }
+                        dlg._thumbResizeObserver = ro;
+                    }
+                };
+
+                // showDialog() does not currently invoke an onOpen callback, so apply
+                // layout fixes immediately after render and once more after paint.
+                applyImagePickerDialogLayout();
+                setTimeout(applyImagePickerDialogLayout, 0);
+                setTimeout(applyImagePickerDialogLayout, 80);
 
             } catch (error) {
                 console.error("Error showing image selection dialog:", error);
