@@ -4865,8 +4865,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }
 
                 meta.innerHTML =
-                    '<strong>' + escapeHtml(relPath) + '</strong> ' +
-                    '<span class="ml-2">(' + escapeHtml(scope) + ')</span>' +
+                    '<strong>' + escapeHtml(relPath) + '</strong>' +
                     (effectiveJurisdiction ? ' <span class="ml-2 badge badge-info" title="Jurisdiction key used for preview legalContent resolution">Resolved jurisdiction: ' + escapeHtml(effectiveJurisdiction) + '</span>' : '') +
                     ' <span class="ml-2">Target line: ' + escapeHtml(String(data.line || line)) + '</span>';
 
@@ -5052,7 +5051,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 };
 
                 let h = '<div class="table-responsive"><table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
-                    '<th>Document</th><th>Scope</th><th class="dep-metric-col">Refs</th><th class="dep-metric-col">Context Entries</th><th>Topics (with lines)</th></tr></thead><tbody>';
+                    '<th>Document</th><th class="dep-metric-col">Refs</th><th class="dep-metric-col">Context Entries</th><th>Topics (with lines)</th></tr></thead><tbody>';
                 for (const d of docs) {
                     const topicLinesHtml = sortByTopic ?
                         (d.topics_summary || []).map(t => {
@@ -5071,7 +5070,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         }).join(', ');
                     h += '<tr>' +
                         '<td>' + escapeHtml(d.path || d.document_id || '') + '</td>' +
-                        '<td>' + escapeHtml(d.scope || '') + '</td>' +
                         '<td class="dep-metric-col">' + escapeHtml(String(d.reference_count || 0)) + '</td>' +
                         '<td class="dep-metric-col">' + escapeHtml(String((d.snippet_refs || 0) + (d.section_refs || 0))) + '</td>' +
                         '<td style="font-size:0.85em">' + topicLinesHtml + '</td>' +
@@ -6285,8 +6283,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const links = (d.lines || []).map(line => _dependencyLineLink(d.scope || '', d.path || '', line, topicKey, 'L' + line, 'edit-content', _ecState.jurisdiction || _previewJurisdiction || '')).join('|');
                 const markers = [];
                 if (((d.snippet_refs || 0) + (d.section_refs || 0)) > 0) markers.push('<span class="badge badge-light border mr-1">Context Entry</span>');
-                const scopeTag = (d.scope || '') === 'system' ? '[S]' : '[A]';
-                return '<span>' + escapeHtml(scopeTag + ' ' + (d.path || d.document_id || '')) +
+                return '<span>' + escapeHtml(d.path || d.document_id || '') +
                     (markers.length ? ' ' + markers.join('') : '') +
                     '@' + (links || escapeHtml((d.lines || []).join('|'))) + '</span>';
             }).join(', ');
@@ -6718,9 +6715,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         tier: ''
                     };
                     const preferredCell = snippet.found ? snippet : section;
-                    const levelClass = _ecJurisdictionLevelClass(level.key);
-                    const title = _ecCellTitle(preferredCell, level);
                     const isExisting = !!(preferredCell && preferredCell.found);
+                    const levelClass = isExisting ? _ecJurisdictionLevelClass(level.key) : 'empty';
+                    const title = _ecCellTitle(preferredCell, level);
                     const label = isExisting ? 'Edit Context Entry' : 'Create Context Entry';
                     const handler = '_ecOpenCell(' + JSON.stringify('snippet') + ',' + JSON.stringify(row.topic_key) + ',' + JSON.stringify(level.key) + ')';
                     h += '<td class="sub-col ec-box-cell' + (idx < selectedLevels.length - 1 ? ' group-end' : '') + '">' +
