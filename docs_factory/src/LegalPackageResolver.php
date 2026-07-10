@@ -5,7 +5,7 @@ namespace HOAKit;
 /**
  * LegalPackageResolver
  *
- * Resolves jurisdiction-specific legal content (snippets and sections) from a
+ * Resolves jurisdiction-specific legal content (Context Entries) from a
  * two-tier package hierarchy:
  *
  *   Tier 1 (author layer)  - docs_factory/authorfiles/{user_ID}/legal_packages/
@@ -15,15 +15,13 @@ namespace HOAKit;
  *   author:us/ca  → author:us/default → author:global/default
  *   → base:us/ca  → base:us/default  → base:global/default → ""
  *
- * Content classes (determined by canonical file suffix, not by folder):
- *   {topic}_insert.md - Canonical unified insert
- *   {topic}_brief.md  - Legacy short inline insert (compatibility alias)
- *   {topic}_full.md   - Legacy longer section block (compatibility alias)
+ * Canonical file style:
+ *   {topic}.md
  *
  * Topic key format: "category/sub_key"
  *   e.g. "open_meeting/notice_requirement", "corp_structure/quasi_government"
  *
- * Snippet/section files may contain HOA Kit template expressions ({variables}, {ifThen(...)}, etc.)
+ * Context Entry files may contain HOA Kit template expressions ({variables}, {ifThen(...)}, etc.)
  * which are evaluated in context at the time the surrounding template is processed.
  *
  * Annual review cadence: January 1 (typical US statute effective date).
@@ -53,34 +51,15 @@ class LegalPackageResolver
     // Public API - called by TemplateExpressionHandler registered functions
     // -------------------------------------------------------------------------
 
-    /**
-     * Resolve legal content using canonical insert/brief/full variants.
-     *
-     * Canonical key style:
-     *   category/topic_key_insert
-     *   category/topic_key_brief
-     *   category/topic_key_full
-     *
-     * Canonical file style:
-     *   category/topic_key_insert.md
-     *   category/topic_key_brief.md
-     *   category/topic_key_full.md
-     *
-     */
+    /** Resolve legal content using canonical base topic keys and .md files. */
     public function content(string $topicKey, string $jKey, string $variant = 'brief', string $fallbackKey = ''): string
     {
-        [$baseTopic, $effectiveVariant] = $this->parseTopicVariant($topicKey, $variant);
-        if ($effectiveVariant === null) {
-            $effectiveVariant = $this->normalizeVariant($variant);
-        }
-        [$content] = $this->resolveVariant($baseTopic, $effectiveVariant, $jKey);
+        $baseTopic = $this->baseTopicKey($topicKey);
+        [$content] = $this->resolveAny($baseTopic, ['.md'], $jKey);
 
         if ($content === null && $fallbackKey !== '') {
-            [$fallbackBaseTopic, $fallbackVariant] = $this->parseTopicVariant($fallbackKey, $effectiveVariant);
-            if ($fallbackVariant === null) {
-                $fallbackVariant = $effectiveVariant;
-            }
-            [$content] = $this->resolveVariant($fallbackBaseTopic, $fallbackVariant, $jKey);
+            $fallbackBaseTopic = $this->baseTopicKey($fallbackKey);
+            [$content] = $this->resolveAny($fallbackBaseTopic, ['.md'], $jKey);
         }
 
         return $content ?? '';
@@ -113,7 +92,7 @@ class LegalPackageResolver
     }
 
     /**
-     * Return true if any tier has either a snippet or section for this topic+jurisdiction.
+    * Return true if any tier has a Context Entry for this topic+jurisdiction.
      *
      * @param string $topicKey  e.g. "open_meeting/executive_session"
      * @param string $jKey      Jurisdiction key e.g. "us/ca"
@@ -121,19 +100,9 @@ class LegalPackageResolver
      */
     public function exists(string $topicKey, string $jKey): bool
     {
-        [$baseTopic, $detectedVariant] = $this->parseTopicVariant($topicKey, 'insert');
-
-        if ($detectedVariant !== null) {
-            [, $path] = $this->resolveVariant($baseTopic, $detectedVariant, $jKey);
-            return $path !== null;
-        }
-
-        [, $insertPath] = $this->resolveVariant($baseTopic, 'insert', $jKey);
-        if ($insertPath !== null) return true;
-        [, $briefPath] = $this->resolveVariant($baseTopic, 'brief', $jKey);
-        if ($briefPath !== null) return true;
-        [, $fullPath] = $this->resolveVariant($baseTopic, 'full', $jKey);
-        return $fullPath !== null;
+        $baseTopic = $this->baseTopicKey($topicKey);
+        [, $path] = $this->resolveAny($baseTopic, ['.md'], $jKey);
+        return $path !== null;
     }
 
     /**
@@ -148,12 +117,12 @@ class LegalPackageResolver
     {
         $fallbacks = $this->fallbackChain($jKey);
         $layers    = [$this->authorLayerBase, $this->systemLayerBase];
-        [$baseTopic, $detectedVariant] = $this->parseTopicVariant($topicKey, 'insert');
+        $baseTopic = $this->baseTopicKey($topicKey);
 
         foreach ($layers as $base) {
             foreach ($fallbacks as $fKey) {
                 $dir = $base . '/jurisdictions/' . $fKey . '/';
-                if ($this->topicExistsAtTier($dir, $baseTopic, $detectedVariant)) {
+                if ($this->topicExistsAtTier($dir, $baseTopic)) {
                     $rulesPath = $dir . 'rules.json';
                     if (file_exists($rulesPath)) {
                         $rules = json_decode(file_get_contents($rulesPath), true) ?? [];
@@ -277,77 +246,24 @@ class LegalPackageResolver
         return [null, null];
     }
 
-    /**
-     * Resolve canonical variant content.
-     */
-    private function resolveVariant(string $baseTopic, string $variant, string $jKey): array
-    {
-        $variant = $this->normalizeVariant($variant);
-        $searchOrder = match ($variant) {
-            'insert' => ['insert', 'brief', 'full'],
-            'full' => ['insert', 'full', 'brief'],
-            default => ['insert', 'brief', 'full'],
-        };
-
-        foreach ($searchOrder as $candidateVariant) {
-            $result = $this->resolveAny($baseTopic . '_' . $candidateVariant, ['.md'], $jKey);
-            if ($result[0] !== null) {
-                return $result;
-            }
-        }
-
-        return [null, null];
-    }
-
-    /**
-     * Parse an optional _brief/_full variant from topic key.
-     * Returns [baseTopicKey, detectedVariantOrNull].
-     */
-    private function parseTopicVariant(string $topicKey, string $defaultVariant = 'brief'): array
+    private function baseTopicKey(string $topicKey): string
     {
         $cleanTopic = $this->sanitizeTopicKey($topicKey);
-        if ($cleanTopic === '') {
-            return ['', $this->normalizeVariant($defaultVariant)];
-        }
+        if ($cleanTopic === '') return '';
 
         $parts = explode('/', $cleanTopic);
         $last = end($parts);
-
         if (preg_match('/^(.*)_(insert|brief|full)$/', (string)$last, $m)) {
-            $parts[count($parts) - 1] = $m[1];
-            return [implode('/', $parts), $this->normalizeVariant($m[2])];
+            $parts[count($parts) - 1] = (string)$m[1];
+            return implode('/', $parts);
         }
 
-        return [$cleanTopic, null];
+        return $cleanTopic;
     }
 
-    private function normalizeVariant(string $variant): string
+    private function topicExistsAtTier(string $dir, string $baseTopic): bool
     {
-        $variant = strtolower(trim($variant));
-        if ($variant === 'insert') return 'insert';
-        if ($variant === 'full') return 'full';
-        return 'brief';
-    }
-
-    private function topicExistsAtTier(string $dir, string $baseTopic, ?string $detectedVariant): bool
-    {
-        if ($detectedVariant !== null) {
-            $variant = $this->normalizeVariant($detectedVariant);
-            $canonicalPath = $dir . $baseTopic . '_' . $variant . '.md';
-            return file_exists($canonicalPath);
-        }
-
-        $paths = [
-            $dir . $baseTopic . '_insert.md',
-            $dir . $baseTopic . '_brief.md',
-            $dir . $baseTopic . '_full.md',
-        ];
-        foreach ($paths as $path) {
-            if (file_exists($path)) {
-                return true;
-            }
-        }
-        return false;
+        return file_exists($dir . $baseTopic . '.md');
     }
 
     /**

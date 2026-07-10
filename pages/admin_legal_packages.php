@@ -313,6 +313,32 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             font-weight: 600;
         }
 
+        /* Keep topic/subtopic keys neutral in Dependencies tables. */
+        #tab-deps code {
+            color: #212529;
+            background: transparent;
+            padding: 0;
+        }
+
+        .dep-link-active {
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            font-weight: 700 !important;
+        }
+
+        .dep-entry-line {
+            display: block;
+            padding: 2px 4px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            margin: 1px 0;
+        }
+
+        .dep-entry-active {
+            background: #fff7d6;
+            border-color: #e6cc7a;
+        }
+
         .lp-cell.dep-level-specific {
             background: <?php echo $color_dark_norm; ?>;
         }
@@ -660,9 +686,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         .lp-ref-preview-pane {
             position: fixed;
             top: 0;
-            right: -52vw;
-            width: 52vw;
-            max-width: 920px;
+            right: -64vw;
+            width: 64vw;
+            max-width: 1180px;
             min-width: 520px;
             height: 100vh;
             background: #fff;
@@ -1685,6 +1711,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         const CURRENT_USER_STATE_ABBR = <?php echo json_encode($current_user_state_abbr); ?>;
         const DEP_PATH_ROOTS = <?php echo json_encode($depPathRoots, JSON_UNESCAPED_SLASHES); ?>;
         let _activeReferencePreview = null;
+        let _activeDependencyLinkKey = '';
         let _previewJurisdiction = '';
 
         async function call(action, params = {}, options = {}) {
@@ -3910,9 +3937,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             document.getElementById('crJurisdiction').value = jKey;
             document.getElementById('crRecordId').value = recordId;
-            // entity.type ('snippet'|'section') is an internal file-mechanics
-            // detail (which legacy _brief.md/_full.md variant was resolved on
-            // disk), not a user-facing distinction under the unified Context
+            // entity.type is an internal file-mechanics
+            // detail, not a user-facing distinction under the unified Context
             // Entry model, so it is intentionally not shown here.
             document.getElementById('crTopicDisplay').textContent =
                 (record.entity && record.entity.topic_key) ? record.entity.topic_key : '';
@@ -4631,6 +4657,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return r + '/' + p;
         }
 
+        function _depRefKey(scope, relPath, line, topicKey) {
+            return btoa(encodeURIComponent([scope || 'author', relPath || '', line || 1, topicKey || ''].join('|'))).replace(/[^a-zA-Z0-9]/g, '_');
+        }
+
+        function _setActiveDependencyLink(depKey) {
+            document.querySelectorAll('.dep-link-active').forEach(el => el.classList.remove('dep-link-active'));
+            document.querySelectorAll('.dep-entry-active').forEach(el => el.classList.remove('dep-entry-active'));
+            const nextKey = String(depKey || '').trim();
+            _activeDependencyLinkKey = nextKey;
+            if (!nextKey) return;
+            document.querySelectorAll('a[data-dep-key="' + nextKey + '"]').forEach(el => el.classList.add('dep-link-active'));
+            document.querySelectorAll('[data-dep-row-key="' + nextKey + '"]').forEach(el => el.classList.add('dep-entry-active'));
+        }
+
         function _dependencyLineLink(scope, relPath, line, topicKey = '', label = '', sourceTab = 'deps', jurisdictionKey = '') {
             if (!relPath || !line) return '';
             const text = label || ('L' + line);
@@ -4640,15 +4680,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const escSourceTab = encodeURIComponent(String(sourceTab || 'deps'));
             const escJurisdiction = encodeURIComponent(String(jurisdictionKey || ''));
             const lineNum = parseInt(line, 10) || 1;
-            const linkId = _depLinkId(scope || 'author', relPath, lineNum, topicKey || '');
+            const depKey = _depRefKey(scope || 'author', relPath, lineNum, topicKey || '');
+            const linkId = _depLinkId(scope || 'author', relPath, lineNum, topicKey || '', sourceTab || 'deps');
+            const escDepKey = encodeURIComponent(depKey);
             const jKey = String(jurisdictionKey || '').toLowerCase().trim();
             const levelClass = (jKey.endsWith('/default') && jKey !== 'global/default') ? 'dep-link-us-default' : (jKey === 'global/default' ? 'dep-link-global-default' : 'dep-link-specific');
-            return '<a id="' + linkId + '" class="' + levelClass + '" href="#" onclick="return openReferencePreviewFromLink(\'' + escScope + '\',\'' + escPath + '\',' + lineNum + ',\'' + escTopic + '\',\'' + escSourceTab + '\',\'' + escJurisdiction + '\');">' + escapeHtml(text) + '</a>';
+            const activeClass = (_activeDependencyLinkKey && _activeDependencyLinkKey === depKey) ? ' dep-link-active' : '';
+            return '<a id="' + linkId + '" data-dep-key="' + depKey + '" class="' + levelClass + activeClass + '" href="#" onclick="return openReferencePreviewFromLink(\'' + escScope + '\',\'' + escPath + '\',' + lineNum + ',\'' + escTopic + '\',\'' + escSourceTab + '\',\'' + escJurisdiction + '\',\'' + escDepKey + '\');">' + escapeHtml(text) + '</a>';
         }
 
         // Generate a stable DOM id for a dependency link so we can return to it.
-        function _depLinkId(scope, relPath, line, topicKey) {
-            return 'deplink_' + btoa(encodeURIComponent([scope, relPath, line, topicKey].join('|'))).replace(/[^a-zA-Z0-9]/g, '_');
+        function _depLinkId(scope, relPath, line, topicKey, sourceTag = '') {
+            const base = _depRefKey(scope, relPath, line, topicKey);
+            const suffix = String(sourceTag || '').replace(/[^a-zA-Z0-9_-]/g, '_');
+            return 'deplink_' + base + (suffix ? '_' + suffix : '');
         }
 
         function closeReferencePreview() {
@@ -4812,12 +4857,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             await _ecOpenCell(kind, topicKey, targetJKey);
         }
 
-        function openReferencePreviewFromLink(scopeEnc, pathEnc, line, topicEnc, sourceTabEnc, jurisdictionEnc = '') {
+        function openReferencePreviewFromLink(scopeEnc, pathEnc, line, topicEnc, sourceTabEnc, jurisdictionEnc = '', depKeyEnc = '') {
             const scope = decodeURIComponent(scopeEnc || 'author');
             const relPath = decodeURIComponent(pathEnc || '');
             const topicKey = decodeURIComponent(topicEnc || '');
             const sourceTab = decodeURIComponent(sourceTabEnc || 'deps');
             const jurisdiction = decodeURIComponent(jurisdictionEnc || '');
+            const depKey = decodeURIComponent(depKeyEnc || '');
+            _setActiveDependencyLink(depKey);
             openReferencePreview(scope, relPath, line, topicKey, sourceTab, jurisdiction);
             return false;
         }
@@ -4980,11 +5027,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 topic_key,
                 source_tab
             } = _activeReferencePreview;
-            const linkId = _depLinkId(scope || 'author', path || '', line || 1, topic_key || '');
+            const linkId = _depLinkId(scope || 'author', path || '', line || 1, topic_key || '', source_tab || 'deps');
+            const depKey = _depRefKey(scope || 'author', path || '', line || 1, topic_key || '');
             const ctx = {
                 returnUrl: '/pages/admin_legal_packages.php',
                 tab: (source_tab === 'edit-content') ? 'edit-content' : 'deps',
                 linkId,
+                depKey,
                 label: (path || '') + ':' + (line || 1),
                 previewContext: {
                     scope: scope || 'author',
@@ -5055,19 +5104,23 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 for (const d of docs) {
                     const topicLinesHtml = sortByTopic ?
                         (d.topics_summary || []).map(t => {
-                            const links = (t.lines || []).map(line => {
+                            return (t.lines || []).map(line => {
                                 const resolvedJ = resolvedJForDocLine(d, t.topic_key || '', line);
-                                return _dependencyLineLink(d.scope || '', d.path || '', line, t.topic_key || '', 'L' + line, 'deps', resolvedJ || _previewJurisdiction || '');
-                            }).join('|');
-                            return '<span><code>' + escapeHtml(t.topic_key || '') + '</code>@' + (links || escapeHtml((t.lines || []).join('|'))) + '</span>';
-                        }).join(', ') :
+                                const depKey = _depRefKey(d.scope || 'author', d.path || '', line, t.topic_key || '');
+                                const link = _dependencyLineLink(d.scope || '', d.path || '', line, t.topic_key || '', 'L' + line, 'deps', resolvedJ || _previewJurisdiction || '');
+                                const activeClass = (_activeDependencyLinkKey && _activeDependencyLinkKey === depKey) ? ' dep-entry-active' : '';
+                                return '<div class="dep-entry-line' + activeClass + '" data-dep-row-key="' + depKey + '"><code>' + escapeHtml(t.topic_key || '') + '</code>@' + (link || escapeHtml('L' + line)) + '</div>';
+                            }).join('');
+                        }).join('') :
                         (d.references || []).map(ref => {
                             const topicKey = ref.topic_key || '';
                             const line = parseInt(ref.line || 0, 10) || 0;
                             const resolvedJ = String(ref.resolved_jurisdiction || '').trim();
                             const link = line ? _dependencyLineLink(d.scope || '', d.path || '', line, topicKey, 'L' + line, 'deps', resolvedJ || _previewJurisdiction || '') : '';
-                            return '<span><code>' + escapeHtml(topicKey) + '</code>@' + (link || escapeHtml('L' + line)) + '</span>';
-                        }).join(', ');
+                            const depKey = _depRefKey(d.scope || 'author', d.path || '', line, topicKey || '');
+                            const activeClass = (_activeDependencyLinkKey && _activeDependencyLinkKey === depKey) ? ' dep-entry-active' : '';
+                            return '<div class="dep-entry-line' + activeClass + '" data-dep-row-key="' + depKey + '"><code>' + escapeHtml(topicKey) + '</code>@' + (link || escapeHtml('L' + line)) + '</div>';
+                        }).join('');
                     h += '<tr>' +
                         '<td>' + escapeHtml(d.path || d.document_id || '') + '</td>' +
                         '<td class="dep-metric-col">' + escapeHtml(String(d.reference_count || 0)) + '</td>' +
@@ -5094,14 +5147,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         lastCategory = category;
                     }
                     const docLinesHtml = (r.documents || []).map(d => {
-                        const links = (d.lines || []).map(line => {
+                        return (d.lines || []).map(line => {
                             const refs = Array.isArray(d?.references) ? d.references : [];
                             const hit = refs.find(ref => String(ref.topic_key || '') === String(r.topic_key || '') && Number(ref.line || 0) === Number(line || 0));
                             const resolvedJ = String(hit?.resolved_jurisdiction || '').trim();
-                            return _dependencyLineLink(d.scope || '', d.path || '', line, r.topic_key || '', 'L' + line, 'deps', resolvedJ || _previewJurisdiction || '');
-                        }).join('|');
-                        return '<span>' + escapeHtml(d.path || d.document_id || '') + '@' + (links || escapeHtml((d.lines || []).join('|'))) + '</span>';
-                    }).join(', ');
+                            const depKey = _depRefKey(d.scope || 'author', d.path || '', line, r.topic_key || '');
+                            const link = _dependencyLineLink(d.scope || '', d.path || '', line, r.topic_key || '', 'L' + line, 'deps', resolvedJ || _previewJurisdiction || '');
+                            const activeClass = (_activeDependencyLinkKey && _activeDependencyLinkKey === depKey) ? ' dep-entry-active' : '';
+                            return '<div class="dep-entry-line' + activeClass + '" data-dep-row-key="' + depKey + '">' + escapeHtml(d.path || d.document_id || '') + '@' + (link || escapeHtml('L' + line)) + '</div>';
+                        }).join('');
+                    }).join('');
                     h += '<tr>' +
                         '<td><code>' + escapeHtml(r.topic_key || '') + '</code></td>' +
                         '<td class="dep-metric-col">' + escapeHtml(String(r.docs_count || 0)) + '</td>' +
@@ -6213,6 +6268,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 btn.type = 'button';
                 btn.className = button.class || 'btn btn-secondary';
                 btn.textContent = button.text || 'OK';
+                if (button.title) btn.title = String(button.title);
+                if (button.ariaLabel) btn.setAttribute('aria-label', String(button.ariaLabel));
                 btn.addEventListener('click', button.onClick);
                 footer.appendChild(btn);
                 if (!defaultBtn && button.default) {
@@ -6283,10 +6340,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const links = (d.lines || []).map(line => _dependencyLineLink(d.scope || '', d.path || '', line, topicKey, 'L' + line, 'edit-content', _ecState.jurisdiction || _previewJurisdiction || '')).join('|');
                 const markers = [];
                 if (((d.snippet_refs || 0) + (d.section_refs || 0)) > 0) markers.push('<span class="badge badge-light border mr-1">Context Entry</span>');
-                return '<span>' + escapeHtml(d.path || d.document_id || '') +
+                return '<div style="margin:1px 0">' + escapeHtml(d.path || d.document_id || '') +
                     (markers.length ? ' ' + markers.join('') : '') +
-                    '@' + (links || escapeHtml((d.lines || []).join('|'))) + '</span>';
-            }).join(', ');
+                    '@' + (links || escapeHtml((d.lines || []).join('|'))) + '</div>';
+            }).join('');
         }
 
         function _ecEscapeHtml(text) {
@@ -6770,25 +6827,38 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             content: other.content,
                         };
                         _ecShowDialog({
-                            title: 'Create ' + label + ' (or Transfer)?',
-                            bodyHtml: '<p>This topic already has a <strong>' + escapeHtml(otherLabel) + '</strong> Insert in the <strong>' + escapeHtml(layer) + '</strong> layer.</p>' +
-                                '<p>You can create a new <strong>' + escapeHtml(label) + '</strong> Insert while keeping the existing <strong>' + escapeHtml(otherLabel) + '</strong> Insert.</p>' +
-                                '<p>Or choose <em>Transfer</em> to convert the existing <strong>' + escapeHtml(otherLabel) + '</strong> into <strong>' + escapeHtml(label) + '</strong> and delete the original.</p>' +
+                            title: 'Context Entry Already Exists in This Layer',
+                            bodyHtml: '<p>A <strong>' + escapeHtml(label) + '</strong> already exists for this topic in the <strong>' + escapeHtml(layer) + '</strong> layer, but in a legacy storage slot.</p>' +
+                                '<p class="mb-2">Choose one option:</p>' +
+                                '<ul style="margin-bottom:10px; padding-left:22px;">' +
+                                '<li><strong>Edit Existing Context Entry</strong> (recommended): open the existing entry and edit it directly.</li>' +
+                                '<li><strong>Create Additional Context Entry</strong>: create a second entry in the current slot while keeping the legacy one.</li>' +
+                                '<li><strong>Transfer and Delete Legacy</strong>: copy legacy content into the current slot and remove the legacy slot.</li>' +
+                                '</ul>' +
                                 '<p class="text-muted mb-0">Topic: <strong>' + escapeHtml(topicKey) + '</strong></p>',
                             buttons: [{
                                     text: 'Cancel',
                                     class: 'btn btn-secondary',
+                                    title: 'Close this dialog without making changes.',
                                     onClick: _ecCloseDialog,
                                 },
                                 {
-                                    text: 'Create Additional ' + label,
+                                    text: 'Edit Existing Context Entry',
                                     class: 'btn btn-primary',
-                                    onClick: _ecBeginCellEdit,
+                                    title: 'Open the existing Context Entry in this layer for direct editing (recommended).',
+                                    onClick: _ecBeginCellEditExisting,
                                     default: true,
                                 },
                                 {
-                                    text: 'Transfer and Delete',
+                                    text: 'Create Additional Context Entry',
+                                    class: 'btn btn-outline-primary',
+                                    title: 'Create another Context Entry in the current slot while keeping the legacy one.',
+                                    onClick: _ecBeginCellEdit,
+                                },
+                                {
+                                    text: 'Transfer and Delete Legacy',
                                     class: 'btn btn-warning',
+                                    title: 'Move legacy content into the current slot and delete the old legacy slot.',
                                     onClick: _ecBeginCellTransfer,
                                 },
                             ]
@@ -6891,6 +6961,21 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 layer: pending.layer,
                 content: '',
                 isNew: true,
+            });
+        }
+
+        function _ecBeginCellEditExisting() {
+            const pending = _ecState.pendingTransfer ? Object.assign({}, _ecState.pendingTransfer) : null;
+            _ecState.suppressReturnOnClose = true;
+            _ecCloseDialog();
+            if (!pending) return;
+            _ecLaunchEditor({
+                kind: pending.sourceKind,
+                topicKey: pending.topicKey,
+                jurisdiction: pending.jurisdiction,
+                layer: pending.layer,
+                content: pending.content || '',
+                isNew: false,
             });
         }
 
@@ -7212,10 +7297,24 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 // After the tab is shown and dependency data is loaded, scroll to and
                 // highlight the originating link.
                 const linkId = ctx.linkId || '';
+                const depKey = ctx.depKey || '';
+
+                function _findReturnLinkEl() {
+                    if (linkId) {
+                        const byId = document.getElementById(linkId);
+                        if (byId) return byId;
+                    }
+                    if (depKey) {
+                        const byKey = document.querySelector('a[data-dep-key="' + String(depKey).replace(/"/g, '\\"') + '"]');
+                        if (byKey) return byKey;
+                    }
+                    return null;
+                }
 
                 function scrollToLink() {
-                    const el = document.getElementById(linkId);
+                    const el = _findReturnLinkEl();
                     if (!el) return;
+                    _setActiveDependencyLink(depKey || (el.getAttribute('data-dep-key') || ''));
                     el.scrollIntoView({
                         behavior: 'smooth',
                         block: 'center'
@@ -7257,7 +7356,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     return true;
                 }
 
-                if (!linkId && ctx.tab !== 'edit-content') return;
+                if (!linkId && !depKey && ctx.tab !== 'edit-content') return;
 
                 // Deps data may still be loading; poll briefly until the link appears.
                 let attempts = 0;
@@ -7265,10 +7364,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     attempts++;
                     const editorRestored = restoreEditContentEditor();
                     const previewRestored = restoreReferencePreview();
-                    if (linkId && document.getElementById(linkId)) {
+                    if (_findReturnLinkEl()) {
                         clearInterval(poll);
                         scrollToLink();
-                    } else if ((editorRestored || previewRestored) && !linkId) {
+                    } else if ((editorRestored || previewRestored) && !linkId && !depKey) {
                         clearInterval(poll);
                     } else if (attempts > 40) {
                         clearInterval(poll);

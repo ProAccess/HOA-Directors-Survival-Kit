@@ -10,7 +10,7 @@
  *
  * Supported actions (POST JSON body: { "action": "...", ... }):
  *   listContent       – inventory of all topic keys for a jurisdiction
- *   getFile           – read a snippet/section file
+ *   getFile           – read a Context Entry file
  *   saveFile          – write to author layer (or system base if permitted)
  *   deleteFile        – delete from author layer (or system base)
  *   getRulesJson      – read rules.json for a jurisdiction
@@ -27,7 +27,7 @@
  *
  *   --- Admin dashboard (Phase 1) ---
  *   getReviewStatus         – per-jurisdiction last_verified / next_review_due summary
- *   getCoverageMatrix       – topic_key × jurisdiction matrix of snippet/section presence
+ *   getCoverageMatrix       – topic_key × jurisdiction matrix of Context Entry presence (legacy matrix payload)
  *   markSourceVerified      – stamp one source's last_verified date
  *   markJurisdictionVerified – stamp top-level last_verified, bump version
  *   recordAttorneyReview    – append attorney-review event to audit log
@@ -147,7 +147,7 @@ function authorBaseForUid(int $uid): string
 }
 
 /**
- * Resolve a relative topic path (e.g. "jurisdictions/us/ca/fiduciary/standard_of_care_brief.md")
+ * Resolve a relative topic path (e.g. "jurisdictions/us/ca/fiduciary/standard_of_care.md")
  * against a layer base and verify it stays within that base.
  */
 function safePath(string $base, string $relative): string|false
@@ -831,20 +831,20 @@ function buildContentInventory(string $jKey, string $variant, bool $includeFallb
         ];
     }
 
+    // Variant retained for API compatibility; storage is canonical base .md.
     $variant = $variant === 'section' ? 'full' : 'brief';
     $inventory = [];
     foreach ($categories as $cat => $catData) {
         $keys = array_keys($catData['topic_keys'] ?? []);
         foreach ($keys as $sub) {
             $topicKey = $cat . '/' . $sub;
-            $canonicalFilename = $sub . '_' . $variant . '.md';
             $found    = null;
             $tier     = null;
             foreach ($chain as $tierLabel => $dir) {
                 if (!$dir) continue;
-                $canonicalCandidate = $dir . '/' . $cat . '/' . $canonicalFilename;
-                if (file_exists($canonicalCandidate)) {
-                    $found = $canonicalCandidate;
+                $baseCandidate = $dir . '/' . $cat . '/' . $sub . '.md';
+                if (file_exists($baseCandidate)) {
+                    $found = $baseCandidate;
                     $tier  = $tierLabel;
                     break;
                 }
@@ -857,28 +857,15 @@ function buildContentInventory(string $jKey, string $variant, bool $includeFallb
                 'found'       => $found !== null,
                 'tier'        => $tier,          // e.g. "author:us/ca" or "system:global/default"
                 'full_path'   => $found,         // absolute path on server (not sent to client)
-                'has_author'  => file_exists($aBase . '/' . $jKey . '/' . $cat . '/' . $canonicalFilename),
+                'has_author'  => file_exists($aBase . '/' . $jKey . '/' . $cat . '/' . $sub . '.md'),
             ];
         }
     }
     return $inventory;
 }
 
-function legalVariantFromType(string $type): string
-{
-    return $type === 'section' ? 'full' : 'brief';
-}
-
 /**
- * Build exactly one canonical entry per topic key for a jurisdiction, resolving
- * legacy _brief.md/_full.md file variants down to a single winning file.
- *
- * This replaces the older pattern of merging separate 'snippet' and 'section'
- * inventories (which surfaced two review records for the same topic key when
- * both variants existed anywhere in the fallback chain). Under the unified
- * Context Entry model there is one entry per topic key per jurisdiction level;
- * at most one legacy variant is kept as the resolved file, preferring the
- * fuller ("_full") variant when both exist at the same tier.
+ * Build exactly one canonical Context Entry per topic key for a jurisdiction.
  */
 function buildUnifiedCanonicalInventory(string $jKey, bool $includeFallback = true): array
 {
@@ -911,24 +898,13 @@ function buildUnifiedCanonicalInventory(string $jKey, bool $includeFallback = tr
             $topicKey = $cat . '/' . $sub;
             $found  = null;
             $tier   = null;
-            $type   = null;
 
             foreach ($chain as $tierLabel => $dir) {
                 if (!$dir) continue;
-                $fullCandidate  = $dir . '/' . $cat . '/' . $sub . '_full.md';
-                $briefCandidate = $dir . '/' . $cat . '/' . $sub . '_brief.md';
-
-                // Prefer the fuller variant when both exist at the same tier.
-                if (file_exists($fullCandidate)) {
-                    $found = $fullCandidate;
+                $baseCandidate = $dir . '/' . $cat . '/' . $sub . '.md';
+                if (file_exists($baseCandidate)) {
+                    $found = $baseCandidate;
                     $tier  = $tierLabel;
-                    $type  = 'section';
-                    break;
-                }
-                if (file_exists($briefCandidate)) {
-                    $found = $briefCandidate;
-                    $tier  = $tierLabel;
-                    $type  = 'snippet';
                     break;
                 }
             }
@@ -941,9 +917,8 @@ function buildUnifiedCanonicalInventory(string $jKey, bool $includeFallback = tr
                 'found'       => $found !== null,
                 'tier'        => $tier,
                 'full_path'   => $found,
-                'type'        => $type,
-                'has_author'  => file_exists($aBase . '/' . $jKey . '/' . $cat . '/' . $sub . '_full.md')
-                    || file_exists($aBase . '/' . $jKey . '/' . $cat . '/' . $sub . '_brief.md'),
+                'type'        => $found !== null ? 'context_entry' : null,
+                'has_author'  => file_exists($aBase . '/' . $jKey . '/' . $cat . '/' . $sub . '.md'),
             ];
         }
     }
@@ -952,7 +927,9 @@ function buildUnifiedCanonicalInventory(string $jKey, bool $includeFallback = tr
 
 function legalCanonicalFilename(string $sub, string $type): string
 {
-    return $sub . '_' . legalVariantFromType($type) . '.md';
+    // Canonical current model: single Context Entry file per topic key.
+    // Keep type parameter for API compatibility only.
+    return $sub . '.md';
 }
 
 function resolveLegalFilePath(string $base, string $jKey, string $topicKey, string $type): array
@@ -994,7 +971,7 @@ function dependencyTemplateRoots(): array
     return $roots;
 }
 
-/** Parse insert/insertBrief/insertFull/legalContent references from a markdown-like file. */
+/** Parse legal content references from a markdown-like file (canonical + compatibility syntax). */
 function parseLegalReferences(string $content): array
 {
     $refs = [];
@@ -1045,7 +1022,7 @@ function parseLegalReferences(string $content): array
     return $refs;
 }
 
-/** Parse insert/insertBrief/insertFull/legalContent references from a single line of template text. */
+/** Parse legal content references from a single line of template text (canonical + compatibility syntax). */
 function parseLegalReferencesFromLine(string $line, string $topicKeyFilter = ''): array
 {
     $refs = [];
@@ -1205,8 +1182,6 @@ function buildDependencyIndex(string $jurisdiction = ''): array
 
         $suffixes = [
             ['topic' => $cleanTopic, 'suffix' => '.md'],
-            ['topic' => $cleanTopic . '_full', 'suffix' => '.md'],
-            ['topic' => $cleanTopic . '_brief', 'suffix' => '.md'],
         ];
 
         $layers = [];
@@ -2522,8 +2497,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
     }
 
     // Unified Context Entry model: exactly one record per topic key per
-    // jurisdiction, resolving legacy _brief.md/_full.md variants to a single
-    // winning file instead of surfacing both as separate review records.
+    // jurisdiction.
     $inv = buildUnifiedCanonicalInventory($jKey);
 
     $sourcesConsulted = normalizeSourcesForCheck($rules);
@@ -2592,7 +2566,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         }
 
         $fullPath = (string)$item['full_path'];
-        $type = (string)($item['type'] ?? (str_ends_with($fullPath, '_full.md') ? 'section' : 'snippet'));
+        $type = 'context_entry';
         $recordKey = buildCheckRecordKey($item, $type, $sourceIndex);
         if (isset($processed[$recordKey])) {
             continue;
@@ -3694,17 +3668,15 @@ switch ($action) {
             $diskKeys = [];
             foreach ([$sBase, $aBase] as $base) {
                 if (!is_dir($base)) continue;
-                $candidates = array_merge(
-                    glob($base . '/*/*/*_brief.md') ?: [],
-                    glob($base . '/*/*/*_full.md') ?: []
-                );
+                $candidates = glob($base . '/*/*/*.md') ?: [];
                 foreach ($candidates as $file) {
                     $rel   = str_replace($base . '/', '', $file);
-                    // rel = jurisdiction/cat/sub_brief.md or country/region/cat/sub_full.md
+                    if (str_ends_with($rel, '/rules.json')) continue;
+                    // rel = jurisdiction/cat/sub.md or country/region/cat/sub.md
                     $parts = explode('/', $rel);
                     if (count($parts) >= 4) {
                         $cat = $parts[count($parts) - 2];
-                        $sub = preg_replace('/_(brief|full)\.md$/', '', $parts[count($parts) - 1]);
+                        $sub = preg_replace('/\.md$/', '', $parts[count($parts) - 1]);
                         $k   = $cat . '/' . $sub;
                         if (!in_array($k, $diskKeys)) $diskKeys[] = $k;
                     }
@@ -3771,10 +3743,7 @@ switch ($action) {
             if ($seedFrom) {
                 $sBase = systemBase() . '/jurisdictions/' . $seedFrom;
                 if (is_dir($sBase)) {
-                    $seedFiles = array_merge(
-                        glob($sBase . '/*/*_brief.md') ?: [],
-                        glob($sBase . '/*/*_full.md') ?: []
-                    );
+                    $seedFiles = glob($sBase . '/*/*.md') ?: [];
                     foreach ($seedFiles as $src) {
                         $rel = str_replace($sBase . '/', '', $src);
                         $dst = $dir . '/' . $rel;
@@ -4184,7 +4153,7 @@ switch ($action) {
 
     case 'getCoverageMatrix': {
             requireLegalMaint();
-            // Build a topic_key × jurisdiction matrix showing where each cell is found.
+            // Build a topic_key × jurisdiction matrix showing Context Entry presence.
             $manifest   = loadManifest();
             $categories = $manifest['topic_categories'] ?? [];
             $topicKeys  = [];
