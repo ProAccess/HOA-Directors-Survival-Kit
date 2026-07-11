@@ -1,6 +1,6 @@
 ---
-titlepage: false
-# titlepage-background disabled when cover_enabled is true
+titlepage: 'no'
+titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
 titlepage-rule-height: '3'
 toc: true
@@ -81,8 +81,8 @@ header-includes:
 editor_options:
   markdown:
     wrap: 90
-title: HOA Directors Survival Kit - Authors Guide
-subtitle: Authors Guide
+title: 'Redwood Acres Directors Handbook'
+subtitle: An orientation and guide for operating Redwood Acres
 author: George Markle
 author_id: '1'
 date: Rev. May 1, 2026
@@ -102,7 +102,7 @@ cover:
   output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-2.svg
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-2.png
   output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-2.jpg
-description: ''
+description: As a new director, where do you start? The Directors' Handbook explores key concepts as well as practical &ldquo;how to&rdquo; information in a well-organized orientation. Existing material can easily be integrated to provide a customized reference for future directors. This will become key document infrastructure, that you can edit and augment as your compendium of invaluable <em>institutional knowledge essential for a successful business.</em>
 author_prefix: ''
 author_suffix: ''
 author_position: Author
@@ -123,7 +123,7 @@ accent_palette:
   accent-light: '#99e673'
   accent-lighter: '#d2f2c2'
   accent-lightest: '#eeffe6'
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-example-2.svg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
 cover_enabled: true
 byline: George Markle, Author, HOA Directors Survival Kit
 special_author_overrides:
@@ -146,6 +146,17 @@ index:
 ---
 
 # HOA Directors Survival Kit — Author's Guide
+
+Although Redwood Acres is a nonprofit mutual benefit *corporation*, it is important to understand that the Legislature intended associations like ours to operate much like a *mini-government*. California courts have described community associations as *quasi-governmental* entities — small, democratic bodies that perform many of the functions of a municipal government, complete with expectations of transparency and respect for members' free-speech rights.
+
+This makes us very different from most *businesses*. The Legislature reinforced that difference through both the Corporations Code and the Davis-Stirling Common Interest Development Act (California Civil Code §4000 and following), which together govern how associations like ours must operate.
+
+Here's a practical example. Many businesses tightly control information to protect the company's *image* with shareholders and the public. For a homeowners association, that kind of secrecy can cross a legal line. A board that imposes such restrictions may improperly limit members' rights to speak freely on community issues and may run afoul of the openness and transparency requirements built into the Davis-Stirling Act.
+
+The same goes for how the board makes decisions. If directors decide matters by email, or otherwise deliberate on association business outside a properly noticed meeting, that can violate the Open Meeting Act — a requirement that ordinary businesses simply don't face. When in doubt, bring the discussion into a noticed meeting where members can observe; it protects both the board and the community.
+California Civil Code §4935 allows the board to adjourn to, or meet solely in, executive session for limited subjects, including litigation, formation of contracts with third parties, member discipline, personnel matters, and certain member assessment-payment matters.
+
+When required by statute, the board must use executive session for those subjects. Matters discussed in executive session must be generally noted in the minutes of the next meeting that is open to the membership.
 
 # Directors' Survival Kit App User Guide
 
@@ -1316,33 +1327,24 @@ flowchart TD
         A1[Federal law]
         A2[State statutes]
         A3[County and city ordinances]
-        A4[Recorded HOA governing docs
-CC&Rs and Bylaws]
+        A4[Recorded HOA governing docs\nCC&Rs and Bylaws]
         A5[Board-adopted rules and standards]
         A6[Handbooks, policies, procedures]
         A1 --> A2 --> A3 --> A4 --> A5 --> A6
     end
 
     subgraph B[Author and System Stack - Draft to Delivery]
-        B1[authorfiles
-Author working templates]
-        B2[Test Publish
-Author mode validation and conversion]
-        B3[publications/authors
-Published template catalog source]
-        B4[userfiles
-User-instantiated copies and edits]
-        B5[Final output
-DOCX, PDF, HTML exports]
+        B1[authorfiles\nAuthor working templates]
+        B2[Test Publish\nAuthor mode validation and conversion]
+        B3[publications/authors\nPublished template catalog source]
+        B4[userfiles\nUser-instantiated copies and edits]
+        B5[Final output\nDOCX, PDF, HTML exports]
         B1 --> B2 --> B3 --> B4 --> B5
     end
 
-    B2 -.uses.-> C1[profiler_form.php
-main entry point]
-    B2 -.uses.-> C2[publish.php
-publish UI and properties]
-    B2 -.calls.-> C3[convert_md.php
-R and Pandoc conversion]
+    B2 -.uses.-> C1[profiler_form.php\nmain entry point]
+    B2 -.uses.-> C2[publish.php\npublish UI and properties]
+    B2 -.calls.-> C3[convert_md.php\nR and Pandoc conversion]
 ```
 
 ## Object Notes

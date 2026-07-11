@@ -1227,8 +1227,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         </label>
                         <label class="mb-0 d-flex align-items-center" for="ecDisplayTemplateEntries" style="gap:8px;cursor:pointer">
                             <input type="radio" name="ecDisplayMode" id="ecDisplayTemplateEntries" value="template">
-                            <span id="ecDisplayTemplateEntriesLabel">Entries in Template 'current template'</span>
+                            <span id="ecDisplayTemplateEntriesLabel">All Entries in Template</span>
                         </label>
+                        <div class="mt-1">
+                            <label for="ecTemplateSelect" class="mb-1" style="font-size:0.85em;color:#495057"><strong>Template:</strong></label>
+                            <select id="ecTemplateSelect" class="form-control form-control-sm">
+                                <option value="">Auto (inferred from current context)</option>
+                            </select>
+                        </div>
                     </div>
 
                     <div class="border rounded p-2" style="background:#f8f9fb; min-width:220px; flex:1">
@@ -4533,6 +4539,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         document.getElementById('ecTopicFilter').addEventListener('input', _renderEcGrid);
         document.getElementById('ecDisplayAllEntries').addEventListener('change', _renderEcGrid);
         document.getElementById('ecDisplayTemplateEntries').addEventListener('change', _renderEcGrid);
+        document.getElementById('ecTemplateSelect').addEventListener('change', () => {
+            const hasManual = !!_ecManualTemplatePath();
+            if (hasManual) {
+                const rb = document.getElementById('ecDisplayTemplateEntries');
+                if (rb) rb.checked = true;
+            }
+            _renderEcGrid();
+        });
         document.getElementById('ecSortByTopic').addEventListener('change', _renderEcGrid);
         document.getElementById('ecSortInTemplateOrder').addEventListener('change', _renderEcGrid);
         document.getElementById('ecLevelSpecific').addEventListener('change', _renderEcGrid);
@@ -5279,9 +5293,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const selectedRefForControls = _activeReferencePreview.selected_ref || null;
                 const topicKeyForControls = String((selectedRefForControls && selectedRefForControls.topic_key) || _activeReferencePreview.topic_key || '').trim();
                 const levelDefs = _previewLevelDefs(_activeReferencePreview.base_jurisdiction || effectiveJurisdiction || _previewJurisdiction || _ecState.jurisdiction || '');
-                let topicSequence = (String(sourceTab || 'deps') === 'edit-content') ?
+                const isEditContentSource = String(sourceTab || 'deps') === 'edit-content';
+                let topicSequence = isEditContentSource ?
                     _previewTopicSequenceForEditContent(relPath) :
                     _previewTopicSequenceForTemplate(relPath);
+                if (isEditContentSource && topicSequence.length < 2) {
+                    // If Edit By Topic view context cannot provide a usable
+                    // sequence, fall back to template-wide dependency order.
+                    topicSequence = _previewTopicSequenceForTemplate(relPath);
+                }
                 if (!topicSequence.length) {
                     topicSequence = _previewTopicSequenceFromLines(data.lines || []);
                 }
@@ -6737,7 +6757,51 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 .trim();
         }
 
-        function _ecCurrentTemplatePath() {
+        function _ecManualTemplatePath() {
+            const sel = document.getElementById('ecTemplateSelect');
+            if (!sel) return '';
+            return _ecNormalizeTemplatePath(sel.value || '');
+        }
+
+        function _ecAvailableTemplatePaths() {
+            const set = new Set();
+
+            if (_depsData && Array.isArray(_depsData.docs)) {
+                for (const doc of _depsData.docs) {
+                    const path = _ecNormalizeTemplatePath(doc?.path || doc?.document_id || '');
+                    if (path) set.add(path);
+                }
+            }
+
+            if (_ecState.depByTopic && typeof _ecState.depByTopic.values === 'function') {
+                for (const res of _ecState.depByTopic.values()) {
+                    const docs = Array.isArray(res?.documents) ? res.documents : [];
+                    for (const doc of docs) {
+                        const path = _ecNormalizeTemplatePath(doc?.path || doc?.document_id || '');
+                        if (path) set.add(path);
+                    }
+                }
+            }
+
+            return Array.from(set).sort((a, b) => a.localeCompare(b));
+        }
+
+        function _ecPopulateTemplateSelect() {
+            const sel = document.getElementById('ecTemplateSelect');
+            if (!sel) return;
+
+            const current = _ecNormalizeTemplatePath(sel.value || '');
+            const options = _ecAvailableTemplatePaths();
+
+            sel.innerHTML = '<option value="">Auto (inferred from current context)</option>' +
+                options.map(path => '<option value="' + escapeHtml(path) + '">' + escapeHtml(path) + '</option>').join('');
+
+            if (current && options.includes(current)) {
+                sel.value = current;
+            }
+        }
+
+        function _ecInferredTemplatePath() {
             // Primary source: first document currently shown in
             // Edit By Dependencies table 1 (Document -> Resources).
             try {
@@ -6772,6 +6836,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             const normalized = candidates.map(_ecNormalizeTemplatePath).filter(Boolean);
             return normalized[0] || '';
+        }
+
+        function _ecCurrentTemplatePath() {
+            const manual = _ecManualTemplatePath();
+            if (manual) return manual;
+            return _ecInferredTemplatePath();
         }
 
         function _ecCurrentTemplateLabel() {
@@ -6823,12 +6893,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const label = document.getElementById('ecDisplayTemplateEntriesLabel');
             if (!label) return;
             const templatePath = _ecCurrentTemplatePath();
-            label.textContent = "Entries in Template '" + _ecCurrentTemplateLabel() + "'";
+            const manualPath = _ecManualTemplatePath();
+            label.textContent = 'All Entries in Template';
 
             const status = document.getElementById('ecTemplateContextStatus');
             if (status) {
                 if (templatePath) {
-                    status.textContent = 'Template context: ' + templatePath;
+                    status.textContent = 'Template context: ' + templatePath + (manualPath ? ' (manual)' : ' (auto)');
                     status.className = 'text-muted mt-1';
                 } else {
                     status.textContent = 'No current template context detected. Template-only display/sort uses the editor return path when available.';
@@ -7784,6 +7855,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     }
                 }
                 _ecState.depByTopic = new Map(((_depsData && _depsData.resources) ? _depsData.resources : []).map(r => [r.topic_key, r]));
+                _ecPopulateTemplateSelect();
 
                 const categorySel = document.getElementById('ecCategoryFilter');
                 const currentCategory = (categorySel.value || '').trim();
