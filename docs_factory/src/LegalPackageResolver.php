@@ -92,7 +92,7 @@ class LegalPackageResolver
     }
 
     /**
-    * Return true if any tier has a Context Entry for this topic+jurisdiction.
+     * Return true if any tier has a Context Entry for this topic+jurisdiction.
      *
      * @param string $topicKey  e.g. "open_meeting/executive_session"
      * @param string $jKey      Jurisdiction key e.g. "us/ca"

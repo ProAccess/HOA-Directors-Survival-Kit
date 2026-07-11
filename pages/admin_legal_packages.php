@@ -805,6 +805,86 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             color: #23313d;
         }
 
+        .lp-ref-level-switch {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0;
+            margin: 8px 14px 10px 86px;
+            border: 1px solid #cfd8e3;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .lp-ref-level-card {
+            background: #eef4fb;
+            border-right: 1px solid #d8e1ea;
+            padding: 6px 8px 8px 8px;
+            text-align: center;
+        }
+
+        .lp-ref-level-card:last-child {
+            border-right: none;
+        }
+
+        .lp-ref-level-card.local {
+            background: #2f5fa5;
+            color: #fff;
+        }
+
+        .lp-ref-level-card.us-default {
+            background: #4a80d8;
+            color: #fff;
+        }
+
+        .lp-ref-level-card.global-default {
+            background: #7fb2f0;
+            color: #fff;
+        }
+
+        .lp-ref-level-card .title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+        }
+
+        .lp-ref-level-card .actions {
+            display: flex;
+            gap: 0;
+            justify-content: center;
+        }
+
+        .lp-ref-level-btn {
+            border: 1px solid #343a40;
+            background: #fff;
+            color: #111;
+            padding: 2px 10px;
+            font-size: 0.84rem;
+            line-height: 1.2;
+            min-width: 68px;
+        }
+
+        .lp-ref-level-btn:first-child {
+            border-top-left-radius: 12px;
+            border-bottom-left-radius: 12px;
+        }
+
+        .lp-ref-level-btn:last-child {
+            border-top-right-radius: 12px;
+            border-bottom-right-radius: 12px;
+            border-left: none;
+        }
+
+        .lp-ref-level-btn.active {
+            box-shadow: inset 0 0 0 2px rgba(23, 99, 212, 0.22);
+            font-weight: 700;
+        }
+
+        .lp-ref-level-btn.disabled,
+        .lp-ref-level-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
         .lp-ref-preview-footer {
             border-top: 1px solid #e8ecef;
             background: #f8fafb;
@@ -1102,9 +1182,34 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     </div>
                 </div>
 
-                <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
-                    <div class="d-flex flex-column" style="gap:6px">
+                <div class="d-flex flex-wrap align-items-stretch mb-3" style="gap:12px">
+                    <div class="border rounded p-2" style="background:#f8f9fb; min-width:240px; flex:1">
+                        <div><strong>Display:</strong></div>
+                        <label class="mb-0 d-flex align-items-center" for="ecDisplayAllEntries" style="gap:8px;cursor:pointer">
+                            <input type="radio" name="ecDisplayMode" id="ecDisplayAllEntries" value="all" checked>
+                            <span>All Entries</span>
+                        </label>
+                        <label class="mb-0 d-flex align-items-center" for="ecDisplayTemplateEntries" style="gap:8px;cursor:pointer">
+                            <input type="radio" name="ecDisplayMode" id="ecDisplayTemplateEntries" value="template">
+                            <span id="ecDisplayTemplateEntriesLabel">Entries in Template 'current template'</span>
+                        </label>
+                    </div>
+
+                    <div class="border rounded p-2" style="background:#f8f9fb; min-width:220px; flex:1">
+                        <div><strong>Sort:</strong></div>
+                        <label class="mb-0 d-flex align-items-center" for="ecSortByTopic" style="gap:8px;cursor:pointer">
+                            <input type="radio" name="ecSortMode" id="ecSortByTopic" value="topic" checked>
+                            <span>By Topic</span>
+                        </label>
+                        <label class="mb-0 d-flex align-items-center" for="ecSortInTemplateOrder" style="gap:8px;cursor:pointer">
+                            <input type="radio" name="ecSortMode" id="ecSortInTemplateOrder" value="template">
+                            <span>In Template Order</span>
+                        </label>
+                    </div>
+
+                    <div class="border rounded p-2" style="background:#f8f9fb; min-width:240px; flex:1">
                         <div><strong>Display Jurisdiction Levels:</strong></div>
+                        <div class="text-muted" style="font-weight:600;">Legend:</div>
                         <label class="mb-0" for="ecLevelSpecific">
                             <input type="checkbox" id="ecLevelSpecific" checked>
                             <span id="ecLevelSpecificLabel">Local jurisdiction</span>
@@ -1117,6 +1222,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             <input type="checkbox" id="ecLevelGlobalDefault" checked>
                             <span>Global default</span>
                         </label>
+                        <div id="ecTemplateContextStatus" class="text-muted mt-1" style="font-size:0.82em"></div>
                     </div>
                 </div>
 
@@ -1146,6 +1252,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <div id="ecSummary" class="d-flex flex-wrap mb-2" style="gap:10px"></div>
 
                 <div class="text-muted lp-legend mb-2">
+                    <span style="font-weight:600; color:#495057; margin-right:4px;">Legend:</span>
                     <span class="lp-legend-item"><span class="lp-cell level-local"></span><span>local jurisdiction</span></span>
                     <span class="lp-legend-item"><span class="lp-cell level-us-default"></span><span>nation/default fallback</span></span>
                     <span class="lp-legend-item"><span class="lp-cell level-global-default"></span><span>global/default fallback</span></span>
@@ -1713,6 +1820,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         let _activeReferencePreview = null;
         let _activeDependencyLinkKey = '';
         let _previewJurisdiction = '';
+        const _previewLevelExistsCache = new Map();
 
         async function call(action, params = {}, options = {}) {
             const body = Object.assign({
@@ -4387,6 +4495,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         });
         document.getElementById('ecCategoryFilter').addEventListener('change', _renderEcGrid);
         document.getElementById('ecTopicFilter').addEventListener('input', _renderEcGrid);
+        document.getElementById('ecDisplayAllEntries').addEventListener('change', _renderEcGrid);
+        document.getElementById('ecDisplayTemplateEntries').addEventListener('change', _renderEcGrid);
+        document.getElementById('ecSortByTopic').addEventListener('change', _renderEcGrid);
+        document.getElementById('ecSortInTemplateOrder').addEventListener('change', _renderEcGrid);
         document.getElementById('ecLevelSpecific').addEventListener('change', _renderEcGrid);
         document.getElementById('ecLevelUsDefault').addEventListener('change', _renderEcGrid);
         document.getElementById('ecLevelGlobalDefault').addEventListener('change', _renderEcGrid);
@@ -4696,6 +4808,113 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return 'deplink_' + base + (suffix ? '_' + suffix : '');
         }
 
+        function _previewLevelDefs(baseJKey) {
+            const keyText = String(baseJKey || _ecState.jurisdiction || _previewJurisdiction || '').trim().toLowerCase();
+            const parts = keyText.split('/');
+            const country = parts[0] || 'us';
+            const region = parts[1] || 'default';
+            return [{
+                    id: 'local',
+                    key: keyText || 'global/default',
+                    title: 'Local',
+                    cardClass: 'local',
+                },
+                {
+                    id: 'us_default',
+                    key: (region === 'default' ? keyText : (country + '/default')) || 'us/default',
+                    title: 'Nation',
+                    cardClass: 'us-default',
+                },
+                {
+                    id: 'global_default',
+                    key: 'global/default',
+                    title: 'Global',
+                    cardClass: 'global-default',
+                },
+            ].filter(item => !!item.key);
+        }
+
+        async function _previewLevelExists(topicKey, levelKey) {
+            const cacheKey = `${levelKey}|${topicKey}`;
+            if (_previewLevelExistsCache.has(cacheKey)) {
+                return _previewLevelExistsCache.get(cacheKey);
+            }
+
+            try {
+                const result = await call('listContent', {
+                    jurisdiction: levelKey,
+                    type: 'snippet',
+                    exact: 1,
+                });
+                const exists = Array.isArray(result?.items) && result.items.some(item => String(item.topic_key || '') === String(topicKey || '') && !!item.found);
+                _previewLevelExistsCache.set(cacheKey, exists);
+                return exists;
+            } catch (e) {
+                _previewLevelExistsCache.set(cacheKey, false);
+                return false;
+            }
+        }
+
+        async function showReferencePreviewLevel(levelKey) {
+            const ap = _activeReferencePreview;
+            if (!ap || !ap.path) return false;
+            await openReferencePreview(
+                ap.scope || 'author',
+                ap.path || '',
+                parseInt(ap.line || 1, 10) || 1,
+                ap.topic_key || '',
+                ap.source_tab || 'deps',
+                levelKey || '',
+                ap.base_jurisdiction || ap.jurisdiction || _previewJurisdiction || ''
+            );
+            return false;
+        }
+
+        async function editReferencePreviewLevel(levelKey) {
+            const ap = _activeReferencePreview;
+            const ref = _findActivePreviewRef();
+            if (!ap) {
+                alert('No reference preview is currently active.');
+                return false;
+            }
+
+            const topicKey = String((ref && ref.topic_key) || ap.topic_key || '').trim();
+            if (!topicKey) {
+                alert('Unable to determine topic key for this reference.');
+                return false;
+            }
+
+            const editTabLink = document.querySelector('#lpTabs a[href="#tab-edit-content"]');
+            if (editTabLink) {
+                $(editTabLink).tab('show');
+            }
+
+            ecInitTab();
+            if (!_ecState.jurisdiction) {
+                await ecLoadJurisdictions();
+            }
+
+            _ecState.returnToPreviewAfterSave = {
+                scope: ap.scope || 'author',
+                path: ap.path || '',
+                line: parseInt(ap.line || 1, 10) || 1,
+                topic_key: ap.topic_key || topicKey,
+                source_tab: ap.source_tab || 'deps',
+                base_jurisdiction: ap.base_jurisdiction || ap.jurisdiction || '',
+            };
+            _ecState.returnToPreviewOnCancel = {
+                scope: ap.scope || 'author',
+                path: ap.path || '',
+                line: parseInt(ap.line || 1, 10) || 1,
+                topic_key: ap.topic_key || topicKey,
+                source_tab: ap.source_tab || 'deps',
+                base_jurisdiction: ap.base_jurisdiction || ap.jurisdiction || '',
+            };
+
+            await _ecOpenCell('snippet', topicKey, levelKey || _ecState.jurisdiction || _previewJurisdiction || '');
+            return false;
+        }
+
         function closeReferencePreview() {
             const pane = document.getElementById('refPreviewPane');
             const overlay = document.getElementById('refPreviewOverlay');
@@ -4869,7 +5088,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return false;
         }
 
-        async function openReferencePreview(scope, relPath, line, topicKey = '', sourceTab = 'deps', jurisdiction = '') {
+        async function openReferencePreview(scope, relPath, line, topicKey = '', sourceTab = 'deps', jurisdiction = '', baseJurisdiction = '') {
             const pane = document.getElementById('refPreviewPane');
             const overlay = document.getElementById('refPreviewOverlay');
             const body = document.getElementById('refPreviewBody');
@@ -4899,6 +5118,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     topic_key: topicKey || data.topic_key || '',
                     source_tab: sourceTab || 'deps',
                     jurisdiction: effectiveJurisdiction,
+                    base_jurisdiction: String(baseJurisdiction || jurisdiction || _previewJurisdiction || _ecState.jurisdiction || effectiveJurisdiction || '').trim().toLowerCase(),
                     selected_ref: null,
                     lines: Array.isArray(data.lines) ? data.lines : [],
                 };
@@ -4919,6 +5139,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 if (!Array.isArray(data.lines) || !data.lines.length) {
                     body.innerHTML = '<div class="text-muted px-3">No preview lines available.</div>';
                     return;
+                }
+
+                const selectedRefForControls = _activeReferencePreview.selected_ref || null;
+                const topicKeyForControls = String((selectedRefForControls && selectedRefForControls.topic_key) || _activeReferencePreview.topic_key || '').trim();
+                const levelDefs = _previewLevelDefs(_activeReferencePreview.base_jurisdiction || effectiveJurisdiction || _previewJurisdiction || _ecState.jurisdiction || '');
+                const activeLevelId = (() => {
+                    const exact = levelDefs.find(level => String(level.key) === String(effectiveJurisdiction));
+                    return exact ? exact.id : (levelDefs[0] ? levelDefs[0].id : '');
+                })();
+                const levelExistence = {};
+                if (topicKeyForControls) {
+                    await Promise.all(levelDefs.map(async level => {
+                        levelExistence[level.key] = await _previewLevelExists(topicKeyForControls, level.key);
+                    }));
                 }
 
                 const renderResolvedRefs = refs => {
@@ -4960,6 +5194,24 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         '<div class="num">L' + escapeHtml(String(row.line)) + '</div>' +
                         '<div>' + escapeHtml(String(row.text || '')) + '</div>' +
                         '</div>';
+                    if (row.is_target && topicKeyForControls && levelDefs.length) {
+                        const stripHtml = levelDefs.map(level => {
+                            const exists = !!levelExistence[level.key];
+                            const showDisabled = exists ? '' : ' disabled';
+                            const showClass = 'lp-ref-level-btn' + ((String(level.id) === String(activeLevelId)) ? ' active' : '') + (exists ? '' : ' disabled');
+                            const editClass = 'lp-ref-level-btn';
+                            const showHandler = 'return showReferencePreviewLevel(' + JSON.stringify(level.key) + ')';
+                            const editHandler = 'return editReferencePreviewLevel(' + JSON.stringify(level.key) + ')';
+                            return '<div class="lp-ref-level-card ' + escapeHtml(level.cardClass) + '">' +
+                                '<div class="title">' + escapeHtml(level.title) + '</div>' +
+                                '<div class="actions">' +
+                                '<button type="button" class="' + showClass + '" title="' + escapeHtml(exists ? ('Show the ' + level.title + ' preview for this topic.') : ('No ' + level.title + ' Context Entry exists for this topic.')) + '"' + showDisabled + ' onclick=\'' + showHandler + '\'>Show</button>' +
+                                '<button type="button" class="' + editClass + '" title="' + escapeHtml(exists ? ('Edit the ' + level.title + ' Context Entry for this topic.') : ('No ' + level.title + ' Context Entry exists. Click to create one for this level.')) + '" onclick=\'' + editHandler + '\'>Edit</button>' +
+                                '</div>' +
+                                '</div>';
+                        }).join('');
+                        html += '<div class="lp-ref-level-switch">' + stripHtml + '</div>';
+                    }
                     html += renderResolvedRefs(row.resolved_refs || []);
                 }
                 body.innerHTML = html;
@@ -5041,6 +5293,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     line: line || 1,
                     topic_key: topic_key || '',
                     source_tab: source_tab || 'deps',
+                    base_jurisdiction: _activeReferencePreview.base_jurisdiction || _activeReferencePreview.jurisdiction || '',
                 },
             };
             if (ctx.tab === 'edit-content') {
@@ -5723,7 +5976,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         function ecInitTab() {
-            if (_ecState.initialised) return;
+            if (_ecState.initialised) {
+                _ecUpdateTemplateLabels();
+                _renderEcGrid();
+                return;
+            }
             _ecState.initialised = true;
 
             // Restore AI Review sticky preference.
@@ -6188,7 +6445,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         rtnOnCancel.path || '',
                         parseInt(rtnOnCancel.line || 1, 10) || 1,
                         rtnOnCancel.topic_key || '',
-                        rtnOnCancel.source_tab || 'deps'
+                        rtnOnCancel.source_tab || 'deps',
+                        '',
+                        rtnOnCancel.base_jurisdiction || ''
                     );
                 }, 140);
             }
@@ -6304,6 +6563,142 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return (_ecState.contentRows || []).find(row => row.topic_key === topicKey) || null;
         }
 
+        function _ecNormalizeTemplatePath(pathValue) {
+            return String(pathValue || '')
+                .replace(/^\/+/, '')
+                .replace(/^templates\//, '')
+                .trim();
+        }
+
+        function _ecCurrentTemplatePath() {
+            // Primary source: first document currently shown in
+            // Edit By Dependencies table 1 (Document -> Resources).
+            try {
+                if (typeof _getFilteredDepsData === 'function') {
+                    const filtered = _getFilteredDepsData();
+                    const docs = filtered && Array.isArray(filtered.docs) ? filtered.docs : [];
+                    if (docs.length) {
+                        const fromDeps = _ecNormalizeTemplatePath(docs[0].path || docs[0].document_id || '');
+                        if (fromDeps) return fromDeps;
+                    }
+                }
+            } catch (e) {}
+
+            const candidates = [];
+            try {
+                const requestRaw = localStorage.getItem('editorOpenRequest');
+                if (requestRaw) {
+                    const request = JSON.parse(requestRaw);
+                    if (request && request.pathFile) candidates.push(request.pathFile);
+                }
+            } catch (e) {}
+
+            try {
+                const returnRaw = localStorage.getItem('legalPackagesReturnContext');
+                if (returnRaw) {
+                    const ctx = JSON.parse(returnRaw);
+                    const preview = ctx && ctx.previewContext ? ctx.previewContext : null;
+                    if (preview && preview.path) candidates.push(preview.path);
+                    if (ctx && ctx.editorContext && ctx.editorContext.pathFile) candidates.push(ctx.editorContext.pathFile);
+                }
+            } catch (e) {}
+
+            const normalized = candidates.map(_ecNormalizeTemplatePath).filter(Boolean);
+            return normalized[0] || '';
+        }
+
+        function _ecCurrentTemplateLabel() {
+            const path = _ecCurrentTemplatePath();
+            if (!path) return 'current template';
+            return path;
+        }
+
+        function _ecTemplateEntryOrderMap() {
+            const templatePath = _ecCurrentTemplatePath();
+            const orderMap = new Map();
+            if (!templatePath || !_ecState.depByTopic || typeof _ecState.depByTopic.get !== 'function') {
+                return orderMap;
+            }
+
+            for (const row of (_ecState.contentRows || [])) {
+                const dep = _ecDependencyForTopic(row.topic_key);
+                const docs = dep && Array.isArray(dep.documents) ? dep.documents : [];
+                let bestLine = null;
+
+                for (const doc of docs) {
+                    const docPath = _ecNormalizeTemplatePath(doc.path || doc.document_id || '');
+                    if (docPath !== templatePath) continue;
+                    const lines = Array.isArray(doc.lines) ? doc.lines : [];
+                    for (const line of lines) {
+                        const numericLine = Number(line || 0);
+                        if (!Number.isFinite(numericLine) || numericLine <= 0) continue;
+                        bestLine = bestLine === null ? numericLine : Math.min(bestLine, numericLine);
+                    }
+                }
+
+                if (bestLine !== null) {
+                    orderMap.set(row.topic_key, bestLine);
+                }
+            }
+
+            return orderMap;
+        }
+
+        function _ecDisplayMode() {
+            return (document.querySelector('input[name="ecDisplayMode"]:checked')?.value || 'all');
+        }
+
+        function _ecSortMode() {
+            return (document.querySelector('input[name="ecSortMode"]:checked')?.value || 'topic');
+        }
+
+        function _ecUpdateTemplateLabels() {
+            const label = document.getElementById('ecDisplayTemplateEntriesLabel');
+            if (!label) return;
+            const templatePath = _ecCurrentTemplatePath();
+            label.textContent = "Entries in Template '" + _ecCurrentTemplateLabel() + "'";
+
+            const status = document.getElementById('ecTemplateContextStatus');
+            if (status) {
+                if (templatePath) {
+                    status.textContent = 'Template context: ' + templatePath;
+                    status.className = 'text-muted mt-1';
+                } else {
+                    status.textContent = 'No current template context detected. Template-only display/sort uses the editor return path when available.';
+                    status.className = 'text-warning mt-1';
+                }
+            }
+        }
+
+        function _ecSortRowsForDisplay(rows) {
+            const mode = _ecSortMode();
+            const copy = Array.isArray(rows) ? rows.slice() : [];
+            if (mode !== 'template') {
+                return copy.sort((a, b) => {
+                    const catCmp = String(a.category || '').localeCompare(String(b.category || ''));
+                    if (catCmp !== 0) return catCmp;
+                    return String(a.sub_key || '').localeCompare(String(b.sub_key || ''));
+                });
+            }
+
+            const orderMap = _ecTemplateEntryOrderMap();
+            return copy.sort((a, b) => {
+                const aHas = orderMap.has(a.topic_key);
+                const bHas = orderMap.has(b.topic_key);
+                if (aHas !== bHas) return aHas ? -1 : 1;
+
+                if (aHas && bHas) {
+                    const aLine = orderMap.get(a.topic_key);
+                    const bLine = orderMap.get(b.topic_key);
+                    if (aLine !== bLine) return aLine - bLine;
+                }
+
+                const catCmp = String(a.category || '').localeCompare(String(b.category || ''));
+                if (catCmp !== 0) return catCmp;
+                return String(a.sub_key || '').localeCompare(String(b.sub_key || ''));
+            });
+        }
+
         async function _ecLoadCellFile(kind, topicKey, layer, jKey) {
             const data = await call('getFile', {
                 jurisdiction: jKey,
@@ -6337,7 +6732,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (!docs.length) return '<span class="text-muted">—</span>';
 
             return docs.map(d => {
-                const links = (d.lines || []).map(line => _dependencyLineLink(d.scope || '', d.path || '', line, topicKey, 'L' + line, 'edit-content', _ecState.jurisdiction || _previewJurisdiction || '')).join('|');
+                const links = (d.lines || []).map(line => {
+                    const refs = Array.isArray(d?.references) ? d.references : [];
+                    const hit = refs.find(ref => String(ref.topic_key || '') === String(topicKey || '') && Number(ref.line || 0) === Number(line || 0));
+                    const resolvedJ = String(hit?.resolved_jurisdiction || '').trim();
+                    return _dependencyLineLink(d.scope || '', d.path || '', line, topicKey, 'L' + line, 'edit-content', resolvedJ || _ecState.jurisdiction || _previewJurisdiction || '');
+                }).join('|');
                 const markers = [];
                 if (((d.snippet_refs || 0) + (d.section_refs || 0)) > 0) markers.push('<span class="badge badge-light border mr-1">Context Entry</span>');
                 return '<div style="margin:1px 0">' + escapeHtml(d.path || d.document_id || '') +
@@ -6627,8 +7027,25 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _ecFilteredRows() {
             const category = (document.getElementById('ecCategoryFilter')?.value || '').trim();
             const topicFilter = (document.getElementById('ecTopicFilter')?.value || '').trim().toLowerCase();
+            const displayMode = _ecDisplayMode();
+            const templatePath = _ecCurrentTemplatePath();
+            const templateTopicSet = new Set();
+
+            if (displayMode === 'template' && templatePath) {
+                for (const row of (_ecState.contentRows || [])) {
+                    const dep = _ecDependencyForTopic(row.topic_key);
+                    const docs = dep && Array.isArray(dep.documents) ? dep.documents : [];
+                    const matched = docs.some(doc => _ecNormalizeTemplatePath(doc.path || doc.document_id || '') === templatePath);
+                    if (matched) templateTopicSet.add(row.topic_key);
+                }
+            }
+
             return (_ecState.contentRows || []).filter(row => {
                 if (category && row.category !== category) return false;
+                if (displayMode === 'template') {
+                    if (!templatePath) return false;
+                    if (!templateTopicSet.has(row.topic_key)) return false;
+                }
                 if (!topicFilter) return true;
                 const hay = (row.topic_key + ' ' + row.sub_key + ' ' + (row.description || '')).toLowerCase();
                 return hay.includes(topicFilter);
@@ -6690,6 +7107,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         function _renderEcGrid() {
             const wrap = document.getElementById('ecGridWrap');
+            _ecUpdateTemplateLabels();
             if (!_ecState.jurisdiction) {
                 _renderEcSummary([], []);
                 wrap.innerHTML = '<p class="text-muted">Select a jurisdiction to load content.</p>';
@@ -6699,7 +7117,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const _ecFormatLevelHeader = (level) => _ecDisplayNameForJKey(String(level && level.key ? level.key : ''));
 
             const selectedLevels = _ecSelectedLevelDefs(_ecState.jurisdiction);
-            const rows = _ecFilteredRows();
+            const rows = _ecSortRowsForDisplay(_ecFilteredRows());
             _renderEcSummary(rows, selectedLevels);
 
             if (!selectedLevels.length) {
@@ -6708,7 +7126,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
 
             if (!rows.length) {
-                wrap.innerHTML = '<p class="text-muted">No matching content items found.</p>';
+                if (_ecDisplayMode() === 'template' && !_ecCurrentTemplatePath()) {
+                    wrap.innerHTML = '<p class="text-muted">No template context available for template-only display. Open a template from Dependencies first, or switch Display to All Entries.</p>';
+                } else {
+                    wrap.innerHTML = '<p class="text-muted">No matching content items found.</p>';
+                }
                 return;
             }
 
@@ -7163,7 +7585,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             rtn.path || '',
                             parseInt(rtn.line || 1, 10) || 1,
                             rtn.topic_key || '',
-                            rtn.source_tab || 'deps'
+                            rtn.source_tab || 'deps',
+                            '',
+                            rtn.base_jurisdiction || ''
                         );
                     }, 160);
                 }
@@ -7351,7 +7775,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         preview.path || '',
                         parseInt(preview.line || 1, 10) || 1,
                         preview.topic_key || '',
-                        preview.source_tab || ctx.tab || 'deps'
+                        preview.source_tab || ctx.tab || 'deps',
+                        '',
+                        preview.base_jurisdiction || ''
                     );
                     return true;
                 }
