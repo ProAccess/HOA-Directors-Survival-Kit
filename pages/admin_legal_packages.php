@@ -756,6 +756,42 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             padding-left: 10px;
         }
 
+        .lp-ref-line-main {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .lp-ref-line-main .text {
+            flex: 1;
+            min-width: 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .lp-ref-topic-nav {
+            display: inline-flex;
+            gap: 4px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .lp-ref-topic-nav-btn {
+            border: 1px solid #7a7f86;
+            background: #fff;
+            color: #2b3137;
+            border-radius: 12px;
+            padding: 1px 8px;
+            font-size: 11px;
+            line-height: 1.3;
+        }
+
+        .lp-ref-topic-nav-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
         .lp-ref-line.topic {
             background: #ecf5ff;
         }
@@ -4870,6 +4906,105 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return false;
         }
 
+        function _previewTopicSequenceForTemplate(relPath) {
+            const targetPath = _ecNormalizeTemplatePath(relPath || '');
+            if (!targetPath || !_depsData || !Array.isArray(_depsData.docs)) return [];
+
+            const byTopic = new Map();
+            for (const doc of _depsData.docs) {
+                const docPath = _ecNormalizeTemplatePath(doc?.path || doc?.document_id || '');
+                if (docPath !== targetPath) continue;
+                const refs = Array.isArray(doc?.references) ? doc.references : [];
+                for (const ref of refs) {
+                    const tk = String(ref?.topic_key || '').trim();
+                    const ln = Number(ref?.line || 0);
+                    if (!tk || !Number.isFinite(ln) || ln <= 0) continue;
+                    if (!byTopic.has(tk) || ln < byTopic.get(tk)) byTopic.set(tk, ln);
+                }
+            }
+
+            return Array.from(byTopic.entries())
+                .map(([topic_key, line]) => ({
+                    topic_key,
+                    line
+                }))
+                .sort((a, b) => (a.line - b.line) || String(a.topic_key || '').localeCompare(String(b.topic_key || '')));
+        }
+
+        function _previewTopicSequenceForEditContent(relPath) {
+            const targetPath = _ecNormalizeTemplatePath(relPath || '');
+            if (!targetPath) return [];
+
+            const rows = _ecSortRowsForDisplay(_ecFilteredRows());
+            const sequence = [];
+            for (const row of rows) {
+                const dep = _ecDependencyForTopic(row.topic_key);
+                const docs = dep && Array.isArray(dep.documents) ? dep.documents : [];
+                let bestLine = null;
+
+                for (const doc of docs) {
+                    const docPath = _ecNormalizeTemplatePath(doc?.path || doc?.document_id || '');
+                    if (docPath !== targetPath) continue;
+                    const lines = Array.isArray(doc?.lines) ? doc.lines : [];
+                    for (const line of lines) {
+                        const numericLine = Number(line || 0);
+                        if (!Number.isFinite(numericLine) || numericLine <= 0) continue;
+                        bestLine = bestLine === null ? numericLine : Math.min(bestLine, numericLine);
+                    }
+                }
+
+                if (bestLine !== null) {
+                    sequence.push({
+                        topic_key: String(row.topic_key || ''),
+                        line: bestLine,
+                    });
+                }
+            }
+
+            return sequence;
+        }
+
+        function _previewTopicSequenceFromLines(lines) {
+            const byTopic = new Map();
+            const rows = Array.isArray(lines) ? lines : [];
+            for (const row of rows) {
+                const refs = _parseLegalRefsInLine(String(row?.text || ''), '');
+                for (const ref of refs) {
+                    const tk = String(ref?.topic_key || '').trim();
+                    const ln = Number(row?.line || 0);
+                    if (!tk || !Number.isFinite(ln) || ln <= 0) continue;
+                    if (!byTopic.has(tk) || ln < byTopic.get(tk)) byTopic.set(tk, ln);
+                }
+            }
+            return Array.from(byTopic.entries())
+                .map(([topic_key, line]) => ({
+                    topic_key,
+                    line
+                }))
+                .sort((a, b) => (a.line - b.line) || String(a.topic_key || '').localeCompare(String(b.topic_key || '')));
+        }
+
+        async function previewNavigateTopic(offset) {
+            const ap = _activeReferencePreview;
+            if (!ap || !Array.isArray(ap.topic_sequence) || !ap.topic_sequence.length) return false;
+            const cur = Number(ap.topic_index || 0);
+            const next = cur + Number(offset || 0);
+            if (next < 0 || next >= ap.topic_sequence.length) return false;
+            const item = ap.topic_sequence[next];
+            if (!item) return false;
+
+            await openReferencePreview(
+                ap.scope || 'author',
+                ap.path || '',
+                parseInt(item.line || ap.line || 1, 10) || 1,
+                item.topic_key || '',
+                ap.source_tab || 'deps',
+                ap.jurisdiction || '',
+                ap.base_jurisdiction || ap.jurisdiction || _previewJurisdiction || ''
+            );
+            return false;
+        }
+
         async function editReferencePreviewLevel(levelKey) {
             const ap = _activeReferencePreview;
             const ref = _findActivePreviewRef();
@@ -5144,6 +5279,28 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const selectedRefForControls = _activeReferencePreview.selected_ref || null;
                 const topicKeyForControls = String((selectedRefForControls && selectedRefForControls.topic_key) || _activeReferencePreview.topic_key || '').trim();
                 const levelDefs = _previewLevelDefs(_activeReferencePreview.base_jurisdiction || effectiveJurisdiction || _previewJurisdiction || _ecState.jurisdiction || '');
+                let topicSequence = (String(sourceTab || 'deps') === 'edit-content') ?
+                    _previewTopicSequenceForEditContent(relPath) :
+                    _previewTopicSequenceForTemplate(relPath);
+                if (!topicSequence.length) {
+                    topicSequence = _previewTopicSequenceFromLines(data.lines || []);
+                }
+                let topicIndex = topicSequence.findIndex(t => String(t.topic_key || '') === topicKeyForControls);
+                if (topicIndex < 0 && topicSequence.length) {
+                    let bestIdx = 0;
+                    let bestDist = Number.MAX_SAFE_INTEGER;
+                    const targetLineNo = Number(_activeReferencePreview.line || line || 1);
+                    topicSequence.forEach((t, idx) => {
+                        const dist = Math.abs(Number(t.line || 0) - targetLineNo);
+                        if (dist < bestDist) {
+                            bestDist = dist;
+                            bestIdx = idx;
+                        }
+                    });
+                    topicIndex = bestIdx;
+                }
+                _activeReferencePreview.topic_sequence = topicSequence;
+                _activeReferencePreview.topic_index = topicIndex;
                 const activeLevelId = (() => {
                     const exact = levelDefs.find(level => String(level.key) === String(effectiveJurisdiction));
                     return exact ? exact.id : (levelDefs[0] ? levelDefs[0].id : '');
@@ -5190,9 +5347,18 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const classes = ['lp-ref-line'];
                     if (row.is_target) classes.push('target');
                     if (row.has_topic_ref) classes.push('topic');
+                    let navHtml = '';
+                    if (row.is_target && Array.isArray(topicSequence) && topicSequence.length > 1) {
+                        const prevDisabled = topicIndex <= 0 ? ' disabled' : '';
+                        const nextDisabled = topicIndex >= (topicSequence.length - 1) ? ' disabled' : '';
+                        navHtml = '<span class="lp-ref-topic-nav">' +
+                            '<button type="button" class="lp-ref-topic-nav-btn"' + prevDisabled + ' onclick="return previewNavigateTopic(-1)">\u2190 Prev</button>' +
+                            '<button type="button" class="lp-ref-topic-nav-btn"' + nextDisabled + ' onclick="return previewNavigateTopic(1)">Next \u2192</button>' +
+                            '</span>';
+                    }
                     html += '<div class="' + classes.join(' ') + '" ondblclick="openReferenceInEditorAtLine(' + escapeHtml(String(row.line)) + ')" title="Double-click to open the template editor at this exact line so you can inspect or revise the reference in context.">' +
                         '<div class="num">L' + escapeHtml(String(row.line)) + '</div>' +
-                        '<div>' + escapeHtml(String(row.text || '')) + '</div>' +
+                        '<div class="lp-ref-line-main"><span class="text">' + escapeHtml(String(row.text || '')) + '</span>' + navHtml + '</div>' +
                         '</div>';
                     if (row.is_target && topicKeyForControls && levelDefs.length) {
                         const stripHtml = levelDefs.map(level => {
@@ -6566,6 +6732,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _ecNormalizeTemplatePath(pathValue) {
             return String(pathValue || '')
                 .replace(/^\/+/, '')
+                .replace(/^(author|system):/i, '')
                 .replace(/^templates\//, '')
                 .trim();
         }
@@ -6740,7 +6907,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }).join('|');
                 const markers = [];
                 if (((d.snippet_refs || 0) + (d.section_refs || 0)) > 0) markers.push('<span class="badge badge-light border mr-1">Context Entry</span>');
-                return '<div style="margin:1px 0">' + escapeHtml(d.path || d.document_id || '') +
+                const sampleLine = Number((d.lines || [])[0] || 0) || 0;
+                const depKey = sampleLine ? _depRefKey(d.scope || 'author', d.path || '', sampleLine, topicKey || '') : '';
+                const activeClass = (depKey && _activeDependencyLinkKey && _activeDependencyLinkKey === depKey) ? ' dep-entry-active' : '';
+                return '<div class="dep-entry-line' + activeClass + '" data-dep-row-key="' + depKey + '" style="margin:1px 0">' + escapeHtml(d.path || d.document_id || '') +
                     (markers.length ? ' ' + markers.join('') : '') +
                     '@' + (links || escapeHtml((d.lines || []).join('|'))) + '</div>';
             }).join('');
