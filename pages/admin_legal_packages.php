@@ -7234,56 +7234,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 if (!current.exists) {
                     const other = await _ecLoadCellFile(otherKind, topicKey, layer, jKey);
                     if (other.exists) {
-                        _ecState.pendingCreate = {
-                            kind,
+                        // Unified model: if content exists at this level in the alternate
+                        // legacy slot, open that existing Context Entry directly rather than
+                        // showing the old transfer/create dialog.
+                        _ecLaunchEditor({
+                            kind: otherKind,
                             topicKey,
                             jurisdiction: jKey,
                             layer,
-                        };
-                        _ecState.pendingTransfer = {
-                            sourceKind: otherKind,
-                            targetKind: kind,
-                            topicKey,
-                            jurisdiction: jKey,
-                            layer,
-                            content: other.content,
-                        };
-                        _ecShowDialog({
-                            title: 'Context Entry Already Exists in This Layer',
-                            bodyHtml: '<p>A <strong>' + escapeHtml(label) + '</strong> already exists for this topic in the <strong>' + escapeHtml(layer) + '</strong> layer, but in a legacy storage slot.</p>' +
-                                '<p class="mb-2">Choose one option:</p>' +
-                                '<ul style="margin-bottom:10px; padding-left:22px;">' +
-                                '<li><strong>Edit Existing Context Entry</strong> (recommended): open the existing entry and edit it directly.</li>' +
-                                '<li><strong>Create Additional Context Entry</strong>: create a second entry in the current slot while keeping the legacy one.</li>' +
-                                '<li><strong>Transfer and Delete Legacy</strong>: copy legacy content into the current slot and remove the legacy slot.</li>' +
-                                '</ul>' +
-                                '<p class="text-muted mb-0">Topic: <strong>' + escapeHtml(topicKey) + '</strong></p>',
-                            buttons: [{
-                                    text: 'Cancel',
-                                    class: 'btn btn-secondary',
-                                    title: 'Close this dialog without making changes.',
-                                    onClick: _ecCloseDialog,
-                                },
-                                {
-                                    text: 'Edit Existing Context Entry',
-                                    class: 'btn btn-primary',
-                                    title: 'Open the existing Context Entry in this layer for direct editing (recommended).',
-                                    onClick: _ecBeginCellEditExisting,
-                                    default: true,
-                                },
-                                {
-                                    text: 'Create Additional Context Entry',
-                                    class: 'btn btn-outline-primary',
-                                    title: 'Create another Context Entry in the current slot while keeping the legacy one.',
-                                    onClick: _ecBeginCellEdit,
-                                },
-                                {
-                                    text: 'Transfer and Delete Legacy',
-                                    class: 'btn btn-warning',
-                                    title: 'Move legacy content into the current slot and delete the old legacy slot.',
-                                    onClick: _ecBeginCellTransfer,
-                                },
-                            ]
+                            content: other.content || '',
+                            isNew: false,
                         });
                         return;
                     }
