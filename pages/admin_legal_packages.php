@@ -858,6 +858,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             text-align: center;
         }
 
+        .lp-ref-level-card.active-level {
+            box-shadow:
+                inset 0 0 0 4px #ffffff,
+                inset 0 0 0 7px rgba(255, 255, 255, 0.45);
+            position: relative;
+            z-index: 1;
+        }
+
         .lp-ref-level-card:last-child {
             border-right: none;
         }
@@ -881,6 +889,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             font-weight: 700;
             font-size: 0.9rem;
             margin-bottom: 6px;
+        }
+
+        .lp-ref-level-card.active-level .title {
+            text-decoration: underline;
+            text-underline-offset: 2px;
         }
 
         .lp-ref-level-card .actions {
@@ -5043,12 +5056,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 await ecLoadJurisdictions();
             }
 
+            const selectedPreviewJurisdiction = String(levelKey || ap.jurisdiction || '').trim().toLowerCase();
+
             _ecState.returnToPreviewAfterSave = {
                 scope: ap.scope || 'author',
                 path: ap.path || '',
                 line: parseInt(ap.line || 1, 10) || 1,
                 topic_key: ap.topic_key || topicKey,
                 source_tab: ap.source_tab || 'deps',
+                jurisdiction: selectedPreviewJurisdiction,
                 base_jurisdiction: ap.base_jurisdiction || ap.jurisdiction || '',
             };
             _ecState.returnToPreviewOnCancel = {
@@ -5057,6 +5073,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 line: parseInt(ap.line || 1, 10) || 1,
                 topic_key: ap.topic_key || topicKey,
                 source_tab: ap.source_tab || 'deps',
+                jurisdiction: selectedPreviewJurisdiction,
                 base_jurisdiction: ap.base_jurisdiction || ap.jurisdiction || '',
             };
 
@@ -5209,6 +5226,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 line: parseInt(ap.line || 1, 10) || 1,
                 topic_key: ap.topic_key || topicKey,
                 source_tab: ap.source_tab || 'deps',
+                jurisdiction: String(ap.jurisdiction || '').trim().toLowerCase(),
             };
             _ecState.returnToPreviewOnCancel = {
                 scope: ap.scope || 'author',
@@ -5216,6 +5234,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 line: parseInt(ap.line || 1, 10) || 1,
                 topic_key: ap.topic_key || topicKey,
                 source_tab: ap.source_tab || 'deps',
+                jurisdiction: String(ap.jurisdiction || '').trim().toLowerCase(),
             };
 
             const resolvedJKey = String(ref.resolved_jurisdiction || '').trim();
@@ -5271,6 +5290,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     selected_ref: null,
                     lines: Array.isArray(data.lines) ? data.lines : [],
                 };
+
+                // Keep parent-table row highlighting synchronized even when
+                // preview navigation occurs entirely inside this dialog.
+                const previewDepKey = _depRefKey(
+                    _activeReferencePreview.scope || 'author',
+                    _activeReferencePreview.path || '',
+                    parseInt(_activeReferencePreview.line || line || 1, 10) || 1,
+                    _activeReferencePreview.topic_key || ''
+                );
+                _setActiveDependencyLink(previewDepKey);
 
                 const targetRow = _activeReferencePreview.lines.find(r => Number(r.line) === Number(_activeReferencePreview.line));
                 if (targetRow && Array.isArray(targetRow.resolved_refs) && targetRow.resolved_refs.length) {
@@ -5383,12 +5412,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     if (row.is_target && topicKeyForControls && levelDefs.length) {
                         const stripHtml = levelDefs.map(level => {
                             const exists = !!levelExistence[level.key];
+                            const isActiveLevel = String(level.id) === String(activeLevelId);
                             const showDisabled = exists ? '' : ' disabled';
-                            const showClass = 'lp-ref-level-btn' + ((String(level.id) === String(activeLevelId)) ? ' active' : '') + (exists ? '' : ' disabled');
+                            const showClass = 'lp-ref-level-btn' + (isActiveLevel ? ' active' : '') + (exists ? '' : ' disabled');
                             const editClass = 'lp-ref-level-btn';
                             const showHandler = 'return showReferencePreviewLevel(' + JSON.stringify(level.key) + ')';
                             const editHandler = 'return editReferencePreviewLevel(' + JSON.stringify(level.key) + ')';
-                            return '<div class="lp-ref-level-card ' + escapeHtml(level.cardClass) + '">' +
+                            return '<div class="lp-ref-level-card ' + escapeHtml(level.cardClass) + (isActiveLevel ? ' active-level' : '') + '">' +
                                 '<div class="title">' + escapeHtml(level.title) + '</div>' +
                                 '<div class="actions">' +
                                 '<button type="button" class="' + showClass + '" title="' + escapeHtml(exists ? ('Show the ' + level.title + ' preview for this topic.') : ('No ' + level.title + ' Context Entry exists for this topic.')) + '"' + showDisabled + ' onclick=\'' + showHandler + '\'>Show</button>' +
@@ -5479,6 +5509,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     line: line || 1,
                     topic_key: topic_key || '',
                     source_tab: source_tab || 'deps',
+                    jurisdiction: String(_activeReferencePreview.jurisdiction || '').trim().toLowerCase(),
                     base_jurisdiction: _activeReferencePreview.base_jurisdiction || _activeReferencePreview.jurisdiction || '',
                 },
             };
@@ -6632,7 +6663,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         parseInt(rtnOnCancel.line || 1, 10) || 1,
                         rtnOnCancel.topic_key || '',
                         rtnOnCancel.source_tab || 'deps',
-                        '',
+                        rtnOnCancel.jurisdiction || '',
                         rtnOnCancel.base_jurisdiction || ''
                     );
                 }, 140);
@@ -6966,7 +6997,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         function _ecDependencyDocsHtml(topicKey) {
             const dep = _ecDependencyForTopic(topicKey);
-            const docs = (dep && Array.isArray(dep.documents)) ? dep.documents : [];
+            const allDocs = (dep && Array.isArray(dep.documents)) ? dep.documents : [];
+            const displayMode = _ecDisplayMode();
+            const templatePath = _ecCurrentTemplatePath();
+
+            const docs = (displayMode === 'template' && templatePath) ?
+                allDocs.filter(d => _ecNormalizeTemplatePath(d?.path || d?.document_id || '') === templatePath) :
+                allDocs;
+
             if (!docs.length) return '<span class="text-muted">—</span>';
 
             return docs.map(d => {
@@ -7787,7 +7825,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             parseInt(rtn.line || 1, 10) || 1,
                             rtn.topic_key || '',
                             rtn.source_tab || 'deps',
-                            '',
+                            rtn.jurisdiction || '',
                             rtn.base_jurisdiction || ''
                         );
                     }, 160);
@@ -7978,7 +8016,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         parseInt(preview.line || 1, 10) || 1,
                         preview.topic_key || '',
                         preview.source_tab || ctx.tab || 'deps',
-                        '',
+                        preview.jurisdiction || '',
                         preview.base_jurisdiction || ''
                     );
                     return true;
