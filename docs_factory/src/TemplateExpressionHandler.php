@@ -608,15 +608,15 @@ class TemplateExpressionHandler
         // legalContent — canonical resolver using brief/full variants
         $this->expressionLanguage->register(
             'legalContent',
-            function ($topicKey, $variant = '"brief"', $fallbackKey = '""') {
-                return sprintf('legalContent(%s, %s, %s)', $topicKey, $variant, $fallbackKey);
+            function ($topicKey, $variant = '"brief"', $fallbackKey = '""', $contextKey = '""') {
+                return sprintf('legalContent(%s, %s, %s, %s)', $topicKey, $variant, $fallbackKey, $contextKey);
             },
-            function ($arguments, $topicKey, $variant = 'brief', $fallbackKey = '') {
+            function ($arguments, $topicKey, $variant = 'brief', $fallbackKey = '', $contextKey = '') {
                 if ($this->legalResolver === null) return '';
                 $country   = (string)($this->availableVariables['country']    ?? '');
                 $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
                 $jKey = $this->legalResolver::jurisdictionKeyFromProfile($country, $stateAbbr);
-                return $this->legalResolver->content((string)$topicKey, $jKey, (string)$variant, (string)$fallbackKey);
+                return $this->legalResolver->content((string)$topicKey, $jKey, (string)$variant, (string)$fallbackKey, (string)$contextKey);
             }
         );
         $this->availableFunctions[] = 'legalContent';
@@ -626,15 +626,15 @@ class TemplateExpressionHandler
         // which the resolver treats as the canonical short-form insert behavior.
         $this->expressionLanguage->register(
             'insert',
-            function ($topicKey, $fallbackKey = '""') {
-                return sprintf('insert(%s, %s)', $topicKey, $fallbackKey);
+            function ($topicKey, $contextKey = '""', $fallbackKey = '""') {
+                return sprintf('insert(%s, %s, %s)', $topicKey, $contextKey, $fallbackKey);
             },
-            function ($arguments, $topicKey, $fallbackKey = '') {
+            function ($arguments, $topicKey, $contextKey = '', $fallbackKey = '') {
                 if ($this->legalResolver === null) return '';
                 $country   = (string)($this->availableVariables['country']    ?? '');
                 $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
                 $jKey = $this->legalResolver::jurisdictionKeyFromProfile($country, $stateAbbr);
-                return $this->legalResolver->content((string)$topicKey, $jKey, 'insert', (string)$fallbackKey);
+                return $this->legalResolver->content((string)$topicKey, $jKey, 'insert', (string)$fallbackKey, (string)$contextKey);
             }
         );
         $this->availableFunctions[] = 'insert';
@@ -642,15 +642,15 @@ class TemplateExpressionHandler
         // insertBrief — convenience wrapper for legalContent(..., "brief", ...)
         $this->expressionLanguage->register(
             'insertBrief',
-            function ($topicKey, $fallbackKey = '""') {
-                return sprintf('insertBrief(%s, %s)', $topicKey, $fallbackKey);
+            function ($topicKey, $fallbackKey = '""', $contextKey = '""') {
+                return sprintf('insertBrief(%s, %s, %s)', $topicKey, $fallbackKey, $contextKey);
             },
-            function ($arguments, $topicKey, $fallbackKey = '') {
+            function ($arguments, $topicKey, $fallbackKey = '', $contextKey = '') {
                 if ($this->legalResolver === null) return '';
                 $country   = (string)($this->availableVariables['country']    ?? '');
                 $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
                 $jKey = $this->legalResolver::jurisdictionKeyFromProfile($country, $stateAbbr);
-                return $this->legalResolver->content((string)$topicKey, $jKey, 'brief', (string)$fallbackKey);
+                return $this->legalResolver->content((string)$topicKey, $jKey, 'brief', (string)$fallbackKey, (string)$contextKey);
             }
         );
         $this->availableFunctions[] = 'insertBrief';
@@ -658,15 +658,15 @@ class TemplateExpressionHandler
         // insertFull — convenience wrapper for legalContent(..., "full", ...)
         $this->expressionLanguage->register(
             'insertFull',
-            function ($topicKey, $fallbackKey = '""') {
-                return sprintf('insertFull(%s, %s)', $topicKey, $fallbackKey);
+            function ($topicKey, $fallbackKey = '""', $contextKey = '""') {
+                return sprintf('insertFull(%s, %s, %s)', $topicKey, $fallbackKey, $contextKey);
             },
-            function ($arguments, $topicKey, $fallbackKey = '') {
+            function ($arguments, $topicKey, $fallbackKey = '', $contextKey = '') {
                 if ($this->legalResolver === null) return '';
                 $country   = (string)($this->availableVariables['country']    ?? '');
                 $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
                 $jKey = $this->legalResolver::jurisdictionKeyFromProfile($country, $stateAbbr);
-                return $this->legalResolver->content((string)$topicKey, $jKey, 'full', (string)$fallbackKey);
+                return $this->legalResolver->content((string)$topicKey, $jKey, 'full', (string)$fallbackKey, (string)$contextKey);
             }
         );
         $this->availableFunctions[] = 'insertFull';
@@ -674,15 +674,15 @@ class TemplateExpressionHandler
         // legalExists — returns true if any tier has content for this topic+jurisdiction
         $this->expressionLanguage->register(
             'legalExists',
-            function ($topicKey) {
-                return sprintf('legalExists(%s)', $topicKey);
+            function ($topicKey, $contextKey = '""') {
+                return sprintf('legalExists(%s, %s)', $topicKey, $contextKey);
             },
-            function ($arguments, $topicKey) {
+            function ($arguments, $topicKey, $contextKey = '') {
                 if ($this->legalResolver === null) return false;
                 $country   = (string)($this->availableVariables['country']    ?? '');
                 $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
                 $jKey = $this->legalResolver::jurisdictionKeyFromProfile($country, $stateAbbr);
-                return $this->legalResolver->exists((string)$topicKey, $jKey);
+                return $this->legalResolver->exists((string)$topicKey, $jKey, (string)$contextKey);
             }
         );
         $this->availableFunctions[] = 'legalExists';
@@ -690,15 +690,15 @@ class TemplateExpressionHandler
         // legalVersion — returns version/effective-date string for provenance reporting
         $this->expressionLanguage->register(
             'legalVersion',
-            function ($topicKey) {
-                return sprintf('legalVersion(%s)', $topicKey);
+            function ($topicKey, $contextKey = '""') {
+                return sprintf('legalVersion(%s, %s)', $topicKey, $contextKey);
             },
-            function ($arguments, $topicKey) {
+            function ($arguments, $topicKey, $contextKey = '') {
                 if ($this->legalResolver === null) return 'no resolver';
                 $country   = (string)($this->availableVariables['country']    ?? '');
                 $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
                 $jKey = $this->legalResolver::jurisdictionKeyFromProfile($country, $stateAbbr);
-                return $this->legalResolver->version((string)$topicKey, $jKey);
+                return $this->legalResolver->version((string)$topicKey, $jKey, (string)$contextKey);
             }
         );
         $this->availableFunctions[] = 'legalVersion';

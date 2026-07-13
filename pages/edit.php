@@ -24933,36 +24933,25 @@ You can test various expressions:
 
             <!-- Tabs -->
             <div id="legalPkgTabs">
-                <button class="lpkg-tab active" onclick="switchLegalTab('snippets',this)">Brief</button>
-                <button class="lpkg-tab" onclick="switchLegalTab('sections',this)">Full</button>
+                <button class="lpkg-tab active" onclick="switchLegalTab('snippets',this)">Context Entries</button>
                 <button class="lpkg-tab" onclick="switchLegalTab('ai_zones',this)">AI Zones</button>
                 <button class="lpkg-tab" onclick="switchLegalTab('tools',this)">Tools</button>
             </div>
 
-            <!-- "+ New" action bar — shown only on Brief/Full tabs -->
+            <!-- "+ New" action bar — shown only on Context Entries tab -->
             <div id="lpkg-new-bar" style="padding:5px 10px;border-bottom:1px solid #e0e0e0;background:#f8f9fa;display:flex;gap:8px">
                 <button id="lpkg-new-snippet-btn" class="btn btn-sm btn-outline-success" onclick="lpkgCreateNew('snippet')">
-                    + New brief for this jurisdiction
-                </button>
-                <button id="lpkg-new-section-btn" class="btn btn-sm btn-outline-success" style="display:none" onclick="lpkgCreateNew('section')">
-                    + New full for this jurisdiction
+                    + New context entry for this jurisdiction
                 </button>
             </div>
 
             <!-- Tab content area -->
             <div id="legalPkgBody">
 
-                <!-- ── BRIEF TAB ────────────────────────────────────── -->
+                <!-- ── CONTEXT ENTRIES TAB ────────────────────────────────────── -->
                 <div id="lpkg-tab-snippets" class="lpkg-tabpane">
                     <div id="lpkg-snippets-list">
-                        <div class="lpkg-loading">Loading brief items…</div>
-                    </div>
-                </div>
-
-                <!-- ── FULL TAB ────────────────────────────────────── -->
-                <div id="lpkg-tab-sections" class="lpkg-tabpane" style="display:none">
-                    <div id="lpkg-sections-list">
-                        <div class="lpkg-loading">Loading full items…</div>
+                        <div class="lpkg-loading">Loading context entries…</div>
                     </div>
                 </div>
 
@@ -25520,6 +25509,7 @@ May span multiple paragraphs.
         ownJuris:     null,
         pendingJuris: null,
         activeTab:    'snippets',
+        contextProfiles: [],
         editInfo:     null,
         editorCM:     null,
         referenceText: '',
@@ -25596,7 +25586,7 @@ May span multiple paragraphs.
     }
 
     function lpkgFormatHoverHtml(topicKey, type, sourceLabel, content) {
-        const displayType = type === 'section' ? 'full' : 'brief';
+        const displayType = type === 'section' ? 'context entry (legacy full)' : 'context entry';
         const title = `${topicKey} (${displayType})`;
         const safeTitle = lpkgEscapeHtml(title);
         const safeSource = lpkgEscapeHtml(sourceLabel);
@@ -25918,6 +25908,8 @@ May span multiple paragraphs.
     // ── Tab switching ─────────────────────────────────────────────────────────
 
     window.switchLegalTab = function(tab, btn) {
+        // Legacy compatibility: collapsed Full into Context Entries.
+        if (tab === 'sections') tab = 'snippets';
         document.querySelectorAll('.lpkg-tab').forEach(b => b.classList.remove('active'));
         document.querySelectorAll('.lpkg-tabpane').forEach(p => p.style.display = 'none');
         if (btn) btn.classList.add('active');
@@ -25927,13 +25919,9 @@ May span multiple paragraphs.
         lpkgRefreshCurrentTab();
         // Show/hide the "+ New" bar depending on the active tab
         const newBar    = document.getElementById('lpkg-new-bar');
-        const newSnipBtn = document.getElementById('lpkg-new-snippet-btn');
-        const newSecBtn  = document.getElementById('lpkg-new-section-btn');
         if (newBar) {
-            if (tab === 'snippets' || tab === 'sections') {
+            if (tab === 'snippets') {
                 newBar.style.display = 'flex';
-                if (newSnipBtn) newSnipBtn.style.display = tab === 'snippets' ? '' : 'none';
-                if (newSecBtn)  newSecBtn.style.display  = tab === 'sections' ? '' : 'none';
             } else {
                 newBar.style.display = 'none';
             }
@@ -25943,7 +25931,7 @@ May span multiple paragraphs.
     function lpkgRefreshCurrentTab() {
         switch (lpkgState.activeTab) {
             case 'snippets':  lpkgLoadContent('snippet');  break;
-            case 'sections':  lpkgLoadContent('section');  break;
+            case 'sections':  lpkgLoadContent('snippet');  break;
             case 'ai_zones':  lpkgLoadCacheEntries();      break;
             case 'tools':     lpkgLoadTools();              break;
         }
@@ -26067,7 +26055,7 @@ May span multiple paragraphs.
                     <span class="lpkg-key" title="${item.description}">${item.sub_key}</span>
                     ${tierLabel ? `<span class="lpkg-tier-badge ${tierClass}">${tierLabel}</span>` : ''}
                     <div class="lpkg-actions">
-                        <button class="btn btn-xs btn-outline-info" title="Insert at cursor"
+                        <button class="btn btn-xs btn-outline-info" title="Insert at cursor as {insert(\"topic/subtopic\", \"context_key\")}. Parameter #1 is the topic key, #2 is the context profile. Optional parameter #3 is a fallback topic key and is usually omitted."
                                 onmouseenter="lpkgShowHoverPreview(event,this,'${item.topic_key}','${type}')"
                                 onmousemove="lpkgMoveHoverPreview(event)"
                                 onmouseleave="lpkgHideHoverPreview()"
@@ -26113,6 +26101,143 @@ May span multiple paragraphs.
         container.innerHTML = html;
     }
 
+    async function lpkgLoadContextProfiles(force = false) {
+        if (!force && Array.isArray(lpkgState.contextProfiles) && lpkgState.contextProfiles.length) {
+            return lpkgState.contextProfiles;
+        }
+        const resp = await lpkgFetch({ action: 'getContextKeyCatalog' });
+        const profiles = Array.isArray(resp?.profiles) ? resp.profiles : [];
+        const normalized = [];
+        const seen = new Set();
+        profiles.forEach(p => {
+            const key = String(p?.key || '').trim();
+            if (!key || seen.has(key)) return;
+            seen.add(key);
+            normalized.push({
+                key,
+                label: String(p?.label || key).trim(),
+                description: String(p?.description || '').trim(),
+            });
+        });
+        if (!seen.has('general.standard')) {
+            normalized.unshift({
+                key: 'general.standard',
+                label: 'General standard',
+                description: 'Default context for most insert locations.',
+            });
+        }
+        lpkgState.contextProfiles = normalized;
+        return normalized;
+    }
+
+    function lpkgChooseContextProfileDialog(profiles, selectedKey = 'general.standard') {
+        return new Promise((resolve) => {
+            const overlay = document.createElement('div');
+            overlay.style.position = 'fixed';
+            overlay.style.inset = '0';
+            overlay.style.background = 'rgba(0, 0, 0, 0.35)';
+            overlay.style.zIndex = '2600';
+            overlay.style.display = 'flex';
+            overlay.style.alignItems = 'center';
+            overlay.style.justifyContent = 'center';
+
+            const box = document.createElement('div');
+            box.style.background = '#fff';
+            box.style.borderRadius = '8px';
+            box.style.boxShadow = '0 12px 30px rgba(0, 0, 0, 0.25)';
+            box.style.width = 'min(92vw, 560px)';
+            box.style.maxHeight = '84vh';
+            box.style.overflow = 'hidden';
+            box.style.display = 'flex';
+            box.style.flexDirection = 'column';
+
+            const title = document.createElement('div');
+            title.style.padding = '12px 14px 8px 14px';
+            title.style.fontWeight = '700';
+            title.style.fontSize = '0.98em';
+            title.textContent = 'Insert Context Entry';
+
+            const subtitle = document.createElement('div');
+            subtitle.style.padding = '0 14px 10px 14px';
+            subtitle.style.fontSize = '0.84em';
+            subtitle.style.color = '#555';
+            subtitle.textContent = 'Choose a context profile for this insert directive.';
+
+            const body = document.createElement('div');
+            body.style.padding = '0 14px 10px 14px';
+            body.style.overflow = 'auto';
+
+            const sel = document.createElement('select');
+            sel.className = 'form-control form-control-sm';
+            sel.style.marginBottom = '8px';
+
+            (profiles || []).forEach(p => {
+                const opt = document.createElement('option');
+                opt.value = String(p?.key || '');
+                opt.textContent = String(p?.label || p?.key || '');
+                sel.appendChild(opt);
+            });
+
+            sel.value = (profiles || []).some(p => String(p?.key) === String(selectedKey))
+                ? String(selectedKey)
+                : 'general.standard';
+
+            const help = document.createElement('div');
+            help.style.fontSize = '0.82em';
+            help.style.color = '#666';
+            help.style.minHeight = '38px';
+
+            const setHelp = () => {
+                const profile = (profiles || []).find(p => String(p?.key) === String(sel.value));
+                help.textContent = String(profile?.description || '');
+            };
+            sel.addEventListener('change', setHelp);
+            setHelp();
+
+            body.appendChild(sel);
+            body.appendChild(help);
+
+            const footer = document.createElement('div');
+            footer.style.display = 'flex';
+            footer.style.justifyContent = 'flex-end';
+            footer.style.gap = '8px';
+            footer.style.padding = '10px 14px 12px 14px';
+            footer.style.borderTop = '1px solid #e5e5e5';
+
+            const cancel = document.createElement('button');
+            cancel.type = 'button';
+            cancel.className = 'btn btn-sm btn-secondary';
+            cancel.textContent = 'Cancel';
+
+            const insertBtn = document.createElement('button');
+            insertBtn.type = 'button';
+            insertBtn.className = 'btn btn-sm btn-primary';
+            insertBtn.textContent = 'Insert';
+
+            const close = (value) => {
+                overlay.remove();
+                resolve(value);
+            };
+
+            cancel.addEventListener('click', () => close(null));
+            insertBtn.addEventListener('click', () => close(String(sel.value || 'general.standard')));
+            overlay.addEventListener('click', (evt) => {
+                if (evt.target === overlay) close(null);
+            });
+
+            footer.appendChild(cancel);
+            footer.appendChild(insertBtn);
+
+            box.appendChild(title);
+            box.appendChild(subtitle);
+            box.appendChild(body);
+            box.appendChild(footer);
+            overlay.appendChild(box);
+            document.body.appendChild(overlay);
+            sel.focus();
+        });
+    }
+
     window.lpkgToggleCat = function(header) {
         const body = header.nextElementSibling;
         body.classList.toggle('collapsed');
@@ -26123,10 +26248,12 @@ May span multiple paragraphs.
 
     // ── Insert at cursor ─────────────────────────────────────────────────────
 
-    window.lpkgInsertAtCursor = function(topicKey, type) {
+    window.lpkgInsertAtCursor = async function(topicKey, type) {
         if (!window.theEditor || !window.theEditor.codemirror) return;
-        const variant = type === 'section' ? 'full' : 'brief';
-        const str = '{legalContent("' + topicKey + '", "' + variant + '")}';
+        const profiles = await lpkgLoadContextProfiles();
+        const selectedContext = await lpkgChooseContextProfileDialog(profiles, 'general.standard');
+        if (!selectedContext) return;
+        const str = '{insert("' + topicKey + '", "' + selectedContext + '")}';
         const cm  = window.theEditor.codemirror;
         cm.replaceSelection(str);
         cm.focus();
@@ -26195,7 +26322,7 @@ May span multiple paragraphs.
         const titleEl   = document.getElementById('legalPkgEditorTitle');
         const readonlyNote = document.getElementById('legalPkgEditorReadonlyNote');
 
-        const displayType = type === 'section' ? 'full' : 'brief';
+        const displayType = type === 'section' ? 'context entry (legacy full)' : 'context entry';
         titleEl.textContent = layer + ' › ' + topicKey + ' (' + displayType + ')';
 
         // System-layer edits: show note + create in author layer automatically

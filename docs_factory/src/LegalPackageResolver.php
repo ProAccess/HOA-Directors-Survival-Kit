@@ -52,14 +52,27 @@ class LegalPackageResolver
     // -------------------------------------------------------------------------
 
     /** Resolve legal content using canonical base topic keys and .md files. */
-    public function content(string $topicKey, string $jKey, string $variant = 'brief', string $fallbackKey = ''): string
+    public function content(string $topicKey, string $jKey, string $variant = 'brief', string $fallbackKey = '', string $contextKey = ''): string
     {
         $baseTopic = $this->baseTopicKey($topicKey);
-        [$content] = $this->resolveAny($baseTopic, ['.md'], $jKey);
+        $normalizedContext = $this->normalizeContextKey($contextKey);
+
+        $content = null;
+        if ($normalizedContext !== 'general.standard') {
+            [$content] = $this->resolveAny($this->contextualTopicKey($baseTopic, $normalizedContext), ['.md'], $jKey);
+        }
+        if ($content === null) {
+            [$content] = $this->resolveAny($baseTopic, ['.md'], $jKey);
+        }
 
         if ($content === null && $fallbackKey !== '') {
             $fallbackBaseTopic = $this->baseTopicKey($fallbackKey);
-            [$content] = $this->resolveAny($fallbackBaseTopic, ['.md'], $jKey);
+            if ($normalizedContext !== 'general.standard') {
+                [$content] = $this->resolveAny($this->contextualTopicKey($fallbackBaseTopic, $normalizedContext), ['.md'], $jKey);
+            }
+            if ($content === null) {
+                [$content] = $this->resolveAny($fallbackBaseTopic, ['.md'], $jKey);
+            }
         }
 
         return $content ?? '';
@@ -73,9 +86,9 @@ class LegalPackageResolver
      * @param string $fallbackKey  Optional explicit fallback topic key if primary not found
      * @return string              Resolved markdown content, or "" if not found anywhere
      */
-    public function snippet(string $topicKey, string $jKey, string $fallbackKey = ''): string
+    public function snippet(string $topicKey, string $jKey, string $fallbackKey = '', string $contextKey = ''): string
     {
-        return $this->content($topicKey, $jKey, 'insert', $fallbackKey);
+        return $this->content($topicKey, $jKey, 'insert', $fallbackKey, $contextKey);
     }
 
     /**
@@ -86,9 +99,9 @@ class LegalPackageResolver
      * @param string $fallbackKey  Optional explicit fallback topic key
      * @return string              Resolved markdown content, or "" if not found anywhere
      */
-    public function section(string $topicKey, string $jKey, string $fallbackKey = ''): string
+    public function section(string $topicKey, string $jKey, string $fallbackKey = '', string $contextKey = ''): string
     {
-        return $this->content($topicKey, $jKey, 'insert', $fallbackKey);
+        return $this->content($topicKey, $jKey, 'insert', $fallbackKey, $contextKey);
     }
 
     /**
@@ -98,10 +111,17 @@ class LegalPackageResolver
      * @param string $jKey      Jurisdiction key e.g. "us/ca"
      * @return bool
      */
-    public function exists(string $topicKey, string $jKey): bool
+    public function exists(string $topicKey, string $jKey, string $contextKey = ''): bool
     {
         $baseTopic = $this->baseTopicKey($topicKey);
-        [, $path] = $this->resolveAny($baseTopic, ['.md'], $jKey);
+        $normalizedContext = $this->normalizeContextKey($contextKey);
+        $path = null;
+        if ($normalizedContext !== 'general.standard') {
+            [, $path] = $this->resolveAny($this->contextualTopicKey($baseTopic, $normalizedContext), ['.md'], $jKey);
+        }
+        if ($path === null) {
+            [, $path] = $this->resolveAny($baseTopic, ['.md'], $jKey);
+        }
         return $path !== null;
     }
 
@@ -113,16 +133,28 @@ class LegalPackageResolver
      * @param string $jKey      Jurisdiction key e.g. "us/ca"
      * @return string
      */
-    public function version(string $topicKey, string $jKey): string
+    public function version(string $topicKey, string $jKey, string $contextKey = ''): string
     {
         $fallbacks = $this->fallbackChain($jKey);
         $layers    = [$this->authorLayerBase, $this->systemLayerBase];
         $baseTopic = $this->baseTopicKey($topicKey);
+        $normalizedContext = $this->normalizeContextKey($contextKey);
+        $candidates = [$baseTopic];
+        if ($normalizedContext !== 'general.standard') {
+            array_unshift($candidates, $this->contextualTopicKey($baseTopic, $normalizedContext));
+        }
 
         foreach ($layers as $base) {
             foreach ($fallbacks as $fKey) {
                 $dir = $base . '/jurisdictions/' . $fKey . '/';
-                if ($this->topicExistsAtTier($dir, $baseTopic)) {
+                $found = false;
+                foreach ($candidates as $candidateTopic) {
+                    if ($this->topicExistsAtTier($dir, $candidateTopic)) {
+                        $found = true;
+                        break;
+                    }
+                }
+                if ($found) {
                     $rulesPath = $dir . 'rules.json';
                     if (file_exists($rulesPath)) {
                         $rules = json_decode(file_get_contents($rulesPath), true) ?? [];
@@ -264,6 +296,31 @@ class LegalPackageResolver
     private function topicExistsAtTier(string $dir, string $baseTopic): bool
     {
         return file_exists($dir . $baseTopic . '.md');
+    }
+
+    private function normalizeContextKey(string $contextKey): string
+    {
+        $clean = strtolower(trim($contextKey));
+        if ($clean === '') return 'general.standard';
+        $clean = preg_replace('/[^a-z0-9._\-]/', '', $clean);
+        if ($clean === '' || $clean === '.' || $clean === '-') {
+            return 'general.standard';
+        }
+        return $clean;
+    }
+
+    private function contextualTopicKey(string $baseTopic, string $contextKey): string
+    {
+        if ($baseTopic === '') return '';
+        $parts = explode('/', $baseTopic);
+        $last = array_pop($parts);
+        $slug = preg_replace('/[^a-z0-9]+/', '-', $contextKey);
+        $slug = trim((string)$slug, '-');
+        if ($slug === '') {
+            $slug = 'general-standard';
+        }
+        $parts[] = $last . '--ctx-' . $slug;
+        return implode('/', $parts);
     }
 
     /**

@@ -925,14 +925,18 @@ function buildUnifiedCanonicalInventory(string $jKey, bool $includeFallback = tr
     return $inventory;
 }
 
-function legalCanonicalFilename(string $sub, string $type): string
+function legalCanonicalFilename(string $sub, string $type, string $contextKey = 'general.standard'): string
 {
     // Canonical current model: single Context Entry file per topic key.
     // Keep type parameter for API compatibility only.
-    return $sub . '.md';
+    $normalizedContext = normalizeContextKey($contextKey);
+    if ($normalizedContext === 'general.standard') {
+        return $sub . '.md';
+    }
+    return $sub . '--ctx-' . contextKeySlug($normalizedContext) . '.md';
 }
 
-function resolveLegalFilePath(string $base, string $jKey, string $topicKey, string $type): array
+function resolveLegalFilePath(string $base, string $jKey, string $topicKey, string $type, string $contextKey = 'general.standard'): array
 {
     $parts = explode('/', $topicKey);
     if (count($parts) !== 2) {
@@ -941,13 +945,23 @@ function resolveLegalFilePath(string $base, string $jKey, string $topicKey, stri
 
     [$cat, $sub] = $parts;
 
-    $canonicalRel = 'jurisdictions/' . $jKey . '/' . $cat . '/' . legalCanonicalFilename($sub, $type);
+    $normalizedContext = normalizeContextKey($contextKey);
+    $canonicalRel = 'jurisdictions/' . $jKey . '/' . $cat . '/' . legalCanonicalFilename($sub, $type, $normalizedContext);
     $canonicalFull = safePath($base, $canonicalRel);
     if ($canonicalFull !== false && file_exists($canonicalFull)) {
-        return ['full' => $canonicalFull, 'rel' => $canonicalRel, 'cat' => $cat, 'sub' => $sub, 'isCanonical' => true];
+        return ['full' => $canonicalFull, 'rel' => $canonicalRel, 'cat' => $cat, 'sub' => $sub, 'isCanonical' => true, 'context_key' => $normalizedContext];
     }
 
-    return ['full' => null, 'rel' => $canonicalRel, 'cat' => $cat, 'sub' => $sub, 'isCanonical' => true];
+    // Non-default context keys fall back to the default canonical file.
+    if ($normalizedContext !== 'general.standard') {
+        $defaultRel = 'jurisdictions/' . $jKey . '/' . $cat . '/' . legalCanonicalFilename($sub, $type, 'general.standard');
+        $defaultFull = safePath($base, $defaultRel);
+        if ($defaultFull !== false && file_exists($defaultFull)) {
+            return ['full' => $defaultFull, 'rel' => $defaultRel, 'cat' => $cat, 'sub' => $sub, 'isCanonical' => true, 'context_key' => 'general.standard'];
+        }
+    }
+
+    return ['full' => null, 'rel' => $canonicalRel, 'cat' => $cat, 'sub' => $sub, 'isCanonical' => true, 'context_key' => $normalizedContext];
 }
 
 /** Return template roots to scan for insertBrief/insertFull usage. */
@@ -978,14 +992,18 @@ function parseLegalReferences(string $content): array
     $lines = preg_split('/\r\n|\n|\r/', $content);
     foreach ($lines as $idx => $line) {
         // Unified + legacy insert forms.
-        if (preg_match_all('/\{insert\("([^"]+)"(?:\s*,\s*"([^"]+)")?\)\}/', $line, $mInsert, PREG_SET_ORDER)) {
+        if (preg_match_all('/\{insert\("([^"]+)"(?:\s*,\s*"([^"]*)")?(?:\s*,\s*"([^"]*)")?\)\}/', $line, $mInsert, PREG_SET_ORDER)) {
             foreach ($mInsert as $hit) {
+            $contextKey = normalizeContextKey((string)($hit[2] ?? ''));
+            $fallbackKey = (string)($hit[3] ?? '');
                 $refs[] = [
                     // Keep legacy kind labels for compatibility with existing reporting fields.
                     'kind' => 'snippet',
                     'topic_key' => (string)$hit[1],
                     'line' => $idx + 1,
                     'variant' => 'insert',
+                    'fallback_key' => $fallbackKey,
+                    'context_key' => $contextKey,
                 ];
             }
         }
@@ -1026,18 +1044,22 @@ function parseLegalReferences(string $content): array
 function parseLegalReferencesFromLine(string $line, string $topicKeyFilter = ''): array
 {
     $refs = [];
-    if (preg_match_all('/\{insert\("([^"]+)"(?:\s*,\s*"([^"]+)")?\)\}/', $line, $mInsert, PREG_SET_ORDER)) {
+        if (preg_match_all('/\{insert\("([^"]+)"(?:\s*,\s*"([^"]*)")?(?:\s*,\s*"([^"]*)")?\)\}/', $line, $mInsert, PREG_SET_ORDER)) {
         foreach ($mInsert as $hit) {
             $hitTopic = (string)($hit[1] ?? '');
             if ($topicKeyFilter !== '' && $hitTopic !== $topicKeyFilter) {
                 continue;
             }
+            $contextKey = normalizeContextKey((string)($hit[2] ?? ''));
+            $fallbackKey = (string)($hit[3] ?? '');
             $refs[] = [
                 // Keep legacy kind labels for compatibility with existing reporting fields.
                 'kind' => 'snippet',
                 'topic_key' => $hitTopic,
                 'expression' => (string)($hit[0] ?? ''),
                 'variant' => 'insert',
+                'fallback_key' => $fallbackKey,
+                'context_key' => $contextKey,
             ];
         }
     }
@@ -1247,6 +1269,7 @@ function buildDependencyIndex(string $jurisdiction = ''): array
                     'topic_key' => $r['topic_key'],
                     'kind' => $r['kind'],
                     'line' => (int)($r['line'] ?? 0),
+                    'context_key' => normalizeContextKey((string)($r['context_key'] ?? '')),
                     'resolved_jurisdiction' => $resolvedJurisdiction,
                 ];
 
@@ -1292,6 +1315,7 @@ function buildDependencyIndex(string $jurisdiction = ''): array
                     'topic_key' => $r['topic_key'],
                     'kind' => $r['kind'],
                     'line' => (int)($r['line'] ?? 0),
+                    'context_key' => normalizeContextKey((string)($r['context_key'] ?? '')),
                     'resolved_jurisdiction' => $resolvedJurisdiction,
                 ];
                 $resources[$r['topic_key']]['docs'][$docId]['ref_count']++;
@@ -1381,6 +1405,153 @@ function buildDependencyIndex(string $jurisdiction = ''): array
             'resources_count' => count($resourceRows),
         ],
     ];
+}
+
+function inferContextKeyFromTemplateNeighborhood(array $lines, int $lineNumber, string $topicKey): string
+{
+    $idx = max(0, $lineNumber - 1);
+    $start = max(0, $idx - 6);
+    $end = min(count($lines) - 1, $idx + 6);
+
+    $window = [];
+    for ($i = $start; $i <= $end; $i++) {
+        $window[] = strtolower((string)($lines[$i] ?? ''));
+    }
+    $haystack = implode("\n", $window);
+
+    $heading = '';
+    for ($i = $idx; $i >= 0; $i--) {
+        $line = trim((string)($lines[$i] ?? ''));
+        if (preg_match('/^#{1,6}\s+(.+)$/', $line, $m)) {
+            $heading = strtolower(trim((string)($m[1] ?? '')));
+            break;
+        }
+    }
+
+    $scored = [];
+    $addScore = static function (array &$scores, string $key, int $weight): void {
+        if (!isset($scores[$key])) $scores[$key] = 0;
+        $scores[$key] += $weight;
+    };
+
+    if (str_contains($topicKey, 'disclosure/annual_disclosure')) {
+        if (preg_match('/member access|inspect|inspection|copy|redact|request/i', $haystack . "\n" . $heading)) {
+            $addScore($scored, 'records.member_access', 10);
+        }
+        if (preg_match('/retention|retain|archiv|records live|records-retention|record retention/i', $haystack . "\n" . $heading)) {
+            $addScore($scored, 'records.retention_baseline', 9);
+        }
+    }
+
+    if (str_contains($topicKey, 'enforcement/idrs')) {
+        if (preg_match('/pre-?suit|before filing|before suit|lawsuit|litigation|required before suit|required before filing/i', $haystack . "\n" . $heading)) {
+            $addScore($scored, 'dispute.pre_suit_requirement', 10);
+        }
+        if (preg_match('/internal dispute|idr|meet-and-confer|three layers|informal resolution/i', $haystack . "\n" . $heading)) {
+            $addScore($scored, 'dispute.idr_overview', 8);
+        }
+    }
+
+    if (empty($scored)) {
+        return 'general.standard';
+    }
+
+    arsort($scored, SORT_NUMERIC);
+    $winner = array_key_first($scored);
+    return is_string($winner) && $winner !== '' ? $winner : 'general.standard';
+}
+
+function inferTopicContextHintsFromTemplates(): array
+{
+    static $cache = null;
+    if (is_array($cache)) return $cache;
+
+    $scores = [];
+
+    $roots = [];
+    $seenRoots = [];
+
+    $appendRoot = static function (string $path) use (&$roots, &$seenRoots): void {
+        $real = realpath($path);
+        if ($real === false || !is_dir($real)) return;
+        if (isset($seenRoots[$real])) return;
+        $seenRoots[$real] = true;
+        $roots[] = $real;
+    };
+
+    foreach (dependencyTemplateRoots() as $rootInfo) {
+        $appendRoot((string)($rootInfo['path'] ?? ''));
+    }
+    foreach (glob(__DIR__ . '/../authorfiles/*/templates', GLOB_ONLYDIR) ?: [] as $root) {
+        $appendRoot((string)$root);
+    }
+    foreach (glob(__DIR__ . '/../publications/authors/*/templates', GLOB_ONLYDIR) ?: [] as $root) {
+        $appendRoot((string)$root);
+    }
+
+    foreach ($roots as $root) {
+        if (!is_dir($root)) continue;
+
+        $it = new RecursiveIteratorIterator(
+            new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS)
+        );
+
+        foreach ($it as $file) {
+            if (!$file->isFile()) continue;
+            $ext = strtolower(pathinfo($file->getFilename(), PATHINFO_EXTENSION));
+            if (!in_array($ext, ['md', 'rmd'], true)) continue;
+
+            $base = $file->getBasename();
+            if (preg_match('/copy|exper/i', $base)) continue;
+
+            $fullPath = $file->getPathname();
+            $content = @file_get_contents($fullPath);
+            if (!is_string($content) || $content === '') continue;
+
+            $lines = preg_split('/\r\n|\n|\r/', $content);
+            if (!is_array($lines) || empty($lines)) continue;
+
+            foreach ($lines as $idx => $lineText) {
+                $refs = parseLegalReferencesFromLine((string)$lineText);
+                if (empty($refs)) continue;
+
+                foreach ($refs as $ref) {
+                    $topicKey = strtolower(trim((string)($ref['topic_key'] ?? '')));
+                    if ($topicKey === '') continue;
+
+                    $explicitKey = normalizeContextKey((string)($ref['context_key'] ?? ''));
+                    $inferredKey = ($explicitKey !== 'general.standard')
+                        ? $explicitKey
+                        : inferContextKeyFromTemplateNeighborhood($lines, $idx + 1, $topicKey);
+
+                    if (!isset($scores[$topicKey])) $scores[$topicKey] = [];
+                    if (!isset($scores[$topicKey][$inferredKey])) $scores[$topicKey][$inferredKey] = 0;
+                    $scores[$topicKey][$inferredKey] += ($explicitKey !== 'general.standard') ? 8 : 2;
+                }
+            }
+        }
+    }
+
+    $hints = [];
+    foreach ($scores as $topicKey => $topicScores) {
+        if (!is_array($topicScores) || empty($topicScores)) continue;
+        arsort($topicScores, SORT_NUMERIC);
+        $winner = array_key_first($topicScores);
+        if (is_string($winner) && $winner !== '') {
+            $hints[$topicKey] = normalizeContextKey($winner);
+        }
+    }
+
+    $cache = $hints;
+    return $cache;
+}
+
+function inferContextKeyForTopic(string $topicKey): string
+{
+    $normalizedTopic = strtolower(trim($topicKey));
+    if ($normalizedTopic === '') return 'general.standard';
+    $hints = inferTopicContextHintsFromTemplates();
+    return normalizeContextKey((string)($hints[$normalizedTopic] ?? 'general.standard'));
 }
 
 /** Return dependency index with lightweight file cache to avoid repeated full scans. */
@@ -1606,13 +1777,33 @@ function checkRunIsSameDay(array $run): bool
     }
 }
 
-function buildCheckRecordKey(array $item, string $type, ?int $sourceIndex = null): string
+function buildCheckRecordKey(array $item, string $type, ?int $sourceIndex = null, string $contextKey = 'general.standard'): string
 {
     $key = (string)($item['topic_key'] ?? '') . '|' . $type;
+    $key .= '|ctx:' . normalizeContextKey($contextKey);
     if ($sourceIndex !== null) {
         $key .= '|src:' . $sourceIndex;
     }
     return $key;
+}
+
+function normalizeContextKey(string $contextKey): string
+{
+    $clean = strtolower(trim($contextKey));
+    if ($clean === '') return 'general.standard';
+    $clean = preg_replace('/[^a-z0-9._\-]/', '', $clean);
+    if ($clean === '' || $clean === '.' || $clean === '-') {
+        return 'general.standard';
+    }
+    return $clean;
+}
+
+function contextKeySlug(string $contextKey): string
+{
+    $normalized = normalizeContextKey($contextKey);
+    $slug = preg_replace('/[^a-z0-9]+/', '-', $normalized);
+    $slug = trim((string)$slug, '-');
+    return $slug === '' ? 'general-standard' : $slug;
 }
 
 /**
@@ -1633,7 +1824,8 @@ function dedupeCheckRecordsByTopicKey(array $records): array
         $topicKey = (string)($record['entity']['topic_key'] ?? '');
         if ($topicKey === '') continue;
         $sourceIndex = isset($record['source_index']) && is_numeric($record['source_index']) ? (int)$record['source_index'] : null;
-        $dedupeKey = $topicKey . '|' . ($sourceIndex ?? '');
+        $contextKey = normalizeContextKey((string)($record['context_key'] ?? ''));
+        $dedupeKey = $topicKey . '|' . $contextKey . '|' . ($sourceIndex ?? '');
 
         if (!isset($bestByKey[$dedupeKey])) {
             $bestByKey[$dedupeKey] = $record;
@@ -1653,6 +1845,54 @@ function dedupeCheckRecordsByTopicKey(array $records): array
         $out[] = $bestByKey[$dedupeKey];
     }
     return $out;
+}
+
+function sourcePriorityMap(array $rules): array
+{
+    $sources = normalizeSourcesForCheck($rules);
+    $priority = [];
+    foreach ($sources as $idx => $source) {
+        $priority[(int)$idx] = (int)$idx;
+    }
+    return $priority;
+}
+
+function parseTimestampForSort(mixed $value): int
+{
+    $ts = strtotime((string)$value);
+    return $ts === false ? 0 : $ts;
+}
+
+function compareAcceptedCandidates(array $a, array $b, array $sourcePriority): int
+{
+    $aRec = $a['record'] ?? [];
+    $bRec = $b['record'] ?? [];
+
+    $aEdited = ((string)($aRec['decision'] ?? '') === 'accepted_with_edits') ? 1 : 0;
+    $bEdited = ((string)($bRec['decision'] ?? '') === 'accepted_with_edits') ? 1 : 0;
+    if ($aEdited !== $bEdited) return $bEdited <=> $aEdited;
+
+    $aPriority = PHP_INT_MAX;
+    $bPriority = PHP_INT_MAX;
+    if (isset($aRec['source_index']) && is_numeric($aRec['source_index'])) {
+        $idx = (int)$aRec['source_index'];
+        $aPriority = $sourcePriority[$idx] ?? $idx;
+    }
+    if (isset($bRec['source_index']) && is_numeric($bRec['source_index'])) {
+        $idx = (int)$bRec['source_index'];
+        $bPriority = $sourcePriority[$idx] ?? $idx;
+    }
+    if ($aPriority !== $bPriority) return $aPriority <=> $bPriority;
+
+    $aConf = (float)($aRec['confidence'] ?? 0);
+    $bConf = (float)($bRec['confidence'] ?? 0);
+    if ($aConf !== $bConf) return $bConf <=> $aConf;
+
+    $aTs = max(parseTimestampForSort($aRec['reviewed_at'] ?? ''), parseTimestampForSort($aRec['checked_at'] ?? ''));
+    $bTs = max(parseTimestampForSort($bRec['reviewed_at'] ?? ''), parseTimestampForSort($bRec['checked_at'] ?? ''));
+    if ($aTs !== $bTs) return $bTs <=> $aTs;
+
+    return strcmp((string)($aRec['record_id'] ?? ''), (string)($bRec['record_id'] ?? ''));
 }
 
 function pickPilotCategory(array $manifest, string $requested = ''): string
@@ -2158,6 +2398,48 @@ function loadContextEntryCatalog(): array
     return $catalog;
 }
 
+function loadContextKeyCatalog(): array
+{
+    $defaultProfiles = [
+        ['key' => 'auto.infer', 'label' => 'Auto infer', 'description' => 'Infer context from markdown neighborhood around insert calls.'],
+        ['key' => 'general.standard', 'label' => 'General standard', 'description' => 'Default context for most insert locations.'],
+        ['key' => 'records.retention_baseline', 'label' => 'Records retention baseline', 'description' => 'Retention policy framing near records lifecycle guidance.'],
+        ['key' => 'records.member_access', 'label' => 'Records member access', 'description' => 'Member inspection and production rights framing.'],
+        ['key' => 'dispute.idr_overview', 'label' => 'Dispute IDR overview', 'description' => 'IDR process overview language.'],
+        ['key' => 'dispute.pre_suit_requirement', 'label' => 'Dispute pre-suit requirement', 'description' => 'Pre-litigation ADR/IDR requirement framing.'],
+    ];
+
+    $path = __DIR__ . '/../gendocs/legal_packages/context_key_catalog.json';
+    if (!is_file($path)) {
+        return $defaultProfiles;
+    }
+
+    $raw = @file_get_contents($path);
+    $decoded = is_string($raw) ? json_decode($raw, true) : null;
+    $profiles = is_array($decoded['profiles'] ?? null) ? $decoded['profiles'] : [];
+    if (empty($profiles)) {
+        return $defaultProfiles;
+    }
+
+    $out = [];
+    foreach ($profiles as $profile) {
+        if (!is_array($profile)) continue;
+        $key = normalizeContextKey((string)($profile['key'] ?? ''));
+        if ($key === '') continue;
+        $out[] = [
+            'key' => $key,
+            'label' => trim((string)($profile['label'] ?? $key)),
+            'description' => trim((string)($profile['description'] ?? '')),
+        ];
+    }
+
+    if (empty($out)) {
+        return $defaultProfiles;
+    }
+
+    return $out;
+}
+
 function mergeContextEntryParams(array $base, array $overlay): array
 {
     foreach ($overlay as $k => $v) {
@@ -2487,7 +2769,7 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
     return $deterministic;
 }
 
-function buildPlaceholderCheckRecords(string $jKey, string $layer, string $category, array $rules, array $manifest, string $topicKeyFilter = '', array $existingRun = [], ?int $sourceIndex = null, string $sourceContext = '', bool $strictSourceMatch = false): array
+function buildPlaceholderCheckRecords(string $jKey, string $layer, string $category, array $rules, array $manifest, string $topicKeyFilter = '', array $existingRun = [], ?int $sourceIndex = null, string $sourceContext = '', bool $strictSourceMatch = false, string $contextKey = 'general.standard'): array
 {
     global $ai_provider, $ai_model, $ai_legal_model, $ai_prompt_version;
 
@@ -2524,6 +2806,8 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         }
     }
 
+    $contextKey = normalizeContextKey($contextKey);
+    $autoInferContext = ($contextKey === 'auto.infer');
     $records = [];
     $processed = [];
     if (!empty($existingRun['records']) && is_array($existingRun['records'])) {
@@ -2537,7 +2821,8 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
             $existingType = (string)($existingRecord['entity']['type'] ?? 'snippet');
             $existingTopic = (string)($existingRecord['entity']['topic_key'] ?? '');
             $existingSourceIndex = isset($existingRecord['source_index']) && is_numeric($existingRecord['source_index']) ? (int)$existingRecord['source_index'] : null;
-            $existingKey = buildCheckRecordKey(['topic_key' => $existingTopic], $existingType, $existingSourceIndex);
+            $existingContextKey = normalizeContextKey((string)($existingRecord['context_key'] ?? ''));
+            $existingKey = buildCheckRecordKey(['topic_key' => $existingTopic], $existingType, $existingSourceIndex, $existingContextKey);
             if ($existingKey !== '|') {
                 $processed[$existingKey] = true;
                 $records[] = $existingRecord;
@@ -2567,7 +2852,10 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
 
         $fullPath = (string)$item['full_path'];
         $type = 'context_entry';
-        $recordKey = buildCheckRecordKey($item, $type, $sourceIndex);
+        $effectiveContextKey = $autoInferContext
+            ? inferContextKeyForTopic((string)($item['topic_key'] ?? ''))
+            : $contextKey;
+        $recordKey = buildCheckRecordKey($item, $type, $sourceIndex, $effectiveContextKey);
         if (isset($processed[$recordKey])) {
             continue;
         }
@@ -2582,6 +2870,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         $records[] = [
             'record_id' => $recordId,
             'source_index' => $sourceIndex,
+            'context_key' => $effectiveContextKey,
             'checked_at' => $checkedAt,
             'jurisdiction' => $jKey,
             'level' => $layer,
@@ -2630,6 +2919,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         $currentRun['category'] = $category;
         $currentRun['topic_key'] = $topicKeyFilter;
         $currentRun['source_index'] = $existingRun['source_index'] ?? null;
+        $currentRun['context_key'] = $contextKey;
         $currentRun['status'] = 'running';
         $currentRun['records'] = $records;
         $currentRun['record_count'] = count($records);
@@ -2674,6 +2964,10 @@ switch ($action) {
     case 'getManifest':
         requireLegalMaint();
         jsonExit(['manifest' => loadManifest()]);
+
+    case 'getContextKeyCatalog':
+        requireLegalMaint();
+        jsonExit(['profiles' => loadContextKeyCatalog()]);
 
     case 'getDependencyIndex': {
             requireLegalMaint();
@@ -2778,6 +3072,7 @@ switch ($action) {
             $topicKey = preg_replace('/[^a-z0-9_\-\/]/', '', (string)($params['topic_key'] ?? ''));
             $sourceIndexRaw = $params['source_index'] ?? null;
             $sourceIndex = is_numeric($sourceIndexRaw) ? (int)$sourceIndexRaw : null;
+            $contextKey = normalizeContextKey((string)($params['context_key'] ?? 'general.standard'));
             $forceRun = !empty($params['force']);
             $verifyAllRequested = !empty($params['verify_all']);
 
@@ -2843,6 +3138,7 @@ switch ($action) {
             $sameRunScope = !empty($existingRun)
                 && ((string)($existingRun['category'] ?? '') === $scopeCategory)
                 && ((string)($existingRun['topic_key'] ?? '') === $topicKey)
+                && (normalizeContextKey((string)($existingRun['context_key'] ?? '')) === $contextKey)
                 && ($existingSourceIndex === $sourceIndex);
             $resuming = !$forceRun && $sameRunScope && (($existingRun['status'] ?? '') !== 'completed') && $existingIsFresh;
 
@@ -2859,6 +3155,7 @@ switch ($action) {
                     'category' => $existingRun['category'] ?? $scopeCategory,
                     'topic_key' => $existingRun['topic_key'] ?? $topicKey,
                     'source_index' => $existingRun['source_index'] ?? $sourceIndex,
+                    'context_key' => $existingRun['context_key'] ?? $contextKey,
                     'record_count' => (int)($existingRun['record_count'] ?? 0),
                     'processed_count' => (int)($existingRun['completed_count'] ?? $existingRun['record_count'] ?? 0),
                     'total_count' => (int)($existingRun['total_count'] ?? $existingRun['record_count'] ?? 0),
@@ -2877,6 +3174,7 @@ switch ($action) {
                     'category' => $scopeCategory,
                     'topic_key' => $topicKey,
                     'source_index' => $sourceIndex,
+                    'context_key' => $contextKey,
                     'record_count' => 0,
                     'completed_count' => 0,
                     'total_count' => 0,
@@ -2888,6 +3186,7 @@ switch ($action) {
                 $existingRun['category'] = $scopeCategory;
                 $existingRun['topic_key'] = $topicKey;
                 $existingRun['source_index'] = $sourceIndex;
+                $existingRun['context_key'] = $contextKey;
                 $existingRun['updated_at'] = date('c');
             }
 
@@ -2899,6 +3198,7 @@ switch ($action) {
                 'category' => $scopeCategory,
                 'topic_key' => $topicKey,
                 'source_index' => $sourceIndex,
+                'context_key' => $contextKey,
                 'force' => $forceRun,
                 'verify_all' => $verifyAll,
             ]);
@@ -2932,7 +3232,8 @@ switch ($action) {
                         $runSeed,
                         is_int($sourceIndexToRun) ? $sourceIndexToRun : null,
                         $sourceContextToRun,
-                        $strictSourceMatch
+                        $strictSourceMatch,
+                        $contextKey
                     );
                     $records = $result['records'] ?? $records;
                     $totalCount += (int)($result['total_count'] ?? 0);
@@ -2968,6 +3269,7 @@ switch ($action) {
                     $run['last_zero_source_check'] = [
                         'checked_at' => date('c'),
                         'source_index' => $sourceIndex,
+                        'context_key' => $contextKey,
                         'category' => $scopeCategory,
                         'topic_key' => $topicKey,
                     ];
@@ -2989,6 +3291,7 @@ switch ($action) {
                 'category' => $scopeCategory,
                 'topic_key' => $topicKey,
                 'source_index' => $sourceIndex,
+                'context_key' => $contextKey,
                 'record_count' => count($records),
                 'status' => $run['status'],
                 'force' => $forceRun,
@@ -3012,6 +3315,7 @@ switch ($action) {
                 'category' => $scopeCategory,
                 'topic_key' => $topicKey,
                 'source_index' => $sourceIndex,
+                'context_key' => $contextKey,
                 'record_count' => $sourceRecordCount,
                 'source_record_count' => $sourceRecordCount,
                 'processed_count' => $sourceRecordCount,
@@ -3026,11 +3330,25 @@ switch ($action) {
             $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
             $decisionFilter = trim((string)($params['decision'] ?? ''));
+            $contextKey = normalizeContextKey((string)($params['context_key'] ?? 'general.standard'));
             $limit = max(1, min(500, (int)($params['limit'] ?? 200)));
 
             if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
 
             $run = loadCheckRun($jKey, $layer);
+            if (!empty($run)) {
+                $runContextKey = normalizeContextKey((string)($run['context_key'] ?? 'general.standard'));
+                if ($runContextKey !== $contextKey) {
+                    jsonExit([
+                        'exists' => false,
+                        'jurisdiction' => $jKey,
+                        'level' => $layer,
+                        'records' => [],
+                        'count' => 0,
+                        'context_key' => $contextKey,
+                    ]);
+                }
+            }
             if (empty($run)) {
                 jsonExit([
                     'exists' => false,
@@ -3038,6 +3356,7 @@ switch ($action) {
                     'level' => $layer,
                     'records' => [],
                     'count' => 0,
+                    'context_key' => $contextKey,
                 ]);
             }
 
@@ -3055,6 +3374,7 @@ switch ($action) {
 
             $records = dedupeCheckRecordsByTopicKey($run['records'] ?? []);
             foreach ($records as &$record) {
+                $record['context_key'] = normalizeContextKey((string)($record['context_key'] ?? ''));
                 $hasParams = is_array($record['context_entry_parameters'] ?? null) && !empty($record['context_entry_parameters']);
                 if ($hasParams) continue;
                 $topicKey = (string)($record['entity']['topic_key'] ?? '');
@@ -3085,6 +3405,7 @@ switch ($action) {
                 'category' => $run['category'] ?? '',
                 'topic_key' => $run['topic_key'] ?? '',
                 'source_index' => $run['source_index'] ?? null,
+                'context_key' => $run['context_key'] ?? 'general.standard',
                 'records' => $records,
                 'count' => count($records),
             ]);
@@ -3142,6 +3463,7 @@ switch ($action) {
             $acceptedText = (string)($params['accepted_text'] ?? '');
             $decisionNotes = trim((string)($params['decision_notes'] ?? ''));
             $contextEntryParams = $params['context_entry_parameters'] ?? null;
+            $contextKey = normalizeContextKey((string)($params['context_key'] ?? 'general.standard'));
 
             if ($layer === 'system') requireSystemLegalMaint();
             if ($jKey === '' || $recordId === '') jsonExit(['error' => 'Missing jurisdiction or record_id.'], 400);
@@ -3172,6 +3494,7 @@ switch ($action) {
                 $record['decision'] = $decision;
                 $record['accepted_text'] = $acceptedText;
                 $record['decision_notes'] = $decisionNotes;
+                $record['context_key'] = $contextKey;
                 if (is_array($contextEntryParams)) {
                     // The review UI only submits user-editable fields (purpose,
                     // placement, length, structure, must-include/avoid, variable
@@ -3239,48 +3562,93 @@ switch ($action) {
             }
 
             $base    = $layer === 'system' ? systemBase() : authorBase();
+            $rules   = loadRulesJson($jKey, $layer);
+            $sourcePriority = sourcePriorityMap($rules);
             $applied = [];
             $skipped = [];
             $errors  = [];
 
-            foreach ($run['records'] as &$record) {
+            $acceptedCandidates = [];
+            foreach ($run['records'] as $idx => $record) {
                 $decision = (string)($record['decision'] ?? '');
                 if ($decision !== 'accepted' && $decision !== 'accepted_with_edits') continue;
+                $topicKey = (string)($record['entity']['topic_key'] ?? '');
+                $contextKey = normalizeContextKey((string)($record['context_key'] ?? ''));
+                if ($topicKey === '') continue;
+                $groupKey = $topicKey . '|' . $contextKey;
+                if (!isset($acceptedCandidates[$groupKey])) {
+                    $acceptedCandidates[$groupKey] = [];
+                }
+                $acceptedCandidates[$groupKey][] = [
+                    'index' => $idx,
+                    'record' => $record,
+                ];
+            }
+
+            $winningIndexes = [];
+            foreach ($acceptedCandidates as $groupKey => $candidates) {
+                usort($candidates, static function ($a, $b) use ($sourcePriority) {
+                    return compareAcceptedCandidates($a, $b, $sourcePriority);
+                });
+                $winner = $candidates[0] ?? null;
+                if ($winner !== null) {
+                    $winningIndexes[(int)$winner['index']] = true;
+                }
+
+                if (count($candidates) > 1) {
+                    foreach (array_slice($candidates, 1) as $loser) {
+                        $loserRecord = $loser['record'] ?? [];
+                        $skipped[] = [
+                            'topic_key' => (string)($loserRecord['entity']['topic_key'] ?? ''),
+                            'context_key' => normalizeContextKey((string)($loserRecord['context_key'] ?? '')),
+                            'record_id' => (string)($loserRecord['record_id'] ?? ''),
+                            'reason' => 'Superseded by higher-priority accepted record for the same topic/context key.',
+                        ];
+                    }
+                }
+            }
+
+            foreach ($run['records'] as $idx => &$record) {
+                $decision = (string)($record['decision'] ?? '');
+                if ($decision !== 'accepted' && $decision !== 'accepted_with_edits') continue;
+                if (empty($winningIndexes[$idx])) continue;
 
                 $topicKey     = (string)($record['entity']['topic_key'] ?? '');
                 $type         = (string)($record['entity']['type'] ?? '');
                 $acceptedText = (string)($record['accepted_text'] ?? '');
+                $contextKey   = normalizeContextKey((string)($record['context_key'] ?? ''));
 
                 if ($topicKey === '' || $type === '' || $acceptedText === '') {
-                    $skipped[] = ['topic_key' => $topicKey, 'reason' => 'Missing entity or accepted text.'];
+                    $skipped[] = ['topic_key' => $topicKey, 'context_key' => $contextKey, 'reason' => 'Missing entity or accepted text.'];
                     continue;
                 }
 
                 $parts = explode('/', $topicKey);
                 if (count($parts) !== 2) {
-                    $skipped[] = ['topic_key' => $topicKey, 'reason' => 'Invalid topic_key format.'];
+                    $skipped[] = ['topic_key' => $topicKey, 'context_key' => $contextKey, 'reason' => 'Invalid topic_key format.'];
                     continue;
                 }
                 [$cat, $sub] = $parts;
                 $resolvedType = $type === 'section' ? 'section' : 'snippet';
-                $rel    = 'jurisdictions/' . $jKey . '/' . $cat . '/' . legalCanonicalFilename($sub, $resolvedType);
+                $rel    = 'jurisdictions/' . $jKey . '/' . $cat . '/' . legalCanonicalFilename($sub, $resolvedType, $contextKey);
                 $full   = safePath($base, $rel);
 
                 if ($full === false) {
-                    $errors[] = ['topic_key' => $topicKey, 'reason' => 'Path validation failed.'];
+                    $errors[] = ['topic_key' => $topicKey, 'context_key' => $contextKey, 'reason' => 'Path validation failed.'];
                     continue;
                 }
 
                 $previousContent = file_exists($full) ? (string)file_get_contents($full) : '';
 
                 if ($previousContent === $acceptedText) {
-                    $skipped[] = ['topic_key' => $topicKey, 'reason' => 'Content already matches accepted text.'];
+                    $skipped[] = ['topic_key' => $topicKey, 'context_key' => $contextKey, 'reason' => 'Content already matches accepted text.'];
                     continue;
                 }
 
                 $entry = [
                     'topic_key'       => $topicKey,
                     'type'            => $type,
+                    'context_key'     => $contextKey,
                     'file'            => $rel,
                     'previous_length' => strlen($previousContent),
                     'accepted_length' => strlen($acceptedText),
@@ -3482,6 +3850,7 @@ switch ($action) {
             requireLegalMaint();
             $jKey    = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $topicKey = $params['topic_key'] ?? '';       // e.g. fiduciary/standard_of_care
+            $contextKey = normalizeContextKey((string)($params['context_key'] ?? 'general.standard'));
             $type    = ($params['type'] ?? 'snippet') === 'section' ? 'section' : 'snippet';
             $layer   = ($params['layer'] ?? 'author') === 'system' ? 'system' : 'author';
 
@@ -3490,7 +3859,7 @@ switch ($action) {
             }
 
             $base  = $layer === 'system' ? systemBase() : authorBase();
-            $resolved = resolveLegalFilePath($base, $jKey, $topicKey, $type);
+            $resolved = resolveLegalFilePath($base, $jKey, $topicKey, $type, $contextKey);
             if (!empty($resolved['error'])) {
                 jsonExit(['error' => $resolved['error']], 400);
             }
@@ -3504,6 +3873,7 @@ switch ($action) {
                 'exists' => true,
                 'layer' => $layer,
                 'isCanonical' => (bool)($resolved['isCanonical'] ?? false),
+                'context_key' => (string)($resolved['context_key'] ?? 'general.standard'),
             ]);
         }
 
@@ -3520,6 +3890,7 @@ switch ($action) {
             requireLegalMaint();
             $jKey     = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $topicKey = $params['topic_key'] ?? '';
+            $contextKey = normalizeContextKey((string)($params['context_key'] ?? 'general.standard'));
             $type     = ($params['type'] ?? 'snippet') === 'section' ? 'section' : 'snippet';
             $layer    = ($params['layer'] ?? 'author') === 'system' ? 'system' : 'author';
             $content  = $params['content'] ?? '';
@@ -3534,27 +3905,28 @@ switch ($action) {
             $base  = $layer === 'system' ? systemBase() : authorBase();
             $dir   = $base . '/jurisdictions/' . $jKey . '/' . $cat;
             if (!is_dir($dir)) mkdir($dir, 0775, true);
-            $rel   = 'jurisdictions/' . $jKey . '/' . $cat . '/' . legalCanonicalFilename($sub, $type);
+            $rel   = 'jurisdictions/' . $jKey . '/' . $cat . '/' . legalCanonicalFilename($sub, $type, $contextKey);
             $full  = safePath($base, $rel);
             if ($full === false) jsonExit(['error' => 'Invalid path.'], 400);
 
             if (file_put_contents($full, $content) === false) {
                 jsonExit(['error' => 'Write failed. Check directory permissions.'], 500);
             }
-            jsonExit(['ok' => true, 'layer' => $layer, 'path' => $rel]);
+            jsonExit(['ok' => true, 'layer' => $layer, 'path' => $rel, 'context_key' => $contextKey]);
         }
 
     case 'deleteFile': {
             requireLegalMaint();
             $jKey     = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $topicKey = $params['topic_key'] ?? '';
+            $contextKey = normalizeContextKey((string)($params['context_key'] ?? 'general.standard'));
             $type     = ($params['type'] ?? 'snippet') === 'section' ? 'section' : 'snippet';
             $layer    = ($params['layer'] ?? 'author') === 'system' ? 'system' : 'author';
 
             if ($layer === 'system') requireSystemLegalMaint();
 
             $base = $layer === 'system' ? systemBase() : authorBase();
-            $resolved = resolveLegalFilePath($base, $jKey, $topicKey, $type);
+            $resolved = resolveLegalFilePath($base, $jKey, $topicKey, $type, $contextKey);
             if (!empty($resolved['error'])) {
                 jsonExit(['error' => $resolved['error']], 400);
             }

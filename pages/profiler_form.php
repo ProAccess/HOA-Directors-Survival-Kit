@@ -7610,11 +7610,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 const LEGAL_ALIAS_MODE = '<?php echo htmlspecialchars((string)(getenv("LEGAL_ALIAS_MODE") ?: "error"), ENT_QUOTES, "UTF-8"); ?>';
 
                 // Synchronous wrapper — returns '' on any failure (graceful)
-                function _resolveLegal(type, topicKey, arg1 = '', arg2 = '') {
+                function _resolveLegal(type, topicKey, arg1 = '', arg2 = '', arg3 = '') {
                     const stateAbbr = (window.fields && window.fields.state_abbr)
                         ? String(window.fields.state_abbr.value ?? window.fields.state_abbr)
                         : '';
-                    const cacheKey = type + ':' + topicKey + ':' + arg1 + ':' + arg2 + ':' + stateAbbr;
+                    const cacheKey = type + ':' + topicKey + ':' + arg1 + ':' + arg2 + ':' + arg3 + ':' + stateAbbr;
                     if (_legalCache[cacheKey] !== undefined) return _legalCache[cacheKey];
 
                     // Synchronous XHR to the already-wired Symfony processor.
@@ -7631,8 +7631,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             if (arg2) {
                                 expr += ', "' + String(arg2).replace(/"/g, '\\"') + '"';
                             }
+                            if (arg3) {
+                                expr += ', "' + String(arg3).replace(/"/g, '\\"') + '"';
+                            }
                         } else if (arg1) {
                             expr += ', "' + String(arg1).replace(/"/g, '\\"') + '"';
+                            if (arg2) {
+                                expr += ', "' + String(arg2).replace(/"/g, '\\"') + '"';
+                            }
                         }
                         expr += ')';
                         const body = 'action=processTemplate'
@@ -7652,30 +7658,30 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     return '';
                 }
 
-                function legalContent(topicKey, variant = 'brief', fallbackKey = '') {
-                    return _resolveLegal('legalContent', topicKey, variant, fallbackKey);
+                function legalContent(topicKey, variant = 'brief', fallbackKey = '', contextKey = '') {
+                    return _resolveLegal('legalContent', topicKey, variant, fallbackKey, contextKey);
                 }
 
-                function insert(topicKey, fallbackKey = '') {
-                    return legalContent(topicKey, 'insert', fallbackKey);
+                function insert(topicKey, contextKey = '', fallbackKey = '') {
+                    return legalContent(topicKey, 'insert', fallbackKey, contextKey);
                 }
 
-                function insertBrief(topicKey, fallbackKey = '') {
-                    return legalContent(topicKey, 'brief', fallbackKey);
+                function insertBrief(topicKey, fallbackKey = '', contextKey = '') {
+                    return legalContent(topicKey, 'brief', fallbackKey, contextKey);
                 }
 
-                function insertFull(topicKey, fallbackKey = '') {
-                    return legalContent(topicKey, 'full', fallbackKey);
+                function insertFull(topicKey, fallbackKey = '', contextKey = '') {
+                    return legalContent(topicKey, 'full', fallbackKey, contextKey);
                 }
 
-                function legalExists(topicKey) {
-                    return _resolveLegal('legalExists', topicKey, '') === 'true'
-                        || _resolveLegal('legalExists', topicKey, '') === '1'
-                        || _resolveLegal('legalExists', topicKey, '') === true;
+                function legalExists(topicKey, contextKey = '') {
+                    return _resolveLegal('legalExists', topicKey, contextKey) === 'true'
+                        || _resolveLegal('legalExists', topicKey, contextKey) === '1'
+                        || _resolveLegal('legalExists', topicKey, contextKey) === true;
                 }
 
-                function legalVersion(topicKey) {
-                    return _resolveLegal('legalVersion', topicKey, '');
+                function legalVersion(topicKey, contextKey = '') {
+                    return _resolveLegal('legalVersion', topicKey, contextKey);
                 }
 
                 function numberToWords(num) {

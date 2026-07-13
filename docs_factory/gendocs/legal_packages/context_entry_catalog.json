@@ -402,6 +402,26 @@
                 "dwelling_type",
                 "num_homes"
             ]
+        },
+        "fiduciary/duty_of_loyalty": {
+            "entry_purpose": "Explain board fiduciary duties, standard of care, and conflict safeguards.",
+            "placement_mode": "standalone",
+            "target_length_words_min": 110,
+            "target_length_words_max": 260,
+            "structure_hint": "single_paragraph",
+            "must_include": [
+                "jurisdiction-appropriate authority framing",
+                "plain-English governance guidance"
+            ],
+            "must_avoid": [
+                "legal advice phrasing",
+                "fabricated citations",
+                "dangling conditional clauses"
+            ],
+            "variable_focus": [
+                "assn_type",
+                "num_directors"
+            ]
         }
     }
 }
