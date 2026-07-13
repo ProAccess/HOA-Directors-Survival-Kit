@@ -211,7 +211,7 @@
             "entry_purpose": "Explain election procedure, eligibility, notice, and ballot integrity expectations.",
             "placement_mode": "standalone",
             "target_length_words_min": 120,
-            "target_length_words_max": 280,
+            "target_length_words_max": 500,
             "structure_hint": "multi_paragraph",
             "must_include": [
                 "jurisdiction-appropriate authority framing",
@@ -246,6 +246,160 @@
             ],
             "variable_focus": [
                 "assn_type",
+                "num_homes"
+            ]
+        },
+        "assessments/assessment_increase_rules": {
+            "entry_purpose": "Explain assessment authority, limits, and board/member approval boundaries. Use profile parameters to determine specifically what the limits are for this association and state them if possible.",
+            "placement_mode": "standalone",
+            "target_length_words_min": 120,
+            "target_length_words_max": 500,
+            "structure_hint": "multi_paragraph",
+            "must_include": [
+                "jurisdiction-appropriate authority framing",
+                "plain-English governance guidance"
+            ],
+            "must_avoid": [
+                "legal advice phrasing",
+                "fabricated citations",
+                "dangling conditional clauses"
+            ],
+            "variable_focus": [
+                "num_homes",
+                "annual_budget",
+                "dues_monthly",
+                "dues_frequency",
+                "num_homes"
+            ]
+        },
+        "election/inspector": {
+            "entry_purpose": "Explain election procedure, eligibility, notice, and ballot integrity expectations.",
+            "placement_mode": "standalone",
+            "target_length_words_min": 120,
+            "target_length_words_max": 500,
+            "structure_hint": "multi_paragraph",
+            "must_include": [
+                "jurisdiction-appropriate authority framing",
+                "plain-English governance guidance"
+            ],
+            "must_avoid": [
+                "legal advice phrasing",
+                "fabricated citations",
+                "dangling conditional clauses"
+            ],
+            "variable_focus": [
+                "num_directors",
+                "quorum",
+                "num_homes",
+                "board_elections"
+            ]
+        },
+        "election/ballot_requirements": {
+            "entry_purpose": "Explain election procedure, eligibility, notice, and ballot integrity expectations.",
+            "placement_mode": "standalone",
+            "target_length_words_min": 120,
+            "target_length_words_max": 280,
+            "structure_hint": "single_paragraph",
+            "must_include": [
+                "jurisdiction-appropriate authority framing",
+                "plain-English governance guidance"
+            ],
+            "must_avoid": [
+                "legal advice phrasing",
+                "fabricated citations",
+                "dangling conditional clauses"
+            ],
+            "variable_focus": [
+                "num_directors",
+                "quorum",
+                "num_homes",
+                "board_elections"
+            ]
+        },
+        "election/candidate_eligibility": {
+            "entry_purpose": "Explain election procedure, eligibility, notice, and ballot integrity expectations.",
+            "placement_mode": "standalone",
+            "target_length_words_min": 120,
+            "target_length_words_max": 280,
+            "structure_hint": "single_paragraph",
+            "must_include": [
+                "jurisdiction-appropriate authority framing",
+                "plain-English governance guidance"
+            ],
+            "must_avoid": [
+                "legal advice phrasing",
+                "fabricated citations",
+                "dangling conditional clauses"
+            ],
+            "variable_focus": [
+                "num_directors",
+                "quorum",
+                "num_homes",
+                "board_elections"
+            ]
+        },
+        "assessments/regular_assessment_procedures": {
+            "entry_purpose": "Explain assessment authority, limits, and board/member approval boundaries.",
+            "placement_mode": "standalone",
+            "target_length_words_min": 120,
+            "target_length_words_max": 260,
+            "structure_hint": "single_paragraph",
+            "must_include": [
+                "jurisdiction-appropriate authority framing",
+                "plain-English governance guidance"
+            ],
+            "must_avoid": [
+                "legal advice phrasing",
+                "fabricated citations",
+                "dangling conditional clauses"
+            ],
+            "variable_focus": [
+                "annual_budget",
+                "dues_monthly",
+                "dues_frequency",
+                "num_homes"
+            ]
+        },
+        "assessments/special_assessment_procedures": {
+            "entry_purpose": "Explain assessment authority, limits, and board/member approval boundaries.",
+            "placement_mode": "standalone",
+            "target_length_words_min": 120,
+            "target_length_words_max": 260,
+            "structure_hint": "single_paragraph",
+            "must_include": [
+                "jurisdiction-appropriate authority framing",
+                "plain-English governance guidance"
+            ],
+            "must_avoid": [
+                "legal advice phrasing",
+                "fabricated citations",
+                "dangling conditional clauses"
+            ],
+            "variable_focus": [
+                "annual_budget",
+                "dues_monthly",
+                "dues_frequency",
+                "num_homes"
+            ]
+        },
+        "arc/appeal_rights": {
+            "entry_purpose": "Explain architectural review standards, timelines, and due process expectations.",
+            "placement_mode": "standalone",
+            "target_length_words_min": 110,
+            "target_length_words_max": 250,
+            "structure_hint": "single_paragraph",
+            "must_include": [
+                "jurisdiction-appropriate authority framing",
+                "plain-English governance guidance"
+            ],
+            "must_avoid": [
+                "legal advice phrasing",
+                "fabricated citations",
+                "dangling conditional clauses"
+            ],
+            "variable_focus": [
+                "assn_type",
+                "dwelling_type",
                 "num_homes"
             ]
         }

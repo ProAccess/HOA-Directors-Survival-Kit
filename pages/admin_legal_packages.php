@@ -1497,7 +1497,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             <div class="d-flex ml-auto" style="gap:8px;justify-content:flex-end">
                 <button class="btn btn-sm btn-outline-secondary" id="btnRefCancel" onclick="closeReferencePreview()">Cancel</button>
                 <button class="btn btn-sm btn-outline-primary" id="btnRefCopyLocator" onclick="copyReferenceLocator()">Copy Locator</button>
-                <button class="btn btn-sm btn-outline-info" id="btnRefEditLegal" onclick="openReferenceEditFromPreview()" disabled>Edit</button>
                 <button class="btn btn-sm btn-success" id="btnRefOpenEditor" onclick="openReferenceInEditor()">Edit Template</button>
             </div>
         </div>
@@ -1876,6 +1875,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         let _activeDependencyLinkKey = '';
         let _previewJurisdiction = '';
         const _previewLevelExistsCache = new Map();
+        let _pendingPreviewReturnAfterSourceReview = null;
 
         async function call(action, params = {}, options = {}) {
             const body = Object.assign({
@@ -2137,7 +2137,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 case 'check_run':
                     return rawMessage ? ('Unable to run source verification right now.\n\nDetails: ' + rawMessage) : 'Unable to run source verification right now.';
                 case 'check_results':
-                    return 'Unable to load verification results right now.';
+                    return rawMessage ?
+                        ('Unable to load verification results right now.\n\nDetails: ' + rawMessage) :
+                        'Unable to load verification results right now.';
                 case 'check_dismiss':
                     return 'Unable to dismiss this result right now.';
                 case 'check_review':
@@ -3461,6 +3463,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     'onclick="_srcDelete(\'' + jKey + '\',' + i + ')"><i class="fa fa-trash"></i></button>' +
                     '</div></div></div>' +
                     '<div id="' + formId + '-edit" style="display:none;margin-top:8px">' +
+                    '<div class="d-flex justify-content-end mb-2" style="gap:6px">' +
+                    '<button class="btn btn-sm btn-secondary" onclick="_srcCancelEdit(\'' + jKey + '\',' + i + ')">Cancel</button>' +
+                    '<button class="btn btn-sm btn-primary" onclick="_srcSaveEdit(\'' + jKey + '\',' + i + ')">' +
+                    '<i class="fa fa-save"></i> Save</button>' +
+                    '</div>' +
                     '<div class="form-group mb-2">' +
                     '<label style="font-size:0.82em;font-weight:600">Citation <span class="text-danger">*</span></label>' +
                     '<input type="text" class="form-control form-control-sm" id="' + formId + '-citation" value="' +
@@ -3477,10 +3484,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     escapeHtml(s.notes || '') + '" placeholder="Scope, conditions…">' +
                     '</div>' +
                     '<div class="d-flex" style="gap:6px">' +
-                    '<button class="btn btn-sm btn-primary" onclick="_srcSaveEdit(\'' + jKey + '\',' + i + ')">' +
-                    '<i class="fa fa-save"></i> Save</button>' +
                     '<button class="btn btn-sm btn-secondary" onclick="_srcCancelEdit(\'' + jKey + '\',' + i + ')">' +
                     'Cancel</button>' +
+                    '<button class="btn btn-sm btn-primary" onclick="_srcSaveEdit(\'' + jKey + '\',' + i + ')">' +
+                    '<i class="fa fa-save"></i> Save</button>' +
                     '</div></div>' +
                     '</div>' +
                     '<div id="' + formId + '-results" style="display:none;margin-top:8px;margin-left:10pt;padding-left:10pt;padding-bottom:8px;border-bottom:1px solid #000"></div>' +
@@ -3760,6 +3767,35 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return conf >= 0.7 && delta <= 2000;
             }).length;
 
+            const groupKeyForRecord = r => {
+                return String(r?.entity?.topic_key || '').trim() || '(unknown topic)';
+            };
+            const grouped = [];
+            const groupMap = new Map();
+            for (const r of records) {
+                const topic = String(r?.entity?.topic_key || '').trim() || '(unknown topic)';
+                const key = groupKeyForRecord(r);
+                if (!groupMap.has(key)) {
+                    const group = {
+                        topic,
+                        key,
+                        records: []
+                    };
+                    groupMap.set(key, group);
+                    grouped.push(group);
+                }
+                groupMap.get(key).records.push(r);
+            }
+
+            const sourceLabelForRecord = (r) => {
+                const state = _srcAccordionState[jKey] || {};
+                const idx = Number.isInteger(r && r.source_index) ? r.source_index : null;
+                if (idx !== null && Array.isArray(state.sources) && state.sources[idx] && state.sources[idx].citation) {
+                    return state.sources[idx].citation;
+                }
+                return idx !== null ? ('Source #' + (idx + 1)) : 'Source';
+            };
+
             // Dashboard summary with statistics
             let h = '<div class="border rounded p-2 mb-2" style="background:#f9f9f9;font-size:0.85em">' +
                 '<div class="font-weight-bold mb-2">Summary</div>' +
@@ -3779,8 +3815,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '</div>' +
                 '<div style="margin-top:6px;border-top:1px solid #ddd;padding-top:6px">' +
                 '<button class="btn btn-sm btn-primary" id="btn-apply-' + safeId + '" title="Write accepted text back to canonical Context Entry files, bump the package version, and mark applied records in this check run." onclick="_applyAcceptedDecisions(\'' + jKey + '\')">' +
-                '<i class="fa fa-check-double"></i> Apply Accepted Context Entry Changes</button>' +
-                ' <span class="text-muted" style="font-size:0.8em">Writes accepted text back to canonical Context Entry files (_insert.md)</span>' +
+                '<i class="fa fa-check-double"></i> Apply Accepted Text</button>' +
+                ' <span class="text-muted" style="font-size:0.8em">Writes accepted text back to canonical Context Entry files (.md)</span>' +
                 '</div>' +
                 '</div>';
 
@@ -3825,35 +3861,47 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             h += '<div class="table-responsive"><table class="table table-sm table-bordered mb-0" style="font-size:0.88em">' +
                 '<thead class="thead-light"><tr>' +
                 '<th style="width:40px"><input type="checkbox" class="check-select-row" data-safeId="' + safeId + '" /></th>' +
-                '<th>Topic</th><th>Recommendation</th><th>Decision</th><th>Confidence</th><th>Checked</th><th>Action</th>' +
+                '<th>Topic / Source</th><th>Recommendation</th><th>Decision</th><th>Confidence</th><th>Checked</th><th>Action</th>' +
                 '</tr></thead><tbody>';
-            for (const r of records) {
-                const topic = (r.entity && r.entity.topic_key) ? r.entity.topic_key : '';
-                const dec = r.decision || '';
-                const decLabel = dec === 'deferred' ? 'Pending' : dec.replace(/_/g, ' ');
-                const changed = (r.previous_text || '') !== (r.recommended_text || '');
-                const isAcceptedDecision = dec === 'accepted' || dec === 'accepted_with_edits';
-                const showDecisionCheck = changed && (dec === 'accepted' || dec === 'accepted_with_edits');
-                const decisionDisplay = (showDecisionCheck ? '<span class="text-success mr-1" title="Text changed">✓</span>' : '') + escapeHtml(decLabel);
-                const changeBadge = changed ?
-                    (isAcceptedDecision ? '<span class="badge badge-light border">Change accepted</span>' : '<span class="badge badge-warning">Change recommended</span>') :
-                    '<span class="badge badge-secondary">Unchanged</span>';
-                const recordId = r.record_id || '';
-                h += '<tr data-record-id="' + escapeHtml(recordId) + '">' +
-                    '<td><input type="checkbox" class="check-row-cb" data-record-id="' + escapeHtml(recordId) + '" /></td>' +
-                    '<td><code>' + escapeHtml(topic) + '</code></td>' +
-                    '<td>' + changeBadge + '</td>' +
-                    '<td>' + decisionDisplay + '</td>' +
-                    '<td>' + escapeHtml(String(r.confidence ?? '')) + '</td>' +
-                    '<td>' + fmtDate(r.checked_at || '') + '</td>' +
-                    '<td>';
-                h += '<button class="btn btn-sm btn-outline-primary mr-1" title="Open the full review dialog for this topic to compare previous vs recommended text, adjust accepted text, and set decision notes." ' +
-                    'onclick="_openCheckReview(\'' + jKey + '\',\'' + recordId + '\')">Review</button>';
-                if (dec === 'deferred') {
-                    h += '<button class="btn btn-sm btn-outline-secondary" ' +
-                        'onclick="_dismissCheckRecord(\'' + jKey + '\',\'' + recordId + '\')">Dismiss</button>';
-                }
-                h += '</td></tr>';
+            for (const group of grouped) {
+                const first = group.records[0] || {};
+                const topic = group.topic;
+                const topicRowSpan = Math.max(1, group.records.length);
+                h += '<tr class="table-active">' +
+                    '<td colspan="6" style="font-weight:600">' +
+                    '<code>' + escapeHtml(topic) + '</code>' +
+                    '<span class="ml-2 text-muted" style="font-weight:400">(' + group.records.length + ' review record' + (group.records.length === 1 ? '' : 's') + ')</span>' +
+                    '</td></tr>';
+
+                group.records.forEach((r, idx) => {
+                    const dec = r.decision || '';
+                    const decLabel = dec === 'deferred' ? 'Pending' : dec.replace(/_/g, ' ');
+                    const changed = (r.previous_text || '') !== (r.recommended_text || '');
+                    const isAcceptedDecision = dec === 'accepted' || dec === 'accepted_with_edits';
+                    const showDecisionCheck = changed && (dec === 'accepted' || dec === 'accepted_with_edits');
+                    const decisionDisplay = (showDecisionCheck ? '<span class="text-success mr-1" title="Text changed">✓</span>' : '') + escapeHtml(decLabel);
+                    const changeBadge = changed ?
+                        (isAcceptedDecision ? '<span class="badge badge-light border">Change accepted</span>' : '<span class="badge badge-warning">Change recommended</span>') :
+                        '<span class="badge badge-secondary">Unchanged</span>';
+                    const recordId = r.record_id || '';
+                    const sourceLabel = sourceLabelForRecord(r);
+                    h += '<tr data-record-id="' + escapeHtml(recordId) + '">' +
+                        '<td><input type="checkbox" class="check-row-cb" data-record-id="' + escapeHtml(recordId) + '" /></td>' +
+                        '<td><div><strong>' + escapeHtml(topic) + '</strong></div>' +
+                        '<div class="text-muted" style="font-size:0.85em">' + escapeHtml(sourceLabel) + '</div></td>' +
+                        '<td>' + changeBadge + '</td>' +
+                        '<td>' + decisionDisplay + '</td>' +
+                        '<td>' + escapeHtml(String(r.confidence ?? '')) + '</td>' +
+                        '<td>' + fmtDate(r.checked_at || '') + '</td>' +
+                        '<td>';
+                    h += '<button class="btn btn-sm btn-outline-primary mr-1" title="Open the full review dialog for this topic to compare previous vs recommended text, adjust accepted text, and set decision notes." ' +
+                        'onclick="_openCheckReview(\'' + jKey + '\',\'' + recordId + '\')">Review</button>';
+                    if (dec === 'deferred') {
+                        h += '<button class="btn btn-sm btn-outline-secondary" ' +
+                            'onclick="_dismissCheckRecord(\'' + jKey + '\',\'' + recordId + '\')">Dismiss</button>';
+                    }
+                    h += '</td></tr>';
+                });
             }
             h += '</tbody></table></div>';
             panel.innerHTML = h;
@@ -4023,26 +4071,38 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (!confirm(msg)) return;
 
             // Real apply
+            let result;
             try {
-                const result = await call('applyAcceptedDecisions', {
+                result = await call('applyAcceptedDecisions', {
                     jurisdiction: jKey,
                     layer,
                     dry_run: false,
                 });
-
-                let summary = result.applied_count + ' file(s) updated.';
-                if (result.skipped_count) summary += '  ' + result.skipped_count + ' skipped.';
-                if (result.error_count) summary += '  ⚠ ' + result.error_count + ' error(s).';
-                if (result.errors && result.errors.length) {
-                    summary += '\n\nErrors:\n' + result.errors.map(e => e.topic_key + ': ' + e.reason).join('\n');
-                }
-
-                alert(summary);
-                // Reload check results and jurisdiction body to reflect version bump
-                await _loadCheckResults(jKey, true);
-                await _loadJurisdiction(jKey);
             } catch (e) {
-                alert(_friendlyActionError('apply_changes', e.message));
+                const details = String(e && e.message ? e.message : '').trim();
+                alert(details ? ('Unable to apply accepted changes to legal content files right now.\n\nDetails: ' + details) : _friendlyActionError('apply_changes', e.message));
+                return;
+            }
+
+            let summary = result.applied_count + ' file(s) updated.';
+            if (result.skipped_count) summary += '  ' + result.skipped_count + ' skipped.';
+            if (result.error_count) summary += '  ⚠ ' + result.error_count + ' error(s).';
+            if (result.errors && result.errors.length) {
+                summary += '\n\nErrors:\n' + result.errors.map(e => e.topic_key + ': ' + e.reason).join('\n');
+            }
+
+            alert(summary);
+
+            // Reload check results and jurisdiction body to reflect version bump.
+            // Keep this separate so a refresh issue does not masquerade as apply failure.
+            try {
+                await _loadCheckResults(jKey, true);
+                await _loadJurisdictionSources(jKey);
+            } catch (refreshErr) {
+                const details = String(refreshErr && refreshErr.message ? refreshErr.message : '').trim();
+                alert('Accepted changes were applied, but the Sources view did not refresh automatically.\n\n' +
+                    'Please reopen this jurisdiction in Sources to refresh the UI.' +
+                    (details ? ('\n\nDetails: ' + details) : ''));
             }
         }
 
@@ -4570,6 +4630,23 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         document.getElementById('btnCRReject').addEventListener('click', () => _saveCheckReview('rejected'));
         document.getElementById('btnCRDefer').addEventListener('click', () => _saveCheckReview('deferred'));
 
+        $('#checkReviewModal').on('hidden.bs.modal', function() {
+            const rtn = _pendingPreviewReturnAfterSourceReview;
+            if (!rtn || !rtn.path) return;
+            _pendingPreviewReturnAfterSourceReview = null;
+            setTimeout(() => {
+                openReferencePreview(
+                    rtn.scope || 'author',
+                    rtn.path || '',
+                    parseInt(rtn.line || 1, 10) || 1,
+                    rtn.topic_key || '',
+                    rtn.source_tab || 'deps',
+                    rtn.jurisdiction || '',
+                    rtn.base_jurisdiction || ''
+                );
+            }, 80);
+        });
+
         // -- CACHE -----------------------------------------------------------------
         let cacheLoaded = false;
         async function loadCacheStats() {
@@ -5011,6 +5088,61 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 .sort((a, b) => (a.line - b.line) || String(a.topic_key || '').localeCompare(String(b.topic_key || '')));
         }
 
+        async function _getFreshDependencyIndexForPreview(jKey = '') {
+            try {
+                const data = await call('getDependencyIndex', {
+                    jurisdiction: jKey || _previewJurisdiction || ''
+                });
+                if (data && Array.isArray(data.docs)) {
+                    _depsData = data;
+                }
+                return data;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function _findTemplateTopicLineInDeps(depData, relPath, topicKey, preferredLine = 0) {
+            const docs = depData && Array.isArray(depData.docs) ? depData.docs : [];
+            const targetPath = _ecNormalizeTemplatePath(relPath || '');
+            const desiredTopic = String(topicKey || '').trim();
+            const preferred = Number(preferredLine || 0);
+            if (!targetPath || !desiredTopic) return null;
+
+            let bestLine = null;
+            let bestDist = Number.MAX_SAFE_INTEGER;
+
+            for (const doc of docs) {
+                const docPath = _ecNormalizeTemplatePath(doc?.path || doc?.document_id || '');
+                if (docPath !== targetPath) continue;
+                const refs = Array.isArray(doc?.references) ? doc.references : [];
+                for (const ref of refs) {
+                    if (String(ref?.topic_key || '') !== desiredTopic) continue;
+                    const ln = Number(ref?.line || 0);
+                    if (!Number.isFinite(ln) || ln <= 0) continue;
+                    const dist = preferred > 0 ? Math.abs(ln - preferred) : ln;
+                    if (dist < bestDist) {
+                        bestDist = dist;
+                        bestLine = ln;
+                    }
+                }
+            }
+
+            return bestLine;
+        }
+
+        function _previewTargetHasTopicRef(row, topicKey) {
+            if (!row) return false;
+            const desiredTopic = String(topicKey || '').trim();
+            if (!desiredTopic) return true;
+
+            const resolvedRefs = Array.isArray(row.resolved_refs) ? row.resolved_refs : [];
+            if (resolvedRefs.some(ref => String(ref?.topic_key || '') === desiredTopic)) return true;
+
+            const parsed = _parseLegalRefsInLine(String(row.text || ''), desiredTopic);
+            return parsed.length > 0;
+        }
+
         async function previewNavigateTopic(offset) {
             const ap = _activeReferencePreview;
             if (!ap || !Array.isArray(ap.topic_sequence) || !ap.topic_sequence.length) return false;
@@ -5029,6 +5161,81 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 ap.jurisdiction || '',
                 ap.base_jurisdiction || ap.jurisdiction || _previewJurisdiction || ''
             );
+            return false;
+        }
+
+        async function openSourceReviewForPreviewLevel(levelKey) {
+            const ap = _activeReferencePreview;
+            const ref = _findActivePreviewRef();
+            const topicKey = String((ref && ref.topic_key) || ap?.topic_key || '').trim();
+            const jKey = String(levelKey || ap?.jurisdiction || '').trim().toLowerCase();
+
+            if (!ap || !jKey) {
+                alert('No preview context is currently active.');
+                return false;
+            }
+            if (!topicKey) {
+                alert('Unable to determine topic key for this preview line.');
+                return false;
+            }
+
+            const sourcesTabLink = document.querySelector('#lpTabs a[href="#tab-sources"]');
+            if (sourcesTabLink) {
+                $(sourcesTabLink).tab('show');
+            }
+
+            const layerSel = document.getElementById('sourcesLayer');
+            if (layerSel) {
+                const desiredLayer = _ecCurrentLayer();
+                if (desiredLayer && layerSel.value !== desiredLayer) {
+                    layerSel.value = desiredLayer;
+                }
+            }
+
+            const filterInput = document.getElementById('sourcesFilter');
+            if (filterInput) {
+                filterInput.value = jKey;
+            }
+            renderSourcesAccordion();
+
+            _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
+            _srcAccordionState[jKey].open = true;
+
+            await _loadJurisdictionSources(jKey);
+            await _loadCheckResults(jKey, true);
+
+            const state = _srcAccordionState[jKey] || {};
+            const records = Array.isArray(state.checkRun?.records) ? state.checkRun.records : [];
+            const topicRecords = records.filter(r => String(r?.entity?.topic_key || '') === topicKey);
+
+            if (!topicRecords.length) {
+                _toggleCheckPanel(jKey, true);
+                alert('No review records found for topic "' + topicKey + '" at ' + jKey + '. Run source verification first, then review results.');
+                return false;
+            }
+
+            const preferred = topicRecords.find(r => String(r?.decision || '') === 'deferred') || topicRecords[0];
+            const sourceIndex = Number.isInteger(preferred?.source_index) ? preferred.source_index : null;
+            if (sourceIndex !== null) {
+                _showSourceResults(jKey, sourceIndex, true);
+            } else {
+                _toggleCheckPanel(jKey, true);
+            }
+
+            _pendingPreviewReturnAfterSourceReview = {
+                scope: ap.scope || 'author',
+                path: ap.path || '',
+                line: parseInt(ap.line || 1, 10) || 1,
+                topic_key: ap.topic_key || topicKey,
+                source_tab: ap.source_tab || 'deps',
+                jurisdiction: jKey,
+                base_jurisdiction: ap.base_jurisdiction || ap.jurisdiction || '',
+            };
+
+            // Close preview pane first so Bootstrap review modal is not
+            // visually blocked behind the custom preview overlay/pane.
+            closeReferencePreview();
+            _openCheckReview(jKey, String(preferred.record_id || ''));
             return false;
         }
 
@@ -5256,7 +5463,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return false;
         }
 
-        async function openReferencePreview(scope, relPath, line, topicKey = '', sourceTab = 'deps', jurisdiction = '', baseJurisdiction = '') {
+        async function openReferencePreview(scope, relPath, line, topicKey = '', sourceTab = 'deps', jurisdiction = '', baseJurisdiction = '', allowRelocate = true, anchorStatusHint = '') {
             const pane = document.getElementById('refPreviewPane');
             const overlay = document.getElementById('refPreviewOverlay');
             const body = document.getElementById('refPreviewBody');
@@ -5288,6 +5495,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     jurisdiction: effectiveJurisdiction,
                     base_jurisdiction: String(baseJurisdiction || jurisdiction || _previewJurisdiction || _ecState.jurisdiction || effectiveJurisdiction || '').trim().toLowerCase(),
                     selected_ref: null,
+                    anchor_status: 'valid',
                     lines: Array.isArray(data.lines) ? data.lines : [],
                 };
 
@@ -5309,10 +5517,44 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     }
                 }
 
+                const expectedTopic = String(topicKey || data.topic_key || '').trim();
+                const targetHasExpectedRef = _previewTargetHasTopicRef(targetRow, expectedTopic);
+                if (expectedTopic && !targetHasExpectedRef && allowRelocate) {
+                    const freshDeps = await _getFreshDependencyIndexForPreview(jurisdiction || _previewJurisdiction || '');
+                    const relocatedLine = _findTemplateTopicLineInDeps(freshDeps, relPath, expectedTopic, Number(data.line || line || 0));
+                    if (relocatedLine && Number(relocatedLine) !== Number(data.line || line || 0)) {
+                        return await openReferencePreview(
+                            scope,
+                            relPath,
+                            relocatedLine,
+                            expectedTopic,
+                            sourceTab,
+                            jurisdiction,
+                            baseJurisdiction,
+                            false,
+                            'moved'
+                        );
+                    }
+                    _activeReferencePreview.anchor_status = 'missing';
+                } else if (anchorStatusHint === 'moved') {
+                    _activeReferencePreview.anchor_status = 'moved';
+                } else {
+                    _activeReferencePreview.anchor_status = 'valid';
+                }
+
+                const anchorStatus = String(_activeReferencePreview.anchor_status || 'valid');
+                let anchorBadgeHtml = '';
+                if (anchorStatus === 'moved') {
+                    anchorBadgeHtml = ' <span class="ml-2 badge badge-warning" title="This reference moved since it was last opened.">Reference moved — re-anchored</span>';
+                } else if (anchorStatus === 'missing') {
+                    anchorBadgeHtml = ' <span class="ml-2 badge badge-danger" title="The expected topic insert is no longer on this line or in this template.">Reference missing</span>';
+                }
+
                 meta.innerHTML =
                     '<strong>' + escapeHtml(relPath) + '</strong>' +
                     (effectiveJurisdiction ? ' <span class="ml-2 badge badge-info" title="Jurisdiction key used for preview legalContent resolution">Resolved jurisdiction: ' + escapeHtml(effectiveJurisdiction) + '</span>' : '') +
-                    ' <span class="ml-2">Target line: ' + escapeHtml(String(data.line || line)) + '</span>';
+                    ' <span class="ml-2">Target line: ' + escapeHtml(String(data.line || line)) + '</span>' +
+                    anchorBadgeHtml;
 
                 if (!Array.isArray(data.lines) || !data.lines.length) {
                     body.innerHTML = '<div class="text-muted px-3">No preview lines available.</div>';
@@ -5321,6 +5563,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                 const selectedRefForControls = _activeReferencePreview.selected_ref || null;
                 const topicKeyForControls = String((selectedRefForControls && selectedRefForControls.topic_key) || _activeReferencePreview.topic_key || '').trim();
+                const anchorMissing = String(_activeReferencePreview.anchor_status || '') === 'missing';
                 const levelDefs = _previewLevelDefs(_activeReferencePreview.base_jurisdiction || effectiveJurisdiction || _previewJurisdiction || _ecState.jurisdiction || '');
                 const isEditContentSource = String(sourceTab || 'deps') === 'edit-content';
                 let topicSequence = isEditContentSource ?
@@ -5398,8 +5641,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     if (row.has_topic_ref) classes.push('topic');
                     let navHtml = '';
                     if (row.is_target && Array.isArray(topicSequence) && topicSequence.length > 1) {
-                        const prevDisabled = topicIndex <= 0 ? ' disabled' : '';
-                        const nextDisabled = topicIndex >= (topicSequence.length - 1) ? ' disabled' : '';
+                        const prevDisabled = (anchorMissing || topicIndex <= 0) ? ' disabled' : '';
+                        const nextDisabled = (anchorMissing || topicIndex >= (topicSequence.length - 1)) ? ' disabled' : '';
                         navHtml = '<span class="lp-ref-topic-nav">' +
                             '<button type="button" class="lp-ref-topic-nav-btn"' + prevDisabled + ' onclick="return previewNavigateTopic(-1)">\u2190 Prev</button>' +
                             '<button type="button" class="lp-ref-topic-nav-btn"' + nextDisabled + ' onclick="return previewNavigateTopic(1)">Next \u2192</button>' +
@@ -5413,16 +5656,21 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         const stripHtml = levelDefs.map(level => {
                             const exists = !!levelExistence[level.key];
                             const isActiveLevel = String(level.id) === String(activeLevelId);
-                            const showDisabled = exists ? '' : ' disabled';
-                            const showClass = 'lp-ref-level-btn' + (isActiveLevel ? ' active' : '') + (exists ? '' : ' disabled');
+                            const showDisabled = (anchorMissing || !exists) ? ' disabled' : '';
+                            const showClass = 'lp-ref-level-btn' + (isActiveLevel ? ' active' : '') + ((anchorMissing || !exists) ? ' disabled' : '');
                             const editClass = 'lp-ref-level-btn';
+                            const sourceClass = 'lp-ref-level-btn';
                             const showHandler = 'return showReferencePreviewLevel(' + JSON.stringify(level.key) + ')';
+                            const sourceHandler = 'return openSourceReviewForPreviewLevel(' + JSON.stringify(level.key) + ')';
                             const editHandler = 'return editReferencePreviewLevel(' + JSON.stringify(level.key) + ')';
+                            const sourceDisabled = anchorMissing ? ' disabled' : '';
+                            const editDisabled = anchorMissing ? ' disabled' : '';
                             return '<div class="lp-ref-level-card ' + escapeHtml(level.cardClass) + (isActiveLevel ? ' active-level' : '') + '">' +
                                 '<div class="title">' + escapeHtml(level.title) + '</div>' +
                                 '<div class="actions">' +
-                                '<button type="button" class="' + showClass + '" title="' + escapeHtml(exists ? ('Show the ' + level.title + ' preview for this topic.') : ('No ' + level.title + ' Context Entry exists for this topic.')) + '"' + showDisabled + ' onclick=\'' + showHandler + '\'>Show</button>' +
-                                '<button type="button" class="' + editClass + '" title="' + escapeHtml(exists ? ('Edit the ' + level.title + ' Context Entry for this topic.') : ('No ' + level.title + ' Context Entry exists. Click to create one for this level.')) + '" onclick=\'' + editHandler + '\'>Edit</button>' +
+                                '<button type="button" class="' + showClass + '" title="' + escapeHtml(anchorMissing ? 'Reference is stale. Re-open from a valid insert line.' : (exists ? ('Show the ' + level.title + ' preview for this topic.') : ('No ' + level.title + ' Context Entry exists for this topic.'))) + '"' + showDisabled + ' onclick=\'' + showHandler + '\'>Show</button>' +
+                                '<button type="button" class="' + sourceClass + '" title="' + escapeHtml(anchorMissing ? 'Reference is stale. Re-open from a valid insert line.' : ('Open Sources review for this topic at ' + level.key + '.')) + '"' + sourceDisabled + ' onclick=\'' + sourceHandler + '\'>Source</button>' +
+                                '<button type="button" class="' + editClass + '" title="' + escapeHtml(anchorMissing ? 'Reference is stale. Re-open from a valid insert line.' : (exists ? ('Edit the ' + level.title + ' Context Entry for this topic.') : ('No ' + level.title + ' Context Entry exists. Click to create one for this level.'))) + '"' + editDisabled + ' onclick=\'' + editHandler + '\'>Edit</button>' +
                                 '</div>' +
                                 '</div>';
                         }).join('');

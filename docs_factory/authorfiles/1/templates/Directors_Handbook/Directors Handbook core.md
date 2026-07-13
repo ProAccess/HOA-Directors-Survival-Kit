@@ -200,8 +200,6 @@ Before each meeting, review the materials and do whatever background reading the
 
 Once you're on the Board, make every effort to attend every meeting. The occasional miss is unavoidable, but absences pile costs onto everyone else: they limit your contribution, force colleagues to re-explain things, and — if enough of us miss — can break quorum and cancel the meeting outright. That is not fair to the directors who showed up or to the members who depend upon us.
 
-{insert("election/quorum")}
-
 ### At the meeting
 
 ![](images-md/meeting-with-cat.jpg){width=50% position=float-right  adjust_frame_ht=-2}
@@ -682,8 +680,6 @@ It is tempting — and legally questionable in many states — to treat reserve 
 
 Each year, the Board must adopt a budget for the coming fiscal year. The Treasurer is primarily responsible for this process, {ifThen(!hasText(mg_type, "self"), "working closely with our " + mg_reference + ", ")} and preparation should begin early enough to allow time for Board review, any required member notice period, and adoption before the new fiscal year begins.
 
-{ifThen(state === "California", "California Civil Code § 5300 requires that our annual budget disclosure package — including the pro forma operating budget, the current reserve funding plan summary, and the required Level I or Level II reserves summary — be distributed to all members at least 30 to 60 days before the start of each fiscal year.")}
-
 {insert("assessments/regular_assessment_procedures")}
 
 A sound budget process includes:
@@ -915,8 +911,6 @@ A fully funded reserves position means the Association has accumulated, at this 
 When reserves are underfunded and a major repair cannot be deferred, the Board may be forced to levy a *special assessment* — a one-time charge against all members over and above regular assessments. Special assessments are among the most unpopular actions a Board can take and are almost always a consequence of years of inadequate reserve funding. Keeping reserves properly funded is the most effective way to ensure we never need one.
 
 {insert("assessments/special_assessment_procedures")}
-
-{ifThen(state === "California", "Under California Civil Code § 5605, a special assessment exceeding 5% of the current fiscal year's budgeted gross expenses requires *member approval by majority vote* before it may be levied. Consult our attorney before proceeding with any special assessment.")}
 
 \newpage
 
@@ -1662,7 +1656,7 @@ Three things to confirm *before* an emergency:
 
 ## Region-specific risks
 
-The single most useful step a Board can take is to identify the two or three emergencies most likely to affect *our* community and prepare specifically for them. {ifThen(state === "California", "For California associations, earthquake and wildfire risk are foundational; review earthquake coverage and any Wildland-Urban Interface obligations annually. ", "")}If our community is in a flood plain, hurricane zone, or area subject to severe winter storms, plan accordingly. Local emergency management agencies publish hazard assessments that are worth a read.
+The single most useful step a Board can take is to identify the two or three emergencies most likely to affect *our* community and prepare specifically for them. {ifThen(state === "California", "For California associations, earthquake and wildfire risk are foundational; review earthquake coverage and any Wildland-Urban Interface obligations annually. ", "")}If our community is in a flood plain, hurricane zone, or area subject to severe winter storms, plan accordingly. Local emergency management agencies publish hazard assessments that should be reviewed.
 
 ## After the emergency
 
@@ -1693,7 +1687,9 @@ For the elections component, larger associations may want to engage a profession
 
 ## Preparation checklist for our Annual Meeting and Elections
 
-Preparation starts months ahead, as the Periodic Calendar and [Directors' Duties](#directors_duties) chapter document in detail.
+Preparation starts months ahead.
+
+{insert("election/quorum")}
 
 ### At least three months before the meeting
 
@@ -1974,10 +1970,6 @@ Annual Meeting — {formal_name}{style align=center}\
 [Meeting location]
 
 **Instructions**: Record your vote below. We use a *cumulative* system of voting for candidates. This means each household has a total of [Number of Board openings this election] votes that may be allocated as the homeowner(s) chooses. For example, you may cast one vote for each candidate, or all votes for a single candidate, or any other combination you choose so long as the total number of votes you cast does not exceed the total allowed.
-
-{insert("election/timeline")}
-
-{insert("election/ballot_requirements")}
 
 * Seal your ballot within the envelope marked *Ballot*
 * Seal the ballot envelope within the enclosed mailing envelope. Include no identifying information.
