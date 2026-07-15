@@ -71,7 +71,7 @@ That distinction matters most at the points where neighborly instincts and legal
 ### We're a hybrid of both a *Government* and a *Corporation*{keep_with_next=4}
 
 ![We are a hybrid of a corporation and a government.](images-md/Law book collection.png){width=45%  position=float-right cap_text_style=italic adjust_frame_ht=-2}
-{insert("corp_structure/quasi_government")}
+{insert("corp_structure/quasi_government", "auto.infer")}
 
 This hybrid character — part corporation, part mini-government — creates a genuinely complex legal environment. It is one of the strongest reasons every association should have an ongoing relationship with an attorney who specializes in common interest law.
 
@@ -1393,7 +1393,7 @@ Some records have minimum retention periods set by statute or governing document
 - **Per statute or governing documents** — Election materials (ballots, envelopes, receipt logs, tabulation worksheets) for the period required for election challenges.
 - **Through warranty plus a margin** — Capital project records (specifications, contracts, change orders, inspection reports, lien releases).
 
-{insert("disclosure/annual_disclosure", "records.retention_baseline")}
+{insert("disclosure/annual_disclosure", "auto.infer")}
 
 Adopt a written records-retention policy and review it every few years. The Secretary{ifThen(!hasText(mg_type, "self"), " and our " + mg_reference, "")} are jointly responsible for ensuring records are filed in the correct categories and retained for the required period.
 
@@ -1412,7 +1412,7 @@ For most associations, records exist in a mix of:
 
 Members generally have a statutory right to inspect and copy specified Association records. The exact list of accessible records, the response timeframes, the format in which records must be provided, and what may be redacted vary by jurisdiction.
 
-{insert("disclosure/annual_disclosure", "records.member_access")}
+{insert("disclosure/annual_disclosure", "auto.infer")}
 
 A few principles that apply broadly:
 
@@ -1469,7 +1469,7 @@ The President or a director with diplomatic skills usually handles these convers
 
 IDR is a structured but informal process for members and the Association to resolve disagreements before they escalate further. Either side may request IDR.
 
-{insert("enforcement/idrs", "dispute.idr_overview")}
+{insert("enforcement/idrs", "auto.infer")}
 
 A workable IDR process generally includes:
 
@@ -1494,7 +1494,7 @@ ADR engages a neutral third party. The two main forms are:
 
 Many jurisdictions require the parties to attempt ADR before filing certain types of HOA lawsuits. The categories typically covered include enforcement of governing documents, election challenges, and disputes over the meaning of the {docs_abbrev}.
 
-{insert("enforcement/idrs", "dispute.pre_suit_requirement")}
+{insert("enforcement/idrs", "auto.infer")}
 
 Check with counsel before initiating or responding to litigation; failure to satisfy a pre-suit ADR requirement can result in dismissal or recovery of the other side's legal fees.
 

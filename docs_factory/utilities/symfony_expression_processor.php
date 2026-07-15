@@ -54,6 +54,14 @@ try {
         $runtimeVariables = $_POST['runtimeVariables'] ?? []; // Variables created by let()
         $context = $_POST['context'] ?? [];
 
+        // Provide a stable template identity for occurrence-scoped auto.infer keys.
+        if (!isset($variables['__templatePath']) || trim((string)$variables['__templatePath']) === '') {
+            $ctxTemplatePath = trim((string)($context['templatePath'] ?? $context['templateFile'] ?? ''));
+            if ($ctxTemplatePath !== '') {
+                $variables['__templatePath'] = $ctxTemplatePath;
+            }
+        }
+
         // Debug logging
         error_log("🔍 SYMFONY PROCESSOR: Received variables count: " . count($variables));
         error_log("🔍 SYMFONY PROCESSOR: Received runtime variables count: " . count($runtimeVariables));
@@ -81,7 +89,7 @@ try {
             error_log("📁 Template directory set for include() resolution: " . $context['templateDir']);
         }
 
-        // Wire up legal package resolver so insertBrief/insertFull/legalExists/legalVersion
+        // Wire up legal package resolver so insert/legalExists/legalVersion
         // work in Test & Debug (same resolver as the publish path in convert_md.php).
         $authorIdForLegal = $_SESSION['author_id'] ?? ($_SESSION['user_id'] ?? null);
         $authorLegalBase  = $authorIdForLegal
@@ -165,6 +173,7 @@ try {
             'expressionErrors' => $formattedErrors, // mirror for consumers expecting expressionErrors
             'hasErrors' => $result['hasErrors'],
             'runtimeVariables' => $updatedRuntimeVariables, // Return updated runtime variables
+            'occurrenceCacheStats' => $result['occurrenceCacheStats'] ?? ['hits' => 0, 'misses' => 0],
             'usingSymfony' => true
         ];
     } elseif ($action === 'evaluateExpression') {

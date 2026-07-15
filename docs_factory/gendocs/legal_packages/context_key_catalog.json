@@ -10,26 +10,6 @@
       "key": "general.standard",
       "label": "General standard",
       "description": "Default context for most insert locations."
-    },
-    {
-      "key": "records.retention_baseline",
-      "label": "Records retention baseline",
-      "description": "Retention policy framing near records lifecycle guidance."
-    },
-    {
-      "key": "records.member_access",
-      "label": "Records member access",
-      "description": "Member inspection and production rights framing."
-    },
-    {
-      "key": "dispute.idr_overview",
-      "label": "Dispute IDR overview",
-      "description": "IDR process overview language."
-    },
-    {
-      "key": "dispute.pre_suit_requirement",
-      "label": "Dispute pre-suit requirement",
-      "description": "Pre-litigation ADR/IDR requirement framing."
     }
   ]
 }

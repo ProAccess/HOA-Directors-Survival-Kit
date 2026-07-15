@@ -1397,6 +1397,46 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         Removes AI zone cache only. Context Entry files are not affected.
                     </span>
                 </div>
+
+                <hr>
+                <div class="d-flex flex-wrap align-items-end" style="gap:10px">
+                    <div style="min-width:220px">
+                        <label for="occCacheTemplateFilter" class="mb-1"><strong>Template path contains:</strong></label>
+                        <input type="text" id="occCacheTemplateFilter" class="form-control form-control-sm" placeholder="Directors_Handbook/core.md">
+                    </div>
+                    <div style="min-width:160px">
+                        <label for="occCacheJurisdictionFilter" class="mb-1"><strong>Jurisdiction:</strong></label>
+                        <input type="text" id="occCacheJurisdictionFilter" class="form-control form-control-sm" placeholder="us/ca">
+                    </div>
+                    <div style="min-width:180px">
+                        <label for="occCacheTopicFilter" class="mb-1"><strong>Topic key:</strong></label>
+                        <input type="text" id="occCacheTopicFilter" class="form-control form-control-sm" placeholder="disclosure/annual_disclosure">
+                    </div>
+                    <div style="min-width:90px">
+                        <label for="occCacheLimit" class="mb-1"><strong>Limit:</strong></label>
+                        <input type="number" id="occCacheLimit" class="form-control form-control-sm" value="200" min="1" step="1">
+                    </div>
+                    <div>
+                        <button class="btn btn-info btn-sm" id="btnListOccurrenceCache">
+                            <i class="fa fa-list"></i> List Occurrence Cache
+                        </button>
+                    </div>
+                    <div>
+                        <button class="btn btn-outline-primary btn-sm" id="btnUsePreviewOccurrenceCache">
+                            <i class="fa fa-bullseye"></i> Use Current Preview
+                        </button>
+                    </div>
+                    <div>
+                        <button class="btn btn-outline-danger btn-sm" id="btnClearOccurrenceCache">
+                            <i class="fa fa-trash"></i> Clear Filtered
+                        </button>
+                    </div>
+                    <div class="form-check mb-1">
+                        <input class="form-check-input" type="checkbox" id="occCacheDryRun" checked>
+                        <label class="form-check-label" for="occCacheDryRun" style="font-size:0.9em">Dry run</label>
+                    </div>
+                </div>
+                <div id="occurrenceCacheWrap" class="lp-loading mt-2">Not loaded.</div>
             </div>
 
             <!-- ====== AUDIT LOG TAB ====== -->
@@ -1893,26 +1933,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 key: 'general.standard',
                 label: 'General standard',
                 description: 'Default context for most insert locations.'
-            },
-            {
-                key: 'records.retention_baseline',
-                label: 'Records retention baseline',
-                description: 'Retention policy framing near records lifecycle guidance.'
-            },
-            {
-                key: 'records.member_access',
-                label: 'Records member access',
-                description: 'Member inspection and production rights framing.'
-            },
-            {
-                key: 'dispute.idr_overview',
-                label: 'Dispute IDR overview',
-                description: 'IDR process overview language.'
-            },
-            {
-                key: 'dispute.pre_suit_requirement',
-                label: 'Dispute pre-suit requirement',
-                description: 'Pre-litigation ADR/IDR requirement framing.'
             }
         ];
         let _contextKeyProfiles = _defaultContextKeyProfiles.slice();
@@ -2064,6 +2084,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             reviewJurisdictionFilter: 'Filter the Sources & Review table by jurisdiction name or code.',
             reviewAuthorUid: 'When Level is Author override, enter the author user_ID whose override layer you want to inspect.',
             btnClearCache: 'Clear AI cache entries without touching the legal content files.',
+            occCacheTemplateFilter: 'Filter occurrence-cache entries by template path substring.',
+            occCacheJurisdictionFilter: 'Filter occurrence-cache entries by jurisdiction key (for example us/ca).',
+            occCacheTopicFilter: 'Filter occurrence-cache entries by exact topic key.',
+            occCacheLimit: 'Maximum number of occurrence-cache rows to load.',
+            btnListOccurrenceCache: 'Load occurrence-scoped auto.infer cache entries using the current filters.',
+            btnUsePreviewOccurrenceCache: 'Populate occurrence-cache filters from the active dependency preview context, then load matching rows.',
+            btnClearOccurrenceCache: 'Delete occurrence-cache entries matching current filters. Use dry run first to preview.',
+            occCacheDryRun: 'When enabled, shows what would be deleted without deleting files.',
             rolloutBatchProfile: 'Select a batch-size profile for regenerating rollout artifacts (Compact/Standard/Large) or leave empty to use a custom value.',
             rolloutBatchCustom: 'Enter a custom batch size (25–5000 rows per batch). Overrides any selected profile. Leave empty to use the profile.',
             btnRegenerateRollout: 'Rebuild jurisdiction_research_scope.csv, ai_research_queue.csv, and ai_research_batch_manifest.csv from the current manifest and jurisdictions. Use after adding topics or jurisdictions.',
@@ -2953,11 +2981,66 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             });
         }
 
+        function _showVerifyAllResumeDialog(runInfo = {}) {
+            return new Promise(resolve => {
+                const modalId = 'lpVerifyAllResumeModal-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+                const checkedAtText = runInfo && runInfo.checked_at ? fmtDate(runInfo.checked_at) : 'today';
+                const statusText = runInfo && runInfo.status ? String(runInfo.status) : 'incomplete';
+                const recordCount = Number(runInfo && runInfo.record_count || 0);
+                const html =
+                    '<div class="modal fade" id="' + modalId + '" tabindex="-1" role="dialog" aria-hidden="true">' +
+                    '<div class="modal-dialog modal-dialog-centered" role="document">' +
+                    '<div class="modal-content">' +
+                    '<div class="modal-header">' +
+                    '<h5 class="modal-title">Resume Verify All?</h5>' +
+                    '<button type="button" class="close" data-dismiss="modal" aria-label="Close">' +
+                    '<span aria-hidden="true">&times;</span></button></div>' +
+                    '<div class="modal-body">' +
+                    '<p class="mb-2">An unfinished Verify All run was found for this same scope.</p>' +
+                    '<p class="mb-2 text-muted" style="font-size:0.9em">Status: <strong>' + escapeHtml(statusText) + '</strong> &middot; Checked: <strong>' + escapeHtml(checkedAtText) + '</strong> &middot; Saved records: <strong>' + escapeHtml(String(recordCount)) + '</strong></p>' +
+                    '<p class="mb-0">Choose <strong>Resume</strong> to continue from saved progress, or <strong>Restart</strong> to discard this run and start over.</p>' +
+                    '</div>' +
+                    '<div class="modal-footer">' +
+                    '<button type="button" class="btn btn-secondary" data-role="cancel">Cancel</button>' +
+                    '<button type="button" class="btn btn-outline-primary" data-role="restart">Restart</button>' +
+                    '<button type="button" class="btn btn-primary" data-role="resume">Resume</button>' +
+                    '</div></div></div></div>';
+
+                const wrapper = document.createElement('div');
+                wrapper.innerHTML = html;
+                const modalEl = wrapper.firstChild;
+                document.body.appendChild(modalEl);
+
+                let resolved = false;
+                const done = choice => {
+                    if (resolved) return;
+                    resolved = true;
+                    $('#' + modalId).modal('hide');
+                    resolve(choice);
+                };
+
+                modalEl.querySelector('[data-role="cancel"]').addEventListener('click', () => done('cancel'));
+                modalEl.querySelector('[data-role="restart"]').addEventListener('click', () => done('restart'));
+                modalEl.querySelector('[data-role="resume"]').addEventListener('click', () => done('resume'));
+
+                $('#' + modalId).on('hidden.bs.modal', function() {
+                    if (!resolved) resolve('cancel');
+                    $(this).remove();
+                });
+
+                $('#' + modalId).modal({
+                    backdrop: 'static',
+                    keyboard: false,
+                    show: true
+                });
+            });
+        }
+
         async function _confirmVerifyRun(jKey, mode, sourceIndex = null) {
             if (mode === 'source') {
                 return _showVerificationWarningDialog({
                     title: 'Verify Source',
-                    message: 'This may take a few minutes as AI must investigate each source, analyze it and, if necessary, synthesize new recommended language.',
+                    message: 'This may take a few minutes. AI will look through the source and draft any needed changes.',
                     showCheckbox: true,
                     checkboxLabel: "Don't show in the future.",
                     suppressKey: 'lp_verify_source_warning_suppress',
@@ -2966,7 +3049,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             return _showVerificationWarningDialog({
                 title: 'Verify All Sources',
-                message: 'This may take a few minutes as AI must investigate each source, analyze it and, if necessary, synthesize new recommended language.',
+                message: 'This may take a while. AI will look through each source and draft any needed changes.',
                 showCheckbox: false,
             });
         }
@@ -2976,6 +3059,84 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const min = Math.floor(totalSec / 60);
             const sec = totalSec % 60;
             return String(min).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+        }
+
+        function _formatRelativeAge(ms) {
+            if (!Number.isFinite(ms) || ms < 0) return 'unknown';
+            if (ms < 1000) return 'just now';
+            if (ms < 60000) return Math.max(1, Math.floor(ms / 1000)) + 's ago';
+            if (ms < 3600000) return Math.max(1, Math.floor(ms / 60000)) + 'm ago';
+            return Math.max(1, Math.floor(ms / 3600000)) + 'h ago';
+        }
+
+        function _progressBadgeForSnapshot(snapshot) {
+            if (!snapshot) return '';
+            const processed = Number(snapshot.processed_count || 0);
+            const total = Number(snapshot.total_count || 0);
+            const stageCounts = snapshot.stage_counts || {};
+            const pieces = [];
+            if (Number.isFinite(processed) && Number.isFinite(total) && total > 0) {
+                pieces.push(processed + '/' + total + ' processed');
+            } else if (Number.isFinite(processed) && processed > 0) {
+                pieces.push(processed + ' processed');
+            }
+            if (Number(stageCounts.evidence || 0) > 0 || Number(stageCounts.synthesis || 0) > 0) {
+                pieces.push('evidence ' + Number(stageCounts.evidence || 0) + ', synthesis ' + Number(stageCounts.synthesis || 0));
+            }
+            if (snapshot.updated_at) {
+                const ageMs = Date.now() - Date.parse(String(snapshot.updated_at || ''));
+                if (Number.isFinite(ageMs)) {
+                    pieces.push('updated ' + _formatRelativeAge(ageMs));
+                }
+            }
+            if (pieces.length === 0) return '';
+            return '<span class="text-muted" style="margin-left:6px">' + escapeHtml(pieces.join(' · ')) + '</span>';
+        }
+
+        function _runningNarrativeForTicker(mode, phase, elapsed, progress, sourceLabel, estIndex, sourceCount) {
+            const lines = [];
+            const lead = mode === 'all' ?
+                'Looking through all sources' :
+                ('Looking through ' + sourceLabel);
+            lines.push('<strong>' + escapeHtml(lead) + '</strong>');
+            lines.push(escapeHtml(phase) + ' · ' + _formatElapsed(elapsed) + ' elapsed');
+
+            if (progress) {
+                const processed = Number(progress.processed_count || 0);
+                const total = Number(progress.total_count || 0);
+                const stageCounts = progress.stage_counts || {};
+                const stageParts = [];
+                if (Number(stageCounts.evidence || 0) > 0 || Number(stageCounts.synthesis || 0) > 0) {
+                    stageParts.push('Evidence ' + Number(stageCounts.evidence || 0));
+                    stageParts.push('Synthesis ' + Number(stageCounts.synthesis || 0));
+                }
+
+                let progressLine = '';
+                if (Number.isFinite(processed) && Number.isFinite(total) && total > 0) {
+                    progressLine = processed + '/' + total + ' processed';
+                } else if (Number.isFinite(processed) && processed > 0) {
+                    progressLine = processed + ' processed';
+                }
+
+                const meta = [];
+                if (progressLine) meta.push(progressLine);
+                if (stageParts.length) meta.push(stageParts.join(' · '));
+                if (progress.updated_at) {
+                    const ageMs = Date.now() - Date.parse(String(progress.updated_at || ''));
+                    if (Number.isFinite(ageMs)) {
+                        meta.push('still making progress, last activity ' + _formatRelativeAge(ageMs));
+                    }
+                }
+                if (meta.length) {
+                    lines.push('<span class="text-muted">' + escapeHtml(meta.join(' · ')) + '</span>');
+                }
+            }
+
+            if (mode === 'all' && Number.isInteger(estIndex) && Number.isFinite(sourceCount) && sourceCount > 0) {
+                lines.push('<span class="text-muted">Looking through source ' + (estIndex + 1) + ' of ' + sourceCount + '</span>');
+            }
+
+            return '<div style="text-align:right;line-height:1.25">' + lines.join('<br>') + '</div>';
         }
 
         function _resolveRunningSourceLabel(jKey, sourceIndex) {
@@ -3032,13 +3193,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const startedAt = Date.now();
             const sourceLabel = mode === 'source' ? _resolveRunningSourceLabel(jKey, sourceIndex) : '';
             const phases = mode === 'all' ? [
-                'Collecting source and topic context',
-                'Investigating authority and comparing language',
-                'Synthesizing candidate revisions',
+                'Looking through the sources',
+                'Comparing each source to the current draft',
+                'Synthesizing jurisdiction-optimized text\u2026',
             ] : [
-                'Investigating source authority',
-                'Comparing source against current text',
-                'Synthesizing candidate revision',
+                'Looking through the source',
+                'Comparing it to the current draft',
+                'Synthesizing jurisdiction-optimized text\u2026',
             ];
 
             const render = () => {
@@ -3048,20 +3209,34 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     'all sources in ' + escapeHtml(jKey) :
                     'source: ' + escapeHtml(sourceLabel);
                 const cancelBtn = '<button type="button" class="btn btn-sm btn-outline-danger" onclick="_cancelCheckRun(\'' + jKey + '\')">Cancel</button>';
-                // Progress text is shown inline beside the running button; this row is reserved for controls.
-                status.innerHTML = '<div style="text-align:right">' + cancelBtn + '</div>';
+
+                const state = _srcAccordionState[jKey] || {};
+                const progress = state.checkRunProgress || null;
+                const progressBadge = _progressBadgeForSnapshot(progress);
+                const runSummary = progress ? ('<span class="text-muted">' + escapeHtml(where) + progressBadge + '</span>') : '';
+                const sources = mode === 'all' ? (Array.isArray(state.sources) ? state.sources : []) : [];
+                const estIndex = mode === 'all' && sources.length > 0 ? Math.min(sources.length - 1, Math.floor(elapsed / 12000)) : null;
+                const progressDetail = _runningNarrativeForTicker(
+                    mode,
+                    phase,
+                    elapsed,
+                    progress,
+                    sourceLabel,
+                    estIndex,
+                    sources.length
+                );
+
+                // Status text should read like a live progress report, not just a spinner.
+                status.innerHTML = progressDetail + '<div style="text-align:right;margin-top:6px">' + cancelBtn + '</div>';
 
                 if (mode === 'all') {
-                    const state = _srcAccordionState[jKey] || {};
-                    const sources = Array.isArray(state.sources) ? state.sources : [];
-                    const estIndex = sources.length > 0 ? Math.min(sources.length - 1, Math.floor(elapsed / 12000)) : null;
                     _setSourceActiveFrame(jKey, estIndex);
 
                     const estLabel = (estIndex !== null && sources[estIndex] && sources[estIndex].citation) ?
                         (' · source ' + (estIndex + 1) + '/' + sources.length) : '';
                     const allMsg = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> ' + phase + ' · ' + _formatElapsed(elapsed) + '</span>';
-                    if (allHeadStatus) allHeadStatus.innerHTML = allMsg + '<span class="text-muted" style="margin-left:4px">' + estLabel + '</span>';
-                    if (allPaneStatus) allPaneStatus.innerHTML = allMsg + '<span class="text-muted" style="margin-left:4px">' + estLabel + '</span>';
+                    if (allHeadStatus) allHeadStatus.innerHTML = allMsg + '<span class="text-muted" style="margin-left:4px">' + estLabel + '</span>' + progressBadge;
+                    if (allPaneStatus) allPaneStatus.innerHTML = allMsg + '<span class="text-muted" style="margin-left:4px">' + estLabel + '</span>' + progressBadge;
 
                     document.querySelectorAll('[id^="verify-source-status-' + safeId + '-"]').forEach(el => {
                         el.innerHTML = '';
@@ -3069,7 +3244,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     if (estIndex !== null) {
                         const estStatus = document.getElementById('verify-source-status-' + safeId + '-' + estIndex);
                         if (estStatus) {
-                            estStatus.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Running…</span>';
+                            estStatus.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Looking through…</span>' + progressBadge;
                         }
                     }
                 }
@@ -3080,8 +3255,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const srcStatus = document.getElementById('verify-source-status-' + safeId + '-' + sourceIndex);
                     if (srcStatus) {
                         srcStatus.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> ' +
-                            phase + ' · ' + _formatElapsed(elapsed) + '</span>';
+                            phase + ' · ' + _formatElapsed(elapsed) + '</span>' + progressBadge;
                     }
+                }
+
+                if (status && runSummary) {
+                    status.insertAdjacentHTML('beforeend', '<div class="text-muted" style="font-size:0.82em;text-align:right;margin-top:4px">' + runSummary + '</div>');
                 }
             };
 
@@ -3379,28 +3558,30 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const totalCount = checkRun && Array.isArray(checkRun.records) ? checkRun.records.length : 0;
             const runStatus = checkRun && checkRun.status ? String(checkRun.status) : '';
             const matchedCategory = checkRun && checkRun.category ? String(checkRun.category) : '';
+            const hasResumableRun = !!(checkRun && ['running', 'canceled', 'failed'].includes(runStatus) && _isSameDayIso(checkedAt) && totalCount > 0 && matchedCategory === 'all');
             const canVerifyAll = sources.length > 0;
+            const resumableHint = hasResumableRun ? '<span class="badge badge-info ml-2">Resume available</span>' : '';
             const verifyAllTitle = canVerifyAll ?
                 'Run a jurisdiction-wide verification pass for every source under this level. Use this when you want to inspect all source citations at once rather than checking one source manually.' :
                 'No sources are configured for this jurisdiction in the selected level. Add a source first.';
 
             h += '<div class="border rounded p-2 mb-2" style="background:#f8f9fb">' +
-                '<div class="d-flex flex-wrap align-items-center justify-content-between" style="gap:8px">' +
                 '<div style="font-size:0.9em">' +
                 '<strong>Verification:</strong> ' +
                 (checkedAt ? ('last run ' + fmtDate(checkedAt)) : 'no run yet') +
                 (runStatus ? (' &middot; status: ' + escapeHtml(runStatus)) : '') +
                 (matchedCategory ? (' &middot; matched category: ' + escapeHtml(matchedCategory)) : '') +
                 (totalCount ? (' &middot; ' + pendingCount + ' pending of ' + totalCount) : '') +
+                resumableHint +
                 '</div>' +
-                '<div class="d-flex" style="gap:6px">' +
-                '<span id="verify-all-status-pane-' + safeId + '" style="font-size:0.82em;min-width:260px;text-align:right;display:inline-block;align-self:center">' +
-                (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Starting…</span>' : '') +
-                '</span>' +
+                '<div class="d-flex align-items-center" style="gap:6px;margin-top:8px">' +
                 '<button class="btn btn-sm btn-outline-info" title="' + escapeHtml(verifyAllTitle) + '" id="verify-all-' + safeId + '" ' + ((isRunningAll || !canVerifyAll) ? 'disabled ' : '') + 'onclick="_runJurisdictionCheck(\'' + jKey + '\')">' +
                 (isRunningAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Sources') + '</button>' +
                 '<button class="btn btn-sm btn-outline-secondary" title="Show the current review results panel for this jurisdiction, including pending, accepted, rejected, and auto-applicable records." onclick="_toggleCheckPanel(\'' + jKey + '\')">' +
-                '<i class="fa fa-list"></i> View Results</button>' +
+                '<i class="fa fa-list"></i> View Verification Results</button>' +
+                '<span id="verify-all-status-pane-' + safeId + '" style="font-size:0.82em;margin-left:12px;text-align:left">' +
+                (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Starting…</span>' : '') +
+                '</span>' +
                 '</div></div>' +
                 '<div id="verify-status-' + safeId + '" style="font-size:0.85em;margin-top:4px">' + (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Verification in progress…</span>' : '') + '</div>' +
                 '<div id="check-panel-host-' + safeId + '" style="margin-top:8px"></div>' +
@@ -3867,13 +4048,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
 
             const filterVal = state.checkFilter || '';
+            const stageFilter = (state.checkStageFilter === 'evidence' || state.checkStageFilter === 'synthesis') ? state.checkStageFilter : 'all';
             const displayMode = (state.checkDisplayMode === 'source') ? 'source' : 'canonical';
             const panelRecords = Array.isArray(state.checkPanelRecords) ? state.checkPanelRecords : run.records;
+            const stageFilteredPanelRecords = stageFilter === 'all' ? panelRecords : panelRecords.filter(r => String(r && r.record_stage || 'synthesis') === stageFilter);
+            const synthesisRecordsAll = stageFilteredPanelRecords.filter(r => String(r && r.record_stage || 'synthesis') !== 'evidence');
+            const evidenceRecordsAll = stageFilteredPanelRecords.filter(r => String(r && r.record_stage || 'synthesis') === 'evidence');
             const activeSourceIndex = Number.isInteger(state.activeSourcePanel) ? state.activeSourcePanel : null;
             const canFilterBySource = panelRecords.some(r => Number.isInteger(r && r.source_index));
             const filteredRecords = (activeSourceIndex !== null && canFilterBySource) ?
-                panelRecords.filter(r => Number.isInteger(r && r.source_index) && r.source_index === activeSourceIndex) :
-                panelRecords;
+                synthesisRecordsAll.filter(r => Number.isInteger(r && r.source_index) && r.source_index === activeSourceIndex) :
+                synthesisRecordsAll;
+            const filteredEvidenceRecords = (activeSourceIndex !== null && canFilterBySource) ?
+                evidenceRecordsAll.filter(r => Number.isInteger(r && r.source_index) && r.source_index === activeSourceIndex) :
+                evidenceRecordsAll;
 
             const groupKeyForRecord = r => {
                 const topic = String(r?.entity?.topic_key || '').trim() || '(unknown topic)';
@@ -3985,6 +4173,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return idx !== null ? ('Source #' + (idx + 1)) : 'Source';
             };
 
+            const evidenceByTopic = new Map();
+            for (const ev of filteredEvidenceRecords) {
+                const topic = String(ev?.entity?.topic_key || '').trim() || '(unknown topic)';
+                if (!evidenceByTopic.has(topic)) {
+                    evidenceByTopic.set(topic, []);
+                }
+                evidenceByTopic.get(topic).push(ev);
+            }
+
             // Dashboard summary with statistics
             let h = '<div class="border rounded p-2 mb-2" style="background:#f9f9f9;font-size:0.85em">' +
                 '<div class="font-weight-bold mb-2">Summary</div>' +
@@ -3995,6 +4192,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<div class="mb-2"><strong>View:</strong> ' + (displayMode === 'canonical' ? 'Canonical (one per topic/context)' : 'Source records (all)') + '</div>' +
                 '<div class="d-flex flex-wrap" style="gap:16px">' +
                 '<div><strong>Total:</strong> ' + (records.length || 0) + '</div>' +
+                '<div><strong>Evidence:</strong> ' + (Number(run.stage_counts && run.stage_counts.evidence || 0)) + '</div>' +
+                '<div><strong>Synthesis:</strong> ' + (Number(run.stage_counts && run.stage_counts.synthesis || 0)) + '</div>' +
                 '<div><strong>Pending:</strong> <span id="stat-deferred-' + safeId + '">—</span></div>' +
                 '<div><strong>Accepted:</strong> <span id="stat-accepted-' + safeId + '">—</span></div>' +
                 '<div><strong>Accepted w/ edits:</strong> <span id="stat-edited-' + safeId + '">—</span></div>' +
@@ -4004,11 +4203,44 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<div><strong>Auto-applicable (conf ≥ 0.7, delta ≤ 2000 chars):</strong> <span id="stat-auto-' + safeId + '">Loading…</span></div>' +
                 '</div>' +
                 '<div style="margin-top:6px;border-top:1px solid #ddd;padding-top:6px">' +
-                '<button class="btn btn-sm btn-primary" id="btn-apply-' + safeId + '" title="Write accepted text back to canonical Context Entry files, bump the package version, and mark applied records in this check run." onclick="_applyAcceptedDecisions(\'' + jKey + '\')">' +
-                '<i class="fa fa-check-double"></i> Apply Accepted Text</button>' +
-                ' <span class="text-muted" style="font-size:0.8em">Writes accepted text back to canonical Context Entry files (.md)</span>' +
+                ' <button class="btn btn-sm btn-outline-info" title="Run synthesis-only pass using currently consulted sources, without creating new evidence rows." onclick="_runSynthesisPass(\'' + jKey + '\')"><i class="fa fa-magic"></i> Generate Jurisdiction-aligned Language</button>' +
+                '<button class="btn btn-sm btn-primary ml-2" id="btn-apply-' + safeId + '" title="Write accepted text back to canonical Context Entry files, bump the package version, and mark applied records in this check run." onclick="_applyAcceptedDecisions(\'' + jKey + '\')">' +
+                '<i class="fa fa-check-double"></i> Activate Approved Language</button>' +
+                '<span id="synthesis-status-' + safeId + '" style="font-size:0.82em;margin-left:12px;text-align:left"></span>' +
                 '</div>' +
                 '</div>';
+
+            // Evidence Review section (collapsible, default collapsed)
+            const relevantEvidenceRecords = filteredEvidenceRecords.filter(ev => !!(ev?.source_evidence?.is_relevant));
+            const relevantSourcesCount = relevantEvidenceRecords.length;
+            h += '<div class="border rounded p-2 mb-2" style="background:#fff7ec">' +
+                '<div style="cursor:pointer;user-select:none" onclick="const evt = document.getElementById(\'evidence-' + safeId + '\'); evt.style.display = evt.style.display === \'none\' ? \'block\' : \'none\'; const caret = event.currentTarget.querySelector(\'i.fa\'); if (caret) caret.classList.toggle(\'fa-caret-right\'); caret.classList.toggle(\'fa-caret-down\');">' +
+                '<i class="fa fa-caret-right" style="margin-right:6px"></i><span class="font-weight-bold">Evidence Review</span> <span class="text-muted" style="font-size:0.9em">[' + relevantSourcesCount + ' relevant sources]</span>' +
+                '</div>' +
+                '<div id="evidence-' + safeId + '" style="display:none;margin-top:8px">' +
+                '<div class="text-muted" style="font-size:0.82em;margin-bottom:6px">Source relevance records are read-only evidence traces. For each topic, each source was checked for relevance. They are not written back to Context Entry files.</div>';
+
+            if (relevantEvidenceRecords.length === 0) {
+                h += '<div class="text-muted" style="font-size:0.85em">No relevant evidence records in this view.</div>';
+            } else {
+                h += '<div class="table-responsive"><table class="table table-sm table-bordered mb-0" style="font-size:0.84em">' +
+                    '<thead class="thead-light"><tr><th>Topic</th><th>Source</th><th>Relevance</th><th>Checked</th></tr></thead><tbody>';
+                for (const ev of relevantEvidenceRecords.slice(0, 200)) {
+                    const topic = String(ev?.entity?.topic_key || '(unknown topic)');
+                    const citation = String(ev?.source_evidence?.citation || (sourceLabelForRecord(ev) || 'Source'));
+                    const score = Number(ev?.source_evidence?.relevance_score || 0);
+                    h += '<tr>' +
+                        '<td><code>' + escapeHtml(topic) + '</code></td>' +
+                        '<td>' + escapeHtml(citation) + '</td>' +
+                        '<td>' + escapeHtml(String(score)) + '</td>' +
+                        '<td>' + fmtDate(ev?.checked_at || '') + '</td>' +
+                        '</tr>';
+                }
+                h += '</tbody></table></div>';
+            }
+            h += '</div></div>';
+
+            h += '<div class="font-weight-bold mb-1" style="font-size:0.95em">Draft Recommendation Review</div>';
 
             // Bulk action buttons
             const showBulkActions = records.length > 1;
@@ -4053,12 +4285,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<option value="accepted_with_edits"' + (filterVal === 'accepted_with_edits' ? ' selected' : '') + '>Accepted w/ edits</option>' +
                 '<option value="rejected"' + (filterVal === 'rejected' ? ' selected' : '') + '>Rejected</option>' +
                 '</select>' +
+                '<label class="mb-0" for="check-stage-' + safeId + '" style="font-size:0.85em">Stage:</label>' +
+                '<select id="check-stage-' + safeId + '" class="form-control form-control-sm" style="width:160px" onchange="_setCheckStageFilter(\'' + jKey + '\', this.value)">' +
+                '<option value="all"' + (stageFilter === 'all' ? ' selected' : '') + '>All stages</option>' +
+                '<option value="evidence"' + (stageFilter === 'evidence' ? ' selected' : '') + '>Evidence only</option>' +
+                '<option value="synthesis"' + (stageFilter === 'synthesis' ? ' selected' : '') + '>Synthesis only</option>' +
+                '</select>' +
                 '</div>' +
                 '</div>';
 
             h += '<div class="table-responsive"><table class="table table-sm table-bordered mb-0" style="font-size:0.88em">' +
                 '<thead class="thead-light"><tr>' +
-                '<th style="width:40px"><input type="checkbox" class="check-select-row" data-safeId="' + safeId + '" /></th>' +
                 '<th>Topic / Source</th><th>Recommendation</th><th>Decision</th><th>Confidence</th><th>Checked</th><th>Action</th>' +
                 '</tr></thead><tbody>';
             for (const group of grouped) {
@@ -4080,6 +4317,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 group.records.forEach((r, idx) => {
                     const dec = r.decision || '';
                     const decLabel = dec === 'deferred' ? 'Pending' : dec.replace(/_/g, ' ');
+                    const stage = String(r.record_stage || 'synthesis');
+                    const isEvidence = stage === 'evidence';
                     const changed = (r.previous_text || '') !== (r.recommended_text || '');
                     const isAcceptedDecision = dec === 'accepted' || dec === 'accepted_with_edits';
                     const showDecisionCheck = changed && (dec === 'accepted' || dec === 'accepted_with_edits');
@@ -4091,20 +4330,25 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const sourceLabel = sourceLabelForRecord(r);
                     const contextKey = String(r.context_key || 'general.standard');
                     const contextLabel = contextKey && contextKey !== 'general.standard' ? (' · context: ' + contextKey) : '';
+                    const stageLabel = isEvidence ? ' · stage: evidence' : ' · stage: synthesis';
                     const canonicalSourceCount = Number(r._canonical_source_count || 0);
                     const sourceMeta = (displayMode === 'canonical' && canonicalSourceCount > 1) ? (' · representing ' + canonicalSourceCount + ' sources') : '';
                     h += '<tr data-record-id="' + escapeHtml(recordId) + '">' +
                         '<td><input type="checkbox" class="check-row-cb" data-record-id="' + escapeHtml(recordId) + '" /></td>' +
                         '<td><div><strong>' + escapeHtml(topic) + '</strong></div>' +
-                        '<div class="text-muted" style="font-size:0.85em">' + escapeHtml(sourceLabel + contextLabel + sourceMeta) + '</div></td>' +
+                        '<div class="text-muted" style="font-size:0.85em">' + escapeHtml(sourceLabel + contextLabel + stageLabel + sourceMeta) + '</div></td>' +
                         '<td>' + changeBadge + '</td>' +
                         '<td>' + decisionDisplay + '</td>' +
                         '<td>' + escapeHtml(String(r.confidence ?? '')) + '</td>' +
                         '<td>' + fmtDate(r.checked_at || '') + '</td>' +
                         '<td>';
-                    h += '<button class="btn btn-sm btn-outline-primary mr-1" title="Open the full review dialog for this topic to compare previous vs recommended text, adjust accepted text, and set decision notes." ' +
-                        'onclick="_openCheckReview(\'' + jKey + '\',\'' + recordId + '\')">Review</button>';
-                    if (dec === 'deferred') {
+                    if (isEvidence) {
+                        h += '<span class="text-muted" style="font-size:0.85em">Read-only evidence</span>';
+                    } else {
+                        h += '<button class="btn btn-sm btn-outline-primary mr-1" title="Open the full review dialog for this topic to compare previous vs recommended text, adjust accepted text, and set decision notes." ' +
+                            'onclick="_openCheckReview(\'' + jKey + '\',\'' + recordId + '\')">Review</button>';
+                    }
+                    if (!isEvidence && dec === 'deferred') {
                         h += '<button class="btn btn-sm btn-outline-secondary" ' +
                             'onclick="_dismissCheckRecord(\'' + jKey + '\',\'' + recordId + '\')">Dismiss</button>';
                     }
@@ -4565,6 +4809,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _refreshCheckPanel(jKey);
         }
 
+        function _setCheckStageFilter(jKey, value) {
+            _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
+            const v = String(value || '').toLowerCase();
+            _srcAccordionState[jKey].checkStageFilter = (v === 'evidence' || v === 'synthesis') ? v : 'all';
+            _refreshCheckPanel(jKey);
+        }
+
         function _setCheckContext(jKey, value) {
             _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
             _srcAccordionState[jKey].checkContext = _normalizeContextKey(value);
@@ -4615,53 +4866,273 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const proceed = await _confirmVerifyRun(jKey, 'all');
             if (!proceed) return;
             const layer = document.getElementById('sourcesLayer').value;
+            const currentContextKey = _getCheckContextKey(jKey);
+
+            let forceRun = true;
+            try {
+                const existing = await call('getCheckResults', {
+                    jurisdiction: jKey,
+                    layer,
+                    context_key: currentContextKey,
+                    limit: 1
+                });
+                const hasResumableRun = !!(existing && existing.exists &&
+                    existing.status && existing.status !== 'completed' &&
+                    String(existing.category || '') === 'all');
+                if (hasResumableRun) {
+                    const resumeChoice = await _showVerifyAllResumeDialog(existing);
+                    if (resumeChoice === 'cancel') return;
+                    forceRun = resumeChoice === 'restart';
+                }
+            } catch (e) {
+                // If preflight fails, fall back to restart behavior.
+                forceRun = true;
+            }
+
             const controller = new AbortController();
             let timedOut = false;
-            const timeoutMs = 600000; // 10 minutes for Verify All
-            const timeoutId = setTimeout(() => {
-                timedOut = true;
-                controller.abort();
-            }, timeoutMs);
+            let timeoutReason = '';
+            const startedAt = Date.now();
+            const idleTimeoutMs = 25 * 60 * 1000; // no progress for 25 minutes
+            const absoluteTimeoutMs = 90 * 60 * 1000; // hard cap 90 minutes
+            const pollIntervalMs = 45000;
+            let lastProgressAt = Date.now();
+            let lastProcessed = -1;
+            let lastUpdatedAt = '';
+            let pollInFlight = false;
+            const progressWatchdogId = setInterval(async () => {
+                if (pollInFlight || timedOut) return;
+                pollInFlight = true;
+                try {
+                    const snapshot = await call('getCheckResults', {
+                        jurisdiction: jKey,
+                        layer,
+                        context_key: currentContextKey,
+                        limit: 1
+                    });
+                    const processed = Number(snapshot && snapshot.processed_count || 0);
+                    const updatedAt = String(snapshot && snapshot.updated_at || '');
+                    const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+                    state.checkRunProgress = {
+                        processed_count: processed,
+                        total_count: Number(snapshot && snapshot.total_count || 0),
+                        updated_at: updatedAt,
+                        stage_counts: snapshot && snapshot.stage_counts ? snapshot.stage_counts : {},
+                        checked_at: String(snapshot && snapshot.checked_at || ''),
+                        status: String(snapshot && snapshot.status || ''),
+                    };
+                    if (processed > lastProcessed || (updatedAt !== '' && updatedAt !== lastUpdatedAt)) {
+                        lastProgressAt = Date.now();
+                    }
+                    if (processed > lastProcessed) {
+                        lastProcessed = processed;
+                    }
+                    if (updatedAt !== '') {
+                        lastUpdatedAt = updatedAt;
+                    }
+                } catch (ignore) {
+                    // Non-fatal: watchdog should not fail run on transient read errors.
+                } finally {
+                    pollInFlight = false;
+                }
+
+                const now = Date.now();
+                const elapsed = now - startedAt;
+                if (elapsed >= absoluteTimeoutMs) {
+                    timedOut = true;
+                    timeoutReason = 'absolute';
+                    controller.abort();
+                    return;
+                }
+
+                const idleFor = now - lastProgressAt;
+                if (idleFor >= idleTimeoutMs) {
+                    timedOut = true;
+                    timeoutReason = 'idle';
+                    controller.abort();
+                }
+            }, pollIntervalMs);
             _checkAbortControllers[jKey] = controller;
             _setCheckRunning(jKey, true, 'all', null);
+            let postRunMessage = '';
             try {
                 const r = await call('runSourceValidityCheck', {
                     jurisdiction: jKey,
                     layer,
-                    context_key: _getCheckContextKey(jKey),
-                    force: true,
+                    context_key: currentContextKey,
+                    force: forceRun,
+                    run_mode: 'full',
                     verify_all: true
                 }, {
                     signal: controller.signal
                 });
                 const count = (r.record_count || 0);
                 if (count > 0) {
-                    await _stampVerifiedDatesAfterRun(jKey, 'all', null);
                     const stateBeforeReload = _srcAccordionState[jKey] || {};
                     const sourceCount = Array.isArray(stateBeforeReload.sources) ? stateBeforeReload.sources.length : 0;
                     _markSessionVerifiedSources(jKey, Array.from({
                         length: sourceCount
                     }, (_, idx) => idx), 'ai');
-                }
-                await _loadJurisdictionSources(jKey);
-                await _loadCheckResults(jKey, true);
-                if (count === 0) {
-                    alert('Verification completed but produced 0 suggested updates.\n\nNo sources were auto-marked Verified in this run. Use Mark as Verified only after manual source review.');
+                    // Stamp all source timestamps in parallel, then reload UI.
+                    await Promise.all([
+                        _stampVerifiedDatesAfterRun(jKey, 'all', null),
+                        _loadJurisdictionSources(jKey).then(() => _loadCheckResults(jKey, true)),
+                    ]);
                 } else {
-                    alert('Verification complete. ' + count + ' suggested update(s) ready for review.');
+                    await _loadJurisdictionSources(jKey);
+                    await _loadCheckResults(jKey, true);
+                }
+                if (count === 0) {
+                    postRunMessage = 'Verification completed but produced 0 suggested updates.\n\nNo sources were auto-marked Verified in this run. Use Mark as Verified only after manual source review.';
+                } else {
+                    postRunMessage = 'Verification complete. ' + count + ' suggested update(s) ready for review.';
                 }
             } catch (e) {
                 if (String(e && e.name || '') === 'AbortError') {
                     if (timedOut) {
-                        alert('Verification timed out after 10 minutes. The request was canceled so the UI does not remain stuck. You can retry after narrowing scope (Verify Source) or run again later.');
+                        if (timeoutReason === 'idle') {
+                            postRunMessage = 'Verification paused after no detected progress for 25 minutes. Your saved progress is preserved; choose Resume on the next run to continue from where it left off.';
+                        } else {
+                            postRunMessage = 'Verification reached the 90-minute safety cap and was paused. Your saved progress is preserved; choose Resume on the next run to continue.';
+                        }
                     }
                 } else {
-                    alert(_friendlyActionError('check_run', e.message));
+                    postRunMessage = _friendlyActionError('check_run', e.message);
                 }
             } finally {
-                clearTimeout(timeoutId);
+                clearInterval(progressWatchdogId);
                 delete _checkAbortControllers[jKey];
                 _setCheckRunning(jKey, false);
+                if (postRunMessage) {
+                    alert(postRunMessage);
+                }
+            }
+        }
+
+        async function _runSynthesisPass(jKey) {
+            if (_isCheckRunning(jKey)) return;
+            if (!_srcAccordionState[jKey] || !Array.isArray(_srcAccordionState[jKey].sources)) {
+                await _loadJurisdictionSources(jKey);
+            }
+            const state = _srcAccordionState[jKey] || {};
+            const sources = Array.isArray(state.sources) ? state.sources : [];
+            if (sources.length === 0) {
+                alert('No sources are configured for ' + jKey + ' in this level. Add at least one source before running synthesis.');
+                return;
+            }
+
+            if (!confirm('Run synthesis pass now?\n\nThis runs topic/subtopic synthesis from the currently consulted source set without creating new evidence rows.')) {
+                return;
+            }
+
+            const layer = document.getElementById('sourcesLayer').value;
+            const currentContextKey = _getCheckContextKey(jKey);
+            const controller = new AbortController();
+            let timedOut = false;
+            let timeoutReason = '';
+            const startedAt = Date.now();
+            const idleTimeoutMs = 25 * 60 * 1000;
+            const absoluteTimeoutMs = 90 * 60 * 1000;
+            const pollIntervalMs = 45000;
+            let lastProgressAt = Date.now();
+            let lastProcessed = -1;
+            let lastUpdatedAt = '';
+            let pollInFlight = false;
+            const progressWatchdogId = setInterval(async () => {
+                if (pollInFlight || timedOut) return;
+                pollInFlight = true;
+                try {
+                    const snapshot = await call('getCheckResults', {
+                        jurisdiction: jKey,
+                        layer,
+                        context_key: currentContextKey,
+                        limit: 1
+                    });
+                    const processed = Number(snapshot && snapshot.processed_count || 0);
+                    const updatedAt = String(snapshot && snapshot.updated_at || '');
+                    const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+                    state.checkRunProgress = {
+                        processed_count: processed,
+                        total_count: Number(snapshot && snapshot.total_count || 0),
+                        updated_at: updatedAt,
+                        stage_counts: snapshot && snapshot.stage_counts ? snapshot.stage_counts : {},
+                        checked_at: String(snapshot && snapshot.checked_at || ''),
+                        status: String(snapshot && snapshot.status || ''),
+                    };
+                    if (processed > lastProcessed || (updatedAt !== '' && updatedAt !== lastUpdatedAt)) {
+                        lastProgressAt = Date.now();
+                    }
+                    if (processed > lastProcessed) {
+                        lastProcessed = processed;
+                    }
+                    if (updatedAt !== '') {
+                        lastUpdatedAt = updatedAt;
+                    }
+                } catch (ignore) {
+                    // Keep run alive on transient polling failures.
+                } finally {
+                    pollInFlight = false;
+                }
+
+                const now = Date.now();
+                const elapsed = now - startedAt;
+                if (elapsed >= absoluteTimeoutMs) {
+                    timedOut = true;
+                    timeoutReason = 'absolute';
+                    controller.abort();
+                    return;
+                }
+
+                const idleFor = now - lastProgressAt;
+                if (idleFor >= idleTimeoutMs) {
+                    timedOut = true;
+                    timeoutReason = 'idle';
+                    controller.abort();
+                }
+            }, pollIntervalMs);
+
+            _checkAbortControllers[jKey] = controller;
+            _setCheckRunning(jKey, true, 'all', null);
+            let postRunMessage = '';
+            try {
+                const r = await call('runSourceValidityCheck', {
+                    jurisdiction: jKey,
+                    layer,
+                    context_key: currentContextKey,
+                    force: true,
+                    run_mode: 'synthesis_only',
+                    verify_all: true
+                }, {
+                    signal: controller.signal
+                });
+                const count = (r.record_count || 0);
+                const safeId = _safeId(jKey);
+                const statusEl = document.getElementById('synthesis-status-' + safeId);
+                if (statusEl) statusEl.innerHTML = '<span class="text-muted">Saving results…</span>';
+                await Promise.all([
+                    _loadJurisdictionSources(jKey).then(() => _loadCheckResults(jKey, true)),
+                ]);
+                if (statusEl) statusEl.innerHTML = '';
+                postRunMessage = 'Synthesis pass complete. ' + count + ' synthesis record(s) ready for review.';
+            } catch (e) {
+                if (String(e && e.name || '') === 'AbortError') {
+                    if (timedOut) {
+                        if (timeoutReason === 'idle') {
+                            postRunMessage = 'Synthesis pass paused after no detected progress for 25 minutes. Saved progress is preserved; rerun synthesis pass to continue.';
+                        } else {
+                            postRunMessage = 'Synthesis pass reached the 90-minute safety cap and was paused. Saved progress is preserved; rerun synthesis pass to continue.';
+                        }
+                    }
+                } else {
+                    postRunMessage = _friendlyActionError('check_run', e.message);
+                }
+            } finally {
+                clearInterval(progressWatchdogId);
+                delete _checkAbortControllers[jKey];
+                _setCheckRunning(jKey, false);
+                if (postRunMessage) {
+                    alert(postRunMessage);
+                }
             }
         }
 
@@ -4694,6 +5165,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }, timeoutMs);
             _checkAbortControllers[jKey] = controller;
             _setCheckRunning(jKey, true, 'source', sourceIndex);
+            let postRunMessage = '';
             try {
                 const r = await call('runSourceValidityCheck', {
                     jurisdiction: jKey,
@@ -4741,27 +5213,30 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                     if (restored) {
                         _toggleSourceResults(jKey, sourceIndex, true);
-                        alert('Source verification completed with 0 new suggestions. Showing existing synthesized topic/subtopic results for this source where available.');
+                        postRunMessage = 'Source verification completed with 0 new suggestions. Showing existing synthesized topic/subtopic results for this source where available.';
                     } else {
-                        alert('Source verification completed with 0 new suggestions.\n\nThis source currently did not map to any topic/subtopic keys under source-scoped verification, and there are no existing synthesized records stored for this source yet.');
+                        postRunMessage = 'Source verification completed with 0 new suggestions.\n\nThis source currently did not map to any topic/subtopic keys under source-scoped verification, and there are no existing synthesized records stored for this source yet.';
                     }
                 } else {
                     await _loadJurisdictionSources(jKey);
                     await _loadCheckResults(jKey, true);
-                    alert('Source verification complete. ' + count + ' suggested update(s) ready for review.');
+                    postRunMessage = 'Source verification complete. ' + count + ' suggested update(s) ready for review.';
                 }
             } catch (e) {
                 if (String(e && e.name || '') === 'AbortError') {
                     if (timedOut) {
-                        alert('Source verification timed out after 3 minutes. The request was canceled so the UI does not remain stuck. Please retry or use Verify All for a full pass.');
+                        postRunMessage = 'Source verification timed out after 3 minutes. The request was canceled so the UI does not remain stuck. Please retry or use Verify All for a full pass.';
                     }
                 } else {
-                    alert(_friendlyActionError('check_run', e.message));
+                    postRunMessage = _friendlyActionError('check_run', e.message);
                 }
             } finally {
                 clearTimeout(timeoutId);
                 delete _checkAbortControllers[jKey];
                 _setCheckRunning(jKey, false);
+                if (postRunMessage) {
+                    alert(postRunMessage);
+                }
             }
         }
 
@@ -4777,21 +5252,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 for (let i = 0; i < sources.length; i++) indexes.push(i);
             }
 
-            let stamped = 0;
-            let failed = 0;
-            for (const idx of indexes) {
-                try {
-                    await call('markSourceVerified', {
-                        jurisdiction: jKey,
-                        layer,
-                        source_index: idx
-                    });
-                    stamped++;
-                } catch (e) {
-                    // Non-fatal: run may still be valid even if one source stamp fails.
-                    failed++;
-                }
-            }
+            // Stamp all sources in parallel to avoid sequential round-trips.
+            const results = await Promise.allSettled(
+                indexes.map(idx => call('markSourceVerified', {
+                    jurisdiction: jKey,
+                    layer,
+                    source_index: idx
+                }))
+            );
+
+            const stamped = results.filter(r => r.status === 'fulfilled').length;
+            const failed = results.filter(r => r.status === 'rejected').length;
 
             return {
                 attempted: indexes.length,
@@ -4880,6 +5351,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         // -- CACHE -----------------------------------------------------------------
         let cacheLoaded = false;
+        let occurrenceCacheLoaded = false;
         async function loadCacheStats() {
             try {
                 const data = await call('getCacheStats');
@@ -4905,6 +5377,111 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 loadCacheStats();
             } catch (e) {
                 alert(_friendlyActionError('cache_clear', e.message));
+            }
+        });
+
+        function _occCacheFilterParams() {
+            return {
+                template_path: (document.getElementById('occCacheTemplateFilter')?.value || '').trim(),
+                jurisdiction: (document.getElementById('occCacheJurisdictionFilter')?.value || '').trim(),
+                topic_key: (document.getElementById('occCacheTopicFilter')?.value || '').trim(),
+                limit: parseInt(document.getElementById('occCacheLimit')?.value || '0', 10) || 0,
+            };
+        }
+
+        function _applyActivePreviewToOccurrenceCacheFilters() {
+            const ap = _activeReferencePreview;
+            if (!ap) return false;
+
+            const selectedRef = ap.selected_ref || _findActivePreviewRef() || null;
+            const templatePath = String(ap.path || '').trim();
+            const topicKey = String((selectedRef && selectedRef.topic_key) || ap.topic_key || '').trim();
+            const jurisdiction = String((selectedRef && selectedRef.resolved_jurisdiction) || ap.jurisdiction || _previewJurisdiction || '').trim().toLowerCase();
+
+            if (!templatePath && !topicKey && !jurisdiction) {
+                return false;
+            }
+
+            const templateInput = document.getElementById('occCacheTemplateFilter');
+            const topicInput = document.getElementById('occCacheTopicFilter');
+            const jurisdictionInput = document.getElementById('occCacheJurisdictionFilter');
+            if (templateInput && templatePath) templateInput.value = templatePath;
+            if (topicInput && topicKey) topicInput.value = topicKey;
+            if (jurisdictionInput && jurisdiction) jurisdictionInput.value = jurisdiction;
+
+            return true;
+        }
+
+        function _renderOccurrenceCacheRows(entries) {
+            if (!Array.isArray(entries) || entries.length === 0) {
+                return '<div class="text-muted">No occurrence-cache entries matched current filters.</div>';
+            }
+            const rows = entries.map(row => {
+                const tpl = escapeHtml(String(row.template_path || ''));
+                const topic = escapeHtml(String(row.topic_key || ''));
+                const j = escapeHtml(String(row.jurisdiction || ''));
+                const ver = escapeHtml(String(row.version || ''));
+                const ts = fmtDate(String(row.generated_at || ''));
+                const line = Number(row.line || 0);
+                const key = escapeHtml(String(row.occurrence_key || ''));
+                return '<tr>' +
+                    '<td><code>' + key + '</code></td>' +
+                    '<td><code>' + topic + '</code></td>' +
+                    '<td><code>' + j + '</code></td>' +
+                    '<td><code>' + tpl + '</code>' + (line > 0 ? ' <span class="text-muted">#L' + line + '</span>' : '') + '</td>' +
+                    '<td><code>' + ver + '</code></td>' +
+                    '<td>' + ts + '</td>' +
+                    '</tr>';
+            }).join('');
+
+            return '<div class="table-responsive"><table class="table table-sm lp-admin-table">' +
+                '<thead><tr><th>Occurrence</th><th>Topic</th><th>Jurisdiction</th><th>Template</th><th>Version</th><th>Generated</th></tr></thead>' +
+                '<tbody>' + rows + '</tbody></table></div>';
+        }
+
+        async function loadOccurrenceCacheList() {
+            const wrap = document.getElementById('occurrenceCacheWrap');
+            if (!wrap) return;
+            wrap.innerHTML = '<div class="lp-loading">Loading occurrence-cache entries…</div>';
+            try {
+                const params = _occCacheFilterParams();
+                const data = await call('listAutoInferOccurrenceCache', params);
+                wrap.innerHTML = '<div class="mb-2 text-muted">Matches: ' + escapeHtml(String(data.count || 0)) + '</div>' +
+                    _renderOccurrenceCacheRows(data.entries || []);
+                occurrenceCacheLoaded = true;
+            } catch (e) {
+                wrap.innerHTML = '<div class="alert alert-danger">' + escapeHtml(e.message || 'Failed to load occurrence cache.') + '</div>';
+            }
+        }
+
+        document.getElementById('btnListOccurrenceCache').addEventListener('click', async () => {
+            await loadOccurrenceCacheList();
+        });
+
+        document.getElementById('btnUsePreviewOccurrenceCache').addEventListener('click', async () => {
+            const applied = _applyActivePreviewToOccurrenceCacheFilters();
+            if (!applied) {
+                alert('No active preview context found. Open a dependency reference preview first.');
+                return;
+            }
+            await loadOccurrenceCacheList();
+        });
+
+        document.getElementById('btnClearOccurrenceCache').addEventListener('click', async () => {
+            const params = _occCacheFilterParams();
+            const dryRun = !!document.getElementById('occCacheDryRun')?.checked;
+            if (!dryRun && !confirm('Delete occurrence-cache entries matching current filters?')) return;
+            try {
+                const result = await call('clearAutoInferOccurrenceCache', Object.assign({}, params, {
+                    dry_run: dryRun ? 1 : 0,
+                }));
+                const msg = dryRun ?
+                    ('Dry run: matched ' + (result.matched || 0) + ' file(s).') :
+                    ('Deleted ' + (result.deleted || 0) + ' of ' + (result.matched || 0) + ' matched file(s).');
+                alert(msg);
+                await loadOccurrenceCacheList();
+            } catch (e) {
+                alert(escapeHtml(e.message || 'Failed to clear occurrence cache.'));
             }
         });
 
@@ -5578,16 +6155,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 });
             }
 
-            const canonical = /\{legalContent\("([^"]+)"(?:\s*,\s*"([^"]+)")?(?:\s*,\s*"([^"]+)")?\)\}/g;
+            const canonical = /\{insert\("([^"]+)"(?:\s*,\s*"([^"]+)")?(?:\s*,\s*"([^"]+)")?\)\}/g;
             while ((m = canonical.exec(line)) !== null) {
                 const topicKey = String(m[1] || '');
                 if (topicKeyFilter && topicKey !== topicKeyFilter) continue;
-                let variant = String(m[2] || '').toLowerCase();
-                if (variant !== 'brief' && variant !== 'full' && variant !== 'insert') {
-                    variant = /_full$/.test(topicKey) ? 'full' : 'brief';
-                }
                 refs.push({
-                    kind: variant === 'full' ? 'section' : 'snippet',
+                    kind: 'snippet',
                     topic_key: topicKey,
                     expression: String(m[0] || ''),
                 });
@@ -5643,7 +6216,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (!ref) {
                 btn.disabled = true;
                 btn.textContent = 'Edit';
-                btn.title = 'No legalContent expression found in current preview selection.';
+                btn.title = 'No insert expression found in current preview selection.';
                 return;
             }
             btn.disabled = false;
@@ -5811,7 +6384,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                 meta.innerHTML =
                     '<strong>' + escapeHtml(relPath) + '</strong>' +
-                    (effectiveJurisdiction ? ' <span class="ml-2 badge badge-info" title="Jurisdiction key used for preview legalContent resolution">Resolved jurisdiction: ' + escapeHtml(effectiveJurisdiction) + '</span>' : '') +
+                    (effectiveJurisdiction ? ' <span class="ml-2 badge badge-info" title="Jurisdiction key used for preview insert resolution">Resolved jurisdiction: ' + escapeHtml(effectiveJurisdiction) + '</span>' : '') +
                     ' <span class="ml-2">Target line: ' + escapeHtml(String(data.line || line)) + '</span>' +
                     anchorBadgeHtml;
 
@@ -6658,8 +7231,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const target = e.target.getAttribute('href');
             if (target === '#tab-coverage') loadCoverage();
             else if (target === '#tab-edit-content') ecInitTab();
-            else if (target === '#tab-cache' && !cacheLoaded) loadCacheStats();
-            else if (target === '#tab-audit') loadAudit();
+            else if (target === '#tab-cache') {
+                if (!cacheLoaded) loadCacheStats();
+                if (!occurrenceCacheLoaded) loadOccurrenceCacheList();
+            } else if (target === '#tab-audit') loadAudit();
             else if (target === '#tab-sources') loadAIPhase0Status();
             else if (target === '#tab-deps') loadDependencyIndex();
         });

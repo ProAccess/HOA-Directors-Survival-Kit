@@ -69,7 +69,7 @@ class AnthropicClient
      * Generate a legal-text recommendation based on current text, source, and metadata.
      * Returns suggested text alongside confidence and classification for the review system.
      */
-    public function generateRecommendation(string $previousText, array $sourceConsulted = [], string $topicType = 'content', int $maxTokens = 800, array $recommendationContext = []): array
+    public function generateRecommendation(string $previousText, array $sourcesConsulted = [], string $topicType = 'content', int $maxTokens = 800, array $recommendationContext = []): array
     {
         if (!$this->isConfigured()) {
             return [
@@ -80,15 +80,29 @@ class AnthropicClient
             ];
         }
 
-        $citation = trim((string)($sourceConsulted['citation'] ?? ''));
-        $url = trim((string)($sourceConsulted['url'] ?? ''));
-        $effectiveDate = trim((string)($sourceConsulted['change_effective_date'] ?? ''));
-        $sourceExcerpt = trim((string)($sourceConsulted['source_excerpt'] ?? ''));
+        $normalizedSources = [];
+        foreach ($sourcesConsulted as $source) {
+            if (!is_array($source)) continue;
+            $citation = trim((string)($source['citation'] ?? ''));
+            if ($citation === '' || $citation === 'No source listed') continue;
+            $normalizedSources[] = [
+                'citation' => $citation,
+                'url' => trim((string)($source['url'] ?? '')),
+                'change_effective_date' => trim((string)($source['change_effective_date'] ?? '')),
+                'source_excerpt' => trim((string)($source['source_excerpt'] ?? '')),
+            ];
+        }
 
-        if ($previousText === '' || $citation === '') {
+        $primarySource = $normalizedSources[0] ?? [];
+        $citation = trim((string)($primarySource['citation'] ?? ''));
+        $url = trim((string)($primarySource['url'] ?? ''));
+        $effectiveDate = trim((string)($primarySource['change_effective_date'] ?? ''));
+        $sourceExcerpt = trim((string)($primarySource['source_excerpt'] ?? ''));
+
+        if ($previousText === '' || empty($normalizedSources)) {
             return [
                 'ok' => false,
-                'error' => 'Insufficient context for recommendation generation (empty text or missing source).',
+                'error' => 'Insufficient context for recommendation generation (empty text or missing sources).',
                 'suggested_text' => $previousText,
                 'confidence' => 0.0,
             ];
@@ -99,52 +113,67 @@ class AnthropicClient
             'You are an expert in homeowners association governance and a veteran board leader writing for intelligent volunteer homeowners who are not lawyers.',
             '',
             'PRIMARY OBJECTIVE',
-            'Review the provided ' . $topicType . ' against the cited authority and, if you see inconsistency with that authority or identify another significant improvement opportunity, suggest an improved version that accurately reflects the authority text.',
+            'Review the provided ' . $topicType . ' against the cited authority(s) and, if you see inconsistency with that authority(s) or identify another significant improvement opportunity, suggest an improved version that accurately reflects the authority(s) text.',
             '',
             'CONTENT RULES',
-            '1. Keep revisions minimal, publication-ready, and practical.',
-            '2. If a source excerpt is provided, compare the current text against that excerpt and revise the draft only if you find inconsistency with the authority or identify another significant improvement opportunity. If not, return the unchanged text instead of merely adding a citation note.',
-            '3. If you recommend changes, you may either change the original text if changes are minor, or you may completely supersede the original text, whichever best suits the specific case and promotes clarity.',
-            '4. Use provided variable catalog context (from formfields) as authoritative for variable names and meanings.',
-            '5. Do not assume a specific association profile value unless explicitly provided.',
-            '6. Ignore setup/configuration variables when composing user-facing transformer text.',
+            '1. Text returned usually will range between 100-500 words but there is no hard minimum or maximum; complex topics may require more. Include essential information, with example(s) where genuinely helpful. Avoid bloat.',
+            '2. Keep revisions minimal, publication-ready, and practical.',
+            '3. If a source excerpt is provided, compare the current text against that excerpt and revise the draft only if you find inconsistency with the authority(s) or identify another significant improvement opportunity. If not, return the unchanged text instead of merely adding a citation note.',
+            '4. If you recommend changes, you may either change the original text if changes are minor, or you may completely supersede the original text, whichever best suits the specific case and promotes clarity.',
+            '5. Use provided variable catalog context (from formfields) as authoritative for variable names and meanings.',
+            '6. Do not assume a specific association profile value unless explicitly provided.',
+            '7. Ignore setup/configuration variables when composing user-facing text.',
             '',
             'STYLE RULES',
             '1. Use plain English, active voice, concrete examples where helpful, and concise paragraphs.',
-            '2. Keep tone affable, encouraging, and credible.',
-            '3. Refer to the association as "ours" rather than "yours" to promote a sense of shared community and collaboration.',
-            '4. Explain legal terms in lay language when needed.',
-            '5. Avoid bold-face for emphasis when italics will suffice.',
+            '2. Avoid very long paragraphs and include line breaks where logical for better readability.',
+            '3. Keep tone affable, encouraging, and credible.',
+            '4. Refer to the association as "ours" rather than "yours" to promote a sense of shared community and collaboration.',
+            '5. Explain legal terms in lay language when needed.',
+            '6. Avoid bold-face for emphasis when italics will suffice.',
             '',
             'LEGAL AND POLICY CONSTRAINTS',
             '1. Do not provide legal advice.',
             '2. Present jurisdiction-specific law as authority and otherwise frame guidance as best practice.',
             '',
             'TEMPLATE EXPRESSION RULES',
-            '1. Avoid narrative branching prose like "if yours is a condominium association, then do this... if it is a cooperative, then do that...". Instead, include conditional function expressions that test the appropriate association attribute and return condition-specific text. For example: Because ours is a {assn_type}, we should {ifThenElse(hasText(assn_type, "condo"), "do condominium stuff", assn_type=="homeowners association", "do homeowners association stuff", hasText(assn_type, "planned"), "do planned development stuff", "do default stuff")}. Use only function names listed in the Function catalog section of customization context.',
+            '1. Avoid narrative branching prose like "if yours is a condominium association, then do this... if it is a cooperative, then do that...". Instead, include conditional function expressions that test the appropriate association profile field and return condition-specific text. For example: Because ours is a {assn_type}, we should {ifThenElse(hasText(assn_type, "condo"), "do condominium stuff", assn_type=="homeowners association", "do homeowners association stuff", hasText(assn_type, "planned"), "do planned development stuff", "do default stuff")}. Use only function names listed in the Function catalog section of customization context.',
             '2. After drafting, validate every conditional expression by evaluating each condition branch and fallback path in full sentence context. Each branch must yield a complete, grammatically correct, semantically sensible statement. Do not produce conditionals that create dangling clauses, fragments, or agreement errors. If branch-safe phrasing is not guaranteed, rewrite the sentence so every branch is valid; if no safe rewrite is possible, return unchanged text.',
-            '3. If there are dates in either the current text or source excerpt, avoid phrasing like "the statute will be effective on (date)." Instead, use ifThenElse() so final evaluated text can correctly reflect future or past tense when the template is actually customized. For example: "That statute {ifThenElse(yearsSince(2040)<0, "will go", "went")} into effect January 1, 2040."',
+            '3. If there is a future date on which an authority will go into effect (and it is not already in effect), avoid phrasing like "the statute will be effective on (date)." Instead, use ifThenElse() so final evaluated text can correctly reflect future or past tense when the template is actually customized. For example: "That statute {ifThenElse(yearsSince(2040)<0, "will go", "went")} into effect January 1, 2040."',
             '',
             'OUTPUT CONTRACT',
             'Return only the revised text body with no headings, labels, analysis commentary, or markdown code fences.',
         ]);
 
-        $userPrompt = 'Current ' . $topicType . ":\n\n" . $previousText . "\n\n" .
-            'New authority to incorporate: ' . $citation;
-        if ($url !== '') {
-            $userPrompt .= "\nSource URL: " . $url;
+        $userPrompt = 'Current ' . $topicType . ":\n\n" . $previousText;
+
+        $sourceLines = [];
+        foreach ($normalizedSources as $idx => $source) {
+            $entry = ($idx + 1) . '. ' . $source['citation'];
+            if ($source['url'] !== '') {
+                $entry .= ' | URL: ' . $source['url'];
+            }
+            if ($source['change_effective_date'] !== '') {
+                $entry .= ' | Effective date: ' . $source['change_effective_date'];
+            }
+            $sourceLines[] = $entry;
         }
-        if ($sourceExcerpt !== '') {
-            $userPrompt .= "\n\nAuthority excerpt to use for the comparison and rewrite:\n" . $sourceExcerpt;
+        $userPrompt .= "\n\nConsulted authorities (use all relevant items):\n" . implode("\n", $sourceLines);
+
+        $excerptBlocks = [];
+        foreach ($normalizedSources as $idx => $source) {
+            if ($source['source_excerpt'] === '') continue;
+            $excerptBlocks[] = ($idx + 1) . '. ' . $source['citation'] . "\n" . $source['source_excerpt'];
         }
-        if ($effectiveDate !== '') {
-            $userPrompt .= "\nEffective date: " . $effectiveDate;
+        if (!empty($excerptBlocks)) {
+            $userPrompt .= "\n\nAuthority excerpts:\n" . implode("\n\n", $excerptBlocks);
         }
+
         $contextBlock = $this->formatRecommendationContextForPrompt($recommendationContext);
         if ($contextBlock !== '') {
             $userPrompt .= "\n\nCustomization context (template variable catalog and topic guidance):\n" . $contextBlock;
         }
-        $userPrompt .= "\n\nProvide only the revised " . $topicType . " text for direct insertion into a document. Do not include headings such as Analysis/Revised Snippet, and do not include explanatory notes. If the current text already matches the authority, return the unchanged text body only. Otherwise, rewrite the affected language to align with the authority.";
+        $userPrompt .= "\n\nProvide only the revised " . $topicType . " text for direct insertion into a document. Do not include headings such as Analysis/Revised, and do not include explanatory notes. If the current text already matches the authority(s), return the unchanged text body only. Otherwise, rewrite the affected language to align with the authority(s).";
 
         $result = $this->createMessage(
             [['role' => 'user', 'content' => $userPrompt]],

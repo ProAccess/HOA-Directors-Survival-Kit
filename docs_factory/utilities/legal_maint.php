@@ -63,6 +63,7 @@ use HOAKit\LegalPackageResolver;
 use HOAKit\Jurisdictions;
 use HOAKit\JurisdictionSync;
 use HOAKit\AI\AnthropicClient;
+use HOAKit\AutoInferOccurrenceCache;
 use HOAKit\TemplateExpressionHandler;
 
 header('Content-Type: application/json; charset=utf-8');
@@ -964,7 +965,7 @@ function resolveLegalFilePath(string $base, string $jKey, string $topicKey, stri
     return ['full' => null, 'rel' => $canonicalRel, 'cat' => $cat, 'sub' => $sub, 'isCanonical' => true, 'context_key' => $normalizedContext];
 }
 
-/** Return template roots to scan for insertBrief/insertFull usage. */
+/** Return template roots to scan for insert usage. */
 function dependencyTemplateRoots(): array
 {
     $roots = [];
@@ -994,8 +995,8 @@ function parseLegalReferences(string $content): array
         // Unified + legacy insert forms.
         if (preg_match_all('/\{insert\("([^"]+)"(?:\s*,\s*"([^"]*)")?(?:\s*,\s*"([^"]*)")?\)\}/', $line, $mInsert, PREG_SET_ORDER)) {
             foreach ($mInsert as $hit) {
-            $contextKey = normalizeContextKey((string)($hit[2] ?? ''));
-            $fallbackKey = (string)($hit[3] ?? '');
+                $contextKey = normalizeContextKey((string)($hit[2] ?? ''));
+                $fallbackKey = (string)($hit[3] ?? '');
                 $refs[] = [
                     // Keep legacy kind labels for compatibility with existing reporting fields.
                     'kind' => 'snippet',
@@ -1007,35 +1008,6 @@ function parseLegalReferences(string $content): array
                 ];
             }
         }
-
-        // Legacy brief/full insert forms: {insertBrief("topic")} and {insertFull("topic")}
-        if (preg_match_all('/\{(insertBrief|insertFull)\("([^"]+)"\)\}/', $line, $m, PREG_SET_ORDER)) {
-            foreach ($m as $hit) {
-                $refs[] = [
-                    'kind' => strtolower((string)$hit[1]) === 'insertfull' ? 'section' : 'snippet',
-                    'topic_key' => (string)$hit[2],
-                    'line' => $idx + 1,
-                ];
-            }
-        }
-
-        // Canonical form: {legalContent("topic_key_brief", "brief", "fallback")}
-        if (preg_match_all('/\{legalContent\("([^"]+)"(?:\s*,\s*"([^"]+)")?(?:\s*,\s*"([^"]+)")?\)\}/', $line, $m2, PREG_SET_ORDER)) {
-            foreach ($m2 as $hit) {
-                $topic = (string)($hit[1] ?? '');
-                $variant = strtolower((string)($hit[2] ?? ''));
-                if ($variant !== 'brief' && $variant !== 'full' && $variant !== 'insert') {
-                    $variant = preg_match('/_full$/', $topic) ? 'full' : 'brief';
-                }
-                $refs[] = [
-                    // Keep legacy kind labels for compatibility with existing reporting fields.
-                    'kind' => $variant === 'full' ? 'section' : 'snippet',
-                    'topic_key' => $topic,
-                    'line' => $idx + 1,
-                    'variant' => $variant,
-                ];
-            }
-        }
     }
     return $refs;
 }
@@ -1044,7 +1016,7 @@ function parseLegalReferences(string $content): array
 function parseLegalReferencesFromLine(string $line, string $topicKeyFilter = ''): array
 {
     $refs = [];
-        if (preg_match_all('/\{insert\("([^"]+)"(?:\s*,\s*"([^"]*)")?(?:\s*,\s*"([^"]*)")?\)\}/', $line, $mInsert, PREG_SET_ORDER)) {
+    if (preg_match_all('/\{insert\("([^"]+)"(?:\s*,\s*"([^"]*)")?(?:\s*,\s*"([^"]*)")?\)\}/', $line, $mInsert, PREG_SET_ORDER)) {
         foreach ($mInsert as $hit) {
             $hitTopic = (string)($hit[1] ?? '');
             if ($topicKeyFilter !== '' && $hitTopic !== $topicKeyFilter) {
@@ -1064,45 +1036,24 @@ function parseLegalReferencesFromLine(string $line, string $topicKeyFilter = '')
         }
     }
 
-    if (preg_match_all('/\{(insertBrief|insertFull)\("([^"]+)"\)\}/', $line, $m, PREG_SET_ORDER)) {
-        foreach ($m as $hit) {
-            $hitTopic = (string)($hit[2] ?? '');
-            if ($topicKeyFilter !== '' && $hitTopic !== $topicKeyFilter) {
-                continue;
-            }
-            $refs[] = [
-                'kind' => strtolower((string)$hit[1]) === 'insertfull' ? 'section' : 'snippet',
-                'topic_key' => $hitTopic,
-                'expression' => (string)($hit[0] ?? ''),
-            ];
-        }
-    }
+    return $refs;
+}
 
-    if (preg_match_all('/\{legalContent\("([^"]+)"(?:\s*,\s*"([^"]+)")?(?:\s*,\s*"([^"]+)")?\)\}/', $line, $m2, PREG_SET_ORDER)) {
-        foreach ($m2 as $hit) {
-            $hitTopic = (string)($hit[1] ?? '');
-            if ($topicKeyFilter !== '' && $hitTopic !== $topicKeyFilter) {
-                continue;
-            }
-            $variant = strtolower((string)($hit[2] ?? ''));
-            if ($variant !== 'brief' && $variant !== 'full' && $variant !== 'insert') {
-                $variant = preg_match('/_full$/', $hitTopic) ? 'full' : 'brief';
-            }
-            $refs[] = [
-                // Keep legacy kind labels for compatibility with existing reporting fields.
-                'kind' => $variant === 'full' ? 'section' : 'snippet',
-                'topic_key' => $hitTopic,
-                'expression' => (string)($hit[0] ?? ''),
-                'variant' => $variant,
-            ];
-        }
+/** Parse legal references from one line and attach a stable occurrence key. */
+function parseLegalReferencesFromLineWithOccurrence(string $line, string $documentId, int $lineNumber, string $jurisdiction = '', string $topicKeyFilter = ''): array
+{
+    $refs = parseLegalReferencesFromLine($line, $topicKeyFilter);
+    foreach ($refs as &$ref) {
+        $topic = (string)($ref['topic_key'] ?? '');
+        $contextKey = normalizeContextKey((string)($ref['context_key'] ?? 'general.standard'));
+        $ref['occurrence_key'] = buildInsertOccurrenceKey($documentId, $lineNumber, $topic, $contextKey, $jurisdiction);
     }
-
+    unset($ref);
     return $refs;
 }
 
 /** Build resolved legal content previews for references embedded in preview lines. */
-function buildResolvedLegalPreviews(array $rows, string $topicKeyFilter = '', string $forcedJurisdiction = ''): array
+function buildResolvedLegalPreviews(array $rows, string $topicKeyFilter = '', string $forcedJurisdiction = '', string $documentId = 'preview:unknown', string $templatePath = ''): array
 {
     $author = authorBase();
     $system = systemBase();
@@ -1116,7 +1067,8 @@ function buildResolvedLegalPreviews(array $rows, string $topicKeyFilter = '', st
 
     foreach ($rows as &$row) {
         $lineText = (string)($row['text'] ?? '');
-        $refs = parseLegalReferencesFromLine($lineText, $topicKeyFilter);
+        $lineNo = (int)($row['line'] ?? 0);
+        $refs = parseLegalReferencesFromLineWithOccurrence($lineText, $documentId, $lineNo, $jKey, $topicKeyFilter);
         if (empty($refs)) {
             $row['resolved_refs'] = [];
             continue;
@@ -1126,10 +1078,70 @@ function buildResolvedLegalPreviews(array $rows, string $topicKeyFilter = '', st
         foreach ($refs as $ref) {
             $kind = (string)($ref['kind'] ?? 'snippet');
             $hitTopic = (string)($ref['topic_key'] ?? '');
-            $content = $kind === 'section'
-                ? $resolver->section($hitTopic, $jKey)
-                : $resolver->snippet($hitTopic, $jKey);
-            $version = $resolver->version($hitTopic, $jKey);
+            $occurrenceKey = (string)($ref['occurrence_key'] ?? '');
+            $refContextKey = normalizeContextKey((string)($ref['context_key'] ?? 'general.standard'));
+            $fallbackKey = (string)($ref['fallback_key'] ?? '');
+            $resolvedMeta = null;
+            if ($refContextKey === 'auto.infer') {
+                $resolvedMeta = $resolver->contentWithMeta($hitTopic, $jKey, 'insert', $fallbackKey, 'auto.infer');
+            }
+            $currentVersion = ($resolvedMeta !== null)
+                ? (string)($resolvedMeta['version'] ?? $resolver->version($hitTopic, $jKey))
+                : $resolver->version($hitTopic, $jKey);
+            $currentSourceHash = ($resolvedMeta !== null)
+                ? (string)($resolvedMeta['source_hash'] ?? '')
+                : '';
+
+            $cacheHit = false;
+            $cached = [];
+            if ($refContextKey === 'auto.infer' && $occurrenceKey !== '') {
+                $cached = loadAutoInferOccurrenceCache($occurrenceKey);
+                $cacheHit = isAutoInferOccurrenceCacheUsable($cached, [
+                    'topic_key' => $hitTopic,
+                    'jurisdiction' => $jKey,
+                    'line_hash' => hash('sha256', $lineText),
+                    'template_path' => $templatePath,
+                    'context_key' => 'auto.infer',
+                    'version' => $currentVersion,
+                    'source_hash' => $currentSourceHash,
+                ]);
+            }
+
+            if ($cacheHit) {
+                $content = (string)($cached['resolved_content'] ?? '');
+                $version = (string)($cached['version'] ?? $currentVersion);
+            } else {
+                if ($resolvedMeta !== null) {
+                    $content = (string)($resolvedMeta['content'] ?? '');
+                    $version = $currentVersion;
+                } else {
+                    $content = $kind === 'section'
+                        ? $resolver->section($hitTopic, $jKey)
+                        : $resolver->snippet($hitTopic, $jKey);
+                    $version = $currentVersion;
+                }
+
+                if ($refContextKey === 'auto.infer' && $occurrenceKey !== '') {
+                    saveAutoInferOccurrenceCache($occurrenceKey, [
+                        'occurrence_key' => $occurrenceKey,
+                        'document_id' => $documentId,
+                        'template_path' => $templatePath,
+                        'line' => $lineNo,
+                        'line_hash' => hash('sha256', $lineText),
+                        'topic_key' => $hitTopic,
+                        'context_key' => 'auto.infer',
+                        'jurisdiction' => $jKey,
+                        'resolved_content' => (string)$content,
+                        'resolved_content_hash' => hash('sha256', (string)$content),
+                        'version' => (string)$version,
+                        'source_hash' => $currentSourceHash,
+                        'resolved_path' => (string)($resolvedMeta['resolved_path'] ?? ''),
+                        'generated_at' => date('c'),
+                        'generator' => 'resolver-fallback',
+                        'cache_schema' => 'occ-v1',
+                    ]);
+                }
+            }
 
             // Derive actual resolved jurisdiction from version label when available,
             // e.g. "us.default v1.0 eff.2025-01-01" -> "us/default".
@@ -1142,8 +1154,10 @@ function buildResolvedLegalPreviews(array $rows, string $topicKeyFilter = '', st
                 'kind' => $kind,
                 'topic_key' => $hitTopic,
                 'expression' => (string)($ref['expression'] ?? ''),
+                'occurrence_key' => (string)($ref['occurrence_key'] ?? ''),
                 'resolved_content' => (string)$content,
                 'resolved' => trim((string)$content) !== '',
+                'cache_hit' => $cacheHit,
                 'jurisdiction' => $jKey,
                 'resolved_jurisdiction' => $resolvedJurisdiction,
                 'version' => $version,
@@ -1253,6 +1267,11 @@ function buildDependencyIndex(string $jurisdiction = ''): array
             $rel = ltrim(str_replace($root, '', $fullPath), '/');
             $docId = $scope . ':' . str_replace('\\', '/', $rel);
 
+            $linesByNumber = preg_split('/\r\n|\n|\r/', $content);
+            if (!is_array($linesByNumber)) {
+                $linesByNumber = [];
+            }
+
             $snippetRefs = 0;
             $sectionRefs = 0;
             $references = [];
@@ -1270,6 +1289,13 @@ function buildDependencyIndex(string $jurisdiction = ''): array
                     'kind' => $r['kind'],
                     'line' => (int)($r['line'] ?? 0),
                     'context_key' => normalizeContextKey((string)($r['context_key'] ?? '')),
+                    'occurrence_key' => buildInsertOccurrenceKey(
+                        $docId,
+                        (int)($r['line'] ?? 0),
+                        (string)($r['topic_key'] ?? ''),
+                        normalizeContextKey((string)($r['context_key'] ?? '')),
+                        $activeJKey
+                    ),
                     'resolved_jurisdiction' => $resolvedJurisdiction,
                 ];
 
@@ -1316,6 +1342,13 @@ function buildDependencyIndex(string $jurisdiction = ''): array
                     'kind' => $r['kind'],
                     'line' => (int)($r['line'] ?? 0),
                     'context_key' => normalizeContextKey((string)($r['context_key'] ?? '')),
+                    'occurrence_key' => buildInsertOccurrenceKey(
+                        $docId,
+                        (int)($r['line'] ?? 0),
+                        (string)($r['topic_key'] ?? ''),
+                        normalizeContextKey((string)($r['context_key'] ?? '')),
+                        $activeJKey
+                    ),
                     'resolved_jurisdiction' => $resolvedJurisdiction,
                 ];
                 $resources[$r['topic_key']]['docs'][$docId]['ref_count']++;
@@ -1405,153 +1438,6 @@ function buildDependencyIndex(string $jurisdiction = ''): array
             'resources_count' => count($resourceRows),
         ],
     ];
-}
-
-function inferContextKeyFromTemplateNeighborhood(array $lines, int $lineNumber, string $topicKey): string
-{
-    $idx = max(0, $lineNumber - 1);
-    $start = max(0, $idx - 6);
-    $end = min(count($lines) - 1, $idx + 6);
-
-    $window = [];
-    for ($i = $start; $i <= $end; $i++) {
-        $window[] = strtolower((string)($lines[$i] ?? ''));
-    }
-    $haystack = implode("\n", $window);
-
-    $heading = '';
-    for ($i = $idx; $i >= 0; $i--) {
-        $line = trim((string)($lines[$i] ?? ''));
-        if (preg_match('/^#{1,6}\s+(.+)$/', $line, $m)) {
-            $heading = strtolower(trim((string)($m[1] ?? '')));
-            break;
-        }
-    }
-
-    $scored = [];
-    $addScore = static function (array &$scores, string $key, int $weight): void {
-        if (!isset($scores[$key])) $scores[$key] = 0;
-        $scores[$key] += $weight;
-    };
-
-    if (str_contains($topicKey, 'disclosure/annual_disclosure')) {
-        if (preg_match('/member access|inspect|inspection|copy|redact|request/i', $haystack . "\n" . $heading)) {
-            $addScore($scored, 'records.member_access', 10);
-        }
-        if (preg_match('/retention|retain|archiv|records live|records-retention|record retention/i', $haystack . "\n" . $heading)) {
-            $addScore($scored, 'records.retention_baseline', 9);
-        }
-    }
-
-    if (str_contains($topicKey, 'enforcement/idrs')) {
-        if (preg_match('/pre-?suit|before filing|before suit|lawsuit|litigation|required before suit|required before filing/i', $haystack . "\n" . $heading)) {
-            $addScore($scored, 'dispute.pre_suit_requirement', 10);
-        }
-        if (preg_match('/internal dispute|idr|meet-and-confer|three layers|informal resolution/i', $haystack . "\n" . $heading)) {
-            $addScore($scored, 'dispute.idr_overview', 8);
-        }
-    }
-
-    if (empty($scored)) {
-        return 'general.standard';
-    }
-
-    arsort($scored, SORT_NUMERIC);
-    $winner = array_key_first($scored);
-    return is_string($winner) && $winner !== '' ? $winner : 'general.standard';
-}
-
-function inferTopicContextHintsFromTemplates(): array
-{
-    static $cache = null;
-    if (is_array($cache)) return $cache;
-
-    $scores = [];
-
-    $roots = [];
-    $seenRoots = [];
-
-    $appendRoot = static function (string $path) use (&$roots, &$seenRoots): void {
-        $real = realpath($path);
-        if ($real === false || !is_dir($real)) return;
-        if (isset($seenRoots[$real])) return;
-        $seenRoots[$real] = true;
-        $roots[] = $real;
-    };
-
-    foreach (dependencyTemplateRoots() as $rootInfo) {
-        $appendRoot((string)($rootInfo['path'] ?? ''));
-    }
-    foreach (glob(__DIR__ . '/../authorfiles/*/templates', GLOB_ONLYDIR) ?: [] as $root) {
-        $appendRoot((string)$root);
-    }
-    foreach (glob(__DIR__ . '/../publications/authors/*/templates', GLOB_ONLYDIR) ?: [] as $root) {
-        $appendRoot((string)$root);
-    }
-
-    foreach ($roots as $root) {
-        if (!is_dir($root)) continue;
-
-        $it = new RecursiveIteratorIterator(
-            new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS)
-        );
-
-        foreach ($it as $file) {
-            if (!$file->isFile()) continue;
-            $ext = strtolower(pathinfo($file->getFilename(), PATHINFO_EXTENSION));
-            if (!in_array($ext, ['md', 'rmd'], true)) continue;
-
-            $base = $file->getBasename();
-            if (preg_match('/copy|exper/i', $base)) continue;
-
-            $fullPath = $file->getPathname();
-            $content = @file_get_contents($fullPath);
-            if (!is_string($content) || $content === '') continue;
-
-            $lines = preg_split('/\r\n|\n|\r/', $content);
-            if (!is_array($lines) || empty($lines)) continue;
-
-            foreach ($lines as $idx => $lineText) {
-                $refs = parseLegalReferencesFromLine((string)$lineText);
-                if (empty($refs)) continue;
-
-                foreach ($refs as $ref) {
-                    $topicKey = strtolower(trim((string)($ref['topic_key'] ?? '')));
-                    if ($topicKey === '') continue;
-
-                    $explicitKey = normalizeContextKey((string)($ref['context_key'] ?? ''));
-                    $inferredKey = ($explicitKey !== 'general.standard')
-                        ? $explicitKey
-                        : inferContextKeyFromTemplateNeighborhood($lines, $idx + 1, $topicKey);
-
-                    if (!isset($scores[$topicKey])) $scores[$topicKey] = [];
-                    if (!isset($scores[$topicKey][$inferredKey])) $scores[$topicKey][$inferredKey] = 0;
-                    $scores[$topicKey][$inferredKey] += ($explicitKey !== 'general.standard') ? 8 : 2;
-                }
-            }
-        }
-    }
-
-    $hints = [];
-    foreach ($scores as $topicKey => $topicScores) {
-        if (!is_array($topicScores) || empty($topicScores)) continue;
-        arsort($topicScores, SORT_NUMERIC);
-        $winner = array_key_first($topicScores);
-        if (is_string($winner) && $winner !== '') {
-            $hints[$topicKey] = normalizeContextKey($winner);
-        }
-    }
-
-    $cache = $hints;
-    return $cache;
-}
-
-function inferContextKeyForTopic(string $topicKey): string
-{
-    $normalizedTopic = strtolower(trim($topicKey));
-    if ($normalizedTopic === '') return 'general.standard';
-    $hints = inferTopicContextHintsFromTemplates();
-    return normalizeContextKey((string)($hints[$normalizedTopic] ?? 'general.standard'));
 }
 
 /** Return dependency index with lightweight file cache to avoid repeated full scans. */
@@ -1702,7 +1588,7 @@ function getTemplateReferencePreview(string $scope, string $relPath, int $line, 
         $hasTopicRef = false;
         if ($topicKey !== '') {
             $hasTopicRef = (bool)preg_match(
-                '/\{(?:legal(?:Snippet|Section)\("' . preg_quote($topicKey, '/') . '"\)|legalContent\("' . preg_quote($topicKey, '/') . '"(?:\s*,\s*"[^"]+")?(?:\s*,\s*"[^"]+")?\))\}/',
+                '/\{(?:legal(?:Snippet|Section)\("' . preg_quote($topicKey, '/') . '"\)|insert\("' . preg_quote($topicKey, '/') . '"(?:\s*,\s*"[^"]+")?(?:\s*,\s*"[^"]+")?\))\}/',
                 $text
             );
         }
@@ -1714,7 +1600,8 @@ function getTemplateReferencePreview(string $scope, string $relPath, int $line, 
         ];
     }
 
-    $lines = buildResolvedLegalPreviews($lines, $topicKey, $jurisdiction);
+    $previewDocId = $resolvedScope . ':' . str_replace('\\', '/', $cleanRel);
+    $lines = buildResolvedLegalPreviews($lines, $topicKey, $jurisdiction, $previewDocId, str_replace('\\', '/', $cleanRel));
 
     return [
         'ok' => true,
@@ -1777,10 +1664,15 @@ function checkRunIsSameDay(array $run): bool
     }
 }
 
-function buildCheckRecordKey(array $item, string $type, ?int $sourceIndex = null, string $contextKey = 'general.standard'): string
+function buildCheckRecordKey(array $item, string $type, ?int $sourceIndex = null, string $contextKey = 'general.standard', string $recordStage = 'synthesis'): string
 {
     $key = (string)($item['topic_key'] ?? '') . '|' . $type;
     $key .= '|ctx:' . normalizeContextKey($contextKey);
+    $stage = strtolower(trim($recordStage));
+    if ($stage !== 'evidence') {
+        $stage = 'synthesis';
+    }
+    $key .= '|stage:' . $stage;
     if ($sourceIndex !== null) {
         $key .= '|src:' . $sourceIndex;
     }
@@ -1806,6 +1698,142 @@ function contextKeySlug(string $contextKey): string
     return $slug === '' ? 'general-standard' : $slug;
 }
 
+/** Build a stable occurrence key for an insert reference location. */
+function buildInsertOccurrenceKey(string $documentId, int $lineNumber, string $topicKey, string $contextKey = 'general.standard', string $jurisdiction = ''): string
+{
+    $jKey = strtolower(trim($jurisdiction));
+    if ($jKey === '') {
+        $jKey = ownJurisdiction();
+    }
+    return AutoInferOccurrenceCache::buildOccurrenceKey($documentId, $lineNumber, $topicKey, $contextKey, $jKey, $jKey);
+}
+
+function autoInferOccurrenceCacheDir(): string
+{
+    return AutoInferOccurrenceCache::cacheDir(systemBase());
+}
+
+function autoInferOccurrenceCacheFile(string $occurrenceKey): string
+{
+    return AutoInferOccurrenceCache::cacheFile(systemBase(), $occurrenceKey);
+}
+
+/** Read a cached occurrence-scoped auto.infer composition record. */
+function loadAutoInferOccurrenceCache(string $occurrenceKey): array
+{
+    return AutoInferOccurrenceCache::load(systemBase(), $occurrenceKey);
+}
+
+/** Validate occurrence cache record against current reference context. */
+function isAutoInferOccurrenceCacheUsable(array $cached, array $expected): bool
+{
+    return AutoInferOccurrenceCache::isUsable($cached, $expected);
+}
+
+/** Persist a cached occurrence-scoped auto.infer composition record. */
+function saveAutoInferOccurrenceCache(string $occurrenceKey, array $record): void
+{
+    AutoInferOccurrenceCache::save(systemBase(), $occurrenceKey, $record);
+}
+
+/** List occurrence-cache records with optional filters. */
+function listAutoInferOccurrenceCacheRecords(array $filters = []): array
+{
+    $dir = autoInferOccurrenceCacheDir();
+    if (!is_dir($dir)) {
+        return [];
+    }
+
+    $templatePathFilter = trim((string)($filters['template_path'] ?? ''));
+    $jurisdictionFilter = strtolower(trim((string)($filters['jurisdiction'] ?? '')));
+    $topicKeyFilter = strtolower(trim((string)($filters['topic_key'] ?? '')));
+    $limit = (int)($filters['limit'] ?? 0);
+    if ($limit < 0) $limit = 0;
+
+    $rows = [];
+    $files = glob($dir . '/*.json') ?: [];
+    foreach ($files as $file) {
+        $raw = @file_get_contents($file);
+        $row = is_string($raw) ? json_decode($raw, true) : null;
+        if (!is_array($row)) continue;
+
+        $tpl = (string)($row['template_path'] ?? '');
+        $jKey = strtolower((string)($row['jurisdiction'] ?? ''));
+        $topic = strtolower((string)($row['topic_key'] ?? ''));
+
+        if ($templatePathFilter !== '' && stripos($tpl, $templatePathFilter) === false) continue;
+        if ($jurisdictionFilter !== '' && $jKey !== $jurisdictionFilter) continue;
+        if ($topicKeyFilter !== '' && $topic !== $topicKeyFilter) continue;
+
+        $rows[] = [
+            'occurrence_key' => (string)($row['occurrence_key'] ?? basename($file, '.json')),
+            'template_path' => $tpl,
+            'line' => (int)($row['line'] ?? 0),
+            'topic_key' => (string)($row['topic_key'] ?? ''),
+            'jurisdiction' => (string)($row['jurisdiction'] ?? ''),
+            'context_key' => (string)($row['context_key'] ?? ''),
+            'version' => (string)($row['version'] ?? ''),
+            'source_hash' => (string)($row['source_hash'] ?? ''),
+            'generated_at' => (string)($row['generated_at'] ?? ''),
+            'cache_schema' => (string)($row['cache_schema'] ?? ''),
+            'file' => basename($file),
+        ];
+    }
+
+    usort($rows, static function ($a, $b) {
+        return strcmp((string)($b['generated_at'] ?? ''), (string)($a['generated_at'] ?? ''));
+    });
+
+    if ($limit > 0 && count($rows) > $limit) {
+        $rows = array_slice($rows, 0, $limit);
+    }
+
+    return $rows;
+}
+
+/** Delete occurrence-cache records by optional filters. */
+function clearAutoInferOccurrenceCacheRecords(array $filters = [], bool $dryRun = false): array
+{
+    $dir = autoInferOccurrenceCacheDir();
+    if (!is_dir($dir)) {
+        return ['matched' => 0, 'deleted' => 0, 'files' => []];
+    }
+
+    $templatePathFilter = trim((string)($filters['template_path'] ?? ''));
+    $jurisdictionFilter = strtolower(trim((string)($filters['jurisdiction'] ?? '')));
+    $topicKeyFilter = strtolower(trim((string)($filters['topic_key'] ?? '')));
+
+    $matched = 0;
+    $deleted = 0;
+    $deletedFiles = [];
+
+    $files = glob($dir . '/*.json') ?: [];
+    foreach ($files as $file) {
+        $raw = @file_get_contents($file);
+        $row = is_string($raw) ? json_decode($raw, true) : null;
+        if (!is_array($row)) continue;
+
+        $tpl = (string)($row['template_path'] ?? '');
+        $jKey = strtolower((string)($row['jurisdiction'] ?? ''));
+        $topic = strtolower((string)($row['topic_key'] ?? ''));
+
+        if ($templatePathFilter !== '' && stripos($tpl, $templatePathFilter) === false) continue;
+        if ($jurisdictionFilter !== '' && $jKey !== $jurisdictionFilter) continue;
+        if ($topicKeyFilter !== '' && $topic !== $topicKeyFilter) continue;
+
+        $matched++;
+        if (!$dryRun && @unlink($file)) {
+            $deleted++;
+            $deletedFiles[] = basename($file);
+        }
+        if ($dryRun) {
+            $deletedFiles[] = basename($file);
+        }
+    }
+
+    return ['matched' => $matched, 'deleted' => $deleted, 'files' => $deletedFiles];
+}
+
 /**
  * Collapse check records to at most one per topic key (+ source index) under
  * the unified Context Entry model. Legacy runs generated before this model
@@ -1825,7 +1853,11 @@ function dedupeCheckRecordsByTopicKey(array $records): array
         if ($topicKey === '') continue;
         $sourceIndex = isset($record['source_index']) && is_numeric($record['source_index']) ? (int)$record['source_index'] : null;
         $contextKey = normalizeContextKey((string)($record['context_key'] ?? ''));
-        $dedupeKey = $topicKey . '|' . $contextKey . '|' . ($sourceIndex ?? '');
+        $recordStage = strtolower(trim((string)($record['record_stage'] ?? 'synthesis')));
+        if ($recordStage !== 'evidence') {
+            $recordStage = 'synthesis';
+        }
+        $dedupeKey = $topicKey . '|' . $contextKey . '|' . $recordStage . '|' . ($sourceIndex ?? '');
 
         if (!isset($bestByKey[$dedupeKey])) {
             $bestByKey[$dedupeKey] = $record;
@@ -2086,10 +2118,12 @@ function normalizeSourcesForCheck(array $rules): array
         ]];
     }
 
-    return array_map(function ($s) use ($rules) {
+    $normalized = [];
+    foreach ($sources as $sourceIndex => $s) {
         $entry = [
             'citation' => (string)($s['citation'] ?? ''),
             'consulted_at' => date('c'),
+            'source_index' => is_numeric($sourceIndex) ? (int)$sourceIndex : null,
         ];
         if (!empty($s['url'])) $entry['url'] = (string)$s['url'];
         if (!empty($rules['effective_date'])) $entry['change_effective_date'] = (string)$rules['effective_date'];
@@ -2102,8 +2136,10 @@ function normalizeSourcesForCheck(array $rules): array
                 return $key !== '';
             }));
         }
-        return $entry;
-    }, $sources);
+        $normalized[] = $entry;
+    }
+
+    return $normalized;
 }
 
 function enrichSourcesForCheck(string $jKey, string $layer, array $sources): array
@@ -2403,10 +2439,6 @@ function loadContextKeyCatalog(): array
     $defaultProfiles = [
         ['key' => 'auto.infer', 'label' => 'Auto infer', 'description' => 'Infer context from markdown neighborhood around insert calls.'],
         ['key' => 'general.standard', 'label' => 'General standard', 'description' => 'Default context for most insert locations.'],
-        ['key' => 'records.retention_baseline', 'label' => 'Records retention baseline', 'description' => 'Retention policy framing near records lifecycle guidance.'],
-        ['key' => 'records.member_access', 'label' => 'Records member access', 'description' => 'Member inspection and production rights framing.'],
-        ['key' => 'dispute.idr_overview', 'label' => 'Dispute IDR overview', 'description' => 'IDR process overview language.'],
-        ['key' => 'dispute.pre_suit_requirement', 'label' => 'Dispute pre-suit requirement', 'description' => 'Pre-litigation ADR/IDR requirement framing.'],
     ];
 
     $path = __DIR__ . '/../gendocs/legal_packages/context_key_catalog.json';
@@ -2666,12 +2698,32 @@ function buildDeterministicRecommendation(string $previousText, array $item, arr
 {
     $text = str_replace(["\r\n", "\r"], "\n", $previousText);
     $trimmed = trim($text);
-    $firstSource = $sourcesConsulted[0] ?? [];
-    $citation = trim((string)($firstSource['citation'] ?? ''));
-    $effectiveDate = trim((string)($firstSource['change_effective_date'] ?? ($rules['effective_date'] ?? '')));
+    $citations = [];
+    foreach ($sourcesConsulted as $source) {
+        if (!is_array($source)) continue;
+        $citation = trim((string)($source['citation'] ?? ''));
+        if ($citation !== '' && $citation !== 'No source listed') {
+            $citations[] = preg_replace('/\s+/', ' ', $citation);
+        }
+    }
+    $citations = array_values(array_unique(array_filter($citations, static function ($value) {
+        return trim((string)$value) !== '';
+    })));
+
+    $effectiveDate = trim((string)($rules['effective_date'] ?? ''));
+    if ($effectiveDate === '') {
+        foreach ($sourcesConsulted as $source) {
+            if (!is_array($source)) continue;
+            $sourceDate = trim((string)($source['change_effective_date'] ?? ''));
+            if ($sourceDate !== '') {
+                $effectiveDate = $sourceDate;
+                break;
+            }
+        }
+    }
     $type = (string)($item['type'] ?? 'content');
 
-    if ($trimmed === '' || $citation === '' || $citation === 'No source listed') {
+    if ($trimmed === '' || empty($citations)) {
         return [
             'text' => $previousText,
             'changed' => false,
@@ -2681,19 +2733,22 @@ function buildDeterministicRecommendation(string $previousText, array $item, arr
         ];
     }
 
-    $normalizedCitation = preg_replace('/\s+/', ' ', $citation);
-    $alreadyMentionsCitation = stripos($trimmed, $normalizedCitation) !== false;
-    if ($alreadyMentionsCitation) {
+    $missingCitations = array_values(array_filter($citations, static function ($citation) use ($trimmed) {
+        return stripos($trimmed, $citation) === false;
+    }));
+
+    if (empty($missingCitations)) {
         return [
             'text' => $previousText,
             'changed' => false,
             'confidence' => 0.45,
             'risk' => 'low_risk',
-            'notes' => 'No deterministic change generated because the current text already appears to reference the source citation.',
+            'notes' => 'No deterministic change generated because the current text already appears to reference the consulted source citations.',
         ];
     }
 
-    $note = '_Suggested authority update for this ' . $type . ': review against ' . $normalizedCitation;
+    $citationSummary = implode('; ', array_slice($missingCitations, 0, 5));
+    $note = '_Suggested authority update for this ' . $type . ': review against ' . $citationSummary;
     if ($effectiveDate !== '') {
         $note .= ' (effective ' . $effectiveDate . ')';
     }
@@ -2735,13 +2790,23 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
                 (string)$ai_model_strategy
             );
 
-            $firstSource = $sourcesConsulted[0] ?? [];
-            $sourceExcerpt = fetchSourceExcerptForRecommendation($firstSource);
-            if ($sourceExcerpt !== '') {
-                $firstSource['source_excerpt'] = $sourceExcerpt;
+            $preparedSources = [];
+            foreach ($sourcesConsulted as $source) {
+                if (!is_array($source)) continue;
+                $candidate = $source;
+                $sourceExcerpt = fetchSourceExcerptForRecommendation($candidate);
+                if ($sourceExcerpt !== '') {
+                    $candidate['source_excerpt'] = $sourceExcerpt;
+                }
+                $preparedSources[] = $candidate;
             }
+
+            if (empty($preparedSources)) {
+                $preparedSources = [['citation' => 'No source listed']];
+            }
+
             $topicType = (string)($item['type'] ?? 'content');
-            $claudeResult = $client->generateRecommendation($previousText, $firstSource, $topicType, 800, $recommendationContext);
+            $claudeResult = $client->generateRecommendation($previousText, $preparedSources, $topicType, 800, $recommendationContext);
 
             if ($claudeResult['ok']) {
                 return [
@@ -2749,7 +2814,7 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
                     'changed' => ($claudeResult['suggested_text'] !== $previousText),
                     'confidence' => $claudeResult['confidence'],
                     'risk' => 'substantive',
-                    'notes' => 'Claude-generated recommendation based on source authority.',
+                    'notes' => 'Claude-generated recommendation based on consulted source authority.',
                     'source' => 'claude',
                     'provider' => $claudeResult['provider'] ?? 'anthropic',
                     'request_id' => $claudeResult['request_id'] ?? '',
@@ -2769,7 +2834,7 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
     return $deterministic;
 }
 
-function buildPlaceholderCheckRecords(string $jKey, string $layer, string $category, array $rules, array $manifest, string $topicKeyFilter = '', array $existingRun = [], ?int $sourceIndex = null, string $sourceContext = '', bool $strictSourceMatch = false, string $contextKey = 'general.standard'): array
+function buildPlaceholderCheckRecords(string $jKey, string $layer, string $category, array $rules, array $manifest, string $topicKeyFilter = '', array $existingRun = [], ?int $sourceIndex = null, string $sourceContext = '', bool $strictSourceMatch = false, string $contextKey = 'general.standard', string $runMode = 'full'): array
 {
     global $ai_provider, $ai_model, $ai_legal_model, $ai_prompt_version;
 
@@ -2809,6 +2874,8 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
     $contextKey = normalizeContextKey($contextKey);
     $autoInferContext = ($contextKey === 'auto.infer');
     $records = [];
+    $runMode = strtolower(trim($runMode));
+    $runMode = in_array($runMode, ['full', 'synthesis_only'], true) ? $runMode : 'full';
     $processed = [];
     if (!empty($existingRun['records']) && is_array($existingRun['records'])) {
         // Collapse any pre-existing duplicate records for the same topic key
@@ -2822,7 +2889,11 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
             $existingTopic = (string)($existingRecord['entity']['topic_key'] ?? '');
             $existingSourceIndex = isset($existingRecord['source_index']) && is_numeric($existingRecord['source_index']) ? (int)$existingRecord['source_index'] : null;
             $existingContextKey = normalizeContextKey((string)($existingRecord['context_key'] ?? ''));
-            $existingKey = buildCheckRecordKey(['topic_key' => $existingTopic], $existingType, $existingSourceIndex, $existingContextKey);
+            $existingStage = strtolower(trim((string)($existingRecord['record_stage'] ?? 'synthesis')));
+            if ($existingStage !== 'evidence') {
+                $existingStage = 'synthesis';
+            }
+            $existingKey = buildCheckRecordKey(['topic_key' => $existingTopic], $existingType, $existingSourceIndex, $existingContextKey, $existingStage);
             if ($existingKey !== '|') {
                 $processed[$existingKey] = true;
                 $records[] = $existingRecord;
@@ -2852,16 +2923,101 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
 
         $fullPath = (string)$item['full_path'];
         $type = 'context_entry';
+        // Keep explicit auto.infer mode on records. Canonical file writes are
+        // blocked for auto.infer at apply time.
         $effectiveContextKey = $autoInferContext
-            ? inferContextKeyForTopic((string)($item['topic_key'] ?? ''))
+            ? 'auto.infer'
             : $contextKey;
-        $recordKey = buildCheckRecordKey($item, $type, $sourceIndex, $effectiveContextKey);
+        $synthesisSourceIndex = $sourceIndex;
+        $recordKey = buildCheckRecordKey($item, $type, $synthesisSourceIndex, $effectiveContextKey, 'synthesis');
         if (isset($processed[$recordKey])) {
             continue;
         }
         $previousText = @file_get_contents($item['full_path']);
         if ($previousText === false) $previousText = '';
         $item['type'] = $type;
+
+        if ($runMode !== 'synthesis_only') {
+            foreach ($sourcesConsulted as $consultedSource) {
+                if (!is_array($consultedSource)) continue;
+                $consultedSourceIndex = isset($consultedSource['source_index']) && is_numeric($consultedSource['source_index']) ? (int)$consultedSource['source_index'] : $sourceIndex;
+                if ($consultedSourceIndex === null) continue;
+
+                $evidenceKey = buildCheckRecordKey($item, $type, $consultedSourceIndex, $effectiveContextKey, 'evidence');
+                if (isset($processed[$evidenceKey])) {
+                    continue;
+                }
+
+                $sourceTopicKeys = sourceTopicKeysForSource($consultedSource);
+                $topicKeyLower = strtolower(trim((string)($item['topic_key'] ?? '')));
+                $signalContext = normalizeSourceContextText($consultedSource);
+                $signalTokens = tokenizeSourceContext($signalContext);
+                $matchScore = 0;
+                if (!empty($sourceTopicKeys)) {
+                    $matchScore = in_array($topicKeyLower, $sourceTopicKeys, true) ? 10 : 0;
+                } elseif (!empty($signalTokens)) {
+                    $matchScore = scoreInventoryItemAgainstSource($item, $signalTokens, $signalContext);
+                }
+                $isRelevant = $matchScore > 0;
+
+                $evidenceCheckedAt = date('c');
+                $evidenceRecordId = 'chk_' . substr(hash('sha256', $jKey . '|' . $layer . '|evidence|' . $item['topic_key'] . '|' . $consultedSourceIndex . '|' . microtime(true)), 0, 20);
+                $records[] = [
+                    'record_id' => $evidenceRecordId,
+                    'record_stage' => 'evidence',
+                    'source_index' => $consultedSourceIndex,
+                    'context_key' => $effectiveContextKey,
+                    'checked_at' => $evidenceCheckedAt,
+                    'jurisdiction' => $jKey,
+                    'level' => $layer,
+                    'entity' => [
+                        'type' => $type,
+                        'topic_key' => (string)$item['topic_key'],
+                        'path' => (string)$item['full_path'],
+                    ],
+                    'source_evidence' => [
+                        'citation' => (string)($consultedSource['citation'] ?? ''),
+                        'url' => (string)($consultedSource['url'] ?? ''),
+                        'topic_keys' => $sourceTopicKeys,
+                        'relevance_score' => $matchScore,
+                        'is_relevant' => $isRelevant,
+                    ],
+                    'sources_consulted' => [$consultedSource],
+                    'previous_text' => $previousText,
+                    'recommended_text' => $previousText,
+                    'accepted_text' => $previousText,
+                    'context_entry_parameters' => [],
+                    'risk_classification' => 'low_risk',
+                    'confidence' => $isRelevant ? 0.9 : 0.3,
+                    'decision' => 'deferred',
+                    'decision_notes' => $isRelevant
+                        ? 'Evidence relevance identified for this topic/source pair.'
+                        : 'Evidence relevance uncertain; source did not clearly map to this topic.',
+                    'reviewed_by' => [
+                        'uid' => (int)($_SESSION['uid'] ?? 0),
+                        'email' => (string)($_SESSION['user_email'] ?? ''),
+                        'role' => 'system',
+                    ],
+                    'reviewed_at' => $evidenceCheckedAt,
+                    'provider' => (string)$ai_provider,
+                    'model' => (string)$modelForLegal,
+                    'prompt_version' => (string)$ai_prompt_version,
+                    'token_usage' => [
+                        'input_tokens' => 0,
+                        'output_tokens' => 0,
+                        'estimated_cost_usd' => 0,
+                    ],
+                    'auto_applied' => false,
+                    'evidence' => [[
+                        'type' => 'source',
+                        'path_or_url' => (string)($consultedSource['url'] ?? ''),
+                        'notes' => 'Evidence relevance scoring record generated during source verification.',
+                    ]],
+                ];
+                $processed[$evidenceKey] = true;
+            }
+        }
+
         $recommendationContext = buildRecommendationContext($item, $rules, $jKey, $layer);
         $recommendation = buildRecommendationWithClaudeFallback($previousText, $item, $sourcesConsulted, $rules, $recommendationContext);
 
@@ -2869,7 +3025,8 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         $recordId = 'chk_' . substr(hash('sha256', $jKey . '|' . $layer . '|' . $item['topic_key'] . '|' . $type . '|' . microtime(true)), 0, 20);
         $records[] = [
             'record_id' => $recordId,
-            'source_index' => $sourceIndex,
+            'record_stage' => 'synthesis',
+            'source_index' => $synthesisSourceIndex,
             'context_key' => $effectiveContextKey,
             'checked_at' => $checkedAt,
             'jurisdiction' => $jKey,
@@ -3073,6 +3230,10 @@ switch ($action) {
             $sourceIndexRaw = $params['source_index'] ?? null;
             $sourceIndex = is_numeric($sourceIndexRaw) ? (int)$sourceIndexRaw : null;
             $contextKey = normalizeContextKey((string)($params['context_key'] ?? 'general.standard'));
+            $runMode = strtolower(trim((string)($params['run_mode'] ?? 'full')));
+            if (!in_array($runMode, ['full', 'synthesis_only'], true)) {
+                $runMode = 'full';
+            }
             $forceRun = !empty($params['force']);
             $verifyAllRequested = !empty($params['verify_all']);
 
@@ -3123,11 +3284,10 @@ switch ($action) {
             $sourceIndexesToRun = [$sourceIndex];
             $sourceContextsByIndex = [$sourceIndex => $sourceContext];
             if ($verifyAll && count($sourcesForRequest) > 0) {
-                $sourceIndexesToRun = array_keys($sourcesForRequest);
-                $sourceContextsByIndex = [];
-                foreach ($sourcesForRequest as $idx => $srcRow) {
-                    $sourceContextsByIndex[(int)$idx] = normalizeSourceContextText(is_array($srcRow) ? $srcRow : []);
-                }
+                // Aggregate synthesis mode for Verify All: build one topic-level
+                // recommendation per context key using all consulted sources.
+                $sourceIndexesToRun = [null];
+                $sourceContextsByIndex = [null => ''];
             }
 
             $scopeCategory = ($verifyAll || $runSingleSourceFullCoverage) ? 'all' : $category;
@@ -3233,7 +3393,8 @@ switch ($action) {
                         is_int($sourceIndexToRun) ? $sourceIndexToRun : null,
                         $sourceContextToRun,
                         $strictSourceMatch,
-                        $contextKey
+                        $contextKey,
+                        $runMode
                     );
                     $records = $result['records'] ?? $records;
                     $totalCount += (int)($result['total_count'] ?? 0);
@@ -3375,6 +3536,8 @@ switch ($action) {
             $records = dedupeCheckRecordsByTopicKey($run['records'] ?? []);
             foreach ($records as &$record) {
                 $record['context_key'] = normalizeContextKey((string)($record['context_key'] ?? ''));
+                $recordStage = strtolower(trim((string)($record['record_stage'] ?? 'synthesis')));
+                $record['record_stage'] = ($recordStage === 'evidence') ? 'evidence' : 'synthesis';
                 $hasParams = is_array($record['context_entry_parameters'] ?? null) && !empty($record['context_entry_parameters']);
                 if ($hasParams) continue;
                 $topicKey = (string)($record['entity']['topic_key'] ?? '');
@@ -3383,6 +3546,20 @@ switch ($action) {
                 $record['context_entry_parameters'] = resolveContextEntryParameters($topicKey, $categoryFromTopic);
             }
             unset($record);
+
+            $stageCounts = [
+                'evidence' => 0,
+                'synthesis' => 0,
+            ];
+            foreach ($records as $record) {
+                $stage = strtolower(trim((string)($record['record_stage'] ?? 'synthesis')));
+                if ($stage === 'evidence') {
+                    $stageCounts['evidence']++;
+                } else {
+                    $stageCounts['synthesis']++;
+                }
+            }
+
             if ($decisionFilter !== '') {
                 $records = array_values(array_filter($records, function ($r) use ($decisionFilter) {
                     return (($r['decision'] ?? '') === $decisionFilter);
@@ -3396,6 +3573,7 @@ switch ($action) {
                 'exists' => true,
                 'run_id' => $run['run_id'] ?? '',
                 'checked_at' => $run['checked_at'] ?? '',
+                'updated_at' => $run['updated_at'] ?? ($run['checked_at'] ?? ''),
                 'status' => $run['status'] ?? 'completed',
                 'record_count' => (int)($run['record_count'] ?? count($records)),
                 'processed_count' => (int)($run['completed_count'] ?? count($records)),
@@ -3408,6 +3586,7 @@ switch ($action) {
                 'context_key' => $run['context_key'] ?? 'general.standard',
                 'records' => $records,
                 'count' => count($records),
+                'stage_counts' => $stageCounts,
             ]);
         }
 
@@ -3429,6 +3608,12 @@ switch ($action) {
             $found = false;
             foreach ($run['records'] as &$record) {
                 if (($record['record_id'] ?? '') !== $recordId) continue;
+
+                $recordStage = strtolower(trim((string)($record['record_stage'] ?? 'synthesis')));
+                if ($recordStage === 'evidence') {
+                    jsonExit(['error' => 'Evidence-stage records are read-only in this workflow.'], 400);
+                }
+
                 $record['decision'] = 'rejected';
                 $record['decision_notes'] = $note;
                 $record['reviewed_by'] = [
@@ -3479,6 +3664,11 @@ switch ($action) {
             $found = false;
             foreach ($run['records'] as &$record) {
                 if (($record['record_id'] ?? '') !== $recordId) continue;
+
+                $recordStage = strtolower(trim((string)($record['record_stage'] ?? 'synthesis')));
+                if ($recordStage === 'evidence') {
+                    jsonExit(['error' => 'Evidence-stage records are read-only in this workflow.'], 400);
+                }
 
                 $recommendedText = (string)($record['recommended_text'] ?? '');
                 if ($decision === 'accepted' && trim($acceptedText) === '') {
@@ -3570,6 +3760,8 @@ switch ($action) {
 
             $acceptedCandidates = [];
             foreach ($run['records'] as $idx => $record) {
+                $recordStage = strtolower(trim((string)($record['record_stage'] ?? 'synthesis')));
+                if ($recordStage !== 'synthesis') continue;
                 $decision = (string)($record['decision'] ?? '');
                 if ($decision !== 'accepted' && $decision !== 'accepted_with_edits') continue;
                 $topicKey = (string)($record['entity']['topic_key'] ?? '');
@@ -3609,6 +3801,8 @@ switch ($action) {
             }
 
             foreach ($run['records'] as $idx => &$record) {
+                $recordStage = strtolower(trim((string)($record['record_stage'] ?? 'synthesis')));
+                if ($recordStage !== 'synthesis') continue;
                 $decision = (string)($record['decision'] ?? '');
                 if ($decision !== 'accepted' && $decision !== 'accepted_with_edits') continue;
                 if (empty($winningIndexes[$idx])) continue;
@@ -3620,6 +3814,18 @@ switch ($action) {
 
                 if ($topicKey === '' || $type === '' || $acceptedText === '') {
                     $skipped[] = ['topic_key' => $topicKey, 'context_key' => $contextKey, 'reason' => 'Missing entity or accepted text.'];
+                    continue;
+                }
+
+                // Phase 1 architecture rule: do not persist auto.infer-composed
+                // output into canonical context entry files by default.
+                if ($contextKey === 'auto.infer') {
+                    $skipped[] = [
+                        'topic_key' => $topicKey,
+                        'context_key' => $contextKey,
+                        'record_id' => (string)($record['record_id'] ?? ''),
+                        'reason' => 'auto.infer results are occurrence-scoped and are not written to canonical files by default.',
+                    ];
                     continue;
                 }
 
@@ -3738,6 +3944,11 @@ switch ($action) {
             foreach ($run['records'] as &$record) {
                 $rId = (string)($record['record_id'] ?? '');
                 if (!in_array($rId, $recordIds)) continue;
+
+                $recordStage = strtolower(trim((string)($record['record_stage'] ?? 'synthesis')));
+                if ($recordStage === 'evidence') {
+                    continue;
+                }
 
                 $record['decision'] = $decision;
                 $record['reviewed_by'] = [
@@ -4017,6 +4228,41 @@ switch ($action) {
                 }
             }
             jsonExit(['ok' => true, 'deleted_files' => $deleted]);
+        }
+
+    case 'listAutoInferOccurrenceCache': {
+            requireLegalMaint();
+            $filters = [
+                'template_path' => (string)($params['template_path'] ?? ''),
+                'jurisdiction' => (string)($params['jurisdiction'] ?? ''),
+                'topic_key' => (string)($params['topic_key'] ?? ''),
+                'limit' => (int)($params['limit'] ?? 0),
+            ];
+            $rows = listAutoInferOccurrenceCacheRecords($filters);
+            jsonExit([
+                'entries' => $rows,
+                'count' => count($rows),
+                'filters' => $filters,
+            ]);
+        }
+
+    case 'clearAutoInferOccurrenceCache': {
+            requireLegalMaint();
+            $filters = [
+                'template_path' => (string)($params['template_path'] ?? ''),
+                'jurisdiction' => (string)($params['jurisdiction'] ?? ''),
+                'topic_key' => (string)($params['topic_key'] ?? ''),
+            ];
+            $dryRun = !empty($params['dry_run']) && (string)$params['dry_run'] !== '0';
+            $result = clearAutoInferOccurrenceCacheRecords($filters, $dryRun);
+            jsonExit([
+                'ok' => true,
+                'dry_run' => $dryRun,
+                'matched' => (int)($result['matched'] ?? 0),
+                'deleted' => (int)($result['deleted'] ?? 0),
+                'files' => (array)($result['files'] ?? []),
+                'filters' => $filters,
+            ]);
         }
 
         // ── MANIFEST SYNC ─────────────────────────────────────────────────────────

@@ -54,28 +54,47 @@ class LegalPackageResolver
     /** Resolve legal content using canonical base topic keys and .md files. */
     public function content(string $topicKey, string $jKey, string $variant = 'brief', string $fallbackKey = '', string $contextKey = ''): string
     {
+        $meta = $this->contentWithMeta($topicKey, $jKey, $variant, $fallbackKey, $contextKey);
+        return (string)($meta['content'] ?? '');
+    }
+
+    /**
+     * Resolve legal content and return metadata useful for cache invalidation.
+     *
+     * @return array{content:string,resolved_path:?string,context_key:string,source_hash:string,version:string}
+     */
+    public function contentWithMeta(string $topicKey, string $jKey, string $variant = 'brief', string $fallbackKey = '', string $contextKey = ''): array
+    {
         $baseTopic = $this->baseTopicKey($topicKey);
         $normalizedContext = $this->normalizeContextKey($contextKey);
 
         $content = null;
+        $resolvedPath = null;
         if ($normalizedContext !== 'general.standard') {
-            [$content] = $this->resolveAny($this->contextualTopicKey($baseTopic, $normalizedContext), ['.md'], $jKey);
+            [$content, $resolvedPath] = $this->resolveAny($this->contextualTopicKey($baseTopic, $normalizedContext), ['.md'], $jKey);
         }
         if ($content === null) {
-            [$content] = $this->resolveAny($baseTopic, ['.md'], $jKey);
+            [$content, $resolvedPath] = $this->resolveAny($baseTopic, ['.md'], $jKey);
         }
 
         if ($content === null && $fallbackKey !== '') {
             $fallbackBaseTopic = $this->baseTopicKey($fallbackKey);
             if ($normalizedContext !== 'general.standard') {
-                [$content] = $this->resolveAny($this->contextualTopicKey($fallbackBaseTopic, $normalizedContext), ['.md'], $jKey);
+                [$content, $resolvedPath] = $this->resolveAny($this->contextualTopicKey($fallbackBaseTopic, $normalizedContext), ['.md'], $jKey);
             }
             if ($content === null) {
-                [$content] = $this->resolveAny($fallbackBaseTopic, ['.md'], $jKey);
+                [$content, $resolvedPath] = $this->resolveAny($fallbackBaseTopic, ['.md'], $jKey);
             }
         }
 
-        return $content ?? '';
+        $finalContent = $content ?? '';
+        return [
+            'content' => $finalContent,
+            'resolved_path' => $resolvedPath,
+            'context_key' => $normalizedContext,
+            'source_hash' => hash('sha256', $finalContent),
+            'version' => $this->version($topicKey, $jKey, $contextKey),
+        ];
     }
 
     /**
