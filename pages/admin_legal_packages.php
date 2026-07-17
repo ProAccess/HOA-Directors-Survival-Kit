@@ -1613,6 +1613,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                     <div class="border rounded p-2" style="background:#f8f9fb">
                         <div class="mb-2"><strong>Optional Topic Guidance</strong></div>
+                        <p class="mb-2 text-muted" style="font-size:0.9em">These optional settings influence future generated recommendations for this topic/subtopic. They do not regenerate the current recommendation automatically.</p>
                         <div class="form-group mb-2">
                             <label>Entry purpose</label>
                             <textarea id="newTopicEntryPurpose" class="form-control" rows="2" placeholder="e.g., Explain board meeting notice, agenda, and open meeting transparency obligations."></textarea>
@@ -1649,15 +1650,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         </div>
                         <div class="form-group mb-2">
                             <label>Must include <small class="text-muted">(one per line)</small></label>
-                            <textarea id="newTopicMustInclude" class="form-control" rows="2" placeholder="e.g., Notice deadline (e.g., 7 days before meeting)&#10;Delivery method (email, mail, or hand delivery)&#10;Public access details"></textarea>
+                            <textarea id="newTopicMustInclude" class="form-control" rows="4" placeholder="e.g., Notice deadline (e.g., 7 days before meeting)&#10;Delivery method (email, mail, or hand delivery)&#10;Public access details"></textarea>
                         </div>
                         <div class="form-group mb-0">
                             <label>Must avoid <small class="text-muted">(one per line)</small></label>
-                            <textarea id="newTopicMustAvoid" class="form-control" rows="2" placeholder="e.g., Vague language like 'may' or 'should'&#10;Contradicting state law requirements&#10;Assuming knowledge of internal procedures"></textarea>
+                            <textarea id="newTopicMustAvoid" class="form-control" rows="4" placeholder="e.g., Vague language like 'may' or 'should'&#10;Contradicting state law requirements&#10;Assuming knowledge of internal procedures"></textarea>
                         </div>
                         <div class="form-group mb-0 mt-2">
-                            <label>Variable focus <small class="text-muted">(one per line)</small></label>
-                            <textarea id="newTopicVariableFocus" class="form-control" rows="4" placeholder="Fields particularly relevant to this topic (one per line) that should be considered and/or included when synthesizing the text, e.g., &#10;state&#10;assn_name&#10;num_directors"></textarea>
+                            <label>Variable focus <small class="text-muted">(one per line — profile fields the AI should treat as most relevant to this entry)</small></label>
+                            <textarea id="newTopicVariableFocus" class="form-control" rows="4" placeholder="e.g., &#10;state&#10;assn_name&#10;num_directors"></textarea>
                         </div>
                     </div>
                     <div class="form-group mb-0 mt-2">
@@ -1908,7 +1909,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <div class="form-row">
                         <div class="form-group col-md-12">
                             <label><strong>Entry Purpose</strong></label>
-                            <textarea id="cepParamPurpose" class="form-control" rows="2"></textarea>
+                            <textarea id="cepParamPurpose" class="form-control" rows="2" placeholder="e.g., Explain board meeting notice, agenda, and open meeting transparency obligations."></textarea>
                         </div>
                         <div class="form-group col-md-3">
                             <label><strong>Placement Mode</strong></label>
@@ -1940,15 +1941,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         </div>
                         <div class="form-group col-md-6">
                             <label><strong>Must Include</strong> <small class="text-muted">(one per line)</small></label>
-                            <textarea id="cepParamMustInclude" class="form-control" rows="3"></textarea>
+                            <textarea id="cepParamMustInclude" class="form-control" rows="4" placeholder="e.g., Notice deadline (e.g., 7 days before meeting)&#10;Delivery method (email, mail, or hand delivery)&#10;Public access details"></textarea>
                         </div>
                         <div class="form-group col-md-6">
                             <label><strong>Must Avoid</strong> <small class="text-muted">(one per line)</small></label>
-                            <textarea id="cepParamMustAvoid" class="form-control" rows="3"></textarea>
+                            <textarea id="cepParamMustAvoid" class="form-control" rows="4" placeholder="e.g., Vague language like 'may' or 'should'&#10;Contradicting state law requirements&#10;Assuming knowledge of internal procedures"></textarea>
                         </div>
                         <div class="form-group col-md-12">
-                            <label><strong>Variable Focus</strong> <small class="text-muted">(one per line \u2014 profile fields the AI should treat as most relevant to this entry)</small></label>
-                            <textarea id="cepParamVariableFocus" class="form-control" rows="3"></textarea>
+                            <label><strong>Variable Focus</strong> <small class="text-muted">(one per line — profile fields the AI should treat as most relevant to this entry)</small></label>
+                            <textarea id="cepParamVariableFocus" class="form-control" rows="4" placeholder="e.g., &#10;state&#10;assn_name&#10;num_directors"></textarea>
                         </div>
                     </div>
                 </div>
@@ -4692,16 +4693,97 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return String(text || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
         }
 
-        function _setContextEntryParamsInForm(params) {
+        // Shared field mapping for topic-guidance parameters across dialogs.
+        // This keeps Add Topic/Subtopic and Optional parameters in sync.
+        const _topicGuidanceFieldIds = Object.freeze({
+            addTopic: Object.freeze({
+                purpose: 'newTopicEntryPurpose',
+                placement: 'newTopicPlacementMode',
+                minWords: 'newTopicMinWords',
+                maxWords: 'newTopicMaxWords',
+                structure: 'newTopicStructureHint',
+                mustInclude: 'newTopicMustInclude',
+                mustAvoid: 'newTopicMustAvoid',
+                variableFocus: 'newTopicVariableFocus',
+            }),
+            contextEntry: Object.freeze({
+                purpose: 'cepParamPurpose',
+                placement: 'cepParamPlacement',
+                minWords: 'cepParamMinWords',
+                maxWords: 'cepParamMaxWords',
+                structure: 'cepParamStructure',
+                mustInclude: 'cepParamMustInclude',
+                mustAvoid: 'cepParamMustAvoid',
+                variableFocus: 'cepParamVariableFocus',
+            }),
+        });
+
+        function _setTopicGuidanceParamsInForm(params, fieldIds) {
             const p = params || {};
-            document.getElementById('cepParamPurpose').value = String(p.entry_purpose || '');
-            document.getElementById('cepParamPlacement').value = String(p.placement_mode || '');
-            document.getElementById('cepParamMinWords').value = String(p.target_length_words_min || '');
-            document.getElementById('cepParamMaxWords').value = String(p.target_length_words_max || '');
-            document.getElementById('cepParamStructure').value = String(p.structure_hint || '');
-            document.getElementById('cepParamMustInclude').value = Array.isArray(p.must_include) ? p.must_include.join('\n') : String(p.must_include || '');
-            document.getElementById('cepParamMustAvoid').value = Array.isArray(p.must_avoid) ? p.must_avoid.join('\n') : String(p.must_avoid || '');
-            document.getElementById('cepParamVariableFocus').value = Array.isArray(p.variable_focus) ? p.variable_focus.join('\n') : String(p.variable_focus || '');
+            const ids = fieldIds || _topicGuidanceFieldIds.contextEntry;
+            const setValue = (id, value) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.value = String(value || '');
+            };
+            const setLines = (id, value) => {
+                const lines = Array.isArray(value) ? value.join('\n') : String(value || '');
+                setValue(id, lines);
+            };
+
+            setValue(ids.purpose, p.entry_purpose || '');
+            setValue(ids.placement, p.placement_mode || '');
+            setValue(ids.minWords, p.target_length_words_min || '');
+            setValue(ids.maxWords, p.target_length_words_max || '');
+            setValue(ids.structure, p.structure_hint || '');
+            setLines(ids.mustInclude, p.must_include);
+            setLines(ids.mustAvoid, p.must_avoid);
+            setLines(ids.variableFocus, p.variable_focus);
+        }
+
+        function _getTopicGuidanceParamsFromForm(fieldIds) {
+            const ids = fieldIds || _topicGuidanceFieldIds.contextEntry;
+            const out = {};
+            const getEl = id => document.getElementById(id);
+            const getTrimmed = id => {
+                const el = getEl(id);
+                return el ? String(el.value || '').trim() : '';
+            };
+            const getNumber = id => {
+                const el = getEl(id);
+                if (!el) return 0;
+                return Number(el.value || 0);
+            };
+
+            const purpose = getTrimmed(ids.purpose);
+            if (purpose) out.entry_purpose = purpose;
+
+            const placement = getTrimmed(ids.placement);
+            if (placement) out.placement_mode = placement;
+
+            const minWords = getNumber(ids.minWords);
+            if (minWords > 0) out.target_length_words_min = minWords;
+
+            const maxWords = getNumber(ids.maxWords);
+            if (maxWords > 0) out.target_length_words_max = maxWords;
+
+            const structure = getTrimmed(ids.structure);
+            if (structure) out.structure_hint = structure;
+
+            const mustInclude = _splitLinesToList(getEl(ids.mustInclude)?.value || '');
+            if (mustInclude.length) out.must_include = mustInclude;
+
+            const mustAvoid = _splitLinesToList(getEl(ids.mustAvoid)?.value || '');
+            if (mustAvoid.length) out.must_avoid = mustAvoid;
+
+            const variableFocus = _splitLinesToList(getEl(ids.variableFocus)?.value || '');
+            if (variableFocus.length) out.variable_focus = variableFocus;
+
+            return out;
+        }
+
+        function _setContextEntryParamsInForm(params) {
+            _setTopicGuidanceParamsInForm(params, _topicGuidanceFieldIds.contextEntry);
         }
 
         // Note: allow_conditionals, conditional_max_per_entry, and
@@ -4718,33 +4800,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // override with exactly this object, so clearing a field and saving
         // again truly removes that override.
         function _getContextEntryParamsFromForm() {
-            const out = {};
-
-            const purpose = document.getElementById('cepParamPurpose').value.trim();
-            if (purpose) out.entry_purpose = purpose;
-
-            const placement = document.getElementById('cepParamPlacement').value;
-            if (placement) out.placement_mode = placement;
-
-            const minWords = Number(document.getElementById('cepParamMinWords').value || 0);
-            if (minWords > 0) out.target_length_words_min = minWords;
-
-            const maxWords = Number(document.getElementById('cepParamMaxWords').value || 0);
-            if (maxWords > 0) out.target_length_words_max = maxWords;
-
-            const structure = document.getElementById('cepParamStructure').value;
-            if (structure) out.structure_hint = structure;
-
-            const mustInclude = _splitLinesToList(document.getElementById('cepParamMustInclude').value);
-            if (mustInclude.length) out.must_include = mustInclude;
-
-            const mustAvoid = _splitLinesToList(document.getElementById('cepParamMustAvoid').value);
-            if (mustAvoid.length) out.must_avoid = mustAvoid;
-
-            const variableFocus = _splitLinesToList(document.getElementById('cepParamVariableFocus').value);
-            if (variableFocus.length) out.variable_focus = variableFocus;
-
-            return out;
+            return _getTopicGuidanceParamsFromForm(_topicGuidanceFieldIds.contextEntry);
         }
 
         function _openContextEntryParamsDialog(jKey, topicKey, contextKey, params) {
@@ -7258,7 +7314,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         function _splitNewTopicLines(text) {
-            return String(text || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+            return _splitLinesToList(text);
         }
 
         // Wire up dropdown events
@@ -7294,15 +7350,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const topicDescription = document.getElementById('newTopicDescription').value.trim();
             const categoryDescription = document.getElementById('newTopicCategoryDescription').value.trim();
             const seedCategoryKey = document.getElementById('newTopicSeedCategory').value.trim().toLowerCase();
-
-            const entryPurpose = document.getElementById('newTopicEntryPurpose').value.trim();
-            const placementMode = document.getElementById('newTopicPlacementMode').value;
-            const minWords = document.getElementById('newTopicMinWords').value;
-            const maxWords = document.getElementById('newTopicMaxWords').value;
-            const structureHint = document.getElementById('newTopicStructureHint').value;
-            const mustInclude = _splitNewTopicLines(document.getElementById('newTopicMustInclude').value);
-            const mustAvoid = _splitNewTopicLines(document.getElementById('newTopicMustAvoid').value);
-            const variableFocus = _splitNewTopicLines(document.getElementById('newTopicVariableFocus').value);
+            const topicGuidance = _getTopicGuidanceParamsFromForm(_topicGuidanceFieldIds.addTopic);
 
             if (!/^[a-z0-9_-]+$/.test(categoryKey)) {
                 alert('Category key is required and must use lowercase letters, numbers, underscore, or hyphen.');
@@ -7316,7 +7364,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 alert('Topic description is required.');
                 return;
             }
-            if (minWords && maxWords && Number(minWords) > Number(maxWords)) {
+            const minWords = Number(topicGuidance.target_length_words_min || 0);
+            const maxWords = Number(topicGuidance.target_length_words_max || 0);
+            if (minWords > 0 && maxWords > 0 && minWords > maxWords) {
                 alert('Min words cannot be greater than max words.');
                 return;
             }
@@ -7340,14 +7390,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     category_description: categoryDescription,
                     seed_category_key: seedCategoryKey,
                 };
-                if (entryPurpose) payload.entry_purpose = entryPurpose;
-                if (placementMode) payload.placement_mode = placementMode;
-                if (minWords !== '') payload.target_length_words_min = Number(minWords);
-                if (maxWords !== '') payload.target_length_words_max = Number(maxWords);
-                if (structureHint) payload.structure_hint = structureHint;
-                if (mustInclude.length) payload.must_include = mustInclude;
-                if (mustAvoid.length) payload.must_avoid = mustAvoid;
-                if (variableFocus.length) payload.variable_focus = variableFocus;
+                Object.assign(payload, topicGuidance);
 
                 await call('createTopicSubtopic', payload);
                 $('#addTopicSubtopicModal').modal('hide');
