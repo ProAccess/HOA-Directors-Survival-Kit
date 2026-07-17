@@ -2615,12 +2615,13 @@ function saveContextEntryCatalogTopicOverride(string $topicKey, array $editableP
         $catalog['topic_overrides'] = [];
     }
 
-    $existingOverride = is_array($catalog['topic_overrides'][$topicKey] ?? null) ? $catalog['topic_overrides'][$topicKey] : [];
+    // Replace (not merge) the stored override with exactly what was
+    // submitted. The Optional Parameters dialog always loads and edits the
+    // complete override state for a topic, so a field the operator leaves
+    // blank/unset means "no override for this field" and must actually be
+    // removed here, not silently preserved from a prior save.
     $editable = filterUserEditableContextEntryParams($editableParams);
-    foreach ($editable as $k => $v) {
-        $existingOverride[$k] = $v;
-    }
-    $catalog['topic_overrides'][$topicKey] = $existingOverride;
+    $catalog['topic_overrides'][$topicKey] = $editable;
 
     $encoded = json_encode($catalog, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
     if (!is_string($encoded) || $encoded === '') {
@@ -2647,7 +2648,22 @@ function buildRecommendationContext(array $item, array $rules, string $jKey, str
 {
     $category = (string)($item['category'] ?? '');
     $topicKey = (string)($item['topic_key'] ?? '');
-    $contextEntryParameters = resolveContextEntryParameters($topicKey, $category);
+    $resolvedParameters = resolveContextEntryParameters($topicKey, $category);
+
+    // AI-facing parameters are intentionally NOT the fully-resolved
+    // defaults/category_defaults/topic_overrides merge. AnthropicClient's
+    // system prompt treats a non-empty "Context Entry Parameters" block as an
+    // overriding instruction that supersedes its own general length/style
+    // guidance (instruction 1). If we always sent the resolved merge, the
+    // catalog's global defaults or category defaults would silently override
+    // that guidance for every topic, even ones with no explicit operator
+    // override. So only forward the raw, explicit topic_overrides entry (if
+    // any) to the AI. defaults/category_defaults remain available via
+    // resolveContextEntryParameters() for review-UI display and queue
+    // generation, but are not sent to the model as overrides.
+    $entryCatalog = loadContextEntryCatalog();
+    $topicOverridesMap = is_array($entryCatalog['topic_overrides'] ?? null) ? $entryCatalog['topic_overrides'] : [];
+    $explicitOverride = is_array($topicOverridesMap[$topicKey] ?? null) ? $topicOverridesMap[$topicKey] : [];
 
     $catalog = loadTemplateVariableCatalogForAIContext();
     $allFieldDescriptions = $catalog;
@@ -2666,7 +2682,7 @@ function buildRecommendationContext(array $item, array $rules, string $jKey, str
     ];
 
     $topicMap = topicContextFieldMap();
-    $topicKeys = $contextEntryParameters['variable_focus'] ?? [];
+    $topicKeys = $resolvedParameters['variable_focus'] ?? [];
     if (!is_array($topicKeys) || empty($topicKeys)) {
         $topicKeys = $topicMap[$category] ?? [];
     }
@@ -2687,7 +2703,7 @@ function buildRecommendationContext(array $item, array $rules, string $jKey, str
         'ignore_sections' => ['setup'],
         'rules_effective_date' => (string)($rules['effective_date'] ?? ''),
         'topic_description' => (string)($item['description'] ?? ''),
-        'context_entry_parameters' => $contextEntryParameters,
+        'context_entry_parameters' => $explicitOverride,
     ];
 }
 
@@ -2831,6 +2847,29 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
     return $deterministic;
 }
 
+/**
+ * Count distinct topic keys that have a synthesis-stage record. This is the
+ * meaningful "completed" unit for progress reporting: a 'verify all' run can
+ * accumulate far more total records than topics (one evidence record per
+ * consulted source, per topic, plus one synthesis record per topic), so
+ * count($records) is NOT a valid "completed" number against total topic
+ * count and can exceed it (e.g. "234/38"). Distinct synthesized topics is
+ * always <= the total topic count.
+ */
+function countDistinctSynthesizedTopics(array $records): int
+{
+    $topics = [];
+    foreach ($records as $r) {
+        if (!is_array($r)) continue;
+        $stage = strtolower(trim((string)($r['record_stage'] ?? 'synthesis')));
+        if ($stage !== 'synthesis') continue;
+        $topicKey = trim((string)($r['entity']['topic_key'] ?? ''));
+        if ($topicKey === '') continue;
+        $topics[$topicKey] = true;
+    }
+    return count($topics);
+}
+
 function buildPlaceholderCheckRecords(string $jKey, string $layer, string $category, array $rules, array $manifest, string $topicKeyFilter = '', array $existingRun = [], ?int $sourceIndex = null, string $sourceContext = '', bool $strictSourceMatch = false, string $contextKey = 'general.standard', string $runMode = 'full'): array
 {
     global $ai_provider, $ai_model, $ai_legal_model, $ai_prompt_version;
@@ -2934,6 +2973,27 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         if ($previousText === false) $previousText = '';
         $item['type'] = $type;
 
+        // Announce exactly which topic is currently being worked on BEFORE
+        // doing any (possibly slow) work for it, so a concurrent status poll
+        // during the run sees real, specific progress instead of a frozen or
+        // meaningless counter.
+        $activityRun = $existingRun;
+        $activityRun['jurisdiction'] = $jKey;
+        $activityRun['level'] = $layer;
+        $activityRun['category'] = $category;
+        $activityRun['status'] = 'running';
+        $activityRun['records'] = $records;
+        $activityRun['record_count'] = count($records);
+        $activityRun['completed_count'] = countDistinctSynthesizedTopics($records);
+        $activityRun['total_count'] = count($inv);
+        $activityRun['current_activity'] = [
+            'stage' => 'evidence',
+            'topic_key' => (string)$item['topic_key'],
+            'category' => $category,
+        ];
+        $activityRun['updated_at'] = date('c');
+        saveCheckRun($jKey, $layer, $activityRun);
+
         if ($runMode !== 'synthesis_only') {
             foreach ($sourcesConsulted as $consultedSource) {
                 if (!is_array($consultedSource)) continue;
@@ -3016,6 +3076,28 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         }
 
         $recommendationContext = buildRecommendationContext($item, $rules, $jKey, $layer);
+
+        // This is the slow step (one AI request per topic). Save a marker
+        // naming the exact topic being synthesized right now so polling
+        // during the wait shows specific, real progress rather than a vague
+        // "still working" message.
+        $synthesizingRun = $existingRun;
+        $synthesizingRun['jurisdiction'] = $jKey;
+        $synthesizingRun['level'] = $layer;
+        $synthesizingRun['category'] = $category;
+        $synthesizingRun['status'] = 'running';
+        $synthesizingRun['records'] = $records;
+        $synthesizingRun['record_count'] = count($records);
+        $synthesizingRun['completed_count'] = countDistinctSynthesizedTopics($records);
+        $synthesizingRun['total_count'] = count($inv);
+        $synthesizingRun['current_activity'] = [
+            'stage' => 'synthesis',
+            'topic_key' => (string)$item['topic_key'],
+            'category' => $category,
+        ];
+        $synthesizingRun['updated_at'] = date('c');
+        saveCheckRun($jKey, $layer, $synthesizingRun);
+
         $recommendation = buildRecommendationWithClaudeFallback($previousText, $item, $sourcesConsulted, $rules, $recommendationContext);
 
         $checkedAt = date('c');
@@ -3077,8 +3159,14 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         $currentRun['status'] = 'running';
         $currentRun['records'] = $records;
         $currentRun['record_count'] = count($records);
-        $currentRun['completed_count'] = count($records);
+        $currentRun['completed_count'] = countDistinctSynthesizedTopics($records);
         $currentRun['total_count'] = count($inv);
+        $currentRun['current_activity'] = [
+            'stage' => 'synthesis',
+            'topic_key' => (string)$item['topic_key'],
+            'category' => $category,
+            'completed_at' => date('c'),
+        ];
         $currentRun['updated_at'] = date('c');
         saveCheckRun($jKey, $layer, $currentRun);
     }
@@ -3360,6 +3448,19 @@ switch ($action) {
                 'verify_all' => $verifyAll,
             ]);
 
+            // Release the PHP session write-lock before starting the (potentially
+            // many-minutes-long) verification loop below. PHP's default session
+            // handler holds an exclusive file lock for the entire request; without
+            // closing it here, any concurrent request from the same browser
+            // session (e.g. the frontend's getCheckResults progress-polling calls)
+            // would block until this request finishes, making real-time progress
+            // polling silently useless. No further $_SESSION writes occur below in
+            // this action, so it is safe to close here. $_SESSION remains readable
+            // for the rest of this request; it just stops being persisted/locked.
+            if (session_status() === PHP_SESSION_ACTIVE) {
+                session_write_close();
+            }
+
             $records = [];
             if (!$verifyAll && $sourceIndex !== null && !empty($previousRunSnapshot['records']) && is_array($previousRunSnapshot['records'])) {
                 foreach ($previousRunSnapshot['records'] as $existingRecord) {
@@ -3404,9 +3505,10 @@ switch ($action) {
 
             $run = $existingRun;
             $run['record_count'] = count($records);
-            $run['completed_count'] = count($records);
+            $run['completed_count'] = countDistinctSynthesizedTopics($records);
             $run['total_count'] = $totalCount > 0 ? $totalCount : count($records);
             $run['records'] = $records;
+            unset($run['current_activity']);
             if (!$verifyAll && !empty($records) && array_filter($records, static function ($record) {
                 return isset($record['source_index']) && $record['source_index'] !== null;
             })) {
@@ -3584,6 +3686,7 @@ switch ($action) {
                 'records' => $records,
                 'count' => count($records),
                 'stage_counts' => $stageCounts,
+                'current_activity' => (is_array($run['current_activity'] ?? null)) ? $run['current_activity'] : null,
             ]);
         }
 

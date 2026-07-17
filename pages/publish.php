@@ -7872,20 +7872,26 @@
             // Encode spaces/specials without disturbing slashes
             pdfUrl = encodeURI(pdfUrl);
 
-            console.log('🔍 Using PDF URL:', pdfUrl);
+            // Cache-bust the PDF URL so the browser's built-in PDF viewer always
+            // re-fetches the freshly regenerated file instead of reusing a cached
+            // response for the same URL (mirrors the HTML preview cache-buster).
+            const pdfCacheBuster = Date.now();
+            const pdfUrlBusted = pdfUrl + (pdfUrl.includes('?') ? '&' : '?') + 'cb=' + pdfCacheBuster;
+
+            console.log('🔍 Using PDF URL:', pdfUrlBusted);
 
             // Set the PDF source with Safari-specific parameters to force controls
             const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
 
             if (isSafari) {
                 // Safari-specific: Add URL fragments to force PDF controls
-                iframe.src = `${pdfUrl}#toolbar=1&navpanes=1&scrollbar=1&view=FitH`;
+                iframe.src = `${pdfUrlBusted}#toolbar=1&navpanes=1&scrollbar=1&view=FitH`;
                 // Also set iframe attributes that may help Safari display controls
                 iframe.setAttribute('allowfullscreen', 'true');
                 iframe.setAttribute('webkitallowfullscreen', 'true');
             } else {
                 // For Chrome and other browsers, use standard approach
-                iframe.src = pdfUrl;
+                iframe.src = pdfUrlBusted;
             }
 
             // Add error handling for PDF loading

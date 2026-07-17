@@ -680,8 +680,6 @@ It is tempting — and legally questionable in many states — to treat reserve 
 
 Each year, the Board must adopt a budget for the coming fiscal year. The Treasurer is primarily responsible for this process, {ifThen(!hasText(mg_type, "self"), "working closely with our " + mg_reference + ", ")} and preparation should begin early enough to allow time for Board review, any required member notice period, and adoption before the new fiscal year begins.
 
-{insert("assessments/regular_assessment_procedures")}
-
 A sound budget process includes:
 
 - **Review of actuals** — Compare each prior-year budget line against actual expenditures. Unexplained variances should be investigated before rolling numbers forward.

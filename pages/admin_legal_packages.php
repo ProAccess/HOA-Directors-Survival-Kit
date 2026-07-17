@@ -1894,6 +1894,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <div class="form-group col-md-3">
                             <label><strong>Placement Mode</strong></label>
                             <select id="cepParamPlacement" class="form-control">
+                                <option value="">(no override)</option>
                                 <option value="inline">inline</option>
                                 <option value="standalone">standalone</option>
                                 <option value="flexible">flexible</option>
@@ -1910,6 +1911,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <div class="form-group col-md-3">
                             <label><strong>Structure Hint</strong></label>
                             <select id="cepParamStructure" class="form-control">
+                                <option value="">(no override)</option>
                                 <option value="single_sentence">single_sentence</option>
                                 <option value="single_paragraph">single_paragraph</option>
                                 <option value="multi_paragraph">multi_paragraph</option>
@@ -3119,6 +3121,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return Math.max(1, Math.floor(ms / 3600000)) + 'h ago';
         }
 
+        function _currentActivityLabel(activity) {
+            if (!activity || typeof activity !== 'object') return '';
+            const topicKey = String(activity.topic_key || '').trim();
+            if (!topicKey) return '';
+            const stage = String(activity.stage || '').trim();
+            if (stage === 'synthesis') {
+                return 'Currently synthesizing: ' + topicKey;
+            }
+            if (stage === 'evidence') {
+                return 'Currently checking sources for: ' + topicKey;
+            }
+            return 'Currently working on: ' + topicKey;
+        }
+
         function _progressBadgeForSnapshot(snapshot) {
             if (!snapshot) return '';
             const processed = Number(snapshot.processed_count || 0);
@@ -3126,28 +3142,49 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const stageCounts = snapshot.stage_counts || {};
             const pieces = [];
             if (Number.isFinite(processed) && Number.isFinite(total) && total > 0) {
-                pieces.push(processed + '/' + total + ' processed');
+                pieces.push(processed + ' of ' + total + ' topics synthesized');
             } else if (Number.isFinite(processed) && processed > 0) {
-                pieces.push(processed + ' processed');
+                pieces.push(processed + ' topics synthesized');
             }
-            if (Number(stageCounts.evidence || 0) > 0 || Number(stageCounts.synthesis || 0) > 0) {
-                pieces.push('evidence ' + Number(stageCounts.evidence || 0) + ', synthesis ' + Number(stageCounts.synthesis || 0));
+            if (Number(stageCounts.evidence || 0) > 0) {
+                pieces.push('evidence checks ' + Number(stageCounts.evidence || 0));
             }
-            if (snapshot.updated_at) {
-                const ageMs = Date.now() - Date.parse(String(snapshot.updated_at || ''));
-                if (Number.isFinite(ageMs)) {
-                    pieces.push('updated ' + _formatRelativeAge(ageMs));
-                }
+            const activityLabel = _currentActivityLabel(snapshot.current_activity);
+            if (activityLabel) {
+                pieces.push(activityLabel);
             }
             if (pieces.length === 0) return '';
             return '<span class="text-muted" style="margin-left:6px">' + escapeHtml(pieces.join(' · ')) + '</span>';
         }
 
-        function _runningNarrativeForTicker(mode, phase, elapsed, progress, sourceLabel, estIndex, sourceCount) {
+        function _phaseLabelFromActivity(mode, progress, sourceLabel) {
+            const activity = progress && progress.current_activity;
+            const topicKey = (activity && typeof activity === 'object') ? String(activity.topic_key || '').trim() : '';
+            const stage = (activity && typeof activity === 'object') ? String(activity.stage || '').trim() : '';
+
+            if (topicKey) {
+                if (stage === 'synthesis') {
+                    return 'Synthesizing topic: ' + topicKey;
+                }
+                if (stage === 'evidence') {
+                    return 'Checking topic against sources: ' + topicKey;
+                }
+                return 'Processing topic: ' + topicKey;
+            }
+
+            // No real per-topic activity has been observed yet (e.g. the very
+            // first second or two of the run). Do not guess a fake phase from
+            // elapsed time; a short, honest placeholder is more accurate.
+            return mode === 'all' ?
+                'Starting verification of all sources\u2026' :
+                ('Starting verification of ' + sourceLabel + '\u2026');
+        }
+
+        function _runningNarrativeForTicker(mode, phase, elapsed, progress, sourceLabel) {
             const lines = [];
             const lead = mode === 'all' ?
-                'Looking through all sources' :
-                ('Looking through ' + sourceLabel);
+                'Verifying all sources' :
+                ('Verifying ' + sourceLabel);
             lines.push('<strong>' + escapeHtml(lead) + '</strong>');
             lines.push(escapeHtml(phase) + ' · ' + _formatElapsed(elapsed) + ' elapsed');
 
@@ -3156,34 +3193,23 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const total = Number(progress.total_count || 0);
                 const stageCounts = progress.stage_counts || {};
                 const stageParts = [];
-                if (Number(stageCounts.evidence || 0) > 0 || Number(stageCounts.synthesis || 0) > 0) {
-                    stageParts.push('Evidence ' + Number(stageCounts.evidence || 0));
-                    stageParts.push('Synthesis ' + Number(stageCounts.synthesis || 0));
+                if (Number(stageCounts.evidence || 0) > 0) {
+                    stageParts.push('Evidence checks ' + Number(stageCounts.evidence || 0));
                 }
 
                 let progressLine = '';
                 if (Number.isFinite(processed) && Number.isFinite(total) && total > 0) {
-                    progressLine = processed + '/' + total + ' processed';
+                    progressLine = processed + ' of ' + total + ' topics synthesized';
                 } else if (Number.isFinite(processed) && processed > 0) {
-                    progressLine = processed + ' processed';
+                    progressLine = processed + ' topics synthesized';
                 }
 
                 const meta = [];
                 if (progressLine) meta.push(progressLine);
                 if (stageParts.length) meta.push(stageParts.join(' · '));
-                if (progress.updated_at) {
-                    const ageMs = Date.now() - Date.parse(String(progress.updated_at || ''));
-                    if (Number.isFinite(ageMs)) {
-                        meta.push('still making progress, last activity ' + _formatRelativeAge(ageMs));
-                    }
-                }
                 if (meta.length) {
                     lines.push('<span class="text-muted">' + escapeHtml(meta.join(' · ')) + '</span>');
                 }
-            }
-
-            if (mode === 'all' && Number.isInteger(estIndex) && Number.isFinite(sourceCount) && sourceCount > 0) {
-                lines.push('<span class="text-muted">Looking through source ' + (estIndex + 1) + ' of ' + sourceCount + '</span>');
             }
 
             return '<div style="text-align:right;line-height:1.25">' + lines.join('<br>') + '</div>';
@@ -3242,61 +3268,52 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             const startedAt = Date.now();
             const sourceLabel = mode === 'source' ? _resolveRunningSourceLabel(jKey, sourceIndex) : '';
-            const phases = mode === 'all' ? [
-                'Looking through the sources',
-                'Comparing each source to the current draft',
-                'Synthesizing jurisdiction-optimized text\u2026',
-            ] : [
-                'Looking through the source',
-                'Comparing it to the current draft',
-                'Synthesizing jurisdiction-optimized text\u2026',
-            ];
 
             const render = () => {
                 const elapsed = Date.now() - startedAt;
-                const phase = phases[Math.min(phases.length - 1, Math.floor(elapsed / 15000))];
+                const state = _srcAccordionState[jKey] || {};
+                const progress = state.checkRunProgress || null;
+                // Phase text is derived entirely from the real per-topic activity
+                // reported by the backend (which topic, evidence vs synthesis),
+                // not from an elapsed-time guess. Evidence-checking and synthesis
+                // happen interleaved per topic (repeated once per topic), not as
+                // one global "review all sources" pass followed by a separate
+                // synthesis phase, so an elapsed-time-based two-phase narrative
+                // would misrepresent what is actually happening.
+                const phase = _phaseLabelFromActivity(mode, progress, sourceLabel);
                 const where = mode === 'all' ?
                     'all sources in ' + escapeHtml(jKey) :
                     'source: ' + escapeHtml(sourceLabel);
                 const cancelBtn = '<button type="button" class="btn btn-sm btn-outline-danger" onclick="_cancelCheckRun(\'' + jKey + '\')">Cancel</button>';
 
-                const state = _srcAccordionState[jKey] || {};
-                const progress = state.checkRunProgress || null;
                 const progressBadge = _progressBadgeForSnapshot(progress);
                 const runSummary = progress ? ('<span class="text-muted">' + escapeHtml(where) + progressBadge + '</span>') : '';
-                const sources = mode === 'all' ? (Array.isArray(state.sources) ? state.sources : []) : [];
-                const estIndex = mode === 'all' && sources.length > 0 ? Math.min(sources.length - 1, Math.floor(elapsed / 12000)) : null;
                 const progressDetail = _runningNarrativeForTicker(
                     mode,
                     phase,
                     elapsed,
                     progress,
-                    sourceLabel,
-                    estIndex,
-                    sources.length
+                    sourceLabel
                 );
 
                 // Status text should read like a live progress report, not just a spinner.
                 status.innerHTML = progressDetail + '<div style="text-align:right;margin-top:6px">' + cancelBtn + '</div>';
 
                 if (mode === 'all') {
-                    _setSourceActiveFrame(jKey, estIndex);
+                    // There is no discrete "currently checking source N" step in
+                    // 'verify all' mode: each topic is checked against every
+                    // configured source in one fast local pass, then that topic
+                    // is synthesized. No single source card reflects "current"
+                    // work, so don't highlight one.
+                    _clearSourceActiveFrame(jKey);
 
-                    const estLabel = (estIndex !== null && sources[estIndex] && sources[estIndex].citation) ?
-                        (' · source ' + (estIndex + 1) + '/' + sources.length) : '';
-                    const allMsg = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> ' + phase + ' · ' + _formatElapsed(elapsed) + '</span>';
-                    if (allHeadStatus) allHeadStatus.innerHTML = allMsg + '<span class="text-muted" style="margin-left:4px">' + estLabel + '</span>' + progressBadge;
-                    if (allPaneStatus) allPaneStatus.innerHTML = allMsg + '<span class="text-muted" style="margin-left:4px">' + estLabel + '</span>' + progressBadge;
+                    const allMsg = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> ' + escapeHtml(phase) + ' · ' + _formatElapsed(elapsed) + '</span>';
+                    if (allHeadStatus) allHeadStatus.innerHTML = allMsg + progressBadge;
+                    if (allPaneStatus) allPaneStatus.innerHTML = allMsg + progressBadge;
 
                     document.querySelectorAll('[id^="verify-source-status-' + safeId + '-"]').forEach(el => {
                         el.innerHTML = '';
                     });
-                    if (estIndex !== null) {
-                        const estStatus = document.getElementById('verify-source-status-' + safeId + '-' + estIndex);
-                        if (estStatus) {
-                            estStatus.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Looking through…</span>' + progressBadge;
-                        }
-                    }
                 }
 
                 // If running a single source, also show concise activity beside that source's button.
@@ -4622,10 +4639,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _setContextEntryParamsInForm(params) {
             const p = params || {};
             document.getElementById('cepParamPurpose').value = String(p.entry_purpose || '');
-            document.getElementById('cepParamPlacement').value = String(p.placement_mode || 'flexible');
+            document.getElementById('cepParamPlacement').value = String(p.placement_mode || '');
             document.getElementById('cepParamMinWords').value = String(p.target_length_words_min || '');
             document.getElementById('cepParamMaxWords').value = String(p.target_length_words_max || '');
-            document.getElementById('cepParamStructure').value = String(p.structure_hint || 'single_paragraph');
+            document.getElementById('cepParamStructure').value = String(p.structure_hint || '');
             document.getElementById('cepParamMustInclude').value = Array.isArray(p.must_include) ? p.must_include.join('\n') : String(p.must_include || '');
             document.getElementById('cepParamMustAvoid').value = Array.isArray(p.must_avoid) ? p.must_avoid.join('\n') : String(p.must_avoid || '');
             document.getElementById('cepParamVariableFocus').value = Array.isArray(p.variable_focus) ? p.variable_focus.join('\n') : String(p.variable_focus || '');
@@ -4637,17 +4654,41 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // collected here; the server resolves them from the catalog baseline
         // (context_entry_catalog.json) and preserves them regardless of what
         // this form submits.
+        // Build a sparse override object containing only fields the operator
+        // actually set. Empty/unset fields are omitted entirely rather than
+        // submitted with placeholder defaults (e.g. 'flexible', 0 words),
+        // so saving does not silently populate every topic with default-like
+        // override values. The save handler replaces (not merges) the stored
+        // override with exactly this object, so clearing a field and saving
+        // again truly removes that override.
         function _getContextEntryParamsFromForm() {
-            return {
-                entry_purpose: document.getElementById('cepParamPurpose').value.trim(),
-                placement_mode: document.getElementById('cepParamPlacement').value,
-                target_length_words_min: Number(document.getElementById('cepParamMinWords').value || 0),
-                target_length_words_max: Number(document.getElementById('cepParamMaxWords').value || 0),
-                structure_hint: document.getElementById('cepParamStructure').value,
-                must_include: _splitLinesToList(document.getElementById('cepParamMustInclude').value),
-                must_avoid: _splitLinesToList(document.getElementById('cepParamMustAvoid').value),
-                variable_focus: _splitLinesToList(document.getElementById('cepParamVariableFocus').value),
-            };
+            const out = {};
+
+            const purpose = document.getElementById('cepParamPurpose').value.trim();
+            if (purpose) out.entry_purpose = purpose;
+
+            const placement = document.getElementById('cepParamPlacement').value;
+            if (placement) out.placement_mode = placement;
+
+            const minWords = Number(document.getElementById('cepParamMinWords').value || 0);
+            if (minWords > 0) out.target_length_words_min = minWords;
+
+            const maxWords = Number(document.getElementById('cepParamMaxWords').value || 0);
+            if (maxWords > 0) out.target_length_words_max = maxWords;
+
+            const structure = document.getElementById('cepParamStructure').value;
+            if (structure) out.structure_hint = structure;
+
+            const mustInclude = _splitLinesToList(document.getElementById('cepParamMustInclude').value);
+            if (mustInclude.length) out.must_include = mustInclude;
+
+            const mustAvoid = _splitLinesToList(document.getElementById('cepParamMustAvoid').value);
+            if (mustAvoid.length) out.must_avoid = mustAvoid;
+
+            const variableFocus = _splitLinesToList(document.getElementById('cepParamVariableFocus').value);
+            if (variableFocus.length) out.variable_focus = variableFocus;
+
+            return out;
         }
 
         function _openContextEntryParamsDialog(jKey, topicKey, contextKey, params) {
@@ -4758,9 +4799,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     topic_key: topic,
                     context_key: contextKey,
                 });
-                const explicitOverride = (result && typeof result === 'object' && result.topic_override && typeof result.topic_override === 'object')
-                    ? result.topic_override
-                    : {};
+                const explicitOverride = (result && typeof result === 'object' && result.topic_override && typeof result.topic_override === 'object') ?
+                    result.topic_override : {};
                 _openContextEntryParamsDialog(jKey, topic, contextKey, explicitOverride);
                 const display = document.getElementById('cepTopicDisplay');
                 if (display && subKey) {
@@ -5032,7 +5072,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const startedAt = Date.now();
             const idleTimeoutMs = 25 * 60 * 1000; // no progress for 25 minutes
             const absoluteTimeoutMs = 90 * 60 * 1000; // hard cap 90 minutes
-            const pollIntervalMs = 45000;
+            const pollIntervalMs = 8000;
             let lastProgressAt = Date.now();
             let lastProcessed = -1;
             let lastUpdatedAt = '';
@@ -5057,6 +5097,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         stage_counts: snapshot && snapshot.stage_counts ? snapshot.stage_counts : {},
                         checked_at: String(snapshot && snapshot.checked_at || ''),
                         status: String(snapshot && snapshot.status || ''),
+                        current_activity: (snapshot && snapshot.current_activity && typeof snapshot.current_activity === 'object') ? snapshot.current_activity : null,
                     };
                     if (processed > lastProcessed || (updatedAt !== '' && updatedAt !== lastUpdatedAt)) {
                         lastProgressAt = Date.now();
@@ -5170,7 +5211,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const startedAt = Date.now();
             const idleTimeoutMs = 25 * 60 * 1000;
             const absoluteTimeoutMs = 90 * 60 * 1000;
-            const pollIntervalMs = 45000;
+            const pollIntervalMs = 8000;
             let lastProgressAt = Date.now();
             let lastProcessed = -1;
             let lastUpdatedAt = '';
@@ -5195,6 +5236,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         stage_counts: snapshot && snapshot.stage_counts ? snapshot.stage_counts : {},
                         checked_at: String(snapshot && snapshot.checked_at || ''),
                         status: String(snapshot && snapshot.status || ''),
+                        current_activity: (snapshot && snapshot.current_activity && typeof snapshot.current_activity === 'object') ? snapshot.current_activity : null,
                     };
                     if (processed > lastProcessed || (updatedAt !== '' && updatedAt !== lastUpdatedAt)) {
                         lastProgressAt = Date.now();
