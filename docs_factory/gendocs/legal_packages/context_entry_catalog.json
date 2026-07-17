@@ -63,8 +63,8 @@
         "open_meeting": {
             "entry_purpose": "Explain board meeting notice, agenda, and open meeting transparency obligations.",
             "placement_mode": "standalone",
-            "target_length_words_min": 110,
-            "target_length_words_max": 250,
+            "target_length_words_min": 120,
+            "target_length_words_max": 260,
             "structure_hint": "single_paragraph",
             "variable_focus": [
                 "meeting_frequency",
@@ -75,8 +75,8 @@
         "arc": {
             "entry_purpose": "Explain architectural review standards, timelines, and due process expectations.",
             "placement_mode": "standalone",
-            "target_length_words_min": 110,
-            "target_length_words_max": 250,
+            "target_length_words_min": 120,
+            "target_length_words_max": 260,
             "structure_hint": "single_paragraph",
             "variable_focus": [
                 "assn_type",
@@ -88,7 +88,7 @@
             "entry_purpose": "Explain compliance, notice, hearing, and remedy workflows with procedural fairness.",
             "placement_mode": "standalone",
             "target_length_words_min": 120,
-            "target_length_words_max": 280,
+            "target_length_words_max": 260,
             "structure_hint": "single_paragraph",
             "variable_focus": [
                 "assn_type",
@@ -98,8 +98,8 @@
         "disclosure": {
             "entry_purpose": "Explain recurring disclosure obligations and delivery expectations.",
             "placement_mode": "standalone",
-            "target_length_words_min": 110,
-            "target_length_words_max": 250,
+            "target_length_words_min": 120,
+            "target_length_words_max": 260,
             "structure_hint": "single_paragraph",
             "variable_focus": [
                 "assn_type",
@@ -110,8 +110,8 @@
         "corp_structure": {
             "entry_purpose": "Clarify corporate form and governance consequences for directors and members.",
             "placement_mode": "flexible",
-            "target_length_words_min": 90,
-            "target_length_words_max": 230,
+            "target_length_words_min": 120,
+            "target_length_words_max": 260,
             "structure_hint": "single_paragraph",
             "variable_focus": [
                 "assn_type",
@@ -122,7 +122,7 @@
         "fiduciary": {
             "entry_purpose": "Explain board fiduciary duties, standard of care, and conflict safeguards.",
             "placement_mode": "standalone",
-            "target_length_words_min": 110,
+            "target_length_words_min": 120,
             "target_length_words_max": 260,
             "structure_hint": "single_paragraph",
             "variable_focus": [
@@ -133,8 +133,8 @@
         "rules": {
             "entry_purpose": "Explain rule-adoption authority, notice, and enforceability constraints.",
             "placement_mode": "standalone",
-            "target_length_words_min": 100,
-            "target_length_words_max": 240,
+            "target_length_words_min": 120,
+            "target_length_words_max": 260,
             "structure_hint": "single_paragraph",
             "variable_focus": [
                 "assn_type",

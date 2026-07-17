@@ -2562,6 +2562,39 @@ function filterUserEditableContextEntryParams(array $params): array
     return $out;
 }
 
+/**
+ * Return only meaningful user-editable topic-guidance values.
+ *
+ * This is the backend counterpart to the dialogs' sparse submit behavior: if a
+ * field is left blank/unset, it should not become an explicit topic override.
+ * Keeping this logic here gives Add Topic/Subtopic creation and later topic
+ * override editing a single source of truth for what counts as a real value.
+ */
+function sparseUserEditableContextEntryParams(array $params): array
+{
+    $out = filterUserEditableContextEntryParams($params);
+
+    foreach (['entry_purpose', 'placement_mode', 'structure_hint'] as $textKey) {
+        if (isset($out[$textKey]) && trim((string)$out[$textKey]) === '') {
+            unset($out[$textKey]);
+        }
+    }
+
+    foreach (['target_length_words_min', 'target_length_words_max'] as $numKey) {
+        if (isset($out[$numKey]) && (int)$out[$numKey] <= 0) {
+            unset($out[$numKey]);
+        }
+    }
+
+    foreach (['must_include', 'must_avoid', 'variable_focus'] as $listKey) {
+        if (isset($out[$listKey]) && (!is_array($out[$listKey]) || count($out[$listKey]) === 0)) {
+            unset($out[$listKey]);
+        }
+    }
+
+    return $out;
+}
+
 function normalizeContextEntryParametersForStorage(array $params): array
 {
     return [
@@ -2620,7 +2653,7 @@ function saveContextEntryCatalogTopicOverride(string $topicKey, array $editableP
     // complete override state for a topic, so a field the operator leaves
     // blank/unset means "no override for this field" and must actually be
     // removed here, not silently preserved from a prior save.
-    $editable = filterUserEditableContextEntryParams($editableParams);
+    $editable = sparseUserEditableContextEntryParams($editableParams);
     $catalog['topic_overrides'][$topicKey] = $editable;
 
     $encoded = json_encode($catalog, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
@@ -3939,15 +3972,25 @@ switch ($action) {
             }
 
             [$category] = explode('/', $topicKey, 2);
+            [, $subKey] = explode('/', $topicKey, 2);
             $resolved = resolveContextEntryParameters($topicKey, $category);
             $catalog = loadContextEntryCatalog();
             $topicOverrides = is_array($catalog['topic_overrides'] ?? null) ? $catalog['topic_overrides'] : [];
             $explicitOverride = is_array($topicOverrides[$topicKey] ?? null) ? $topicOverrides[$topicKey] : [];
 
+            $manifest = loadManifest();
+            $topicCategories = is_array($manifest['topic_categories'] ?? null) ? $manifest['topic_categories'] : [];
+            $categoryData = is_array($topicCategories[$category] ?? null) ? $topicCategories[$category] : [];
+            $topicKeys = is_array($categoryData['topic_keys'] ?? null) ? $categoryData['topic_keys'] : [];
+            $topicDescription = trim((string)($topicKeys[$subKey] ?? ''));
+            $categoryDescription = trim((string)($categoryData['description'] ?? ''));
+
             jsonExit([
                 'ok' => true,
                 'topic_key' => $topicKey,
                 'context_key' => $contextKey,
+                'topic_description' => $topicDescription,
+                'category_description' => $categoryDescription,
                 'context_entry_parameters' => $resolved,
                 'topic_override' => $explicitOverride,
                 'has_topic_override_values' => !empty($explicitOverride),
@@ -4663,31 +4706,7 @@ switch ($action) {
             }
 
             $topicKey = $categoryKey . '/' . $subKey;
-            $topicOverride = [];
-            if (isset($params['entry_purpose']) && trim((string)$params['entry_purpose']) !== '') {
-                $topicOverride['entry_purpose'] = trim((string)$params['entry_purpose']);
-            }
-            if (isset($params['placement_mode']) && trim((string)$params['placement_mode']) !== '') {
-                $topicOverride['placement_mode'] = trim((string)$params['placement_mode']);
-            }
-            if (isset($params['target_length_words_min']) && (string)$params['target_length_words_min'] !== '') {
-                $topicOverride['target_length_words_min'] = (int)$params['target_length_words_min'];
-            }
-            if (isset($params['target_length_words_max']) && (string)$params['target_length_words_max'] !== '') {
-                $topicOverride['target_length_words_max'] = (int)$params['target_length_words_max'];
-            }
-            if (isset($params['structure_hint']) && trim((string)$params['structure_hint']) !== '') {
-                $topicOverride['structure_hint'] = trim((string)$params['structure_hint']);
-            }
-            if (isset($params['must_include']) && is_array($params['must_include'])) {
-                $topicOverride['must_include'] = $params['must_include'];
-            }
-            if (isset($params['must_avoid']) && is_array($params['must_avoid'])) {
-                $topicOverride['must_avoid'] = $params['must_avoid'];
-            }
-            if (isset($params['variable_focus']) && is_array($params['variable_focus'])) {
-                $topicOverride['variable_focus'] = $params['variable_focus'];
-            }
+            $topicOverride = sparseUserEditableContextEntryParams($params);
 
             if (!empty($topicOverride)) {
                 if (!saveContextEntryCatalogTopicOverride($topicKey, $topicOverride)) {
@@ -4707,6 +4726,67 @@ switch ($action) {
                 'ok' => true,
                 'topic_key' => $topicKey,
                 'category_created' => $isNewCategory,
+            ]);
+        }
+
+    case 'updateTopicSubtopicDescriptions': {
+            requireSystemLegalMaint();
+
+            $topicKey = trim((string)($params['topic_key'] ?? ''));
+            $topicDescription = trim((string)($params['topic_description'] ?? ''));
+            $categoryDescription = trim((string)($params['category_description'] ?? ''));
+
+            if (!preg_match('/^[a-z0-9_\-]+\/[a-z0-9_\-]+$/', $topicKey)) {
+                jsonExit(['error' => 'Invalid topic_key format. Expected category/subtopic.'], 400);
+            }
+            if ($topicDescription === '') {
+                jsonExit(['error' => 'topic_description is required.'], 400);
+            }
+            if ($categoryDescription === '') {
+                jsonExit(['error' => 'category_description is required.'], 400);
+            }
+
+            [$categoryKey, $subKey] = explode('/', $topicKey, 2);
+            $manifest = loadManifest();
+            if (!is_array($manifest) || !is_array($manifest['topic_categories'] ?? null)) {
+                jsonExit(['error' => 'manifest.json could not be loaded.'], 500);
+            }
+
+            $topicCategories = $manifest['topic_categories'];
+            if (!isset($topicCategories[$categoryKey]) || !is_array($topicCategories[$categoryKey])) {
+                jsonExit(['error' => 'Category not found in manifest: ' . $categoryKey], 404);
+            }
+            if (!is_array($topicCategories[$categoryKey]['topic_keys'] ?? null) || !array_key_exists($subKey, $topicCategories[$categoryKey]['topic_keys'])) {
+                jsonExit(['error' => 'Topic key not found in manifest: ' . $topicKey], 404);
+            }
+
+            $topicCategories[$categoryKey]['description'] = $categoryDescription;
+            $topicCategories[$categoryKey]['topic_keys'][$subKey] = $topicDescription;
+
+            ksort($topicCategories);
+            foreach ($topicCategories as &$catData) {
+                if (is_array($catData['topic_keys'] ?? null)) {
+                    ksort($catData['topic_keys']);
+                }
+            }
+            unset($catData);
+
+            $manifest['topic_categories'] = $topicCategories;
+            if (!saveManifest($manifest)) {
+                jsonExit(['error' => 'Failed to save manifest.json'], 500);
+            }
+
+            appendAuditLog('updateTopicSubtopicDescriptions', [
+                'topic_key' => $topicKey,
+                'category_key' => $categoryKey,
+                'sub_key' => $subKey,
+            ]);
+
+            jsonExit([
+                'ok' => true,
+                'topic_key' => $topicKey,
+                'topic_description' => $topicDescription,
+                'category_description' => $categoryDescription,
             ]);
         }
 

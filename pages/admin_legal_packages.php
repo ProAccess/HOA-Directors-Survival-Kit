@@ -1894,7 +1894,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Optional parameters for generated language</h5>
+                    <h5 class="modal-title">Topic — Language Synthesis Guidance</h5>
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                 </div>
                 <div class="modal-body">
@@ -1904,52 +1904,150 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <input type="hidden" id="cepContextKey">
 
                     <p class="mb-2"><strong>Topic:</strong> <span id="cepTopicDisplay"></span></p>
-                    <p class="mb-3 text-muted" style="font-size:0.9em">These optional settings influence future generated recommendations for this topic/subtopic. They do not regenerate the current recommendation automatically.</p>
 
-                    <div class="form-row">
-                        <div class="form-group col-md-12">
-                            <label><strong>Entry Purpose</strong></label>
-                            <textarea id="cepParamPurpose" class="form-control" rows="2" placeholder="e.g., Explain board meeting notice, agenda, and open meeting transparency obligations."></textarea>
+                    <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
+                        <div class="mb-2"><strong>Topic Baseline Context</strong></div>
+                        <div class="text-muted mb-2" style="font-size:0.85em">These values come from manifest taxonomy and always apply to this topic/subtopic.</div>
+                        <div class="row" style="font-size:0.82em;color:#6c757d;margin-bottom:4px">
+                            <div class="col-md-6"><strong>Current</strong></div>
+                            <div class="col-md-6"><strong>Edit</strong></div>
                         </div>
-                        <div class="form-group col-md-3">
-                            <label><strong>Placement Mode</strong></label>
-                            <select id="cepParamPlacement" class="form-control">
-                                <option value="">(no override)</option>
-                                <option value="inline">inline</option>
-                                <option value="standalone">standalone</option>
-                                <option value="flexible">flexible</option>
-                            </select>
+                        <div class="form-row">
+                            <div class="form-group col-md-6 mb-2">
+                                <label><strong>Topic Description</strong></label>
+                                <textarea id="cepEffectiveTopicDescription" class="form-control" rows="2" readonly></textarea>
+                            </div>
+                            <div class="form-group col-md-6 mb-2">
+                                <label><strong>Topic Description</strong></label>
+                                <textarea id="cepEditTopicDescription" class="form-control" rows="2"></textarea>
+                            </div>
                         </div>
-                        <div class="form-group col-md-3">
-                            <label><strong>Length Min (words)</strong></label>
-                            <input id="cepParamMinWords" type="number" min="0" class="form-control">
+                        <div class="form-row mb-0">
+                            <div class="form-group col-md-6 mb-0">
+                                <label><strong>Category Description</strong></label>
+                                <textarea id="cepEffectiveCategoryDescription" class="form-control" rows="2" readonly></textarea>
+                            </div>
+                            <div class="form-group col-md-6 mb-0">
+                                <label><strong>Category Description</strong></label>
+                                <textarea id="cepEditCategoryDescription" class="form-control" rows="2"></textarea>
+                            </div>
                         </div>
-                        <div class="form-group col-md-3">
-                            <label><strong>Length Max (words)</strong></label>
-                            <input id="cepParamMaxWords" type="number" min="0" class="form-control">
+                        <div class="d-flex justify-content-end mt-2">
+                            <button class="btn btn-sm btn-outline-primary" id="btnSaveTopicCategoryDescriptions" title="Save edited topic/category descriptions back to manifest taxonomy." disabled>
+                                <i class="fa fa-save"></i> Save Topic/Category Descriptions
+                            </button>
                         </div>
-                        <div class="form-group col-md-3">
-                            <label><strong>Structure Hint</strong></label>
-                            <select id="cepParamStructure" class="form-control">
-                                <option value="">(no override)</option>
-                                <option value="single_sentence">single_sentence</option>
-                                <option value="single_paragraph">single_paragraph</option>
-                                <option value="multi_paragraph">multi_paragraph</option>
-                                <option value="list">list</option>
-                                <option value="mixed">mixed</option>
-                            </select>
+                    </div>
+
+                    <div class="border rounded p-2" style="background:#fff">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between mb-2" style="gap:8px">
+                            <div style="font-size:calc(1em + 1pt)"><strong>Optional Language Synthesis Guidance</strong></div>
+                            <div class="text-muted" style="font-size:0.82em">Left: effective value currently in force. Right: explicit override for this topic/subtopic.</div>
                         </div>
-                        <div class="form-group col-md-6">
-                            <label><strong>Must Include</strong> <small class="text-muted">(one per line)</small></label>
-                            <textarea id="cepParamMustInclude" class="form-control" rows="4" placeholder="e.g., Notice deadline (e.g., 7 days before meeting)&#10;Delivery method (email, mail, or hand delivery)&#10;Public access details"></textarea>
+
+                        <div class="row" style="font-size:0.82em;color:#6c757d;margin-bottom:4px">
+                            <div class="col-md-6"><strong>Effective (Inherited + Override)</strong></div>
+                            <div class="col-md-6"><strong>Override (Optional)</strong></div>
                         </div>
-                        <div class="form-group col-md-6">
-                            <label><strong>Must Avoid</strong> <small class="text-muted">(one per line)</small></label>
-                            <textarea id="cepParamMustAvoid" class="form-control" rows="4" placeholder="e.g., Vague language like 'may' or 'should'&#10;Contradicting state law requirements&#10;Assuming knowledge of internal procedures"></textarea>
+
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label><strong>Entry Purpose</strong></label>
+                                <textarea id="cepEffectivePurpose" class="form-control" rows="2" readonly></textarea>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label><strong>Entry Purpose</strong></label>
+                                <textarea id="cepParamPurpose" class="form-control" rows="2"></textarea>
+                            </div>
                         </div>
-                        <div class="form-group col-md-12">
-                            <label><strong>Variable Focus</strong> <small class="text-muted">(one per line — profile fields the AI should treat as most relevant to this entry)</small></label>
-                            <textarea id="cepParamVariableFocus" class="form-control" rows="4" placeholder="e.g., &#10;state&#10;assn_name&#10;num_directors"></textarea>
+
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label><strong>Placement Mode</strong></label>
+                                <input id="cepEffectivePlacement" type="text" class="form-control" readonly>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label><strong>Placement Mode</strong></label>
+                                <select id="cepParamPlacement" class="form-control">
+                                    <option value="">(no override)</option>
+                                    <option value="inline">inline</option>
+                                    <option value="standalone">standalone</option>
+                                    <option value="flexible">flexible</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label><strong>Length Min (words)</strong></label>
+                                <input id="cepEffectiveMinWords" type="number" class="form-control" readonly>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label><strong>Length Min (words)</strong></label>
+                                <input id="cepParamMinWords" type="number" min="0" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label><strong>Length Max (words)</strong></label>
+                                <input id="cepEffectiveMaxWords" type="number" class="form-control" readonly>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label><strong>Length Max (words)</strong></label>
+                                <input id="cepParamMaxWords" type="number" min="0" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label><strong>Structure Hint</strong></label>
+                                <input id="cepEffectiveStructure" type="text" class="form-control" readonly>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label><strong>Structure Hint</strong></label>
+                                <select id="cepParamStructure" class="form-control">
+                                    <option value="">(no override)</option>
+                                    <option value="single_sentence">single_sentence</option>
+                                    <option value="single_paragraph">single_paragraph</option>
+                                    <option value="multi_paragraph">multi_paragraph</option>
+                                    <option value="list">list</option>
+                                    <option value="mixed">mixed</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label><strong>Must Include</strong> <small class="text-muted">(one per line)</small></label>
+                                <textarea id="cepEffectiveMustInclude" class="form-control" rows="4" readonly></textarea>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label><strong>Must Include</strong> <small class="text-muted">(one per line)</small></label>
+                                <textarea id="cepParamMustInclude" class="form-control" rows="4"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label><strong>Must Avoid</strong> <small class="text-muted">(one per line)</small></label>
+                                <textarea id="cepEffectiveMustAvoid" class="form-control" rows="4" readonly></textarea>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label><strong>Must Avoid</strong> <small class="text-muted">(one per line)</small></label>
+                                <textarea id="cepParamMustAvoid" class="form-control" rows="4"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-row mb-0">
+                            <div class="form-group col-md-6 mb-0">
+                                <label><strong>Variable Focus</strong> <small class="text-muted">(one per line — profile fields the AI should treat as most relevant to this topic/subtopic)</small></label>
+                                <textarea id="cepEffectiveVariableFocus" class="form-control" rows="4" readonly></textarea>
+                            </div>
+                            <div class="form-group col-md-6 mb-0">
+                                <label><strong>Variable Focus</strong> <small class="text-muted">(one per line — profile fields the AI should treat as most relevant to this topic/subtopic)</small></label>
+                                <textarea id="cepParamVariableFocus" class="form-control" rows="4"></textarea>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -2195,6 +2293,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             btnCRReject: 'Reject this suggested update and record that the recommendation should not be applied in its current form.',
             btnCRAccept: 'Accept the suggested update exactly as recommended and mark the record as settled for this review cycle.',
             btnCRAcceptEdits: 'Accept this suggestion with operator edits. Use this when the recommendation is directionally correct but needs wording changes before approval.',
+            btnSaveTopicCategoryDescriptions: 'Save edited topic and category descriptions to manifest taxonomy.',
         };
 
         function applyControlTooltips(root = document) {
@@ -2289,6 +2388,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     return 'Unable to load dependency index right now.';
                 case 'template_preview':
                     return 'Unable to load template preview right now.';
+                case 'save_topic_descriptions':
+                    return 'Unable to save topic/category descriptions right now.';
                 default:
                     return 'Something went wrong. Please try again.';
             }
@@ -4716,6 +4817,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 mustAvoid: 'cepParamMustAvoid',
                 variableFocus: 'cepParamVariableFocus',
             }),
+            contextEntryEffective: Object.freeze({
+                purpose: 'cepEffectivePurpose',
+                placement: 'cepEffectivePlacement',
+                minWords: 'cepEffectiveMinWords',
+                maxWords: 'cepEffectiveMaxWords',
+                structure: 'cepEffectiveStructure',
+                mustInclude: 'cepEffectiveMustInclude',
+                mustAvoid: 'cepEffectiveMustAvoid',
+                variableFocus: 'cepEffectiveVariableFocus',
+            }),
         });
 
         function _setTopicGuidanceParamsInForm(params, fieldIds) {
@@ -4786,6 +4897,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _setTopicGuidanceParamsInForm(params, _topicGuidanceFieldIds.contextEntry);
         }
 
+        function _setContextEntryEffectiveInForm(effective) {
+            _setTopicGuidanceParamsInForm(effective || {}, _topicGuidanceFieldIds.contextEntryEffective);
+        }
+
         // Note: allow_conditionals, conditional_max_per_entry, and
         // require_branch_self_check are internal AI safety guardrails, not
         // user-facing authoring decisions. They are intentionally not
@@ -4803,7 +4918,21 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return _getTopicGuidanceParamsFromForm(_topicGuidanceFieldIds.contextEntry);
         }
 
-        function _openContextEntryParamsDialog(jKey, topicKey, contextKey, params) {
+        function _topicCategoryDescriptionsChanged() {
+            const baselineTopic = String(_activeContextEntryParamsEditor?.topicDescriptionBaseline || '').trim();
+            const baselineCategory = String(_activeContextEntryParamsEditor?.categoryDescriptionBaseline || '').trim();
+            const topicNow = String(document.getElementById('cepEditTopicDescription')?.value || '').trim();
+            const categoryNow = String(document.getElementById('cepEditCategoryDescription')?.value || '').trim();
+            return topicNow !== baselineTopic || categoryNow !== baselineCategory;
+        }
+
+        function _updateTopicCategorySaveButtonState() {
+            const btn = document.getElementById('btnSaveTopicCategoryDescriptions');
+            if (!btn) return;
+            btn.disabled = !_topicCategoryDescriptionsChanged();
+        }
+
+        function _openContextEntryParamsDialog(jKey, topicKey, contextKey, payload) {
             const layer = document.getElementById('sourcesLayer').value;
             _activeContextEntryParamsEditor = {
                 jurisdiction: jKey,
@@ -4812,14 +4941,92 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 contextKey: _normalizeContextKey(contextKey || 'general.standard'),
             };
 
+            const data = payload && typeof payload === 'object' ? payload : {};
+            const overrideParams = (data.topicOverride && typeof data.topicOverride === 'object') ? data.topicOverride : {};
+            const effectiveParams = (data.effectiveParams && typeof data.effectiveParams === 'object') ? data.effectiveParams : {};
+            const topicDescription = String(data.topicDescription || '');
+            const categoryDescription = String(data.categoryDescription || '');
+
             document.getElementById('cepJurisdiction').value = jKey;
             document.getElementById('cepLayer').value = layer;
             document.getElementById('cepTopicKey').value = String(topicKey || '');
             document.getElementById('cepContextKey').value = _activeContextEntryParamsEditor.contextKey;
             document.getElementById('cepTopicDisplay').textContent = String(topicKey || '(unknown topic)') +
                 (_activeContextEntryParamsEditor.contextKey ? ('  [context: ' + _activeContextEntryParamsEditor.contextKey + ']') : '');
-            _setContextEntryParamsInForm(params || {});
+
+            const topicDescEl = document.getElementById('cepEffectiveTopicDescription');
+            if (topicDescEl) topicDescEl.value = topicDescription;
+            const categoryDescEl = document.getElementById('cepEffectiveCategoryDescription');
+            if (categoryDescEl) categoryDescEl.value = categoryDescription;
+            const topicEditEl = document.getElementById('cepEditTopicDescription');
+            if (topicEditEl) topicEditEl.value = topicDescription;
+            const categoryEditEl = document.getElementById('cepEditCategoryDescription');
+            if (categoryEditEl) categoryEditEl.value = categoryDescription;
+
+            _activeContextEntryParamsEditor.topicDescriptionBaseline = topicDescription;
+            _activeContextEntryParamsEditor.categoryDescriptionBaseline = categoryDescription;
+
+            _setContextEntryEffectiveInForm(effectiveParams);
+            _setContextEntryParamsInForm(overrideParams);
+            _updateTopicCategorySaveButtonState();
             $('#contextEntryParamsModal').modal('show');
+        }
+
+        async function _saveTopicCategoryDescriptionsFromDialog() {
+            const topicKey = String(document.getElementById('cepTopicKey').value || '').trim();
+            if (!topicKey) {
+                alert('Missing topic key.');
+                return;
+            }
+
+            const topicDescription = String(document.getElementById('cepEditTopicDescription')?.value || '').trim();
+            const categoryDescription = String(document.getElementById('cepEditCategoryDescription')?.value || '').trim();
+            if (!topicDescription) {
+                alert('Topic description is required.');
+                return;
+            }
+            if (!categoryDescription) {
+                alert('Category description is required.');
+                return;
+            }
+
+            const btn = document.getElementById('btnSaveTopicCategoryDescriptions');
+            const prev = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Saving…';
+            }
+
+            try {
+                const result = await call('updateTopicSubtopicDescriptions', {
+                    topic_key: topicKey,
+                    topic_description: topicDescription,
+                    category_description: categoryDescription,
+                });
+
+                const nextTopicDescription = String(result && result.topic_description ? result.topic_description : topicDescription);
+                const nextCategoryDescription = String(result && result.category_description ? result.category_description : categoryDescription);
+
+                const topicEffectiveEl = document.getElementById('cepEffectiveTopicDescription');
+                if (topicEffectiveEl) topicEffectiveEl.value = nextTopicDescription;
+                const categoryEffectiveEl = document.getElementById('cepEffectiveCategoryDescription');
+                if (categoryEffectiveEl) categoryEffectiveEl.value = nextCategoryDescription;
+
+                if (_activeContextEntryParamsEditor) {
+                    _activeContextEntryParamsEditor.topicDescriptionBaseline = nextTopicDescription;
+                    _activeContextEntryParamsEditor.categoryDescriptionBaseline = nextCategoryDescription;
+                }
+
+                ecLoadContentGrid(_ecState.jurisdiction || _previewJurisdiction || '');
+                alert('Topic/category descriptions saved.');
+            } catch (e) {
+                alert(_friendlyActionError('save_topic_descriptions', e.message));
+            } finally {
+                if (btn) {
+                    btn.innerHTML = prev || '<i class="fa fa-save"></i> Save Topic/Category Descriptions';
+                }
+                _updateTopicCategorySaveButtonState();
+            }
         }
 
         async function _saveContextEntryParamsFromDialog() {
@@ -4913,10 +5120,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 });
                 const explicitOverride = (result && typeof result === 'object' && result.topic_override && typeof result.topic_override === 'object') ?
                     result.topic_override : {};
-                _openContextEntryParamsDialog(jKey, topic, contextKey, explicitOverride);
+                const effectiveParams = (result && typeof result === 'object' && result.context_entry_parameters && typeof result.context_entry_parameters === 'object') ?
+                    result.context_entry_parameters : {};
+                _openContextEntryParamsDialog(jKey, topic, contextKey, {
+                    topicOverride: explicitOverride,
+                    effectiveParams,
+                    topicDescription: String(result && result.topic_description ? result.topic_description : ''),
+                    categoryDescription: String(result && result.category_description ? result.category_description : ''),
+                });
                 const display = document.getElementById('cepTopicDisplay');
-                if (display && subKey) {
-                    display.textContent = topic + ' · ' + subKey;
+                if (display) {
+                    display.textContent = topic;
                 }
             } catch (e) {
                 alert(_friendlyActionError('load_context_entry_params', e.message));
@@ -5633,6 +5847,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         document.getElementById('btnCRReject').addEventListener('click', () => _saveCheckReview('rejected'));
         document.getElementById('btnCRDefer').addEventListener('click', () => _saveCheckReview('deferred'));
         document.getElementById('btnSaveContextEntryParams').addEventListener('click', _saveContextEntryParamsFromDialog);
+        document.getElementById('btnSaveTopicCategoryDescriptions').addEventListener('click', _saveTopicCategoryDescriptionsFromDialog);
+        document.getElementById('cepEditTopicDescription').addEventListener('input', _updateTopicCategorySaveButtonState);
+        document.getElementById('cepEditCategoryDescription').addEventListener('input', _updateTopicCategorySaveButtonState);
 
         $('#checkReviewModal').on('hidden.bs.modal', function() {
             const rtn = _pendingPreviewReturnAfterSourceReview;
@@ -5653,6 +5870,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         $('#contextEntryParamsModal').on('hidden.bs.modal', function() {
             _activeContextEntryParamsEditor = null;
+            _updateTopicCategorySaveButtonState();
         });
 
         // -- CACHE -----------------------------------------------------------------
@@ -7712,7 +7930,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
             const safeId = _safeId(jKey);
-            hostWrap.innerHTML = '<div id="check-panel-host-' + safeId + '" style="margin-top:8px"></div>';
+            const hostId = 'check-panel-host-' + safeId;
+            const existingHost = document.getElementById(hostId);
+            if (existingHost && existingHost.parentElement === hostWrap) {
+                return;
+            }
+
+            hostWrap.innerHTML = '<div id="' + hostId + '" style="margin-top:8px"></div>';
         }
 
         // The synthesis/review machinery (_renderCheckPanelContent,
