@@ -263,13 +263,15 @@ The moment you take your seat, you inherit the duties set out in California stat
 
 If a rule or a provision of our Bylaws or CC&Rs is genuinely unfair, contrary to members' interests, and not required by our lenders, the city, or the law, we can change it. Both documents include amendment procedures. What we cannot do is simply ignore a rule, or enforce it inconsistently, arbitrarily, or selectively.
 
-Directors must place the interests of Redwood Acres and its members above personal interests, disclose any material conflict promptly, and recuse from deliberation and voting where impartiality could reasonably be questioned. Transactions involving directors or related parties should be reviewed under a documented conflict procedure and approved only when fair to the association and compliant with governing documents and applicable law.
+Directors of Redwood Acres owe our members a fiduciary duty, meaning they must place the association's interests and those of its members above their own personal interests. In practice, this means promptly disclosing any material conflict of interest, and stepping aside from deliberation and voting whenever their impartiality could reasonably be questioned. Any transaction involving a director or a related party (for example, hiring a company owned by a director's spouse) should be reviewed under a documented conflict-of-interest procedure and approved only when the terms are fair to the association and consistent with our governing documents and applicable law. 
+
+Because ours is a Condominium in California, we are governed by the Davis-Stirling Common Interest Development Act (California Civil Code section 4000 and following), which sets the framework for how our board must operate. With our board of 7 directors sharing these responsibilities, keeping clear written records of disclosures, recusals, and approvals protects both individual directors and the community as a whole. When in doubt about a potential conflict, the safest course is to disclose it early and let the disinterested directors decide.
 
 ### You are obligated to study and investigate: Due diligence
 
 A fiduciary also owes a duty of *due diligence*. That means we cannot run the Association's business as casually as we might run our own. We exercise the care a reasonable person would when protecting someone else's interests, and we apply the generally accepted standards and practices of prudent business management.
 
-Directors should make decisions only after reasonable inquiry and review of relevant facts, alternatives, and risks. Reliance on qualified professionals (for example, legal counsel, accountants, engineers, reserve specialists, and management experts) is generally appropriate when issues exceed ordinary board expertise, provided the board evaluates advice in good faith and documents key assumptions in meeting records.
+Directors should make decisions only after reasonable inquiry and review of relevant facts, alternatives, and risks. Reliance on qualified professionals (for example, legal counsel, accountants, engineers, reserve specialists, and management experts) is generally appropriate when issues exceed ordinary board expertise, provided the board evaluates advice in good faith and documents key assumptions in meeting records. Part of acting diligently is meeting the specific disclosure obligations our governing law imposes. In California, for instance, Civil Code section 5965 requires that our association annually provide members a summary of the alternative dispute resolution (ADR) provisions that must generally be satisfied before a member or the association files certain civil actions, and that summary must specifically reference and include the statutory language the Code prescribes. This ADR notice is typically delivered as part of the annual policy statement. Treating recurring disclosures like this one as standing agenda items, and confirming each year that they went out on time, helps our board demonstrate the same care and good faith that guides its larger decisions.
 
 ![](images-md/due-diligence.jpg){width=90% position=center cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain adjust_frame_ht=-2}
 
@@ -878,15 +880,9 @@ A sound budget process includes:
 - **Review of actuals** — Compare each prior-year budget line against actual expenditures. Unexplained variances should be investigated before rolling numbers forward.
 - **Vendor contract review** — Confirm current contract amounts and anticipated increases, and solicit bids where contracts are expiring.
 - **Reserve contribution** — Determine the required annual deposit to reserves based on the current reserves study (see below). This is not discretionary; it is the amount necessary to keep reserves on a sound funding trajectory.
-- **Assessment calculation** — Divide total projected operating costs plus reserve contributions by 150 condominium units to arrive at the required monthly assessment per unit. If an increase results, apply any advance notice requirements under our governing documents and California law before the new rate takes effect.
+- **Assessment calculation** — Divide total projected operating costs plus reserve contributions by 150 condominium units to arrive at the required monthly assessment per unit. If an increase results, apply any advance notice requirements under our governing documents and California law before the new rate takes effect. 
 
-California Civil Code §5605 limits assessment increases the board may adopt without member approval. The legislature has a history of increasing complexity of requirements for assessment increases. The limit calculation may involve the number of units in the development, a fixed percentage plus percentage change in the cost of living, percentage of affordable housing units, applicable zoning ordinances, and other factors. Boards are advised to consult with their attorney when contemplating an increase. 
-
-As a general rule, board-approved regular assessment increases above the annual statutory cap, and aggregate special assessments above the statutory budget percentage, require a member vote unless a statutory exception applies.
-
-Before adopting an increase, Redwood Acres should verify calculations against the statute, state any applicable exception, and document that analysis in board minutes and budget disclosures.
-
-Keep in mind that certain assessment-related notices must reach each member individually. Under California Civil Code §4040, when a provision of the Davis-Stirling Act calls for "individual delivery" or "individual notice," we must deliver the document using the delivery method each member has chosen under §4041 (for example, mail to a designated address or, if the member has elected it, email). If a member has not provided a valid delivery method, the statute directs us to fall back on the default method the law prescribes. Because notices about assessment increases and special assessments generally require individual delivery, we should confirm we have current delivery preferences on file for every member before sending them, so our notices are both timely and legally effective.
+Assessments are further discussed [here](#assessments_explan).
 
 ### Annual budget format
 
@@ -1116,11 +1112,31 @@ A fully funded reserves position means the Association has accumulated, at this 
 
 California Civil Code § 5565 defines percent funded and requires disclosure of this figure in the annual budget disclosure package mailed to members.
 
+## Assessments{#assessments_explan}
+
+### Regular assessments
+
+California Civil Code § 5300 requires that our annual budget disclosure package — including the pro forma operating budget, the current reserve funding plan summary, and the required Level I or Level II reserves summary — be distributed to all members at least 30 to 60 days before the start of each fiscal year.
+
+California Civil Code §5600 requires Redwood Acres to levy regular and special assessments sufficient to perform obligations under the governing documents and applicable law.
+
+The same section also limits assessments and fees to amounts necessary to defray those costs. In practice, the board should tie assessment decisions to documented budget and reserve needs and keep that basis clear in meeting records.
+
 ### Special assessments
 
 When reserves are underfunded and a major repair cannot be deferred, the Board may be forced to levy a *special assessment* — a one-time charge against all members over and above regular assessments. Special assessments are among the most unpopular actions a Board can take and are almost always a consequence of years of inadequate reserve funding. Keeping reserves properly funded is the most effective way to ensure we never need one.
 
 Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, amount calculation basis, legal authority, required notices, and member approval where governing documents or applicable law require a vote. Under California Civil Code § 5605, a special assessment exceeding 5% of the current fiscal year's budgeted gross expenses requires *member approval by majority vote* before it may be levied. Consult our attorney before proceeding with any special assessment.
+
+### Assessment increases
+
+California Civil Code §5605 limits assessment increases the board may adopt without member approval. The legislature has a history of increasing complexity of requirements for assessment increases. The limit calculation may involve the number of units in the development, a fixed percentage plus percentage change in the cost of living, percentage of affordable housing units, applicable zoning ordinances, and other factors. Boards are advised to consult with their attorney when contemplating an increase. 
+
+As a general rule, board-approved regular assessment increases above the annual statutory cap, and aggregate special assessments above the statutory budget percentage, require a member vote unless a statutory exception applies.
+
+Before adopting an increase, Redwood Acres should verify calculations against the statute, state any applicable exception, and document that analysis in board minutes and budget disclosures.
+
+Keep in mind that certain assessment-related notices must reach each member individually. Under California Civil Code §4040, when a provision of the Davis-Stirling Act calls for "individual delivery" or "individual notice," we must deliver the document using the delivery method each member has chosen under §4041 (for example, mail to a designated address or, if the member has elected it, email). If a member has not provided a valid delivery method, the statute directs us to fall back on the default method the law prescribes. Because notices about assessment increases and special assessments generally require individual delivery, we should confirm we have current delivery preferences on file for every member before sending them, so our notices are both timely and legally effective.
 
 \newpage
 

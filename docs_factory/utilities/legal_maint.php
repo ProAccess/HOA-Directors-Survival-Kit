@@ -43,6 +43,7 @@
  *   getCheckResults         – fetch persisted check run records for a jurisdiction
  *   dismissCheckResult      – mark one record as dismissed (decision=rejected)
  *   updateCheckResultDecision – save operator review decision/text for one check record
+ *   saveContextEntryParameters – save optional generation-parameter overrides for one topic/subtopic
  *
  *   --- Rollout maintenance (Phase 2) ---
  *   regenerateRolloutArtifacts – rebuild jurisdiction_research_scope.csv, ai_research_queue.csv, ai_research_batch_manifest.csv
@@ -993,18 +994,16 @@ function parseLegalReferences(string $content): array
     $lines = preg_split('/\r\n|\n|\r/', $content);
     foreach ($lines as $idx => $line) {
         // Unified + legacy insert forms.
-        if (preg_match_all('/\{insert\("([^"]+)"(?:\s*,\s*"([^"]*)")?(?:\s*,\s*"([^"]*)")?\)\}/', $line, $mInsert, PREG_SET_ORDER)) {
+        if (preg_match_all('/\{insert\("([^"]+)"\)\}/', $line, $mInsert, PREG_SET_ORDER)) {
             foreach ($mInsert as $hit) {
-                $contextKey = normalizeContextKey((string)($hit[2] ?? ''));
-                $fallbackKey = (string)($hit[3] ?? '');
                 $refs[] = [
                     // Keep legacy kind labels for compatibility with existing reporting fields.
                     'kind' => 'snippet',
                     'topic_key' => (string)$hit[1],
                     'line' => $idx + 1,
                     'variant' => 'insert',
-                    'fallback_key' => $fallbackKey,
-                    'context_key' => $contextKey,
+                    'fallback_key' => '',
+                    'context_key' => 'general.standard',
                 ];
             }
         }
@@ -1016,22 +1015,20 @@ function parseLegalReferences(string $content): array
 function parseLegalReferencesFromLine(string $line, string $topicKeyFilter = ''): array
 {
     $refs = [];
-    if (preg_match_all('/\{insert\("([^"]+)"(?:\s*,\s*"([^"]*)")?(?:\s*,\s*"([^"]*)")?\)\}/', $line, $mInsert, PREG_SET_ORDER)) {
+    if (preg_match_all('/\{insert\("([^"]+)"\)\}/', $line, $mInsert, PREG_SET_ORDER)) {
         foreach ($mInsert as $hit) {
             $hitTopic = (string)($hit[1] ?? '');
             if ($topicKeyFilter !== '' && $hitTopic !== $topicKeyFilter) {
                 continue;
             }
-            $contextKey = normalizeContextKey((string)($hit[2] ?? ''));
-            $fallbackKey = (string)($hit[3] ?? '');
             $refs[] = [
                 // Keep legacy kind labels for compatibility with existing reporting fields.
                 'kind' => 'snippet',
                 'topic_key' => $hitTopic,
                 'expression' => (string)($hit[0] ?? ''),
                 'variant' => 'insert',
-                'fallback_key' => $fallbackKey,
-                'context_key' => $contextKey,
+                'fallback_key' => '',
+                'context_key' => 'general.standard',
             ];
         }
     }
@@ -3735,6 +3732,75 @@ switch ($action) {
             ]);
 
             jsonExit(['ok' => true, 'record_id' => $recordId, 'decision' => $decision]);
+        }
+
+    case 'saveContextEntryParameters': {
+            requireLegalMaint();
+            $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $topicKey = trim((string)($params['topic_key'] ?? ''));
+            $contextKey = normalizeContextKey((string)($params['context_key'] ?? 'general.standard'));
+            $contextEntryParams = $params['context_entry_parameters'] ?? null;
+
+            if ($layer === 'system') requireSystemLegalMaint();
+            if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
+            if (!preg_match('/^[a-z0-9_\-]+\/[a-z0-9_\-]+$/', $topicKey)) {
+                jsonExit(['error' => 'Invalid topic_key format. Expected category/subtopic.'], 400);
+            }
+            if (!is_array($contextEntryParams)) {
+                jsonExit(['error' => 'context_entry_parameters must be an object.'], 400);
+            }
+
+            $editable = filterUserEditableContextEntryParams($contextEntryParams);
+            if (!saveContextEntryCatalogTopicOverride($topicKey, $editable)) {
+                jsonExit(['error' => 'Failed to save context entry parameters.'], 500);
+            }
+
+            [$category] = explode('/', $topicKey, 2);
+            $resolved = resolveContextEntryParameters($topicKey, $category);
+
+            appendAuditLog('saveContextEntryParameters', [
+                'jurisdiction' => $jKey,
+                'layer' => $layer,
+                'topic_key' => $topicKey,
+                'context_key' => $contextKey,
+            ]);
+
+            jsonExit([
+                'ok' => true,
+                'topic_key' => $topicKey,
+                'context_key' => $contextKey,
+                'context_entry_parameters' => $resolved,
+            ]);
+        }
+
+    case 'getContextEntryParameters': {
+            requireLegalMaint();
+            $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            $topicKey = trim((string)($params['topic_key'] ?? ''));
+            $contextKey = normalizeContextKey((string)($params['context_key'] ?? 'general.standard'));
+
+            if ($layer === 'system') requireSystemLegalMaint();
+            if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
+            if (!preg_match('/^[a-z0-9_\-]+\/[a-z0-9_\-]+$/', $topicKey)) {
+                jsonExit(['error' => 'Invalid topic_key format. Expected category/subtopic.'], 400);
+            }
+
+            [$category] = explode('/', $topicKey, 2);
+            $resolved = resolveContextEntryParameters($topicKey, $category);
+            $catalog = loadContextEntryCatalog();
+            $topicOverrides = is_array($catalog['topic_overrides'] ?? null) ? $catalog['topic_overrides'] : [];
+            $explicitOverride = is_array($topicOverrides[$topicKey] ?? null) ? $topicOverrides[$topicKey] : [];
+
+            jsonExit([
+                'ok' => true,
+                'topic_key' => $topicKey,
+                'context_key' => $contextKey,
+                'context_entry_parameters' => $resolved,
+                'topic_override' => $explicitOverride,
+                'has_topic_override_values' => !empty($explicitOverride),
+            ]);
         }
 
     case 'applyAcceptedDecisions': {

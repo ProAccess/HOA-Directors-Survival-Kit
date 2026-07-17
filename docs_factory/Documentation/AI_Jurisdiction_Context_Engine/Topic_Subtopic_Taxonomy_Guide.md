@@ -20,6 +20,17 @@ The current list reflects a curated governance/legal coverage model for HOA boar
 
 In implementation terms, the list is policy-defined (manifest-driven), then used operationally by the engine and AI workflows.
 
+## Origin Notes
+The taxonomy does not appear to have been copied from a single external topic list. The evidence in this repository points to a maintainer-authored seed manifest that established the core HOA coverage buckets, followed by later expansion when additional governance areas were needed.
+
+In particular:
+- The initial manifest commit already contained the main top-level categories for fiduciary, open_meeting, election, enforcement, reserve, disclosure, corp_structure, and arc.
+- A later manifest update added assessments and rules.
+- The Directors Handbook content was used as a practical source of coverage gaps and legal discussion areas, but the handbook itself consumes the manifest taxonomy rather than defining it.
+- AI prompt packs and verification workflows use the existing manifest taxonomy as input for source research and content synthesis; they do not create the canonical topic list.
+
+For maintainer context, "maintainer" in this subsystem refers to the person who can edit the system-base legal package layer. In this repository, that role is effectively the sole developer/author operating the system.
+
 ## Source Of Truth And Runtime Use
 ### 1. Manifest Is Canonical
 `manifest.json` is loaded by backend maintenance and runtime inventory builders. Topic keys in this file define what the system considers valid coverage units.

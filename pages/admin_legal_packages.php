@@ -631,8 +631,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             font-weight: 600;
         }
 
+        .nav-tabs {
+            border-bottom-color: #495057;
+        }
+
         .nav-tabs .nav-link {
             font-size: 0.95em;
+            border-color: #999;
+        }
+
+        .nav-tabs .nav-link.active,
+        .nav-tabs .nav-item.show .nav-link {
+            border-color: #495057 #495057 #fff;
+            border-width: 2px;
         }
 
         /* Left-align text on tabbed pages by default */
@@ -1068,15 +1079,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         <!-- TAB NAV -->
         <ul class="nav nav-tabs" id="lpTabs" role="tablist">
             <li class="nav-item">
-                <a class="nav-link active" data-toggle="tab" href="#tab-review" role="tab"
-                    title="See which jurisdictions are current, due soon, or overdue, then record author or attorney review decisions.">
-                    <i class="fa fa-calendar-check"></i> Sources &amp; Review
+                <a class="nav-link active" data-toggle="tab" href="#tab-edit-content" role="tab"
+                    title="Open legal topic content by jurisdiction tier and edit or create Context Entry content directly.">
+                    <i class="fa fa-edit"></i> Topics
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" data-toggle="tab" href="#tab-sources" role="tab"
-                    title="Maintain jurisdiction source lists, run source verification, and review suggested legal content updates.">
-                    <i class="fa fa-link"></i> Sources
+                <a class="nav-link" data-toggle="tab" href="#tab-review" role="tab"
+                    title="See which jurisdictions are current, due soon, or overdue, then record author or attorney review decisions. Maintain jurisdiction source lists, run source verification, and review suggested legal content updates.">
+                    <i class="fa fa-calendar-check"></i> Sources
                 </a>
             </li>
             <?php if ($show_coverage_matrix_tab): ?>
@@ -1087,12 +1098,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     </a>
                 </li>
             <?php endif; ?>
-            <li class="nav-item">
-                <a class="nav-link" data-toggle="tab" href="#tab-edit-content" role="tab"
-                    title="Open legal topic content by jurisdiction tier and edit or create Context Entry content directly.">
-                    <i class="fa fa-edit"></i> Edit by Topic
-                </a>
-            </li>
             <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#tab-deps" role="tab"
                     title="Trace where legal topics are referenced in documents and templates before changing source content that may affect downstream files.">
@@ -1121,12 +1126,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     </button>
                 </div>
             </li>
+            <!-- Hidden tab link for old Sources accordion (accessed via jurisdiction click) -->
+            <a class="nav-link" data-toggle="tab" href="#tab-sources" role="tab" style="display:none"></a>
         </ul>
 
         <div class="tab-content py-3">
 
             <!-- ====== REVIEW STATUS TAB ====== -->
-            <div class="tab-pane fade show active" id="tab-review" role="tabpanel">
+            <div class="tab-pane fade" id="tab-review" role="tabpanel">
                 <p class="text-muted">
                     Review-due dates per jurisdiction. <strong>Stamp Author Reviewed</strong> stamps the
                     top-level <code>last_verified</code> and bumps the package version. Use
@@ -1213,7 +1220,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             </div>
 
             <!-- ====== EDIT CONTENT TAB ====== -->
-            <div class="tab-pane fade" id="tab-edit-content" role="tabpanel">
+            <div class="tab-pane fade show active" id="tab-edit-content" role="tabpanel">
                 <div class="d-flex flex-wrap align-items-end mb-3" style="gap:12px">
                     <div style="min-width:130px;max-width:180px;flex:1">
                         <label for="ecJurisdiction" class="mb-1"><strong>Specific jurisdiction:</strong></label>
@@ -1232,7 +1239,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 </div>
 
                 <div class="d-flex flex-wrap align-items-stretch mb-3" style="gap:12px">
-                    <div class="border rounded p-2" style="background:#f8f9fb; min-width:240px; flex:1">
+                    <div class="border rounded p-2" style="background:#f8f9fb; min-width:200px; flex:1">
                         <div><strong>Display:</strong></div>
                         <label class="mb-0 d-flex align-items-center" for="ecDisplayAllEntries" style="gap:8px;cursor:pointer">
                             <input type="radio" name="ecDisplayMode" id="ecDisplayAllEntries" value="all" checked>
@@ -1250,7 +1257,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         </div>
                     </div>
 
-                    <div class="border rounded p-2" style="background:#f8f9fb; min-width:220px; flex:1">
+                    <div class="border rounded p-2" style="background:#f8f9fb; width:200px; flex-shrink:0">
                         <div><strong>Sort:</strong></div>
                         <label class="mb-0 d-flex align-items-center" for="ecSortByTopic" style="gap:8px;cursor:pointer">
                             <input type="radio" name="ecSortMode" id="ecSortByTopic" value="topic" checked>
@@ -1262,7 +1269,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         </label>
                     </div>
 
-                    <div class="border rounded p-2" style="background:#f8f9fb; min-width:240px; flex:1">
+                    <div class="border rounded p-2" style="background:#f8f9fb; flex:1">
                         <div><strong>Display Jurisdiction Levels:</strong></div>
                         <div class="text-muted" style="font-weight:600;">Legend:</div>
                         <label class="mb-0" for="ecLevelSpecific">
@@ -1314,59 +1321,61 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <span class="lp-legend-item"><span class="lp-cell empty"></span><span>none</span></span>
                 </div>
 
-                <div id="ecGridWrap" class="lp-loading">Select a jurisdiction to load content.</div>
+                <div id="ecGridWrap" class="lp-loading" style="margin-left:-999px; margin-right:-999px; padding-left:999px; padding-right:999px;">Select a jurisdiction to load content.</div>
             </div>
 
             <!-- ====== SOURCES TAB ====== -->
             <div class="tab-pane fade" id="tab-sources" role="tabpanel">
-                <div class="border rounded p-2 mb-3" style="background:#f0f8ff">
-                    <div class="d-flex flex-wrap align-items-start justify-content-between mb-2" style="gap:12px">
-                        <div style="flex:1">
-                            <strong><i class="fa fa-cogs"></i> Rollout Artifacts Management</strong>
-                            <small class="text-muted d-block mt-1">Rebuild planning queue and batch manifests when taxonomy or jurisdiction scope changes. Start here after adding new topics or jurisdictions.</small>
+                <div id="sourcesManagementSections" style="display:block">
+                    <div class="border rounded p-2 mb-3" style="background:#f0f8ff">
+                        <div class="d-flex flex-wrap align-items-start justify-content-between mb-2" style="gap:12px">
+                            <div style="flex:1">
+                                <strong><i class="fa fa-cogs"></i> Rollout Artifacts Management</strong>
+                                <small class="text-muted d-block mt-1">Rebuild planning queue and batch manifests when taxonomy or jurisdiction scope changes. Start here after adding new topics or jurisdictions.</small>
+                            </div>
                         </div>
+                        <div id="rolloutStatusWrap" class="d-flex flex-wrap align-items-end" style="gap:12px; margin-bottom:12px">
+                            <div>
+                                <label for="rolloutBatchProfile" class="mb-1"><strong>Batch Size Profile:</strong></label>
+                                <select id="rolloutBatchProfile" class="form-control form-control-sm" style="width:200px">
+                                    <option value="75">Compact (75 rows/batch) — easier review</option>
+                                    <option value="150" selected>Standard (150 rows/batch) — balanced</option>
+                                    <option value="250">Large (250 rows/batch) — faster throughput</option>
+                                </select>
+                                <small class="text-muted d-block mt-1">Choose a profile or leave custom:</small>
+                                <input type="number" id="rolloutBatchCustom" class="form-control form-control-sm mt-1" placeholder="Custom size (25–5000)" min="25" max="5000" style="width:160px">
+                            </div>
+                            <div>
+                                <button class="btn btn-sm btn-outline-primary" id="btnRegenerateRollout" title="Regenerate jurisdiction_research_scope.csv, ai_research_queue.csv, and ai_research_batch_manifest.csv from current manifest and jurisdictions. Requires system permission.">
+                                    <i class="fa fa-refresh"></i> Regenerate Rollout
+                                </button>
+                            </div>
+                            <div>
+                                <button class="btn btn-sm btn-outline-info" id="btnBuildSourceBatches" title="Create US source-research batch files from the main ai_research_queue.csv for iterative source research execution.">
+                                    <i class="fa fa-cubes"></i> Build Source Batches
+                                </button>
+                            </div>
+                        </div>
+                        <div id="rolloutResultWrap" class="text-muted" style="font-size:0.85em; display:none"></div>
                     </div>
-                    <div id="rolloutStatusWrap" class="d-flex flex-wrap align-items-end" style="gap:12px; margin-bottom:12px">
-                        <div>
-                            <label for="rolloutBatchProfile" class="mb-1"><strong>Batch Size Profile:</strong></label>
-                            <select id="rolloutBatchProfile" class="form-control form-control-sm" style="width:200px">
-                                <option value="75">Compact (75 rows/batch) — easier review</option>
-                                <option value="150" selected>Standard (150 rows/batch) — balanced</option>
-                                <option value="250">Large (250 rows/batch) — faster throughput</option>
-                            </select>
-                            <small class="text-muted d-block mt-1">Choose a profile or leave custom:</small>
-                            <input type="number" id="rolloutBatchCustom" class="form-control form-control-sm mt-1" placeholder="Custom size (25–5000)" min="25" max="5000" style="width:160px">
-                        </div>
-                        <div>
-                            <button class="btn btn-sm btn-outline-primary" id="btnRegenerateRollout" title="Regenerate jurisdiction_research_scope.csv, ai_research_queue.csv, and ai_research_batch_manifest.csv from current manifest and jurisdictions. Requires system permission.">
-                                <i class="fa fa-refresh"></i> Regenerate Rollout
-                            </button>
-                        </div>
-                        <div>
-                            <button class="btn btn-sm btn-outline-info" id="btnBuildSourceBatches" title="Create US source-research batch files from the main ai_research_queue.csv for iterative source research execution.">
-                                <i class="fa fa-cubes"></i> Build Source Batches
-                            </button>
-                        </div>
-                    </div>
-                    <div id="rolloutResultWrap" class="text-muted" style="font-size:0.85em; display:none"></div>
-                </div>
 
-                <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
-                    <div class="d-flex flex-wrap align-items-center justify-content-between" style="gap:8px">
-                        <div>
-                            <strong>AI Phase 0 Status</strong>
-                            <small class="text-muted ml-2">Provider/model/config + connection test</small>
+                    <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between" style="gap:8px">
+                            <div>
+                                <strong>AI Phase 0 Status</strong>
+                                <small class="text-muted ml-2">Provider/model/config + connection test</small>
+                            </div>
+                            <div class="d-flex" style="gap:6px">
+                                <button class="btn btn-sm btn-outline-secondary" id="btnAIRefreshStatus">
+                                    <i class="fa fa-sync"></i> Refresh Status
+                                </button>
+                                <button class="btn btn-sm btn-outline-primary" id="btnAITestConnection">
+                                    <i class="fa fa-plug"></i> Test Connection
+                                </button>
+                            </div>
                         </div>
-                        <div class="d-flex" style="gap:6px">
-                            <button class="btn btn-sm btn-outline-secondary" id="btnAIRefreshStatus">
-                                <i class="fa fa-sync"></i> Refresh Status
-                            </button>
-                            <button class="btn btn-sm btn-outline-primary" id="btnAITestConnection">
-                                <i class="fa fa-plug"></i> Test Connection
-                            </button>
-                        </div>
+                        <div id="aiPhase0StatusWrap" class="text-muted mt-2" style="font-size:0.9em">Not loaded.</div>
                     </div>
-                    <div id="aiPhase0StatusWrap" class="text-muted mt-2" style="font-size:0.9em">Not loaded.</div>
                 </div>
 
                 <div class="d-flex flex-wrap align-items-end mb-3" style="gap:14px">
@@ -1845,53 +1854,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <label><strong>Review Notes</strong> <small class="text-muted">(optional)</small></label>
                         <textarea id="crDecisionNotes" class="form-control" rows="3" placeholder="Reason for acceptance, edits, rejection, or pending review…"></textarea>
                     </div>
-                    <div class="border rounded p-2 mt-3" style="background:#f8f9fb">
-                        <div class="mb-2"><strong>Context Entry Parameters</strong> <small class="text-muted">(editable)</small></div>
-                        <div class="form-row">
-                            <div class="form-group col-md-12">
-                                <label><strong>Entry Purpose</strong></label>
-                                <textarea id="crParamPurpose" class="form-control" rows="2"></textarea>
-                            </div>
-                            <div class="form-group col-md-3">
-                                <label><strong>Placement Mode</strong></label>
-                                <select id="crParamPlacement" class="form-control">
-                                    <option value="inline">inline</option>
-                                    <option value="standalone">standalone</option>
-                                    <option value="flexible">flexible</option>
-                                </select>
-                            </div>
-                            <div class="form-group col-md-3">
-                                <label><strong>Length Min (words)</strong></label>
-                                <input id="crParamMinWords" type="number" min="0" class="form-control">
-                            </div>
-                            <div class="form-group col-md-3">
-                                <label><strong>Length Max (words)</strong></label>
-                                <input id="crParamMaxWords" type="number" min="0" class="form-control">
-                            </div>
-                            <div class="form-group col-md-3">
-                                <label><strong>Structure Hint</strong></label>
-                                <select id="crParamStructure" class="form-control">
-                                    <option value="single_sentence">single_sentence</option>
-                                    <option value="single_paragraph">single_paragraph</option>
-                                    <option value="multi_paragraph">multi_paragraph</option>
-                                    <option value="list">list</option>
-                                    <option value="mixed">mixed</option>
-                                </select>
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label><strong>Must Include</strong> <small class="text-muted">(one per line)</small></label>
-                                <textarea id="crParamMustInclude" class="form-control" rows="3"></textarea>
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label><strong>Must Avoid</strong> <small class="text-muted">(one per line)</small></label>
-                                <textarea id="crParamMustAvoid" class="form-control" rows="3"></textarea>
-                            </div>
-                            <div class="form-group col-md-12">
-                                <label><strong>Variable Focus</strong> <small class="text-muted">(one per line \u2014 profile fields the AI should treat as most relevant to this entry)</small></label>
-                                <textarea id="crParamVariableFocus" class="form-control" rows="3"></textarea>
-                            </div>
-                        </div>
-                    </div>
                 </div>
                 <div class="modal-footer d-flex justify-content-between flex-wrap" style="gap:8px">
                     <div class="text-muted" style="font-size:0.85em">Accepted text may match the recommendation or include operator edits.</div>
@@ -1901,6 +1863,79 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <button class="btn btn-outline-danger" id="btnCRReject">Reject</button>
                         <button class="btn btn-outline-success" id="btnCRAccept">Accept</button>
                         <button class="btn btn-success" id="btnCRAcceptEdits">Accept With Edits</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ OPTIONAL GENERATED LANGUAGE PARAMETERS MODAL ============ -->
+    <div class="modal fade" id="contextEntryParamsModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Optional parameters for generated language</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="cepJurisdiction">
+                    <input type="hidden" id="cepLayer">
+                    <input type="hidden" id="cepTopicKey">
+                    <input type="hidden" id="cepContextKey">
+
+                    <p class="mb-2"><strong>Topic:</strong> <span id="cepTopicDisplay"></span></p>
+                    <p class="mb-3 text-muted" style="font-size:0.9em">These optional settings influence future generated recommendations for this topic/subtopic. They do not regenerate the current recommendation automatically.</p>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-12">
+                            <label><strong>Entry Purpose</strong></label>
+                            <textarea id="cepParamPurpose" class="form-control" rows="2"></textarea>
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label><strong>Placement Mode</strong></label>
+                            <select id="cepParamPlacement" class="form-control">
+                                <option value="inline">inline</option>
+                                <option value="standalone">standalone</option>
+                                <option value="flexible">flexible</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label><strong>Length Min (words)</strong></label>
+                            <input id="cepParamMinWords" type="number" min="0" class="form-control">
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label><strong>Length Max (words)</strong></label>
+                            <input id="cepParamMaxWords" type="number" min="0" class="form-control">
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label><strong>Structure Hint</strong></label>
+                            <select id="cepParamStructure" class="form-control">
+                                <option value="single_sentence">single_sentence</option>
+                                <option value="single_paragraph">single_paragraph</option>
+                                <option value="multi_paragraph">multi_paragraph</option>
+                                <option value="list">list</option>
+                                <option value="mixed">mixed</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label><strong>Must Include</strong> <small class="text-muted">(one per line)</small></label>
+                            <textarea id="cepParamMustInclude" class="form-control" rows="3"></textarea>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label><strong>Must Avoid</strong> <small class="text-muted">(one per line)</small></label>
+                            <textarea id="cepParamMustAvoid" class="form-control" rows="3"></textarea>
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label><strong>Variable Focus</strong> <small class="text-muted">(one per line \u2014 profile fields the AI should treat as most relevant to this entry)</small></label>
+                            <textarea id="cepParamVariableFocus" class="form-control" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer d-flex justify-content-between flex-wrap" style="gap:8px">
+                    <div class="text-muted" style="font-size:0.85em">Parameters are saved per topic/subtopic override for future generation runs.</div>
+                    <div class="d-flex flex-wrap" style="gap:6px">
+                        <button class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                        <button class="btn btn-primary" id="btnSaveContextEntryParams">Save Parameters</button>
                     </div>
                 </div>
             </div>
@@ -1921,6 +1956,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         let _activeReferencePreview = null;
         let _activeDependencyLinkKey = '';
         let _previewJurisdiction = '';
+        let _activeContextEntryParamsEditor = null;
         const _previewLevelExistsCache = new Map();
         const PREVIEW_LEVEL_EXISTS_TTL_MS = 5000;
         let _pendingPreviewReturnAfterSourceReview = null;
@@ -2443,7 +2479,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const primaryLine = (countryLabel && regionLabel) ? (countryLabel + ' — ' + regionLabel) : String(r.jurisdiction_label || r.jurisdiction || '');
                 const isNationBoundary = r.jurisdiction !== 'global/default' && /\/default$/.test(String(r.jurisdiction || ''));
                 h += '<tr class="' + (isNationBoundary ? 'nation-boundary' : '') + '" title="' + escapeHtml(rowTooltip(r)) + '">' +
-                    '<td><strong>' + escapeHtml(primaryLine) + '</strong><br>' +
+                    '<td style="cursor:pointer" onclick="openJurisdictionInSources(\'' + r.jurisdiction + '\')">' +
+                    '<strong style="color:#007bff">' + escapeHtml(primaryLine) + '</strong><br>' +
                     '<small class="text-muted">' + escapeHtml(r.jurisdiction) + '</small></td>' +
                     '<td>' + escapeHtml(r.layer) + (rowAuthorUid ? (' <small class="text-muted">uid ' + rowAuthorUid + '</small>') : '') + '</td>' +
                     '<td>' + escapeHtml(r.version) + '</td>' +
@@ -2463,10 +2500,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     'onclick="openAttorneyReview(\'' + r.jurisdiction + '\',\'' + r.layer +
                     '\',\'' + escapeHtml(r.jurisdiction_label).replace(/'/g, "\\'") + '\')">' +
                     '<i class="fa fa-gavel"></i> Stamp Attorney Reviewed</button>' +
-                    '<button class="btn btn-sm btn-outline-info ml-1" ' +
-                    'title="Jump to this jurisdiction in the Sources tab so you can review citations, run verification, and inspect suggested updates." ' +
-                    'onclick="openJurisdictionInSources(\'' + r.jurisdiction + '\')">' +
-                    '<i class="fa fa-link"></i> Manage in Sources</button>' +
                     '</td></tr>';
             }
             h += '</tbody></table>';
@@ -2474,16 +2507,33 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             applyControlTooltips(document.getElementById('tab-review'));
         }
 
-        function openJurisdictionInSources(jKey) {
-            const sourcesTabLink = document.querySelector('#lpTabs a[href="#tab-sources"]');
-            if (sourcesTabLink) {
-                $(sourcesTabLink).tab('show');
+        function showSourcesDetailPane() {
+            const reviewPane = document.getElementById('tab-review');
+            const sourcesPane = document.getElementById('tab-sources');
+            if (reviewPane) {
+                reviewPane.classList.remove('show', 'active');
             }
+            if (sourcesPane) {
+                sourcesPane.classList.add('show', 'active');
+            }
+
+            // Keep the visible "Sources" tab highlighted while showing source details.
+            const reviewTabLink = document.querySelector('#lpTabs a[data-toggle="tab"][href="#tab-review"]');
+            if (reviewTabLink) {
+                document.querySelectorAll('#lpTabs a[data-toggle="tab"]').forEach(link => {
+                    link.classList.remove('active');
+                    link.setAttribute('aria-selected', 'false');
+                });
+                reviewTabLink.classList.add('active');
+                reviewTabLink.setAttribute('aria-selected', 'true');
+            }
+        }
+
+        function openJurisdictionInSources(jKey) {
+            showSourcesDetailPane();
             setTimeout(() => {
                 document.getElementById('sourcesFilter').value = jKey;
                 renderSourcesAccordion();
-                _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
-                _srcAccordionState[jKey].open = true;
                 _loadJurisdictionSources(jKey);
                 const acc = document.getElementById(_safeId(jKey));
                 if (acc) acc.scrollIntoView({
@@ -3420,8 +3470,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function renderSourcesAccordion() {
             const wrap = document.getElementById('sourcesWrap');
             const filter = (document.getElementById('sourcesFilter').value || '').trim().toLowerCase();
+            const mgmtSections = document.getElementById('sourcesManagementSections');
+
+            // Hide management sections when a jurisdiction filter is applied
+            if (mgmtSections) {
+                mgmtSections.style.display = filter ? 'none' : 'block';
+            }
+
             const visible = filter ?
-                _allJurisdictions.filter(j => j.toLowerCase().includes(filter)) :
+                _allJurisdictions.filter(j => {
+                    const jLower = j.toLowerCase();
+                    // Exact match or prefix match (e.g., "us/" to get all US jurisdictions)
+                    return jLower === filter || jLower.startsWith(filter + '/');
+                }) :
                 _allJurisdictions.slice();
 
             if (visible.length === 0) {
@@ -3432,18 +3493,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             let h = '';
             for (const j of visible) {
                 const safeId = 'lp-acc-' + j.replace(/[^a-z0-9]/gi, '-');
-                const isOpen = !!(_srcAccordionState[j] && _srcAccordionState[j].open);
                 const isRunningAll = _isCheckRunningAll(j);
-                const isNationBoundary = j !== 'global/default' && /\/default$/.test(String(j || ''));
-                h += '<div class="lp-accordion-item' + (isOpen ? ' open' : '') + (isNationBoundary ? ' nation-boundary' : '') +
-                    '" id="' + safeId + '" data-jurisdiction="' + escapeHtml(j) + '">' +
-                    '<div class="lp-accordion-head" onclick="_toggleJurisdiction(\'' + j + '\')">' +
-                    '<div>' +
-                    '<i class="fa fa-caret-right caret"></i>' +
-                    '<span class="juris-label">' + escapeHtml(j) + '</span>' +
-                    '<span class="juris-meta" id="' + safeId + '-meta"></span>' +
-                    '</div>' +
-                    '<div onclick="event.stopPropagation()">' +
+                h += '<div id="' + safeId + '" data-jurisdiction="' + escapeHtml(j) + '" style="margin-bottom:16px">' +
+                    '<div style="margin-bottom:8px">' +
                     '<span id="verify-all-status-head-' + safeId + '" style="font-size:0.82em;min-width:260px;text-align:right;display:inline-block;margin-right:6px">' +
                     (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Starting…</span>' : '') +
                     '</span>' +
@@ -3453,19 +3505,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     'onclick="_runJurisdictionCheck(\'' + j + '\')">' +
                     (isRunningAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Sources') + '</button>' +
                     '</div>' +
-                    '</div>' +
-                    '<div class="lp-accordion-body" id="' + safeId + '-body">' +
-                    (isOpen ? '<div class="lp-loading">Loading…</div>' : '') +
+                    '<div id="' + safeId + '-body">' +
+                    '<div class="lp-loading">Loading…</div>' +
                     '</div></div>';
             }
             wrap.innerHTML = h;
             applyControlTooltips(document.getElementById('tab-sources'));
 
-            // Re-load any that were open before re-render
+            // Load sources for all visible jurisdictions
             for (const j of visible) {
-                if (_srcAccordionState[j] && _srcAccordionState[j].open) {
-                    _loadJurisdictionSources(j);
-                }
+                _loadJurisdictionSources(j);
             }
         }
 
@@ -3650,8 +3699,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '</div>' +
                     '</div>' +
                     '<div id="' + formId + '-view">' +
-                    '<div class="d-flex justify-content-between align-items-start">' +
-                    '<div style="flex:1">' +
+                    '<div class="d-flex justify-content-between align-items-start" style="gap:12px;flex-wrap:wrap;align-items:flex-start">' +
+                    '<div style="flex:1;min-width:300px">' +
                     '';
                 if (s.url) {
                     const urlParts = String(s.url || '')
@@ -3670,7 +3719,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 if (s.notes) h += ' &middot; ' + escapeHtml(s.notes);
                 if (sourceTopicKeys.length) h += ' &middot; Expected topics: ' + sourceTopicKeys.map(t => '<code>' + escapeHtml(t) + '</code>').join(', ');
                 h += verificationStateBadge + provenanceBadge + '</div></div>' +
-                    '<div class="ml-2 d-flex align-items-center flex-wrap" style="gap:6px">' +
+                    '<div class="d-flex align-items-center flex-wrap" style="gap:6px;width:100%;justify-content:flex-end">' +
                     '<span id="verify-source-status-' + safeId + '-' + i + '" style="font-size:0.82em;min-width:260px;text-align:right">' +
                     (thisSourceRunning ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Starting…</span>' : '') +
                     '</span>' +
@@ -4333,9 +4382,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const stageLabel = isEvidence ? ' · stage: evidence' : ' · stage: synthesis';
                     const canonicalSourceCount = Number(r._canonical_source_count || 0);
                     const sourceMeta = (displayMode === 'canonical' && canonicalSourceCount > 1) ? (' · representing ' + canonicalSourceCount + ' sources') : '';
+                    const topicLabel = '<strong>' + escapeHtml(topic) + '</strong>';
                     h += '<tr data-record-id="' + escapeHtml(recordId) + '">' +
                         '<td><input type="checkbox" class="check-row-cb" data-record-id="' + escapeHtml(recordId) + '" /></td>' +
-                        '<td><div><strong>' + escapeHtml(topic) + '</strong></div>' +
+                        '<td><div>' + topicLabel + '</div>' +
                         '<div class="text-muted" style="font-size:0.85em">' + escapeHtml(sourceLabel + contextLabel + stageLabel + sourceMeta) + '</div></td>' +
                         '<td>' + changeBadge + '</td>' +
                         '<td>' + decisionDisplay + '</td>' +
@@ -4569,16 +4619,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return String(text || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
         }
 
-        function _setCheckReviewParamsInForm(params) {
+        function _setContextEntryParamsInForm(params) {
             const p = params || {};
-            document.getElementById('crParamPurpose').value = String(p.entry_purpose || '');
-            document.getElementById('crParamPlacement').value = String(p.placement_mode || 'flexible');
-            document.getElementById('crParamMinWords').value = String(p.target_length_words_min || '');
-            document.getElementById('crParamMaxWords').value = String(p.target_length_words_max || '');
-            document.getElementById('crParamStructure').value = String(p.structure_hint || 'single_paragraph');
-            document.getElementById('crParamMustInclude').value = Array.isArray(p.must_include) ? p.must_include.join('\n') : String(p.must_include || '');
-            document.getElementById('crParamMustAvoid').value = Array.isArray(p.must_avoid) ? p.must_avoid.join('\n') : String(p.must_avoid || '');
-            document.getElementById('crParamVariableFocus').value = Array.isArray(p.variable_focus) ? p.variable_focus.join('\n') : String(p.variable_focus || '');
+            document.getElementById('cepParamPurpose').value = String(p.entry_purpose || '');
+            document.getElementById('cepParamPlacement').value = String(p.placement_mode || 'flexible');
+            document.getElementById('cepParamMinWords').value = String(p.target_length_words_min || '');
+            document.getElementById('cepParamMaxWords').value = String(p.target_length_words_max || '');
+            document.getElementById('cepParamStructure').value = String(p.structure_hint || 'single_paragraph');
+            document.getElementById('cepParamMustInclude').value = Array.isArray(p.must_include) ? p.must_include.join('\n') : String(p.must_include || '');
+            document.getElementById('cepParamMustAvoid').value = Array.isArray(p.must_avoid) ? p.must_avoid.join('\n') : String(p.must_avoid || '');
+            document.getElementById('cepParamVariableFocus').value = Array.isArray(p.variable_focus) ? p.variable_focus.join('\n') : String(p.variable_focus || '');
         }
 
         // Note: allow_conditionals, conditional_max_per_entry, and
@@ -4587,17 +4637,80 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // collected here; the server resolves them from the catalog baseline
         // (context_entry_catalog.json) and preserves them regardless of what
         // this form submits.
-        function _getCheckReviewParamsFromForm() {
+        function _getContextEntryParamsFromForm() {
             return {
-                entry_purpose: document.getElementById('crParamPurpose').value.trim(),
-                placement_mode: document.getElementById('crParamPlacement').value,
-                target_length_words_min: Number(document.getElementById('crParamMinWords').value || 0),
-                target_length_words_max: Number(document.getElementById('crParamMaxWords').value || 0),
-                structure_hint: document.getElementById('crParamStructure').value,
-                must_include: _splitLinesToList(document.getElementById('crParamMustInclude').value),
-                must_avoid: _splitLinesToList(document.getElementById('crParamMustAvoid').value),
-                variable_focus: _splitLinesToList(document.getElementById('crParamVariableFocus').value),
+                entry_purpose: document.getElementById('cepParamPurpose').value.trim(),
+                placement_mode: document.getElementById('cepParamPlacement').value,
+                target_length_words_min: Number(document.getElementById('cepParamMinWords').value || 0),
+                target_length_words_max: Number(document.getElementById('cepParamMaxWords').value || 0),
+                structure_hint: document.getElementById('cepParamStructure').value,
+                must_include: _splitLinesToList(document.getElementById('cepParamMustInclude').value),
+                must_avoid: _splitLinesToList(document.getElementById('cepParamMustAvoid').value),
+                variable_focus: _splitLinesToList(document.getElementById('cepParamVariableFocus').value),
             };
+        }
+
+        function _openContextEntryParamsDialog(jKey, topicKey, contextKey, params) {
+            const layer = document.getElementById('sourcesLayer').value;
+            _activeContextEntryParamsEditor = {
+                jurisdiction: jKey,
+                layer,
+                topicKey,
+                contextKey: _normalizeContextKey(contextKey || 'general.standard'),
+            };
+
+            document.getElementById('cepJurisdiction').value = jKey;
+            document.getElementById('cepLayer').value = layer;
+            document.getElementById('cepTopicKey').value = String(topicKey || '');
+            document.getElementById('cepContextKey').value = _activeContextEntryParamsEditor.contextKey;
+            document.getElementById('cepTopicDisplay').textContent = String(topicKey || '(unknown topic)') +
+                (_activeContextEntryParamsEditor.contextKey ? ('  [context: ' + _activeContextEntryParamsEditor.contextKey + ']') : '');
+            _setContextEntryParamsInForm(params || {});
+            $('#contextEntryParamsModal').modal('show');
+        }
+
+        async function _saveContextEntryParamsFromDialog() {
+            if (!_activeContextEntryParamsEditor) return;
+            const jKey = String(document.getElementById('cepJurisdiction').value || '').trim();
+            const layer = String(document.getElementById('cepLayer').value || document.getElementById('sourcesLayer').value || 'system').trim();
+            const topicKey = String(document.getElementById('cepTopicKey').value || '').trim();
+            const contextKey = _normalizeContextKey(String(document.getElementById('cepContextKey').value || 'general.standard'));
+            if (!jKey || !topicKey) {
+                alert('Missing jurisdiction or topic key.');
+                return;
+            }
+
+            const contextEntryParams = _getContextEntryParamsFromForm();
+            try {
+                const result = await call('saveContextEntryParameters', {
+                    jurisdiction: jKey,
+                    layer,
+                    topic_key: topicKey,
+                    context_key: contextKey,
+                    context_entry_parameters: contextEntryParams,
+                });
+
+                const updated = result.context_entry_parameters || contextEntryParams;
+                const state = _srcAccordionState[jKey] || {};
+                const targetContext = _normalizeContextKey(contextKey);
+                const updateRecords = (records) => {
+                    if (!Array.isArray(records)) return;
+                    records.forEach(r => {
+                        const rk = String((r?.entity?.topic_key || '')).trim();
+                        const rc = _normalizeContextKey(String(r?.context_key || 'general.standard'));
+                        if (rk === topicKey && rc === targetContext) {
+                            r.context_entry_parameters = updated;
+                        }
+                    });
+                };
+                updateRecords(state.checkRun && state.checkRun.records);
+                updateRecords(state.checkPanelRecords);
+
+                $('#contextEntryParamsModal').modal('hide');
+                ecLoadContentGrid(_ecState.jurisdiction || jKey);
+            } catch (e) {
+                alert(_friendlyActionError('save_context_entry_params', e.message));
+            }
         }
 
         function _openCheckReview(jKey, recordId) {
@@ -4627,9 +4740,35 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const recordContextKey = _normalizeContextKey(record.context_key || 'auto.infer');
             _renderModalContextKeyDatalist(recordContextKey);
             document.getElementById('crContextKey').value = recordContextKey;
-            _setCheckReviewParamsInForm(record.context_entry_parameters || {});
             _setCheckReviewActionState(record);
             $('#checkReviewModal').modal('show');
+        }
+
+        async function _openContextEntryParamsForTopic(topicKey, subKey) {
+            const topic = String(topicKey || '').trim();
+            if (!topic) return;
+            const layer = _ecCurrentLayer();
+            const jKey = String(_ecState.jurisdiction || _previewJurisdiction || '').trim();
+            const contextKey = 'general.standard';
+
+            try {
+                const result = await call('getContextEntryParameters', {
+                    jurisdiction: jKey,
+                    layer,
+                    topic_key: topic,
+                    context_key: contextKey,
+                });
+                const explicitOverride = (result && typeof result === 'object' && result.topic_override && typeof result.topic_override === 'object')
+                    ? result.topic_override
+                    : {};
+                _openContextEntryParamsDialog(jKey, topic, contextKey, explicitOverride);
+                const display = document.getElementById('cepTopicDisplay');
+                if (display && subKey) {
+                    display.textContent = topic + ' · ' + subKey;
+                }
+            } catch (e) {
+                alert(_friendlyActionError('load_context_entry_params', e.message));
+            }
         }
 
         async function _saveCheckReview(decision) {
@@ -4640,7 +4779,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const acceptedText = document.getElementById('crAcceptedText').value;
             const decisionNotes = document.getElementById('crDecisionNotes').value;
             const contextKey = _normalizeContextKey(document.getElementById('crContextKey').value);
-            const contextEntryParams = _getCheckReviewParamsFromForm();
 
             if ((decision === 'accepted' || decision === 'accepted_with_edits') && !acceptedText.trim()) {
                 alert('Accepted text is required for accepted decisions.');
@@ -4656,7 +4794,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     accepted_text: acceptedText,
                     decision_notes: decisionNotes,
                     context_key: contextKey,
-                    context_entry_parameters: contextEntryParams,
                 });
                 $('#checkReviewModal').modal('hide');
                 await _loadCheckResults(jKey, true);
@@ -5331,6 +5468,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         document.getElementById('btnCRAcceptEdits').addEventListener('click', () => _saveCheckReview('accepted_with_edits'));
         document.getElementById('btnCRReject').addEventListener('click', () => _saveCheckReview('rejected'));
         document.getElementById('btnCRDefer').addEventListener('click', () => _saveCheckReview('deferred'));
+        document.getElementById('btnSaveContextEntryParams').addEventListener('click', _saveContextEntryParamsFromDialog);
 
         $('#checkReviewModal').on('hidden.bs.modal', function() {
             const rtn = _pendingPreviewReturnAfterSourceReview;
@@ -5347,6 +5485,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     rtn.base_jurisdiction || ''
                 );
             }, 80);
+        });
+
+        $('#contextEntryParamsModal').on('hidden.bs.modal', function() {
+            _activeContextEntryParamsEditor = null;
         });
 
         // -- CACHE -----------------------------------------------------------------
@@ -6010,10 +6152,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return false;
             }
 
-            const sourcesTabLink = document.querySelector('#lpTabs a[href="#tab-sources"]');
-            if (sourcesTabLink) {
-                $(sourcesTabLink).tab('show');
-            }
+            showSourcesDetailPane();
 
             const layerSel = document.getElementById('sourcesLayer');
             if (layerSel) {
@@ -7239,6 +7378,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             else if (target === '#tab-deps') loadDependencyIndex();
         });
 
+        // Initialize Topics tab since it's active on page load
+        // (moved after _ecState declaration below)
+
         // =====================================================================
         // EDIT CONTENT TAB — mode controls + grid (Steps 1+; see SKILL plan)
         // =====================================================================
@@ -7260,6 +7402,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             returnToPreviewOnCancel: null,
             suppressReturnOnClose: false,
         };
+
+        // Initialize Topics tab now that _ecState is declared
+        ecInitTab();
 
         function ecUpdateModeBadge() {
             const authorLevel = document.getElementById('ecEditAuthorLevel').checked;
@@ -8193,37 +8338,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 description,
                 example,
             });
-            const insertParamGuide = 'Parameters: (1) topic/subtopic = required Context Entry key, (2) context_key = context profile used for resolution, (3) fallback_topic_key = optional backup key used only when you want to override the normal fallback chain.';
-            const contextProfiles = (typeof _contextKeyProfilesNormalized === 'function') ? _contextKeyProfilesNormalized() : [];
-            const genericContextProfiles = contextProfiles.filter(profile => {
-                const key = String(profile && profile.key ? profile.key : '').trim();
-                return key === 'auto.infer' || key === 'general.standard';
-            });
-            const scopedContextProfiles = contextProfiles.filter(profile => {
-                const key = String(profile && profile.key ? profile.key : '').trim();
-                return key !== 'auto.infer' && key !== 'general.standard';
-            });
-
-            const contextInsertOptions = genericContextProfiles.map(profile => {
-                const key = String(profile && profile.key ? profile.key : 'general.standard').replace(/"/g, '\\"');
-                const label = String(profile && profile.label ? profile.label : key);
-                const desc = String(profile && profile.description ? profile.description : '');
-                return fn(
-                    '{insert("' + tk + '", "' + key + '")}',
-                    'Recommended default profile: "' + label + '". ' + insertParamGuide + ' The third parameter is omitted here because no explicit fallback override is being set.' + (desc ? ' ' + desc : ''),
-                    '{insert("' + tk + '", "' + key + '")}'
-                );
-            });
-            const scopedContextOptions = scopedContextProfiles.map(profile => {
-                const key = String(profile && profile.key ? profile.key : '').replace(/"/g, '\\"');
-                const label = String(profile && profile.label ? profile.label : key);
-                const desc = String(profile && profile.description ? profile.description : '');
-                return fn(
-                    '{insert("' + tk + '", "' + key + '")}',
-                    'Topic-scoped profile: "' + label + '". ' + insertParamGuide + ' Use this only when the topic/subtopic actually belongs to this domain. If unsure, prefer "auto.infer" or "general.standard".' + (desc ? ' ' + desc : ''),
-                    '{insert("' + tk + '", "' + key + '")}'
-                );
-            });
             return [{
                     label: 'Text',
                     options: [
@@ -8276,17 +8390,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 {
                     label: 'Includes',
                     options: [
-                        fn('{insert("' + tk + '", "context_key", "fallback_topic_key")}', 'Insert a Context Entry resolved by topic/subtopic plus context profile. ' + insertParamGuide + ' Recommended workflow: (1) confirm the topic key, (2) start with "auto.infer" or "general.standard", (3) supply the third fallback_topic_key only when you need a custom backup topic.', 'Example: {insert("' + tk + '", "context_key", "fallback_topic_key")}'),
-                        ...contextInsertOptions,
+                        fn('{insert("' + tk + '")}', 'Insert a Context Entry resolved by topic/subtopic. Single parameter only.', 'Example: {insert("' + tk + '")}'),
                         fn('{include("path/to/file.md")}', 'Include file contents by relative path.', 'Example: {include("shared/disclaimer.md")}'),
                         fn('{includeOnce("path/to/file.md")}', 'Include once; silently skip duplicates/missing.', 'Example: {includeOnce("shared/definitions.md")}'),
                         fn('{require("path/to/file.md")}', 'Include file; treat missing file as error.', 'Example: {require("shared/required_clause.md")}'),
                         fn('{requireOnce("path/to/file.md")}', 'Require file once; missing file is error.', 'Example: {requireOnce("shared/required_clause.md")}'),
                     ],
-                },
-                {
-                    label: 'Context Key Guidance (Topic-Scoped)',
-                    options: scopedContextOptions,
                 },
             ];
         }
@@ -8366,8 +8475,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (value.startsWith('{insert(')) {
                 html += '<div style="margin-top:6px"><strong>Parameter meanings:</strong></div>';
                 html += '<div class="text-muted">1) <code>topic/subtopic</code> = the Context Entry key to resolve.</div>';
-                html += '<div class="text-muted">2) <code>context_key</code> = context profile (start with <code>auto.infer</code> or <code>general.standard</code>).</div>';
-                html += '<div class="text-muted">3) <code>fallback_topic_key</code> = optional backup topic; omit it unless you need a custom fallback.</div>';
             }
             if (example) html += '<div style="margin-top:4px"><span class="text-muted">Example:</span> <code>' + _ecEscapeHtml(example) + '</code></div>';
             helpEl.innerHTML = html;
@@ -8559,9 +8666,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const depDocs = dep ? (dep.docs_count || 0) : 0;
                 const depRefs = dep ? (dep.ref_count || 0) : 0;
                 const depTransformer = dep ? ((dep.snippet_refs || 0) + (dep.section_refs || 0)) : 0;
+                const subtopicClick = ' onclick="_openContextEntryParamsForTopic(\'' + escapeHtml(row.topic_key).replace(/'/g, "\\'") + '\',\'' + escapeHtml(row.sub_key || '').replace(/'/g, "\\'") + '\')"';
 
                 h += '<tr>' +
-                    '<td class="topic-cell" title="' + escapeHtml(row.description || '') + '"><code>' + escapeHtml(row.sub_key || '') + '</code></td>' +
+                    '<td class="topic-cell" title="' + escapeHtml(row.description || 'Click the subtopic to edit optional generated-language parameters.') + '"><code style="color:#007bff;cursor:pointer"' + subtopicClick + '>' + escapeHtml(row.sub_key || '') + '</code></td>' +
                     '<td class="ec-metric-col">' + escapeHtml(String(depDocs)) + '</td>' +
                     '<td class="ec-metric-col">' + escapeHtml(String(depRefs)) + '</td>' +
                     '<td class="ec-metric-col">' + escapeHtml(String(depTransformer)) + '</td>' +

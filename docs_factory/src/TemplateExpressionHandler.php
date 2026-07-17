@@ -42,7 +42,6 @@ class TemplateExpressionHandler
     private $currentTemplateDir = '';
     private $includedFiles = []; // Track files included with includeOnce/requireOnce
     private ?LegalPackageResolver $legalResolver = null; // Jurisdiction legal content resolver
-    private array $autoInferCacheStats = ['hits' => 0, 'misses' => 0];
 
     public function __construct()
     {
@@ -607,15 +606,15 @@ class TemplateExpressionHandler
         // insert — canonical legal package function.
         $this->expressionLanguage->register(
             'insert',
-            function ($topicKey, $contextKey = '""', $fallbackKey = '""') {
-                return sprintf('insert(%s, %s, %s)', $topicKey, $contextKey, $fallbackKey);
+            function ($topicKey) {
+                return sprintf('insert(%s)', $topicKey);
             },
-            function ($arguments, $topicKey, $contextKey = '', $fallbackKey = '') {
+            function ($arguments, $topicKey) {
                 if ($this->legalResolver === null) return '';
                 $country   = (string)($this->availableVariables['country']    ?? '');
                 $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
                 $jKey = $this->legalResolver::jurisdictionKeyFromProfile($country, $stateAbbr);
-                return $this->legalResolver->content((string)$topicKey, $jKey, 'insert', (string)$fallbackKey, (string)$contextKey);
+                return $this->legalResolver->content((string)$topicKey, $jKey, 'insert');
             }
         );
         $this->availableFunctions[] = 'insert';
@@ -679,106 +678,6 @@ class TemplateExpressionHandler
     public function setLegalPackageResolver(LegalPackageResolver $resolver): void
     {
         $this->legalResolver = $resolver;
-    }
-
-    private function legalPackagesBasePathForCache(): string
-    {
-        return dirname(__DIR__) . '/gendocs/legal_packages';
-    }
-
-    private function lineNumberFromPosition(string $content, int $position): int
-    {
-        if ($position <= 0) return 1;
-        return substr_count(substr($content, 0, $position), "\n") + 1;
-    }
-
-    private function lineTextFromPosition(string $content, int $position): string
-    {
-        $start = strrpos(substr($content, 0, max(0, $position)), "\n");
-        $start = ($start === false) ? 0 : $start + 1;
-        $end = strpos($content, "\n", $position);
-        if ($end === false) {
-            $end = strlen($content);
-        }
-        return (string)substr($content, $start, $end - $start);
-    }
-
-    private function templatePathForOccurrence(): string
-    {
-        $fromVariables = trim((string)($this->availableVariables['__templatePath'] ?? ''));
-        if ($fromVariables !== '') {
-            return $fromVariables;
-        }
-        if ($this->currentTemplateDir !== '') {
-            return rtrim($this->currentTemplateDir, '/') . '/__unknown_template__.md';
-        }
-        return 'runtime:unknown-template';
-    }
-
-    private function resolveAutoInferInsertExpression(string $expressionText, int $position, string $fullContent): ?string
-    {
-        if ($this->legalResolver === null) return null;
-
-        $expr = trim($expressionText);
-        if (!preg_match('/^insert\(\s*"([^"]+)"(?:\s*,\s*"([^"]*)")?(?:\s*,\s*"([^"]*)")?\s*\)$/', $expr, $m)) {
-            return null;
-        }
-
-        $topicKey = (string)($m[1] ?? '');
-        $contextKey = AutoInferOccurrenceCache::normalizeContextKey((string)($m[2] ?? 'general.standard'));
-        $fallbackKey = (string)($m[3] ?? '');
-        if ($topicKey === '' || $contextKey !== 'auto.infer') {
-            return null;
-        }
-
-        $country = (string)($this->availableVariables['country'] ?? '');
-        $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
-        $jKey = $this->legalResolver::jurisdictionKeyFromProfile($country, $stateAbbr);
-
-        $lineNumber = $this->lineNumberFromPosition($fullContent, $position);
-        $lineText = $this->lineTextFromPosition($fullContent, $position);
-        $templatePath = $this->templatePathForOccurrence();
-        $occurrenceKey = AutoInferOccurrenceCache::buildOccurrenceKey($templatePath, $lineNumber, $topicKey, 'auto.infer', $jKey, $jKey);
-        $resolvedMeta = $this->legalResolver->contentWithMeta($topicKey, $jKey, 'insert', $fallbackKey, 'auto.infer');
-        $currentVersion = (string)($resolvedMeta['version'] ?? $this->legalResolver->version($topicKey, $jKey));
-        $currentSourceHash = (string)($resolvedMeta['source_hash'] ?? '');
-
-        $cached = AutoInferOccurrenceCache::load($this->legalPackagesBasePathForCache(), $occurrenceKey);
-        $cacheUsable = AutoInferOccurrenceCache::isUsable($cached, [
-            'topic_key' => $topicKey,
-            'jurisdiction' => $jKey,
-            'line_hash' => hash('sha256', $lineText),
-            'template_path' => $templatePath,
-            'context_key' => 'auto.infer',
-            'version' => $currentVersion,
-            'source_hash' => $currentSourceHash,
-        ]);
-        if ($cacheUsable) {
-            $this->autoInferCacheStats['hits']++;
-            return (string)($cached['resolved_content'] ?? '');
-        }
-        $this->autoInferCacheStats['misses']++;
-
-        $resolved = (string)($resolvedMeta['content'] ?? '');
-        AutoInferOccurrenceCache::save($this->legalPackagesBasePathForCache(), $occurrenceKey, [
-            'occurrence_key' => $occurrenceKey,
-            'template_path' => $templatePath,
-            'line' => $lineNumber,
-            'line_hash' => hash('sha256', $lineText),
-            'topic_key' => $topicKey,
-            'context_key' => 'auto.infer',
-            'jurisdiction' => $jKey,
-            'resolved_content' => $resolved,
-            'resolved_content_hash' => hash('sha256', $resolved),
-            'version' => $currentVersion,
-            'source_hash' => $currentSourceHash,
-            'resolved_path' => (string)($resolvedMeta['resolved_path'] ?? ''),
-            'generated_at' => date('c'),
-            'generator' => 'template-handler-runtime',
-            'cache_schema' => 'occ-v1',
-        ]);
-
-        return $resolved;
     }
 
     /**
@@ -888,7 +787,6 @@ class TemplateExpressionHandler
     public function processTemplate(string $content, array $variables = []): array
     {
         $this->availableVariables = $variables;
-        $this->autoInferCacheStats = ['hits' => 0, 'misses' => 0];
         $errors = [];
         $processedContent = $content;
 
@@ -903,12 +801,6 @@ class TemplateExpressionHandler
             foreach ($matchesReversed as $index => [$fullMatch, $expression]) {
                 [$fullText, $position] = $fullMatch;
                 [$expressionText, $exprPosition] = $expression;
-
-                $autoInferResolved = $this->resolveAutoInferInsertExpression($expressionText, (int)$position, $content);
-                if ($autoInferResolved !== null) {
-                    $processedContent = substr_replace($processedContent, $autoInferResolved, $position, strlen($fullText));
-                    continue;
-                }
 
                 // Use $this->availableVariables which includes let() created variables
                 error_log("🔍 EVALUATE: About to evaluate expression: " . $expressionText);
@@ -979,8 +871,7 @@ class TemplateExpressionHandler
             'evaluatedText' => $evaluatedText,
             'errors' => $errors,
             'errorCount' => count($errors),
-            'hasErrors' => count($errors) > 0,
-            'occurrenceCacheStats' => $this->autoInferCacheStats
+            'hasErrors' => count($errors) > 0
         ];
     }
 

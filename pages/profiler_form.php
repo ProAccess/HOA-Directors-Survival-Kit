@@ -7271,7 +7271,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             return rawError; // Fallback to original message
         }
 
-        function updateOccurrenceCacheBadge(stats, options = {}) {
+        function updateOccurrenceCacheBadge(stats) {
             const badgeId = 'occurrenceCacheBadge';
             let badge = document.getElementById(badgeId);
 
@@ -7301,12 +7301,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 document.body.appendChild(badge);
             }
 
-            const autoInferCount = Number(options.autoInferInsertCount || 0);
-            if (autoInferCount === 0) {
-                badge.textContent = 'Occurrence cache: N/A (no auto.infer inserts)';
-            } else {
-                badge.textContent = `Occurrence cache: ${Number(stats.hits || 0)} hit(s), ${Number(stats.misses || 0)} miss(es)`;
-            }
+            badge.textContent = `Occurrence cache: ${Number(stats.hits || 0)} hit(s), ${Number(stats.misses || 0)} miss(es)`;
             badge.style.display = 'block';
         }
 
@@ -7666,11 +7661,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     window._legalCacheEvalStats = { hits: 0, misses: 0 };
                 }
                 // Synchronous wrapper — returns '' on any failure (graceful)
-                function _resolveLegal(type, topicKey, arg1 = '', arg2 = '', arg3 = '') {
+                function _resolveLegal(type, topicKey, arg1 = '', arg2 = '') {
                     const stateAbbr = (window.fields && window.fields.state_abbr)
                         ? String(window.fields.state_abbr.value ?? window.fields.state_abbr)
                         : '';
-                    const cacheKey = type + ':' + topicKey + ':' + arg1 + ':' + arg2 + ':' + arg3 + ':' + stateAbbr;
+                    const cacheKey = type + ':' + topicKey + ':' + arg1 + ':' + arg2 + ':' + stateAbbr;
                     if (_legalCache[cacheKey] !== undefined) {
                         window._legalCacheEvalStats.hits += 1;
                         return _legalCache[cacheKey];
@@ -7679,18 +7674,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                     // Synchronous XHR to the already-wired Symfony processor.
                     // Sends a minimal single-expression template such as:
-                    // {insert("topic/key", "auto.infer")}
+                    // {insert("topic/key")}
                     try {
                         const xhr = new XMLHttpRequest();
                         xhr.open('POST', '<?php echo $url_symfony_processor; ?>', false); // false = synchronous
                         xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
                         let expr = type + '("' + topicKey.replace(/"/g, '\\"') + '"';
-                        if (type === 'insert') {
-                            expr += ', "' + String(arg1 || 'general.standard').replace(/"/g, '\\"') + '"';
-                            if (arg2) {
-                                expr += ', "' + String(arg2).replace(/"/g, '\\"') + '"';
-                            }
-                        } else if (arg1) {
+                        if (arg1) {
                             expr += ', "' + String(arg1).replace(/"/g, '\\"') + '"';
                             if (arg2) {
                                 expr += ', "' + String(arg2).replace(/"/g, '\\"') + '"';
@@ -7714,8 +7704,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     return '';
                 }
 
-                function insert(topicKey, contextKey = '', fallbackKey = '') {
-                    return _resolveLegal('insert', topicKey, contextKey, fallbackKey);
+                function insert(topicKey) {
+                    return _resolveLegal('insert', topicKey);
                 }
 
                 function legalExists(topicKey, contextKey = '') {
@@ -9310,10 +9300,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 hits: 0,
                 misses: 0
             });
-            const autoInferInsertCount = window.evalExpressionsArray.filter(expr => {
-                const text = String(expr?.innerExpression || '').toLowerCase();
-                return /^\s*insert\s*\(/.test(text) && text.includes('"auto.infer"');
-            }).length;
             Logger.debug(`🧮 Occurrence cache stats: ${occurrenceStats.hits} hit(s), ${occurrenceStats.misses} miss(es)`);
             console.log(`========================================\n\n`);
 
@@ -9478,10 +9464,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         hits: 0,
                         misses: 0
                     };
-                    window.templateDebugger.autoInferInsertCount = Number(result.autoInferInsertCount || 0);
-                    updateOccurrenceCacheBadge(window.templateDebugger.occurrenceCacheStats, {
-                        autoInferInsertCount: window.templateDebugger.autoInferInsertCount
-                    });
+                    updateOccurrenceCacheBadge(window.templateDebugger.occurrenceCacheStats);
                     Logger.debug(`✅ Updated templateDebugger.originalContent with evaluated text (${result.evaluatedText.length} chars, let() expressions removed)`);
                 }
 
@@ -9979,17 +9962,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 hits: Number(occurrenceStats.hits || 0) + Number(fallbackStats.hits || 0),
                 misses: Number(occurrenceStats.misses || 0) + Number(fallbackStats.misses || 0)
             };
-            const autoInferInsertCount = window.evalExpressionsArray.filter(expr => {
-                const text = String(expr?.innerExpression || '').toLowerCase();
-                return /^\s*insert\s*\(/.test(text) && text.includes('"auto.infer"');
-            }).length;
-
             // Return both the fix queue and the evaluated text (with let() expressions removed)
             return {
                 fixQueue: fixQueue,
                 evaluatedText: markedText, // 🔑 Now includes error markers for scrolling
-                occurrenceCacheStats: combinedOccurrenceStats,
-                autoInferInsertCount: autoInferInsertCount
+                occurrenceCacheStats: combinedOccurrenceStats
             };
         }
 
@@ -11338,7 +11315,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             ['{includeOnce("filename")}', 'Includes the contents of a file only once per evaluation. If already included, skips silently. Silent if file not found. Useful for shared value definitions. E.g., includeOnce("shared_values.md")'],
             ['{require("filename")}', 'Includes the contents of a file at this location. Always includes even if duplicate. Shows ERROR if file not found. E.g., require("required_section.md")'],
             ['{requireOnce("filename")}', 'Includes the contents of a file only once per evaluation. If already included, skips silently. Shows ERROR if file not found. Best for critical dependencies. E.g., requireOnce("essential_values.md")'],
-            ['{insert("topic/subtopic", "context_key", "fallback_topic_key")}', 'Inserts a legal Context Entry resolved by topic/subtopic and context profile. Parameter #1 is required topic key. Parameter #2 is optional context profile (recommended: "auto.infer" or "general.standard"). Parameter #3 is optional fallback topic key, usually omitted. E.g., {insert("disclosure/annual_disclosure", "auto.infer")}.'],
+            ['{insert("topic/subtopic")}', 'Inserts a legal Context Entry resolved by topic/subtopic. Single parameter only. E.g., {insert("disclosure/annual_disclosure")}.'],
             ['{let("variable_name", value)}', 'Creates a runtime variable for use in subsequent expressions. Returns empty string (no inline output). E.g., {let("total_dues_income", num_homes * dues_monthly * 12)} creates variable for use as {total_dues_income}.'],
             ['{requireFieldLength(fieldname, minimum_length, "error message")}', 'Validation function that returns an error message if the field value is shorter than the minimum length. Returns empty string if valid. Used in errCheck field. Pass the field value directly (no quotes). E.g., {requireFieldLength(city, 2, "Please enter the city name.")}'],
             ['{requireFieldMin(fieldname, minimum_value, "error message")}', 'Validation function that returns an error message if the numeric field value is below the minimum. Returns empty string if valid. Used in errCheck field. Pass the field value directly (no quotes). E.g., {requireFieldMin(num_directors, 3, "A minimum of 3 directors is required.")}'],
