@@ -1313,6 +1313,25 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                 <div id="ecSummary" class="d-flex flex-wrap mb-2" style="gap:10px"></div>
 
+                <div class="border rounded p-2 mb-3" id="ecLangSynthesisSection" style="background:#fff7ec">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between" style="gap:12px">
+                        <div>
+                            <strong><i class="fa fa-magic"></i> Language Synthesis</strong>
+                            <small class="text-muted d-block mt-1">Generate AI-drafted Context Entry text for this jurisdiction's topics using currently configured sources, then review and approve results below. Checking source relevance (Sources tab) is a separate, no-AI step and does not need to run again first.</small>
+                        </div>
+                        <div class="d-flex" style="gap:6px">
+                            <button class="btn btn-sm btn-outline-info" id="ecBtnGenerateLanguage" title="Run AI synthesis for this jurisdiction's topics using currently configured sources. This does not re-check source relevance." onclick="_ecRunSynthesisForCurrentJurisdiction()">
+                                <i class="fa fa-magic"></i> Generate Jurisdiction-aligned Language
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary" id="ecBtnToggleLanguageReview" title="Show or hide the review panel with recommended text, decisions, and apply controls for this jurisdiction." onclick="_ecToggleLanguageReview()">
+                                <i class="fa fa-list"></i> View Language Review
+                            </button>
+                        </div>
+                    </div>
+                    <div id="ecLangStatus" style="font-size:0.85em;margin-top:6px"></div>
+                    <div id="ecLangCheckPanelHostWrap" style="margin-top:8px"></div>
+                </div>
+
                 <div class="text-muted lp-legend mb-2">
                     <span style="font-weight:600; color:#495057; margin-right:4px;">Legend:</span>
                     <span class="lp-legend-item"><span class="lp-cell level-local"></span><span>local jurisdiction</span></span>
@@ -1610,7 +1629,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             </div>
                             <div class="form-group col-4 mb-2">
                                 <label>Min words</label>
-                                <input type="number" min="0" id="newTopicMinWords" class="form-control" placeholder="110">
+                                <input type="number" min="0" id="newTopicMinWords" class="form-control" placeholder="100">
                             </div>
                             <div class="form-group col-4 mb-2">
                                 <label>Max words</label>
@@ -1638,7 +1657,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         </div>
                         <div class="form-group mb-0 mt-2">
                             <label>Variable focus <small class="text-muted">(one per line)</small></label>
-                            <textarea id="newTopicVariableFocus" class="form-control" rows="2" placeholder="e.g., association_name&#10;state_statute_reference&#10;notice_deadline_days"></textarea>
+                            <textarea id="newTopicVariableFocus" class="form-control" rows="4" placeholder="Fields particularly relevant to this topic (one per line) that should be considered and/or included when synthesizing the text, e.g., &#10;state&#10;assn_name&#10;num_directors"></textarea>
                         </div>
                     </div>
                     <div class="form-group mb-0 mt-2">
@@ -3092,7 +3111,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (mode === 'source') {
                 return _showVerificationWarningDialog({
                     title: 'Verify Source',
-                    message: 'This may take a few minutes. AI will look through the source and draft any needed changes.',
+                    message: 'This checks how this source relates to each topic (fast, no AI, no generated text). Use "Generate Jurisdiction-aligned Language" afterward to synthesize Context Entry text with AI.',
                     showCheckbox: true,
                     checkboxLabel: "Don't show in the future.",
                     suppressKey: 'lp_verify_source_warning_suppress',
@@ -3101,7 +3120,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             return _showVerificationWarningDialog({
                 title: 'Verify All Sources',
-                message: 'This may take a while. AI will look through each source and draft any needed changes.',
+                message: 'This checks how each source relates to every topic (fast, no AI, no generated text). Use "Generate Jurisdiction-aligned Language" afterward to synthesize Context Entry text with AI.',
                 showCheckbox: false,
             });
         }
@@ -3180,11 +3199,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 ('Starting verification of ' + sourceLabel + '\u2026');
         }
 
-        function _runningNarrativeForTicker(mode, phase, elapsed, progress, sourceLabel) {
+        function _runningNarrativeForTicker(mode, phase, elapsed, progress, sourceLabel, opLabel = null) {
             const lines = [];
-            const lead = mode === 'all' ?
+            const lead = opLabel || (mode === 'all' ?
                 'Verifying all sources' :
-                ('Verifying ' + sourceLabel);
+                ('Verifying ' + sourceLabel));
             lines.push('<strong>' + escapeHtml(lead) + '</strong>');
             lines.push(escapeHtml(phase) + ' · ' + _formatElapsed(elapsed) + ' elapsed');
 
@@ -3241,11 +3260,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
-        function _setCheckStatusTicker(jKey, running, mode = 'all', sourceIndex = null) {
+        function _setCheckStatusTicker(jKey, running, mode = 'all', sourceIndex = null, opts = null) {
             const safeId = _safeId(jKey);
-            const status = document.getElementById('verify-status-' + safeId);
-            const allHeadStatus = document.getElementById('verify-all-status-head-' + safeId);
-            const allPaneStatus = document.getElementById('verify-all-status-pane-' + safeId);
+            const ids = (opts && opts.ids) ? opts.ids : {
+                status: 'verify-status-' + safeId,
+                allHead: 'verify-all-status-head-' + safeId,
+                allPane: 'verify-all-status-pane-' + safeId,
+            };
+            const opLabel = (opts && opts.opLabel) ? opts.opLabel : null;
+            const status = document.getElementById(ids.status);
+            const allHeadStatus = ids.allHead ? document.getElementById(ids.allHead) : null;
+            const allPaneStatus = ids.allPane ? document.getElementById(ids.allPane) : null;
             const key = String(jKey || '');
 
             if (_checkProgressIntervals[key]) {
@@ -3293,7 +3318,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     phase,
                     elapsed,
                     progress,
-                    sourceLabel
+                    sourceLabel,
+                    opLabel
                 );
 
                 // Status text should read like a live progress report, not just a spinner.
@@ -3374,38 +3400,71 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             );
         }
 
-        function _setCheckRunning(jKey, running, mode = 'all', sourceIndex = null) {
+        function _setCheckRunning(jKey, running, mode = 'all', sourceIndex = null, opts = null) {
             _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
             _srcAccordionState[jKey].checkRunning = !!running;
             _srcAccordionState[jKey].checkRunMode = running ? mode : '';
             _srcAccordionState[jKey].checkRunSourceIndex = running ? sourceIndex : null;
 
             const safeId = _safeId(jKey);
-            const headBtn = document.getElementById('verify-all-head-' + safeId);
-            const paneBtn = document.getElementById('verify-all-' + safeId);
-            const status = document.getElementById('verify-status-' + safeId);
-            const srcBtns = document.querySelectorAll('[data-verify-source-j="' + safeId + '"]');
 
-            const runAll = !!running && mode === 'all';
-            const runSource = !!running && mode === 'source';
+            if (!(opts && opts.skipVerifyButtons)) {
+                const headBtn = document.getElementById('verify-all-head-' + safeId);
+                const paneBtn = document.getElementById('verify-all-' + safeId);
+                const srcBtns = document.querySelectorAll('[data-verify-source-j="' + safeId + '"]');
 
-            const allLabel = runAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Sources';
-            if (headBtn) {
-                headBtn.disabled = runAll;
-                headBtn.innerHTML = allLabel;
+                const runAll = !!running && mode === 'all';
+                const runSource = !!running && mode === 'source';
+
+                const allLabel = runAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Sources';
+                if (headBtn) {
+                    headBtn.disabled = runAll;
+                    headBtn.innerHTML = allLabel;
+                }
+                if (paneBtn) {
+                    paneBtn.disabled = runAll;
+                    paneBtn.innerHTML = allLabel;
+                }
+                srcBtns.forEach(btn => {
+                    const btnIndex = parseInt(btn.getAttribute('data-verify-source-i'), 10);
+                    const thisSourceRunning = runSource && btnIndex === sourceIndex;
+                    const disable = runAll || thisSourceRunning;
+                    btn.disabled = disable;
+                    btn.innerHTML = thisSourceRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify Source';
+                });
             }
-            if (paneBtn) {
-                paneBtn.disabled = runAll;
-                paneBtn.innerHTML = allLabel;
-            }
-            srcBtns.forEach(btn => {
-                const btnIndex = parseInt(btn.getAttribute('data-verify-source-i'), 10);
-                const thisSourceRunning = runSource && btnIndex === sourceIndex;
-                const disable = runAll || thisSourceRunning;
-                btn.disabled = disable;
-                btn.innerHTML = thisSourceRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify Source';
+
+            _setCheckStatusTicker(jKey, !!running, mode, sourceIndex, opts ? {
+                ids: opts.tickerIds || null,
+                opLabel: opts.tickerOpLabel || null,
+            } : null);
+        }
+
+        function _setSynthesisRunning(jKey, running) {
+            // Language synthesis is a distinct operation from source relevance
+            // checking (Verify Source / Verify All Sources). It must not disable
+            // or relabel the Sources tab's Verify buttons, and it renders its own
+            // status in the Topics tab rather than the Sources tab's ticker
+            // elements.
+            _setCheckRunning(jKey, running, 'all', null, {
+                skipVerifyButtons: true,
+                tickerIds: {
+                    status: 'ecLangStatus',
+                    allHead: null,
+                    allPane: null,
+                },
+                tickerOpLabel: 'Generating jurisdiction-aligned language',
             });
-            _setCheckStatusTicker(jKey, !!running, mode, sourceIndex);
+
+            if (String((_ecState && _ecState.jurisdiction) || '') === String(jKey || '')) {
+                const btn = document.getElementById('ecBtnGenerateLanguage');
+                if (btn) {
+                    btn.disabled = !!running;
+                    btn.innerHTML = running ?
+                        '<i class="fa fa-spinner fa-spin verify-spinner"></i> Generating…' :
+                        '<i class="fa fa-magic"></i> Generate Jurisdiction-aligned Language';
+                }
+            }
         }
 
         function _cancelCheckRun(jKey) {
@@ -3518,7 +3577,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '</span>' +
                     '<button class="btn btn-sm btn-outline-info" ' +
                     'id="verify-all-head-' + safeId + '" ' + (isRunningAll ? 'disabled ' : '') +
-                    'title="Run a jurisdiction-wide verification pass for every source under this level. Use this when you want to inspect all source citations at once rather than checking one source manually." ' +
+                    'title="Run a fast, no-AI relevance check for every source under this level, matching each source to the topics it likely applies to. This does not generate any Context Entry text; use \'Generate Jurisdiction-aligned Language\' in the Topics tab afterward to synthesize text with AI." ' +
                     'onclick="_runJurisdictionCheck(\'' + j + '\')">' +
                     (isRunningAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Sources') + '</button>' +
                     '</div>' +
@@ -3628,12 +3687,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const canVerifyAll = sources.length > 0;
             const resumableHint = hasResumableRun ? '<span class="badge badge-info ml-2">Resume available</span>' : '';
             const verifyAllTitle = canVerifyAll ?
-                'Run a jurisdiction-wide verification pass for every source under this level. Use this when you want to inspect all source citations at once rather than checking one source manually.' :
+                'Run a fast, no-AI relevance check for every source under this level, matching each source to the topics it likely applies to. This does not generate any Context Entry text; use "Generate Jurisdiction-aligned Language" afterward to synthesize text with AI.' :
                 'No sources are configured for this jurisdiction in the selected level. Add a source first.';
 
             h += '<div class="border rounded p-2 mb-2" style="background:#f8f9fb">' +
                 '<div style="font-size:0.9em">' +
-                '<strong>Verification:</strong> ' +
+                '<strong>Relevance check:</strong> ' +
                 (checkedAt ? ('last run ' + fmtDate(checkedAt)) : 'no run yet') +
                 (runStatus ? (' &middot; status: ' + escapeHtml(runStatus)) : '') +
                 (matchedCategory ? (' &middot; matched category: ' + escapeHtml(matchedCategory)) : '') +
@@ -3643,15 +3702,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<div class="d-flex align-items-center" style="gap:6px;margin-top:8px">' +
                 '<button class="btn btn-sm btn-outline-info" title="' + escapeHtml(verifyAllTitle) + '" id="verify-all-' + safeId + '" ' + ((isRunningAll || !canVerifyAll) ? 'disabled ' : '') + 'onclick="_runJurisdictionCheck(\'' + jKey + '\')">' +
                 (isRunningAll ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify All Sources') + '</button>' +
-                '<button class="btn btn-sm btn-outline-secondary" title="Show the current review results panel for this jurisdiction, including pending, accepted, rejected, and auto-applicable records." onclick="_toggleCheckPanel(\'' + jKey + '\')">' +
-                '<i class="fa fa-list"></i> View Verification Results</button>' +
                 '<span id="verify-all-status-pane-' + safeId + '" style="font-size:0.82em;margin-left:12px;text-align:left">' +
                 (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Starting…</span>' : '') +
                 '</span>' +
-                '</div></div>' +
-                '<div id="verify-status-' + safeId + '" style="font-size:0.85em;margin-top:4px">' + (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Verification in progress…</span>' : '') + '</div>' +
-                '<div id="check-panel-host-' + safeId + '" style="margin-top:8px"></div>' +
-                '</div>';
+                '</div>' +
+                '<div class="text-muted" style="font-size:0.82em;margin-top:4px">Reviewing and approving AI-generated language now happens in the <strong>Topics</strong> tab. Use "Generate Jurisdiction-aligned Language" there once relevant sources are identified here.</div>' +
+                '</div>' +
+                '<div id="verify-status-' + safeId + '" style="font-size:0.85em;margin-top:4px">' + (isRunningAll ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Verification in progress…</span>' : '') + '</div>';
 
             h += '<div class="d-flex align-items-center mb-2" style="gap:8px">' +
                 '<h5 class="mb-0">Sources (' + sources.length + ')</h5>' +
@@ -3740,7 +3797,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<span id="verify-source-status-' + safeId + '-' + i + '" style="font-size:0.82em;min-width:260px;text-align:right">' +
                     (thisSourceRunning ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> Starting…</span>' : '') +
                     '</span>' +
-                    '<button class="btn btn-sm btn-outline-info" data-verify-source-j="' + safeId + '" data-verify-source-i="' + i + '" ' + (disableSourceButton ? 'disabled ' : '') + 'title="Run AI verification for only this source. It checks authority, compares current insert text, and generates suggested updates if needed." ' +
+                    '<button class="btn btn-sm btn-outline-info" data-verify-source-j="' + safeId + '" data-verify-source-i="' + i + '" ' + (disableSourceButton ? 'disabled ' : '') + 'title="Run a fast, no-AI relevance check for only this source, matching it to the topics it likely applies to. This does not generate any Context Entry text; use \'Generate Jurisdiction-aligned Language\' afterward to synthesize text with AI." ' +
                     'onclick="_runSourceCheck(\'' + jKey + '\',' + i + ')">' +
                     (thisSourceRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : '<i class="fa fa-robot"></i> Verify Source') + '</button>' +
                     '<button class="btn btn-sm btn-outline-success" ' + (sessionVerified ? 'disabled ' : '') + 'title="' + verifySourceTitle + '" ' +
@@ -4269,8 +4326,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<div><strong>Auto-applicable (conf ≥ 0.7, delta ≤ 2000 chars):</strong> <span id="stat-auto-' + safeId + '">Loading…</span></div>' +
                 '</div>' +
                 '<div style="margin-top:6px;border-top:1px solid #ddd;padding-top:6px">' +
-                ' <button class="btn btn-sm btn-outline-info" title="Run synthesis-only pass using currently consulted sources, without creating new evidence rows." onclick="_runSynthesisPass(\'' + jKey + '\')"><i class="fa fa-magic"></i> Generate Jurisdiction-aligned Language</button>' +
-                '<button class="btn btn-sm btn-primary ml-2" id="btn-apply-' + safeId + '" title="Write accepted text back to canonical Context Entry files, bump the package version, and mark applied records in this check run." onclick="_applyAcceptedDecisions(\'' + jKey + '\')">' +
+                '<button class="btn btn-sm btn-primary" id="btn-apply-' + safeId + '" title="Write accepted text back to canonical Context Entry files, bump the package version, and mark applied records in this check run." onclick="_applyAcceptedDecisions(\'' + jKey + '\')">' +
                 '<i class="fa fa-check-double"></i> Activate Approved Language</button>' +
                 '<span id="synthesis-status-' + safeId + '" style="font-size:0.82em;margin-left:12px;text-align:left"></span>' +
                 '</div>' +
@@ -4586,7 +4642,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (preview.skipped_count > 0) {
                 msg += '\n' + preview.skipped_count + ' record(s) will be skipped (already current or missing text).';
             }
-            msg += '\n\nThis will overwrite the source files on disk and bump the version in rules.json.';
+            msg += '\n\nThis will overwrite the canonical Context Entry files on disk and bump the version in rules.json.';
 
             if (!confirm(msg)) return;
 
@@ -5134,12 +5190,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _setCheckRunning(jKey, true, 'all', null);
             let postRunMessage = '';
             try {
+                // Source verification is a distinct concern from language
+                // synthesis: this checks source relevance only (fast, no AI
+                // calls, no generated text). Use "Generate Jurisdiction-aligned
+                // Language" to synthesize Context Entry text once relevance has
+                // been checked.
                 const r = await call('runSourceValidityCheck', {
                     jurisdiction: jKey,
                     layer,
                     context_key: currentContextKey,
                     force: forceRun,
-                    run_mode: 'full',
+                    run_mode: 'evidence_only',
                     verify_all: true
                 }, {
                     signal: controller.signal
@@ -5161,9 +5222,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     await _loadCheckResults(jKey, true);
                 }
                 if (count === 0) {
-                    postRunMessage = 'Verification completed but produced 0 suggested updates.\n\nNo sources were auto-marked Verified in this run. Use Mark as Verified only after manual source review.';
+                    postRunMessage = 'Relevance check completed but found 0 matches.\n\nNo sources were auto-marked Verified in this run. Use Mark as Verified only after manual source review.';
                 } else {
-                    postRunMessage = 'Verification complete. ' + count + ' suggested update(s) ready for review.';
+                    postRunMessage = 'Relevance check complete. ' + count + ' source-topic relevance record(s) saved. Use "Generate Jurisdiction-aligned Language" to synthesize Context Entry text for these topics.';
                 }
             } catch (e) {
                 if (String(e && e.name || '') === 'AbortError') {
@@ -5271,7 +5332,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }, pollIntervalMs);
 
             _checkAbortControllers[jKey] = controller;
-            _setCheckRunning(jKey, true, 'all', null);
+            _setSynthesisRunning(jKey, true);
             let postRunMessage = '';
             try {
                 const r = await call('runSourceValidityCheck', {
@@ -5308,7 +5369,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             } finally {
                 clearInterval(progressWatchdogId);
                 delete _checkAbortControllers[jKey];
-                _setCheckRunning(jKey, false);
+                _setSynthesisRunning(jKey, false);
                 if (postRunMessage) {
                     alert(postRunMessage);
                 }
@@ -5346,11 +5407,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _setCheckRunning(jKey, true, 'source', sourceIndex);
             let postRunMessage = '';
             try {
+                // Fast, no-AI relevance check for this one source only. Text
+                // generation is a separate action ("Generate Jurisdiction-
+                // aligned Language").
                 const r = await call('runSourceValidityCheck', {
                     jurisdiction: jKey,
                     layer,
                     context_key: _getCheckContextKey(jKey),
-                    source_index: sourceIndex
+                    source_index: sourceIndex,
+                    run_mode: 'evidence_only'
                 }, {
                     signal: controller.signal
                 });
@@ -5392,14 +5457,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                     if (restored) {
                         _toggleSourceResults(jKey, sourceIndex, true);
-                        postRunMessage = 'Source verification completed with 0 new suggestions. Showing existing synthesized topic/subtopic results for this source where available.';
+                        postRunMessage = 'Relevance check completed with 0 new matches. Showing existing topic/subtopic results for this source where available.';
                     } else {
-                        postRunMessage = 'Source verification completed with 0 new suggestions.\n\nThis source currently did not map to any topic/subtopic keys under source-scoped verification, and there are no existing synthesized records stored for this source yet.';
+                        postRunMessage = 'Relevance check completed with 0 new matches.\n\nThis source currently did not map to any topic/subtopic keys, and there are no existing records stored for this source yet.';
                     }
                 } else {
                     await _loadJurisdictionSources(jKey);
                     await _loadCheckResults(jKey, true);
-                    postRunMessage = 'Source verification complete. ' + count + ' suggested update(s) ready for review.';
+                    postRunMessage = 'Relevance check complete. ' + count + ' source-topic relevance record(s) saved. Use "Generate Jurisdiction-aligned Language" to synthesize Context Entry text for these topics.';
                 }
             } catch (e) {
                 if (String(e && e.name || '') === 'AbortError') {
@@ -5488,6 +5553,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _previewJurisdiction = next;
             _ecSyncLevelLabels(next);
             ecLoadContentGrid(next);
+            _ecRenderLanguageSynthesisHost();
         });
         document.getElementById('ecCategoryFilter').addEventListener('change', _renderEcGrid);
         document.getElementById('ecTopicFilter').addEventListener('input', _renderEcGrid);
@@ -5712,6 +5778,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
+        // aiCheckStarted/aiCheckCompleted are emitted for three functionally
+        // different operations (fast no-AI relevance check, full legacy pass,
+        // and AI language synthesis) that otherwise look identical in the raw
+        // event name. Translate the run_mode captured in details into a clear
+        // label so the audit trail distinguishes them at a glance.
+        function _auditRunModeLabel(runMode) {
+            const mode = String(runMode || '').trim();
+            if (mode === 'evidence_only') return 'Source Relevance Check';
+            if (mode === 'synthesis_only') return 'Language Synthesis';
+            if (mode === 'full') return 'Full Check (legacy)';
+            return '';
+        }
+
         async function loadAudit() {
             const limit = parseInt(document.getElementById('auditLimit').value, 10) || 100;
             const jKey = document.getElementById('auditJurisdiction').value;
@@ -5730,9 +5809,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }
                 let h = '<div style="max-height:60vh; overflow-y:auto; border:1px solid #dee2e6; border-radius:4px">';
                 for (const e of data.entries) {
+                    const isCheckEvent = e.event === 'aiCheckStarted' || e.event === 'aiCheckCompleted';
+                    const modeLabel = isCheckEvent ? _auditRunModeLabel(e.details && e.details.run_mode) : '';
+                    const modeBadge = modeLabel ? ' <span class="badge badge-light border">' + escapeHtml(modeLabel) + '</span>' : '';
                     h += '<div class="lp-audit-row">' +
                         '<span class="ts">' + fmtDate(e.ts) + '</span> ' +
-                        '<span class="event">' + escapeHtml(e.event) + '</span> ' +
+                        '<span class="event">' + escapeHtml(e.event) + '</span>' + modeBadge + ' ' +
                         '<span>by uid=' + e.uid + ' (' + escapeHtml(e.email) + ')</span><br>' +
                         '<span style="color:#666">' + escapeHtml(JSON.stringify(e.details)) + '</span>' +
                         '</div>';
@@ -7558,11 +7640,77 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     _ecPopulateJurisdictionSelector();
                     _ecSyncLevelLabels(_ecState.jurisdiction);
                     ecLoadContentGrid(_ecState.jurisdiction);
+                    _ecRenderLanguageSynthesisHost();
                 }
             } catch (e) {
                 document.getElementById('ecGridWrap').innerHTML =
                     '<div class="alert alert-danger">Failed to load jurisdictions: ' + escapeHtml(e.message || String(e)) + '</div>';
             }
+        }
+
+        // -- Language Synthesis (Topics tab) ---------------------------------------
+        // Generating AI-drafted Context Entry text and reviewing/approving it are
+        // distinct concerns from checking source relevance (Sources tab, fast,
+        // no AI). This section wires the Topics tab's "Generate Jurisdiction-
+        // aligned Language" / "View Language Review" controls to the existing,
+        // jurisdiction-keyed synthesis + review machinery (_runSynthesisPass,
+        // _toggleCheckPanel, _renderCheckPanelContent), reusing it rather than
+        // duplicating it.
+        function _ecCurrentSynthesisJurisdiction() {
+            return String((_ecState && _ecState.jurisdiction) || _previewJurisdiction || '').trim();
+        }
+
+        function _ecRenderLanguageSynthesisHost() {
+            const hostWrap = document.getElementById('ecLangCheckPanelHostWrap');
+            if (!hostWrap) return;
+            const jKey = _ecCurrentSynthesisJurisdiction();
+            if (!jKey) {
+                hostWrap.innerHTML = '';
+                return;
+            }
+            const safeId = _safeId(jKey);
+            hostWrap.innerHTML = '<div id="check-panel-host-' + safeId + '" style="margin-top:8px"></div>';
+        }
+
+        // The synthesis/review machinery (_renderCheckPanelContent,
+        // _toggleCheckPanel) relies on a hidden panel element and per-source
+        // result hosts that are normally created when a jurisdiction's Sources
+        // accordion entry is rendered. Ensure that scaffolding exists for this
+        // jurisdiction even if the user has never opened it in the Sources tab.
+        async function _ecEnsureLanguageSynthesisScaffolding(jKey) {
+            const safeId = _safeId(jKey);
+            if (!document.getElementById(safeId + '-body')) {
+                const filterInput = document.getElementById('sourcesFilter');
+                const previousFilter = filterInput ? filterInput.value : '';
+                if (filterInput) filterInput.value = jKey;
+                renderSourcesAccordion();
+                if (filterInput) filterInput.value = previousFilter;
+            }
+            if (!_srcAccordionState[jKey] || !Array.isArray(_srcAccordionState[jKey].sources)) {
+                await _loadJurisdictionSources(jKey);
+            }
+        }
+
+        async function _ecRunSynthesisForCurrentJurisdiction() {
+            const jKey = _ecCurrentSynthesisJurisdiction();
+            if (!jKey) {
+                alert('Select a jurisdiction first.');
+                return;
+            }
+            await _ecEnsureLanguageSynthesisScaffolding(jKey);
+            _ecRenderLanguageSynthesisHost();
+            await _runSynthesisPass(jKey);
+        }
+
+        async function _ecToggleLanguageReview() {
+            const jKey = _ecCurrentSynthesisJurisdiction();
+            if (!jKey) {
+                alert('Select a jurisdiction first.');
+                return;
+            }
+            await _ecEnsureLanguageSynthesisScaffolding(jKey);
+            _ecRenderLanguageSynthesisHost();
+            _toggleCheckPanel(jKey, true);
         }
 
         function _ecPopulateJurisdictionSelector() {

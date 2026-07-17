@@ -2870,6 +2870,25 @@ function countDistinctSynthesizedTopics(array $records): int
     return count($topics);
 }
 
+/**
+ * Count distinct topic keys that have at least one evidence-stage record.
+ * Used as the "completed" number for evidence_only (source relevance check)
+ * runs, which deliberately never create synthesis records.
+ */
+function countDistinctTopicsWithEvidence(array $records): int
+{
+    $topics = [];
+    foreach ($records as $r) {
+        if (!is_array($r)) continue;
+        $stage = strtolower(trim((string)($r['record_stage'] ?? 'synthesis')));
+        if ($stage !== 'evidence') continue;
+        $topicKey = trim((string)($r['entity']['topic_key'] ?? ''));
+        if ($topicKey === '') continue;
+        $topics[$topicKey] = true;
+    }
+    return count($topics);
+}
+
 function buildPlaceholderCheckRecords(string $jKey, string $layer, string $category, array $rules, array $manifest, string $topicKeyFilter = '', array $existingRun = [], ?int $sourceIndex = null, string $sourceContext = '', bool $strictSourceMatch = false, string $contextKey = 'general.standard', string $runMode = 'full'): array
 {
     global $ai_provider, $ai_model, $ai_legal_model, $ai_prompt_version;
@@ -2911,7 +2930,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
     $autoInferContext = ($contextKey === 'auto.infer');
     $records = [];
     $runMode = strtolower(trim($runMode));
-    $runMode = in_array($runMode, ['full', 'synthesis_only'], true) ? $runMode : 'full';
+    $runMode = in_array($runMode, ['full', 'synthesis_only', 'evidence_only'], true) ? $runMode : 'full';
     $processed = [];
     if (!empty($existingRun['records']) && is_array($existingRun['records'])) {
         // Collapse any pre-existing duplicate records for the same topic key
@@ -3073,6 +3092,31 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
                 ];
                 $processed[$evidenceKey] = true;
             }
+        }
+
+        if ($runMode === 'evidence_only') {
+            // Source verification is a distinct concern from language
+            // synthesis: this is a fast, no-AI relevance-checking pass only.
+            // Persist progress and move on without generating any recommended
+            // text or creating a synthesis record for this topic.
+            $evidenceOnlyRun = $existingRun;
+            $evidenceOnlyRun['jurisdiction'] = $jKey;
+            $evidenceOnlyRun['level'] = $layer;
+            $evidenceOnlyRun['category'] = $category;
+            $evidenceOnlyRun['status'] = 'running';
+            $evidenceOnlyRun['records'] = $records;
+            $evidenceOnlyRun['record_count'] = count($records);
+            $evidenceOnlyRun['completed_count'] = countDistinctTopicsWithEvidence($records);
+            $evidenceOnlyRun['total_count'] = count($inv);
+            $evidenceOnlyRun['current_activity'] = [
+                'stage' => 'evidence',
+                'topic_key' => (string)$item['topic_key'],
+                'category' => $category,
+                'completed_at' => date('c'),
+            ];
+            $evidenceOnlyRun['updated_at'] = date('c');
+            saveCheckRun($jKey, $layer, $evidenceOnlyRun);
+            continue;
         }
 
         $recommendationContext = buildRecommendationContext($item, $rules, $jKey, $layer);
@@ -3316,7 +3360,7 @@ switch ($action) {
             $sourceIndex = is_numeric($sourceIndexRaw) ? (int)$sourceIndexRaw : null;
             $contextKey = normalizeContextKey((string)($params['context_key'] ?? 'general.standard'));
             $runMode = strtolower(trim((string)($params['run_mode'] ?? 'full')));
-            if (!in_array($runMode, ['full', 'synthesis_only'], true)) {
+            if (!in_array($runMode, ['full', 'synthesis_only', 'evidence_only'], true)) {
                 $runMode = 'full';
             }
             $forceRun = !empty($params['force']);
@@ -3446,6 +3490,7 @@ switch ($action) {
                 'context_key' => $contextKey,
                 'force' => $forceRun,
                 'verify_all' => $verifyAll,
+                'run_mode' => $runMode,
             ]);
 
             // Release the PHP session write-lock before starting the (potentially
@@ -3505,7 +3550,9 @@ switch ($action) {
 
             $run = $existingRun;
             $run['record_count'] = count($records);
-            $run['completed_count'] = countDistinctSynthesizedTopics($records);
+            $run['completed_count'] = ($runMode === 'evidence_only')
+                ? countDistinctTopicsWithEvidence($records)
+                : countDistinctSynthesizedTopics($records);
             $run['total_count'] = $totalCount > 0 ? $totalCount : count($records);
             $run['records'] = $records;
             unset($run['current_activity']);
@@ -3556,6 +3603,7 @@ switch ($action) {
                 'status' => $run['status'],
                 'force' => $forceRun,
                 'verify_all' => $verifyAll,
+                'run_mode' => $runMode,
             ]);
 
             $sourceRecordCount = count($records);
