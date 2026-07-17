@@ -1236,6 +1236,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <label for="ecTopicFilter" class="mb-1"><strong>Topic filter:</strong></label>
                         <input id="ecTopicFilter" class="form-control form-control-sm" placeholder="e.g. fiduciary, notice, disclosure">
                     </div>
+                    <div class="ml-auto d-flex" style="gap:6px">
+                        <button class="btn btn-sm btn-outline-primary" data-toggle="modal" data-target="#addTopicSubtopicModal" title="Add a new category/subtopic key to the Jurisdiction Context Engine taxonomy and seed optional composition guidance.">
+                            <i class="fa fa-plus"></i> Add Topic/Subtopic
+                        </button>
+                        <button class="btn btn-sm btn-outline-warning" data-toggle="modal" data-target="#topicMutationModal" id="btnOpenRenameTopicSubtopic" title="Rename an existing topic/subtopic key with previewed impact checks before applying changes.">
+                            <i class="fa fa-edit"></i> Rename Topic/Subtopic
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger" data-toggle="modal" data-target="#topicMutationModal" id="btnOpenRetireTopicSubtopic" title="Retire an existing topic/subtopic key with previewed impact checks before applying changes.">
+                            <i class="fa fa-archive"></i> Retire Topic/Subtopic
+                        </button>
+                    </div>
                 </div>
 
                 <div class="d-flex flex-wrap align-items-stretch mb-3" style="gap:12px">
@@ -1317,7 +1328,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <div class="d-flex flex-wrap align-items-center justify-content-between" style="gap:12px">
                         <div>
                             <strong><i class="fa fa-magic"></i> Language Synthesis</strong>
-                            <small class="text-muted d-block mt-1">Generate AI-drafted Context Entry text for this jurisdiction's topics using currently configured sources, then review and approve results below. Checking source relevance (Sources tab) is a separate, no-AI step and does not need to run again first.</small>
+                            <small class="text-muted d-block mt-1">Generate AI-drafted Context Entry text for this jurisdiction's topics using verified, currently configured sources, then review and approve results below.</small>
                         </div>
                         <div class="d-flex" style="gap:6px">
                             <button class="btn btn-sm btn-outline-info" id="ecBtnGenerateLanguage" title="Run AI synthesis for this jurisdiction's topics using currently configured sources. This does not re-check source relevance." onclick="_ecRunSynthesisForCurrentJurisdiction()">
@@ -1670,6 +1681,79 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <button class="btn btn-primary" id="btnCreateTopicSubtopic">
                         <i class="fa fa-plus"></i> Create
                     </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ TOPIC RENAME/RETIRE MODAL ============ -->
+    <div class="modal fade" id="topicMutationModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document" style="max-width:900px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Topic/Subtopic Mutation</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted mb-2" style="font-size:0.9em">Use Preview first. Apply is enabled only when preview reports no blockers.</p>
+                    <div class="form-row">
+                        <div class="form-group col-md-3">
+                            <label><strong>Operation</strong></label>
+                            <select id="tmOperation" class="form-control">
+                                <option value="rename">rename</option>
+                                <option value="retire">retire</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label><strong>From topic key</strong></label>
+                            <input id="tmFromTopicKey" class="form-control" placeholder="e.g. open_meeting/notice_requirement" style="text-transform:lowercase">
+                        </div>
+                        <div class="form-group col-md-5" id="tmToTopicKeyWrap">
+                            <label><strong>To topic key</strong></label>
+                            <input id="tmToTopicKey" class="form-control" placeholder="e.g. open_meeting/notice_requirements" style="text-transform:lowercase">
+                        </div>
+                    </div>
+
+                    <div class="border rounded p-2 mb-2" style="background:#f8f9fb">
+                        <div class="mb-1"><strong>Safety Options</strong></div>
+                        <div class="form-row mb-0">
+                            <div class="form-group col-md-3 mb-0">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="tmAllowOverwriteManifest">
+                                    <label class="form-check-label" for="tmAllowOverwriteManifest">Allow manifest overwrite</label>
+                                </div>
+                            </div>
+                            <div class="form-group col-md-3 mb-0">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="tmAllowOverwriteCatalog">
+                                    <label class="form-check-label" for="tmAllowOverwriteCatalog">Allow catalog overwrite</label>
+                                </div>
+                            </div>
+                            <div class="form-group col-md-3 mb-0">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="tmAllowOverwriteFiles">
+                                    <label class="form-check-label" for="tmAllowOverwriteFiles">Allow file overwrite</label>
+                                </div>
+                            </div>
+                            <div class="form-group col-md-3 mb-0" id="tmDeleteFilesWrap" style="display:none">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="tmDeleteFiles">
+                                    <label class="form-check-label" for="tmDeleteFiles">Delete files on retire</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tmPreviewSummary" class="small text-muted mb-2">No preview run yet.</div>
+                    <pre id="tmPreviewOutput" class="border rounded p-2" style="background:#111;color:#e8e8e8;max-height:300px;overflow:auto;font-size:12px">No preview run yet.</pre>
+                </div>
+                <div class="modal-footer d-flex justify-content-between flex-wrap" style="gap:8px">
+                    <div class="text-muted" style="font-size:0.85em">Preview checks collisions and impact. Apply performs mutation.</div>
+                    <div class="d-flex flex-wrap" style="gap:6px">
+                        <button class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button class="btn btn-outline-primary" id="btnPreviewTopicMutation"><i class="fa fa-search"></i> Preview</button>
+                        <button class="btn btn-primary" id="btnApplyTopicMutation" disabled><i class="fa fa-check"></i> Apply</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -2294,6 +2378,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             btnCRAccept: 'Accept the suggested update exactly as recommended and mark the record as settled for this review cycle.',
             btnCRAcceptEdits: 'Accept this suggestion with operator edits. Use this when the recommendation is directionally correct but needs wording changes before approval.',
             btnSaveTopicCategoryDescriptions: 'Save edited topic and category descriptions to manifest taxonomy.',
+            btnOpenRenameTopicSubtopic: 'Open the rename workflow for an existing topic/subtopic key with preview checks.',
+            btnOpenRetireTopicSubtopic: 'Open the retire workflow for an existing topic/subtopic key with preview checks.',
+            tmOperation: 'Choose whether to rename a topic key or retire it.',
+            tmFromTopicKey: 'Enter the existing topic key in category/subtopic format.',
+            tmToTopicKey: 'Enter the replacement topic key in category/subtopic format.',
+            tmAllowOverwriteManifest: 'Allow replacing an already existing destination key in manifest taxonomy.',
+            tmAllowOverwriteCatalog: 'Allow replacing an already existing destination topic override in context entry catalog.',
+            tmAllowOverwriteFiles: 'Allow replacing destination files when copied during rename.',
+            tmDeleteFiles: 'When retiring, also delete matching topic files from the selected layer base.',
+            btnPreviewTopicMutation: 'Preview blockers, collisions, and impact before applying a mutation.',
+            btnApplyTopicMutation: 'Apply the currently previewed mutation if no blockers remain.',
         };
 
         function applyControlTooltips(root = document) {
@@ -2390,6 +2485,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     return 'Unable to load template preview right now.';
                 case 'save_topic_descriptions':
                     return 'Unable to save topic/category descriptions right now.';
+                case 'topic_mutation_preview':
+                    return rawMessage ? ('Unable to preview topic mutation right now.\n\nDetails: ' + rawMessage) : 'Unable to preview topic mutation right now.';
+                case 'topic_mutation_apply':
+                    return rawMessage ? ('Unable to apply topic mutation right now.\n\nDetails: ' + rawMessage) : 'Unable to apply topic mutation right now.';
                 default:
                     return 'Something went wrong. Please try again.';
             }
@@ -5530,7 +5629,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
 
-            if (!confirm('Run synthesis pass now?\n\nThis runs topic/subtopic synthesis from the currently consulted source set without creating new evidence rows.')) {
+            if (!confirm('Run synthesis pass now?\n\nThis generates draft topic/subtopic language from verified sources in the currently consulted source set.')) {
                 return;
             }
 
@@ -7531,6 +7630,182 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (el) el.textContent = key;
         }
 
+        let _topicMutationPreviewState = null;
+
+        function _topicMutationCurrentOperation() {
+            return String(document.getElementById('tmOperation')?.value || 'rename').trim().toLowerCase() === 'retire' ? 'retire' : 'rename';
+        }
+
+        function _topicMutationToggleModeUI() {
+            const op = _topicMutationCurrentOperation();
+            const toWrap = document.getElementById('tmToTopicKeyWrap');
+            if (toWrap) toWrap.style.display = (op === 'rename') ? '' : 'none';
+            const delWrap = document.getElementById('tmDeleteFilesWrap');
+            if (delWrap) delWrap.style.display = (op === 'retire') ? '' : 'none';
+        }
+
+        function _topicMutationReset(initialOp = 'rename') {
+            const op = String(initialOp || 'rename').trim().toLowerCase() === 'retire' ? 'retire' : 'rename';
+            const opSel = document.getElementById('tmOperation');
+            if (opSel) opSel.value = op;
+
+            const fromEl = document.getElementById('tmFromTopicKey');
+            if (fromEl) fromEl.value = '';
+            const toEl = document.getElementById('tmToTopicKey');
+            if (toEl) toEl.value = '';
+            ['tmAllowOverwriteManifest', 'tmAllowOverwriteCatalog', 'tmAllowOverwriteFiles', 'tmDeleteFiles'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.checked = false;
+            });
+
+            _topicMutationPreviewState = null;
+            const summary = document.getElementById('tmPreviewSummary');
+            if (summary) summary.textContent = 'No preview run yet.';
+            const out = document.getElementById('tmPreviewOutput');
+            if (out) out.textContent = 'No preview run yet.';
+            const applyBtn = document.getElementById('btnApplyTopicMutation');
+            if (applyBtn) applyBtn.disabled = true;
+
+            _topicMutationToggleModeUI();
+        }
+
+        function _topicMutationPayload() {
+            const op = _topicMutationCurrentOperation();
+            const payload = {
+                from_topic_key: String(document.getElementById('tmFromTopicKey')?.value || '').trim().toLowerCase(),
+                allow_overwrite_manifest: !!document.getElementById('tmAllowOverwriteManifest')?.checked,
+                allow_overwrite_catalog: !!document.getElementById('tmAllowOverwriteCatalog')?.checked,
+                allow_overwrite_files: !!document.getElementById('tmAllowOverwriteFiles')?.checked,
+                delete_files: !!document.getElementById('tmDeleteFiles')?.checked,
+                layer: _ecCurrentLayer(),
+                jurisdiction: String(_ecState?.jurisdiction || _previewJurisdiction || '').trim(),
+            };
+            if (op === 'rename') {
+                payload.to_topic_key = String(document.getElementById('tmToTopicKey')?.value || '').trim().toLowerCase();
+            }
+            return payload;
+        }
+
+        function _topicMutationActionName(kind = 'preview') {
+            const op = _topicMutationCurrentOperation();
+            if (op === 'retire') {
+                return kind === 'apply' ? 'retireTopicSubtopicApply' : 'retireTopicSubtopicPreview';
+            }
+            return kind === 'apply' ? 'renameTopicSubtopicApply' : 'renameTopicSubtopicPreview';
+        }
+
+        function _topicMutationRenderPreview(data) {
+            const blockers = Array.isArray(data?.blockers) ? data.blockers : [];
+            const canApply = !!(data && data.can_apply && blockers.length === 0);
+
+            const summary = document.getElementById('tmPreviewSummary');
+            if (summary) {
+                const op = String(data?.operation || _topicMutationCurrentOperation());
+                const fromKey = String(data?.from_topic_key || '');
+                const toKey = String(data?.to_topic_key || '');
+                const details = [];
+                if (op === 'rename' && toKey) details.push(`${fromKey} → ${toKey}`);
+                else if (fromKey) details.push(fromKey);
+                details.push(canApply ? 'no blockers' : `${blockers.length} blocker(s)`);
+                summary.textContent = `Preview (${op}): ${details.join(' | ')}`;
+            }
+
+            const out = document.getElementById('tmPreviewOutput');
+            if (out) {
+                out.textContent = JSON.stringify(data || {}, null, 2);
+            }
+
+            const applyBtn = document.getElementById('btnApplyTopicMutation');
+            if (applyBtn) applyBtn.disabled = !canApply;
+
+            _topicMutationPreviewState = data;
+        }
+
+        async function _topicMutationPreviewRequest() {
+            const action = _topicMutationActionName('preview');
+            const payload = _topicMutationPayload();
+            if (!payload.from_topic_key) {
+                alert('From topic key is required.');
+                return;
+            }
+            if (_topicMutationCurrentOperation() === 'rename' && !payload.to_topic_key) {
+                alert('To topic key is required for rename.');
+                return;
+            }
+
+            const btn = document.getElementById('btnPreviewTopicMutation');
+            const prev = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Previewing…';
+            }
+
+            try {
+                const res = await call(action, payload);
+                _topicMutationRenderPreview(res);
+            } catch (e) {
+                alert(_friendlyActionError('topic_mutation_preview', e.message));
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = prev || '<i class="fa fa-search"></i> Preview';
+                }
+            }
+        }
+
+        async function _topicMutationApplyRequest() {
+            if (!_topicMutationPreviewState || !_topicMutationPreviewState.can_apply) {
+                alert('Run a successful preview before applying.');
+                return;
+            }
+            const action = _topicMutationActionName('apply');
+            const payload = _topicMutationPayload();
+
+            const op = _topicMutationCurrentOperation();
+            const fromKey = String(payload.from_topic_key || '');
+            const toKey = String(payload.to_topic_key || '');
+            const confirmMsg = op === 'rename'
+                ? `Apply rename ${fromKey} -> ${toKey}?`
+                : `Apply retire for ${fromKey}?`;
+            if (!confirm(confirmMsg)) return;
+
+            const btn = document.getElementById('btnApplyTopicMutation');
+            const prev = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Applying…';
+            }
+
+            try {
+                const res = await call(action, payload);
+                _topicMutationRenderPreview(res.preview || _topicMutationPreviewState);
+                alert('Topic mutation applied successfully.');
+                $('#topicMutationModal').modal('hide');
+
+                coverageLoaded = false;
+                try {
+                    if (document.querySelector('#tab-coverage.active, #tab-coverage.show')) {
+                        await loadCoverage();
+                    }
+                } catch (_) {}
+                try {
+                    if (_ecState && _ecState.initialised) {
+                        _ecState.initialised = false;
+                    }
+                } catch (_) {}
+                if (_ecState && _ecState.jurisdiction) {
+                    try { await ecLoadContentGrid(_ecState.jurisdiction); } catch (_) {}
+                }
+            } catch (e) {
+                alert(_friendlyActionError('topic_mutation_apply', e.message));
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = prev || '<i class="fa fa-check"></i> Apply';
+                }
+            }
+        }
+
         function _splitNewTopicLines(text) {
             return _splitLinesToList(text);
         }
@@ -7560,6 +7835,34 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         });
         $('#addTopicSubtopicModal').on('show.bs.modal', () => {
             updateTopicKeyPreview();
+        });
+
+        document.getElementById('btnOpenRenameTopicSubtopic').addEventListener('click', () => {
+            _topicMutationReset('rename');
+        });
+        document.getElementById('btnOpenRetireTopicSubtopic').addEventListener('click', () => {
+            _topicMutationReset('retire');
+        });
+        document.getElementById('tmOperation').addEventListener('change', () => {
+            _topicMutationToggleModeUI();
+            _topicMutationPreviewState = null;
+            const applyBtn = document.getElementById('btnApplyTopicMutation');
+            if (applyBtn) applyBtn.disabled = true;
+        });
+        ['tmFromTopicKey', 'tmToTopicKey'].forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('input', () => {
+                el.value = String(el.value || '').toLowerCase();
+                _topicMutationPreviewState = null;
+                const applyBtn = document.getElementById('btnApplyTopicMutation');
+                if (applyBtn) applyBtn.disabled = true;
+            });
+        });
+        document.getElementById('btnPreviewTopicMutation').addEventListener('click', _topicMutationPreviewRequest);
+        document.getElementById('btnApplyTopicMutation').addEventListener('click', _topicMutationApplyRequest);
+        $('#topicMutationModal').on('hidden.bs.modal', function() {
+            _topicMutationReset('rename');
         });
 
         document.getElementById('btnCreateTopicSubtopic').addEventListener('click', async () => {

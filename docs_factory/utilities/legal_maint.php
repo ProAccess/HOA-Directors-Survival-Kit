@@ -3256,6 +3256,441 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
     ];
 }
 
+function tkmParseTopicKey(string $raw): array
+{
+    $key = strtolower(trim($raw));
+    if (!preg_match('/^[a-z0-9_\-]+\/[a-z0-9_\-]+$/', $key)) {
+        return ['ok' => false, 'error' => 'Invalid topic_key format. Expected category/subtopic.'];
+    }
+    [$category, $subKey] = explode('/', $key, 2);
+    return [
+        'ok' => true,
+        'topic_key' => $key,
+        'category' => $category,
+        'sub_key' => $subKey,
+    ];
+}
+
+function tkmFlag(array $params, string $key, bool $default = false): bool
+{
+    if (!array_key_exists($key, $params)) {
+        return $default;
+    }
+    $v = $params[$key];
+    if (is_bool($v)) return $v;
+    if (is_numeric($v)) return ((int)$v) !== 0;
+    $s = strtolower(trim((string)$v));
+    if ($s === '') return $default;
+    return in_array($s, ['1', 'true', 'yes', 'on', 'y'], true);
+}
+
+function tkmLayerBases(string $layer): array
+{
+    $resolved = ($layer === 'system') ? 'system' : 'author';
+    $writeBase = ($resolved === 'system') ? systemBase() : authorBase();
+    $readBases = [];
+
+    if ($resolved === 'author') {
+        if ($writeBase !== '') $readBases[] = $writeBase;
+        $sys = systemBase();
+        if ($sys !== '') $readBases[] = $sys;
+    } else {
+        if ($writeBase !== '') $readBases[] = $writeBase;
+    }
+
+    return [
+        'layer' => $resolved,
+        'write_base' => $writeBase,
+        'read_bases' => array_values(array_unique($readBases)),
+        'ok' => $writeBase !== '',
+        'error' => $writeBase !== '' ? '' : 'Layer base path is unavailable.',
+    ];
+}
+
+function tkmJurisdictionsForBase(string $base): array
+{
+    $root = rtrim($base, '/') . '/jurisdictions';
+    if (!is_dir($root)) return [];
+
+    $rows = [];
+    foreach (glob($root . '/*/*', GLOB_ONLYDIR) ?: [] as $path) {
+        $rel = str_replace($root . '/', '', $path);
+        $parts = explode('/', $rel, 3);
+        if (count($parts) !== 2) continue;
+        [$country, $region] = $parts;
+        if (!preg_match('/^[a-z0-9_\-]+$/', $country)) continue;
+        if (!preg_match('/^[a-z0-9_\-]+$/', $region)) continue;
+        $rows[] = $country . '/' . $region;
+    }
+
+    $rows = array_values(array_unique($rows));
+    sort($rows, SORT_STRING);
+    return $rows;
+}
+
+function tkmTopicFiles(string $base, string $jKey, string $topicKey): array
+{
+    $parsed = tkmParseTopicKey($topicKey);
+    if (empty($parsed['ok'])) return [];
+
+    $dir = rtrim($base, '/') . '/jurisdictions/' . $jKey . '/' . $parsed['category'];
+    if (!is_dir($dir)) return [];
+
+    $sub = $parsed['sub_key'];
+    $files = [];
+    foreach (scandir($dir) ?: [] as $name) {
+        if ($name === '.' || $name === '..') continue;
+        if (!preg_match('/^' . preg_quote($sub, '/') . '(?:\.md|--ctx-[a-z0-9\-]+\.md|_(?:brief|full)\.md|\.(?:snippet|section)\.md)$/', $name)) {
+            continue;
+        }
+        $full = $dir . '/' . $name;
+        if (!is_file($full)) continue;
+        $files[] = [
+            'full_path' => $full,
+            'rel_path' => 'jurisdictions/' . $jKey . '/' . $parsed['category'] . '/' . $name,
+            'name' => $name,
+            'jurisdiction' => $jKey,
+            'category' => $parsed['category'],
+        ];
+    }
+
+    usort($files, static function ($a, $b) {
+        return strcmp((string)$a['name'], (string)$b['name']);
+    });
+
+    return $files;
+}
+
+function tkmMutateRulesForBase(string $base, string $oldTopicKey, ?string $newTopicKey, bool $apply): array
+{
+    $result = [
+        'files_touched' => 0,
+        'references_changed' => 0,
+        'files' => [],
+        'errors' => [],
+    ];
+
+    foreach (tkmJurisdictionsForBase($base) as $jKey) {
+        $path = rtrim($base, '/') . '/jurisdictions/' . $jKey . '/rules.json';
+        if (!is_file($path)) continue;
+
+        $raw = @file_get_contents($path);
+        $rules = is_string($raw) ? json_decode($raw, true) : null;
+        if (!is_array($rules)) continue;
+        if (!is_array($rules['sources'] ?? null)) continue;
+
+        $changed = false;
+        $localRefs = 0;
+
+        foreach ($rules['sources'] as $idx => $src) {
+            $keys = is_array($src['topic_keys'] ?? null) ? $src['topic_keys'] : [];
+            if (empty($keys)) continue;
+
+            $next = [];
+            foreach ($keys as $k) {
+                $kn = strtolower(trim((string)$k));
+                if ($kn === $oldTopicKey) {
+                    $localRefs++;
+                    $changed = true;
+                    if ($newTopicKey !== null) {
+                        $next[] = $newTopicKey;
+                    }
+                } else {
+                    $next[] = (string)$k;
+                }
+            }
+            $next = array_values(array_unique(array_filter(array_map(static function ($v) {
+                return trim((string)$v);
+            }, $next), static function ($v) {
+                return $v !== '';
+            })));
+            $rules['sources'][$idx]['topic_keys'] = $next;
+        }
+
+        if (!$changed) continue;
+
+        $result['files_touched']++;
+        $result['references_changed'] += $localRefs;
+        $result['files'][] = $path;
+
+        if ($apply) {
+            $encoded = json_encode($rules, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+            if (!is_string($encoded) || $encoded === '' || @file_put_contents($path, $encoded . "\n") === false) {
+                $result['errors'][] = 'Failed writing rules.json for ' . $jKey;
+            }
+        }
+    }
+
+    return $result;
+}
+
+function tkmDependencySummary(string $topicKey, string $jurisdiction = ''): array
+{
+    $jKey = strtolower(trim($jurisdiction));
+    if ($jKey === '') $jKey = ownJurisdiction();
+    $dep = getDependencyIndexCached(false, $jKey);
+    $resources = is_array($dep['resources'] ?? null) ? $dep['resources'] : [];
+
+    foreach ($resources as $res) {
+        if ((string)($res['topic_key'] ?? '') !== $topicKey) continue;
+        return [
+            'topic_key' => $topicKey,
+            'refs' => (int)($res['ref_count'] ?? 0),
+            'docs_count' => (int)($res['docs_count'] ?? 0),
+        ];
+    }
+
+    return [
+        'topic_key' => $topicKey,
+        'refs' => 0,
+        'docs_count' => 0,
+    ];
+}
+
+function tkmPreviewMutation(array $params, string $operation): array
+{
+    $operation = ($operation === 'retire') ? 'retire' : 'rename';
+
+    $from = tkmParseTopicKey((string)($params['from_topic_key'] ?? $params['topic_key'] ?? ''));
+    if (empty($from['ok'])) return ['ok' => false, 'error' => $from['error'] ?? 'Invalid source topic key'];
+
+    $to = null;
+    if ($operation === 'rename') {
+        $to = tkmParseTopicKey((string)($params['to_topic_key'] ?? ''));
+        if (empty($to['ok'])) return ['ok' => false, 'error' => $to['error'] ?? 'Invalid destination topic key'];
+        if ($to['category'] !== $from['category']) {
+            return ['ok' => false, 'error' => 'Rename is allowed only within the same category.'];
+        }
+    }
+
+    $allowManifest = tkmFlag($params, 'allow_overwrite_manifest', false);
+    $allowCatalog = tkmFlag($params, 'allow_overwrite_catalog', false);
+    $allowFiles = tkmFlag($params, 'allow_overwrite_files', false);
+    $deleteFiles = tkmFlag($params, 'delete_files', false);
+
+    $manifest = loadManifest();
+    $topicCategories = is_array($manifest['topic_categories'] ?? null) ? $manifest['topic_categories'] : [];
+    $oldExists = isset($topicCategories[$from['category']]['topic_keys'][$from['sub_key']]);
+    if (!$oldExists) {
+        return ['ok' => false, 'error' => 'Source topic key not found in manifest: ' . $from['topic_key']];
+    }
+
+    $newExists = false;
+    if ($operation === 'rename' && $to !== null) {
+        $newExists = isset($topicCategories[$to['category']]['topic_keys'][$to['sub_key']]);
+    }
+
+    $catalog = loadContextEntryCatalog();
+    $topicOverrides = is_array($catalog['topic_overrides'] ?? null) ? $catalog['topic_overrides'] : [];
+    $catalogCollision = $operation === 'rename' && $to !== null && isset($topicOverrides[$to['topic_key']]) && isset($topicOverrides[$from['topic_key']]) && !$allowCatalog;
+
+    $layerInfo = tkmLayerBases((string)($params['layer'] ?? 'author'));
+    if (empty($layerInfo['ok'])) return ['ok' => false, 'error' => $layerInfo['error'] ?? 'Invalid layer'];
+
+    $jurisdictions = tkmJurisdictionsForBase((string)$layerInfo['write_base']);
+    $filePlan = [];
+    $fileCollisions = [];
+    if ($operation === 'rename' && $to !== null) {
+        foreach ($jurisdictions as $jKey) {
+            foreach (tkmTopicFiles((string)$layerInfo['write_base'], $jKey, $from['topic_key']) as $row) {
+                $suffix = substr((string)$row['name'], strlen($from['sub_key']));
+                $dstName = $to['sub_key'] . $suffix;
+                $dst = dirname((string)$row['full_path']) . '/' . $dstName;
+                $exists = is_file($dst);
+                $filePlan[] = [
+                    'layer' => $layerInfo['layer'],
+                    'jurisdiction' => $jKey,
+                    'src' => $row['full_path'],
+                    'dst' => $dst,
+                    'dst_exists' => $exists,
+                ];
+                if ($exists && !$allowFiles) {
+                    $fileCollisions[] = $dst;
+                }
+            }
+        }
+    }
+
+    $blockers = [];
+    if ($operation === 'rename' && $newExists && !$allowManifest) {
+        $blockers[] = 'Target topic exists in manifest and allow_overwrite_manifest is false.';
+    }
+    if ($catalogCollision) {
+        $blockers[] = 'Target topic override exists in catalog and allow_overwrite_catalog is false.';
+    }
+    if (!empty($fileCollisions)) {
+        $blockers[] = 'Target files exist and allow_overwrite_files is false.';
+    }
+
+    $rulesPlan = tkmMutateRulesForBase(
+        (string)$layerInfo['write_base'],
+        $from['topic_key'],
+        ($operation === 'rename' && $to !== null) ? $to['topic_key'] : null,
+        false
+    );
+
+    return [
+        'ok' => empty($blockers),
+        'can_apply' => empty($blockers),
+        'operation' => $operation,
+        'from_topic_key' => $from['topic_key'],
+        'to_topic_key' => ($operation === 'rename' && $to !== null) ? $to['topic_key'] : null,
+        'flags' => [
+            'allow_overwrite_manifest' => $allowManifest,
+            'allow_overwrite_catalog' => $allowCatalog,
+            'allow_overwrite_files' => $allowFiles,
+            'delete_files' => $deleteFiles,
+        ],
+        'blockers' => $blockers,
+        'manifest' => [
+            'old_exists' => $oldExists,
+            'new_exists' => $newExists,
+        ],
+        'catalog' => [
+            'old_override_exists' => isset($topicOverrides[$from['topic_key']]),
+            'new_override_exists' => ($operation === 'rename' && $to !== null) ? isset($topicOverrides[$to['topic_key']]) : false,
+        ],
+        'file_plan' => $filePlan,
+        'rules_plan' => $rulesPlan,
+        'dependency' => [
+            'from' => tkmDependencySummary($from['topic_key'], (string)($params['jurisdiction'] ?? '')),
+            'to' => ($operation === 'rename' && $to !== null) ? tkmDependencySummary($to['topic_key'], (string)($params['jurisdiction'] ?? '')) : null,
+        ],
+    ];
+}
+
+function tkmApplyMutation(array $params, string $operation): array
+{
+    $preview = tkmPreviewMutation($params, $operation);
+    if (empty($preview['ok']) || empty($preview['can_apply'])) {
+        return [
+            'ok' => false,
+            'error' => 'Mutation blocked by preview checks.',
+            'preview' => $preview,
+        ];
+    }
+
+    $operation = $preview['operation'];
+    $fromKey = (string)$preview['from_topic_key'];
+    $toKey = (string)($preview['to_topic_key'] ?? '');
+    $deleteFiles = !empty($preview['flags']['delete_files']);
+    $allowFiles = !empty($preview['flags']['allow_overwrite_files']);
+
+    $from = tkmParseTopicKey($fromKey);
+    $to = ($operation === 'rename') ? tkmParseTopicKey($toKey) : ['ok' => false];
+
+    $manifest = loadManifest();
+    $cats = is_array($manifest['topic_categories'] ?? null) ? $manifest['topic_categories'] : [];
+    $oldDesc = (string)($cats[$from['category']]['topic_keys'][$from['sub_key']] ?? '');
+
+    if ($operation === 'rename' && !empty($to['ok'])) {
+        $cats[$to['category']]['topic_keys'][$to['sub_key']] = $oldDesc;
+    }
+    unset($cats[$from['category']]['topic_keys'][$from['sub_key']]);
+
+    if (is_array($cats[$from['category']]['topic_keys'] ?? null)) {
+        ksort($cats[$from['category']]['topic_keys']);
+    }
+    if ($operation === 'rename' && !empty($to['ok']) && is_array($cats[$to['category']]['topic_keys'] ?? null)) {
+        ksort($cats[$to['category']]['topic_keys']);
+    }
+    ksort($cats);
+    $manifest['topic_categories'] = $cats;
+
+    if (!saveManifest($manifest)) {
+        return ['ok' => false, 'error' => 'Failed to save manifest.json'];
+    }
+
+    $catalogPath = __DIR__ . '/../gendocs/legal_packages/context_entry_catalog.json';
+    $catalog = loadContextEntryCatalog();
+    if (!is_array($catalog)) {
+        $catalog = ['schema_version' => '1.0', 'defaults' => [], 'category_defaults' => [], 'topic_overrides' => []];
+    }
+    if (!is_array($catalog['topic_overrides'] ?? null)) {
+        $catalog['topic_overrides'] = [];
+    }
+
+    if ($operation === 'rename' && !empty($to['ok']) && isset($catalog['topic_overrides'][$fromKey])) {
+        $catalog['topic_overrides'][$toKey] = $catalog['topic_overrides'][$fromKey];
+    }
+    unset($catalog['topic_overrides'][$fromKey]);
+
+    $encodedCatalog = json_encode($catalog, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    if (!is_string($encodedCatalog) || $encodedCatalog === '' || @file_put_contents($catalogPath, $encodedCatalog . "\n") === false) {
+        return ['ok' => false, 'error' => 'Failed to save context_entry_catalog.json'];
+    }
+
+    $layerInfo = tkmLayerBases((string)($params['layer'] ?? 'author'));
+    $base = (string)$layerInfo['write_base'];
+    $filesCopied = 0;
+    $filesDeleted = 0;
+    $fileSkips = [];
+
+    if ($operation === 'rename' && !empty($to['ok'])) {
+        foreach ((array)$preview['file_plan'] as $f) {
+            $src = (string)($f['src'] ?? '');
+            $dst = (string)($f['dst'] ?? '');
+            if ($src === '' || $dst === '' || !is_file($src)) continue;
+            if (is_file($dst) && !$allowFiles) {
+                $fileSkips[] = ['src' => $src, 'dst' => $dst, 'reason' => 'exists'];
+                continue;
+            }
+            if (is_file($dst) && $allowFiles) {
+                @unlink($dst);
+            }
+            if (@copy($src, $dst)) {
+                $filesCopied++;
+            } else {
+                $fileSkips[] = ['src' => $src, 'dst' => $dst, 'reason' => 'copy_failed'];
+            }
+        }
+    } elseif ($deleteFiles) {
+        foreach (tkmJurisdictionsForBase($base) as $jKey) {
+            foreach (tkmTopicFiles($base, $jKey, $fromKey) as $f) {
+                if (@unlink((string)$f['full_path'])) {
+                    $filesDeleted++;
+                }
+            }
+        }
+    }
+
+    $rulesApplied = tkmMutateRulesForBase($base, $fromKey, ($operation === 'rename' && !empty($to['ok'])) ? $toKey : null, true);
+    if (!empty($rulesApplied['errors'])) {
+        return [
+            'ok' => false,
+            'error' => 'Rules update failed.',
+            'rules_errors' => $rulesApplied['errors'],
+        ];
+    }
+
+    $cacheClear = clearAutoInferOccurrenceCacheRecords(['topic_key' => $fromKey], false);
+
+    appendAuditLog('topicMutationApply', [
+        'operation' => $operation,
+        'from_topic_key' => $fromKey,
+        'to_topic_key' => ($operation === 'rename') ? $toKey : null,
+        'files_copied' => $filesCopied,
+        'files_deleted' => $filesDeleted,
+        'rules_files_touched' => (int)($rulesApplied['files_touched'] ?? 0),
+        'rules_refs_changed' => (int)($rulesApplied['references_changed'] ?? 0),
+        'cache_matched' => (int)($cacheClear['matched'] ?? 0),
+        'cache_deleted' => (int)($cacheClear['deleted'] ?? 0),
+    ]);
+
+    return [
+        'ok' => true,
+        'operation' => $operation,
+        'from_topic_key' => $fromKey,
+        'to_topic_key' => ($operation === 'rename') ? $toKey : null,
+        'files_copied' => $filesCopied,
+        'files_deleted' => $filesDeleted,
+        'file_skips' => $fileSkips,
+        'rules' => $rulesApplied,
+        'cache_clear' => $cacheClear,
+        'preview' => $preview,
+    ];
+}
+
 // ============================================================================
 // REQUEST ROUTING
 // ============================================================================
@@ -4788,6 +5223,58 @@ switch ($action) {
                 'topic_description' => $topicDescription,
                 'category_description' => $categoryDescription,
             ]);
+        }
+
+    case 'renameTopicSubtopicPreview': {
+            requireSystemLegalMaint();
+            $params['operation'] = 'rename';
+            $out = tkmPreviewMutation($params, 'rename');
+            if (empty($out['ok'])) {
+                jsonExit($out, 400);
+            }
+            jsonExit($out);
+        }
+
+    case 'renameTopicSubtopicApply': {
+            requireSystemLegalMaint();
+            $params['operation'] = 'rename';
+            $out = tkmApplyMutation($params, 'rename');
+            if (empty($out['ok'])) {
+                $status = 400;
+                if (!empty($out['preview']) && empty($out['preview']['can_apply'])) {
+                    $status = 409;
+                } elseif (!empty($out['rules_errors'])) {
+                    $status = 500;
+                }
+                jsonExit($out, $status);
+            }
+            jsonExit($out);
+        }
+
+    case 'retireTopicSubtopicPreview': {
+            requireSystemLegalMaint();
+            $params['operation'] = 'retire';
+            $out = tkmPreviewMutation($params, 'retire');
+            if (empty($out['ok'])) {
+                jsonExit($out, 400);
+            }
+            jsonExit($out);
+        }
+
+    case 'retireTopicSubtopicApply': {
+            requireSystemLegalMaint();
+            $params['operation'] = 'retire';
+            $out = tkmApplyMutation($params, 'retire');
+            if (empty($out['ok'])) {
+                $status = 400;
+                if (!empty($out['preview']) && empty($out['preview']['can_apply'])) {
+                    $status = 409;
+                } elseif (!empty($out['rules_errors'])) {
+                    $status = 500;
+                }
+                jsonExit($out, $status);
+            }
+            jsonExit($out);
         }
 
     case 'listRegistry': {
