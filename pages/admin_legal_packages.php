@@ -408,7 +408,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         .lp-coverage-table .topic-cell {
             text-align: left;
-            font-size: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.25;
         }
 
         .lp-coverage-table .topic-cell code {
@@ -416,6 +418,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             font-style: normal;
             background: transparent;
             padding: 0;
+            font-family: inherit;
+            font-size: inherit;
+            font-weight: inherit;
         }
 
         /* Non-coverage tab tables (Review Status, Cache): left-align all text */
@@ -1725,7 +1730,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             </div>
                         </div>
                         <div class="form-group col-md-3 mb-0">
-                            <select id="tmTargetCategory" class="form-control form-control-sm" style="display:none;width:100%;max-width:100%">
+                            <select id="tmTargetCategory" class="form-control form-control-sm" style="display:none;width:200px;max-width:200px">
                                 <option value="">Select target topic…</option>
                             </select>
                         </div>
@@ -2007,7 +2012,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <input type="hidden" id="cepTopicKey">
                     <input type="hidden" id="cepContextKey">
 
-                    <p class="mb-2"><strong>Topic:</strong> <span id="cepTopicDisplay"></span></p>
+                    <p class="mb-2"><strong>Topic/Subtopic:</strong> <span id="cepTopicDisplay"></span></p>
 
                     <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
                         <div class="mb-2"><strong>Topic Baseline Context</strong></div>
@@ -2018,11 +2023,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         </div>
                         <div class="form-row">
                             <div class="form-group col-md-6 mb-2">
-                                <label><strong>Topic Description</strong></label>
+                                <label><strong>Subtopic Description</strong></label>
                                 <textarea id="cepEffectiveTopicDescription" class="form-control" rows="2" readonly></textarea>
                             </div>
                             <div class="form-group col-md-6 mb-2">
-                                <label><strong>Topic Description</strong></label>
+                                <label><strong>Subtopic Description</strong></label>
                                 <textarea id="cepEditTopicDescription" class="form-control" rows="2"></textarea>
                             </div>
                         </div>
@@ -2034,6 +2039,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             <div class="form-group col-md-6 mb-0">
                                 <label><strong>Topic Description</strong></label>
                                 <textarea id="cepEditCategoryDescription" class="form-control" rows="2"></textarea>
+                                <div id="cepTopicImpactWarning" class="text-danger mt-1" style="display:none;font-weight:600;">WARNING: All subtopics under this topic will be affected</div>
                             </div>
                         </div>
                         <div class="d-flex justify-content-end mt-2">
@@ -5049,6 +5055,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const btn = document.getElementById('btnSaveTopicCategoryDescriptions');
             if (!btn) return;
             btn.disabled = !_topicCategoryDescriptionsChanged();
+
+            const baselineCategory = String(_activeContextEntryParamsEditor?.categoryDescriptionBaseline || '').trim();
+            const categoryNow = String(document.getElementById('cepEditCategoryDescription')?.value || '').trim();
+            const topicChanged = categoryNow !== baselineCategory;
+            const warningEl = document.getElementById('cepTopicImpactWarning');
+            if (warningEl) {
+                warningEl.style.display = topicChanged ? '' : 'none';
+            }
         }
 
         function _openContextEntryParamsDialog(jKey, topicKey, contextKey, payload) {
@@ -7663,7 +7677,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const subKey = String(row?.sub_key || '').trim();
                 if (!category || !topicKey || !subKey) continue;
                 if (!cats.has(category)) cats.set(category, []);
-                cats.get(category).push({ topic_key: topicKey, sub_key: subKey, label: String(row?.description || subKey) });
+                cats.get(category).push({
+                    topic_key: topicKey,
+                    sub_key: subKey,
+                    label: String(row?.description || subKey)
+                });
             }
 
             const sortedCats = Array.from(cats.keys()).sort((a, b) => a.localeCompare(b));
@@ -7921,21 +7939,37 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 _topicMutationRenderPreview(res.preview || _topicMutationPreviewState);
                 _topicMutationSetStatus('success', 'Successful: topic/subtopic mutation applied.', null);
 
+                // Close dialog on successful apply (rename/retire).
+                $('#topicMutationModal').modal('hide');
+
                 coverageLoaded = false;
                 try {
                     if (document.querySelector('#tab-coverage.active, #tab-coverage.show')) {
                         await loadCoverage();
                     }
                 } catch (_) {}
+
+                // Force-refresh Topics table data and UI after mutation.
                 try {
-                    if (_ecState && _ecState.initialised) {
+                    if (_ecState) {
                         _ecState.initialised = false;
                     }
-                } catch (_) {}
-                if (_ecState && _ecState.jurisdiction) {
-                    try {
-                        await ecLoadContentGrid(_ecState.jurisdiction);
-                    } catch (_) {}
+                    const topicJ = String((_ecState && _ecState.jurisdiction) || _previewJurisdiction || '').trim();
+                    if (topicJ) {
+                        await ecLoadContentGrid(topicJ);
+                    } else {
+                        await ecLoadJurisdictions();
+                    }
+                    _topicMutationRefreshOptions();
+                    if (typeof _renderEcGrid === 'function') {
+                        _renderEcGrid();
+                    }
+                } catch (refreshErr) {
+                    _topicMutationSetStatus(
+                        'warning',
+                        'Mutation applied, but Topics table refresh did not complete. Please refresh the Topics tab.',
+                        { error: String(refreshErr && (refreshErr.message || refreshErr) || 'Unknown refresh error') }
+                    );
                 }
             } catch (e) {
                 _topicMutationSetStatus('error', _friendlyActionError('topic_mutation_apply', e.message));
