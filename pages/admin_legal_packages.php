@@ -1118,9 +1118,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             </li>
             <li class="nav-item ml-auto">
                 <div class="d-flex" style="gap:6px; margin-top:8px;">
-                    <button class="btn btn-sm btn-outline-primary" data-toggle="modal" data-target="#addTopicSubtopicModal" title="Add a new category/subtopic key to the Jurisdiction Context Engine taxonomy and seed optional composition guidance.">
-                        <i class="fa fa-plus"></i> Add Topic/Subtopic
-                    </button>
                     <button class="btn btn-sm btn-success" data-toggle="modal" data-target="#addJurisdictionModal" title="Open the jurisdiction setup wizard to add a new country or subdivision and optionally seed it from fallback content.">
                         <i class="fa fa-plus"></i> Add Jurisdiction
                     </button>
@@ -1198,9 +1195,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <small class="text-muted">Tip: hold Cmd/Ctrl to select multiple (max 5).</small>
                     </div>
                     <div>
-                        <label for="coverageCategoryFilter" class="mb-1"><strong>Category:</strong></label>
+                        <label for="coverageCategoryFilter" class="mb-1"><strong>Topic:</strong></label>
                         <select id="coverageCategoryFilter" class="form-control form-control-sm" style="width:170px">
-                            <option value="">All categories</option>
+                            <option value="">All topics</option>
                         </select>
                     </div>
                     <div style="min-width:220px;max-width:320px;flex:1">
@@ -1227,9 +1224,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <select id="ecJurisdiction" class="form-control form-control-sm" style="width:100%"></select>
                     </div>
                     <div>
-                        <label for="ecCategoryFilter" class="mb-1"><strong>Category:</strong></label>
+                        <label for="ecCategoryFilter" class="mb-1"><strong>Topic:</strong></label>
                         <select id="ecCategoryFilter" class="form-control form-control-sm" style="width:170px">
-                            <option value="">All categories</option>
+                            <option value="">All topics</option>
                         </select>
                     </div>
                     <div style="min-width:220px;max-width:320px;flex:1">
@@ -1237,13 +1234,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <input id="ecTopicFilter" class="form-control form-control-sm" placeholder="e.g. fiduciary, notice, disclosure">
                     </div>
                     <div class="ml-auto d-flex" style="gap:6px">
-                        <button class="btn btn-sm btn-outline-primary" data-toggle="modal" data-target="#addTopicSubtopicModal" title="Add a new category/subtopic key to the Jurisdiction Context Engine taxonomy and seed optional composition guidance.">
+                        <button class="btn btn-sm btn-outline-primary" data-toggle="modal" data-target="#addTopicSubtopicModal" title="Add a new Topic/Subtopic identifier to the Jurisdiction Context Engine taxonomy and seed optional composition guidance.">
                             <i class="fa fa-plus"></i> Add Topic/Subtopic
                         </button>
-                        <button class="btn btn-sm btn-outline-warning" data-toggle="modal" data-target="#topicMutationModal" id="btnOpenRenameTopicSubtopic" title="Rename an existing topic/subtopic key with previewed impact checks before applying changes.">
+                        <button class="btn btn-sm" style="background:transparent;border-color:#8b5e3c;color:#8b5e3c" data-toggle="modal" data-target="#topicMutationModal" id="btnOpenRenameTopicSubtopic" title="Rename an existing Topic/Subtopic identifier with previewed impact checks before applying changes.">
                             <i class="fa fa-edit"></i> Rename Topic/Subtopic
                         </button>
-                        <button class="btn btn-sm btn-outline-danger" data-toggle="modal" data-target="#topicMutationModal" id="btnOpenRetireTopicSubtopic" title="Retire an existing topic/subtopic key with previewed impact checks before applying changes.">
+                        <button class="btn btn-sm btn-outline-danger" data-toggle="modal" data-target="#topicMutationModal" id="btnOpenRetireTopicSubtopic" title="Retire an existing Topic/Subtopic identifier with previewed impact checks before applying changes.">
                             <i class="fa fa-archive"></i> Retire Topic/Subtopic
                         </button>
                     </div>
@@ -1448,7 +1445,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <input type="text" id="occCacheJurisdictionFilter" class="form-control form-control-sm" placeholder="us/ca">
                     </div>
                     <div style="min-width:180px">
-                        <label for="occCacheTopicFilter" class="mb-1"><strong>Topic key:</strong></label>
+                        <label for="occCacheTopicFilter" class="mb-1"><strong>Topic/Subtopic:</strong></label>
                         <input type="text" id="occCacheTopicFilter" class="form-control form-control-sm" placeholder="disclosure/annual_disclosure">
                     </div>
                     <div style="min-width:90px">
@@ -1591,40 +1588,40 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 </div>
                 <div class="modal-body">
                     <small class="text-muted d-block mb-2">
-                        Adds a new taxonomy key to <code>manifest.json</code> and optional
+                        Adds a new Topic/Subtopic identifier to <code>manifest.json</code> and optional
                         composition guidance to <code>context_entry_catalog.json</code>.
                     </small>
                     <div class="form-row">
                         <div class="form-group col-6">
-                            <label>Category key <span class="text-danger">*</span></label>
+                            <label>Topic <span class="text-danger">*</span></label>
                             <input type="text" id="newTopicCategory" class="form-control" placeholder="open_meeting" style="text-transform:lowercase">
                             <small class="text-muted">lowercase letters, numbers, underscore, hyphen</small>
                         </div>
                         <div class="form-group col-6">
-                            <label>Subtopic key <span class="text-danger">*</span></label>
+                            <label>Subtopic <span class="text-danger">*</span></label>
                             <input type="text" id="newTopicSubKey" class="form-control" placeholder="notice_requirement" style="text-transform:lowercase">
                             <small class="text-muted">lowercase letters, numbers, underscore, hyphen</small>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label>Topic description <span class="text-danger">*</span></label>
+                        <label>Subtopic description <span class="text-danger">*</span></label>
                         <textarea id="newTopicDescription" class="form-control" rows="2" placeholder="e.g., Required advance notice period and delivery method for board meetings"></textarea>
                     </div>
 
                     <div class="form-group">
-                        <label>Category description <small class="text-muted">(required for new category)</small></label>
+                        <label>Topic description <small class="text-muted">(required for a new topic)</small></label>
                         <textarea id="newTopicCategoryDescription" class="form-control" rows="2" placeholder="e.g., Board meeting transparency, notice, executive session rules"></textarea>
                     </div>
 
                     <div class="form-group">
-                        <label>Seed category defaults from <small class="text-muted">(optional)</small></label>
+                        <label>Seed topic defaults from <small class="text-muted">(optional)</small></label>
                         <input type="text" id="newTopicSeedCategory" class="form-control" placeholder="e.g. open_meeting">
                     </div>
 
                     <div class="border rounded p-2" style="background:#f8f9fb">
                         <div class="mb-2"><strong>Optional Topic Guidance</strong></div>
-                        <p class="mb-2 text-muted" style="font-size:0.9em">These optional settings influence future generated recommendations for this topic/subtopic. They do not regenerate the current recommendation automatically.</p>
+                        <p class="mb-2 text-muted" style="font-size:0.9em">These optional settings influence future generated recommendations for this Topic/Subtopic. They do not regenerate the current recommendation automatically.</p>
                         <div class="form-group mb-2">
                             <label>Entry purpose</label>
                             <textarea id="newTopicEntryPurpose" class="form-control" rows="2" placeholder="e.g., Explain board meeting notice, agenda, and open meeting transparency obligations."></textarea>
@@ -1673,7 +1670,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         </div>
                     </div>
                     <div class="form-group mb-0 mt-2">
-                        <small class="text-muted">Resolved key: <code id="newTopicKeyPreview">—</code></small>
+                        <small class="text-muted">Resolved Topic/Subtopic: <code id="newTopicKeyPreview">—</code></small>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -1691,28 +1688,50 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         <div class="modal-dialog modal-lg" role="document" style="max-width:900px">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Topic/Subtopic Mutation</h5>
+                    <h5 class="modal-title" id="tmModalTitle">Topic/Subtopic Mutation</h5>
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                 </div>
                 <div class="modal-body">
-                    <p class="text-muted mb-2" style="font-size:0.9em">Use Preview first. Apply is enabled only when preview reports no blockers.</p>
-                    <div class="form-row">
-                        <div class="form-group col-md-3">
+                    <p class="text-muted mb-2" style="font-size:0.9em">Apply runs validation checks automatically before any mutation is written.</p>
+                    <div class="form-row align-items-end">
+                        <div class="form-group col-md-3" style="max-width:100px;flex:0 0 100px">
                             <label><strong>Operation</strong></label>
-                            <select id="tmOperation" class="form-control">
-                                <option value="rename">rename</option>
-                                <option value="retire">retire</option>
-                            </select>
+                            <input id="tmOperationDisplay" class="form-control" readonly>
+                            <input id="tmOperation" type="hidden" value="rename">
                         </div>
                         <div class="form-group col-md-4">
-                            <label><strong>From topic key</strong></label>
-                            <input id="tmFromTopicKey" class="form-control" placeholder="e.g. open_meeting/notice_requirement" style="text-transform:lowercase">
+                            <label><strong>Source topic</strong></label>
+                            <select id="tmFromTopicKey" class="form-control">
+                                <option value="">Select a topic…</option>
+                            </select>
                         </div>
-                        <div class="form-group col-md-5" id="tmToTopicKeyWrap">
-                            <label><strong>To topic key</strong></label>
-                            <input id="tmToTopicKey" class="form-control" placeholder="e.g. open_meeting/notice_requirements" style="text-transform:lowercase">
+                        <div class="form-group col-md-2" id="tmToTopicCategoryWrap" style="min-width:200px;max-width:200px;flex:0 0 200px">
+                            <label><strong>Topic</strong></label>
+                            <input id="tmNewDestinationCategory" class="form-control" readonly>
+                        </div>
+                        <div class="form-group col-md-3" id="tmToTopicSubKeyWrap">
+                            <label><strong>Destination subtopic</strong></label>
+                            <input id="tmToTopicKey" class="form-control" style="text-transform:lowercase;width:200px;max-width:200px;">
                         </div>
                     </div>
+
+                    <div id="tmMoveCategoryRow" class="form-row align-items-center mb-2">
+                        <div class="form-group col-md-3 mb-0" style="max-width:100px;flex:0 0 100px"></div>
+                        <div class="form-group col-md-4 mb-0"></div>
+                        <div class="form-group col-md-2 mb-0" style="min-width:200px;max-width:200px;flex:0 0 200px">
+                            <div class="form-check mb-0" id="tmMoveCategoryWrap">
+                                <input class="form-check-input" type="checkbox" id="tmMoveCategory">
+                                <label class="form-check-label" for="tmMoveCategory" style="white-space:nowrap">Move to different topic</label>
+                            </div>
+                        </div>
+                        <div class="form-group col-md-3 mb-0">
+                            <select id="tmTargetCategory" class="form-control form-control-sm" style="display:none;width:100%;max-width:100%">
+                                <option value="">Select target topic…</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <small class="text-muted d-block mb-2">Topic is locked to the source by default. Enable move only when changing topics.</small>
 
                     <div class="border rounded p-2 mb-2" style="background:#f8f9fb">
                         <div class="mb-1"><strong>Safety Options</strong></div>
@@ -1744,15 +1763,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         </div>
                     </div>
 
-                    <div id="tmPreviewSummary" class="small text-muted mb-2">No preview run yet.</div>
-                    <pre id="tmPreviewOutput" class="border rounded p-2" style="background:#111;color:#e8e8e8;max-height:300px;overflow:auto;font-size:12px">No preview run yet.</pre>
+                    <div id="tmStatusWrap" style="display:none" class="mt-2">
+                        <div id="tmStatusAnnouncement" class="alert py-2 px-3 mb-2" role="status" aria-live="polite"></div>
+                        <pre id="tmStatusDetails" class="border rounded p-2" style="display:none;background:#111;color:#e8e8e8;max-height:300px;overflow:auto;font-size:12px"></pre>
+                    </div>
                 </div>
                 <div class="modal-footer d-flex justify-content-between flex-wrap" style="gap:8px">
-                    <div class="text-muted" style="font-size:0.85em">Preview checks collisions and impact. Apply performs mutation.</div>
+                    <div class="text-muted" style="font-size:0.85em">Apply first validates blockers/collisions, then performs the mutation when safe.</div>
                     <div class="d-flex flex-wrap" style="gap:6px">
                         <button class="btn btn-secondary" data-dismiss="modal">Close</button>
-                        <button class="btn btn-outline-primary" id="btnPreviewTopicMutation"><i class="fa fa-search"></i> Preview</button>
-                        <button class="btn btn-primary" id="btnApplyTopicMutation" disabled><i class="fa fa-check"></i> Apply</button>
+                        <button class="btn btn-primary" id="btnApplyTopicMutation"><i class="fa fa-check"></i> Apply</button>
                     </div>
                 </div>
             </div>
@@ -2008,17 +2028,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         </div>
                         <div class="form-row mb-0">
                             <div class="form-group col-md-6 mb-0">
-                                <label><strong>Category Description</strong></label>
+                                <label><strong>Topic Description</strong></label>
                                 <textarea id="cepEffectiveCategoryDescription" class="form-control" rows="2" readonly></textarea>
                             </div>
                             <div class="form-group col-md-6 mb-0">
-                                <label><strong>Category Description</strong></label>
+                                <label><strong>Topic Description</strong></label>
                                 <textarea id="cepEditCategoryDescription" class="form-control" rows="2"></textarea>
                             </div>
                         </div>
                         <div class="d-flex justify-content-end mt-2">
-                            <button class="btn btn-sm btn-outline-primary" id="btnSaveTopicCategoryDescriptions" title="Save edited topic/category descriptions back to manifest taxonomy." disabled>
-                                <i class="fa fa-save"></i> Save Topic/Category Descriptions
+                            <button class="btn btn-sm btn-outline-primary" id="btnSaveTopicCategoryDescriptions" title="Save edited topic/subtopic descriptions back to manifest taxonomy." disabled>
+                                <i class="fa fa-save"></i> Save Topic/Subtopic Descriptions
                             </button>
                         </div>
                     </div>
@@ -2306,11 +2326,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             coverageMode: 'Pick whether you want to look at one jurisdiction or compare several at once.',
             coverageJurisdiction: 'Choose the single jurisdiction to inspect in coverage mode.',
             coverageJurisdictions: 'Choose up to five jurisdictions to compare side by side.',
-            coverageCategoryFilter: 'Narrow the coverage matrix to one topic category.',
-            coverageTopicFilter: 'Search the coverage matrix by topic key, description, or keyword.',
+            coverageCategoryFilter: 'Narrow the coverage matrix to one topic.',
+            coverageTopicFilter: 'Search the coverage matrix by Topic/Subtopic, description, or keyword.',
             ecJurisdiction: 'Choose which specific jurisdiction appears in the Edit by Topic grid when the Specific jurisdiction level is enabled.',
-            ecCategoryFilter: 'Limit the Edit by Topic grid to one legal topic category so you can work through a narrower slice of content.',
-            ecTopicFilter: 'Filter the Edit by Topic grid by topic key, description, or keyword to jump straight to the legal content you want to inspect.',
+            ecCategoryFilter: 'Limit the Edit by Topic grid to one topic so you can work through a narrower slice of content.',
+            ecTopicFilter: 'Filter the Edit by Topic grid by Topic/Subtopic, description, or keyword to jump straight to the legal content you want to inspect.',
             ecLevelSpecific: 'Show or hide the column group for the currently selected specific jurisdiction.',
             ecLevelUsDefault: 'Show or hide the nation-level default fallback for the selected jurisdiction (for example us/default or ca/default).',
             ecLevelGlobalDefault: 'Show or hide the fallback content from global/default so you can compare jurisdiction-specific text against the global baseline.',
@@ -2326,7 +2346,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             btnClearCache: 'Clear AI cache entries without touching the legal content files.',
             occCacheTemplateFilter: 'Filter occurrence-cache entries by template path substring.',
             occCacheJurisdictionFilter: 'Filter occurrence-cache entries by jurisdiction key (for example us/ca).',
-            occCacheTopicFilter: 'Filter occurrence-cache entries by exact topic key.',
+            occCacheTopicFilter: 'Filter occurrence-cache entries by exact Topic/Subtopic.',
             occCacheLimit: 'Maximum number of occurrence-cache rows to load.',
             btnListOccurrenceCache: 'Load occurrence-scoped auto.infer cache entries using the current filters.',
             btnUsePreviewOccurrenceCache: 'Populate occurrence-cache filters from the active dependency preview context, then load matching rows.',
@@ -2339,7 +2359,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             auditJurisdiction: 'Filter the audit log down to one jurisdiction.',
             auditLimit: 'Choose how many audit log entries to show at once.',
             btnRefreshAudit: 'Reload the audit log using the current filters.',
-            depsDocFilter: 'Filter both dependency tables by document name, topic key, or keyword so you can focus on a smaller set of references.',
+            depsDocFilter: 'Filter both dependency tables by document name, Topic/Subtopic, or keyword so you can focus on a smaller set of references.',
             depsSortByTopic: 'Re-group the Document → Resources table by topic instead of keeping references in document line order.',
             btnRefreshDeps: 'Rebuild the dependency view from the current files so recent template or legal-content changes are reflected here.',
             btnExportDepsDocsCsv: 'Download the current Document → Resources dependency table as a CSV file for review or spreadsheet analysis.',
@@ -2377,13 +2397,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             btnCRReject: 'Reject this suggested update and record that the recommendation should not be applied in its current form.',
             btnCRAccept: 'Accept the suggested update exactly as recommended and mark the record as settled for this review cycle.',
             btnCRAcceptEdits: 'Accept this suggestion with operator edits. Use this when the recommendation is directionally correct but needs wording changes before approval.',
-            btnSaveTopicCategoryDescriptions: 'Save edited topic and category descriptions to manifest taxonomy.',
-            btnOpenRenameTopicSubtopic: 'Open the rename workflow for an existing topic/subtopic key with preview checks.',
-            btnOpenRetireTopicSubtopic: 'Open the retire workflow for an existing topic/subtopic key with preview checks.',
-            tmOperation: 'Choose whether to rename a topic key or retire it.',
-            tmFromTopicKey: 'Enter the existing topic key in category/subtopic format.',
-            tmToTopicKey: 'Enter the replacement topic key in category/subtopic format.',
-            tmAllowOverwriteManifest: 'Allow replacing an already existing destination key in manifest taxonomy.',
+            btnSaveTopicCategoryDescriptions: 'Save edited topic and subtopic descriptions to manifest taxonomy.',
+            btnOpenRenameTopicSubtopic: 'Open the rename workflow for an existing Topic/Subtopic with preview checks.',
+            btnOpenRetireTopicSubtopic: 'Open the retire workflow for an existing Topic/Subtopic with preview checks.',
+            tmOperation: 'Choose whether to rename a Topic/Subtopic or retire it.',
+            tmFromTopicKey: 'Enter the existing Topic/Subtopic in topic/subtopic format.',
+            tmToTopicKey: 'Enter the replacement subtopic (topic is inherited from Source topic unless Move to different topic is enabled).',
+            tmAllowOverwriteManifest: 'Allow replacing an already existing destination Topic/Subtopic in manifest taxonomy.',
             tmAllowOverwriteCatalog: 'Allow replacing an already existing destination topic override in context entry catalog.',
             tmAllowOverwriteFiles: 'Allow replacing destination files when copied during rename.',
             tmDeleteFiles: 'When retiring, also delete matching topic files from the selected layer base.',
@@ -2484,7 +2504,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 case 'template_preview':
                     return 'Unable to load template preview right now.';
                 case 'save_topic_descriptions':
-                    return 'Unable to save topic/category descriptions right now.';
+                    return 'Unable to save topic/subtopic descriptions right now.';
                 case 'topic_mutation_preview':
                     return rawMessage ? ('Unable to preview topic mutation right now.\n\nDetails: ' + rawMessage) : 'Unable to preview topic mutation right now.';
                 case 'topic_mutation_apply':
@@ -2910,7 +2930,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
 
             const cats = Array.from(new Set((matrix || []).map(r => r.category))).sort();
-            category.innerHTML = '<option value="">All categories</option>';
+            category.innerHTML = '<option value="">All topics</option>';
             for (const c of cats) {
                 const o = document.createElement('option');
                 o.value = c;
@@ -5074,7 +5094,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         async function _saveTopicCategoryDescriptionsFromDialog() {
             const topicKey = String(document.getElementById('cepTopicKey').value || '').trim();
             if (!topicKey) {
-                alert('Missing topic key.');
+                alert('Missing Topic/Subtopic.');
                 return;
             }
 
@@ -5085,7 +5105,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
             if (!categoryDescription) {
-                alert('Category description is required.');
+                alert('Topic description is required.');
                 return;
             }
 
@@ -5117,12 +5137,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }
 
                 ecLoadContentGrid(_ecState.jurisdiction || _previewJurisdiction || '');
-                alert('Topic/category descriptions saved.');
+                alert('Topic/Subtopic descriptions saved.');
             } catch (e) {
                 alert(_friendlyActionError('save_topic_descriptions', e.message));
             } finally {
                 if (btn) {
-                    btn.innerHTML = prev || '<i class="fa fa-save"></i> Save Topic/Category Descriptions';
+                    btn.innerHTML = prev || '<i class="fa fa-save"></i> Save Topic/Subtopic Descriptions';
                 }
                 _updateTopicCategorySaveButtonState();
             }
@@ -5135,7 +5155,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const topicKey = String(document.getElementById('cepTopicKey').value || '').trim();
             const contextKey = _normalizeContextKey(String(document.getElementById('cepContextKey').value || 'general.standard'));
             if (!jKey || !topicKey) {
-                alert('Missing jurisdiction or topic key.');
+                alert('Missing jurisdiction or Topic/Subtopic.');
                 return;
             }
 
@@ -5828,7 +5848,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         _toggleSourceResults(jKey, sourceIndex, true);
                         postRunMessage = 'Relevance check completed with 0 new matches. Showing existing topic/subtopic results for this source where available.';
                     } else {
-                        postRunMessage = 'Relevance check completed with 0 new matches.\n\nThis source currently did not map to any topic/subtopic keys, and there are no existing records stored for this source yet.';
+                        postRunMessage = 'Relevance check completed with 0 new matches.\n\nThis source currently did not map to any Topic/Subtopic identifiers, and there are no existing records stored for this source yet.';
                     }
                 } else {
                     await _loadJurisdictionSources(jKey);
@@ -6645,7 +6665,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return false;
             }
             if (!topicKey) {
-                alert('Unable to determine topic key for this preview line.');
+                alert('Unable to determine Topic/Subtopic for this preview line.');
                 return false;
             }
 
@@ -6716,7 +6736,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             const topicKey = String((ref && ref.topic_key) || ap.topic_key || '').trim();
             if (!topicKey) {
-                alert('Unable to determine topic key for this reference.');
+                alert('Unable to determine Topic/Subtopic for this reference.');
                 return false;
             }
 
@@ -6872,7 +6892,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const kind = ref.kind === 'section' ? 'section' : 'snippet';
             const topicKey = String(ref.topic_key || '').trim();
             if (!topicKey) {
-                alert('Unable to determine topic key for this reference.');
+                alert('Unable to determine Topic/Subtopic for this reference.');
                 return;
             }
 
@@ -7327,7 +7347,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 resWrap.innerHTML = '<p class="text-muted">No matching resources.</p>';
             } else {
                 let h = '<div class="table-responsive"><table class="table table-sm table-hover lp-admin-table"><thead class="thead-light"><tr>' +
-                    '<th>Topic key</th><th class="dep-metric-col">Docs</th><th class="dep-metric-col">Refs</th><th class="dep-metric-col">Context Entries</th><th>Documents</th></tr></thead><tbody>';
+                    '<th>Topic/Subtopic</th><th class="dep-metric-col">Docs</th><th class="dep-metric-col">Refs</th><th class="dep-metric-col">Context Entries</th><th>Documents</th></tr></thead><tbody>';
                 let lastCategory = null;
                 for (const r of displayResources) {
                     const topicKey = String(r.topic_key || '');
@@ -7630,6 +7650,58 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (el) el.textContent = key;
         }
 
+        function _tmTopicCatalogRows() {
+            return Array.isArray(_ecState?.contentRows) ? _ecState.contentRows.slice() : [];
+        }
+
+        function _tmBuildTopicOptions(selectedValue = '') {
+            const rows = _tmTopicCatalogRows();
+            const cats = new Map();
+            for (const row of rows) {
+                const category = String(row?.category || '').trim();
+                const topicKey = String(row?.topic_key || '').trim();
+                const subKey = String(row?.sub_key || '').trim();
+                if (!category || !topicKey || !subKey) continue;
+                if (!cats.has(category)) cats.set(category, []);
+                cats.get(category).push({ topic_key: topicKey, sub_key: subKey, label: String(row?.description || subKey) });
+            }
+
+            const sortedCats = Array.from(cats.keys()).sort((a, b) => a.localeCompare(b));
+            let html = '<option value="">Select a topic…</option>';
+            for (const category of sortedCats) {
+                const items = cats.get(category).slice().sort((a, b) => a.sub_key.localeCompare(b.sub_key));
+                html += '<optgroup label="' + escapeHtml(category) + '">';
+                for (const item of items) {
+                    html += '<option value="' + escapeHtml(item.topic_key) + '">' + escapeHtml(item.topic_key) + '</option>';
+                }
+                html += '</optgroup>';
+            }
+            return html;
+        }
+
+        function _tmSourceCategoryFromKey(topicKey) {
+            const key = String(topicKey || '').trim().toLowerCase();
+            return key.includes('/') ? key.split('/')[0] : '';
+        }
+
+        function _tmBuildCategoryOptions(sourceCategory = '', selectedCategory = '') {
+            const source = String(sourceCategory || '').trim().toLowerCase();
+            const selected = String(selectedCategory || '').trim().toLowerCase();
+            const set = new Set();
+            for (const row of _tmTopicCatalogRows()) {
+                const c = String(row?.category || '').trim().toLowerCase();
+                if (c) set.add(c);
+            }
+            const cats = Array.from(set).sort((a, b) => a.localeCompare(b));
+            let html = '<option value="">Select target topic…</option>';
+            for (const c of cats) {
+                if (c === source) continue;
+                const sel = (c === selected) ? ' selected' : '';
+                html += '<option value="' + escapeHtml(c) + '"' + sel + '>' + escapeHtml(c) + '</option>';
+            }
+            return html;
+        }
+
         let _topicMutationPreviewState = null;
 
         function _topicMutationCurrentOperation() {
@@ -7638,33 +7710,84 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         function _topicMutationToggleModeUI() {
             const op = _topicMutationCurrentOperation();
-            const toWrap = document.getElementById('tmToTopicKeyWrap');
-            if (toWrap) toWrap.style.display = (op === 'rename') ? '' : 'none';
+            const toCatWrap = document.getElementById('tmToTopicCategoryWrap');
+            const toSubWrap = document.getElementById('tmToTopicSubKeyWrap');
+            if (toCatWrap) toCatWrap.style.display = (op === 'rename') ? '' : 'none';
+            if (toSubWrap) toSubWrap.style.display = (op === 'rename') ? '' : 'none';
+            const moveRow = document.getElementById('tmMoveCategoryRow');
+            if (moveRow) moveRow.style.display = (op === 'rename') ? '' : 'none';
             const delWrap = document.getElementById('tmDeleteFilesWrap');
             if (delWrap) delWrap.style.display = (op === 'retire') ? '' : 'none';
+
+            const sourceKey = String(document.getElementById('tmFromTopicKey')?.value || '').trim().toLowerCase();
+            const categoryEl = document.getElementById('tmNewDestinationCategory');
+            if (categoryEl) {
+                categoryEl.value = _tmSourceCategoryFromKey(sourceKey);
+            }
+
+            const moveWrap = document.getElementById('tmMoveCategoryWrap');
+            const moveChk = document.getElementById('tmMoveCategory');
+            const targetSel = document.getElementById('tmTargetCategory');
+            if (moveWrap && moveChk && targetSel) {
+                const showMove = (op === 'rename');
+                moveWrap.style.display = showMove ? '' : 'none';
+                if (!showMove) {
+                    moveChk.checked = false;
+                    targetSel.style.display = 'none';
+                    targetSel.value = '';
+                } else {
+                    targetSel.style.display = moveChk.checked ? '' : 'none';
+                }
+            }
         }
 
         function _topicMutationReset(initialOp = 'rename') {
             const op = String(initialOp || 'rename').trim().toLowerCase() === 'retire' ? 'retire' : 'rename';
             const opSel = document.getElementById('tmOperation');
             if (opSel) opSel.value = op;
+            const opDisplay = document.getElementById('tmOperationDisplay');
+            if (opDisplay) opDisplay.value = op;
+            const titleEl = document.getElementById('tmModalTitle');
+            if (titleEl) {
+                titleEl.textContent = (op === 'retire') ? 'Delete Topic/Subtopic' : 'Rename Topic/Subtopic';
+            }
 
             const fromEl = document.getElementById('tmFromTopicKey');
             if (fromEl) fromEl.value = '';
             const toEl = document.getElementById('tmToTopicKey');
-            if (toEl) toEl.value = '';
+            if (toEl) {
+                toEl.value = '';
+                toEl.style.display = '';
+            }
+            const newCategoryEl = document.getElementById('tmNewDestinationCategory');
+            if (newCategoryEl) newCategoryEl.value = '';
+            const moveChk = document.getElementById('tmMoveCategory');
+            const targetSel = document.getElementById('tmTargetCategory');
+            if (moveChk) moveChk.checked = false;
+            if (targetSel) {
+                targetSel.value = '';
+                targetSel.style.display = 'none';
+            }
             ['tmAllowOverwriteManifest', 'tmAllowOverwriteCatalog', 'tmAllowOverwriteFiles', 'tmDeleteFiles'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.checked = false;
             });
 
             _topicMutationPreviewState = null;
-            const summary = document.getElementById('tmPreviewSummary');
-            if (summary) summary.textContent = 'No preview run yet.';
-            const out = document.getElementById('tmPreviewOutput');
-            if (out) out.textContent = 'No preview run yet.';
+            const statusWrap = document.getElementById('tmStatusWrap');
+            const statusAnn = document.getElementById('tmStatusAnnouncement');
+            const statusDetails = document.getElementById('tmStatusDetails');
+            if (statusWrap) statusWrap.style.display = 'none';
+            if (statusAnn) {
+                statusAnn.className = 'alert py-2 px-3 mb-2';
+                statusAnn.textContent = '';
+            }
+            if (statusDetails) {
+                statusDetails.style.display = 'none';
+                statusDetails.textContent = '';
+            }
             const applyBtn = document.getElementById('btnApplyTopicMutation');
-            if (applyBtn) applyBtn.disabled = true;
+            if (applyBtn) applyBtn.disabled = false;
 
             _topicMutationToggleModeUI();
         }
@@ -7681,7 +7804,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 jurisdiction: String(_ecState?.jurisdiction || _previewJurisdiction || '').trim(),
             };
             if (op === 'rename') {
-                payload.to_topic_key = String(document.getElementById('tmToTopicKey')?.value || '').trim().toLowerCase();
+                const customTarget = String(document.getElementById('tmToTopicKey')?.value || '').trim().toLowerCase();
+                const sourceCategory = _tmSourceCategoryFromKey(payload.from_topic_key);
+                const moveCategory = !!document.getElementById('tmMoveCategory')?.checked;
+                const targetCategory = moveCategory ? String(document.getElementById('tmTargetCategory')?.value || '').trim().toLowerCase() : sourceCategory;
+                payload.to_topic_key = (targetCategory && customTarget) ? `${targetCategory}/${customTarget}` : '';
             }
             return payload;
         }
@@ -7695,78 +7822,91 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         function _topicMutationRenderPreview(data) {
-            const blockers = Array.isArray(data?.blockers) ? data.blockers : [];
-            const canApply = !!(data && data.can_apply && blockers.length === 0);
-
-            const summary = document.getElementById('tmPreviewSummary');
-            if (summary) {
-                const op = String(data?.operation || _topicMutationCurrentOperation());
-                const fromKey = String(data?.from_topic_key || '');
-                const toKey = String(data?.to_topic_key || '');
-                const details = [];
-                if (op === 'rename' && toKey) details.push(`${fromKey} → ${toKey}`);
-                else if (fromKey) details.push(fromKey);
-                details.push(canApply ? 'no blockers' : `${blockers.length} blocker(s)`);
-                summary.textContent = `Preview (${op}): ${details.join(' | ')}`;
-            }
-
-            const out = document.getElementById('tmPreviewOutput');
-            if (out) {
-                out.textContent = JSON.stringify(data || {}, null, 2);
-            }
-
-            const applyBtn = document.getElementById('btnApplyTopicMutation');
-            if (applyBtn) applyBtn.disabled = !canApply;
-
             _topicMutationPreviewState = data;
         }
 
-        async function _topicMutationPreviewRequest() {
+        function _topicMutationSetStatus(kind = 'info', message = '', detailsObj = null) {
+            const wrap = document.getElementById('tmStatusWrap');
+            const ann = document.getElementById('tmStatusAnnouncement');
+            const details = document.getElementById('tmStatusDetails');
+            if (!wrap || !ann || !details) return;
+
+            wrap.style.display = '';
+            ann.className = 'alert py-2 px-3 mb-2 ' +
+                (kind === 'success' ? 'alert-success' : kind === 'error' ? 'alert-danger' : kind === 'warning' ? 'alert-warning' : 'alert-info');
+            ann.textContent = String(message || '').trim();
+
+            if (detailsObj) {
+                details.style.display = '';
+                details.textContent = JSON.stringify(detailsObj, null, 2);
+            } else {
+                details.style.display = 'none';
+                details.textContent = '';
+            }
+        }
+
+        function _topicMutationRefreshOptions() {
+            const fromSel = document.getElementById('tmFromTopicKey');
+            const categoryEl = document.getElementById('tmNewDestinationCategory');
+            const targetSel = document.getElementById('tmTargetCategory');
+            if (fromSel) {
+                const currentFrom = String(fromSel.value || '');
+                fromSel.innerHTML = _tmBuildTopicOptions(currentFrom);
+                if (currentFrom) fromSel.value = currentFrom;
+            }
+            if (categoryEl) {
+                categoryEl.value = _tmSourceCategoryFromKey(String(fromSel?.value || ''));
+            }
+            if (targetSel) {
+                const sourceCategory = _tmSourceCategoryFromKey(String(fromSel?.value || ''));
+                const currentTarget = String(targetSel.value || '').trim().toLowerCase();
+                targetSel.innerHTML = _tmBuildCategoryOptions(sourceCategory, currentTarget);
+                if (currentTarget) targetSel.value = currentTarget;
+            }
+        }
+
+        async function _topicMutationPreviewRequest(payloadArg = null, silent = false) {
             const action = _topicMutationActionName('preview');
-            const payload = _topicMutationPayload();
+            const payload = payloadArg || _topicMutationPayload();
             if (!payload.from_topic_key) {
-                alert('From topic key is required.');
-                return;
+                if (!silent) _topicMutationSetStatus('error', 'Source topic is required.');
+                return null;
             }
             if (_topicMutationCurrentOperation() === 'rename' && !payload.to_topic_key) {
-                alert('To topic key is required for rename.');
-                return;
-            }
-
-            const btn = document.getElementById('btnPreviewTopicMutation');
-            const prev = btn ? btn.innerHTML : '';
-            if (btn) {
-                btn.disabled = true;
-                btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Previewing…';
+                if (!silent) _topicMutationSetStatus('error', 'Destination key is required for rename.');
+                return null;
             }
 
             try {
                 const res = await call(action, payload);
                 _topicMutationRenderPreview(res);
+                return res;
             } catch (e) {
-                alert(_friendlyActionError('topic_mutation_preview', e.message));
-            } finally {
-                if (btn) {
-                    btn.disabled = false;
-                    btn.innerHTML = prev || '<i class="fa fa-search"></i> Preview';
-                }
+                if (!silent) _topicMutationSetStatus('error', _friendlyActionError('topic_mutation_preview', e.message));
+                return null;
             }
         }
 
         async function _topicMutationApplyRequest() {
-            if (!_topicMutationPreviewState || !_topicMutationPreviewState.can_apply) {
-                alert('Run a successful preview before applying.');
+            const payload = _topicMutationPayload();
+            const preview = await _topicMutationPreviewRequest(payload, true);
+            if (!preview) {
+                _topicMutationSetStatus('error', 'Could not run validation checks. Please verify your inputs.');
                 return;
             }
+            if (!preview.can_apply) {
+                _topicMutationSetStatus('warning', 'Cannot apply due to blockers. Review details below.', preview);
+                return;
+            }
+
             const action = _topicMutationActionName('apply');
-            const payload = _topicMutationPayload();
 
             const op = _topicMutationCurrentOperation();
             const fromKey = String(payload.from_topic_key || '');
             const toKey = String(payload.to_topic_key || '');
-            const confirmMsg = op === 'rename'
-                ? `Apply rename ${fromKey} -> ${toKey}?`
-                : `Apply retire for ${fromKey}?`;
+            const confirmMsg = op === 'rename' ?
+                `Apply rename ${fromKey} -> ${toKey}?` :
+                `Apply retire for ${fromKey}?`;
             if (!confirm(confirmMsg)) return;
 
             const btn = document.getElementById('btnApplyTopicMutation');
@@ -7779,8 +7919,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             try {
                 const res = await call(action, payload);
                 _topicMutationRenderPreview(res.preview || _topicMutationPreviewState);
-                alert('Topic mutation applied successfully.');
-                $('#topicMutationModal').modal('hide');
+                _topicMutationSetStatus('success', 'Successful: topic/subtopic mutation applied.', null);
 
                 coverageLoaded = false;
                 try {
@@ -7794,10 +7933,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     }
                 } catch (_) {}
                 if (_ecState && _ecState.jurisdiction) {
-                    try { await ecLoadContentGrid(_ecState.jurisdiction); } catch (_) {}
+                    try {
+                        await ecLoadContentGrid(_ecState.jurisdiction);
+                    } catch (_) {}
                 }
             } catch (e) {
-                alert(_friendlyActionError('topic_mutation_apply', e.message));
+                _topicMutationSetStatus('error', _friendlyActionError('topic_mutation_apply', e.message));
             } finally {
                 if (btn) {
                     btn.disabled = false;
@@ -7839,27 +7980,49 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         document.getElementById('btnOpenRenameTopicSubtopic').addEventListener('click', () => {
             _topicMutationReset('rename');
+            _topicMutationRefreshOptions();
         });
         document.getElementById('btnOpenRetireTopicSubtopic').addEventListener('click', () => {
             _topicMutationReset('retire');
+            _topicMutationRefreshOptions();
         });
-        document.getElementById('tmOperation').addEventListener('change', () => {
-            _topicMutationToggleModeUI();
-            _topicMutationPreviewState = null;
-            const applyBtn = document.getElementById('btnApplyTopicMutation');
-            if (applyBtn) applyBtn.disabled = true;
-        });
+        const tmFromTopicKey = document.getElementById('tmFromTopicKey');
+        if (tmFromTopicKey) {
+            tmFromTopicKey.addEventListener('change', () => {
+                _topicMutationRefreshOptions();
+                _topicMutationToggleModeUI();
+                _topicMutationPreviewState = null;
+            });
+        }
+        const tmMoveCategory = document.getElementById('tmMoveCategory');
+        if (tmMoveCategory) {
+            tmMoveCategory.addEventListener('change', () => {
+                const targetSel = document.getElementById('tmTargetCategory');
+                if (targetSel) {
+                    targetSel.style.display = tmMoveCategory.checked ? '' : 'none';
+                    if (!tmMoveCategory.checked) targetSel.value = '';
+                }
+                _topicMutationPreviewState = null;
+            });
+        }
+        const tmTargetCategory = document.getElementById('tmTargetCategory');
+        if (tmTargetCategory) {
+            tmTargetCategory.addEventListener('change', () => {
+                _topicMutationPreviewState = null;
+            });
+        }
         ['tmFromTopicKey', 'tmToTopicKey'].forEach(id => {
             const el = document.getElementById(id);
             if (!el) return;
             el.addEventListener('input', () => {
                 el.value = String(el.value || '').toLowerCase();
                 _topicMutationPreviewState = null;
-                const applyBtn = document.getElementById('btnApplyTopicMutation');
-                if (applyBtn) applyBtn.disabled = true;
             });
         });
-        document.getElementById('btnPreviewTopicMutation').addEventListener('click', _topicMutationPreviewRequest);
+        const tmNewDestinationCategory = document.getElementById('tmNewDestinationCategory');
+        if (tmNewDestinationCategory) {
+            tmNewDestinationCategory.addEventListener('focus', () => tmNewDestinationCategory.blur());
+        }
         document.getElementById('btnApplyTopicMutation').addEventListener('click', _topicMutationApplyRequest);
         $('#topicMutationModal').on('hidden.bs.modal', function() {
             _topicMutationReset('rename');
@@ -7878,7 +8041,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
             if (!/^[a-z0-9_-]+$/.test(subKey)) {
-                alert('Subtopic key is required and must use lowercase letters, numbers, underscore, or hyphen.');
+                alert('Subtopic is required and must use lowercase letters, numbers, underscore, or hyphen.');
                 return;
             }
             if (!topicDescription) {
@@ -7894,7 +8057,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             const topicKey = `${categoryKey}/${subKey}`;
             const ok = confirm(
-                `Create new topic key ${topicKey}?\n\n` +
+                `Create new Topic/Subtopic ${topicKey}?\n\n` +
                 `This updates manifest taxonomy (system-wide) and may update context entry catalog guidance.`
             );
             if (!ok) return;
@@ -7915,7 +8078,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                 await call('createTopicSubtopic', payload);
                 $('#addTopicSubtopicModal').modal('hide');
-                alert('Created topic key ' + topicKey + '.\n\nNext: run regenerate_ai_legal_rollout_pack.php to refresh queue artifacts.');
+                alert('Created Topic/Subtopic ' + topicKey + '.\n\nNext: run regenerate_ai_legal_rollout_pack.php to refresh queue artifacts.');
 
                 // Refresh active views that depend on manifest taxonomy.
                 coverageLoaded = false;
@@ -9885,7 +10048,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                 const categorySel = document.getElementById('ecCategoryFilter');
                 const currentCategory = (categorySel.value || '').trim();
-                categorySel.innerHTML = '<option value="">All categories</option>' +
+                categorySel.innerHTML = '<option value="">All topics</option>' +
                     _ecState.contentCategories.map(cat => '<option value="' + escapeHtml(cat) + '">' + escapeHtml(cat) + '</option>').join('');
                 if (currentCategory && _ecState.contentCategories.includes(currentCategory)) {
                     categorySel.value = currentCategory;

@@ -3458,9 +3458,6 @@ function tkmPreviewMutation(array $params, string $operation): array
     if ($operation === 'rename') {
         $to = tkmParseTopicKey((string)($params['to_topic_key'] ?? ''));
         if (empty($to['ok'])) return ['ok' => false, 'error' => $to['error'] ?? 'Invalid destination topic key'];
-        if ($to['category'] !== $from['category']) {
-            return ['ok' => false, 'error' => 'Rename is allowed only within the same category.'];
-        }
     }
 
     $allowManifest = tkmFlag($params, 'allow_overwrite_manifest', false);
@@ -3495,7 +3492,8 @@ function tkmPreviewMutation(array $params, string $operation): array
             foreach (tkmTopicFiles((string)$layerInfo['write_base'], $jKey, $from['topic_key']) as $row) {
                 $suffix = substr((string)$row['name'], strlen($from['sub_key']));
                 $dstName = $to['sub_key'] . $suffix;
-                $dst = dirname((string)$row['full_path']) . '/' . $dstName;
+                $dstDir = rtrim((string)$layerInfo['write_base'], '/') . '/jurisdictions/' . $jKey . '/' . $to['category'];
+                $dst = $dstDir . '/' . $dstName;
                 $exists = is_file($dst);
                 $filePlan[] = [
                     'layer' => $layerInfo['layer'],
@@ -3584,6 +3582,17 @@ function tkmApplyMutation(array $params, string $operation): array
     $oldDesc = (string)($cats[$from['category']]['topic_keys'][$from['sub_key']] ?? '');
 
     if ($operation === 'rename' && !empty($to['ok'])) {
+        if (!isset($cats[$to['category']]) || !is_array($cats[$to['category']])) {
+            $targetCategoryDescription = trim((string)($params['target_category_description'] ?? ''));
+            $fallbackDescription = (string)($cats[$from['category']]['description'] ?? '');
+            $cats[$to['category']] = [
+                'description' => $targetCategoryDescription !== '' ? $targetCategoryDescription : $fallbackDescription,
+                'topic_keys' => [],
+            ];
+        }
+        if (!is_array($cats[$to['category']]['topic_keys'] ?? null)) {
+            $cats[$to['category']]['topic_keys'] = [];
+        }
         $cats[$to['category']]['topic_keys'][$to['sub_key']] = $oldDesc;
     }
     unset($cats[$from['category']]['topic_keys'][$from['sub_key']]);
@@ -3631,6 +3640,10 @@ function tkmApplyMutation(array $params, string $operation): array
             $src = (string)($f['src'] ?? '');
             $dst = (string)($f['dst'] ?? '');
             if ($src === '' || $dst === '' || !is_file($src)) continue;
+            $dstDir = dirname($dst);
+            if (!is_dir($dstDir)) {
+                @mkdir($dstDir, 0775, true);
+            }
             if (is_file($dst) && !$allowFiles) {
                 $fileSkips[] = ['src' => $src, 'dst' => $dst, 'reason' => 'exists'];
                 continue;
