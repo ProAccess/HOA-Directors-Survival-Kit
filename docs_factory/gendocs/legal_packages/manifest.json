@@ -34,55 +34,55 @@
             "description": "Member and buyer disclosure obligations",
             "topic_keys": {
                 "annual_disclosure": "Required annual disclosure package contents and deadline",
-                "resale_disclosure": "Documents required at time of unit resale",
-                "assessment_disclosure": "Assessment, special assessment, and lien disclosure rules"
+                "assessment_disclosure": "Assessment, special assessment, and lien disclosure rules",
+                "resale_disclosure": "Documents required at time of unit resale"
             }
         },
         "election": {
             "description": "Board election procedures, balloting, inspector of elections",
             "topic_keys": {
-                "timeline": "Required election notice and preparation timeline",
                 "ballot_requirements": "Secret ballot, double-envelope, and mail ballot rules",
+                "candidate_eligibility": "Candidate qualification and disqualification rules",
                 "inspector": "Inspector of elections role, qualifications, duties",
                 "quorum": "Quorum thresholds for elections and owner votes",
-                "candidate_eligibility": "Candidate qualification and disqualification rules"
+                "timeline": "Required election notice and preparation timeline"
             }
         },
         "enforcement": {
             "description": "Rule enforcement due process, fines, hearings",
             "topic_keys": {
+                "adrs": "Alternative dispute resolution requirements before litigation",
                 "due_process": "Required notice and hearing procedures before imposing fines",
                 "fine_schedule": "Statutory limits or guidance on fine amounts",
-                "idrs": "Internal dispute resolution requirements",
-                "adrs": "Alternative dispute resolution requirements before litigation"
+                "idrs": "Internal dispute resolution requirements"
             }
         },
         "fiduciary": {
             "description": "Director fiduciary duties, standard of care, due diligence obligations",
             "topic_keys": {
-                "standard_of_care": "Applicable legal standard for director duty of care",
-                "duty_of_loyalty": "Conflict-of-interest avoidance and self-dealing prohibitions",
-                "due_diligence": "Investigation and informed-decision requirements",
                 "business_judgment": "Business judgment rule protection and its limits",
-                "liability_exposure": "Personal liability risks and D&O insurance context"
+                "due_diligence": "Investigation and informed-decision requirements",
+                "duty_of_loyalty": "Conflict-of-interest avoidance and self-dealing prohibitions",
+                "liability_exposure": "Personal liability risks and D&O insurance context",
+                "standard_of_care": "Applicable legal standard for director duty of care"
             }
         },
         "open_meeting": {
             "description": "Board meeting transparency, notice, executive session rules",
             "topic_keys": {
-                "notice_requirement": "Required advance notice period and delivery method for board meetings",
-                "overview": "General open meeting law summary for this jurisdiction",
                 "executive_session": "Permitted topics and procedures for closed executive sessions",
                 "member_participation": "Member rights to attend and speak at open meetings",
-                "minutes_requirement": "Minutes recording and availability obligations"
+                "minutes_requirement": "Minutes recording and availability obligations",
+                "notice_requirement": "Required advance notice period and delivery method for board meetings",
+                "overview": "General open meeting law summary for this jurisdiction"
             }
         },
         "reserve": {
             "description": "Reserve funding, studies, and disclosure requirements",
             "topic_keys": {
-                "study_requirement": "Mandatory reserve study frequency and scope",
+                "disclosure": "Reserve disclosure to members and prospective buyers",
                 "funding_standard": "Required funding level or percentage",
-                "disclosure": "Reserve disclosure to members and prospective buyers"
+                "study_requirement": "Mandatory reserve study frequency and scope"
             }
         },
         "rules": {
@@ -91,6 +91,10 @@
                 "amendment_procedures": "Procedural requirements for adopting or amending operating rules",
                 "enforcement_consistency": "Requirement for uniform, non-arbitrary, non-capricious enforcement"
             }
+        },
+        "test_topic": {
+            "description": "This is a test topic description",
+            "topic_keys": []
         }
     },
     "supported_jurisdictions": {

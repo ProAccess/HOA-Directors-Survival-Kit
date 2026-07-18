@@ -140,6 +140,26 @@
                 "assn_type",
                 "num_homes"
             ]
+        },
+        "test_topic": {
+            "entry_purpose": "Provide jurisdiction-grounded HOA governance guidance that is publication-ready for volunteer directors.",
+            "placement_mode": "flexible",
+            "target_length_words_min": 80,
+            "target_length_words_max": 220,
+            "structure_hint": "single_paragraph",
+            "must_include": [
+                "jurisdiction-appropriate authority framing",
+                "plain-English governance guidance"
+            ],
+            "must_avoid": [
+                "legal advice phrasing",
+                "fabricated citations",
+                "dangling conditional clauses"
+            ],
+            "allow_conditionals": true,
+            "conditional_max_per_entry": 3,
+            "require_branch_self_check": true,
+            "variable_focus": []
         }
     },
     "topic_overrides": {

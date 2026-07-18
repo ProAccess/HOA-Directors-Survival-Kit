@@ -1697,7 +1697,24 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                 </div>
                 <div class="modal-body">
+                    <div class="alert alert-danger py-2 px-3 mb-2" role="alert" style="font-weight:600">
+                        WARNING: Any templates that rely upon a Topic or Subtopic that has been renamed, moved or retired will be invalidated and no longer work.
+                    </div>
                     <p class="text-muted mb-2" style="font-size:0.9em">Apply runs validation checks automatically before any mutation is written.</p>
+                    <div class="border rounded p-2 mb-2" style="background:#fff">
+                        <div class="mb-2"><strong>Operate on:</strong></div>
+                        <div class="d-flex flex-wrap align-items-center" style="gap:16px">
+                            <label class="mb-0 d-flex align-items-center" for="tmScopeSubtopic" style="gap:8px;cursor:pointer">
+                                <input type="radio" name="tmMutationScope" id="tmScopeSubtopic" value="subtopic" checked>
+                                <span>Subtopic</span>
+                            </label>
+                            <label class="mb-0 d-flex align-items-center" for="tmScopeTopic" style="gap:8px;cursor:pointer">
+                                <input type="radio" name="tmMutationScope" id="tmScopeTopic" value="topic">
+                                <span>Topic</span>
+                            </label>
+                        </div>
+                        <div id="tmScopeWarning" class="text-danger mt-2" style="display:none;font-weight:600">WARNING: Any subtopics under this topic will be affected.</div>
+                    </div>
                     <div class="form-row align-items-end">
                         <div class="form-group col-md-3" style="max-width:100px;flex:0 0 100px">
                             <label><strong>Operation</strong></label>
@@ -1707,7 +1724,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <div class="form-group col-md-4">
                             <label><strong>Source topic</strong></label>
                             <select id="tmFromTopicKey" class="form-control">
-                                <option value="">Select a topic…</option>
+                                <option value="">Select a subtopic…</option>
                             </select>
                         </div>
                         <div class="form-group col-md-2" id="tmToTopicCategoryWrap" style="min-width:200px;max-width:200px;flex:0 0 200px">
@@ -1736,7 +1753,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         </div>
                     </div>
 
-                    <small class="text-muted d-block mb-2">Topic is locked to the source by default. Enable move only when changing topics.</small>
+                    <small id="tmScopeHelper" class="text-muted d-block mb-2">Subtopic is locked to the source by default. Enable move only when changing topics.</small>
 
                     <div class="border rounded p-2 mb-2" style="background:#f8f9fb">
                         <div class="mb-1"><strong>Safety Options</strong></div>
@@ -2012,7 +2029,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <input type="hidden" id="cepTopicKey">
                     <input type="hidden" id="cepContextKey">
 
-                    <p class="mb-2"><strong>Topic/Subtopic:</strong> <span id="cepTopicDisplay"></span></p>
+                    <div class="d-flex flex-wrap align-items-center justify-content-between mb-2" style="gap:8px">
+                        <p class="mb-0"><strong>Topic/Subtopic:</strong> <span id="cepTopicDisplay"></span></p>
+                        <div class="d-flex" style="gap:6px">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="btnCepPrev" disabled>&lt; Previous</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="btnCepNext" disabled>Next &gt;</button>
+                        </div>
+                    </div>
 
                     <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
                         <div class="mb-2"><strong>Topic Baseline Context</strong></div>
@@ -2165,7 +2188,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <div class="text-muted" style="font-size:0.85em">Parameters are saved per topic/subtopic override for future generation runs.</div>
                     <div class="d-flex flex-wrap" style="gap:6px">
                         <button class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-                        <button class="btn btn-primary" id="btnSaveContextEntryParams">Save Parameters</button>
+                        <button class="btn btn-primary" id="btnSaveContextEntryParams" disabled>Save Parameters</button>
                     </div>
                 </div>
             </div>
@@ -2409,10 +2432,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             tmOperation: 'Choose whether to rename a Topic/Subtopic or retire it.',
             tmFromTopicKey: 'Enter the existing Topic/Subtopic in topic/subtopic format.',
             tmToTopicKey: 'Enter the replacement subtopic (topic is inherited from Source topic unless Move to different topic is enabled).',
-            tmAllowOverwriteManifest: 'Allow replacing an already existing destination Topic/Subtopic in manifest taxonomy.',
-            tmAllowOverwriteCatalog: 'Allow replacing an already existing destination topic override in context entry catalog.',
-            tmAllowOverwriteFiles: 'Allow replacing destination files when copied during rename.',
-            tmDeleteFiles: 'When retiring, also delete matching topic files from the selected layer base.',
+            tmAllowOverwriteManifest: 'Replace an existing destination Topic/Subtopic in the master taxonomy if it already exists.',
+            tmAllowOverwriteCatalog: 'Replace existing destination guidance settings if they already exist.',
+            tmAllowOverwriteFiles: 'Replace existing destination content files during rename or move.',
+            tmDeleteFiles: 'Also delete related content files from storage when retiring this Topic/Subtopic.',
             btnPreviewTopicMutation: 'Preview blockers, collisions, and impact before applying a mutation.',
             btnApplyTopicMutation: 'Apply the currently previewed mutation if no blockers remain.',
         };
@@ -5043,6 +5066,73 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return _getTopicGuidanceParamsFromForm(_topicGuidanceFieldIds.contextEntry);
         }
 
+        let _contextEntryParamsBaselineSig = '';
+
+        function _stableSerialize(value) {
+            if (Array.isArray(value)) {
+                return value.map(_stableSerialize);
+            }
+            if (value && typeof value === 'object') {
+                const out = {};
+                Object.keys(value).sort().forEach(k => {
+                    out[k] = _stableSerialize(value[k]);
+                });
+                return out;
+            }
+            return value;
+        }
+
+        function _contextEntryParamsSignature() {
+            const current = _getContextEntryParamsFromForm();
+            return JSON.stringify(_stableSerialize(current || {}));
+        }
+
+        function _setContextEntryParamsBaseline() {
+            _contextEntryParamsBaselineSig = _contextEntryParamsSignature();
+        }
+
+        function _updateContextEntryParamsSaveButtonState() {
+            const btn = document.getElementById('btnSaveContextEntryParams');
+            if (!btn) return;
+            const cur = _contextEntryParamsSignature();
+            btn.disabled = (_contextEntryParamsBaselineSig === '' || cur === _contextEntryParamsBaselineSig);
+        }
+
+        function _contextEntryDialogTopics() {
+            const rows = _ecSortRowsForDisplay(_ecFilteredRows());
+            const keys = [];
+            const seen = new Set();
+            for (const row of rows) {
+                const key = String(row?.topic_key || '').trim();
+                if (!key || seen.has(key)) continue;
+                seen.add(key);
+                keys.push(key);
+            }
+            return keys;
+        }
+
+        function _updateContextEntryNavButtons() {
+            const prevBtn = document.getElementById('btnCepPrev');
+            const nextBtn = document.getElementById('btnCepNext');
+            if (!prevBtn || !nextBtn) return;
+            const topicKey = String(document.getElementById('cepTopicKey')?.value || '').trim();
+            const list = _contextEntryDialogTopics();
+            const idx = list.indexOf(topicKey);
+            prevBtn.disabled = (idx <= 0);
+            nextBtn.disabled = (idx < 0 || idx >= (list.length - 1));
+        }
+
+        async function _contextEntryNavigate(offset) {
+            const topicKey = String(document.getElementById('cepTopicKey')?.value || '').trim();
+            if (!topicKey) return;
+            const list = _contextEntryDialogTopics();
+            const idx = list.indexOf(topicKey);
+            if (idx < 0) return;
+            const nextIdx = idx + Number(offset || 0);
+            if (nextIdx < 0 || nextIdx >= list.length) return;
+            await _openContextEntryParamsForTopic(list[nextIdx], '');
+        }
+
         function _topicCategoryDescriptionsChanged() {
             const baselineTopic = String(_activeContextEntryParamsEditor?.topicDescriptionBaseline || '').trim();
             const baselineCategory = String(_activeContextEntryParamsEditor?.categoryDescriptionBaseline || '').trim();
@@ -5102,6 +5192,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _setContextEntryEffectiveInForm(effectiveParams);
             _setContextEntryParamsInForm(overrideParams);
             _updateTopicCategorySaveButtonState();
+            _setContextEntryParamsBaseline();
+            _updateContextEntryParamsSaveButtonState();
+            _updateContextEntryNavButtons();
             $('#contextEntryParamsModal').modal('show');
         }
 
@@ -5198,6 +5291,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 };
                 updateRecords(state.checkRun && state.checkRun.records);
                 updateRecords(state.checkPanelRecords);
+
+                _setContextEntryParamsBaseline();
+                _updateContextEntryParamsSaveButtonState();
 
                 $('#contextEntryParamsModal').modal('hide');
                 ecLoadContentGrid(_ecState.jurisdiction || jKey);
@@ -5980,9 +6076,26 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         document.getElementById('btnCRReject').addEventListener('click', () => _saveCheckReview('rejected'));
         document.getElementById('btnCRDefer').addEventListener('click', () => _saveCheckReview('deferred'));
         document.getElementById('btnSaveContextEntryParams').addEventListener('click', _saveContextEntryParamsFromDialog);
+        document.getElementById('btnCepPrev').addEventListener('click', () => _contextEntryNavigate(-1));
+        document.getElementById('btnCepNext').addEventListener('click', () => _contextEntryNavigate(1));
         document.getElementById('btnSaveTopicCategoryDescriptions').addEventListener('click', _saveTopicCategoryDescriptionsFromDialog);
         document.getElementById('cepEditTopicDescription').addEventListener('input', _updateTopicCategorySaveButtonState);
         document.getElementById('cepEditCategoryDescription').addEventListener('input', _updateTopicCategorySaveButtonState);
+        [
+            'cepParamPurpose',
+            'cepParamPlacement',
+            'cepParamMinWords',
+            'cepParamMaxWords',
+            'cepParamStructure',
+            'cepParamMustInclude',
+            'cepParamMustAvoid',
+            'cepParamVariableFocus',
+        ].forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('input', _updateContextEntryParamsSaveButtonState);
+            el.addEventListener('change', _updateContextEntryParamsSaveButtonState);
+        });
 
         $('#checkReviewModal').on('hidden.bs.modal', function() {
             const rtn = _pendingPreviewReturnAfterSourceReview;
@@ -6003,6 +6116,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         $('#contextEntryParamsModal').on('hidden.bs.modal', function() {
             _activeContextEntryParamsEditor = null;
+            _contextEntryParamsBaselineSig = '';
+            _updateContextEntryParamsSaveButtonState();
             _updateTopicCategorySaveButtonState();
         });
 
@@ -7685,7 +7800,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
 
             const sortedCats = Array.from(cats.keys()).sort((a, b) => a.localeCompare(b));
-            let html = '<option value="">Select a topic…</option>';
+            let html = '<option value="">Select a subtopic…</option>';
             for (const category of sortedCats) {
                 const items = cats.get(category).slice().sort((a, b) => a.sub_key.localeCompare(b.sub_key));
                 html += '<optgroup label="' + escapeHtml(category) + '">';
@@ -7697,9 +7812,28 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return html;
         }
 
+        function _tmBuildTopicCategoryOptions(selectedValue = '') {
+            const rows = _tmTopicCatalogRows();
+            const cats = new Map();
+            for (const row of rows) {
+                const category = String(row?.category || '').trim();
+                if (!category) continue;
+                if (!cats.has(category)) cats.set(category, true);
+            }
+
+            const sortedCats = Array.from(cats.keys()).sort((a, b) => a.localeCompare(b));
+            const selected = String(selectedValue || '').trim().toLowerCase();
+            let html = '<option value="">Select a topic…</option>';
+            for (const category of sortedCats) {
+                const sel = (category === selected) ? ' selected' : '';
+                html += '<option value="' + escapeHtml(category) + '"' + sel + '>' + escapeHtml(category) + '</option>';
+            }
+            return html;
+        }
+
         function _tmSourceCategoryFromKey(topicKey) {
             const key = String(topicKey || '').trim().toLowerCase();
-            return key.includes('/') ? key.split('/')[0] : '';
+            return key.includes('/') ? key.split('/')[0] : key;
         }
 
         function _tmBuildCategoryOptions(sourceCategory = '', selectedCategory = '') {
@@ -7726,16 +7860,58 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return String(document.getElementById('tmOperation')?.value || 'rename').trim().toLowerCase() === 'retire' ? 'retire' : 'rename';
         }
 
+        function _topicMutationCurrentScope() {
+            return String(document.querySelector('input[name="tmMutationScope"]:checked')?.value || 'subtopic').trim().toLowerCase() === 'topic' ? 'topic' : 'subtopic';
+        }
+
+        function _topicMutationSourceLabel() {
+            return _topicMutationCurrentScope() === 'topic' ? 'Source topic' : 'Source subtopic';
+        }
+
         function _topicMutationToggleModeUI() {
             const op = _topicMutationCurrentOperation();
+            const scope = _topicMutationCurrentScope();
             const toCatWrap = document.getElementById('tmToTopicCategoryWrap');
             const toSubWrap = document.getElementById('tmToTopicSubKeyWrap');
-            if (toCatWrap) toCatWrap.style.display = (op === 'rename') ? '' : 'none';
-            if (toSubWrap) toSubWrap.style.display = (op === 'rename') ? '' : 'none';
             const moveRow = document.getElementById('tmMoveCategoryRow');
-            if (moveRow) moveRow.style.display = (op === 'rename') ? '' : 'none';
+            if (scope === 'topic') {
+                if (toCatWrap) toCatWrap.style.display = 'none';
+                if (toSubWrap) {
+                    toSubWrap.style.display = (op === 'rename') ? '' : 'none';
+                    const label = toSubWrap.querySelector('label strong');
+                    if (label) label.textContent = 'Destination topic';
+                }
+                if (moveRow) moveRow.style.display = 'none';
+            } else {
+                if (toCatWrap) toCatWrap.style.display = (op === 'rename') ? '' : 'none';
+                if (toSubWrap) {
+                    toSubWrap.style.display = (op === 'rename') ? '' : 'none';
+                    const label = toSubWrap.querySelector('label strong');
+                    if (label) label.textContent = 'Destination subtopic';
+                }
+                if (moveRow) moveRow.style.display = (op === 'rename') ? '' : 'none';
+            }
             const delWrap = document.getElementById('tmDeleteFilesWrap');
             if (delWrap) delWrap.style.display = (op === 'retire') ? '' : 'none';
+
+            const sourceSelect = document.getElementById('tmFromTopicKey');
+            const sourceLabel = sourceSelect ? sourceSelect.closest('.form-group')?.querySelector('label strong') : null;
+            if (sourceLabel) sourceLabel.textContent = _topicMutationSourceLabel();
+
+            const toInput = document.getElementById('tmToTopicKey');
+            if (toInput) {
+                toInput.placeholder = '';
+            }
+
+            const scopeWarning = document.getElementById('tmScopeWarning');
+            if (scopeWarning) scopeWarning.style.display = (scope === 'topic') ? '' : 'none';
+
+            const scopeHelper = document.getElementById('tmScopeHelper');
+            if (scopeHelper) {
+                scopeHelper.textContent = (scope === 'topic') ?
+                    'Changing the topic affects all subtopics under it.' :
+                    'Subtopic is locked to the source by default. Enable move only when changing topics.';
+            }
 
             const sourceKey = String(document.getElementById('tmFromTopicKey')?.value || '').trim().toLowerCase();
             const categoryEl = document.getElementById('tmNewDestinationCategory');
@@ -7761,6 +7937,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         function _topicMutationReset(initialOp = 'rename') {
             const op = String(initialOp || 'rename').trim().toLowerCase() === 'retire' ? 'retire' : 'rename';
+            const scopeElSub = document.getElementById('tmScopeSubtopic');
+            const scopeElTopic = document.getElementById('tmScopeTopic');
+            if (scopeElSub) scopeElSub.checked = true;
+            if (scopeElTopic) scopeElTopic.checked = false;
             const opSel = document.getElementById('tmOperation');
             if (opSel) opSel.value = op;
             const opDisplay = document.getElementById('tmOperationDisplay');
@@ -7772,10 +7952,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             const fromEl = document.getElementById('tmFromTopicKey');
             if (fromEl) fromEl.value = '';
+            const scopeWarning = document.getElementById('tmScopeWarning');
+            if (scopeWarning) scopeWarning.style.display = 'none';
             const toEl = document.getElementById('tmToTopicKey');
             if (toEl) {
                 toEl.value = '';
                 toEl.style.display = '';
+                toEl.placeholder = '';
             }
             const newCategoryEl = document.getElementById('tmNewDestinationCategory');
             if (newCategoryEl) newCategoryEl.value = '';
@@ -7812,8 +7995,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         function _topicMutationPayload() {
             const op = _topicMutationCurrentOperation();
+            const scope = _topicMutationCurrentScope();
             const payload = {
                 from_topic_key: String(document.getElementById('tmFromTopicKey')?.value || '').trim().toLowerCase(),
+                mutation_scope: scope,
                 allow_overwrite_manifest: !!document.getElementById('tmAllowOverwriteManifest')?.checked,
                 allow_overwrite_catalog: !!document.getElementById('tmAllowOverwriteCatalog')?.checked,
                 allow_overwrite_files: !!document.getElementById('tmAllowOverwriteFiles')?.checked,
@@ -7825,8 +8010,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const customTarget = String(document.getElementById('tmToTopicKey')?.value || '').trim().toLowerCase();
                 const sourceCategory = _tmSourceCategoryFromKey(payload.from_topic_key);
                 const moveCategory = !!document.getElementById('tmMoveCategory')?.checked;
-                const targetCategory = moveCategory ? String(document.getElementById('tmTargetCategory')?.value || '').trim().toLowerCase() : sourceCategory;
-                payload.to_topic_key = (targetCategory && customTarget) ? `${targetCategory}/${customTarget}` : '';
+                if (scope === 'topic') {
+                    payload.to_topic_key = customTarget || '';
+                } else {
+                    const targetCategory = moveCategory ? String(document.getElementById('tmTargetCategory')?.value || '').trim().toLowerCase() : sourceCategory;
+                    payload.to_topic_key = (targetCategory && customTarget) ? `${targetCategory}/${customTarget}` : '';
+                }
             }
             return payload;
         }
@@ -7867,9 +8056,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const fromSel = document.getElementById('tmFromTopicKey');
             const categoryEl = document.getElementById('tmNewDestinationCategory');
             const targetSel = document.getElementById('tmTargetCategory');
+            const scope = _topicMutationCurrentScope();
             if (fromSel) {
                 const currentFrom = String(fromSel.value || '');
-                fromSel.innerHTML = _tmBuildTopicOptions(currentFrom);
+                fromSel.innerHTML = (scope === 'topic') ? _tmBuildTopicCategoryOptions(currentFrom) : _tmBuildTopicOptions(currentFrom);
                 if (currentFrom) fromSel.value = currentFrom;
             }
             if (categoryEl) {
@@ -7886,12 +8076,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         async function _topicMutationPreviewRequest(payloadArg = null, silent = false) {
             const action = _topicMutationActionName('preview');
             const payload = payloadArg || _topicMutationPayload();
+            const scope = _topicMutationCurrentScope();
             if (!payload.from_topic_key) {
                 if (!silent) _topicMutationSetStatus('error', 'Source topic is required.');
                 return null;
             }
             if (_topicMutationCurrentOperation() === 'rename' && !payload.to_topic_key) {
-                if (!silent) _topicMutationSetStatus('error', 'Destination key is required for rename.');
+                if (!silent) {
+                    _topicMutationSetStatus('error', scope === 'topic' ? 'Destination topic is required for rename.' : 'Destination subtopic is required for rename.');
+                }
                 return null;
             }
 
@@ -7920,11 +8113,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const action = _topicMutationActionName('apply');
 
             const op = _topicMutationCurrentOperation();
+            const scope = _topicMutationCurrentScope();
             const fromKey = String(payload.from_topic_key || '');
             const toKey = String(payload.to_topic_key || '');
             const confirmMsg = op === 'rename' ?
-                `Apply rename ${fromKey} -> ${toKey}?` :
-                `Apply retire for ${fromKey}?`;
+                (scope === 'topic' ? `Apply topic rename ${fromKey} -> ${toKey}?` : `Apply rename ${fromKey} -> ${toKey}?`) :
+                (scope === 'topic' ? `Apply topic retire for ${fromKey}?` : `Apply retire for ${fromKey}?`);
             if (!confirm(confirmMsg)) return;
 
             const btn = document.getElementById('btnApplyTopicMutation');
@@ -7967,8 +8161,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 } catch (refreshErr) {
                     _topicMutationSetStatus(
                         'warning',
-                        'Mutation applied, but Topics table refresh did not complete. Please refresh the Topics tab.',
-                        { error: String(refreshErr && (refreshErr.message || refreshErr) || 'Unknown refresh error') }
+                        'Mutation applied, but Topics table refresh did not complete. Please refresh the Topics tab.', {
+                            error: String(refreshErr && (refreshErr.message || refreshErr) || 'Unknown refresh error')
+                        }
                     );
                 }
             } catch (e) {
@@ -8028,6 +8223,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 _topicMutationPreviewState = null;
             });
         }
+        document.querySelectorAll('input[name="tmMutationScope"]').forEach(el => {
+            el.addEventListener('change', () => {
+                _topicMutationRefreshOptions();
+                _topicMutationToggleModeUI();
+                _topicMutationPreviewState = null;
+            });
+        });
         const tmMoveCategory = document.getElementById('tmMoveCategory');
         if (tmMoveCategory) {
             tmMoveCategory.addEventListener('change', () => {
@@ -8121,9 +8323,21 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         await loadCoverage();
                     }
                 } catch (_) {}
+
+                // Force-refresh Topics table data and option lists after add.
                 try {
-                    if (_ecState && _ecState.initialised) {
+                    if (_ecState) {
                         _ecState.initialised = false;
+                    }
+                    const topicJ = String((_ecState && _ecState.jurisdiction) || _previewJurisdiction || '').trim();
+                    if (topicJ) {
+                        await ecLoadContentGrid(topicJ);
+                    } else {
+                        await ecLoadJurisdictions();
+                    }
+                    _topicMutationRefreshOptions();
+                    if (typeof _renderEcGrid === 'function') {
+                        _renderEcGrid();
                     }
                 } catch (_) {}
             } catch (e) {
