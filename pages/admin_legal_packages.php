@@ -1333,6 +1333,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             <small class="text-muted d-block mt-1">Generate AI-drafted Context Entry text for this jurisdiction's topics using verified, currently configured sources, then review and approve results below.</small>
                         </div>
                         <div class="d-flex" style="gap:6px">
+                            <select id="ecSynthesisScope" class="form-control form-control-sm" style="width:190px">
+                                <option value="all">All</option>
+                                <option value="topic">Topic</option>
+                                <option value="topic_key">Topic/Subtopic</option>
+                            </select>
+                            <select id="ecSynthesisTarget" class="form-control form-control-sm" style="width:240px;display:none">
+                                <option value="">Select…</option>
+                            </select>
                             <button class="btn btn-sm btn-outline-info" id="ecBtnGenerateLanguage" title="Run AI synthesis for this jurisdiction's topics using currently configured sources. This does not re-check source relevance." onclick="_ecRunSynthesisForCurrentJurisdiction()">
                                 <i class="fa fa-magic"></i> Generate Jurisdiction-aligned Language
                             </button>
@@ -1341,7 +1349,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             </button>
                         </div>
                     </div>
+                    <div id="ecSynthesisScopeSummary" class="text-muted mt-2" style="font-size:0.85em">Scope: All (0 Topic/Subtopics)</div>
                     <div id="ecLangStatus" style="font-size:0.85em;margin-top:6px"></div>
+                    <div id="ecLangLoadNote" class="text-muted" style="font-size:0.82em;margin-top:2px"></div>
                     <div id="ecLangCheckPanelHostWrap" style="margin-top:8px"></div>
                 </div>
 
@@ -1965,7 +1975,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
     <!-- ============ AI CHECK REVIEW MODAL ============ -->
     <div class="modal fade" id="checkReviewModal" tabindex="-1" role="dialog">
-        <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-dialog modal-xl" role="document" style="max-width:90vw;width:90vw;">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Review Suggested Update</h5>
@@ -2365,6 +2375,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             ecLevelGlobalDefault: 'Show or hide the fallback content from global/default so you can compare jurisdiction-specific text against the global baseline.',
             ecEditAuthorLevel: 'Toggle between editing the shared system baseline and creating or updating your personal author-layer override.',
             ecAIReview: 'When enabled, opening a content cell starts with an AI review workflow before you edit. Leave it off for direct manual editing.',
+            ecSynthesisScope: 'Choose whether to generate language for all Topic/Subtopics, one Topic, or one specific Topic/Subtopic.',
+            ecSynthesisTarget: 'Select the Topic or Topic/Subtopic to generate when scope is not All.',
             btnAIRefreshStatus: 'Reload the AI provider and connection status.',
             btnAITestConnection: 'Run a live connection test against the AI provider.',
             sourcesLayer: 'Choose whether you are viewing the system base or the author override layer.',
@@ -3426,6 +3438,23 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return '<span class="text-muted" style="margin-left:6px">' + escapeHtml(pieces.join(' · ')) + '</span>';
         }
 
+        function _synthesisProgressLabel(processed, total, scopeMeta = null) {
+            const expected = Number(scopeMeta && scopeMeta.expected_total || 0);
+            const effectiveTotal = expected > 0 ? expected : total;
+            const itemLabel = (scopeMeta && scopeMeta.scope === 'topic_key') ? 'Topic/Subtopic synthesized' : 'Topic/Subtopics synthesized';
+
+            if (Number.isFinite(processed) && Number.isFinite(effectiveTotal) && effectiveTotal > 0) {
+                return processed + ' of ' + effectiveTotal + ' ' + itemLabel;
+            }
+            if (Number.isFinite(processed) && processed > 0) {
+                return processed + ' ' + itemLabel;
+            }
+            if (Number.isFinite(effectiveTotal) && effectiveTotal > 0) {
+                return '0 of ' + effectiveTotal + ' ' + itemLabel;
+            }
+            return '';
+        }
+
         function _phaseLabelFromActivity(mode, progress, sourceLabel) {
             const activity = progress && progress.current_activity;
             const topicKey = (activity && typeof activity === 'object') ? String(activity.topic_key || '').trim() : '';
@@ -3449,13 +3478,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 ('Starting verification of ' + sourceLabel + '\u2026');
         }
 
-        function _runningNarrativeForTicker(mode, phase, elapsed, progress, sourceLabel, opLabel = null) {
+        function _runningNarrativeForTicker(mode, phase, elapsed, progress, sourceLabel, opLabel = null, scopeMeta = null) {
             const lines = [];
             const lead = opLabel || (mode === 'all' ?
                 'Verifying all sources' :
                 ('Verifying ' + sourceLabel));
             lines.push('<strong>' + escapeHtml(lead) + '</strong>');
-            lines.push(escapeHtml(phase) + ' · ' + _formatElapsed(elapsed) + ' elapsed');
+            const phaseText = (opLabel && String(phase || '').toLowerCase().startsWith('starting verification')) ?
+                'Starting synthesis…' : phase;
+            lines.push(escapeHtml(phaseText) + ' · ' + _formatElapsed(elapsed) + ' elapsed');
 
             if (progress) {
                 const processed = Number(progress.processed_count || 0);
@@ -3466,12 +3497,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     stageParts.push('Evidence checks ' + Number(stageCounts.evidence || 0));
                 }
 
-                let progressLine = '';
-                if (Number.isFinite(processed) && Number.isFinite(total) && total > 0) {
-                    progressLine = processed + ' of ' + total + ' topics synthesized';
-                } else if (Number.isFinite(processed) && processed > 0) {
-                    progressLine = processed + ' topics synthesized';
-                }
+                const progressLine = _synthesisProgressLabel(processed, total, scopeMeta);
 
                 const meta = [];
                 if (progressLine) meta.push(progressLine);
@@ -3548,6 +3574,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const elapsed = Date.now() - startedAt;
                 const state = _srcAccordionState[jKey] || {};
                 const progress = state.checkRunProgress || null;
+                const scopeMeta = state.synthesisScopeMeta || null;
                 // Phase text is derived entirely from the real per-topic activity
                 // reported by the backend (which topic, evidence vs synthesis),
                 // not from an elapsed-time guess. Evidence-checking and synthesis
@@ -3561,7 +3588,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     'source: ' + escapeHtml(sourceLabel);
                 const cancelBtn = '<button type="button" class="btn btn-sm btn-outline-danger" onclick="_cancelCheckRun(\'' + jKey + '\')">Cancel</button>';
 
-                const progressBadge = _progressBadgeForSnapshot(progress);
+                let progressBadge = _progressBadgeForSnapshot(progress);
+                if (progress) {
+                    const processed = Number(progress.processed_count || 0);
+                    const total = Number(progress.total_count || 0);
+                    const scopedLine = _synthesisProgressLabel(processed, total, scopeMeta);
+                    if (scopedLine) {
+                        progressBadge = '<span class="text-muted" style="margin-left:6px">' + escapeHtml(scopedLine) + '</span>';
+                    }
+                }
                 const runSummary = progress ? ('<span class="text-muted">' + escapeHtml(where) + progressBadge + '</span>') : '';
                 const progressDetail = _runningNarrativeForTicker(
                     mode,
@@ -3569,7 +3604,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     elapsed,
                     progress,
                     sourceLabel,
-                    opLabel
+                    opLabel,
+                    scopeMeta
                 );
 
                 // Status text should read like a live progress report, not just a spinner.
@@ -3690,12 +3726,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             } : null);
         }
 
-        function _setSynthesisRunning(jKey, running) {
+        function _setSynthesisRunning(jKey, running, scopeLabel = '') {
             // Language synthesis is a distinct operation from source relevance
             // checking (Verify Source / Verify All Sources). It must not disable
             // or relabel the Sources tab's Verify buttons, and it renders its own
             // status in the Topics tab rather than the Sources tab's ticker
             // elements.
+            const opLabel = scopeLabel ? ('Generating jurisdiction-aligned language (' + scopeLabel + ')') : 'Generating jurisdiction-aligned language';
             _setCheckRunning(jKey, running, 'all', null, {
                 skipVerifyButtons: true,
                 tickerIds: {
@@ -3703,7 +3740,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     allHead: null,
                     allPane: null,
                 },
-                tickerOpLabel: 'Generating jurisdiction-aligned language',
+                tickerOpLabel: opLabel,
             });
 
             if (String((_ecState && _ecState.jurisdiction) || '') === String(jKey || '')) {
@@ -5087,6 +5124,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return JSON.stringify(_stableSerialize(current || {}));
         }
 
+        function _contextEntryParamsChanged() {
+            if (_contextEntryParamsBaselineSig === '') return false;
+            return _contextEntryParamsSignature() !== _contextEntryParamsBaselineSig;
+        }
+
         function _setContextEntryParamsBaseline() {
             _contextEntryParamsBaselineSig = _contextEntryParamsSignature();
         }
@@ -5094,8 +5136,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _updateContextEntryParamsSaveButtonState() {
             const btn = document.getElementById('btnSaveContextEntryParams');
             if (!btn) return;
-            const cur = _contextEntryParamsSignature();
-            btn.disabled = (_contextEntryParamsBaselineSig === '' || cur === _contextEntryParamsBaselineSig);
+            const paramsChanged = _contextEntryParamsChanged();
+            const descriptionsChanged = _topicCategoryDescriptionsChanged();
+            btn.disabled = !(paramsChanged || descriptionsChanged);
         }
 
         function _contextEntryDialogTopics() {
@@ -5252,6 +5295,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     btn.innerHTML = prev || '<i class="fa fa-save"></i> Save Topic/Subtopic Descriptions';
                 }
                 _updateTopicCategorySaveButtonState();
+                _updateContextEntryParamsSaveButtonState();
             }
         }
 
@@ -5266,15 +5310,52 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
 
+            const paramsChanged = _contextEntryParamsChanged();
+            const descriptionsChanged = _topicCategoryDescriptionsChanged();
+            if (!paramsChanged && !descriptionsChanged) {
+                _updateContextEntryParamsSaveButtonState();
+                return;
+            }
+
             const contextEntryParams = _getContextEntryParamsFromForm();
             try {
-                const result = await call('saveContextEntryParameters', {
-                    jurisdiction: jKey,
-                    layer,
-                    topic_key: topicKey,
-                    context_key: contextKey,
-                    context_entry_parameters: contextEntryParams,
-                });
+                if (descriptionsChanged) {
+                    const topicDescription = String(document.getElementById('cepEditTopicDescription')?.value || '').trim();
+                    const categoryDescription = String(document.getElementById('cepEditCategoryDescription')?.value || '').trim();
+                    if (!topicDescription || !categoryDescription) {
+                        alert('Both Subtopic Description and Topic Description are required.');
+                        return;
+                    }
+                    const descResult = await call('updateTopicSubtopicDescriptions', {
+                        topic_key: topicKey,
+                        topic_description: topicDescription,
+                        category_description: categoryDescription,
+                    });
+
+                    const nextTopicDescription = String(descResult && descResult.topic_description ? descResult.topic_description : topicDescription);
+                    const nextCategoryDescription = String(descResult && descResult.category_description ? descResult.category_description : categoryDescription);
+
+                    const topicEffectiveEl = document.getElementById('cepEffectiveTopicDescription');
+                    if (topicEffectiveEl) topicEffectiveEl.value = nextTopicDescription;
+                    const categoryEffectiveEl = document.getElementById('cepEffectiveCategoryDescription');
+                    if (categoryEffectiveEl) categoryEffectiveEl.value = nextCategoryDescription;
+
+                    if (_activeContextEntryParamsEditor) {
+                        _activeContextEntryParamsEditor.topicDescriptionBaseline = nextTopicDescription;
+                        _activeContextEntryParamsEditor.categoryDescriptionBaseline = nextCategoryDescription;
+                    }
+                }
+
+                let result = {};
+                if (paramsChanged) {
+                    result = await call('saveContextEntryParameters', {
+                        jurisdiction: jKey,
+                        layer,
+                        topic_key: topicKey,
+                        context_key: contextKey,
+                        context_entry_parameters: contextEntryParams,
+                    });
+                }
 
                 const updated = result.context_entry_parameters || contextEntryParams;
                 const state = _srcAccordionState[jKey] || {};
@@ -5285,7 +5366,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         const rk = String((r?.entity?.topic_key || '')).trim();
                         const rc = _normalizeContextKey(String(r?.context_key || 'general.standard'));
                         if (rk === topicKey && rc === targetContext) {
-                            r.context_entry_parameters = updated;
+                            if (paramsChanged) {
+                                r.context_entry_parameters = updated;
+                            }
                         }
                     });
                 };
@@ -5294,8 +5377,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                 _setContextEntryParamsBaseline();
                 _updateContextEntryParamsSaveButtonState();
+                _updateTopicCategorySaveButtonState();
 
-                $('#contextEntryParamsModal').modal('hide');
                 ecLoadContentGrid(_ecState.jurisdiction || jKey);
             } catch (e) {
                 alert(_friendlyActionError('save_context_entry_params', e.message));
@@ -5510,6 +5593,24 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
+        function _showCheckPanel(jKey, scrollToPanel = false) {
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            const panel = _moveCheckPanelToHost(jKey, null);
+            if (!panel) return;
+
+            _hideAllSourceResultHosts(jKey);
+            state.activeSourcePanel = null;
+            panel.style.display = 'block';
+            _refreshCheckPanel(jKey);
+
+            if (scrollToPanel) {
+                panel.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'nearest'
+                });
+            }
+        }
+
         async function _refreshCheckPanel(jKey) {
             const layer = document.getElementById('sourcesLayer').value;
             const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
@@ -5558,25 +5659,62 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const layer = document.getElementById('sourcesLayer').value;
             const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
             try {
-                const data = await call('getCheckResults', {
+                const requestedContextKey = _getCheckContextKey(jKey);
+                let loadedFallbackContextKey = '';
+                let data = await call('getCheckResults', {
                     jurisdiction: jKey,
                     layer,
-                    context_key: _getCheckContextKey(jKey),
+                    context_key: requestedContextKey,
                     limit: 200
                 });
+
+                // If no results are found for the current context key (common after
+                // app restart when prior runs were saved under a different context),
+                // probe common alternatives and adopt the first that exists.
+                if (!data.exists) {
+                    const fallbackKeys = ['general.standard', 'auto.infer']
+                        .map(k => _normalizeContextKey(k))
+                        .filter((k, i, arr) => k && arr.indexOf(k) === i && k !== requestedContextKey);
+                    for (const ck of fallbackKeys) {
+                        const alt = await call('getCheckResults', {
+                            jurisdiction: jKey,
+                            layer,
+                            context_key: ck,
+                            limit: 200
+                        });
+                        if (alt && alt.exists) {
+                            data = alt;
+                            state.checkContext = ck;
+                            loadedFallbackContextKey = ck;
+                            const safeId = _safeId(jKey);
+                            const input = document.getElementById('check-context-' + safeId);
+                            if (input) input.value = ck;
+                            break;
+                        }
+                    }
+                }
+
                 state.checkRun = data.exists ? data : {
                     exists: false,
                     run_id: '',
                     checked_at: '',
                     records: []
                 };
+
+                const langLoadNote = document.getElementById('ecLangLoadNote');
+                if (langLoadNote) {
+                    langLoadNote.textContent = loadedFallbackContextKey ?
+                        ('Loaded saved review results from context: ' + loadedFallbackContextKey) :
+                        '';
+                }
+
                 _renderJurisdictionBody(jKey);
                 if (openPanel) {
                     const stateAfter = _srcAccordionState[jKey] || {};
                     if (stateAfter.activeSourcePanel !== undefined && stateAfter.activeSourcePanel !== null) {
-                        _toggleSourceResults(jKey, stateAfter.activeSourcePanel, true);
+                        _showSourceResults(jKey, stateAfter.activeSourcePanel, true);
                     } else {
-                        _toggleCheckPanel(jKey, true);
+                        _showCheckPanel(jKey, true);
                     }
                 }
             } catch (e) {
@@ -5747,11 +5885,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
-        async function _runSynthesisPass(jKey) {
+        async function _runSynthesisPass(jKey, synthesisScope = 'all', synthesisTarget = '') {
             if (_isCheckRunning(jKey)) return;
             if (!_srcAccordionState[jKey] || !Array.isArray(_srcAccordionState[jKey].sources)) {
                 await _loadJurisdictionSources(jKey);
             }
+            _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
             const state = _srcAccordionState[jKey] || {};
             const sources = Array.isArray(state.sources) ? state.sources : [];
             if (sources.length === 0) {
@@ -5759,7 +5898,23 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
 
-            if (!confirm('Run synthesis pass now?\n\nThis generates draft topic/subtopic language from verified sources in the currently consulted source set.')) {
+            const scopeSummary = _ecSynthesisScopeLabel(synthesisScope, synthesisTarget);
+
+            const rows = _ecSortRowsForDisplay(_ecFilteredRows());
+            let expectedTotal = rows.length;
+            if (synthesisScope === 'topic') {
+                expectedTotal = rows.filter(r => String(r?.category || '').trim() === String(synthesisTarget || '').trim()).length;
+            } else if (synthesisScope === 'topic_key') {
+                expectedTotal = synthesisTarget ? 1 : 0;
+            }
+            _srcAccordionState[jKey].synthesisScopeMeta = {
+                scope: synthesisScope,
+                target: synthesisTarget,
+                scopeSummary,
+                expected_total: expectedTotal,
+            };
+
+            if (!confirm('Run synthesis pass now?\n\nScope: ' + scopeSummary + '\n\nThis generates draft topic/subtopic language from verified sources in the currently consulted source set.')) {
                 return;
             }
 
@@ -5771,13 +5926,33 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const startedAt = Date.now();
             const idleTimeoutMs = 25 * 60 * 1000;
             const absoluteTimeoutMs = 90 * 60 * 1000;
-            const pollIntervalMs = 8000;
+            const fastPollMs = 5000;
+            const slowPollMs = 9000;
+            const recentProgressWindowMs = 20000;
             let lastProgressAt = Date.now();
             let lastProcessed = -1;
             let lastUpdatedAt = '';
             let pollInFlight = false;
-            const progressWatchdogId = setInterval(async () => {
-                if (pollInFlight || timedOut) return;
+            let pollTimerId = null;
+
+            const clearPollTimer = () => {
+                if (pollTimerId) {
+                    clearTimeout(pollTimerId);
+                    pollTimerId = null;
+                }
+            };
+
+            const scheduleNextPoll = (delayMs) => {
+                clearPollTimer();
+                if (timedOut) return;
+                pollTimerId = setTimeout(runProgressPoll, delayMs);
+            };
+
+            const runProgressPoll = async () => {
+                if (pollInFlight || timedOut) {
+                    scheduleNextPoll(slowPollMs);
+                    return;
+                }
                 pollInFlight = true;
                 try {
                     const snapshot = await call('getCheckResults', {
@@ -5827,21 +6002,34 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     timedOut = true;
                     timeoutReason = 'idle';
                     controller.abort();
+                    return;
                 }
-            }, pollIntervalMs);
+
+                const nextDelay = idleFor <= recentProgressWindowMs ? fastPollMs : slowPollMs;
+                scheduleNextPoll(nextDelay);
+            };
+
+            scheduleNextPoll(fastPollMs);
 
             _checkAbortControllers[jKey] = controller;
-            _setSynthesisRunning(jKey, true);
+            _setSynthesisRunning(jKey, true, scopeSummary);
             let postRunMessage = '';
             try {
-                const r = await call('runSourceValidityCheck', {
+                const payload = {
                     jurisdiction: jKey,
                     layer,
                     context_key: currentContextKey,
                     force: true,
                     run_mode: 'synthesis_only',
-                    verify_all: true
-                }, {
+                    verify_all: synthesisScope === 'all'
+                };
+                if (synthesisScope === 'topic' && synthesisTarget) {
+                    payload.category = synthesisTarget;
+                } else if (synthesisScope === 'topic_key' && synthesisTarget) {
+                    payload.topic_key = synthesisTarget;
+                }
+
+                const r = await call('runSourceValidityCheck', payload, {
                     signal: controller.signal
                 });
                 const count = (r.record_count || 0);
@@ -5852,21 +6040,21 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     _loadJurisdictionSources(jKey).then(() => _loadCheckResults(jKey, true)),
                 ]);
                 if (statusEl) statusEl.innerHTML = '';
-                postRunMessage = 'Synthesis pass complete. ' + count + ' synthesis record(s) ready for review.';
+                postRunMessage = 'Synthesis pass complete for ' + scopeSummary + '. ' + count + ' synthesis record(s) ready for review.';
             } catch (e) {
                 if (String(e && e.name || '') === 'AbortError') {
                     if (timedOut) {
                         if (timeoutReason === 'idle') {
-                            postRunMessage = 'Synthesis pass paused after no detected progress for 25 minutes. Saved progress is preserved; rerun synthesis pass to continue.';
+                            postRunMessage = 'Synthesis pass for ' + scopeSummary + ' paused after no detected progress for 25 minutes. Saved progress is preserved; rerun synthesis pass to continue.';
                         } else {
-                            postRunMessage = 'Synthesis pass reached the 90-minute safety cap and was paused. Saved progress is preserved; rerun synthesis pass to continue.';
+                            postRunMessage = 'Synthesis pass for ' + scopeSummary + ' reached the 90-minute safety cap and was paused. Saved progress is preserved; rerun synthesis pass to continue.';
                         }
                     }
                 } else {
                     postRunMessage = _friendlyActionError('check_run', e.message);
                 }
             } finally {
-                clearInterval(progressWatchdogId);
+                clearPollTimer();
                 delete _checkAbortControllers[jKey];
                 _setSynthesisRunning(jKey, false);
                 if (postRunMessage) {
@@ -6056,6 +6244,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         });
         document.getElementById('ecCategoryFilter').addEventListener('change', _renderEcGrid);
         document.getElementById('ecTopicFilter').addEventListener('input', _renderEcGrid);
+        document.getElementById('ecSynthesisScope').addEventListener('change', _ecRefreshSynthesisScopeControls);
+        document.getElementById('ecSynthesisTarget').addEventListener('change', () => {
+            // Keep tooltip/title text current after selection changes.
+            applyControlTooltips(document.getElementById('tab-edit-content'));
+        });
         document.getElementById('ecDisplayAllEntries').addEventListener('change', _renderEcGrid);
         document.getElementById('ecDisplayTemplateEntries').addEventListener('change', _renderEcGrid);
         document.getElementById('ecTemplateSelect').addEventListener('change', () => {
@@ -6079,8 +6272,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         document.getElementById('btnCepPrev').addEventListener('click', () => _contextEntryNavigate(-1));
         document.getElementById('btnCepNext').addEventListener('click', () => _contextEntryNavigate(1));
         document.getElementById('btnSaveTopicCategoryDescriptions').addEventListener('click', _saveTopicCategoryDescriptionsFromDialog);
-        document.getElementById('cepEditTopicDescription').addEventListener('input', _updateTopicCategorySaveButtonState);
-        document.getElementById('cepEditCategoryDescription').addEventListener('input', _updateTopicCategorySaveButtonState);
+        document.getElementById('cepEditTopicDescription').addEventListener('input', () => {
+            _updateTopicCategorySaveButtonState();
+            _updateContextEntryParamsSaveButtonState();
+        });
+        document.getElementById('cepEditCategoryDescription').addEventListener('input', () => {
+            _updateTopicCategorySaveButtonState();
+            _updateContextEntryParamsSaveButtonState();
+        });
         [
             'cepParamPurpose',
             'cepParamPlacement',
@@ -8672,15 +8871,99 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
+        function _ecCurrentSynthesisScope() {
+            return String(document.getElementById('ecSynthesisScope')?.value || 'all').trim();
+        }
+
+        function _ecCurrentSynthesisTarget() {
+            return String(document.getElementById('ecSynthesisTarget')?.value || '').trim();
+        }
+
+        function _ecSynthesisScopeLabel(scope, target) {
+            const s = String(scope || 'all').trim();
+            const t = String(target || '').trim();
+            if (s === 'topic') return t ? ('Topic: ' + t) : 'Topic';
+            if (s === 'topic_key') return t ? ('Topic/Subtopic: ' + t) : 'Topic/Subtopic';
+            return 'All Topic/Subtopics';
+        }
+
+        function _ecRefreshSynthesisScopeControls() {
+            const scopeSel = document.getElementById('ecSynthesisScope');
+            const targetSel = document.getElementById('ecSynthesisTarget');
+            const summaryEl = document.getElementById('ecSynthesisScopeSummary');
+            if (!scopeSel || !targetSel) return;
+
+            const scope = _ecCurrentSynthesisScope();
+            const rows = _ecSortRowsForDisplay(_ecFilteredRows());
+            const total = rows.length;
+
+            const setSummary = (text) => {
+                if (summaryEl) summaryEl.textContent = text;
+            };
+
+            if (scope === 'all') {
+                targetSel.style.display = 'none';
+                targetSel.innerHTML = '<option value="">Select…</option>';
+                setSummary('Scope: All (' + total + ' Topic/Subtopics)');
+                return;
+            }
+
+            targetSel.style.display = '';
+            const current = String(targetSel.value || '');
+
+            if (scope === 'topic') {
+                const topics = Array.from(new Set(rows.map(r => String(r?.category || '').trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b));
+                let html = '<option value="">Select topic…</option>';
+                for (const t of topics) {
+                    const sel = (t === current) ? ' selected' : '';
+                    html += '<option value="' + escapeHtml(t) + '"' + sel + '>' + escapeHtml(t) + '</option>';
+                }
+                targetSel.innerHTML = html;
+                if (current) targetSel.value = current;
+                const selectedTopic = String(targetSel.value || '').trim();
+                if (!selectedTopic) {
+                    setSummary('Scope: Topic (select one topic)');
+                } else {
+                    const topicCount = rows.filter(r => String(r?.category || '').trim() === selectedTopic).length;
+                    setSummary('Scope: Topic -> ' + selectedTopic + ' (' + topicCount + ' Topic/Subtopics)');
+                }
+                return;
+            }
+
+            let html = '<option value="">Select Topic/Subtopic…</option>';
+            for (const row of rows) {
+                const key = String(row?.topic_key || '').trim();
+                if (!key) continue;
+                const sel = (key === current) ? ' selected' : '';
+                html += '<option value="' + escapeHtml(key) + '"' + sel + '>' + escapeHtml(key) + '</option>';
+            }
+            targetSel.innerHTML = html;
+            if (current) targetSel.value = current;
+            const selectedKey = String(targetSel.value || '').trim();
+            if (!selectedKey) {
+                setSummary('Scope: Topic/Subtopic (select one)');
+            } else {
+                setSummary('Scope: Topic/Subtopic -> ' + selectedKey + ' (1 item)');
+            }
+        }
+
         async function _ecRunSynthesisForCurrentJurisdiction() {
             const jKey = _ecCurrentSynthesisJurisdiction();
             if (!jKey) {
                 alert('Select a jurisdiction first.');
                 return;
             }
+
+            const scope = _ecCurrentSynthesisScope();
+            const target = _ecCurrentSynthesisTarget();
+            if (scope !== 'all' && !target) {
+                alert(scope === 'topic' ? 'Select a Topic for synthesis.' : 'Select a Topic/Subtopic for synthesis.');
+                return;
+            }
+
             await _ecEnsureLanguageSynthesisScaffolding(jKey);
             _ecRenderLanguageSynthesisHost();
-            await _runSynthesisPass(jKey);
+            await _runSynthesisPass(jKey, scope, target);
         }
 
         async function _ecToggleLanguageReview() {
@@ -9788,6 +10071,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (!_ecState.jurisdiction) {
                 _renderEcSummary([], []);
                 wrap.innerHTML = '<p class="text-muted">Select a jurisdiction to load content.</p>';
+                _ecRefreshSynthesisScopeControls();
                 return;
             }
 
@@ -9799,6 +10083,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             if (!selectedLevels.length) {
                 wrap.innerHTML = '<p class="text-muted">Select at least one jurisdiction level.</p>';
+                _ecRefreshSynthesisScopeControls();
                 return;
             }
 
@@ -9808,6 +10093,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 } else {
                     wrap.innerHTML = '<p class="text-muted">No matching content items found.</p>';
                 }
+                _ecRefreshSynthesisScopeControls();
                 return;
             }
 
@@ -9886,6 +10172,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
             h += '</tbody></table></div>';
             wrap.innerHTML = h;
+            _ecRefreshSynthesisScopeControls();
         }
 
         async function _ecOpenCell(kind, topicKey, targetJKey) {
@@ -10303,6 +10590,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }
 
                 _renderEcGrid();
+                _ecRefreshSynthesisScopeControls();
                 applyControlTooltips(document.getElementById('tab-edit-content'));
             } catch (e) {
                 wrap.innerHTML = '<div class="alert alert-danger">Failed to load content inventory: ' + escapeHtml(e.message || String(e)) + '</div>';

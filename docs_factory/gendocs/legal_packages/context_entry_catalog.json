@@ -166,9 +166,23 @@
         "arc/appeal_rights": [],
         "arc/approval_authority": [],
         "arc/decision_timeline": [],
-        "assessments/assessment_increase_rules": [],
-        "assessments/regular_assessment_procedures": [],
-        "assessments/special_assessment_procedures": [],
+        "assessments/general_andnotices": [],
+        "assessments/regular_assessment_procedures": {
+            "must_include": [
+                "any regular dues increase limits, considering both statutes and governing documents"
+            ],
+            "must_avoid": [
+                "material unrelated to regular assessments"
+            ]
+        },
+        "assessments/special_assessment_procedures": {
+            "must_include": [
+                "any special assessment limits, considering both statutes and governing documents"
+            ],
+            "must_avoid": [
+                "material unrelated to special assessments"
+            ]
+        },
         "corp_structure/entity_type": [],
         "corp_structure/governing_hierarchy": [],
         "corp_structure/quasi_government": [],
@@ -199,6 +213,16 @@
         "reserve/funding_standard": [],
         "reserve/study_requirement": [],
         "rules/amendment_procedures": [],
-        "rules/enforcement_consistency": []
+        "rules/enforcement_consistency": [],
+        "assessments/general_and_notices": {
+            "target_length_words_max": 200,
+            "must_include": [
+                "jurisdiction-appropriate authority framing",
+                "plain-English governance guidance"
+            ],
+            "must_avoid": [
+                "Discussion of limits, which are covered elsewhere."
+            ]
+        }
     }
 }

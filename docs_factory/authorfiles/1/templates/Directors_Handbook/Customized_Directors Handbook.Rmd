@@ -5,7 +5,7 @@ author: George Markle
 author_id: '1'
 date: Rev. May 1, 2026
 titlepage: false
-# titlepage-background disabled when cover_enabled is true
+titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
 titlepage-rule-height: '3'
 toc: true
@@ -102,7 +102,7 @@ author_complete: George Markle, Author, HOA Directors Survival Kit
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: docx
+preferred_format: html
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'
@@ -942,20 +942,11 @@ library(ggplot2)
 # Budget allocation percentages — keep these in sync with the budget table above
 budget_data <- data.frame(
   category = c(
-    "Corporate (insurance,
-admin, legal)",
-    "Utilities
-(electric, water,
-gas, sewer, garbage)",
-    "Fixed Maintenance
-(landscape, pest,
-pool, security)",
-    "Repairs/Supplies
-(roof, plumbing,
-electrical, paving)",
-    "Reserves
-(replacement
-fund transfer)"
+    "Corporate (insurance,\nadmin, legal)",
+    "Utilities\n(electric, water,\ngas, sewer, garbage)",
+    "Fixed Maintenance\n(landscape, pest,\npool, security)",
+    "Repairs/Supplies\n(roof, plumbing,\nelectrical, paving)",
+    "Reserves\n(replacement\nfund transfer)"
   ),
   pct = c(12, 34, 15, 6, 33)
 )
@@ -1001,8 +992,7 @@ utils_data <- data.frame(
     "Sewer",
     "Garbage",
     "Gas",
-    "Telephone/
-Internet"
+    "Telephone/\nInternet"
   ),
   pct = c(18, 29, 24, 18, 9, 3)
 )
@@ -1108,29 +1098,39 @@ California Civil Code § 5565 defines percent funded and requires disclosure of 
 
 ## Assessments{#assessments_explan}
 
+Assessments are how we fund the operation, maintenance, and reserves that keep our community running. Because we are a common interest development, our assessments and related notices are governed by California's Davis-Stirling Act (Civil Code §4000 and following) and, as a nonprofit corporation, by the Corporations Code.
+
+Certain assessment-related notices must reach each member individually. Under California Civil Code §4040, when a provision of the Davis-Stirling Act calls for "individual delivery" or "individual notice," we must deliver the document using the delivery method each member has chosen under §4041 (for example, mail to a designated address or, if the member has elected it, email). If a member has not provided a valid delivery method, the statute directs us to fall back on the default method the law prescribes.
+
+Because notices about assessment increases and special assessments generally require individual delivery, we should confirm we have current delivery preferences on file for every member before sending them, so our notices are both timely and legally effective.
+
+As a best practice, Redwood Acres should also document its assessment decisions and the supporting analysis in the board minutes and in our annual budget disclosures, and consult our attorney whenever a proposed action raises questions.
+
 ### Regular assessments
 
-California Civil Code § 5300 requires that our annual budget disclosure package — including the pro forma operating budget, the current reserve funding plan summary, and the required Level I or Level II reserves summary — be distributed to all members at least 30 to 60 days before the start of each fiscal year.
+California Civil Code § 5300 requires that our annual budget report be distributed to all members 30 to 90 days before the end of each fiscal year. That report must include, among other things, a pro forma operating budget, a summary of our reserves based on the most recent reserve study, a statement about the reserve funding plan, and related reserve and funding disclosures. (The prior "30 to 60 days" window and the "Level I or Level II" reserve summary references reflected an earlier version of the law; the current statute uses the 30-to-90-day window and different reserve disclosure requirements.)
 
-California Civil Code §5600 requires Redwood Acres to levy regular and special assessments sufficient to perform obligations under the governing documents and applicable law.
+California Civil Code § 5600 requires Redwood Acres to levy regular and special assessments sufficient to perform our obligations under the governing documents and this act. The same section prohibits imposing or collecting an assessment or fee that exceeds the amount necessary to defray the costs for which it is levied.
 
-The same section also limits assessments and fees to amounts necessary to defray those costs. In practice, the board should tie assessment decisions to documented budget and reserve needs and keep that basis clear in meeting records.
+Regarding limits on raising regular dues, California Civil Code § 5605(b) provides that, absent a member vote, the board may not increase regular assessments by more than 20% of the regular assessment for the immediately preceding fiscal year — unless the increase is based on a budget that met the § 5300 distribution requirement. Our own governing documents may set a stricter cap or add procedural steps, so we should follow whichever limit is more restrictive.
+
+In practice, the board should tie any assessment or dues decision to documented budget and reserve needs, confirm the increase stays within both the statutory cap and any governing-document limit, and keep that basis clear in our meeting records. Because ours is a Condominium, we should also review our specific CC&Rs and bylaws for any additional voting or notice requirements that apply before an increase takes effect.
 
 ### Special assessments
 
 When reserves are underfunded and a major repair cannot be deferred, the Board may be forced to levy a *special assessment* — a one-time charge against all members over and above regular assessments. Special assessments are among the most unpopular actions a Board can take and are almost always a consequence of years of inadequate reserve funding. Keeping reserves properly funded is the most effective way to ensure we never need one.
 
-Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, amount calculation basis, legal authority, required notices, and member approval where governing documents or applicable law require a vote. Under California Civil Code § 5605, a special assessment exceeding 5% of the current fiscal year's budgeted gross expenses requires *member approval by majority vote* before it may be levied. Consult our attorney before proceeding with any special assessment.
+Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, the basis for calculating the amount, the legal authority for the assessment, required notices, and member approval where our governing documents or applicable law require a vote.
 
-### Assessment increases
+Under California Civil Code § 5605(b), the board generally may not impose a special assessment that, in any fiscal year, exceeds 5% of our budgeted gross expenses for that fiscal year *without* the approval of a majority of a quorum of members voting at a meeting or by written ballot. In other words, special assessments at or below that 5% threshold can usually be levied by board action alone, while those above it require member approval. There are limited emergency exceptions under § 5610 (for example, an extraordinary expense required by court order, one necessary to repair or maintain the common area where a threat to safety is discovered, or one that could not reasonably have been foreseen when the budget was prepared), but those exceptions are narrow and should be relied upon only with care.
 
-California Civil Code §5605 limits assessment increases the board may adopt without member approval. The legislature has a history of increasing complexity of requirements for assessment increases. The limit calculation may involve the number of units in the development, a fixed percentage plus percentage change in the cost of living, percentage of affordable housing units, applicable zoning ordinances, and other factors. Boards are advised to consult with their attorney when contemplating an increase. 
+Keep in mind two important qualifications:
 
-As a general rule, board-approved regular assessment increases above the annual statutory cap, and aggregate special assessments above the statutory budget percentage, require a member vote unless a statutory exception applies.
+- Any member vote on an assessment that legally requires one must be conducted by secret ballot under the election procedures of Civil Code § 5100 and following, not by a show of hands or informal poll.
 
-Before adopting an increase, Redwood Acres should verify calculations against the statute, state any applicable exception, and document that analysis in board minutes and budget disclosures.
+- Our own governing documents (the CC&Rs and bylaws) may impose *stricter* limits than state law, such as a lower dollar cap, a higher approval percentage, or additional notice requirements. Where our documents are more restrictive, we must follow the more restrictive rule. Always check both the statute and our governing documents before proceeding.
 
-Keep in mind that certain assessment-related notices must reach each member individually. Under California Civil Code §4040, when a provision of the Davis-Stirling Act calls for "individual delivery" or "individual notice," we must deliver the document using the delivery method each member has chosen under §4041 (for example, mail to a designated address or, if the member has elected it, email). If a member has not provided a valid delivery method, the statute directs us to fall back on the default method the law prescribes. Because notices about assessment increases and special assessments generally require individual delivery, we should confirm we have current delivery preferences on file for every member before sending them, so our notices are both timely and legally effective.
+Because the interplay between the statutory thresholds, the emergency exceptions, and our governing documents can be tricky, we should consult our attorney before levying any special assessment.
 
 \newpage
 

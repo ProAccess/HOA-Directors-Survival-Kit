@@ -16,9 +16,9 @@
         "assessments": {
             "description": "Regular and special assessment procedures, increase limits, and member approvals",
             "topic_keys": {
-                "assessment_increase_rules": "Assessment increase thresholds, notice, and approval requirements",
-                "regular_assessment_procedures": "Annual regular assessment setting and notice process",
-                "special_assessment_procedures": "Special assessment authority, process, and member-vote triggers"
+                "general_and_notices": "Assessments purpose and notice requirements",
+                "regular_assessment_procedures": "Annual regular assessment authority, process, any dues increase percentage limits and member-vote triggers",
+                "special_assessment_procedures": "Special assessment authority, process, limits and member-vote triggers"
             }
         },
         "corp_structure": {

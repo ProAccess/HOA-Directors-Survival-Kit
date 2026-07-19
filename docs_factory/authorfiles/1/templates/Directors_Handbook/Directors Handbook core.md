@@ -906,6 +906,8 @@ A fully funded reserves position means the Association has accumulated, at this 
 
 ## Assessments{#assessments_explan}
 
+{insert("assessments/general_and_notices")}
+
 ### Regular assessments
 
 {insert("assessments/regular_assessment_procedures")}
@@ -915,10 +917,6 @@ A fully funded reserves position means the Association has accumulated, at this 
 When reserves are underfunded and a major repair cannot be deferred, the Board may be forced to levy a *special assessment* — a one-time charge against all members over and above regular assessments. Special assessments are among the most unpopular actions a Board can take and are almost always a consequence of years of inadequate reserve funding. Keeping reserves properly funded is the most effective way to ensure we never need one.
 
 {insert("assessments/special_assessment_procedures")}
-
-### Assessment increases
-
-{insert("assessments/assessment_increase_rules")}
 
 \newpage
 

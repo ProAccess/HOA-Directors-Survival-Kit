@@ -714,12 +714,6 @@ It is tempting — and legally questionable in many states — to treat reserve 
 
 Each year, the Board must adopt a budget for the coming fiscal year. The Treasurer is primarily responsible for this process, working closely with our Community Manager,  and preparation should begin early enough to allow time for Board review, any required member notice period, and adoption before the new fiscal year begins.
 
-California Civil Code § 5300 requires that our annual budget disclosure package — including the pro forma operating budget, the current reserve funding plan summary, and the required Level I or Level II reserves summary — be distributed to all members at least 30 to 60 days before the start of each fiscal year.
-
-California Civil Code §5600 requires Cypress Point Lakes to levy regular and special assessments sufficient to perform obligations under the governing documents and applicable law.
-
-The same section also limits assessments and fees to amounts necessary to defray those costs. In practice, the board should tie assessment decisions to documented budget and reserve needs and keep that basis clear in meeting records.
-
 A sound budget process includes:
 
 - **Review of actuals** — Compare each prior-year budget line against actual expenditures. Unexplained variances should be investigated before rolling numbers forward.
@@ -907,7 +901,7 @@ Reserve contributions should be set to keep long-term replacement obligations on
 
 ### Reserve funding summary
 
-Notice the **annual reserve contribution** calculated in the reserve study report is divided by 12 and transferred to one of the last lines in the budget: **Monthly Reserve Transfer.** In this example, the budgeted reserve transfer equals *$64,900 annually*, or about *$5,408 per month* total, which is approximately *$18 per home per month*.
+Notice the **annual reserve contribution** calculated in the reserve study report is divided by 12 and transferred to one of the last lines in the budget: **Monthly Reserve Transfer.** In this example, the budgeted reserve transfer equals *$64,900 annually*, or about *$[EVAL: commafy(reserve_transfer_monthly_example)] per month* total, which is approximately *$[EVAL: commafy(reserve_transfer_monthly_per_home_example)] per home per month*.
 
 \newpage
 
@@ -917,9 +911,9 @@ Notice the **annual reserve contribution** calculated in the reserve study repor
 
 | Component / Basis | Est. Life | Est. Remain. Life | Replacement Cost | % Funded | Annual Funding | % Transfer |
 | ----------- | -: | --: | ---: | --: | --: | --: |
-| **Roofs** - 38 residential building envelope(s) | 25 | 18 | 186,189 | 28% | 7,448 | 11.5% |
-| **Siding** - 38 residential building envelope(s) | 30 | 20 | 159,590 | 33.3% | 5,320 | 8.2% |
-| **Balconies** - 302 dwelling-facing balcony/deck structures | 25 | 16 | 79,795 | 36% | 3,192 | 4.9% |
+| **Roofs** - [EVAL: reserve_roofs_basis_example] | [EVAL: reserve_roofs_estimated_life_example] | [EVAL: reserve_roofs_remaining_life_example] | [EVAL: commafy(round(reserve_roofs_replacement_cost_example, 0))] | [EVAL: round(reserve_roofs_percent_funded_example, 1)]% | [EVAL: commafy(reserve_roofs_annual_example)] | [EVAL: round(reserve_roofs_pct_example, 1)]% |
+| **Siding** - [EVAL: reserve_siding_basis_example] | [EVAL: reserve_siding_estimated_life_example] | [EVAL: reserve_siding_remaining_life_example] | [EVAL: commafy(round(reserve_siding_replacement_cost_example, 0))] | [EVAL: round(reserve_siding_percent_funded_example, 1)]% | [EVAL: commafy(reserve_siding_annual_example)] | [EVAL: round(reserve_siding_pct_example, 1)]% |
+| **Balconies** - [EVAL: reserve_balconies_basis_example] | [EVAL: reserve_balconies_estimated_life_example] | [EVAL: reserve_balconies_remaining_life_example] | [EVAL: commafy(round(reserve_balconies_replacement_cost_example, 0))] | [EVAL: round(reserve_balconies_percent_funded_example, 1)]% | 3,192 | 4.9% |
 | **Asphalt** - Streets, drives, and parking | 20 | 12 | 106,393 | 40% | 5,320 | 8.2% |
 | **Sidewalks** - Sidewalks and paths | 35 | 25 | 148,951 | 28.6% | 4,256 | 6.6% |
 | **Underground Pipes** - Common-area underground water, sewer, and drainage lines | 40 | 30 | 170,230 | 25% | 4,256 | 6.6% |
