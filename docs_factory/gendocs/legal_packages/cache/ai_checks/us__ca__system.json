@@ -1,23 +1,23 @@
 {
-    "run_id": "run_3db9f261c5105849",
-    "checked_at": "2026-07-18T23:33:31+00:00",
+    "run_id": "run_960647f7c2cfe384",
+    "checked_at": "2026-07-20T02:27:58+00:00",
     "jurisdiction": "us/ca",
     "level": "system",
     "category": "assessments",
-    "topic_key": "",
+    "topic_key": "assessments/general_and_notices",
     "source_index": null,
-    "context_key": "general.standard",
-    "record_count": 3,
-    "completed_count": 3,
-    "total_count": 3,
+    "context_key": "",
+    "record_count": 1,
+    "completed_count": 1,
+    "total_count": 1,
     "status": "completed",
     "records": [
         {
-            "record_id": "chk_9324f5e57ba7a591859e",
+            "record_id": "chk_0108922848a48690624a",
             "record_stage": "synthesis",
             "source_index": null,
-            "context_key": "general.standard",
-            "checked_at": "2026-07-18T23:33:52+00:00",
+            "context_key": "",
+            "checked_at": "2026-07-20T02:28:14+00:00",
             "jurisdiction": "us/ca",
             "level": "system",
             "entity": {
@@ -28,7 +28,7 @@
             "sources_consulted": [
                 {
                     "citation": "California Civil Code \u00a74000 et seq. (Davis-Stirling Common Interest Development Act)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
+                    "consulted_at": "2026-07-20T02:27:58+00:00",
                     "source_index": 0,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displayexpandedbranch.xhtml?tocCode=CIV&division=4.&title=&part=&chapter=&article=",
                     "change_effective_date": "2025-01-01",
@@ -36,7 +36,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a74040 (Individual notice elections)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
+                    "consulted_at": "2026-07-20T02:27:58+00:00",
                     "source_index": 1,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -44,7 +44,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
+                    "consulted_at": "2026-07-20T02:27:58+00:00",
                     "source_index": 2,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -52,7 +52,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a74935 (Executive Sessions)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
+                    "consulted_at": "2026-07-20T02:27:58+00:00",
                     "source_index": 3,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4935&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -60,7 +60,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75100 et seq. (Elections)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
+                    "consulted_at": "2026-07-20T02:27:58+00:00",
                     "source_index": 4,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5100&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -68,7 +68,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75200 et seq. (Member Record Inspection)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
+                    "consulted_at": "2026-07-20T02:27:58+00:00",
                     "source_index": 5,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5200&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -76,7 +76,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75300 (Annual Budget Report)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
+                    "consulted_at": "2026-07-20T02:27:58+00:00",
                     "source_index": 6,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5300&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -84,7 +84,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75310 (Annual Policy Statement)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
+                    "consulted_at": "2026-07-20T02:27:58+00:00",
                     "source_index": 7,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5310&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -92,7 +92,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75855 (Discipline procedures and notice)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
+                    "consulted_at": "2026-07-20T02:27:58+00:00",
                     "source_index": 8,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5855&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -100,7 +100,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75900 et seq. (Internal Dispute Resolution)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
+                    "consulted_at": "2026-07-20T02:27:58+00:00",
                     "source_index": 9,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5900&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -108,7 +108,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75925 et seq. (Pre-litigation ADR; Request for Resolution)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
+                    "consulted_at": "2026-07-20T02:27:58+00:00",
                     "source_index": 10,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5925&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -116,7 +116,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75965 (ADR notice in annual policy statement)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
+                    "consulted_at": "2026-07-20T02:27:58+00:00",
                     "source_index": 11,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5965&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -124,7 +124,7 @@
                 },
                 {
                     "citation": "California Corporations Code \u00a77210 et seq. (Nonprofit Mutual Benefit Corporations)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
+                    "consulted_at": "2026-07-20T02:27:58+00:00",
                     "source_index": 12,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7210&lawCode=CORP",
                     "change_effective_date": "2025-01-01",
@@ -132,7 +132,7 @@
                 },
                 {
                     "citation": "California Corporations Code \u00a77231 (Director duty of care and business judgment protection)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
+                    "consulted_at": "2026-07-20T02:27:58+00:00",
                     "source_index": 13,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7231&lawCode=CORP",
                     "change_effective_date": "2025-01-01",
@@ -140,7 +140,7 @@
                 },
                 {
                     "citation": "California Evidence Code \u00a7\u00a71115-1128 (Mediation confidentiality)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
+                    "consulted_at": "2026-07-20T02:27:58+00:00",
                     "source_index": 14,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1115&lawCode=EVID",
                     "change_effective_date": "2025-01-01",
@@ -148,7 +148,7 @@
                 },
                 {
                     "citation": "California Code of Civil Procedure \u00a7\u00a71285 et seq. (Confirmation of arbitration awards)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
+                    "consulted_at": "2026-07-20T02:27:58+00:00",
                     "source_index": 15,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1285&lawCode=CCP",
                     "change_effective_date": "2025-01-01",
@@ -156,21 +156,19 @@
                 },
                 {
                     "citation": "Lamden v. La Jolla Shores Clubdominium Homeowners Assn. (1999) 21 Cal.4th 249",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
+                    "consulted_at": "2026-07-20T02:27:58+00:00",
                     "source_index": 16,
                     "url": "https://scocal.stanford.edu/opinion/lamden-v-la-jolla-shores-clubdominium-homeowners-association-31613",
                     "change_effective_date": "2025-01-01",
                     "notes": "California Supreme Court \u2014 judicial deference to HOA board decisions on ordinary maintenance matters."
                 }
             ],
-            "previous_text": "California Civil Code \u00a75605 limits assessment increases the board may adopt without member approval. The legislature has a history of increasing complexity of requirements for assessment increases. The limit calculation may involve the number of units in the development, a fixed percentage plus percentage change in the cost of living, percentage of affordable housing units, applicable zoning ordinances, and other factors. Boards are advised to consult with their attorney when contemplating an increase. \n\nAs a general rule, board-approved regular assessment increases above the annual statutory cap, and aggregate special assessments above the statutory budget percentage, require a member vote unless a statutory exception applies.\n\nBefore adopting an increase, {assn_name} should verify calculations against the statute, state any applicable exception, and document that analysis in board minutes and budget disclosures.\n\nKeep in mind that certain assessment-related notices must reach each member individually. Under California Civil Code \u00a74040, when a provision of the Davis-Stirling Act calls for \"individual delivery\" or \"individual notice,\" we must deliver the document using the delivery method each member has chosen under \u00a74041 (for example, mail to a designated address or, if the member has elected it, email). If a member has not provided a valid delivery method, the statute directs us to fall back on the default method the law prescribes. Because notices about assessment increases and special assessments generally require individual delivery, we should confirm we have current delivery preferences on file for every member before sending them, so our notices are both timely and legally effective.",
-            "recommended_text": "Assessments are how we fund the operation, maintenance, and reserves that keep our community running. Because we are a common interest development, our assessments and related notices are governed by California's Davis-Stirling Act (Civil Code \u00a74000 and following) and, as a nonprofit corporation, by the Corporations Code.\n\nCertain assessment-related notices must reach each member individually. Under California Civil Code \u00a74040, when a provision of the Davis-Stirling Act calls for \"individual delivery\" or \"individual notice,\" we must deliver the document using the delivery method each member has chosen under \u00a74041 (for example, mail to a designated address or, if the member has elected it, email). If a member has not provided a valid delivery method, the statute directs us to fall back on the default method the law prescribes.\n\nBecause notices about assessment increases and special assessments generally require individual delivery, we should confirm we have current delivery preferences on file for every member before sending them, so our notices are both timely and legally effective.\n\nAs a best practice, {assn_name} should also document its assessment decisions and the supporting analysis in the board minutes and in our annual budget disclosures, and consult our attorney whenever a proposed action raises questions.",
-            "accepted_text": "Assessments are how we fund the operation, maintenance, and reserves that keep our community running. Because we are a common interest development, our assessments and related notices are governed by California's Davis-Stirling Act (Civil Code \u00a74000 and following) and, as a nonprofit corporation, by the Corporations Code.\n\nCertain assessment-related notices must reach each member individually. Under California Civil Code \u00a74040, when a provision of the Davis-Stirling Act calls for \"individual delivery\" or \"individual notice,\" we must deliver the document using the delivery method each member has chosen under \u00a74041 (for example, mail to a designated address or, if the member has elected it, email). If a member has not provided a valid delivery method, the statute directs us to fall back on the default method the law prescribes.\n\nBecause notices about assessment increases and special assessments generally require individual delivery, we should confirm we have current delivery preferences on file for every member before sending them, so our notices are both timely and legally effective.\n\nAs a best practice, {assn_name} should also document its assessment decisions and the supporting analysis in the board minutes and in our annual budget disclosures, and consult our attorney whenever a proposed action raises questions.",
+            "previous_text": "Assessments are how we fund the operation, maintenance, and reserves that keep our community running. Because ours is a common interest development, our assessments and related notices are governed by California's Davis-Stirling Act (Civil Code \u00a74000 and following){ifThen(incorporated === true, \" and as a nonprofit corporation, by the Nonprofit Mutual Benefit Corporation Law in the Corporations Code (\u00a77110 and following)\")}.\n\nThe purpose of the notice rules is to make sure important assessment information actually reaches each member. Certain assessment-related notices must be delivered individually. Under California Civil Code \u00a74040, when a provision of the Davis-Stirling Act requires delivery by \"individual delivery\" or \"individual notice,\" we must deliver that document using the preferred delivery method the member has specified under \u00a74041 (for example, first-class mail to a designated address or, if the member has agreed to it in writing, email, facsimile, or another electronic method).\n\nIf a member has not provided a valid delivery method under \u00a74041, \u00a74040 directs us to deliver the document by first-class mail, postage prepaid, to the member's mailing address so that no member is left uninformed.\n\nBecause notices about assessment increases and special assessments generally require individual delivery, we should confirm that we have current delivery preferences on file for every member before sending them. Keeping these preferences up to date helps ensure our notices are both timely and legally effective.\n\nAs a best practice, {ifThen(lengthOf(assn_name) > 2, assn_name, \"our association\")} should also document its assessment decisions and the supporting analysis in the board minutes and in our annual budget report, and consult our attorney whenever a proposed action raises questions.",
+            "recommended_text": "Assessments are how we fund the operation, maintenance, and reserves that keep our community running. Because ours is a common interest development, our assessments and related notices are governed by California's Davis-Stirling Act (Civil Code \u00a74000 and following){ifThen(incorporated === true, \" and, as a nonprofit corporation, by the Nonprofit Mutual Benefit Corporation Law in the Corporations Code (\u00a77110 and following)\")}.\n\nThe purpose of the notice rules is to make sure important assessment information actually reaches each member. Certain assessment-related notices must be delivered individually. Under California Civil Code \u00a74040, when a provision of the Davis-Stirling Act requires delivery by \"individual delivery\" or \"individual notice,\" we must deliver that document using the preferred delivery method the member has specified under \u00a74041 (for example, first-class mail to a designated address or, if the member has agreed to it, email, facsimile, or another electronic method).\n\nIf a member has not provided a valid delivery method under \u00a74041, \u00a74040 directs us to deliver the document by first-class mail, postage prepaid, to the member's mailing address so that no member is left uninformed.\n\nBecause notices about assessment increases and special assessments generally require individual delivery, we should confirm that we have current delivery preferences on file for every member before sending them. Keeping these preferences up to date helps ensure our notices are both timely and legally effective.\n\nAs a best practice, {ifThen(lengthOf(assn_name) > 2, assn_name, \"our association\")} should also document its assessment decisions and the supporting analysis in the board minutes and in our annual budget report, and consult our attorney whenever a proposed action raises questions.",
+            "accepted_text": "Assessments are how we fund the operation, maintenance, and reserves that keep our community running. Because ours is a common interest development, our assessments and related notices are governed by California's Davis-Stirling Act (Civil Code \u00a74000 and following){ifThen(incorporated === true, \" and, as a nonprofit corporation, by the Nonprofit Mutual Benefit Corporation Law in the Corporations Code (\u00a77110 and following)\")}.\n\nThe purpose of the notice rules is to make sure important assessment information actually reaches each member. Certain assessment-related notices must be delivered individually. Under California Civil Code \u00a74040, when a provision of the Davis-Stirling Act requires delivery by \"individual delivery\" or \"individual notice,\" we must deliver that document using the preferred delivery method the member has specified under \u00a74041 (for example, first-class mail to a designated address or, if the member has agreed to it, email, facsimile, or another electronic method).\n\nIf a member has not provided a valid delivery method under \u00a74041, \u00a74040 directs us to deliver the document by first-class mail, postage prepaid, to the member's mailing address so that no member is left uninformed.\n\nBecause notices about assessment increases and special assessments generally require individual delivery, we should confirm that we have current delivery preferences on file for every member before sending them. Keeping these preferences up to date helps ensure our notices are both timely and legally effective.\n\nAs a best practice, {ifThen(lengthOf(assn_name) > 2, assn_name, \"our association\")} should also document its assessment decisions and the supporting analysis in the board minutes and in our annual budget report, and consult our attorney whenever a proposed action raises questions.",
             "context_entry_parameters": {
-                "target_length_words_max": 200,
                 "must_include": [
-                    "jurisdiction-appropriate authority framing",
-                    "plain-English governance guidance"
+                    "purpose and required notice"
                 ],
                 "must_avoid": [
                     "Discussion of limits, which are covered elsewhere."
@@ -178,14 +176,14 @@
             },
             "risk_classification": "substantive",
             "confidence": 0.75,
-            "decision": "accepted_with_edits",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
                 "role": "author"
             },
-            "reviewed_at": "2026-07-18T23:35:21+00:00",
+            "reviewed_at": "2026-07-20T02:31:09+00:00",
             "provider": "anthropic",
             "model": "claude-opus-4-8",
             "prompt_version": "1.0",
@@ -194,408 +192,15 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": true,
+            "auto_applied": false,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ],
-            "applied_at": "2026-07-18T23:35:55+00:00",
-            "applied_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com"
-            }
-        },
-        {
-            "record_id": "chk_df58ef0f7db0f41d77dd",
-            "record_stage": "synthesis",
-            "source_index": null,
-            "context_key": "general.standard",
-            "checked_at": "2026-07-18T23:34:08+00:00",
-            "jurisdiction": "us/ca",
-            "level": "system",
-            "entity": {
-                "type": "context_entry",
-                "topic_key": "assessments/regular_assessment_procedures",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/assessments/regular_assessment_procedures.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "California Civil Code \u00a74000 et seq. (Davis-Stirling Common Interest Development Act)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 0,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displayexpandedbranch.xhtml?tocCode=CIV&division=4.&title=&part=&chapter=&article=",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Core HOA statute. Review CAI-CLAC legislative updates each December for changes effective January 1."
-                },
-                {
-                    "citation": "California Civil Code \u00a74040 (Individual notice elections)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 1,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Member election to receive general notices by individual delivery."
-                },
-                {
-                    "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 2,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Fair, reasonable, and expeditious requirements for architectural review."
-                },
-                {
-                    "citation": "California Civil Code \u00a74935 (Executive Sessions)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 3,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4935&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Permitted topics for closed board sessions."
-                },
-                {
-                    "citation": "California Civil Code \u00a75100 et seq. (Elections)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 4,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5100&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Election procedures, ballots, inspector of elections."
-                },
-                {
-                    "citation": "California Civil Code \u00a75200 et seq. (Member Record Inspection)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 5,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5200&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Member rights to inspect association records; redaction rules."
-                },
-                {
-                    "citation": "California Civil Code \u00a75300 (Annual Budget Report)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 6,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5300&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Required contents and 30-90 day distribution window."
-                },
-                {
-                    "citation": "California Civil Code \u00a75310 (Annual Policy Statement)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 7,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5310&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Required contents include IDR procedures, ADR notice, record-inspection rights."
-                },
-                {
-                    "citation": "California Civil Code \u00a75855 (Discipline procedures and notice)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 8,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5855&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Required hearing procedure before imposing fines or other discipline."
-                },
-                {
-                    "citation": "California Civil Code \u00a75900 et seq. (Internal Dispute Resolution)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 9,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5900&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Meet-and-confer requirements; default procedure in \u00a75915."
-                },
-                {
-                    "citation": "California Civil Code \u00a75925 et seq. (Pre-litigation ADR; Request for Resolution)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 10,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5925&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Pre-suit ADR requirement, Request for Resolution form, certificate of compliance."
-                },
-                {
-                    "citation": "California Civil Code \u00a75965 (ADR notice in annual policy statement)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 11,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5965&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Annual disclosure requirement for ADR provisions."
-                },
-                {
-                    "citation": "California Corporations Code \u00a77210 et seq. (Nonprofit Mutual Benefit Corporations)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 12,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7210&lawCode=CORP",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Governance, director duties, indemnification."
-                },
-                {
-                    "citation": "California Corporations Code \u00a77231 (Director duty of care and business judgment protection)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 13,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7231&lawCode=CORP",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Codifies the business judgment rule for nonprofit mutual benefit corp directors."
-                },
-                {
-                    "citation": "California Evidence Code \u00a7\u00a71115-1128 (Mediation confidentiality)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 14,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1115&lawCode=EVID",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Confidentiality of statements and writings made during mediation."
-                },
-                {
-                    "citation": "California Code of Civil Procedure \u00a7\u00a71285 et seq. (Confirmation of arbitration awards)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 15,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1285&lawCode=CCP",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Court confirmation of binding arbitration awards."
-                },
-                {
-                    "citation": "Lamden v. La Jolla Shores Clubdominium Homeowners Assn. (1999) 21 Cal.4th 249",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 16,
-                    "url": "https://scocal.stanford.edu/opinion/lamden-v-la-jolla-shores-clubdominium-homeowners-association-31613",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "California Supreme Court \u2014 judicial deference to HOA board decisions on ordinary maintenance matters."
-                }
-            ],
-            "previous_text": "California Civil Code \u00a7 5300 requires that our annual budget disclosure package \u2014 including the pro forma operating budget, the current reserve funding plan summary, and the required Level I or Level II reserves summary \u2014 be distributed to all members at least 30 to 60 days before the start of each fiscal year.\n\nCalifornia Civil Code \u00a75600 requires {assn_name} to levy regular and special assessments sufficient to perform obligations under the governing documents and applicable law.\n\nThe same section also limits assessments and fees to amounts necessary to defray those costs. In practice, the board should tie assessment decisions to documented budget and reserve needs and keep that basis clear in meeting records.",
-            "recommended_text": "California Civil Code \u00a7 5300 requires that our annual budget report be distributed to all members 30 to 90 days before the end of each fiscal year. That report must include, among other things, a pro forma operating budget, a summary of our reserves based on the most recent reserve study, a statement about the reserve funding plan, and related reserve and funding disclosures. (The prior \"30 to 60 days\" window and the \"Level I or Level II\" reserve summary references reflected an earlier version of the law; the current statute uses the 30-to-90-day window and different reserve disclosure requirements.)\n\nCalifornia Civil Code \u00a7 5600 requires {assn_name} to levy regular and special assessments sufficient to perform our obligations under the governing documents and this act. The same section prohibits imposing or collecting an assessment or fee that exceeds the amount necessary to defray the costs for which it is levied.\n\nRegarding limits on raising regular dues, California Civil Code \u00a7 5605(b) provides that, absent a member vote, the board may not increase regular assessments by more than 20% of the regular assessment for the immediately preceding fiscal year \u2014 unless the increase is based on a budget that met the \u00a7 5300 distribution requirement. Our own governing documents may set a stricter cap or add procedural steps, so we should follow whichever limit is more restrictive.\n\nIn practice, the board should tie any assessment or dues decision to documented budget and reserve needs, confirm the increase stays within both the statutory cap and any governing-document limit, and keep that basis clear in our meeting records. Because ours is a {assn_type}, we should also review our specific CC&Rs and bylaws for any additional voting or notice requirements that apply before an increase takes effect.",
-            "accepted_text": "California Civil Code \u00a7 5300 requires that our annual budget report be distributed to all members 30 to 90 days before the end of each fiscal year. That report must include, among other things, a pro forma operating budget, a summary of our reserves based on the most recent reserve study, a statement about the reserve funding plan, and related reserve and funding disclosures. (The prior \"30 to 60 days\" window and the \"Level I or Level II\" reserve summary references reflected an earlier version of the law; the current statute uses the 30-to-90-day window and different reserve disclosure requirements.)\n\nCalifornia Civil Code \u00a7 5600 requires {assn_name} to levy regular and special assessments sufficient to perform our obligations under the governing documents and this act. The same section prohibits imposing or collecting an assessment or fee that exceeds the amount necessary to defray the costs for which it is levied.\n\nRegarding limits on raising regular dues, California Civil Code \u00a7 5605(b) provides that, absent a member vote, the board may not increase regular assessments by more than 20% of the regular assessment for the immediately preceding fiscal year \u2014 unless the increase is based on a budget that met the \u00a7 5300 distribution requirement. Our own governing documents may set a stricter cap or add procedural steps, so we should follow whichever limit is more restrictive.\n\nIn practice, the board should tie any assessment or dues decision to documented budget and reserve needs, confirm the increase stays within both the statutory cap and any governing-document limit, and keep that basis clear in our meeting records. Because ours is a {assn_type}, we should also review our specific CC&Rs and bylaws for any additional voting or notice requirements that apply before an increase takes effect.",
-            "context_entry_parameters": {
-                "must_include": [
-                    "any regular dues increase limits, considering both statutes and governing documents"
-                ],
-                "must_avoid": [
-                    "material unrelated to regular assessments"
-                ]
-            },
-            "risk_classification": "substantive",
-            "confidence": 0.75,
-            "decision": "accepted_with_edits",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "author"
-            },
-            "reviewed_at": "2026-07-18T23:35:29+00:00",
-            "provider": "anthropic",
-            "model": "claude-opus-4-8",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": true,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ],
-            "applied_at": "2026-07-18T23:35:55+00:00",
-            "applied_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com"
-            }
-        },
-        {
-            "record_id": "chk_8e344ed07ec7f4e34e17",
-            "record_stage": "synthesis",
-            "source_index": null,
-            "context_key": "general.standard",
-            "checked_at": "2026-07-18T23:34:27+00:00",
-            "jurisdiction": "us/ca",
-            "level": "system",
-            "entity": {
-                "type": "context_entry",
-                "topic_key": "assessments/special_assessment_procedures",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/assessments/special_assessment_procedures.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "California Civil Code \u00a74000 et seq. (Davis-Stirling Common Interest Development Act)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 0,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displayexpandedbranch.xhtml?tocCode=CIV&division=4.&title=&part=&chapter=&article=",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Core HOA statute. Review CAI-CLAC legislative updates each December for changes effective January 1."
-                },
-                {
-                    "citation": "California Civil Code \u00a74040 (Individual notice elections)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 1,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Member election to receive general notices by individual delivery."
-                },
-                {
-                    "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 2,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Fair, reasonable, and expeditious requirements for architectural review."
-                },
-                {
-                    "citation": "California Civil Code \u00a74935 (Executive Sessions)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 3,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4935&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Permitted topics for closed board sessions."
-                },
-                {
-                    "citation": "California Civil Code \u00a75100 et seq. (Elections)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 4,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5100&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Election procedures, ballots, inspector of elections."
-                },
-                {
-                    "citation": "California Civil Code \u00a75200 et seq. (Member Record Inspection)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 5,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5200&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Member rights to inspect association records; redaction rules."
-                },
-                {
-                    "citation": "California Civil Code \u00a75300 (Annual Budget Report)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 6,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5300&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Required contents and 30-90 day distribution window."
-                },
-                {
-                    "citation": "California Civil Code \u00a75310 (Annual Policy Statement)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 7,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5310&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Required contents include IDR procedures, ADR notice, record-inspection rights."
-                },
-                {
-                    "citation": "California Civil Code \u00a75855 (Discipline procedures and notice)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 8,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5855&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Required hearing procedure before imposing fines or other discipline."
-                },
-                {
-                    "citation": "California Civil Code \u00a75900 et seq. (Internal Dispute Resolution)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 9,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5900&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Meet-and-confer requirements; default procedure in \u00a75915."
-                },
-                {
-                    "citation": "California Civil Code \u00a75925 et seq. (Pre-litigation ADR; Request for Resolution)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 10,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5925&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Pre-suit ADR requirement, Request for Resolution form, certificate of compliance."
-                },
-                {
-                    "citation": "California Civil Code \u00a75965 (ADR notice in annual policy statement)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 11,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5965&lawCode=CIV",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Annual disclosure requirement for ADR provisions."
-                },
-                {
-                    "citation": "California Corporations Code \u00a77210 et seq. (Nonprofit Mutual Benefit Corporations)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 12,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7210&lawCode=CORP",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Governance, director duties, indemnification."
-                },
-                {
-                    "citation": "California Corporations Code \u00a77231 (Director duty of care and business judgment protection)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 13,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7231&lawCode=CORP",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Codifies the business judgment rule for nonprofit mutual benefit corp directors."
-                },
-                {
-                    "citation": "California Evidence Code \u00a7\u00a71115-1128 (Mediation confidentiality)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 14,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1115&lawCode=EVID",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Confidentiality of statements and writings made during mediation."
-                },
-                {
-                    "citation": "California Code of Civil Procedure \u00a7\u00a71285 et seq. (Confirmation of arbitration awards)",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 15,
-                    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1285&lawCode=CCP",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "Court confirmation of binding arbitration awards."
-                },
-                {
-                    "citation": "Lamden v. La Jolla Shores Clubdominium Homeowners Assn. (1999) 21 Cal.4th 249",
-                    "consulted_at": "2026-07-18T23:33:31+00:00",
-                    "source_index": 16,
-                    "url": "https://scocal.stanford.edu/opinion/lamden-v-la-jolla-shores-clubdominium-homeowners-association-31613",
-                    "change_effective_date": "2025-01-01",
-                    "notes": "California Supreme Court \u2014 judicial deference to HOA board decisions on ordinary maintenance matters."
-                }
-            ],
-            "previous_text": "Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, amount calculation basis, legal authority, required notices, and member approval where governing documents or applicable law require a vote. Under California Civil Code \u00a7 5605, a special assessment exceeding 5% of the current fiscal year's budgeted gross expenses requires *member approval by majority vote* before it may be levied. Consult our attorney before proceeding with any special assessment.",
-            "recommended_text": "Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, the basis for calculating the amount, the legal authority for the assessment, required notices, and member approval where our governing documents or applicable law require a vote.\n\nUnder California Civil Code \u00a7 5605(b), the board generally may not impose a special assessment that, in any fiscal year, exceeds 5% of our budgeted gross expenses for that fiscal year *without* the approval of a majority of a quorum of members voting at a meeting or by written ballot. In other words, special assessments at or below that 5% threshold can usually be levied by board action alone, while those above it require member approval. There are limited emergency exceptions under \u00a7 5610 (for example, an extraordinary expense required by court order, one necessary to repair or maintain the common area where a threat to safety is discovered, or one that could not reasonably have been foreseen when the budget was prepared), but those exceptions are narrow and should be relied upon only with care.\n\nKeep in mind two important qualifications:\n\n- Any member vote on an assessment that legally requires one must be conducted by secret ballot under the election procedures of Civil Code \u00a7 5100 and following, not by a show of hands or informal poll.\n\n- Our own governing documents (the CC&Rs and bylaws) may impose *stricter* limits than state law, such as a lower dollar cap, a higher approval percentage, or additional notice requirements. Where our documents are more restrictive, we must follow the more restrictive rule. Always check both the statute and our governing documents before proceeding.\n\nBecause the interplay between the statutory thresholds, the emergency exceptions, and our governing documents can be tricky, we should consult our attorney before levying any special assessment.",
-            "accepted_text": "Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, the basis for calculating the amount, the legal authority for the assessment, required notices, and member approval where our governing documents or applicable law require a vote.\n\nUnder California Civil Code \u00a7 5605(b), the board generally may not impose a special assessment that, in any fiscal year, exceeds 5% of our budgeted gross expenses for that fiscal year *without* the approval of a majority of a quorum of members voting at a meeting or by written ballot. In other words, special assessments at or below that 5% threshold can usually be levied by board action alone, while those above it require member approval. There are limited emergency exceptions under \u00a7 5610 (for example, an extraordinary expense required by court order, one necessary to repair or maintain the common area where a threat to safety is discovered, or one that could not reasonably have been foreseen when the budget was prepared), but those exceptions are narrow and should be relied upon only with care.\n\nKeep in mind two important qualifications:\n\n- Any member vote on an assessment that legally requires one must be conducted by secret ballot under the election procedures of Civil Code \u00a7 5100 and following, not by a show of hands or informal poll.\n\n- Our own governing documents (the CC&Rs and bylaws) may impose *stricter* limits than state law, such as a lower dollar cap, a higher approval percentage, or additional notice requirements. Where our documents are more restrictive, we must follow the more restrictive rule. Always check both the statute and our governing documents before proceeding.\n\nBecause the interplay between the statutory thresholds, the emergency exceptions, and our governing documents can be tricky, we should consult our attorney before levying any special assessment.",
-            "context_entry_parameters": {
-                "must_include": [
-                    "any special assessment limits, considering both statutes and governing documents"
-                ],
-                "must_avoid": [
-                    "material unrelated to special assessments"
-                ]
-            },
-            "risk_classification": "substantive",
-            "confidence": 0.75,
-            "decision": "accepted_with_edits",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "author"
-            },
-            "reviewed_at": "2026-07-18T23:35:34+00:00",
-            "provider": "anthropic",
-            "model": "claude-opus-4-8",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": true,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ],
-            "applied_at": "2026-07-18T23:35:55+00:00",
-            "applied_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com"
-            }
+            ]
         }
     ],
-    "updated_at": "2026-07-18T23:34:27+00:00"
+    "updated_at": "2026-07-20T02:28:14+00:00"
 }

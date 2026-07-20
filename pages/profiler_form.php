@@ -8077,22 +8077,32 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         const startIndex = i;
                         const contextBefore = text.substring(Math.max(0, startIndex - 20), startIndex);
 
-                        // ✅ FILTER OUT MARKDOWN SYNTAX: Check if '{' is immediately preceded by ')' or ']'
-                        // - ![caption](path){options} = markdown image with options
-                        // - [link text]{#id} or [link text]{.class} = markdown link/text with attributes
+                        // ✅ FILTER OUT MARKDOWN SYNTAX: if '{' follows ')' or ']',
+                        // skip only when it actually looks like markdown/Pandoc
+                        // options (e.g., ){width=50%} or ]{#id}), not real template
+                        // expressions like ){ifThenElse(...)}.
                         if (startIndex > 0 && (text[startIndex - 1] === ')' || text[startIndex - 1] === ']')) {
-                            const preview = text.substring(startIndex, Math.min(text.length, startIndex + 30));
-                            debugLog.push({
-                                type: 'SKIPPED_MARKDOWN',
-                                pos: startIndex,
-                                preview,
-                                reason: 'preceded by ) or ]'
-                            });
-                            Logger.debug(`🔗 SKIPPING: Found markdown attribute syntax at position ${startIndex}: ${text.substring(Math.max(0, startIndex - 10), startIndex + 20)}`);
-                            // Skip to the closing brace
-                            let skipTo = text.indexOf('}', startIndex);
-                            i = skipTo >= 0 ? skipTo + 1 : i + 1;
-                            continue;
+                            const quickClose = text.indexOf('}', startIndex);
+                            const innerQuick = quickClose > startIndex ?
+                                text.substring(startIndex + 1, quickClose).trim() :
+                                '';
+                            const optionToken = '(?:[a-zA-Z_][\\w.-]*\\s*=\\s*[^\\s]+|\\.[a-zA-Z_][\\w-]*|#[a-zA-Z_][\\w-]*)';
+                            const looksLikeMarkdownOptions = innerQuick.length > 0 &&
+                                new RegExp(`^${optionToken}(\\s+${optionToken})*$`).test(innerQuick);
+
+                            if (looksLikeMarkdownOptions) {
+                                const preview = text.substring(startIndex, Math.min(text.length, startIndex + 30));
+                                debugLog.push({
+                                    type: 'SKIPPED_MARKDOWN',
+                                    pos: startIndex,
+                                    preview,
+                                    reason: 'markdown options after ) or ]'
+                                });
+                                Logger.debug(`🔗 SKIPPING: Found markdown attribute syntax at position ${startIndex}: ${text.substring(Math.max(0, startIndex - 10), startIndex + 20)}`);
+                                // Skip to the closing brace
+                                i = quickClose >= 0 ? quickClose + 1 : i + 1;
+                                continue;
+                            }
                         }
 
                         // ✅ FILTER OUT PANDOC ATTRIBUTES: Check if content starts with # or . (ID or class attributes)

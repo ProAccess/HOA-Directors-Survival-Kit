@@ -2,15 +2,15 @@
 
 namespace HOAKit;
 
-class AutoInferOccurrenceCache
+class OccurrenceCache
 {
     public static function normalizeContextKey(string $contextKey): string
     {
         $clean = strtolower(trim($contextKey));
-        if ($clean === '') return 'general.standard';
+        if ($clean === '') return '';
         $clean = preg_replace('/[^a-z0-9._\-]/', '', $clean);
         if ($clean === '' || $clean === '.' || $clean === '-') {
-            return 'general.standard';
+            return '';
         }
         return $clean;
     }
@@ -19,7 +19,7 @@ class AutoInferOccurrenceCache
         string $documentId,
         int $lineNumber,
         string $topicKey,
-        string $contextKey = 'general.standard',
+        string $contextKey = '',
         string $jurisdiction = '',
         string $defaultJurisdiction = 'global/default'
     ): string {

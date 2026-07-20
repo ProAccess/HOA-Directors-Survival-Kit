@@ -1,22 +1,24 @@
-Internal Dispute Resolution (IDR) for {assn_name} is governed by California Civil Code §§5900–5920. The statute requires {assn_name} to provide a **fair, reasonable, and expeditious** procedure for resolving disputes between the association and a member, free of charge to the member. The procedure is referred to in the statute as "meet and confer."
+Internal Dispute Resolution (IDR) for {assn_name} is governed by California Civil Code §§5900–5920. The statute requires {assn_name} to provide a *fair, reasonable, and expeditious* procedure for resolving disputes between the association and a member, and to make that procedure available to a member at no cost. In practice this process is commonly called "meet and confer."
 
-**Required elements (§§5910, 5915).** {assn_name} must adopt an IDR procedure that, at minimum:
+IDR applies to disputes between the association and a member involving their rights, duties, or liabilities under the Davis-Stirling Act, under the Nonprofit Mutual Benefit Corporation Law, or under our governing documents (§5900).
 
-- Allows either side to request IDR by written notice describing the dispute and the desired resolution;
-- Provides for a meeting between the member and a designated representative of the association in good faith and within a reasonable time;
-- Reduces any resolution to a written agreement, signed by both parties, which is enforceable in court if the resolution is consistent with the law and the governing documents.
+*Required elements (§§5905, 5910).* {assn_name} must adopt an IDR procedure that, at minimum:
 
-**Default procedure (§5915).** If {assn_name} has not adopted a procedure, the default procedure stated in §5915 applies. Under the default:
+- Allows either the association or a member to invoke the process;
+- Provides that either party may request a meeting, and requires the parties to meet and confer in good faith;
+- Provides that a member may not be charged a fee to participate;
+- Reduces any resolution to a written agreement, which — if signed by both parties and if consistent with the law and our governing documents — is enforceable.
 
-- A party requesting IDR must do so in writing, describing the dispute and the requested resolution;
-- The other party must respond within a reasonable time, typically by offering to meet;
-- The meeting itself must give both sides an opportunity to be heard;
-- A resolution, if reached, must be reduced to writing and signed by the member and the board representative authorized to bind {assn_name}.
+*Default procedure (§5915).* If {assn_name} has not adopted its own fair, reasonable, and expeditious procedure, the statutory default in §5915 applies. Under the default:
 
-**Annual disclosure (§5310).** {assn_name}'s annual policy statement must describe the IDR procedure or refer to §§5900–5920 and provide a copy on request.
+- Either party may request the other to meet and confer to resolve the dispute; a request by a member must be in writing;
+- A request by the association must be delivered by individual delivery to the member;
+- The member may refuse a request to meet and confer, but the association may not refuse a member's request;
+- The board must designate a director to meet and confer on the association's behalf;
+- A resolution, if reached, that is agreed to by the parties is binding and judicially enforceable only if the agreement is in writing and signed by the parties, and the representative signing for the association is authorized to bind the board.
 
-**Relationship to other proceedings.** IDR does not replace the disciplinary-hearing process required by §5855 before {assn_name} imposes a fine or other discipline for a rule violation, although the parties may use IDR to attempt to resolve the underlying dispute. IDR is also distinct from the pre-litigation Alternative Dispute Resolution (ADR) procedures required by §§5925–5965 for certain types of civil claims.
+*Annual disclosure (§5310).* {assn_name}'s annual policy statement must summarize the IDR procedure available to members under this article.
 
-**Member's right to representation.** A member is entitled to be assisted at IDR by an attorney or other representative at the member's expense; the association's representative may likewise have counsel present.
+*Relationship to other proceedings.* IDR does not replace the disciplinary-hearing process under §5855 that {assn_name} must follow before imposing a fine or other discipline for a rule violation, though the parties may use IDR to try to resolve the underlying dispute. IDR is also distinct from the pre-litigation Alternative Dispute Resolution (ADR) required by §§5925–5965 as a prerequisite to filing certain civil actions.
 
-**Enforceability.** A written, signed IDR resolution is enforceable in California Superior Court as a contract. An oral resolution, or a resolution that is not reduced to writing, is not.
+*Member's right

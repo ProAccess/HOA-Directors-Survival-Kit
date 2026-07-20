@@ -1988,7 +1988,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <div class="form-row">
                         <div class="form-group col-md-6">
                             <label><strong>Context Key</strong> <small class="text-muted">(variant scope)</small></label>
-                            <input type="text" id="crContextKey" list="crContextKeyList" class="form-control" placeholder="auto.infer">
+                            <input type="text" id="crContextKey" list="crContextKeyList" class="form-control" placeholder="(optional)">
                             <datalist id="crContextKeyList"></datalist>
                         </div>
                     </div>
@@ -2216,6 +2216,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         const CURRENT_ADMIN_UID = <?php echo (int)($_SESSION['uid'] ?? 0); ?>;
         const CURRENT_USER_STATE_ABBR = <?php echo json_encode($current_user_state_abbr); ?>;
         const DEP_PATH_ROOTS = <?php echo json_encode($depPathRoots, JSON_UNESCAPED_SLASHES); ?>;
+        const LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT = <?php echo json_encode((float)($legal_check_auto_apply['min_confidence_default'] ?? 0.7)); ?>;
+        const LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT = <?php echo json_encode((int)($legal_check_auto_apply['max_change_chars_default'] ?? 2000)); ?>;
+        const LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_LIMIT = <?php echo json_encode((int)($legal_check_auto_apply['max_change_chars_limit'] ?? 5000)); ?>;
+        const LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD = <?php echo json_encode((int)($legal_check_auto_apply['previous_text_short_threshold'] ?? 5)); ?>;
         let _activeReferencePreview = null;
         let _activeDependencyLinkKey = '';
         let _previewJurisdiction = '';
@@ -2223,17 +2227,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         const _previewLevelExistsCache = new Map();
         const PREVIEW_LEVEL_EXISTS_TTL_MS = 5000;
         let _pendingPreviewReturnAfterSourceReview = null;
-        const _defaultContextKeyProfiles = [{
-                key: 'auto.infer',
-                label: 'Auto infer',
-                description: 'Infer context from markdown neighborhood around insert calls.'
-            },
-            {
-                key: 'general.standard',
-                label: 'General standard',
-                description: 'Default context for most insert locations.'
-            }
-        ];
+        const _defaultContextKeyProfiles = [];
         let _contextKeyProfiles = _defaultContextKeyProfiles.slice();
         let _contextKeyCatalogLoaded = false;
 
@@ -2374,7 +2368,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             ecLevelUsDefault: 'Show or hide the nation-level default fallback for the selected jurisdiction (for example us/default or ca/default).',
             ecLevelGlobalDefault: 'Show or hide the fallback content from global/default so you can compare jurisdiction-specific text against the global baseline.',
             ecEditAuthorLevel: 'Toggle between editing the shared system baseline and creating or updating your personal author-layer override.',
-            ecAIReview: 'When enabled, opening a content cell starts with an AI review workflow before you edit. Leave it off for direct manual editing.',
+            ecAIReview: 'When enabled, opening a content cell starts with an AI review before you edit. Normally, this is unnecessary if you already have generated jurisdiction-aligned language for that topic/subtopic.',
             ecSynthesisScope: 'Choose whether to generate language for all Topic/Subtopics, one Topic, or one specific Topic/Subtopic.',
             ecSynthesisTarget: 'Select the Topic or Topic/Subtopic to generate when scope is not All.',
             btnAIRefreshStatus: 'Reload the AI provider and connection status.',
@@ -2389,7 +2383,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             occCacheJurisdictionFilter: 'Filter occurrence-cache entries by jurisdiction key (for example us/ca).',
             occCacheTopicFilter: 'Filter occurrence-cache entries by exact Topic/Subtopic.',
             occCacheLimit: 'Maximum number of occurrence-cache rows to load.',
-            btnListOccurrenceCache: 'Load occurrence-scoped auto.infer cache entries using the current filters.',
+            btnListOccurrenceCache: 'Load occurrence-scoped cache entries using the current filters.',
             btnUsePreviewOccurrenceCache: 'Populate occurrence-cache filters from the active dependency preview context, then load matching rows.',
             btnClearOccurrenceCache: 'Delete occurrence-cache entries matching current filters. Use dry run first to preview.',
             occCacheDryRun: 'When enabled, shows what would be deleted without deleting files.',
@@ -4176,7 +4170,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _normalizeContextKey(raw) {
             const value = String(raw || '').trim().toLowerCase();
             const cleaned = value.replace(/[^a-z0-9._-]/g, '');
-            if (!cleaned || cleaned === '.' || cleaned === '-') return 'general.standard';
+            if (!cleaned || cleaned === '.' || cleaned === '-') return '';
             return cleaned;
         }
 
@@ -4194,13 +4188,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     description: String((p && p.description) || '')
                 });
             });
-            if (!seen.has('general.standard')) {
-                out.unshift({
-                    key: 'general.standard',
-                    label: 'General standard',
-                    description: 'Default context for most insert locations.'
-                });
-            }
             return out;
         }
 
@@ -4246,7 +4233,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
             const safeId = _safeId(jKey);
             const input = document.getElementById('check-context-' + safeId);
-            const preferred = input ? input.value : (state.checkContext || state.checkRun?.context_key || 'auto.infer');
+            const preferred = input ? input.value : (state.checkContext || state.checkRun?.context_key || '');
             const normalized = _normalizeContextKey(preferred);
             state.checkContext = normalized;
             if (input) input.value = normalized;
@@ -4475,7 +4462,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             const groupKeyForRecord = r => {
                 const topic = String(r?.entity?.topic_key || '').trim() || '(unknown topic)';
-                const contextKey = _normalizeContextKey(String(r?.context_key || 'general.standard'));
+                const contextKey = _normalizeContextKey(String(r?.context_key || ''));
                 return topic + '|ctx:' + contextKey;
             };
 
@@ -4510,7 +4497,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const groupMap = new Map();
             for (const r of filteredRecords) {
                 const topic = String(r?.entity?.topic_key || '').trim() || '(unknown topic)';
-                const contextKey = _normalizeContextKey(String(r?.context_key || 'general.standard'));
+                const contextKey = _normalizeContextKey(String(r?.context_key || ''));
                 const key = groupKeyForRecord(r);
                 if (!groupMap.has(key)) {
                     const group = {
@@ -4552,14 +4539,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const prevLen = String(r.previous_text || '').length;
                 const recLen = String(r.recommended_text || '').length;
                 const delta = Math.abs(recLen - prevLen);
-                return conf >= 0.7 && delta <= 2000;
+                const applyDeltaGate = prevLen <= LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD;
+                return conf >= LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT && (!applyDeltaGate || delta <= LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT);
             }).length;
 
             const grouped = [];
             const groupedMap = new Map();
             for (const r of records) {
                 const topic = String(r?.entity?.topic_key || '').trim() || '(unknown topic)';
-                const contextKey = _normalizeContextKey(String((r?._canonical_context_key || r?.context_key || 'general.standard')));
+                const contextKey = _normalizeContextKey(String((r?._canonical_context_key || r?.context_key || '')));
                 const key = topic + '|ctx:' + contextKey;
                 if (!groupedMap.has(key)) {
                     const group = {
@@ -4610,7 +4598,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<div><strong>Rejected:</strong> <span id="stat-rejected-' + safeId + '">—</span></div>' +
                 '</div>' +
                 '<div style="margin-top:6px;border-top:1px solid #ddd;padding-top:6px">' +
-                '<div><strong>Auto-applicable (conf ≥ 0.7, delta ≤ 2000 chars):</strong> <span id="stat-auto-' + safeId + '">Loading…</span></div>' +
+                '<div><strong>Auto-applicable (conf ≥ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT)) + '; if previous text ≤ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD)) + ' chars, delta ≤ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT)) + '):</strong> <span id="stat-auto-' + safeId + '">Loading…</span></div>' +
                 '</div>' +
                 '<div style="margin-top:6px;border-top:1px solid #ddd;padding-top:6px">' +
                 '<button class="btn btn-sm btn-primary" id="btn-apply-' + safeId + '" title="Write accepted text back to canonical Context Entry files, bump the package version, and mark applied records in this check run." onclick="_applyAcceptedDecisions(\'' + jKey + '\')">' +
@@ -4665,10 +4653,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<div class="font-weight-bold mb-1">Auto-apply Rules</div>' +
                 '<div class="d-flex flex-wrap align-items-center" style="gap:12px;font-size:0.9em">' +
                 '<div>' +
-                '<label>Min confidence: <input type="number" id="auto-conf-' + safeId + '" class="form-control-sm" style="width:80px" min="0" max="1" step="0.05" value="0.7" /></label>' +
+                '<label>Min confidence: <input type="number" id="auto-conf-' + safeId + '" class="form-control-sm" style="width:80px" min="0" max="1" step="0.05" value="' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT)) + '" /></label>' +
                 '</div>' +
                 '<div>' +
-                '<label>Max change size: <input type="number" id="auto-delta-' + safeId + '" class="form-control-sm" style="width:100px" min="0" max="5000" step="50" value="2000" /> chars</label>' +
+                '<label>Max change size: <input type="number" id="auto-delta-' + safeId + '" class="form-control-sm" style="width:100px" min="0" max="' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_LIMIT)) + '" step="50" value="' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT)) + '" /> chars</label>' +
                 '</div>' +
                 '<button class="btn btn-sm btn-primary" title="Automatically mark matching pending records as accepted using the confidence and max-change-size thresholds shown above." onclick="_autoApplyMatching(\'' + jKey + '\', \'' + safeId + '\')">Auto-apply matching records</button>' +
                 '</div>' +
@@ -4684,8 +4672,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<option value="source"' + (displayMode === 'source' ? ' selected' : '') + '>Source records (all)</option>' +
                 '</select>' +
                 '<label class="mb-0" for="check-context-' + safeId + '" style="font-size:0.85em">Context:</label>' +
-                '<input id="check-context-' + safeId + '" list="check-context-list-' + safeId + '" class="form-control form-control-sm" style="width:180px" value="' + escapeHtml(_normalizeContextKey(String(state.checkContext || run.context_key || 'auto.infer'))) + '" onchange="_setCheckContext(\'' + jKey + '\', this.value)" />' +
-                '<datalist id="check-context-list-' + safeId + '">' + _contextKeyDatalistOptionsHtml(String(state.checkContext || run.context_key || 'auto.infer')) + '</datalist>' +
+                '<input id="check-context-' + safeId + '" list="check-context-list-' + safeId + '" class="form-control form-control-sm" style="width:180px" value="' + escapeHtml(_normalizeContextKey(String(state.checkContext || run.context_key || ''))) + '" onchange="_setCheckContext(\'' + jKey + '\', this.value)" />' +
+                '<datalist id="check-context-list-' + safeId + '">' + _contextKeyDatalistOptionsHtml(String(state.checkContext || run.context_key || '')) + '</datalist>' +
                 '<label class="mb-0" for="check-filter-' + safeId + '" style="font-size:0.85em">Decision:</label>' +
                 '<select id="check-filter-' + safeId + '" class="form-control form-control-sm" style="width:160px" onchange="_setCheckFilter(\'' + jKey + '\', this.value)">' +
                 '<option value=""' + (filterVal === '' ? ' selected' : '') + '>All</option>' +
@@ -4709,7 +4697,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '</tr></thead><tbody>';
             for (const group of grouped) {
                 const topic = group.topic;
-                const contextSuffix = group.contextKey && group.contextKey !== 'general.standard' ? (' · context: ' + group.contextKey) : '';
+                const contextSuffix = group.contextKey ? (' · context: ' + group.contextKey) : '';
                 const sourceCount = group.records.reduce((sum, r) => sum + Number(r?._canonical_source_count || 1), 0);
                 const headerDetail = (displayMode === 'canonical') ?
                     ('1 canonical row from ' + sourceCount + ' source record' + (sourceCount === 1 ? '' : 's')) :
@@ -4737,8 +4725,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         '<span class="badge badge-secondary">Unchanged</span>';
                     const recordId = r.record_id || '';
                     const sourceLabel = sourceLabelForRecord(r);
-                    const contextKey = String(r.context_key || 'general.standard');
-                    const contextLabel = contextKey && contextKey !== 'general.standard' ? (' · context: ' + contextKey) : '';
+                    const contextKey = String(r.context_key || '');
+                    const contextLabel = contextKey ? (' · context: ' + contextKey) : '';
                     const stageLabel = isEvidence ? ' · stage: evidence' : ' · stage: synthesis';
                     const canonicalSourceCount = Number(r._canonical_source_count || 0);
                     const sourceMeta = (displayMode === 'canonical' && canonicalSourceCount > 1) ? (' · representing ' + canonicalSourceCount + ' sources') : '';
@@ -4852,8 +4840,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // Get thresholds from UI
             const confInput = document.getElementById('auto-conf-' + safeId);
             const deltaInput = document.getElementById('auto-delta-' + safeId);
-            const minConf = parseFloat(confInput.value) || 0.7;
-            const maxDelta = parseInt(deltaInput.value) || 2000;
+            const minConf = parseFloat(confInput.value) || LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT;
+            const maxDelta = parseInt(deltaInput.value, 10) || LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT;
 
             // Find eligible records: deferred, meets confidence, change size within limit
             const eligible = [];
@@ -4864,18 +4852,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const prevLen = ((r.previous_text || '') || '').length;
                 const recLen = ((r.recommended_text || '') || '').length;
                 const delta = Math.abs(recLen - prevLen);
+                const applyDeltaGate = prevLen <= LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD;
 
-                if (delta <= maxDelta) {
+                if (!applyDeltaGate || delta <= maxDelta) {
                     eligible.push(r.record_id);
                 }
             }
 
             if (eligible.length === 0) {
-                alert('No records match the auto-apply criteria (confidence ≥ ' + minConf + ', delta ≤ ' + maxDelta + ' chars).');
+                alert('No records match the auto-apply criteria (confidence ≥ ' + minConf + '; if previous text ≤ ' + LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD + ' chars, delta ≤ ' + maxDelta + ' chars).');
                 return;
             }
 
-            if (!confirm('Auto-apply "accepted" decision to ' + eligible.length + ' matching record(s)?\n\nCriteria:\n- Decision: deferred\n- Confidence ≥ ' + minConf + '\n- Change size ≤ ' + maxDelta + ' chars')) {
+            if (!confirm('Auto-apply "accepted" decision to ' + eligible.length + ' matching record(s)?\n\nCriteria:\n- Decision: deferred\n- Confidence ≥ ' + minConf + '\n- If previous text length ≤ ' + LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD + ' chars, change size ≤ ' + maxDelta + ' chars')) {
                 return;
             }
 
@@ -4923,7 +4912,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             let msg = 'Apply accepted text to ' + preview.applied_count + ' file(s)?\n\n';
             for (const f of preview.applied) {
                 const delta = f.delta >= 0 ? ('+' + f.delta) : String(f.delta);
-                const ck = String(f.context_key || 'general.standard');
+                const ck = String(f.context_key || '');
                 msg += '• ' + f.topic_key + ' [' + ck + ']  [' + delta + ' chars]\n';
             }
             if (preview.skipped_count > 0) {
@@ -5204,7 +5193,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 jurisdiction: jKey,
                 layer,
                 topicKey,
-                contextKey: _normalizeContextKey(contextKey || 'general.standard'),
+                contextKey: _normalizeContextKey(contextKey || ''),
             };
 
             const data = payload && typeof payload === 'object' ? payload : {};
@@ -5304,7 +5293,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const jKey = String(document.getElementById('cepJurisdiction').value || '').trim();
             const layer = String(document.getElementById('cepLayer').value || document.getElementById('sourcesLayer').value || 'system').trim();
             const topicKey = String(document.getElementById('cepTopicKey').value || '').trim();
-            const contextKey = _normalizeContextKey(String(document.getElementById('cepContextKey').value || 'general.standard'));
+            const contextKey = _normalizeContextKey(String(document.getElementById('cepContextKey').value || ''));
             if (!jKey || !topicKey) {
                 alert('Missing jurisdiction or Topic/Subtopic.');
                 return;
@@ -5364,7 +5353,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     if (!Array.isArray(records)) return;
                     records.forEach(r => {
                         const rk = String((r?.entity?.topic_key || '')).trim();
-                        const rc = _normalizeContextKey(String(r?.context_key || 'general.standard'));
+                        const rc = _normalizeContextKey(String(r?.context_key || ''));
                         if (rk === topicKey && rc === targetContext) {
                             if (paramsChanged) {
                                 r.context_entry_parameters = updated;
@@ -5409,7 +5398,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             document.getElementById('crRecommendedText').value = record.recommended_text || '';
             document.getElementById('crAcceptedText').value = record.accepted_text || record.recommended_text || '';
             document.getElementById('crDecisionNotes').value = record.decision_notes || '';
-            const recordContextKey = _normalizeContextKey(record.context_key || 'auto.infer');
+            const recordContextKey = _normalizeContextKey(record.context_key || '');
             _renderModalContextKeyDatalist(recordContextKey);
             document.getElementById('crContextKey').value = recordContextKey;
             _setCheckReviewActionState(record);
@@ -5421,7 +5410,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (!topic) return;
             const layer = _ecCurrentLayer();
             const jKey = String(_ecState.jurisdiction || _previewJurisdiction || '').trim();
-            const contextKey = 'general.standard';
+            const contextKey = '';
 
             try {
                 const result = await call('getContextEntryParameters', {
@@ -5672,26 +5661,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 // app restart when prior runs were saved under a different context),
                 // probe common alternatives and adopt the first that exists.
                 if (!data.exists) {
-                    const fallbackKeys = ['general.standard', 'auto.infer']
-                        .map(k => _normalizeContextKey(k))
-                        .filter((k, i, arr) => k && arr.indexOf(k) === i && k !== requestedContextKey);
-                    for (const ck of fallbackKeys) {
-                        const alt = await call('getCheckResults', {
-                            jurisdiction: jKey,
-                            layer,
-                            context_key: ck,
-                            limit: 200
-                        });
-                        if (alt && alt.exists) {
-                            data = alt;
-                            state.checkContext = ck;
-                            loadedFallbackContextKey = ck;
-                            const safeId = _safeId(jKey);
-                            const input = document.getElementById('check-context-' + safeId);
-                            if (input) input.value = ck;
-                            break;
-                        }
-                    }
+                    // No fallback probing: the selected context should remain explicit.
                 }
 
                 state.checkRun = data.exists ? data : {
@@ -6416,7 +6386,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             wrap.innerHTML = '<div class="lp-loading">Loading occurrence-cache entries…</div>';
             try {
                 const params = _occCacheFilterParams();
-                const data = await call('listAutoInferOccurrenceCache', params);
+                const data = await call('listOccurrenceCache', params);
                 wrap.innerHTML = '<div class="mb-2 text-muted">Matches: ' + escapeHtml(String(data.count || 0)) + '</div>' +
                     _renderOccurrenceCacheRows(data.entries || []);
                 occurrenceCacheLoaded = true;
@@ -6443,7 +6413,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const dryRun = !!document.getElementById('occCacheDryRun')?.checked;
             if (!dryRun && !confirm('Delete occurrence-cache entries matching current filters?')) return;
             try {
-                const result = await call('clearAutoInferOccurrenceCache', Object.assign({}, params, {
+                const result = await call('clearOccurrenceCache', Object.assign({}, params, {
                     dry_run: dryRun ? 1 : 0,
                 }));
                 const msg = dryRun ?

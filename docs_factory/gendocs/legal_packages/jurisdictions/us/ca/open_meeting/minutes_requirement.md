@@ -1,3 +1,7 @@
-California Civil Code §4950 requires minutes, draft minutes marked as draft, or summary minutes of non-executive board meetings to be available to members within 30 days.
+California Civil Code §4950 requires that the minutes, a draft of the minutes, or a summary of the minutes of any board meeting—other than an executive session—be made available to members within 30 days after the meeting. Ours can satisfy this by distributing those minutes or by making them available at a designated location and, if we so choose, posting them on our website, then noting that availability in a subsequent notice or newsletter.
 
-The annual policy statement must also notify members of their right to obtain board meeting minutes and how to do so. {assn_name} should use a consistent posting or distribution workflow to meet this deadline every cycle.
+Separately, the annual policy statement under Civil Code §5310 must tell members how they may obtain minutes of open board meetings. Members also have the broader right to inspect and copy association records, including board meeting minutes, under the record inspection rules in Civil Code §5200 and following.
+
+To stay on schedule, {assn_name} should adopt a consistent posting or distribution workflow so the 30-day deadline is met after every open meeting. A simple practice works well: assign one person (often the secretary or manager) to prepare draft minutes promptly, mark them clearly as "draft" until the board approves them, and release them through the same channel each cycle. Because draft minutes are expressly permitted, we do not need to wait for formal approval at the next meeting to meet the deadline—we can circulate the draft version and later distribute the approved final.
+
+Keeping this routine predictable protects the board, keeps members informed, and reflects the transparency the open-meeting rules are designed to promote.

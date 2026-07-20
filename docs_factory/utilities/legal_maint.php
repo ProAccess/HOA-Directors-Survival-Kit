@@ -64,7 +64,7 @@ use HOAKit\LegalPackageResolver;
 use HOAKit\Jurisdictions;
 use HOAKit\JurisdictionSync;
 use HOAKit\AI\AnthropicClient;
-use HOAKit\AutoInferOccurrenceCache;
+use HOAKit\OccurrenceCache;
 use HOAKit\TemplateExpressionHandler;
 
 header('Content-Type: application/json; charset=utf-8');
@@ -393,15 +393,15 @@ function performRolloutArtifactRegeneration(int $batchSize = 150): array
 
         return [
             'entry_purpose' => (string)($params['entry_purpose'] ?? ''),
-            'placement_mode' => (string)($params['placement_mode'] ?? 'flexible'),
-            'target_length_words_min' => (string)((int)($params['target_length_words_min'] ?? 80)),
-            'target_length_words_max' => (string)((int)($params['target_length_words_max'] ?? 220)),
-            'structure_hint' => (string)($params['structure_hint'] ?? 'single_paragraph'),
+            'placement_mode' => (string)($params['placement_mode'] ?? ''),
+            'target_length_words_min' => (string)((int)($params['target_length_words_min'] ?? 0)),
+            'target_length_words_max' => (string)((int)($params['target_length_words_max'] ?? 0)),
+            'structure_hint' => (string)($params['structure_hint'] ?? ''),
             'must_include' => $mustInclude,
             'must_avoid' => $mustAvoid,
-            'allow_conditionals' => !empty($params['allow_conditionals']) ? 'yes' : 'no',
-            'conditional_max_per_entry' => (string)((int)($params['conditional_max_per_entry'] ?? 2)),
-            'require_branch_self_check' => !empty($params['require_branch_self_check']) ? 'yes' : 'no',
+            'allow_conditionals' => isset($params['allow_conditionals']) ? (!empty($params['allow_conditionals']) ? 'yes' : 'no') : '',
+            'conditional_max_per_entry' => (string)((int)($params['conditional_max_per_entry'] ?? 0)),
+            'require_branch_self_check' => isset($params['require_branch_self_check']) ? (!empty($params['require_branch_self_check']) ? 'yes' : 'no') : '',
             'variable_focus' => $varFocus,
         ];
     };
@@ -503,15 +503,15 @@ function performRolloutArtifactRegeneration(int $batchSize = 150): array
                 $topic['topic_description'],
                 $topic['category_description'],
                 (string)($topic['context_params']['entry_purpose'] ?? ''),
-                (string)($topic['context_params']['placement_mode'] ?? 'flexible'),
-                (string)($topic['context_params']['target_length_words_min'] ?? '80'),
-                (string)($topic['context_params']['target_length_words_max'] ?? '220'),
-                (string)($topic['context_params']['structure_hint'] ?? 'single_paragraph'),
+                (string)($topic['context_params']['placement_mode'] ?? ''),
+                (string)($topic['context_params']['target_length_words_min'] ?? ''),
+                (string)($topic['context_params']['target_length_words_max'] ?? ''),
+                (string)($topic['context_params']['structure_hint'] ?? ''),
                 (string)($topic['context_params']['must_include'] ?? ''),
                 (string)($topic['context_params']['must_avoid'] ?? ''),
-                (string)($topic['context_params']['allow_conditionals'] ?? 'yes'),
-                (string)($topic['context_params']['conditional_max_per_entry'] ?? '2'),
-                (string)($topic['context_params']['require_branch_self_check'] ?? 'yes'),
+                (string)($topic['context_params']['allow_conditionals'] ?? ''),
+                (string)($topic['context_params']['conditional_max_per_entry'] ?? ''),
+                (string)($topic['context_params']['require_branch_self_check'] ?? ''),
                 (string)($topic['context_params']['variable_focus'] ?? ''),
                 'ready_for_ai_research',
                 $priority,
@@ -927,18 +927,18 @@ function buildUnifiedCanonicalInventory(string $jKey, bool $includeFallback = tr
     return $inventory;
 }
 
-function legalCanonicalFilename(string $sub, string $type, string $contextKey = 'general.standard'): string
+function legalCanonicalFilename(string $sub, string $type, string $contextKey = ''): string
 {
     // Canonical current model: single Context Entry file per topic key.
     // Keep type parameter for API compatibility only.
     $normalizedContext = normalizeContextKey($contextKey);
-    if ($normalizedContext === 'general.standard') {
+    if ($normalizedContext === '') {
         return $sub . '.md';
     }
     return $sub . '--ctx-' . contextKeySlug($normalizedContext) . '.md';
 }
 
-function resolveLegalFilePath(string $base, string $jKey, string $topicKey, string $type, string $contextKey = 'general.standard'): array
+function resolveLegalFilePath(string $base, string $jKey, string $topicKey, string $type, string $contextKey = ''): array
 {
     $parts = explode('/', $topicKey);
     if (count($parts) !== 2) {
@@ -955,11 +955,11 @@ function resolveLegalFilePath(string $base, string $jKey, string $topicKey, stri
     }
 
     // Non-default context keys fall back to the default canonical file.
-    if ($normalizedContext !== 'general.standard') {
-        $defaultRel = 'jurisdictions/' . $jKey . '/' . $cat . '/' . legalCanonicalFilename($sub, $type, 'general.standard');
+    if ($normalizedContext !== '') {
+        $defaultRel = 'jurisdictions/' . $jKey . '/' . $cat . '/' . legalCanonicalFilename($sub, $type, '');
         $defaultFull = safePath($base, $defaultRel);
         if ($defaultFull !== false && file_exists($defaultFull)) {
-            return ['full' => $defaultFull, 'rel' => $defaultRel, 'cat' => $cat, 'sub' => $sub, 'isCanonical' => true, 'context_key' => 'general.standard'];
+            return ['full' => $defaultFull, 'rel' => $defaultRel, 'cat' => $cat, 'sub' => $sub, 'isCanonical' => true, 'context_key' => ''];
         }
     }
 
@@ -1003,7 +1003,7 @@ function parseLegalReferences(string $content): array
                     'line' => $idx + 1,
                     'variant' => 'insert',
                     'fallback_key' => '',
-                    'context_key' => 'general.standard',
+                    'context_key' => '',
                 ];
             }
         }
@@ -1028,7 +1028,7 @@ function parseLegalReferencesFromLine(string $line, string $topicKeyFilter = '')
                 'expression' => (string)($hit[0] ?? ''),
                 'variant' => 'insert',
                 'fallback_key' => '',
-                'context_key' => 'general.standard',
+                'context_key' => '',
             ];
         }
     }
@@ -1042,7 +1042,7 @@ function parseLegalReferencesFromLineWithOccurrence(string $line, string $docume
     $refs = parseLegalReferencesFromLine($line, $topicKeyFilter);
     foreach ($refs as &$ref) {
         $topic = (string)($ref['topic_key'] ?? '');
-        $contextKey = normalizeContextKey((string)($ref['context_key'] ?? 'general.standard'));
+        $contextKey = normalizeContextKey((string)($ref['context_key'] ?? ''));
         $ref['occurrence_key'] = buildInsertOccurrenceKey($documentId, $lineNumber, $topic, $contextKey, $jurisdiction);
     }
     unset($ref);
@@ -1076,11 +1076,11 @@ function buildResolvedLegalPreviews(array $rows, string $topicKeyFilter = '', st
             $kind = (string)($ref['kind'] ?? 'snippet');
             $hitTopic = (string)($ref['topic_key'] ?? '');
             $occurrenceKey = (string)($ref['occurrence_key'] ?? '');
-            $refContextKey = normalizeContextKey((string)($ref['context_key'] ?? 'general.standard'));
+            $refContextKey = normalizeContextKey((string)($ref['context_key'] ?? ''));
             $fallbackKey = (string)($ref['fallback_key'] ?? '');
             $resolvedMeta = null;
-            if ($refContextKey === 'auto.infer') {
-                $resolvedMeta = $resolver->contentWithMeta($hitTopic, $jKey, 'insert', $fallbackKey, 'auto.infer');
+            if ($refContextKey === 'occurrence') {
+                $resolvedMeta = $resolver->contentWithMeta($hitTopic, $jKey, 'insert', $fallbackKey, 'occurrence');
             }
             $currentVersion = ($resolvedMeta !== null)
                 ? (string)($resolvedMeta['version'] ?? $resolver->version($hitTopic, $jKey))
@@ -1091,14 +1091,14 @@ function buildResolvedLegalPreviews(array $rows, string $topicKeyFilter = '', st
 
             $cacheHit = false;
             $cached = [];
-            if ($refContextKey === 'auto.infer' && $occurrenceKey !== '') {
-                $cached = loadAutoInferOccurrenceCache($occurrenceKey);
-                $cacheHit = isAutoInferOccurrenceCacheUsable($cached, [
+            if ($refContextKey === 'occurrence' && $occurrenceKey !== '') {
+                $cached = loadOccurrenceCache($occurrenceKey);
+                $cacheHit = isOccurrenceCacheUsable($cached, [
                     'topic_key' => $hitTopic,
                     'jurisdiction' => $jKey,
                     'line_hash' => hash('sha256', $lineText),
                     'template_path' => $templatePath,
-                    'context_key' => 'auto.infer',
+                    'context_key' => 'occurrence',
                     'version' => $currentVersion,
                     'source_hash' => $currentSourceHash,
                 ]);
@@ -1118,15 +1118,15 @@ function buildResolvedLegalPreviews(array $rows, string $topicKeyFilter = '', st
                     $version = $currentVersion;
                 }
 
-                if ($refContextKey === 'auto.infer' && $occurrenceKey !== '') {
-                    saveAutoInferOccurrenceCache($occurrenceKey, [
+                if ($refContextKey === 'occurrence' && $occurrenceKey !== '') {
+                    saveOccurrenceCache($occurrenceKey, [
                         'occurrence_key' => $occurrenceKey,
                         'document_id' => $documentId,
                         'template_path' => $templatePath,
                         'line' => $lineNo,
                         'line_hash' => hash('sha256', $lineText),
                         'topic_key' => $hitTopic,
-                        'context_key' => 'auto.infer',
+                        'context_key' => 'occurrence',
                         'jurisdiction' => $jKey,
                         'resolved_content' => (string)$content,
                         'resolved_content_hash' => hash('sha256', (string)$content),
@@ -1661,7 +1661,7 @@ function checkRunIsSameDay(array $run): bool
     }
 }
 
-function buildCheckRecordKey(array $item, string $type, ?int $sourceIndex = null, string $contextKey = 'general.standard', string $recordStage = 'synthesis'): string
+function buildCheckRecordKey(array $item, string $type, ?int $sourceIndex = null, string $contextKey = '', string $recordStage = 'synthesis'): string
 {
     $key = (string)($item['topic_key'] ?? '') . '|' . $type;
     $key .= '|ctx:' . normalizeContextKey($contextKey);
@@ -1679,10 +1679,10 @@ function buildCheckRecordKey(array $item, string $type, ?int $sourceIndex = null
 function normalizeContextKey(string $contextKey): string
 {
     $clean = strtolower(trim($contextKey));
-    if ($clean === '') return 'general.standard';
+    if ($clean === '') return '';
     $clean = preg_replace('/[^a-z0-9._\-]/', '', $clean);
     if ($clean === '' || $clean === '.' || $clean === '-') {
-        return 'general.standard';
+        return '';
     }
     return $clean;
 }
@@ -1696,47 +1696,47 @@ function contextKeySlug(string $contextKey): string
 }
 
 /** Build a stable occurrence key for an insert reference location. */
-function buildInsertOccurrenceKey(string $documentId, int $lineNumber, string $topicKey, string $contextKey = 'general.standard', string $jurisdiction = ''): string
+function buildInsertOccurrenceKey(string $documentId, int $lineNumber, string $topicKey, string $contextKey = '', string $jurisdiction = ''): string
 {
     $jKey = strtolower(trim($jurisdiction));
     if ($jKey === '') {
         $jKey = ownJurisdiction();
     }
-    return AutoInferOccurrenceCache::buildOccurrenceKey($documentId, $lineNumber, $topicKey, $contextKey, $jKey, $jKey);
+    return OccurrenceCache::buildOccurrenceKey($documentId, $lineNumber, $topicKey, $contextKey, $jKey, $jKey);
 }
 
-function autoInferOccurrenceCacheDir(): string
+function occurrenceCacheDir(): string
 {
-    return AutoInferOccurrenceCache::cacheDir(systemBase());
+    return OccurrenceCache::cacheDir(systemBase());
 }
 
-function autoInferOccurrenceCacheFile(string $occurrenceKey): string
+function occurrenceCacheFile(string $occurrenceKey): string
 {
-    return AutoInferOccurrenceCache::cacheFile(systemBase(), $occurrenceKey);
+    return OccurrenceCache::cacheFile(systemBase(), $occurrenceKey);
 }
 
-/** Read a cached occurrence-scoped auto.infer composition record. */
-function loadAutoInferOccurrenceCache(string $occurrenceKey): array
+/** Read a cached occurrence-scoped composition record. */
+function loadOccurrenceCache(string $occurrenceKey): array
 {
-    return AutoInferOccurrenceCache::load(systemBase(), $occurrenceKey);
+    return OccurrenceCache::load(systemBase(), $occurrenceKey);
 }
 
 /** Validate occurrence cache record against current reference context. */
-function isAutoInferOccurrenceCacheUsable(array $cached, array $expected): bool
+function isOccurrenceCacheUsable(array $cached, array $expected): bool
 {
-    return AutoInferOccurrenceCache::isUsable($cached, $expected);
+    return OccurrenceCache::isUsable($cached, $expected);
 }
 
-/** Persist a cached occurrence-scoped auto.infer composition record. */
-function saveAutoInferOccurrenceCache(string $occurrenceKey, array $record): void
+/** Persist a cached occurrence-scoped composition record. */
+function saveOccurrenceCache(string $occurrenceKey, array $record): void
 {
-    AutoInferOccurrenceCache::save(systemBase(), $occurrenceKey, $record);
+    OccurrenceCache::save(systemBase(), $occurrenceKey, $record);
 }
 
 /** List occurrence-cache records with optional filters. */
-function listAutoInferOccurrenceCacheRecords(array $filters = []): array
+function listOccurrenceCacheRecords(array $filters = []): array
 {
-    $dir = autoInferOccurrenceCacheDir();
+    $dir = occurrenceCacheDir();
     if (!is_dir($dir)) {
         return [];
     }
@@ -1789,9 +1789,9 @@ function listAutoInferOccurrenceCacheRecords(array $filters = []): array
 }
 
 /** Delete occurrence-cache records by optional filters. */
-function clearAutoInferOccurrenceCacheRecords(array $filters = [], bool $dryRun = false): array
+function clearOccurrenceCacheRecords(array $filters = [], bool $dryRun = false): array
 {
-    $dir = autoInferOccurrenceCacheDir();
+    $dir = occurrenceCacheDir();
     if (!is_dir($dir)) {
         return ['matched' => 0, 'deleted' => 0, 'files' => []];
     }
@@ -2433,10 +2433,7 @@ function loadContextEntryCatalog(): array
 
 function loadContextKeyCatalog(): array
 {
-    $defaultProfiles = [
-        ['key' => 'auto.infer', 'label' => 'Auto infer', 'description' => 'Infer context from markdown neighborhood around insert calls.'],
-        ['key' => 'general.standard', 'label' => 'General standard', 'description' => 'Default context for most insert locations.'],
-    ];
+    $defaultProfiles = [];
 
     $path = __DIR__ . '/../gendocs/legal_packages/context_key_catalog.json';
     if (!is_file($path)) {
@@ -2489,10 +2486,10 @@ function resolveContextEntryParameters(string $topicKey, string $category): arra
 
     // Normalize expected field types for downstream UI/editor behavior.
     $resolved['entry_purpose'] = trim((string)($resolved['entry_purpose'] ?? ''));
-    $resolved['placement_mode'] = trim((string)($resolved['placement_mode'] ?? 'flexible'));
-    $resolved['target_length_words_min'] = (int)($resolved['target_length_words_min'] ?? 80);
-    $resolved['target_length_words_max'] = (int)($resolved['target_length_words_max'] ?? 220);
-    $resolved['structure_hint'] = trim((string)($resolved['structure_hint'] ?? 'single_paragraph'));
+    $resolved['placement_mode'] = trim((string)($resolved['placement_mode'] ?? ''));
+    $resolved['target_length_words_min'] = (int)($resolved['target_length_words_min'] ?? 0);
+    $resolved['target_length_words_max'] = (int)($resolved['target_length_words_max'] ?? 0);
+    $resolved['structure_hint'] = trim((string)($resolved['structure_hint'] ?? ''));
     $resolved['must_include'] = array_values(array_filter(array_map('strval', is_array($resolved['must_include'] ?? null) ? $resolved['must_include'] : []), static function ($v) {
         return trim((string)$v) !== '';
     }));
@@ -2500,7 +2497,7 @@ function resolveContextEntryParameters(string $topicKey, string $category): arra
         return trim((string)$v) !== '';
     }));
     $resolved['allow_conditionals'] = !empty($resolved['allow_conditionals']);
-    $resolved['conditional_max_per_entry'] = (int)($resolved['conditional_max_per_entry'] ?? 2);
+    $resolved['conditional_max_per_entry'] = (int)($resolved['conditional_max_per_entry'] ?? 0);
     $resolved['require_branch_self_check'] = !empty($resolved['require_branch_self_check']);
     $resolved['variable_focus'] = array_values(array_filter(array_map('strval', is_array($resolved['variable_focus'] ?? null) ? $resolved['variable_focus'] : []), static function ($v) {
         return trim((string)$v) !== '';
@@ -2599,10 +2596,10 @@ function normalizeContextEntryParametersForStorage(array $params): array
 {
     return [
         'entry_purpose' => trim((string)($params['entry_purpose'] ?? '')),
-        'placement_mode' => trim((string)($params['placement_mode'] ?? 'flexible')),
+        'placement_mode' => trim((string)($params['placement_mode'] ?? '')),
         'target_length_words_min' => (int)($params['target_length_words_min'] ?? 0),
         'target_length_words_max' => (int)($params['target_length_words_max'] ?? 0),
-        'structure_hint' => trim((string)($params['structure_hint'] ?? 'single_paragraph')),
+        'structure_hint' => trim((string)($params['structure_hint'] ?? '')),
         'must_include' => array_values(array_filter(array_map(static function ($v) {
             return trim((string)$v);
         }, is_array($params['must_include'] ?? null) ? $params['must_include'] : []), static function ($v) {
@@ -2922,7 +2919,7 @@ function countDistinctTopicsWithEvidence(array $records): int
     return count($topics);
 }
 
-function buildPlaceholderCheckRecords(string $jKey, string $layer, string $category, array $rules, array $manifest, string $topicKeyFilter = '', array $existingRun = [], ?int $sourceIndex = null, string $sourceContext = '', bool $strictSourceMatch = false, string $contextKey = 'general.standard', string $runMode = 'full'): array
+function buildPlaceholderCheckRecords(string $jKey, string $layer, string $category, array $rules, array $manifest, string $topicKeyFilter = '', array $existingRun = [], ?int $sourceIndex = null, string $sourceContext = '', bool $strictSourceMatch = false, string $contextKey = '', string $runMode = 'full'): array
 {
     global $ai_provider, $ai_model, $ai_legal_model, $ai_prompt_version;
 
@@ -2960,7 +2957,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
     }
 
     $contextKey = normalizeContextKey($contextKey);
-    $autoInferContext = ($contextKey === 'auto.infer');
+    $occurrenceContext = ($contextKey === 'occurrence');
     $records = [];
     $runMode = strtolower(trim($runMode));
     $runMode = in_array($runMode, ['full', 'synthesis_only', 'evidence_only'], true) ? $runMode : 'full';
@@ -3011,10 +3008,10 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
 
         $fullPath = (string)$item['full_path'];
         $type = 'context_entry';
-        // Keep explicit auto.infer mode on records. Canonical file writes are
-        // blocked for auto.infer at apply time.
-        $effectiveContextKey = $autoInferContext
-            ? 'auto.infer'
+        // Keep explicit occurrence-scoped mode on records. Canonical file writes are
+        // blocked for occurrence-scoped results at apply time.
+        $effectiveContextKey = $occurrenceContext
+            ? 'occurrence'
             : $contextKey;
         $synthesisSourceIndex = $sourceIndex;
         $recordKey = buildCheckRecordKey($item, $type, $synthesisSourceIndex, $effectiveContextKey, 'synthesis');
@@ -4016,7 +4013,7 @@ function tkmApplyMutation(array $params, string $operation): array
         ];
     }
 
-    $cacheClear = clearAutoInferOccurrenceCacheRecords(['topic_key' => $fromKey], false);
+    $cacheClear = clearOccurrenceCacheRecords(['topic_key' => $fromKey], false);
 
     appendAuditLog('topicMutationApply', [
         'operation' => $operation,
@@ -4181,7 +4178,7 @@ switch ($action) {
             $topicKey = preg_replace('/[^a-z0-9_\-\/]/', '', (string)($params['topic_key'] ?? ''));
             $sourceIndexRaw = $params['source_index'] ?? null;
             $sourceIndex = is_numeric($sourceIndexRaw) ? (int)$sourceIndexRaw : null;
-            $contextKey = normalizeContextKey((string)($params['context_key'] ?? 'general.standard'));
+            $contextKey = normalizeContextKey((string)($params['context_key'] ?? ''));
             $runMode = strtolower(trim((string)($params['run_mode'] ?? 'full')));
             if (!in_array($runMode, ['full', 'synthesis_only', 'evidence_only'], true)) {
                 $runMode = 'full';
@@ -4461,14 +4458,14 @@ switch ($action) {
             $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
             $decisionFilter = trim((string)($params['decision'] ?? ''));
-            $contextKey = normalizeContextKey((string)($params['context_key'] ?? 'general.standard'));
+            $contextKey = normalizeContextKey((string)($params['context_key'] ?? ''));
             $limit = max(1, min(500, (int)($params['limit'] ?? 200)));
 
             if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
 
             $run = loadCheckRun($jKey, $layer);
             if (!empty($run)) {
-                $runContextKey = normalizeContextKey((string)($run['context_key'] ?? 'general.standard'));
+                $runContextKey = normalizeContextKey((string)($run['context_key'] ?? ''));
                 if ($runContextKey !== $contextKey) {
                     jsonExit([
                         'exists' => false,
@@ -4553,7 +4550,7 @@ switch ($action) {
                 'category' => $run['category'] ?? '',
                 'topic_key' => $run['topic_key'] ?? '',
                 'source_index' => $run['source_index'] ?? null,
-                'context_key' => $run['context_key'] ?? 'general.standard',
+                'context_key' => $run['context_key'] ?? '',
                 'records' => $records,
                 'count' => count($records),
                 'stage_counts' => $stageCounts,
@@ -4619,7 +4616,7 @@ switch ($action) {
             $acceptedText = (string)($params['accepted_text'] ?? '');
             $decisionNotes = trim((string)($params['decision_notes'] ?? ''));
             $contextEntryParams = $params['context_entry_parameters'] ?? null;
-            $contextKey = normalizeContextKey((string)($params['context_key'] ?? 'general.standard'));
+            $contextKey = normalizeContextKey((string)($params['context_key'] ?? ''));
 
             if ($layer === 'system') requireSystemLegalMaint();
             if ($jKey === '' || $recordId === '') jsonExit(['error' => 'Missing jurisdiction or record_id.'], 400);
@@ -4713,7 +4710,7 @@ switch ($action) {
             $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
             $topicKey = trim((string)($params['topic_key'] ?? ''));
-            $contextKey = normalizeContextKey((string)($params['context_key'] ?? 'general.standard'));
+            $contextKey = normalizeContextKey((string)($params['context_key'] ?? ''));
             $contextEntryParams = $params['context_entry_parameters'] ?? null;
 
             if ($layer === 'system') requireSystemLegalMaint();
@@ -4753,7 +4750,7 @@ switch ($action) {
             $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
             $topicKey = trim((string)($params['topic_key'] ?? ''));
-            $contextKey = normalizeContextKey((string)($params['context_key'] ?? 'general.standard'));
+            $contextKey = normalizeContextKey((string)($params['context_key'] ?? ''));
 
             if ($layer === 'system') requireSystemLegalMaint();
             if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
@@ -4867,14 +4864,14 @@ switch ($action) {
                     continue;
                 }
 
-                // Phase 1 architecture rule: do not persist auto.infer-composed
+                // Phase 1 architecture rule: do not persist occurrence-scoped
                 // output into canonical context entry files by default.
-                if ($contextKey === 'auto.infer') {
+                if ($contextKey === 'occurrence') {
                     $skipped[] = [
                         'topic_key' => $topicKey,
                         'context_key' => $contextKey,
                         'record_id' => (string)($record['record_id'] ?? ''),
-                        'reason' => 'auto.infer results are occurrence-scoped and are not written to canonical files by default.',
+                        'reason' => 'Occurrence-scoped results are not written to canonical files by default.',
                     ];
                     continue;
                 }
@@ -5028,6 +5025,10 @@ switch ($action) {
             requireLegalMaint();
             $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            global $legal_check_auto_apply;
+            $autoMinConf = (float)($legal_check_auto_apply['min_confidence_default'] ?? 0.7);
+            $autoMaxDelta = (int)($legal_check_auto_apply['max_change_chars_default'] ?? 2000);
+            $autoPrevShortThreshold = (int)($legal_check_auto_apply['previous_text_short_threshold'] ?? 5);
 
             if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
 
@@ -5065,7 +5066,8 @@ switch ($action) {
                 if ($prevText !== $recText) {
                     $changed++;
                     $delta = strlen($recText) - strlen($prevText);
-                    if ($dec === 'deferred' && $conf >= 0.7 && abs($delta) <= 2000) {
+                    $applyDeltaGate = strlen($prevText) <= $autoPrevShortThreshold;
+                    if ($dec === 'deferred' && $conf >= $autoMinConf && (!$applyDeltaGate || abs($delta) <= $autoMaxDelta)) {
                         $autoApplicable++;
                     }
                 } else {
@@ -5111,7 +5113,7 @@ switch ($action) {
             requireLegalMaint();
             $jKey    = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $topicKey = $params['topic_key'] ?? '';       // e.g. fiduciary/standard_of_care
-            $contextKey = normalizeContextKey((string)($params['context_key'] ?? 'general.standard'));
+            $contextKey = normalizeContextKey((string)($params['context_key'] ?? ''));
             $type    = ($params['type'] ?? 'snippet') === 'section' ? 'section' : 'snippet';
             $layer   = ($params['layer'] ?? 'author') === 'system' ? 'system' : 'author';
 
@@ -5134,7 +5136,7 @@ switch ($action) {
                 'exists' => true,
                 'layer' => $layer,
                 'isCanonical' => (bool)($resolved['isCanonical'] ?? false),
-                'context_key' => (string)($resolved['context_key'] ?? 'general.standard'),
+                'context_key' => (string)($resolved['context_key'] ?? ''),
             ]);
         }
 
@@ -5151,7 +5153,7 @@ switch ($action) {
             requireLegalMaint();
             $jKey     = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $topicKey = $params['topic_key'] ?? '';
-            $contextKey = normalizeContextKey((string)($params['context_key'] ?? 'general.standard'));
+            $contextKey = normalizeContextKey((string)($params['context_key'] ?? ''));
             $type     = ($params['type'] ?? 'snippet') === 'section' ? 'section' : 'snippet';
             $layer    = ($params['layer'] ?? 'author') === 'system' ? 'system' : 'author';
             $content  = $params['content'] ?? '';
@@ -5180,7 +5182,7 @@ switch ($action) {
             requireLegalMaint();
             $jKey     = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $topicKey = $params['topic_key'] ?? '';
-            $contextKey = normalizeContextKey((string)($params['context_key'] ?? 'general.standard'));
+            $contextKey = normalizeContextKey((string)($params['context_key'] ?? ''));
             $type     = ($params['type'] ?? 'snippet') === 'section' ? 'section' : 'snippet';
             $layer    = ($params['layer'] ?? 'author') === 'system' ? 'system' : 'author';
 
@@ -5280,7 +5282,8 @@ switch ($action) {
             jsonExit(['ok' => true, 'deleted_files' => $deleted]);
         }
 
-    case 'listAutoInferOccurrenceCache': {
+    case 'listAutoInferOccurrenceCache':
+    case 'listOccurrenceCache': {
             requireLegalMaint();
             $filters = [
                 'template_path' => (string)($params['template_path'] ?? ''),
@@ -5288,7 +5291,7 @@ switch ($action) {
                 'topic_key' => (string)($params['topic_key'] ?? ''),
                 'limit' => (int)($params['limit'] ?? 0),
             ];
-            $rows = listAutoInferOccurrenceCacheRecords($filters);
+            $rows = listOccurrenceCacheRecords($filters);
             jsonExit([
                 'entries' => $rows,
                 'count' => count($rows),
@@ -5296,7 +5299,8 @@ switch ($action) {
             ]);
         }
 
-    case 'clearAutoInferOccurrenceCache': {
+    case 'clearAutoInferOccurrenceCache':
+    case 'clearOccurrenceCache': {
             requireLegalMaint();
             $filters = [
                 'template_path' => (string)($params['template_path'] ?? ''),
@@ -5304,7 +5308,7 @@ switch ($action) {
                 'topic_key' => (string)($params['topic_key'] ?? ''),
             ];
             $dryRun = !empty($params['dry_run']) && (string)$params['dry_run'] !== '0';
-            $result = clearAutoInferOccurrenceCacheRecords($filters, $dryRun);
+            $result = clearOccurrenceCacheRecords($filters, $dryRun);
             jsonExit([
                 'ok' => true,
                 'dry_run' => $dryRun,

@@ -70,7 +70,7 @@ class LegalPackageResolver
 
         $content = null;
         $resolvedPath = null;
-        if ($normalizedContext !== 'general.standard') {
+        if ($normalizedContext !== '') {
             [$content, $resolvedPath] = $this->resolveAny($this->contextualTopicKey($baseTopic, $normalizedContext), ['.md'], $jKey);
         }
         if ($content === null) {
@@ -79,7 +79,7 @@ class LegalPackageResolver
 
         if ($content === null && $fallbackKey !== '') {
             $fallbackBaseTopic = $this->baseTopicKey($fallbackKey);
-            if ($normalizedContext !== 'general.standard') {
+            if ($normalizedContext !== '') {
                 [$content, $resolvedPath] = $this->resolveAny($this->contextualTopicKey($fallbackBaseTopic, $normalizedContext), ['.md'], $jKey);
             }
             if ($content === null) {
@@ -135,7 +135,7 @@ class LegalPackageResolver
         $baseTopic = $this->baseTopicKey($topicKey);
         $normalizedContext = $this->normalizeContextKey($contextKey);
         $path = null;
-        if ($normalizedContext !== 'general.standard') {
+        if ($normalizedContext !== '') {
             [, $path] = $this->resolveAny($this->contextualTopicKey($baseTopic, $normalizedContext), ['.md'], $jKey);
         }
         if ($path === null) {
@@ -159,7 +159,7 @@ class LegalPackageResolver
         $baseTopic = $this->baseTopicKey($topicKey);
         $normalizedContext = $this->normalizeContextKey($contextKey);
         $candidates = [$baseTopic];
-        if ($normalizedContext !== 'general.standard') {
+        if ($normalizedContext !== '') {
             array_unshift($candidates, $this->contextualTopicKey($baseTopic, $normalizedContext));
         }
 

@@ -1,15 +1,6 @@
 {
   "schema_version": "1.0",
   "profiles": [
-    {
-      "key": "auto.infer",
-      "label": "Auto infer",
-      "description": "Infer context from markdown neighborhood around insert calls."
-    },
-    {
-      "key": "general.standard",
-      "label": "General standard",
-      "description": "Default context for most insert locations."
-    }
+    
   ]
 }

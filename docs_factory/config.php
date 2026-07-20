@@ -120,6 +120,32 @@ $ai_prompt_version = getenv('AI_PROMPT_VERSION') ?: "1.0";
 $ai_soft_budget_alert_usd = (float)(getenv('AI_SOFT_BUDGET_ALERT_USD') ?: 10.0);
 $ai_default_schedule = "annual_jan_1";
 
+// Centralized thresholds for legal-check auto-apply behavior (Topics/Sources UI + stats).
+$legal_check_auto_apply = [
+    'min_confidence_default' => (float)(getenv('LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE') ?: 0.75),
+    'max_change_chars_default' => (int)(getenv('LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS') ?: 100),
+    'max_change_chars_limit' => (int)(getenv('LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_LIMIT') ?: 5000),
+    'previous_text_short_threshold' => (int)(getenv('LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD') ?: 5),
+];
+
+if ($legal_check_auto_apply['min_confidence_default'] < 0) {
+    $legal_check_auto_apply['min_confidence_default'] = 0.0;
+} elseif ($legal_check_auto_apply['min_confidence_default'] > 1) {
+    $legal_check_auto_apply['min_confidence_default'] = 1.0;
+}
+if ($legal_check_auto_apply['max_change_chars_default'] < 0) {
+    $legal_check_auto_apply['max_change_chars_default'] = 0;
+}
+if ($legal_check_auto_apply['max_change_chars_limit'] < 100) {
+    $legal_check_auto_apply['max_change_chars_limit'] = 100;
+}
+if ($legal_check_auto_apply['max_change_chars_default'] > $legal_check_auto_apply['max_change_chars_limit']) {
+    $legal_check_auto_apply['max_change_chars_default'] = $legal_check_auto_apply['max_change_chars_limit'];
+}
+if ($legal_check_auto_apply['previous_text_short_threshold'] < 0) {
+    $legal_check_auto_apply['previous_text_short_threshold'] = 0;
+}
+
 // Legal content alias enforcement (pre-release default is strict fail-fast).
 // Allowed values: "error" (block legacy aliases), "warn" (allow + deprecation warning)
 $legal_alias_mode = strtolower(trim((string)(getenv('LEGAL_ALIAS_MODE') ?: 'error')));
