@@ -9350,6 +9350,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             const expressions = [];
             let pos = 0;
 
+            const optionToken = '(?:[a-zA-Z_][\\w.-]*\\s*=\\s*[^\\s]+|\\.[a-zA-Z_][\\w-]*|#[a-zA-Z_][\\w-]*)';
+            const markdownOptionsPattern = new RegExp(`^${optionToken}(\\s+${optionToken})*$`);
+
             while (pos < content.length) {
                 // Find the start of an expression - look for simple { pattern, not ${
                 const startPos = content.indexOf('{', pos);
@@ -9396,6 +9399,18 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     // Successfully found a complete expression
                     const fullMatch = content.substring(startPos, endPos + 1);
                     const innerExpression = content.substring(startPos + 1, endPos); // Skip only one { character
+                    const innerTrim = innerExpression.trim();
+
+                    // Skip markdown/pandoc attribute blocks so they remain literal text.
+                    const prevChar = startPos > 0 ? content[startPos - 1] : '';
+                    const looksLikeMarkdownOptions = innerTrim.length > 0 && markdownOptionsPattern.test(innerTrim);
+                    const startsLikePandocAttribute = innerTrim.startsWith('#') || innerTrim.startsWith('.');
+
+                    if (startsLikePandocAttribute || looksLikeMarkdownOptions ||
+                        ((prevChar === ')' || prevChar === ']') && looksLikeMarkdownOptions)) {
+                        pos = endPos + 1;
+                        continue;
+                    }
 
                     expressions.push({
                         fullMatch: fullMatch,

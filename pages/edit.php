@@ -3521,7 +3521,7 @@ setTimeout(() => {
 
         // Add proxy activity navigation buttons to the EasyMDE toolbar.
         // Normal mode: PROFILE, CREATE, EDIT, PUBLISH
-        // Author mode: PROFILE, EDIT, PUBLISH
+        // Author mode: PROFILE, EDIT, TEST/DEBUG, PUBLISH
         // EDIT is always highlighted since the toolbar only appears on the Edit tab.
         function addNavButtonsToToolbar() {
             setTimeout(() => {
@@ -3539,9 +3539,10 @@ setTimeout(() => {
 
                 const navItems = authorMode
                     ? [
-                        { label: 'PROFILE', activity: 'profile', title: 'Template Profiles' },
-                        { label: 'EDIT',    activity: 'edit',    title: 'Create Templates'  },
-                        { label: 'PUBLISH', activity: 'publish', title: 'Test & Publish'     }
+                                                { label: 'PROFILE', activity: 'profile', title: 'Template Profiles' },
+                                                { label: 'EDIT',    activity: 'edit',    title: 'Create Templates'  },
+                                                { label: 'TEST/DEBUG', activity: 'test-debug', title: 'Run Test & Debug on the current template', onClick: () => previewDocument() },
+                                                { label: 'PUBLISH', activity: 'publish', title: 'Test & Publish'     }
                       ]
                     : [
                         { label: 'PROFILE', activity: 'profile', title: 'Create Profile'    },
@@ -3574,7 +3575,9 @@ setTimeout(() => {
                     btn.addEventListener('click', function(e) {
                         e.preventDefault();
                         e.stopPropagation();
-                        if (typeof activateCollapsible === 'function') {
+                        if (typeof item.onClick === 'function') {
+                            item.onClick();
+                        } else if (typeof activateCollapsible === 'function') {
                             activateCollapsible(item.activity);
                         }
                     });
