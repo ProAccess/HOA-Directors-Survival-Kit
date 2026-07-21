@@ -1,10 +1,10 @@
 {
-    "run_id": "run_960647f7c2cfe384",
-    "checked_at": "2026-07-20T02:27:58+00:00",
+    "run_id": "run_bcf8c8be1deb6b87",
+    "checked_at": "2026-07-20T22:36:23+00:00",
     "jurisdiction": "us/ca",
     "level": "system",
-    "category": "assessments",
-    "topic_key": "assessments/general_and_notices",
+    "category": "enforcement",
+    "topic_key": "enforcement/idrs",
     "source_index": null,
     "context_key": "",
     "record_count": 1,
@@ -13,22 +13,22 @@
     "status": "completed",
     "records": [
         {
-            "record_id": "chk_0108922848a48690624a",
+            "record_id": "chk_bfed7e3de3117ed42b31",
             "record_stage": "synthesis",
             "source_index": null,
             "context_key": "",
-            "checked_at": "2026-07-20T02:28:14+00:00",
+            "checked_at": "2026-07-20T22:36:41+00:00",
             "jurisdiction": "us/ca",
             "level": "system",
             "entity": {
                 "type": "context_entry",
-                "topic_key": "assessments/general_and_notices",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/assessments/general_and_notices.md"
+                "topic_key": "enforcement/idrs",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/enforcement/idrs.md"
             },
             "sources_consulted": [
                 {
                     "citation": "California Civil Code \u00a74000 et seq. (Davis-Stirling Common Interest Development Act)",
-                    "consulted_at": "2026-07-20T02:27:58+00:00",
+                    "consulted_at": "2026-07-20T22:36:23+00:00",
                     "source_index": 0,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displayexpandedbranch.xhtml?tocCode=CIV&division=4.&title=&part=&chapter=&article=",
                     "change_effective_date": "2025-01-01",
@@ -36,7 +36,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a74040 (Individual notice elections)",
-                    "consulted_at": "2026-07-20T02:27:58+00:00",
+                    "consulted_at": "2026-07-20T22:36:23+00:00",
                     "source_index": 1,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -44,7 +44,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
-                    "consulted_at": "2026-07-20T02:27:58+00:00",
+                    "consulted_at": "2026-07-20T22:36:23+00:00",
                     "source_index": 2,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -52,7 +52,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a74935 (Executive Sessions)",
-                    "consulted_at": "2026-07-20T02:27:58+00:00",
+                    "consulted_at": "2026-07-20T22:36:23+00:00",
                     "source_index": 3,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4935&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -60,7 +60,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75100 et seq. (Elections)",
-                    "consulted_at": "2026-07-20T02:27:58+00:00",
+                    "consulted_at": "2026-07-20T22:36:23+00:00",
                     "source_index": 4,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5100&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -68,7 +68,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75200 et seq. (Member Record Inspection)",
-                    "consulted_at": "2026-07-20T02:27:58+00:00",
+                    "consulted_at": "2026-07-20T22:36:23+00:00",
                     "source_index": 5,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5200&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -76,7 +76,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75300 (Annual Budget Report)",
-                    "consulted_at": "2026-07-20T02:27:58+00:00",
+                    "consulted_at": "2026-07-20T22:36:23+00:00",
                     "source_index": 6,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5300&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -84,7 +84,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75310 (Annual Policy Statement)",
-                    "consulted_at": "2026-07-20T02:27:58+00:00",
+                    "consulted_at": "2026-07-20T22:36:23+00:00",
                     "source_index": 7,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5310&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -92,7 +92,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75855 (Discipline procedures and notice)",
-                    "consulted_at": "2026-07-20T02:27:58+00:00",
+                    "consulted_at": "2026-07-20T22:36:23+00:00",
                     "source_index": 8,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5855&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -100,7 +100,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75900 et seq. (Internal Dispute Resolution)",
-                    "consulted_at": "2026-07-20T02:27:58+00:00",
+                    "consulted_at": "2026-07-20T22:36:23+00:00",
                     "source_index": 9,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5900&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -108,7 +108,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75925 et seq. (Pre-litigation ADR; Request for Resolution)",
-                    "consulted_at": "2026-07-20T02:27:58+00:00",
+                    "consulted_at": "2026-07-20T22:36:23+00:00",
                     "source_index": 10,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5925&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -116,7 +116,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75965 (ADR notice in annual policy statement)",
-                    "consulted_at": "2026-07-20T02:27:58+00:00",
+                    "consulted_at": "2026-07-20T22:36:23+00:00",
                     "source_index": 11,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5965&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -124,7 +124,7 @@
                 },
                 {
                     "citation": "California Corporations Code \u00a77210 et seq. (Nonprofit Mutual Benefit Corporations)",
-                    "consulted_at": "2026-07-20T02:27:58+00:00",
+                    "consulted_at": "2026-07-20T22:36:23+00:00",
                     "source_index": 12,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7210&lawCode=CORP",
                     "change_effective_date": "2025-01-01",
@@ -132,7 +132,7 @@
                 },
                 {
                     "citation": "California Corporations Code \u00a77231 (Director duty of care and business judgment protection)",
-                    "consulted_at": "2026-07-20T02:27:58+00:00",
+                    "consulted_at": "2026-07-20T22:36:23+00:00",
                     "source_index": 13,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7231&lawCode=CORP",
                     "change_effective_date": "2025-01-01",
@@ -140,7 +140,7 @@
                 },
                 {
                     "citation": "California Evidence Code \u00a7\u00a71115-1128 (Mediation confidentiality)",
-                    "consulted_at": "2026-07-20T02:27:58+00:00",
+                    "consulted_at": "2026-07-20T22:36:23+00:00",
                     "source_index": 14,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1115&lawCode=EVID",
                     "change_effective_date": "2025-01-01",
@@ -148,7 +148,7 @@
                 },
                 {
                     "citation": "California Code of Civil Procedure \u00a7\u00a71285 et seq. (Confirmation of arbitration awards)",
-                    "consulted_at": "2026-07-20T02:27:58+00:00",
+                    "consulted_at": "2026-07-20T22:36:23+00:00",
                     "source_index": 15,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1285&lawCode=CCP",
                     "change_effective_date": "2025-01-01",
@@ -156,34 +156,27 @@
                 },
                 {
                     "citation": "Lamden v. La Jolla Shores Clubdominium Homeowners Assn. (1999) 21 Cal.4th 249",
-                    "consulted_at": "2026-07-20T02:27:58+00:00",
+                    "consulted_at": "2026-07-20T22:36:23+00:00",
                     "source_index": 16,
                     "url": "https://scocal.stanford.edu/opinion/lamden-v-la-jolla-shores-clubdominium-homeowners-association-31613",
                     "change_effective_date": "2025-01-01",
                     "notes": "California Supreme Court \u2014 judicial deference to HOA board decisions on ordinary maintenance matters."
                 }
             ],
-            "previous_text": "Assessments are how we fund the operation, maintenance, and reserves that keep our community running. Because ours is a common interest development, our assessments and related notices are governed by California's Davis-Stirling Act (Civil Code \u00a74000 and following){ifThen(incorporated === true, \" and as a nonprofit corporation, by the Nonprofit Mutual Benefit Corporation Law in the Corporations Code (\u00a77110 and following)\")}.\n\nThe purpose of the notice rules is to make sure important assessment information actually reaches each member. Certain assessment-related notices must be delivered individually. Under California Civil Code \u00a74040, when a provision of the Davis-Stirling Act requires delivery by \"individual delivery\" or \"individual notice,\" we must deliver that document using the preferred delivery method the member has specified under \u00a74041 (for example, first-class mail to a designated address or, if the member has agreed to it in writing, email, facsimile, or another electronic method).\n\nIf a member has not provided a valid delivery method under \u00a74041, \u00a74040 directs us to deliver the document by first-class mail, postage prepaid, to the member's mailing address so that no member is left uninformed.\n\nBecause notices about assessment increases and special assessments generally require individual delivery, we should confirm that we have current delivery preferences on file for every member before sending them. Keeping these preferences up to date helps ensure our notices are both timely and legally effective.\n\nAs a best practice, {ifThen(lengthOf(assn_name) > 2, assn_name, \"our association\")} should also document its assessment decisions and the supporting analysis in the board minutes and in our annual budget report, and consult our attorney whenever a proposed action raises questions.",
-            "recommended_text": "Assessments are how we fund the operation, maintenance, and reserves that keep our community running. Because ours is a common interest development, our assessments and related notices are governed by California's Davis-Stirling Act (Civil Code \u00a74000 and following){ifThen(incorporated === true, \" and, as a nonprofit corporation, by the Nonprofit Mutual Benefit Corporation Law in the Corporations Code (\u00a77110 and following)\")}.\n\nThe purpose of the notice rules is to make sure important assessment information actually reaches each member. Certain assessment-related notices must be delivered individually. Under California Civil Code \u00a74040, when a provision of the Davis-Stirling Act requires delivery by \"individual delivery\" or \"individual notice,\" we must deliver that document using the preferred delivery method the member has specified under \u00a74041 (for example, first-class mail to a designated address or, if the member has agreed to it, email, facsimile, or another electronic method).\n\nIf a member has not provided a valid delivery method under \u00a74041, \u00a74040 directs us to deliver the document by first-class mail, postage prepaid, to the member's mailing address so that no member is left uninformed.\n\nBecause notices about assessment increases and special assessments generally require individual delivery, we should confirm that we have current delivery preferences on file for every member before sending them. Keeping these preferences up to date helps ensure our notices are both timely and legally effective.\n\nAs a best practice, {ifThen(lengthOf(assn_name) > 2, assn_name, \"our association\")} should also document its assessment decisions and the supporting analysis in the board minutes and in our annual budget report, and consult our attorney whenever a proposed action raises questions.",
-            "accepted_text": "Assessments are how we fund the operation, maintenance, and reserves that keep our community running. Because ours is a common interest development, our assessments and related notices are governed by California's Davis-Stirling Act (Civil Code \u00a74000 and following){ifThen(incorporated === true, \" and, as a nonprofit corporation, by the Nonprofit Mutual Benefit Corporation Law in the Corporations Code (\u00a77110 and following)\")}.\n\nThe purpose of the notice rules is to make sure important assessment information actually reaches each member. Certain assessment-related notices must be delivered individually. Under California Civil Code \u00a74040, when a provision of the Davis-Stirling Act requires delivery by \"individual delivery\" or \"individual notice,\" we must deliver that document using the preferred delivery method the member has specified under \u00a74041 (for example, first-class mail to a designated address or, if the member has agreed to it, email, facsimile, or another electronic method).\n\nIf a member has not provided a valid delivery method under \u00a74041, \u00a74040 directs us to deliver the document by first-class mail, postage prepaid, to the member's mailing address so that no member is left uninformed.\n\nBecause notices about assessment increases and special assessments generally require individual delivery, we should confirm that we have current delivery preferences on file for every member before sending them. Keeping these preferences up to date helps ensure our notices are both timely and legally effective.\n\nAs a best practice, {ifThen(lengthOf(assn_name) > 2, assn_name, \"our association\")} should also document its assessment decisions and the supporting analysis in the board minutes and in our annual budget report, and consult our attorney whenever a proposed action raises questions.",
-            "context_entry_parameters": {
-                "must_include": [
-                    "purpose and required notice"
-                ],
-                "must_avoid": [
-                    "Discussion of limits, which are covered elsewhere."
-                ]
-            },
+            "previous_text": "Internal Dispute Resolution (IDR) for {assn_name} is governed by California Civil Code \u00a7\u00a75900\u20135920. The statute requires that we provide a *fair, reasonable, and expeditious* procedure for resolving disputes between our association and a member, and that we make that procedure available to a member at no cost. In practice this process is commonly called \"meet and confer.\"\n\nIDR applies to a dispute between our association and a member involving their rights, duties, or liabilities under the Davis-Stirling Act, under the Nonprofit Mutual Benefit Corporation Law, or under our governing documents (\u00a75900).\n\n*Required elements (\u00a7\u00a75905, 5910).* We must adopt an IDR procedure that, at minimum:\n\n- May be invoked by either our association or a member;\n- Provides that either party may request a meeting and requires the parties to meet and confer in good faith;\n- Provides that a member may not be charged a fee to participate;\n- Provides that a resolution reached is memorialized in writing and, if signed by both parties and consistent with the law and our governing documents, is enforceable.\n\n*Default procedure (\u00a75915).* If we have not adopted our own fair, reasonable, and expeditious procedure, the statutory default in \u00a75915 applies. Under the default:\n\n- Either party may request the other to meet and confer to resolve the dispute; a request by a member must be in writing;\n- A request by our association must be delivered by individual delivery to the member (see \u00a74040);\n- The member may refuse a request to meet and confer, but our association may not refuse a member's request;\n- The board must designate a director to meet and confer on our association's behalf;\n- A resolution reached and agreed to by the parties is binding and judicially enforceable only if the agreement is in writing and signed by the parties, and the person signing for our association is authorized to bind the board.\n\n*Annual disclosure (\u00a75310).* Our annual policy statement must summarize the IDR procedure available to members under this article.\n\n*Relationship to other proceedings.* IDR does not replace the disciplinary process under \u00a75855 that we must follow before imposing a fine or other discipline for a rule violation, though the parties may use IDR to try to resolve the underlying dispute. IDR is also distinct from the pre-litigation Alternative Dispute Resolution (ADR) required by \u00a7\u00a75925\u20135965 as a prerequisite to filing certain civil actions, and from the separate ADR summary that \u00a75965 requires in our annual policy statement.\n\n*Member's right to participate.",
+            "recommended_text": "Internal Dispute Resolution (IDR) for {assn_name} is governed by California Civil Code \u00a7\u00a75900\u20135920. The statute requires that we provide a *fair, reasonable, and expeditious* procedure for resolving disputes between our association and a member, and that we make that procedure available to a member at no cost. In practice this process is commonly called \"meet and confer.\"\n\nIDR applies to a dispute between our association and a member involving their rights, duties, or liabilities under the Davis-Stirling Act, under the Nonprofit Mutual Benefit Corporation Law, or under our governing documents (\u00a75900).\n\n*Required elements (\u00a7\u00a75905, 5910).* We must adopt an IDR procedure that, at minimum:\n\n- May be invoked by either our association or a member;\n- Provides that either party may request a meeting and requires the parties to meet and confer in good faith if the other party agrees to participate;\n- Provides that a member may not be charged a fee to participate;\n- Provides that a resolution reached is memorialized in writing and, if signed by both parties and consistent with the law and our governing documents, is enforceable.\n\n*Default procedure (\u00a75915).* If we have not adopted our own fair, reasonable, and expeditious procedure, the statutory default in \u00a75915 applies. Under the default:\n\n- Either party may request the other to meet and confer to resolve the dispute; a request by a member must be in writing;\n- A request by our association must be delivered by individual delivery to the member (see \u00a74040);\n- The member may refuse a request to meet and confer, but our association may not refuse a member's request;\n- The board must designate a director to meet and confer on our association's behalf;\n- A resolution reached and agreed to by the parties is binding and judicially enforceable only if the agreement is in writing and signed by the parties, and the person signing for our association is authorized to bind the board.\n\n*Annual disclosure (\u00a75310).* Our annual policy statement must summarize the IDR procedure available to members under this article.\n\n*Relationship to other proceedings.* IDR does not replace the disciplinary process under \u00a75855 that we must follow before imposing a fine or other discipline for a rule violation, though the parties may use IDR to try to resolve the underlying dispute. IDR is also distinct from the pre-litigation Alternative Dispute Resolution (ADR) required by \u00a7\u00a75925\u20135965 as a prerequisite to filing certain civil actions, and from the separate ADR summary that \u00a75965 requires in our annual policy statement.",
+            "accepted_text": "Internal Dispute Resolution (IDR) for {assn_name} is governed by California Civil Code \u00a7\u00a75900\u20135920. The statute requires that we provide a *fair, reasonable, and expeditious* procedure for resolving disputes between our association and a member, and that we make that procedure available to a member at no cost. In practice this process is commonly called \"meet and confer.\"\n\nIDR applies to a dispute between our association and a member involving their rights, duties, or liabilities under the Davis-Stirling Act, under the Nonprofit Mutual Benefit Corporation Law, or under our governing documents (\u00a75900).\n\n*Required elements (\u00a7\u00a75905, 5910).* We must adopt an IDR procedure that, at minimum:\n\n- May be invoked by either our association or a member;\n- Provides that either party may request a meeting and requires the parties to meet and confer in good faith if the other party agrees to participate;\n- Provides that a member may not be charged a fee to participate;\n- Provides that a resolution reached is memorialized in writing and, if signed by both parties and consistent with the law and our governing documents, is enforceable.\n\n*Default procedure (\u00a75915).* If we have not adopted our own fair, reasonable, and expeditious procedure, the statutory default in \u00a75915 applies. Under the default:\n\n- Either party may request the other to meet and confer to resolve the dispute; a request by a member must be in writing;\n- A request by our association must be delivered by individual delivery to the member (see \u00a74040);\n- The member may refuse a request to meet and confer, but our association may not refuse a member's request;\n- The board must designate a director to meet and confer on our association's behalf;\n- A resolution reached and agreed to by the parties is binding and judicially enforceable only if the agreement is in writing and signed by the parties, and the person signing for our association is authorized to bind the board.\n\n*Annual disclosure (\u00a75310).* Our annual policy statement must summarize the IDR procedure available to members under this article.\n\n*Relationship to other proceedings.* IDR does not replace the disciplinary process under \u00a75855 that we must follow before imposing a fine or other discipline for a rule violation, though the parties may use IDR to try to resolve the underlying dispute. IDR is also distinct from the pre-litigation Alternative Dispute Resolution (ADR) required by \u00a7\u00a75925\u20135965 as a prerequisite to filing certain civil actions, and from the separate ADR summary that \u00a75965 requires in our annual policy statement.",
+            "context_entry_parameters": [],
             "risk_classification": "substantive",
             "confidence": 0.75,
-            "decision": "accepted",
+            "decision": "accepted_with_edits",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
                 "role": "author"
             },
-            "reviewed_at": "2026-07-20T02:31:09+00:00",
+            "reviewed_at": "2026-07-20T22:38:23+00:00",
             "provider": "anthropic",
             "model": "claude-opus-4-8",
             "prompt_version": "1.0",
@@ -192,15 +185,20 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-07-20T22:39:09+00:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         }
     ],
-    "updated_at": "2026-07-20T02:28:14+00:00"
+    "updated_at": "2026-07-20T22:36:41+00:00"
 }

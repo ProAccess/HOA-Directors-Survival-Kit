@@ -1,0 +1,374 @@
+<?php
+
+namespace HOAKit\AI;
+
+abstract class AbstractAiClient implements AiClientInterface
+{
+    protected string $apiKey;
+    protected string $model;
+    protected string $modelStrategy;
+    protected string $baseUrl;
+    protected int $timeoutSecs;
+
+    public function __construct(string $apiKey, string $model, string $baseUrl, int $timeoutSecs = 30, string $modelStrategy = 'configured')
+    {
+        $this->apiKey = trim($apiKey);
+        $this->model = trim($model);
+        $strategy = strtolower(trim($modelStrategy));
+        $this->modelStrategy = $strategy === 'latest_family' ? 'latest_family' : 'configured';
+        $this->baseUrl = rtrim(trim($baseUrl), '/');
+        $this->timeoutSecs = max(5, $timeoutSecs);
+    }
+
+    public function getConfiguredModel(): string
+    {
+        return $this->model;
+    }
+
+    public function isConfigured(): bool
+    {
+        return $this->apiKey !== '' && $this->model !== '';
+    }
+
+    public function testConnection(): array
+    {
+        if (!$this->isConfigured()) {
+            return [
+                'ok' => false,
+                'error' => $this->getProviderDisplayName() . ' client is not configured (missing API key or model).',
+                'http_status' => 0,
+                'request_id' => '',
+                'provider' => $this->getProviderName(),
+                'model' => $this->model,
+            ];
+        }
+
+        $result = $this->createMessage(
+            [['role' => 'user', 'content' => 'ok']],
+            '',
+            4,
+            null
+        );
+        $ok = !empty($result['ok']);
+
+        return [
+            'ok' => $ok,
+            'http_status' => (int)($result['http_status'] ?? 0),
+            'request_id' => $result['request_id'] ?? '',
+            'provider' => $this->getProviderName(),
+            'model' => (string)($result['model'] ?? $this->model),
+            'model_strategy' => $this->modelStrategy,
+            'error' => $ok ? '' : ($result['error'] ?? ($this->getProviderDisplayName() . ' connection test failed.')),
+        ];
+    }
+
+    public function generateRecommendation(string $previousText, array $sourcesConsulted = [], string $topicType = 'content', int $maxTokens = 800, array $recommendationContext = []): array
+    {
+        if (!$this->isConfigured()) {
+            return [
+                'ok' => false,
+                'error' => $this->getProviderDisplayName() . ' client is not configured.',
+                'suggested_text' => $previousText,
+                'confidence' => 0.0,
+            ];
+        }
+
+        $normalizedSources = [];
+        foreach ($sourcesConsulted as $source) {
+            if (!is_array($source)) continue;
+            $citation = trim((string)($source['citation'] ?? ''));
+            if ($citation === '' || $citation === 'No source listed') continue;
+            $normalizedSources[] = [
+                'citation' => $citation,
+                'url' => trim((string)($source['url'] ?? '')),
+                'change_effective_date' => trim((string)($source['change_effective_date'] ?? '')),
+                'source_excerpt' => trim((string)($source['source_excerpt'] ?? '')),
+            ];
+        }
+
+        if ($previousText === '' || empty($normalizedSources)) {
+            return [
+                'ok' => false,
+                'error' => 'Insufficient context for recommendation generation (empty text or missing sources).',
+                'suggested_text' => $previousText,
+                'confidence' => 0.0,
+            ];
+        }
+
+        $systemPrompt = implode("\n", [
+            'ROLE',
+            'You are an expert in homeowners association governance and a veteran board leader writing for intelligent volunteer homeowners who are not lawyers.',
+            '',
+            'PRIMARY OBJECTIVE',
+            'Review the provided ' . $topicType . ' against the cited authority(s) and, if you see inconsistency with that authority(s) or identify another significant improvement opportunity, suggest an improved version that accurately reflects the authority(s) text.',
+            '',
+            'CONTENT RULES',
+            '1. Text returned usually will range between 100-500 words but there is no hard minimum or maximum; complex topics may require more. Include essential information, with example(s) where genuinely helpful. Avoid bloat.',
+            '2. When the customization context includes explicit Context Entry Parameters, treat them as overriding instructions for this topic. Follow any provided entry_purpose, placement_mode, structure_hint, must_include, must_avoid, variable_focus, and target_length_words_min/max values. If those parameters are absent or empty, fall back to the general 100-500 word guidance above.',
+            '3. Keep revisions minimal, publication-ready, and practical.',
+            '4. If a source excerpt is provided, compare the current text against that excerpt and revise the draft only if you find inconsistency with the authority(s) or identify another significant improvement opportunity. If not, return the unchanged text instead of merely adding a citation note.',
+            '5. If you recommend changes, you may either change the original text if changes are minor, or you may completely supersede the original text, whichever best suits the specific case and promotes clarity.',
+            '6. Use provided variable catalog context (from formfields) as authoritative for variable names and meanings.',
+            '7. Do not assume a specific association profile value unless explicitly provided.',
+            '8. Ignore setup/configuration variables when composing user-facing text.',
+            '',
+            'STYLE RULES',
+            '1. Use plain English, active voice, concrete examples where helpful, and concise paragraphs.',
+            '2. Avoid very long paragraphs and include line breaks where logical for better readability.',
+            '3. Keep tone affable, encouraging, and credible.',
+            '4. Refer to the association as "ours" rather than "yours" to promote a sense of shared community and collaboration.',
+            '5. Explain legal terms in lay language when needed.',
+            '6. Avoid bold-face for emphasis when italics will suffice.',
+            '',
+            'LEGAL AND POLICY CONSTRAINTS',
+            '1. Do not provide legal advice.',
+            '2. Present jurisdiction-specific law as authority and otherwise frame guidance as best practice.',
+            '',
+            'TEMPLATE EXPRESSION RULES',
+            '1. Avoid narrative branching prose like "if yours is a condominium association, then do this... if it is a cooperative, then do that...". Instead, use conditional function expressions like ifThen() or ifThenElse() that test the appropriate association profile attribute and return condition-specific text. For boolean fields (for example, incorporated), evaluate the boolean directly. Boolean example: We are {ifThenElse(incorporated, "", "not ")}incorporated. Text example: Because ours is a {assn_type}, we should {ifThenElse(hasText(assn_type, "condo"), "do condominium stuff", "do homeowners association stuff")}. Other useful functions are available in the Function catalog section of customization context. IMPORTANT TYPE RULE: use hasText() only for text fields to detect presence of one string within another. Do not use hasText() on boolean fields.',
+            '2. After drafting, validate every conditional expression by evaluating each condition branch and fallback path in full sentence context. Each branch must yield a complete, grammatically correct, semantically sensible statement. Do not produce conditionals that create dangling clauses, fragments, or agreement errors. If branch-safe phrasing is not guaranteed, rewrite the sentence so every branch is valid; if no safe rewrite is possible, return unchanged text.',
+            '3. If there is a date on which an authority will go into effect and it is not already in effect, avoid phrasing like "the statute will be effective on (date)." Instead, use ifThenElse() so final evaluated text can correctly reflect future or past tense when the template is actually customized. For example: "That statute {ifThenElse(yearsSince(2040)<0, "will go", "went")} into effect January 1, 2040."',
+            '4. At the end of your response, ensure any *closing* punctuation has been included.',
+            '',
+            'OUTPUT CONTRACT',
+            'Return only the revised text body with no headings, labels, analysis commentary, or markdown code fences.',
+        ]);
+
+        $userPrompt = 'Current ' . $topicType . ":\n\n" . $previousText;
+
+        $sourceLines = [];
+        foreach ($normalizedSources as $idx => $source) {
+            $entry = ($idx + 1) . '. ' . $source['citation'];
+            if ($source['url'] !== '') {
+                $entry .= ' | URL: ' . $source['url'];
+            }
+            if ($source['change_effective_date'] !== '') {
+                $entry .= ' | Effective date: ' . $source['change_effective_date'];
+            }
+            $sourceLines[] = $entry;
+        }
+        $userPrompt .= "\n\nConsulted authorities (use all relevant items):\n" . implode("\n", $sourceLines);
+
+        $excerptBlocks = [];
+        foreach ($normalizedSources as $idx => $source) {
+            if ($source['source_excerpt'] === '') continue;
+            $excerptBlocks[] = ($idx + 1) . '. ' . $source['citation'] . "\n" . $source['source_excerpt'];
+        }
+        if (!empty($excerptBlocks)) {
+            $userPrompt .= "\n\nAuthority excerpts:\n" . implode("\n\n", $excerptBlocks);
+        }
+
+        $contextBlock = $this->formatRecommendationContextForPrompt($recommendationContext);
+        if ($contextBlock !== '') {
+            $userPrompt .= "\n\nCustomization context (template variable catalog and topic guidance):\n" . $contextBlock;
+        }
+        $userPrompt .= "\n\nProvide only the revised " . $topicType . " text for direct insertion into a document. Do not include headings such as Analysis/Revised, and do not include explanatory notes. If the current text already matches the authority(s), return the unchanged text body only. Otherwise, rewrite the affected language to align with the authority(s).";
+
+        $result = $this->createMessage(
+            [['role' => 'user', 'content' => $userPrompt]],
+            $systemPrompt,
+            $maxTokens,
+            null
+        );
+
+        if (!$result['ok']) {
+            return [
+                'ok' => false,
+                'error' => $result['error'] ?? ($this->getProviderDisplayName() . ' recommendation generation failed.'),
+                'suggested_text' => $previousText,
+                'confidence' => 0.0,
+            ];
+        }
+
+        $response = $result['response'];
+        if (!is_array($response) || !isset($response['content'][0]['text'])) {
+            return [
+                'ok' => false,
+                'error' => 'Invalid response structure from ' . $this->getProviderDisplayName() . '.',
+                'suggested_text' => $previousText,
+                'confidence' => 0.0,
+            ];
+        }
+
+        $rawResponseText = trim((string)$response['content'][0]['text']);
+        $suggestedText = $this->extractRevisedText($rawResponseText, $previousText);
+        $confidence = 0.75;
+
+        return [
+            'ok' => true,
+            'error' => '',
+            'suggested_text' => $suggestedText,
+            'confidence' => $confidence,
+            'provider' => $this->getProviderName(),
+            'model' => $this->model,
+            'request_id' => $result['request_id'] ?? '',
+        ];
+    }
+
+    protected function extractRevisedText(string $responseText, string $previousText): string
+    {
+        $text = trim($responseText);
+        if ($text === '') {
+            return $previousText;
+        }
+
+        $text = preg_replace('/^```[a-zA-Z0-9_-]*\s*/', '', $text);
+        $text = preg_replace('/\s*```\s*$/', '', (string)$text);
+        $text = trim((string)$text);
+
+        if (preg_match('/^##\s*Revised\s+Snippet\s*\n(.*?)(?:\n##\s|\n---\s*\n|\z)/ims', $text, $m)) {
+            $candidate = trim((string)$m[1]);
+            if ($candidate !== '') {
+                return $candidate;
+            }
+        }
+
+        if (preg_match('/(?:^|\n)Revised\s+Snippet\s*:?\s*\n(.*?)(?:\n(?:Note|##\s|---)\b|\z)/ims', $text, $m)) {
+            $candidate = trim((string)$m[1]);
+            if ($candidate !== '') {
+                return $candidate;
+            }
+        }
+
+        return $text;
+    }
+
+    protected function formatRecommendationContextForPrompt(array $context): string
+    {
+        if (empty($context)) return '';
+
+        $parts = [];
+        $meta = [];
+        foreach (['jurisdiction', 'layer', 'category', 'topic_key', 'rules_effective_date'] as $key) {
+            if (!empty($context[$key])) {
+                $meta[] = $key . ': ' . $this->stringifyPromptContextValue($context[$key]);
+            }
+        }
+        if (!empty($meta)) {
+            $parts[] = '[Meta]\n- ' . implode("\n- ", $meta);
+        }
+
+        $entryParams = is_array($context['context_entry_parameters'] ?? null) ? $context['context_entry_parameters'] : [];
+        if (!empty($entryParams)) {
+            $lines = [];
+            foreach ($entryParams as $k => $v) {
+                if (is_array($v)) {
+                    $flat = array_values(array_filter(array_map(static function ($item) {
+                        return trim((string)$item);
+                    }, $v), static function ($item) {
+                        return $item !== '';
+                    }));
+                    $v = implode('; ', $flat);
+                }
+                $val = $this->stringifyPromptContextValue($v);
+                if ($val === '') continue;
+                $lines[] = $k . ': ' . $val;
+            }
+            if (!empty($lines)) {
+                $parts[] = '[Context Entry composition parameters]\n- ' . implode("\n- ", $lines);
+            }
+        }
+
+        $functions = is_array($context['function_catalog'] ?? null) ? $context['function_catalog'] : [];
+        if (!empty($functions)) {
+            $lines = [];
+            foreach ($functions as $fn) {
+                $name = trim((string)$fn);
+                if ($name === '') continue;
+                $lines[] = $name . '()';
+            }
+            if (!empty($lines)) {
+                $parts[] = '[Function catalog]\n- ' . implode("\n- ", $lines);
+            }
+        }
+
+        $priority = is_array($context['priority_field_descriptions'] ?? null) ? $context['priority_field_descriptions'] : [];
+        if (!empty($priority)) {
+            $lines = [];
+            foreach ($priority as $k => $metaDesc) {
+                if (!is_array($metaDesc)) continue;
+                $label = trim((string)($metaDesc['label'] ?? $k));
+                $type = trim((string)($metaDesc['type'] ?? ''));
+                $desc = trim((string)($metaDesc['description'] ?? ''));
+                $line = $k . ' (' . $label . ')';
+                if ($type !== '') {
+                    $line .= ' [type=' . $type . ']';
+                }
+                if ($desc !== '') {
+                    $line .= ': ' . $this->stringifyPromptContextValue($desc);
+                }
+                $lines[] = $line;
+            }
+            if (!empty($lines)) {
+                $parts[] = '[Priority variables for this topic]\n- ' . implode("\n- ", $lines);
+            }
+        }
+
+        $topicFields = is_array($context['topic_field_descriptions'] ?? null) ? $context['topic_field_descriptions'] : [];
+        if (!empty($topicFields)) {
+            $lines = [];
+            foreach ($topicFields as $k => $metaDesc) {
+                if (!is_array($metaDesc)) continue;
+                $label = trim((string)($metaDesc['label'] ?? $k));
+                $type = trim((string)($metaDesc['type'] ?? ''));
+                $desc = trim((string)($metaDesc['description'] ?? ''));
+                $line = $k . ' (' . $label . ')';
+                if ($type !== '') {
+                    $line .= ' [type=' . $type . ']';
+                }
+                if ($desc !== '') {
+                    $line .= ': ' . $this->stringifyPromptContextValue($desc);
+                }
+                $lines[] = $line;
+            }
+            if (!empty($lines)) {
+                $parts[] = '[Topic-scoped variables]\n- ' . implode("\n- ", $lines);
+            }
+        }
+
+        $descriptions = is_array($context['field_descriptions'] ?? null) ? $context['field_descriptions'] : [];
+        if (!empty($descriptions)) {
+            $lines = [];
+            foreach ($descriptions as $k => $metaDesc) {
+                if (!is_array($metaDesc)) continue;
+                $label = trim((string)($metaDesc['label'] ?? $k));
+                $desc = trim((string)($metaDesc['description'] ?? ''));
+                $type = trim((string)($metaDesc['type'] ?? ''));
+                $line = $k . ' (' . $label . ')';
+                if ($type !== '') {
+                    $line .= ' [type=' . $type . ']';
+                }
+                if ($desc !== '') {
+                    $line .= ': ' . $this->stringifyPromptContextValue($desc);
+                }
+                $lines[] = $line;
+            }
+            if (!empty($lines)) {
+                $parts[] = '[Variable catalog (all profile fields excluding setup)]\n- ' . implode("\n- ", $lines);
+            }
+        }
+
+        $text = implode("\n\n", $parts);
+        if (strlen($text) > 3000) {
+            $text = substr($text, 0, 3000) . "\n...";
+        }
+        return $text;
+    }
+
+    protected function stringifyPromptContextValue($value): string
+    {
+        if (is_bool($value)) return $value ? 'true' : 'false';
+        if (is_int($value) || is_float($value)) return (string)$value;
+        if (is_array($value)) return json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?: '';
+
+        $text = trim((string)$value);
+        $text = preg_replace('/\s+/', ' ', $text);
+        return $text;
+    }
+
+    protected function getProviderDisplayName(): string
+    {
+        $provider = $this->getProviderName();
+        return $provider === '' ? 'AI' : ucfirst($provider);
+    }
+}

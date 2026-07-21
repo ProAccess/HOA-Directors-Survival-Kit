@@ -3758,7 +3758,7 @@ function buildGoverningDocSuggestionsWithAI(string $text, string $sourceFile): a
         return [];
     }
 
-    if (!class_exists('HOAKit\\AI\\AnthropicClient')) {
+    if (!function_exists('makeConfiguredAiClient')) {
         return [];
     }
 
@@ -3798,13 +3798,7 @@ function buildGoverningDocSuggestionsWithAI(string $text, string $sourceFile): a
     $user = "Source file: " . $sourceFile . "\n\nExtract profile suggestions from:\n" . $textForModel;
 
     try {
-        $client = new \HOAKit\AI\AnthropicClient(
-            (string)$anthropic_api_key,
-            (string)$ai_model,
-            (string)$anthropic_api_base,
-            (int)$anthropic_timeout_secs,
-            (string)$ai_model_strategy
-        );
+        $client = makeConfiguredAiClient((string)$ai_model);
 
         $result = $client->createMessage(
             [['role' => 'user', 'content' => $user]],

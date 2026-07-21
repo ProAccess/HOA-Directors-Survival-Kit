@@ -2954,14 +2954,27 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
 
             const currentKey = _preferredCoverageJurisdiction(jurisdictions);
-            if (currentKey) single.value = currentKey;
+            const storedSingle = String(_getAdminPref('coverageJurisdiction', '') || '').trim();
+            const storedMode = String(_getAdminPref('coverageMode', '') || '').trim();
+            const storedMulti = Array.isArray(_getAdminPref('coverageJurisdictions', [])) ? _getAdminPref('coverageJurisdictions', []) : [];
+            const storedCategory = String(_getAdminPref('coverageCategoryFilter', '') || '').trim();
+
+            if (storedSingle && jurisdictions.some(j => String(j.key || '') === storedSingle)) {
+                single.value = storedSingle;
+            } else if (currentKey) {
+                single.value = currentKey;
+            }
 
             // Default to compare mode using: current jurisdiction, nation default, Global default.
-            if (modeSel) modeSel.value = 'compare';
+            if (modeSel) modeSel.value = (storedMode === 'single' || storedMode === 'compare') ? storedMode : 'compare';
             const defaults = [currentKey, _nationDefaultForJurisdiction(currentKey, jurisdictions), 'global/default']
                 .filter((k, idx, arr) => k && arr.indexOf(k) === idx);
+            const desiredMulti = storedMulti
+                .map(v => String(v || '').trim())
+                .filter(v => v && jurisdictions.some(j => String(j.key || '') === v))
+                .slice(0, 5);
             for (const opt of multi.options) {
-                opt.selected = defaults.includes(opt.value);
+                opt.selected = (desiredMulti.length ? desiredMulti : defaults).includes(opt.value);
             }
 
             const cats = Array.from(new Set((matrix || []).map(r => r.category))).sort();
@@ -2971,6 +2984,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 o.value = c;
                 o.textContent = c;
                 category.appendChild(o);
+            }
+            if (storedCategory && cats.includes(storedCategory)) {
+                category.value = storedCategory;
             }
             applyControlTooltips(document.getElementById('tab-coverage'));
         }
@@ -3157,6 +3173,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 opt.textContent = j;
                 aJ.appendChild(opt);
             }
+            _restoreValuePref('auditJurisdiction');
             autoSizeSelectByOptions(aJ, 220, 520, 48);
 
             // Sources tab: render accordion.
@@ -3185,6 +3202,142 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             } catch (e) {
                 // Ignore storage failures (private mode, blocked storage, etc.)
             }
+        }
+
+        const _adminPrefsPrefix = 'legalPackagesAdminPrefs:v1:' + String(CURRENT_ADMIN_UID || 0) + ':';
+
+        function _adminPrefKey(name) {
+            return _adminPrefsPrefix + String(name || '').trim();
+        }
+
+        function _getAdminPref(name, fallback = null) {
+            const raw = _safeStorageGet(_adminPrefKey(name));
+            if (raw === null || raw === undefined || raw === '') return fallback;
+            try {
+                return JSON.parse(raw);
+            } catch (e) {
+                return raw;
+            }
+        }
+
+        function _setAdminPref(name, value) {
+            _safeStorageSet(_adminPrefKey(name), JSON.stringify(value));
+        }
+
+        function _restoreValuePref(id, prefName = id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const stored = _getAdminPref(prefName, null);
+            if (stored === null || stored === undefined) return;
+            el.value = String(stored);
+        }
+
+        function _restoreCheckboxPref(id, prefName = id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const stored = _getAdminPref(prefName, null);
+            if (stored === null || stored === undefined) return;
+            el.checked = !!stored;
+        }
+
+        function _restoreRadioPref(groupName, prefName = groupName) {
+            const stored = String(_getAdminPref(prefName, '') || '').trim();
+            if (!stored) return;
+            const radios = Array.from(document.querySelectorAll('input[name="' + groupName + '"]'));
+            const hit = radios.find(r => String(r.value || '') === stored);
+            if (hit) hit.checked = true;
+        }
+
+        function _restoreMultiSelectPref(id, prefName = id, maxItems = 0) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const stored = _getAdminPref(prefName, []);
+            if (!Array.isArray(stored)) return;
+            const wanted = maxItems > 0 ? stored.slice(0, maxItems) : stored;
+            const allowed = new Set(Array.from(el.options || []).map(opt => String(opt.value || '')));
+            const selected = new Set(wanted.map(v => String(v || '')).filter(v => allowed.has(v)));
+            Array.from(el.options || []).forEach(opt => {
+                opt.selected = selected.has(String(opt.value || ''));
+            });
+        }
+
+        function _bindValuePref(id, prefName = id, eventName = 'change') {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener(eventName, () => _setAdminPref(prefName, el.value));
+        }
+
+        function _bindCheckboxPref(id, prefName = id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('change', () => _setAdminPref(prefName, !!el.checked));
+        }
+
+        function _bindRadioPref(groupName, prefName = groupName) {
+            Array.from(document.querySelectorAll('input[name="' + groupName + '"]')).forEach(el => {
+                el.addEventListener('change', () => {
+                    if (el.checked) _setAdminPref(prefName, el.value);
+                });
+            });
+        }
+
+        function _bindMultiSelectPref(id, prefName = id, maxItems = 0) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('change', () => {
+                const values = Array.from(el.selectedOptions || []).map(opt => String(opt.value || ''));
+                _setAdminPref(prefName, maxItems > 0 ? values.slice(0, maxItems) : values);
+            });
+        }
+
+        function _restoreAdminUiPrefs() {
+            _restoreValuePref('coverageMode');
+            _restoreValuePref('coverageTopicFilter');
+            _restoreValuePref('ecTopicFilter');
+            _restoreRadioPref('ecDisplayMode');
+            _restoreRadioPref('ecSortMode');
+            _restoreCheckboxPref('ecLevelSpecific');
+            _restoreCheckboxPref('ecLevelUsDefault');
+            _restoreCheckboxPref('ecLevelGlobalDefault');
+            _restoreValuePref('ecSynthesisScope');
+            _restoreValuePref('sourcesLayer');
+            _restoreValuePref('sourcesFilter');
+            _restoreValuePref('occCacheTemplateFilter');
+            _restoreValuePref('occCacheJurisdictionFilter');
+            _restoreValuePref('occCacheTopicFilter');
+            _restoreValuePref('occCacheLimit');
+            _restoreCheckboxPref('occCacheDryRun');
+            _restoreValuePref('auditLimit');
+            _restoreValuePref('depsDocFilter');
+        }
+
+        function _bindAdminUiPrefs() {
+            _bindValuePref('coverageMode');
+            _bindValuePref('coverageJurisdiction');
+            _bindMultiSelectPref('coverageJurisdictions', 'coverageJurisdictions', 5);
+            _bindValuePref('coverageCategoryFilter');
+            _bindValuePref('coverageTopicFilter', 'coverageTopicFilter', 'input');
+            _bindValuePref('ecJurisdiction');
+            _bindValuePref('ecCategoryFilter');
+            _bindValuePref('ecTopicFilter', 'ecTopicFilter', 'input');
+            _bindRadioPref('ecDisplayMode');
+            _bindValuePref('ecTemplateSelect');
+            _bindRadioPref('ecSortMode');
+            _bindCheckboxPref('ecLevelSpecific');
+            _bindCheckboxPref('ecLevelUsDefault');
+            _bindCheckboxPref('ecLevelGlobalDefault');
+            _bindValuePref('ecSynthesisScope');
+            _bindValuePref('ecSynthesisTarget');
+            _bindValuePref('sourcesLayer');
+            _bindValuePref('sourcesFilter', 'sourcesFilter', 'input');
+            _bindValuePref('occCacheTemplateFilter', 'occCacheTemplateFilter', 'input');
+            _bindValuePref('occCacheJurisdictionFilter', 'occCacheJurisdictionFilter', 'input');
+            _bindValuePref('occCacheTopicFilter', 'occCacheTopicFilter', 'input');
+            _bindValuePref('occCacheLimit', 'occCacheLimit', 'input');
+            _bindCheckboxPref('occCacheDryRun');
+            _bindValuePref('auditJurisdiction');
+            _bindValuePref('auditLimit');
+            _bindValuePref('depsDocFilter', 'depsDocFilter', 'input');
         }
 
         function _showVerificationWarningDialog(opts) {
@@ -5154,6 +5307,57 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             nextBtn.disabled = (idx < 0 || idx >= (list.length - 1));
         }
 
+        function _showContextEntryNavigateConfirmDialog() {
+            return new Promise(resolve => {
+                const modalId = 'lpContextEntryNavigateModal-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+                const html =
+                    '<div class="modal fade" id="' + modalId + '" tabindex="-1" role="dialog" aria-hidden="true">' +
+                    '<div class="modal-dialog modal-dialog-centered" role="document">' +
+                    '<div class="modal-content">' +
+                    '<div class="modal-header">' +
+                    '<h5 class="modal-title">Keep Changes Before Navigating?</h5>' +
+                    '<button type="button" class="close" data-dismiss="modal" aria-label="Close">' +
+                    '<span aria-hidden="true">&times;</span></button></div>' +
+                    '<div class="modal-body">' +
+                    '<p class="mb-2">You have unsaved Language Synthesis Guidance changes for this Topic/Subtopic.</p>' +
+                    '<p class="mb-0 text-muted" style="font-size:0.9em">Choose <strong>Save Changes</strong> to keep your edits before moving, or <strong>Discard Changes</strong> to continue without saving.</p>' +
+                    '</div>' +
+                    '<div class="modal-footer">' +
+                    '<button type="button" class="btn btn-secondary" data-role="cancel">Cancel</button>' +
+                    '<button type="button" class="btn btn-outline-danger" data-role="discard">Discard Changes</button>' +
+                    '<button type="button" class="btn btn-primary" data-role="save">Save Changes</button>' +
+                    '</div></div></div></div>';
+
+                const wrapper = document.createElement('div');
+                wrapper.innerHTML = html;
+                const modalEl = wrapper.firstChild;
+                document.body.appendChild(modalEl);
+
+                let resolved = false;
+                const done = choice => {
+                    if (resolved) return;
+                    resolved = true;
+                    $('#' + modalId).modal('hide');
+                    resolve(choice);
+                };
+
+                modalEl.querySelector('[data-role="cancel"]').addEventListener('click', () => done('cancel'));
+                modalEl.querySelector('[data-role="discard"]').addEventListener('click', () => done('discard'));
+                modalEl.querySelector('[data-role="save"]').addEventListener('click', () => done('save'));
+
+                $('#' + modalId).on('hidden.bs.modal', function() {
+                    if (!resolved) resolve('cancel');
+                    $(this).remove();
+                });
+
+                $('#' + modalId).modal({
+                    backdrop: 'static',
+                    keyboard: false,
+                    show: true
+                });
+            });
+        }
+
         async function _contextEntryNavigate(offset) {
             const topicKey = String(document.getElementById('cepTopicKey')?.value || '').trim();
             if (!topicKey) return;
@@ -5162,6 +5366,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (idx < 0) return;
             const nextIdx = idx + Number(offset || 0);
             if (nextIdx < 0 || nextIdx >= list.length) return;
+
+            const hasUnsavedChanges = _contextEntryParamsChanged() || _topicCategoryDescriptionsChanged();
+            if (hasUnsavedChanges) {
+                const navChoice = await _showContextEntryNavigateConfirmDialog();
+                if (navChoice === 'cancel') return;
+                if (navChoice === 'save') {
+                    await _saveContextEntryParamsFromDialog();
+                    if (_contextEntryParamsChanged() || _topicCategoryDescriptionsChanged()) {
+                        return;
+                    }
+                }
+            }
+
             await _openContextEntryParamsForTopic(list[nextIdx], '');
         }
 
@@ -8699,12 +8916,22 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
             _ecState.initialised = true;
 
-            // Restore AI Review sticky preference.
-            try {
-                const stored = localStorage.getItem('ecAIReview');
-                if (stored === '1') document.getElementById('ecAIReview').checked = true;
-            } catch (e) {
-                /* localStorage unavailable — ignore */
+            // Restore sticky preferences.
+            const aiReviewPref = _getAdminPref('ecAIReview', null);
+            if (aiReviewPref !== null) {
+                document.getElementById('ecAIReview').checked = !!aiReviewPref;
+            } else {
+                try {
+                    const legacy = localStorage.getItem('ecAIReview');
+                    if (legacy === '1') document.getElementById('ecAIReview').checked = true;
+                } catch (e) {
+                    /* localStorage unavailable — ignore */
+                }
+            }
+
+            const authorLevelPref = _getAdminPref('ecEditAuthorLevel', null);
+            if (authorLevelPref !== null) {
+                document.getElementById('ecEditAuthorLevel').checked = !!authorLevelPref;
             }
 
             // If the user lacks system-legal permission, force Author-level on
@@ -8738,9 +8965,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     alert('You do not have system maintenance permission. Staying in Author Override mode.');
                     e.target.checked = true;
                 }
+                _setAdminPref('ecEditAuthorLevel', !!e.target.checked);
                 ecUpdateModeBadge();
             });
             document.getElementById('ecAIReview').addEventListener('change', function(e) {
+                _setAdminPref('ecAIReview', !!e.target.checked);
                 try {
                     localStorage.setItem('ecAIReview', e.target.checked ? '1' : '0');
                 } catch (err) {}
@@ -8778,7 +9007,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const list = (data.jurisdictions || []).slice();
                 _ecState.jurisdictions = list;
                 if (list.length) {
-                    _ecState.jurisdiction = _ecPickSpecificJurisdiction(list, data.own ? String(data.own) : '');
+                    const storedJurisdiction = String(_getAdminPref('ecJurisdiction', '') || '').trim();
+                    const validStored = storedJurisdiction && list.some(j => String(j?.key || '') === storedJurisdiction && !String(j?.key || '').endsWith('/default'));
+                    _ecState.jurisdiction = validStored ? storedJurisdiction : _ecPickSpecificJurisdiction(list, data.own ? String(data.own) : '');
                     _previewJurisdiction = _ecState.jurisdiction || _previewJurisdiction;
                     renderInitializedJurisdictionIndicator(_previewJurisdiction, list);
                     _ecPopulateJurisdictionSelector();
@@ -8879,7 +9110,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
 
             targetSel.style.display = '';
-            const current = String(targetSel.value || '');
+            const current = String(targetSel.value || _getAdminPref('ecSynthesisTarget', '') || '');
 
             if (scope === 'topic') {
                 const topics = Array.from(new Set(rows.map(r => String(r?.category || '').trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b));
@@ -9484,6 +9715,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             if (current && options.includes(current)) {
                 sel.value = current;
+                return;
+            }
+
+            const stored = _ecNormalizeTemplatePath(_getAdminPref('ecTemplateSelect', '') || '');
+            if (stored && options.includes(stored)) {
+                sel.value = stored;
             }
         }
 
@@ -10553,10 +10790,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                 const categorySel = document.getElementById('ecCategoryFilter');
                 const currentCategory = (categorySel.value || '').trim();
+                const storedCategory = String(_getAdminPref('ecCategoryFilter', '') || '').trim();
                 categorySel.innerHTML = '<option value="">All topics</option>' +
                     _ecState.contentCategories.map(cat => '<option value="' + escapeHtml(cat) + '">' + escapeHtml(cat) + '</option>').join('');
                 if (currentCategory && _ecState.contentCategories.includes(currentCategory)) {
                     categorySel.value = currentCategory;
+                } else if (storedCategory && _ecState.contentCategories.includes(storedCategory)) {
+                    categorySel.value = storedCategory;
                 }
 
                 _renderEcGrid();
@@ -10569,6 +10809,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         // Initial load
         applyControlTooltips(document);
+        _restoreAdminUiPrefs();
+        _bindAdminUiPrefs();
         _loadContextKeyCatalog();
         initPreviewJurisdiction();
         loadReviewStatus();

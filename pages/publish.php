@@ -2333,6 +2333,7 @@
 
     function computeCatalogSyncStatus(catalogMeta, yamlData) {
         const norm = (v) => String(v || '').replace(/\s+/g, ' ').trim().toLowerCase();
+        const isExpressionTemplate = (v) => /\{[^{}]+\}/.test(String(v || ''));
         if (!catalogMeta) {
             return {
                 inSync: true,
@@ -2341,7 +2342,8 @@
         }
 
         const mismatches = [];
-        if (catalogMeta.label && yamlData && yamlData.title && norm(catalogMeta.label) !== norm(yamlData.title)) {
+        const yamlTitle = yamlData && yamlData.title ? String(yamlData.title) : '';
+        if (catalogMeta.label && yamlTitle && !isExpressionTemplate(yamlTitle) && norm(catalogMeta.label) !== norm(yamlTitle)) {
             mismatches.push('Label vs Title');
         }
 
@@ -3496,7 +3498,6 @@
             }
 
             // Convert the final object back to a YAML string
-            console.log('🔍 DEBUG: Full yamlOutputObject:', JSON.stringify(yamlOutputObject, null, 2));
             const yamlStringToSend = "---\n" + jsyaml.dump(yamlOutputObject, {
                 indent: 2,
                 lineWidth: -1,
@@ -3504,7 +3505,6 @@
                 skipInvalid: true,
                 noRefs: true
             }) + "\n---";
-            console.log('🔍 DEBUG: First 1000 chars of YAML:', yamlStringToSend.substring(0, 1000));
 
             // Save the string to the _YAML.yaml file
             const saveFormData = new FormData();
@@ -4460,18 +4460,15 @@
 
         try {
             const stored = localStorage.getItem('hoakit_validated_templates');
-            console.log('STORAGE DEBUG: Raw localStorage value:', stored ? `"${stored.substring(0, 100)}..."` : 'null');
 
             if (stored) {
                 const data = JSON.parse(stored);
                 window.validatedTemplates = new Map(Object.entries(data));
-                console.log('STORAGE DEBUG: Created Map with size:', window.validatedTemplates.size);
                 console.log('PERSISTENCE RESTORED: Loaded validation tracking state:', {
                     mapSize: window.validatedTemplates.size,
                     entries: Object.fromEntries(window.validatedTemplates)
                 });
             } else {
-                console.log('STORAGE DEBUG: No localStorage data found - creating empty Map');
                 console.log('PERSISTENCE FAILED: No validation tracking data found in localStorage');
                 window.validatedTemplates = new Map();
             }
@@ -4983,11 +4980,9 @@
     // Initialize validation tracking when page loads
     document.addEventListener('DOMContentLoaded', function() {
         console.log('🔄 DOMContentLoaded fired - initializing validation tracking...');
-        console.log('📍 PERSISTENCE DEBUG: Page fully reloaded, checking localStorage...');
         initializeValidationTracking();
         updatePackagePublishTabState();
         console.log('✅ DOMContentLoaded validation tracking initialization complete');
-        console.log('📍 PERSISTENCE DEBUG: localStorage restoration complete after page reload');
     });
 
     /**
@@ -4998,7 +4993,6 @@
     // Validate the selected template before conversion
     async function validateSelectedTemplate(selectedTemplate) {
         Logger.debug('🔍 Starting Test Publish template validation...', selectedTemplate);
-        Logger.debug('🔍 DEBUG: validateSelectedTemplate() ENTRY POINT - function called!');
 
         // 🚀 SIMPLE CACHE BYPASS: If bypassCache is true, clear validation cache first
         if (selectedTemplate.bypassCache) {
@@ -5038,31 +5032,21 @@
                 };
             }
 
-            console.log('👤 Using test profile for validation:', selectedProfile.displayName || selectedProfile.filename);
-
             // Load template content using author ID for file operations
             const templateContent = await loadTemplateContent(selectedTemplate.selectedMdFile);
             const templateFolderPath = extractTemplateFolderPath(selectedTemplate.selectedMdFile);
-
-            console.log('📄 Template loaded successfully');
-            console.log('📁 Template folder path:', templateFolderPath);
 
             // 🆕 DIFFERENTIATED VALIDATION: Use Test & Debug approach with primary template validation first
             Logger.debug('🔄 Running differentiated template validation (Test & Debug approach)...');
             const validationResult = await validateTemplateWithDifferentiatedApproach(
                 templateContent,
                 templateFolderPath,
-                selectedProfile
+                selectedProfile,
+                selectedTemplate.selectedMdFile || ''
             );
-
-            console.log('📊 Validation result:', validationResult);
-            console.log('📏 Validation result processedContent length:', validationResult.processedContent?.length || 0);
-            console.log('📄 Validation result processedContent preview:', validationResult.processedContent?.substring(0, 300));
 
             // Analyze validation results using same logic as before
             const analyzeResult = await analyzeValidationResult(validationResult, selectedTemplate);
-            console.log('🔍 analyzeValidationResult returned:', analyzeResult);
-            console.log('🔍 analyzeResult.result.processedContent length:', analyzeResult.result?.processedContent?.length || 0);
             return analyzeResult;
 
         } catch (error) {
@@ -5091,7 +5075,7 @@
     }
 
     // 🆕 NEW: Differentiated validation approach adapted from Test & Debug
-    async function validateTemplateWithDifferentiatedApproach(templateContent, templateFolderPath, selectedProfile) {
+    async function validateTemplateWithDifferentiatedApproach(templateContent, templateFolderPath, selectedProfile, selectedMdFile = '') {
         Logger.debug('🔧 Starting differentiated template validation (primary template first)...');
         Logger.debug('📏 INITIAL CONTENT LENGTH:', templateContent.length, 'chars');
         Logger.debug('📄 INITIAL CONTENT PREVIEW (first 500 chars):', templateContent.substring(0, 500));
@@ -5113,7 +5097,7 @@
 
         try {
             // Set up profile data for validation (similar to Test & Debug)
-            await setupProfileDataForValidation(selectedProfile, templateFolderPath);
+            await setupProfileDataForValidation(selectedProfile, templateFolderPath, selectedMdFile);
 
             // Reset template debugger for validation
             if (window.templateDebugger) {
@@ -5132,11 +5116,6 @@
 
             // Check for expressions in the primary template only (before includes)
             const primaryTemplateHasExpressions = /\{[^}]+\}/.test(templateContent);
-            console.log(`🔍 PRIMARY TEMPLATE ANALYSIS:`, {
-                hasExpressions: primaryTemplateHasExpressions,
-                contentLength: templateContent.length,
-                contentPreview: templateContent.substring(0, 100) + '...'
-            });
 
             if (primaryTemplateHasExpressions) {
                 Logger.debug('🔧 Primary template contains expressions - validating...');
@@ -5175,7 +5154,6 @@
                     if (window.templateDebugger && window.templateDebugger.totalErrors > 0) {
                         primaryErrors = window.templateDebugger.totalErrors;
                         primaryErrorsArray = window.templateDebugger.errors || [];
-                        console.log(`� Found ${primaryErrors} errors in window.templateDebugger`);
                     }
 
                     // 🚨 PROPER FIX: evalExpressions() only returns processed text, errors are stored in global genErrNum
@@ -5194,7 +5172,6 @@
                                 }
                             }
                         }
-                        console.log(`Found ${window.genErrNum} errors in primary template`);
                     }
 
                     // Also check if evalExpressions returned error information directly (legacy check)
@@ -5204,7 +5181,6 @@
                             if (primaryValidation.errors && Array.isArray(primaryValidation.errors)) {
                                 primaryErrorsArray = primaryErrorsArray.concat(primaryValidation.errors);
                             }
-                            console.log(`Found ${primaryValidation.totalErrors} errors in validation result`);
                         }
                     }
 
@@ -5212,7 +5188,7 @@
                     Logger.debug(`Primary error count: ${primaryErrors} (genErrNum: ${window.genErrNum || 0})`);
 
                     if (primaryErrors > 0) {
-                        console.log(`Primary template validation failed: ${primaryErrors} errors found`);
+                        Logger.debug(`Primary template validation failed: ${primaryErrors} errors found`);
 
                         // 🆕 FILTER EXPECTED ERRORS: During Phase 0 (before includes), "Can't find variable" errors
                         // are expected because included files haven't been processed yet. Filter these out and
@@ -5223,23 +5199,21 @@
                                                  errMsg.includes('undefined variable') ||
                                                  errMsg.includes('not defined');
                             if (isUndefinedVar) {
-                                console.log(`  ℹ️ Filtered out expected undefined variable error (will be resolved by includes): ${err.message || err.error}`);
                                 return false; // Filter out
                             }
                             return true; // Keep other error types
                         });
 
                         if (filteredErrors.length === 0) {
-                            console.log('✅ All primary template errors were undefined variables (expected before includes). Proceeding to Phase 1...');
+                            Logger.debug('All primary template errors were undefined variables (expected before includes). Proceeding to Phase 1...');
                             // Don't return early - continue to include processing
                         } else {
-                            console.log(`Primary template validation failed: ${filteredErrors.length} genuine errors found`);
+                            Logger.debug(`Primary template validation failed: ${filteredErrors.length} genuine errors found`);
 
                             // 🆕 SMART ERROR ATTRIBUTION: Parse primary template to identify included files
                             // Since errors were found during primary template evaluation (which includes all content),
                             // the errors are likely in one of the included files
-                            console.log('🔍 Parsing primary template to identify included files with errors...');
-                            console.log('📋 Template content preview:', templateContent.substring(0, 200));
+                            Logger.debug('Parsing primary template to identify included files with errors...');
 
                             const includeRegex = /\{(include|includeOnce|require|requireOnce)\(\s*["']([^"']+)["']\s*\)\}/g;
                             let includeMatch;
@@ -5248,18 +5222,14 @@
                             while ((includeMatch = includeRegex.exec(templateContent)) !== null) {
                                 const includedFileName = includeMatch[2].trim();
                                 includedFilesList.push(includedFileName);
-                                console.log(`  📌 Found included file: ${includedFileName}`);
                             }
 
-                            console.log(`📊 Regex completed. Found ${includedFilesList.length} included files.`);
-
                             if (includedFilesList.length > 0) {
-                                console.log(`📊 Primary template includes ${includedFilesList.length} file(s). Checking which need validation...`);
+                                Logger.debug(`Primary template includes ${includedFilesList.length} file(s). Checking which need validation...`);
 
                                 // Extract publication name from templateFolderPath for proper path construction
                                 const pubNameMatch = templateFolderPath.match(/templates\/([^\/]+)\//);
                                 const pubName = pubNameMatch ? pubNameMatch[1] : '';
-                                console.log(`📁 Extracted publication name: "${pubName}" from path: ${templateFolderPath}`);
 
                                 // Only add files that haven't been validated yet
                                 // Check validation status for each file
@@ -5270,12 +5240,9 @@
 
                                     // Check if this file is already validated via Test & Debug
                                     const isValidated = isTemplateValidated(filePath);
-                                    console.log(`📋 Checking ${filePath}: validated=${isValidated}`);
 
                                     if (!isValidated) {
                                         // Only add unvalidated files to error list
-                                        console.log(`📊 Adding ${filePath} to error list (not yet validated)`);
-
                                         validationResult.filesWithErrors.push({
                                             filename: fileName,
                                             errorCount: '?', // Unknown - errors found in combined content
@@ -5284,12 +5251,10 @@
                                             }]
                                         });
                                         unvalidatedFiles++;
-                                    } else {
-                                        console.log(`✅ Skipping ${filePath} - already validated in Test & Debug`);
                                     }
                                 }
 
-                                console.log(`📊 Found ${unvalidatedFiles} unvalidated files out of ${includedFilesList.length} total`);
+                                Logger.debug(`Found ${unvalidatedFiles} unvalidated files out of ${includedFilesList.length} total`);
                             } else {
                                 console.warn('⚠️ No included files found, but errors exist. This might be a primary template issue.');
                             }
@@ -5309,9 +5274,7 @@
                             validationResult.success = false;
 
                             // Return immediately - don't process includes if primary template has genuine errors
-                            console.log('❌ Stopping validation - primary template has genuine errors');
-                            console.log('🔍 EARLY RETURN - processedContent length:', validationResult.processedContent?.length || 0);
-                            console.log('🔍 EARLY RETURN - processedContent preview:', validationResult.processedContent?.substring(0, 200));
+                            Logger.debug('Stopping validation because primary template has genuine errors');
                             return validationResult;
                         }
                     } else {
@@ -5320,8 +5283,6 @@
                 } else {
                     console.warn('⚠️ evalExpressions function not available - skipping primary validation');
                 }
-            } else {
-                console.log('ℹ️ Primary template has no expressions to validate - will still process includes');
             }
 
             // 🔧 CRITICAL FIX: Restore protected include patterns before Phase 1
@@ -5367,10 +5328,7 @@
                 const includeFunction = matches[1]; // include, includeOnce, require, or requireOnce
                 let filePath = matches[2].trim().replace(/^['"]|['"]$/g, '');
 
-                console.log(`📥 Match #${matchCount}: ${includeFunction}("${filePath}")`);
-
                 try {
-                    console.log(`📥 Loading ${includeFunction} file: ${filePath}`);
                     const fullIncludeUrl = templateFolderPath + filePath;
                     Logger.debug(`🔗 Full include URL: ${fullIncludeUrl}`);
 
@@ -5399,11 +5357,9 @@
 
                             // Check for errors in this specific file
                             if (window.genErrNum > 0) {
-                                console.log(`  ❌ Found ${window.genErrNum} errors in ${filePath}`);
-
                                 // DON'T mark files here - it triggers badge refresh that wipes Test & Debug data
                                 // Just track errors for display
-                                console.log(`📊 Tracking ${window.genErrNum} errors in ${filePath} for error display`);
+                                Logger.debug(`Tracking ${window.genErrNum} errors in ${filePath} for error display`);
 
                                 // Track this file as having errors
                                 validationResult.filesWithErrors.push({
@@ -5469,7 +5425,7 @@
         }
 
         // PHASE 2: Validate expressions in combined content (adapted from Test & Debug)
-        console.log("� PHASE 2: Validating expressions in combined content...");
+        Logger.debug("Phase 2: Validating expressions in combined content...");
 
         try {
             // Reset debugger for final validation
@@ -5491,7 +5447,6 @@
                 if (window.templateDebugger && window.templateDebugger.totalErrors > 0) {
                     combinedErrors = window.templateDebugger.totalErrors;
                     combinedErrorsArray = window.templateDebugger.errors || [];
-                    console.log(`🔍 Found ${combinedErrors} errors in window.templateDebugger for combined content`);
                 }
 
                 // Also check evalExpressions return value
@@ -5501,12 +5456,11 @@
                         if (finalValidation.errors && Array.isArray(finalValidation.errors)) {
                             combinedErrorsArray = combinedErrorsArray.concat(finalValidation.errors);
                         }
-                        console.log(`🔍 Found ${finalValidation.totalErrors} errors in evalExpressions return value for combined content`);
                     }
                 }
 
                 if (combinedErrors > 0) {
-                    console.log(`⚠️ Found ${combinedErrors} errors in combined content`);
+                    Logger.debug(`Found ${combinedErrors} errors in combined content`);
 
                     // Add combined content errors
                     for (let i = 0; i < combinedErrorsArray.length; i++) {
@@ -5521,8 +5475,6 @@
 
                     validationResult.totalErrors += combinedErrors;
                     validationResult.success = false;
-                } else {
-                    console.log('✅ Combined content validation passed');
                 }
 
                 validationResult.processedContent = currentTextContent;
@@ -5626,7 +5578,7 @@
     }
 
     // Helper function to set up profile data for validation (similar to Test & Debug)
-    async function setupProfileDataForValidation(selectedProfile, templateFolderPath) {
+    async function setupProfileDataForValidation(selectedProfile, templateFolderPath, selectedMdFile = '') {
         Logger.debug('🔧 Setting up profile data for validation...');
 
         try {
@@ -5639,22 +5591,70 @@
 
             // Load publication metadata for template expressions (pub_title, pub_author, etc.)
             if (templateFolderPath && typeof loadPublicationMetadata === 'function') {
-                // Extract publication name from folder path
-                // Handle both URLs (from extractTemplateFolderPath) and relative paths
-                let publicationName;
-                if (templateFolderPath.startsWith('http://') || templateFolderPath.startsWith('https://')) {
-                    // Extract from URL: "https://.../templates/MyPublication/" -> "MyPublication"
-                    const pathParts = templateFolderPath.split('/');
-                    const templatesIndex = pathParts.indexOf('templates');
-                    publicationName = templatesIndex !== -1 && pathParts[templatesIndex + 1] ?
-                        pathParts[templatesIndex + 1] :
-                        pathParts[pathParts.length - 2] || pathParts[pathParts.length - 1];
-                } else {
-                    // Extract from relative path: "MyPublication/MyFile.md" -> "MyPublication"
-                    publicationName = templateFolderPath.split('/')[0];
+                // Prefer the selected markdown path as the authoritative source.
+                // Example: "Directors_Handbook/Directors Handbook introduction.md".
+                const normalizedSelectedMd = String(selectedMdFile || '').replace(/^\/+/, '').trim();
+                let publicationNameFromSelectedMd = '';
+                if (normalizedSelectedMd) {
+                    const selectedParts = normalizedSelectedMd.split('/').filter(Boolean);
+                    const selectedStartIndex = (selectedParts[0] === 'templates' || selectedParts[0] === 'documents') ? 1 : 0;
+                    publicationNameFromSelectedMd = selectedParts[selectedStartIndex] || '';
                 }
+
+                // Extract publication name from folder path and normalize
+                // prefixes so "templates/Directors_Handbook/..." resolves to
+                // "Directors_Handbook" instead of "templates".
+                const pathText = String(templateFolderPath || '').trim();
+                let rawPath = pathText;
+
+                if (pathText.startsWith('http://') || pathText.startsWith('https://')) {
+                    try {
+                        rawPath = new URL(pathText).pathname || '';
+                    } catch (urlErr) {
+                        rawPath = pathText;
+                    }
+                }
+
+                const pathParts = String(rawPath)
+                    .replace(/^\/+/, '')
+                    .split('/')
+                    .filter(Boolean);
+
+                let publicationName = '';
+                const templatesIndex = pathParts.indexOf('templates');
+                if (templatesIndex !== -1 && pathParts[templatesIndex + 1]) {
+                    publicationName = pathParts[templatesIndex + 1];
+                } else {
+                    const startIndex = (pathParts[0] === 'templates' || pathParts[0] === 'documents') ? 1 : 0;
+                    publicationName = pathParts[startIndex] || '';
+                }
+
+                if (!publicationName && pathParts.length > 0) {
+                    publicationName = pathParts[pathParts.length - 1] || '';
+                }
+
+                if (publicationNameFromSelectedMd) {
+                    publicationName = publicationNameFromSelectedMd;
+                }
+
+                if (publicationName === 'templates' || publicationName === 'documents') {
+                    Logger.warn('⚠️ Ignoring non-publication folder token for metadata load:', publicationName, {
+                        selectedMdFile,
+                        templateFolderPath
+                    });
+                    publicationName = '';
+                }
+
+                if (!publicationName) {
+                    console.warn('⚠️ Unable to resolve publication name for metadata load', {
+                        selectedMdFile,
+                        templateFolderPath
+                    });
+                    return;
+                }
+
                 Logger.debug('📄 Loading publication metadata for:', publicationName);
-                await loadPublicationMetadata(publicationName);
+                const loadOk = await loadPublicationMetadata(publicationName);
                 Logger.debug('✅ Publication metadata loaded and available for template expressions');
             } else {
                 console.warn('⚠️ Cannot load publication metadata - missing templateFolderPath or loadPublicationMetadata function');
@@ -7127,8 +7127,6 @@
             }
 
             console.log(`📄 Adding preview/download support for format: ${format}, file: ${fileName}`);
-            console.log(`🔍 Debug - outputFile: "${outputFile}"`);
-            console.log(`🔍 Debug - filePath: "${filePath}"`);
 
             // Store file information for Preview/Download buttons (both modes, template-specific calls)
             if (skipTableCreation && selectedPublication.name) {
@@ -7946,11 +7944,6 @@
             const authorId = getAuthorID();
             let htmlFilePath = filePath;
 
-            console.log('🔍 HTML ZIP Debug - filePath:', filePath);
-            console.log('🔍 HTML ZIP Debug - fileName:', fileName);
-            console.log('🔍 HTML ZIP Debug - currentMode:', currentMode);
-            console.log('🔍 HTML ZIP Debug - authorId:', authorId);
-
             if (currentMode === 'author' && authorId) {
                 // If filePath is already relative (doesn't start with '/'), use it directly
                 // Otherwise convert from full path to relative path
@@ -7963,8 +7956,6 @@
                 }
             }
 
-            console.log('🔍 HTML ZIP Debug - htmlFilePath:', htmlFilePath);
-
             // Call the createHtmlZipPackage function 
             const formData = new FormData();
             formData.append('action', 'createHtmlZipPackage');
@@ -7973,22 +7964,12 @@
             formData.append('output_name', fileName.replace('.html', ''));
             formData.append('author_mode', currentMode === 'author' ? 'true' : 'false'); // Add author mode flag
 
-            console.log('🔍 HTML ZIP Debug - POST parameters:', {
-                action: 'createHtmlZipPackage',
-                assn_ID: authorId || '',
-                htmlFilePath: htmlFilePath,
-                output_name: fileName.replace('.html', ''),
-                author_mode: currentMode === 'author' ? 'true' : 'false'
-            });
-
             const response = await fetch('/docs_factory/utilities/file_functions.php', {
                 method: 'POST',
                 body: formData
             });
 
             const result = await response.json();
-
-            console.log('🔍 HTML ZIP Debug - backend response:', result);
 
             if (result.success && result.zipFilePath) {
                 // Wait for ZIP file to be fully created before downloading
@@ -8011,9 +7992,6 @@
                     zipUrl = window.location.origin + '/docs_factory/userfiles/' + (authorId || '') + '/documents' + result.zipFilePath;
                 }
                 const zipFilename = result.zipFilePath.split('/').pop(); // Extract filename from path
-
-                console.log(`🔍 HTML ZIP Debug - zipUrl: ${zipUrl}`);
-                console.log(`🔍 HTML ZIP Debug - zipFilename: ${zipFilename}`);
 
                 // Create download link
                 const link = document.createElement('a');
@@ -8754,29 +8732,22 @@
      * Get the last selected template from Test Publish
      */
     function getLastSelectedTemplateFromTestPublish() {
-        console.log('🔍 Debug: Getting last selected template from Test Publish...');
-
         // Get the current publication selection from Test Publish
         const lastSelection = getLastPublicationSelection();
-        console.log('🔍 Debug: lastSelection from getLastPublicationSelection():', lastSelection);
 
         if (lastSelection && lastSelection.publicationName && lastSelection.selectedMdFile) {
-            const template = {
+            return {
                 name: lastSelection.publicationName,
                 markdownFile: lastSelection.selectedMdFile,
                 format: lastSelection.formatKey || 'html'
             };
-            console.log('🔍 Debug: Found template from lastSelection:', template);
-            return template;
         }
 
         // Fallback: try to get from stored package info
         if (window.lastSelectedPublication) {
-            console.log('🔍 Debug: Found template from window.lastSelectedPublication:', window.lastSelectedPublication);
             return window.lastSelectedPublication;
         }
 
-        console.log('🔍 Debug: No template found - returning null');
         return null;
     }
 
@@ -8870,7 +8841,6 @@
             const validateButton = document.getElementById('validateTemplateButton');
             if (validateButton) {
                 validateButton.style.cursor = 'pointer !important';
-                console.log('🔍 Debug: Set cursor on validate button, current style:', validateButton.style.cursor);
             }
 
             // Apply pointer cursor to all package action buttons
@@ -8883,7 +8853,6 @@
                     button.style.cursor = button.disabled ? 'not-allowed !important' : 'pointer !important';
                     button.style.setProperty('cursor', button.disabled ? 'not-allowed' : 'pointer', 'important');
                 }
-                console.log(`🔍 Debug: Button ${index} (${button.id}) cursor:`, button.style.cursor);
             });
         }, 100);
     } // Function to autofill Publication Properties form with user registration data
@@ -9835,8 +9804,6 @@
             yamlData.sectionator.section_hdg_size = _sectionHdgSize;
             yamlData.sectionator.section_hdg_style = _sectionHdgStyle;
 
-            console.log('🔍 DEBUG: Saving author_byline =', yamlData.author_byline);
-
             // Convert to YAML string
             const yamlString = "---\n" + jsyaml.dump(yamlData, {
                 indent: 2,
@@ -9845,8 +9812,6 @@
                 skipInvalid: true,
                 noRefs: true
             }) + "\n---";
-
-            console.log('🔍 DEBUG: YAML includes author_byline:', yamlString.includes('author_byline'));
 
             // Save directly using saveYamlString action
             const yamlPathToSave = lastSelection.selectedMdFile ?
@@ -20049,7 +20014,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                     window.HOA_THEME_COLORS?.darkest || '#183F71');
 
                 console.log(`🔍 Author mode - running template validation (BYPASSING CACHE for Test Publish)...`, selectedMdFile);
-                console.log(`🔍 DEBUG: About to call validateSelectedTemplate() with FORCE_BYPASS_CACHE:`, {
+                console.log(`🔍 About to call validateSelectedTemplate() with FORCE_BYPASS_CACHE:`, {
                     publicationName: templateName,
                     selectedMdFile: selectedMdFile,
                     formatKey: selectedFormat,
@@ -20071,10 +20036,10 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                     // ========================================================================
                     // 🎯 VALIDATION MARKING - Mark template as FAILED (same as Test & Debug)
                     // ========================================================================
-                    console.log('🔍 DEBUG: About to mark template as failed. invalidateTemplate exists?', typeof invalidateTemplate);
+                    console.log('🔍 About to mark template as failed. invalidateTemplate exists?', typeof invalidateTemplate);
                     try {
                         if (typeof invalidateTemplate === 'function') {
-                            console.log('🔍 DEBUG: Calling invalidateTemplate for:', selectedMdFile);
+                            console.log('🔍 Calling invalidateTemplate for:', selectedMdFile);
                             await invalidateTemplate(selectedMdFile);
                             const errorCount = validationResult.errors?.length || validationResult.totalErrors || '?';
                             console.log(`❌ Test Publish: Invalidated ${selectedMdFile} due to ${errorCount} error(s)`);
@@ -20413,8 +20378,6 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
             // Use relativePath for downloads (file_functions.php backend), filePath for previews (HTTP URLs)
             const downloadPath = fileInfo.relativePath || fileInfo.filePath;
-            console.log(`🔍 Download Debug - format: ${format}, downloadPath: ${downloadPath}, fileName: ${fileInfo.fileName}`);
-            console.log(`🔍 Download Debug - using relativePath: ${!!fileInfo.relativePath}, path: "${downloadPath}"`);
 
             // Call appropriate download function based on format
             switch (format.toLowerCase()) {
@@ -20693,7 +20656,6 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             if (fileInfo) {
                 // Use the proper download system with relativePath for backend operations
                 const downloadPath = fileInfo.relativePath || fileInfo.filePath;
-                console.log(`🔍 Download Debug - using relativePath: ${!!fileInfo.relativePath}, path: "${downloadPath}"`);
 
                 // Show downloading status with processing animation
                 const processingGif = '<?php echo $url_path_kit_images ?>processing.gif';

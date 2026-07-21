@@ -3,7 +3,7 @@ title: 'Redwood Acres Directors Handbook'
 subtitle: An orientation and guide for operating Redwood Acres
 author: George Markle
 author_id: '1'
-date: Rev. May 1, 2026
+date: Rev. July 20, 2026
 titlepage: false
 titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
@@ -124,9 +124,9 @@ cover:
   export_quality: 0.9
   author_omit_byline_permission: true
   photo_path: templates/Directors_Handbook/images-md/meadow.jpg
-  photo_href: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
+  photo_href: https://proaccess:8890/docs_factory/utilities/file_functions.php?action=getFile&assn_ID=1&path=templates/Directors_Handbook/images-md/meadow.jpg
   photo_id: photo-1
-  photo_local_path: docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
+  photo_local_path: templates/Directors_Handbook/images-md/meadow.jpg
   byline: George Markle, Author, HOA Directors Survival Kit
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.png
   output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
@@ -265,7 +265,7 @@ The moment you take your seat, you inherit the duties set out in California stat
 
 If a rule or a provision of our Bylaws or CC&Rs is genuinely unfair, contrary to members' interests, and not required by our lenders, the city, or the law, we can change it. Both documents include amendment procedures. What we cannot do is simply ignore a rule, or enforce it inconsistently, arbitrarily, or selectively.
 
-Directors of Redwood Acres owe our members a fiduciary duty, meaning they must act in good faith, in a manner they believe to be in the best interests of the association, and place the association's interests and those of its members above their own personal interests. Under California Corporations Code section 7231, a director who performs these duties with the care an ordinarily prudent person would use, and who reasonably relies on competent officers, committees, and professional advisors, is generally protected from personal liability.
+Directors of Redwood Acres owe our members a fiduciary duty, meaning they must act in good faith, in a manner they believe to be in the best interests of the association, and place the association's interests and those of its members above their own personal interests. Under California Corporations Code section 7231, a director who performs these duties with the care an ordinarily prudent person in a like position would use under similar circumstances, including reasonable inquiry, and who relies in good faith on information, opinions, reports, or statements prepared by competent officers, employees, board committees, or professional advisors, is generally protected from personal liability.
 
 In practice, the duty of loyalty means promptly disclosing any material conflict of interest and stepping aside from deliberation and voting whenever a director's impartiality could reasonably be questioned. Any transaction involving a director or a related party (for example, hiring a company owned by a director's spouse) should be reviewed under a documented conflict-of-interest procedure and approved only when the terms are fair to the association and consistent with our governing documents and applicable law.
 
@@ -275,7 +275,7 @@ With our board of 7 directors sharing these responsibilities, keeping clear writ
 
 ### You are obligated to study and investigate: Due diligence
 
-A fiduciary also owes a duty of *due diligence*. That means we cannot run the Association's business as casually as we might run our own. We exercise the care a reasonable person would when protecting someone else's interests, and we apply the generally accepted standards and practices of prudent business management.
+A fiduciary also owes a duty of *due diligence*. That means we cannot run the Association's business as casually as we might run our own personal affairs. We exercise the care a reasonable person would when protecting someone else's interests, and we apply the generally accepted standards and practices of prudent business management.
 
 Directors should make decisions only after reasonable inquiry and review of relevant facts, alternatives, and risks. This reflects the statutory duty of care: under Corporations Code section 7231, a director must act in good faith, in a manner the director believes to be in the best interests of the corporation, and with the care an ordinarily prudent person would use under similar circumstances.
 
@@ -430,6 +430,8 @@ A few practical reminders help us apply this correctly:
 
 When in doubt about whether a particular topic qualifies for executive session, we should consult our legal counsel before closing the meeting.
 
+### Minutes are required
+
 California Civil Code §4950 requires that the minutes, a draft of the minutes, or a summary of the minutes of any board meeting—other than an executive session—be made available to members within 30 days after the meeting. Ours can satisfy this by distributing those minutes or by making them available at a designated location and, if we so choose, posting them on our website, then noting that availability in a subsequent notice or newsletter.
 
 Separately, the annual policy statement under Civil Code §5310 must tell members how they may obtain minutes of open board meetings. Members also have the broader right to inspect and copy association records, including board meeting minutes, under the record inspection rules in Civil Code §5200 and following.
@@ -444,7 +446,7 @@ Mutual support is what keeps a volunteer Board functional over years rather than
 
 Commendations cost nothing and extend volunteer service measurably. *Find every opportunity to congratulate and thank.*
 
-### Electing officers
+## Electing officers
 
 Officers are normally elected just after Board election results are in. When the Board has changed significantly, though, consider reopening every officer seat and reassigning roles to the best-qualified directors regardless of who held which title last term.
 
@@ -1816,40 +1818,28 @@ The President or a director with diplomatic skills usually handles these convers
 
 IDR is a structured but informal process for members and the Association to resolve disagreements before they escalate further. Either side may request IDR.
 
-Internal Dispute Resolution (IDR) for Redwood Acres is governed by California Civil Code §§5900–5920. The statute requires Redwood Acres to provide a *fair, reasonable, and expeditious* procedure for resolving disputes between the association and a member, and to make that procedure available to a member at no cost. In practice this process is commonly called "meet and confer."
+Internal Dispute Resolution (IDR) for Redwood Acres is governed by California Civil Code §§5900–5920. The statute requires that we provide a *fair, reasonable, and expeditious* procedure for resolving disputes between our association and a member, and that we make that procedure available to a member at no cost. In practice this process is commonly called "meet and confer."
 
-IDR applies to disputes between the association and a member involving their rights, duties, or liabilities under the Davis-Stirling Act, under the Nonprofit Mutual Benefit Corporation Law, or under our governing documents (§5900).
+IDR applies to a dispute between our association and a member involving their rights, duties, or liabilities under the Davis-Stirling Act, under the Nonprofit Mutual Benefit Corporation Law, or under our governing documents (§5900).
 
-*Required elements (§§5905, 5910).* Redwood Acres must adopt an IDR procedure that, at minimum:
+*Required elements (§§5905, 5910).* We must adopt an IDR procedure that, at minimum:
 
-- Allows either the association or a member to invoke the process;
-- Provides that either party may request a meeting, and requires the parties to meet and confer in good faith;
+- May be invoked by either our association or a member;
+- Provides that either party may request a meeting and requires the parties to meet and confer in good faith if the other party agrees to participate;
 - Provides that a member may not be charged a fee to participate;
-- Reduces any resolution to a written agreement, which — if signed by both parties and if consistent with the law and our governing documents — is enforceable.
+- Provides that a resolution reached is memorialized in writing and, if signed by both parties and consistent with the law and our governing documents, is enforceable.
 
-*Default procedure (§5915).* If Redwood Acres has not adopted its own fair, reasonable, and expeditious procedure, the statutory default in §5915 applies. Under the default:
+*Default procedure (§5915).* If we have not adopted our own fair, reasonable, and expeditious procedure, the statutory default in §5915 applies. Under the default:
 
 - Either party may request the other to meet and confer to resolve the dispute; a request by a member must be in writing;
-- A request by the association must be delivered by individual delivery to the member;
-- The member may refuse a request to meet and confer, but the association may not refuse a member's request;
-- The board must designate a director to meet and confer on the association's behalf;
-- A resolution, if reached, that is agreed to by the parties is binding and judicially enforceable only if the agreement is in writing and signed by the parties, and the representative signing for the association is authorized to bind the board.
+- A request by our association must be delivered by individual delivery to the member (see §4040);
+- The member may refuse a request to meet and confer, but our association may not refuse a member's request;
+- The board must designate a director to meet and confer on our association's behalf;
+- A resolution reached and agreed to by the parties is binding and judicially enforceable only if the agreement is in writing and signed by the parties, and the person signing for our association is authorized to bind the board.
 
-*Annual disclosure (§5310).* Redwood Acres's annual policy statement must summarize the IDR procedure available to members under this article.
+*Annual disclosure (§5310).* Our annual policy statement must summarize the IDR procedure available to members under this article.
 
-*Relationship to other proceedings.* IDR does not replace the disciplinary-hearing process under §5855 that Redwood Acres must follow before imposing a fine or other discipline for a rule violation, though the parties may use IDR to try to resolve the underlying dispute. IDR is also distinct from the pre-litigation Alternative Dispute Resolution (ADR) required by §§5925–5965 as a prerequisite to filing certain civil actions.
-
-*Member's right
-
-A workable IDR process generally includes:
-
-- A written request from the member, briefly describing the dispute and the desired outcome.
-- Designation of one or two Board representatives to meet with the member.
-- A meeting (in person, by phone, or by video) within a reasonable timeframe.
-- A good-faith discussion focused on resolution, not blame.
-- A written record of any agreement reached, signed by both sides.
-
-IDR is not a hearing. It is a conversation with the goal of finding a workable resolution. Its informality is a feature, not a defect.
+*Relationship to other proceedings.* IDR does not replace the disciplinary process under §5855 that we must follow before imposing a fine or other discipline for a rule violation, though the parties may use IDR to try to resolve the underlying dispute. IDR is also distinct from the pre-litigation Alternative Dispute Resolution (ADR) required by §§5925–5965 as a prerequisite to filing certain civil actions, and from the separate ADR summary that §5965 requires in our annual policy statement.
 
 ## Alternative Dispute Resolution (ADR)
 
@@ -1869,35 +1859,6 @@ Alternative Dispute Resolution (ADR) for Redwood Acres is governed by California
 *Form and cost of ADR (§5940).* The parties agree on the form of ADR and select the neutral. ADR is nonbinding unless the parties expressly agree in writing to binding arbitration. Unless the parties agree otherwise, they share the costs of ADR equally.
 
 *Effect of filing (§5950 and §5960).* When filing an enforcement action governed by these sections, the party must file with the complaint a *
-
-## When ADR is required before suit
-
-Many jurisdictions require the parties to attempt ADR before filing certain types of HOA lawsuits. The categories typically covered include enforcement of governing documents, election challenges, and disputes over the meaning of the CC&Rs.
-
-Internal Dispute Resolution (IDR) for Redwood Acres is governed by California Civil Code §§5900–5920. The statute requires Redwood Acres to provide a *fair, reasonable, and expeditious* procedure for resolving disputes between the association and a member, and to make that procedure available to a member at no cost. In practice this process is commonly called "meet and confer."
-
-IDR applies to disputes between the association and a member involving their rights, duties, or liabilities under the Davis-Stirling Act, under the Nonprofit Mutual Benefit Corporation Law, or under our governing documents (§5900).
-
-*Required elements (§§5905, 5910).* Redwood Acres must adopt an IDR procedure that, at minimum:
-
-- Allows either the association or a member to invoke the process;
-- Provides that either party may request a meeting, and requires the parties to meet and confer in good faith;
-- Provides that a member may not be charged a fee to participate;
-- Reduces any resolution to a written agreement, which — if signed by both parties and if consistent with the law and our governing documents — is enforceable.
-
-*Default procedure (§5915).* If Redwood Acres has not adopted its own fair, reasonable, and expeditious procedure, the statutory default in §5915 applies. Under the default:
-
-- Either party may request the other to meet and confer to resolve the dispute; a request by a member must be in writing;
-- A request by the association must be delivered by individual delivery to the member;
-- The member may refuse a request to meet and confer, but the association may not refuse a member's request;
-- The board must designate a director to meet and confer on the association's behalf;
-- A resolution, if reached, that is agreed to by the parties is binding and judicially enforceable only if the agreement is in writing and signed by the parties, and the representative signing for the association is authorized to bind the board.
-
-*Annual disclosure (§5310).* Redwood Acres's annual policy statement must summarize the IDR procedure available to members under this article.
-
-*Relationship to other proceedings.* IDR does not replace the disciplinary-hearing process under §5855 that Redwood Acres must follow before imposing a fine or other discipline for a rule violation, though the parties may use IDR to try to resolve the underlying dispute. IDR is also distinct from the pre-litigation Alternative Dispute Resolution (ADR) required by §§5925–5965 as a prerequisite to filing certain civil actions.
-
-*Member's right
 
 Check with counsel before initiating or responding to litigation; failure to satisfy a pre-suit ADR requirement can result in dismissal or recovery of the other side's legal fees.
 
@@ -3138,7 +3099,7 @@ Below is a form that has been used successfully by other homeowners associations
 
 ---
 
-### Prospective Association Management Rating Survey{.unlisted}
+### Prospective Association Management Rating Survey
 
 **Redwood Acres Homeowners Association**
 
@@ -3180,7 +3141,7 @@ Survey taken by: ![](images-md/line_1px.png){width=400px height=1px style="verti
 
 ---
 
-### Specific Questions{.unlisted}
+### Specific Questions
 
 In your opinion, is your dues schedule adequate to cover your...
 
@@ -3214,7 +3175,7 @@ Full service &nbsp; &nbsp;
 Interviewer's overall impressions of responder and response:  
 <br><br>
 
-### Other notes:{.unlisted} 
+### Other notes:
 
 <br><br>
 

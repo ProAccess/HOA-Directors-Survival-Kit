@@ -63,7 +63,6 @@ require_once __DIR__ . '/../src/LegalPackageResolver.php';
 use HOAKit\LegalPackageResolver;
 use HOAKit\Jurisdictions;
 use HOAKit\JurisdictionSync;
-use HOAKit\AI\AnthropicClient;
 use HOAKit\OccurrenceCache;
 use HOAKit\TemplateExpressionHandler;
 
@@ -2825,13 +2824,7 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
 
     if (!empty($anthropic_api_key) && !empty($modelForLegal)) {
         try {
-            $client = new AnthropicClient(
-                (string)$anthropic_api_key,
-                (string)$modelForLegal,
-                (string)$anthropic_api_base,
-                (int)$anthropic_timeout_secs,
-                (string)$ai_model_strategy
-            );
+            $client = makeConfiguredAiClient((string)$modelForLegal);
 
             $preparedSources = [];
             foreach ($sourcesConsulted as $source) {
@@ -4108,22 +4101,10 @@ switch ($action) {
                 $modelForLegal = (string)$ai_model;
             }
 
-            $defaultClient = new AnthropicClient(
-                (string)$anthropic_api_key,
-                (string)$ai_model,
-                (string)$anthropic_api_base,
-                (int)$anthropic_timeout_secs,
-                (string)$ai_model_strategy
-            );
+            $defaultClient = makeConfiguredAiClient((string)$ai_model);
             $effectiveDefaultModel = $defaultClient->resolveEffectiveModel();
 
-            $legalClient = new AnthropicClient(
-                (string)$anthropic_api_key,
-                (string)$modelForLegal,
-                (string)$anthropic_api_base,
-                (int)$anthropic_timeout_secs,
-                (string)$ai_model_strategy
-            );
+            $legalClient = makeConfiguredAiClient((string)$modelForLegal);
             $effectiveLegalModel = $legalClient->resolveEffectiveModel();
 
             jsonExit([
@@ -4147,13 +4128,7 @@ switch ($action) {
             global $anthropic_api_key, $ai_model, $anthropic_api_base, $anthropic_timeout_secs,
                 $ai_provider, $ai_prompt_version, $ai_model_strategy;
 
-            $client = new AnthropicClient(
-                (string)$anthropic_api_key,
-                (string)$ai_model,
-                (string)$anthropic_api_base,
-                (int)$anthropic_timeout_secs,
-                (string)$ai_model_strategy
-            );
+            $client = makeConfiguredAiClient((string)$ai_model);
 
             $result = $client->testConnection();
             $result['configured_model'] = (string)$ai_model;

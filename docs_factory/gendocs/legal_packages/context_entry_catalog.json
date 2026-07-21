@@ -1,225 +1,209 @@
 {
-  "schema_version": "1.0",
-  "description": "Canonical Context Entry guidance catalog used by queue generation, AI recommendation context, and review UI parameter display. allow_conditionals, conditional_max_per_entry, and require_branch_self_check are internal AI safety guardrails only — they are not exposed for editing in the review UI, and the AI should otherwise use conditionals whenever they improve accuracy.",
-  "defaults": {
-    "entry_purpose": "Provide jurisdiction-grounded HOA governance guidance that is publication-ready for volunteer directors.",
-    "placement_mode": "flexible",
-    "must_include": [
-      "jurisdiction-appropriate authority framing",
-      "plain-English governance guidance"
-    ],
-    "must_avoid": [
-      "legal advice phrasing",
-      "fabricated citations",
-      "dangling conditional clauses"
-    ],
-    "allow_conditionals": true,
-    "conditional_max_per_entry": 3,
-    "require_branch_self_check": true,
-    "variable_focus": [
-    ]
-  },
-  "category_defaults": {
-    "assessments": {
-      "entry_purpose": "Explain assessment authority, limits, and board/member approval boundaries.",
-      "variable_focus": [
-        "budget_annual",
-        "dues_monthly",
-        "num_homes",
-        "avg_home_value",
-        "docs_abbrev",
-        "month_fiscal_start"
-      ]
+    "schema_version": "1.0",
+    "description": "Canonical Context Entry guidance catalog used by queue generation, AI recommendation context, and review UI parameter display. allow_conditionals, conditional_max_per_entry, and require_branch_self_check are internal AI safety guardrails only — they are not exposed for editing in the review UI, and the AI should otherwise use conditionals whenever they improve accuracy.",
+    "defaults": {
+        "entry_purpose": "Provide jurisdiction-grounded HOA governance guidance that is publication-ready for volunteer directors.",
+        "placement_mode": "flexible",
+        "must_include": [
+            "jurisdiction-appropriate authority framing",
+            "plain-English governance guidance"
+        ],
+        "must_avoid": [
+            "legal advice phrasing",
+            "fabricated citations",
+            "dangling conditional clauses"
+        ],
+        "allow_conditionals": true,
+        "conditional_max_per_entry": 3,
+        "require_branch_self_check": true,
+        "variable_focus": []
     },
-    "reserve": {
-      "entry_purpose": "Explain reserve study and reserve funding expectations with practical board implications.",
-      "variable_focus": [
-        "docs_abbrev",
-        "yr_built",
-        "budget_annual",
-        "month_fiscal_start",
-        "num_homes",
-        "clubhouses",
-        "clubhouse_ref",
-        "pools",
-        "tennis_courts",
-        "pickleball_court",
-        "hot_tubs",
-        "laundry_rooms",
-        "streets",
-        "driveways",
-        "parking_lots",
-        "elevators",
-        "restricted_commons"
-      ]
+    "category_defaults": {
+        "assessments": {
+            "entry_purpose": "Explain assessment authority, limits, and board/member approval boundaries.",
+            "variable_focus": [
+                "budget_annual",
+                "dues_monthly",
+                "num_homes",
+                "avg_home_value",
+                "docs_abbrev",
+                "month_fiscal_start"
+            ]
+        },
+        "reserve": {
+            "entry_purpose": "Explain reserve study and reserve funding expectations with practical board implications.",
+            "variable_focus": [
+                "docs_abbrev",
+                "yr_built",
+                "budget_annual",
+                "month_fiscal_start",
+                "num_homes",
+                "clubhouses",
+                "clubhouse_ref",
+                "pools",
+                "tennis_courts",
+                "pickleball_court",
+                "hot_tubs",
+                "laundry_rooms",
+                "streets",
+                "driveways",
+                "parking_lots",
+                "elevators",
+                "restricted_commons"
+            ]
+        },
+        "election": {
+            "entry_purpose": "Explain election procedure, eligibility, notice, and ballot integrity expectations.",
+            "variable_focus": [
+                "month_annual_meeting",
+                "docs_abbrev",
+                "num_directors",
+                "num_homes"
+            ]
+        },
+        "open_meeting": {
+            "entry_purpose": "Explain board meeting notice, agenda, and open meeting transparency obligations.",
+            "variable_focus": [
+                "docs_abbrev",
+                "num_directors"
+            ]
+        },
+        "arc": {
+            "entry_purpose": "Explain architectural review standards, timelines, and due process expectations.",
+            "variable_focus": [
+                "docs_abbrev",
+                "assn_type",
+                "dwelling_type",
+                "num_homes",
+                "arc_name",
+                "arc_abbrev",
+                "arc_article",
+                "docs_abbrev"
+            ]
+        },
+        "enforcement": {
+            "entry_purpose": "Explain compliance, notice, hearing, and remedy workflows with procedural fairness.",
+            "variable_focus": [
+                "docs_abbrev",
+                "assn_type",
+                "num_homes"
+            ]
+        },
+        "disclosure": {
+            "entry_purpose": "Explain recurring disclosure obligations and delivery expectations.",
+            "variable_focus": [
+                "assn_type",
+                "state_abbr",
+                "num_homes",
+                "month_fiscal_start"
+            ]
+        },
+        "corp_structure": {
+            "entry_purpose": "Clarify corporate form and governance consequences for directors and members.",
+            "variable_focus": [
+                "docs_abbrev",
+                "assn_type",
+                "incorporated",
+                "num_directors"
+            ]
+        },
+        "fiduciary": {
+            "entry_purpose": "Explain board fiduciary duties, standard of care, and conflict safeguards.",
+            "variable_focus": [
+                "assn_type",
+                "incorporated",
+                "num_directors"
+            ]
+        },
+        "rules": {
+            "entry_purpose": "Explain rule-adoption authority, notice, and enforceability constraints.",
+            "variable_focus": [
+                "docs_abbrev",
+                "assn_type",
+                "incorporated",
+                "num_homes"
+            ]
+        }
     },
-    "election": {
-      "entry_purpose": "Explain election procedure, eligibility, notice, and ballot integrity expectations.",
-      "variable_focus": [
-        "month_annual_meeting",
-        "docs_abbrev",
-        "num_directors",
-        "num_homes"
-      ]
-    },
-    "open_meeting": {
-      "entry_purpose": "Explain board meeting notice, agenda, and open meeting transparency obligations.",
-      "variable_focus": [
-        "docs_abbrev",
-        "num_directors"
-      ]
-    },
-    "arc": {
-      "entry_purpose": "Explain architectural review standards, timelines, and due process expectations.",
-      "variable_focus": [
-        "docs_abbrev",
-        "assn_type",
-        "dwelling_type",
-        "num_homes",
-        "arc_name",
-        "arc_abbrev",
-        "arc_article",
-        "docs_abbrev"
-      ]
-    },
-    "enforcement": {
-      "entry_purpose": "Explain compliance, notice, hearing, and remedy workflows with procedural fairness.",
-      "variable_focus": [
-        "docs_abbrev",
-        "assn_type",
-        "num_homes"
-      ]
-    },
-    "disclosure": {
-      "entry_purpose": "Explain recurring disclosure obligations and delivery expectations.",
-      "variable_focus": [
-        "assn_type",
-        "state_abbr",
-        "num_homes",
-        "month_fiscal_start"
-      ]
-    },
-    "corp_structure": {
-      "entry_purpose": "Clarify corporate form and governance consequences for directors and members.",
-      "variable_focus": [
-        "docs_abbrev",
-        "assn_type",
-        "incorporated",
-        "num_directors"
-      ]
-    },
-    "fiduciary": {
-      "entry_purpose": "Explain board fiduciary duties, standard of care, and conflict safeguards.",
-      "variable_focus": [
-        "assn_type",
-        "incorporated",
-        "num_directors"
-      ]
-    },
-    "rules": {
-      "entry_purpose": "Explain rule-adoption authority, notice, and enforceability constraints.",
-      "variable_focus": [
-        "docs_abbrev",
-        "assn_type",
-        "incorporated",
-        "num_homes"
-      ]
+    "topic_overrides": {
+        "arc/appeal_rights": [],
+        "arc/approval_authority": {
+            "must_avoid": [
+                "timing and time limits for decision"
+            ]
+        },
+        "arc/decision_timeline": {
+            "must_include": [
+                "legal requirements",
+                "process",
+                "timing"
+            ],
+            "must_avoid": [
+                "source of authority, which is discussed elsewhere"
+            ]
+        },
+        "assessments/general_andnotices": [],
+        "assessments/regular_assessment_procedures": {
+            "must_include": [
+                "any regular dues increase limits, considering both statutes and governing documents"
+            ],
+            "must_avoid": [
+                "material unrelated to regular assessments"
+            ]
+        },
+        "assessments/special_assessment_procedures": {
+            "must_include": [
+                "any special assessment limits, considering both statutes and governing documents"
+            ],
+            "must_avoid": [
+                "material unrelated to special assessments"
+            ]
+        },
+        "assessments/general_and_notices": {
+            "must_include": [
+                "purpose and required notice"
+            ],
+            "must_avoid": [
+                "Discussion of limits, which are covered elsewhere."
+            ]
+        },
+        "corp_structure/entity_type": [],
+        "corp_structure/governing_hierarchy": [],
+        "corp_structure/quasi_government": [],
+        "corp_structure/transparency": [],
+        "disclosure/annual_disclosure": [],
+        "disclosure/assessment_disclosure": [],
+        "disclosure/resale_disclosure": [],
+        "election/ballot_requirements": [],
+        "election/candidate_eligibility": [],
+        "election/inspector": [],
+        "election/quorum": [],
+        "election/timeline": [],
+        "enforcement/adrs": [],
+        "enforcement/due_process": [],
+        "enforcement/fine_schedule": [],
+        "enforcement/idrs": [],
+        "fiduciary/business_judgment": [],
+        "fiduciary/due_diligence": [],
+        "fiduciary/duty_of_loyalty": {
+            "must_include": [
+                "material relative to duty of loyalty"
+            ],
+            "must_avoid": [
+                "material common to other fiduciary duties because those are covered elsewhere"
+            ]
+        },
+        "fiduciary/liability_exposure": [],
+        "fiduciary/standard_of_care": [],
+        "open_meeting/executive_session": [],
+        "open_meeting/member_participation": [],
+        "open_meeting/minutes_requirement": [],
+        "open_meeting/notice_requirement": [],
+        "open_meeting/overview": [],
+        "reserve/disclosure": [],
+        "reserve/funding_standard": [],
+        "reserve/study_requirement": [],
+        "rules/amendment_procedures": [],
+        "rules/enforcement_consistency": []
     }
-  },
-  "topic_overrides": {
-    "arc/appeal_rights": [
-    ],
-    "arc/approval_authority": [
-    ],
-    "arc/decision_timeline": [
-    ],
-    "assessments/general_andnotices": [
-    ],
-    "assessments/regular_assessment_procedures": {
-      "must_include": [
-        "any regular dues increase limits, considering both statutes and governing documents"
-      ],
-      "must_avoid": [
-        "material unrelated to regular assessments"
-      ]
-    },
-    "assessments/special_assessment_procedures": {
-      "must_include": [
-        "any special assessment limits, considering both statutes and governing documents"
-      ],
-      "must_avoid": [
-        "material unrelated to special assessments"
-      ]
-    },
-    "assessments/general_and_notices": {
-      "must_include": [
-        "purpose and required notice"
-      ],
-      "must_avoid": [
-        "Discussion of limits, which are covered elsewhere."
-      ]
-    },
-    "corp_structure/entity_type": [
-    ],
-    "corp_structure/governing_hierarchy": [
-    ],
-    "corp_structure/quasi_government": [
-    ],
-    "corp_structure/transparency": [
-    ],
-    "disclosure/annual_disclosure": [
-    ],
-    "disclosure/assessment_disclosure": [
-    ],
-    "disclosure/resale_disclosure": [
-    ],
-    "election/ballot_requirements": [
-    ],
-    "election/candidate_eligibility": [
-    ],
-    "election/inspector": [
-    ],
-    "election/quorum": [
-    ],
-    "election/timeline": [
-    ],
-    "enforcement/adrs": [
-    ],
-    "enforcement/due_process": [
-    ],
-    "enforcement/fine_schedule": [
-    ],
-    "enforcement/idrs": [
-    ],
-    "fiduciary/business_judgment": [
-    ],
-    "fiduciary/due_diligence": [
-    ],
-    "fiduciary/duty_of_loyalty": [
-    ],
-    "fiduciary/liability_exposure": [
-    ],
-    "fiduciary/standard_of_care": [
-    ],
-    "open_meeting/executive_session": [
-    ],
-    "open_meeting/member_participation": [
-    ],
-    "open_meeting/minutes_requirement": [
-    ],
-    "open_meeting/notice_requirement": [
-    ],
-    "open_meeting/overview": [
-    ],
-    "reserve/disclosure": [
-    ],
-    "reserve/funding_standard": [
-    ],
-    "reserve/study_requirement": [
-    ],
-    "rules/amendment_procedures": [
-    ],
-    "rules/enforcement_consistency": [
-    ]
-  }
 }

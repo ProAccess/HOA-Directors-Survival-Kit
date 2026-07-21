@@ -15526,17 +15526,13 @@ You can test various expressions:
                         text: selection
                     };
                     
-                    console.log("🎯 SNIPPET MODE: Testing selected text:", {
-                        lines: `${from.line + 1}-${to.line + 1}`,
-                        chars: selection.length,
-                        preview: selection.substring(0, 100) + (selection.length > 100 ? '...' : '')
-                    });
+                    Logger.debug(`SNIPPET MODE: Testing selected text (${selection.length} chars)`);
                 } else {
                     // FULL DOCUMENT MODE: Testing entire document
                     documentContent = theEditor.getMarkdown();
                     // Clear any previous selection tracking when in full document mode
                     delete window._testDebugSelection;
-                    console.log("📄 FULL DOCUMENT MODE: Processing complete document, length:", documentContent.length);
+                    Logger.debug(`FULL DOCUMENT MODE: Processing complete document, length: ${documentContent.length}`);
                 }
 
                 // Create the non-modal results panel immediately (no popup) - now with mode info
@@ -15558,23 +15554,10 @@ You can test various expressions:
 
                 await waitForPanelVisible(resultsPanel);
 
-                console.log("Document content being processed:", documentContent.substring(0, 200) + "...");
+                Logger.debug("Document content being processed for Test & Debug");
 
                 // Process JavaScript expressions in the template
                 const processedContent = await processTemplateExpressions(documentContent);
-
-                console.log("🔍 IMMEDIATELY after processTemplateExpressions await:");
-                console.log("  - processedContent length:", processedContent?.length || 0);
-                console.log("  - window.templateDebugger exists:", !!window.templateDebugger);
-                console.log("  - window.templateDebugger.errors exists:", !!window.templateDebugger?.errors);
-                console.log("  - window.templateDebugger.errors.length:", window.templateDebugger?.errors?.length || 0);
-                console.log("  - window.templateDebugger.totalErrors:", window.templateDebugger?.totalErrors || 0);
-                if (window.templateDebugger?.errors?.length > 0) {
-                    console.log("  - First 3 errors:", window.templateDebugger.errors.slice(0, 3).map(e => ({
-                        id: e.id,
-                        expr: e.expression?.substring(0, 30)
-                    })));
-                }
 
                 // Update with processing results
                 updateResultsPanel(resultsPanel, 'processing', 'Finalizing results...');
@@ -15609,7 +15592,7 @@ You can test various expressions:
                             // Fall back to expressionErrors when errors is empty
                             let serverErrorsRaw = serverResult.errors || [];
                             if ((!serverErrorsRaw || Object.keys(serverErrorsRaw).length === 0) && Array.isArray(serverResult.expressionErrors)) {
-                                console.log("⚠️ SERVER errors empty; using expressionErrors fallback", serverResult.expressionErrors);
+                                Logger.debug("SERVER errors empty; using expressionErrors fallback");
                                 serverErrorsRaw = serverResult.expressionErrors;
                             }
                             const normalizedMain = pathForValidation;
@@ -15631,7 +15614,7 @@ You can test various expressions:
                                                 source: 'server'
                                             });
                                         });
-                                    }
+                                                Logger.debug("SERVER errors still empty; using filesWithErrors fallback");
                                 });
                                 if (collected.length > 0) {
                                     console.log("⚠️ SERVER errors still empty; using filesWithErrors fallback", collected);
@@ -15678,8 +15661,6 @@ You can test various expressions:
                             }
 
                             // DEBUG: log full server result to diagnose missing errors/positions
-                            console.log("📦 SERVER RESULT RAW:", serverResult);
-
                             // Keep only errors with usable positions (navigable)
                             const navigableErrors = errorArray
                                 .filter(err => err && typeof err.startPosition === 'number' && typeof err.endPosition === 'number' && err.endPosition > err.startPosition)
@@ -15699,7 +15680,7 @@ You can test various expressions:
 
                             // Split positioned vs non-positioned server errors
                             const nonNavigableErrors = errorArray.filter(err => !(typeof err?.startPosition === 'number' && typeof err?.endPosition === 'number' && err.endPosition > err.startPosition));
-                            console.log("📥 SERVER VALIDATION SUMMARY:", {
+                            Logger.debug("SERVER VALIDATION SUMMARY", {
                                 rawErrors: errorArray?.length || 0,
                                 navigable: navigableErrors.length,
                                 nonNavigable: nonNavigableErrors.length,
@@ -15710,14 +15691,7 @@ You can test various expressions:
                             window.serverOnlyIssues = errorArray;
 
                             serverErrCount = serverResult.totalErrors || serverResult.errorCount || errorArray.length || 1;
-                            // 🚨 DIAGNOSIS: Server-side validation reports different counts than Publish
-                            // Sample the first 3 errors to diagnose what's being counted:
                             const sampleErrors = errorArray.slice(0, 3);
-                            console.log("📋 SAMPLE ERRORS (first 3 of " + serverErrCount + "):", sampleErrors.map(e => ({
-                                error: (e.error || e.htmlErrorMessage || e.message || 'unknown').substring(0, 80),
-                                expression: (e.expression || e.fullMatch || '').substring(0, 50),
-                                filePath: e.filePath
-                            })));
 
                             const localErrorCountNow = Number(window?.templateDebugger?.totalErrors || 0);
                             if (resultsPanel && localErrorCountNow === 0 && serverErrCount > 0) {
@@ -15785,12 +15759,12 @@ You can test various expressions:
                     isSnippet: snippetMode,
                     snippetInfo: snippetInfo // null if full document mode
                 };
-                console.log("📌 Stored test mode info:", window.currentTestMode);
+                Logger.debug("Stored test mode info");
 
                 // Create and save the template test file
                 await saveTemplateTestFile(assn_ID, processedContent);
 
-                console.log("Template test completed successfully");
+                Logger.debug("Template test completed successfully");
 
                 // 🆕 PHASE 1: Record validation status based on test results
                 if (typeof recordTestDebugValidationStatus === 'function') {
@@ -15904,8 +15878,7 @@ You can test various expressions:
                 // Check template test results from the debugger
                 const errorCollection = window.templateDebugger;
                 const hasErrors = errorCollection && errorCollection.totalErrors > 0;
-
-                console.log("🔍 Test & Debug validation assessment:", {
+                Logger.debug("Test & Debug validation assessment", {
                     currentMode: currentMode,
                     filePath: validationFilePath,
                     totalErrors: errorCollection?.totalErrors || 0,
@@ -15933,7 +15906,7 @@ You can test various expressions:
                 // Refresh template validation indicators if function is available
                 if (typeof refreshTemplateValidationIndicators === 'function') {
                     await refreshTemplateValidationIndicators();
-                    console.log("🔄 Refreshed template validation indicators after Test & Debug");
+                    Logger.debug("Refreshed template validation indicators after Test & Debug");
                 }
 
             } catch (error) {
@@ -17605,13 +17578,11 @@ You can test various expressions:
                 }
 
                 const newCounterText = `${currentUnfixedPosition} of ${totalUnfixed}`;
-                console.log("🔍 DEBUG: Setting counter from:", counterElement.textContent, "to:", newCounterText);
                 counterElement.textContent = newCounterText;
                 counterElement.style.display = 'inline'; // Show counter when sub-expressions are active
                 console.log("📊 Setting counter:", counterElement.textContent);
-                console.log("🔍 DEBUG: Counter visibility:", counterElement.style.display);
             } else {
-                console.log("❌ DEBUG: progressiveCounter element not found!");
+                console.warn("progressiveCounter element not found");
             }
 
             // Update button states
@@ -18158,15 +18129,19 @@ You can test various expressions:
             try {
                 const currentPathFile = localStorage.getItem("currentPathFile") || '';
                 if (currentPathFile && currentPathFile.includes('/')) {
-                    // Extract publication name (e.g., "Directors_Handbook/Handbook.md" → "Directors_Handbook")
-                    const publicationName = currentPathFile.split('/')[0];
+                    // Extract publication name from path and ignore area prefixes
+                    // such as "templates/" or "documents/".
+                    // Example: "templates/Directors_Handbook/Directors Handbook.md"
+                    // -> "Directors_Handbook".
+                    const normalizedPath = String(currentPathFile).replace(/^\/+/, '').trim();
+                    const pathParts = normalizedPath.split('/').filter(Boolean);
+                    const startIndex = (pathParts[0] === 'templates' || pathParts[0] === 'documents') ? 1 : 0;
+                    const publicationName = pathParts[startIndex] || pathParts[0] || '';
                     console.log('📄 Loading publication metadata for template testing:', publicationName);
                     
                     if (typeof loadPublicationMetadata === 'function') {
-                        console.log('🔧 DEBUG: About to await loadPublicationMetadata...');
                         await loadPublicationMetadata(publicationName);
                         console.log('✅ Publication metadata loaded for Test & Debug');
-                        console.log('🔧 DEBUG: loadPublicationMetadata completed successfully');
                     } else {
                         console.warn('⚠️ loadPublicationMetadata function not available');
                         // Initialize with defaults
@@ -18182,7 +18157,6 @@ You can test various expressions:
                 }
             } catch (error) {
                 console.warn('⚠️ Error loading publication metadata for testing:', error);
-                console.log('🔧 DEBUG: Exception caught in metadata loading:', error.message);
                 // Initialize with defaults on error
                 if (typeof initializeDefaultPublicationMetadata === 'function') {
                     initializeDefaultPublicationMetadata();
@@ -18191,7 +18165,6 @@ You can test various expressions:
 
             // 🆕 TWO-LEVEL EVALUATION: Process includes first, then evaluate expressions in the combined content
             // This matches the genDoc2() approach for complete template testing
-            console.log("🔧 DEBUG: Starting two-level template evaluation...");
             console.log("🔧 Starting two-level template evaluation (includes + expressions)...");
 
             let currentTextContent = content;
@@ -18408,17 +18381,6 @@ You can test various expressions:
             // Try to use actual profile data from fields object first, then selectedTemplateProfile, then fallback to sample
             let profileDataSource = null;
 
-            // 🔍 DIAGNOSTIC LOGGING: Check all possible data sources
-            console.log("🔍 PROFILE DATA DIAGNOSTICS:");
-            console.log("  - typeof fields:", typeof fields);
-            console.log("  - fields exists:", !!fields);
-            console.log("  - fields.assn_name:", fields?.assn_name);
-            console.log("  - fields.assn_name.value:", fields?.assn_name?.value);
-            console.log("  - typeof selectedTemplateProfile:", typeof selectedTemplateProfile);
-            console.log("  - selectedTemplateProfile exists:", !!selectedTemplateProfile);
-            console.log("  - selectedTemplateProfile:", selectedTemplateProfile);
-            console.log("  - window.selectedTemplateProfile:", window.selectedTemplateProfile);
-
             if (typeof fields !== 'undefined' && fields && fields.assn_name && fields.assn_name.value) {
                 // Use current fields object (contains actual user data like "Cypress Point Lakes")
                 profileDataSource = fields;
@@ -18426,10 +18388,9 @@ You can test various expressions:
             } else if (selectedTemplateProfile || window.selectedTemplateProfile) {
                 // Use selected profile data (check both local and global scope)
                 profileDataSource = selectedTemplateProfile || window.selectedTemplateProfile;
-                console.log("✅ Using selected profile data for template testing:", profileDataSource);
+                console.log("✅ Using selected profile data for template testing");
             } else {
                 console.log("⚠️ NO PROFILE DATA FOUND - falling back to sample data");
-                console.log("  - This might be due to profile loading timing issues");
             }
 
             if (profileDataSource) {
@@ -18509,17 +18470,12 @@ You can test various expressions:
             }
 
             console.log(`🔧 Building fix queue for combined content (${currentTextContent.length} chars)...`);
-            console.log(`🔧 DEBUG: About to await buildFixQueueFromEvaluation...`);
             const fixQueueResult = await buildFunction(currentTextContent, templateData);
-            console.log(`🔧 DEBUG: buildFixQueueFromEvaluation returned, type: ${typeof fixQueueResult}, isPromise: ${fixQueueResult && typeof fixQueueResult.then === 'function'}`);
 
             // Since we already awaited above, fixQueueResult should be the actual result, not a Promise
             // Handle new format {fixQueue, evaluatedText} or legacy format (just array)
             const fixQueue = Array.isArray(fixQueueResult) ? fixQueueResult : (fixQueueResult.fixQueue || []);
             const evaluatedText = fixQueueResult.evaluatedText || currentTextContent;
-            
-            console.log(`🔧 DEBUG: fixQueue has ${fixQueue.length} errors`);
-            console.log(`🔧 DEBUG: evaluatedText length: ${evaluatedText.length}`);
 
             // After evaluation, recompute counts and gate Phase 2 if blocking errors exist
             const blockingTypes = new Set([
@@ -18578,8 +18534,6 @@ You can test various expressions:
                 window.expressionReplacer.reset();
                 console.log("🔄 ExpressionReplacer reset for new error session");
             }
-
-            console.log(`🔧 DEBUG: About to call processTemplateResults with ${fixQueue.length} errors...`);
             return processTemplateResults(displayQueue, evaluatedText, templateData);
         }
 
@@ -18964,13 +18918,6 @@ You can test various expressions:
             window._processedScrollLockForId = undefined;
             window._processedScrollTop = 0;
 
-            console.log("🧭 Navigation Debug - Before:", {
-                direction: direction,
-                currentIndex: window.templateDebugger.currentIndex,
-                totalErrors: window.templateDebugger.totalErrors,
-                errorCollectionRef: 'window.templateDebugger'
-            });
-
             const result = window.templateDebugger.navigateToError(direction, true);
 
             if (result) {
@@ -18979,10 +18926,6 @@ You can test various expressions:
                     updateLowerPaneTitle(result);
                     return;
                 }
-                console.log("🧭 Navigation Debug - After:", {
-                    newIndex: window.templateDebugger.currentIndex,
-                    errorCollection_currentIndex: window.templateDebugger.currentIndex
-                });
 
                 console.log(`Navigated to error ${result.id}: ${result.expression}`);
                 updateLowerPaneTitle(result);
@@ -20019,17 +19962,7 @@ You can test various expressions:
                             }
                         })()}</strong></div>
                         <div style="font-size: 1em; color: #000; margin-top: 4px; margin-bottom: 16px; line-height: 1.4;">${(() => {
-                            // 🔍 DEBUG: Log right pane error data
-                            console.log("🔍 RIGHT PANE DEBUG - Error ID:", uiCurrentError.id);
-                            console.log("🔍 RIGHT PANE DEBUG - Expression:", uiCurrentError.expression);
-                            console.log("🔍 RIGHT PANE DEBUG - Error Message:", uiCurrentError.errorMessage);
-                            console.log("🔍 RIGHT PANE DEBUG - Error Type:", uiCurrentError.errorType);
-                            console.log("🔍 RIGHT PANE DEBUG - User Friendly Description:", uiCurrentError.userFriendlyDescription);
-                            console.log("🔍 RIGHT PANE DEBUG - isBlockingError:", uiCurrentError.isBlockingError);
-                            
-                            // 🎨 SIMPLIFIED SYSTEM: Use simple description without colored div or lightbulb
-                            console.log("🎨 SIMPLIFIED SYSTEM: Using clean description format");
-                            
+                            // Use simple description without extra formatting wrappers.
                             // 🚨 ADD BLOCKING ERROR BADGE if this is a blocking error
                             let description = uiCurrentError.userFriendlyDescription || uiCurrentError.errorMessage || 'Unknown error occurred';
                             
@@ -23723,11 +23656,6 @@ You can test various expressions:
             });
 
             // Boundary checking
-            console.log("🔍 DEBUG: Boundary check values:");
-            console.log("🔍 DEBUG: newIndex:", newIndex, "< 0 ?", newIndex < 0);
-            console.log("🔍 DEBUG: newIndex:", newIndex, ">= totalSubs:", totalSubs, "?", newIndex >= currentError.subExpressions.length);
-            console.log("🔍 DEBUG: currentError.subExpressions.length:", currentError.subExpressions.length);
-
             if (newIndex < 0 || newIndex >= currentError.subExpressions.length) {
                 console.log("❌ Navigation blocked - out of bounds");
                 return;
@@ -23735,10 +23663,8 @@ You can test various expressions:
 
             console.log("✅ Navigation allowed - updating index");
             currentError.progressiveState.currentSubIndex = newIndex;
-            console.log("🔍 DEBUG: Updated currentSubIndex to:", newIndex);
 
             // Use the existing updateCurrentSubExpression function to ensure consistency
-            console.log("🔍 DEBUG: Calling updateCurrentSubExpression with subIndex:", newIndex);
             updateCurrentSubExpression(currentError, newIndex);
 
             console.log("✅ Navigated to sub-expression " + (newIndex + 1) + ":", currentError.subExpressions[newIndex].fullMatch);

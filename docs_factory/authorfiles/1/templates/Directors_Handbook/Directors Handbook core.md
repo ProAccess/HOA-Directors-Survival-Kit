@@ -85,7 +85,7 @@ If a rule or a provision of our Bylaws or {docs_abbrev} is genuinely unfair, con
 
 ### You are obligated to study and investigate: Due diligence
 
-A fiduciary also owes a duty of *due diligence*. That means we cannot run the Association's business as casually as we might run our own. We exercise the care a reasonable person would when protecting someone else's interests, and we apply the generally accepted standards and practices of prudent business management.
+A fiduciary also owes a duty of *due diligence*. That means we cannot run the Association's business as casually as we might run our own personal affairs. We exercise the care a reasonable person would when protecting someone else's interests, and we apply the generally accepted standards and practices of prudent business management.
 
 {insert("fiduciary/due_diligence")}
 
@@ -216,6 +216,8 @@ Transparency laws require proper notice for every meeting. {ifThen(state === "Ca
 
 {insert("open_meeting/executive_session")}
 
+### Minutes are required
+
 {insert("open_meeting/minutes_requirement")}
 
 ### Support each other
@@ -224,7 +226,7 @@ Mutual support is what keeps a volunteer Board functional over years rather than
 
 Commendations cost nothing and extend volunteer service measurably. *Find every opportunity to congratulate and thank.*
 
-### Electing officers
+## Electing officers
 
 Officers are normally elected just after Board election results are in. When the Board has changed significantly, though, consider reopening every officer seat and reassigning roles to the best-qualified directors regardless of who held which title last term.
 
@@ -1477,16 +1479,6 @@ IDR is a structured but informal process for members and the Association to reso
 
 {insert("enforcement/idrs")}
 
-A workable IDR process generally includes:
-
-- A written request from the member, briefly describing the dispute and the desired outcome.
-- Designation of one or two Board representatives to meet with the member.
-- A meeting (in person, by phone, or by video) within a reasonable timeframe.
-- A good-faith discussion focused on resolution, not blame.
-- A written record of any agreement reached, signed by both sides.
-
-IDR is not a hearing. It is a conversation with the goal of finding a workable resolution. Its informality is a feature, not a defect.
-
 ## Alternative Dispute Resolution (ADR)
 
 ADR engages a neutral third party. The two main forms are:
@@ -1495,12 +1487,6 @@ ADR engages a neutral third party. The two main forms are:
 - **Arbitration.** A trained arbitrator hears evidence and renders a decision. Arbitration may be binding (the decision is final, with very limited appeal) or non-binding (either party may proceed to court if dissatisfied). Read your governing documents and any ADR clause carefully — "arbitration" means very different things in different contracts.
 
 {insert("enforcement/adrs")}
-
-## When ADR is required before suit
-
-Many jurisdictions require the parties to attempt ADR before filing certain types of HOA lawsuits. The categories typically covered include enforcement of governing documents, election challenges, and disputes over the meaning of the {docs_abbrev}.
-
-{insert("enforcement/idrs")}
 
 Check with counsel before initiating or responding to litigation; failure to satisfy a pre-suit ADR requirement can result in dismissal or recovery of the other side's legal fees.
 
@@ -2654,7 +2640,7 @@ Below is a form that has been used successfully by other homeowners associations
 
 ---
 
-### Prospective Association Management Rating Survey{.unlisted}
+### Prospective Association Management Rating Survey
 
 **{formal_name}**
 
@@ -2696,7 +2682,7 @@ Survey taken by: ![](images-md/line_1px.png){width=400px height=1px style="verti
 
 ---
 
-### Specific Questions{.unlisted}
+### Specific Questions
 
 In your opinion, is your dues schedule adequate to cover your...
 
@@ -2730,7 +2716,7 @@ Full service &nbsp; &nbsp;
 Interviewer's overall impressions of responder and response:  
 <br><br>
 
-### Other notes:{.unlisted} 
+### Other notes:
 
 <br><br>
 

@@ -5175,10 +5175,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // If not found, check currentPathFile (from Test & Debug workflow)
             if (!templateName || templateName.trim() === '') {
                 const currentPathFile = localStorage.getItem('currentPathFile'); // edit.php stores in localStorage
-                if (currentPathFile && currentPathFile.includes('/')) {
-                    // Extract publication name (e.g., "Directors_Handbook/Handbook.md" → "Directors_Handbook")
-                    templateName = currentPathFile.split('/')[0];
-                    console.log('📄 Extracted publication name from currentPathFile:', templateName);
+                if (currentPathFile && currentPathFile.trim() !== '') {
+                    const normalizedPath = String(currentPathFile).replace(/^\/+/, '').trim();
+                    const pathParts = normalizedPath.split('/').filter(Boolean);
+                    const startIndex = (pathParts[0] === 'templates' || pathParts[0] === 'documents') ? 1 : 0;
+                    templateName = pathParts[startIndex] || '';
+                    console.log('📄 Extracted publication name from currentPathFile:', templateName, 'source path:', currentPathFile);
                 }
             }
 
@@ -6382,7 +6384,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                 // 🎭 FIX: Set user-friendly description before early return
                 analysis.userFriendlyDescription = getUserFriendlyDescription(analysis.errorType);
-                console.log("🎭 DIAGNOSTIC: Set userFriendlyDescription =", analysis.userFriendlyDescription, "for errorType =", analysis.errorType);
 
                 Logger.debug(`🔬 PATTERN ANALYZER: Pattern 0.5 returning early with spurious_dollar`);
                 return analysis; // Skip further pattern analysis
@@ -6493,16 +6494,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 const mediumColor = window.HOA_THEME_COLORS ?
                     window.HOA_THEME_COLORS.medium :
                     (isAuthorMode ? '#b66417ff' : '#3a7adbff');
-
-                // DEBUG: Log the counts
-                console.log("🔍 Bracket analysis debug:", {
-                    expression: expression,
-                    parenCount: parenCount,
-                    braceCount: braceCount,
-                    inString: inString,
-                    hasQuotes: hasQuotes,
-                    errorMessage: errorMessage
-                });
 
                 // USER-FRIENDLY EOF ERROR MESSAGES
                 // Now that we support nested expressions, check for actual missing brackets
@@ -6775,7 +6766,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // 🎭 Populate user-friendly description based on detected error type
             analysis.userFriendlyDescription = getUserFriendlyDescription(analysis.errorType);
             Logger.debug(`🔬 PATTERN ANALYZER: Final result - errorType: "${analysis.errorType}" for expression: "${expression}"`);
-            console.log("🎭 DIAGNOSTIC: Set userFriendlyDescription =", analysis.userFriendlyDescription, "for errorType =", analysis.errorType);
 
             return analysis;
         }
@@ -11572,18 +11562,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         author_complete: fields.pub_author_complete.value,
                         date: fields.pub_date.value
                     });
-
-                    console.log('🔧 DEBUG: loadPublicationMetadata about to return true');
                     return true;
                 } else {
                     console.warn('⚠️ Parsed YAML is not an object');
-                    console.log('🔧 DEBUG: loadPublicationMetadata about to return false (not object)');
                     return false;
                 }
 
             } catch (error) {
                 console.error('❌ Error loading publication metadata:', error);
-                console.log('🔧 DEBUG: loadPublicationMetadata about to return false (exception)');
                 return false;
             }
         }

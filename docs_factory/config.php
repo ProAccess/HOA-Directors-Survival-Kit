@@ -158,6 +158,87 @@ $anthropic_api_key = (string)getenv('ANTHROPIC_API_KEY');  // Required for AI fe
 $anthropic_api_base = getenv('ANTHROPIC_API_BASE') ?: "https://api.anthropic.com/v1";
 $anthropic_timeout_secs = (int)(getenv('ANTHROPIC_TIMEOUT_SECS') ?: 30);
 
+/**
+ * Return the configured AI provider key used throughout the application.
+ */
+function getConfiguredAiProvider(): string
+{
+    global $ai_provider;
+
+    $provider = strtolower(trim((string)($ai_provider ?? 'anthropic')));
+    if ($provider !== '') {
+        return $provider;
+    }
+
+    $configs = getAiProviderRuntimeConfigs();
+    $firstProvider = array_key_first($configs);
+    return is_string($firstProvider) && $firstProvider !== '' ? $firstProvider : 'anthropic';
+}
+
+/**
+ * Runtime AI provider configuration keyed by provider name.
+ * Add new providers here so credential/base URL selection stays centralized.
+ */
+function getAiProviderRuntimeConfigs(): array
+{
+    global $anthropic_api_key, $anthropic_api_base, $anthropic_timeout_secs;
+
+    return [
+        'anthropic' => [
+            'client_class' => \HOAKit\AI\AnthropicClient::class,
+            'api_key' => (string)$anthropic_api_key,
+            'base_url' => (string)$anthropic_api_base,
+            'timeout_secs' => (int)$anthropic_timeout_secs,
+        ],
+    ];
+}
+
+/**
+ * Provider-specific runtime settings for the active configured AI provider.
+ */
+function getConfiguredAiProviderConfig(?string $providerOverride = null): array
+{
+    $provider = strtolower(trim((string)($providerOverride ?? getConfiguredAiProvider())));
+    $configs = getAiProviderRuntimeConfigs();
+
+    if (isset($configs[$provider]) && is_array($configs[$provider])) {
+        return $configs[$provider];
+    }
+
+    $fallback = reset($configs);
+    if (!empty($fallback)) {
+        return $fallback;
+    }
+
+    return [
+        'client_class' => '',
+        'api_key' => '',
+        'base_url' => '',
+        'timeout_secs' => 30,
+    ];
+}
+
+/**
+ * Build the currently configured AI client using centralized provider config.
+ * Optional model override lets callers switch between default and legal models
+ * without hard-coding provider selection logic at the call site.
+ */
+function makeConfiguredAiClient(?string $modelOverride = null): \HOAKit\AI\AiClientInterface
+{
+    global $ai_model, $ai_model_strategy;
+
+    $provider = getConfiguredAiProvider();
+    $model = trim((string)($modelOverride ?? $ai_model ?? ''));
+    $providerConfig = getConfiguredAiProviderConfig($provider);
+
+    return \HOAKit\AI\AiClientFactory::makeFromConfig(
+        $provider,
+        $providerConfig,
+        $model,
+        (string)$ai_model_strategy
+    );
+}
+
 $default_edu_org = "Community Associations Institute"; // Default educational organization
 $default_edu_org_abbrev = "CAI"; // Default educational organization abbreviation
 // Backward-compatible alias for legacy typo in variable name
