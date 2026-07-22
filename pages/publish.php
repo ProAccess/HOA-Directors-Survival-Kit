@@ -4325,7 +4325,6 @@
                         }
 
                         // 🚀 UNIFIED PIPELINE: Both Test & Debug and Test Publish now use the same enhanced conversion
-                        console.log("🚀 Using unified convertProcessedTemplate pipeline for both Test & Debug and Test Publish");
 
                         const convertResult = await convertProcessedTemplate(genResult.processedContent, selectedPublication, testProfileAssociationID, errMsgEl);
 
@@ -4335,7 +4334,6 @@
 
                             if (!isTemplateSpecificCall) {
                                 // Test & Debug: Package button available in template row
-                                console.log('✅ Test & Debug completed - Package & Publish button available in template row');
                             } else {
                                 // Test Publish: Just show success message
                                 console.log("✅ Test Publish completed successfully");
@@ -4456,28 +4454,19 @@
 
     // Load validation state from localStorage on page load
     function initializeValidationTracking() {
-        console.log('🔄 initializeValidationTracking() called');
-
         try {
             const stored = localStorage.getItem('hoakit_validated_templates');
 
             if (stored) {
                 const data = JSON.parse(stored);
                 window.validatedTemplates = new Map(Object.entries(data));
-                console.log('PERSISTENCE RESTORED: Loaded validation tracking state:', {
-                    mapSize: window.validatedTemplates.size,
-                    entries: Object.fromEntries(window.validatedTemplates)
-                });
             } else {
-                console.log('PERSISTENCE FAILED: No validation tracking data found in localStorage');
                 window.validatedTemplates = new Map();
             }
         } catch (error) {
             console.warn('PERSISTENCE ERROR: Error loading validation tracking state:', error);
             window.validatedTemplates = new Map();
         }
-
-        console.log('✅ initializeValidationTracking() completed, Map size:', window.validatedTemplates?.size || 'undefined');
     }
 
     // Save validation state to localStorage
@@ -5032,9 +5021,14 @@
                 };
             }
 
+            console.log('👤 Using test profile for validation:', selectedProfile.displayName || selectedProfile.filename);
+
             // Load template content using author ID for file operations
             const templateContent = await loadTemplateContent(selectedTemplate.selectedMdFile);
             const templateFolderPath = extractTemplateFolderPath(selectedTemplate.selectedMdFile);
+
+            console.log('📄 Template loaded successfully');
+            console.log('📁 Template folder path:', templateFolderPath);
 
             // 🆕 DIFFERENTIATED VALIDATION: Use Test & Debug approach with primary template validation first
             Logger.debug('🔄 Running differentiated template validation (Test & Debug approach)...');
@@ -5045,8 +5039,14 @@
                 selectedTemplate.selectedMdFile || ''
             );
 
+            console.log('📊 Validation result:', validationResult);
+            console.log('📏 Validation result processedContent length:', validationResult.processedContent?.length || 0);
+            console.log('📄 Validation result processedContent preview:', validationResult.processedContent?.substring(0, 300));
+
             // Analyze validation results using same logic as before
             const analyzeResult = await analyzeValidationResult(validationResult, selectedTemplate);
+            console.log('🔍 analyzeValidationResult returned:', analyzeResult);
+            console.log('🔍 analyzeResult.result.processedContent length:', analyzeResult.result?.processedContent?.length || 0);
             return analyzeResult;
 
         } catch (error) {
@@ -5116,6 +5116,11 @@
 
             // Check for expressions in the primary template only (before includes)
             const primaryTemplateHasExpressions = /\{[^}]+\}/.test(templateContent);
+            console.log(`🔍 PRIMARY TEMPLATE ANALYSIS:`, {
+                hasExpressions: primaryTemplateHasExpressions,
+                contentLength: templateContent.length,
+                contentPreview: templateContent.substring(0, 100) + '...'
+            });
 
             if (primaryTemplateHasExpressions) {
                 Logger.debug('🔧 Primary template contains expressions - validating...');
@@ -5172,6 +5177,7 @@
                                 }
                             }
                         }
+                        console.log(`Found ${window.genErrNum} errors in primary template`);
                     }
 
                     // Also check if evalExpressions returned error information directly (legacy check)
@@ -5181,6 +5187,7 @@
                             if (primaryValidation.errors && Array.isArray(primaryValidation.errors)) {
                                 primaryErrorsArray = primaryErrorsArray.concat(primaryValidation.errors);
                             }
+                            console.log(`Found ${primaryValidation.totalErrors} errors in validation result`);
                         }
                     }
 
@@ -5188,7 +5195,7 @@
                     Logger.debug(`Primary error count: ${primaryErrors} (genErrNum: ${window.genErrNum || 0})`);
 
                     if (primaryErrors > 0) {
-                        Logger.debug(`Primary template validation failed: ${primaryErrors} errors found`);
+                        console.log(`Primary template validation failed: ${primaryErrors} errors found`);
 
                         // 🆕 FILTER EXPECTED ERRORS: During Phase 0 (before includes), "Can't find variable" errors
                         // are expected because included files haven't been processed yet. Filter these out and
@@ -5199,21 +5206,23 @@
                                                  errMsg.includes('undefined variable') ||
                                                  errMsg.includes('not defined');
                             if (isUndefinedVar) {
+                                console.log(`  ℹ️ Filtered out expected undefined variable error (will be resolved by includes): ${err.message || err.error}`);
                                 return false; // Filter out
                             }
                             return true; // Keep other error types
                         });
 
                         if (filteredErrors.length === 0) {
-                            Logger.debug('All primary template errors were undefined variables (expected before includes). Proceeding to Phase 1...');
+                            console.log('✅ All primary template errors were undefined variables (expected before includes). Proceeding to Phase 1...');
                             // Don't return early - continue to include processing
                         } else {
-                            Logger.debug(`Primary template validation failed: ${filteredErrors.length} genuine errors found`);
+                            console.log(`Primary template validation failed: ${filteredErrors.length} genuine errors found`);
 
                             // 🆕 SMART ERROR ATTRIBUTION: Parse primary template to identify included files
                             // Since errors were found during primary template evaluation (which includes all content),
                             // the errors are likely in one of the included files
-                            Logger.debug('Parsing primary template to identify included files with errors...');
+                            console.log('🔍 Parsing primary template to identify included files with errors...');
+                            console.log('📋 Template content preview:', templateContent.substring(0, 200));
 
                             const includeRegex = /\{(include|includeOnce|require|requireOnce)\(\s*["']([^"']+)["']\s*\)\}/g;
                             let includeMatch;
@@ -5222,14 +5231,18 @@
                             while ((includeMatch = includeRegex.exec(templateContent)) !== null) {
                                 const includedFileName = includeMatch[2].trim();
                                 includedFilesList.push(includedFileName);
+                                console.log(`  📌 Found included file: ${includedFileName}`);
                             }
 
+                            console.log(`📊 Regex completed. Found ${includedFilesList.length} included files.`);
+
                             if (includedFilesList.length > 0) {
-                                Logger.debug(`Primary template includes ${includedFilesList.length} file(s). Checking which need validation...`);
+                                console.log(`📊 Primary template includes ${includedFilesList.length} file(s). Checking which need validation...`);
 
                                 // Extract publication name from templateFolderPath for proper path construction
                                 const pubNameMatch = templateFolderPath.match(/templates\/([^\/]+)\//);
                                 const pubName = pubNameMatch ? pubNameMatch[1] : '';
+                                console.log(`📁 Extracted publication name: "${pubName}" from path: ${templateFolderPath}`);
 
                                 // Only add files that haven't been validated yet
                                 // Check validation status for each file
@@ -5240,9 +5253,12 @@
 
                                     // Check if this file is already validated via Test & Debug
                                     const isValidated = isTemplateValidated(filePath);
+                                    console.log(`📋 Checking ${filePath}: validated=${isValidated}`);
 
                                     if (!isValidated) {
                                         // Only add unvalidated files to error list
+                                        console.log(`📊 Adding ${filePath} to error list (not yet validated)`);
+
                                         validationResult.filesWithErrors.push({
                                             filename: fileName,
                                             errorCount: '?', // Unknown - errors found in combined content
@@ -5251,10 +5267,12 @@
                                             }]
                                         });
                                         unvalidatedFiles++;
+                                    } else {
+                                        console.log(`✅ Skipping ${filePath} - already validated in Test & Debug`);
                                     }
                                 }
 
-                                Logger.debug(`Found ${unvalidatedFiles} unvalidated files out of ${includedFilesList.length} total`);
+                                console.log(`📊 Found ${unvalidatedFiles} unvalidated files out of ${includedFilesList.length} total`);
                             } else {
                                 console.warn('⚠️ No included files found, but errors exist. This might be a primary template issue.');
                             }
@@ -5274,7 +5292,9 @@
                             validationResult.success = false;
 
                             // Return immediately - don't process includes if primary template has genuine errors
-                            Logger.debug('Stopping validation because primary template has genuine errors');
+                            console.log('❌ Stopping validation - primary template has genuine errors');
+                            console.log('🔍 EARLY RETURN - processedContent length:', validationResult.processedContent?.length || 0);
+                            console.log('🔍 EARLY RETURN - processedContent preview:', validationResult.processedContent?.substring(0, 200));
                             return validationResult;
                         }
                     } else {
@@ -5283,6 +5303,8 @@
                 } else {
                     console.warn('⚠️ evalExpressions function not available - skipping primary validation');
                 }
+            } else {
+                console.log('ℹ️ Primary template has no expressions to validate - will still process includes');
             }
 
             // 🔧 CRITICAL FIX: Restore protected include patterns before Phase 1
@@ -5328,7 +5350,10 @@
                 const includeFunction = matches[1]; // include, includeOnce, require, or requireOnce
                 let filePath = matches[2].trim().replace(/^['"]|['"]$/g, '');
 
+                console.log(`📥 Match #${matchCount}: ${includeFunction}("${filePath}")`);
+
                 try {
+                    console.log(`📥 Loading ${includeFunction} file: ${filePath}`);
                     const fullIncludeUrl = templateFolderPath + filePath;
                     Logger.debug(`🔗 Full include URL: ${fullIncludeUrl}`);
 
@@ -5357,9 +5382,11 @@
 
                             // Check for errors in this specific file
                             if (window.genErrNum > 0) {
+                                console.log(`  ❌ Found ${window.genErrNum} errors in ${filePath}`);
+
                                 // DON'T mark files here - it triggers badge refresh that wipes Test & Debug data
                                 // Just track errors for display
-                                Logger.debug(`Tracking ${window.genErrNum} errors in ${filePath} for error display`);
+                                console.log(`📊 Tracking ${window.genErrNum} errors in ${filePath} for error display`);
 
                                 // Track this file as having errors
                                 validationResult.filesWithErrors.push({
@@ -5425,7 +5452,7 @@
         }
 
         // PHASE 2: Validate expressions in combined content (adapted from Test & Debug)
-        Logger.debug("Phase 2: Validating expressions in combined content...");
+        console.log("� PHASE 2: Validating expressions in combined content...");
 
         try {
             // Reset debugger for final validation
@@ -5456,11 +5483,12 @@
                         if (finalValidation.errors && Array.isArray(finalValidation.errors)) {
                             combinedErrorsArray = combinedErrorsArray.concat(finalValidation.errors);
                         }
+                        console.log(`🔍 Found ${finalValidation.totalErrors} errors in evalExpressions return value for combined content`);
                     }
                 }
 
                 if (combinedErrors > 0) {
-                    Logger.debug(`Found ${combinedErrors} errors in combined content`);
+                    console.log(`⚠️ Found ${combinedErrors} errors in combined content`);
 
                     // Add combined content errors
                     for (let i = 0; i < combinedErrorsArray.length; i++) {
@@ -5475,6 +5503,8 @@
 
                     validationResult.totalErrors += combinedErrors;
                     validationResult.success = false;
+                } else {
+                    console.log('✅ Combined content validation passed');
                 }
 
                 validationResult.processedContent = currentTextContent;
@@ -6064,18 +6094,14 @@
             // Navigate to Create Templates (edit) tab
             console.log('📂 Switching to Create Templates tab...');
             activateCollapsible('edit');
-            console.log('✅ Tab switch completed, scheduling Test & Debug activation...');
 
             // Show loading dialog immediately after tab switch
             setTimeout(() => {
                 showLoadingTemplateDialog(targetFile);
-                console.log('📄 Loading template dialog shown');
             }, 300);
 
             // Wait a moment for tab to load, then find and click Test & Debug button
             setTimeout(() => {
-                console.log('Looking for Test & Debug button after tab switch...');
-
                 // Look for Test & Debug button with multiple selectors
                 const testDebugSelectors = [
                     'button[onclick*="testTemplate"]',
@@ -6094,7 +6120,6 @@
                     try {
                         testDebugButton = document.querySelector(selector);
                         if (testDebugButton) {
-                            console.log(`🎯 Found Test & Debug button with selector: ${selector}`);
                             break;
                         }
                     } catch (e) {
@@ -6103,32 +6128,18 @@
                 }
 
                 if (testDebugButton) {
-                    console.log('✅ Test & Debug button found - DEFERRED until after file loading');
                     // testDebugButton.click(); // DISABLED: Wait for file loading first
-                    // console.log('🎉 Test & Debug button clicked successfully!');
                 } else {
-                    console.log('❌ Test & Debug button not found. Available buttons:');
-                    const allButtons = document.querySelectorAll('button, input[type="button"], input[type="submit"]');
-                    allButtons.forEach((btn, i) => {
-                        console.log(`Button ${i}: ${btn.textContent || btn.value || btn.outerHTML.substring(0, 100)}`);
-                    });
+                    console.warn('Test & Debug button not found after tab switch.');
                 }
             }, 500); // Wait 500ms for tab to fully load
 
-            // Test setTimeout functionality first
-            setTimeout(() => {
-                console.log('🧪 TEST: Simple setTimeout is working!');
-            }, 100);
-
             // Wait for tab to load, then open the correct file and activate Test & Debug
             try {
-                console.log('🕐 About to schedule first setTimeout...');
                 setTimeout(async () => {
-                    console.log('🕐 First setTimeout executing - preparing to load file and activate Test & Debug');
                     try {
                         // Re-check current file after tab switch using correct method
                         const currentFileAfterSwitch = sessionStorage.getItem("currentPathFile") || window.currentPathFile || null;
-                        console.log(`🔍 Checking file status after tab switch - current: ${currentFileAfterSwitch}, target: ${targetFile}`);
 
                         if (currentFileAfterSwitch !== targetFile) {
                             console.log(`📄 Loading template file: ${targetFile}`);
@@ -6144,9 +6155,7 @@
                                     }]);
                                     return;
                                 }
-                                console.log(`📄 loadFileIntoEditor function available, calling with authorId: ${authorId}...`);
                                 await loadFileIntoEditor(authorId, targetFile);
-                                console.log('📄 loadFileIntoEditor completed');
                             } else {
                                 console.log('⚠️ loadFileIntoEditor function not available');
                                 // Close loading dialog and show manual instruction
@@ -6155,24 +6164,18 @@
                                 return;
                             }
                         } else {
-                            console.log('✅ Target file already loaded, skipping file load');
+                            console.log('Target file already loaded, skipping file load');
                         } // Close loading dialog and wait a bit more, then activate Test & Debug
                         closeLoadingTemplateDialog();
                         setTimeout(() => {
-                            console.log('Second setTimeout executing - activating Test & Debug...');
-                            console.log('Activating Test & Debug...');
-
                             // Try multiple approaches to activate Test & Debug
                             let testDebugActivated = false;
 
                             // Method 1: Direct function call
-                            console.log('🔍 Checking for testTemplate functions...');
                             if (typeof window.testTemplate === 'function') {
-                                console.log('🐛 Using window.testTemplate()');
                                 window.testTemplate();
                                 testDebugActivated = true;
                             } else if (typeof testTemplate === 'function') {
-                                console.log('🐛 Using testTemplate()');
                                 testTemplate();
                                 testDebugActivated = true;
                             }
@@ -6185,7 +6188,6 @@
                                     document.querySelector('.dialog-button[onclick*="previewDocument"]') ||
                                     document.getElementById('testDebugButton');
                                 if (testDebugButton) {
-                                    console.log('🐛 Clicking Test & Debug button as fallback');
                                     testDebugButton.click();
                                     testDebugActivated = true;
                                 } else {
@@ -6195,8 +6197,6 @@
                             }
 
                             if (testDebugActivated) {
-                                console.log('✅ Test & Debug activated successfully');
-
                                 // Close loading dialog now that everything is ready
                                 closeLoadingTemplateDialog();
 
@@ -6871,8 +6871,6 @@
     function switchToEditTabForDebugging(markdownFile) {
         // This function should switch to the Edit tab and load the problematic template
         // Implementation depends on your tab switching system
-        console.log(`🔧 Switching to Edit tab for debugging: ${markdownFile}`);
-
         // Placeholder implementation - you'll need to integrate with your actual tab system
         if (typeof switchTab === 'function') {
             switchTab('edit');
@@ -8554,7 +8552,6 @@
             const isConverting = workingAnimation && workingAnimation.classList.contains('show');
 
             if (isConverting) {
-                console.log('⚠️ Converting in progress, but proceeding with validation refresh for debugging');
                 // Temporarily allowing updates during conversion for debugging
                 // return;
             }
@@ -20049,7 +20046,6 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
                         // DON'T refresh badges - it wipes out Test & Debug validation data
                         // The error display already updates the UI appropriately
-                        console.log('📋 Skipping badge refresh to preserve Test & Debug validation data');
                     } catch (error) {
                         console.error("❌ Error recording Test Publish validation status:", error);
                     }
@@ -20075,7 +20071,6 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
                     // DON'T refresh badges - it wipes out Test & Debug validation data
                     // The success display already updates the UI appropriately
-                    console.log('📋 Skipping badge refresh to preserve Test & Debug validation data');
                 } catch (error) {
                     console.error("❌ Error recording Test Publish validation status:", error);
                 }

@@ -81,8 +81,6 @@ The moment you take your seat, you inherit the duties set out in {state + " stat
 
 If a rule or a provision of our Bylaws or {docs_abbrev} is genuinely unfair, contrary to members' interests, and not required by our lenders, the city, or the law, we can change it. Both documents include amendment procedures. What we cannot do is simply ignore a rule, or enforce it inconsistently, arbitrarily, or selectively.
 
-{insert("fiduciary/duty_of_loyalty")}
-
 ### You are obligated to study and investigate: Due diligence
 
 A fiduciary also owes a duty of *due diligence*. That means we cannot run the Association's business as casually as we might run our own personal affairs. We exercise the care a reasonable person would when protecting someone else's interests, and we apply the generally accepted standards and practices of prudent business management.
@@ -100,6 +98,9 @@ When in doubt about your duties, consult our {docs_abbrev} or Bylaws, or the app
 When a significant legal question comes up, the President — or another director the Board has authorized — should consult our attorney. Normally, whoever attends the meeting should convey the substance to other directors. (For especially sensitive matters, our attorney may recommend against putting the substance in writing, since documents held outside the attorney's office can be subpoenaed.)
 
 Budget for these consultations under *Legal Services* or *Professional Services*.
+
+### Duty of loyalty
+{insert("fiduciary/duty_of_loyalty")}
 
 ## The social environment
 
@@ -855,13 +856,13 @@ Reserves are set aside for components with a finite useful life and a replacemen
 
 A reserves study is not something that should be attempted by lay directors as it involves extensive knowledge of engineering, construction, costing, accounting and law. A professional reserve report company is set up to efficiently conduct the study and produce the required report. It should engage qualified professionals to assess each major component's current condition, estimated remaining useful life, and projected replacement cost. From these inputs, the study calculates how much the Association should currently have in reserves — expressed as a *percent funded* — and how much should be contributed each year to remain on a fully funded trajectory.
 
-We should commission a professional reserves study at least every {ifThen(state === "California", "three years, as required by California Civil Code § 5550. A paper (Type II) update may be substituted in intervening years provided a full on-site study was completed within the prior three-year window.", "three to five years, or sooner if significant common-area work has been completed or is anticipated.")} The Treasurer is responsible for ensuring the study is scheduled on time and that its funding recommendations are incorporated into the budget.
-
 {insert("reserve/study_requirement")}
 
 ### Funding must not be compromised
 
-Reserve funding is not optional. Voices will always argue against dues increases, and cutting reserve contributions may seem a convenient way to quiet dissension—but it is a fiduciary failure with inevitable consequences. History offers examples ranging from property value declines to catastrophic structural failures caused by directors sacrificing long-term health for short-term political ease. Do not compromise reserve funding.
+Reserve funding is not optional. Voices will always argue against dues increases, and cutting reserve contributions may seem a convenient way to quiet dissension—but it is a fiduciary failure with inevitable consequences. History offers examples ranging from property value declines to catastrophic structural failures caused by directors sacrificing long-term health for short-term political ease. 
+
+Were we to defer a required increase of funding to reserves, *we would be borrowing against our future, burdening future owners and eliciting dilapidation and lower property values — a deriliction of directors' duties. Reserve funding must not be compromised.*
 
 {insert("reserve/funding_standard")}
 
@@ -1388,7 +1389,7 @@ The Association maintains, at minimum, the following records:
 - **Insurance records.** Current and historical declarations pages, endorsements, claims history.
 - **Contracts and vendor records.** Active and recently expired contracts, certificates of insurance, change orders, warranties.
 - **Architectural records.** Applications, decisions, conditions of approval, appeals, variance grants.
-- **Enforcement records.** Notices issued, hearing records, fines assessed, payment history.
+- **Enforcement records.** Notices issued, hearing records, fines assessed, paymsnt history.t
 - **Legal correspondence.** Attorney communications (which may be privileged), demand letters, lawsuit filings.
 - **Election records.** Ballots, ballot envelopes, receipt logs, tabulation worksheets, Inspector reports.
 

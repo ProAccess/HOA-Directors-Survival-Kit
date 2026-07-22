@@ -4484,16 +4484,7 @@ setTimeout(() => {
                     pathToCheck = currentPathFile.substring(0, currentPathFile.lastIndexOf('/') + 1);
                 }
 
-                console.log("🔍 getProjectFolderPath debug:", {
-                    currentPath,
-                    currentPathFile,
-                    documentsSegment,
-                    pathToCheck,
-                    isAuthorMode
-                });
-
                 if (!pathToCheck) {
-                    console.log("❌ No pathToCheck - returning null");
                     return null;
                 }
 
@@ -5136,19 +5127,34 @@ setTimeout(() => {
             }
         }
 
+        function normalizePathForComparison(path) {
+            let p = String(path || '').trim().replace(/\\/g, '/');
+            p = p.replace(/^\/+/, '');
+            try {
+                p = decodeURIComponent(p);
+            } catch (e) {
+                // Keep original if decoding fails.
+            }
+            return p;
+        }
+
         function getCurrentPathFileNormalized() {
-            return String(currentPathFile || '').replace(/^\/+/, '').trim();
+            return normalizePathForComparison(currentPathFile || '');
         }
 
         function schedulePendingLineApplyForPath(expectedPath, retries = 20, delayMs = 180) {
-            const normalizedExpected = String(expectedPath || '').replace(/^\/+/, '').trim();
+            const normalizedExpected = normalizePathForComparison(expectedPath || '');
             const tryApply = (remaining) => {
                 const current = getCurrentPathFileNormalized();
                 if (normalizedExpected && current === normalizedExpected) {
                     const applied = applyPendingEditorLineIfAny();
                     if (applied || remaining <= 0) return;
                 }
-                if (remaining <= 0) return;
+                if (remaining <= 0) {
+                    // Final fallback: attempt jump once even if path comparison never matched.
+                    applyPendingEditorLineIfAny();
+                    return;
+                }
                 setTimeout(() => tryApply(remaining - 1), delayMs);
             };
             setTimeout(() => tryApply(retries), 0);
@@ -5156,7 +5162,7 @@ setTimeout(() => {
 
         async function openRequestedFileWithPrompt(pathFile, targetLine) {
             const assn_ID = getAssnID();
-            const normalizedPath = String(pathFile || '').replace(/^\/+/, '').trim();
+            const normalizedPath = normalizePathForComparison(pathFile || '');
             if (!assn_ID || !normalizedPath) {
                 return false;
             }
@@ -5177,11 +5183,14 @@ setTimeout(() => {
             }
 
             selectedFilePathForOpen = normalizedPath;
+            if (targetLine) {
+                localStorage.setItem("pendingEditorLine", String(targetLine));
+            }
             await proceedWithFileOpening(assn_ID);
 
             if (targetLine) {
                 localStorage.setItem("pendingEditorLine", String(targetLine));
-                schedulePendingLineApplyForPath(normalizedPath);
+                schedulePendingLineApplyForPath(normalizedPath, 40, 150);
             }
 
             return true;
@@ -5213,6 +5222,7 @@ setTimeout(() => {
                 if (opened) {
                     window.handledExternalRequest = true;
                     window.restoreViewStateSuppressUntil = Date.now() + 15000;
+                    schedulePendingLineApplyForPath(req.pathFile, 50, 140);
                     sessionStorage.setItem('lastEditorOpenRequestId', req.id);
                     localStorage.removeItem('editorOpenRequest');
                 }
@@ -15526,13 +15536,12 @@ You can test various expressions:
                         text: selection
                     };
                     
-                    Logger.debug(`SNIPPET MODE: Testing selected text (${selection.length} chars)`);
                 } else {
                     // FULL DOCUMENT MODE: Testing entire document
                     documentContent = theEditor.getMarkdown();
                     // Clear any previous selection tracking when in full document mode
                     delete window._testDebugSelection;
-                    Logger.debug(`FULL DOCUMENT MODE: Processing complete document, length: ${documentContent.length}`);
+                    console.log("📄 FULL DOCUMENT MODE: Processing complete document, length:", documentContent.length);
                 }
 
                 // Create the non-modal results panel immediately (no popup) - now with mode info
@@ -15554,7 +15563,7 @@ You can test various expressions:
 
                 await waitForPanelVisible(resultsPanel);
 
-                Logger.debug("Document content being processed for Test & Debug");
+                console.log("Document content being processed:", documentContent.substring(0, 200) + "...");
 
                 // Process JavaScript expressions in the template
                 const processedContent = await processTemplateExpressions(documentContent);
@@ -15592,7 +15601,7 @@ You can test various expressions:
                             // Fall back to expressionErrors when errors is empty
                             let serverErrorsRaw = serverResult.errors || [];
                             if ((!serverErrorsRaw || Object.keys(serverErrorsRaw).length === 0) && Array.isArray(serverResult.expressionErrors)) {
-                                Logger.debug("SERVER errors empty; using expressionErrors fallback");
+                                console.log("⚠️ SERVER errors empty; using expressionErrors fallback", serverResult.expressionErrors);
                                 serverErrorsRaw = serverResult.expressionErrors;
                             }
                             const normalizedMain = pathForValidation;
@@ -15614,7 +15623,7 @@ You can test various expressions:
                                                 source: 'server'
                                             });
                                         });
-                                                Logger.debug("SERVER errors still empty; using filesWithErrors fallback");
+                                    }
                                 });
                                 if (collected.length > 0) {
                                     console.log("⚠️ SERVER errors still empty; using filesWithErrors fallback", collected);
@@ -15661,6 +15670,8 @@ You can test various expressions:
                             }
 
                             // DEBUG: log full server result to diagnose missing errors/positions
+                            console.log("📦 SERVER RESULT RAW:", serverResult);
+
                             // Keep only errors with usable positions (navigable)
                             const navigableErrors = errorArray
                                 .filter(err => err && typeof err.startPosition === 'number' && typeof err.endPosition === 'number' && err.endPosition > err.startPosition)
@@ -15680,7 +15691,7 @@ You can test various expressions:
 
                             // Split positioned vs non-positioned server errors
                             const nonNavigableErrors = errorArray.filter(err => !(typeof err?.startPosition === 'number' && typeof err?.endPosition === 'number' && err.endPosition > err.startPosition));
-                            Logger.debug("SERVER VALIDATION SUMMARY", {
+                            console.log("📥 SERVER VALIDATION SUMMARY:", {
                                 rawErrors: errorArray?.length || 0,
                                 navigable: navigableErrors.length,
                                 nonNavigable: nonNavigableErrors.length,
@@ -15691,7 +15702,14 @@ You can test various expressions:
                             window.serverOnlyIssues = errorArray;
 
                             serverErrCount = serverResult.totalErrors || serverResult.errorCount || errorArray.length || 1;
+                            // 🚨 DIAGNOSIS: Server-side validation reports different counts than Publish
+                            // Sample the first 3 errors to diagnose what's being counted:
                             const sampleErrors = errorArray.slice(0, 3);
+                            console.log("📋 SAMPLE ERRORS (first 3 of " + serverErrCount + "):", sampleErrors.map(e => ({
+                                error: (e.error || e.htmlErrorMessage || e.message || 'unknown').substring(0, 80),
+                                expression: (e.expression || e.fullMatch || '').substring(0, 50),
+                                filePath: e.filePath
+                            })));
 
                             const localErrorCountNow = Number(window?.templateDebugger?.totalErrors || 0);
                             if (resultsPanel && localErrorCountNow === 0 && serverErrCount > 0) {
@@ -15759,12 +15777,12 @@ You can test various expressions:
                     isSnippet: snippetMode,
                     snippetInfo: snippetInfo // null if full document mode
                 };
-                Logger.debug("Stored test mode info");
+                console.log("📌 Stored test mode info:", window.currentTestMode);
 
                 // Create and save the template test file
                 await saveTemplateTestFile(assn_ID, processedContent);
 
-                Logger.debug("Template test completed successfully");
+                console.log("Template test completed successfully");
 
                 // 🆕 PHASE 1: Record validation status based on test results
                 if (typeof recordTestDebugValidationStatus === 'function') {
@@ -15878,12 +15896,6 @@ You can test various expressions:
                 // Check template test results from the debugger
                 const errorCollection = window.templateDebugger;
                 const hasErrors = errorCollection && errorCollection.totalErrors > 0;
-                Logger.debug("Test & Debug validation assessment", {
-                    currentMode: currentMode,
-                    filePath: validationFilePath,
-                    totalErrors: errorCollection?.totalErrors || 0,
-                    hasErrors: hasErrors
-                });
 
                 if (hasErrors) {
                     // Template has errors - invalidate it
@@ -15906,7 +15918,6 @@ You can test various expressions:
                 // Refresh template validation indicators if function is available
                 if (typeof refreshTemplateValidationIndicators === 'function') {
                     await refreshTemplateValidationIndicators();
-                    Logger.debug("Refreshed template validation indicators after Test & Debug");
                 }
 
             } catch (error) {
@@ -17078,25 +17089,9 @@ You can test various expressions:
                 const errorCollection = window.templateDebugger;
                 if (errorCollection && errorCollection.errors && errorCollection.errors.length > 0) {
                     const firstError = errorCollection.errors[0];
-                    console.log("🔍 FIRST ERROR CHECK (profiler_form display):", {
-                        hasError: !!firstError,
-                        cannotFix: firstError?.cannotFixInDebugger,
-                        errorId: firstError?.id,
-                        lineNumber: firstError?.lineNumber
-                    });
                     
                     if (firstError && firstError.cannotFixInDebugger) {
                         console.log("🚨 First error cannot be fixed in debugger - closing Test & Debug after brief display");
-                        
-                        // 🔍 LOG EVERYTHING ABOUT THE ERROR
-                        console.log("📊 FIRST ERROR DATA:", {
-                            expression_length: firstError.expression?.length,
-                            expression_first_100: firstError.expression?.substring(0, 100),
-                            fullMatch_length: firstError.fullMatch?.length,
-                            fullMatch_first_100: firstError.fullMatch?.substring(0, 100),
-                            preview_length: firstError.preview?.length,
-                            preview: firstError.preview
-                        });
                         
                         // Show the Test & Debug panel first, then surface the unclosed-expression dialog
                         const scheduleUnclosedDialog = (attempt = 0) => {
@@ -17382,12 +17377,6 @@ You can test various expressions:
                 
                 // 🔔 CHECK FIRST ERROR: Cannot fix in debugger?
                 const firstError = errorCollection.currentError;
-                console.log("🔍 FIRST ERROR CHECK:", {
-                    hasError: !!firstError,
-                    cannotFix: firstError?.cannotFixInDebugger,
-                    errorId: firstError?.id,
-                    lineNumber: firstError?.lineNumber
-                });
                 
                 // Note: cannotFixInDebugger notification is handled in displayTemplateTestResults (setTimeout at line ~15291)
                 // Note: Scrolling happens after panel is updated with HTML (see testTemplateExpressions function)
@@ -18097,7 +18086,6 @@ You can test various expressions:
             // 🚨 CRITICAL FIX: Invalidate validation cache before testing
             // This ensures Test & Debug always performs fresh evaluation, not relying on cached results
             // Fixes race condition where cached "valid" result is returned before file modification check completes
-            console.log("🔄 TEST & DEBUG: Clearing validation cache for fresh evaluation");
             const currentPathFile = localStorage.getItem("currentPathFile") || '';
             if (currentPathFile && typeof invalidateTemplate === 'function') {
                 await invalidateTemplate(currentPathFile);
@@ -18141,7 +18129,6 @@ You can test various expressions:
                     
                     if (typeof loadPublicationMetadata === 'function') {
                         await loadPublicationMetadata(publicationName);
-                        console.log('✅ Publication metadata loaded for Test & Debug');
                     } else {
                         console.warn('⚠️ loadPublicationMetadata function not available');
                         // Initialize with defaults
@@ -18243,7 +18230,6 @@ You can test various expressions:
                         if (calcContent && calcContent.trim().length > 0) {
                             currentTextContent = `${calcContent}\n\n${currentTextContent}`;
                             calcPrependLength = calcContent.length + 2; // Track prepended calculated_values.md region
-                            console.log('✅ Loaded calculated_values.md for Test & Debug evaluation');
                         } else {
                             console.log('ℹ️ calculated_values.md is empty - skipping prepend');
                         }
@@ -18526,7 +18512,6 @@ You can test various expressions:
             if (fixQueueResult.evaluatedText) {
                 window.templateDebugger.originalContent = evaluatedText;
                 window.templateDebugger.content = evaluatedText;
-                console.log(`✅ Updated templateDebugger.originalContent with evaluatedText (${evaluatedText.length} chars, let() removed)`);
             }
             
             // Reset ExpressionReplacer for new error session
@@ -19227,8 +19212,6 @@ You can test various expressions:
             
             // Create temporary close function
             window.closeUnclosedExpressionDialog = function() {
-                console.log("🚪 Closing unclosed expression dialog...");
-                
                 // Close the dialog
                 closeDialog();
                 
@@ -19236,24 +19219,14 @@ You can test various expressions:
                 const resultsPanel = document.querySelector('.test-debug-panel') || 
                                     document.getElementById('templateTestResults') ||
                                     document.querySelector('[class*="test"]');
-                                    
-                console.log("🔍 Looking for Test & Debug panel:", {
-                    panel: resultsPanel,
-                    className: resultsPanel?.className,
-                    id: resultsPanel?.id
-                });
                 
                 if (resultsPanel) {
-                    console.log("📍 Removing Test & Debug panel...");
                     resultsPanel.remove();
-                    console.log("✅ Panel removed");
                     
                     // Clean up any related state
                     if (typeof triggerImmediateTemplateTestCleanup === 'function') {
                         triggerImmediateTemplateTestCleanup();
                     }
-                } else {
-                    console.log("ℹ️ Test & Debug panel not found");
                 }
                 
                 // Clean up temporary function
@@ -19264,8 +19237,6 @@ You can test various expressions:
         // Update the fix header UI with current error information (Phase 3 Optimized)
         function updateFixHeaderUI() {
             try {
-                console.log("🔍 updateFixHeaderUI starting...");
-
                 // ✅ NEW: Reset Apply Fix button state when navigating to new error
                 const applyFixButton = document.getElementById('applyFixButton');
                 if (applyFixButton) {
@@ -19274,7 +19245,6 @@ You can test various expressions:
                     applyFixButton.style.cursor = "not-allowed"; // Disabled cursor initially
                     applyFixButton.style.opacity = "0.6"; // Disabled opacity
                     applyFixButton.innerHTML = '<i class="fas fa-check"></i> Apply Fix'; // Reset text
-                    console.log("🔄 Apply Fix button reset for new error");
                 } else {
                     console.warn("⚠️ Apply Fix button not found during navigation reset");
                 }
@@ -19444,12 +19414,6 @@ You can test various expressions:
                                 // displayExpression should be the actual expression with the error
                                 let expression = displayExpression || errorObj.expression;
 
-                                console.log('🎯 Position visualization debug:');
-                                console.log('  Using expression:', expression);
-                                console.log('  errorObj.expression:', errorObj.expression);
-                                console.log('  displayExpression:', displayExpression);
-                                console.log('  Error position:', startPos, '-', endPos);
-
                                 // For display purposes, if the expression is very long, show a focused view around the error
                                 let displayStartPos = startPos;
                                 let displayExpr = expression;
@@ -19568,12 +19532,7 @@ You can test various expressions:
                         // ⚠️ DO NOT add error analysis logic here - use errorObj.errorType from analysis!
                         // ==================================================================================
 
-                                console.log("📤 RESULTS PANEL REBUILT WITH SERVER-ONLY ISSUES", { count: window.serverOnlyIssues?.length || 0 });
                         const formatErrorMessage = (errorMsg, errorObj = null) => {
-                            console.log("🎨 formatErrorMessage called with:", errorMsg);
-                            console.log("🎨 formatErrorMessage errorObj:", errorObj);
-                            console.log("🔧 DEBUG: formatErrorMessage v2.1 - Enhanced formatting active");
-
                             // 🔍 DIAGNOSTIC: Check if errorObj has userFriendlyDescription
                             if (errorObj) {
                                 // Diagnostic info available in errorObj
@@ -19584,8 +19543,6 @@ You can test various expressions:
                             // 🎭 USER-FRIENDLY DESCRIPTION OVERRIDE
                             // Use userFriendlyDescription from analyzeExpressionSyntax if available
                             if (errorObj && errorObj.userFriendlyDescription) {
-                                console.log("🎭 Using user-friendly description:", errorObj.userFriendlyDescription);
-                                
                                 // 🚨 ADD BLOCKING ERROR BADGE if this is a blocking error
                                 if (errorObj.isBlockingError) {
                                     const blockingBadge = `<div style="background: #fff3cd; border: 2px solid #ffc107; border-radius: 6px; padding: 10px; margin-bottom: 12px; font-weight: 600; color: #856404;">
@@ -19749,11 +19706,6 @@ You can test various expressions:
                             // === HYBRID SMART QUOTES SYSTEM v2 ===
                             // Clean approach: Strip HTML for quote processing, then reapply structure
                             const beforeFix = formatted;
-                            console.log("🔧 HYBRID QUOTES v2 DEBUG - Input message:", formatted);
-                            console.log("🔧 HYBRID QUOTES v2 DEBUG - displayExpression available:", !!displayExpression);
-                            if (displayExpression) {
-                                console.log("🔧 HYBRID QUOTES v2 DEBUG - displayExpression content:", displayExpression);
-                            }
 
                             // Helper function to create smart quoted content with theme-aware color and typographical quotes
                             const isAuthorMode = document.body.classList.contains('author-mode');
@@ -20113,22 +20065,7 @@ You can test various expressions:
                             return autoFixHtml;
                         })()}
                     `;
-                        console.log("🧩 Sub-expressions panel debug:", {
-                            hasSubExpressions: uiCurrentError.hasSubExpressions,
-                            subExpressionsLength: uiCurrentError.subExpressions ? uiCurrentError.subExpressions.length : 0,
-                            uniqueSubExpressionCount: getUniqueSubExpressionCount(uiCurrentError.subExpressions),
-                            panelShouldShow: !!uiCurrentError.hasSubExpressions,
-                            subExpressionsArray: uiCurrentError.subExpressions,
-                            subExpressionsType: typeof uiCurrentError.subExpressions,
-                            isArray: Array.isArray(uiCurrentError.subExpressions)
-                        });
-
-                        console.log("🎨 Final HTML being set:", finalHTML.substring(0, 200) + "...");
-                        console.log("🎨 BEFORE setting innerHTML - errorDescContent.innerHTML length:", errorDescContent.innerHTML.length);
                         errorDescContent.innerHTML = finalHTML;
-                        console.log("🎨 AFTER setting innerHTML - errorDescContent.innerHTML length:", errorDescContent.innerHTML.length);
-                        console.log("🎨 Verify innerHTML contains formatted message:", errorDescContent.innerHTML.includes('Problem expression:'));
-                        console.log("📋 Error description HTML set with displayExpression:", displayExpression);
                     } else {
                         if (uiTotalErrors === 0 && uiErrorCollection?.errorsInitialized && uiOriginalTotal === 0) {
                             errorDescContent.textContent = 'No errors found - template is ready!';
@@ -20213,7 +20150,6 @@ You can test various expressions:
 
                         // Simplified approach: directly extract problematic components
                         const innerExpr = uiCurrentError.expression || uiCurrentError.fullMatch.replace(/^\${/, '').replace(/}$/, '');
-                        console.log("� Analyzing expression for progressive debugging:", innerExpr);
 
                         // Look for common patterns that need sub-expression analysis
                         let foundSubExpressions = [];
@@ -20692,18 +20628,13 @@ You can test various expressions:
 
         // Main progressive debugging controller
         function startProgressiveDebugging(content, templateData) {
-            console.log("🚀 Starting progressive debugging session...");
-
             // Find all root expressions in content using existing profiler_form.php function
             const rootExpressions = findBalancedExpressions(content);
-            console.log(`📋 Found ${rootExpressions.length} root expressions to debug`);
 
             // Build progressive debug queue with dependency analysis
             const debugQueue = buildProgressiveDebugQueue(rootExpressions, templateData);
-            console.log(`🎯 Built debug queue with ${debugQueue.length} items`);
 
             if (debugQueue.length === 0) {
-                console.log("✅ No expressions need debugging!");
                 return;
             }
 
@@ -20767,15 +20698,11 @@ You can test various expressions:
 
         // Analyze expression for progressive debugging (dependency-ordered sub-expressions)
         function analyzeExpressionForProgressive(rootExpression, templateData) {
-            console.log(`🔍 Analyzing expression for progressive debugging: "${rootExpression.innerExpression}"`);
-
             // Use existing Phase 3 tree analysis from profiler_form.php
             const expressionTree = createExpressionTree(rootExpression.innerExpression);
 
             // Extract all evaluable sub-expressions in dependency order
             const subExpressions = extractDependencyOrderedSubExpressions(expressionTree, rootExpression.innerExpression);
-
-            console.log(`📊 Found ${subExpressions.length} sub-expressions in dependency order`);
 
             return {
                 subExpressions: subExpressions,
@@ -20864,8 +20791,6 @@ You can test various expressions:
 
             const currentItem = state.debugQueue[state.currentIndex];
             const currentSubExpression = currentItem.subExpressions[currentItem.currentSubIndex];
-
-            console.log(`🎯 Processing debug item ${state.currentIndex + 1}/${state.debugQueue.length}, sub-expression ${currentItem.currentSubIndex + 1}/${currentItem.subExpressions.length}`);
 
             // Update the progressive debug UI
             updateProgressiveDebugUI(currentItem, currentSubExpression);
@@ -21039,8 +20964,6 @@ You can test various expressions:
         function completeProgressiveDebugging() {
             const state = window.progressiveDebugState;
             if (!state) return;
-
-            console.log("🎉 Progressive debugging complete!");
 
             showProgressiveSuccess(`Debugging complete! Fixed ${state.successCount} expressions.`);
 
@@ -21430,18 +21353,11 @@ You can test various expressions:
         //
         async function evaluateExpressionForLiveValidation(expression) {
             try {
-                console.log("🔍 LIVE VALIDATION DEBUG: Starting evaluation");
-                console.log("🔍 Input expression:", expression);
-                console.log("🔍 typeof evaluateExpression:", typeof evaluateExpression);
-                console.log("🔍 evaluateExpression function available:", typeof evaluateExpression === 'function');
-
                 // Clean the expression - ensure it has proper wrapper
                 let wrappedExpression = expression.trim();
                 if (!wrappedExpression.startsWith('{')) {
                     wrappedExpression = `{${wrappedExpression}}`;
                 }
-
-                console.log("🔍 Wrapped expression:", wrappedExpression);
 
                 // Use the same unified evaluation system from profiler_form.php
                 if (typeof evaluateExpression === 'function') {
@@ -22220,17 +22136,7 @@ You can test various expressions:
             }
 
             printDebugStats() {
-                console.log("📊 ExpressionReplacer Statistics:", this.debugStats);
-                if (this.debugStats.searchOffsets.length > 0) {
-                    const avgOffset = this.debugStats.searchOffsets.reduce((a, b) => a + b, 0) / this.debugStats.searchOffsets.length;
-                    console.log(`📊 Average search offset: ${avgOffset.toFixed(1)} chars`);
-                    console.log(`📊 Search offset range: ${Math.min(...this.debugStats.searchOffsets)} to ${Math.max(...this.debugStats.searchOffsets)}`);
-                }
-
-                const total = this.debugStats.exactMatches + this.debugStats.nearMatches + this.debugStats.fullRescans;
-                if (total > 0) {
-                    console.log(`📊 Success rates: Exact: ${(this.debugStats.exactMatches/total*100).toFixed(1)}%, Nearby: ${(this.debugStats.nearMatches/total*100).toFixed(1)}%, Rescan: ${(this.debugStats.fullRescans/total*100).toFixed(1)}%`);
-                }
+                // Intentionally left quiet in normal operation.
             }
 
             reset() {
@@ -22537,69 +22443,36 @@ You can test various expressions:
         function applyCompleteExpressionFix(currentError, newExpression) {
             // Inner function that does the actual work
             async function applyCompleteExpressionFix(currentError, newExpression) {
-                console.log("Applying complete expression fix:", {
-                    oldExpression: currentError.expression,
-                    newExpression: newExpression
-                });
-
                 try {
                     // Get the current editor content
-                    console.log("🔍 CodeMirror debug:", {
-                        templateCodeMirror: window.templateCodeMirror,
-                        codeMirrorEditor: window.codeMirrorEditor,
-                        theEditor: window.theEditor,
-                        hasTemplateCodeMirror: !!window.templateCodeMirror,
-                        hasCodeMirrorEditor: !!window.codeMirrorEditor,
-                        hasTheEditor: !!window.theEditor,
-                        theEditorType: typeof window.theEditor,
-                        hasGetCodeMirror: window.theEditor && typeof window.theEditor.getCodeMirror === 'function'
-                    });
-
                     let editor;
                     if (window.theEditor) {
                         // Use Editor.md proper method to get CodeMirror instance
                         if (typeof window.theEditor.getCodeMirror === 'function') {
-                            console.log("🎯 Using theEditor.getCodeMirror() - proper Editor.md method");
                             editor = window.theEditor.getCodeMirror();
 
-                            if (editor && typeof editor.getValue === 'function' && typeof editor.setValue === 'function') {
-                                console.log("🎯 SUCCESS: Got proper CodeMirror instance via getCodeMirror()");
-                            } else {
+                            if (!(editor && typeof editor.getValue === 'function' && typeof editor.setValue === 'function')) {
                                 console.error("🚨 getCodeMirror() returned invalid object:", editor);
                                 return;
                             }
                         } else {
-                            console.log("🔍 getCodeMirror() not available, trying property access");
-                            console.log("🔍 theEditor.codeMirror:", window.theEditor.codeMirror);
-                            console.log("🔍 theEditor.codeMirror type:", typeof window.theEditor.codeMirror);
-                            console.log("🔍 theEditor.codeMirror has getValue:", !!(window.theEditor.codeMirror && window.theEditor.codeMirror.getValue));
-
                             if (window.theEditor.codeMirror && window.theEditor.codeMirror.getValue) {
                                 editor = window.theEditor.codeMirror;
-                                console.log("🎯 SUCCESS: Using theEditor.codeMirror");
                             } else if (window.theEditor.editor && window.theEditor.editor.getValue) {
                                 editor = window.theEditor.editor;
-                                console.log("🎯 Using theEditor.editor fallback");
                             } else if (window.theEditor.cm && window.theEditor.cm.getValue) {
                                 editor = window.theEditor.cm;
-                                console.log("🎯 Using theEditor.cm fallback");
                             } else {
                                 // Let's try all the editor-like properties we found
-                                console.log("🔍 Checking all editor properties:");
-                                console.log("🔍 theEditor.codeEditor:", window.theEditor.codeEditor, "has getValue:", !!(window.theEditor.codeEditor && window.theEditor.codeEditor.getValue));
-
                                 if (window.theEditor.codeEditor && window.theEditor.codeEditor.getValue) {
                                     editor = window.theEditor.codeEditor;
-                                    console.log("🎯 Using theEditor.codeEditor");
                                 } else {
                                     editor = window.templateCodeMirror || window.codeMirrorEditor;
-                                    console.log("🎯 Using final fallback references");
                                 }
                             }
                         }
                     } else {
                         editor = window.templateCodeMirror || window.codeMirrorEditor;
-                        console.log("🎯 theEditor not found, using fallbacks");
                     }
                     if (!editor) {
                         console.error("🚨 CodeMirror editor not found - stopping Apply Fix");
@@ -22635,13 +22508,9 @@ You can test various expressions:
                     const isSnippetMode = window.currentTestMode && window.currentTestMode.isSnippet;
                     const snippetInfo = isSnippetMode ? window.currentTestMode.snippetInfo : null;
 
-                    if (isSnippetMode && snippetInfo) {
-                        console.log("🎯 SNIPPET MODE Apply Fix:", {
-                            originalSelection: snippetInfo.text.substring(0, 100) + '...',
-                            from: snippetInfo.from,
-                            to: snippetInfo.to
-                        });
-                    }
+                        if (isSnippetMode && snippetInfo) {
+                            // Snippet mode applies fixes within the selected region only.
+                        }
 
                     // � CHECK: Detect include() scenario where positions don't match content length
                 const isPositionMismatch = currentError.startPosition > currentContent.length;
@@ -22665,8 +22534,6 @@ You can test various expressions:
                         
                         // 🆕 SNIPPET MODE: Only replace within the original selection
                         if (isSnippetMode && snippetInfo) {
-                            console.log("🎯 SNIPPET MODE: Applying fix within selection bounds");
-                            
                             // Get the currently selected text (user may have edited it)
                             const currentSelection = editor.getRange(snippetInfo.from, snippetInfo.to);
                             
@@ -23022,9 +22889,7 @@ You can test various expressions:
                             // Close the Test & Debug panel first to show user they're returning to editor
                             const resultsPanel = document.getElementById('templateTestResults');
                             if (resultsPanel) {
-                                console.log("🗑️ Removing Test & Debug panel...");
                                 resultsPanel.remove();
-                                console.log("✅ Test & Debug panel removed");
                             } else {
                                 console.warn("⚠️ Test & Debug panel not found - may already be removed");
                             }
@@ -23332,7 +23197,6 @@ You can test various expressions:
 
             // Prevent multiple initialization - check if already initialized
             if (toggle._progressiveInitialized) {
-                console.log("⚠️ Progressive mode already initialized, skipping");
                 // Just update the current error reference and status
                 toggle._currentError = currentError;
 
@@ -23348,13 +23212,11 @@ You can test various expressions:
                     uniqueCount + " sub-expressions found";
 
                 status.textContent = statusText;
-                console.log("📝 Status updated to:", statusText);
                 return;
             }
 
             // Mark as initialized
             toggle._progressiveInitialized = true;
-            console.log("🔧 First-time initialization of progressive mode");
 
             // Initialize progressive mode state on the error object
             if (!currentError.progressiveState) {
@@ -23363,7 +23225,6 @@ You can test various expressions:
                     currentSubIndex: 0,
                     totalSubs: currentError.subExpressions.length
                 };
-                console.log("📊 Initialized progressive state:", currentError.progressiveState);
             }
 
             // Store current error reference on toggle for event handlers
@@ -23381,28 +23242,20 @@ You can test various expressions:
                 uniqueCount + " sub-expressions found";
 
             status.textContent = statusText;
-            console.log("📝 Status updated to:", statusText);
 
             // Set up toggle event listener - only once!
             toggle.onchange = function() {
-                console.log("🔄 Toggle changed to:", toggle.checked, "by user interaction");
                 const currentErr = toggle._currentError;
                 if (!currentErr) {
-                    console.log("❌ No current error available for toggle");
                     return;
                 }
 
                 currentErr.progressiveState.isActive = toggle.checked;
-                console.log("🎛️ Setting navigation display to:", toggle.checked ? 'block' : 'none');
-                console.log("🎛️ Navigation element found:", !!navigation);
                 navigation.style.display = toggle.checked ? 'block' : 'none';
-                console.log("🎛️ Navigation display after setting:", navigation.style.display);
 
                 if (toggle.checked) {
-                    console.log("▶️ Entering progressive mode");
                     enterProgressiveMode(currentErr);
                 } else {
-                    console.log("⏹️ Exiting progressive mode");
                     exitProgressiveMode(currentErr);
                 }
             };
@@ -23531,11 +23384,8 @@ You can test various expressions:
             const status = document.getElementById('progressiveStatus');
 
             if (!currentError.subExpressions || currentError.subExpressions.length === 0) {
-                console.log("❌ No sub-expressions available for progressive mode");
                 return;
             }
-
-            console.log("📊 Sub-expressions available:", currentError.subExpressions.length);
 
             // Start with the first sub-expression
             currentError.progressiveState.currentSubIndex = 0;
@@ -23549,18 +23399,13 @@ You can test various expressions:
                 if (currentError.analysisType === 'manual_fallback') {
                     // For manual fallback, use the specific nested expression that was detected
                     editableContent = currentSub.fullMatch; // This should be something like ${numberToWords(${yearsSince("yr_assn")})}
-                    console.log("🔧 Manual fallback: Using detected nested sub-expression");
                 } else if (currentSub.analysisType === 'tree' && currentSub.fullMatch) {
                     // For tree analysis, use the specific faulty node
                     editableContent = currentSub.fullMatch;
-                    console.log("🔧 Tree analysis: Using faulty node expression");
                 } else {
                     // Fallback to inner expression
                     editableContent = currentSub.innerExpression;
-                    console.log("🔧 Using inner expression from sub-expression analysis");
                 }
-
-                console.log("📝 Setting textarea to sub-expression content:", editableContent);
                 fixTextarea.value = editableContent;
 
                 if (currentError.progressiveState.totalSubs === 1) {
@@ -23585,7 +23430,6 @@ You can test various expressions:
                 } else {
                     statusText = "Step " + (currentError.progressiveState.currentSubIndex + 1) + " of " + currentError.progressiveState.totalSubs + ": " + subExprToShow;
                 }
-                console.log("📊 Setting status:", statusText);
                 status.textContent = statusText;
 
                 // Update navigation counter
@@ -23593,7 +23437,6 @@ You can test various expressions:
                 if (counterElement) {
                     counterElement.textContent = `${currentError.progressiveState.currentSubIndex + 1} of ${currentError.progressiveState.totalSubs}`;
                     counterElement.style.display = 'inline'; // Show counter when sub-expressions are active
-                    console.log("📊 Setting counter:", counterElement.textContent);
                 }
 
                 // 🎯 Add visual error location indicator if we have precise position data
@@ -23634,13 +23477,7 @@ You can test various expressions:
         }
 
         function navigateSubExpression(currentError, direction) {
-            console.log("🧭 navigateSubExpression called with direction:", direction);
-            console.log("Current error:", currentError);
-            console.log("Progressive state:", currentError.progressiveState);
-            console.log("Sub-expressions:", currentError.subExpressions);
-
             if (!currentError.progressiveState || !currentError.subExpressions) {
-                console.log("❌ Missing progressive state or sub-expressions");
                 return;
             }
 
@@ -23648,20 +23485,11 @@ You can test various expressions:
             const newIndex = currentIndex + direction;
             const totalSubs = currentError.subExpressions.length;
 
-            console.log("Navigation details:", {
-                currentIndex: currentIndex,
-                direction: direction,
-                newIndex: newIndex,
-                totalSubs: totalSubs
-            });
-
             // Boundary checking
             if (newIndex < 0 || newIndex >= currentError.subExpressions.length) {
-                console.log("❌ Navigation blocked - out of bounds");
                 return;
             }
 
-            console.log("✅ Navigation allowed - updating index");
             currentError.progressiveState.currentSubIndex = newIndex;
 
             // Use the existing updateCurrentSubExpression function to ensure consistency
@@ -24498,117 +24326,6 @@ You can test various expressions:
         function openWin(link) {
             window.open(link);
         }
-
-        // DEBUG: Monitor preview positioning
-        function logPreviewPositioning() {
-            const container = document.querySelector('.EasyMDEContainer');
-            const previewSide = document.querySelector('.editor-preview-side');
-            const previewFull = document.querySelector('.editor-preview-full');
-            const toolbar = document.querySelector('.editor-toolbar');
-
-            console.log('=== PREVIEW POSITIONING DEBUG ===');
-
-            if (container) {
-                console.log('Container classes:', container.className);
-                console.log('Container position:', {
-                    position: getComputedStyle(container).position,
-                    top: getComputedStyle(container).top,
-                    left: getComputedStyle(container).left,
-                    zIndex: getComputedStyle(container).zIndex
-                });
-            }
-
-            if (previewSide) {
-                console.log('Side preview display:', getComputedStyle(previewSide).display);
-                console.log('Side preview position:', {
-                    position: getComputedStyle(previewSide).position,
-                    top: getComputedStyle(previewSide).top,
-                    right: getComputedStyle(previewSide).right,
-                    height: getComputedStyle(previewSide).height
-                });
-            }
-
-            if (previewFull) {
-                console.log('Full preview display:', getComputedStyle(previewFull).display);
-                console.log('Full preview position:', {
-                    position: getComputedStyle(previewFull).position,
-                    top: getComputedStyle(previewFull).top,
-                    left: getComputedStyle(previewFull).left,
-                    right: getComputedStyle(previewFull).right,
-                    bottom: getComputedStyle(previewFull).bottom,
-                    zIndex: getComputedStyle(previewFull).zIndex
-                });
-            }
-
-            if (toolbar) {
-                console.log('Toolbar position:', {
-                    position: getComputedStyle(toolbar).position,
-                    top: getComputedStyle(toolbar).top,
-                    zIndex: getComputedStyle(toolbar).zIndex
-                });
-            }
-        }
-
-        // Make debug function available globally
-        window.logPreviewPositioning = logPreviewPositioning;
-
-        // Auto-monitor preview mode changes
-        setTimeout(function() {
-            // Monitor for class changes on container
-            if (typeof MutationObserver !== 'undefined') {
-                const container = document.querySelector('.EasyMDEContainer');
-                if (container) {
-                    const observer = new MutationObserver(function(mutations) {
-                        mutations.forEach(function(mutation) {
-                            if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-                                console.log('Container class changed:', mutation.target.className);
-                                setTimeout(logPreviewPositioning, 100);
-                            }
-                        });
-                    });
-
-                    observer.observe(container, {
-                        attributes: true,
-                        attributeFilter: ['class']
-                    });
-                }
-            }
-
-            // Also monitor preview elements directly
-            const previewElements = document.querySelectorAll('.editor-preview-full, .editor-preview-side');
-            previewElements.forEach(function(element) {
-                if (typeof MutationObserver !== 'undefined') {
-                    const observer = new MutationObserver(function(mutations) {
-                        mutations.forEach(function(mutation) {
-                            if (mutation.type === 'attributes' && (mutation.attributeName === 'style' || mutation.attributeName === 'class')) {
-                                console.log('Preview element changed:', mutation.target.className);
-                                setTimeout(logPreviewPositioning, 100);
-                            }
-                        });
-                    });
-
-                    observer.observe(element, {
-                        attributes: true,
-                        attributeFilter: ['style', 'class']
-                    });
-                }
-            });
-
-            console.log('Preview positioning monitoring active. Use window.logPreviewPositioning() for manual check.');
-
-            // Test the logging function immediately
-            logPreviewPositioning();
-        }, 1000);
-
-        // Also test logging immediately when page loads
-        console.log('EDIT.PHP: Basic test log message');
-
-        // DEBUG: Simple DOM change monitoring
-        setTimeout(function() {
-            console.log('DEBUG: Setting up simple DOM monitoring for preview elements');
-
-            // Debug interval removed to reduce console noise
-        }, 1000);
 
         // ============================================================================
         // SNIPPET EVALUATOR - Test single expression using same window as full document

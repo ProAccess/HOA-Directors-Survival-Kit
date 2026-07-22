@@ -2220,6 +2220,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         const LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT = <?php echo json_encode((int)($legal_check_auto_apply['max_change_chars_default'] ?? 2000)); ?>;
         const LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_LIMIT = <?php echo json_encode((int)($legal_check_auto_apply['max_change_chars_limit'] ?? 5000)); ?>;
         const LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD = <?php echo json_encode((int)($legal_check_auto_apply['previous_text_short_threshold'] ?? 5)); ?>;
+        const REFERENCE_PREVIEW_TARGET_ANCHOR_PX = <?php echo json_encode((int)($reference_preview_target_anchor_px ?? 200)); ?>;
         let _activeReferencePreview = null;
         let _activeDependencyLinkKey = '';
         let _previewJurisdiction = '';
@@ -6861,6 +6862,112 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             };
         }
 
+        function _sortedUniquePositiveLines(values) {
+            const out = [];
+            const seen = new Set();
+            (Array.isArray(values) ? values : []).forEach(v => {
+                const n = Number(v || 0);
+                if (!Number.isFinite(n) || n <= 0) return;
+                if (seen.has(n)) return;
+                seen.add(n);
+                out.push(n);
+            });
+            out.sort((a, b) => a - b);
+            return out;
+        }
+
+        function _normalizeDependencyResources(resources) {
+            const list = Array.isArray(resources) ? resources : [];
+            return list.map(resource => {
+                const docs = Array.isArray(resource?.documents) ? resource.documents : [];
+                const byDoc = new Map();
+
+                docs.forEach(doc => {
+                    const scope = String(doc?.scope || 'author');
+                    const path = String(doc?.path || doc?.document_id || '').trim();
+                    const documentId = String(doc?.document_id || path || '').trim();
+                    const key = [scope, path, documentId].join('|');
+
+                    if (!byDoc.has(key)) {
+                        byDoc.set(key, {
+                            scope,
+                            path,
+                            document_id: documentId,
+                            linesSet: new Set(),
+                            referencesMap: new Map(),
+                            snippet_refs: 0,
+                            section_refs: 0,
+                        });
+                    }
+
+                    const entry = byDoc.get(key);
+                    _sortedUniquePositiveLines(doc?.lines || []).forEach(line => entry.linesSet.add(line));
+
+                    const refs = Array.isArray(doc?.references) ? doc.references : [];
+                    refs.forEach(ref => {
+                        const line = Number(ref?.line || 0);
+                        if (!Number.isFinite(line) || line <= 0) return;
+                        entry.linesSet.add(line);
+                        const refKey = [
+                            String(ref?.topic_key || ''),
+                            String(ref?.kind || ''),
+                            line,
+                            String(ref?.resolved_jurisdiction || ''),
+                        ].join('|');
+                        if (!entry.referencesMap.has(refKey)) {
+                            entry.referencesMap.set(refKey, {
+                                topic_key: String(ref?.topic_key || ''),
+                                kind: String(ref?.kind || ''),
+                                line,
+                                resolved_jurisdiction: String(ref?.resolved_jurisdiction || ''),
+                            });
+                        }
+                    });
+
+                    entry.snippet_refs = Math.max(entry.snippet_refs, Number(doc?.snippet_refs || 0));
+                    entry.section_refs = Math.max(entry.section_refs, Number(doc?.section_refs || 0));
+                });
+
+                const mergedDocs = Array.from(byDoc.values()).map(entry => {
+                    const lines = Array.from(entry.linesSet).sort((a, b) => a - b);
+                    const references = Array.from(entry.referencesMap.values()).sort((a, b) => {
+                        const lineDiff = Number(a?.line || 0) - Number(b?.line || 0);
+                        if (lineDiff !== 0) return lineDiff;
+                        return String(a?.topic_key || '').localeCompare(String(b?.topic_key || ''));
+                    });
+                    return {
+                        scope: entry.scope,
+                        path: entry.path,
+                        document_id: entry.document_id,
+                        lines,
+                        references,
+                        snippet_refs: entry.snippet_refs,
+                        section_refs: entry.section_refs,
+                    };
+                });
+
+                const normalized = {
+                    ...(resource || {}),
+                    documents: mergedDocs,
+                };
+
+                normalized.docs_count = mergedDocs.length;
+                normalized.ref_count = mergedDocs.reduce((sum, doc) => sum + ((doc?.lines || []).length), 0);
+                normalized.snippet_refs = mergedDocs.reduce((sum, doc) => sum + Number(doc?.snippet_refs || 0), 0);
+                normalized.section_refs = mergedDocs.reduce((sum, doc) => sum + Number(doc?.section_refs || 0), 0);
+
+                return normalized;
+            });
+        }
+
+        function _normalizeDependencyIndexData(data) {
+            if (!data || typeof data !== 'object') return data;
+            return {
+                ...data,
+                resources: _normalizeDependencyResources(data.resources || []),
+            };
+        }
+
         function _csvEscape(v) {
             const s = String(v == null ? '' : v);
             if (/[",\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
@@ -7015,12 +7122,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return false;
         }
 
-        function _previewTopicSequenceForTemplate(relPath) {
+        function _previewTopicSequenceForTemplate(relPath, preferredScope = '') {
             const targetPath = _ecNormalizeTemplatePath(relPath || '');
             if (!targetPath || !_depsData || !Array.isArray(_depsData.docs)) return [];
 
+            const wantedScope = String(preferredScope || '').trim();
+            const docs = (wantedScope && _depsData.docs.some(doc => String(doc?.scope || 'author') === wantedScope)) ?
+                _depsData.docs.filter(doc => String(doc?.scope || 'author') === wantedScope) :
+                _depsData.docs;
+
             const byTopic = new Map();
-            for (const doc of _depsData.docs) {
+            for (const doc of docs) {
                 const docPath = _ecNormalizeTemplatePath(doc?.path || doc?.document_id || '');
                 if (docPath !== targetPath) continue;
                 const refs = Array.isArray(doc?.references) ? doc.references : [];
@@ -7040,15 +7152,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 .sort((a, b) => (a.line - b.line) || String(a.topic_key || '').localeCompare(String(b.topic_key || '')));
         }
 
-        function _previewTopicSequenceForEditContent(relPath) {
+        function _previewTopicSequenceForEditContent(relPath, preferredScope = '') {
             const targetPath = _ecNormalizeTemplatePath(relPath || '');
             if (!targetPath) return [];
+
+            const wantedScope = String(preferredScope || '').trim();
 
             const rows = _ecSortRowsForDisplay(_ecFilteredRows());
             const sequence = [];
             for (const row of rows) {
                 const dep = _ecDependencyForTopic(row.topic_key);
-                const docs = dep && Array.isArray(dep.documents) ? dep.documents : [];
+                const depDocs = dep && Array.isArray(dep.documents) ? dep.documents : [];
+                const docs = (wantedScope && depDocs.some(doc => String(doc?.scope || 'author') === wantedScope)) ?
+                    depDocs.filter(doc => String(doc?.scope || 'author') === wantedScope) :
+                    depDocs;
                 let bestLine = null;
 
                 for (const doc of docs) {
@@ -7093,31 +7210,38 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 .sort((a, b) => (a.line - b.line) || String(a.topic_key || '').localeCompare(String(b.topic_key || '')));
         }
 
-        async function _getFreshDependencyIndexForPreview(jKey = '') {
+        async function _getFreshDependencyIndexForPreview(jKey = '', force = false) {
             try {
                 const data = await call('getDependencyIndex', {
-                    jurisdiction: jKey || _previewJurisdiction || ''
+                    jurisdiction: jKey || _previewJurisdiction || '',
+                    force: force ? 1 : 0,
                 });
-                if (data && Array.isArray(data.docs)) {
-                    _depsData = data;
+                const normalized = _normalizeDependencyIndexData(data);
+                if (normalized && Array.isArray(normalized.docs)) {
+                    _depsData = normalized;
                 }
-                return data;
+                return normalized;
             } catch (e) {
                 return null;
             }
         }
 
-        function _findTemplateTopicLineInDeps(depData, relPath, topicKey, preferredLine = 0) {
+        function _findTemplateTopicLineInDeps(depData, relPath, topicKey, preferredLine = 0, preferredScope = '') {
             const docs = depData && Array.isArray(depData.docs) ? depData.docs : [];
             const targetPath = _ecNormalizeTemplatePath(relPath || '');
             const desiredTopic = String(topicKey || '').trim();
             const preferred = Number(preferredLine || 0);
+            const wantedScope = String(preferredScope || '').trim();
             if (!targetPath || !desiredTopic) return null;
 
             let bestLine = null;
             let bestDist = Number.MAX_SAFE_INTEGER;
 
-            for (const doc of docs) {
+            const candidateDocs = (wantedScope && docs.some(doc => String(doc?.scope || 'author') === wantedScope)) ?
+                docs.filter(doc => String(doc?.scope || 'author') === wantedScope) :
+                docs;
+
+            for (const doc of candidateDocs) {
                 const docPath = _ecNormalizeTemplatePath(doc?.path || doc?.document_id || '');
                 if (docPath !== targetPath) continue;
                 const refs = Array.isArray(doc?.references) ? doc.references : [];
@@ -7146,6 +7270,35 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             const parsed = _parseLegalRefsInLine(String(row.text || ''), desiredTopic);
             return parsed.length > 0;
+        }
+
+        function _findTopicLineInPreviewLines(lines, topicKey, preferredLine = 0) {
+            const desiredTopic = String(topicKey || '').trim();
+            const rows = Array.isArray(lines) ? lines : [];
+            const preferred = Number(preferredLine || 0);
+            if (!desiredTopic || !rows.length) return null;
+
+            let bestLine = null;
+            let bestDist = Number.MAX_SAFE_INTEGER;
+
+            const checkRow = row => {
+                const lineNo = Number(row?.line || 0);
+                if (!Number.isFinite(lineNo) || lineNo <= 0) return;
+
+                const resolvedRefs = Array.isArray(row?.resolved_refs) ? row.resolved_refs : [];
+                const hasResolved = resolvedRefs.some(ref => String(ref?.topic_key || '') === desiredTopic);
+                const hasParsed = !hasResolved && _parseLegalRefsInLine(String(row?.text || ''), desiredTopic).length > 0;
+                if (!hasResolved && !hasParsed) return;
+
+                const dist = preferred > 0 ? Math.abs(lineNo - preferred) : lineNo;
+                if (dist < bestDist) {
+                    bestDist = dist;
+                    bestLine = lineNo;
+                }
+            };
+
+            rows.forEach(checkRow);
+            return bestLine;
         }
 
         async function previewNavigateTopic(offset) {
@@ -7523,8 +7676,35 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const expectedTopic = String(topicKey || data.topic_key || '').trim();
                 const targetHasExpectedRef = _previewTargetHasTopicRef(targetRow, expectedTopic);
                 if (expectedTopic && !targetHasExpectedRef && allowRelocate) {
-                    const freshDeps = await _getFreshDependencyIndexForPreview(jurisdiction || _previewJurisdiction || '');
-                    const relocatedLine = _findTemplateTopicLineInDeps(freshDeps, relPath, expectedTopic, Number(data.line || line || 0));
+                    // First, relocate using current preview payload so template edits
+                    // are reflected immediately without waiting on dependency refresh.
+                    const payloadRelocatedLine = _findTopicLineInPreviewLines(
+                        data.lines,
+                        expectedTopic,
+                        Number(data.line || line || 0)
+                    );
+                    if (payloadRelocatedLine && Number(payloadRelocatedLine) !== Number(data.line || line || 0)) {
+                        return await openReferencePreview(
+                            scope,
+                            relPath,
+                            payloadRelocatedLine,
+                            expectedTopic,
+                            sourceTab,
+                            jurisdiction,
+                            baseJurisdiction,
+                            false,
+                            'moved'
+                        );
+                    }
+
+                    const freshDeps = await _getFreshDependencyIndexForPreview(jurisdiction || _previewJurisdiction || '', true);
+                    const relocatedLine = _findTemplateTopicLineInDeps(
+                        freshDeps,
+                        relPath,
+                        expectedTopic,
+                        Number(data.line || line || 0),
+                        scope || 'author'
+                    );
                     if (relocatedLine && Number(relocatedLine) !== Number(data.line || line || 0)) {
                         return await openReferencePreview(
                             scope,
@@ -7570,12 +7750,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const levelDefs = _previewLevelDefs(_activeReferencePreview.base_jurisdiction || effectiveJurisdiction || _previewJurisdiction || _ecState.jurisdiction || '');
                 const isEditContentSource = String(sourceTab || 'deps') === 'edit-content';
                 let topicSequence = isEditContentSource ?
-                    _previewTopicSequenceForEditContent(relPath) :
-                    _previewTopicSequenceForTemplate(relPath);
+                    _previewTopicSequenceForEditContent(relPath, scope || 'author') :
+                    _previewTopicSequenceForTemplate(relPath, scope || 'author');
                 if (isEditContentSource && topicSequence.length < 2) {
                     // If Edit By Topic view context cannot provide a usable
                     // sequence, fall back to template-wide dependency order.
-                    topicSequence = _previewTopicSequenceForTemplate(relPath);
+                    topicSequence = _previewTopicSequenceForTemplate(relPath, scope || 'author');
                 }
                 if (!topicSequence.length) {
                     topicSequence = _previewTopicSequenceFromLines(data.lines || []);
@@ -7651,8 +7831,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         const prevDisabled = (anchorMissing || topicIndex <= 0) ? ' disabled' : '';
                         const nextDisabled = (anchorMissing || topicIndex >= (topicSequence.length - 1)) ? ' disabled' : '';
                         navHtml = '<span class="lp-ref-topic-nav">' +
-                            '<button type="button" class="lp-ref-topic-nav-btn"' + prevDisabled + ' onclick="return previewNavigateTopic(-1)">\u2190 Prev</button>' +
-                            '<button type="button" class="lp-ref-topic-nav-btn"' + nextDisabled + ' onclick="return previewNavigateTopic(1)">Next \u2192</button>' +
+                            '<button type="button" class="lp-ref-topic-nav-btn"' + prevDisabled + ' onclick="event.stopPropagation(); return previewNavigateTopic(-1)" ondblclick="event.stopPropagation(); return false;">\u2190 Prev</button>' +
+                            '<button type="button" class="lp-ref-topic-nav-btn"' + nextDisabled + ' onclick="event.stopPropagation(); return previewNavigateTopic(1)" ondblclick="event.stopPropagation(); return false;">Next \u2192</button>' +
                             '</span>';
                     }
                     html += '<div class="' + classes.join(' ') + '" ondblclick="openReferenceInEditorAtLine(' + escapeHtml(String(row.line)) + ')" title="Double-click to open the template editor at this exact line so you can inspect or revise the reference in context.">' +
@@ -7686,11 +7866,30 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     html += renderResolvedRefs(row.resolved_refs || []);
                 }
                 body.innerHTML = html;
+                _anchorReferencePreviewTarget(body);
+                requestAnimationFrame(() => {
+                    _anchorReferencePreviewTarget(body);
+                });
                 _syncPreviewEditButton();
             } catch (e) {
                 body.innerHTML = '<div class="alert alert-danger mx-3">' + escapeHtml(_friendlyActionError('template_preview', e.message)) + '</div>';
                 _syncPreviewEditButton();
             }
+        }
+
+        function _anchorReferencePreviewTarget(bodyEl) {
+            const body = bodyEl || document.getElementById('refPreviewBody');
+            if (!body) return;
+
+            const target = body.querySelector('.lp-ref-line.target');
+            if (!target) return;
+
+            // Keep target line at a stable viewport position for rapid Prev/Next review.
+            // "line 10" equivalent in this pane is approximated as a fixed top offset.
+            const anchorPx = Number.isFinite(Number(REFERENCE_PREVIEW_TARGET_ANCHOR_PX)) ? Number(REFERENCE_PREVIEW_TARGET_ANCHOR_PX) : 200;
+            const desiredScrollTop = Math.max(0, target.offsetTop - anchorPx);
+            const maxScrollTop = Math.max(0, body.scrollHeight - body.clientHeight);
+            body.scrollTop = Math.min(desiredScrollTop, maxScrollTop);
         }
 
         async function copyReferenceLocator() {
@@ -7707,23 +7906,72 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
-        function openReferenceInEditor() {
+        async function _resolveAuthorEditorLine(relPath, topicKey, currentLine, jurisdiction = '') {
+            const cleanPath = String(relPath || '').replace(/^\/+/, '');
+            const desiredTopic = String(topicKey || '').trim();
+            const fallbackLine = parseInt(currentLine || 1, 10) || 1;
+
+            if (!cleanPath || !desiredTopic) {
+                return fallbackLine;
+            }
+
+            try {
+                // First, use a fresh full-file dependency index (author scope preferred)
+                // so jumps are based on complete template references, not windowed previews.
+                const freshDeps = await _getFreshDependencyIndexForPreview(jurisdiction || _previewJurisdiction || '', true);
+                const depLine = _findTemplateTopicLineInDeps(
+                    freshDeps,
+                    cleanPath,
+                    desiredTopic,
+                    fallbackLine,
+                    'author'
+                );
+                if (depLine && Number.isFinite(Number(depLine)) && Number(depLine) > 0) {
+                    return parseInt(depLine, 10);
+                }
+
+                const preview = await call('getTemplateReferencePreview', {
+                    scope: 'author',
+                    path: cleanPath,
+                    line: fallbackLine,
+                    topic_key: desiredTopic,
+                    radius: 60,
+                    jurisdiction: jurisdiction || _previewJurisdiction || '',
+                });
+
+                const previewLine = parseInt(preview?.line || fallbackLine, 10) || fallbackLine;
+                const relocated = _findTopicLineInPreviewLines(preview?.lines || [], desiredTopic, previewLine);
+                return parseInt(relocated || previewLine, 10) || fallbackLine;
+            } catch (e) {
+                return fallbackLine;
+            }
+        }
+
+        async function openReferenceInEditor() {
             if (!_activeReferencePreview) {
                 alert('No reference preview is currently active.');
                 return;
             }
 
-            if ((_activeReferencePreview.scope || 'author') !== 'author') {
-                alert('This reference points to a system template path. The direct open workflow currently targets author templates. Use Copy Locator for manual navigation.');
-                return;
-            }
+            // Even when previewing a system-scoped dependency, attempt to open the
+            // corresponding author template path in the editor workflow. This keeps
+            // "Edit Template" usable after preview relocation across scopes.
 
             const relPath = String(_activeReferencePreview.path || '').replace(/^\/+/, '');
             const fullPath = 'templates/' + relPath;
+            const currentLine = parseInt(_activeReferencePreview.line || 1, 10) || 1;
+            const topicKey = String(_activeReferencePreview.topic_key || '').trim();
+            const targetLine = await _resolveAuthorEditorLine(
+                relPath,
+                topicKey,
+                currentLine,
+                String(_activeReferencePreview.jurisdiction || '').trim().toLowerCase()
+            );
+
             const request = {
                 id: 'req_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
                 pathFile: fullPath,
-                line: parseInt(_activeReferencePreview.line || 1, 10) || 1,
+                line: targetLine,
                 scope: 'author',
                 source: 'legal_packages_dependencies',
                 ts: Date.now()
@@ -7733,7 +7981,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             localStorage.setItem('editorOpenRequest', JSON.stringify(request));
 
             // Store return context so the editor can show a "Return to Legal Packages" button.
-            _storeReturnContext();
+            _storeReturnContext(targetLine);
 
             // Navigate in-app so the editor can prompt save/discard/cancel when needed.
             _lpNavigatingAway = true; // suppress the back-nav guard for this intentional navigation
@@ -7741,7 +7989,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         // Store the context so the editor can show a "Return to Legal Packages" button.
-        function _storeReturnContext() {
+        function _storeReturnContext(overrideLine = null) {
             if (!_activeReferencePreview) return;
             const {
                 scope,
@@ -7750,6 +7998,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 topic_key,
                 source_tab
             } = _activeReferencePreview;
+            const returnLine = parseInt(overrideLine || line || 1, 10) || 1;
             const linkId = _depLinkId(scope || 'author', path || '', line || 1, topic_key || '', source_tab || 'deps');
             const depKey = _depRefKey(scope || 'author', path || '', line || 1, topic_key || '');
             const ctx = {
@@ -7757,11 +8006,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 tab: (source_tab === 'edit-content') ? 'edit-content' : 'deps',
                 linkId,
                 depKey,
-                label: (path || '') + ':' + (line || 1),
+                label: (path || '') + ':' + returnLine,
                 previewContext: {
-                    scope: scope || 'author',
+                    // After "Edit Template", return preview should prefer author scope
+                    // so newly edited template content is reflected immediately.
+                    scope: 'author',
                     path: path || '',
-                    line: line || 1,
+                    line: returnLine,
                     topic_key: topic_key || '',
                     source_tab: source_tab || 'deps',
                     jurisdiction: String(_activeReferencePreview.jurisdiction || '').trim().toLowerCase(),
@@ -7911,11 +8162,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             resWrap.innerHTML = '<div class="lp-loading">Loading…</div>';
             try {
                 try {
-                    _depsData = await _depsTimedCall(force);
+                    _depsData = _normalizeDependencyIndexData(await _depsTimedCall(force));
                 } catch (firstErr) {
                     // Automatic self-heal path: if the first attempt stalls/fails,
                     // retry once with a forced rebuild so users are not stuck.
-                    _depsData = await _depsTimedCall(true);
+                    _depsData = _normalizeDependencyIndexData(await _depsTimedCall(true));
                 }
                 depsLoaded = true;
                 _depsLastLoadedAt = Date.now();
@@ -9887,33 +10138,109 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return _ecState.depByTopic.get(topicKey) || null;
         }
 
-        function _ecDependencyDocsHtml(topicKey) {
+        function _ecDependencyEntriesForTopic(topicKey) {
             const dep = _ecDependencyForTopic(topicKey);
             const allDocs = (dep && Array.isArray(dep.documents)) ? dep.documents : [];
             const displayMode = _ecDisplayMode();
             const templatePath = _ecCurrentTemplatePath();
 
-            const docs = (displayMode === 'template' && templatePath) ?
+            const docsPreScope = (displayMode === 'template' && templatePath) ?
                 allDocs.filter(d => _ecNormalizeTemplatePath(d?.path || d?.document_id || '') === templatePath) :
                 allDocs;
 
-            if (!docs.length) return '<span class="text-muted">—</span>';
+            // "Templates for author <uid>" should not combine author + system lines.
+            // Prefer author-scope references, and only fall back to non-author when
+            // no author docs are available for this topic/template.
+            const authorDocs = docsPreScope.filter(d => String(d?.scope || 'author') === 'author');
+            const docs = authorDocs.length ? authorDocs : docsPreScope;
 
-            return docs.map(d => {
-                const links = (d.lines || []).map(line => {
-                    const refs = Array.isArray(d?.references) ? d.references : [];
-                    const hit = refs.find(ref => String(ref.topic_key || '') === String(topicKey || '') && Number(ref.line || 0) === Number(line || 0));
+            const byPathLine = new Map();
+
+            docs.forEach(d => {
+                const scope = String(d?.scope || 'author');
+                const path = String(d?.path || d?.document_id || '').trim();
+                const refs = Array.isArray(d?.references) ? d.references : [];
+                const marker = ((Number(d?.snippet_refs || 0) + Number(d?.section_refs || 0)) > 0);
+
+                (Array.isArray(d?.lines) ? d.lines : []).forEach(lineRaw => {
+                    const line = Number(lineRaw || 0);
+                    if (!Number.isFinite(line) || line <= 0) return;
+
+                    const hit = refs.find(ref => String(ref.topic_key || '') === String(topicKey || '') && Number(ref.line || 0) === line);
                     const resolvedJ = String(hit?.resolved_jurisdiction || '').trim();
-                    return _dependencyLineLink(d.scope || '', d.path || '', line, topicKey, 'L' + line, 'edit-content', resolvedJ || _ecState.jurisdiction || _previewJurisdiction || '');
-                }).join('|');
-                const markers = [];
-                if (((d.snippet_refs || 0) + (d.section_refs || 0)) > 0) markers.push('<span class="badge badge-light border mr-1">Context Entry</span>');
-                const sampleLine = Number((d.lines || [])[0] || 0) || 0;
-                const depKey = sampleLine ? _depRefKey(d.scope || 'author', d.path || '', sampleLine, topicKey || '') : '';
+
+                    const normalizedPath = _ecNormalizeTemplatePath(path);
+                    const key = [normalizedPath, line].join('|');
+                    const existing = byPathLine.get(key);
+                    if (!existing) {
+                        byPathLine.set(key, {
+                            scope,
+                            path,
+                            normalized_path: normalizedPath,
+                            line,
+                            resolved_jurisdiction: resolvedJ,
+                            has_transformer: marker,
+                        });
+                        return;
+                    }
+
+                    // Merge duplicate path+line entries from different source variants.
+                    // Prefer author scope, non-empty resolved jurisdiction, and keep
+                    // Context Entry marker if any duplicate has it.
+                    existing.has_transformer = !!(existing.has_transformer || marker);
+                    if (!existing.resolved_jurisdiction && resolvedJ) {
+                        existing.resolved_jurisdiction = resolvedJ;
+                    }
+                    if (existing.scope !== 'author' && scope === 'author') {
+                        existing.scope = scope;
+                        existing.path = path || existing.path;
+                    }
+                });
+            });
+
+            const out = Array.from(byPathLine.values());
+            out.sort((a, b) => {
+                const pathCmp = String(a.path || '').localeCompare(String(b.path || ''));
+                if (pathCmp !== 0) return pathCmp;
+                return Number(a.line || 0) - Number(b.line || 0);
+            });
+
+            return out;
+        }
+
+        function _ecDependencyMetrics(topicKey) {
+            const entries = _ecDependencyEntriesForTopic(topicKey);
+            const docSet = new Set(entries.map(e => _ecNormalizeTemplatePath(e.path || '')));
+            const transformerRefs = entries.filter(e => !!e.has_transformer).length;
+            return {
+                entries,
+                docs_count: docSet.size,
+                ref_count: entries.length,
+                transformer_refs: transformerRefs,
+            };
+        }
+
+        function _ecDependencyDocsHtml(topicKey) {
+            const entries = _ecDependencyEntriesForTopic(topicKey);
+            if (!entries.length) return '<span class="text-muted">—</span>';
+
+            return entries.map(item => {
+                const link = _dependencyLineLink(
+                    item.scope || '',
+                    item.path || '',
+                    item.line,
+                    topicKey,
+                    'L' + item.line,
+                    'edit-content',
+                    item.resolved_jurisdiction || _ecState.jurisdiction || _previewJurisdiction || ''
+                );
+                const depKey = _depRefKey(item.scope || 'author', item.path || '', item.line, topicKey || '');
                 const activeClass = (depKey && _activeDependencyLinkKey && _activeDependencyLinkKey === depKey) ? ' dep-entry-active' : '';
-                return '<div class="dep-entry-line' + activeClass + '" data-dep-row-key="' + depKey + '" style="margin:1px 0">' + escapeHtml(d.path || d.document_id || '') +
-                    (markers.length ? ' ' + markers.join('') : '') +
-                    '@' + (links || escapeHtml((d.lines || []).join('|'))) + '</div>';
+                const marker = item.has_transformer ? '<span class="badge badge-light border mr-1">Context Entry</span> ' : '';
+
+                return '<div class="dep-entry-line' + activeClass + '" data-dep-row-key="' + depKey + '" style="margin:1px 0">' +
+                    escapeHtml(item.path || '') + ' ' + marker + '@' + (link || escapeHtml('L' + item.line)) +
+                    '</div>';
             }).join('');
         }
 
@@ -10326,10 +10653,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     lastCat = row.category;
                 }
 
-                const dep = _ecDependencyForTopic(row.topic_key);
-                const depDocs = dep ? (dep.docs_count || 0) : 0;
-                const depRefs = dep ? (dep.ref_count || 0) : 0;
-                const depTransformer = dep ? ((dep.snippet_refs || 0) + (dep.section_refs || 0)) : 0;
+                const depMetrics = _ecDependencyMetrics(row.topic_key);
+                const depDocs = depMetrics.docs_count || 0;
+                const depRefs = depMetrics.ref_count || 0;
+                const depTransformer = depMetrics.transformer_refs || 0;
                 const subtopicClick = ' onclick="_openContextEntryParamsForTopic(\'' + escapeHtml(row.topic_key).replace(/'/g, "\\'") + '\',\'' + escapeHtml(row.sub_key || '').replace(/'/g, "\\'") + '\')"';
 
                 h += '<tr>' +
@@ -10777,9 +11104,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                 if (!_depsData) {
                     try {
-                        _depsData = await call('getDependencyIndex', {
+                        const depsRaw = await call('getDependencyIndex', {
                             jurisdiction: _ecState.jurisdiction || _previewJurisdiction || ''
                         });
+                        _depsData = _normalizeDependencyIndexData(depsRaw);
                         depsLoaded = true;
                     } catch (err) {
                         _depsData = null;

@@ -252,6 +252,15 @@ $fix_validation_debounce_ms = 500; // Debounce for live fix validation (ms)
 $enable_live_fix_validation = true; // Enable live validation while editing expressions
 $refresh_badges_on_apply_fix = true; // Refresh validation badges only after Apply Fix succeeds
 
+// Reference preview scroll anchoring (px from top of preview pane)
+// Used by Jurisdiction Context Engine Preview Prev/Next navigation.
+$reference_preview_target_anchor_px = (int)(getenv('REFERENCE_PREVIEW_TARGET_ANCHOR_PX') ?: 300);
+if ($reference_preview_target_anchor_px < 0) {
+    $reference_preview_target_anchor_px = 0;
+} elseif ($reference_preview_target_anchor_px > 1000) {
+    $reference_preview_target_anchor_px = 1000;
+}
+
 // Side-by-side editor/preview slows performance on large files; limit size for side-by-side
 $side_by_side_size_limit = 50; // Max file size in KB for side-by-side editor/preview;
 $search_highlight_limit = 100; // Max file size in KB for search highlighting; (larger files may be slow)

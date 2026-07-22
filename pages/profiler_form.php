@@ -8033,15 +8033,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 throw new Error(`Evaluation timeout after ${MAX_EVAL_TIME}ms`);
             }
 
-            Logger.debug(`🔍 UNIFIED EVALUATION DEBUG: Processing text of length ${text.length} (call #${window._evalCallCount})`);
-            Logger.debug(`🔍 First 200 chars: "${text.substring(0, 200)}..."`);
-            Logger.debug(`🔍 Contains curly braces: ${text.includes('{') ? 'YES' : 'NO'}`);
             if (text.includes('{')) {
                 const braceMatches = text.match(/\{[^}]*\}/g);
                 Logger.debug(`🔍 Found ${braceMatches ? braceMatches.length : 0} brace patterns:`, braceMatches ? braceMatches.slice(0, 5) : 'none');
-
-                // 🐛 DEBUG: Store all simple patterns for comparison
-                window.allSimplePatterns = braceMatches || [];
             }
 
             // Preserve existing errors from processing file 'include' - don't reset if include errors exist
@@ -8731,16 +8725,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 }
             }
 
-            // 🔍 DEBUG: Log publication metadata fields
-            Logger.debug('🔍 PUBLICATION METADATA CHECK:', {
-                has_pub_title: 'pub_title' in dataForEvaluation,
-                pub_title_value: dataForEvaluation.pub_title,
-                has_pub_author: 'pub_author' in dataForEvaluation,
-                pub_author_value: dataForEvaluation.pub_author,
-                has_pub_author_complete: 'pub_author_complete' in dataForEvaluation,
-                pub_author_complete_value: dataForEvaluation.pub_author_complete
-            });
-
             // Process expressions with unified evaluation system
             let result = text;
 
@@ -9137,11 +9121,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 console.error(`❌ Error applying evaluated results:`, error);
                 console.error(`   Stack trace:`, error.stack);
             }
-
-            // 🔍 DIAGNOSTIC: Check if we reach multi-pass section
-            Logger.debug(`🔍 DIAGNOSTIC: About to start multi-pass. result exists: ${!!result}, result length: ${result?.length}, result type: ${typeof result}`);
-            Logger.debug(`🔍 DIAGNOSTIC: result first 200 chars:`, result?.substring(0, 200));
-            Logger.debug(`🔍 DIAGNOSTIC: genErrNum: ${genErrNum}, errors: ${genErrors.length}`);
 
             // 🔄 MULTI-PASS RECURSIVE EVALUATION
             // Continue evaluating expressions until no more are found (handles nested expressions in function results)
