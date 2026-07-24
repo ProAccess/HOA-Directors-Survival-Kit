@@ -68,7 +68,7 @@ Our Board is not a group of neighbors meeting informally to sort things out. We 
 
 That distinction matters most at the points where neighborly instincts and legal duty disagree — and they do, regularly. Directors have to hold both at once: keep the relationships warm, and enforce the rules uniformly. Strategies for navigating that tension appear below under *The social environment*.
 
-### We're a hybrid of both a *Government* and a *Corporation*{keep_with_next=4}
+### We're a hybrid of both a *Government* and a *Corporation*{#hybrid keep_with_next=4}
 
 ![We are a hybrid of a corporation and a government.](images-md/Law book collection.png){width=45%  position=float-right cap_text_style=italic adjust_frame_ht=-2}
 {insert("corp_structure/quasi_government")}
@@ -81,7 +81,7 @@ The moment you take your seat, you inherit the duties set out in {state + " stat
 
 If a rule or a provision of our Bylaws or {docs_abbrev} is genuinely unfair, contrary to members' interests, and not required by our lenders, the city, or the law, we can change it. Both documents include amendment procedures. What we cannot do is simply ignore a rule, or enforce it inconsistently, arbitrarily, or selectively.
 
-### You are obligated to study and investigate: Due diligence
+#### We are obligated to study and investigate: Due diligence
 
 A fiduciary also owes a duty of *due diligence*. That means we cannot run the Association's business as casually as we might run our own personal affairs. We exercise the care a reasonable person would when protecting someone else's interests, and we apply the generally accepted standards and practices of prudent business management.
 
@@ -89,7 +89,7 @@ A fiduciary also owes a duty of *due diligence*. That means we cannot run the As
 
 ![](images-md/due-diligence.jpg){width=90% position=center cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain adjust_frame_ht=-2}
 
-### You are obligated to inform yourself of our documents and applicable laws
+#### We are obligated to inform ourselves of our governing documents and applicable law
 
 Failing to meet our obligations can cause real trouble. Lawsuits against homeowners associations are not unusual, and they are markedly more common against associations that are poorly run or inattentive. We do carry D&O (directors' and officers') liability insurance, but a suit can still raise premiums and consume time, energy, and money in ways the policy won't reimburse — and there are exclusions.
 
@@ -99,7 +99,8 @@ When a significant legal question comes up, the President — or another directo
 
 Budget for these consultations under *Legal Services* or *Professional Services*.
 
-### Duty of loyalty
+#### We have a duty of loyalty
+
 {insert("fiduciary/duty_of_loyalty")}
 
 ## The social environment
@@ -203,7 +204,7 @@ Once you're on the Board, make every effort to attend every meeting. The occasio
 
 ### At the meeting
 
-![](images-md/meeting-with-cat.jpg){width=50% position=float-right  adjust_frame_ht=-2}
+![](images-md/meeting-with-cat.jpg){width=50% position=float-right  adjust_frame_ht=-1}
 
 Stay on the agenda. By law we cannot act on any matter that isn't on it.
 
@@ -213,13 +214,38 @@ Vigorous debate is healthy. It is most useful when you **know your facts** — a
 
 ### Meetings must be *open* and our business *transparent*
 
-Transparency laws require proper notice for every meeting. {ifThen(state === "California", "California Civil Code 4935", "State law")} and our Bylaws permit closed executive sessions only for specific topics: litigation, contracts, member discipline, personnel matters, and assessment-payment disputes. Directors cannot close a meeting on a whim. Minutes of every open meeting must be recorded and made available to members.
+Except for *executive sessions* permitted by statute, meetings must be open and accessible to all members.
+
+#### Executive sessions
 
 {insert("open_meeting/executive_session")}
+
+#### Members' participation
+
+{insert("open_meeting/member_participation")}
 
 ### Minutes are required
 
 {insert("open_meeting/minutes_requirement")}
+
+### Proper notice is required
+
+{insert("open_meeting/notice_requirement")}
+
+### Hybrid and virtual meetings{#virtual_meetings}
+
+{insert("open_meeting/virtual_meetings")}
+
+### Recording meetings
+
+This is another example of why HOAs are regarded as a [hybrid](#hybrid) of a Corporation and Government. Whereas government generally encourages openness and free press coverage and recording, HOAs place limits. We do not, for example, permit recording of Board meetings as a default practice. Recordings of open meetings
+
+- Are likely discoverable in litigation, even when minutes would have been the only formal record.
+- May discourage candid Board discussion.
+- Raise privacy questions if members appear in the recording.
+- Create a retention obligation that adds to the Board's records workload.
+
+Minutes — not recordings — are the legal record of what was decided. If a recording is made for the limited purpose of preparing the minutes, delete it after the minutes are approved.
 
 ### Support each other
 
@@ -860,7 +886,7 @@ A reserves study is not something that should be attempted by lay directors as i
 
 ### Funding must not be compromised
 
-Reserve funding is not optional. Voices will always argue against dues increases, and cutting reserve contributions may seem a convenient way to quiet dissension—but it is a fiduciary failure with inevitable consequences. History offers examples ranging from property value declines to catastrophic structural failures caused by directors sacrificing long-term health for short-term political ease. 
+Reserve funding is not optional. Voices may argue against dues increases, and cutting reserve contributions may seem a convenient way to quiet dissension — but that would be a lapse of fiduciary duty with inevitable deliterious consequences. History offers examples ranging from property value declines to catastrophic structural failures caused by directors sacrificing long-term health for short-term political ease. 
 
 Were we to defer a required increase of funding to reserves, *we would be borrowing against our future, burdening future owners and eliciting dilapidation and lower property values — a deriliction of directors' duties. Reserve funding must not be compromised.*
 
@@ -1517,66 +1543,6 @@ When a dispute concludes, capture any lessons learned:
 - Did the Board's tone contribute to escalation? What can we do differently next time?
 
 A Board that learns from disputes has fewer of them.
-
-___
-\newpage
-
-# Hybrid and virtual meetings{#virtual_meetings}
-
-Most Boards now hold at least some meetings online, in whole or in part. Done well, hybrid and virtual meetings expand member participation and reduce barriers to attending. Done poorly, they create governance and notice problems.
-
-## When virtual or hybrid meetings are permitted
-
-Whether the Association may hold a meeting entirely online, or only as a hybrid (some members in person, some online), depends on:
-
-- Our governing documents (Bylaws may address it expressly or be silent);
-- The state statutes governing common interest developments;
-- The notice provided to members for that specific meeting.
-
-{insert("open_meeting/notice_requirement")}
-
-When the governing documents are silent and the statute permits, the Board may adopt a policy describing when virtual or hybrid meetings will be used. That policy then becomes the consistent basis for future meetings.
-
-## Notice requirements still apply
-
-The shift to virtual or hybrid does *not* relax notice requirements. Notices must:
-
-- Reach members through the same channels (mail, email, posting) used for in-person meetings.
-- Be sent within the same timeframes our governing documents and statute require.
-- Identify the meeting platform and provide login information clearly enough that any member can join.
-- Identify a physical location for hybrid meetings.
-- Be archived as part of the meeting record.
-
-## Conducting the meeting
-
-A few practices keep virtual and hybrid meetings orderly:
-
-- **Test the technology before each meeting.** Confirm audio, video, screen-sharing, and remote access work for the chair and any presenters.
-- **Identify everyone.** At the start of the meeting, every Board member states their name. Members joining are admitted from a waiting room and identified.
-- **Use a clear participation protocol.** State how members raise their hands (chat, reaction, voice), how the chair recognizes speakers, and how the open forum will be conducted online.
-- **Run the meeting against the agenda.** The meeting structure stays the same as for in-person meetings; only the medium changes.
-- **Mute when not speaking.** Background noise breaks meetings.
-- **Confirm votes audibly.** Roll-call voting is simpler than visual hand-counts in a virtual environment and produces a clear minute record.
-- **Address technical interruptions calmly.** If a director loses connection, pause; if a member is disrupting, mute and address it under your participation policy.
-
-## Executive sessions
-
-Virtual executive sessions are permitted in most jurisdictions where executive session is permitted at all, but use a separate, secured channel — a different meeting link, password-protected, with a waiting room. After the executive session ends, the open meeting resumes on the original link.
-
-## Recording meetings
-
-Do not record Board meetings as a default practice. Recordings of open meetings:
-
-- Are likely discoverable in litigation, even when minutes would have been the only formal record.
-- May discourage candid Board discussion.
-- Raise privacy questions if members appear in the recording.
-- Create a retention obligation that adds to the Board's records workload.
-
-Minutes — not recordings — are the legal record of what was decided. If a recording is made for the limited purpose of preparing the minutes, delete it after the minutes are approved.
-
-## Accessibility
-
-Virtual meetings should not become a barrier for members without internet access or with limited technical comfort. A telephone dial-in option, in-person attendance for hybrid meetings, and patient onboarding for first-time virtual attendees keep the door open for everyone.
 
 ___
 \newpage

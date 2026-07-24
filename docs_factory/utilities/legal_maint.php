@@ -231,13 +231,18 @@ function ensureCatalogCategoryDefaults(string $categoryKey, string $categoryDesc
 function performRolloutArtifactRegeneration(int $batchSize = 150): array
 {
     $base = systemBase();
+    $docsFactoryBase = realpath(__DIR__ . '/..') ?: '';
     $registryPath = $base . '/jurisdictions/registry.json';
-    $manifestPath = $base . '/gendocs/legal_packages/manifest.json';
-    $catalogPath = $base . '/gendocs/legal_packages/context_entry_catalog.json';
-    $docDir = $base . '/Documentation/AI_Jurisdiction_Context_Engine_Rollout';
+    $manifestPath = $base . '/manifest.json';
+    $catalogPath = $base . '/context_entry_catalog.json';
+    $docDir = $docsFactoryBase . '/Documentation/AI_Jurisdiction_Context_Engine_Rollout';
     $scopePath = $docDir . '/jurisdiction_research_scope.csv';
     $queuePath = $docDir . '/ai_research_queue.csv';
     $batchManifestPath = $docDir . '/ai_research_batch_manifest.csv';
+
+    if ($base === '' || $docsFactoryBase === '') {
+        return ['error' => 'Unable to resolve legal package base paths'];
+    }
 
     if (!is_dir($docDir) && !mkdir($docDir, 0775, true)) {
         return ['error' => 'Unable to create output directory'];
@@ -365,6 +370,77 @@ function performRolloutArtifactRegeneration(int $batchSize = 150): array
     $manifestRaw = @file_get_contents($manifestPath);
     $manifest = is_string($manifestRaw) ? json_decode($manifestRaw, true) : null;
     $topicCategories = is_array($manifest['topic_categories'] ?? null) ? $manifest['topic_categories'] : [];
+
+    // Ensure every Topic/Subtopic has at least one canonical Context Entry file.
+    // If a topic key has no canonical "sub.md" file anywhere in system jurisdictions,
+    // create an empty scaffold at system global/default so synthesis has a resolvable
+    // file target and operators can review generated language.
+    $scaffoldCreated = 0;
+    $scaffoldExisting = 0;
+    $scaffoldErrors = [];
+    $existingCanonicalTopics = [];
+    foreach (glob($base . '/jurisdictions/*/*/*/*.md') ?: [] as $file) {
+        $rel = str_replace($base . '/jurisdictions/', '', (string)$file);
+        $parts = explode('/', $rel);
+        if (count($parts) < 4) {
+            continue;
+        }
+        $category = (string)$parts[2];
+        $name = (string)$parts[3];
+        if (!str_ends_with($name, '.md')) {
+            continue;
+        }
+        $sub = preg_replace('/\.md$/', '', $name);
+        if (strpos($sub, '--ctx-') !== false) {
+            continue;
+        }
+        if ($category !== '' && $sub !== '') {
+            $existingCanonicalTopics[$category . '/' . $sub] = true;
+        }
+    }
+
+    $globalDefaultBase = $base . '/jurisdictions/global/default';
+    if (!is_dir($globalDefaultBase) && !@mkdir($globalDefaultBase, 0775, true)) {
+        return ['error' => 'Unable to create global/default scaffold directory'];
+    }
+
+    foreach ($topicCategories as $category => $categoryData) {
+        $topicKeys = is_array($categoryData['topic_keys'] ?? null) ? $categoryData['topic_keys'] : [];
+        foreach ($topicKeys as $subKey => $_description) {
+            $topicKey = (string)$category . '/' . (string)$subKey;
+            if (isset($existingCanonicalTopics[$topicKey])) {
+                $scaffoldExisting++;
+                continue;
+            }
+
+            $topicDir = $globalDefaultBase . '/' . $category;
+            if (!is_dir($topicDir) && !@mkdir($topicDir, 0775, true)) {
+                $scaffoldErrors[] = 'mkdir failed: ' . $topicDir;
+                continue;
+            }
+
+            $targetFile = $topicDir . '/' . $subKey . '.md';
+            if (file_exists($targetFile)) {
+                $scaffoldExisting++;
+                $existingCanonicalTopics[$topicKey] = true;
+                continue;
+            }
+
+            $stub = "<!-- Context Entry scaffold created by Update System Records\n"
+                . "Topic/Subtopic: " . $topicKey . "\n"
+                . "Created: " . date('Y-m-d') . "\n"
+                . "Replace this placeholder with finalized language.\n"
+                . "-->\n";
+
+            if (@file_put_contents($targetFile, $stub) === false) {
+                $scaffoldErrors[] = 'write failed: ' . $targetFile;
+                continue;
+            }
+
+            $scaffoldCreated++;
+            $existingCanonicalTopics[$topicKey] = true;
+        }
+    }
 
     $catalogRaw = @file_get_contents($catalogPath);
     $catalog = is_string($catalogRaw) ? json_decode($catalogRaw, true) : null;
@@ -590,6 +666,10 @@ function performRolloutArtifactRegeneration(int $batchSize = 150): array
         'scope_rows' => count($scopeRows) - 1,
         'queue_rows' => count($queueRows),
         'batches_created' => count($batches),
+        'scaffold_created' => $scaffoldCreated,
+        'scaffold_existing' => $scaffoldExisting,
+        'scaffold_error_count' => count($scaffoldErrors),
+        'scaffold_errors' => $scaffoldErrors,
         'artifacts' => [
             'jurisdiction_research_scope.csv',
             'ai_research_queue.csv',
@@ -6143,6 +6223,9 @@ switch ($action) {
                 'scope_rows' => $result['scope_rows'] ?? 0,
                 'queue_rows' => $result['queue_rows'] ?? 0,
                 'batches_created' => $result['batches_created'] ?? 0,
+                'scaffold_created' => $result['scaffold_created'] ?? 0,
+                'scaffold_existing' => $result['scaffold_existing'] ?? 0,
+                'scaffold_error_count' => $result['scaffold_error_count'] ?? 0,
                 'artifacts_updated' => $result['artifacts'] ?? [],
             ]);
         }
@@ -6153,7 +6236,11 @@ switch ($action) {
                 ? max(25, (int)$params['batch_size'])
                 : 150;
 
-            $docDir = systemBase() . '/Documentation/AI_Jurisdiction_Context_Engine_Rollout';
+            $docsFactoryBase = realpath(__DIR__ . '/..') ?: '';
+            if ($docsFactoryBase === '') {
+                jsonExit(['error' => 'Unable to resolve docs_factory base path.'], 500);
+            }
+            $docDir = $docsFactoryBase . '/Documentation/AI_Jurisdiction_Context_Engine_Rollout';
             $inQueue = $docDir . '/ai_research_queue.csv';
             if (!file_exists($inQueue)) {
                 jsonExit(['error' => 'ai_research_queue.csv not found. Regenerate rollout artifacts first.'], 404);

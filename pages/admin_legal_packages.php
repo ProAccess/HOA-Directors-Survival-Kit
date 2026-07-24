@@ -1248,7 +1248,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         <button class="btn btn-sm btn-outline-danger" data-toggle="modal" data-target="#topicMutationModal" id="btnOpenRetireTopicSubtopic" title="Retire an existing Topic/Subtopic identifier with previewed impact checks before applying changes.">
                             <i class="fa fa-archive"></i> Retire Topic/Subtopic
                         </button>
+                        <button class="btn btn-sm btn-outline-secondary" id="btnUpdateAfterTopicChange" title="Required after adding, renaming, retiring, or moving Topic/Subtopic identifiers (or adding jurisdictions) so system records and research lists reflect your change.">
+                            <i class="fa fa-refresh"></i> Update System Records
+                        </button>
                     </div>
+                    <div id="updateSystemRecordsInlineStatus" class="text-muted" style="width:100%;font-size:0.85em;display:none;"></div>
                 </div>
 
                 <div class="d-flex flex-wrap align-items-stretch mb-3" style="gap:12px">
@@ -1372,8 +1376,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <div class="border rounded p-2 mb-3" style="background:#f0f8ff">
                         <div class="d-flex flex-wrap align-items-start justify-content-between mb-2" style="gap:12px">
                             <div style="flex:1">
-                                <strong><i class="fa fa-cogs"></i> Rollout Artifacts Management</strong>
-                                <small class="text-muted d-block mt-1">Rebuild planning queue and batch manifests when taxonomy or jurisdiction scope changes. Start here after adding new topics or jurisdictions.</small>
+                                <strong><i class="fa fa-cogs"></i> Update System Records</strong>
+                                <small class="text-muted d-block mt-1">Use this required step after Topic/Subtopic or jurisdiction changes so system records and research lists are updated.</small>
                             </div>
                         </div>
                         <div id="rolloutStatusWrap" class="d-flex flex-wrap align-items-end" style="gap:12px; margin-bottom:12px">
@@ -1388,8 +1392,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                 <input type="number" id="rolloutBatchCustom" class="form-control form-control-sm mt-1" placeholder="Custom size (25–5000)" min="25" max="5000" style="width:160px">
                             </div>
                             <div>
-                                <button class="btn btn-sm btn-outline-primary" id="btnRegenerateRollout" title="Regenerate jurisdiction_research_scope.csv, ai_research_queue.csv, and ai_research_batch_manifest.csv from current manifest and jurisdictions. Requires system permission.">
-                                    <i class="fa fa-refresh"></i> Regenerate Rollout
+                                <button class="btn btn-sm btn-outline-primary" id="btnRegenerateRollout" title="Required after Topic/Subtopic or jurisdiction changes. Updates system records and research lists from current manifest and jurisdictions. Requires system permission.">
+                                    <i class="fa fa-refresh"></i> Update System Records
                                 </button>
                             </div>
                             <div>
@@ -2388,9 +2392,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             btnUsePreviewOccurrenceCache: 'Populate occurrence-cache filters from the active dependency preview context, then load matching rows.',
             btnClearOccurrenceCache: 'Delete occurrence-cache entries matching current filters. Use dry run first to preview.',
             occCacheDryRun: 'When enabled, shows what would be deleted without deleting files.',
-            rolloutBatchProfile: 'Select a batch-size profile for regenerating rollout artifacts (Compact/Standard/Large) or leave empty to use a custom value.',
+            rolloutBatchProfile: 'Select how many items should be processed per batch when finalizing system updates, or leave empty to use a custom value.',
             rolloutBatchCustom: 'Enter a custom batch size (25–5000 rows per batch). Overrides any selected profile. Leave empty to use the profile.',
-            btnRegenerateRollout: 'Rebuild jurisdiction_research_scope.csv, ai_research_queue.csv, and ai_research_batch_manifest.csv from the current manifest and jurisdictions. Use after adding topics or jurisdictions.',
+            btnRegenerateRollout: 'Required after adding, renaming, retiring, or moving Topic/Subtopic identifiers (or adding jurisdictions). This updates system records and research lists so your change is recognized everywhere.',
+            btnUpdateAfterTopicChange: 'Required after adding, renaming, retiring, or moving Topic/Subtopic identifiers (or adding jurisdictions). This updates system records and research lists so your change is recognized everywhere.',
             btnBuildSourceBatches: 'Create US-specific source research batch files from the main ai_research_queue.csv for iterative source research. Requires ai_research_queue.csv to exist.',
             auditJurisdiction: 'Filter the audit log down to one jurisdiction.',
             auditLimit: 'Choose how many audit log entries to show at once.',
@@ -6229,6 +6234,24 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 ]);
                 if (statusEl) statusEl.innerHTML = '';
                 postRunMessage = 'Synthesis pass complete for ' + scopeSummary + '. ' + count + ' synthesis record(s) ready for review.';
+
+                // One-time operator note: if an update recently scaffolded missing
+                // Context Entry files, surface that here so users understand why
+                // a rerun may now succeed for previously missing topic keys.
+                if (_lastSystemRecordsUpdateSummary && !_lastSystemRecordsUpdateSummary.notedInSynthesisAlert) {
+                    const stamp = String(_lastSystemRecordsUpdateSummary.completed_at || '').trim();
+                    const stampText = stamp ? (' at ' + stamp) : '';
+                    const created = Number(_lastSystemRecordsUpdateSummary.scaffold_created || 0);
+                    postRunMessage += '\n\nUpdate note: Update System Records completed' + stampText +
+                        ' and created ' + created + ' Context Entry scaffold file(s).';
+                    _lastSystemRecordsUpdateSummary.notedInSynthesisAlert = true;
+                }
+
+                if (count === 0) {
+                    postRunMessage += '\n\nNo synthesis records were created for this scope. ' +
+                        'Most often this means there is still no resolvable Context Entry file at this level/fallback chain, ' +
+                        'or no sources are configured for this jurisdiction and layer.';
+                }
             } catch (e) {
                 if (String(e && e.name || '') === 'AbortError') {
                     if (timedOut) {
@@ -6737,6 +6760,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         document.getElementById('btnRefreshAudit').addEventListener('click', loadAudit);
 
         // -- ROLLOUT ARTIFACTS ----────────────────────────────────────────────
+        let _lastSystemRecordsUpdateSummary = null;
+
         document.getElementById('rolloutBatchProfile').addEventListener('change', function() {
             document.getElementById('rolloutBatchCustom').value = '';
         });
@@ -6744,7 +6769,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             document.getElementById('rolloutBatchProfile').value = '';
         });
 
-        document.getElementById('btnRegenerateRollout').addEventListener('click', async () => {
+        async function runRolloutArtifactsUpdate(buttonEl) {
             const profileVal = document.getElementById('rolloutBatchProfile').value;
             const customVal = document.getElementById('rolloutBatchCustom').value.trim();
             let batchSize = 150;
@@ -6755,9 +6780,27 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
 
             const resultWrap = document.getElementById('rolloutResultWrap');
-            const btn = document.currentTarget || document.getElementById('btnRegenerateRollout');
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Regenerating…';
+            const inlineStatus = document.getElementById('updateSystemRecordsInlineStatus');
+            const btn = buttonEl || document.getElementById('btnRegenerateRollout');
+            const btnSources = document.getElementById('btnRegenerateRollout');
+            const btnTopics = document.getElementById('btnUpdateAfterTopicChange');
+            const updateButtons = [btnSources, btnTopics].filter(Boolean);
+            const prevStates = updateButtons.map(b => ({
+                el: b,
+                html: b.innerHTML,
+                disabled: b.disabled
+            }));
+
+            updateButtons.forEach(b => {
+                b.disabled = true;
+                b.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Updating…';
+            });
+
+            if (inlineStatus) {
+                inlineStatus.className = 'text-info';
+                inlineStatus.style.display = 'block';
+                inlineStatus.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Updating system records…';
+            }
             resultWrap.textContent = '';
             resultWrap.style.display = 'none';
 
@@ -6765,22 +6808,131 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const result = await call('regenerateRolloutArtifacts', {
                     batch_size: batchSize
                 });
-                let msg = `<strong>✓ Regeneration completed</strong><br>`;
+                let msg = `<strong>✓ Update completed</strong><br>`;
                 msg += `Batch size: ${result.batch_size}<br>`;
                 msg += `Scope rows: ${result.scope_rows} | Queue rows: ${result.queue_rows} | Batches: ${result.batches_created}<br>`;
+                if (typeof result.scaffold_created !== 'undefined') {
+                    msg += `Context Entry scaffolds: created ${Number(result.scaffold_created || 0)}, already present ${Number(result.scaffold_existing || 0)}, errors ${Number(result.scaffold_error_count || 0)}<br>`;
+                }
                 msg += `Artifacts: ${(result.artifacts_updated || []).join(', ')}<br>`;
                 resultWrap.innerHTML = msg;
                 resultWrap.style.display = 'block';
                 resultWrap.className = 'text-success';
+
+                const now = new Date();
+                const hh = String(now.getHours()).padStart(2, '0');
+                const mm = String(now.getMinutes()).padStart(2, '0');
+                _lastSystemRecordsUpdateSummary = {
+                    scaffold_created: Number(result.scaffold_created || 0),
+                    scaffold_existing: Number(result.scaffold_existing || 0),
+                    scaffold_error_count: Number(result.scaffold_error_count || 0),
+                    completed_at: now.toISOString().slice(0, 10) + ' ' + hh + ':' + mm,
+                    notedInSynthesisAlert: false,
+                };
+
+                if (inlineStatus) {
+                    const scaffoldSummary = (typeof result.scaffold_created !== 'undefined') ?
+                        (', Scaffolds created: ' + Number(result.scaffold_created || 0)) :
+                        '';
+                    inlineStatus.className = 'text-success';
+                    inlineStatus.style.display = 'block';
+                    inlineStatus.innerHTML = '<i class="fa fa-check-circle"></i> System records updated. Scope rows: ' +
+                        Number(result.scope_rows || 0) + ', Queue rows: ' + Number(result.queue_rows || 0) +
+                        ', Batches: ' + Number(result.batches_created || 0) + scaffoldSummary + '.';
+                }
+
+                // Refresh Topics table so newly scaffolded default files are
+                // visible immediately without a manual page/table refresh.
+                try {
+                    // Template-mode display relies on dependency index metadata.
+                    // Force-refresh that cache first so newly added/renamed keys
+                    // can appear in template-filtered Topics views immediately.
+                    try {
+                        await loadDependencyIndex(true);
+                    } catch (_) {}
+
+                    if (_ecState && _ecState.initialised) {
+                        const topicJ = String((_ecState && _ecState.jurisdiction) || _previewJurisdiction || '').trim();
+                        if (topicJ) {
+                            await ecLoadContentGrid(topicJ);
+                        } else {
+                            await ecLoadJurisdictions();
+                        }
+                    }
+                } catch (_) {}
             } catch (e) {
                 resultWrap.innerHTML = `<strong style="color:#dc3545">✗ Error:</strong> ${escapeHtml(e.message)}`;
                 resultWrap.style.display = 'block';
                 resultWrap.className = 'text-danger';
+
+                if (inlineStatus) {
+                    inlineStatus.className = 'text-danger';
+                    inlineStatus.style.display = 'block';
+                    inlineStatus.innerHTML = '<i class="fa fa-exclamation-triangle"></i> Update failed: ' + escapeHtml(e.message || 'Unknown error');
+                }
             } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fa fa-refresh"></i> Regenerate Rollout';
+                prevStates.forEach(s => {
+                    s.el.disabled = s.disabled;
+                    s.el.innerHTML = '<i class="fa fa-refresh"></i> Update System Records';
+                });
             }
+        }
+
+        function _showPostChangeUpdatePrompt(operationLabel) {
+            const op = String(operationLabel || 'Operation').trim() || 'Operation';
+            return new Promise((resolve) => {
+                _ecShowDialog({
+                    title: 'Update System Records Required',
+                    width: 'min(92vw, 700px)',
+                    bodyHtml: '<p class="mb-2"><strong>' + escapeHtml(op) + ' successful.</strong></p>' +
+                        '<p class="mb-2">You must now run the required update so the system recognizes this change.</p>' +
+                        '<p class="mb-0 text-muted" style="font-size:0.9em">If you skip this step, system records and research lists may remain out of date.</p>',
+                    buttons: [{
+                            text: 'Cancel',
+                            class: 'btn btn-outline-secondary',
+                            onClick: () => {
+                                const proceedWithoutUpdate = confirm(
+                                    'Warning: this change may not be fully recognized until you run the required update.\n\nContinue without updating now?'
+                                );
+                                if (!proceedWithoutUpdate) return;
+                                _ecDismissDialogOverlayOnly();
+                                resolve(false);
+                            },
+                        },
+                        {
+                            text: 'Update',
+                            class: 'btn btn-primary',
+                            default: true,
+                            onClick: async () => {
+                                _ecDismissDialogOverlayOnly();
+                                try {
+                                    const sourcesTab = document.querySelector('#lpTabs a[href="#tab-sources"]');
+                                    if (sourcesTab && window.jQuery) {
+                                        window.jQuery(sourcesTab).tab('show');
+                                    }
+                                    await runRolloutArtifactsUpdate(document.getElementById('btnRegenerateRollout'));
+                                    resolve(true);
+                                } catch (e) {
+                                    alert('Update failed: ' + (e && e.message ? e.message : String(e)));
+                                    resolve(false);
+                                }
+                            },
+                        },
+                    ],
+                });
+            });
+        }
+
+        document.getElementById('btnRegenerateRollout').addEventListener('click', async (evt) => {
+            await runRolloutArtifactsUpdate(evt.currentTarget);
         });
+
+        const btnUpdateAfterTopicChange = document.getElementById('btnUpdateAfterTopicChange');
+        if (btnUpdateAfterTopicChange) {
+            btnUpdateAfterTopicChange.addEventListener('click', async (evt) => {
+                await runRolloutArtifactsUpdate(evt.currentTarget);
+            });
+        }
 
         document.getElementById('btnBuildSourceBatches').addEventListener('click', async () => {
             const profileVal = document.getElementById('rolloutBatchProfile').value;
@@ -8803,6 +8955,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         }
                     );
                 }
+
+                const opLabel = (op === 'retire') ?
+                    (scope === 'topic' ? 'Retire Topic' : 'Retire Topic/Subtopic') :
+                    (scope === 'topic' ? 'Rename Topic' : 'Rename Topic/Subtopic');
+                await _showPostChangeUpdatePrompt(opLabel);
             } catch (e) {
                 _topicMutationSetStatus('error', _friendlyActionError('topic_mutation_apply', e.message));
             } finally {
@@ -8951,7 +9108,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                 await call('createTopicSubtopic', payload);
                 $('#addTopicSubtopicModal').modal('hide');
-                alert('Created Topic/Subtopic ' + topicKey + '.\n\nNext: run regenerate_ai_legal_rollout_pack.php to refresh queue artifacts.');
 
                 // Refresh active views that depend on manifest taxonomy.
                 coverageLoaded = false;
@@ -8977,6 +9133,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         _renderEcGrid();
                     }
                 } catch (_) {}
+
+                await _showPostChangeUpdatePrompt('Add Topic/Subtopic');
             } catch (e) {
                 alert(_friendlyActionError('create_topic_subtopic', e.message));
             } finally {
@@ -9072,13 +9230,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 });
 
                 $('#addJurisdictionModal').modal('hide');
-                let msg = 'Created ' + jKey + ' (' + layer + ').';
-                if (willAddCountry || willAddSub) {
-                    msg += '\n\nRegistry and profile form dropdowns updated.';
-                }
-                alert(msg);
                 coverageLoaded = false;
                 loadReviewStatus();
+
+                await _showPostChangeUpdatePrompt('Add Jurisdiction');
             } catch (e) {
                 alert(_friendlyActionError('create_jurisdiction', e.message));
             } finally {

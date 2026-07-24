@@ -3,7 +3,7 @@ title: 'Redwood Acres Directors Handbook'
 subtitle: An orientation and guide for operating Redwood Acres
 author: George Markle
 author_id: '1'
-date: Rev. July 20, 2026
+date: Rev. July 22, 2026
 titlepage: false
 titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
@@ -124,9 +124,9 @@ cover:
   export_quality: 0.9
   author_omit_byline_permission: true
   photo_path: templates/Directors_Handbook/images-md/meadow.jpg
-  photo_href: https://proaccess:8890/docs_factory/utilities/file_functions.php?action=getFile&assn_ID=1&path=templates/Directors_Handbook/images-md/meadow.jpg
+  photo_href: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
   photo_id: photo-1
-  photo_local_path: templates/Directors_Handbook/images-md/meadow.jpg
+  photo_local_path: docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
   byline: George Markle, Author, HOA Directors Survival Kit
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.png
   output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
@@ -244,7 +244,7 @@ Our Board is not a group of neighbors meeting informally to sort things out. We 
 
 That distinction matters most at the points where neighborly instincts and legal duty disagree — and they do, regularly. Directors have to hold both at once: keep the relationships warm, and enforce the rules uniformly. Strategies for navigating that tension appear below under *The social environment*.
 
-### We're a hybrid of both a *Government* and a *Corporation*{keep_with_next=4}
+### We're a hybrid of both a *Government* and a *Corporation*{#hybrid keep_with_next=4}
 
 ![We are a hybrid of a corporation and a government.](images-md/Law book collection.png){width=45%  position=float-right cap_text_style=italic adjust_frame_ht=-2}
 Although Redwood Acres is a nonprofit mutual benefit *corporation*, it is important to understand that the Legislature intended communities like ours to operate much like a *mini-government*. California courts have described community associations as *quasi-governmental* entities — small, democratic bodies that perform some of the functions of a municipal government, complete with expectations of transparency and respect for members' rights. That comparison has limits, though: we are not an actual government, and our authority comes from our governing documents and state law rather than from a city charter.
@@ -265,15 +265,7 @@ The moment you take your seat, you inherit the duties set out in California stat
 
 If a rule or a provision of our Bylaws or CC&Rs is genuinely unfair, contrary to members' interests, and not required by our lenders, the city, or the law, we can change it. Both documents include amendment procedures. What we cannot do is simply ignore a rule, or enforce it inconsistently, arbitrarily, or selectively.
 
-Directors of Redwood Acres owe our members a fiduciary duty, meaning they must act in good faith, in a manner they believe to be in the best interests of the association, and place the association's interests and those of its members above their own personal interests. Under California Corporations Code section 7231, a director who performs these duties with the care an ordinarily prudent person in a like position would use under similar circumstances, including reasonable inquiry, and who relies in good faith on information, opinions, reports, or statements prepared by competent officers, employees, board committees, or professional advisors, is generally protected from personal liability.
-
-In practice, the duty of loyalty means promptly disclosing any material conflict of interest and stepping aside from deliberation and voting whenever a director's impartiality could reasonably be questioned. Any transaction involving a director or a related party (for example, hiring a company owned by a director's spouse) should be reviewed under a documented conflict-of-interest procedure and approved only when the terms are fair to the association and consistent with our governing documents and applicable law.
-
-Because ours is a Condominium in California, we are governed by the Davis-Stirling Common Interest Development Act (California Civil Code section 4000 and following), which sets the framework for how our board must operate. As a nonprofit mutual benefit corporation, our directors are also guided by the standards of conduct in the California Corporations Code (section 7210 and following). California courts likewise defer to good-faith board decisions made after reasonable investigation; in Lamden v. La Jolla Shores Clubdominium Homeowners Assn. (1999) 21 Cal.4th 249, the California Supreme Court recognized a rule of judicial deference to a board's discretionary maintenance and repair decisions when the board acts in good faith, upon reasonable investigation, and in the community's best interests.
-
-With our board of 7 directors sharing these responsibilities, keeping clear written records of disclosures, recusals, and approvals protects both individual directors and the community as a whole. When in doubt about a potential conflict, the safest course is to disclose it early and let the disinterested directors decide.
-
-### You are obligated to study and investigate: Due diligence
+#### We are obligated to study and investigate: Due diligence
 
 A fiduciary also owes a duty of *due diligence*. That means we cannot run the Association's business as casually as we might run our own personal affairs. We exercise the care a reasonable person would when protecting someone else's interests, and we apply the generally accepted standards and practices of prudent business management.
 
@@ -291,7 +283,7 @@ Treating recurring disclosures like this one as standing agenda items, and confi
 
 ![](images-md/due-diligence.jpg){width=90% position=center cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain adjust_frame_ht=-2}
 
-### You are obligated to inform yourself of our documents and applicable laws
+#### We are obligated to inform ourselves of our governing documents and applicable law
 
 Failing to meet our obligations can cause real trouble. Lawsuits against homeowners associations are not unusual, and they are markedly more common against associations that are poorly run or inattentive. We do carry D&O (directors' and officers') liability insurance, but a suit can still raise premiums and consume time, energy, and money in ways the policy won't reimburse — and there are exclusions.
 
@@ -300,6 +292,16 @@ When in doubt about your duties, consult our CC&Rs or Bylaws, or the applicable 
 When a significant legal question comes up, the President — or another director the Board has authorized — should consult our attorney. Normally, whoever attends the meeting should convey the substance to other directors. (For especially sensitive matters, our attorney may recommend against putting the substance in writing, since documents held outside the attorney's office can be subpoenaed.)
 
 Budget for these consultations under *Legal Services* or *Professional Services*.
+
+#### We have a duty of loyalty
+
+Directors of Redwood Acres owe our members a fiduciary duty, meaning they must act in good faith, in a manner they believe to be in the best interests of the association, and place the association's interests and those of its members above their own personal interests. Under California Corporations Code section 7231, a director who performs these duties with the care an ordinarily prudent person in a like position would use under similar circumstances, including reasonable inquiry, and who relies in good faith on information, opinions, reports, or statements prepared by competent officers, employees, board committees, or professional advisors, is generally protected from personal liability.
+
+In practice, the duty of loyalty means promptly disclosing any material conflict of interest and stepping aside from deliberation and voting whenever a director's impartiality could reasonably be questioned. Any transaction involving a director or a related party (for example, hiring a company owned by a director's spouse) should be reviewed under a documented conflict-of-interest procedure and approved only when the terms are fair to the association and consistent with our governing documents and applicable law.
+
+Because ours is a Condominium in California, we are governed by the Davis-Stirling Common Interest Development Act (California Civil Code section 4000 and following), which sets the framework for how our board must operate. As a nonprofit mutual benefit corporation, our directors are also guided by the standards of conduct in the California Corporations Code (section 7210 and following). California courts likewise defer to good-faith board decisions made after reasonable investigation; in Lamden v. La Jolla Shores Clubdominium Homeowners Assn. (1999) 21 Cal.4th 249, the California Supreme Court recognized a rule of judicial deference to a board's discretionary maintenance and repair decisions when the board acts in good faith, upon reasonable investigation, and in the community's best interests.
+
+With our board of 7 directors sharing these responsibilities, keeping clear written records of disclosures, recusals, and approvals protects both individual directors and the community as a whole. When in doubt about a potential conflict, the safest course is to disclose it early and let the disinterested directors decide.
 
 ## The social environment
 
@@ -403,7 +405,7 @@ Once you're on the Board, make every effort to attend every meeting. The occasio
 
 ### At the meeting
 
-![](images-md/meeting-with-cat.jpg){width=50% position=float-right  adjust_frame_ht=-2}
+![](images-md/meeting-with-cat.jpg){width=50% position=float-right  adjust_frame_ht=-1}
 Stay on the agenda. By law we cannot act on any matter that isn't on it.
 
 Board meetings are business meetings, not social gatherings. Stay collegial — there is no reason to be otherwise — but don't soften a sound position to spare feelings. *Bad ideas remain bad ideas.* Disagree respectfully, propose alternatives, and call for a vote when compromise would do more harm than the disagreement does. If a meeting leaves any residue between directors, clear it privately afterward; unresolved tension corrodes both relationships and judgment.
@@ -412,7 +414,9 @@ Vigorous debate is healthy. It is most useful when you **know your facts** — a
 
 ### Meetings must be *open* and our business *transparent*
 
-Transparency laws require proper notice for every meeting. California Civil Code 4935 and our Bylaws permit closed executive sessions only for specific topics: litigation, contracts, member discipline, personnel matters, and assessment-payment disputes. Directors cannot close a meeting on a whim. Minutes of every open meeting must be recorded and made available to members.
+Except for *executive sessions* permitted by statute, meetings must be open and accessible to all members.
+
+#### Executive sessions
 
 California Civil Code §4935 allows our board to adjourn to, or meet solely in, executive session to consider litigation, matters relating to the formation of contracts with third parties, member discipline, or personnel matters. The board may also meet in executive session with a member, at that member's request, to discuss the member's payment of assessments.
 
@@ -430,6 +434,29 @@ A few practical reminders help us apply this correctly:
 
 When in doubt about whether a particular topic qualifies for executive session, we should consult our legal counsel before closing the meeting.
 
+#### Members' participation
+
+At every open meeting of the board, our members have the right to attend and to speak on any item within the board's authority. This is a cornerstone of transparent governance under California's Open Meeting Act (Civil Code §4900 and following).
+
+Members may address the board on any matter relating to our association, whether or not that item appears on the posted agenda. The board must set aside time during each open meeting for member comment. While the board may listen and take a matter under consideration, keep in mind that the law generally prohibits the board from acting on items that were not placed on the agenda, except in limited circumstances such as a genuine emergency or a brief response to a member's statement or question.
+
+To keep meetings orderly and fair to everyone, the board may adopt and enforce reasonable time, place, and manner rules for member participation. Common examples include:
+
+- Setting a reasonable time limit per speaker (for instance, two or three minutes each).
+- Establishing an overall time window for the open-forum portion of the meeting.
+- Asking speakers to identify themselves and, where practical, to sign up in advance.
+- Requiring that comments be directed to the board as a whole rather than to individual directors or other attendees.
+
+These limits must be reasonable and applied evenly. They exist to manage the flow of a meeting, not to silence unpopular views or screen out particular members.
+
+A few practical points worth remembering:
+
+- The right to speak is a right to be heard, not a guarantee that the board will agree or take the action a member requests.
+- Certain sensitive matters — such as litigation, contract formation, member discipline, personnel issues, and payment plans discussed at a member's request — are handled in executive (closed) session and are not part of the open forum (Civil Code §4935).
+- Members who want a particular subject discussed and acted upon should ask, in advance, that it be placed on a future agenda.
+
+For us, the open forum is more than a legal formality. It is one of the best tools we have for surfacing concerns early, building trust, and making better-informed decisions together. Directors who listen carefully during member participation, even when time is short, tend to lead healthier, more cooperative communities.
+
 ### Minutes are required
 
 California Civil Code §4950 requires that the minutes, a draft of the minutes, or a summary of the minutes of any board meeting—other than an executive session—be made available to members within 30 days after the meeting. Ours can satisfy this by distributing those minutes or by making them available at a designated location and, if we so choose, posting them on our website, then noting that availability in a subsequent notice or newsletter.
@@ -439,6 +466,61 @@ Separately, the annual policy statement under Civil Code §5310 must tell member
 To stay on schedule, Redwood Acres should adopt a consistent posting or distribution workflow so the 30-day deadline is met after every open meeting. A simple practice works well: assign one person (often the secretary or manager) to prepare draft minutes promptly, mark them clearly as "draft" until the board approves them, and release them through the same channel each cycle. Because draft minutes are expressly permitted, we do not need to wait for formal approval at the next meeting to meet the deadline—we can circulate the draft version and later distribute the approved final.
 
 Keeping this routine predictable protects the board, keeps members informed, and reflects the transparency the open-meeting rules are designed to promote.
+
+### Proper notice is required
+
+California Civil Code §4920 requires Redwood Acres to give notice of the time and place of a board meeting at least four days before the meeting, except as otherwise provided by statute.
+
+For an emergency meeting under §4923, advance notice is not required.
+
+For a meeting held solely in executive session, at least two days' notice is required. And if a meeting will be held to consider or impose discipline on a member, or to impose monetary charges to reimburse costs of repairing damage caused by a member (or the member's guest or tenant), §5855 requires that we notify the affected member in writing—by individual delivery under §4040—at least 10 days before the meeting. Where our governing documents require longer notice than any of these statutory minimums, that longer period controls.
+
+Notice of a board meeting must be given by "general delivery" (also called "general notice") under §4045, and it must include the meeting agenda.
+
+Keep in mind that some communications the law instead calls "individual delivery" or "individual notice," and those work differently. Under §4040, when a provision of the Act requires individual delivery, we must honor the delivery method each member has chosen—for example, email or postal mail—as specified under §4041. If a member has not provided a valid delivery method, §4040 directs how we deliver instead.
+
+In practice, this means our secretary or manager should maintain an up-to-date record of each member's preferred delivery method so that both meeting notices and any required individual notices reach members reliably.
+
+### Hybrid and virtual meetings{#virtual_meetings}
+
+Board meetings by teleconference or other electronic means are permitted in our community, and many associations now offer virtual or hybrid meetings so members can participate from home. When we hold board meetings this way, we must still honor the open-meeting protections that apply to any board meeting.
+
+Under the Davis-Stirling Act, a board meeting held by teleconference must satisfy several requirements:
+
+- The notice for the meeting must identify at least one physical location where members can attend in person, and at least one director (or a person the board designates) must be present at that location. In other words, a member who prefers to show up in person must have a place to do so.
+
+- The teleconference notice and agenda must specify how members can participate and how they can address the board by the electronic means being used.
+
+- Every director and every participating member must be able to hear one another and to participate at the same time. A one-way broadcast is not enough; the technology must allow real-time, two-way communication.
+
+These rules mean a "hybrid" format—part in-person, part electronic—is the norm rather than a purely online meeting.
+
+A few practical considerations help these meetings go smoothly:
+
+- Choose a reliable platform and test it before the meeting. Have a backup plan (for example, a dial-in number) in case of technical trouble.
+
+- State clearly in the notice both the physical location and the electronic access details, and post the agenda as usual so members know what to expect.
+
+- Designate someone to monitor the electronic "room" so remote members are recognized and given their chance to speak during the member-comment period.
+
+- Preserve executive-session confidentiality. When the board adjourns into executive session to discuss litigation, contracts, member discipline, personnel, or a member's assessment matter, make sure the private portion is genuinely private and that non-directors are moved to a separate virtual space.
+
+- Remember that the same quorum, minutes, and notice-timing rules apply regardless of format.
+
+Emergency circumstances (such as a declared public health emergency) sometimes prompt temporary changes to these teleconferencing rules. Because those accommodations come and go, we should confirm the current requirements before relying on any relaxed procedure, and we should consult our own governing documents and legal counsel when questions arise.
+
+This information is general guidance, not legal advice. When in doubt about applying the teleconference requirements to a specific meeting, we should seek advice from our attorney.
+
+### Recording meetings
+
+This is another example of why HOAs are regarded as a [hybrid](#hybrid) of a Corporation and Government. Whereas government generally encourages openness and free press coverage and recording, HOAs place limits. We do not, for example, permit recording of Board meetings as a default practice. Recordings of open meetings
+
+- Are likely discoverable in litigation, even when minutes would have been the only formal record.
+- May discourage candid Board discussion.
+- Raise privacy questions if members appear in the recording.
+- Create a retention obligation that adds to the Board's records workload.
+
+Minutes — not recordings — are the legal record of what was decided. If a recording is made for the limited purpose of preparing the minutes, delete it after the minutes are approved.
 
 ### Support each other
 
@@ -1077,8 +1159,6 @@ Reserves are set aside for components with a finite useful life and a replacemen
 
 A reserves study is not something that should be attempted by lay directors as it involves extensive knowledge of engineering, construction, costing, accounting and law. A professional reserve report company is set up to efficiently conduct the study and produce the required report. It should engage qualified professionals to assess each major component's current condition, estimated remaining useful life, and projected replacement cost. From these inputs, the study calculates how much the Association should currently have in reserves — expressed as a *percent funded* — and how much should be contributed each year to remain on a fully funded trajectory.
 
-We should commission a professional reserves study at least every three years, as required by California Civil Code § 5550. A paper (Type II) update may be substituted in intervening years provided a full on-site study was completed within the prior three-year window. The Treasurer is responsible for ensuring the study is scheduled on time and that its funding recommendations are incorporated into the budget.
-
 California Civil Code §5550 requires Redwood Acres to conduct a reasonably competent and diligent visual inspection of the accessible areas of the major components that the association is obligated to repair, replace, restore, or maintain as part of a reserve study, at least once every three years. The board must then review that study annually and consider whether adjustments are needed to reflect changing conditions or costs.
 
 At a minimum, the reserve study must:
@@ -1096,7 +1176,9 @@ As a practical matter, we should engage a qualified reserve professional for eac
 
 ### Funding must not be compromised
 
-Reserve funding is not optional. Voices will always argue against dues increases, and cutting reserve contributions may seem a convenient way to quiet dissension—but it is a fiduciary failure with inevitable consequences. History offers examples ranging from property value declines to catastrophic structural failures caused by directors sacrificing long-term health for short-term political ease. Do not compromise reserve funding.
+Reserve funding is not optional. Voices may argue against dues increases, and cutting reserve contributions may seem a convenient way to quiet dissension — but that would be a lapse of fiduciary duty with inevitable deliterious consequences. History offers examples ranging from property value declines to catastrophic structural failures caused by directors sacrificing long-term health for short-term political ease. 
+
+Were we to defer a required increase of funding to reserves, *we would be borrowing against our future, burdening future owners and eliciting dilapidation and lower property values — a deriliction of directors' duties. Reserve funding must not be compromised.*
 
 Reserve contributions should keep our long-term replacement obligations on a defensible funding path and reduce reliance on deferred maintenance or sudden special assessments.
 
@@ -1687,7 +1769,7 @@ The Association maintains, at minimum, the following records:
 - **Insurance records.** Current and historical declarations pages, endorsements, claims history.
 - **Contracts and vendor records.** Active and recently expired contracts, certificates of insurance, change orders, warranties.
 - **Architectural records.** Applications, decisions, conditions of approval, appeals, variance grants.
-- **Enforcement records.** Notices issued, hearing records, fines assessed, payment history.
+- **Enforcement records.** Notices issued, hearing records, fines assessed, paymsnt history.t
 - **Legal correspondence.** Attorney communications (which may be privileged), demand letters, lawsuit filings.
 - **Election records.** Ballots, ballot envelopes, receipt logs, tabulation worksheets, Inspector reports.
 
@@ -1888,76 +1970,6 @@ When a dispute concludes, capture any lessons learned:
 - Did the Board's tone contribute to escalation? What can we do differently next time?
 
 A Board that learns from disputes has fewer of them.
-
-___
-\newpage
-
-# Hybrid and virtual meetings{#virtual_meetings}
-
-Most Boards now hold at least some meetings online, in whole or in part. Done well, hybrid and virtual meetings expand member participation and reduce barriers to attending. Done poorly, they create governance and notice problems.
-
-## When virtual or hybrid meetings are permitted
-
-Whether the Association may hold a meeting entirely online, or only as a hybrid (some members in person, some online), depends on:
-
-- Our governing documents (Bylaws may address it expressly or be silent);
-- The state statutes governing common interest developments;
-- The notice provided to members for that specific meeting.
-
-California Civil Code §4920 requires Redwood Acres to give notice of the time and place of a board meeting at least four days before the meeting, except as otherwise provided by statute.
-
-For an emergency meeting under §4923, advance notice is not required.
-
-For a meeting held solely in executive session, at least two days' notice is required. And if a meeting will be held to consider or impose discipline on a member, or to impose monetary charges to reimburse costs of repairing damage caused by a member (or the member's guest or tenant), §5855 requires that we notify the affected member in writing—by individual delivery under §4040—at least 10 days before the meeting. Where our governing documents require longer notice than any of these statutory minimums, that longer period controls.
-
-Notice of a board meeting must be given by "general delivery" (also called "general notice") under §4045, and it must include the meeting agenda.
-
-Keep in mind that some communications the law instead calls "individual delivery" or "individual notice," and those work differently. Under §4040, when a provision of the Act requires individual delivery, we must honor the delivery method each member has chosen—for example, email or postal mail—as specified under §4041. If a member has not provided a valid delivery method, §4040 directs how we deliver instead.
-
-In practice, this means our secretary or manager should maintain an up-to-date record of each member's preferred delivery method so that both meeting notices and any required individual notices reach members reliably.
-
-When the governing documents are silent and the statute permits, the Board may adopt a policy describing when virtual or hybrid meetings will be used. That policy then becomes the consistent basis for future meetings.
-
-## Notice requirements still apply
-
-The shift to virtual or hybrid does *not* relax notice requirements. Notices must:
-
-- Reach members through the same channels (mail, email, posting) used for in-person meetings.
-- Be sent within the same timeframes our governing documents and statute require.
-- Identify the meeting platform and provide login information clearly enough that any member can join.
-- Identify a physical location for hybrid meetings.
-- Be archived as part of the meeting record.
-
-## Conducting the meeting
-
-A few practices keep virtual and hybrid meetings orderly:
-
-- **Test the technology before each meeting.** Confirm audio, video, screen-sharing, and remote access work for the chair and any presenters.
-- **Identify everyone.** At the start of the meeting, every Board member states their name. Members joining are admitted from a waiting room and identified.
-- **Use a clear participation protocol.** State how members raise their hands (chat, reaction, voice), how the chair recognizes speakers, and how the open forum will be conducted online.
-- **Run the meeting against the agenda.** The meeting structure stays the same as for in-person meetings; only the medium changes.
-- **Mute when not speaking.** Background noise breaks meetings.
-- **Confirm votes audibly.** Roll-call voting is simpler than visual hand-counts in a virtual environment and produces a clear minute record.
-- **Address technical interruptions calmly.** If a director loses connection, pause; if a member is disrupting, mute and address it under your participation policy.
-
-## Executive sessions
-
-Virtual executive sessions are permitted in most jurisdictions where executive session is permitted at all, but use a separate, secured channel — a different meeting link, password-protected, with a waiting room. After the executive session ends, the open meeting resumes on the original link.
-
-## Recording meetings
-
-Do not record Board meetings as a default practice. Recordings of open meetings:
-
-- Are likely discoverable in litigation, even when minutes would have been the only formal record.
-- May discourage candid Board discussion.
-- Raise privacy questions if members appear in the recording.
-- Create a retention obligation that adds to the Board's records workload.
-
-Minutes — not recordings — are the legal record of what was decided. If a recording is made for the limited purpose of preparing the minutes, delete it after the minutes are approved.
-
-## Accessibility
-
-Virtual meetings should not become a barrier for members without internet access or with limited technical comfort. A telephone dial-in option, in-person attendance for hybrid meetings, and patient onboarding for first-time virtual attendees keep the door open for everyone.
 
 ___
 \newpage

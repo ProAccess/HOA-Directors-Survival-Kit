@@ -196,14 +196,23 @@
         "fiduciary/liability_exposure": [],
         "fiduciary/standard_of_care": [],
         "open_meeting/executive_session": [],
-        "open_meeting/member_participation": [],
+        "open_meeting/member_participation": {
+            "must_include": [
+                "Succinct description of members rights and opportunity to be heard, limits on participation."
+            ],
+            "must_avoid": [
+                "Meeting topics covered elsewhere."
+            ]
+        },
         "open_meeting/minutes_requirement": [],
         "open_meeting/notice_requirement": [],
-        "open_meeting/overview": [],
         "reserve/disclosure": [],
         "reserve/funding_standard": [],
         "reserve/study_requirement": [],
         "rules/amendment_procedures": [],
-        "rules/enforcement_consistency": []
+        "rules/enforcement_consistency": [],
+        "open_meeting/virtual_meetings": {
+            "entry_purpose": "Explain whether virtual and hybrid meetings are permitted and, if so, authority, requirements and considerations for them."
+        }
     }
 }

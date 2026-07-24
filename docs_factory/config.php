@@ -27,6 +27,28 @@ $service_email = "service@proaccess.com"; // Service email
 $noreply_email = "no-reply@proaccess.com"; // No reply email
 $admin_email = "georgemarkle@icloud.com"; // Legacy contact/admin email (no longer used for role authorization).
 
+// Cloudflare Turnstile (bot protection)
+if (!defined('TURNSTILE_SITE_KEY')) {
+    define('TURNSTILE_SITE_KEY', trim((string)(getenv('TURNSTILE_SITE_KEY') ?: '')));
+}
+if (!defined('TURNSTILE_SECRET_KEY')) {
+    define('TURNSTILE_SECRET_KEY', trim((string)(getenv('TURNSTILE_SECRET_KEY') ?: '')));
+}
+if (!defined('TURNSTILE_ENABLED')) {
+    define('TURNSTILE_ENABLED', TURNSTILE_SITE_KEY !== '' && TURNSTILE_SECRET_KEY !== '');
+}
+if (!defined('TURNSTILE_DEBUG')) {
+    $turnstile_debug_raw = strtolower(trim((string)(getenv('TURNSTILE_DEBUG') ?: '0')));
+    define('TURNSTILE_DEBUG', in_array($turnstile_debug_raw, ['1', 'true', 'yes', 'on'], true));
+}
+if (!defined('TURNSTILE_ALLOW_LOCAL_BYPASS')) {
+    $turnstile_bypass_raw = strtolower(trim((string)(getenv('TURNSTILE_ALLOW_LOCAL_BYPASS') ?: '0')));
+    define('TURNSTILE_ALLOW_LOCAL_BYPASS', in_array($turnstile_bypass_raw, ['1', 'true', 'yes', 'on'], true));
+}
+if (!defined('TURNSTILE_LOCAL_BYPASS_HOSTS')) {
+    define('TURNSTILE_LOCAL_BYPASS_HOSTS', trim((string)(getenv('TURNSTILE_LOCAL_BYPASS_HOSTS') ?: 'localhost,127.0.0.1,::1,hoadirectorssurvivalkit')));
+}
+
 // User role codes (users.user_type)
 if (!defined('USER_TYPE_USER')) define('USER_TYPE_USER', 0);
 if (!defined('USER_TYPE_ADMIN')) define('USER_TYPE_ADMIN', 1);

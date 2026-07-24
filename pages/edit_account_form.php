@@ -12,6 +12,7 @@ error_log("Edit Account Form Debug - Page loading started at " . date('Y-m-d H:i
 include_once("../docs_factory/config.php"); // Include globals
 include_once("../Connections/hoa_kit_db.php");
 include_once("../docs_factory/utilities/secure.php"); // Include security functions
+include_once("../docs_factory/utilities/turnstile.php"); // Turnstile verification helpers
 
 // Determine mode: registration or edit
 $mode = isset($_GET['mode']) && $_GET['mode'] === 'registration' ? 'registration' : 'edit';
@@ -46,6 +47,7 @@ $email_author = $website_author = "";
 $email_author_err = $website_author_err = "";
 $password1 = $password2 = "";
 $password1_err = $password2_err = "";
+$captcha_err = "";
 $enable_author_mode = false;
 // SIMPLIFIED ARCHITECTURE: author_id is now just the uid (no separate calculated field)
 $existing_author_id = ""; // Will hold uid value for display purposes
@@ -160,6 +162,25 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") { // If form submitted
             $password2_err = "Passwords don't match";
         }
 
+        if (is_turnstile_enabled()) {
+            if (!empty($_POST['website_url'] ?? '')) {
+                $captcha_err = "Please retry registration.";
+            } else {
+                $captchaResult = verify_turnstile_token(
+                    trim((string)($_POST['cf-turnstile-response'] ?? '')),
+                    trim((string)($_SERVER['REMOTE_ADDR'] ?? '')),
+                    'register'
+                );
+                if (empty($captchaResult['success'])) {
+                    $captcha_err = "Please complete the CAPTCHA challenge.";
+                }
+            }
+        }
+
+        if (!empty($captcha_err)) {
+            $_SESSION['sMsg'] = $captcha_err;
+        }
+
         // Check if email already exists
         $sql_check = "SELECT uid FROM users WHERE login_email = ?";
         $stmt_check = mysqli_prepare($conn, $sql_check);
@@ -182,7 +203,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") { // If form submitted
             $message = "Someone has requested either to open an account or to reset a password related to an account using this e-mail address: " . $login_email . " If this was you, please click here to confirm your account and reset your password: " . $reset_link . " Otherwise, you need not take any action.";
             $headers = "From: no-reply@" . $_SERVER['SERVER_NAME'];
             mail($login_email, $subject, $message, $headers);
-        } else if (empty($password1_err) && empty($password2_err)) {
+        } else if (empty($password1_err) && empty($password2_err) && empty($captcha_err)) {
             // Create new user account
             $hash = genHash($password1, $login_email);
 
@@ -496,6 +517,9 @@ error_log("Edit Account Form Debug - About to start HTML output at " . date('Y-m
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     <title><?php echo $mode === 'registration' ? 'Request New Account' : 'Edit Account Information'; ?></title>
+    <?php if ($mode === 'registration' && is_turnstile_enabled()): ?>
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <?php endif; ?>
     <!-- Bootstrap -->
     <link href="/css/bootstrap.min.css" rel="stylesheet" type="text/css">
     <link href="/css/style_sheet.css" rel="stylesheet" type="text/css">
@@ -503,6 +527,7 @@ error_log("Edit Account Form Debug - About to start HTML output at " . date('Y-m
     <script type="text/javascript">
         // Pass PHP config values to JavaScript
         const MIN_PASSWORD_LENGTH = <?php echo $min_password_length; ?>;
+        const TURNSTILE_ENABLED_JS = <?php echo ($mode === 'registration' && is_turnstile_enabled()) ? 'true' : 'false'; ?>;
 
         document.onkeypress = stopRKey;
 
@@ -561,6 +586,17 @@ error_log("Edit Account Form Debug - About to start HTML output at " . date('Y-m
                 (!isRegistration || (password1_err === "" && password2_err === ""));
 
             if (allFieldsValid) {
+                if (isRegistration && TURNSTILE_ENABLED_JS) {
+                    const tokenField = document.querySelector('input[name="cf-turnstile-response"]');
+                    if (!tokenField || tokenField.value.trim() === "") {
+                        const msgBox = document.getElementById("captcha_err_msg");
+                        if (msgBox) {
+                            msgBox.innerText = "Please complete the CAPTCHA challenge.";
+                        }
+                        return;
+                    }
+                }
+
                 // Sync localStorage with the author mode checkbox state before submission
                 const enableAuthorMode = document.getElementById("enable_author_mode").checked;
                 localStorage.setItem('isAuthorMode', enableAuthorMode.toString());
@@ -844,6 +880,9 @@ error_log("Edit Account Form Debug - About to start HTML output at " . date('Y-m
                     <?php if (!empty($return_url)): ?>
                         <input type="hidden" name="return_url" value="<?php echo htmlspecialchars($return_url); ?>">
                     <?php endif; ?>
+                    <?php if ($mode === 'registration'): ?>
+                        <input type="text" name="website_url" value="" autocomplete="off" tabindex="-1" style="display:none;">
+                    <?php endif; ?>
 
                     <!-- Form fields in aligned 3-column layout -->
                     <row>
@@ -1110,19 +1149,25 @@ error_log("Edit Account Form Debug - About to start HTML output at " . date('Y-m
                     </div>
 
                     <p style="text-align: right">
-                        <?php
-                        // Smart Cancel button logic based on mode
-                        if ($mode === 'registration') {
-                            // In registration mode, return to login.php instead of following return_url
-                            $cancel_url = '/pages/login.php';
-                        } else {
-                            // In edit mode, use return_url or default to profiler_form.php
-                            $cancel_url = !empty($return_url) ? $return_url : '/pages/profiler_form.php';
-                        }
-                        ?>
-                        <button type="button" class="dialog-button" onclick="window.location.href='<?php echo htmlspecialchars($cancel_url); ?>';" tabindex="<?php echo $mode === 'registration' ? '22' : '18'; ?>">Cancel</button>
-                        <button type="button" class="dialog-button button-default" onclick="check_all_fields()" name="btn_send" tabindex="<?php echo $mode === 'registration' ? '23' : '19'; ?>"><?php echo ($mode === 'registration') ? 'Register' : 'Update Account'; ?></button>
-                    </p>
+                        <?php if ($mode === 'registration' && is_turnstile_enabled()): ?>
+                            <span id="captcha_err_msg" class="errorExplan" style="display:block; text-align:left; margin-bottom:8px;"></span>
+                    <div style="display:flex; justify-content:flex-start; margin-bottom:8px;">
+                        <div class="cf-turnstile" data-sitekey="<?php echo htmlspecialchars(TURNSTILE_SITE_KEY, ENT_QUOTES); ?>" data-action="register"></div>
+                    </div>
+                <?php endif; ?>
+                <?php
+                // Smart Cancel button logic based on mode
+                if ($mode === 'registration') {
+                    // In registration mode, return to login.php instead of following return_url
+                    $cancel_url = '/pages/login.php';
+                } else {
+                    // In edit mode, use return_url or default to profiler_form.php
+                    $cancel_url = !empty($return_url) ? $return_url : '/pages/profiler_form.php';
+                }
+                ?>
+                <button type="button" class="dialog-button" onclick="window.location.href='<?php echo htmlspecialchars($cancel_url); ?>';" tabindex="<?php echo $mode === 'registration' ? '22' : '18'; ?>">Cancel</button>
+                <button type="button" class="dialog-button button-default" onclick="check_all_fields()" name="btn_send" tabindex="<?php echo $mode === 'registration' ? '23' : '19'; ?>"><?php echo ($mode === 'registration') ? 'Register' : 'Update Account'; ?></button>
+                </p>
                 </form>
             </section>
         </span>

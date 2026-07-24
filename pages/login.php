@@ -2,6 +2,7 @@
 session_start();
 include_once("../docs_factory/config.php"); // Inlude globals;
 include_once("../docs_factory/utilities/secure.php"); // Inlude security functions;
+include_once("../docs_factory/utilities/turnstile.php"); // Turnstile verification helpers
 include_once("../Connections/hoa_kit_db.php");
 
 // Capture the return URL if provided
@@ -31,6 +32,8 @@ if (!empty($return_url) && (strpos($return_url, 'login.php') !== false || strpos
 
 $email = $login_pw = "";
 $emailErr = $login_pwErr = $loginErr = "";
+$captchaErr = "";
+$turnstileLocalBypassActive = function_exists('is_turnstile_local_bypass_allowed') && is_turnstile_local_bypass_allowed();
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 	if (empty($_POST["email"])) {
@@ -50,7 +53,22 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 		$login_pw = protect_input($_POST["login_pw"]);
 	}
 
-	$formError = $emailErr . $login_pwErr;
+	if (is_turnstile_enabled()) {
+		if (!empty($_POST['website_url'] ?? '')) {
+			$captchaErr = "<span style='color:red'>Please retry sign-in.</span>";
+		} else {
+			$captchaResult = verify_turnstile_token(
+				trim((string)($_POST['cf-turnstile-response'] ?? '')),
+				trim((string)($_SERVER['REMOTE_ADDR'] ?? '')),
+				'login'
+			);
+			if (empty($captchaResult['success'])) {
+				$captchaErr = "<span style='color:red'>Please complete the CAPTCHA challenge.</span>";
+			}
+		}
+	}
+
+	$formError = $emailErr . $login_pwErr . $captchaErr;
 	if ($formError === "") { // If no errors process form
 		if (strlen($email . $login_pw) > 0) { // If an entry already has been made
 			error_log("LOGIN DEBUG: Attempting login for email: " . $email);
@@ -161,6 +179,9 @@ function protect_input($data)
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="robots" content="noindex">
 	<title>Login</title>
+	<?php if (is_turnstile_enabled()): ?>
+		<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+	<?php endif; ?>
 	<!-- Bootstrap -->
 	<link href="/css/bootstrap.min.css" rel="stylesheet" type="text/css">
 	<link href="/css/style_sheet.css" rel="stylesheet" type="text/css">
@@ -238,6 +259,11 @@ function protect_input($data)
 				</div>
 
 				<h3>Login</h3>
+				<?php if (is_turnstile_enabled() && $turnstileLocalBypassActive): ?>
+					<div style="font-size: 0.85em; color: #666; margin-bottom: 8px;">
+						Dev note: local CAPTCHA bypass is active on this host.
+					</div>
+				<?php endif; ?>
 
 				<?php if (!empty($_SESSION['sMsg'])): ?>
 					<div class="alert alert-success" role="alert">
@@ -253,6 +279,7 @@ function protect_input($data)
 					<?php if (!empty($return_url)): ?>
 						<input type="hidden" name="return_url" value="<?php echo htmlspecialchars($return_url); ?>">
 					<?php endif; ?>
+					<input type="text" name="website_url" value="" autocomplete="off" tabindex="-1" style="display:none;">
 					<row>
 						<div class="col-5">Your e-mail address</div>
 						<div class="col-6"><input type="text" name="email" id="email" value="<?php echo $email; ?>" size="35" placeholder="E-mail"><br>
@@ -266,7 +293,13 @@ function protect_input($data)
 						</div>
 						&nbsp;
 						<span class="error"><?php echo $loginErr; ?></span>
+						<span class="error"><?php echo $captchaErr; ?></span>
 					</row>
+					<?php if (is_turnstile_enabled()): ?>
+						<div style="margin: 12px 0;">
+							<div class="cf-turnstile" data-sitekey="<?php echo htmlspecialchars(TURNSTILE_SITE_KEY, ENT_QUOTES); ?>" data-action="login"></div>
+						</div>
+					<?php endif; ?>
 					<p style="text-align: center">
 						<button type="button" class="dialog-button" onclick="window.location.href='<?php echo !empty($return_url) ? htmlspecialchars($return_url) : '/pages/profiler_form.php'; ?>';" style="margin-right: 10px;">Cancel</button>
 						<button class="dialog-button button-default" name="btn_send" type="submit">Log in</button>

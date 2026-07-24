@@ -3,6 +3,7 @@
 session_start();
 include_once("../docs_factory/config.php"); // Inlude globals;
 include_once("../Connections/hoa_kit_db.php");
+include_once("../docs_factory/utilities/turnstile.php"); // Turnstile verification helpers
 $file_num_max = 4; // Max num of files to be attached
 $file_size_max_mb = 8; // Size limit
 $file_size_limit = $file_size_max_mb * 1000000;
@@ -28,11 +29,14 @@ if (isset($_SESSION['message'])) {
 }
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $sentMailResult = 0;
+    $filename = '';
+
     if (
         isset($_SERVER['CONTENT_LENGTH'])
         && (int) $_SERVER['CONTENT_LENGTH'] > $file_size_limit  // If uploading huge file, will destroy form info
     ) {
-        $attach_emsg .= "File is too large. Limit is " . $file_size_limit_mb . "MB.";
+        $attach_emsg .= "File is too large. Limit is " . $file_size_max_mb . "MB.";
     } else {
         $action = $_POST["action"];
         //if ($action == "send_message") {
@@ -44,6 +48,30 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $file_num_max = $_POST["file_num_max"];
         $file_size_max_mb = $_POST["file_size_max_mb"];
         $file_size_max = $file_size_max_mb * 1000000;
+
+        if (is_turnstile_enabled()) {
+            $captcha_error = '';
+
+            if (!empty($_POST['website_url'] ?? '')) {
+                $captcha_error = 'Please retry sending your message.';
+            } else {
+                $captchaResult = verify_turnstile_token(
+                    trim((string)($_POST['cf-turnstile-response'] ?? '')),
+                    trim((string)($_SERVER['REMOTE_ADDR'] ?? '')),
+                    'contact'
+                );
+                if (empty($captchaResult['success'])) {
+                    $captcha_error = 'Please complete the CAPTCHA challenge.';
+                }
+            }
+
+            if ($captcha_error !== '') {
+                http_response_code(400);
+                header('Content-Type: text/plain; charset=UTF-8');
+                echo $captcha_error;
+                exit;
+            }
+        }
 
         /*         $_SESSION['user_email'] = $user_email;
         $_SESSION['user_name'] = $user_name;
@@ -95,7 +123,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $status_msg = '<span class="error_msg">Message could not be sent.</span>';
         }
     }
-    return $status_msg; //  - NOTE: not passed back to Fetch Response!
+
+    if ($sentMailResult == 1) {
+        http_response_code(200);
+        header('Content-Type: text/plain; charset=UTF-8');
+        echo 'Message sent.';
+    } else {
+        http_response_code(400);
+        header('Content-Type: text/plain; charset=UTF-8');
+        echo 'Message could not be sent.';
+    }
+    exit;
 }
 ?>
 
@@ -108,6 +146,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="/images/favicon_kit.ico" type="image/x-icon" />
     <title>Contact</title>
+    <?php if (is_turnstile_enabled()): ?>
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <?php endif; ?>
     <!-- Bootstrap -->
     <link href="../css/bootstrap-4.4.1.css" rel="stylesheet">
     <link href="../css/style_sheet.css" rel="stylesheet" type="text/css">
@@ -202,15 +243,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             const response = await fetch(url, {
                 method: 'POST',
                 body: data
-            })
+            });
+            const serverMessage = (await response.text()).trim();
+
             if (response.status == 200) {
                 resultMsg = '<span class="success_msg"><img src="../images/symbol_checkmark.svg" height="1.5em"> Successfully sent</span>';
             } else if (response.status > 200 && response.status < 300) {
                 resultMsg = '<img src="../images/loading.gif" height="1.5em">Sending...';
-            } else if (response.status == 401 || esponse.status == 403) {
+            } else if (response.status == 401 || response.status == 403) {
                 resultMsg = '<span class="error_msg">An attachment file is not authorized to be sent.</span>';
             } else if (response.status == 413) {
                 resultMsg = '<span class="error_msg">Attachment file(s) too large to be sent.</span>';
+            } else if (serverMessage.length > 0) {
+                resultMsg = '<span class="error_msg">' + serverMessage + '</span>';
             } else {
                 resultMsg = '<span class="error_msg">Unable to send for reasons I cannot fathom,</span>';
             }
@@ -339,6 +384,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <input type="hidden" name="email_to" value=<?php echo $service_email; ?> />
                         <input type="hidden" name="file_num_max" value=<?php echo $file_num_max; ?> />
                         <input type="hidden" name="file_size_max_mb" value=<?php echo $file_size_max_mb; ?> />
+                        <input type="text" name="website_url" value="" autocomplete="off" tabindex="-1" style="display:none;" />
 
                         <div class="row" style="padding-bottom:1em">
                             <div class="col col-left">
@@ -385,6 +431,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                 <button id="send" name="btn_send" type="button" title="Send" class="dialog-button button-default" style="width:100px;" onClick="sendMessage()">Send</button><span id="result_msg_bottom"></span>&nbsp;<?php echo $status_msg; ?>
                             </div>
                         </div>
+                        <?php if (is_turnstile_enabled()): ?>
+                            <div class="row" style="margin-top:10px;">
+                                <div class="col col-left"></div>
+                                <div class="col col-right">
+                                    <div class="cf-turnstile" data-sitekey="<?php echo htmlspecialchars(TURNSTILE_SITE_KEY, ENT_QUOTES); ?>" data-action="contact"></div>
+                                </div>
+                            </div>
+                        <?php endif; ?>
                 </form>
             </div>
         </div>
