@@ -41,7 +41,7 @@
     // Load publications when DOM is ready
     document.addEventListener('DOMContentLoaded', function() {
         loadPublications();
-        syncCreateAiEnhanceState(false);
+        syncCreateAiEnhanceState(true);
     });
 
     // Set up authorModeChanged event listener - use a single setup approach
@@ -659,6 +659,119 @@
         const validationMode = authorModeOptions?.validationMode || false;
         const requireDocWindow = (window?.HOA_CONFIG?.debug === true);
 
+        // Provide generation context to expression evaluation/Symfony processing.
+        // This is consumed by insert() overlay logic when enabled.
+        const assnIdForGeneration = (typeof fields !== 'undefined' && fields?.assn_ID?.value) ? fields.assn_ID.value : '';
+        const aiEnhanceEnabled = (typeof window.isCreateAiEnhanceEnabled === 'function') ? !!window.isCreateAiEnhanceEnabled() : false;
+        const generationRunId = `${new Date().toISOString().replace(/[:.]/g, '-')}-${Math.random().toString(36).slice(2, 8)}`;
+        const derivedFolderFromPath = (() => {
+            const m = String(current_template_folder_path || '').match(/\/documents\/([^/]+)\/?$/);
+            return m && m[1] ? m[1] : '';
+        })();
+        const generatedFolderForRun = sel_pub_generated_folder || derivedFolderFromPath || '';
+        window._createDocGenerationContext = {
+            assn_id: assnIdForGeneration,
+            generated_doc_folder: generatedFolderForRun,
+            create_ai_enhance_enabled: aiEnhanceEnabled,
+            is_author_mode_test_publish: !!isAuthorModeTestPublish,
+            generation_run_id: generationRunId,
+            mode: isAuthorModeTestPublish ? 'author_test_publish' : 'normal_create_document',
+            // Default to cache-friendly behavior for responsiveness.
+            // Can be toggled on manually during focused overlay diagnostics.
+            force_overlay_refresh: false,
+            // Evaluate/report all records, but default to cache-first for speed.
+            // Server-configured default can be overridden via HOA_CONFIG.overlayRefreshBudget.
+            // 0=cache-first, >0=refresh first N inserts, -1=refresh all inserts.
+            overlay_refresh_budget: Number(window?.HOA_CONFIG?.overlayRefreshBudget ?? <?php echo (int)$overlay_refresh_budget_default; ?>),
+            // Centralized switch for detailed report traces.
+            report_trace: <?php echo $generation_report_detailed_trace_enabled ? 'true' : 'false'; ?>
+        };
+        const governingOverlayActive = aiEnhanceEnabled && !isAuthorModeTestPublish;
+
+        // Reset run-scoped expression evaluation stats (populated by
+        // evaluateExpression in profiler_form.php).
+        window._expressionEvalStats = {
+            total: 0,
+            methodCounts: {},
+            failed: 0,
+            insertTotal: 0,
+            insertMethodCounts: {},
+            legalExistsTotal: 0,
+            legalExistsMethodCounts: {},
+            legalVersionTotal: 0,
+            legalVersionMethodCounts: {}
+        };
+
+        // Accumulator for attorney-readable end-of-report summary.
+        window._insertAttorneySummary = [];
+
+        // Guarantee report artifact visibility for this run, even when no
+        // insert() overlays execute.
+        if (governingOverlayActive && assnIdForGeneration && generatedFolderForRun) {
+            try {
+                const stubData = new FormData();
+                stubData.append('action', 'createGenerationReportStub');
+                stubData.append('assn_ID', assnIdForGeneration);
+                stubData.append('generated_doc_folder', generatedFolderForRun);
+                stubData.append('generation_run_id', generationRunId);
+                stubData.append('mode', 'normal_create_document');
+
+                const stubResponse = await fetch("<?php echo $url_path_file_utils ?>", {
+                    method: 'POST',
+                    body: stubData
+                });
+
+                let stubResult = null;
+                try {
+                    stubResult = await stubResponse.json();
+                } catch (parseErr) {
+                    stubResult = null;
+                }
+
+                if (!stubResponse.ok || !stubResult || stubResult.success !== true) {
+                    const reason = (stubResult && stubResult.error) ? stubResult.error : `HTTP ${stubResponse.status}`;
+                    console.warn('Generation report stub not created:', reason);
+                    window._createDocGenerationContext.report_stub_error = reason;
+                } else {
+                    window._createDocGenerationContext.report_stub_path = stubResult.report_path || '';
+                    window._createDocGenerationContext.report_stub_created = !!stubResult.created;
+                    console.log('Generation report stub ready:', stubResult.report_path || '(no path returned)');
+
+                    // Force a first trace event directly from generation flow so
+                    // report usefulness does not depend on later evaluator paths.
+                    const traceData = new FormData();
+                    traceData.append('action', 'appendGenerationReportTrace');
+                    traceData.append('assn_ID', assnIdForGeneration);
+                    traceData.append('generated_doc_folder', generatedFolderForRun);
+                    traceData.append('generation_run_id', generationRunId);
+                    traceData.append('mode', 'normal_create_document');
+                    traceData.append('trace_stage', 'genDoc2_startup');
+                    traceData.append('trace_payload', JSON.stringify({
+                        selected_publication_folder: sel_pub_folder || '',
+                        selected_publication_filename: sel_pub_filename || '',
+                        template_folder_name: sel_pub_generated_folder || '',
+                        derived_folder_from_path: derivedFolderFromPath,
+                        current_template_folder_path: current_template_folder_path || '',
+                        ai_enhance_enabled: aiEnhanceEnabled,
+                        governing_overlay_active: governingOverlayActive,
+                        is_author_mode_test_publish: !!isAuthorModeTestPublish
+                    }));
+
+                    const traceResp = await fetch("<?php echo $url_path_file_utils ?>", {
+                        method: 'POST',
+                        body: traceData
+                    });
+
+                    if (!traceResp.ok) {
+                        console.warn('Generation report trace append failed with HTTP status:', traceResp.status);
+                    }
+                }
+            } catch (stubError) {
+                console.warn('Could not create generation report stub:', stubError);
+                window._createDocGenerationContext.report_stub_error = stubError?.message || String(stubError);
+            }
+        }
+
         // Check document window requirements - Author Mode Test Publish doesn't need a window
         if (requireDocWindow && !templateTestMode && !isAuthorModeTestPublish && (!docWindow_param || docWindow_param.closed)) {
             console.warn("genDoc2: Document window closed or invalid at entry.");
@@ -678,6 +791,22 @@
             if (!isAuthorModeTestPublish && docWindow_param && !docWindow_param.closed) {
                 docWindow_param.document.getElementById('genStatusHdg').innerHTML = windowTitle;
                 docWindow_param.document.getElementById('genStatus').innerHTML = templateTestMode ? "Testing template..." : "Template loaded...";
+                if (!templateTestMode) {
+                    const overlayMsg = governingOverlayActive ?
+                        'Governing-doc overlay checks enabled (AIEnhance on).' :
+                        'Governing-doc overlay checks disabled for this run.';
+                    docWindow_param.document.getElementById('genStatus').innerHTML += `<br><span style="color:#555; font-size:0.95em;">${overlayMsg}</span>`;
+
+                    if (governingOverlayActive) {
+                        const reportPath = window._createDocGenerationContext?.report_stub_path || '';
+                        const reportErr = window._createDocGenerationContext?.report_stub_error || '';
+                        if (reportPath) {
+                            docWindow_param.document.getElementById('genStatus').innerHTML += `<br><span style="color:#555; font-size:0.9em;">Report file: ${reportPath}</span>`;
+                        } else if (reportErr) {
+                            docWindow_param.document.getElementById('genStatus').innerHTML += `<br><span style="color:#b94a48; font-size:0.9em;">Report file setup warning: ${reportErr}</span>`;
+                        }
+                    }
+                }
 
                 // Add dev notice for template testing
                 if (templateTestMode) {
@@ -720,6 +849,8 @@
 
         let currentTextContent = template_file_content;
         let includesProcessed = false;
+        let includeExpansionsCount = 0;
+        const passExpressionSummaries = [];
         genErrors = []; // Reset errors for this generation
         filesWithErrors = []; // Reset files with errors
         genErrNum = 0; // Reset error count
@@ -899,6 +1030,7 @@
                         const result = await getFile(current_template_folder_path + filePath);
                         processedContent = processedContent.replace(fullMatch, result);
                         includesProcessed = true;
+                        includeExpansionsCount++;
                         contentChanged = true;
                         regex.lastIndex = 0; // Reset regex index after modification
                         console.log(`✅ ${includeFunction} processed: ${filePath} (${result.length} chars)`);
@@ -946,10 +1078,49 @@
                     throw new Error("Document window closed before resolving expressions.");
                 }
 
+                // Snapshot expression-state before resolution so insert() activity
+                // is visible even when expressions are fully consumed.
+                const preResolveContent = String(processedContent || '');
+                const preInsertMatches = preResolveContent.match(/\{\s*insert\s*\(/gi) || [];
+                const preLegalExistsMatches = preResolveContent.match(/\{\s*legalExists\s*\(/gi) || [];
+                const preLegalVersionMatches = preResolveContent.match(/\{\s*legalVersion\s*\(/gi) || [];
+                const preInsertTopics = [];
+                const insertTopicRegex = /\{\s*insert\s*\(\s*"([^"]+)"/gi;
+                let insertTopicMatch;
+                while ((insertTopicMatch = insertTopicRegex.exec(preResolveContent)) !== null) {
+                    if (insertTopicMatch[1]) {
+                        preInsertTopics.push(insertTopicMatch[1]);
+                    }
+                    if (preInsertTopics.length >= 40) {
+                        break;
+                    }
+                }
+
+                passExpressionSummaries.push({
+                    pass_number: passNumber,
+                    content_length_pre_resolution: preResolveContent.length,
+                    insert_occurrences_pre_resolution: preInsertMatches.length,
+                    legal_exists_occurrences_pre_resolution: preLegalExistsMatches.length,
+                    legal_version_occurrences_pre_resolution: preLegalVersionMatches.length,
+                    insert_topics_detected_pre_resolution: preInsertTopics,
+                });
+
                 // Update status for both normal mode and template author mode
                 if (!isAuthorModeTestPublish && docWindow_param && !docWindow_param.closed) {
-                    docWindow_param.document.getElementById('genStatus').innerHTML = `Pass ${passNumber}: Resolving expressions...`;
+                    const phaseMsg = governingOverlayActive ?
+                        `Resolving expressions and governing-document overlays...` :
+                        `Resolving expressions...`;
+                    docWindow_param.document.getElementById('genStatus').innerHTML = phaseMsg;
                 }
+
+                // Provide eval loop with live status context so it can report
+                // per-insert progress (e.g., jurisdiction insert [n/total]).
+                window._genStatusContext = {
+                    docWindow: docWindow_param,
+                    passNumber,
+                    governingOverlayActive: governingOverlayActive,
+                    isAuthorModeTestPublish: !!isAuthorModeTestPublish
+                };
 
                 const preExpressionContent = processedContent;
                 textMarkup = await resolveExpressions(processedContent); // textMarkup is global
@@ -975,7 +1146,10 @@
 
                 // Update completion status for both modes
                 if (!isAuthorModeTestPublish && docWindow_param && !docWindow_param.closed) {
-                    docWindow_param.document.getElementById('genStatus').innerHTML = `Pass ${passNumber}: Expression resolution complete.`;
+                    const completionMsg = governingOverlayActive ?
+                        `Pass ${passNumber}: Expression and governing-document overlay checks complete.` :
+                        `Pass ${passNumber}: Expression resolution complete.`;
+                    docWindow_param.document.getElementById('genStatus').innerHTML = completionMsg;
                 }
             } catch (error) {
                 console.error(`Error resolving expressions pass ${passNumber}:`, error);
@@ -1009,6 +1183,112 @@
             }
 
             passNumber++;
+        }
+
+        // Report-first diagnostics: summarize what happened in the include +
+        // expression phase, including insert/legal token detection.
+        if (governingOverlayActive && assnIdForGeneration && generatedFolderForRun) {
+            try {
+                const initialInsertCount = (String(template_file_content || '').match(/\{\s*insert\s*\(/gi) || []).length;
+                const initialLegalExistsCount = (String(template_file_content || '').match(/\{\s*legalExists\s*\(/gi) || []).length;
+                const initialLegalVersionCount = (String(template_file_content || '').match(/\{\s*legalVersion\s*\(/gi) || []).length;
+                const maxInsertPreResolution = passExpressionSummaries.length > 0 ? Math.max(...passExpressionSummaries.map(p => Number(p.insert_occurrences_pre_resolution || 0))) : 0;
+                const maxLegalExistsPreResolution = passExpressionSummaries.length > 0 ? Math.max(...passExpressionSummaries.map(p => Number(p.legal_exists_occurrences_pre_resolution || 0))) : 0;
+                const maxLegalVersionPreResolution = passExpressionSummaries.length > 0 ? Math.max(...passExpressionSummaries.map(p => Number(p.legal_version_occurrences_pre_resolution || 0))) : 0;
+                const unresolvedInsertCount = (String(textMarkup || '').match(/\{\s*insert\s*\(/gi) || []).length;
+                const unresolvedLegalExistsCount = (String(textMarkup || '').match(/\{\s*legalExists\s*\(/gi) || []).length;
+                const unresolvedLegalVersionCount = (String(textMarkup || '').match(/\{\s*legalVersion\s*\(/gi) || []).length;
+
+                const methodCounts = {};
+                const insertMethodCounts = {};
+                const evalArray = Array.isArray(window.evalExpressionsArray) ? window.evalExpressionsArray : [];
+                let insertExpressionsEvaluated = 0;
+
+                evalArray.forEach(expr => {
+                    const method = String(expr?.evaluationMethod || 'unknown');
+                    methodCounts[method] = (methodCounts[method] || 0) + 1;
+
+                    const inner = String(expr?.innerExpression || '');
+                    if (/^\s*insert\s*\(/i.test(inner)) {
+                        insertExpressionsEvaluated++;
+                        insertMethodCounts[method] = (insertMethodCounts[method] || 0) + 1;
+                    }
+                });
+
+                const persistentStats = (window && window._expressionEvalStats && typeof window._expressionEvalStats === 'object') ? window._expressionEvalStats : {};
+
+                const traceData = new FormData();
+                traceData.append('action', 'appendGenerationReportTrace');
+                traceData.append('assn_ID', assnIdForGeneration);
+                traceData.append('generated_doc_folder', generatedFolderForRun);
+                traceData.append('generation_run_id', generationRunId);
+                traceData.append('mode', 'normal_create_document');
+                traceData.append('trace_stage', 'genDoc2_post_expression_pass');
+                traceData.append('trace_payload', JSON.stringify({
+                    pass_count_executed: Math.max(1, passNumber - 1),
+                    include_expansions_count: includeExpansionsCount,
+                    includes_processed: includesProcessed,
+                    initial_insert_occurrences: initialInsertCount,
+                    initial_legal_exists_occurrences: initialLegalExistsCount,
+                    initial_legal_version_occurrences: initialLegalVersionCount,
+                    max_insert_occurrences_pre_resolution_by_pass: maxInsertPreResolution,
+                    max_legal_exists_occurrences_pre_resolution_by_pass: maxLegalExistsPreResolution,
+                    max_legal_version_occurrences_pre_resolution_by_pass: maxLegalVersionPreResolution,
+                    unresolved_insert_occurrences_after_resolution: unresolvedInsertCount,
+                    unresolved_legal_exists_occurrences_after_resolution: unresolvedLegalExistsCount,
+                    unresolved_legal_version_occurrences_after_resolution: unresolvedLegalVersionCount,
+                    eval_method_counts: methodCounts,
+                    insert_expressions_evaluated: insertExpressionsEvaluated,
+                    insert_eval_method_counts: insertMethodCounts,
+                    persistent_eval_stats: {
+                        total: Number(persistentStats.total || 0),
+                        failed: Number(persistentStats.failed || 0),
+                        method_counts: persistentStats.methodCounts || {},
+                        insert_total: Number(persistentStats.insertTotal || 0),
+                        insert_method_counts: persistentStats.insertMethodCounts || {},
+                        legal_exists_total: Number(persistentStats.legalExistsTotal || 0),
+                        legal_exists_method_counts: persistentStats.legalExistsMethodCounts || {},
+                        legal_version_total: Number(persistentStats.legalVersionTotal || 0),
+                        legal_version_method_counts: persistentStats.legalVersionMethodCounts || {}
+                    },
+                    pass_expression_summaries: passExpressionSummaries,
+                    gen_error_count: genErrNum,
+                    gen_errors_preview: Array.isArray(genErrors) ? genErrors.slice(0, 5) : [],
+                    files_with_errors_count: Array.isArray(filesWithErrors) ? filesWithErrors.length : 0,
+                    files_with_errors: Array.isArray(filesWithErrors) ? filesWithErrors : [],
+                    final_markup_length: String(textMarkup || '').length
+                }));
+
+                const traceResp = await fetch("<?php echo $url_path_file_utils ?>", {
+                    method: 'POST',
+                    body: traceData
+                });
+
+                if (!traceResp.ok) {
+                    console.warn('Post-expression trace append failed with HTTP status:', traceResp.status);
+                }
+
+                // Attorney-readable summary of governing-doc overlay outcomes
+                const summary = Array.isArray(window._insertAttorneySummary) ? window._insertAttorneySummary : [];
+                if (summary.length > 0) {
+                    const summaryData = new FormData();
+                    summaryData.append('action', 'appendGenerationReportTrace');
+                    summaryData.append('assn_ID', assnIdForGeneration);
+                    summaryData.append('generated_doc_folder', generatedFolderForRun);
+                    summaryData.append('generation_run_id', generationRunId);
+                    summaryData.append('mode', 'normal_create_document');
+                    summaryData.append('trace_stage', 'attorney_summary');
+                    summaryData.append('trace_payload', JSON.stringify({
+                        insert_outcomes: summary
+                    }));
+                    fetch("<?php echo $url_path_file_utils ?>", {
+                        method: 'POST',
+                        body: summaryData
+                    });
+                }
+            } catch (traceError) {
+                console.warn('Could not append post-expression trace event:', traceError);
+            }
         }
 
         // Author Mode Validation: Check for errors and decide whether to continue

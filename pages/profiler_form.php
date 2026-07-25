@@ -7213,6 +7213,112 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // 🎯 UNIFIED EVALUATION SYSTEM (Option A+ Hybrid)
         // Single function that handles all template expression evaluation
         // Prioritizes Symfony for superior error messages, falls back to JavaScript
+        function recordExpressionEvalStat(expression, method, success) {
+            if (!window._expressionEvalStats) {
+                window._expressionEvalStats = {
+                    total: 0,
+                    methodCounts: {},
+                    failed: 0,
+                    insertTotal: 0,
+                    insertMethodCounts: {},
+                    legalExistsTotal: 0,
+                    legalExistsMethodCounts: {},
+                    legalVersionTotal: 0,
+                    legalVersionMethodCounts: {}
+                };
+            }
+
+            const stats = window._expressionEvalStats;
+            const m = String(method || 'unknown');
+            const expr = String(expression || '').trim();
+
+            stats.total += 1;
+            stats.methodCounts[m] = (stats.methodCounts[m] || 0) + 1;
+            if (!success) {
+                stats.failed += 1;
+            }
+
+            if (/^insert\s*\(/i.test(expr)) {
+                stats.insertTotal += 1;
+                stats.insertMethodCounts[m] = (stats.insertMethodCounts[m] || 0) + 1;
+            }
+            if (/^legalExists\s*\(/i.test(expr)) {
+                stats.legalExistsTotal += 1;
+                stats.legalExistsMethodCounts[m] = (stats.legalExistsMethodCounts[m] || 0) + 1;
+            }
+            if (/^legalVersion\s*\(/i.test(expr)) {
+                stats.legalVersionTotal += 1;
+                stats.legalVersionMethodCounts[m] = (stats.legalVersionMethodCounts[m] || 0) + 1;
+            }
+        }
+
+        async function appendClientInsertTrace(expression, method, success, value, errorMsg = '', serverInsertTrace = null, forceRefreshEffective = null) {
+            try {
+                const expr = String(expression || '').trim();
+                if (!/^insert\s*\(/i.test(expr)) {
+                    return;
+                }
+
+                const genCtx = (window && window._createDocGenerationContext) ? window._createDocGenerationContext : {};
+
+                // Always feed the attorney summary accumulator regardless of trace verbosity setting.
+                if (serverInsertTrace && typeof serverInsertTrace === 'object') {
+                    if (!Array.isArray(window._insertAttorneySummary)) {
+                        window._insertAttorneySummary = [];
+                    }
+                    window._insertAttorneySummary.push({
+                        topic_key: serverInsertTrace.topic_key || expr,
+                        jurisdiction_key: serverInsertTrace.jurisdiction_key || '',
+                        overlay_source: serverInsertTrace.overlay_source || '',
+                        overlay_applied: !!serverInsertTrace.overlay_applied,
+                        changed_output: !!serverInsertTrace.changed_output,
+                        additions_count: Number(serverInsertTrace.additions_count || 0),
+                        conflicts_count: Number(serverInsertTrace.conflicts_count || 0),
+                        skip_reason: serverInsertTrace.skip_reason || ''
+                    });
+                }
+
+                // Detailed trace posting is gated by report_trace flag.
+                if (!genCtx.report_trace) {
+                    return;
+                }
+                const assnId = String(genCtx.assn_id || (window.fields?.assn_ID?.value ?? window.fields?.assn_ID ?? '') || '');
+                const folder = String(genCtx.generated_doc_folder || window.sel_pub_generated_folder || '');
+                const runId = String(genCtx.generation_run_id || '');
+                if (!assnId || !folder || !runId) {
+                    return;
+                }
+
+                const traceData = new FormData();
+                traceData.append('action', 'appendGenerationReportTrace');
+                traceData.append('assn_ID', assnId);
+                traceData.append('generated_doc_folder', folder);
+                traceData.append('generation_run_id', runId);
+                traceData.append('mode', String(genCtx.mode || 'normal_create_document'));
+                traceData.append('trace_stage', 'client_insert_eval');
+                traceData.append('trace_payload', JSON.stringify({
+                    expression: expr,
+                    method,
+                    success: !!success,
+                    error: errorMsg || '',
+                    value_length: success ? String(value ?? '').length : 0,
+                    value_preview: success ? String(value ?? '').substring(0, 220) : '',
+                    create_ai_enhance_enabled: !!genCtx.create_ai_enhance_enabled,
+                    force_overlay_refresh: !!genCtx.force_overlay_refresh,
+                    force_overlay_refresh_effective: forceRefreshEffective === null ? null : !!forceRefreshEffective,
+                    disable_ai_overlay: !!genCtx.disable_ai_overlay,
+                    server_insert_trace: serverInsertTrace || null
+                }));
+
+                await fetch("<?php echo $url_path_file_utils ?>", {
+                    method: 'POST',
+                    body: traceData
+                });
+            } catch (traceError) {
+                console.warn('appendClientInsertTrace failed:', traceError);
+            }
+        }
+
         async function evaluateExpression(expression, templateData, context = {}) {
             try {
                 // First, try Symfony for superior author-friendly error messages
@@ -7251,6 +7357,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     }
                 }
 
+                recordExpressionEvalStat(expression, 'symfony', true);
+                const serverTrace = Array.isArray(symphonyResult.insertTraceBuffer) && symphonyResult.insertTraceBuffer.length > 0 ?
+                    symphonyResult.insertTraceBuffer[symphonyResult.insertTraceBuffer.length - 1] :
+                    null;
+                appendClientInsertTrace(expression, 'symfony', true, symphonyResult.result, '', serverTrace, !!symphonyResult.forceOverlayRefreshUsed);
+
                 return {
                     success: true,
                     value: symphonyResult.result,
@@ -7269,6 +7381,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 try {
                     const jsResult = evaluateWithJavaScript(expression, templateData);
                     Logger.debug(`✅ JavaScript fallback succeeded for "${expression}"`);
+                    recordExpressionEvalStat(expression, 'javascript-fallback', true);
+                    appendClientInsertTrace(expression, 'javascript-fallback', true, jsResult);
                     return {
                         success: true,
                         value: jsResult,
@@ -7306,6 +7420,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         const cleanMessage = extractSimpleErrorMessage(symphonyError.authorFriendlyError);
                         console.log(`🧹 CLEANED MESSAGE: "${cleanMessage}" from complex: "${symphonyError.authorFriendlyError.substring(0, 100)}..."`);
 
+                        recordExpressionEvalStat(expression, 'both-failed', false);
+                        appendClientInsertTrace(expression, 'both-failed', false, null, cleanMessage);
+
                         return {
                             success: false,
                             value: null,
@@ -7319,6 +7436,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     // No author-friendly error from Symfony, use JavaScript error
                     const rawError = `Expression evaluation failed: ${jsError.message}`;
                     const translatedError = await translateErrorMessage(rawError, expression);
+
+                    recordExpressionEvalStat(expression, 'both-failed', false);
+                    appendClientInsertTrace(expression, 'both-failed', false, null, translatedError);
 
                     return {
                         success: false,
@@ -7426,10 +7546,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 // Flatten templateData for Symfony - convert {field: {value: "x"}} to {field: "x"}
                 // For checkbox fields, preserve the options object
                 const flattenedData = {};
+                let skippedRuntimeVars = 0;
                 for (const key in dataToUse) {
                     // 🚨 CRITICAL: Skip runtime variables created by let() expressions
                     // They're sent separately via runtimeVariables param to prevent infinite loop
                     if (window._symphonyRuntimeVars && key in window._symphonyRuntimeVars) {
+                        skippedRuntimeVars++;
                         continue; // Skip - this is a runtime var, not profile data
                     }
 
@@ -7473,7 +7595,40 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 // normal users always get legal optimization (checkbox does not exist in their UI).
                 const legalOptEl = context?.templateId ? document.getElementById(`legalOpt_${context.templateId}`) : null;
                 const legalOptEnabled = !legalOptEl || legalOptEl.checked;
-                const contextWithLegal = Object.assign({}, context, {
+                const generationContext = (window && window._createDocGenerationContext) ? window._createDocGenerationContext : {};
+                const assnIdFallback = (window.fields && window.fields.assn_ID) ?
+                    String(window.fields.assn_ID.value ?? window.fields.assn_ID) :
+                    '';
+                const generatedFolderFallback = (typeof window.sel_pub_generated_folder !== 'undefined' && window.sel_pub_generated_folder) ?
+                    String(window.sel_pub_generated_folder) :
+                    '';
+                // Controlled live refresh budget: only first N insert() calls in a run
+                // bypass cache to keep UI responsive while refreshing stale entries.
+                const exprTrimmed = String(expression || '').trim();
+                const isInsertExpr = /^insert\s*\(/i.test(exprTrimmed);
+                if (window._overlayRefreshRemaining === undefined || window._overlayRefreshRemaining === null) {
+                    const rawBudget = Number(generationContext.overlay_refresh_budget || 0);
+                    window._overlayRefreshRemaining = rawBudget < 0 ? Number.POSITIVE_INFINITY : rawBudget;
+                }
+                let forceRefreshForThisExpr = !!generationContext.force_overlay_refresh;
+                if (!forceRefreshForThisExpr && isInsertExpr && window._overlayRefreshRemaining > 0) {
+                    forceRefreshForThisExpr = true;
+                    if (Number.isFinite(window._overlayRefreshRemaining)) {
+                        window._overlayRefreshRemaining = Math.max(0, Number(window._overlayRefreshRemaining) - 1);
+                    }
+                }
+
+                const contextWithLegal = Object.assign({}, generationContext, context, {
+                    assn_id: (generationContext.assn_id || context?.assn_id || assnIdFallback || ''),
+                    generated_doc_folder: (generationContext.generated_doc_folder || context?.generated_doc_folder || generatedFolderFallback || ''),
+                    generation_run_id: (generationContext.generation_run_id || context?.generation_run_id || ''),
+                    create_ai_enhance_enabled: (
+                        generationContext.create_ai_enhance_enabled !== undefined ?
+                        generationContext.create_ai_enhance_enabled :
+                        !!(window.isCreateAiEnhanceEnabled && window.isCreateAiEnhanceEnabled())
+                    ),
+                    is_author_mode_test_publish: !!(generationContext.is_author_mode_test_publish || context?.is_author_mode_test_publish),
+                    force_overlay_refresh: forceRefreshForThisExpr,
                     legal_optimization: legalOptEnabled
                 });
 
@@ -7486,7 +7641,16 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         content: `{${expression}}`, // Wrap in braces for processing
                         variables: flattenedData, // Send flattened data
                         runtimeVariables: window._symphonyRuntimeVars || {}, // Send accumulated runtime variables
-                        context: contextWithLegal
+                        context: contextWithLegal,
+                        // Flat fallbacks for robust PHP parsing when nested context
+                        // arrives incomplete through URL-encoded form transport.
+                        assn_id: contextWithLegal.assn_id || '',
+                        generated_doc_folder: contextWithLegal.generated_doc_folder || '',
+                        generation_run_id: contextWithLegal.generation_run_id || '',
+                        create_ai_enhance_enabled: contextWithLegal.create_ai_enhance_enabled ? '1' : '0',
+                        is_author_mode_test_publish: contextWithLegal.is_author_mode_test_publish ? '1' : '0',
+                        force_overlay_refresh: contextWithLegal.force_overlay_refresh ? '1' : '0',
+                        disable_ai_overlay: contextWithLegal.disable_ai_overlay ? '1' : '0'
                     },
                     success: function(response) {
                         Logger.debug(`🔍 Symfony Response:`, response);
@@ -7528,6 +7692,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             resolve({
                                 result: response.processedContent.replace(/^\{|\}$/g, ''), // Remove wrapper braces
                                 method: 'symfony',
+                                insertTraceBuffer: response.insertTraceBuffer || [],
+                                forceOverlayRefreshUsed: !!contextWithLegal.force_overlay_refresh,
                                 occurrenceCacheStats: response.occurrenceCacheStats || {
                                     hits: 0,
                                     misses: 0
@@ -7749,7 +7915,24 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     const stateAbbr = (window.fields && window.fields.state_abbr)
                         ? String(window.fields.state_abbr.value ?? window.fields.state_abbr)
                         : '';
-                    const cacheKey = type + ':' + topicKey + ':' + arg1 + ':' + arg2 + ':' + stateAbbr;
+                    const country = (window.fields && window.fields.country)
+                        ? String(window.fields.country.value ?? window.fields.country)
+                        : '';
+                    const genCtx = (window && window._createDocGenerationContext) ? window._createDocGenerationContext : {};
+                    const forceOverlayRefresh = !!genCtx.force_overlay_refresh;
+                    const cacheKey = [
+                        type,
+                        topicKey,
+                        arg1,
+                        arg2,
+                        stateAbbr,
+                        country,
+                        String(genCtx.assn_id || ''),
+                        String(genCtx.generated_doc_folder || ''),
+                        String(genCtx.generation_run_id || ''),
+                        String(genCtx.create_ai_enhance_enabled ? '1' : '0'),
+                        String(forceOverlayRefresh ? '1' : '0')
+                    ].join(':');
                     if (_legalCache[cacheKey] !== undefined) {
                         window._legalCacheEvalStats.hits += 1;
                         return _legalCache[cacheKey];
@@ -7773,7 +7956,19 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         expr += ')';
                         const body = 'action=processTemplate'
                             + '&content=' + encodeURIComponent('{' + expr + '}')
-                            + '&variables[state_abbr]=' + encodeURIComponent(stateAbbr);
+                            + '&variables[state_abbr]=' + encodeURIComponent(stateAbbr)
+                            + '&variables[country]=' + encodeURIComponent(country)
+                            + '&context[assn_id]=' + encodeURIComponent(String(genCtx.assn_id || ''))
+                            + '&context[generated_doc_folder]=' + encodeURIComponent(String(genCtx.generated_doc_folder || ''))
+                            + '&context[generation_run_id]=' + encodeURIComponent(String(genCtx.generation_run_id || ''))
+                            + '&context[mode]=' + encodeURIComponent(String(genCtx.mode || ''))
+                            + '&context[create_ai_enhance_enabled]=' + encodeURIComponent(genCtx.create_ai_enhance_enabled ? '1' : '0')
+                            + '&context[is_author_mode_test_publish]=' + encodeURIComponent(genCtx.is_author_mode_test_publish ? '1' : '0')
+                            + '&context[force_overlay_refresh]=' + encodeURIComponent(forceOverlayRefresh ? '1' : '0')
+                            // Critical UX guard: sync fallback calls block the UI thread.
+                            // Disable live AI overlay in this path to prevent spinner freezes.
+                            + '&context[disable_ai_overlay]=' + encodeURIComponent('1')
+                            + '&context[legal_fallback_call]=1';
                         xhr.send(body);
                         if (xhr.status === 200) {
                             const resp = JSON.parse(xhr.responseText);
@@ -8037,6 +8232,30 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 hits: 0,
                 misses: 0
             };
+
+            function updateGenerationProgressStatus(message) {
+                try {
+                    const statusCtx = window._genStatusContext || null;
+
+                    // Debug popup status window (when enabled)
+                    if (statusCtx && !statusCtx.isAuthorModeTestPublish && statusCtx.docWindow && !statusCtx.docWindow.closed) {
+                        statusCtx.docWindow.document.getElementById('genStatus').innerHTML = message;
+                    }
+
+                    // Normal-mode in-page status banner shown to users
+                    const topStatus = document.getElementById('pubGenErrMsgTop');
+                    const bottomStatus = document.getElementById('pubGenErrMsg');
+                    const processingMsg = `<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> ${message}</span>`;
+                    if (topStatus) {
+                        topStatus.innerHTML = processingMsg;
+                    }
+                    if (bottomStatus) {
+                        bottomStatus.innerHTML = processingMsg;
+                    }
+                } catch (statusErr) {
+                    console.warn('Could not update generation progress status:', statusErr);
+                }
+            }
 
             // 🔒 Protect fenced code blocks (``` ... ```) from expression evaluation.
             // R chunks like ```{r ...} and inline code may contain {braces} that must NOT
@@ -8973,6 +9192,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             const expressionsToProcess = sortedNonLetExpressions.slice(0, MAX_EXPRESSIONS_TO_PROCESS);
             Logger.debug(`🔍 Will process ${expressionsToProcess.length} expressions (limit: ${MAX_EXPRESSIONS_TO_PROCESS})`);
 
+            const totalInsertExpressions = expressionsToProcess.filter(expr => /^\s*insert\s*\(/i.test(String(expr.innerExpression || ''))).length;
+            let processedInsertExpressions = 0;
+
             if (sortedNonLetExpressions.length > MAX_EXPRESSIONS_TO_PROCESS) {
                 console.warn(`⚠️ PERFORMANCE LIMIT: Processing only ${MAX_EXPRESSIONS_TO_PROCESS} of ${sortedNonLetExpressions.length} expressions to prevent browser hang`);
             }
@@ -8980,6 +9202,19 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             Logger.debug(`🔍 Starting evaluation loop for ${expressionsToProcess.length} expressions`);
             for (let i = 0; i < expressionsToProcess.length; i++) {
                 const storedExpr = expressionsToProcess[i]; // From evalExpressionsArray
+
+                const isInsertExpression = /^\s*insert\s*\(/i.test(String(storedExpr.innerExpression || ''));
+                if (isInsertExpression) {
+                    processedInsertExpressions++;
+                    try {
+                        const statusCtx = window._genStatusContext || null;
+                        const statusText = `Processing jurisdiction insert [${processedInsertExpressions}/${Math.max(1, totalInsertExpressions)}]...`;
+                        updateGenerationProgressStatus(statusText);
+                    } catch (statusErr) {
+                        // Non-fatal: progress UI should never block evaluation.
+                        console.warn('Could not update insert progress status:', statusErr);
+                    }
+                }
 
                 // Progress indicator every 50 expressions (reduced frequency)
                 if (i % 50 === 0) {
@@ -9219,6 +9454,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // 🔄 MULTI-PASS RECURSIVE EVALUATION
             // Continue evaluating expressions until no more are found (handles nested expressions in function results)
             // This solves: {ifThen(condition, "text with {num_homes} {dwelling_type}...")} where inner expressions need evaluation
+            {
+                const statusCtx = window._genStatusContext || null;
+                const statusText = `Insert evaluation complete. Finalizing nested expressions...`;
+                updateGenerationProgressStatus(statusText);
+            }
             Logger.debug(`🔄 Starting multi-pass recursive evaluation on result (${result.length} chars)...`);
 
             // 🔧 CRITICAL FIX: Protect include patterns from multi-pass evaluation
@@ -9249,6 +9489,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             const maxPasses = 10; // Safety limit to prevent infinite loops
 
             while (passNumber <= maxPasses) {
+                {
+                    const statusText = `Finalizing nested expressions...`;
+                    updateGenerationProgressStatus(statusText);
+                }
                 Logger.debug(`🔄 Pass ${passNumber}: Checking for nested expressions...`);
 
                 // 🔧 CRITICAL: Convert any remaining " + expr + " patterns to {expr} format
@@ -9297,7 +9541,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 const sortedExpressions = [...remainingExpressions].sort((a, b) => b.index - a.index);
                 let replacementsMade = 0;
 
-                for (const expr of sortedExpressions) {
+                const nestedTotal = sortedExpressions.length;
+                for (let nestedIdx = 0; nestedIdx < nestedTotal; nestedIdx++) {
+                    const expr = sortedExpressions[nestedIdx];
+                    if (nestedIdx === 0 || nestedIdx % 5 === 0 || nestedIdx === nestedTotal - 1) {
+                        const statusText = `Finalizing nested expressions [${nestedIdx + 1}/${nestedTotal}]...`;
+                        updateGenerationProgressStatus(statusText);
+                    }
                     try {
                         // Evaluate the nested expression WITH FULL TEMPLATE DATA CONTEXT
                         // Use dataForEvaluation which contains all profile data + let() variables
@@ -9378,6 +9628,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             // 🔧 CRITICAL FIX: Restore protected include patterns from multi-pass
             if (multiPassIncludePatterns.length > 0) {
+                {
+                    const statusCtx = window._genStatusContext || null;
+                    const statusText = `Pass ${statusCtx?.passNumber || '?'}: Restoring include placeholders...`;
+                    updateGenerationProgressStatus(statusText);
+                }
                 for (const item of multiPassIncludePatterns.reverse()) {
                     processedText = processedText.replace(item.placeholder, item.original);
                 }
@@ -9394,10 +9649,21 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             // 🔒 Restore fenced code blocks protected before evaluation
             if (fencedCodeBlocks.length > 0) {
+                {
+                    const statusCtx = window._genStatusContext || null;
+                    const statusText = `Pass ${statusCtx?.passNumber || '?'}: Restoring protected code blocks...`;
+                    updateGenerationProgressStatus(statusText);
+                }
                 for (const item of fencedCodeBlocks) {
                     processedText = processedText.split(item.placeholder).join(item.original);
                 }
                 console.log(`🔒 Restored ${fencedCodeBlocks.length} fenced code block(s)`);
+            }
+
+            {
+                const statusCtx = window._genStatusContext || null;
+                const statusText = `Expression finalization complete.`;
+                updateGenerationProgressStatus(statusText);
             }
 
             // Reset evaluation timer so subsequent runs start fresh instead of accumulating elapsed time

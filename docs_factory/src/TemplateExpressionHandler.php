@@ -5,6 +5,7 @@ namespace HOAKit;
 use Symfony\Component\ExpressionLanguage\ExpressionLanguage;
 use Symfony\Component\ExpressionLanguage\SyntaxError;
 use HOAKit\ErrorMessages;
+use HOAKit\GoverningInsertOverlayService;
 
 /**
  * Template Expression Handler using Symfony ExpressionLanguage
@@ -42,6 +43,10 @@ class TemplateExpressionHandler
     private $currentTemplateDir = '';
     private $includedFiles = []; // Track files included with includeOnce/requireOnce
     private ?LegalPackageResolver $legalResolver = null; // Jurisdiction legal content resolver
+    private array $generationContext = [];
+    private ?GoverningInsertOverlayService $governingOverlayService = null;
+    private int $insertInvocationCounter = 0;
+    private array $insertTraceBuffer = [];
 
     public function __construct()
     {
@@ -610,11 +615,38 @@ class TemplateExpressionHandler
                 return sprintf('insert(%s)', $topicKey);
             },
             function ($arguments, $topicKey) {
-                if ($this->legalResolver === null) return '';
+                $this->insertInvocationCounter++;
+
+                if ($this->legalResolver === null) {
+                    $this->appendInsertTrace([
+                        'insert_occurrence' => $this->insertInvocationCounter,
+                        'topic_key' => (string)$topicKey,
+                        'status' => 'skipped',
+                        'skip_reason' => 'No LegalPackageResolver configured.',
+                    ]);
+                    return '';
+                }
+
                 $country   = (string)($this->availableVariables['country']    ?? '');
                 $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
                 $jKey = $this->legalResolver::jurisdictionKeyFromProfile($country, $stateAbbr);
-                return $this->legalResolver->content((string)$topicKey, $jKey, 'insert');
+                $base = $this->legalResolver->content((string)$topicKey, $jKey, 'insert');
+
+                if (trim((string)$base) === '') {
+                    $this->appendInsertTrace([
+                        'insert_occurrence' => $this->insertInvocationCounter,
+                        'topic_key' => (string)$topicKey,
+                        'jurisdiction_key' => $jKey,
+                        'status' => 'resolved_empty',
+                        'skip_reason' => 'No statute/context-entry content resolved for topic.',
+                        'base_length' => 0,
+                        'final_length' => 0,
+                        'overlay_enabled' => $this->shouldApplyGoverningOverlay(),
+                    ]);
+                    return (string)$base;
+                }
+
+                return $this->applyGoverningInsertOverlay((string)$topicKey, $jKey, (string)$base, $this->insertInvocationCounter);
             }
         );
         $this->availableFunctions[] = 'insert';
@@ -678,6 +710,260 @@ class TemplateExpressionHandler
     public function setLegalPackageResolver(LegalPackageResolver $resolver): void
     {
         $this->legalResolver = $resolver;
+    }
+
+    /**
+     * Set generation-time context for optional insert overlays.
+     */
+    public function setGenerationContext(array $context): void
+    {
+        $boolKeys = [
+            'create_ai_enhance_enabled',
+            'is_author_mode_test_publish',
+            'disable_ai_overlay',
+            'force_overlay_refresh',
+        ];
+        foreach ($boolKeys as $key) {
+            if (array_key_exists($key, $context)) {
+                $context[$key] = $this->toBool($context[$key]);
+            }
+        }
+
+        if (empty($context['assn_id']) && !empty($context['assn_ID'])) {
+            $context['assn_id'] = (string)$context['assn_ID'];
+        }
+
+        $this->generationContext = $context;
+    }
+
+    private function applyGoverningInsertOverlay(string $topicKey, string $jKey, string $baseContent, int $occurrence): string
+    {
+        $gateState = $this->getOverlayGateState();
+        if ($baseContent === '' || !$gateState['enabled']) {
+            $this->appendInsertTrace([
+                'insert_occurrence' => $occurrence,
+                'topic_key' => $topicKey,
+                'jurisdiction_key' => $jKey,
+                'status' => 'resolved_base_only',
+                'skip_reason' => $baseContent === '' ? 'Base content empty.' : ('Governing overlay gate disabled: ' . $gateState['reason']),
+                'base_length' => strlen($baseContent),
+                'final_length' => strlen($baseContent),
+                'overlay_enabled' => $gateState['enabled'],
+                'overlay_applied' => false,
+                'changed_output' => false,
+                'additions_count' => 0,
+                'conflicts_count' => 0,
+                'gate_disable_ai_overlay' => $this->toBool($this->generationContext['disable_ai_overlay'] ?? false),
+                'gate_create_ai_enhance_enabled' => $this->toBool($this->generationContext['create_ai_enhance_enabled'] ?? false),
+                'gate_is_author_mode_test_publish' => $this->toBool($this->generationContext['is_author_mode_test_publish'] ?? false),
+                'gate_assn_id' => (string)($this->generationContext['assn_id'] ?? ''),
+            ]);
+            return $baseContent;
+        }
+
+        if ($this->governingOverlayService === null) {
+            $this->governingOverlayService = new GoverningInsertOverlayService();
+        }
+
+        try {
+            $context = $this->generationContext;
+            $context['ai_model'] = $context['ai_model'] ?? ($GLOBALS['ai_model'] ?? '');
+
+            $overlay = $this->governingOverlayService->overlayInsert($topicKey, $jKey, $baseContent, $context);
+            $final = trim((string)($overlay['content'] ?? ''));
+            $finalContent = $final !== '' ? $final : $baseContent;
+            $changed = $finalContent !== $baseContent;
+
+            $this->appendInsertTrace([
+                'insert_occurrence' => $occurrence,
+                'topic_key' => $topicKey,
+                'jurisdiction_key' => $jKey,
+                'status' => 'resolved_with_overlay',
+                'base_length' => strlen($baseContent),
+                'final_length' => strlen($finalContent),
+                'overlay_enabled' => true,
+                'overlay_applied' => !empty($overlay['overlay_applied']),
+                'changed_output' => $changed,
+                'overlay_source' => (string)($overlay['overlay_source'] ?? ''),
+                'cache_hit' => !empty($overlay['cache_hit']),
+                'additions_count' => (int)($overlay['additions_count'] ?? 0),
+                'conflicts_count' => (int)($overlay['conflicts_count'] ?? 0),
+                'skip_reason' => (string)($overlay['skip_reason'] ?? ''),
+                'ai_status' => (string)($overlay['ai_status'] ?? ''),
+                'ai_response_chars' => (int)($overlay['ai_response_chars'] ?? 0),
+                'ai_response_preview' => (string)($overlay['ai_response_preview'] ?? ''),
+            ]);
+
+            return $finalContent;
+        } catch (\Throwable $e) {
+            error_log('TemplateExpressionHandler insert overlay failed: ' . $e->getMessage());
+
+            $this->appendInsertTrace([
+                'insert_occurrence' => $occurrence,
+                'topic_key' => $topicKey,
+                'jurisdiction_key' => $jKey,
+                'status' => 'overlay_error',
+                'base_length' => strlen($baseContent),
+                'final_length' => strlen($baseContent),
+                'overlay_enabled' => true,
+                'overlay_applied' => false,
+                'changed_output' => false,
+                'additions_count' => 0,
+                'conflicts_count' => 0,
+                'error' => $e->getMessage(),
+            ]);
+
+            return $baseContent;
+        }
+    }
+
+    private function shouldApplyGoverningOverlay(): bool
+    {
+        $state = $this->getOverlayGateState();
+        return $state['enabled'];
+    }
+
+    private function getOverlayGateState(): array
+    {
+        $disableOverlay = $this->toBool($this->generationContext['disable_ai_overlay'] ?? false);
+        if ($disableOverlay) {
+            return ['enabled' => false, 'reason' => 'disable_ai_overlay flag true'];
+        }
+
+        $enabled = $this->toBool($this->generationContext['create_ai_enhance_enabled'] ?? false);
+        if (!$enabled) {
+            $isNormalCreate = (($this->generationContext['mode'] ?? '') === 'normal_create_document');
+            $hasRunId = !empty($this->generationContext['generation_run_id']);
+            if ($isNormalCreate && $hasRunId) {
+                $enabled = true;
+                $this->generationContext['create_ai_enhance_enabled'] = true;
+            }
+        }
+        if (!$enabled) {
+            return ['enabled' => false, 'reason' => 'create_ai_enhance_enabled false'];
+        }
+
+        if ($this->toBool($this->generationContext['is_author_mode_test_publish'] ?? false)) {
+            return ['enabled' => false, 'reason' => 'author mode test/publish run'];
+        }
+
+        $assnId = trim((string)($this->generationContext['assn_id'] ?? ''));
+        if ($assnId === '') {
+            $assnId = trim((string)($this->generationContext['assn_ID'] ?? ''));
+        }
+        if ($assnId === '' && isset($this->availableVariables['assn_ID'])) {
+            $assnId = trim((string)$this->availableVariables['assn_ID']);
+        }
+        if ($assnId === '' && isset($this->availableVariables['assn_id'])) {
+            $assnId = trim((string)$this->availableVariables['assn_id']);
+        }
+        if ($assnId === '' && isset($_SESSION['assn_ID'])) {
+            $assnId = trim((string)$_SESSION['assn_ID']);
+        }
+        if ($assnId !== '') {
+            $this->generationContext['assn_id'] = $assnId;
+        }
+
+        if ($assnId === '') {
+            return ['enabled' => false, 'reason' => 'assn_id missing'];
+        }
+
+        return ['enabled' => true, 'reason' => 'ok'];
+    }
+
+    private function toBool($value): bool
+    {
+        if (is_bool($value)) {
+            return $value;
+        }
+        if (is_int($value) || is_float($value)) {
+            return $value !== 0;
+        }
+        $norm = strtolower(trim((string)$value));
+        return in_array($norm, ['1', 'true', 'yes', 'on'], true);
+    }
+
+    private function appendInsertTrace(array $payload): void
+    {
+        $bufferPayload = $payload;
+        $bufferPayload['trace_recorded_at'] = date('c');
+        $bufferPayload['generation_run_id'] = (string)($this->generationContext['generation_run_id'] ?? '');
+        $this->insertTraceBuffer[] = $bufferPayload;
+
+        $hasRunContext = !empty($this->generationContext['generation_run_id'])
+            && !empty($this->generationContext['assn_id'])
+            && !empty($this->generationContext['generated_doc_folder']);
+
+        if (empty($this->generationContext['create_ai_enhance_enabled']) && !$hasRunContext) {
+            return;
+        }
+        if (!empty($this->generationContext['is_author_mode_test_publish'])) {
+            return;
+        }
+
+        $reportFile = $this->resolveGenerationReportFilePath();
+        if ($reportFile === null) {
+            return;
+        }
+
+        $reportDir = dirname($reportFile);
+        if (!is_dir($reportDir) && !@mkdir($reportDir, 0777, true)) {
+            return;
+        }
+
+        if (!is_file($reportFile)) {
+            $this->ensureReportBootstrap($reportFile);
+        }
+
+        $entry = "## Insert outcome trace\n\n";
+        $entry .= "```json\n" . json_encode($bufferPayload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n```\n\n";
+        @file_put_contents($reportFile, $entry, FILE_APPEND);
+    }
+
+    public function consumeInsertTraceBuffer(): array
+    {
+        $out = $this->insertTraceBuffer;
+        $this->insertTraceBuffer = [];
+        return $out;
+    }
+
+    private function resolveGenerationReportFilePath(): ?string
+    {
+        global $path_userfiles;
+
+        $assnId = trim((string)($this->generationContext['assn_id'] ?? ''));
+        $docFolder = trim((string)($this->generationContext['generated_doc_folder'] ?? ''), '/');
+        if ($assnId === '' || $docFolder === '') {
+            return null;
+        }
+
+        $runId = trim((string)($this->generationContext['generation_run_id'] ?? ''));
+        if ($runId === '') {
+            $runId = date('Ymd-His');
+        }
+        $safeRun = preg_replace('/[^A-Za-z0-9\-_.]/', '_', $runId);
+        $reportsDir = rtrim((string)$path_userfiles, '/') . '/' . $assnId . '/documents/' . $docFolder . '/reports/';
+        return $reportsDir . 'Report_Issues in document generation-' . $safeRun . '.md';
+    }
+
+    private function ensureReportBootstrap(string $reportFile): void
+    {
+        $assnId = trim((string)($this->generationContext['assn_id'] ?? ''));
+        $docFolder = trim((string)($this->generationContext['generated_doc_folder'] ?? ''), '/');
+        $mode = trim((string)($this->generationContext['mode'] ?? 'normal_create_document'));
+        $runId = trim((string)($this->generationContext['generation_run_id'] ?? date('Ymd-His')));
+
+        $header = "# Issues in document generation\n\n" .
+            '- Generated at: ' . date('c') . "\n" .
+            '- Association ID: ' . $assnId . "\n" .
+            '- Generated folder: ' . $docFolder . "\n" .
+            '- Mode: ' . $mode . "\n\n";
+
+        $bootstrap = "## Development bootstrap\n\n" .
+            '<!-- generation-trace-stub:' . preg_replace('/[^A-Za-z0-9\-_.]/', '_', $runId) . ' -->' . "\n" .
+            "- Report file created at generation start for diagnostics visibility.\n\n";
+
+        @file_put_contents($reportFile, $header . $bootstrap);
     }
 
     /**

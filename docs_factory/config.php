@@ -142,6 +142,25 @@ $ai_prompt_version = getenv('AI_PROMPT_VERSION') ?: "1.0";
 $ai_soft_budget_alert_usd = (float)(getenv('AI_SOFT_BUDGET_ALERT_USD') ?: 10.0);
 $ai_default_schedule = "annual_jan_1";
 
+// Governing insert overlay refresh budget:
+// 0  => cache-first (default, fastest)
+// >0 => live-refresh first N insert() evaluations per run
+// -1 => live-refresh all insert() evaluations per run
+$overlay_refresh_budget_default = (int)(getenv('OVERLAY_REFRESH_BUDGET_DEFAULT') ?: 0);
+if ($overlay_refresh_budget_default < -1) {
+    $overlay_refresh_budget_default = -1;
+}
+
+// Generation report trace verbosity:
+// false => attorney-focused reports (conflicts + key summaries, minimal debug noise)
+// true  => include detailed development traces for AI/debug diagnostics
+$generation_report_detailed_trace_enabled_raw = strtolower(trim((string)(getenv('GENERATION_REPORT_DETAILED_TRACE_ENABLED') ?: '0')));
+$generation_report_detailed_trace_enabled = in_array(
+    $generation_report_detailed_trace_enabled_raw,
+    ['1', 'true', 'yes', 'on'],
+    true
+);
+
 // Centralized thresholds for legal-check auto-apply behavior (Topics/Sources UI + stats).
 $legal_check_auto_apply = [
     'min_confidence_default' => (float)(getenv('LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE') ?: 0.75),
@@ -180,6 +199,40 @@ $anthropic_api_key = (string)getenv('ANTHROPIC_API_KEY');  // Required for AI fe
 $anthropic_api_base = getenv('ANTHROPIC_API_BASE') ?: "https://api.anthropic.com/v1";
 $anthropic_timeout_secs = (int)(getenv('ANTHROPIC_TIMEOUT_SECS') ?: 30);
 
+// Back-compat loader for provider-neutral AI client implementation.
+$providerClientClass = '\\HOAKit\\AI\\ProviderAiClient';
+if (!class_exists($providerClientClass)) {
+    $aiDependencyFiles = [
+        __DIR__ . '/src/AI/AiClientInterface.php',
+        __DIR__ . '/src/AI/AbstractAiClient.php',
+    ];
+    foreach ($aiDependencyFiles as $depPath) {
+        if (file_exists($depPath)) {
+            require_once $depPath;
+        }
+    }
+
+    $providerClientFallbacks = [
+        __DIR__ . '/src/AI/ProviderAiClient.php',
+        __DIR__ . '/src/AI/AnthropicClient-superseded.php',
+        __DIR__ . '/src/AI/AnthropicClient copy superseded.php',
+    ];
+    foreach ($providerClientFallbacks as $fallbackPath) {
+        if (file_exists($fallbackPath)) {
+            require_once $fallbackPath;
+            if (class_exists($providerClientClass)) {
+                break;
+            }
+
+            // Legacy adapter: old files define HOAKit\AI\AnthropicClient.
+            if (class_exists('\\HOAKit\\AI\\AnthropicClient') && !class_exists($providerClientClass)) {
+                class_alias('\\HOAKit\\AI\\AnthropicClient', $providerClientClass);
+                break;
+            }
+        }
+    }
+}
+
 /**
  * Return the configured AI provider key used throughout the application.
  */
@@ -207,7 +260,7 @@ function getAiProviderRuntimeConfigs(): array
 
     return [
         'anthropic' => [
-            'client_class' => \HOAKit\AI\AnthropicClient::class,
+            'client_class' => \HOAKit\AI\ProviderAiClient::class,
             'api_key' => (string)$anthropic_api_key,
             'base_url' => (string)$anthropic_api_base,
             'timeout_secs' => (int)$anthropic_timeout_secs,

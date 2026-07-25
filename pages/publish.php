@@ -2663,6 +2663,7 @@
                         !file.name.toLowerCase().endsWith('.rmd') &&
                         !file.name.toLowerCase().startsWith('temp_') &&
                         !file.name.toLowerCase().startsWith('customized_') &&
+                        !file.name.toLowerCase().startsWith('report_issues in document generation-') &&
                         !file.name.toLowerCase().startsWith('untitled') &&
                         !file.name.toLowerCase().includes(' copy')
                     );
@@ -2711,7 +2712,14 @@
                         manifestResult.publications.length > 0
                     );
                     manifestVariants = manifestHasVariants
-                        ? manifestResult.publications.filter(v => v && v.entry_file)
+                        ? manifestResult.publications.filter(v => {
+                            if (!v || !v.entry_file) return false;
+                            const entry = String(v.entry_file).toLowerCase();
+                            if (entry.startsWith('reports/')) return false;
+                            if (entry.includes('/reports/')) return false;
+                            if (entry.startsWith('report_issues in document generation-')) return false;
+                            return true;
+                        })
                         : [];
                     primaryPublicationId = manifestHasVariants
                         ? (manifestResult.manifest?.primary_publication || '')

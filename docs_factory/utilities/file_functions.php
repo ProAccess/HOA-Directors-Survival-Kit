@@ -1201,6 +1201,216 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         echo json_encode(array_merge(['success' => true], $status));
         exit;
+    } elseif ($action === 'createGenerationReportStub') {
+        header('Content-Type: application/json');
+
+        $generatedDocFolder = trim((string)($_POST['generated_doc_folder'] ?? ''), '/');
+        $generationRunId = trim((string)($_POST['generation_run_id'] ?? ''));
+        $mode = trim((string)($_POST['mode'] ?? 'normal_create_document'));
+
+        if ($assn_ID === '' || $generatedDocFolder === '') {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'Association ID and generated_doc_folder are required.']);
+            exit;
+        }
+
+        if ($generationRunId === '') {
+            $generationRunId = date('Ymd-His');
+        }
+        $safeRun = preg_replace('/[^A-Za-z0-9\-_.]/', '_', $generationRunId);
+
+        $reportsDir = rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/documents/' . $generatedDocFolder . '/reports/';
+        if (!is_dir($reportsDir) && !@mkdir($reportsDir, 0777, true)) {
+            http_response_code(500);
+            echo json_encode(['success' => false, 'error' => 'Unable to create reports directory.']);
+            exit;
+        }
+
+        $reportFile = $reportsDir . 'Report_Issues in document generation-' . $safeRun . '.md';
+        $stubMarker = '<!-- generation-trace-stub:' . $safeRun . ' -->';
+
+        if (is_file($reportFile)) {
+            $existing = (string)@file_get_contents($reportFile);
+            if ($existing !== '' && str_contains($existing, $stubMarker)) {
+                echo json_encode([
+                    'success' => true,
+                    'report_path' => $reportFile,
+                    'created' => false,
+                    'already_exists' => true,
+                ]);
+                exit;
+            }
+        }
+
+        $header = "# Issues in document generation\n\n" .
+            '- Generated at: ' . date('c') . "\n" .
+            '- Association ID: ' . $assn_ID . "\n" .
+            '- Generated folder: ' . $generatedDocFolder . "\n" .
+            '- Mode: ' . $mode . "\n\n";
+
+        $bootstrap = "## Development bootstrap\n\n" .
+            $stubMarker . "\n" .
+            "- Report file created at generation start for diagnostics visibility.\n\n";
+
+        if (!is_file($reportFile)) {
+            @file_put_contents($reportFile, $header . $bootstrap);
+        } else {
+            @file_put_contents($reportFile, $bootstrap, FILE_APPEND);
+        }
+
+        echo json_encode([
+            'success' => true,
+            'report_path' => $reportFile,
+            'created' => true,
+        ]);
+        exit;
+    } elseif ($action === 'appendGenerationReportTrace') {
+        header('Content-Type: application/json');
+
+        $generatedDocFolder = trim((string)($_POST['generated_doc_folder'] ?? ''), '/');
+        $generationRunId = trim((string)($_POST['generation_run_id'] ?? ''));
+        $mode = trim((string)($_POST['mode'] ?? 'normal_create_document'));
+        $traceStage = trim((string)($_POST['trace_stage'] ?? 'unspecified'));
+        $tracePayloadRaw = (string)($_POST['trace_payload'] ?? '{}');
+
+        $isDetailedTraceEnabled = !empty($generation_report_detailed_trace_enabled);
+        $alwaysKeepStages = ['genDoc2_startup', 'genDoc2_post_expression_pass', 'attorney_summary'];
+        if (!$isDetailedTraceEnabled && !in_array($traceStage, $alwaysKeepStages, true)) {
+            echo json_encode([
+                'success' => true,
+                'appended' => false,
+                'suppressed' => true,
+                'reason' => 'detailed_trace_disabled'
+            ]);
+            exit;
+        }
+
+        if ($assn_ID === '' || $generatedDocFolder === '') {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'Association ID and generated_doc_folder are required.']);
+            exit;
+        }
+
+        if ($generationRunId === '') {
+            $generationRunId = date('Ymd-His');
+        }
+        $safeRun = preg_replace('/[^A-Za-z0-9\-_.]/', '_', $generationRunId);
+
+        $reportsDir = rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/documents/' . $generatedDocFolder . '/reports/';
+        if (!is_dir($reportsDir) && !@mkdir($reportsDir, 0777, true)) {
+            http_response_code(500);
+            echo json_encode(['success' => false, 'error' => 'Unable to create reports directory.']);
+            exit;
+        }
+
+        $reportFile = $reportsDir . 'Report_Issues in document generation-' . $safeRun . '.md';
+        $tracePayload = json_decode($tracePayloadRaw, true);
+        if (!is_array($tracePayload)) {
+            $tracePayload = ['raw' => $tracePayloadRaw];
+        }
+
+        if (!is_file($reportFile)) {
+            $header = "# Issues in document generation\n\n" .
+                '- Generated at: ' . date('c') . "\n" .
+                '- Association ID: ' . $assn_ID . "\n" .
+                '- Generated folder: ' . $generatedDocFolder . "\n" .
+                '- Mode: ' . $mode . "\n\n";
+            @file_put_contents($reportFile, $header);
+        }
+
+        $tracePayload['trace_stage'] = $traceStage;
+        $tracePayload['trace_recorded_at'] = date('c');
+        $tracePayload['generation_run_id'] = $generationRunId;
+
+        $traceMarker = '<!-- generation-trace:' . hash('sha256', $traceStage . '|' . json_encode($tracePayload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) . ' -->';
+
+        $existing = (string)@file_get_contents($reportFile);
+        if ($existing !== '' && str_contains($existing, $traceMarker)) {
+            echo json_encode([
+                'success' => true,
+                'report_path' => $reportFile,
+                'appended' => false,
+                'duplicate' => true,
+            ]);
+            exit;
+        }
+
+        // Attorney summary stage gets its own rendered markdown section
+        if ($traceStage === 'attorney_summary') {
+            $outcomes = is_array($tracePayload['insert_outcomes'] ?? null) ? $tracePayload['insert_outcomes'] : [];
+            if (empty($outcomes)) {
+                echo json_encode(['success' => true, 'appended' => false, 'reason' => 'no_outcomes']);
+                exit;
+            }
+
+            $withAdditions   = array_values(array_filter($outcomes, fn($o) => ($o['additions_count'] ?? 0) > 0));
+            $withConflicts   = array_values(array_filter($outcomes, fn($o) => ($o['conflicts_count'] ?? 0) > 0));
+            $noContent       = array_values(array_filter($outcomes, fn($o) => ($o['additions_count'] ?? 0) === 0 && ($o['conflicts_count'] ?? 0) === 0 && empty($o['skip_reason'])));
+            $skipped         = array_values(array_filter($outcomes, fn($o) => !empty($o['skip_reason'])));
+
+            $section  = "---\n\n";
+            $section .= "## Governing Document Review Summary\n\n";
+            $section .= "*This summary shows how your uploaded governing documents affected the generated content.*\n\n";
+
+            if (!empty($withAdditions)) {
+                $section .= "### Relevant Governing Document Language Added\n\n";
+                $section .= "The following topics were enriched with content from your CC&Rs or Bylaws:\n\n";
+                foreach ($withAdditions as $o) {
+                    $section .= '- **' . ($o['topic_key'] ?? '(unknown)') . '**';
+                    if (!empty($o['jurisdiction_key'])) $section .= ' (' . $o['jurisdiction_key'] . ')';
+                    $section .= ' — ' . (int)($o['additions_count'] ?? 0) . ' addition(s) from governing documents.';
+                    $section .= "\n";
+                }
+                $section .= "\n";
+            }
+
+            if (!empty($withConflicts)) {
+                $section .= "### Governing Document Provisions Omitted (Conflicts with Statute)\n\n";
+                $section .= "The following topics contained governing-document language that conflicts with current statute and was omitted from the generated document. **These require attorney review.**\n\n";
+                foreach ($withConflicts as $o) {
+                    $section .= '- **' . ($o['topic_key'] ?? '(unknown)') . '**';
+                    if (!empty($o['jurisdiction_key'])) $section .= ' (' . $o['jurisdiction_key'] . ')';
+                    $section .= ' — ' . (int)($o['conflicts_count'] ?? 0) . ' provision(s) omitted. See topic section above for details.';
+                    $section .= "\n";
+                }
+                $section .= "\n";
+            }
+
+            if (!empty($noContent)) {
+                $section .= "### Topics Where Governing Documents Had No Relevant Content\n\n";
+                foreach ($noContent as $o) {
+                    $section .= '- ' . ($o['topic_key'] ?? '(unknown)') . "\n";
+                }
+                $section .= "\n";
+            }
+
+            if (!empty($skipped)) {
+                $section .= "### Topics Not Evaluated Against Governing Documents\n\n";
+                foreach ($skipped as $o) {
+                    $section .= '- ' . ($o['topic_key'] ?? '(unknown)');
+                    if (!empty($o['skip_reason'])) $section .= ' — ' . $o['skip_reason'];
+                    $section .= "\n";
+                }
+                $section .= "\n";
+            }
+
+            $section .= $traceMarker . "\n";
+            @file_put_contents($reportFile, $section, FILE_APPEND);
+            echo json_encode(['success' => true, 'report_path' => $reportFile, 'appended' => true]);
+            exit;
+        }
+
+        $entry = "## Generation trace event\n\n";
+        $entry .= $traceMarker . "\n";
+        $entry .= "```json\n" . json_encode($tracePayload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n```\n\n";
+        @file_put_contents($reportFile, $entry, FILE_APPEND);
+
+        echo json_encode([
+            'success' => true,
+            'report_path' => $reportFile,
+            'appended' => true,
+        ]);
+        exit;
     } elseif ($action === 'moveFile') {
         $sourcePathRelative =  $pathFile;
         $targetPathRelative = $targetPathFile; // This is the full target path including filename

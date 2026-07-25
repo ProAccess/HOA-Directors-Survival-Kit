@@ -19,7 +19,7 @@ Because each community is unique, it is impossible to anticipate every highly sp
 
 #### Appoint an editor
 
-Since Cypress Point Lakes has been in operation for forty six years, your collective experience enables you to tune this draft into a superior handbook.
+Since Cypress Point Lakes has been in operation for forty-six years, your collective experience enables you to tune this draft into a superior handbook.
 
 Ideally, the person chosen as editor should be the person most intimate with the affairs, management and history of your association---possibly the President or other senior or retired Board member or other experienced and trusted association member. This editor would be responsible to submit subsequent drafts for comments and suggestions by the Board prior to its approval for publishing.
 
@@ -122,7 +122,7 @@ In practice, the duty of loyalty means promptly disclosing any material conflict
 
 Because ours is a Condominium in California, we are governed by the Davis-Stirling Common Interest Development Act (California Civil Code section 4000 and following), which sets the framework for how our board must operate. As a nonprofit mutual benefit corporation, our directors are also guided by the standards of conduct in the California Corporations Code (section 7210 and following). California courts likewise defer to good-faith board decisions made after reasonable investigation; in Lamden v. La Jolla Shores Clubdominium Homeowners Assn. (1999) 21 Cal.4th 249, the California Supreme Court recognized a rule of judicial deference to a board's discretionary maintenance and repair decisions when the board acts in good faith, upon reasonable investigation, and in the community's best interests.
 
-With our board of 7 directors sharing these responsibilities, keeping clear written records of disclosures, recusals, and approvals protects both individual directors and the community as a whole. When in doubt about a potential conflict, the safest course is to disclose it early and let the disinterested directors decide.
+With our board of ~ (num_directors) ~ directors sharing these responsibilities, keeping clear written records of disclosures, recusals, and approvals protects both individual directors and the community as a whole. When in doubt about a potential conflict, the safest course is to disclose it early and let the disinterested directors decide.
 
 ### You are obligated to study and investigate: Due diligence
 
@@ -213,7 +213,7 @@ Board membership rotates; the Association's business does not. Projects start un
 
 ![](images-md/logo-CAI.png){position=float-right width=30%}
 
-Review CAI periodicals for articles on HOA management best practices and new laws. (If you're not receiving them soon after joining, ask our Community Manager.) And plan to attend at least one educational seminar or webinar in your first year. The good ones do two things at once: they show you the real complexity of HOA management, and they hand you knowledge you can put to work immediately.
+Review CAI periodicals for articles on HOA management best practices and new laws. (If you're not receiving them soon after joining, ask our ~ (acting_secretary) ~ .) And plan to attend at least one educational seminar or webinar in your first year. The good ones do two things at once: they show you the real complexity of HOA management, and they hand you knowledge you can put to work immediately.
 
 ### Your first 90 days
 
@@ -394,7 +394,7 @@ This is a living document. So that we keep building on what we've learned rather
 
 ## Maintaining your Director's Binder
 
-While serving on the Board, file final versions of policies and important resolutions in the *Policies* section after they're passed. That practice gets them into our permanent record and keeps them visible to future Boards. *Do not* file transient documents — minutes, agendas, or manager's reports — in this binder; our Secretary and Community Manager keep the full sets of those records.
+While serving on the Board, file final versions of policies and important resolutions in the *Policies* section after they're passed. That practice gets them into our permanent record and keeps them visible to future Boards. *Do not* file transient documents — minutes, agendas, or manager's reports — in this binder; our Secretary and ~ (mg_reference) ~ keep the full sets of those records.
 
 When you retire from the Board, return your binder in good order to the President or Secretary for the next director to inherit.
 
@@ -462,7 +462,7 @@ The allocation below has worked well for us and for other associations. Based on
 
 Someone has to be responsible for making sure the whole thing works. That's the President. The President sets the course and, more than any other single director, shapes the success of the Association. Presidential duties include:
 
-- Be principal liaison with the Community Manager and communicate with him or her as necessary between Board meetings.
+- Be principal liaison with the ~ (mg_reference) ~ and communicate with him or her as necessary between Board meetings.
 - Ensure committees are appointed as needed and that each has a charter, objectives, and the resources to meet them. Coordinate people and resources. Encourage volunteers and monitor their progress.
 - Anticipate and plan for upcoming issues and activities.
 - Monitor Association activities and ensure follow-through to completion.
@@ -481,11 +481,11 @@ Run the meetings. Board meetings are the pivot point: this is where the course g
 
 Things that keep meetings moving and productive:
 
-- Prepare a specific agenda for each meeting — not just "Call to Order, Unfinished Business, New Business." Draw items from the Activities Tracking Report, the Periodic Events Calendar, ongoing projects, and member requests. Consult the Community Manager for additional items. Keep a running list between meetings. (An [example agenda](#example_agenda) appears in [Directors' Topics](#directors_topics).)
+- Prepare a specific agenda for each meeting — not just "Call to Order, Unfinished Business, New Business." Draw items from the Activities Tracking Report, the Periodic Events Calendar, ongoing projects, and member requests. Consult the ~ (mg_reference) ~ for additional items. Keep a running list between meetings. (An [example agenda](#example_agenda) appears in [Directors' Topics](#directors_topics).)
 - Delegate complex or time-consuming topics to committees, or schedule separate meetings for them, rather than letting them swallow the regular agenda.
 - When you put a problem onto the agenda, also propose a solution. Encourage other directors to do the same. Even if the proposal isn't adopted, it seeds the discussion and spares the Board the trap of drafting policies or letters on the spot — which produces poor results and unnecessarily long meetings.
 - Be familiar with the rules of procedure we've adopted. Now and then you'll need to invoke one to settle a procedural question or keep a meeting under control.
-- Meet with the manager mid-way between Board meetings to track the Activities Tracking Report.  at least once every 2-3 weeks.
+- Meet with the ~ (mg_ref) ~ mid-way between Board meetings to track the Activities Tracking Report.  at least once every 2-3 weeks.
 - Maintain the Periodic Events Calendar. Bring upcoming items to the Board's attention as needed, and move calendar entries onto the Activities Tracking Report when active follow-through is required.
 - Review the newsletter before it publishes. The newsletter occasionally references legally sensitive issues, and since it's the Board's communications arm we're responsible for what it says. A pre-publication read by the President is the right safeguard.
 - Be familiar with the content of our website.
@@ -507,7 +507,7 @@ A month-by-month schedule of activities the President typically attends to appea
 
 The following items pass from an outgoing President to an incoming one:
 
-- Records: Our Community Manager maintains the complete off-site record set; the President keeps a working set for on-site access. Transfer active files to the incoming President; move inactive records to the Secretary for archiving.
+- Records: Our ~ (mg_reference) ~ maintains the complete off-site record set; the President keeps a working set for on-site access. Transfer active files to the incoming President; move inactive records to the Secretary for archiving.
 - Master key ring with keys to all common-area facilities.
 - Key to the irrigation control box.
 - Key to padlocks on the common-area breaker boxes.
@@ -522,14 +522,14 @@ The Treasurer oversees the Association's financial affairs:
 
 ### General
 
-Once or twice each month, our Community Manager will send you vendors' invoices along with checks already made out to them. Review and sign the checks, then deliver them to the President to review, sign and mail.  In reviewing each invoice:
+Once or twice each month, our ~ (mg_reference) ~ will send you vendors' invoices along with checks already made out to them. Review and sign the checks, then deliver them to the President to review, sign and mail.  In reviewing each invoice:
 
 - Verify that the check amount matches the invoice amount, or reconcile any difference.
 - Verify that the invoice amount is consistent with what we agreed upon or expected from the vendor, or reconcile any difference.
 - Verify the check is being posted to the correct account — for example, a check to replace an outdoor light should be posted to Lighting Repairs, not Office Supplies.
 - Verify we haven't been double-billed and that the bill hasn't already been paid.
-- If you find a problem with a check or bill you can't figure out, contact the Community Manager for an explanation.
-- Provide financial control by reviewing monthly statements and the cash journal for correct allocation, double billings, and other discrepancies. Work with the manager to resolve any problems.
+- If you find a problem with a check or bill you can't figure out, contact the ~ (mg_reference) ~ for an explanation.
+- Provide financial control by reviewing monthly statements and the cash journal for correct allocation, double billings, and other discrepancies. Work with the ~ (mg_ref) ~ to resolve any problems.
 - Analyze trends in expense and reserve account activity, and keep an eye on budget versus actual.
 - Initiate and see through the annual budget process.
 - Review the audit report.
@@ -545,7 +545,7 @@ As with every director, the Treasurer should also volunteer for other tasks and 
 
 ### Treasurer's Inventory
 
-Our Community Manager maintains the complete set of Association records off site. As a backup and for convenient on-site access and analysis, the Treasurer keeps a working set as well. If you become Treasurer, coordinate with the outgoing Treasurer to receive one or more boxes of records, which include:
+Our ~ (mg_reference) ~ maintains the complete set of Association records off site. As a backup and for convenient on-site access and analysis, the Treasurer keeps a working set as well. If you become Treasurer, coordinate with the outgoing Treasurer to receive one or more boxes of records, which include:
 
 - Our budget
 - Financial statements
@@ -554,7 +554,7 @@ Our Community Manager maintains the complete set of Association records off site
 - Copies of CD and other bank statements
 - Other records relevant to our finances
 
-Each month you'll receive from our manager the latest journals, statements, and invoices. File them in the appropriate folders. Annually, or as folders fill, start new ones. Keep them neat and organized for the next Treasurer.
+Each month you'll receive from our ~ (mg_ref) ~ the latest journals, statements, and invoices. File them in the appropriate folders. Annually, or as folders fill, start new ones. Keep them neat and organized for the next Treasurer.
 
 ## Secretary
 
@@ -563,6 +563,7 @@ Each month you'll receive from our manager the latest journals, statements, and 
 - Take notes and produce meeting minutes in the absence of the property manager.
 - Be responsible for recording and archiving all important Association documents — rules, policies, resolutions, ballots.
 - You may be asked by the President to maintain the [Activity Tracking Report](#activities_tracking_rep).
+- Be the keeper of our ~ (formal_name) ~ corporate seal.
 
 As a director, the Secretary should also expect to volunteer for other tasks and projects as they arise. Distributing the load keeps it manageable for everyone.
 
@@ -571,7 +572,7 @@ As a director, the Secretary should also expect to volunteer for other tasks and
 Ensure that copies of the following — and other important documents — are placed into the Secretary's files and that the files stay current:
 
 - regular meeting minutes
-- manager's reports
+- ~ (mg_ref) ~ 's reports
 
 - the current [activity tracking reports](#activities_tracking_rep)
 - resolutions
@@ -587,17 +588,17 @@ As each significant new resolution or policy is passed and printed in final form
 ### As-Needed
 
 - Prepare and help distribute announcements and notices.
-- Take minutes at meetings when the manager isn't present.
+- Take minutes at meetings when the ~ (mg_ref) ~ isn't present.
 
 ### Secretary's Inventory
 
-Our Community Manager maintains the complete set of Association records off site. As a backup and for on-site access and analysis, the Secretary keeps a working set as well. If you become Secretary, coordinate with the outgoing Secretary to receive these items and records:
+Our ~ (mg_reference) ~ maintains the complete set of Association records off site. As a backup and for on-site access and analysis, the Secretary keeps a working set as well. If you become Secretary, coordinate with the outgoing Secretary to receive these items and records:
 
 - Minutes of Board meetings
-- Copies of manager's reports presented at each Board meeting
+- Copies of ~ (mg_ref) ~ 's reports presented at each Board meeting
 - All newsletters we have ever published
 - Copies of all letters and notices we have ever sent to members
-- Copies of key correspondence (letters to members, vendors, etc.) — noting that the President and Community Manager also keep files
+- Copies of key correspondence (letters to members, vendors, etc.) — noting that the President and ~ (mg_reference) ~  also keep files
 - The Cypress Point Lakes corporate seal (if we have one). Use it to emboss important documents — amendments, ballot tally sheets — and to emboss gold foil seals on certificates of appreciation that an awards committee prepares for valued volunteers. We present those certificates at our Annual Meeting in September.
 
 Many of these records — especially newsletters, correspondence, and notices — serve as legal evidence that notice requirements were met. Keep everything neat and organized for your successor.
@@ -632,11 +633,11 @@ An example agenda appears below. The standard sections:
 
 **Treasurer's Report** — The Treasurer flags any significant operating expenses or reserves draws, any unusual conditions or trends, and the overall state of our finances.
 
-**Manager's report** — Our Community Manager reports on all significant management activites, important correspondence and notices, bid results, progress on projects, etc.
+**Manager's report** — Our ~ (mg_reference) ~ reports on all significant management activites, important correspondence and notices, bid results, progress on projects, etc.
 
 **Other Committee Reports** — Each reporting committee should be named on the agenda. The slot gives committee participants visibility, thanks them, and validates their contributions.
 
-**Activities Tracking Report** — This [control document](#activities_tracking_rep) tracks tasks assigned to volunteers and our manager so nothing falls through the cracks. It lists maintenance items, project assignments, and management tasks with priority, owner, and target dates. Keeping it on every agenda guarantees regular review — and the certainty of review has a way of getting things done.
+**Activities Tracking Report** — This [control document](#activities_tracking_rep) tracks tasks assigned to volunteers and our ~ (mg_ref) ~  so nothing falls through the cracks. It lists maintenance items, project assignments, and management tasks with priority, owner, and target dates. Keeping it on every agenda guarantees regular review — and the certainty of review has a way of getting things done.
 
 **Unfinished Business** — Historically called *Old* business. Much of it has typically been addressed under Community Managers and other committee reports earlier. Anything still outstanding is taken up here.
 
@@ -673,7 +674,7 @@ C. P. Lakes Association{style align=center}\
 
 1. [Other committee reports go here]
 
-1. Community Managers Report
+1. ~ (mg_reference) ~ s Report
 
 1.  Activities Tracking Report Review
 
@@ -756,7 +757,7 @@ It is tempting — and legally questionable in many states — to treat reserve 
 
 ## Our annual budget
 
-Each year, the Board must adopt a budget for the coming fiscal year. The Treasurer is primarily responsible for this process, working closely with our Community Manager,  and preparation should begin early enough to allow time for Board review, any required member notice period, and adoption before the new fiscal year begins.
+Each year, the Board must adopt a budget for the coming fiscal year. The Treasurer is primarily responsible for this process, working closely with our ~ (mg_reference) ~ ,  and preparation should begin early enough to allow time for Board review, any required member notice period, and adoption before the new fiscal year begins.
 
 A sound budget process includes:
 
@@ -981,27 +982,27 @@ Notice the **annual reserve contribution** calculated in the reserve study repor
 
 | Component / Basis | Est. Life | Est. Remain. Life | Replacement Cost | % Funded | Annual Funding | % Transfer |
 | ----------- | -: | --: | ---: | --: | --: | --: |
-| **Roofs** - 38 residential building envelope(s) | 25 | 18 | 186,189 | 28% | 7,448 | 11.5% |
-| **Siding** - 38 residential building envelope(s) | 30 | 20 | 159,590 | 33.3% | 5,320 | 8.2% |
-| **Balconies** - 302 dwelling-facing balcony/deck structures | 25 | 16 | 79,795 | 36% | 3,192 | 4.9% |
-| **Asphalt** - Streets, drives, and parking | 20 | 12 | 106,393 | 40% | 5,320 | 8.2% |
-| **Sidewalks** - Sidewalks and paths | 35 | 25 | 148,951 | 28.6% | 4,256 | 6.6% |
-| **Underground Pipes** - Common-area underground water, sewer, and drainage lines | 40 | 30 | 170,230 | 25% | 4,256 | 6.6% |
-| **Pool Pump** - 2 pool circulation pump assembly(ies) | 15 | 10 | 31,918 | 33.3% | 2,128 | 3.3% |
-| **Pool Filter** - 2 pool filtration vessel(s) | 12 | 8 | 19,151 | 33.3% | 1,596 | 2.5% |
-| **Pool Furniture** - Pool deck furniture, shade fixtures, and accessories | 12 | 7 | 12,767 | 41.7% | 1,064 | 1.6% |
-| **Pool Replaster** - 2 pool shell finish/plaster cycle(s) | 15 | 12 | 47,877 | 20% | 3,192 | 4.9% |
-| **Tennis Court Resurfacing** - 2 tennis court(s) | 10 | 6 | 21,279 | 40% | 2,128 | 3.3% |
-| **Tennis Court Replacement** - 2 tennis court(s) | 30 | 20 | 47,877 | 33.3% | 1,596 | 2.5% |
-| **Clubhouse Roof** - 1 Clubhouse roof system(s) | 30 | 20 | 79,795 | 33.3% | 2,660 | 4.1% |
-| **Clubhouse Windows/Siding** - 1 Clubhouse window and siding assembly(ies) | 25 | 15 | 53,197 | 40% | 2,128 | 3.3% |
-| **Clubhouse Refurbishment** - 1 clubhouse facility(ies) | 20 | 15 | 63,836 | 25% | 3,192 | 4.9% |
-| **Fences & Gates** - Perimeter fencing, pedestrian gates, and vehicle gates | 25 | 18 | 93,094 | 28% | 3,724 | 5.7% |
+| **Roofs** - 38 residential building envelope(s) | 25 | 18 | 0 | 28% | 0 | 0% |
+| **Siding** - 38 residential building envelope(s) | 30 | 20 | 0 | 33.3% | 0 | 0% |
+| **Balconies** - 302 dwelling-facing balcony/deck structures | 25 | 16 | 0 | 36% | 0 | 0% |
+| **Asphalt** - Streets, drives, and parking | 20 | 12 | 0 | 40% | 0 | 0% |
+| **Sidewalks** - Sidewalks and paths | 35 | 25 | 0 | 28.6% | 0 | 0% |
+| **Underground Pipes** - Common-area underground water, sewer, and drainage lines | 40 | 30 | 0 | 25% | 0 | 0% |
+| **Pool Pump** - 2 pool circulation pump assembly(ies) | 15 | 10 | 0 | 33.3% | 0 | 0% |
+| **Pool Filter** - 2 pool filtration vessel(s) | 12 | 8 | 0 | 33.3% | 0 | 0% |
+| **Pool Furniture** - Pool deck furniture, shade fixtures, and accessories | 12 | 7 | 0 | 41.7% | 0 | 0% |
+| **Pool Replaster** - 2 pool shell finish/plaster cycle(s) | 15 | 12 | 0 | 20% | 0 | 0% |
+| **Tennis Court Resurfacing** - 2 tennis court(s) | 10 | 6 | 0 | 40% | 0 | 0% |
+| **Tennis Court Replacement** - 2 tennis court(s) | 30 | 20 | 0 | 33.3% | 0 | 0% |
+| **Clubhouse Roof** - 1 Clubhouse roof system(s) | 30 | 20 | 0 | 33.3% | 0 | 0% |
+| **Clubhouse Windows/Siding** - 1 Clubhouse window and siding assembly(ies) | 25 | 15 | 0 | 40% | 0 | 0% |
+| **Clubhouse Refurbishment** - 1 clubhouse facility(ies) | 20 | 15 | 0 | 25% | 0 | 0% |
+| **Fences & Gates** - Perimeter fencing, pedestrian gates, and vehicle gates | 25 | 18 | 0 | 28% | 0 | 0% |
 | **Elevator Systems** - Not applicable for this profile | 30 | 20 | 0 | 33.3% | 0 | 0% |
-| **Laundry Equipment** - 4 laundry room(s) | 15 | 10 | 31,918 | 33.3% | 2,128 | 3.3% |
-| **Lighting** - Common-area poles, bollards, fixtures, and control components | 20 | 12 | 63,836 | 40% | 3,192 | 4.9% |
-| **Irrigation** - Controllers, valves, mains/laterals, and irrigation appurtenances | 25 | 15 | 106,393 | 40% | 4,256 | 6.6% |
-| **Signage** - Monument, directional, and regulatory sign assemblies | 20 | 12 | 42,557 | 40% | 2,128 | 3.3% |
+| **Laundry Equipment** - 4 laundry room(s) | 15 | 10 | 0 | 33.3% | 0 | 0% |
+| **Lighting** - Common-area poles, bollards, fixtures, and control components | 20 | 12 | 0 | 40% | 0 | 0% |
+| **Irrigation** - Controllers, valves, mains/laterals, and irrigation appurtenances | 25 | 15 | 0 | 40% | 0 | 0% |
+| **Signage** - Monument, directional, and regulatory sign assemblies | 20 | 12 | 0 | 40% | 0 | 0% |
 | **Total annual reserve contribution** |  |  |  |  | **64,900** | **100%** |
 
 This example is *not* a complete reserve study but rather a short example. A real study should include all major reserve components, current condition data, and current replacement pricing.
@@ -1083,11 +1084,11 @@ Example Monthly Income Statement for Cypress Point Lakes{style align=center size
 | ---: | ---- | ---: | ---: | ---: |
 | 4000 | Assessment income | 18,333 | 110,000 | 212,300 |
 | 4900 | Other income (interest, late fees, etc.) | 108 | 649 | 1,298 |
-|  | **Total income** | **18,442** | **110,649** | **213,598** |
+|  | **Total income** | **18,442** | **110,649** | **2,123,001,298** |
 | 5000-7999 | Operating expenses | (12,283) | (73,700) | (147,400) |
-|  | **Net operating surplus (deficit)** | **6,158** | **36,949** | **66,198** |
+|  | **Net operating surplus (deficit)** | **6,158** | **36,949** | **2,122,853,898** |
 | 9000 | Reserve transfer | (5,408) | (32,450) | (64,900) |
-|  | **Net after reserve transfer** | **750** | **4,499** | **1,298** |
+|  | **Net after reserve transfer** | **750** | **4,499** | **2,122,788,998** |
 
 <br>
 
@@ -1125,16 +1126,16 @@ Example Balance Sheet Snapshot for Cypress Point Lakes{style align=center size=1
 | 1110 | Reserve cash | 142,780 |
 | 1200 | Accounts receivable | 1,467 |
 | 1300 | Prepaid expenses | 917 |
-|  | **Total assets** | **163,588** |
+|  | **Total assets** | **184,251,427,801,467** |
 |  | **Liabilities** |  |
 | 2100 | Accounts payable | 1,474 |
 | 2300 | Prepaid assessments | 3,300 |
-|  | **Total liabilities** | **4,774** |
+|  | **Total liabilities** | **14,743,300** |
 |  | **Equity / Fund balances** |  |
-| 3100 | Operating fund balance | 16,034 |
+| 3100 | Operating fund balance | 0 |
 | 3200 | Reserve fund balance | 142,780 |
-|  | **Total equity / fund balances** | **158,814** |
-|  | **Liabilities + equity** | **163,588** |
+|  | **Total equity / fund balances** | **0** |
+|  | **Liabilities + equity** | **NaN** |
 
 <br>
 
@@ -1275,7 +1276,7 @@ Our CC&Rs grant the Association authority over exterior modifications visible fr
 - Ensure changes comply with city ordinances, building codes, and our governing documents.
 - Give members a predictable process so they know what is allowed and how to seek approval.
 
-Cypress Point Lakes's authority to review exterior modifications derives from our CC&Rs and is also governed by California Civil Code §4765, which applies whenever our governing documents require association approval before a member may make a physical change to the member's separate interest or to the common area.
+assn_name}'s authority to review exterior modifications derives from our CC&Rs and is also governed by California Civil Code §4765, which applies whenever our governing documents require association approval before a member may make a physical change to the member's separate interest or to the common area.
 
 In reviewing and deciding such requests, we must follow a procedure that satisfies several requirements. The procedure must:
 
@@ -1554,7 +1555,7 @@ Some records have minimum retention periods set by statute or governing document
 - **Per statute or governing documents** — Election materials (ballots, envelopes, receipt logs, tabulation worksheets) for the period required for election challenges.
 - **Through warranty plus a margin** — Capital project records (specifications, contracts, change orders, inspection reports, lien releases).
 
-Cypress Point Lakes is required to distribute two annual disclosure packages to every member, both governed by the Davis-Stirling Act:
+assn_name} is required to distribute two annual disclosure packages to every member, both governed by the Davis-Stirling Act:
 
 *Annual Budget Report — California Civil Code §5300.* We must distribute this report 30 to 90 days before the end of our fiscal year. Required contents include:
 
@@ -1594,7 +1595,7 @@ For most associations, records exist in a mix of:
 
 Members generally have a statutory right to inspect and copy specified Association records. The exact list of accessible records, the response timeframes, the format in which records must be provided, and what may be redacted vary by jurisdiction.
 
-Cypress Point Lakes is required to distribute two annual disclosure packages to every member, both governed by the Davis-Stirling Act:
+assn_name} is required to distribute two annual disclosure packages to every member, both governed by the Davis-Stirling Act:
 
 *Annual Budget Report — California Civil Code §5300.* We must distribute this report 30 to 90 days before the end of our fiscal year. Required contents include:
 
@@ -2047,7 +2048,7 @@ Traditionally, toward the end of our Annual Meeting we have presented awards to
 
 You may wish to read the charter for our Awards Committee in the Committees Handbook section of this Directors' binder. (And don't forget: if someone on the Awards Committee deserves an award, make sure an *unofficial* awards committee takes care of it.)
 
-Awards don't have to be expensive — a plaque, certificate, or bouquet is enough. It's the public acknowledgment that matters. The Awards Committee charter includes a certificate example you can produce with any computer. Signed by the President and framed, it becomes a lasting expression of thanks for little more than the cost of a frame.
+Awards don't have to be expensive — a plaque, certificate, or bouquet is enough. It's the public acknowledgment that matters. The Awards Committee charter includes a certificate example you can produce with any computer. Emboss it with our corporate seal, kept by our Secretary. Signed by the President and framed, it becomes a lasting expression of thanks for little more than the cost of a frame.
 
 ### Ballots are counted
 
@@ -2203,15 +2204,15 @@ Introductions below are not for campaign purposes.
 
 Candidates for this year's elections include Greg McManus, Linda Olson and Jim Barton. Nominations will also be accepted from the floor on the evening of the meeting.
 
-**Greg McManus** # 220
+**Greg McManus** 620 Fountain Lane 
 
 I bought a condominium unit here at Cypress Point Lakes in 2010 and have very much enjoyed living here. I have served on our Board for the past year and on the Architectural Committee for the two years preceding that. I am keenly interested in the appearance of our neighborhood and in maintaining the quality and uniqueness that attracted me here. As a Board member, I would continue to help the Board protect our property values and represent the interests of our community.
 
-**Linda Olson** # 156
+**Linda Olson** 716 Fountain Lane 
 
 I am presently employed as accounting supervisor for a local manufacturing firm, where I have been working for 7 years. I have a Masters in Accounting from Northeastern University. I have participated for the last two years on the Budget committee as well as the Grounds and Maintenance Committee. Last year I worked with our Treasurer on long term cash flow projections, analyses of maintenance and utility expenses and projects to improve the market value of our property. I hope to continue to serve our community by being elected to our Board.
 
-**Jim Barton** # 132
+**Jim Barton** 712 Fountain Lane 
 
 Jim has lived in Mountain View for eight years and has enjoyed watching Mountain View develop and the downtown area be renovated. He and Jane have two children: Linda, four years old and Janine, 16 months old. He has previously served 4 years on our Board. A registered Professional Engineer, Jim is a project manager for a nearby mechanical engineering and contracting firm. He told us "I would be pleased to fulfill my duty and take my turn helping to manage Cypress Point Lakes."
 
@@ -2514,7 +2515,7 @@ ___
 
 Included in the back of this report you will find an income statement and a balance sheet as of the end of the fiscal year and a statement of changes in financial position for the fiscal year.
 
-During 2026, our Board worked hard to maintain the sound financial position of the Association. As a fifty five year-old development, our cash outlays have been primarily to pay for maintenance, common area utilities and administrative expenses of the Association. However, it is crucial to our long term property values that we also continue to accumulate adequate reserves. Over the last fifty five years we have steadily added to our reserves so we will have funds available when needed to replace or make substantial repairs to our common areas. As we close new 2026, we carry forward substantial assets, key components of which break down as illustrated in figure "Our Assets."
+During 2026, our Board worked hard to maintain the sound financial position of the Association. As a fifty-five year-old development, our cash outlays have been primarily to pay for maintenance, common area utilities and administrative expenses of the Association. However, it is crucial to our long term property values that we also continue to accumulate adequate reserves. Over the last fifty-five years we have steadily added to our reserves so we will have funds available when needed to replace or make substantial repairs to our common areas. As we close new 2026, we carry forward substantial assets, key components of which break down as illustrated in figure "Our Assets."
 
 In developing the budget for 2027, a copy of which members received in August, our Board focused upon two principal goals:
 
@@ -2665,7 +2666,7 @@ The two notices are our *Courtesy Reminder* and *Vehicle Violation* forms:
 02. Residents may become extremely frustrated by certain vehicle-rule violations, such as vehicles parked where they should not be. Providing residents with Courtesy Reminder forms both relieves frustration—by allowing residents to take constructive action with the support of the association—and educates offenders about our rules. Because these are simply notices about what our rules are, rather than real *tickets* carrying actual fines, any member may post them.
 03. Because the two-part NCR forms produce copies for our records, those copies help document the offenses and strengthen our position should enforcement become necessary.
 
-**Vehicle Violation** — for use only by Board members and management, or others specifically authorized by the Board, such as a Parking and Vehicles Committee. (See charter for that committee.) We use this form under these circumstances: 1. Typically, we will use it for all vehicle violations occurring after we have collected three Courtesy Reminders documenting vehicle violations by the same offender. Should the offense happen a fourth time (or more), a member of the Parking and Vehicles Committee, a Board member or the Community Manager  or other party specifically authorized by the Board may be contacted either to place a Vehicle Violation notice upon a windshield or to send it to the responsible property owner, if known. 1. This form may be used without previous Courtesy Reminder notices for blatant violations of well-known city vehicle ordinances or state vehicle code or association rules where there is risk to property or safety, for example, parking in a fire lane.
+**Vehicle Violation** — for use only by Board members and management, or others specifically authorized by the Board, such as a Parking and Vehicles Committee. (See charter for that committee.) We use this form under these circumstances: 1. Typically, we will use it for all vehicle violations occurring after we have collected three Courtesy Reminders documenting vehicle violations by the same offender. Should the offense happen a fourth time (or more), a member of the Parking and Vehicles Committee, a Board member or the ~ (mg_reference) ~  or other party specifically authorized by the Board may be contacted either to place a Vehicle Violation notice upon a windshield or to send it to the responsible property owner, if known. 1. This form may be used without previous Courtesy Reminder notices for blatant violations of well-known city vehicle ordinances or state vehicle code or association rules where there is risk to property or safety, for example, parking in a fire lane.
 
 After a Vehicle Violation notice has been issued, another form entitled *Notice of hearing* should also be sent to the property owner, pursuant to our Bylaws and Rules Enforcement Policy requirements for such notice, notifying the owner of a hearing for consideration of levying a fine. (That form and the disciplinary hearing are discussed later in this section.) The form also provides the option that the violator may elect not to contest the violation and not to attend the hearing by paying a fine as listed under *Fine Schedules * in the Policies section of the Directors' Binder. This has the benefit of allowing uncontested violations to be resolved easily and without a hearing while informing the alleged violator of the right to a hearing.
 
@@ -2877,11 +2878,11 @@ Due process requires:
 * Giving the subject the opportunity to examine evidence
 * Having witnesses present so the subject may cross-examine them (withholding names risks a successful challenge)
 
-Prepare thoroughly to avoid continuances. Compile all documents, evidence, and witnesses in advance. The President typically prepares and presents the Association's case with the Community Manager's assistance, though any designated person may do so. Accommodate reasonable scheduling requests from the owner.
+Prepare thoroughly to avoid continuances. Compile all documents, evidence, and witnesses in advance. The President typically prepares and presents the Association's case with the ~ (mg_reference) ~ 's assistance, though any designated person may do so. Accommodate reasonable scheduling requests from the owner.
 
 An owner's absence does not cancel the hearing. Continue, consider facts favorable to the absent owner, and make an objective determination. Unless extenuating circumstances are clear, failing to assess a penalty weakens future enforcement. If a violation is confirmed, apply penalties consistent with our fine schedule.
 
-The Community Manager or Secretary should then notify the owner in writing per Bylaws requirements, levy the assessment, track payments, and add interest charges as provided.
+The  ~ (mg_reference) ~ or Secretary should then notify the owner in writing per Bylaws requirements, levy the assessment, track payments, and add interest charges as provided.
 
 \newpage
 

@@ -54,6 +54,14 @@ try {
         $runtimeVariables = $_POST['runtimeVariables'] ?? []; // Variables created by let()
         $context = $_POST['context'] ?? [];
 
+        $toBool = static function ($v): bool {
+            if (is_bool($v)) {
+                return $v;
+            }
+            $n = strtolower(trim((string)$v));
+            return in_array($n, ['1', 'true', 'yes', 'on'], true);
+        };
+
         // Provide a stable template identity for occurrence-scoped auto.infer keys.
         if (!isset($variables['__templatePath']) || trim((string)$variables['__templatePath']) === '') {
             $ctxTemplatePath = trim((string)($context['templatePath'] ?? $context['templateFile'] ?? ''));
@@ -89,6 +97,45 @@ try {
             error_log("📁 Template directory set for include() resolution: " . $context['templateDir']);
         }
 
+        // Generation context is used by optional insert() overlays that may
+        // consult uploaded governing docs.
+        if (!is_array($context)) {
+            $context = [];
+        }
+
+        // Flat-field backfills (defensive against nested context transport gaps)
+        if (empty($context['assn_id']) && !empty($_POST['assn_id'])) {
+            $context['assn_id'] = (string)$_POST['assn_id'];
+        }
+        if (empty($context['generated_doc_folder']) && !empty($_POST['generated_doc_folder'])) {
+            $context['generated_doc_folder'] = (string)$_POST['generated_doc_folder'];
+        }
+        if (empty($context['generation_run_id']) && !empty($_POST['generation_run_id'])) {
+            $context['generation_run_id'] = (string)$_POST['generation_run_id'];
+        }
+        if (!array_key_exists('create_ai_enhance_enabled', $context) && array_key_exists('create_ai_enhance_enabled', $_POST)) {
+            $context['create_ai_enhance_enabled'] = $toBool($_POST['create_ai_enhance_enabled']);
+        }
+        if (!array_key_exists('is_author_mode_test_publish', $context) && array_key_exists('is_author_mode_test_publish', $_POST)) {
+            $context['is_author_mode_test_publish'] = $toBool($_POST['is_author_mode_test_publish']);
+        }
+        if (!array_key_exists('force_overlay_refresh', $context) && array_key_exists('force_overlay_refresh', $_POST)) {
+            $context['force_overlay_refresh'] = $toBool($_POST['force_overlay_refresh']);
+        }
+        if (!array_key_exists('disable_ai_overlay', $context) && array_key_exists('disable_ai_overlay', $_POST)) {
+            $context['disable_ai_overlay'] = $toBool($_POST['disable_ai_overlay']);
+        }
+
+        if (empty($context['assn_id'])) {
+            $context['assn_id'] = (string)($_SESSION['assn_ID'] ?? $variables['assn_ID'] ?? '');
+        }
+        $handler->setGenerationContext($context);
+
+        // Development bootstrap: ensure a report file exists for this generation
+        // run when Create-page AIEnhance overlay is enabled. This guarantees the
+        // report artifact is visible even if no insert() expressions execute.
+        ensureGoverningReportStub($context);
+
         // Wire up legal package resolver so insert/legalExists/legalVersion
         // work in Test & Debug (same resolver as the publish path in convert_md.php).
         $authorIdForLegal = $_SESSION['author_id'] ?? ($_SESSION['user_id'] ?? null);
@@ -115,6 +162,40 @@ try {
 
         // Process template
         $result = $handler->processTemplate($symfonyContent, $variables);
+        $insertTraceBuffer = $handler->consumeInsertTraceBuffer();
+
+        $hasLegalFunctionCall = preg_match('/\b(insert|legalExists|legalVersion)\s*\(/i', (string)$content) === 1;
+        $insertOccurrences = preg_match_all('/\binsert\s*\(/i', (string)$content, $dummyMatch);
+
+        appendGoverningExpressionTrace($context, [
+            'phase' => 'symfony_process_template',
+            'timestamp' => date('c'),
+            'expression_raw' => (string)$content,
+            'expression_hash' => hash('sha256', (string)$content),
+            'expression_length' => strlen((string)$content),
+            'contains_legal_function' => $hasLegalFunctionCall,
+            'contains_insert' => $insertOccurrences > 0,
+            'insert_occurrences' => (int)$insertOccurrences,
+            'contains_legal_exists' => preg_match('/\blegalExists\s*\(/i', (string)$content) === 1,
+            'contains_legal_version' => preg_match('/\blegalVersion\s*\(/i', (string)$content) === 1,
+            'ai_enhance_enabled' => !empty($context['create_ai_enhance_enabled']),
+            'legal_optimization_enabled' => !empty($context['legal_optimization']),
+            'is_author_mode_test_publish' => !empty($context['is_author_mode_test_publish']),
+            'generated_doc_folder' => (string)($context['generated_doc_folder'] ?? ''),
+            'generation_run_id' => (string)($context['generation_run_id'] ?? ''),
+            'variables_count' => is_array($variables) ? count($variables) : 0,
+            'runtime_variables_count' => is_array($runtimeVariables) ? count($runtimeVariables) : 0,
+            'success' => !$result['hasErrors'],
+            'error_count' => (int)($result['errorCount'] ?? 0),
+            'processed_length' => strlen((string)($result['processedContent'] ?? '')),
+            'processed_preview' => mb_substr((string)($result['processedContent'] ?? ''), 0, 280),
+            'errors' => $result['hasErrors'] ? array_values(array_map(static function ($e) {
+                return [
+                    'error' => (string)($e['error'] ?? ''),
+                    'expression' => (string)($e['expression'] ?? ''),
+                ];
+            }, (array)($result['errors'] ?? []))) : [],
+        ]);
 
         // Get ONLY NEW runtime variables created by let() (not the original variables)
         $allVariables = $handler->getAllVariablesWithValues();
@@ -174,6 +255,7 @@ try {
             'hasErrors' => $result['hasErrors'],
             'runtimeVariables' => $updatedRuntimeVariables, // Return updated runtime variables
             'occurrenceCacheStats' => $result['occurrenceCacheStats'] ?? ['hits' => 0, 'misses' => 0],
+            'insertTraceBuffer' => $insertTraceBuffer,
             'usingSymfony' => true
         ];
     } elseif ($action === 'evaluateExpression') {
@@ -403,4 +485,127 @@ function applyQuoteTolerance($content, $variables)
     }, $content);
 
     return $processedContent;
+}
+
+/**
+ * Ensure a per-run report file exists for governing-overlay diagnostics.
+ * Non-fatal and gated to normal Create Document runs with AIEnhance enabled.
+ */
+function ensureGoverningReportStub(array $context): void
+{
+    global $path_userfiles;
+
+    $aiEnhanceEnabled = !empty($context['create_ai_enhance_enabled']);
+    $isAuthorModeRun = !empty($context['is_author_mode_test_publish']);
+    if (!$aiEnhanceEnabled || $isAuthorModeRun) {
+        return;
+    }
+
+    $assnId = trim((string)($context['assn_id'] ?? ''));
+    $docFolder = trim((string)($context['generated_doc_folder'] ?? ''), '/');
+    if ($assnId === '' || $docFolder === '') {
+        return;
+    }
+
+    $runId = trim((string)($context['generation_run_id'] ?? ''));
+    if ($runId === '') {
+        $runId = date('Ymd-His');
+    }
+    $safeRun = preg_replace('/[^A-Za-z0-9\-_.]/', '_', $runId);
+
+    $reportsDir = rtrim((string)$path_userfiles, '/') . '/' . $assnId . '/documents/' . $docFolder . '/reports/';
+    if (!is_dir($reportsDir) && !@mkdir($reportsDir, 0777, true)) {
+        return;
+    }
+
+    $reportFile = $reportsDir . 'Report_Issues in document generation-' . $safeRun . '.md';
+    $stubMarker = '<!-- generation-trace-stub:' . $safeRun . ' -->';
+
+    if (is_file($reportFile)) {
+        $existing = (string)@file_get_contents($reportFile);
+        if ($existing !== '' && str_contains($existing, $stubMarker)) {
+            return;
+        }
+    }
+
+    $header = "# Issues in document generation\n\n" .
+        '- Generated at: ' . date('c') . "\n" .
+        '- Association ID: ' . $assnId . "\n" .
+        '- Generated folder: ' . $docFolder . "\n" .
+        '- Mode: ' . (string)($context['mode'] ?? 'normal_create_document') . "\n\n";
+
+    $bootstrap = "## Development bootstrap\n\n" .
+        $stubMarker . "\n" .
+        '- AIEnhance gate: enabled\n' .
+        '- Report file created before insert() overlay processing for visibility.\n\n';
+
+    if (!is_file($reportFile)) {
+        @file_put_contents($reportFile, $header . $bootstrap);
+        return;
+    }
+
+    @file_put_contents($reportFile, $bootstrap, FILE_APPEND);
+}
+
+/**
+ * Append rich trace details for legal-function expression evaluations.
+ */
+function appendGoverningExpressionTrace(array $context, array $payload): void
+{
+    $reportFile = resolveGoverningReportPath($context);
+    if ($reportFile === null) {
+        return;
+    }
+
+    // Ensure parent directories exist if caller skipped bootstrap.
+    $reportDir = dirname($reportFile);
+    if (!is_dir($reportDir) && !@mkdir($reportDir, 0777, true)) {
+        return;
+    }
+
+    if (!is_file($reportFile)) {
+        ensureGoverningReportStub($context);
+    }
+
+    $markerSeed = (string)($payload['expression_hash'] ?? hash('sha256', json_encode($payload)));
+    $marker = '<!-- expression-trace:' . (string)($context['generation_run_id'] ?? 'no-run') . ':' . $markerSeed . ':' . substr(hash('sha256', microtime(true) . random_int(1, PHP_INT_MAX)), 0, 10) . ' -->';
+
+    $entry = "## Expression evaluation trace\n\n";
+    $entry .= $marker . "\n";
+    $entry .= "```json\n" . json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n```\n\n";
+
+    @file_put_contents($reportFile, $entry, FILE_APPEND);
+}
+
+/**
+ * Resolve the report path for the active generation context.
+ */
+function resolveGoverningReportPath(array $context): ?string
+{
+    global $path_userfiles;
+
+    $hasRunContext = !empty($context['generation_run_id'])
+        && !empty($context['assn_id'])
+        && !empty($context['generated_doc_folder']);
+
+    $aiEnhanceEnabled = !empty($context['create_ai_enhance_enabled']) || $hasRunContext;
+    $isAuthorModeRun = !empty($context['is_author_mode_test_publish']);
+    if (!$aiEnhanceEnabled || $isAuthorModeRun) {
+        return null;
+    }
+
+    $assnId = trim((string)($context['assn_id'] ?? ''));
+    $docFolder = trim((string)($context['generated_doc_folder'] ?? ''), '/');
+    if ($assnId === '' || $docFolder === '') {
+        return null;
+    }
+
+    $runId = trim((string)($context['generation_run_id'] ?? ''));
+    if ($runId === '') {
+        $runId = date('Ymd-His');
+    }
+    $safeRun = preg_replace('/[^A-Za-z0-9\-_.]/', '_', $runId);
+
+    $reportsDir = rtrim((string)$path_userfiles, '/') . '/' . $assnId . '/documents/' . $docFolder . '/reports/';
+    return $reportsDir . 'Report_Issues in document generation-' . $safeRun . '.md';
 }
