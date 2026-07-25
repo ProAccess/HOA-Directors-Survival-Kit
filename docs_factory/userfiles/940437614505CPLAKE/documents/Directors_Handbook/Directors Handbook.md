@@ -112,9 +112,9 @@ This hybrid character — part corporation, part mini-government — creates a g
 
 ### You are now a fiduciary
 
-The moment you take your seat, you inherit the duties set out in California statutes for community association directors. Those duties stack on top of the ones already imposed by our Declaration, Bylaws, rules, and architectural regulations. Ignoring or under-enforcing any of them can expose us — individually and collectively — to lawsuits. If we let enforcement slide long enough, we can even lose the right to enforce at all, under the doctrine of *estoppel*. And losing an enforcement remedy we were obligated to protect is, itself, grounds to be sued.
+The moment you take your seat, you inherit the duties set out in California statutes for community association directors. Those duties stack on top of the ones already imposed by our CC&Rs, Bylaws, rules, and architectural regulations. Ignoring or under-enforcing any of them can expose us — individually and collectively — to lawsuits. If we let enforcement slide long enough, we can even lose the right to enforce at all, under the doctrine of *estoppel*. And losing an enforcement remedy we were obligated to protect is, itself, grounds to be sued.
 
-If a rule or a provision of our Bylaws or Declaration is genuinely unfair, contrary to members' interests, and not required by our lenders, the city, or the law, we can change it. Both documents include amendment procedures. What we cannot do is simply ignore a rule, or enforce it inconsistently, arbitrarily, or selectively.
+If a rule or a provision of our Bylaws or CC&Rs is genuinely unfair, contrary to members' interests, and not required by our lenders, the city, or the law, we can change it. Both documents include amendment procedures. What we cannot do is simply ignore a rule, or enforce it inconsistently, arbitrarily, or selectively.
 
 Directors of Cypress Point Lakes owe our members a fiduciary duty, meaning they must act in good faith, in a manner they believe to be in the best interests of the association, and place the association's interests and those of its members above their own personal interests. Under California Corporations Code section 7231, a director who performs these duties with the care an ordinarily prudent person in a like position would use under similar circumstances, including reasonable inquiry, and who relies in good faith on information, opinions, reports, or statements prepared by competent officers, employees, board committees, or professional advisors, is generally protected from personal liability.
 
@@ -146,7 +146,7 @@ Treating recurring disclosures like this one as standing agenda items, and confi
 
 Failing to meet our obligations can cause real trouble. Lawsuits against homeowners associations are not unusual, and they are markedly more common against associations that are poorly run or inattentive. We do carry D&O (directors' and officers') liability insurance, but a suit can still raise premiums and consume time, energy, and money in ways the policy won't reimburse — and there are exclusions.
 
-When in doubt about your duties, consult our Declaration or Bylaws, or the applicable laws, most of which are readily available online. By the end of their fourth year, directors are expected to have read and be reasonably familiar with the Davis-Stirling Act (beginning at California Civil Code Section 4000) and with the Corporations Code provisions for non-profit mutual benefit corporations beginning at Section 7210. 
+When in doubt about your duties, consult our CC&Rs or Bylaws, or the applicable laws, most of which are readily available online. By the end of their fourth year, directors are expected to have read and be reasonably familiar with the Davis-Stirling Act (beginning at California Civil Code Section 4000) and with the Corporations Code provisions for non-profit mutual benefit corporations beginning at Section 7210. 
 
 When a significant legal question comes up, the President — or another director the Board has authorized — should consult our attorney. Normally, whoever attends the meeting should convey the substance to other directors. (For especially sensitive matters, our attorney may recommend against putting the substance in writing, since documents held outside the attorney's office can be subpoenaed.)
 
@@ -175,7 +175,7 @@ Stay alert to fairness in three senses at once — legal, political, and social.
 
 ### Member education
 
-When residents become upset with a policy or board action, often they are operating on a faulty understanding of their rights or of the Association's authority. Patient, diplomatic listening defuses the great majority of those situations. Lead with the *why* behind a rule, not just the *what*. Frame our Bylaws and Declaration as instruments that balance individual and collective interests — instruments that protect every member, including the one who's currently unhappy with us.
+When residents become upset with a policy or board action, often they are operating on a faulty understanding of their rights or of the Association's authority. Patient, diplomatic listening defuses the great majority of those situations. Lead with the *why* behind a rule, not just the *what*. Frame our Bylaws and CC&Rs as instruments that balance individual and collective interests — instruments that protect every member, including the one who's currently unhappy with us.
 
 We educate members through
 
@@ -209,7 +209,7 @@ Board membership rotates; the Association's business does not. Projects start un
 - Skim Board minutes from the previous year
 - Walk the property with someone who knows it — current issues become a lot clearer when you can see them
 - *Read this Director's Orientation* and skim the *Topics* section
-- *Become familiar with our Bylaws and Declaration.* Read them through, mark what you don't understand, and learn to find your way around them. Plan to know them well by the end of your first year — as a director, you are responsible for seeing that they are followed.
+- *Become familiar with our Bylaws and CC&Rs.* Read them through, mark what you don't understand, and learn to find your way around them. Plan to know them well by the end of your first year — as a director, you are responsible for seeing that they are followed.
 
 ![](images-md/logo-CAI.png){position=float-right width=30%}
 
@@ -229,7 +229,7 @@ Use this checklist to get your footing without feeling overwhelmed. None of it r
 
 **Days 30–60**
 
-- Read our Bylaws and Declaration once through. Mark anything you don't fully follow and ask a returning director.
+- Read our Bylaws and CC&Rs once through. Mark anything you don't fully follow and ask a returning director.
 - Sit in on at least one committee meeting that interests you.
 - Read the most recent monthly Treasurer's report and ask your questions while it's still fresh.
 - Attend an CAI webinar or read a recent CAI article on a topic relevant to our community.
@@ -241,7 +241,7 @@ Use this checklist to get your footing without feeling overwhelmed. None of it r
 - Read the [*Ethics — Conflict of interest*](#ethics_conflicts) chapter and disclose any potential conflicts to the Board.
 - Pick one improvement you'd like to champion during your term.
 
-By the end of your first year you should be comfortable with our Bylaws and Declaration, our budget and reserves position, and our enforcement procedures. You don't need to memorize them — you need to know where to find what you need, fast.
+By the end of your first year you should be comfortable with our Bylaws and CC&Rs, our budget and reserves position, and our enforcement procedures. You don't need to memorize them — you need to know where to find what you need, fast.
 
 ## Board meetings{keep_with_next=6}
 
@@ -409,7 +409,7 @@ A tabbed section is included in this Director's Binder for this kind of material
 
 ## Conflicts in authority
 
-This handbook is subordinate to the Declaration (Declaration of Condominium), Bylaws, other governing documents of C. P. Lakes Association, and applicable city and state laws. Where any inconsistency exists, federal, California, county, Mountain View, Declaration, and Cypress Point Lakes rules take precedence, in that order. Have this handbook reviewed by our attorney every two to four years and whenever we plan substantive changes.
+This handbook is subordinate to the CC&Rs (Declaration of Condominium), Bylaws, other governing documents of C. P. Lakes Association, and applicable city and state laws. Where any inconsistency exists, federal, California, county, Mountain View, CC&Rs, and Cypress Point Lakes rules take precedence, in that order. Have this handbook reviewed by our attorney every two to four years and whenever we plan substantive changes.
 
 ## Important notice of reliance
 
@@ -1268,14 +1268,14 @@ Few areas generate more friction between Boards and members than architectural r
 
 ## Why we have architectural review
 
-Our Declaration grant the Association authority over exterior modifications visible from common areas or neighboring properties. The purpose is not aesthetic policing for its own sake — it is to:
+Our CC&Rs grant the Association authority over exterior modifications visible from common areas or neighboring properties. The purpose is not aesthetic policing for its own sake — it is to:
 
 - Protect property values across all 302 condominium units by maintaining a coherent appearance.
 - Prevent modifications that would damage common-area components or shift maintenance obligations onto the Association.
 - Ensure changes comply with city ordinances, building codes, and our governing documents.
 - Give members a predictable process so they know what is allowed and how to seek approval.
 
-Cypress Point Lakes's authority to review exterior modifications derives from our Declaration and is also governed by California Civil Code §4765, which applies whenever our governing documents require association approval before a member may make a physical change to the member's separate interest or to the common area.
+Cypress Point Lakes's authority to review exterior modifications derives from our CC&Rs and is also governed by California Civil Code §4765, which applies whenever our governing documents require association approval before a member may make a physical change to the member's separate interest or to the common area.
 
 In reviewing and deciding such requests, we must follow a procedure that satisfies several requirements. The procedure must:
 
@@ -1294,7 +1294,7 @@ As always, applying these standards evenhandedly and keeping clear written recor
 
 ## Our review structure
 
-Our Architectural Control Committee (ACC) is the body that reviews architectural applications. Article 8 of our Declaration establishes its authority. The Board oversees the ACC, hears appeals, grants variances on rejected applications when warranted, and approves changes to architectural standards.
+Our Architectural Control Committee (ACC) is the body that reviews architectural applications. Article 8 of our CC&Rs establishes its authority. The Board oversees the ACC, hears appeals, grants variances on rejected applications when warranted, and approves changes to architectural standards.
 
 Committee members are appointed by the Board. We seek members with relevant skill (architecture, construction, landscaping, or careful judgment about visual harmony) and a track record of fair-minded service.
 
@@ -1325,7 +1325,7 @@ The ACC evaluates applications against published architectural standards (in the
 
 California Civil Code §4765(a)(1) requires that our architectural review procedure be conducted in *good faith* and in a manner that is *fair, reasonable, and expeditious*. The statute does not set a specific universal deadline; the timeframe must be defined in our adopted procedure, drawn from our governing documents, and must be reasonable given the nature of the request.
 
-If the adopted procedure (or our Declaration) provides that an application is deemed approved when the deciding body does not act within a stated period, that consequence applies. If no such consequence is stated, an unreasonable delay may nonetheless support a member's claim that our procedure was not "fair, reasonable, and expeditious" as §4765 requires.
+If the adopted procedure (or our CC&Rs) provides that an application is deemed approved when the deciding body does not act within a stated period, that consequence applies. If no such consequence is stated, an unreasonable delay may nonetheless support a member's claim that our procedure was not "fair, reasonable, and expeditious" as §4765 requires.
 
 As a practical matter, we serve ourselves best by committing to a clear, written turnaround in our adopted procedure—stating when an application is considered complete, how long the deciding body has to act, and what happens if that deadline passes. Doing so gives homeowners predictability, gives our reviewers a defensible standard, and reduces the risk of disputes over whether we acted expeditiously.
 
@@ -1534,7 +1534,7 @@ Good records are the memory of the Association. They protect the Board from chal
 
 The Association maintains, at minimum, the following records:
 
-- **Governing documents.** Declaration, Bylaws, Articles of Incorporation, recorded amendments, plat maps.
+- **Governing documents.** CC&Rs, Bylaws, Articles of Incorporation, recorded amendments, plat maps.
 - **Meeting records.** Notices, agendas, minutes (open and executive session), and supporting materials for Board, committee, and member meetings.
 - **Financial records.** Annual budgets, monthly financial statements, general ledger, bank statements and reconciliations, paid invoices, tax returns, audits or reviews, and the reserves study.
 - **Membership records.** Current owner names and addresses, voting eligibility, delinquency records.
@@ -1925,7 +1925,7 @@ For the elections component, larger associations may want to engage a profession
 
 Preparation starts months ahead.
 
-Board and member votes are valid only when the quorum requirements in our Declaration and Bylaws are satisfied. If quorum is not present, the meeting may proceed for discussion, but binding action should be deferred until quorum is restored or a properly noticed follow-up meeting is held, as permitted by our governing documents and applicable law.
+Board and member votes are valid only when the quorum requirements in our CC&Rs and Bylaws are satisfied. If quorum is not present, the meeting may proceed for discussion, but binding action should be deferred until quorum is restored or a properly noticed follow-up meeting is held, as permitted by our governing documents and applicable law.
 
 Notice is a key part of making any vote count. When our governing documents or applicable law call for "individual notice" or "individual delivery" of an election or meeting document, we should send it using the delivery method each member has chosen. In other words, if a member has told us they prefer email, we use email; if they prefer paper mail, we use that. When a member has not given us a valid delivery method, we fall back to the default method the law allows, so that no one is left uninformed.
 
@@ -2441,7 +2441,7 @@ Completing our 46 year as an Association closes a busy period for us. Our most s
 
 No matter how well run, almost any organization can benefit periodically by taking a fresh look at the way it manages itself. This year we reviewed some management tools developed and used by other associations and compared them with our own. Thanks to the talent we've been fortunate to have had on previous Boards and committees, we found our practices and procedures compared quite favorably and were far superior to many. Nonetheless, we were determined to undertake a healthy checkup. The result is some new policies and further improvements in the ways we manage our association.
 
-As part of our organizational refurbishment, we've crafted a new Directors' Handbook. It includes an orientation for new Board members, descriptions of directors' duties, charters for our current committees and those we may appoint in the future, management tools, forms and letters, control documents such as our periodic events calendar and activities tracking report, and reference sections for our policies, rules, architectural standards, Bylaws and Declaration.
+As part of our organizational refurbishment, we've crafted a new Directors' Handbook. It includes an orientation for new Board members, descriptions of directors' duties, charters for our current committees and those we may appoint in the future, management tools, forms and letters, control documents such as our periodic events calendar and activities tracking report, and reference sections for our policies, rules, architectural standards, Bylaws and CC&Rs.
 
 You may have seen some changes as a result of our efforts. A few of them are described below.
 
@@ -2461,15 +2461,15 @@ We very much depend upon volunteers in our organization. At our 2026 Annual Meet
 
 In May, we drafted and approved a set of guidelines for Rules Creation and Modification. These guidelines ensure for openness and member participa tion in creating or modifying our rules. Following those guidelines, we drafted, published, held hearings for, and passed a set of rules we feel are fair and should address many of the problems common for a community like ours.
 
-### Amendments to Declaration
+### Amendments to CC&Rs
 
-In January we passed much-needed amendments to our Bylaws and Declaration. As a result, we have *plugged some loopholes, * eliminated a couple of unfair provisions and brought it more up to date with California state law as well as contemporary lifestyles:
+In January we passed much-needed amendments to our Bylaws and CC&Rs. As a result, we have *plugged some loopholes, * eliminated a couple of unfair provisions and brought it more up to date with California state law as well as contemporary lifestyles:
 
 01. An application for approval by the Architectural Control Committee now needn't be mailed to the official address of the Association — one may simply give it directly to the ACC chair person or Board President.
 
 02. The provision allowing the chair the power to approve an architectural application has been eliminated. Now, applications will always be acted upon by the Architectural Control Committee, better ensuring balanced and fair consideration of each application.
 
-03. It is no longer a violation of the Declaration for a writer, artist, computer programmer, consultant, or other person whose work is completely unobtrusive — to work at home.
+03. It is no longer a violation of the CC&Rs for a writer, artist, computer programmer, consultant, or other person whose work is completely unobtrusive — to work at home.
 
 04. We may now appoint non-directors to committees.
 
@@ -2554,7 +2554,7 @@ ___
 
 # Rules creation and enforcement{#rules_enforcement}
 
-In addition to restrictions specifically described in our Declaration, that document also authorizes the Board of Directors to create additional rules.
+In addition to restrictions specifically described in our CC&Rs, that document also authorizes the Board of Directors to create additional rules.
 
 We have two general classes of Board-adopted rules:
 
@@ -2569,7 +2569,7 @@ Most of us would like to believe we can get by without rules — and mostly we c
 
 Most of the value of rules lies in *prevention*. When members know what the rules are, they're better sensitized to each other's rights and interests — and problems are less likely to occur in the first place.
 
-When problems do occur, published rules provide the basis for resolution, legally if necessary. Under the authority of our Declaration, our Bylaws, and the laws of California, our rules are enforceable in court.
+When problems do occur, published rules provide the basis for resolution, legally if necessary. Under the authority of our CC&Rs, our Bylaws, and the laws of California, our rules are enforceable in court.
 
 ## Creating rules
 
@@ -2633,7 +2633,7 @@ If you ever defend the Association in court over a contested enforcement action,
 
 ### Our enforcement procedure
 
-Our Bylaws, Declaration, and state law define due process requirements for enforcement. The flowchart below (*Guidelines for Rules Enforcement*) translates those requirements into practical steps—a concise reference that is more likely to be followed consistently. Further detail follows the chart in *Enforcement tools*.
+Our Bylaws, CC&Rs, and state law define due process requirements for enforcement. The flowchart below (*Guidelines for Rules Enforcement*) translates those requirements into practical steps—a concise reference that is more likely to be followed consistently. Further detail follows the chart in *Enforcement tools*.
 
 ## Guidelines for Rules Enforcement — C. P. Lakes Association
 
@@ -2696,7 +2696,7 @@ Re: [alleged violation]
 
 Dear [owner of record:]
 
-The value of your condominium unit, one of your most important investments, can be affected significantly by the appearance of and activities around other condominium units in our neighborhood. That is why our Declaration (Declaration of Condominium ), which you agreed to abide by when purchasing your condominium unit, provides important means for protecting your investment — for preserving the quality of our environment and appearance of our neighborhood. It does this by requiring each of us to  comply with our rules and standards — created in a fair and open process in which all members may participate.
+The value of your condominium unit, one of your most important investments, can be affected significantly by the appearance of and activities around other condominium units in our neighborhood. That is why our CC&Rs (Declaration of Condominium ), which you agreed to abide by when purchasing your condominium unit, provides important means for protecting your investment — for preserving the quality of our environment and appearance of our neighborhood. It does this by requiring each of us to  comply with our rules and standards — created in a fair and open process in which all members may participate.
 
 Your neighbors would appreciate your attention to the following. Please review your Residents' Handbook for a description of our maintenance obligations,  rules, architectural standards and approval procedures and take the steps indicated below:
 
@@ -2704,7 +2704,7 @@ Your neighbors would appreciate your attention to the following. Please review y
 
 ![](images-md/checkbox-24.png){width=12px .inline-icon} **Condition of non-conformance**  — Activities, objects and/or conditions exist on your property not in conformance with our rules, architectural or maintenance standards. We would very much appreciate your correcting them within ![](images-md/line_1px.png){width=50px height=1px style="vertical-align:baseline" .inline-icon} days of the date at the top of this notice.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} **Application Required** — A change may have been made to your property that requires approval, but no application has been received. Before making any significant exterior change to property, our Declaration require that a homeowner submit an application to the Architectural Control Committee and obtain approval through the Architectural Review process. (Please see "The Architectural Review Process" in your Residents' Handbook.) Please complete and submit an application with drawings within two weeks of the date at the top of this notice. This is *important*. Making a modification without prior approval may result in changes having to be undone at the homeowner's expense. Your neighbors on our Architectural Control Committee look forward to working with you on your project. The exterior change requiring approval is described below.
+![](images-md/checkbox-24.png){width=12px .inline-icon} **Application Required** — A change may have been made to your property that requires approval, but no application has been received. Before making any significant exterior change to property, our CC&Rs require that a homeowner submit an application to the Architectural Control Committee and obtain approval through the Architectural Review process. (Please see "The Architectural Review Process" in your Residents' Handbook.) Please complete and submit an application with drawings within two weeks of the date at the top of this notice. This is *important*. Making a modification without prior approval may result in changes having to be undone at the homeowner's expense. Your neighbors on our Architectural Control Committee look forward to working with you on your project. The exterior change requiring approval is described below.
 
 **Explanation:**
 
@@ -2759,11 +2759,11 @@ Re: [alleged violation]
 
 A consequence of living in a high-density Condominium is that some of our actions may affect others. Therefore, before purchasing your condominium unit, you may have been required by California, Mountain View, and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the CC&R's, Bylaws and rules of C. P. Lakes Association. This was intended to protect all parties.
 
-We each received a copy of our Declaration and Bylaws before purchasing our condominium unit s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents' Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your condominium unit.
+We each received a copy of our CC&Rs and Bylaws before purchasing our condominium unit s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents' Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your condominium unit.
 
 Just as each of us is legally obligated to abide by our rules, collectively we are obligated to enforce them. We have been trying very hard to meet our obligations but you must also do your part. On [date(s) previous notice(s) sent] we requested that you correct the problem described below. However, the violation remains uncorrected.
 
-**IMPORTANT NOTICE:** Any or all of the following may be put into effect if the following condition is not corrected within 15 days of the date at the top of this letter, or as of any other date indicated below: Pursuant to our Bylaws and established policies, fines may be levied against your property up to $200 for *each* violation or month or partial month during which your property is in violation, and other penalties may be imposed as described in our Bylaws and Declaration including, but not limited to, suspension of voting rights, restrictions on use of common facilities, recovery of any damages and/or injunctive relief sought through the court. You may bear the costs for any of these enforcement actions.
+**IMPORTANT NOTICE:** Any or all of the following may be put into effect if the following condition is not corrected within 15 days of the date at the top of this letter, or as of any other date indicated below: Pursuant to our Bylaws and established policies, fines may be levied against your property up to $200 for *each* violation or month or partial month during which your property is in violation, and other penalties may be imposed as described in our Bylaws and CC&Rs including, but not limited to, suspension of voting rights, restrictions on use of common facilities, recovery of any damages and/or injunctive relief sought through the court. You may bear the costs for any of these enforcement actions.
 
 The violation is described as:
 
@@ -2800,11 +2800,11 @@ Notice date: [date of notice]
 To: [owner of condominium unit]
 Re: [alleged violation]
 
-Because of our high-density living environment and our common design elements, our property values may be impacted by exterior changes residents may make to their condominium unit s. Therefore, our lenders, the California Department of Real Estate and the City of Mountain View required that certain protections against uncontrolled changes be provided, to run with the land as Declaration of Condominium (Declaration ). Article 8 of our Declaration prescribes a process through which exterior modifications are reviewed for compatibility with architectural standards approved by our Board of Directors.
+Because of our high-density living environment and our common design elements, our property values may be impacted by exterior changes residents may make to their condominium unit s. Therefore, our lenders, the California Department of Real Estate and the City of Mountain View required that certain protections against uncontrolled changes be provided, to run with the land as Declaration of Condominium (CC&Rs ). Article 8 of our CC&Rs prescribes a process through which exterior modifications are reviewed for compatibility with architectural standards approved by our Board of Directors.
 
-As part of the review process, a member must submit an application for approval of exterior modifications to a condominium unit. In addition to having been informed of this requirement before purchasing your condominium unit, you have since also received additional notices in the form of letters, ACC guidelines, newsletter articles and your Residents' Handbook. Additionally, before purchasing your condominium unit, you signed a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the Declaration, rules, regulations and other Association governing documents. Just as you are legally obligated to abide by our review process, collectively we are obligated to enforce it. We have been trying very hard to meet our obligation to maintain this process but you must also do your part. On [date(s) previous notice(s) sent] we sent you a notice of the requirement to submit an application for approval of an improvement you have made to your condominium unit exterior. We still have not received your completed application.
+As part of the review process, a member must submit an application for approval of exterior modifications to a condominium unit. In addition to having been informed of this requirement before purchasing your condominium unit, you have since also received additional notices in the form of letters, ACC guidelines, newsletter articles and your Residents' Handbook. Additionally, before purchasing your condominium unit, you signed a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the CC&Rs, rules, regulations and other Association governing documents. Just as you are legally obligated to abide by our review process, collectively we are obligated to enforce it. We have been trying very hard to meet our obligation to maintain this process but you must also do your part. On [date(s) previous notice(s) sent] we sent you a notice of the requirement to submit an application for approval of an improvement you have made to your condominium unit exterior. We still have not received your completed application.
 
-**IMPORTANT NOTICE:** Any or all of the following may be put into effect if we have not received your completed application within 15 days of the date at the top of this letter: Fines may be levied for each month during which an application has not been received: $40 1st mo., $80 2nd mo., $120 3rd mo., $160 4th mo., and $200 each month thereafter. A notice of non-compliance may be filed with the County Recorder against your property, possibly affecting its marketability. Injunctive relief may be sought through the court, forcing removal of modifications. As provided in the Declaration, you may bear the costs of any or all of these enforcement actions.
+**IMPORTANT NOTICE:** Any or all of the following may be put into effect if we have not received your completed application within 15 days of the date at the top of this letter: Fines may be levied for each month during which an application has not been received: $40 1st mo., $80 2nd mo., $120 3rd mo., $160 4th mo., and $200 each month thereafter. A notice of non-compliance may be filed with the County Recorder against your property, possibly affecting its marketability. Injunctive relief may be sought through the court, forcing removal of modifications. As provided in the CC&Rs, you may bear the costs of any or all of these enforcement actions.
 
 Thank you for your prompt attention to this. Your neighbors have always welcomed and encouraged your attendance at Board and committee meetings. We have found that our *openness* policy has been very effective in preventing problems and misunderstandings. As always, we invite your attendance so that you may learn more about your homeowners association.
 
@@ -2840,7 +2840,7 @@ Re: [alleged violation]
 
 A consequence of living in a high-density Condominium is that some of our actions may affect others. Therefore, before purchasing your condominium unit, you were required by the State, City and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by the CC&R's, Bylaws and rules of C. P. Lakes Association. This was intended to protect all parties.
 
-We each received a copy of our Declaration and Bylaws before purchasing our condominium unit s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents' Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your condominium unit.
+We each received a copy of our CC&Rs and Bylaws before purchasing our condominium unit s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents' Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your condominium unit.
 
 Just as each of us is legally obligated to abide by our rules, collectively we are obligated to enforce them. We have been trying very hard to meet our obligations but you must also do your part. Although we have sent you notices to correct the problem described below, the violation remains uncorrected.
 
@@ -2975,7 +2975,7 @@ Survey taken by: ![](images-md/line_1px.png){width=400px height=1px style="verti
 | Administration of contractors and employees | 1 | 2 | 3 | 4 | 5 |
 | Obtaining bidding for maintenance, painting, common area repairs, landscape maintenance, etc. | 1 | 2 | 3 | 4 | 5 |
 | Response to emergencies | 1 | 2 | 3 | 4 | 5 |
-| Response and handling of problems with renters, Declaration and ACC violations | 1 | 2 | 3 | 4 | 5 |
+| Response and handling of problems with renters, CC&Rs and ACC violations | 1 | 2 | 3 | 4 | 5 |
 | **FISCAL AND ACCOUNTING SERVICES:** | | | | | |
 | Assistance with budget preparation | 1 | 2 | 3 | 4 | 5 |
 | Monthly financials — accuracy, completeness, timeliness | 1 | 2 | 3 | 4 | 5 |

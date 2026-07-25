@@ -1,4 +1,5 @@
 <script>
+    var canCreateDocument = <?php echo (isset($_SESSION['login']) && $_SESSION['login'] == true) ? 'true' : 'false'; ?>;
     var pub_folder = "<?php echo $url_publications ?>"; // Path to publications folder
     var sel_pub_folder = ""; // Selected publication folder name
     var sel_pub_ID = ""; // Selected publication ID
@@ -20,9 +21,27 @@
     //var numGenErrors = 0; // Number of document evaluation error messages
     var genErrNum = 0; // Error number for document evaluation error messages
 
+    function syncCreateAiEnhanceState(checked) {
+        const top = document.getElementById('aiEnhanceCreateTop');
+        const bottom = document.getElementById('aiEnhanceCreateBottom');
+
+        if (top) top.checked = !!checked;
+        if (bottom) bottom.checked = !!checked;
+    }
+
+    function isCreateAiEnhanceEnabled() {
+        const top = document.getElementById('aiEnhanceCreateTop');
+        const bottom = document.getElementById('aiEnhanceCreateBottom');
+        return !!((top && top.checked) || (bottom && bottom.checked));
+    }
+
+    // Expose for later create-document flow decisions.
+    window.isCreateAiEnhanceEnabled = isCreateAiEnhanceEnabled;
+
     // Load publications when DOM is ready
     document.addEventListener('DOMContentLoaded', function() {
         loadPublications();
+        syncCreateAiEnhanceState(false);
     });
 
     // Set up authorModeChanged event listener - use a single setup approach
@@ -132,8 +151,8 @@
         // Re-enable Create Document buttons
         const createButtons = document.querySelectorAll('button[onclick*="genDoc"]');
         createButtons.forEach(btn => {
-            btn.disabled = false;
-            btn.style.opacity = '1';
+            btn.disabled = !canCreateDocument;
+            btn.style.opacity = canCreateDocument ? '1' : '0.6';
         });
     }
 
@@ -1365,10 +1384,18 @@
         <!-- Top-right Create Document button with error messaging -->
         <div style="position: absolute; right: 0; top: 0; text-align: right; display: flex; align-items: center; gap: 10px;">
             <div id="pubGenErrMsgTop" class="errorExplan" style="white-space: nowrap;"></div>
+            <?php if (!(isset($_SESSION['login']) && $_SESSION['login'] == true)) { ?>
+                <div style="font-size: 0.85em; color: var(--icon-color); white-space: nowrap;">You must be logged-in to create a document.</div>
+            <?php } ?>
+            <div id="aiEnhanceCreateTopWrap" style="display:none; align-items:center; gap:4px; white-space:nowrap;">
+                <input type="checkbox" id="aiEnhanceCreateTop" onchange="syncCreateAiEnhanceState(this.checked)">
+                <label for="aiEnhanceCreateTop" style="margin:0; font-size:0.9em;">AIEnhance...</label>
+            </div>
             <button class="dialog-button button-default" onclick="genDoc()"
                 data-toggle="tooltip"
                 data-placement="bottom"
-                title="Click to generate document.">Create Document...</button>
+                title="<?php echo (isset($_SESSION['login']) && $_SESSION['login'] == true) ? 'Click to generate document.' : 'You must be logged in to create a document.'; ?>"
+                <?php echo (isset($_SESSION['login']) && $_SESSION['login'] == true) ? '' : 'disabled style="opacity: 0.6; cursor: not-allowed;"'; ?>>Create Document...</button>
         </div>
     </h6>
     <div id="publications" style="padding: 0px 0px;"></div>
@@ -1402,15 +1429,20 @@
         </div>
     </div>
 
-    <div style="float:right; position:relative; width:300px">
-        <p class="right-align"><button class="dialog-button button-default" onclick="genDoc()"
-                data-toggle="tooltip"
-                data-placement="bottom"
-
-                title="Click to generate document.">Create Document...</button>
-        </p>
-        <br><br>
-        <p id="pubGenErrMsg" class="error" style="text-align:right"></p>
-        <br><br><br>
+    <div style="float:right; position:relative; width:520px; display:flex; align-items:center; justify-content:flex-end; gap:10px;">
+        <?php if (!(isset($_SESSION['login']) && $_SESSION['login'] == true)) { ?>
+            <div style="font-size: 0.85em; color: var(--icon-color); white-space: nowrap;">You must be logged-in to create a document.</div>
+        <?php } ?>
+        <div id="aiEnhanceCreateBottomWrap" style="display:none; align-items:center; gap:4px; white-space:nowrap;">
+            <input type="checkbox" id="aiEnhanceCreateBottom" onchange="syncCreateAiEnhanceState(this.checked)">
+            <label for="aiEnhanceCreateBottom" style="margin:0; font-size:0.9em;">AIEnhance...</label>
+        </div>
+        <button class="dialog-button button-default" onclick="genDoc()"
+            data-toggle="tooltip"
+            data-placement="bottom"
+            title="<?php echo (isset($_SESSION['login']) && $_SESSION['login'] == true) ? 'Click to generate document.' : 'You must be logged in to create a document.'; ?>"
+            <?php echo (isset($_SESSION['login']) && $_SESSION['login'] == true) ? '' : 'disabled style="opacity: 0.6; cursor: not-allowed;"'; ?>>Create Document...</button>
     </div>
+    <div style="clear:both;"></div>
+    <p id="pubGenErrMsg" class="error" style="text-align:right; margin-top: 10px;"></p>
 </div>

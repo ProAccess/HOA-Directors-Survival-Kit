@@ -183,7 +183,7 @@
       "accept": ".pdf,.docx,.rtf,.txt",
       "upload_target": "governing_docs/",
       "width": "cf_size_larger",
-      "hlpMsg": "Upload your CC&Rs (Covenants, Conditions and Restrictions) document. Accepted formats: PDF, DOCX, RTF, TXT."
+      "hlpMsg": "Upload your CC&Rs (Covenants, Conditions and Restrictions) document. Accepted formats: PDF, DOCX, RTF, TXT. Files are retained for up to 12 months and then removed; re-upload if needed."
     },
     "bylaws_upload": {
       "placeholder": "Upload Bylaws",
@@ -192,7 +192,7 @@
       "accept": ".pdf,.docx,.rtf,.txt",
       "upload_target": "governing_docs/",
       "width": "cf_size_larger",
-      "hlpMsg": "Upload your Bylaws document. Accepted formats: PDF, DOCX, RTF, TXT."
+      "hlpMsg": "Upload your Bylaws document. Accepted formats: PDF, DOCX, RTF, TXT. Files are retained for up to 12 months and then removed; re-upload if needed."
     },
     "docs_name": {
       "starts_new_group": true,

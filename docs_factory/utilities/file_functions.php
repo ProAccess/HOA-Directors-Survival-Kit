@@ -1012,10 +1012,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             echo json_encode(['error' => 'Upload error code: ' . $file['error']]);
             exit;
         }
-        $targetDirectoryFullPath = $rel_pages_base_dir . $targetDirRelative;
+        $normalizedTargetDir = trim(str_replace('\\', '/', (string)$targetDirRelative), '/');
+        if ($normalizedTargetDir === 'governing_docs') {
+            migrateLegacyGoverningDocsStorage($rel_pages_base_dir);
+            $targetDirectoryFullPath = getGoverningDocsDirectoryPath($rel_pages_base_dir);
+            $realBasePath = realpath(getAssociationStorageRootFromDocumentsBase($rel_pages_base_dir));
+        } else {
+            $targetDirectoryFullPath = $rel_pages_base_dir . $targetDirRelative;
+            $realBasePath = realpath($rel_pages_base_dir);
+        }
         // Security Check: Ensure target directory is within baseDir
         $realTargetPath = realpath($targetDirectoryFullPath);
-        $realBasePath = realpath($rel_pages_base_dir);
 
         // If realpath fails (directory doesn't exist), check if parent directory is valid
         if ($realTargetPath === false) {
@@ -1103,6 +1110,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // Move the uploaded file
         if (move_uploaded_file($file['tmp_name'], $targetFilePath)) {
+            // A fresh governing-doc upload clears any retention-expired warning marker.
+            if ($normalizedTargetDir === 'governing_docs') {
+                $markerPath = getGoverningDocsRetentionMarkerPath($rel_pages_base_dir);
+                if (is_file($markerPath)) {
+                    @unlink($markerPath);
+                }
+            }
             echo json_encode(['success' => true]);
         } else {
             http_response_code(500);
@@ -1112,6 +1126,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($action === 'processGoverningDocument') {
         header('Content-Type: application/json');
 
+        // Enforce age-based retention before processing any previously uploaded
+        // governing document.
+        runGoverningDocsRetentionPurge($rel_pages_base_dir, 'governing_docs/');
+
         $relativeDocPath = validatePath($pathFile ?? '');
         if (empty($relativeDocPath)) {
             http_response_code(400);
@@ -1119,9 +1137,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
 
-        $fullDocPath = $rel_pages_base_dir . $relativeDocPath;
+        $fullDocPath = resolveGoverningDocumentFullPath($rel_pages_base_dir, $relativeDocPath);
         $realDocPath = realpath($fullDocPath);
-        $realBasePath = realpath($rel_pages_base_dir);
+        $realBasePath = realpath(getAssociationStorageRootFromDocumentsBase($rel_pages_base_dir));
 
         if (!$realDocPath || !$realBasePath || strpos($realDocPath, $realBasePath) !== 0 || !is_file($realDocPath)) {
             http_response_code(404);
@@ -1169,6 +1187,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'suggestions' => $suggestions,
             'analysis_file' => basename($analysisFile)
         ]);
+        exit;
+    } elseif ($action === 'getGoverningDocsStatus') {
+        header('Content-Type: application/json');
+
+        $govDirRelative = validatePath($pathFile ?? 'governing_docs/');
+        if ($govDirRelative === '') {
+            $govDirRelative = 'governing_docs/';
+        }
+
+        $purgeResult = runGoverningDocsRetentionPurge($rel_pages_base_dir, $govDirRelative);
+        $status = getGoverningDocsRetentionStatus($rel_pages_base_dir, $govDirRelative, $purgeResult);
+
+        echo json_encode(array_merge(['success' => true], $status));
         exit;
     } elseif ($action === 'moveFile') {
         $sourcePathRelative =  $pathFile;
@@ -3133,6 +3164,338 @@ function getCurrentAuthorID()
 
     $author_id = $_SESSION['author_id'];
     return $author_id;
+}
+
+/**
+ * Resolve governing-doc retention months from config.
+ * 0 disables retention purging.
+ */
+function getGoverningDocsRetentionMonths(): int
+{
+    global $governing_suggestions_config;
+
+    $months = (int)($governing_suggestions_config['retention_months'] ?? 0);
+    return max(0, $months);
+}
+
+/**
+ * Resolve user-facing retention warning message.
+ */
+function getGoverningDocsRetentionWarningMessage(): string
+{
+    global $governing_suggestions_config;
+
+    $fallback = 'Your previously uploaded CC&Rs/Bylaws files were removed after the retention period. Please upload them again if you want AI-assisted profile completion from governing documents.';
+    $msg = trim((string)($governing_suggestions_config['retention_warning_message'] ?? ''));
+    return $msg !== '' ? $msg : $fallback;
+}
+
+/**
+ * Association-scoped storage root that sits above documents/templates.
+ */
+function getAssociationStorageRootFromDocumentsBase(string $relPagesBaseDir): string
+{
+    $trimmed = rtrim($relPagesBaseDir, '/');
+    $leaf = basename($trimmed);
+    if ($leaf === 'documents' || $leaf === 'templates') {
+        return dirname($trimmed) . '/';
+    }
+    return $trimmed . '/';
+}
+
+/**
+ * Current governing-document directory (association-scoped, not documents-scoped).
+ */
+function getGoverningDocsDirectoryPath(string $relPagesBaseDir): string
+{
+    return getAssociationStorageRootFromDocumentsBase($relPagesBaseDir) . 'governing_docs/';
+}
+
+/**
+ * Legacy governing-document directory used before association-scoped storage.
+ */
+function getLegacyGoverningDocsDirectoryPath(string $relPagesBaseDir): string
+{
+    return rtrim($relPagesBaseDir, '/') . '/governing_docs/';
+}
+
+/**
+ * Move existing governing docs from documents/governing_docs to the new
+ * association-level governing_docs directory.
+ */
+function migrateLegacyGoverningDocsStorage(string $relPagesBaseDir): void
+{
+    $legacyDir = getLegacyGoverningDocsDirectoryPath($relPagesBaseDir);
+    $currentDir = getGoverningDocsDirectoryPath($relPagesBaseDir);
+
+    $legacyReal = realpath($legacyDir);
+    $currentReal = realpath($currentDir);
+    if ($legacyReal !== false && $currentReal !== false && $legacyReal === $currentReal) {
+        return;
+    }
+
+    if (!is_dir($legacyDir)) {
+        migrateLegacyGoverningDocsRetentionMarker($relPagesBaseDir);
+        return;
+    }
+
+    if (!is_dir($currentDir) && !@mkdir($currentDir, 0777, true)) {
+        return;
+    }
+
+    foreach (new DirectoryIterator($legacyDir) as $entry) {
+        if ($entry->isDot()) {
+            continue;
+        }
+
+        $source = $entry->getPathname();
+        $target = rtrim($currentDir, '/') . '/' . $entry->getFilename();
+        if (file_exists($target)) {
+            continue;
+        }
+        @rename($source, $target);
+    }
+
+    $remainingEntries = @scandir($legacyDir) ?: [];
+    $remainingEntries = array_values(array_diff($remainingEntries, ['.', '..']));
+    if (empty($remainingEntries)) {
+        @rmdir($legacyDir);
+    }
+
+    migrateLegacyGoverningDocsRetentionMarker($relPagesBaseDir);
+}
+
+/**
+ * Support older retention markers written under documents/.
+ */
+function migrateLegacyGoverningDocsRetentionMarker(string $relPagesBaseDir): void
+{
+    $currentMarker = getGoverningDocsRetentionMarkerPath($relPagesBaseDir);
+    $legacyMarker = getLegacyGoverningDocsRetentionMarkerPath($relPagesBaseDir);
+
+    if (!is_file($legacyMarker)) {
+        return;
+    }
+
+    if (!is_file($currentMarker)) {
+        @rename($legacyMarker, $currentMarker);
+        return;
+    }
+
+    @unlink($legacyMarker);
+}
+
+/**
+ * Legacy retention marker path used before association-scoped storage.
+ */
+function getLegacyGoverningDocsRetentionMarkerPath(string $relPagesBaseDir): string
+{
+    return rtrim($relPagesBaseDir, '/') . '/.governing_docs_retention.json';
+}
+
+/**
+ * Marker file used to persist retention-expiration warnings until a new
+ * governing-doc upload occurs.
+ */
+function getGoverningDocsRetentionMarkerPath(string $relPagesBaseDir): string
+{
+    return getAssociationStorageRootFromDocumentsBase($relPagesBaseDir) . '.governing_docs_retention.json';
+}
+
+/**
+ * Resolve a governing-document path against current storage, with legacy
+ * fallback for previously uploaded files.
+ */
+function resolveGoverningDocumentFullPath(string $relPagesBaseDir, string $relativeDocPath): string
+{
+    $normalized = trim(str_replace('\\', '/', $relativeDocPath), '/');
+    if ($normalized === '') {
+        return '';
+    }
+
+    if ($normalized === 'governing_docs' || strpos($normalized, 'governing_docs/') === 0) {
+        migrateLegacyGoverningDocsStorage($relPagesBaseDir);
+        $subPath = ltrim(substr($normalized, strlen('governing_docs')), '/');
+        if ($subPath === '') {
+            return getGoverningDocsDirectoryPath($relPagesBaseDir);
+        }
+
+        $currentPath = getGoverningDocsDirectoryPath($relPagesBaseDir) . $subPath;
+        if (is_file($currentPath)) {
+            return $currentPath;
+        }
+
+        $legacyPath = getLegacyGoverningDocsDirectoryPath($relPagesBaseDir) . $subPath;
+        if (is_file($legacyPath)) {
+            return $legacyPath;
+        }
+
+        return $currentPath;
+    }
+
+    return rtrim($relPagesBaseDir, '/') . '/' . $normalized;
+}
+
+/**
+ * Governing source files users upload for AI extraction.
+ */
+function isGoverningPrimaryDocFilename(string $filename): bool
+{
+    $ext = strtolower((string)pathinfo($filename, PATHINFO_EXTENSION));
+    return in_array($ext, ['pdf', 'docx', 'doc', 'rtf', 'txt'], true);
+}
+
+/**
+ * Purge expired governing docs and their .analysis.json sidecars.
+ */
+function runGoverningDocsRetentionPurge(string $relPagesBaseDir, string $govDirRelative = 'governing_docs/'): array
+{
+    migrateLegacyGoverningDocsStorage($relPagesBaseDir);
+
+    $months = getGoverningDocsRetentionMonths();
+    $result = [
+        'retention_months' => $months,
+        'retention_enabled' => $months > 0,
+        'purged_count' => 0,
+        'purged_files' => [],
+        'cutoff_iso' => null,
+    ];
+
+    if ($months <= 0) {
+        return $result;
+    }
+
+    $normalizedRelative = trim(str_replace('\\', '/', $govDirRelative), '/');
+    if ($normalizedRelative === '') {
+        $normalizedRelative = 'governing_docs';
+    }
+
+    if ($normalizedRelative === 'governing_docs') {
+        $govDirFullPath = getGoverningDocsDirectoryPath($relPagesBaseDir);
+    } else {
+        $govDirFullPath = rtrim($relPagesBaseDir, '/') . '/' . $normalizedRelative;
+    }
+    if (!is_dir($govDirFullPath)) {
+        return $result;
+    }
+
+    $cutoffTs = strtotime('-' . $months . ' months');
+    if ($cutoffTs === false) {
+        return $result;
+    }
+    $result['cutoff_iso'] = date('c', $cutoffTs);
+
+    $purgedFiles = [];
+    $purgedDocCount = 0;
+
+    $iterator = new DirectoryIterator($govDirFullPath);
+    foreach ($iterator as $entry) {
+        if ($entry->isDot() || !$entry->isFile()) {
+            continue;
+        }
+
+        $filename = $entry->getFilename();
+        if (!isGoverningPrimaryDocFilename($filename)) {
+            continue;
+        }
+
+        $mtime = $entry->getMTime();
+        if ($mtime === false || $mtime >= $cutoffTs) {
+            continue;
+        }
+
+        $fullPath = $entry->getPathname();
+        if (@unlink($fullPath)) {
+            $purgedDocCount++;
+            $purgedFiles[] = $filename;
+
+            $analysisPath = dirname($fullPath) . '/' . pathinfo($fullPath, PATHINFO_FILENAME) . '.analysis.json';
+            if (is_file($analysisPath)) {
+                @unlink($analysisPath);
+            }
+        }
+    }
+
+    $result['purged_count'] = $purgedDocCount;
+    $result['purged_files'] = $purgedFiles;
+
+    if ($purgedDocCount > 0) {
+        $marker = [
+            'purged_at' => date('c'),
+            'purged_count' => $purgedDocCount,
+            'purged_files' => $purgedFiles,
+            'retention_months' => $months,
+        ];
+        @file_put_contents(
+            getGoverningDocsRetentionMarkerPath($relPagesBaseDir),
+            json_encode($marker, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)
+        );
+    }
+
+    return $result;
+}
+
+/**
+ * Return retention status and re-upload warning context for profile UI.
+ */
+function getGoverningDocsRetentionStatus(string $relPagesBaseDir, string $govDirRelative = 'governing_docs/', array $purgeResult = []): array
+{
+    migrateLegacyGoverningDocsStorage($relPagesBaseDir);
+
+    $months = getGoverningDocsRetentionMonths();
+    $normalizedRelative = trim(str_replace('\\', '/', $govDirRelative), '/');
+    if ($normalizedRelative === '') {
+        $normalizedRelative = 'governing_docs';
+    }
+
+    if ($normalizedRelative === 'governing_docs') {
+        $govDirFullPath = getGoverningDocsDirectoryPath($relPagesBaseDir);
+    } else {
+        $govDirFullPath = rtrim($relPagesBaseDir, '/') . '/' . $normalizedRelative;
+    }
+    $activeDocCount = 0;
+    if (is_dir($govDirFullPath)) {
+        foreach (new DirectoryIterator($govDirFullPath) as $entry) {
+            if ($entry->isDot() || !$entry->isFile()) {
+                continue;
+            }
+            if (isGoverningPrimaryDocFilename($entry->getFilename())) {
+                $activeDocCount++;
+            }
+        }
+    }
+
+    $markerPath = getGoverningDocsRetentionMarkerPath($relPagesBaseDir);
+    $marker = null;
+    if (is_file($markerPath)) {
+        $decoded = json_decode((string)file_get_contents($markerPath), true);
+        if (is_array($decoded)) {
+            $marker = $decoded;
+        }
+    }
+
+    if ($activeDocCount > 0 && is_file($markerPath)) {
+        @unlink($markerPath);
+        $marker = null;
+    }
+
+    $requiresReupload =
+        $months > 0 &&
+        $activeDocCount === 0 &&
+        is_array($marker) &&
+        ((int)($marker['purged_count'] ?? 0) > 0);
+
+    $warningMessage = $requiresReupload ? getGoverningDocsRetentionWarningMessage() : '';
+
+    return [
+        'retention_months' => $months,
+        'retention_enabled' => $months > 0,
+        'active_governing_docs' => $activeDocCount,
+        'requires_reupload' => $requiresReupload,
+        'warning_message' => $warningMessage,
+        'last_retention_purge' => $marker,
+        'purge_result' => $purgeResult,
+    ];
 }
 
 /**

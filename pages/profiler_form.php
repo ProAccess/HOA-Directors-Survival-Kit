@@ -671,33 +671,56 @@ $templateExpressionHandler = new TemplateExpressionHandler();
          * Used across all file operations in edit.php, generate.php, publish.php
          * @returns {string} Association ID or fallback value
          */
+        function isUsableAssnID(value) {
+            const normalized = String(value ?? '').trim();
+            if (normalized === '' || normalized.length < 14) return false;
+
+            const lowered = normalized.toLowerCase();
+            if (lowered === 'null' || lowered === 'undefined' || lowered === '(not yet determined)') {
+                return false;
+            }
+
+            return /^[a-z0-9]+$/i.test(normalized);
+        }
+
         function getAssnID() {
             try {
                 // Primary: Check Vue instance fields (most reliable)
-                if (typeof fields !== 'undefined' && fields && fields.assn_ID && fields.assn_ID.value) {
-                    console.log('getAssnID: Using Vue fields.assn_ID.value:', fields.assn_ID.value);
-                    return fields.assn_ID.value;
+                const fieldAssn = (typeof fields !== 'undefined' && fields && fields.assn_ID) ? fields.assn_ID.value : '';
+                if (isUsableAssnID(fieldAssn)) {
+                    console.log('getAssnID: Using Vue fields.assn_ID.value:', fieldAssn);
+                    return fieldAssn;
                 }
 
                 // Fallback 1: Check global formsdata object
-                if (typeof formsdata !== 'undefined' && formsdata && formsdata.assn_ID) {
-                    console.log('getAssnID: Using formsdata.assn_ID:', formsdata.assn_ID);
-                    return formsdata.assn_ID;
+                const formAssn = (typeof formsdata !== 'undefined' && formsdata && formsdata.setup && formsdata.setup.assn_ID) ? formsdata.setup.assn_ID.value : '';
+                if (isUsableAssnID(formAssn)) {
+                    console.log('getAssnID: Using formsdata.setup.assn_ID.value:', formAssn);
+                    return formAssn;
                 }
 
                 // Fallback 2: Check cookie
                 const cookieAssn = getCookie('assn_ID');
-                if (cookieAssn) {
+                if (isUsableAssnID(cookieAssn)) {
                     console.log('getAssnID: Using cookie assn_ID:', cookieAssn);
                     return cookieAssn;
                 }
 
-                // Fallback 3: Return default test ID
-                console.warn('getAssnID: All sources failed, using default test ID');
-                return '123457722123CRMASO'; // Default test association ID
+                // Final fallback in normal mode: derive an ID from the current
+                // profile fields if enough information is present.
+                if (typeof isAuthorMode === 'function' && !isAuthorMode() && typeof create_assn_ID === 'function') {
+                    const derivedAssn = create_assn_ID() || '';
+                    if (isUsableAssnID(derivedAssn)) {
+                        console.log('getAssnID: Derived association ID from current fields:', derivedAssn);
+                        return derivedAssn;
+                    }
+                }
+
+                console.warn('getAssnID: No usable association ID available yet.');
+                return '';
             } catch (e) {
                 console.error('Error in getAssnID():', e);
-                return '123457722123CRMASO'; // Emergency fallback
+                return '';
             }
         }
 
@@ -2922,6 +2945,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     <span style="font-weight: 700; margin-right: 4px;">Please review:</span>{{ governingBannerMessage }}
                 </div>
 
+                <div v-if="governingRetentionWarning" role="status" style="clear:both; margin-top: 12px; border: 1px solid #d58e84; border-left: 5px solid #c65849; background: #fff3f1; border-radius: 8px; padding: 12px 14px; color: #7a2f24; font-size: 0.95em; line-height: 1.45;">
+                    <span style="font-weight: 700; margin-right: 4px;">Re-upload needed:</span>{{ governingRetentionWarning }}
+                </div>
+
                 <div style="clear: both" id="form-fields">
                     <div class="accordion" id="accordion1" role="tablist">
                         <span v-for="(section, n) in formsdata"> <!-- Display  each section, omitting setup section -->
@@ -3196,6 +3223,16 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // Author mode change handler for profiler_form.php
         function onAuthorModeChanged(isAuthorMode) {
             console.log('Profiler Form: Author mode changed to', isAuthorMode);
+
+            if (window.app) {
+                window.app.authorModeActive = !!isAuthorMode;
+                if (!isAuthorMode) {
+                    window.app.fetchGoverningDocsRetentionStatus && window.app.fetchGoverningDocsRetentionStatus();
+                } else {
+                    window.app.governingRetentionWarning = '';
+                }
+                window.app.$forceUpdate && window.app.$forceUpdate();
+            }
 
             // Update progress button SVGs for new mode
             updateProgressButtonSvgs(isAuthorMode);
@@ -3713,6 +3750,23 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             return str;
                         },
 
+                        shouldRenderField(item) {
+                            const fld = item?.fld || {};
+                            if (this.$root && this.$root.authorModeActive) {
+                                const uploadTarget = String(fld.upload_target || '').replace(/^\//, '');
+                                if (fld.type === 'file' && uploadTarget === 'governing_docs/') {
+                                    return false;
+                                }
+                            }
+                            return true;
+                        },
+                        hasVisibleFields(row) {
+                            if (!Array.isArray(row)) {
+                                return false;
+                            }
+                            return row.some(item => this.shouldRenderField(item));
+                        },
+
                         /*                         removeErrMsg(elem) {
                                                     elem.innerHTML = "";
                                                     return "";
@@ -3745,10 +3799,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                     },
                     template: // Layout of row with fields                       
-                        `<div class="container-fluid" :style="{\'background-image\': section_background_img, \'border-top\': section_border_top, \'border-right\': section_border_right, \'border-bottom\': section_border_bottom, \'border-left\': section_border_left, padding: \'5px 25px 8px 25px\'}">  
+                        `<div v-if="hasVisibleFields(row)" class="container-fluid" :style="{\'background-image\': section_background_img, \'border-top\': section_border_top, \'border-right\': section_border_right, \'border-bottom\': section_border_bottom, \'border-left\': section_border_left, padding: \'5px 25px 8px 25px\'}">  
 
                         <div class="row" :style="{padding: \'0px 8px\'}">  
-                        <div v-for="(item, i) in row" :key=\'item.name\' :style="{padding: \'5px 10px\'}">
+                        <div v-for="(item, i) in row" v-if="shouldRenderField(item)" :key=\'item.name\' :style="{padding: \'5px 10px\'}">
 
                         <div :style="{clear: \'both\', float: \'left\'}">  
 
@@ -4293,6 +4347,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 if (this.$root && typeof this.$root.persistProfileIfReady === 'function') {
                                     this.$root.persistProfileIfReady();
                                 }
+                                if (this.$root && typeof this.$root.fetchGoverningDocsRetentionStatus === 'function') {
+                                    this.$root.fetchGoverningDocsRetentionStatus();
+                                }
 
                                 this.$set(this.fld, 'uploading', false);
                                 this.$set(this.fld, 'uploadStatus', 'Analyzed (' + (processResult.characters || 0) + ' chars). Review the form below.');
@@ -4635,6 +4692,40 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             const id = (typeof create_assn_ID === 'function') ? create_assn_ID() : '';
                             if (!id || id.length < 14) return; // Not enough info yet to form a unique ID.
                             if (typeof saveJsonProfile === 'function') saveJsonProfile(fields);
+                        },
+
+                        async fetchGoverningDocsRetentionStatus() {
+                            try {
+                                if (typeof isAuthorMode === 'function' && isAuthorMode()) {
+                                    this.governingRetentionWarning = '';
+                                    return;
+                                }
+
+                                const assn_ID = (typeof getAssnID === 'function') ? getAssnID() : '';
+                                if (!assn_ID) {
+                                    this.governingRetentionWarning = '';
+                                    return;
+                                }
+
+                                const formData = new FormData();
+                                formData.append('action', 'getGoverningDocsStatus');
+                                formData.append('assn_ID', assn_ID);
+                                formData.append('pathFile', 'governing_docs/');
+
+                                const fileUtilsUrl = window.HOA_CONFIG?.url_path_file_utils || '../docs_factory/utilities/file_functions.php';
+                                const response = await fetch(fileUtilsUrl, {
+                                    method: 'POST',
+                                    body: formData
+                                });
+                                const result = await response.json();
+                                if (!response.ok || !result || result.success === false) {
+                                    return;
+                                }
+
+                                this.governingRetentionWarning = result.requires_reupload ? (result.warning_message || '') : '';
+                            } catch (error) {
+                                // Non-blocking UI enhancement; ignore transient failures.
+                            }
                         }
                     },
 
@@ -4644,8 +4735,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         // Fields completed from an AI analysis of uploaded governing
                         // documents (drives the review banner), plus AI-fill config.
                         aiCompletedFields: [],
+                        authorModeActive: (typeof isAuthorMode === 'function') ? isAuthorMode() : false,
                         governingMinConfidence: Number(window.HOA_CONFIG?.governingSuggestions?.min_confidence ?? 0.5),
                         governingBannerMessage: window.HOA_CONFIG.governingSuggestions.banner_message,
+                        governingRetentionWarning: '',
                         default_label_width: "",
                         lastSaved: null, // Record time of profile save
                         lastSavedDate: null,
@@ -4654,6 +4747,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     },
                     mounted: function() {
                         showAccordionTab("setup", !canAccessSetupSection()); // Show for admin/author, hide for normal users
+                        this.fetchGoverningDocsRetentionStatus();
                     }
                 })
 
@@ -12314,6 +12408,38 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
         }
 
+        function updateLastSavedDisplay(dateInput = new Date()) {
+            const saveInfoDiv = document.getElementById('lastSavedSpan');
+            if (!saveInfoDiv) return;
+
+            const dateValue = dateInput instanceof Date ? dateInput : new Date(dateInput);
+            if (Number.isNaN(dateValue.getTime())) return;
+
+            const localTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            const formatter = new Intl.DateTimeFormat(undefined, {
+                year: 'numeric',
+                month: 'numeric',
+                day: 'numeric',
+                hour: 'numeric',
+                minute: '2-digit',
+                second: '2-digit',
+                timeZone: localTimeZone
+            });
+
+            saveInfoDiv.textContent = formatter.format(dateValue);
+        }
+
+        function showProfileSaveSuccess(errorDiv, message, color) {
+            updateLastSavedDisplay(new Date());
+
+            if (!errorDiv) return;
+
+            errorDiv.innerHTML = '<span style="color: ' + color + ';">' + message + '</span>';
+            setTimeout(() => {
+                if (errorDiv) errorDiv.innerHTML = '';
+            }, 2000);
+        }
+
         function generateChecksum(key) { // This will be included in ID to prevent guessing
             let checksum = 0; // Initialize checksum
             for (let i = 0; i < key.length; i++) { // Calculate checksum by summing ASCII values of characters
@@ -12375,20 +12501,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             localStorage.setItem('assn_ID', assn_ID);
                             console.log('saveUserProfile: Stored assn_ID in cookie and localStorage:', assn_ID);
 
-                            let lastSaved = new Date(); // Record time of save
-                            let lastSavedDate = lastSaved.toLocaleDateString();
-                            let lastSavedTime = lastSaved.toLocaleTimeString();
-                            saveInfoDiv = document.getElementById('lastSavedSpan');
-                            if (saveInfoDiv) {
-                                saveInfoDiv.innerHTML = lastSavedDate + ' ' + lastSavedTime;
-                            }
-                            // Show success message briefly
-                            if (errorDiv) {
-                                errorDiv.innerHTML = '<span style="color: green;">Profile saved successfully!</span>';
-                                setTimeout(() => {
-                                    if (errorDiv) errorDiv.innerHTML = '';
-                                }, 2000);
-                            }
+                            showProfileSaveSuccess(errorDiv, 'Profile saved successfully!', 'green');
                         } catch (e) {
                             msg = "Error parsing server response.";
                             console.error('saveUserProfile: JSON parse error:', e);
@@ -12534,22 +12647,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     // Update current profile state
                     setCurrentTestProfile(filename, false);
 
-                    // Update UI with success
-                    let lastSaved = new Date();
-                    let lastSavedDate = lastSaved.toLocaleDateString();
-                    let lastSavedTime = lastSaved.toLocaleTimeString();
-                    const saveInfoDiv = document.getElementById('lastSavedSpan');
-                    if (saveInfoDiv) {
-                        saveInfoDiv.innerHTML = `${lastSavedDate} ${lastSavedTime}`;
-                    }
-
-                    // Show success message briefly
-                    if (errorDiv) {
-                        errorDiv.innerHTML = '<span style="color: orange;">Test profile saved successfully!</span>';
-                        setTimeout(() => {
-                            if (errorDiv) errorDiv.innerHTML = '';
-                        }, 2000);
-                    }
+                    showProfileSaveSuccess(errorDiv, 'Test profile saved successfully!', 'orange');
 
                     console.log('saveTestProfile: Test profile saved successfully:', filename);
 

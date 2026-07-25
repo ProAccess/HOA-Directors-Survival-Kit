@@ -302,6 +302,12 @@ $governing_suggestions_config = [
     // Prominent banner shown above the form once one or more empty fields have
     // been completed from an AI analysis of the user's uploaded documents.
     'banner_message' => 'Some fields below may have been completed from an AI analysis of your uploaded documents. AI can make mistakes so please review each completed field and make corrections as needed. Then proceed to complete the remaining fields. You may click the "Save Profile" button at any time to save your entries.',
+    // Uploaded governing docs retention window in months.
+    // 0 disables automatic deletion.
+    'retention_months' => 12,
+    // User-facing warning shown when previously uploaded governing docs were
+    // removed by retention and must be uploaded again.
+    'retention_warning_message' => 'Your previously uploaded CC&Rs/Bylaws files were removed after the retention period. Please upload them again if you want AI-assisted profile completion from governing documents.',
 ];
 
 $template_hoainfo_simple = "{formal_name}; {assn_type} association with {num_homes} {dwelling_type}s; {num_directors} directors";
