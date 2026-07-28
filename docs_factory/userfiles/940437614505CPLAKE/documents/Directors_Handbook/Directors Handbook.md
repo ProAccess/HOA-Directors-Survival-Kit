@@ -98,15 +98,7 @@ That distinction matters most at the points where neighborly instincts and legal
 ### We're a hybrid of both a *Government* and a *Corporation*{keep_with_next=4}
 
 ![We are a hybrid of a corporation and a government.](images-md/Law book collection.png){width=45%  position=float-right cap_text_style=italic adjust_frame_ht=-2}
-Although Cypress Point Lakes is a nonprofit mutual benefit *corporation*, it is important to understand that the Legislature intended communities like ours to operate much like a *mini-government*. California courts have described community associations as *quasi-governmental* entities — small, democratic bodies that perform some of the functions of a municipal government, complete with expectations of transparency and respect for members' rights. That comparison has limits, though: we are not an actual government, and our authority comes from our governing documents and state law rather than from a city charter.
-
-This makes us very different from most *businesses*. The Legislature reinforced that difference through both the Corporations Code (see the Nonprofit Mutual Benefit Corporation Law, beginning at Corporations Code §7110) and the Davis-Stirling Common Interest Development Act (California Civil Code §4000 and following), which together govern how associations like ours must operate.
-
-Here's a practical example. Many businesses tightly control information to protect the company's *image* with shareholders and the public. For a community like ours, that kind of secrecy can cross a legal line. A board that imposes such restrictions may improperly limit members' rights to speak freely on community issues and may run afoul of the openness and record-access requirements built into the Davis-Stirling Act, including the member record inspection rules (Civil Code §5200 and following) and the annual disclosures the board must send to members each year (see Civil Code §§5300 and 5310).
-
-The same goes for how the board makes decisions. Under the Open Meeting Act, our board generally must act only at a properly noticed meeting, and the law specifically prohibits directors from taking action on association business by a series of emails or other communications outside a meeting (Civil Code §4910). The Act does allow the board to meet in *executive session* for a limited set of sensitive topics — litigation, contract formation, member discipline, personnel matters, and certain member payment-plan discussions (Civil Code §4935) — but those are narrow exceptions, not a general license for private decision-making.
-
-So when in doubt, bring the discussion into a noticed open meeting where our members can observe. It's a requirement ordinary businesses simply don't face, and honoring it protects both the board and the community.
+Although Cypress Point Lakes is {ifThenElse(incorporated, "a nonprofit mutual benefit *corporation*", "an unincorporated association")
 
 This hybrid character — part corporation, part mini-government — creates a genuinely complex legal environment. It is one of the strongest reasons every association should have an ongoing relationship with an attorney who specializes in common interest law.
 
@@ -116,13 +108,13 @@ The moment you take your seat, you inherit the duties set out in California stat
 
 If a rule or a provision of our Bylaws or CC&Rs is genuinely unfair, contrary to members' interests, and not required by our lenders, the city, or the law, we can change it. Both documents include amendment procedures. What we cannot do is simply ignore a rule, or enforce it inconsistently, arbitrarily, or selectively.
 
-Directors of Cypress Point Lakes owe our members a fiduciary duty, meaning they must act in good faith, in a manner they believe to be in the best interests of the association, and place the association's interests and those of its members above their own personal interests. Under California Corporations Code section 7231, a director who performs these duties with the care an ordinarily prudent person in a like position would use under similar circumstances, including reasonable inquiry, and who relies in good faith on information, opinions, reports, or statements prepared by competent officers, employees, board committees, or professional advisors, is generally protected from personal liability.
+Directors of {assn_name} owe our members a fiduciary duty, meaning they must act in good faith, in a manner they believe to be in the best interests of the association, and place the association's interests and those of its members above their own personal interests. Under California Corporations Code section 7231, a director who performs these duties with the care an ordinarily prudent person in a like position would use under similar circumstances, including reasonable inquiry, and who relies in good faith on information, opinions, reports, or statements prepared by competent officers, employees, board committees, or professional advisors, is generally protected from personal liability.
 
 In practice, the duty of loyalty means promptly disclosing any material conflict of interest and stepping aside from deliberation and voting whenever a director's impartiality could reasonably be questioned. Any transaction involving a director or a related party (for example, hiring a company owned by a director's spouse) should be reviewed under a documented conflict-of-interest procedure and approved only when the terms are fair to the association and consistent with our governing documents and applicable law.
 
-Because ours is a Condominium in California, we are governed by the Davis-Stirling Common Interest Development Act (California Civil Code section 4000 and following), which sets the framework for how our board must operate. As a nonprofit mutual benefit corporation, our directors are also guided by the standards of conduct in the California Corporations Code (section 7210 and following). California courts likewise defer to good-faith board decisions made after reasonable investigation; in Lamden v. La Jolla Shores Clubdominium Homeowners Assn. (1999) 21 Cal.4th 249, the California Supreme Court recognized a rule of judicial deference to a board's discretionary maintenance and repair decisions when the board acts in good faith, upon reasonable investigation, and in the community's best interests.
+Because ours is a {assn_type} in California, we are governed by the Davis-Stirling Common Interest Development Act (California Civil Code section 4000 and following), which sets the framework for how our board must operate. As {ifThenElse(incorporated, "a nonprofit mutual benefit corporation", "an association")}, our directors are also guided by the standards of conduct in the California Corporations Code (section 7210 and following). California courts likewise defer to good-faith board decisions made after reasonable investigation; in Lamden v. La Jolla Shores Clubdominium Homeowners Assn. (1999) 21 Cal.4th 249, the California Supreme Court recognized a rule of judicial deference to a board's discretionary maintenance and repair decisions when the board acts in good faith, upon reasonable investigation, and in the community's best interests.
 
-With our board of ~ (num_directors) ~ directors sharing these responsibilities, keeping clear written records of disclosures, recusals, and approvals protects both individual directors and the community as a whole. When in doubt about a potential conflict, the safest course is to disclose it early and let the disinterested directors decide.
+With {ifThenElse(valueExists("num_directors"), "our board of {num_directors} directors", "our board")} sharing these responsibilities, keeping clear written records of disclosures, recusals, and approvals protects both individual directors and the community as a whole. When in doubt about a potential conflict, the safest course is to disclose it early and let the disinterested directors decide.
 
 ### You are obligated to study and investigate: Due diligence
 
@@ -132,13 +124,11 @@ Directors should make decisions only after reasonable inquiry and review of rele
 
 Part of that care is knowing when to seek help. Section 7231 expressly allows directors to rely on information, opinions, reports, or statements prepared by qualified professionals, such as legal counsel, accountants, engineers, reserve specialists, and management experts, when the matter is within that professional's competence and the director reasonably believes the source is reliable. A director who relies in good faith on such advice, after reasonable inquiry when the circumstances warrant it, is generally protected. That protection is lost, however, if the director has knowledge that would make the reliance unwarranted. Documenting key assumptions and the basis for the board's reliance in meeting records helps demonstrate that good faith.
 
+Diligence also means attending to the affirmative duties our own documents assign the board. Bylaws Article VII, Section 7.1 directs the board to maintain the project in accordance with Section 5.1A of the Declaration, to maintain the insurance required by Section 11.9 of the Declaration, and to discharge liens by payment if necessary. Each of these calls for informed inquiry, whether that means obtaining maintenance and reserve evaluations, reviewing coverage with a qualified insurance professional, or consulting counsel before resolving a lien claim.
+
 Acting diligently also means meeting the specific disclosure obligations our governing law imposes. In California, for instance, Civil Code section 5965 requires our association to provide members annually a summary of the alternative dispute resolution (ADR) provisions that generally must be satisfied before a member or the association files certain civil actions.
 
 That summary must specifically reference Article 3 (the pre-litigation ADR statutes beginning at Civil Code section 5925) and must include the exact statutory language section 5965 prescribes, which warns that a member's failure to comply with the ADR requirement may result in the loss of the member's right to sue over a dispute subject to that requirement.
-
-This ADR summary is typically delivered as part of the annual policy statement that Civil Code section 5310 requires the board to distribute 30 to 90 days before the end of our fiscal year.
-
-Treating recurring disclosures like this one as standing agenda items, and confirming each year that they went out on time, helps our board demonstrate the same care and good faith that guides its larger decisions.
 
 ![](images-md/due-diligence.jpg){width=90% position=center cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain adjust_frame_ht=-2}
 
@@ -191,7 +181,7 @@ Our newsletter and website carry most of the weight. For many residents these ar
 
 #### Administrative insulation
 
-We have some degree of insulation through our professional Community Manager. Having a manager, the Board can concentrate objectively on the rules, standards and policies, while the manager has the administrative duties, sending notices and contacting homeowners for most violations. A good Community Manager will also have diplomatic skills to resolve problems amicably and without further involvement by the Board.
+We have some degree of insulation through our professional {mg_reference}. Having a {mg_ref}, the Board can concentrate objectively on the rules, standards and policies, while the {mg_ref} has the administrative duties, sending notices and contacting homeowners for most violations. A good {mg_reference} will also have diplomatic skills to resolve problems amicably and without further involvement by the Board.
 
 ### Participation
 
@@ -232,7 +222,7 @@ Use this checklist to get your footing without feeling overwhelmed. None of it r
 - Read our Bylaws and CC&Rs once through. Mark anything you don't fully follow and ask a returning director.
 - Sit in on at least one committee meeting that interests you.
 - Read the most recent monthly Treasurer's report and ask your questions while it's still fresh.
-- Attend an CAI webinar or read a recent CAI article on a topic relevant to our community.
+- Attend an {edu_org_abbrev} webinar or read a recent {edu_org_abbrev} article on a topic relevant to our community.
 
 **Days 60–90**
 
@@ -267,11 +257,11 @@ Vigorous debate is healthy. It is most useful when you **know your facts** — a
 
 Transparency laws require proper notice for every meeting. California Civil Code 4935 and our Bylaws permit closed executive sessions only for specific topics: litigation, contracts, member discipline, personnel matters, and assessment-payment disputes. Directors cannot close a meeting on a whim. Minutes of every open meeting must be recorded and made available to members.
 
-California Civil Code §4935 allows our board to adjourn to, or meet solely in, executive session to consider litigation, matters relating to the formation of contracts with third parties, member discipline, or personnel matters. The board may also meet in executive session with a member, at that member's request, to discuss the member's payment of assessments.
+California Civil Code §4935 allows our board to adjourn to, or meet solely in, executive session to consider litigation, matters relating to the formation of contracts with third parties, member discipline, or personnel matters. The board may also meet in executive session with a member, at that member's request, to discuss the member's payment of assessments. Our own Bylaws contemplate this practice, providing separately for open board meetings and for executive session (Bylaws Article VI, Sections 6.4 and 6.5), so the statutory subjects above define when Section 6.5 may properly be invoked.
 
-Beyond these permitted subjects, the statute directs the board to use executive session in specific situations. If a member's payment delinquency may become the subject of a lien or foreclosure, the board must meet in executive session to discuss that matter if the member so requests, and the board must meet with the member in executive session before recording a lien if the member requests such a meeting. When the board considers or imposes discipline on a member (see Civil Code §5855), that deliberation must occur in executive session, and the affected member is entitled to attend.
+Beyond these permitted subjects, the statute directs the board to use executive session in specific situations. If a member's payment delinquency may become the subject of a lien or foreclosure, the board must meet in executive session to discuss that matter if the member so requests, and the board must meet with the member in executive session before recording a lien if the member requests such a meeting. When the board considers or imposes discipline on a member (see Civil Code §5855), that deliberation must occur in executive session, and the affected member is entitled to attend. This applies to the board's exercise of its authority to levy fines and impose discipline under Bylaws Article VII, Section 7.2.
 
-To protect confidentiality and the privacy interests these rules safeguard, discussions properly held in executive session should stay within that session. At the same time, the law requires transparency about the fact that such sessions occurred: any matter discussed in executive session must be generally noted in the minutes of the next meeting that is open to the entire membership.
+To protect confidentiality and the privacy interests these rules safeguard, discussions properly held in executive session should stay within that session. At the same time, the law requires transparency about the fact that such sessions occurred: any matter discussed in executive session must be generally noted in the minutes of the next meeting that is open to the entire membership. Our secretary is charged with recording the votes and keeping the minutes of all board meetings and proceedings (Bylaws Article VIII), and that duty extends to making these general notations.
 
 A few practical reminders help us apply this correctly:
 
@@ -289,7 +279,9 @@ California Civil Code §4950 requires that the minutes, a draft of the minutes, 
 
 Separately, the annual policy statement under Civil Code §5310 must tell members how they may obtain minutes of open board meetings. Members also have the broader right to inspect and copy association records, including board meeting minutes, under the record inspection rules in Civil Code §5200 and following.
 
-To stay on schedule, Cypress Point Lakes should adopt a consistent posting or distribution workflow so the 30-day deadline is met after every open meeting. A simple practice works well: assign one person (often the secretary or manager) to prepare draft minutes promptly, mark them clearly as "draft" until the board approves them, and release them through the same channel each cycle. Because draft minutes are expressly permitted, we do not need to wait for formal approval at the next meeting to meet the deadline—we can circulate the draft version and later distribute the approved final.
+Our own documents assign the recordkeeping role directly: under the Bylaws, Article VIII (Officers), subsection C, the secretary records the votes and keeps the minutes of all meetings and proceedings of the Board and of the members, and the Board is charged generally with keeping Association records under Bylaws Section 7.1(F).
+
+To stay on schedule, {assn_name} should adopt a consistent posting or distribution workflow so the 30-day deadline is met after every open meeting. A simple practice works well: have the secretary (or the manager working under the secretary) prepare draft minutes promptly, mark them clearly as "draft" until the board approves them, and release them through the same channel each cycle. Because draft minutes are expressly permitted, we do not need to wait for formal approval at the next meeting to meet the deadline—we can circulate the draft version and later distribute the approved final.
 
 Keeping this routine predictable protects the board, keeps members informed, and reflects the transparency the open-meeting rules are designed to promote.
 
@@ -333,7 +325,7 @@ Discard or ignore them and we pay the cost twice: once when we lose what they ca
 - **Website** — Also a face of the Association. It duplicates some of the newsletter's functions and provides convenient access to forms, policies, architectural standards, governing documents, and other resources. (See the charter for the Newsletter & Website Committee.)
 - **Written policies** — Written policies let us establish and uniformly apply the standards by which we regulate our affairs. Having policies *written and published* improves consistency, fairness, and legal defensibility.
 - **Committee Handbook and Charters** — Located in this Directors' Binder, committee charters define the purpose of each committee. *Every* significant committee should have one. A charter may also list typical activities, which is especially useful when a new committee is formed or new members join.
-- **CAI periodicals and directors' guides** — The CAI periodicals contain interesting, valuable articles on managing a homeowners association. As a director, you should receive this. If you do not soon after joining the Board, let our Community Manager know.
+- **{edu_org_abbrev} periodicals and directors' guides** — The {edu_org_abbrev} periodicals contain interesting, valuable articles on managing a homeowners association. As a director, you should receive this. If you do not soon after joining the Board, let our {acting_secretary} know.
 
 - **Reserves Funding Analysis** — Tracks the remaining useful life of each major physical component, giving us visibility into future funding needs and supporting our annual reserve allocation.
 - **Preventive Maintenance Plan** — A plan, prepared and overseen by our Grounds and Maintenance Committee, for maintaining our common physical assets. It typically includes an inventory of major components and checklists describing maintenance tasks and frequencies for our contractors. We periodically engage outside professionals to study our physical assets and contribute to this plan.
@@ -346,9 +338,9 @@ Discard or ignore them and we pay the cost twice: once when we lose what they ca
 ![Former directors, committee members and our manager represent a wealth of institutional knowledge.](images-md/institutional-knowledge-in-vault.jpg){width=50% position=float-right  adjust_frame_ht=-2}
 Former Board and committee members are a valuable resource that is easy to overlook. Our Board Advisory Committee charter (in the Committees Handbook) gives us a formal way to draw on their experience. Less formally, when a deliberation reaches into a topic a former director worked on, call them — most are flattered to be asked.
 
-#### Our Community Manager
+#### Our {mg_reference}
 
-Our Community Manager is one of our most valuable experience resources. A primary reason we contract with a manager is the continuity their knowledge provides Board-to-Board, year after year. They have worked through far more issues than any of our directors will ever see. Ask their opinion often. (See the dedicated chapter on our Community Manager later in this handbook.)
+Our {mg_reference} is one of our most valuable experience resources. A primary reason we contract with a {mg_ref} is the continuity their knowledge provides Board-to-Board, year after year. They have worked through far more issues than any of our directors will ever see. Ask their opinion often. (See the dedicated chapter on our {mg_reference} later in this handbook.)
 
 #### Our committee resources
 
@@ -401,7 +393,7 @@ When you retire from the Board, return your binder in good order to the Presiden
 ## Keeping up with industry developments
 
 ![Keeping apprised of developments in the industry via membership in a CID educational organization like this is essential for director fiduciaries.](images-md/logo-CAI.png){position=float-right width=45% cap_text_style=italic}
-Educational organizations serving the common-interest-development industry are an essential support for directors. Membership typically includes articles, seminars, events, and publications focused on community association management. Examples include the highly respected CAI (Community Associations Institute). Your area may have similar organizations.
+Educational organizations serving the common-interest-development industry are an essential support for directors. Membership typically includes articles, seminars, events, and publications focused on community association management. Examples include the highly respected {edu_org_abbrev} ({edu_org}). Your area may have similar organizations.
 
 As a fiduciary, you're obligated to exercise informed oversight, and these organizations' periodicals are the easiest way to stay current on accepted practices and new laws. (If you don't begin receiving the periodicals soon after joining the Board, ask our Community Manager to confirm that we remain members and that the organization has current contact information for our directors.)
 
@@ -645,7 +637,7 @@ An example agenda appears below. The standard sections:
 
 **Adjournment**
 
-**Policy on member participation at Board meetings** — State the policy clearly to prevent misunderstandings in an association of 302 condominium units. The Board may not act on matters introduced the same evening. Publish this policy on the website and in the newsletter periodically.
+**Policy on member participation at Board meetings** — State the policy clearly to prevent misunderstandings in an association of {num_homes} {dwelling_type}s. The Board may not act on matters introduced the same evening. Publish this policy on the website and in the newsletter periodically.
 
 Consider including, regularly or occasionally, a reminder of refreshments after the meeting. (See the charter for our Social Committee.) That small touch gives attending members a chance to visit with directors and neighbors afterward in a more relaxed setting.
 
@@ -934,7 +926,7 @@ A reserves study is not something that should be attempted by lay directors as i
 
 We should commission a professional reserves study at least every three years, as required by California Civil Code § 5550. A paper (Type II) update may be substituted in intervening years provided a full on-site study was completed within the prior three-year window. The Treasurer is responsible for ensuring the study is scheduled on time and that its funding recommendations are incorporated into the budget.
 
-California Civil Code §5550 requires Cypress Point Lakes to conduct a reasonably competent and diligent visual inspection of the accessible areas of the major components that the association is obligated to repair, replace, restore, or maintain as part of a reserve study, at least once every three years. The board must then review that study annually and consider whether adjustments are needed to reflect changing conditions or costs.
+California Civil Code §5550 requires {assn_name} to conduct a reasonably competent and diligent visual inspection of the accessible areas of the major components that the association is obligated to repair, replace, restore, or maintain as part of a reserve study, at least once every three years. The board must then review that study annually and consider whether adjustments are needed to reflect changing conditions or costs.
 
 At a minimum, the reserve study must:
 
@@ -942,6 +934,8 @@ At a minimum, the reserve study must:
 - Estimate the remaining useful life of each identified component as of the date of the study;
 - Estimate the cost of repair, replacement, restoration, or maintenance of each component; and
 - Estimate, based on current reserves, the annual contribution necessary to defray those costs.
+
+Our governing documents reinforce this framework. The CC&Rs define "common expenses" to include the actual and estimated expenses of operating the common area and any reasonable reserve for such purposes as found and determined by the Board (CC&Rs Section 1.7), so the reserve study is the analytical foundation the board uses to determine what a "reasonable reserve" actually is in any given budget year.
 
 Reserve planning does not stand alone. It feeds directly into our annual disclosure obligations. Under Civil Code §5300, the annual budget report we distribute 30 to 90 days before our fiscal year-end must include reserve information drawn from the most recent reserve study—including a summary of reserve components, current reserve balances, percent funded, and our funding plan. The annual policy statement required by §5310 rounds out what members receive each year about how we operate.
 
@@ -1013,25 +1007,19 @@ California Civil Code § 5565 defines percent funded and requires disclosure of 
 
 ## Assessments{#assessments_explan}
 
-Assessments are how we fund the operation, maintenance, and reserves that keep our community running. Because ours is a common interest development, our assessments and related notices are governed by California's Davis-Stirling Act (Civil Code §4000 and following) and as a nonprofit corporation, by the Nonprofit Mutual Benefit Corporation Law in the Corporations Code (§7110 and following).
-
-The purpose of the notice rules is to make sure important assessment information actually reaches each member. Certain assessment-related notices must be delivered individually. Under California Civil Code §4040, when a provision of the Davis-Stirling Act requires delivery by "individual delivery" or "individual notice," we must deliver that document using the preferred delivery method the member has specified under §4041 (for example, first-class mail to a designated address or, if the member has agreed to it in writing, email, facsimile, or another electronic method).
-
-If a member has not provided a valid delivery method under §4041, §4040 directs us to deliver the document by first-class mail, postage prepaid, to the member's mailing address so that no member is left uninformed.
-
-Because notices about assessment increases and special assessments generally require individual delivery, we should confirm that we have current delivery preferences on file for every member before sending them. Keeping these preferences up to date helps ensure our notices are both timely and legally effective.
-
-As a best practice, Cypress Point Lakes should also document its assessment decisions and the supporting analysis in the board minutes and in our annual budget report, and consult our attorney whenever a proposed action raises questions.
+Assessments are how we fund the operation, maintenance, and reserves that keep our community running. Because ours is a common interest development, our assessments and related notices are governed by California's Davis-Stirling Act (Civil Code §4000 and following){ifThen(incorporated === true, " and as a nonprofit corporation, by the Nonprofit Mutual Benefit Corporation Law in the Corporations Code (§7110 and following)")
 
 ### Regular assessments
 
 California Civil Code § 5300 requires that our annual budget report be distributed to all members 30 to 90 days before the end of each fiscal year. Unless our governing documents impose more stringent standards, that report must include, among other things, a pro forma operating budget, a summary of our reserves based on the most recent reserve study, a statement about the reserve funding plan, and related reserve and funding disclosures.
 
-California Civil Code § 5600 requires Cypress Point Lakes to levy regular and special assessments sufficient to perform our obligations under the governing documents and the Davis-Stirling Act. The same section prohibits imposing or collecting an assessment or fee that exceeds the amount necessary to defray the costs for which it is levied.
+California Civil Code § 5600 requires {assn_name} to levy regular and special assessments sufficient to perform our obligations under the governing documents and the Davis-Stirling Act. The same section prohibits imposing or collecting an assessment or fee that exceeds the amount necessary to defray the costs for which it is levied. Our documents track this duty: every owner covenants by acceptance of a deed to pay annual assessments to the Association (CC&Rs Article IV, Section 4.1), assessments being that portion of the cost of maintaining, improving, repairing, operating, and managing the property allocated to each unit (CC&Rs Article I, Section 1.2), and the Board is charged with fixing and levying assessments as one of its express duties (Bylaws Article VII, Section 7.1.D).
 
-Regarding limits on raising regular dues, California Civil Code § 5605(b) provides that, absent a member vote, the board may not increase regular assessments by more than 20% of the regular assessment for the immediately preceding fiscal year — and even that increase is permitted only if it is based on a budget that met the § 5300 distribution requirement. In other words, if we did not properly distribute the annual budget report, we cannot rely on the 20% board-only increase at all. Our own governing documents may set a stricter cap or add procedural steps, so we should follow whichever limit is more restrictive.
+On notice, our CC&Rs add a step beyond the statute: the Board must send written notice of the annual assessment against each unit to the owner at least sixty (60) days in advance of each annual assessment period (CC&Rs Article IV). That 60-day notice is in addition to, not a substitute for, the § 5300 budget report distribution window.
 
-In practice, the board should tie any assessment or dues decision to documented budget and reserve needs, confirm the increase stays within both the statutory cap and any governing-document limit, and keep that basis clear in our meeting records. Because ours is a Condominium, we should also review our specific CC&Rs and bylaws for any additional voting or notice requirements that apply before an increase takes effect.
+Regarding limits on raising regular dues, California Civil Code § 5605(b) provides that, absent a member vote, the board may not increase regular assessments by more than 20% of the regular assessment for the immediately preceding fiscal year — and even that increase is permitted only if it is based on a budget that met the § 5300 distribution requirement. In other words, if we did not properly distribute the annual budget report, we cannot rely on the 20% board-only increase at all. Our CC&Rs impose a parallel but stricter approval standard: the Board may not impose a regular annual assessment more than twenty percent (20%) greater than the regular annual assessment for the immediately preceding fiscal year without the assent, by vote or written consent, of members possessing a majority of the voting power of the Association (CC&Rs Article IV). Where the statutory and document standards differ, we follow whichever is more restrictive.
+
+In practice, the board should tie any assessment or dues decision to documented budget and reserve needs, confirm the increase stays within both the statutory cap and the governing-document limit, deliver the 60-day annual assessment notice, and keep that basis clear in our meeting records. Because ours is a {assn_type}, we should also review our specific CC&Rs and bylaws for any additional voting or notice requirements that apply before an increase takes effect.
 
 ### Special assessments
 
@@ -1039,15 +1027,15 @@ When reserves are underfunded and a major repair cannot be deferred, the Board m
 
 Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, the basis for calculating the amount, the legal authority for the assessment, required notices, and member approval where our governing documents or applicable law require a vote.
 
+Our documents supply the underlying authority. Under CC&Rs Article IV, Section 4.1, each owner, by acceptance of a deed, covenants to pay both annual assessments and special assessments for capital improvements, which—together with interest, costs, and reasonable attorneys' fees—become a charge on the condominium and a continuing lien against it. The Bylaws likewise confirm that each member is obligated to pay annual, special, and rental assessments secured by a continuing lien, and they assign the Board the duty and power to fix, levy, and enforce assessments (Bylaws Article VII, Sections 7.1(D) and 7.2(C)). Because Section 4.1 ties special assessments to capital improvements, the Board should be prepared to articulate how a proposed special assessment fits that stated purpose.
+
 Under California Civil Code § 5605(b), the board generally may not impose a special assessment that, in any fiscal year, exceeds 5% of our budgeted gross expenses for that fiscal year *without* the approval of a majority of a quorum of members voting at a meeting or by written ballot. In other words, special assessments at or below that 5% threshold can usually be levied by board action alone, while those above it require member approval. There are limited emergency exceptions under § 5610 (for example, an extraordinary expense required by court order, one necessary to repair or maintain the common area where a threat to personal safety is discovered, or one that could not reasonably have been foreseen when the budget was prepared), but those exceptions are narrow and should be relied upon only with care.
 
 Keep in mind two important qualifications:
 
-- Any member vote on an assessment that legally requires one must be conducted by secret ballot under the election procedures of Civil Code § 5100 and following, not by a show of hands or informal poll. Section 5100(a) expressly applies these secret-ballot procedures to "elections regarding assessments legally requiring a vote," so this is not merely best practice but a statutory requirement.
+- Any member vote on an assessment that legally requires one must be conducted by secret ballot under the election procedures of Civil Code § 5100 and following, not by a show of hands or informal poll. Section 5100(a) expressly applies these secret-ballot procedures to "elections regarding assessments legally requiring a vote," so this is not merely best practice but a statutory requirement. Where our documents speak to voting mechanics for such measures (for example, the one-vote-per-unit rule in CC&Rs Article III and the quorum and proxy provisions in Bylaws Article III, Sections 3.5 and 3.6), those provisions apply only to the extent they are consistent with the statutory secret-ballot procedures.
 
-- Our own governing documents (the CC&Rs and bylaws) may impose *stricter* limits than state law, such as a lower dollar cap, a higher approval percentage, or additional notice requirements. Where our documents are more restrictive, we must follow the more restrictive rule. Always check both the statute and our governing documents before proceeding.
-
-Because the interplay between the statutory thresholds, the emergency exceptions, and our governing documents can be tricky, we should consult our attorney before levying any special assessment.
+- Our own governing documents (the CC&Rs and bylaws) may impose *stricter* limits than state law, such as a lower dollar cap, a higher approval percentage, or additional notice requirements. Where our documents are more restrictive, we must follow the more restrictive rule. Always check both the statute and our governing documents before proce
 
 \newpage
 
@@ -1278,6 +1266,8 @@ Our CC&Rs grant the Association authority over exterior modifications visible fr
 
 assn_name}'s authority to review exterior modifications derives from our CC&Rs and is also governed by California Civil Code §4765, which applies whenever our governing documents require association approval before a member may make a physical change to the member's separate interest or to the common area.
 
+Under our documents, that review function is vested in an Architectural Control Committee consisting of not less than three (3) nor more than five (5) members (CC&Rs Article VIII, Section 8.1), which the Association is required to appoint (Bylaws Article IX). The Association and Board are expressly empowered to delegate authority and powers to committees, officers, or employees (CC&Rs Article V, Section 5.2L; Bylaws Section 7.2F), which is the basis for the Committee's review authority; the Board retains ultimate responsibility for decisions made under that delegation.
+
 In reviewing and deciding such requests, we must follow a procedure that satisfies several requirements. The procedure must:
 
 - be in writing;
@@ -1336,7 +1326,7 @@ When the ACC approves an application, the approval should specify any conditions
 
 A member whose application is denied may appeal to the Board.
 
-California Civil Code §4765(a)(5) requires our architectural review procedure to provide a member with the opportunity to be heard, orally or in writing, before a denied application becomes final. If our adopted procedure does not provide for reconsideration by the body that initially denied the application, the member must be permitted to appeal to Cypress Point Lakes's Board of Directors.
+California Civil Code §4765(a)(5) requires our architectural review procedure to provide a member with the opportunity to be heard, orally or in writing, before a denied application becomes final. If our adopted procedure does not provide for reconsideration by the body that initially denied the application, the member must be permitted to appeal to Cypress Point Lakes's Board of Directors. Our Architectural Control Committee is established under CC&Rs Article VIII, Section 8.1 (three to five members), and Bylaws Article IX confirms that the Association shall appoint that Committee as provided in the Declaration. Because our governing documents do not set out a reconsideration process before the Committee itself, a member whose application is denied must be afforded an appeal to the Board.
 
 Section 4765(a)(4) requires that our decision on a proposed change be made in good faith and not be unreasonable, arbitrary, or capricious. The decision must be consistent with any governing provision of law, including any applicable governing document, and must comply with the procedural requirements of the section.
 
@@ -1673,28 +1663,7 @@ The President or a director with diplomatic skills usually handles these convers
 
 IDR is a structured but informal process for members and the Association to resolve disagreements before they escalate further. Either side may request IDR.
 
-Internal Dispute Resolution (IDR) for Cypress Point Lakes is governed by California Civil Code §§5900–5920. The statute requires that we provide a *fair, reasonable, and expeditious* procedure for resolving disputes between our association and a member, and that we make that procedure available to a member at no cost. In practice this process is commonly called "meet and confer."
-
-IDR applies to a dispute between our association and a member involving their rights, duties, or liabilities under the Davis-Stirling Act, under the Nonprofit Mutual Benefit Corporation Law, or under our governing documents (§5900).
-
-*Required elements (§§5905, 5910).* We must adopt an IDR procedure that, at minimum:
-
-- May be invoked by either our association or a member;
-- Provides that either party may request a meeting and requires the parties to meet and confer in good faith if the other party agrees to participate;
-- Provides that a member may not be charged a fee to participate;
-- Provides that a resolution reached is memorialized in writing and, if signed by both parties and consistent with the law and our governing documents, is enforceable.
-
-*Default procedure (§5915).* If we have not adopted our own fair, reasonable, and expeditious procedure, the statutory default in §5915 applies. Under the default:
-
-- Either party may request the other to meet and confer to resolve the dispute; a request by a member must be in writing;
-- A request by our association must be delivered by individual delivery to the member (see §4040);
-- The member may refuse a request to meet and confer, but our association may not refuse a member's request;
-- The board must designate a director to meet and confer on our association's behalf;
-- A resolution reached and agreed to by the parties is binding and judicially enforceable only if the agreement is in writing and signed by the parties, and the person signing for our association is authorized to bind the board.
-
-*Annual disclosure (§5310).* Our annual policy statement must summarize the IDR procedure available to members under this article.
-
-*Relationship to other proceedings.* IDR does not replace the disciplinary process under §5855 that we must follow before imposing a fine or other discipline for a rule violation, though the parties may use IDR to try to resolve the underlying dispute. IDR is also distinct from the pre-litigation Alternative Dispute Resolution (ADR) required by §§5925–5965 as a prerequisite to filing certain civil actions, and from the separate ADR summary that §5965 requires in our annual policy statement.
+Internal Dispute Resolution (IDR) for {assn_name
 
 ## Alternative Dispute Resolution (ADR)
 
@@ -1703,7 +1672,7 @@ ADR engages a neutral third party. The two main forms are:
 - **Mediation.** A trained mediator helps the parties negotiate their own resolution. The mediator does not decide; the parties do. Mediated agreements that are reduced to writing become enforceable contracts.
 - **Arbitration.** A trained arbitrator hears evidence and renders a decision. Arbitration may be binding (the decision is final, with very limited appeal) or non-binding (either party may proceed to court if dissatisfied). Read your governing documents and any ADR clause carefully — "arbitration" means very different things in different contracts.
 
-Alternative Dispute Resolution (ADR) for Cypress Point Lakes is governed by California Civil Code §§5925–5965. These sections impose a *pre-litigation ADR requirement* for certain civil actions between the association and a member, and they are distinct from the Internal Dispute Resolution (IDR) procedures of §§5900–5920.
+Alternative Dispute Resolution (ADR) for {assn_name} is governed by California Civil Code §§5925–5965. These sections impose a *pre-litigation ADR requirement* for certain civil actions between the association and a member, and they are distinct from the Internal Dispute Resolution (IDR) procedures of §§5900–5920.
 
 *What "ADR" means (§5925).* The statute defines ADR as mediation, arbitration, conciliation, or another nonjudicial procedure involving a neutral party in the decision-making process. The ADR chosen may be binding or nonbinding, as the parties agree.
 
@@ -1759,7 +1728,7 @@ Whether the Association may hold a meeting entirely online, or only as a hybrid 
 - The state statutes governing common interest developments;
 - The notice provided to members for that specific meeting.
 
-California Civil Code §4920 requires Cypress Point Lakes to give notice of the time and place of a board meeting at least four days before the meeting, except as otherwise provided by statute.
+California Civil Code §4920 requires {assn_name} to give notice of the time and place of a board meeting at least four days before the meeting, except as otherwise provided by statute.
 
 For an emergency meeting under §4923, advance notice is not required.
 
@@ -1769,7 +1738,7 @@ Notice of a board meeting must be given by "general delivery" (also called "gene
 
 Keep in mind that some communications the law instead calls "individual delivery" or "individual notice," and those work differently. Under §4040, when a provision of the Act requires individual delivery, we must honor the delivery method each member has chosen—for example, email or postal mail—as specified under §4041. If a member has not provided a valid delivery method, §4040 directs how we deliver instead.
 
-In practice, this means our secretary or manager should maintain an up-to-date record of each member's preferred delivery method so that both meeting notices and any required individual notices reach members reliably.
+Our Bylaws assign this responsibility directly: the secretary serves notice of meetings of the Board and of the members and keeps current records showing the members of the Association together with their addresses (Bylaws, Duties of Officers—Secretary). In practice, this means our secretary or manager should maintain an up-to-date record of each member's preferred delivery method so that both meeting notices and any required individual notices reach members reliably.
 
 When the governing documents are silent and the statute permits, the Board may adopt a policy describing when virtual or hybrid meetings will be used. That policy then becomes the consistent basis for future meetings.
 
@@ -1903,7 +1872,7 @@ Update the plan and the contact list. File the debrief with the Board records. E
 
 In an emergency, directors making good-faith decisions to protect the Association are generally protected by the business judgment rule and by D&O insurance — *provided* they act within the scope of their authority and in compliance with the governing documents. The plan described above is part of how directors stay within that protection.
 
-California Corporations Code § 7231 sets the standard of conduct for a director of Cypress Point Lakes. Under subdivision (a), a director must perform the duties of a director, including duties as a member of any committee on which the director serves, in good faith, in a manner the director believes to be in the best interests of the corporation, and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances.
+California Corporations Code § 7231 sets the standard of conduct for a director of Cypress Point Lakes Association. Under subdivision (a), a director must perform the duties of a director, including duties as a member of any committee on which the director serves, in good faith, in a manner the director believes to be in the best interests of the corporation, and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances.
 
 A director who performs these duties in that manner is protected. Subdivision (c) provides that a person who performs the duties of a director in accordance with the section *shall have no liability based upon any alleged failure to discharge the person's obligations as a director*.
 
@@ -1911,7 +1880,7 @@ The statute also permits reasonable reliance. Under subdivision (b), a director 
 
 In addition, the California Supreme Court in *Lamden v. La Jolla Shores Clubdominium Homeowners Assn.* (1999) 21 Cal.4th 249 established a rule of judicial deference. Where a duly constituted board exercises discretion within the scope of its authority under the governing documents, in good faith, with reasonable investigation, and in what the board reasonably believes to be the best interests of the association and its members, courts will defer to that decision. This deference applies most clearly to ordinary maintenance and repair decisions; it is narrower for decisions that affect protected member rights.
 
-These protections do *not* shield directors who fail to disclose a material conflict of interest, who act without reasonable inquiry, who act in bad faith, or who knowingly violate the Davis-Stirling Act, the Corporations Code, or Cypress Point Lakes's governing documents. The practical lesson for our board is straightforward: make decisions carefully, document our reasonable inquiry, disclose conflicts, and act in the honest belief that we are serving the best interests of our community.
+Our governing documents supply the scope of authority within which that deference operates. Bylaws Article VII, Section 7.1 enumerates the Board's duties—maintaining the project in accordance with Declaration Section 5.1A, maintaining the insurance required by Declaration Section 11.9, and discharging liens by payment if necessary—and CC&Rs Article V, Sections 5.1 and 5.2 direct the Association to fix, levy, collect and enforce assessments, pay the expenses and obligations of the Association, and enforce the Declaration, in addition to the powers set out in the Articles and Bylaws. Decisions made within these express grants,
 
 ___
 \newpage
@@ -1926,13 +1895,13 @@ For the elections component, larger associations may want to engage a profession
 
 Preparation starts months ahead.
 
-Board and member votes are valid only when the quorum requirements in our CC&Rs and Bylaws are satisfied. If quorum is not present, the meeting may proceed for discussion, but binding action should be deferred until quorum is restored or a properly noticed follow-up meeting is held, as permitted by our governing documents and applicable law.
+Board and member votes are valid only when the quorum requirements in our {docs_abbrev} and Bylaws are satisfied. Our Bylaws address this directly in Article III, Section 3.5 ("Quorum"), which sets the quorum standard for meetings of the members, read together with the notice and meeting provisions of Article III, Sections 3.1 through 3.4. If quorum is not present, the meeting may proceed for discussion, but binding action should be deferred until quorum is restored or a properly noticed follow-up meeting is held, as permitted by our governing documents and applicable law.
 
 Notice is a key part of making any vote count. When our governing documents or applicable law call for "individual notice" or "individual delivery" of an election or meeting document, we should send it using the delivery method each member has chosen. In other words, if a member has told us they prefer email, we use email; if they prefer paper mail, we use that. When a member has not given us a valid delivery method, we fall back to the default method the law allows, so that no one is left uninformed.
 
 Keeping an accurate, current record of each member's preferred delivery method is therefore essential to protecting the integrity of our elections and other member votes. Before any vote that requires individual notice, we should confirm that our delivery list is up to date and that every home in the association has been reached in the manner the law requires. Members set and update their delivery preferences under California Civil Code section 4041, so it is worth reminding members periodically to keep that information current with us.
 
-Because ours is a Condominium, these delivery obligations are governed by California Civil Code section 4040. Under that statute, when a provision of the Davis-Stirling Act requires us to deliver a document by "individual delivery" or "individual notice," we must deliver it using the preferred delivery method the member has specified under section 4041; if the member has not provided a valid delivery method, we deliver it by the default method the statute allows.
+Because ours is a {assn_type}, these delivery obligations are governed by California Civil Code section 4040. Under that statute, when a provision of the Davis-Stirling Act requires us to deliver a document by "individual delivery" or "individual notice," we must deliver it using the preferred delivery method the member has specified under section 4041; if the member has not provided a valid delivery method, we deliver it by the default method the statute allows.
 
 ### At least three months before the meeting
 
@@ -1950,7 +1919,7 @@ Just as important are the protections the statute requires before anyone is disq
 - A nominee generally may not be disqualified for failing to be a member long enough, unless our governing documents already impose such a requirement.
 - The rules may not create nomination procedures that unreasonably interfere with a member's ability to be nominated. In practice, this means we cannot set up hurdles designed to shrink the candidate pool.
 
-For Cypress Point Lakes, the practical takeaways are straightforward. We should:
+For {assn_name}, the practical takeaways are straightforward. We should:
 
 1. Confirm that every qualification and disqualification standard in our election rules actually traces back to what §5105 permits, and remove any that go beyond it.
 2. Apply those standards consistently to every candidate, without exception or favoritism.
@@ -2578,11 +2547,11 @@ To ensure fairness, we follow a documented process for rules creation consistent
 
 California Civil Code §4360 sets the baseline process for changing our operating rules. Before the board adopts, amends, or repeals a covered operating rule, we must give members general notice of the proposed rule change—including the text of the proposed change and the date, time, and place of the board meeting—at least 28 days before that action.
 
-At the meeting, the board considers the proposed change, giving members a reasonable opportunity to comment before the board votes. After the board acts, we must deliver general notice of the decision to members within 15 days.
+At the meeting, the board considers the proposed change, giving members a reasonable opportunity to comment before the board votes. Our Bylaws vest the rulemaking power in the Board (Bylaws Article VII, Section 7.2.B, "Adoption of Rules"), and Board meetings are open to members (Bylaws Section 6.4), which supports the member-comment step §4360 requires. The CC&Rs likewise contemplate that the rules and regulations for the members are "established from time to time" as part of the condominium documents (CC&Rs Section 1.11), so a properly noticed Board action—not a membership vote—is the ordinary vehicle for adopting or amending operating rules. After the board acts, we must deliver general notice of the decision to members within 15 days.
 
 There is a narrow exception for emergencies. Under §4360(d), the board may adopt an operating rule without the advance notice described above if it determines that an immediate rule change is necessary to address an imminent threat to public health or safety, or an imminent risk of substantial economic loss to the association. An emergency rule is temporary: it is effective for no more than 120 days, unless the emergency rule provides for a shorter effective period, and it may not be readopted under the emergency provision.
 
-As a best practice, Cypress Point Lakes should keep a written rule-change record documenting each procedural step—when and how the 28-day notice went out, the member comments received, the board's action and vote, and the post-adoption notice within 15 days. A clean record helps demonstrate that we followed the required process should a rule change ever be questioned.
+As a best practice, {assn_name} should keep a written rule-change record documenting each procedural step—when and how the 28-day notice went out, the member comments received, the board's action and vote, and the post-adoption notice within 15 days. A clean record helps demonstrate that we followed the required process should a rule change ever be questioned. Note that amendments to the CC&Rs or Bylaws themselves follow the separate amendment procedures set out in those documents (see Bylaws Article XII), not the §4360 operating-rule process.
 
 * to ensure transparency and ability of members to review and comment during the process.
 * to ensure rules are reasonable; they should not be unnecessarily restrictive and there should be a good reason for their existence.
@@ -2608,19 +2577,11 @@ Before enforcement can take place, *rules must be published.* A court will requi
 
 We are required to be uniform in administering enforcement. This usually means we cannot treat one member differently from another — even a director. Consistency is a test that may be applied should enforcement be challenged and inconsistency may compromise the association's case. We must not allow ourselves to be in a position wherein a judge rules a certain rule is not enforceable because the administrative authority was *arbitrary or capricious* in its enforcement.
 
-Rules should be enforced uniformly and in good faith. Selective, arbitrary, or capricious enforcement can undermine legal enforceability, increase dispute risk, and expose our association to claims of unfair treatment.
+Rules should be enforced uniformly and in good faith. Selective, arbitrary, or capricious enforcement can undermine legal enforceability, increase dispute risk, and expose our association to claims of unfair treatment. Our own documents frame enforcement as a duty, not merely an option: the Board is charged with enforcement of the condominium documents (Bylaws Article VII, Section 7.1.H, and Section 7.2.D) and with adopting and publishing rules governing use of the property and conduct of members (Bylaws Article VII, Section 7.2.B). Because enforcement is a standing obligation owed to every member alike, it should not vary from home to home or from board to board.
 
 Consistent enforcement also aligns with the standard California law expects of our directors. Under Corporations Code §7231, each director must act in good faith, in a manner the director believes to be in the best interests of the corporation, and with the care an ordinarily prudent person would use under similar circumstances. Courts extend meaningful deference to board decisions made this way. In *Lamden v. La Jolla Shores Clubdominium Homeowners Assn.* (1999) 21 Cal.4th 249, the California Supreme Court held that where a duly constituted board exercises discretion within the scope of its authority, and acts in good faith, upon reasonable investigation, and in the best interests of the community, courts should defer to that judgment. Even-handed, well-documented enforcement is how we earn that deference; erratic or discriminatory enforcement forfeits it.
 
-A few practices help keep our enforcement consistent and defensible:
-
-- Apply the same standards to every member and every home, regardless of personal relationships or board turnover.
-- Follow the notice-and-hearing procedures required before imposing discipline or monetary charges. Civil Code §5855 requires that, before the board meets to consider discipline or a related monetary charge, the member receive written notice at least 10 days beforehand explaining the basis for the proposed action, the date, time, and place of the meeting, an invitation to attend, and the opportunity to be heard, with the board's decision then delivered in writing within 15 days.
-- Meet in executive session when considering member discipline, as permitted under Civil Code §4935, to protect member privacy.
-- Where our governing documents require approval before a member alters a separate interest or the common area, apply architectural standards consistently and follow the fair, reasonable, and good-faith review procedures required by Civil Code §4765.
-- Keep clear records of violations, notices, hearings, and outcomes so our enforcement history shows a pattern of equal treatment.
-
-Uniform enforcement is not about being rigid or unkind. It is about treating neighbors fairly, protecting community property values, and ensuring that when a rule truly needs to be enforced, it will hold up.
+A few practices help keep our enforcement consist
 
 ### Enforcement must be careful and deliberate
 
@@ -2940,7 +2901,7 @@ Gather names of management companies in the area. Request information and client
 
 **Critical:** Insist that the specific person who would be *our* manager attend the interview — not just company principals who won't be managing our account. Space presentations 30 to 45 minutes apart.
 
-As an association with 302 condominium units, we are an attractive account. Smaller associations may pay more per household, but quality management remains a sound investment. *This is not a search for the lowest fee.* A single mistake — or failure to act — by an incompetent manager can cost far more than any fee savings. Select for best *value*.
+As an association with {num_homes} {dwelling_type}s, we are an attractive account. Smaller associations may pay more per household, but quality management remains a sound investment. *This is not a search for the lowest fee.* A single mistake — or failure to act — by an incompetent manager can cost far more than any fee savings. Select for best *value*.
 
 ## Be good to our manager
 

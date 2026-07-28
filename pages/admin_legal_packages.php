@@ -1110,6 +1110,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 </a>
             </li>
             <li class="nav-item">
+                <a class="nav-link" data-toggle="tab" href="#tab-manifest-guidance" role="tab"
+                    title="Edit global defaults and category defaults for Context Entry guidance, and open topic-level guidance overrides when needed.">
+                    <i class="fa fa-list-alt"></i> Edit Guidance Defaults
+                </a>
+            </li>
+            <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#tab-cache" role="tab"
                     title="Inspect cached legal-maintenance artifacts and clear them when you need a clean rerun without changing content files.">
                     <i class="fa fa-database"></i> Cache
@@ -1356,7 +1362,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <div id="ecSynthesisScopeSummary" class="text-muted mt-2" style="font-size:0.85em">Scope: All (0 Topic/Subtopics)</div>
                     <div id="ecLangStatus" style="font-size:0.85em;margin-top:6px"></div>
                     <div id="ecLangLoadNote" class="text-muted" style="font-size:0.82em;margin-top:2px"></div>
-                    <div id="ecLangCheckPanelHostWrap" style="margin-top:8px"></div>
+                    <div id="ecLangCheckPanelHostWrap" style="margin-top:8px; margin-left:14px;"></div>
                 </div>
 
                 <div class="text-muted lp-legend mb-2">
@@ -1439,6 +1445,226 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     </div>
                 </div>
                 <div id="sourcesWrap" class="lp-loading">Loading…</div>
+            </div>
+
+            <!-- ====== MANIFEST GUIDANCE TAB ====== -->
+            <div class="tab-pane fade" id="tab-manifest-guidance" role="tabpanel">
+                <p class="text-muted mb-3">
+                    Manage Context Entry guidance defaults and category defaults, and open topic-level override editing
+                    for any Topic/Subtopic.
+                </p>
+                <div id="mgStatus" class="alert alert-light py-2 px-3" style="display:none;font-size:0.9em"></div>
+
+                <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between mb-2" style="gap:10px">
+                        <strong><i class="fa fa-sliders-h"></i> Guidance Defaults Editor</strong>
+                        <div class="d-flex" style="gap:6px">
+                            <button class="btn btn-sm btn-primary" id="btnMgSaveGlobalDefaults" title="Save global guidance defaults (system-level).">
+                                <i class="fa fa-save"></i> Save Global Defaults
+                            </button>
+                            <button class="btn btn-sm btn-primary" id="btnMgSaveCategoryDefaults" title="Save defaults for selected category (system-level).">
+                                <i class="fa fa-save"></i> Save Category Defaults
+                            </button>
+                        </div>
+                    </div>
+                    <small class="text-muted d-block mb-3">Left column is Global Defaults. Right column is Category Defaults. Matching fields are aligned row-by-row for easier comparison and editing.</small>
+
+                    <div class="row" style="font-size:0.82em;color:#6c757d;margin-bottom:4px">
+                        <div class="col-md-6"><strong>Global Defaults</strong></div>
+                        <div class="col-md-6"><strong>Category Defaults</strong></div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6 mb-2">
+                            <label class="mb-1"><strong>Scope</strong></label>
+                            <input type="text" class="form-control form-control-sm" value="All categories" readonly>
+                        </div>
+                        <div class="form-group col-md-6 mb-2">
+                            <label class="mb-1"><strong>Category</strong></label>
+                            <select id="mgCategorySelect" class="form-control form-control-sm"></select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6 mb-2">
+                            <label class="mb-1"><strong>Entry Purpose</strong></label>
+                            <textarea id="mgGlobalPurpose" class="form-control form-control-sm" rows="2"></textarea>
+                        </div>
+                        <div class="form-group col-md-6 mb-2">
+                            <label class="mb-1"><strong>Entry Purpose</strong></label>
+                            <textarea id="mgCategoryPurpose" class="form-control form-control-sm" rows="2"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-3 mb-2">
+                            <label class="mb-1"><strong>Placement Mode</strong></label>
+                            <select id="mgGlobalPlacement" class="form-control form-control-sm">
+                                <option value="">(unset)</option>
+                                <option value="inline">inline</option>
+                                <option value="standalone">standalone</option>
+                                <option value="flexible">flexible</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-3 mb-2">
+                            <label class="mb-1"><strong>Structure Hint</strong></label>
+                            <select id="mgGlobalStructure" class="form-control form-control-sm">
+                                <option value="">(unset)</option>
+                                <option value="single_sentence">single_sentence</option>
+                                <option value="single_paragraph">single_paragraph</option>
+                                <option value="multi_paragraph">multi_paragraph</option>
+                                <option value="list">list</option>
+                                <option value="mixed">mixed</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-3 mb-2">
+                            <label class="mb-1"><strong>Placement Mode</strong></label>
+                            <select id="mgCategoryPlacement" class="form-control form-control-sm">
+                                <option value="">(unset)</option>
+                                <option value="inline">inline</option>
+                                <option value="standalone">standalone</option>
+                                <option value="flexible">flexible</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-3 mb-2">
+                            <label class="mb-1"><strong>Structure Hint</strong></label>
+                            <select id="mgCategoryStructure" class="form-control form-control-sm">
+                                <option value="">(unset)</option>
+                                <option value="single_sentence">single_sentence</option>
+                                <option value="single_paragraph">single_paragraph</option>
+                                <option value="multi_paragraph">multi_paragraph</option>
+                                <option value="list">list</option>
+                                <option value="mixed">mixed</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-3 mb-2">
+                            <label class="mb-1"><strong>Length Min</strong></label>
+                            <input id="mgGlobalMinWords" type="number" min="0" class="form-control form-control-sm">
+                        </div>
+                        <div class="form-group col-md-3 mb-2">
+                            <label class="mb-1"><strong>Length Max</strong></label>
+                            <input id="mgGlobalMaxWords" type="number" min="0" class="form-control form-control-sm">
+                        </div>
+                        <div class="form-group col-md-3 mb-2">
+                            <label class="mb-1"><strong>Length Min</strong></label>
+                            <input id="mgCategoryMinWords" type="number" min="0" class="form-control form-control-sm">
+                        </div>
+                        <div class="form-group col-md-3 mb-2">
+                            <label class="mb-1"><strong>Length Max</strong></label>
+                            <input id="mgCategoryMaxWords" type="number" min="0" class="form-control form-control-sm">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6 mb-2">
+                            <label class="mb-1"><strong>Must Include</strong> <small class="text-muted">(one per line)</small></label>
+                            <textarea id="mgGlobalMustInclude" class="form-control form-control-sm" rows="3"></textarea>
+                        </div>
+                        <div class="form-group col-md-6 mb-2">
+                            <label class="mb-1"><strong>Must Include</strong> <small class="text-muted">(one per line)</small></label>
+                            <textarea id="mgCategoryMustInclude" class="form-control form-control-sm" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6 mb-2">
+                            <label class="mb-1"><strong>Must Avoid</strong> <small class="text-muted">(one per line)</small></label>
+                            <textarea id="mgGlobalMustAvoid" class="form-control form-control-sm" rows="3"></textarea>
+                        </div>
+                        <div class="form-group col-md-6 mb-2">
+                            <label class="mb-1"><strong>Must Avoid</strong> <small class="text-muted">(one per line)</small></label>
+                            <textarea id="mgCategoryMustAvoid" class="form-control form-control-sm" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row mb-0">
+                        <div class="form-group col-md-6 mb-0">
+                            <label class="mb-1"><strong>Variable Focus</strong> <small class="text-muted">(one per line)</small></label>
+                            <textarea id="mgGlobalVariableFocus" class="form-control form-control-sm" rows="3"></textarea>
+                        </div>
+                        <div class="form-group col-md-6 mb-0">
+                            <label class="mb-1"><strong>Variable Focus</strong> <small class="text-muted">(one per line)</small></label>
+                            <textarea id="mgCategoryVariableFocus" class="form-control form-control-sm" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border rounded p-2 mb-3" style="background:#fff">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between mb-2" style="gap:10px">
+                        <strong><i class="fa fa-search"></i> Preview Effective Guidance</strong>
+                        <div class="d-flex align-items-center" style="gap:8px">
+                            <small class="text-muted">Computed as Global Defaults + Category Defaults + Topic Override.</small>
+                            <button class="btn btn-sm btn-outline-secondary" id="btnMgCopyPreviewToCategory" title="Copy currently previewed effective guidance values into Category Defaults fields.">
+                                <i class="fa fa-arrow-up"></i> Copy Preview -> Category Defaults
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-row mb-2">
+                        <div class="form-group col-md-6 mb-2">
+                            <label for="mgPreviewTopicKey" class="mb-1"><strong>Topic/Subtopic</strong></label>
+                            <select id="mgPreviewTopicKey" class="form-control form-control-sm"></select>
+                        </div>
+                        <div class="form-group col-md-6 mb-2">
+                            <label class="mb-1"><strong>Preview Source Summary</strong></label>
+                            <input id="mgPreviewSourceSummary" type="text" class="form-control form-control-sm" readonly>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-md-6 mb-2">
+                            <label class="mb-1"><strong>Entry Purpose</strong></label>
+                            <textarea id="mgPreviewPurpose" class="form-control form-control-sm" rows="2" readonly></textarea>
+                        </div>
+                        <div class="form-group col-md-3 mb-2">
+                            <label class="mb-1"><strong>Placement Mode</strong></label>
+                            <input id="mgPreviewPlacement" type="text" class="form-control form-control-sm" readonly>
+                        </div>
+                        <div class="form-group col-md-3 mb-2">
+                            <label class="mb-1"><strong>Structure Hint</strong></label>
+                            <input id="mgPreviewStructure" type="text" class="form-control form-control-sm" readonly>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group col-md-3 mb-2">
+                            <label class="mb-1"><strong>Length Min</strong></label>
+                            <input id="mgPreviewMinWords" type="text" class="form-control form-control-sm" readonly>
+                        </div>
+                        <div class="form-group col-md-3 mb-2">
+                            <label class="mb-1"><strong>Length Max</strong></label>
+                            <input id="mgPreviewMaxWords" type="text" class="form-control form-control-sm" readonly>
+                        </div>
+                        <div class="form-group col-md-6 mb-2">
+                            <label class="mb-1"><strong>Variable Focus</strong> <small class="text-muted">(one per line)</small></label>
+                            <textarea id="mgPreviewVariableFocus" class="form-control form-control-sm" rows="2" readonly></textarea>
+                        </div>
+                    </div>
+                    <div class="form-row mb-0">
+                        <div class="form-group col-md-6 mb-0">
+                            <label class="mb-1"><strong>Must Include</strong> <small class="text-muted">(one per line)</small></label>
+                            <textarea id="mgPreviewMustInclude" class="form-control form-control-sm" rows="3" readonly></textarea>
+                        </div>
+                        <div class="form-group col-md-6 mb-0">
+                            <label class="mb-1"><strong>Must Avoid</strong> <small class="text-muted">(one per line)</small></label>
+                            <textarea id="mgPreviewMustAvoid" class="form-control form-control-sm" rows="3" readonly></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-end mb-3" style="gap:12px">
+                    <div style="min-width:220px;max-width:360px;flex:1">
+                        <label for="mgTopicFilter" class="mb-1"><strong>Filter topic keys:</strong></label>
+                        <input id="mgTopicFilter" class="form-control form-control-sm" placeholder="e.g. assessments, fiduciary, disclosure">
+                    </div>
+                    <div>
+                        <button class="btn btn-sm btn-outline-secondary" id="btnMgRefresh" title="Reload manifest categories and Topic/Subtopic entries.">
+                            <i class="fa fa-sync"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                <div id="mgSummary" class="text-muted mb-2" style="font-size:0.9em"></div>
+                <div id="mgWrap" class="lp-loading">Loading…</div>
             </div>
 
             <!-- ====== CACHE TAB ====== -->
@@ -8862,6 +9088,367 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
+        // =====================================================================
+        // MANIFEST GUIDANCE TAB
+        // =====================================================================
+        let _mgState = {
+            loaded: false,
+            rows: [],
+            catalogDefaults: {},
+            categoryDefaults: {},
+            topicOverrides: {},
+            manifestCategories: [],
+        };
+
+        const _mgFieldIds = Object.freeze({
+            global: Object.freeze({
+                purpose: 'mgGlobalPurpose',
+                placement: 'mgGlobalPlacement',
+                minWords: 'mgGlobalMinWords',
+                maxWords: 'mgGlobalMaxWords',
+                structure: 'mgGlobalStructure',
+                mustInclude: 'mgGlobalMustInclude',
+                mustAvoid: 'mgGlobalMustAvoid',
+                variableFocus: 'mgGlobalVariableFocus',
+            }),
+            category: Object.freeze({
+                purpose: 'mgCategoryPurpose',
+                placement: 'mgCategoryPlacement',
+                minWords: 'mgCategoryMinWords',
+                maxWords: 'mgCategoryMaxWords',
+                structure: 'mgCategoryStructure',
+                mustInclude: 'mgCategoryMustInclude',
+                mustAvoid: 'mgCategoryMustAvoid',
+                variableFocus: 'mgCategoryVariableFocus',
+            }),
+            preview: Object.freeze({
+                purpose: 'mgPreviewPurpose',
+                placement: 'mgPreviewPlacement',
+                minWords: 'mgPreviewMinWords',
+                maxWords: 'mgPreviewMaxWords',
+                structure: 'mgPreviewStructure',
+                mustInclude: 'mgPreviewMustInclude',
+                mustAvoid: 'mgPreviewMustAvoid',
+                variableFocus: 'mgPreviewVariableFocus',
+            }),
+        });
+
+        function _mgGuidanceClone(value) {
+            return JSON.parse(JSON.stringify(value || {}));
+        }
+
+        function _mgMergeGuidance(base, overlay) {
+            const out = _mgGuidanceClone(base || {});
+            const src = overlay || {};
+            Object.keys(src).forEach(k => {
+                out[k] = src[k];
+            });
+            return out;
+        }
+
+        function _mgSetStatus(message, kind = 'info') {
+            const el = document.getElementById('mgStatus');
+            if (!el) return;
+            const text = String(message || '').trim();
+            if (!text) {
+                el.style.display = 'none';
+                el.textContent = '';
+                el.className = 'alert alert-light py-2 px-3';
+                return;
+            }
+            el.style.display = '';
+            el.textContent = text;
+            el.className = 'alert py-2 px-3 ' + (kind === 'success' ? 'alert-success' : (kind === 'error' ? 'alert-danger' : 'alert-info'));
+        }
+
+        function _mgCategoryList() {
+            const fromManifest = Array.isArray(_mgState.manifestCategories) ? _mgState.manifestCategories : [];
+            const fromCatalog = Object.keys(_mgState.categoryDefaults || {});
+            return Array.from(new Set([].concat(fromManifest, fromCatalog).filter(Boolean))).sort((a, b) => a.localeCompare(b));
+        }
+
+        function _mgPopulateCategorySelect(selected = '') {
+            const sel = document.getElementById('mgCategorySelect');
+            if (!sel) return;
+
+            const categories = _mgCategoryList();
+            let html = '<option value="">Select category…</option>';
+            categories.forEach(cat => {
+                const isSelected = String(cat) === String(selected);
+                html += '<option value="' + escapeHtml(cat) + '"' + (isSelected ? ' selected' : '') + '>' + escapeHtml(cat) + '</option>';
+            });
+            sel.innerHTML = html;
+
+            if (!selected && categories.length) {
+                sel.value = categories[0];
+            }
+        }
+
+        function _mgLoadFormsFromState() {
+            _setTopicGuidanceParamsInForm(_mgState.catalogDefaults || {}, _mgFieldIds.global);
+
+            const sel = document.getElementById('mgCategorySelect');
+            const selectedCategory = String(sel?.value || '');
+            const categoryParams = (_mgState.categoryDefaults && _mgState.categoryDefaults[selectedCategory]) ? _mgState.categoryDefaults[selectedCategory] : {};
+            _setTopicGuidanceParamsInForm(categoryParams, _mgFieldIds.category);
+            _mgRenderEffectivePreview();
+        }
+
+        async function _mgSaveGlobalDefaults() {
+            const payload = _getTopicGuidanceParamsFromForm(_mgFieldIds.global);
+            try {
+                const res = await call('saveContextEntryCatalogDefaults', {
+                    defaults: payload
+                });
+                _mgState.catalogDefaults = (res && typeof res.defaults === 'object' && res.defaults) ? res.defaults : {};
+                _setTopicGuidanceParamsInForm(_mgState.catalogDefaults, _mgFieldIds.global);
+                _mgRenderEffectivePreview();
+                _mgSetStatus('Global defaults saved.', 'success');
+            } catch (e) {
+                _mgSetStatus(_friendlyActionError('save_guidance_defaults', e.message), 'error');
+            }
+        }
+
+        function _mgLoadSelectedCategoryDefaults() {
+            const sel = document.getElementById('mgCategorySelect');
+            const categoryKey = String(sel?.value || '');
+            const params = (_mgState.categoryDefaults && _mgState.categoryDefaults[categoryKey]) ? _mgState.categoryDefaults[categoryKey] : {};
+            _setTopicGuidanceParamsInForm(params, _mgFieldIds.category);
+            _mgRenderEffectivePreview();
+        }
+
+        async function _mgSaveCategoryDefaults() {
+            const sel = document.getElementById('mgCategorySelect');
+            const categoryKey = String(sel?.value || '').trim();
+            if (!categoryKey) {
+                _mgSetStatus('Select a category before saving category defaults.', 'error');
+                return;
+            }
+
+            const payload = _getTopicGuidanceParamsFromForm(_mgFieldIds.category);
+            try {
+                const res = await call('saveContextEntryCatalogCategoryDefaults', {
+                    category_key: categoryKey,
+                    defaults: payload,
+                });
+                if (!_mgState.categoryDefaults || typeof _mgState.categoryDefaults !== 'object') {
+                    _mgState.categoryDefaults = {};
+                }
+                _mgState.categoryDefaults[categoryKey] = (res && typeof res.defaults === 'object' && res.defaults) ? res.defaults : {};
+                _mgLoadSelectedCategoryDefaults();
+                _mgSetStatus('Category defaults saved for ' + categoryKey + '.', 'success');
+            } catch (e) {
+                _mgSetStatus(_friendlyActionError('save_category_guidance_defaults', e.message), 'error');
+            }
+        }
+
+        function _mgTopicKeysList() {
+            return _mgState.rows.map(r => String(r.topic_key || '')).filter(Boolean).sort((a, b) => a.localeCompare(b));
+        }
+
+        function _mgPopulatePreviewTopicSelect(selected = '') {
+            const sel = document.getElementById('mgPreviewTopicKey');
+            if (!sel) return;
+
+            const keys = _mgTopicKeysList();
+            let html = '<option value="">Select topic/subtopic…</option>';
+            keys.forEach(key => {
+                const isSelected = String(key) === String(selected);
+                html += '<option value="' + escapeHtml(key) + '"' + (isSelected ? ' selected' : '') + '>' + escapeHtml(key) + '</option>';
+            });
+            sel.innerHTML = html;
+            if (!selected && keys.length) {
+                sel.value = keys[0];
+            }
+        }
+
+        function _mgTopicCategory(topicKey) {
+            const key = String(topicKey || '');
+            return key.includes('/') ? key.split('/')[0] : '';
+        }
+
+        function _mgRenderEffectivePreview() {
+            const sel = document.getElementById('mgPreviewTopicKey');
+            const summaryEl = document.getElementById('mgPreviewSourceSummary');
+            if (!sel || !summaryEl) return;
+
+            const topicKey = String(sel.value || '');
+            if (!topicKey) {
+                _setTopicGuidanceParamsInForm({}, _mgFieldIds.preview);
+                summaryEl.value = 'Select a topic/subtopic to preview effective guidance.';
+                return;
+            }
+
+            const category = _mgTopicCategory(topicKey);
+            const globalDefaults = _mgState.catalogDefaults || {};
+            const categoryDefaults = (_mgState.categoryDefaults && _mgState.categoryDefaults[category]) ? _mgState.categoryDefaults[category] : {};
+            const topicOverride = (_mgState.topicOverrides && _mgState.topicOverrides[topicKey]) ? _mgState.topicOverrides[topicKey] : {};
+
+            const merged = _mgMergeGuidance(_mgMergeGuidance(globalDefaults, categoryDefaults), topicOverride);
+            _setTopicGuidanceParamsInForm(merged, _mgFieldIds.preview);
+
+            const src = [
+                'Global Defaults',
+                categoryDefaults && Object.keys(categoryDefaults).length ? ('Category Defaults (' + category + ')') : 'Category Defaults (none)',
+                topicOverride && Object.keys(topicOverride).length ? ('Topic Override (' + topicKey + ')') : 'Topic Override (none)',
+            ];
+            summaryEl.value = src.join(' + ');
+        }
+
+        function _mgCopyPreviewToCategoryDefaults() {
+            const topicSel = document.getElementById('mgPreviewTopicKey');
+            const categorySel = document.getElementById('mgCategorySelect');
+            const topicKey = String(topicSel?.value || '').trim();
+            const categoryKey = String(categorySel?.value || '').trim();
+
+            if (!topicKey) {
+                _mgSetStatus('Select a preview Topic/Subtopic first, then copy.', 'error');
+                return;
+            }
+            if (!categoryKey) {
+                _mgSetStatus('Select a category first, then copy preview values.', 'error');
+                return;
+            }
+
+            const topicCategory = _mgTopicCategory(topicKey);
+            if (topicCategory !== categoryKey) {
+                if (!confirm('The preview topic belongs to category "' + topicCategory + '", but the selected category is "' + categoryKey + '".\n\nCopy anyway?')) {
+                    return;
+                }
+            }
+
+            const effective = _getTopicGuidanceParamsFromForm(_mgFieldIds.preview);
+            _setTopicGuidanceParamsInForm(effective, _mgFieldIds.category);
+            _mgSetStatus('Copied preview values into Category Defaults editor. Review and click Save Category Defaults to persist.', 'info');
+        }
+
+        function _mgBuildRowsFromManifest(manifest) {
+            const categories = (manifest && typeof manifest === 'object' && manifest.topic_categories && typeof manifest.topic_categories === 'object') ?
+                manifest.topic_categories : {};
+
+            const rows = [];
+            Object.keys(categories).forEach(categoryKey => {
+                const category = categories[categoryKey] || {};
+                const categoryDescription = String(category.description || '');
+                const topicKeys = (category.topic_keys && typeof category.topic_keys === 'object') ? category.topic_keys : {};
+                Object.keys(topicKeys).forEach(subKey => {
+                    const topicDescription = String(topicKeys[subKey] || '');
+                    rows.push({
+                        category_key: String(categoryKey || ''),
+                        sub_key: String(subKey || ''),
+                        topic_key: String(categoryKey || '') + '/' + String(subKey || ''),
+                        topic_description: topicDescription,
+                        category_description: categoryDescription,
+                    });
+                });
+            });
+
+            rows.sort((a, b) => String(a.topic_key).localeCompare(String(b.topic_key)));
+            return rows;
+        }
+
+        function _mgFilteredRows() {
+            const q = String(document.getElementById('mgTopicFilter')?.value || '').trim().toLowerCase();
+            if (!q) return _mgState.rows.slice();
+            return _mgState.rows.filter(row => {
+                return String(row.topic_key || '').toLowerCase().includes(q) ||
+                    String(row.topic_description || '').toLowerCase().includes(q) ||
+                    String(row.category_description || '').toLowerCase().includes(q);
+            });
+        }
+
+        function _mgOpenTopicEditor(topicKey) {
+            const parts = String(topicKey || '').split('/');
+            const subKey = parts.length > 1 ? String(parts[1] || '') : '';
+            _openContextEntryParamsForTopic(String(topicKey || ''), subKey);
+        }
+
+        function _mgRender() {
+            const wrap = document.getElementById('mgWrap');
+            const summary = document.getElementById('mgSummary');
+            if (!wrap || !summary) return;
+
+            const rows = _mgFilteredRows();
+            summary.textContent = rows.length + ' Topic/Subtopic row(s) shown' + (rows.length !== _mgState.rows.length ? (' (filtered from ' + _mgState.rows.length + ')') : '');
+
+            if (!rows.length) {
+                wrap.innerHTML = '<div class="text-muted">No Topic/Subtopic rows match the current filter.</div>';
+                return;
+            }
+
+            let h = '';
+            h += '<div class="table-responsive">';
+            h += '<table class="table table-sm table-bordered mb-0" style="font-size:0.9em">';
+            h += '<thead class="thead-light"><tr>';
+            h += '<th style="width:24%">Topic/Subtopic key</th>';
+            h += '<th style="width:28%">Topic description (manifest)</th>';
+            h += '<th style="width:28%">Topic description (category)</th>';
+            h += '<th style="width:20%">Actions</th>';
+            h += '</tr></thead><tbody>';
+
+            rows.forEach(row => {
+                const topicKey = String(row.topic_key || '');
+                const safeTopic = topicKey.replace(/"/g, '&quot;');
+                h += '<tr>';
+                h += '<td><code>' + escapeHtml(topicKey) + '</code></td>';
+                h += '<td>' + escapeHtml(String(row.topic_description || '')) + '</td>';
+                h += '<td>' + escapeHtml(String(row.category_description || '')) + '</td>';
+                h += '<td>' +
+                    '<button class="btn btn-sm btn-outline-primary mg-open-btn" data-topic-key="' + safeTopic + '" ' +
+                    'title="Edit Topic/Subtopic description and Context Entry guidance fields (must_include, must_avoid, etc.).">' +
+                    '<i class="fa fa-sliders-h"></i> Edit Descriptions & Guidance</button>' +
+                    '</td>';
+                h += '</tr>';
+            });
+
+            h += '</tbody></table></div>';
+            wrap.innerHTML = h;
+
+            wrap.querySelectorAll('.mg-open-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const topicKey = String(this.getAttribute('data-topic-key') || '').trim();
+                    if (!topicKey) return;
+                    _mgOpenTopicEditor(topicKey);
+                });
+            });
+        }
+
+        async function loadManifestGuidanceTab(force = false) {
+            const wrap = document.getElementById('mgWrap');
+            if (!wrap) return;
+            if (_mgState.loaded && !force) {
+                _mgRender();
+                return;
+            }
+
+            wrap.className = 'lp-loading';
+            wrap.textContent = 'Loading…';
+            _mgSetStatus('');
+
+            try {
+                const [manifestRes, guidanceRes] = await Promise.all([
+                    call('getManifest', {}),
+                    call('getContextEntryCatalogGuidance', {}),
+                ]);
+
+                _mgState.rows = _mgBuildRowsFromManifest((manifestRes && manifestRes.manifest) || {});
+                _mgState.catalogDefaults = (guidanceRes && typeof guidanceRes.defaults === 'object' && guidanceRes.defaults) ? guidanceRes.defaults : {};
+                _mgState.categoryDefaults = (guidanceRes && typeof guidanceRes.category_defaults === 'object' && guidanceRes.category_defaults) ? guidanceRes.category_defaults : {};
+                _mgState.topicOverrides = (guidanceRes && typeof guidanceRes.topic_overrides === 'object' && guidanceRes.topic_overrides) ? guidanceRes.topic_overrides : {};
+                _mgState.manifestCategories = Array.isArray(guidanceRes?.manifest_categories) ? guidanceRes.manifest_categories : [];
+
+                _mgPopulateCategorySelect(document.getElementById('mgCategorySelect')?.value || '');
+                _mgPopulatePreviewTopicSelect(document.getElementById('mgPreviewTopicKey')?.value || '');
+                _mgLoadFormsFromState();
+                _mgState.loaded = true;
+                wrap.className = '';
+                _mgRender();
+            } catch (e) {
+                wrap.className = '';
+                wrap.innerHTML = '<div class="alert alert-danger mb-0">' + escapeHtml(_friendlyActionError('load_manifest', e.message)) + '</div>';
+            }
+        }
+
         async function _topicMutationPreviewRequest(payloadArg = null, silent = false) {
             const action = _topicMutationActionName('preview');
             const payload = payloadArg || _topicMutationPayload();
@@ -9242,6 +9829,43 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         });
 
+        const mgFilterEl = document.getElementById('mgTopicFilter');
+        if (mgFilterEl) {
+            mgFilterEl.addEventListener('input', function() {
+                if (_mgState.loaded) _mgRender();
+            });
+        }
+        const mgRefreshEl = document.getElementById('btnMgRefresh');
+        if (mgRefreshEl) {
+            mgRefreshEl.addEventListener('click', function() {
+                loadManifestGuidanceTab(true);
+            });
+        }
+        const mgCategorySelectEl = document.getElementById('mgCategorySelect');
+        if (mgCategorySelectEl) {
+            mgCategorySelectEl.addEventListener('change', function() {
+                _mgLoadSelectedCategoryDefaults();
+            });
+        }
+        const mgPreviewTopicKeyEl = document.getElementById('mgPreviewTopicKey');
+        if (mgPreviewTopicKeyEl) {
+            mgPreviewTopicKeyEl.addEventListener('change', function() {
+                _mgRenderEffectivePreview();
+            });
+        }
+        const mgCopyPreviewToCategoryEl = document.getElementById('btnMgCopyPreviewToCategory');
+        if (mgCopyPreviewToCategoryEl) {
+            mgCopyPreviewToCategoryEl.addEventListener('click', _mgCopyPreviewToCategoryDefaults);
+        }
+        const mgSaveGlobalDefaultsEl = document.getElementById('btnMgSaveGlobalDefaults');
+        if (mgSaveGlobalDefaultsEl) {
+            mgSaveGlobalDefaultsEl.addEventListener('click', _mgSaveGlobalDefaults);
+        }
+        const mgSaveCategoryDefaultsEl = document.getElementById('btnMgSaveCategoryDefaults');
+        if (mgSaveCategoryDefaultsEl) {
+            mgSaveCategoryDefaultsEl.addEventListener('click', _mgSaveCategoryDefaults);
+        }
+
         // -- TAB CHANGE WIRING -----------------------------------------------------
         $('#lpTabs a[data-toggle="tab"][title]').tooltip({
             container: 'body',
@@ -9261,6 +9885,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const target = e.target.getAttribute('href');
             if (target === '#tab-coverage') loadCoverage();
             else if (target === '#tab-edit-content') ecInitTab();
+            else if (target === '#tab-manifest-guidance') loadManifestGuidanceTab(false);
             else if (target === '#tab-cache') {
                 if (!cacheLoaded) loadCacheStats();
                 if (!occurrenceCacheLoaded) loadOccurrenceCacheList();

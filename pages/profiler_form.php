@@ -4364,6 +4364,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             processForm.append('action', 'processGoverningDocument');
                             processForm.append('assn_ID', assn_ID);
                             processForm.append('pathFile', relativePath);
+                            // Pass AIEnhance checkbox state so backend can gate the health check.
+                            const aiEnhance = (typeof window.isCreateAiEnhanceEnabled === 'function') ?
+                                window.isCreateAiEnhanceEnabled() :
+                                false;
+                            processForm.append('ai_enhance_enabled', aiEnhance ? '1' : '0');
 
                             const processResponse = await fetch(fileUtilsUrl, {
                                 method: 'POST',

@@ -1,0 +1,1 @@
+California Civil Code §5310 requires the board of {assn_name}

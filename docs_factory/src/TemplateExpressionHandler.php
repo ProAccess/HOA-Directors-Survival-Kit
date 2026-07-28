@@ -6,6 +6,7 @@ use Symfony\Component\ExpressionLanguage\ExpressionLanguage;
 use Symfony\Component\ExpressionLanguage\SyntaxError;
 use HOAKit\ErrorMessages;
 use HOAKit\GoverningInsertOverlayService;
+use HOAKit\GovdocModifiedService;
 
 /**
  * Template Expression Handler using Symfony ExpressionLanguage
@@ -47,6 +48,7 @@ class TemplateExpressionHandler
     private ?GoverningInsertOverlayService $governingOverlayService = null;
     private int $insertInvocationCounter = 0;
     private array $insertTraceBuffer = [];
+    private ?GovdocModifiedService $govdocModifiedService = null;
 
     public function __construct()
     {
@@ -617,6 +619,21 @@ class TemplateExpressionHandler
             function ($arguments, $topicKey) {
                 $this->insertInvocationCounter++;
 
+                // Tier 0: User's governing-document-customized entry (highest priority)
+                if ($this->govdocModifiedService !== null) {
+                    $modified = $this->govdocModifiedService->getTopicContent((string)$topicKey);
+                    if ($modified !== null) {
+                        $this->appendInsertTrace([
+                            'insert_occurrence' => $this->insertInvocationCounter,
+                            'topic_key'         => (string)$topicKey,
+                            'status'            => 'resolved_govdoc_modified',
+                            'source'            => 'Govdoc_Modified',
+                            'final_length'      => strlen($modified),
+                        ]);
+                        return $modified;
+                    }
+                }
+
                 if ($this->legalResolver === null) {
                     $this->appendInsertTrace([
                         'insert_occurrence' => $this->insertInvocationCounter,
@@ -710,6 +727,11 @@ class TemplateExpressionHandler
     public function setLegalPackageResolver(LegalPackageResolver $resolver): void
     {
         $this->legalResolver = $resolver;
+    }
+
+    public function setGovdocModifiedService(GovdocModifiedService $service): void
+    {
+        $this->govdocModifiedService = $service;
     }
 
     /**

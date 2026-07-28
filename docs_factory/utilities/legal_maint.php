@@ -20,6 +20,9 @@
  *   clearCache        – delete AI cache entries
  *   syncManifest      – compare manifest.json to disk; return delta
  *   getManifest       – return full manifest.json
+ *   getContextEntryCatalogGuidance – return defaults/category-default guidance catalog (editable fields only)
+ *   saveContextEntryCatalogDefaults – save global guidance defaults (editable fields only)
+ *   saveContextEntryCatalogCategoryDefaults – save one category guidance defaults entry
  *   getDependencyIndex – bidirectional mapping: document->resources and resource->documents
  *   getTemplateReferencePreview – read-only contextual preview lines for a template file/line
  *   createJurisdiction      – create a new jurisdiction (optionally seeded from another)
@@ -36,7 +39,7 @@
  *
  *   --- AI verification (Phase 0 foundations) ---
  *   getAIPhase0Status       – non-secret runtime AI config status
- *   testAIPhase0Connection  – run a minimal Anthropic connectivity check
+ *   testAIPhase0Connection  – run a minimal AI provider connectivity check
  *
  *   --- AI verification (Phase 1 skeleton) ---
  *   runSourceValidityCheck  – create a placeholder check run + records for one category
@@ -2671,6 +2674,60 @@ function sparseUserEditableContextEntryParams(array $params): array
     return $out;
 }
 
+function validateAndNormalizeCatalogGuidanceParams(array $params, ?string &$error = null): array
+{
+    $error = null;
+    $editable = sparseUserEditableContextEntryParams($params);
+
+    if (isset($editable['placement_mode'])) {
+        $allowedPlacement = ['inline', 'standalone', 'flexible'];
+        if (!in_array((string)$editable['placement_mode'], $allowedPlacement, true)) {
+            $error = 'placement_mode must be one of: inline, standalone, flexible.';
+            return [];
+        }
+    }
+
+    if (isset($editable['structure_hint'])) {
+        $allowedStructure = ['single_sentence', 'single_paragraph', 'multi_paragraph', 'list', 'mixed'];
+        if (!in_array((string)$editable['structure_hint'], $allowedStructure, true)) {
+            $error = 'structure_hint must be one of: single_sentence, single_paragraph, multi_paragraph, list, mixed.';
+            return [];
+        }
+    }
+
+    $minWords = isset($editable['target_length_words_min']) ? (int)$editable['target_length_words_min'] : 0;
+    $maxWords = isset($editable['target_length_words_max']) ? (int)$editable['target_length_words_max'] : 0;
+    if ($minWords > 0 && $maxWords > 0 && $minWords > $maxWords) {
+        $error = 'target_length_words_min cannot exceed target_length_words_max.';
+        return [];
+    }
+
+    foreach (['entry_purpose', 'structure_hint'] as $textKey) {
+        if (!isset($editable[$textKey])) continue;
+        if (strlen((string)$editable[$textKey]) > 2000) {
+            $error = $textKey . ' is too long (max 2000 characters).';
+            return [];
+        }
+    }
+
+    foreach (['must_include', 'must_avoid', 'variable_focus'] as $listKey) {
+        if (!isset($editable[$listKey])) continue;
+        $items = is_array($editable[$listKey]) ? $editable[$listKey] : [];
+        if (count($items) > 100) {
+            $error = $listKey . ' has too many entries (max 100).';
+            return [];
+        }
+        foreach ($items as $item) {
+            if (strlen((string)$item) > 500) {
+                $error = $listKey . ' contains an entry longer than 500 characters.';
+                return [];
+            }
+        }
+    }
+
+    return $editable;
+}
+
 function normalizeContextEntryParametersForStorage(array $params): array
 {
     return [
@@ -2739,6 +2796,16 @@ function saveContextEntryCatalogTopicOverride(string $topicKey, array $editableP
     return @file_put_contents($catalogPath, $encoded . "\n") !== false;
 }
 
+function saveContextEntryCatalog(array $catalog): bool
+{
+    $catalogPath = __DIR__ . '/../gendocs/legal_packages/context_entry_catalog.json';
+    $encoded = json_encode($catalog, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    if (!is_string($encoded) || $encoded === '') {
+        return false;
+    }
+    return @file_put_contents($catalogPath, $encoded . "\n") !== false;
+}
+
 
 function loadFormfieldDescriptionsForKeys(array $keys): array
 {
@@ -2760,7 +2827,7 @@ function buildRecommendationContext(array $item, array $rules, string $jKey, str
     $resolvedParameters = resolveContextEntryParameters($topicKey, $category);
 
     // AI-facing parameters are intentionally NOT the fully-resolved
-    // defaults/category_defaults/topic_overrides merge. AnthropicClient's
+    // defaults/category_defaults/topic_overrides merge. The AI client's
     // system prompt treats a non-empty "Context Entry Parameters" block as an
     // overriding instruction that supersedes its own general length/style
     // guidance (instruction 1). If we always sent the resolved merge, the
@@ -2816,9 +2883,17 @@ function buildRecommendationContext(array $item, array $rules, string $jKey, str
     ];
 }
 
+function stripAuthorityUpdateGuidanceNotesFromEntry(string $content): string
+{
+    $text = str_replace(["\r\n", "\r"], "\n", (string)$content);
+    $text = preg_replace('/^\s*_?Suggested authority update for this\s+(?:context_entry|snippet):\s*review against[^\n]*\._?\s*$/imu', '', $text);
+    $text = preg_replace('/\n{3,}/', "\n\n", (string)$text);
+    return trim((string)$text);
+}
+
 function buildDeterministicRecommendation(string $previousText, array $item, array $sourcesConsulted, array $rules): array
 {
-    $text = str_replace(["\r\n", "\r"], "\n", $previousText);
+    $text = stripAuthorityUpdateGuidanceNotesFromEntry($previousText);
     $trimmed = trim($text);
     $citations = [];
     foreach ($sourcesConsulted as $source) {
@@ -2869,31 +2944,18 @@ function buildDeterministicRecommendation(string $previousText, array $item, arr
         ];
     }
 
-    $citationSummary = implode('; ', array_slice($missingCitations, 0, 5));
-    $note = '_Suggested authority update for this ' . $type . ': review against ' . $citationSummary;
-    if ($effectiveDate !== '') {
-        $note .= ' (effective ' . $effectiveDate . ')';
-    }
-    $note .= '._';
-
-    $recommended = rtrim($previousText);
-    if ($recommended !== '') {
-        $recommended .= "\n\n";
-    }
-    $recommended .= $note;
-
     return [
-        'text' => $recommended,
-        'changed' => true,
+        'text' => $text,
+        'changed' => false,
         'confidence' => 0.62,
-        'risk' => 'substantive',
-        'notes' => 'Deterministic recommendation generated by appending a source-review note because the source citation was not found in the current text.',
+        'risk' => 'low_risk',
+        'notes' => 'Deterministic fallback kept text unchanged; consulted source citations were not explicitly present in the current text and should be reviewed in the Sources workflow.',
     ];
 }
 
 function buildRecommendationWithClaudeFallback(string $previousText, array $item, array $sourcesConsulted, array $rules, array $recommendationContext = []): array
 {
-    global $anthropic_api_key, $ai_model, $ai_legal_model, $ai_model_strategy, $anthropic_api_base, $anthropic_timeout_secs;
+    global $ai_provider, $ai_api_key, $ai_model, $ai_legal_model, $ai_model_strategy, $ai_api_base, $ai_timeout_secs;
 
     $fallbackReason = '';
 
@@ -2902,7 +2964,7 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
         $modelForLegal = (string)$ai_model;
     }
 
-    if (!empty($anthropic_api_key) && !empty($modelForLegal)) {
+    if (!empty($ai_api_key) && !empty($modelForLegal)) {
         try {
             $client = makeConfiguredAiClient((string)$modelForLegal);
 
@@ -2932,7 +2994,7 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
                     'risk' => 'substantive',
                     'notes' => 'Claude-generated recommendation based on consulted source authority.',
                     'source' => 'claude',
-                    'provider' => $claudeResult['provider'] ?? 'anthropic',
+                    'provider' => $claudeResult['provider'] ?? (string)$ai_provider,
                     'request_id' => $claudeResult['request_id'] ?? '',
                 ];
             }
@@ -3093,6 +3155,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         }
         $previousText = @file_get_contents($item['full_path']);
         if ($previousText === false) $previousText = '';
+        $previousText = stripAuthorityUpdateGuidanceNotesFromEntry((string)$previousText);
         $item['type'] = $type;
 
         // Announce exactly which topic is currently being worked on BEFORE
@@ -3246,6 +3309,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         saveCheckRun($jKey, $layer, $synthesizingRun);
 
         $recommendation = buildRecommendationWithClaudeFallback($previousText, $item, $sourcesConsulted, $rules, $recommendationContext);
+        $recommendedTextClean = stripAuthorityUpdateGuidanceNotesFromEntry((string)($recommendation['text'] ?? ''));
 
         $checkedAt = date('c');
         $recordId = 'chk_' . substr(hash('sha256', $jKey . '|' . $layer . '|' . $item['topic_key'] . '|' . $type . '|' . microtime(true)), 0, 20);
@@ -3264,8 +3328,8 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
             ],
             'sources_consulted' => $sourcesConsulted,
             'previous_text' => $previousText,
-            'recommended_text' => $recommendation['text'],
-            'accepted_text' => $recommendation['text'],
+            'recommended_text' => $recommendedTextClean,
+            'accepted_text' => $recommendedTextClean,
             'context_entry_parameters' => (array)($recommendationContext['context_entry_parameters'] ?? []),
             'risk_classification' => $recommendation['risk'],
             'confidence' => $recommendation['confidence'],
@@ -4144,6 +4208,49 @@ switch ($action) {
         requireLegalMaint();
         jsonExit(['manifest' => loadManifest()]);
 
+    case 'getContextEntryCatalogGuidance': {
+            requireLegalMaint();
+
+            $catalog = loadContextEntryCatalog();
+            if (!is_array($catalog)) {
+                $catalog = [];
+            }
+
+            $defaults = filterUserEditableContextEntryParams(is_array($catalog['defaults'] ?? null) ? $catalog['defaults'] : []);
+            $categoryDefaultsRaw = is_array($catalog['category_defaults'] ?? null) ? $catalog['category_defaults'] : [];
+            $categoryDefaults = [];
+            foreach ($categoryDefaultsRaw as $categoryKey => $params) {
+                if (!preg_match('/^[a-z0-9_\-]+$/', (string)$categoryKey)) continue;
+                if (!is_array($params)) continue;
+                $categoryDefaults[(string)$categoryKey] = filterUserEditableContextEntryParams($params);
+            }
+            ksort($categoryDefaults);
+
+            $topicOverridesRaw = is_array($catalog['topic_overrides'] ?? null) ? $catalog['topic_overrides'] : [];
+            $topicOverrides = [];
+            foreach ($topicOverridesRaw as $topicKey => $params) {
+                if (!preg_match('/^[a-z0-9_\-]+\/[a-z0-9_\-]+$/', (string)$topicKey)) continue;
+                if (!is_array($params)) continue;
+                $topicOverrides[(string)$topicKey] = filterUserEditableContextEntryParams($params);
+            }
+            ksort($topicOverrides);
+
+            $manifest = loadManifest();
+            $manifestCategories = array_values(array_filter(array_map('strval', array_keys((array)($manifest['topic_categories'] ?? []))), static function ($k) {
+                return preg_match('/^[a-z0-9_\-]+$/', $k) === 1;
+            }));
+            sort($manifestCategories, SORT_STRING);
+
+            jsonExit([
+                'ok' => true,
+                'defaults' => $defaults,
+                'category_defaults' => $categoryDefaults,
+                'topic_overrides' => $topicOverrides,
+                'manifest_categories' => $manifestCategories,
+                'user_editable_keys' => userEditableContextEntryParamKeys(),
+            ]);
+        }
+
     case 'getContextKeyCatalog':
         requireLegalMaint();
         jsonExit(['profiles' => loadContextKeyCatalog()]);
@@ -4174,7 +4281,7 @@ switch ($action) {
     case 'getAIPhase0Status': {
             requireLegalMaint();
             global $ai_provider, $ai_model, $ai_prompt_version,
-                $ai_default_schedule, $ai_legal_model, $ai_model_strategy, $anthropic_api_key, $anthropic_api_base, $anthropic_timeout_secs;
+                $ai_default_schedule, $ai_legal_model, $ai_model_strategy, $ai_api_key, $ai_api_base, $ai_timeout_secs;
 
             $modelForLegal = trim((string)$ai_legal_model);
             if ($modelForLegal === '') {
@@ -4196,16 +4303,16 @@ switch ($action) {
                 'effective_legal_model' => $effectiveLegalModel,
                 'prompt_version' => (string)$ai_prompt_version,
                 'default_schedule' => (string)$ai_default_schedule,
-                'configured' => !empty($anthropic_api_key),
-                'api_base' => (string)$anthropic_api_base,
-                'timeout_secs' => (int)$anthropic_timeout_secs,
+                'configured' => !empty($ai_api_key),
+                'api_base' => (string)$ai_api_base,
+                'timeout_secs' => (int)$ai_timeout_secs,
             ]);
         }
 
     case 'testAIPhase0Connection': {
             // Restricted to system legal maintainers because this validates privileged infrastructure.
             requireSystemLegalMaint();
-            global $anthropic_api_key, $ai_model, $anthropic_api_base, $anthropic_timeout_secs,
+            global $ai_api_key, $ai_model, $ai_api_base, $ai_timeout_secs,
                 $ai_provider, $ai_prompt_version, $ai_model_strategy;
 
             $client = makeConfiguredAiClient((string)$ai_model);
@@ -4797,6 +4904,114 @@ switch ($action) {
                 'topic_key' => $topicKey,
                 'context_key' => $contextKey,
                 'context_entry_parameters' => $resolved,
+            ]);
+        }
+
+    case 'saveContextEntryCatalogDefaults': {
+            requireSystemLegalMaint();
+
+            $defaults = $params['defaults'] ?? null;
+            if (!is_array($defaults)) {
+                jsonExit(['error' => 'defaults must be an object.'], 400);
+            }
+
+            $error = null;
+            $normalized = validateAndNormalizeCatalogGuidanceParams($defaults, $error);
+            if ($error !== null) {
+                jsonExit(['error' => $error], 400);
+            }
+
+            $catalog = loadContextEntryCatalog();
+            if (!is_array($catalog)) {
+                $catalog = [
+                    'schema_version' => '1.0',
+                    'defaults' => [],
+                    'category_defaults' => [],
+                    'topic_overrides' => [],
+                ];
+            }
+            if (!is_array($catalog['category_defaults'] ?? null)) {
+                $catalog['category_defaults'] = [];
+            }
+            if (!is_array($catalog['topic_overrides'] ?? null)) {
+                $catalog['topic_overrides'] = [];
+            }
+
+            $catalog['defaults'] = $normalized;
+            if (!saveContextEntryCatalog($catalog)) {
+                jsonExit(['error' => 'Failed to save context_entry_catalog defaults.'], 500);
+            }
+
+            appendAuditLog('saveContextEntryCatalogDefaults', [
+                'updated_fields' => array_values(array_keys($normalized)),
+            ]);
+
+            jsonExit([
+                'ok' => true,
+                'defaults' => $normalized,
+            ]);
+        }
+
+    case 'saveContextEntryCatalogCategoryDefaults': {
+            requireSystemLegalMaint();
+
+            $categoryKey = strtolower(trim((string)($params['category_key'] ?? '')));
+            $defaults = $params['defaults'] ?? null;
+
+            if (!preg_match('/^[a-z0-9_\-]+$/', $categoryKey)) {
+                jsonExit(['error' => 'category_key is required and must be lowercase letters/numbers/_/-.'], 400);
+            }
+            if (!is_array($defaults)) {
+                jsonExit(['error' => 'defaults must be an object.'], 400);
+            }
+
+            $manifest = loadManifest();
+            $topicCategories = is_array($manifest['topic_categories'] ?? null) ? $manifest['topic_categories'] : [];
+            if (!isset($topicCategories[$categoryKey])) {
+                jsonExit(['error' => 'Category not found in manifest: ' . $categoryKey], 404);
+            }
+
+            $error = null;
+            $normalized = validateAndNormalizeCatalogGuidanceParams($defaults, $error);
+            if ($error !== null) {
+                jsonExit(['error' => $error], 400);
+            }
+
+            $catalog = loadContextEntryCatalog();
+            if (!is_array($catalog)) {
+                $catalog = [
+                    'schema_version' => '1.0',
+                    'defaults' => [],
+                    'category_defaults' => [],
+                    'topic_overrides' => [],
+                ];
+            }
+            if (!is_array($catalog['defaults'] ?? null)) {
+                $catalog['defaults'] = [];
+            }
+            if (!is_array($catalog['category_defaults'] ?? null)) {
+                $catalog['category_defaults'] = [];
+            }
+            if (!is_array($catalog['topic_overrides'] ?? null)) {
+                $catalog['topic_overrides'] = [];
+            }
+
+            $catalog['category_defaults'][$categoryKey] = $normalized;
+            ksort($catalog['category_defaults']);
+
+            if (!saveContextEntryCatalog($catalog)) {
+                jsonExit(['error' => 'Failed to save context_entry_catalog category defaults.'], 500);
+            }
+
+            appendAuditLog('saveContextEntryCatalogCategoryDefaults', [
+                'category_key' => $categoryKey,
+                'updated_fields' => array_values(array_keys($normalized)),
+            ]);
+
+            jsonExit([
+                'ok' => true,
+                'category_key' => $categoryKey,
+                'defaults' => $normalized,
             ]);
         }
 

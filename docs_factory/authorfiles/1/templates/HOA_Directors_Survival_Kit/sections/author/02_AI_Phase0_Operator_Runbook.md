@@ -15,7 +15,7 @@ No legal text updates or source rewrites occur in Phase 0.
 
 1. You are signed in.
 2. Your account has access to Legal Packages admin.
-3. Environment variables are set on the server (especially `ANTHROPIC_API_KEY`).
+3. Environment variables are set on the server (especially `AI_API_KEY`).
 
 ## Where To Check
 
@@ -60,12 +60,12 @@ Audit fields include:
 ## Troubleshooting
 
 If status shows **Missing API key**:
-- Add `ANTHROPIC_API_KEY` in runtime environment.
+- Add `AI_API_KEY` in runtime environment.
 - Restart/reload the PHP runtime host as needed.
 
 If connection test fails repeatedly:
 - Confirm outbound network access to `api.anthropic.com`.
-- Verify `ANTHROPIC_API_BASE` and timeout values.
+- Verify `AI_API_BASE` and timeout values.
 - Recheck API key validity and account limits.
 
 If user cannot run connection test:

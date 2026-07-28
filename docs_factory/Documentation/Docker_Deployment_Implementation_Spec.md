@@ -36,12 +36,12 @@ services:
       DB_NAME: ${DB_NAME}
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-4-20250514}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-claude-sonnet-4-20250514}
       AI_PROMPT_VERSION: ${AI_PROMPT_VERSION:-1.0}
       AI_SOFT_BUDGET_ALERT_USD: ${AI_SOFT_BUDGET_ALERT_USD:-10.0}
-      ANTHROPIC_API_BASE: ${ANTHROPIC_API_BASE:-https://api.anthropic.com/v1}
-      ANTHROPIC_TIMEOUT_SECS: ${ANTHROPIC_TIMEOUT_SECS:-30}
+      AI_API_BASE: ${AI_API_BASE:-https://api.anthropic.com/v1}
+      AI_TIMEOUT_SECS: ${AI_TIMEOUT_SECS:-30}
     ports:
       - "8080:80"
     volumes:
@@ -134,12 +134,12 @@ Create `.env.example` with placeholders.
 | `DB_USER` | Yes | DB app user | `hoa_app` |
 | `DB_PASSWORD` | Yes | DB app password | `change_me` |
 | `DB_ROOT_PASSWORD` | Yes | DB root password | `change_me_root` |
-| `ANTHROPIC_API_KEY` | Phase 0+ | AI provider key | `sk-ant-...` |
-| `ANTHROPIC_MODEL` | Phase 0+ | AI model id | `claude-sonnet-4-20250514` |
+| `AI_API_KEY` | Phase 0+ | AI provider key | `sk-ant-...` |
+| `AI_MODEL` | Phase 0+ | AI model id | `claude-sonnet-4-20250514` |
 | `AI_PROMPT_VERSION` | Phase 0+ | Prompt tracking | `1.0` |
 | `AI_SOFT_BUDGET_ALERT_USD` | Phase 0+ | Soft budget alert threshold | `10.0` |
-| `ANTHROPIC_API_BASE` | Optional | API base override | `https://api.anthropic.com/v1` |
-| `ANTHROPIC_TIMEOUT_SECS` | Optional | Request timeout | `30` |
+| `AI_API_BASE` | Optional | API base override | `https://api.anthropic.com/v1` |
+| `AI_TIMEOUT_SECS` | Optional | Request timeout | `30` |
 
 ## Dockerfiles (implementation targets)
 

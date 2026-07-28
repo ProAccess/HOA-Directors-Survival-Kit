@@ -78,6 +78,290 @@
     var is_author = <?php echo (isset($_SESSION['is_author']) && $_SESSION['is_author'] == 1) ? 'true' : 'false'; ?>; // Check if user is an author
     var is_admin = <?php echo (isset($_SESSION['is_admin']) && $_SESSION['is_admin'] == 1) ? 'true' : 'false'; ?>; // Check if user is admin
 
+    const topicTestState = {
+        loading: false,
+        loaded: false,
+        assnId: '',
+        topics: []
+    };
+
+    const topicTestStorageKeys = {
+        topicKey: 'topicTest.lastTopicKey',
+        forceRefresh: 'topicTest.forceRefresh'
+    };
+
+    function saveTopicTestPrefs() {
+        try {
+            const sel = document.getElementById('topicTestSelect');
+            const forceChk = document.getElementById('topicTestForceRefresh');
+            if (sel) {
+                sessionStorage.setItem(topicTestStorageKeys.topicKey, String(sel.value || ''));
+            }
+            if (forceChk) {
+                sessionStorage.setItem(topicTestStorageKeys.forceRefresh, forceChk.checked ? '1' : '0');
+            }
+        } catch (_) {
+            // Non-fatal: sessionStorage may be unavailable.
+        }
+    }
+
+    function loadTopicTestPrefs() {
+        let topicKey = '';
+        let forceRefresh = true;
+        try {
+            topicKey = String(sessionStorage.getItem(topicTestStorageKeys.topicKey) || '');
+            const storedForce = sessionStorage.getItem(topicTestStorageKeys.forceRefresh);
+            forceRefresh = storedForce === null ? true : storedForce === '1';
+        } catch (_) {
+            // Keep defaults.
+        }
+        return {
+            topicKey,
+            forceRefresh
+        };
+    }
+
+    function getCurrentAssnIdForCreate() {
+        try {
+            return (typeof fields !== 'undefined' && fields && fields.assn_ID && fields.assn_ID.value) ? String(fields.assn_ID.value).trim() : '';
+        } catch (_) {
+            return '';
+        }
+    }
+
+    function setTopicTestMessage(msg, kind = 'info') {
+        const el = document.getElementById('topicTestStatus');
+        if (!el) return;
+        const safe = String(msg || '');
+        const color = kind === 'error' ? '#b94a48' : (kind === 'success' ? '#2d7d46' : '#34495e');
+        el.style.color = color;
+        el.textContent = safe;
+    }
+
+    function setTopicTestBusy(isBusy) {
+        const busy = !!isBusy;
+        const top = document.getElementById('topicTestSpinnerTop');
+        const bottom = document.getElementById('topicTestSpinnerBottom');
+        const buttons = document.querySelectorAll('.topic-test-trigger');
+
+        if (top) top.style.display = busy ? 'inline-block' : 'none';
+        if (bottom) bottom.style.display = busy ? 'inline-block' : 'none';
+        buttons.forEach(btn => {
+            btn.disabled = busy;
+            btn.style.opacity = busy ? '0.65' : '1';
+            btn.style.pointerEvents = busy ? 'none' : 'auto';
+        });
+    }
+
+    function setTopicTestRunBusy(isBusy) {
+        const busy = !!isBusy;
+        const btn = document.getElementById('topicTestRunBtn');
+        const spinner = document.getElementById('topicTestRunSpinner');
+        if (btn) {
+            btn.disabled = busy;
+            btn.style.opacity = busy ? '0.65' : '1';
+            btn.style.pointerEvents = busy ? 'none' : 'auto';
+        }
+        if (spinner) {
+            spinner.style.display = busy ? 'inline-block' : 'none';
+        }
+    }
+
+    function showTopicTestDialog() {
+        if (!is_admin) {
+            alert('Admin role required.');
+            return;
+        }
+        const assnId = getCurrentAssnIdForCreate();
+        if (!assnId) {
+            alert('Please load/select a profile first so an association ID is available.');
+            return;
+        }
+
+        const backdrop = document.getElementById('topicTestBackdrop');
+        const modal = document.getElementById('topicTestDialog');
+        if (!backdrop || !modal) return;
+
+        backdrop.style.display = 'block';
+        modal.style.display = 'block';
+
+        const output = document.getElementById('topicTestOutput');
+        if (output) output.value = '';
+        const prefs = loadTopicTestPrefs();
+        const forceChk = document.getElementById('topicTestForceRefresh');
+        if (forceChk) {
+            forceChk.checked = !!prefs.forceRefresh;
+        }
+        setTopicTestBusy(true);
+        setTopicTestMessage('Loading topic/subtopic list...');
+
+        loadTopicTestTopicList(assnId);
+    }
+
+    function closeTopicTestDialog() {
+        const backdrop = document.getElementById('topicTestBackdrop');
+        const modal = document.getElementById('topicTestDialog');
+        if (backdrop) backdrop.style.display = 'none';
+        if (modal) modal.style.display = 'none';
+    }
+
+    async function loadTopicTestTopicList(assnId) {
+        if (topicTestState.loading) return;
+        if (topicTestState.loaded && topicTestState.assnId === assnId && topicTestState.topics.length > 0) {
+            renderTopicTestTopicOptions(topicTestState.topics);
+            setTopicTestMessage(`Loaded ${topicTestState.topics.length} topic/subtopic keys.`);
+            setTopicTestBusy(false);
+            return;
+        }
+
+        topicTestState.loading = true;
+        try {
+            const data = new FormData();
+            data.append('action', 'listGovdocTopicsForTest');
+            data.append('assn_ID', assnId);
+
+            const resp = await fetch("<?php echo $url_path_file_utils ?>", {
+                method: 'POST',
+                body: data
+            });
+            const json = resp.ok ? await resp.json() : null;
+            if (!resp.ok || !json || !json.success) {
+                throw new Error((json && json.error) ? json.error : `HTTP ${resp.status}`);
+            }
+
+            topicTestState.loaded = true;
+            topicTestState.assnId = assnId;
+            topicTestState.topics = Array.isArray(json.topic_keys) ? json.topic_keys : [];
+            renderTopicTestTopicOptions(topicTestState.topics);
+            const prefs = loadTopicTestPrefs();
+            const sel = document.getElementById('topicTestSelect');
+            if (sel && prefs.topicKey && topicTestState.topics.includes(prefs.topicKey)) {
+                sel.value = prefs.topicKey;
+                loadCachedTopicTestPreview(sel.value);
+            } else if (sel) {
+                loadCachedTopicTestPreview(sel.value);
+            }
+            setTopicTestMessage(`Loaded ${topicTestState.topics.length} topic/subtopic keys for ${json.jurisdiction_key || 'current jurisdiction'}.`);
+        } catch (e) {
+            setTopicTestMessage(`Failed to load topics: ${e.message}`, 'error');
+        } finally {
+            topicTestState.loading = false;
+            setTopicTestBusy(false);
+        }
+    }
+
+    function renderTopicTestTopicOptions(topics) {
+        const sel = document.getElementById('topicTestSelect');
+        if (!sel) return;
+        const sorted = (Array.isArray(topics) ? topics.slice() : []).sort((a, b) => String(a).localeCompare(String(b)));
+        let html = '<option value="">Select topic/subtopic...</option>';
+        sorted.forEach(topicKey => {
+            const safe = String(topicKey || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+            html += `<option value="${safe}">${safe}</option>`;
+        });
+        sel.innerHTML = html;
+    }
+
+    async function runTopicTest() {
+        const topicSel = document.getElementById('topicTestSelect');
+        const forceChk = document.getElementById('topicTestForceRefresh');
+        const output = document.getElementById('topicTestOutput');
+        const assnId = getCurrentAssnIdForCreate();
+
+        if (!topicSel || !output) return;
+        const topicKey = String(topicSel.value || '').trim();
+        if (!assnId) {
+            setTopicTestMessage('No association ID is available. Load/select a profile first.', 'error');
+            return;
+        }
+        if (!topicKey) {
+            setTopicTestMessage('Select a topic/subtopic first.', 'error');
+            return;
+        }
+
+        saveTopicTestPrefs();
+
+        setTopicTestMessage('Running single-topic extraction test...');
+        output.value = '';
+        setTopicTestBusy(true);
+        setTopicTestRunBusy(true);
+
+        try {
+            const data = new FormData();
+            data.append('action', 'testGovdocTopicSubtopic');
+            data.append('assn_ID', assnId);
+            data.append('topic_key', topicKey);
+            data.append('force_refresh', (forceChk && forceChk.checked) ? '1' : '0');
+
+            const resp = await fetch("<?php echo $url_path_file_utils ?>", {
+                method: 'POST',
+                body: data
+            });
+            const json = resp.ok ? await resp.json() : null;
+            if (!resp.ok || !json || !json.success) {
+                throw new Error((json && json.error) ? json.error : `HTTP ${resp.status}`);
+            }
+
+            const status = json.ai_modified ? 'changed' : 'unchanged';
+            const source = json.source || 'live';
+            const duration = Number.isFinite(Number(json.duration_secs)) ? Number(json.duration_secs).toFixed(2) : '?';
+            setTopicTestMessage(`Completed: ${status} (${source}, ${duration}s).`, 'success');
+            output.value = String(json.content || '');
+            saveTopicTestPrefs();
+        } catch (e) {
+            setTopicTestMessage(`Test failed: ${e.message}`, 'error');
+        } finally {
+            setTopicTestBusy(false);
+            setTopicTestRunBusy(false);
+        }
+    }
+
+    async function loadCachedTopicTestPreview(topicKey) {
+        const output = document.getElementById('topicTestOutput');
+        const assnId = getCurrentAssnIdForCreate();
+        if (!output) return;
+
+        const key = String(topicKey || '').trim();
+        if (!assnId || !key) {
+            output.value = '';
+            setTopicTestMessage('Select a topic/subtopic, then run test.', 'info');
+            return;
+        }
+
+        try {
+            const data = new FormData();
+            data.append('action', 'getCachedGovdocTopicSubtopic');
+            data.append('assn_ID', assnId);
+            data.append('topic_key', key);
+
+            const resp = await fetch("<?php echo $url_path_file_utils ?>", {
+                method: 'POST',
+                body: data
+            });
+            const json = resp.ok ? await resp.json() : null;
+            if (!resp.ok || !json || !json.success) {
+                throw new Error((json && json.error) ? json.error : `HTTP ${resp.status}`);
+            }
+
+            if (json.has_cache) {
+                output.value = String(json.content || '');
+                const source = String(json.source || 'cache');
+                const when = json.updated_at ? `, updated ${json.updated_at}` : '';
+                setTopicTestMessage(`Loaded cached preview from ${source}${when}.`, 'info');
+            } else {
+                output.value = '';
+                setTopicTestMessage('No cached preview found for this topic. Click Run Test to generate one.', 'info');
+            }
+        } catch (e) {
+            output.value = '';
+            setTopicTestMessage(`Unable to load cached preview: ${e.message}`, 'error');
+        }
+    }
+
 
     // --- Define the action to take when "Agree" is clicked ---
     const agreeAction = () => {
@@ -705,6 +989,198 @@
         // Accumulator for attorney-readable end-of-report summary.
         window._insertAttorneySummary = [];
 
+        // Pre-extract ALL governing-document-customized entries.
+        // We extract all available topics rather than scanning for {insert(...)} calls,
+        // because insert() calls may be inside included files which haven't been resolved yet.
+        if (governingOverlayActive && assnIdForGeneration) {
+            const renderExtractionStatus = (message) => {
+                const btn = `<button type="button" class="btn btn-sm btn-outline-secondary" style="margin-left: 10px; padding: 2px 8px; font-size: 12px;" onclick="window.cancelGovdocExtraction && window.cancelGovdocExtraction()">Skip AI extraction</button>`;
+                updateErrorMessage(`<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> ${message}</span>${btn}`);
+            };
+
+            renderExtractionStatus('Analyzing governing-documents... Checking AI availability');
+
+            let progressPollHandle = null;
+            let progressStartedAt = Date.now();
+            const prepAbortController = new AbortController();
+            let cancelRequestedByUser = false;
+
+            window.cancelGovdocExtraction = async () => {
+                if (cancelRequestedByUser) return;
+                cancelRequestedByUser = true;
+                renderExtractionStatus('Analyzing governing-documents... Stop requested. Finishing current topic, then continuing generation with cached/default content.');
+                try {
+                    const cancelData = new FormData();
+                    cancelData.append('action', 'cancelGovdocExtraction');
+                    cancelData.append('assn_ID', assnIdForGeneration);
+                    // Fire-and-forget cancellation request.
+                    fetch("<?php echo $url_path_file_utils ?>", {
+                        method: 'POST',
+                        body: cancelData
+                    }).catch(() => {});
+                } catch (cancelErr) {
+                    // Non-fatal.
+                }
+                prepAbortController.abort();
+            };
+
+            try {
+                let canRunExtraction = true;
+                const preflightData = new FormData();
+                preflightData.append('action', 'checkAiProviderHealth');
+                preflightData.append('assn_ID', assnIdForGeneration);
+
+                const preflightResp = await fetch("<?php echo $url_path_file_utils ?>", {
+                    method: 'POST',
+                    body: preflightData
+                });
+
+                let preflight = null;
+                try {
+                    preflight = await preflightResp.json();
+                } catch (preflightParseErr) {
+                    preflight = null;
+                }
+
+                if (!preflight || preflight.success !== true || preflight.available !== true) {
+                    canRunExtraction = false;
+                    const provider = (preflight && preflight.provider) ? preflight.provider : 'AI provider';
+                    const reason = (preflight && preflight.reason) ? preflight.reason : 'availability check failed';
+                    const latency = (preflight && Number.isFinite(Number(preflight.latency_ms))) ? ` (${Number(preflight.latency_ms)}ms)` : '';
+                    renderExtractionStatus(`Analyzing governing-documents... Skipping extraction because ${provider} is unavailable: ${reason}${latency}`);
+                } else {
+                    const provider = preflight.provider || 'AI provider';
+                    const latency = Number.isFinite(Number(preflight.latency_ms)) ? ` (${Number(preflight.latency_ms)}ms)` : '';
+                    renderExtractionStatus(`Analyzing governing-documents... ${provider} reachable${latency}, starting extraction`);
+                }
+
+                if (!canRunExtraction) {
+                    // Keep generation flow alive; extraction is optional enhancement.
+                } else {
+                    const startExtractionProgressPolling = () => {
+                        const pollOnce = async () => {
+                            try {
+                                const progressData = new FormData();
+                                progressData.append('action', 'getGovdocExtractionProgress');
+                                progressData.append('assn_ID', assnIdForGeneration);
+
+                                const progressResp = await fetch("<?php echo $url_path_file_utils ?>", {
+                                    method: 'POST',
+                                    body: progressData
+                                });
+
+                                if (!progressResp.ok) return;
+                                const progressJson = await progressResp.json();
+                                if (!progressJson || !progressJson.success || !progressJson.available || !progressJson.progress) return;
+
+                                const p = progressJson.progress;
+                                if (p.phase === 'processing') {
+                                    const n = Number(p.current_index || 0);
+                                    const total = Number(p.topics_needing_extraction || 0);
+                                    const topic = (p.current_topic || '').toString();
+                                    const changed = Number((p.changed_count ?? p.extracted_count) || 0);
+                                    const unchanged = Number(p.unchanged_count || 0);
+                                    const conflicts = Number(p.conflict_count || 0);
+                                    const errors = Number(p.error_count || 0);
+                                    const malformedJson = Number(p.malformed_json_count || 0);
+                                    const cached = Number(p.cached_topics || 0);
+                                    const elapsedSecs = Math.max(0, Math.floor((Date.now() - progressStartedAt) / 1000));
+                                    let topicWaitSecs = 0;
+                                    if (p.current_topic_started_at) {
+                                        const startedMs = Date.parse(p.current_topic_started_at);
+                                        if (!Number.isNaN(startedMs)) {
+                                            topicWaitSecs = Math.max(0, Math.floor((Date.now() - startedMs) / 1000));
+                                        }
+                                    }
+                                    const topicLabel = topic ? `: ${topic}` : '';
+                                    const waitLabel = topic ? `, waiting on AI ${topicWaitSecs}s` : '';
+                                    const lastError = (p.last_error || '').toString();
+                                    const shortErr = lastError ? `; last failure: ${lastError.slice(0, 140)}${lastError.length > 140 ? '...' : ''}` : '';
+                                    renderExtractionStatus(`Analyzing governing-documents... Topic ${n}/${total}${topicLabel} (${changed} changed, ${unchanged} unchanged, ${cached} cached, ${conflicts} conflict(s), ${errors} failed topic(s), ${malformedJson} malformed JSON${waitLabel}, ${elapsedSecs}s total${shortErr})`);
+                                } else if (p.phase === 'starting') {
+                                    renderExtractionStatus('Analyzing governing-documents... Initializing extraction context');
+                                }
+                            } catch (pollErr) {
+                                // Non-fatal: if polling fails, keep original status updates.
+                            }
+                        };
+
+                        progressPollHandle = setInterval(pollOnce, 1000);
+                    };
+
+                    const stopExtractionProgressPolling = () => {
+                        if (progressPollHandle) {
+                            clearInterval(progressPollHandle);
+                            progressPollHandle = null;
+                        }
+                    };
+
+                    startExtractionProgressPolling();
+
+                    const prepData = new FormData();
+                    prepData.append('action', 'prepareGovdocModifiedTopics');
+                    prepData.append('assn_ID', assnIdForGeneration);
+                    prepData.append('topic_keys', JSON.stringify([])); // Empty array = extract ALL topics
+                    // Backend will derive jurisdiction from assn profile
+
+                    const prepResponse = await fetch("<?php echo $url_path_file_utils ?>", {
+                        method: 'POST',
+                        body: prepData,
+                        signal: prepAbortController.signal
+                    });
+
+                    stopExtractionProgressPolling();
+
+                    const prepResult = prepResponse.ok ? await prepResponse.json() : null;
+
+                    if (prepResult && prepResult.success) {
+                        const changedCount = (prepResult.changed || prepResult.extracted || []).length;
+                        const unchangedCount = (prepResult.unchanged || []).length;
+                        const cachedCount = (prepResult.cached || []).length;
+                        const errorsCount = (prepResult.errors || []).length;
+                        const malformedJsonCount = Number(prepResult.malformed_json_count || 0);
+                        const skippedCount = Number(prepResult.topics_skipped || 0);
+                        const aborted = !!prepResult.aborted;
+                        const abortReason = (prepResult.abort_reason || '').toString();
+                        const conflictsCount = prepResult.conflicts_found || 0;
+                        const duration = prepResult.processing_duration_secs ? prepResult.processing_duration_secs.toFixed(1) : '?';
+
+                        const parts = [];
+                        if (changedCount > 0) parts.push(`${changedCount} changed`);
+                        if (unchangedCount > 0) parts.push(`${unchangedCount} unchanged`);
+                        if (cachedCount > 0) parts.push(`${cachedCount} cached`);
+                        if (conflictsCount > 0) parts.push(`${conflictsCount} conflict(s)`);
+                        if (errorsCount > 0) parts.push(`${errorsCount} failed topic(s)`);
+                        if (malformedJsonCount > 0) parts.push(`${malformedJsonCount} malformed JSON`);
+                        if (skippedCount > 0) parts.push(`${skippedCount} skipped`);
+
+                        if (aborted && abortReason) {
+                            parts.push(`stopped early: ${abortReason}`);
+                        }
+
+                        const summaryMsg = parts.length > 0 ?
+                            `Customizations ready (${parts.join(', ')}) in ${duration}s` :
+                            'No modifications found.';
+
+                        renderExtractionStatus(`Analyzing governing-documents: ${summaryMsg}`);
+                    }
+                }
+            } catch (prepErr) {
+                if (progressPollHandle) {
+                    clearInterval(progressPollHandle);
+                    progressPollHandle = null;
+                }
+                if (prepErr && prepErr.name === 'AbortError' && cancelRequestedByUser) {
+                    renderExtractionStatus('Analyzing governing-documents... Extraction skipped by user. Continuing generation with cached/default content.');
+                } else {
+                    console.error('🔧 prepareGovdocModifiedTopics error:', prepErr);
+                    renderExtractionStatus('Analyzing governing-documents complete.');
+                }
+            } finally {
+                delete window.cancelGovdocExtraction;
+            }
+        }
+
         // Guarantee report artifact visibility for this run, even when no
         // insert() overlays execute.
         if (governingOverlayActive && assnIdForGeneration && generatedFolderForRun) {
@@ -736,6 +1212,31 @@
                     window._createDocGenerationContext.report_stub_path = stubResult.report_path || '';
                     window._createDocGenerationContext.report_stub_created = !!stubResult.created;
                     console.log('Generation report stub ready:', stubResult.report_path || '(no path returned)');
+
+                    // Run governing document health check now that AIEnhance is active.
+                    // This scans full CC&Rs/Bylaws for outdated/superseded provisions.
+                    if (governingOverlayActive && assnIdForGeneration) {
+                        const statusMsg = 'Scanning governing documents for outdated provisions...';
+                        updateErrorMessage(`<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> ${statusMsg}</span>`);
+                        const healthData = new FormData();
+                        healthData.append('action', 'runGoverningDocumentHealthCheck');
+                        healthData.append('assn_ID', assnIdForGeneration);
+                        fetch("<?php echo $url_path_file_utils ?>", {
+                                method: 'POST',
+                                body: healthData
+                            })
+                            .then(r => r.json())
+                            .then(r => {
+                                if (r && r.success) {
+                                    const defectMsg = r.total_defects > 0 ?
+                                        `Governing document scan complete: ${r.total_defects} potential issue(s) found (${r.high_severity_count} high severity). See report for details.` :
+                                        'Governing document scan complete: No pattern matches found.';
+                                    updateErrorMessage(`<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> ${defectMsg}</span>`);
+                                    console.log(`Governing doc health check complete: ${r.total_defects} defect(s) found (${r.high_severity_count} high severity).`);
+                                }
+                            })
+                            .catch(e => console.warn('Governing doc health check request failed:', e));
+                    }
 
                     // Force a first trace event directly from generation flow so
                     // report usefulness does not depend on later evaluator paths.
@@ -1663,14 +2164,20 @@
 
         <!-- Top-right Create Document button with error messaging -->
         <div style="position: absolute; right: 0; top: 0; text-align: right; display: flex; align-items: center; gap: 10px;">
-            <div id="pubGenErrMsgTop" class="errorExplan" style="white-space: nowrap;"></div>
             <?php if (!(isset($_SESSION['login']) && $_SESSION['login'] == true)) { ?>
                 <div style="font-size: 0.85em; color: var(--icon-color); white-space: nowrap;">You must be logged-in to create a document.</div>
             <?php } ?>
-            <div id="aiEnhanceCreateTopWrap" style="display:none; align-items:center; gap:4px; white-space:nowrap;">
+            <div id="aiEnhanceCreateTopWrap" style="display:flex; align-items:center; gap:4px; white-space:nowrap;">
                 <input type="checkbox" id="aiEnhanceCreateTop" onchange="syncCreateAiEnhanceState(this.checked)">
                 <label for="aiEnhanceCreateTop" style="margin:0; font-size:0.9em;">AIEnhance...</label>
             </div>
+            <?php if (isset($_SESSION['user_type']) && (int)$_SESSION['user_type'] === USER_TYPE_ADMIN) { ?>
+                <button class="dialog-button topic-test-trigger" type="button" onclick="showTopicTestDialog()"
+                    data-toggle="tooltip"
+                    data-placement="bottom"
+                    title="Run a fast single-topic extraction test without full document generation.">Test Topic/Subtopic</button>
+                <span id="topicTestSpinnerTop" style="display:none; color:#2c5ea4;" title="Loading topic test..."><i class="fa fa-spinner fa-spin" aria-hidden="true"></i></span>
+            <?php } ?>
             <button class="dialog-button button-default" onclick="genDoc()"
                 data-toggle="tooltip"
                 data-placement="bottom"
@@ -1678,6 +2185,7 @@
                 <?php echo (isset($_SESSION['login']) && $_SESSION['login'] == true) ? '' : 'disabled style="opacity: 0.6; cursor: not-allowed;"'; ?>>Create Document...</button>
         </div>
     </h6>
+    <p id="pubGenErrMsgTop" class="errorExplan" style="text-align:right; margin: 10px 0 0 0;"></p>
     <div id="publications" style="padding: 0px 0px;"></div>
 
     <!-- Publication Properties Form (shown when a publication is selected) -->
@@ -1713,10 +2221,17 @@
         <?php if (!(isset($_SESSION['login']) && $_SESSION['login'] == true)) { ?>
             <div style="font-size: 0.85em; color: var(--icon-color); white-space: nowrap;">You must be logged-in to create a document.</div>
         <?php } ?>
-        <div id="aiEnhanceCreateBottomWrap" style="display:none; align-items:center; gap:4px; white-space:nowrap;">
+        <div id="aiEnhanceCreateBottomWrap" style="display:flex; align-items:center; gap:4px; white-space:nowrap;">
             <input type="checkbox" id="aiEnhanceCreateBottom" onchange="syncCreateAiEnhanceState(this.checked)">
             <label for="aiEnhanceCreateBottom" style="margin:0; font-size:0.9em;">AIEnhance...</label>
         </div>
+        <?php if (isset($_SESSION['user_type']) && (int)$_SESSION['user_type'] === USER_TYPE_ADMIN) { ?>
+            <button class="dialog-button topic-test-trigger" type="button" onclick="showTopicTestDialog()"
+                data-toggle="tooltip"
+                data-placement="bottom"
+                title="Run a fast single-topic extraction test without full document generation.">Test Topic/Subtopic</button>
+            <span id="topicTestSpinnerBottom" style="display:none; color:#2c5ea4;" title="Loading topic test..."><i class="fa fa-spinner fa-spin" aria-hidden="true"></i></span>
+        <?php } ?>
         <button class="dialog-button button-default" onclick="genDoc()"
             data-toggle="tooltip"
             data-placement="bottom"
@@ -1725,4 +2240,44 @@
     </div>
     <div style="clear:both;"></div>
     <p id="pubGenErrMsg" class="error" style="text-align:right; margin-top: 10px;"></p>
+
+    <?php if (isset($_SESSION['user_type']) && (int)$_SESSION['user_type'] === USER_TYPE_ADMIN) { ?>
+        <div id="topicTestBackdrop" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.35); z-index:2000;" onclick="closeTopicTestDialog()"></div>
+        <div id="topicTestDialog" style="display:none; position:fixed; left:50%; top:52%; transform:translate(-50%, -50%); width:min(920px, 96vw); max-height:90vh; overflow:auto; background:#fff; border:1px solid #cfd8e3; border-radius:8px; box-shadow:0 10px 26px rgba(0,0,0,0.25); z-index:2001; padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                <strong>Test Topic/Subtopic</strong>
+                <button type="button" class="dialog-button" onclick="closeTopicTestDialog()">Close</button>
+            </div>
+            <div style="font-size:0.9em; color:#555; margin-bottom:10px;">
+                Run a single-topic extraction preview using current profile + governing documents. This avoids full-document generation and is intended for guidance-iteration testing.
+            </div>
+            <div style="display:flex; gap:10px; align-items:end; flex-wrap:wrap; margin-bottom:8px;">
+                <div style="min-width:320px; flex:1;">
+                    <label for="topicTestSelect" style="display:block; margin-bottom:4px;"><strong>Topic/Subtopic</strong></label>
+                    <select id="topicTestSelect" class="form-control form-control-sm"></select>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px;">
+                    <input type="checkbox" id="topicTestForceRefresh" checked>
+                    <label for="topicTestForceRefresh" style="margin:0; font-size:0.9em;">Force refresh (ignore cache)</label>
+                </div>
+                <button type="button" id="topicTestRunBtn" class="dialog-button button-default" onclick="runTopicTest()">Run Test</button>
+                <span id="topicTestRunSpinner" style="display:none; color:#2c5ea4;" title="Running topic test..."><i class="fa fa-spinner fa-spin" aria-hidden="true"></i></span>
+            </div>
+            <div id="topicTestStatus" style="font-size:0.9em; color:#34495e; margin-bottom:8px;">Ready.</div>
+            <textarea id="topicTestOutput" class="form-control" rows="18" readonly style="font-family:Menlo,Consolas,monospace; font-size:0.9em;"></textarea>
+        </div>
+        <script>
+            (function() {
+                const sel = document.getElementById('topicTestSelect');
+                const force = document.getElementById('topicTestForceRefresh');
+                if (sel) {
+                    sel.addEventListener('change', function() {
+                        saveTopicTestPrefs();
+                        loadCachedTopicTestPreview(sel.value);
+                    });
+                }
+                if (force) force.addEventListener('change', saveTopicTestPrefs);
+            })();
+        </script>
+    <?php } ?>
 </div>

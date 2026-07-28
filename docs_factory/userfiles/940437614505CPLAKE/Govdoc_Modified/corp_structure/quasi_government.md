@@ -1,0 +1,1 @@
+Although {assn_name} is {ifThenElse(incorporated, "a nonprofit mutual benefit *corporation*", "an unincorporated association")}

@@ -1,0 +1,170 @@
+{
+    "run_id": "20260727_164945_2fdc70fa",
+    "assn_id": "940437614505CPLAKE",
+    "started_at": "2026-07-27T16:49:45+00:00",
+    "finished_at": "2026-07-27T16:59:38+00:00",
+    "jurisdiction_key": "us/ca",
+    "total_topics": 30,
+    "topics_needing_extraction": 30,
+    "cached_topics": 0,
+    "aborted": false,
+    "abort_reason": "",
+    "processing_duration_secs": 593.42,
+    "counts": {
+        "extracted": 10,
+        "unchanged": 8,
+        "errors": 12,
+        "skipped": 0,
+        "conflicts": 0
+    },
+    "error_class_counts": {
+        "none": 18,
+        "invalid_json": 12
+    },
+    "topics": {
+        "disclosure/annual_disclosure": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "disclosure/assessment_disclosure": {
+            "status": "error",
+            "error": "Invalid AI JSON response",
+            "error_class": "invalid_json",
+            "raw_excerpt": "{\"status\":\"modified\",\"entry\":\"California Civil Code §5310 requires the board of {assn_name} to distribute an annual policy statement to members 30 to 90 days before the end of our fiscal year. This is the same window that applies to the annual budget report under §5300, so the two documents are often prepared together.\\n\\nThe statement must give members information about our policies and, at a min"
+        },
+        "assessments/regular_assessment_procedures": {
+            "status": "error",
+            "error": "Invalid AI JSON response",
+            "error_class": "invalid_json",
+            "raw_excerpt": "{\"status\":\"modified\",\"entry\":\"California Civil Code § 5300 requires that our annual budget report be distributed to all members 30 to 90 days before the end of each fiscal year. Unless our governing documents impose more stringent standards, that report must include, among other things, a pro forma operating budget, a summary of our reserves based on the most recent reserve study, a statement abou"
+        },
+        "assessments/general_and_notices": {
+            "status": "error",
+            "error": "Invalid AI JSON response",
+            "error_class": "invalid_json",
+            "raw_excerpt": "{\"status\":\"modified\",\"entry\":\"Assessments are how we fund the operation, maintenance, and reserves that keep our community running. Our governing documents establish this obligation directly: \\\"Assessment\\\" is defined as that portion of the cost of maintaining, improving, repairing, operating, and managing the property to be paid by each unit owner as determined by the Association (CC&Rs Article I"
+        },
+        "assessments/special_assessment_procedures": {
+            "status": "error",
+            "error": "Invalid AI JSON response",
+            "error_class": "invalid_json",
+            "raw_excerpt": "{\"status\":\"modified\",\"entry\":\"Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, the basis for calculating the amount, the legal authority for the assessment, required notices, and member approval where our governing documents or applicable law require a vote. Our CC&Rs expressly contemplate special assessments — Article IV"
+        },
+        "fiduciary/standard_of_care": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "fiduciary/business_judgment": {
+            "status": "error",
+            "error": "Invalid AI JSON response",
+            "error_class": "invalid_json",
+            "raw_excerpt": "{\"status\":\"modified\",\"entry\":\"California Corporations Code § 7231 sets the standard of conduct for a director of Cypress Point Lakes Association. Under subd"
+        },
+        "fiduciary/duty_of_loyalty": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "fiduciary/due_diligence": {
+            "status": "error",
+            "error": "Invalid AI JSON response",
+            "error_class": "invalid_json",
+            "raw_excerpt": "{\"status\":\"unchanged\",\"entry\":\"Directors should make decisions only after reasonable inquiry and review of relevant facts, alternatives, and risks. This reflects the statutory duty of care: under Corporations Code section 7231, a director must act in good faith, in a manner the director believes to be in the best interests of the corporation, and with the care an ordinarily prudent person would us"
+        },
+        "corp_structure/quasi_government": {
+            "status": "error",
+            "error": "Invalid AI JSON response",
+            "error_class": "invalid_json",
+            "raw_excerpt": "{\"status\":\"modified\",\"entry\":\"Although {assn_name} is {ifThenElse(incorporated, \\\"a nonprofit mutual benefit *corporation*\\\", \\\"an unincorporated association\\\")}, it is important to understand that the Legislature intended communities like ours to operate much like a *mini-government*. California courts have described community associations as *quasi-governmental* entities — small, democratic bodi"
+        },
+        "rules/amendment_procedures": {
+            "status": "extracted",
+            "conflicts": 0
+        },
+        "rules/enforcement_consistency": {
+            "status": "error",
+            "error": "Invalid AI JSON response",
+            "error_class": "invalid_json",
+            "raw_excerpt": "{\"status\":\"modified\",\"entry\":\"Rules should be enforced uniformly and in good faith. Selective, arbitrary, or capricious enforcement can undermine legal enforceability, increase dispute risk, and expose our association to claims of unfair treatment.\\n\\nOur governing documents place enforcement squarely with the Board. The Bylaws assign the Board both the duty and the power of enforcement (Bylaws Ar"
+        },
+        "election/ballot_requirements": {
+            "status": "extracted",
+            "conflicts": 0
+        },
+        "election/timeline": {
+            "status": "error",
+            "error": "Invalid AI JSON response",
+            "error_class": "invalid_json",
+            "raw_excerpt": "{\"status\":\"modified\",\"entry\":\"Election administration should follow a written timeline that maps out each required step: notice of the election and of the procedure for nominating candidates, the nomination window, ballot preparation and distribution, the return deadline, tabulation by"
+        },
+        "election/candidate_eligibility": {
+            "status": "error",
+            "error": "Invalid AI JSON response",
+            "error_class": "invalid_json",
+            "raw_excerpt": "{\"status\":\"unchanged\",\"entry\":\"California Civil Code §5105 sets out how our election rules must address who may run for the board. It lets an association adopt reasonable candidate qualifications, but only within the limits the statute allows, and it builds in fairness protections so that no one is kept off the ballot arbitrarily.\\n\\nUnder the statute, our election rules may require that a candida"
+        },
+        "election/inspector": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "election/quorum": {
+            "status": "extracted",
+            "conflicts": 0
+        },
+        "open_meeting/member_participation": {
+            "status": "extracted",
+            "conflicts": 0
+        },
+        "open_meeting/executive_session": {
+            "status": "extracted",
+            "conflicts": 0
+        },
+        "open_meeting/notice_requirement": {
+            "status": "extracted",
+            "conflicts": 0
+        },
+        "open_meeting/virtual_meetings": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "open_meeting/minutes_requirement": {
+            "status": "extracted",
+            "conflicts": 0
+        },
+        "reserve/funding_standard": {
+            "status": "error",
+            "error": "Invalid AI JSON response",
+            "error_class": "invalid_json",
+            "raw_excerpt": "of the same in a good state of repair; provided, however, that if the need for maintenance or repair of a unit or the common area is caused through the willful or negligent act of a member, his family, guests, tenants or invitees, then such member shall be responsible and liable for all costs and expenses incurred with respect to such maintenance and repair. (b) Maintain such policy or policies of"
+        },
+        "reserve/study_requirement": {
+            "status": "extracted",
+            "conflicts": 0
+        },
+        "enforcement/idrs": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "enforcement/due_process": {
+            "status": "error",
+            "error": "Invalid AI JSON response",
+            "error_class": "invalid_json",
+            "raw_excerpt": "{\"status\":\"modified\",\"entry\":\"California Civil Code §5855 sets the due-process steps our board must follow before imposing discipline on a member or charging a member to reimburse the association for the cost of repairing damage to the common area caused by that member, a guest, or a tenant.\\n\\nAt least 10 days before the meeting at which the board will consider the matter, we must give the member"
+        },
+        "enforcement/adrs": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "arc/decision_timeline": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "arc/approval_authority": {
+            "status": "extracted",
+            "conflicts": 0
+        },
+        "arc/appeal_rights": {
+            "status": "extracted",
+            "conflicts": 0
+        }
+    }
+}

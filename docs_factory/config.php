@@ -131,8 +131,8 @@ $user_type_role_options = getUserTypeRoleOptions();
 // -----------------------------------------------------------------------------
 // AI verification (Phase 0 foundation)
 // -----------------------------------------------------------------------------
-$ai_provider = "anthropic";
-$ai_model = getenv('ANTHROPIC_MODEL') ?: "claude-sonnet-4-6";
+$ai_provider = getenv('AI_PROVIDER') ?: "anthropic";
+$ai_model = getenv('AI_MODEL') ?: "claude-sonnet-4-6";
 $ai_legal_model = getenv('AI_LEGAL_MODEL') ?: "claude-opus-4-7";
 $ai_model_strategy = strtolower(trim((string)(getenv('AI_MODEL_STRATEGY') ?: 'latest_family')));
 if ($ai_model_strategy !== 'latest_family' && $ai_model_strategy !== 'configured') {
@@ -195,11 +195,28 @@ if ($legal_alias_mode !== 'warn' && $legal_alias_mode !== 'error') {
 }
 
 // Secrets must come from environment variables, not source-controlled files.
-$anthropic_api_key = (string)getenv('ANTHROPIC_API_KEY');  // Required for AI features; set via .env or platform secrets
-$anthropic_api_base = getenv('ANTHROPIC_API_BASE') ?: "https://api.anthropic.com/v1";
-$anthropic_timeout_secs = (int)(getenv('ANTHROPIC_TIMEOUT_SECS') ?: 30);
+$ai_api_key = (string)getenv('AI_API_KEY');  // Required for AI features; set via .env or platform secrets
+$ai_api_base = getenv('AI_API_BASE') ?: "https://api.anthropic.com/v1";
+$ai_timeout_secs = (int)(getenv('AI_TIMEOUT_SECS') ?: 45);
 
-// Back-compat loader for provider-neutral AI client implementation.
+// Optional debug artifact: save raw AI extraction responses to
+// Govdoc_Modified/[topic].analysis.txt for inspection.
+$save_govdoc_analysis_raw = strtolower(trim((string)(getenv('SAVE_GOVDOC_ANALYSIS') ?: '0')));
+$save_govdoc_analysis = in_array($save_govdoc_analysis_raw, ['1', 'true', 'yes', 'on'], true);
+
+// Optional governing-document conflict patterns used by govdoc extraction to
+// catch recurring defects even when AI output is incomplete.
+// Disabled by default until a truly jurisdiction-safe pattern set exists.
+$govdoc_conflict_patterns = [];
+$govdocConflictPatternsPath = __DIR__ . '/src/govdoc_conflict_patterns.json';
+if (is_file($govdocConflictPatternsPath)) {
+    $rawGovdocConflictPatterns = json_decode((string)@file_get_contents($govdocConflictPatternsPath), true);
+    if (is_array($rawGovdocConflictPatterns)) {
+        $govdoc_conflict_patterns = $rawGovdocConflictPatterns;
+    }
+}
+
+// Provider client loader.
 $providerClientClass = '\\HOAKit\\AI\\ProviderAiClient';
 if (!class_exists($providerClientClass)) {
     $aiDependencyFiles = [
@@ -214,19 +231,11 @@ if (!class_exists($providerClientClass)) {
 
     $providerClientFallbacks = [
         __DIR__ . '/src/AI/ProviderAiClient.php',
-        __DIR__ . '/src/AI/AnthropicClient-superseded.php',
-        __DIR__ . '/src/AI/AnthropicClient copy superseded.php',
     ];
     foreach ($providerClientFallbacks as $fallbackPath) {
         if (file_exists($fallbackPath)) {
             require_once $fallbackPath;
             if (class_exists($providerClientClass)) {
-                break;
-            }
-
-            // Legacy adapter: old files define HOAKit\AI\AnthropicClient.
-            if (class_exists('\\HOAKit\\AI\\AnthropicClient') && !class_exists($providerClientClass)) {
-                class_alias('\\HOAKit\\AI\\AnthropicClient', $providerClientClass);
                 break;
             }
         }
@@ -256,14 +265,14 @@ function getConfiguredAiProvider(): string
  */
 function getAiProviderRuntimeConfigs(): array
 {
-    global $anthropic_api_key, $anthropic_api_base, $anthropic_timeout_secs;
+    global $ai_api_key, $ai_api_base, $ai_timeout_secs;
 
     return [
         'anthropic' => [
             'client_class' => \HOAKit\AI\ProviderAiClient::class,
-            'api_key' => (string)$anthropic_api_key,
-            'base_url' => (string)$anthropic_api_base,
-            'timeout_secs' => (int)$anthropic_timeout_secs,
+            'api_key' => (string)$ai_api_key,
+            'base_url' => (string)$ai_api_base,
+            'timeout_secs' => (int)$ai_timeout_secs,
         ],
     ];
 }

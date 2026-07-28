@@ -127,22 +127,18 @@
     },
     "topic_overrides": {
         "arc/appeal_rights": [],
-        "arc/approval_authority": {
-            "must_avoid": [
-                "timing and time limits for decision"
-            ]
-        },
+        "arc/approval_authority": [],
         "arc/decision_timeline": {
             "must_include": [
                 "legal requirements",
                 "process",
-                "timing"
+                "timing",
+                "caveat that an association should not have a policy that deems an application approved if no action is taken within a certain time limit as that would indicate a procedural lapse and denial of due process"
             ],
             "must_avoid": [
                 "source of authority, which is discussed elsewhere"
             ]
         },
-        "assessments/general_andnotices": [],
         "assessments/regular_assessment_procedures": {
             "must_include": [
                 "any regular dues increase limits, considering both statutes and governing documents"

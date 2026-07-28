@@ -28,7 +28,7 @@
  *   With no argument it defaults to the CP Lakes CC&R sample document.
  *
  * NOTES
- *   - Requires $anthropic_api_key + $ai_model in config. Without them, AI
+ *   - Requires $ai_api_key + $ai_model in config. Without them, AI
  *     returns an empty set (the harness still runs and reports zero rows).
  *   - Read-only: it does not write any .analysis.json or modify the profile.
  */

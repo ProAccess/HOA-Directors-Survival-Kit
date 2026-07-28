@@ -1,0 +1,332 @@
+[
+  {
+    "id": "committee_rule_adoption",
+    "name": "Committee Rule-Adoption Authority",
+    "severity": "high",
+    "statute_reference": "California Civil Code §§4340, 4350, 4360",
+    "description": "Provisions delegating rule-adoption or amendment authority to committees rather than the board. Only the board may adopt, amend, or repeal operating rules.",
+    "recommendation": "Amend to clarify all operating rules are adopted by the board only; committees are advisory.",
+    "patterns": [
+      {
+        "regex": "/\\bcommittee\\b.{0,80}\\b(adopt|amend|repeal|promulgate)\\b.{0,80}\\b(rules|regulations|standards|guidelines)/i",
+        "description": "Committee adopting or amending rules/standards",
+        "confidence": 0.8
+      },
+      {
+        "regex": "/\\bcommittee\\b.{0,60}\\bsole.*discretion\\b.{0,80}\\b(rules|standards|regulations)/i",
+        "description": "Committee sole discretion over rules",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "id": "election_inspector_absent",
+    "name": "Election Inspector of Elections Absent",
+    "severity": "high",
+    "statute_reference": "California Civil Code §5110",
+    "description": "No inspector of elections provision. Board or secretary counting ballots is prohibited. Statute requires independent third-party inspector.",
+    "recommendation": "Add inspector of elections requirements with disqualification criteria and duties per §5110.",
+    "patterns": [
+      {
+        "regex": "/\\bsecretary\\b.{0,60}\\b(count|tally|tabulate)\\b.{0,60}\\bballot/i",
+        "description": "Secretary counting ballots",
+        "confidence": 0.9
+      },
+      {
+        "regex": "/\\bboard\\b.{0,80}\\b(count|tally|tabulate|certify)\\b.{0,80}\\b(ballot|vote|election)/i",
+        "description": "Board counting or certifying ballots",
+        "confidence": 0.75
+      }
+    ]
+  },
+  {
+    "id": "secret_ballot_absent",
+    "name": "Secret Written Ballot Elections",
+    "severity": "high",
+    "statute_reference": "California Civil Code §5115",
+    "description": "Elections conducted by show of hands, voice vote, or at board discretion. Statute requires secret written ballot for director elections.",
+    "recommendation": "Require secret written ballot for all director elections and votes specified in §5115.",
+    "patterns": [
+      {
+        "regex": "/show\\s+of\\s+hands/i",
+        "description": "Show of hands voting",
+        "confidence": 0.95
+      },
+      {
+        "regex": "/voice\\s+vote/i",
+        "description": "Voice vote for elections",
+        "confidence": 0.85
+      },
+      {
+        "regex": "/\\bacclamation\\b/i",
+        "description": "Election by acclamation",
+        "confidence": 0.8
+      },
+      {
+        "regex": "/ballot.{0,60}discretion\\s+of\\s+the\\s+board/i",
+        "description": "Ballot method at board discretion",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "id": "executive_session_broad",
+    "name": "Overly Broad Executive Session Authority",
+    "severity": "high",
+    "statute_reference": "California Civil Code §4935",
+    "description": "Board may meet in closed/executive session for any matter it deems appropriate. Statute provides an exclusive list of permitted executive session topics.",
+    "recommendation": "Replace open-ended authority with the exclusive list from §4935; require topic announcement before convening.",
+    "patterns": [
+      {
+        "regex": "/closed\\s+session.{0,100}(any|all).{0,60}(matter|business|topic|item)/i",
+        "description": "Closed session for any matter",
+        "confidence": 0.85
+      },
+      {
+        "regex": "/executive\\s+session.{0,80}(deems|determine[sd]).{0,60}(appropriate|necessary|confidential)/i",
+        "description": "Executive session at board discretion",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "id": "idr_absent",
+    "name": "Internal Dispute Resolution (IDR) Absent",
+    "severity": "high",
+    "statute_reference": "California Civil Code §§5900–5920",
+    "description": "No IDR/meet-and-confer process provided. Document jumps directly to arbitration or litigation. Statute requires no-cost IDR available to members.",
+    "recommendation": "Add full IDR procedure as required by §§5905, 5910; available at no cost to member.",
+    "patterns": [
+      {
+        "regex": "/dispute[sd]?.{0,80}(submitted|referred|resolved).{0,60}arbitration/i",
+        "description": "Direct to arbitration without IDR",
+        "confidence": 0.7
+      },
+      {
+        "regex": "/mandatory\\s+arbitration/i",
+        "description": "Mandatory arbitration clause",
+        "confidence": 0.75
+      },
+      {
+        "regex": "/all\\s+(claims?|disputes?|controversies?).{0,60}arbitration/i",
+        "description": "All disputes to arbitration",
+        "confidence": 0.8
+      }
+    ]
+  },
+  {
+    "id": "reserve_study_absent",
+    "name": "Reserve Study Absent or Board-Only",
+    "severity": "high",
+    "statute_reference": "California Civil Code §§5550, 5560, 5570",
+    "description": "No reserve study requirement, or reserves set solely at board discretion without study. Statute requires tri-annual visual inspection and annual board review.",
+    "recommendation": "Add reserve study requirement with required content, tri-annual inspection cycle, and annual review.",
+    "patterns": [
+      {
+        "regex": "/reserve.{0,80}(board.{0,30}(determines?|discretion|deems)|as\\s+deemed\\s+appropriate)/i",
+        "description": "Reserve funding at board discretion only",
+        "confidence": 0.8
+      }
+    ]
+  },
+  {
+    "id": "special_assessment_unlimited",
+    "name": "Unlimited Board Special Assessment Authority",
+    "severity": "high",
+    "statute_reference": "California Civil Code §5605(b)",
+    "description": "Board may levy special assessments in any amount at its discretion. Statute limits to 5% of budgeted gross expenses without member vote.",
+    "recommendation": "Align special assessment authority with §5605 thresholds; specify emergency exception per §5610.",
+    "patterns": [
+      {
+        "regex": "/special\\s+assessment.{0,100}(board.{0,40}(determines?|deems|discretion)|without\\s+(limit|restriction)|any\\s+amount)/i",
+        "description": "Unlimited special assessment board authority",
+        "confidence": 0.8
+      }
+    ]
+  },
+  {
+    "id": "lien_foreclosure_outdated",
+    "name": "Outdated Lien and Foreclosure Procedures",
+    "severity": "high",
+    "statute_reference": "California Civil Code §§5660, 5700, 5705, 5720",
+    "description": "Lien procedures that lack statutory prerequisites: pre-lien notice, payment plan offer, executive session discussion, or required waiting periods.",
+    "recommendation": "Update to comply with §§5700–5740 prerequisites; add pre-lien notice and payment plan offer requirements.",
+    "patterns": [
+      {
+        "regex": "/lien.{0,80}(thirty|30)\\s*days\\s+.{0,40}delinquency/i",
+        "description": "Lien after 30 days without statutory prerequisites",
+        "confidence": 0.65
+      }
+    ]
+  },
+  {
+    "id": "architectural_timeline_absent",
+    "name": "Architectural Review Timeline Absent or Vague",
+    "severity": "medium",
+    "statute_reference": "California Civil Code §4765",
+    "description": "Architectural review conducted within 'reasonable time' without specific deadline or deemed-approved consequence. Statute requires fair, expeditious process.",
+    "recommendation": "Add specific decision timeline; add deemed-approved consequence; add appeal process per §4765(a)(5).",
+    "patterns": [
+      {
+        "regex": "/architectural.{0,100}reasonable\\s+time/i",
+        "description": "Architectural review within 'reasonable time' only",
+        "confidence": 0.8
+      },
+      {
+        "regex": "/committee.{0,80}respond.{0,60}reasonable/i",
+        "description": "Vague committee response timeline",
+        "confidence": 0.7
+      }
+    ]
+  },
+  {
+    "id": "architectural_appeal_absent",
+    "name": "Architectural Decision Final at Committee Level",
+    "severity": "high",
+    "statute_reference": "California Civil Code §4765(a)(5)",
+    "description": "Architectural committee decisions stated to be final with no appeal to board. Statute requires opportunity to be heard and right to appeal to board.",
+    "recommendation": "Add appeal process to board; remove 'final' language at committee level; add hearing opportunity.",
+    "patterns": [
+      {
+        "regex": "/\\b(committee|ACC|ARC).{0,80}decision.{0,40}(is\\s+)?final\\b/i",
+        "description": "Committee decision stated as final",
+        "confidence": 0.9
+      },
+      {
+        "regex": "/not\\s+subject\\s+to\\s+(appeal|review)/i",
+        "description": "No appeal or review provision",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "id": "solar_restrictions",
+    "name": "Solar Energy Restrictions",
+    "severity": "high",
+    "statute_reference": "California Civil Code §714",
+    "description": "Blanket prohibition or unreasonable restrictions on solar panel installation. Statute prohibits unenforceable restrictions on solar energy systems.",
+    "recommendation": "Remove prohibition; limit approval criteria to reasonable aesthetics only per §714.",
+    "patterns": [
+      {
+        "regex": "/solar.{0,80}(prohibited|shall\\s+not|no.*permitted|not\\s+allowed|prohibited)/i",
+        "description": "Solar panel prohibition",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "id": "pet_prohibition",
+    "name": "Blanket Pet Prohibition",
+    "severity": "high",
+    "statute_reference": "California Civil Code §4715",
+    "description": "Prohibition of all animals or pets on the property. Statute requires associations to allow at least one pet per unit.",
+    "recommendation": "Replace blanket prohibition with reasonable pet rules; cannot prohibit at least one pet per unit.",
+    "patterns": [
+      {
+        "regex": "/no\\s+(animals|pets|dogs|cats).{0,60}(permitted|allowed|shall\\s+be\\s+kept)/i",
+        "description": "Blanket animal/pet prohibition",
+        "confidence": 0.9
+      },
+      {
+        "regex": "/(animals|pets).{0,60}(shall\\s+not|not\\s+be).{0,60}(permitted|allowed|kept)/i",
+        "description": "Pets not permitted or allowed",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "id": "rental_cap_below_threshold",
+    "name": "Rental Restriction Below Statutory Minimum",
+    "severity": "high",
+    "statute_reference": "California Civil Code §4740 (AB 3182, 2020)",
+    "description": "Rental cap restricts more than 75% of units from being rented (cap below 25%), or requires board approval for ordinary rentals. AB 3182 prohibits caps below 25%.",
+    "recommendation": "Ensure any rental cap allows at least 25% of units to be rented; remove board approval requirements for ordinary rentals.",
+    "patterns": [
+      {
+        "regex": "/(ten|10|fifteen|15|twenty|20)\\s*(percent|%)\\s*.{0,60}(unit[s]?\\s+(may|can)\\s+be\\s+rent|rental)/i",
+        "description": "Rental cap at 10-20% of units",
+        "confidence": 0.85
+      },
+      {
+        "regex": "/rental.{0,60}board.{0,40}approval\\s+required/i",
+        "description": "Board approval required for rentals",
+        "confidence": 0.75
+      }
+    ]
+  },
+  {
+    "id": "discriminatory_covenants",
+    "name": "Discriminatory Covenants or Restrictions",
+    "severity": "high",
+    "statute_reference": "Government Code §12956.1; Fair Housing Act",
+    "description": "Provisions restricting ownership or occupancy based on race, color, religion, sex, national origin, ancestry, disability, or familial status.",
+    "recommendation": "Include §12956.1 notice; seek member vote to formally remove discriminatory language.",
+    "patterns": [
+      {
+        "regex": "/\\bcaucasian\\b/i",
+        "description": "Caucasian race restriction",
+        "confidence": 0.99
+      },
+      {
+        "regex": "/\\b(race|ancestry|national\\s+origin).{0,60}(member|owner|occupant|purchaser)/i",
+        "description": "Race or ancestry restriction on membership/ownership",
+        "confidence": 0.7
+      }
+    ]
+  },
+  {
+    "id": "enforcement_board_discretion",
+    "name": "Enforcement Without Due Process Requirements",
+    "severity": "high",
+    "statute_reference": "California Civil Code §5855",
+    "description": "Board may impose fines at its sole discretion without specified notice, hearing, or appeal procedures. Statute requires written notice, opportunity to appear, and formal hearing.",
+    "recommendation": "Add disciplinary procedure per §5855: notice, hearing right, board decision within 15 days, and notice of decision.",
+    "patterns": [
+      {
+        "regex": "/fine[sd]?.{0,80}(board.{0,30}(discretion|determines?|deems)|at\\s+its\\s+discretion|sole\\s+discretion)/i",
+        "description": "Fines at board discretion",
+        "confidence": 0.85
+      },
+      {
+        "regex": "/suspend.{0,80}(board.{0,30}(discretion|determines?)|at\\s+its\\s+discretion)/i",
+        "description": "Suspension at board discretion without process",
+        "confidence": 0.8
+      }
+    ]
+  },
+  {
+    "id": "transfer_fee_flat",
+    "name": "Flat Transfer Fee Not Tied to Actual Costs",
+    "severity": "medium",
+    "statute_reference": "California Civil Code §§4530, 4575",
+    "description": "Fixed transfer fee unrelated to actual document preparation costs. Statute limits fees to actual costs plus up to 10% for document preparation.",
+    "recommendation": "Replace flat fees with actual-cost-based fees; confirm compliance with §4530 disclosures.",
+    "patterns": [
+      {
+        "regex": "/transfer\\s+fee\\s+(of\\s+)?\\$\\d+/i",
+        "description": "Fixed dollar transfer fee",
+        "confidence": 0.8
+      },
+      {
+        "regex": "/administrative\\s+fee.{0,60}transfer.{0,60}\\$\\d+/i",
+        "description": "Fixed administrative transfer fee",
+        "confidence": 0.75
+      }
+    ]
+  },
+  {
+    "id": "conflict_of_interest_vague",
+    "name": "Vague or Absent Conflict of Interest Policy",
+    "severity": "medium",
+    "statute_reference": "Corporations Code §7233; California Civil Code §5350",
+    "description": "Absent or overly vague conflict of interest provisions that do not track the two-prong statutory safe harbor requirements.",
+    "recommendation": "Add conflict of interest policy incorporating §7233 procedures including disclosure, abstention, and safe harbor requirements.",
+    "patterns": [
+      {
+        "regex": "/conflict.{0,40}interest.{0,80}(shall\\s+not\\s+vote|must\\s+abstain|recuse)/i",
+        "description": "Basic abstention only, without full §7233 procedure",
+        "confidence": 0.5
+      }
+    ]
+  }
+]

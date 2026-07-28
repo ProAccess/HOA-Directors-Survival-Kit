@@ -1,0 +1,33 @@
+{
+    "assn_id": "940437614505CPLAKE",
+    "govdoc_fingerprints": {
+        "CP Lakes Bylaws.pdf": "858e1d03cfe6061b18e3fb3c00ac68148455a4bd9b7ae72186bd0739ec6f69fd",
+        "CP Lakes CC&R's.pdf": "e940901cb1b36d876e72e05bf32c6c4b73f6e6a56fdc2cc74dfe277c46c50b9e"
+    },
+    "extracted_topics": [
+        "disclosure/assessment_disclosure",
+        "assessments/regular_assessment_procedures",
+        "assessments/general_and_notices",
+        "assessments/special_assessment_procedures",
+        "fiduciary/standard_of_care",
+        "fiduciary/business_judgment",
+        "fiduciary/due_diligence",
+        "corp_structure/quasi_government",
+        "rules/amendment_procedures",
+        "rules/enforcement_consistency",
+        "election/ballot_requirements",
+        "election/timeline",
+        "election/quorum",
+        "open_meeting/member_participation",
+        "open_meeting/executive_session",
+        "open_meeting/notice_requirement",
+        "open_meeting/minutes_requirement",
+        "reserve/study_requirement",
+        "enforcement/idrs",
+        "enforcement/due_process",
+        "arc/appeal_rights",
+        "arc/approval_authority"
+    ],
+    "conflicts": [],
+    "last_extraction": "2026-07-28T18:55:13+00:00"
+}

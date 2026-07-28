@@ -1,0 +1,42 @@
+{
+    "report_version": "v1",
+    "generated_at": "2026-07-27T21:57:48+00:00",
+    "assn_id": "940437614505CPLAKE",
+    "files_analyzed": 2,
+    "total_defects_found": 3,
+    "defects": [
+        {
+            "category": "Blanket Pet Prohibition",
+            "severity": "high",
+            "pattern_description": "Blanket animal/pet prohibition",
+            "statute_reference": "California Civil Code \u00a74715",
+            "matched_text": "No animals, or birds of any kind shall be raised, bred, kept or allowed",
+            "matched_position": 44932,
+            "document": "CP Lakes CC&R's.pdf",
+            "confidence": 0.9,
+            "recommendation": "Replace blanket prohibition with reasonable pet rules; cannot prohibit at least one pet per unit."
+        },
+        {
+            "category": "Committee Rule-Adoption Authority",
+            "severity": "high",
+            "pattern_description": "Committee sole discretion over rules",
+            "statute_reference": "California Civil Code \u00a7\u00a74340, 4350, 4360",
+            "matched_text": "committee may from time to time, in its sole discretion, adopt, amend and repeal rules",
+            "matched_position": 54909,
+            "document": "CP Lakes CC&R's.pdf",
+            "confidence": 0.85,
+            "recommendation": "Amend to clarify all operating rules are adopted by the board only; committees are advisory."
+        },
+        {
+            "category": "Committee Rule-Adoption Authority",
+            "severity": "high",
+            "pattern_description": "Committee adopting or amending rules/standards",
+            "statute_reference": "California Civil Code \u00a7\u00a74340, 4350, 4360",
+            "matched_text": "committee may from time to time, in its sole discretion, adopt, amend and repeal rules",
+            "matched_position": 54909,
+            "document": "CP Lakes CC&R's.pdf",
+            "confidence": 0.8,
+            "recommendation": "Amend to clarify all operating rules are adopted by the board only; committees are advisory."
+        }
+    ]
+}

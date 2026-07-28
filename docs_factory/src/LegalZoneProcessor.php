@@ -256,7 +256,7 @@ class LegalZoneProcessor
      * The stub logs what it would send so authors can see zone detection is working.
      *
      * TO CONNECT A REAL AI PROVIDER:
-     *   1. Replace the stub body with an API call (OpenAI, Anthropic, etc.)
+     *   1. Replace the stub body with an API call for the selected provider.
      *   2. Update MODEL_ID to reflect the new model family.
      *   3. Increment PROMPT_VERSION to invalidate existing cache entries.
      *   4. Keep the same method signature: string $zoneContent, string $topicHint,

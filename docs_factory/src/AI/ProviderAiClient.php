@@ -3,7 +3,7 @@
 namespace HOAKit\AI;
 
 /**
- * Provider-neutral AI API client implementation for current Anthropic-backed
+ * Provider-neutral AI API client implementation for the currently configured
  * runtime. Naming stays neutral while preserving existing behavior.
  */
 class ProviderAiClient extends AbstractAiClient

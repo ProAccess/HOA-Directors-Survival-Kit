@@ -149,6 +149,17 @@ try {
             );
             $handler->setLegalPackageResolver($legalResolver);
             error_log('⚖️ SYMFONY PROCESSOR: LegalPackageResolver wired (author=' . ($authorIdForLegal ?? 'none') . ')');
+
+            // Tier 0: Wire user's governing-document-customized entries when AIEnhance is on.
+            if (!empty($context['create_ai_enhance_enabled']) && !empty($context['assn_id'])) {
+                try {
+                    $assnRoot = rtrim((string)$path_userfiles, '/') . '/' . $context['assn_id'];
+                    $govdocModifiedService = new \HOAKit\GovdocModifiedService($context['assn_id'], $assnRoot);
+                    $handler->setGovdocModifiedService($govdocModifiedService);
+                } catch (\Exception $govEx) {
+                    error_log('⚠️ SYMFONY PROCESSOR: Failed to wire GovdocModifiedService: ' . $govEx->getMessage());
+                }
+            }
         } catch (\Exception $legalEx) {
             // Non-fatal: legal functions return '' gracefully when resolver is absent
             error_log('⚠️ SYMFONY PROCESSOR: Failed to wire LegalPackageResolver: ' . $legalEx->getMessage());

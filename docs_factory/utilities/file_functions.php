@@ -1185,7 +1185,1291 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'warnings' => $extractResult['warnings'],
             'min_confidence' => $minConfidence,
             'suggestions' => $suggestions,
-            'analysis_file' => basename($analysisFile)
+            'analysis_file' => basename($analysisFile),
+        ]);
+        exit;
+    } elseif ($action === 'cancelGovdocExtraction') {
+        header('Content-Type: application/json');
+
+        $cancelAssnId = trim((string)($_POST['assn_ID'] ?? $_GET['assn_ID'] ?? $assn_ID));
+        if ($cancelAssnId === '') {
+            echo json_encode(['success' => false, 'error' => 'Missing assn_ID']);
+            exit;
+        }
+
+        $cancelDir = rtrim((string)$path_userfiles, '/') . '/' . $cancelAssnId . '/Govdoc_Modified';
+        if (!is_dir($cancelDir)) {
+            @mkdir($cancelDir, 0777, true);
+        }
+        $cancelPath = $cancelDir . '/extraction_cancel.flag';
+        @file_put_contents($cancelPath, date('c'));
+
+        echo json_encode([
+            'success' => true,
+            'cancel_requested' => true,
+            'cancel_path' => $cancelPath,
+        ]);
+        exit;
+    } elseif ($action === 'checkAiProviderHealth') {
+        header('Content-Type: application/json');
+
+        if (!function_exists('getConfiguredAiProviderConfig') || !function_exists('getConfiguredAiProvider')) {
+            echo json_encode([
+                'success' => false,
+                'available' => false,
+                'reason' => 'AI provider config functions unavailable',
+            ]);
+            exit;
+        }
+
+        $provider = (string)getConfiguredAiProvider();
+        $cfg = getConfiguredAiProviderConfig($provider);
+        $apiKey = trim((string)($cfg['api_key'] ?? ''));
+        $baseUrl = rtrim(trim((string)($cfg['base_url'] ?? '')), '/');
+
+        if ($apiKey === '' || $baseUrl === '') {
+            echo json_encode([
+                'success' => true,
+                'available' => false,
+                'provider' => $provider,
+                'reason' => 'Missing API key or base URL',
+            ]);
+            exit;
+        }
+
+        $url = $baseUrl . '/models';
+        $ch = curl_init($url);
+        if ($ch === false) {
+            echo json_encode([
+                'success' => true,
+                'available' => false,
+                'provider' => $provider,
+                'reason' => 'cURL init failed',
+            ]);
+            exit;
+        }
+
+        curl_setopt_array($ch, [
+            CURLOPT_HTTPGET => true,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_HTTPHEADER => [
+                'Content-Type: application/json',
+                'x-api-key: ' . $apiKey,
+                'anthropic-version: 2023-06-01',
+            ],
+            CURLOPT_CONNECTTIMEOUT => 5,
+            CURLOPT_TIMEOUT => 8,
+        ]);
+
+        $started = microtime(true);
+        $raw = curl_exec($ch);
+        $elapsedMs = (int)round((microtime(true) - $started) * 1000);
+
+        if ($raw === false) {
+            $err = curl_error($ch);
+            $errno = curl_errno($ch);
+            curl_close($ch);
+            echo json_encode([
+                'success' => true,
+                'available' => false,
+                'provider' => $provider,
+                'reason' => 'Transport failure (' . $errno . '): ' . $err,
+                'latency_ms' => $elapsedMs,
+            ]);
+            exit;
+        }
+
+        $status = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+
+        if ($status >= 200 && $status < 300) {
+            echo json_encode([
+                'success' => true,
+                'available' => true,
+                'provider' => $provider,
+                'reason' => 'Provider reachable',
+                'latency_ms' => $elapsedMs,
+            ]);
+            exit;
+        }
+
+        if ($status === 401 || $status === 403) {
+            echo json_encode([
+                'success' => true,
+                'available' => false,
+                'provider' => $provider,
+                'reason' => 'Provider reachable but authentication rejected (HTTP ' . $status . ')',
+                'latency_ms' => $elapsedMs,
+            ]);
+            exit;
+        }
+
+        echo json_encode([
+            'success' => true,
+            'available' => false,
+            'provider' => $provider,
+            'reason' => 'Provider returned HTTP ' . $status,
+            'latency_ms' => $elapsedMs,
+        ]);
+        exit;
+    } elseif ($action === 'getGovdocExtractionProgress') {
+        header('Content-Type: application/json');
+
+        $progressAssnId = trim((string)($_POST['assn_ID'] ?? $_GET['assn_ID'] ?? $assn_ID));
+        if ($progressAssnId === '') {
+            echo json_encode(['success' => false, 'error' => 'Missing assn_ID']);
+            exit;
+        }
+
+        $progressPath = rtrim((string)$path_userfiles, '/') . '/' . $progressAssnId . '/Govdoc_Modified/extraction_progress.json';
+        if (!is_file($progressPath)) {
+            echo json_encode(['success' => true, 'available' => false]);
+            exit;
+        }
+
+        $decoded = json_decode((string)@file_get_contents($progressPath), true);
+        if (!is_array($decoded)) {
+            echo json_encode(['success' => false, 'error' => 'Could not parse extraction progress.']);
+            exit;
+        }
+
+        echo json_encode(['success' => true, 'available' => true, 'progress' => $decoded]);
+        exit;
+    } elseif ($action === 'listGovdocTopicsForTest') {
+        header('Content-Type: application/json');
+
+        $roleCode = isset($_SESSION['user_type']) ? (int)$_SESSION['user_type'] : USER_TYPE_USER;
+        if ($roleCode !== USER_TYPE_ADMIN) {
+            http_response_code(403);
+            echo json_encode(['success' => false, 'error' => 'Admin role required.']);
+            exit;
+        }
+
+        if ($assn_ID === '') {
+            echo json_encode(['success' => false, 'error' => 'Missing assn_ID']);
+            exit;
+        }
+
+        $jurisdictionKey = 'global/default';
+        $profilePaths = [
+            rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/Profile_' . $assn_ID . '.json',
+            rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/profile.json',
+            rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/Profile.json',
+        ];
+        $profileFound = null;
+        foreach ($profilePaths as $profilePath) {
+            if (is_file($profilePath)) {
+                $profileFound = $profilePath;
+                break;
+            }
+        }
+        if ($profileFound !== null) {
+            $profileData = json_decode((string)@file_get_contents($profileFound), true);
+            if (is_array($profileData)) {
+                $country = '';
+                $stateAbbr = '';
+                if (is_array($profileData['country'] ?? null)) {
+                    $countryField = $profileData['country'];
+                    if (is_array($countryField) && isset($countryField['value'])) {
+                        $country = strtolower(trim((string)$countryField['value']));
+                    }
+                } elseif (is_string($profileData['country'] ?? null)) {
+                    $country = strtolower(trim($profileData['country']));
+                }
+                if (is_array($profileData['state_abbr'] ?? null)) {
+                    $stateField = $profileData['state_abbr'];
+                    if (is_array($stateField) && isset($stateField['value'])) {
+                        $stateAbbr = strtolower(trim((string)$stateField['value']));
+                    }
+                } elseif (is_string($profileData['state_abbr'] ?? null)) {
+                    $stateAbbr = strtolower(trim($profileData['state_abbr']));
+                }
+
+                $jurisdictionKey = \HOAKit\Jurisdictions::keyFromProfile(
+                    $country ?: null,
+                    $stateAbbr ?: null
+                );
+            }
+        }
+
+        $topicKeys = [];
+        $gendocsBase = APP_ROOT . '/docs_factory/gendocs/legal_packages/jurisdictions/' . $jurisdictionKey;
+        if (is_dir($gendocsBase)) {
+            $scanner = function ($dir, $prefix = '') use (&$scanner, &$topicKeys) {
+                if (!is_dir($dir)) return;
+                try {
+                    $iterator = new \DirectoryIterator($dir);
+                    foreach ($iterator as $entry) {
+                        if ($entry->isDot()) continue;
+                        if ($entry->isFile() && strtolower((string)pathinfo($entry->getFilename(), PATHINFO_EXTENSION)) === 'md') {
+                            $filename = pathinfo($entry->getFilename(), PATHINFO_FILENAME);
+                            $topicKey = $prefix . $filename;
+                            if (!in_array($topicKey, $topicKeys, true)) {
+                                $topicKeys[] = $topicKey;
+                            }
+                        } elseif ($entry->isDir()) {
+                            $newPrefix = $prefix . $entry->getFilename() . '/';
+                            $scanner($entry->getPathname(), $newPrefix);
+                        }
+                    }
+                } catch (\Exception $e) {
+                    // Non-fatal scan issues are ignored for this utility listing.
+                }
+            };
+            $scanner($gendocsBase);
+        }
+
+        sort($topicKeys, SORT_STRING);
+        echo json_encode([
+            'success' => true,
+            'assn_id' => $assn_ID,
+            'jurisdiction_key' => $jurisdictionKey,
+            'topic_keys' => $topicKeys,
+        ]);
+        exit;
+    } elseif ($action === 'testGovdocTopicSubtopic') {
+        header('Content-Type: application/json');
+
+        $roleCode = isset($_SESSION['user_type']) ? (int)$_SESSION['user_type'] : USER_TYPE_USER;
+        if ($roleCode !== USER_TYPE_ADMIN) {
+            http_response_code(403);
+            echo json_encode(['success' => false, 'error' => 'Admin role required.']);
+            exit;
+        }
+
+        $topicKey = trim((string)($_POST['topic_key'] ?? ''));
+        $forceRefresh = !empty($_POST['force_refresh']) && (string)$_POST['force_refresh'] !== '0';
+        if ($assn_ID === '') {
+            echo json_encode(['success' => false, 'error' => 'Missing assn_ID']);
+            exit;
+        }
+        if (!preg_match('/^[a-z0-9_\-]+\/[a-z0-9_\-]+$/', $topicKey)) {
+            echo json_encode(['success' => false, 'error' => 'Invalid topic_key format. Expected category/subtopic.']);
+            exit;
+        }
+
+        $assnRoot = rtrim((string)$path_userfiles, '/') . '/' . $assn_ID;
+        $service = new \HOAKit\GovdocModifiedService($assn_ID, $assnRoot);
+
+        $govdocTexts = $service->loadGovdocTexts();
+        if (empty($govdocTexts)) {
+            echo json_encode(['success' => false, 'error' => 'No governing document text available.']);
+            exit;
+        }
+
+        $jurisdictionKey = 'global/default';
+        $profilePaths = [
+            rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/Profile_' . $assn_ID . '.json',
+            rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/profile.json',
+            rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/Profile.json',
+        ];
+        $profileFound = null;
+        foreach ($profilePaths as $profilePath) {
+            if (is_file($profilePath)) {
+                $profileFound = $profilePath;
+                break;
+            }
+        }
+        if ($profileFound !== null) {
+            $profileData = json_decode((string)@file_get_contents($profileFound), true);
+            if (is_array($profileData)) {
+                $country = '';
+                $stateAbbr = '';
+                if (is_array($profileData['country'] ?? null)) {
+                    $countryField = $profileData['country'];
+                    if (is_array($countryField) && isset($countryField['value'])) {
+                        $country = strtolower(trim((string)$countryField['value']));
+                    }
+                } elseif (is_string($profileData['country'] ?? null)) {
+                    $country = strtolower(trim($profileData['country']));
+                }
+                if (is_array($profileData['state_abbr'] ?? null)) {
+                    $stateField = $profileData['state_abbr'];
+                    if (is_array($stateField) && isset($stateField['value'])) {
+                        $stateAbbr = strtolower(trim((string)$stateField['value']));
+                    }
+                } elseif (is_string($profileData['state_abbr'] ?? null)) {
+                    $stateAbbr = strtolower(trim($profileData['state_abbr']));
+                }
+
+                $jurisdictionKey = \HOAKit\Jurisdictions::keyFromProfile(
+                    $country ?: null,
+                    $stateAbbr ?: null
+                );
+            }
+        }
+
+        $authorIdForLegal = $_SESSION['author_id'] ?? null;
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_write_close();
+        }
+        $authorLegalBase = $authorIdForLegal ? rtrim(getAuthorfilesLegalPackagesPath($authorIdForLegal), '/') : '';
+        $legalResolver = new \HOAKit\LegalPackageResolver($authorLegalBase, APP_ROOT . '/docs_factory/gendocs/legal_packages');
+        $baseContent = $legalResolver->content($topicKey, $jurisdictionKey, 'insert');
+        if (trim((string)$baseContent) === '') {
+            echo json_encode(['success' => false, 'error' => 'No base content found for selected topic.']);
+            exit;
+        }
+
+        $clearTopicCacheEntry = static function (string $assnRootPath, string $key): void {
+            $clean = preg_replace('/[^a-zA-Z0-9_\-\/]/', '', $key);
+            if (!is_string($clean) || $clean === '' || str_contains($clean, '..') || str_starts_with($clean, '/')) {
+                return;
+            }
+            $clean = trim($clean, '/');
+            $topicPath = $assnRootPath . '/Govdoc_Modified/' . $clean . '.md';
+            if (is_file($topicPath)) {
+                @unlink($topicPath);
+            }
+
+            $metaPath = $assnRootPath . '/Govdoc_Modified/extraction_metadata.json';
+            if (!is_file($metaPath)) return;
+            $meta = json_decode((string)@file_get_contents($metaPath), true);
+            if (!is_array($meta)) return;
+
+            if (is_array($meta['extracted_topics'] ?? null)) {
+                $meta['extracted_topics'] = array_values(array_filter($meta['extracted_topics'], static function ($k) use ($clean) {
+                    return (string)$k !== $clean;
+                }));
+            }
+            if (is_array($meta['conflicts'] ?? null) && isset($meta['conflicts'][$clean])) {
+                unset($meta['conflicts'][$clean]);
+            }
+            @file_put_contents($metaPath, json_encode($meta, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+        };
+
+        $topicResultCachePath = $assnRoot . '/Govdoc_Modified/topic_result_cache.json';
+        $legacyTopicTestCachePath = $assnRoot . '/Govdoc_Modified/topic_test_cache.json';
+        $loadTopicResultCache = static function (string $cachePath, string $legacyPath = ''): array {
+            if (is_file($cachePath)) {
+                $decoded = json_decode((string)@file_get_contents($cachePath), true);
+                if (is_array($decoded)) {
+                    return $decoded;
+                }
+            }
+            if ($legacyPath !== '' && is_file($legacyPath)) {
+                $decoded = json_decode((string)@file_get_contents($legacyPath), true);
+                if (is_array($decoded)) {
+                    return $decoded;
+                }
+            }
+            return [];
+        };
+        $saveTopicResultCache = static function (string $cachePath, array $cache): void {
+            $dir = dirname($cachePath);
+            if (!is_dir($dir)) {
+                @mkdir($dir, 0777, true);
+            }
+            // Keep cache bounded to avoid unbounded growth.
+            if (count($cache) > 300) {
+                $cache = array_slice($cache, -300, null, true);
+            }
+            @file_put_contents($cachePath, json_encode($cache, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+        };
+
+        $govdocFingerprintHash = hash(
+            'sha256',
+            json_encode($service->computeGovdocFingerprints(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?: '[]'
+        );
+        $baseContentHash = hash('sha256', (string)$baseContent);
+        $modelSignature = implode('|', [
+            (string)(getenv('AI_PROVIDER') ?: ''),
+            (string)(getenv('AI_MODEL') ?: ''),
+            (string)(getenv('AI_LEGAL_MODEL') ?: ''),
+            (string)(getenv('AI_EXTRACTION_MODEL') ?: ''),
+            (string)(getenv('AI_PROMPT_VERSION') ?: ''),
+        ]);
+        $testCacheKey = hash('sha256', implode('|', [
+            $topicKey,
+            $jurisdictionKey,
+            $baseContentHash,
+            $govdocFingerprintHash,
+            $modelSignature,
+        ]));
+
+        $started = microtime(true);
+        if (!$forceRefresh) {
+            $cached = $service->getTopicContent($topicKey);
+            if ($cached !== null && trim($cached) !== '') {
+                echo json_encode([
+                    'success' => true,
+                    'topic_key' => $topicKey,
+                    'jurisdiction_key' => $jurisdictionKey,
+                    'source' => 'cached',
+                    'ai_modified' => true,
+                    'content' => $cached,
+                    'conflicts' => [],
+                    'duration_secs' => round(microtime(true) - $started, 2),
+                ]);
+                exit;
+            }
+
+            $topicResultCache = $loadTopicResultCache($topicResultCachePath, $legacyTopicTestCachePath);
+            $cachedRecord = $topicResultCache[$testCacheKey] ?? null;
+            if (is_array($cachedRecord) && trim((string)($cachedRecord['content'] ?? '')) !== '') {
+                echo json_encode([
+                    'success' => true,
+                    'topic_key' => $topicKey,
+                    'jurisdiction_key' => $jurisdictionKey,
+                    'source' => 'test_cache',
+                    'ai_modified' => !empty($cachedRecord['ai_modified']),
+                    'content' => (string)$cachedRecord['content'],
+                    'conflicts' => (array)($cachedRecord['conflicts'] ?? []),
+                    'duration_secs' => round(microtime(true) - $started, 2),
+                ]);
+                exit;
+            }
+        } else {
+            $clearTopicCacheEntry($assnRoot, $topicKey);
+            $topicResultCache = $loadTopicResultCache($topicResultCachePath, $legacyTopicTestCachePath);
+            $changed = false;
+            foreach ($topicResultCache as $key => $record) {
+                if (is_array($record) && (string)($record['topic_key'] ?? '') === $topicKey) {
+                    unset($topicResultCache[$key]);
+                    $changed = true;
+                }
+            }
+            if ($changed) {
+                $saveTopicResultCache($topicResultCachePath, $topicResultCache);
+            }
+            if (is_file($legacyTopicTestCachePath)) {
+                @unlink($legacyTopicTestCachePath);
+            }
+        }
+
+        $result = $service->extractAndSaveTopic($topicKey, $jurisdictionKey, (string)$baseContent, $govdocTexts);
+        if (empty($result['success'])) {
+            echo json_encode([
+                'success' => false,
+                'error' => (string)($result['error'] ?? 'Topic test failed.'),
+                'raw_excerpt' => (string)($result['raw_excerpt'] ?? ''),
+            ]);
+            exit;
+        }
+
+        $topicResultCache = $loadTopicResultCache($topicResultCachePath, $legacyTopicTestCachePath);
+        $topicResultCache[$testCacheKey] = [
+            'topic_key' => $topicKey,
+            'jurisdiction_key' => $jurisdictionKey,
+            'content' => (string)($result['content'] ?? ''),
+            'ai_modified' => !empty($result['ai_modified']),
+            'conflicts' => (array)($result['conflicts'] ?? []),
+            'base_hash' => $baseContentHash,
+            'govdoc_hash' => $govdocFingerprintHash,
+            'model_signature' => $modelSignature,
+            'updated_at' => date('c'),
+        ];
+        $saveTopicResultCache($topicResultCachePath, $topicResultCache);
+        if (is_file($legacyTopicTestCachePath)) {
+            @unlink($legacyTopicTestCachePath);
+        }
+
+        echo json_encode([
+            'success' => true,
+            'topic_key' => $topicKey,
+            'jurisdiction_key' => $jurisdictionKey,
+            'source' => 'live',
+            'ai_modified' => !empty($result['ai_modified']),
+            'content' => (string)($result['content'] ?? ''),
+            'conflicts' => (array)($result['conflicts'] ?? []),
+            'duration_secs' => round(microtime(true) - $started, 2),
+        ]);
+        exit;
+    } elseif ($action === 'getCachedGovdocTopicSubtopic') {
+        header('Content-Type: application/json');
+
+        $roleCode = isset($_SESSION['user_type']) ? (int)$_SESSION['user_type'] : USER_TYPE_USER;
+        if ($roleCode !== USER_TYPE_ADMIN) {
+            http_response_code(403);
+            echo json_encode(['success' => false, 'error' => 'Admin role required.']);
+            exit;
+        }
+
+        $topicKey = trim((string)($_POST['topic_key'] ?? ''));
+        if ($assn_ID === '') {
+            echo json_encode(['success' => false, 'error' => 'Missing assn_ID']);
+            exit;
+        }
+        if (!preg_match('/^[a-z0-9_\-]+\/[a-z0-9_\-]+$/', $topicKey)) {
+            echo json_encode(['success' => false, 'error' => 'Invalid topic_key format. Expected category/subtopic.']);
+            exit;
+        }
+
+        $assnRoot = rtrim((string)$path_userfiles, '/') . '/' . $assn_ID;
+        $service = new \HOAKit\GovdocModifiedService($assn_ID, $assnRoot);
+
+        $cachedMd = $service->getTopicContent($topicKey);
+        if (is_string($cachedMd) && trim($cachedMd) !== '') {
+            echo json_encode([
+                'success' => true,
+                'has_cache' => true,
+                'source' => 'cached',
+                'topic_key' => $topicKey,
+                'content' => $cachedMd,
+                'updated_at' => null,
+            ]);
+            exit;
+        }
+
+        $jurisdictionKey = 'global/default';
+        $profilePaths = [
+            rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/Profile_' . $assn_ID . '.json',
+            rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/profile.json',
+            rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/Profile.json',
+        ];
+        $profileFound = null;
+        foreach ($profilePaths as $profilePath) {
+            if (is_file($profilePath)) {
+                $profileFound = $profilePath;
+                break;
+            }
+        }
+        if ($profileFound !== null) {
+            $profileData = json_decode((string)@file_get_contents($profileFound), true);
+            if (is_array($profileData)) {
+                $country = '';
+                $stateAbbr = '';
+                if (is_array($profileData['country'] ?? null)) {
+                    $countryField = $profileData['country'];
+                    if (is_array($countryField) && isset($countryField['value'])) {
+                        $country = strtolower(trim((string)$countryField['value']));
+                    }
+                } elseif (is_string($profileData['country'] ?? null)) {
+                    $country = strtolower(trim($profileData['country']));
+                }
+                if (is_array($profileData['state_abbr'] ?? null)) {
+                    $stateField = $profileData['state_abbr'];
+                    if (is_array($stateField) && isset($stateField['value'])) {
+                        $stateAbbr = strtolower(trim((string)$stateField['value']));
+                    }
+                } elseif (is_string($profileData['state_abbr'] ?? null)) {
+                    $stateAbbr = strtolower(trim($profileData['state_abbr']));
+                }
+
+                $jurisdictionKey = \HOAKit\Jurisdictions::keyFromProfile(
+                    $country ?: null,
+                    $stateAbbr ?: null
+                );
+            }
+        }
+
+        $authorIdForLegal = $_SESSION['author_id'] ?? null;
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_write_close();
+        }
+        $authorLegalBase = $authorIdForLegal ? rtrim(getAuthorfilesLegalPackagesPath($authorIdForLegal), '/') : '';
+        $legalResolver = new \HOAKit\LegalPackageResolver($authorLegalBase, APP_ROOT . '/docs_factory/gendocs/legal_packages');
+        $baseContent = $legalResolver->content($topicKey, $jurisdictionKey, 'insert');
+        if (trim((string)$baseContent) === '') {
+            echo json_encode(['success' => true, 'has_cache' => false, 'source' => '', 'topic_key' => $topicKey, 'content' => '', 'updated_at' => null]);
+            exit;
+        }
+
+        $topicResultCachePath = $assnRoot . '/Govdoc_Modified/topic_result_cache.json';
+        $legacyTopicTestCachePath = $assnRoot . '/Govdoc_Modified/topic_test_cache.json';
+        $cache = [];
+        if (is_file($topicResultCachePath)) {
+            $decoded = json_decode((string)@file_get_contents($topicResultCachePath), true);
+            if (is_array($decoded)) {
+                $cache = $decoded;
+            }
+        }
+        if (empty($cache) && is_file($legacyTopicTestCachePath)) {
+            $decoded = json_decode((string)@file_get_contents($legacyTopicTestCachePath), true);
+            if (is_array($decoded)) {
+                $cache = $decoded;
+            }
+        }
+
+        $govdocFingerprintHash = hash(
+            'sha256',
+            json_encode($service->computeGovdocFingerprints(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?: '[]'
+        );
+        $baseContentHash = hash('sha256', (string)$baseContent);
+        $modelSignature = implode('|', [
+            (string)(getenv('AI_PROVIDER') ?: ''),
+            (string)(getenv('AI_MODEL') ?: ''),
+            (string)(getenv('AI_LEGAL_MODEL') ?: ''),
+            (string)(getenv('AI_EXTRACTION_MODEL') ?: ''),
+            (string)(getenv('AI_PROMPT_VERSION') ?: ''),
+        ]);
+        $cacheKey = hash('sha256', implode('|', [
+            $topicKey,
+            $jurisdictionKey,
+            $baseContentHash,
+            $govdocFingerprintHash,
+            $modelSignature,
+        ]));
+
+        $record = $cache[$cacheKey] ?? null;
+        if (is_array($record) && trim((string)($record['content'] ?? '')) !== '') {
+            echo json_encode([
+                'success' => true,
+                'has_cache' => true,
+                'source' => 'result_cache',
+                'topic_key' => $topicKey,
+                'content' => (string)$record['content'],
+                'updated_at' => (string)($record['updated_at'] ?? ''),
+            ]);
+            exit;
+        }
+
+        echo json_encode([
+            'success' => true,
+            'has_cache' => false,
+            'source' => '',
+            'topic_key' => $topicKey,
+            'content' => '',
+            'updated_at' => null,
+        ]);
+        exit;
+    } elseif ($action === 'prepareGovdocModifiedTopics') {
+        // Extract / cache user's per-topic governing-document-customized entries.
+        // Called at generation start with AIEnhance enabled.
+        // If topicKeys is empty, extract ALL topics for the jurisdiction.
+        header('Content-Type: application/json');
+
+        // This action can legitimately run for several minutes (multiple AI calls).
+        // Prevent PHP max_execution_time from terminating around topic 4-5.
+        @set_time_limit(0);
+        @ini_set('max_execution_time', '0');
+
+        $topicKeys = (array)(json_decode($_POST['topic_keys'] ?? '[]', true) ?: []);
+
+        if ($assn_ID === '') {
+            echo json_encode(['success' => false, 'error' => 'Missing assn_ID']);
+            exit;
+        }
+
+        $assnRoot = rtrim((string)$path_userfiles, '/') . '/' . $assn_ID;
+        $progressDir = $assnRoot . '/Govdoc_Modified';
+        $progressPath = $progressDir . '/extraction_progress.json';
+        $cancelPath = $progressDir . '/extraction_cancel.flag';
+        $historyDir = $progressDir . '/run_history';
+        if (!is_dir($progressDir)) {
+            @mkdir($progressDir, 0777, true);
+        }
+        if (!is_dir($historyDir)) {
+            @mkdir($historyDir, 0777, true);
+        }
+
+        $runId = gmdate('Ymd_His') . '_' . substr(bin2hex(random_bytes(4)), 0, 8);
+        // Clear stale cancel requests from previous runs.
+        if (is_file($cancelPath)) {
+            @unlink($cancelPath);
+        }
+
+        $writeExtractionProgress = function (array $progress) use ($progressPath) {
+            $progress['updated_at'] = date('c');
+            @file_put_contents($progressPath, json_encode($progress, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+        };
+
+        $classifyExtractionError = function (string $msg): string {
+            $m = strtolower(trim($msg));
+            if ($m === '') return 'unknown';
+            if (str_contains($m, 'timed out') || str_contains($m, 'timeout')) return 'timeout';
+            if (str_contains($m, 'empty ai response')) return 'empty_response';
+            if (str_contains($m, 'invalid ai json response')) return 'invalid_json';
+            if (str_contains($m, 'deprecated')) return 'request_contract';
+            if (str_contains($m, 'auth') || str_contains($m, '401') || str_contains($m, '403')) return 'auth';
+            return 'other';
+        };
+
+        $writeExtractionProgress([
+            'phase' => 'starting',
+            'done' => false,
+            'run_id' => $runId,
+            'assn_id' => $assn_ID,
+            'message' => 'Preparing extraction context...',
+            'started_at' => date('c'),
+        ]);
+
+        $service  = new \HOAKit\GovdocModifiedService($assn_ID, $assnRoot);
+
+        // Invalidate if governing docs have changed since last extraction.
+        $invalidated = false;
+        if ($service->needsInvalidation()) {
+            $service->invalidate();
+            $invalidated = true;
+        }
+
+        $govdocTexts = $service->loadGovdocTexts();
+        if (empty($govdocTexts)) {
+            $writeExtractionProgress([
+                'phase' => 'done',
+                'done' => true,
+                'run_id' => $runId,
+                'assn_id' => $assn_ID,
+                'message' => 'No governing documents available.',
+                'total_topics' => 0,
+                'topics_needing_extraction' => 0,
+                'cached_topics' => 0,
+                'processed_topics' => 0,
+                'current_index' => 0,
+                'current_topic' => '',
+                'changed_count' => 0,
+                'extracted_count' => 0,
+                'malformed_json_count' => 0,
+                'error_count' => 0,
+                'started_at' => date('c'),
+            ]);
+            echo json_encode(['success' => true, 'skipped' => true, 'reason' => 'No governing documents available', 'changed' => [], 'extracted' => [], 'cached' => [], 'malformed_json_count' => 0]);
+            exit;
+        }
+
+        // Derive jurisdiction key from the association's saved profile.
+        $jurisdictionKey = 'global/default';
+        if (!empty($assn_ID)) {
+            // Try multiple profile filename patterns
+            $profilePaths = [
+                rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/Profile_' . $assn_ID . '.json',
+                rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/profile.json',
+                rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/Profile.json',
+            ];
+            $profileFound = null;
+            foreach ($profilePaths as $profilePath) {
+                if (is_file($profilePath)) {
+                    $profileFound = $profilePath;
+                    break;
+                }
+            }
+            if ($profileFound !== null) {
+                $profileData = json_decode((string)@file_get_contents($profileFound), true);
+                if (is_array($profileData)) {
+                    // The raw profile JSON has form field structures with 'value' properties
+                    // Extract the 'value' field from country and state_abbr form fields
+                    $country = '';
+                    $stateAbbr = '';
+
+                    // Extract country value from form field structure
+                    if (is_array($profileData['country'] ?? null)) {
+                        $countryField = $profileData['country'];
+                        if (is_array($countryField) && isset($countryField['value'])) {
+                            $country = strtolower(trim((string)$countryField['value']));
+                        }
+                    } elseif (is_string($profileData['country'] ?? null)) {
+                        $country = strtolower(trim($profileData['country']));
+                    }
+
+                    // Extract state_abbr value from form field structure
+                    if (is_array($profileData['state_abbr'] ?? null)) {
+                        $stateField = $profileData['state_abbr'];
+                        if (is_array($stateField) && isset($stateField['value'])) {
+                            $stateAbbr = strtolower(trim((string)$stateField['value']));
+                        }
+                    } elseif (is_string($profileData['state_abbr'] ?? null)) {
+                        $stateAbbr = strtolower(trim($profileData['state_abbr']));
+                    }
+
+                    // Use the Jurisdictions helper to build the key
+                    $jurisdictionKey = \HOAKit\Jurisdictions::keyFromProfile(
+                        $country ?: null,
+                        $stateAbbr ?: null
+                    );
+                }
+            }
+        }
+
+        // If no specific topics requested, scan jurisdiction folder for all available topics.
+        if (empty($topicKeys)) {
+            // Construct jurisdiction path from gendocs legal_packages/jurisdictions directory
+            $gendocs_base = APP_ROOT . '/docs_factory/gendocs/legal_packages/jurisdictions/' . $jurisdictionKey;
+
+            $topicKeys = [];
+            if (is_dir($gendocs_base)) {
+                $scanner = function ($dir, $prefix = '') use (&$scanner, &$topicKeys) {
+                    if (!is_dir($dir)) return;
+                    try {
+                        $iterator = new \DirectoryIterator($dir);
+                        foreach ($iterator as $entry) {
+                            if ($entry->isDot()) continue;
+                            if ($entry->isFile() && strtolower((string)pathinfo($entry->getFilename(), PATHINFO_EXTENSION)) === 'md') {
+                                $filename = pathinfo($entry->getFilename(), PATHINFO_FILENAME);
+                                $topicKey = $prefix . $filename;
+                                if (!in_array($topicKey, $topicKeys, true)) {
+                                    $topicKeys[] = $topicKey;
+                                }
+                            } elseif ($entry->isDir()) {
+                                $newPrefix = $prefix . $entry->getFilename() . '/';
+                                $scanner($entry->getPathname(), $newPrefix);
+                            }
+                        }
+                    } catch (\Exception $e) {
+                        // Silently skip scanner errors
+                    }
+                };
+                $scanner($gendocs_base);
+            }
+        }
+
+        // Build LegalPackageResolver to retrieve base content per topic.
+        $authorIdForLegal = $_SESSION['author_id'] ?? null;
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_write_close();
+        }
+        $authorLegalBase  = $authorIdForLegal ? rtrim(getAuthorfilesLegalPackagesPath($authorIdForLegal), '/') : '';
+        $legalResolver    = new \HOAKit\LegalPackageResolver($authorLegalBase, APP_ROOT . '/docs_factory/gendocs/legal_packages');
+
+        $topicResultCachePath = $assnRoot . '/Govdoc_Modified/topic_result_cache.json';
+        $legacyTopicTestCachePath = $assnRoot . '/Govdoc_Modified/topic_test_cache.json';
+        $loadTopicResultCache = static function (string $cachePath, string $legacyPath = ''): array {
+            if (is_file($cachePath)) {
+                $decoded = json_decode((string)@file_get_contents($cachePath), true);
+                if (is_array($decoded)) {
+                    return $decoded;
+                }
+            }
+            if ($legacyPath !== '' && is_file($legacyPath)) {
+                $decoded = json_decode((string)@file_get_contents($legacyPath), true);
+                if (is_array($decoded)) {
+                    return $decoded;
+                }
+            }
+            return [];
+        };
+        $saveTopicResultCache = static function (string $cachePath, array $cache): void {
+            $dir = dirname($cachePath);
+            if (!is_dir($dir)) {
+                @mkdir($dir, 0777, true);
+            }
+            if (count($cache) > 300) {
+                $cache = array_slice($cache, -300, null, true);
+            }
+            @file_put_contents($cachePath, json_encode($cache, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+        };
+
+        $govdocFingerprintHash = hash(
+            'sha256',
+            json_encode($service->computeGovdocFingerprints(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?: '[]'
+        );
+        $modelSignature = implode('|', [
+            (string)(getenv('AI_PROVIDER') ?: ''),
+            (string)(getenv('AI_MODEL') ?: ''),
+            (string)(getenv('AI_LEGAL_MODEL') ?: ''),
+            (string)(getenv('AI_EXTRACTION_MODEL') ?: ''),
+            (string)(getenv('AI_PROMPT_VERSION') ?: ''),
+        ]);
+        $topicResultCache = $loadTopicResultCache($topicResultCachePath, $legacyTopicTestCachePath);
+        $topicResultCacheDirty = false;
+
+        $needing = $service->topicsNeedingExtraction($topicKeys);
+        $cached  = array_values(array_diff($topicKeys, $needing));
+
+        $extracted  = [];
+        $unchanged  = [];
+        $conflicts  = [];
+        $errors     = [];
+        $errorDetails = [];
+        $skippedTopics = [];
+        $topicOutcomes = [];
+        $aborted = false;
+        $abortReason = '';
+        $consecutiveTimeouts = 0;
+        $maxConsecutiveTimeouts = 3;
+        $malformedJsonCount = 0;
+
+        $processingStartTime = microtime(true);
+        $needing_count = count($needing);
+        $cached_count = count($cached);
+        $totalTopicsToProcess = $needing_count + $cached_count;
+
+        // Log extraction start
+        error_log("🔍 Extraction starting: {$totalTopicsToProcess} total topics, {$needing_count} needing extraction, {$cached_count} cached");
+        $writeExtractionProgress([
+            'phase' => 'processing',
+            'done' => false,
+            'run_id' => $runId,
+            'assn_id' => $assn_ID,
+            'message' => 'Extracting topic customizations...',
+            'total_topics' => $totalTopicsToProcess,
+            'topics_needing_extraction' => $needing_count,
+            'cached_topics' => $cached_count,
+            'processed_topics' => 0,
+            'current_index' => 0,
+            'current_topic' => '',
+            'current_topic_started_at' => '',
+            'changed_count' => 0,
+            'extracted_count' => 0,
+            'unchanged_count' => 0,
+            'conflict_count' => 0,
+            'malformed_json_count' => 0,
+            'error_count' => 0,
+            'last_error' => '',
+            'started_at' => date('c'),
+        ]);
+
+        foreach ($needing as $idx => $topicKey) {
+            if (is_file($cancelPath)) {
+                $aborted = true;
+                $abortReason = 'Cancelled by user';
+                for ($j = $idx; $j < $needing_count; $j++) {
+                    $skippedTopics[] = $needing[$j];
+                }
+                $writeExtractionProgress([
+                    'phase' => 'done',
+                    'done' => true,
+                    'run_id' => $runId,
+                    'assn_id' => $assn_ID,
+                    'message' => 'Extraction cancelled by user.',
+                    'aborted' => true,
+                    'abort_reason' => $abortReason,
+                    'total_topics' => $totalTopicsToProcess,
+                    'topics_needing_extraction' => $needing_count,
+                    'cached_topics' => $cached_count,
+                    'processed_topics' => $idx,
+                    'current_index' => $idx,
+                    'current_topic' => '',
+                    'current_topic_started_at' => '',
+                    'changed_count' => count($extracted),
+                    'extracted_count' => count($extracted),
+                    'malformed_json_count' => $malformedJsonCount,
+                    'error_count' => count($errors),
+                    'skipped_count' => count($skippedTopics),
+                    'last_error' => '',
+                    'started_at' => date('c'),
+                ]);
+                error_log('⏹️ Extraction cancelled by user; skipped ' . count($skippedTopics) . ' remaining topic(s)');
+                break;
+            }
+
+            $processedSoFar = $idx + 1;
+            error_log("🔍 Extracting topic {$processedSoFar}/{$needing_count}: {$topicKey}");
+            $writeExtractionProgress([
+                'phase' => 'processing',
+                'done' => false,
+                'run_id' => $runId,
+                'assn_id' => $assn_ID,
+                'message' => "Processing topic {$processedSoFar}/{$needing_count}",
+                'total_topics' => $totalTopicsToProcess,
+                'topics_needing_extraction' => $needing_count,
+                'cached_topics' => $cached_count,
+                'processed_topics' => $processedSoFar - 1,
+                'current_index' => $processedSoFar,
+                'current_topic' => $topicKey,
+                'current_topic_started_at' => date('c'),
+                'changed_count' => count($extracted),
+                'extracted_count' => count($extracted),
+                'unchanged_count' => count($unchanged),
+                'conflict_count' => array_sum(array_map('count', $conflicts)),
+                'malformed_json_count' => $malformedJsonCount,
+                'error_count' => count($errors),
+                'last_error' => '',
+                'started_at' => date('c'),
+            ]);
+
+            $baseContent = $legalResolver->content($topicKey, $jurisdictionKey, 'insert');
+            if (trim($baseContent) === '') {
+                error_log("⚠️  Topic {$topicKey} has no base content");
+                $errors[] = $topicKey;
+                $topicOutcomes[$topicKey] = [
+                    'status' => 'error',
+                    'error' => 'No base content',
+                    'error_class' => 'base_content_missing',
+                ];
+                continue;
+            }
+
+            $baseContentHash = hash('sha256', (string)$baseContent);
+            $topicResultCacheKey = hash('sha256', implode('|', [
+                $topicKey,
+                $jurisdictionKey,
+                $baseContentHash,
+                $govdocFingerprintHash,
+                $modelSignature,
+            ]));
+
+            $cachedTopicResult = $topicResultCache[$topicResultCacheKey] ?? null;
+            if (is_array($cachedTopicResult) && trim((string)($cachedTopicResult['content'] ?? '')) !== '' && empty($cachedTopicResult['ai_modified'])) {
+                $unchanged[] = $topicKey;
+                $topicOutcomes[$topicKey] = [
+                    'status' => 'unchanged',
+                    'conflicts' => count((array)($cachedTopicResult['conflicts'] ?? [])),
+                    'source' => 'result_cache',
+                ];
+                error_log("⚡ Topic {$topicKey} reused from result cache (unchanged)");
+                continue;
+            }
+
+            $result = $service->extractAndSaveTopic($topicKey, $jurisdictionKey, $baseContent, $govdocTexts);
+            if ($result['success']) {
+                $consecutiveTimeouts = 0;
+                if (!empty($result['conflicts'])) {
+                    $conflicts[$topicKey] = $result['conflicts'];
+                }
+
+                $topicResultCache[$topicResultCacheKey] = [
+                    'topic_key' => $topicKey,
+                    'jurisdiction_key' => $jurisdictionKey,
+                    'content' => (string)($result['content'] ?? ''),
+                    'ai_modified' => !empty($result['ai_modified']),
+                    'conflicts' => (array)($result['conflicts'] ?? []),
+                    'base_hash' => $baseContentHash,
+                    'govdoc_hash' => $govdocFingerprintHash,
+                    'model_signature' => $modelSignature,
+                    'updated_at' => date('c'),
+                ];
+                $topicResultCacheDirty = true;
+
+                // Only add to extracted if AI actually modified the content
+                if (!empty($result['ai_modified'])) {
+                    $extracted[] = $topicKey;
+                    $topicOutcomes[$topicKey] = [
+                        'status' => 'changed',
+                        'conflicts' => count((array)($result['conflicts'] ?? [])),
+                    ];
+                    error_log("✅ Topic {$topicKey} saved (modified)");
+                } else {
+                    $unchanged[] = $topicKey;
+                    $topicOutcomes[$topicKey] = [
+                        'status' => 'unchanged',
+                        'conflicts' => count((array)($result['conflicts'] ?? [])),
+                    ];
+                    error_log("⊘ Topic {$topicKey} processed (no modifications)");
+                }
+            } else {
+                $errMsg = (string)($result['error'] ?? 'unknown');
+                $errClass = $classifyExtractionError($errMsg);
+                $rawExcerpt = trim((string)($result['raw_excerpt'] ?? ''));
+                error_log("❌ Topic {$topicKey} extraction failed: " . $errMsg);
+                $errors[] = $topicKey;
+                $errorDetails[$topicKey] = $errMsg;
+                $topicOutcomes[$topicKey] = [
+                    'status' => 'error',
+                    'error' => $errMsg,
+                    'error_class' => $errClass,
+                ];
+                if ($errClass === 'invalid_json') {
+                    $malformedJsonCount++;
+                }
+                if ($rawExcerpt !== '') {
+                    $topicOutcomes[$topicKey]['raw_excerpt'] = $rawExcerpt;
+                }
+
+                $writeExtractionProgress([
+                    'phase' => 'processing',
+                    'done' => false,
+                    'run_id' => $runId,
+                    'assn_id' => $assn_ID,
+                    'message' => "Topic {$processedSoFar}/{$needing_count} failed.",
+                    'total_topics' => $totalTopicsToProcess,
+                    'topics_needing_extraction' => $needing_count,
+                    'cached_topics' => $cached_count,
+                    'processed_topics' => $processedSoFar,
+                    'current_index' => $processedSoFar,
+                    'current_topic' => $topicKey,
+                    'current_topic_started_at' => '',
+                    'changed_count' => count($extracted),
+                    'extracted_count' => count($extracted),
+                    'unchanged_count' => count($unchanged),
+                    'conflict_count' => array_sum(array_map('count', $conflicts)),
+                    'malformed_json_count' => $malformedJsonCount,
+                    'error_count' => count($errors),
+                    'last_error' => $errMsg,
+                    'started_at' => date('c'),
+                ]);
+
+                if (stripos($errMsg, 'timed out') !== false || stripos($errMsg, 'timeout') !== false) {
+                    $consecutiveTimeouts++;
+                } else {
+                    $consecutiveTimeouts = 0;
+                }
+
+                if ($consecutiveTimeouts >= $maxConsecutiveTimeouts) {
+                    $aborted = true;
+                    $abortReason = "AI timed out for {$maxConsecutiveTimeouts} consecutive topics";
+
+                    // Remaining topics are skipped to keep run responsive.
+                    for ($j = $idx + 1; $j < $needing_count; $j++) {
+                        $skippedTopics[] = $needing[$j];
+                    }
+
+                    $writeExtractionProgress([
+                        'phase' => 'done',
+                        'done' => true,
+                        'run_id' => $runId,
+                        'assn_id' => $assn_ID,
+                        'message' => 'Extraction stopped early due to repeated AI timeouts.',
+                        'aborted' => true,
+                        'abort_reason' => $abortReason,
+                        'total_topics' => $totalTopicsToProcess,
+                        'topics_needing_extraction' => $needing_count,
+                        'cached_topics' => $cached_count,
+                        'processed_topics' => $processedSoFar,
+                        'current_index' => $processedSoFar,
+                        'current_topic' => $topicKey,
+                        'current_topic_started_at' => '',
+                        'changed_count' => count($extracted),
+                        'extracted_count' => count($extracted),
+                        'unchanged_count' => count($unchanged),
+                        'conflict_count' => array_sum(array_map('count', $conflicts)),
+                        'malformed_json_count' => $malformedJsonCount,
+                        'error_count' => count($errors),
+                        'skipped_count' => count($skippedTopics),
+                        'last_error' => $errMsg,
+                        'started_at' => date('c'),
+                    ]);
+
+                    error_log("⏹️ Extraction aborted: {$abortReason}; skipped " . count($skippedTopics) . " remaining topic(s)");
+                    break;
+                }
+            }
+        }
+
+        if ($topicResultCacheDirty) {
+            $saveTopicResultCache($topicResultCachePath, $topicResultCache);
+            if (is_file($legacyTopicTestCachePath)) {
+                @unlink($legacyTopicTestCachePath);
+            }
+        }
+
+        $processingEndTime = microtime(true);
+        $processingDuration = round($processingEndTime - $processingStartTime, 2);
+
+        if (is_file($cancelPath)) {
+            @unlink($cancelPath);
+        }
+
+        $writeExtractionProgress([
+            'phase' => 'done',
+            'done' => true,
+            'run_id' => $runId,
+            'assn_id' => $assn_ID,
+            'message' => 'Extraction complete.',
+            'aborted' => $aborted,
+            'abort_reason' => $abortReason,
+            'total_topics' => $totalTopicsToProcess,
+            'topics_needing_extraction' => $needing_count,
+            'cached_topics' => $cached_count,
+            'processed_topics' => $aborted ? (count($extracted) + count($errors)) : $needing_count,
+            'current_index' => $aborted ? (count($extracted) + count($errors)) : $needing_count,
+            'current_topic' => '',
+            'current_topic_started_at' => '',
+            'changed_count' => count($extracted),
+            'extracted_count' => count($extracted),
+            'unchanged_count' => count($unchanged),
+            'conflict_count' => array_sum(array_map('count', $conflicts)),
+            'malformed_json_count' => $malformedJsonCount,
+            'error_count' => count($errors),
+            'skipped_count' => count($skippedTopics),
+            'last_error' => (!empty($errorDetails) ? (string)end($errorDetails) : ''),
+            'processing_duration_secs' => $processingDuration,
+            'started_at' => date('c'),
+        ]);
+
+        // Persist per-run outcomes for cross-run comparison.
+        $summaryByClass = [];
+        foreach ($topicOutcomes as $topicOutcome) {
+            $k = (string)($topicOutcome['error_class'] ?? 'none');
+            $summaryByClass[$k] = (int)($summaryByClass[$k] ?? 0) + 1;
+        }
+        $runHistoryPayload = [
+            'run_id' => $runId,
+            'assn_id' => $assn_ID,
+            'started_at' => date('c', (int)$processingStartTime),
+            'finished_at' => date('c'),
+            'jurisdiction_key' => $jurisdictionKey,
+            'total_topics' => $totalTopicsToProcess,
+            'topics_needing_extraction' => $needing_count,
+            'cached_topics' => $cached_count,
+            'aborted' => $aborted,
+            'abort_reason' => $abortReason,
+            'processing_duration_secs' => $processingDuration,
+            'counts' => [
+                'changed' => count($extracted),
+                'extracted' => count($extracted),
+                'unchanged' => count($unchanged),
+                'errors' => count($errors),
+                'malformed_json' => (int)($summaryByClass['invalid_json'] ?? 0),
+                'skipped' => count($skippedTopics),
+                'conflicts' => array_sum(array_map('count', $conflicts)),
+            ],
+            'error_class_counts' => $summaryByClass,
+            'topics' => $topicOutcomes,
+        ];
+        @file_put_contents(
+            $historyDir . '/run_' . $runId . '.json',
+            json_encode($runHistoryPayload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
+        );
+
+        echo json_encode([
+            'success'                    => true,
+            'run_id'                     => $runId,
+            'invalidated'                => $invalidated,
+            'changed_count'              => count($extracted),
+            'changed'                    => $extracted,
+            'extracted'                  => $extracted,
+            'unchanged'                  => $unchanged,
+            'cached'                     => $cached,
+            'errors'                     => $errors,
+            'malformed_json_count'       => $malformedJsonCount,
+            'error_details'              => $errorDetails,
+            'skipped'                    => $skippedTopics,
+            'aborted'                    => $aborted,
+            'abort_reason'               => $abortReason,
+            'conflicts_found'            => count($conflicts),
+            'total_conflicts'            => array_sum(array_map('count', $conflicts)),
+            'total_topics'               => $totalTopicsToProcess,
+            'topics_needing_extraction'  => $needing_count,
+            'topics_skipped'             => count($skippedTopics),
+            'processing_duration_secs'   => $processingDuration,
+        ]);
+        exit;
+    } elseif ($action === 'runGoverningDocumentHealthCheck') {
+        // Triggered explicitly at document-generation start when AIEnhance is enabled.
+        // Runs the full-document defect scan and stores results in governing_doc_health.json.
+        header('Content-Type: application/json');
+
+        $govDocsDir = getAssociationStorageRootFromDocumentsBase($rel_pages_base_dir) . 'governing_docs';
+
+        try {
+            $categoriesPath = __DIR__ . '/../src/defect_categories.json';
+            $healthCategories = \HOAKit\GoverningDocumentHealthService::loadCategoriesFromFile($categoriesPath);
+            $healthService = new \HOAKit\GoverningDocumentHealthService(
+                $assn_ID,
+                $govDocsDir,
+                $healthCategories
+            );
+            $healthResult = $healthService->runHealthCheck();
+        } catch (\Throwable $e) {
+            error_log('runGoverningDocumentHealthCheck failed: ' . $e->getMessage());
+            $healthResult = ['success' => false, 'error' => $e->getMessage(), 'defects' => []];
+        }
+
+        echo json_encode([
+            'success'             => !empty($healthResult['success']),
+            'files_analyzed'      => (int)($healthResult['files_analyzed'] ?? 0),
+            'total_defects'       => count($healthResult['defects'] ?? []),
+            'high_severity_count' => (int)($healthResult['high_severity_count'] ?? 0),
+            'report_path'         => $healthResult['report_path'] ?? '',
+            'error'               => $healthResult['error'] ?? '',
+        ]);
+        exit;
+    } elseif ($action === 'getGoverningDocumentHealthSummary') {
+        // Return the stored health check results for a given association.
+        header('Content-Type: application/json');
+
+        $govDocsDir = getAssociationStorageRootFromDocumentsBase($rel_pages_base_dir) . 'governing_docs';
+        $healthFile  = $govDocsDir . '/governing_doc_health.json';
+
+        if (!is_file($healthFile)) {
+            echo json_encode(['success' => true, 'available' => false, 'defects' => []]);
+            exit;
+        }
+
+        $decoded = json_decode((string)@file_get_contents($healthFile), true);
+        if (!is_array($decoded)) {
+            echo json_encode(['success' => false, 'error' => 'Could not parse health report.']);
+            exit;
+        }
+
+        echo json_encode([
+            'success'            => true,
+            'available'          => true,
+            'generated_at'       => $decoded['generated_at'] ?? '',
+            'files_analyzed'     => (int)($decoded['files_analyzed'] ?? 0),
+            'total_defects'      => (int)($decoded['total_defects_found'] ?? 0),
+            'high_severity_count' => count(array_filter($decoded['defects'] ?? [], fn($d) => ($d['severity'] ?? '') === 'high')),
+            'defects'            => $decoded['defects'] ?? [],
         ]);
         exit;
     } elseif ($action === 'getGoverningDocsStatus') {
@@ -4325,7 +5609,7 @@ function buildProblematicFieldFallbackSuggestions(string $text, string $sourceFi
  */
 function buildGoverningDocSuggestionsWithAI(string $text, string $sourceFile): array
 {
-    global $anthropic_api_key, $ai_model, $ai_model_strategy, $anthropic_api_base, $anthropic_timeout_secs;
+    global $ai_api_key, $ai_model, $ai_model_strategy, $ai_api_base, $ai_timeout_secs;
 
     if (trim($text) === '') {
         return [];
@@ -4335,7 +5619,7 @@ function buildGoverningDocSuggestionsWithAI(string $text, string $sourceFile): a
         return [];
     }
 
-    if (empty($anthropic_api_key) || empty($ai_model)) {
+    if (empty($ai_api_key) || empty($ai_model)) {
         return [];
     }
 

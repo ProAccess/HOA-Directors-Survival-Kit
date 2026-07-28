@@ -57,8 +57,8 @@ Keep secrets out of Git; use `.env` (or secret manager in production).
 Core values:
 - `APP_ENV` (development/production)
 - `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`
-- `ANTHROPIC_API_KEY`
-- `ANTHROPIC_MODEL`
+- `AI_API_KEY`
+- `AI_MODEL`
 - `AI_PROMPT_VERSION`
 - `AI_SOFT_BUDGET_ALERT_USD`
 
