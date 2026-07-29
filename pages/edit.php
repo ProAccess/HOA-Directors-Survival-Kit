@@ -15583,11 +15583,12 @@ You can test various expressions:
                 // Update panel with final results
                 updateResultsPanel(resultsPanel, 'complete', resultsContent);
 
-                // 🔄 SERVER-ALIGNMENT: Run the same unified validation used by Test Publish
-                // Now consume evaluatedText + positions for main file only (no include tabs yet)
-                try {
-                    const pathForValidation = (localStorage.getItem("currentPathFile") || currentPathFile || '').replace(/^templates\//, '');
-                    if (pathForValidation && typeof validateSelectedTemplate === 'function') {
+                // 🔄 SERVER-ALIGNMENT: Run full-template server validation only in full-document mode.
+                // In snippet mode, skip this to avoid surfacing unrelated template-level issues.
+                if (!snippetMode) {
+                    try {
+                        const pathForValidation = (localStorage.getItem("currentPathFile") || currentPathFile || '').replace(/^templates\//, '');
+                        if (pathForValidation && typeof validateSelectedTemplate === 'function') {
                         const publicationName = pathForValidation.split('/')[0] || '';
                         const serverValidation = await validateSelectedTemplate({
                             publicationName: publicationName,
@@ -15739,8 +15740,11 @@ You can test various expressions:
                             // Do not modify templateDebugger.errors; keep client-side list and markers
                         }
                     }
-                } catch (serverValidationError) {
-                    console.warn('⚠️ Server-aligned validation failed; continuing with client results:', serverValidationError);
+                    } catch (serverValidationError) {
+                        console.warn('⚠️ Server-aligned validation failed; continuing with client results:', serverValidationError);
+                    }
+                } else {
+                    console.log('🧪 Snippet mode: skipping full-template server validation to keep results scoped to selected sample.');
                 }
 
                 // Scroll to first error after panel is updated with HTML

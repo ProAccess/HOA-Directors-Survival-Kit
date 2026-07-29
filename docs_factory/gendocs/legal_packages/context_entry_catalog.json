@@ -132,8 +132,7 @@
             "must_include": [
                 "legal requirements",
                 "process",
-                "timing",
-                "caveat that an association should not have a policy that deems an application approved if no action is taken within a certain time limit as that would indicate a procedural lapse and denial of due process"
+                "timing"
             ],
             "must_avoid": [
                 "source of authority, which is discussed elsewhere"

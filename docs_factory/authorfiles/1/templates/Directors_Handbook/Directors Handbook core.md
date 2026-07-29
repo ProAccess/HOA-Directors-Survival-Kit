@@ -95,7 +95,7 @@ Failing to meet our obligations can cause real trouble. Lawsuits against homeown
 
 When in doubt about your duties, consult our {docs_abbrev} or Bylaws, or the applicable laws, most of which are readily available online. {ifThen(state === "California", "By the end of their fourth year, directors are expected to have read and be reasonably familiar with the Davis-Stirling Act (beginning at California Civil Code Section 4000) and with the Corporations Code provisions for non-profit mutual benefit corporations beginning at Section 7210. ", "")}
 
-When a significant legal question comes up, the President — or another director the Board has authorized — should consult our attorney. Normally, whoever attends the meeting should convey the substance to other directors. (For especially sensitive matters, our attorney may recommend against putting the substance in writing, since documents held outside the attorney's office can be subpoenaed.)
+When a significant legal question comes up, the President — or another director the Board has authorized — should consult our attorney. Normally, whoever attends the meeting should convey the substance to other directors. (For particularly sensitive matters, our attorney may recommend against putting the substance in writing, since documents held outside the attorney's office can be subpoenaed.)
 
 Budget for these consultations under *Legal Services* or *Professional Services*.
 
@@ -897,7 +897,6 @@ Were we to defer a required increase of funding to reserves, *we would be borrow
 Notice the **annual reserve contribution** calculated in the reserve study report is divided by 12 and transferred to one of the last lines in the budget: **Monthly Reserve Transfer.** In this example, the budgeted reserve transfer equals *${commafy(reserve_transfer_annual_example)} annually*, or about *${commafy(reserve_transfer_monthly_example)} per month* total, which is approximately *${commafy(reserve_transfer_monthly_per_home_example)} per home per month*.
 
 \newpage
-
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
 
 {new Date().getFullYear()}-{new Date().getFullYear()+1} Reserve Funding Summary{style align=center size=1.2em weight=bold}
@@ -906,7 +905,8 @@ Notice the **annual reserve contribution** calculated in the reserve study repor
 | ----------- | -: | --: | ---: | --: | --: | --: |
 | **Roofs** - {reserve_roofs_basis_example} | {reserve_roofs_estimated_life_example} | {reserve_roofs_remaining_life_example} | {commafy(round(reserve_roofs_replacement_cost_example, 0))} | {round(reserve_roofs_percent_funded_example, 1)}% | {commafy(reserve_roofs_annual_example)} | {round(reserve_roofs_pct_example, 1)}% |
 | **Siding** - {reserve_siding_basis_example} | {reserve_siding_estimated_life_example} | {reserve_siding_remaining_life_example} | {commafy(round(reserve_siding_replacement_cost_example, 0))} | {round(reserve_siding_percent_funded_example, 1)}% | {commafy(reserve_siding_annual_example)} | {round(reserve_siding_pct_example, 1)}% |
-| **Balconies** - {reserve_balconies_basis_example} | {reserve_balconies_estimated_life_example} | {reserve_balconies_remaining_life_example} | {commafy(round(reserve_balconies_replacement_cost_example, 0))} | {round(reserve_balconies_percent_funded_example, 1)}% | {commafy(reserve_balconies_annual_example)} | {round(reserve_balconies_pct_example, 1)}% |
+| **Balconies** - {reserve_balconies_basis_example} | {reserve_balconies_estimated_life_example} | {reserve_balconies_remaining_life_example} | 
+{commafy(round(reserve_balconies_replacement_cost_example, 0))} | {round(reserve_balconies_percent_funded_example, 1)}% | {commafy(reserve_balconies_annual_example)} | {round(reserve_balconies_pct_example, 1)}% |
 | **Asphalt** - {reserve_asphalt_basis_example} | {reserve_asphalt_estimated_life_example} | {reserve_asphalt_remaining_life_example} | {commafy(round(reserve_asphalt_replacement_cost_example, 0))} | {round(reserve_asphalt_percent_funded_example, 1)}% | {commafy(reserve_asphalt_annual_example)} | {round(reserve_asphalt_pct_example, 1)}% |
 | **Sidewalks** - {reserve_sidewalks_basis_example} | {reserve_sidewalks_estimated_life_example} | {reserve_sidewalks_remaining_life_example} | {commafy(round(reserve_sidewalks_replacement_cost_example, 0))} | {round(reserve_sidewalks_percent_funded_example, 1)}% | {commafy(reserve_sidewalks_annual_example)} | {round(reserve_sidewalks_pct_example, 1)}% |
 | **Underground Pipes** - {reserve_underground_pipes_basis_example} | {reserve_underground_pipes_estimated_life_example} | {reserve_underground_pipes_remaining_life_example} | {commafy(round(reserve_underground_pipes_replacement_cost_example, 0))} | {round(reserve_underground_pipes_percent_funded_example, 1)}% | {commafy(reserve_underground_pipes_annual_example)} | {round(reserve_underground_pipes_pct_example, 1)}% |
@@ -1206,6 +1206,8 @@ The {arc_abbrev} evaluates applications against published architectural standard
 - **Consistent** — similar projects produce similar decisions.
 - **Documented** — the decision and its rationale recorded in writing.
 - **Timely** — issued within the period our governing documents and applicable law require.
+
+There should be no policy that deems an application approved if no action is taken within a certain time limit as that would indicate a procedural lapse and denial of due process.
 
 {insert("arc/decision_timeline")}
 

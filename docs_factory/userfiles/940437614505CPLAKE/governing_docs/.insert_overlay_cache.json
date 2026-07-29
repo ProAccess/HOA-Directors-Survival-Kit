@@ -159,5 +159,19 @@
         "jurisdiction_key": "us/ca",
         "additions": [],
         "conflicts": []
+    },
+    "7d325ca6fa826e8e882afc1c20c08b9465b534e89bb0d35baf39bd9b67aa7d71": {
+        "created_at": "2026-07-28T20:20:04+00:00",
+        "topic_key": "arc/decision_timeline",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "4be8b0800c0f43a1f8e81d69ddbd98e9359bcc0f1833b5a31537328986e1f3d0": {
+        "created_at": "2026-07-28T20:20:25+00:00",
+        "topic_key": "open_meeting/virtual_meetings",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
     }
 }
