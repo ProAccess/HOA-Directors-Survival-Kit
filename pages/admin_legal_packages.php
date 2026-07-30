@@ -7846,7 +7846,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 });
             }
 
-            const insertExpr = /\{insert\("([^"]+)"(?:\s*,\s*"([^"]+)")?\)\}/g;
+            const insertExpr = /\{contextTopic\("([^"]+)"(?:\s*,\s*"([^"]+)")?\)\}/g;
             while ((m = insertExpr.exec(line)) !== null) {
                 const topicKey = String(m[1] || '');
                 if (topicKeyFilter && topicKey !== topicKeyFilter) continue;
@@ -7857,7 +7857,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 });
             }
 
-            const canonical = /\{insert\("([^"]+)"(?:\s*,\s*"([^"]+)")?(?:\s*,\s*"([^"]+)")?\)\}/g;
+            const canonical = /\{contextTopic\("([^"]+)"(?:\s*,\s*"([^"]+)")?(?:\s*,\s*"([^"]+)")?\)\}/g;
             while ((m = canonical.exec(line)) !== null) {
                 const topicKey = String(m[1] || '');
                 if (topicKeyFilter && topicKey !== topicKeyFilter) continue;
@@ -7918,7 +7918,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (!ref) {
                 btn.disabled = true;
                 btn.textContent = 'Edit';
-                btn.title = 'No insert expression found in current preview selection.';
+                btn.title = 'No contextTopic expression found in current preview selection.';
                 return;
             }
             btn.disabled = false;
@@ -11158,7 +11158,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 {
                     label: 'Includes',
                     options: [
-                        fn('{insert("' + tk + '")}', 'Insert a Context Entry resolved by topic/subtopic. Single parameter only.', 'Example: {insert("' + tk + '")}'),
+                        fn('{contextTopic("' + tk + '")}', 'Insert a Context Entry resolved by topic/subtopic. Single parameter only.', 'Example: {contextTopic("' + tk + '")}'),
                         fn('{include("path/to/file.md")}', 'Include file contents by relative path.', 'Example: {include("shared/disclaimer.md")}'),
                         fn('{includeOnce("path/to/file.md")}', 'Include once; silently skip duplicates/missing.', 'Example: {includeOnce("shared/definitions.md")}'),
                         fn('{require("path/to/file.md")}', 'Include file; treat missing file as error.', 'Example: {require("shared/required_clause.md")}'),
@@ -11240,7 +11240,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const example = String(opt.getAttribute('data-example') || '').trim();
             let html = '<div><strong>' + _ecEscapeHtml(value) + '</strong></div>';
             if (desc) html += '<div class="text-muted">' + _ecEscapeHtml(desc) + '</div>';
-            if (value.startsWith('{insert(')) {
+            if (value.startsWith('{contextTopic(')) {
                 html += '<div style="margin-top:6px"><strong>Parameter meanings:</strong></div>';
                 html += '<div class="text-muted">1) <code>topic/subtopic</code> = the Context Entry key to resolve.</div>';
             }

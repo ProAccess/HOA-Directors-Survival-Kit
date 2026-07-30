@@ -144,8 +144,8 @@ $ai_default_schedule = "annual_jan_1";
 
 // Governing insert overlay refresh budget:
 // 0  => cache-first (default, fastest)
-// >0 => live-refresh first N insert() evaluations per run
-// -1 => live-refresh all insert() evaluations per run
+// >0 => live-refresh first N contextTopic() evaluations per run
+// -1 => live-refresh all contextTopic() evaluations per run
 $overlay_refresh_budget_default = (int)(getenv('OVERLAY_REFRESH_BUDGET_DEFAULT') ?: 0);
 if ($overlay_refresh_budget_default < -1) {
     $overlay_refresh_budget_default = -1;

@@ -25705,7 +25705,7 @@ May span multiple paragraphs.
                     <span class="lpkg-key" title="${item.description}">${item.sub_key}</span>
                     ${tierLabel ? `<span class="lpkg-tier-badge ${tierClass}">${tierLabel}</span>` : ''}
                     <div class="lpkg-actions">
-                        <button class="btn btn-xs btn-outline-info" title="Insert at cursor as {insert(\"topic/subtopic\")}."
+                        <button class="btn btn-xs btn-outline-info" title="Insert at cursor as {contextTopic(\"topic/subtopic\")}."
                                 onmouseenter="lpkgShowHoverPreview(event,this,'${item.topic_key}','${type}')"
                                 onmousemove="lpkgMoveHoverPreview(event)"
                                 onmouseleave="lpkgHideHoverPreview()"
@@ -25763,7 +25763,7 @@ May span multiple paragraphs.
 
     window.lpkgInsertAtCursor = async function(topicKey, type) {
         if (!window.theEditor || !window.theEditor.codemirror) return;
-        const str = '{insert("' + topicKey + '")}';
+        const str = '{contextTopic("' + topicKey + '")}';
         const cm  = window.theEditor.codemirror;
         cm.replaceSelection(str);
         cm.focus();

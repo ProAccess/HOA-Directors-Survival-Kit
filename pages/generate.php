@@ -944,7 +944,7 @@
         const requireDocWindow = (window?.HOA_CONFIG?.debug === true);
 
         // Provide generation context to expression evaluation/Symfony processing.
-        // This is consumed by insert() overlay logic when enabled.
+        // This is consumed by contextTopic() overlay logic when enabled.
         const assnIdForGeneration = (typeof fields !== 'undefined' && fields?.assn_ID?.value) ? fields.assn_ID.value : '';
         const aiEnhanceEnabled = (typeof window.isCreateAiEnhanceEnabled === 'function') ? !!window.isCreateAiEnhanceEnabled() : false;
         const generationRunId = `${new Date().toISOString().replace(/[:.]/g, '-')}-${Math.random().toString(36).slice(2, 8)}`;
@@ -990,8 +990,8 @@
         window._insertAttorneySummary = [];
 
         // Pre-extract ALL governing-document-customized entries.
-        // We extract all available topics rather than scanning for {insert(...)} calls,
-        // because insert() calls may be inside included files which haven't been resolved yet.
+        // We extract all available topics rather than scanning for {contextTopic(...)} calls,
+        // because contextTopic() calls may be inside included files which haven't been resolved yet.
         if (governingOverlayActive && assnIdForGeneration) {
             const renderExtractionStatus = (message) => {
                 const btn = `<button type="button" class="btn btn-sm btn-outline-secondary" style="margin-left: 10px; padding: 2px 8px; font-size: 12px;" onclick="window.cancelGovdocExtraction && window.cancelGovdocExtraction()">Skip AI extraction</button>`;
@@ -1182,7 +1182,7 @@
         }
 
         // Guarantee report artifact visibility for this run, even when no
-        // insert() overlays execute.
+        // contextTopic() overlays execute.
         if (governingOverlayActive && assnIdForGeneration && generatedFolderForRun) {
             try {
                 const stubData = new FormData();
@@ -1579,14 +1579,14 @@
                     throw new Error("Document window closed before resolving expressions.");
                 }
 
-                // Snapshot expression-state before resolution so insert() activity
+                // Snapshot expression-state before resolution so contextTopic() activity
                 // is visible even when expressions are fully consumed.
                 const preResolveContent = String(processedContent || '');
-                const preInsertMatches = preResolveContent.match(/\{\s*insert\s*\(/gi) || [];
+                const preInsertMatches = preResolveContent.match(/\{\s*contextTopic\s*\(/gi) || [];
                 const preLegalExistsMatches = preResolveContent.match(/\{\s*legalExists\s*\(/gi) || [];
                 const preLegalVersionMatches = preResolveContent.match(/\{\s*legalVersion\s*\(/gi) || [];
                 const preInsertTopics = [];
-                const insertTopicRegex = /\{\s*insert\s*\(\s*"([^"]+)"/gi;
+                const insertTopicRegex = /\{\s*contextTopic\s*\(\s*"([^"]+)"/gi;
                 let insertTopicMatch;
                 while ((insertTopicMatch = insertTopicRegex.exec(preResolveContent)) !== null) {
                     if (insertTopicMatch[1]) {
@@ -1690,13 +1690,13 @@
         // expression phase, including insert/legal token detection.
         if (governingOverlayActive && assnIdForGeneration && generatedFolderForRun) {
             try {
-                const initialInsertCount = (String(template_file_content || '').match(/\{\s*insert\s*\(/gi) || []).length;
+                const initialInsertCount = (String(template_file_content || '').match(/\{\s*contextTopic\s*\(/gi) || []).length;
                 const initialLegalExistsCount = (String(template_file_content || '').match(/\{\s*legalExists\s*\(/gi) || []).length;
                 const initialLegalVersionCount = (String(template_file_content || '').match(/\{\s*legalVersion\s*\(/gi) || []).length;
                 const maxInsertPreResolution = passExpressionSummaries.length > 0 ? Math.max(...passExpressionSummaries.map(p => Number(p.insert_occurrences_pre_resolution || 0))) : 0;
                 const maxLegalExistsPreResolution = passExpressionSummaries.length > 0 ? Math.max(...passExpressionSummaries.map(p => Number(p.legal_exists_occurrences_pre_resolution || 0))) : 0;
                 const maxLegalVersionPreResolution = passExpressionSummaries.length > 0 ? Math.max(...passExpressionSummaries.map(p => Number(p.legal_version_occurrences_pre_resolution || 0))) : 0;
-                const unresolvedInsertCount = (String(textMarkup || '').match(/\{\s*insert\s*\(/gi) || []).length;
+                const unresolvedInsertCount = (String(textMarkup || '').match(/\{\s*contextTopic\s*\(/gi) || []).length;
                 const unresolvedLegalExistsCount = (String(textMarkup || '').match(/\{\s*legalExists\s*\(/gi) || []).length;
                 const unresolvedLegalVersionCount = (String(textMarkup || '').match(/\{\s*legalVersion\s*\(/gi) || []).length;
 
@@ -1710,7 +1710,7 @@
                     methodCounts[method] = (methodCounts[method] || 0) + 1;
 
                     const inner = String(expr?.innerExpression || '');
-                    if (/^\s*insert\s*\(/i.test(inner)) {
+                    if (/^\s*contextTopic\s*\(/i.test(inner)) {
                         insertExpressionsEvaluated++;
                         insertMethodCounts[method] = (insertMethodCounts[method] || 0) + 1;
                     }

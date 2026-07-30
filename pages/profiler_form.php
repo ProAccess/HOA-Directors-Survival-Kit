@@ -7607,10 +7607,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 const generatedFolderFallback = (typeof window.sel_pub_generated_folder !== 'undefined' && window.sel_pub_generated_folder) ?
                     String(window.sel_pub_generated_folder) :
                     '';
-                // Controlled live refresh budget: only first N insert() calls in a run
+                // Controlled live refresh budget: only first N contextTopic() calls in a run
                 // bypass cache to keep UI responsive while refreshing stale entries.
                 const exprTrimmed = String(expression || '').trim();
-                const isInsertExpr = /^insert\s*\(/i.test(exprTrimmed);
+                const isInsertExpr = /^contextTopic\s*\(/i.test(exprTrimmed);
                 if (window._overlayRefreshRemaining === undefined || window._overlayRefreshRemaining === null) {
                     const rawBudget = Number(generationContext.overlay_refresh_budget || 0);
                     window._overlayRefreshRemaining = rawBudget < 0 ? Number.POSITIVE_INFINITY : rawBudget;
@@ -7946,7 +7946,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                     // Synchronous XHR to the already-wired Symfony processor.
                     // Sends a minimal single-expression template such as:
-                    // {insert("topic/key")}
+                    // {contextTopic("topic/key")}
                     try {
                         const xhr = new XMLHttpRequest();
                         xhr.open('POST', '<?php echo $url_symfony_processor; ?>', false); // false = synchronous
@@ -7988,8 +7988,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     return '';
                 }
 
-                function insert(topicKey) {
-                    return _resolveLegal('insert', topicKey);
+                function contextTopic(topicKey) {
+                    return _resolveLegal('contextTopic', topicKey);
                 }
 
                 function legalExists(topicKey, contextKey = '') {
@@ -11674,7 +11674,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             ['{includeOnce("filename")}', 'Includes the contents of a file only once per evaluation. If already included, skips silently. Silent if file not found. Useful for shared value definitions. E.g., includeOnce("shared_values.md")'],
             ['{require("filename")}', 'Includes the contents of a file at this location. Always includes even if duplicate. Shows ERROR if file not found. E.g., require("required_section.md")'],
             ['{requireOnce("filename")}', 'Includes the contents of a file only once per evaluation. If already included, skips silently. Shows ERROR if file not found. Best for critical dependencies. E.g., requireOnce("essential_values.md")'],
-            ['{insert("topic/subtopic")}', 'Inserts a legal Context Entry resolved by topic/subtopic. Single parameter only. E.g., {insert("disclosure/annual_disclosure")}.'],
+            ['{contextTopic("topic/subtopic")}', 'Inserts a legal Context Entry resolved by topic/subtopic. Single parameter only. E.g., {contextTopic("disclosure/annual_disclosure")}.'],
             ['{let("variable_name", value)}', 'Creates a runtime variable for use in subsequent expressions. Returns empty string (no inline output). E.g., {let("total_dues_income", num_homes * dues_monthly * 12)} creates variable for use as {total_dues_income}.'],
             ['{requireFieldLength(fieldname, minimum_length, "error message")}', 'Validation function that returns an error message if the field value is shorter than the minimum length. Returns empty string if valid. Used in errCheck field. Pass the field value directly (no quotes). E.g., {requireFieldLength(city, 2, "Please enter the city name.")}'],
             ['{requireFieldMin(fieldname, minimum_value, "error message")}', 'Validation function that returns an error message if the numeric field value is below the minimum. Returns empty string if valid. Used in errCheck field. Pass the field value directly (no quotes). E.g., {requireFieldMin(num_directors, 3, "A minimum of 3 directors is required.")}'],

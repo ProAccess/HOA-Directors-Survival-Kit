@@ -1075,8 +1075,8 @@ function parseLegalReferences(string $content): array
     $refs = [];
     $lines = preg_split('/\r\n|\n|\r/', $content);
     foreach ($lines as $idx => $line) {
-        // Unified + legacy insert forms.
-        if (preg_match_all('/\{insert\("([^"]+)"\)\}/', $line, $mInsert, PREG_SET_ORDER)) {
+        // Context-topic references.
+        if (preg_match_all('/\{contextTopic\("([^"]+)"\)\}/', $line, $mInsert, PREG_SET_ORDER)) {
             foreach ($mInsert as $hit) {
                 $refs[] = [
                     // Keep legacy kind labels for compatibility with existing reporting fields.
@@ -1093,11 +1093,11 @@ function parseLegalReferences(string $content): array
     return $refs;
 }
 
-/** Parse legal content references from a single line of template text (canonical + compatibility syntax). */
+/** Parse legal content references from a single line of template text. */
 function parseLegalReferencesFromLine(string $line, string $topicKeyFilter = ''): array
 {
     $refs = [];
-    if (preg_match_all('/\{insert\("([^"]+)"\)\}/', $line, $mInsert, PREG_SET_ORDER)) {
+    if (preg_match_all('/\{contextTopic\("([^"]+)"\)\}/', $line, $mInsert, PREG_SET_ORDER)) {
         foreach ($mInsert as $hit) {
             $hitTopic = (string)($hit[1] ?? '');
             if ($topicKeyFilter !== '' && $hitTopic !== $topicKeyFilter) {
@@ -1667,7 +1667,7 @@ function getTemplateReferencePreview(string $scope, string $relPath, int $line, 
         $hasTopicRef = false;
         if ($topicKey !== '') {
             $hasTopicRef = (bool)preg_match(
-                '/\{(?:legal(?:Snippet|Section)\("' . preg_quote($topicKey, '/') . '"\)|insert\("' . preg_quote($topicKey, '/') . '"(?:\s*,\s*"[^"]+")?(?:\s*,\s*"[^"]+")?\))\}/',
+                '/\{(?:legal(?:Snippet|Section)\("' . preg_quote($topicKey, '/') . '"\)|contextTopic\("' . preg_quote($topicKey, '/') . '"(?:\s*,\s*"[^"]+")?(?:\s*,\s*"[^"]+")?\))\}/',
                 $text
             );
         }

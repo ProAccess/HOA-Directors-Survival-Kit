@@ -71,7 +71,7 @@ That distinction matters most at the points where neighborly instincts and legal
 ### We're a hybrid of both a *Government* and a *Corporation*{#hybrid keep_with_next=4}
 
 ![We are a hybrid of a corporation and a government.](images-md/Law book collection.png){width=45%  position=float-right cap_text_style=italic adjust_frame_ht=-2}
-{insert("corp_structure/quasi_government")}
+{contextTopic("corp_structure/quasi_government")}
 
 This hybrid character — part corporation, part mini-government — creates a genuinely complex legal environment. It is one of the strongest reasons every association should have an ongoing relationship with an attorney who specializes in common interest law.
 
@@ -85,7 +85,7 @@ If a rule or a provision of our Bylaws or {docs_abbrev} is genuinely unfair, con
 
 A fiduciary also owes a duty of *due diligence*. That means we cannot run the Association's business as casually as we might run our own personal affairs. We exercise the care a reasonable person would when protecting someone else's interests, and we apply the generally accepted standards and practices of prudent business management.
 
-{insert("fiduciary/due_diligence")}
+{contextTopic("fiduciary/due_diligence")}
 
 ![](images-md/due-diligence.jpg){width=90% position=center cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain adjust_frame_ht=-2}
 
@@ -101,7 +101,7 @@ Budget for these consultations under *Legal Services* or *Professional Services*
 
 #### We have a duty of loyalty
 
-{insert("fiduciary/duty_of_loyalty")}
+{contextTopic("fiduciary/duty_of_loyalty")}
 
 ## The social environment
 
@@ -218,23 +218,23 @@ Except for *executive sessions* permitted by statute, meetings must be open and 
 
 #### Executive sessions
 
-{insert("open_meeting/executive_session")}
+{contextTopic("open_meeting/executive_session")}
 
 #### Members' participation
 
-{insert("open_meeting/member_participation")}
+{contextTopic("open_meeting/member_participation")}
 
 ### Minutes are required
 
-{insert("open_meeting/minutes_requirement")}
+{contextTopic("open_meeting/minutes_requirement")}
 
 ### Proper notice is required
 
-{insert("open_meeting/notice_requirement")}
+{contextTopic("open_meeting/notice_requirement")}
 
 ### Hybrid and virtual meetings{#virtual_meetings}
 
-{insert("open_meeting/virtual_meetings")}
+{contextTopic("open_meeting/virtual_meetings")}
 
 ### Recording meetings
 
@@ -882,7 +882,7 @@ Reserves are set aside for components with a finite useful life and a replacemen
 
 A reserves study is not something that should be attempted by lay directors as it involves extensive knowledge of engineering, construction, costing, accounting and law. A professional reserve report company is set up to efficiently conduct the study and produce the required report. It should engage qualified professionals to assess each major component's current condition, estimated remaining useful life, and projected replacement cost. From these inputs, the study calculates how much the Association should currently have in reserves — expressed as a *percent funded* — and how much should be contributed each year to remain on a fully funded trajectory.
 
-{insert("reserve/study_requirement")}
+{contextTopic("reserve/study_requirement")}
 
 ### Funding must not be compromised
 
@@ -890,7 +890,7 @@ Reserve funding is not optional. Voices may argue against dues increases, and cu
 
 Were we to defer a required increase of funding to reserves, *we would be borrowing against our future, burdening future owners and eliciting dilapidation and lower property values — a deriliction of directors' duties. Reserve funding must not be compromised.*
 
-{insert("reserve/funding_standard")}
+{contextTopic("reserve/funding_standard")}
 
 ### Reserve funding summary
 
@@ -935,17 +935,17 @@ A fully funded reserves position means the Association has accumulated, at this 
 
 ## Assessments{#assessments_explan}
 
-{insert("assessments/general_and_notices")}
+{contextTopic("assessments/general_and_notices")}
 
 ### Regular assessments
 
-{insert("assessments/regular_assessment_procedures")}
+{contextTopic("assessments/regular_assessment_procedures")}
 
 ### Special assessments
 
 When reserves are underfunded and a major repair cannot be deferred, the Board may be forced to levy a *special assessment* — a one-time charge against all members over and above regular assessments. Special assessments are among the most unpopular actions a Board can take and are almost always a consequence of years of inadequate reserve funding. Keeping reserves properly funded is the most effective way to ensure we never need one.
 
-{insert("assessments/special_assessment_procedures")}
+{contextTopic("assessments/special_assessment_procedures")}
 
 \newpage
 
@@ -1174,7 +1174,7 @@ Our {docs_abbrev} grant the Association authority over exterior modifications vi
 - Ensure changes comply with city ordinances, building codes, and our governing documents.
 - Give members a predictable process so they know what is allowed and how to seek approval.
 
-{insert("arc/approval_authority")}
+{contextTopic("arc/approval_authority")}
 
 ## Our review structure
 
@@ -1209,7 +1209,7 @@ The {arc_abbrev} evaluates applications against published architectural standard
 
 There should be no policy that deems an application approved if no action is taken within a certain time limit as that would indicate a procedural lapse and denial of due process.
 
-{insert("arc/decision_timeline")}
+{contextTopic("arc/decision_timeline")}
 
 When the {arc_abbrev} approves an application, the approval should specify any conditions (for example, completion deadlines, color codes, or matching existing materials). When it denies an application, the denial must state the specific standard the proposal does not meet, so the member can either appeal or revise and resubmit.
 
@@ -1217,7 +1217,7 @@ When the {arc_abbrev} approves an application, the approval should specify any c
 
 A member whose application is denied may appeal to the Board.
 
-{insert("arc/appeal_rights")}
+{contextTopic("arc/appeal_rights")}
 
 The Board hears the appeal at a properly noticed meeting and may:
 
@@ -1430,7 +1430,7 @@ Some records have minimum retention periods set by statute or governing document
 - **Per statute or governing documents** — Election materials (ballots, envelopes, receipt logs, tabulation worksheets) for the period required for election challenges.
 - **Through warranty plus a margin** — Capital project records (specifications, contracts, change orders, inspection reports, lien releases).
 
-{insert("disclosure/annual_disclosure")}
+{contextTopic("disclosure/annual_disclosure")}
 
 Adopt a written records-retention policy and review it every few years. The Secretary{ifThen(!hasText(mg_type, "self"), " and our " + mg_reference, "")} are jointly responsible for ensuring records are filed in the correct categories and retained for the required period.
 
@@ -1449,7 +1449,7 @@ For most associations, records exist in a mix of:
 
 Members generally have a statutory right to inspect and copy specified Association records. The exact list of accessible records, the response timeframes, the format in which records must be provided, and what may be redacted vary by jurisdiction.
 
-{insert("disclosure/annual_disclosure")}
+{contextTopic("disclosure/annual_disclosure")}
 
 A few principles that apply broadly:
 
@@ -1506,7 +1506,7 @@ The President or a director with diplomatic skills usually handles these convers
 
 IDR is a structured but informal process for members and the Association to resolve disagreements before they escalate further. Either side may request IDR.
 
-{insert("enforcement/idrs")}
+{contextTopic("enforcement/idrs")}
 
 ## Alternative Dispute Resolution (ADR)
 
@@ -1515,7 +1515,7 @@ ADR engages a neutral third party. The two main forms are:
 - **Mediation.** A trained mediator helps the parties negotiate their own resolution. The mediator does not decide; the parties do. Mediated agreements that are reduced to writing become enforceable contracts.
 - **Arbitration.** A trained arbitrator hears evidence and renders a decision. Arbitration may be binding (the decision is final, with very limited appeal) or non-binding (either party may proceed to court if dissatisfied). Read your governing documents and any ADR clause carefully — "arbitration" means very different things in different contracts.
 
-{insert("enforcement/adrs")}
+{contextTopic("enforcement/adrs")}
 
 Check with counsel before initiating or responding to litigation; failure to satisfy a pre-suit ADR requirement can result in dismissal or recovery of the other side's legal fees.
 
@@ -1635,7 +1635,7 @@ Update the plan and the contact list. File the debrief with the Board records. E
 
 In an emergency, directors making good-faith decisions to protect the Association are generally protected by the business judgment rule and by D&O insurance — *provided* they act within the scope of their authority and in compliance with the governing documents. The plan described above is part of how directors stay within that protection.
 
-{insert("fiduciary/business_judgment")}
+{contextTopic("fiduciary/business_judgment")}
 
 ___
 \newpage
@@ -1650,7 +1650,7 @@ For the elections component, larger associations may want to engage a profession
 
 Preparation starts months ahead.
 
-{insert("election/quorum")}
+{contextTopic("election/quorum")}
 
 ### At least three months before the meeting
 
@@ -1658,7 +1658,7 @@ Appoint an ad hoc Nominating Committee to develop a slate of qualified candidate
 
 Send members a notice announcing Board openings and inviting anyone interested in running to submit their name and a brief biographical or campaign statement of up to (for example) 200 words.
 
-{insert("election/candidate_eligibility")}
+{contextTopic("election/candidate_eligibility")}
 
 ### Two months before the meeting
 
@@ -1981,7 +1981,7 @@ This is the largest of the envelopes, for mailing out the annual election compon
 
 To ensure fair elections, our Board appoints an Election Inspector{ifThen(state == "California", " in accordance with California Civil Code § 5105, which applies to\n\n- board elections.\n- any required voting for assessments.\n- voting required by the governing documents for amendments to the governing documents.\n- voting on granting exclusive use for any common area.", ".")}
 
-{insert("election/inspector")}
+{contextTopic("election/inspector")}
 
 ### Election Inspector(s) must be an independent third party
 
@@ -2249,7 +2249,7 @@ When problems do occur, published rules provide the basis for resolution, legall
 
 To ensure fairness, we follow a documented process for rules creation consistent with our Bylaws, member participation requirements, and state law. That process is described in our policy *Guidelines for Rules Creation/Modification*, located in the *Policies* section of this Directors' binder. The policy's objectives are:
 
-{insert("rules/amendment_procedures")}
+{contextTopic("rules/amendment_procedures")}
 
 * to ensure transparency and ability of members to review and comment during the process.
 * to ensure rules are reasonable; they should not be unnecessarily restrictive and there should be a good reason for their existence.
@@ -2275,7 +2275,7 @@ Before enforcement can take place, *rules must be published.* A court will requi
 
 We are required to be uniform in administering enforcement. This usually means we cannot treat one member differently from another — even a director. Consistency is a test that may be applied should enforcement be challenged and inconsistency may compromise the association's case. We must not allow ourselves to be in a position wherein a judge rules a certain rule is not enforceable because the administrative authority was *arbitrary or capricious* in its enforcement.
 
-{insert("rules/enforcement_consistency")}
+{contextTopic("rules/enforcement_consistency")}
 
 ### Enforcement must be careful and deliberate
 

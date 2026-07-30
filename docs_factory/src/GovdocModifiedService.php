@@ -7,7 +7,7 @@ namespace HOAKit;
  *
  * Manages user-specific, governing-document-customized jurisdiction entries.
  * Per-topic .md files are extracted once and cached in the association's
- * Govdoc_Modified/ folder, then used by insert() as the highest-priority tier.
+ * Govdoc_Modified/ folder, then used by contextTopic() as the highest-priority tier.
  *
  * Storage: userfiles/[assn_id]/Govdoc_Modified/[topic/subtopic].md
  * Metadata: userfiles/[assn_id]/Govdoc_Modified/extraction_metadata.json

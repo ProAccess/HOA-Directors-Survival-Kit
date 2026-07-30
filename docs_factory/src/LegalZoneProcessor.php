@@ -17,7 +17,7 @@ namespace HOAKit;
  *   <!-- LEGAL:END -->
  *
  * The topic hint (e.g. "open_meeting/overview") uses the same category/sub_key
- * format as insert() topic keys. It is used in the cache key and included in
+ * format as contextTopic() topic keys. It is used in the cache key and included in
  * the AI prompt for context.
  *
  * PROCESSING FLOW:

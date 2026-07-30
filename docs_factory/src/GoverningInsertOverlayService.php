@@ -5,7 +5,7 @@ namespace HOAKit;
 /**
  * GoverningInsertOverlayService
  *
- * Optional AI overlay for insert(topic/subtopic) output. It reads association
+ * Optional AI overlay for contextTopic(topic/subtopic) output. It reads association
  * governing docs (CC&Rs/Bylaws), asks AI for relevant non-conflicting additions,
  * and records conflicts for attorney review.
  */

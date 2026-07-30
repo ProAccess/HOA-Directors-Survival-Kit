@@ -610,63 +610,67 @@ class TemplateExpressionHandler
         // Returns "" gracefully when no resolver is configured (e.g. in tests).
         // =====================================================================
 
-        // insert — canonical legal package function.
+        $resolveContextTopic = function ($topicKey) {
+            $this->insertInvocationCounter++;
+
+            // Tier 0: User's governing-document-customized entry (highest priority)
+            if ($this->govdocModifiedService !== null) {
+                $modified = $this->govdocModifiedService->getTopicContent((string)$topicKey);
+                if ($modified !== null) {
+                    $this->appendInsertTrace([
+                        'insert_occurrence' => $this->insertInvocationCounter,
+                        'topic_key'         => (string)$topicKey,
+                        'status'            => 'resolved_govdoc_modified',
+                        'source'            => 'Govdoc_Modified',
+                        'final_length'      => strlen($modified),
+                    ]);
+                    return $modified;
+                }
+            }
+
+            if ($this->legalResolver === null) {
+                $this->appendInsertTrace([
+                    'insert_occurrence' => $this->insertInvocationCounter,
+                    'topic_key' => (string)$topicKey,
+                    'status' => 'skipped',
+                    'skip_reason' => 'No LegalPackageResolver configured.',
+                ]);
+                return '';
+            }
+
+            $country   = (string)($this->availableVariables['country']    ?? '');
+            $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
+            $jKey = $this->legalResolver::jurisdictionKeyFromProfile($country, $stateAbbr);
+            $base = $this->legalResolver->content((string)$topicKey, $jKey, 'insert');
+
+            if (trim((string)$base) === '') {
+                $this->appendInsertTrace([
+                    'insert_occurrence' => $this->insertInvocationCounter,
+                    'topic_key' => (string)$topicKey,
+                    'jurisdiction_key' => $jKey,
+                    'status' => 'resolved_empty',
+                    'skip_reason' => 'No statute/context-entry content resolved for topic.',
+                    'base_length' => 0,
+                    'final_length' => 0,
+                    'overlay_enabled' => $this->shouldApplyGoverningOverlay(),
+                ]);
+                return (string)$base;
+            }
+
+            return $this->applyGoverningInsertOverlay((string)$topicKey, $jKey, (string)$base, $this->insertInvocationCounter);
+        };
+
+        // contextTopic — canonical legal package function.
         $this->expressionLanguage->register(
-            'insert',
+            'contextTopic',
             function ($topicKey) {
-                return sprintf('insert(%s)', $topicKey);
+                return sprintf('contextTopic(%s)', $topicKey);
             },
-            function ($arguments, $topicKey) {
-                $this->insertInvocationCounter++;
-
-                // Tier 0: User's governing-document-customized entry (highest priority)
-                if ($this->govdocModifiedService !== null) {
-                    $modified = $this->govdocModifiedService->getTopicContent((string)$topicKey);
-                    if ($modified !== null) {
-                        $this->appendInsertTrace([
-                            'insert_occurrence' => $this->insertInvocationCounter,
-                            'topic_key'         => (string)$topicKey,
-                            'status'            => 'resolved_govdoc_modified',
-                            'source'            => 'Govdoc_Modified',
-                            'final_length'      => strlen($modified),
-                        ]);
-                        return $modified;
-                    }
-                }
-
-                if ($this->legalResolver === null) {
-                    $this->appendInsertTrace([
-                        'insert_occurrence' => $this->insertInvocationCounter,
-                        'topic_key' => (string)$topicKey,
-                        'status' => 'skipped',
-                        'skip_reason' => 'No LegalPackageResolver configured.',
-                    ]);
-                    return '';
-                }
-
-                $country   = (string)($this->availableVariables['country']    ?? '');
-                $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
-                $jKey = $this->legalResolver::jurisdictionKeyFromProfile($country, $stateAbbr);
-                $base = $this->legalResolver->content((string)$topicKey, $jKey, 'insert');
-
-                if (trim((string)$base) === '') {
-                    $this->appendInsertTrace([
-                        'insert_occurrence' => $this->insertInvocationCounter,
-                        'topic_key' => (string)$topicKey,
-                        'jurisdiction_key' => $jKey,
-                        'status' => 'resolved_empty',
-                        'skip_reason' => 'No statute/context-entry content resolved for topic.',
-                        'base_length' => 0,
-                        'final_length' => 0,
-                        'overlay_enabled' => $this->shouldApplyGoverningOverlay(),
-                    ]);
-                    return (string)$base;
-                }
-
-                return $this->applyGoverningInsertOverlay((string)$topicKey, $jKey, (string)$base, $this->insertInvocationCounter);
+            function ($arguments, $topicKey) use ($resolveContextTopic) {
+                return $resolveContextTopic($topicKey);
             }
         );
-        $this->availableFunctions[] = 'insert';
+        $this->availableFunctions[] = 'contextTopic';
 
         // legalExists — returns true if any tier has content for this topic+jurisdiction
         $this->expressionLanguage->register(

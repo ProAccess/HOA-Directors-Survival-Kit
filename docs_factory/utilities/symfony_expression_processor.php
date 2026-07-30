@@ -97,7 +97,7 @@ try {
             error_log("📁 Template directory set for include() resolution: " . $context['templateDir']);
         }
 
-        // Generation context is used by optional insert() overlays that may
+        // Generation context is used by optional contextTopic() overlays that may
         // consult uploaded governing docs.
         if (!is_array($context)) {
             $context = [];
@@ -133,10 +133,10 @@ try {
 
         // Development bootstrap: ensure a report file exists for this generation
         // run when Create-page AIEnhance overlay is enabled. This guarantees the
-        // report artifact is visible even if no insert() expressions execute.
+        // report artifact is visible even if no contextTopic() expressions execute.
         ensureGoverningReportStub($context);
 
-        // Wire up legal package resolver so insert/legalExists/legalVersion
+        // Wire up legal package resolver so contextTopic/legalExists/legalVersion
         // work in Test & Debug (same resolver as the publish path in convert_md.php).
         $authorIdForLegal = $_SESSION['author_id'] ?? ($_SESSION['user_id'] ?? null);
         $authorLegalBase  = $authorIdForLegal
@@ -175,8 +175,8 @@ try {
         $result = $handler->processTemplate($symfonyContent, $variables);
         $insertTraceBuffer = $handler->consumeInsertTraceBuffer();
 
-        $hasLegalFunctionCall = preg_match('/\b(insert|legalExists|legalVersion)\s*\(/i', (string)$content) === 1;
-        $insertOccurrences = preg_match_all('/\binsert\s*\(/i', (string)$content, $dummyMatch);
+        $hasLegalFunctionCall = preg_match('/\b(contextTopic|legalExists|legalVersion)\s*\(/i', (string)$content) === 1;
+        $insertOccurrences = preg_match_all('/\bcontextTopic\s*\(/i', (string)$content, $dummyMatch);
 
         appendGoverningExpressionTrace($context, [
             'phase' => 'symfony_process_template',
@@ -548,7 +548,7 @@ function ensureGoverningReportStub(array $context): void
     $bootstrap = "## Development bootstrap\n\n" .
         $stubMarker . "\n" .
         '- AIEnhance gate: enabled\n' .
-        '- Report file created before insert() overlay processing for visibility.\n\n';
+        '- Report file created before contextTopic() overlay processing for visibility.\n\n';
 
     if (!is_file($reportFile)) {
         @file_put_contents($reportFile, $header . $bootstrap);

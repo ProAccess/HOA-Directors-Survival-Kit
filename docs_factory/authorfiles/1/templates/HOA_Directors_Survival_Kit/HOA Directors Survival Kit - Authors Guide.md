@@ -1,7 +1,7 @@
 # HOA Directors Survival Kit — Author's Guide
 
-{insert("corp_structure/quasi_government")}
-{insert("open_meeting/executive_session")}
+{contextTopic("corp_structure/quasi_government")}
+{contextTopic("open_meeting/executive_session")}
 
 {include("sections/author/01_App_User_Guide.md")}
 {include("sections/author/02_AI_Phase0_Operator_Runbook.md")}
