@@ -894,7 +894,7 @@ Were we to defer a required increase of funding to reserves, *we would be borrow
 
 ### Reserve funding summary
 
-Notice the **annual reserve contribution** calculated in the reserve study report is divided by 12 and transferred to one of the last lines in the budget: **Monthly Reserve Transfer.** In this example, the budgeted reserve transfer equals *${commafy(reserve_transfer_annual_example)} annually*, or about *${commafy(reserve_transfer_monthly_example)} per month* total, which is approximately *${commafy(reserve_transfer_monthly_per_home_example)} per home per month*.
+Notice the **annual reserve contribution** calculated in the reserve study report is divided by 12 and transferred to one of the last lines in the budget: **Monthly Reserve Transfer.** In this example, the budgeted reserve transfer equals *${commafy({commafy(stmt_reserve_transfer_annual_example)})} annually*, or about *${commafy(reserve_transfer_monthly_example)} per month* total, which is approximately *${commafy(reserve_transfer_monthly_per_home_example)} per home per month*.
 
 \newpage
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
@@ -925,7 +925,7 @@ Notice the **annual reserve contribution** calculated in the reserve study repor
 | **Lighting** - {reserve_lighting_basis_example} | {reserve_lighting_estimated_life_example} | {reserve_lighting_remaining_life_example} | {commafy(round(reserve_lighting_replacement_cost_example, 0))} | {round(reserve_lighting_percent_funded_example, 1)}% | {commafy(reserve_lighting_annual_example)} | {round(reserve_lighting_pct_example, 1)}% |
 | **Irrigation** - {reserve_irrigation_basis_example} | {reserve_irrigation_estimated_life_example} | {reserve_irrigation_remaining_life_example} | {commafy(round(reserve_irrigation_replacement_cost_example, 0))} | {round(reserve_irrigation_percent_funded_example, 1)}% | {commafy(reserve_irrigation_annual_example)} | {round(reserve_irrigation_pct_example, 1)}% |
 | **Signage** - {reserve_signage_basis_example} | {reserve_signage_estimated_life_example} | {reserve_signage_remaining_life_example} | {commafy(round(reserve_signage_replacement_cost_example, 0))} | {round(reserve_signage_percent_funded_example, 1)}% | {commafy(reserve_signage_annual_example)} | {round(reserve_signage_pct_example, 1)}% |
-| **Total annual reserve contribution** |  |  |  |  | **{commafy(reserve_transfer_annual_example)}** | **100%** |
+| **Total annual reserve contribution** |  |  |  |  | **{commafy(stmt_reserve_transfer_annual_example)}** | **100%** |
 
 This example is *not* a complete reserve study but rather a short example. A real study should include all major reserve components, current condition data, and current replacement pricing.
 

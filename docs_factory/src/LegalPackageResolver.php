@@ -52,48 +52,33 @@ class LegalPackageResolver
     // -------------------------------------------------------------------------
 
     /** Resolve legal content using canonical base topic keys and .md files. */
-    public function content(string $topicKey, string $jKey, string $variant = 'brief', string $fallbackKey = '', string $contextKey = ''): string
+    public function content(string $topicKey, string $jKey, string $variant = 'brief', string $fallbackKey = ''): string
     {
-        $meta = $this->contentWithMeta($topicKey, $jKey, $variant, $fallbackKey, $contextKey);
+        $meta = $this->contentWithMeta($topicKey, $jKey, $variant, $fallbackKey);
         return (string)($meta['content'] ?? '');
     }
 
     /**
      * Resolve legal content and return metadata useful for cache invalidation.
      *
-     * @return array{content:string,resolved_path:?string,context_key:string,source_hash:string,version:string}
+     * @return array{content:string,resolved_path:?string,source_hash:string,version:string}
      */
-    public function contentWithMeta(string $topicKey, string $jKey, string $variant = 'brief', string $fallbackKey = '', string $contextKey = ''): array
+    public function contentWithMeta(string $topicKey, string $jKey, string $variant = 'brief', string $fallbackKey = ''): array
     {
         $baseTopic = $this->baseTopicKey($topicKey);
-        $normalizedContext = $this->normalizeContextKey($contextKey);
 
-        $content = null;
-        $resolvedPath = null;
-        if ($normalizedContext !== '') {
-            [$content, $resolvedPath] = $this->resolveAny($this->contextualTopicKey($baseTopic, $normalizedContext), ['.md'], $jKey);
-        }
-        if ($content === null) {
-            [$content, $resolvedPath] = $this->resolveAny($baseTopic, ['.md'], $jKey);
-        }
+        [$content, $resolvedPath] = $this->resolveAny($baseTopic, ['.md'], $jKey);
 
         if ($content === null && $fallbackKey !== '') {
-            $fallbackBaseTopic = $this->baseTopicKey($fallbackKey);
-            if ($normalizedContext !== '') {
-                [$content, $resolvedPath] = $this->resolveAny($this->contextualTopicKey($fallbackBaseTopic, $normalizedContext), ['.md'], $jKey);
-            }
-            if ($content === null) {
-                [$content, $resolvedPath] = $this->resolveAny($fallbackBaseTopic, ['.md'], $jKey);
-            }
+            [$content, $resolvedPath] = $this->resolveAny($this->baseTopicKey($fallbackKey), ['.md'], $jKey);
         }
 
         $finalContent = $content ?? '';
         return [
             'content' => $finalContent,
             'resolved_path' => $resolvedPath,
-            'context_key' => $normalizedContext,
             'source_hash' => hash('sha256', $finalContent),
-            'version' => $this->version($topicKey, $jKey, $contextKey),
+            'version' => $this->version($topicKey, $jKey),
         ];
     }
 
@@ -105,9 +90,9 @@ class LegalPackageResolver
      * @param string $fallbackKey  Optional explicit fallback topic key if primary not found
      * @return string              Resolved markdown content, or "" if not found anywhere
      */
-    public function snippet(string $topicKey, string $jKey, string $fallbackKey = '', string $contextKey = ''): string
+    public function snippet(string $topicKey, string $jKey, string $fallbackKey = ''): string
     {
-        return $this->content($topicKey, $jKey, 'insert', $fallbackKey, $contextKey);
+        return $this->content($topicKey, $jKey, 'insert', $fallbackKey);
     }
 
     /**
@@ -118,9 +103,9 @@ class LegalPackageResolver
      * @param string $fallbackKey  Optional explicit fallback topic key
      * @return string              Resolved markdown content, or "" if not found anywhere
      */
-    public function section(string $topicKey, string $jKey, string $fallbackKey = '', string $contextKey = ''): string
+    public function section(string $topicKey, string $jKey, string $fallbackKey = ''): string
     {
-        return $this->content($topicKey, $jKey, 'insert', $fallbackKey, $contextKey);
+        return $this->content($topicKey, $jKey, 'insert', $fallbackKey);
     }
 
     /**
@@ -130,17 +115,9 @@ class LegalPackageResolver
      * @param string $jKey      Jurisdiction key e.g. "us/ca"
      * @return bool
      */
-    public function exists(string $topicKey, string $jKey, string $contextKey = ''): bool
+    public function exists(string $topicKey, string $jKey): bool
     {
-        $baseTopic = $this->baseTopicKey($topicKey);
-        $normalizedContext = $this->normalizeContextKey($contextKey);
-        $path = null;
-        if ($normalizedContext !== '') {
-            [, $path] = $this->resolveAny($this->contextualTopicKey($baseTopic, $normalizedContext), ['.md'], $jKey);
-        }
-        if ($path === null) {
-            [, $path] = $this->resolveAny($baseTopic, ['.md'], $jKey);
-        }
+        [, $path] = $this->resolveAny($this->baseTopicKey($topicKey), ['.md'], $jKey);
         return $path !== null;
     }
 
@@ -152,16 +129,12 @@ class LegalPackageResolver
      * @param string $jKey      Jurisdiction key e.g. "us/ca"
      * @return string
      */
-    public function version(string $topicKey, string $jKey, string $contextKey = ''): string
+    public function version(string $topicKey, string $jKey): string
     {
         $fallbacks = $this->fallbackChain($jKey);
         $layers    = [$this->authorLayerBase, $this->systemLayerBase];
         $baseTopic = $this->baseTopicKey($topicKey);
-        $normalizedContext = $this->normalizeContextKey($contextKey);
         $candidates = [$baseTopic];
-        if ($normalizedContext !== '') {
-            array_unshift($candidates, $this->contextualTopicKey($baseTopic, $normalizedContext));
-        }
 
         foreach ($layers as $base) {
             foreach ($fallbacks as $fKey) {
@@ -315,31 +288,6 @@ class LegalPackageResolver
     private function topicExistsAtTier(string $dir, string $baseTopic): bool
     {
         return file_exists($dir . $baseTopic . '.md');
-    }
-
-    private function normalizeContextKey(string $contextKey): string
-    {
-        $clean = strtolower(trim($contextKey));
-        if ($clean === '') return 'general.standard';
-        $clean = preg_replace('/[^a-z0-9._\-]/', '', $clean);
-        if ($clean === '' || $clean === '.' || $clean === '-') {
-            return 'general.standard';
-        }
-        return $clean;
-    }
-
-    private function contextualTopicKey(string $baseTopic, string $contextKey): string
-    {
-        if ($baseTopic === '') return '';
-        $parts = explode('/', $baseTopic);
-        $last = array_pop($parts);
-        $slug = preg_replace('/[^a-z0-9]+/', '-', $contextKey);
-        $slug = trim((string)$slug, '-');
-        if ($slug === '') {
-            $slug = 'general-standard';
-        }
-        $parts[] = $last . '--ctx-' . $slug;
-        return implode('/', $parts);
     }
 
     /**

@@ -124,11 +124,13 @@ Directors should make decisions only after reasonable inquiry and review of rele
 
 Part of that care is knowing when to seek help. Section 7231 expressly allows directors to rely on information, opinions, reports, or statements prepared by qualified professionals, such as legal counsel, accountants, engineers, reserve specialists, and management experts, when the matter is within that professional's competence and the director reasonably believes the source is reliable. A director who relies in good faith on such advice, after reasonable inquiry when the circumstances warrant it, is generally protected. That protection is lost, however, if the director has knowledge that would make the reliance unwarranted. Documenting key assumptions and the basis for the board's reliance in meeting records helps demonstrate that good faith.
 
-Diligence also means attending to the affirmative duties our own documents assign the board. Bylaws Article VII, Section 7.1 directs the board to maintain the project in accordance with Section 5.1A of the Declaration, to maintain the insurance required by Section 11.9 of the Declaration, and to discharge liens by payment if necessary. Each of these calls for informed inquiry, whether that means obtaining maintenance and reserve evaluations, reviewing coverage with a qualified insurance professional, or consulting counsel before resolving a lien claim.
-
 Acting diligently also means meeting the specific disclosure obligations our governing law imposes. In California, for instance, Civil Code section 5965 requires our association to provide members annually a summary of the alternative dispute resolution (ADR) provisions that generally must be satisfied before a member or the association files certain civil actions.
 
 That summary must specifically reference Article 3 (the pre-litigation ADR statutes beginning at Civil Code section 5925) and must include the exact statutory language section 5965 prescribes, which warns that a member's failure to comply with the ADR requirement may result in the loss of the member's right to sue over a dispute subject to that requirement.
+
+This ADR summary is typically delivered as part of the annual policy statement that Civil Code section 5310 requires the board to distribute 30 to 90 days before the end of our fiscal year.
+
+Treating recurring disclosures like this one as standing agenda items, and confirming each year that they went out on time, helps our board demonstrate the same care and good faith that guides its larger decisions.
 
 ![](images-md/due-diligence.jpg){width=90% position=center cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain adjust_frame_ht=-2}
 
@@ -716,7 +718,7 @@ ___
 | | | | | | ***Current*** |
 | 1 | 3 | 5/13/2026 | 6/15/2026 | Sarah | Have exterior light fixtures and electrical boxes painted |
 | 2 | 3 | 5/13/2026 | 6/15/2026 | Jim & Kevin | Locate source of replacement mailboxes to fit current mailbox standards. |
-| 4 | 4 | 5/13/2026 | 5/22/2026 | Sarah | Send "Final notice to correct condition" to 417 |
+| 4 | 4 | 5/13/2026 | 5/22/2026 | Sarah | Send "Final notice to correct condition" to 417 Windmill Lane |
 | 6 | 4 | 5/13/2026 | 7/8/2026 | Sarah | Establish budget expense account for CAI membership dues plus nominal amounts for educational events and publications. |
 | | | | | | |
 | | | | | | ***Standing*** |
@@ -727,7 +729,7 @@ ___
 | | | | | | ***Completed*** |
 | 22 | 5 | | | Sarah | Deck constructed without ACC application. Get ACC application from 340. |
 | 23 | 5 | | 3/10/2026 | Sarah | Lamps 28, 29, 34 out. Replace. |
-| 24 | 3 | | 5/1/2026 | Sarah | Dead plants at 147 still not removed or replaced. Send notice if not corrected by 5/31. |
+| 24 | 3 | | 5/1/2026 | Sarah | Dead plants at 147 Wildflower Lane still not removed or replaced. Send notice if not corrected by 5/31. |
 ___
 \newpage
 
@@ -1072,11 +1074,11 @@ Example Monthly Income Statement for Cypress Point Lakes{style align=center size
 | ---: | ---- | ---: | ---: | ---: |
 | 4000 | Assessment income | 18,333 | 110,000 | 212,300 |
 | 4900 | Other income (interest, late fees, etc.) | 108 | 649 | 1,298 |
-|  | **Total income** | **18,442** | **110,649** | **2,123,001,298** |
+|  | **Total income** | **18,442** | **110,649** | **213,598** |
 | 5000-7999 | Operating expenses | (12,283) | (73,700) | (147,400) |
-|  | **Net operating surplus (deficit)** | **6,158** | **36,949** | **2,122,853,898** |
+|  | **Net operating surplus (deficit)** | **6,158** | **36,949** | **66,198** |
 | 9000 | Reserve transfer | (5,408) | (32,450) | (64,900) |
-|  | **Net after reserve transfer** | **750** | **4,499** | **2,122,788,998** |
+|  | **Net after reserve transfer** | **750** | **4,499** | **1,298** |
 
 <br>
 
@@ -1114,16 +1116,16 @@ Example Balance Sheet Snapshot for Cypress Point Lakes{style align=center size=1
 | 1110 | Reserve cash | 142,780 |
 | 1200 | Accounts receivable | 1,467 |
 | 1300 | Prepaid expenses | 917 |
-|  | **Total assets** | **184,251,427,801,467** |
+|  | **Total assets** | **163,588** |
 |  | **Liabilities** |  |
 | 2100 | Accounts payable | 1,474 |
 | 2300 | Prepaid assessments | 3,300 |
-|  | **Total liabilities** | **14,743,300** |
+|  | **Total liabilities** | **4,774** |
 |  | **Equity / Fund balances** |  |
-| 3100 | Operating fund balance | 0 |
+| 3100 | Operating fund balance | 16,034 |
 | 3200 | Reserve fund balance | 142,780 |
-|  | **Total equity / fund balances** | **0** |
-|  | **Liabilities + equity** | **NaN** |
+|  | **Total equity / fund balances** | **158,814** |
+|  | **Liabilities + equity** | **163,588** |
 
 <br>
 
@@ -1264,9 +1266,9 @@ Our CC&Rs grant the Association authority over exterior modifications visible fr
 - Ensure changes comply with city ordinances, building codes, and our governing documents.
 - Give members a predictable process so they know what is allowed and how to seek approval.
 
-assn_name}'s authority to review exterior modifications derives from our CC&Rs and is also governed by California Civil Code §4765, which applies whenever our governing documents require association approval before a member may make a physical change to the member's separate interest or to the common area.
+Cypress Point Lakes Association's authority to review exterior modifications derives from our CC&Rs and Bylaws and is also governed by California Civil Code §4765, which applies whenever our governing documents require association approval before a member may make a physical change to the member's separate interest or to the common area.
 
-Under our documents, that review function is vested in an Architectural Control Committee consisting of not less than three (3) nor more than five (5) members (CC&Rs Article VIII, Section 8.1), which the Association is required to appoint (Bylaws Article IX). The Association and Board are expressly empowered to delegate authority and powers to committees, officers, or employees (CC&Rs Article V, Section 5.2L; Bylaws Section 7.2F), which is the basis for the Committee's review authority; the Board retains ultimate responsibility for decisions made under that delegation.
+Our documents assign this review function to an Architectural Control Committee. The committee is established under CC&Rs Article VIII, Section 8.1 and consists of not less than three (3) nor more than five (5) members, and the Association is required to appoint an Architectural Control Committee as provided in the Declaration (Bylaws Article IX). The Association also has the general power to delegate its authority and powers to committees, officers, or employees of the Association (CC&Rs Article V, Section 5.2L; Bylaws Section 7.2F), which is the basis on which architectural review authority is exercised by the committee rather than by the Board directly.
 
 In reviewing and deciding such requests, we must follow a procedure that satisfies several requirements. The procedure must:
 
@@ -1275,13 +1277,11 @@ In reviewing and deciding such requests, we must follow a procedure that satisfi
 - require that a decision on any proposed change be made in accordance with the procedure, be consistent with any governing provision of law, and not be in violation of any governing provision of law;
 - if a proposed change is disapproved, provide the requesting member a written explanation of why the request was denied and a description of the procedure for reconsideration of the decision; and
 
-If a proposed change is disapproved, the member is entitled to reconsideration by the Board, at an open meeting, at the member's request. This reconsideration does not, however, constitute a dispute-resolution procedure that would replace internal dispute resolution or alternative dispute resolution under other provisions of the law.
+If a proposed change is disapproved, the member is entitled to reconsideration by the Board, at an open meeting, at the member's request. This reconsideration does not, however, constitute a dispute-resolution procedure that would replace internal dispute resolution or alternative dispute resolution under other provisions of the law. Because reconsideration rests with the Board, committee decisions are not the final word when a member asks the Board to revisit a denial.
 
 Section 4765 also requires that any decision on a proposed change, and the reasons for it, be in writing and, if disapproved, delivered to the member requesting the change.
 
-Separately, §4765(c) requires that, as part of our annual policy statement, we provide members with notice of any requirements for association approval of physical changes to property. That notice must describe the types of changes that require association approval and include a copy of the procedure used to review and approve or disapprove a proposed change.
-
-As always, applying these standards evenhandedly and keeping clear written records of each request and decision protects both our members and the association.
+Separately, §4765(c) requires that, as part of our annual policy statement, we provide members with notice of any requirements for
 
 ## Our review structure
 
@@ -1314,11 +1314,9 @@ The ACC evaluates applications against published architectural standards (in the
 - **Documented** — the decision and its rationale recorded in writing.
 - **Timely** — issued within the period our governing documents and applicable law require.
 
-California Civil Code §4765(a)(1) requires that our architectural review procedure be conducted in *good faith* and in a manner that is *fair, reasonable, and expeditious*. The statute does not set a specific universal deadline; the timeframe must be defined in our adopted procedure, drawn from our governing documents, and must be reasonable given the nature of the request.
+Most US state common-interest statutes, and most well-drafted CC&Rs, require an architectural decision within a defined period after a complete application is received — typically 30 to 60 days. Some jurisdictions provide that an application is deemed approved if the association does not act within the stated period; others require an explicit decision and treat silence as nothing more than a procedural failure.
 
-If the adopted procedure (or our CC&Rs) provides that an application is deemed approved when the deciding body does not act within a stated period, that consequence applies. If no such consequence is stated, an unreasonable delay may nonetheless support a member's claim that our procedure was not "fair, reasonable, and expeditious" as §4765 requires.
-
-As a practical matter, we serve ourselves best by committing to a clear, written turnaround in our adopted procedure—stating when an application is considered complete, how long the deciding body has to act, and what happens if that deadline passes. Doing so gives homeowners predictability, gives our reviewers a defensible standard, and reduces the risk of disputes over whether we acted expeditiously.
+The deadline ordinarily runs from the date the application is **complete**, not from the date it is first submitted. Requesting additional information from the applicant is appropriate, but the association should respond promptly and not use information requests to extend the timeline indefinitely.
 
 When the ACC approves an application, the approval should specify any conditions (for example, completion deadlines, color codes, or matching existing materials). When it denies an application, the denial must state the specific standard the proposal does not meet, so the member can either appeal or revise and resubmit.
 
@@ -1326,7 +1324,7 @@ When the ACC approves an application, the approval should specify any conditions
 
 A member whose application is denied may appeal to the Board.
 
-California Civil Code §4765(a)(5) requires our architectural review procedure to provide a member with the opportunity to be heard, orally or in writing, before a denied application becomes final. If our adopted procedure does not provide for reconsideration by the body that initially denied the application, the member must be permitted to appeal to Cypress Point Lakes's Board of Directors. Our Architectural Control Committee is established under CC&Rs Article VIII, Section 8.1 (three to five members), and Bylaws Article IX confirms that the Association shall appoint that Committee as provided in the Declaration. Because our governing documents do not set out a reconsideration process before the Committee itself, a member whose application is denied must be afforded an appeal to the Board.
+California Civil Code §4765(a)(5) requires our architectural review procedure to provide a member with the opportunity to be heard, orally or in writing, before a denied application becomes final. If our adopted procedure does not provide for reconsideration by the body that initially denied the application, the member must be permitted to appeal to {assn_name}'s Board of Directors.
 
 Section 4765(a)(4) requires that our decision on a proposed change be made in good faith and not be unreasonable, arbitrary, or capricious. The decision must be consistent with any governing provision of law, including any applicable governing document, and must comply with the procedural requirements of the section.
 

@@ -194,6 +194,74 @@ if ($legal_alias_mode !== 'warn' && $legal_alias_mode !== 'error') {
     $legal_alias_mode = 'error';
 }
 
+// -----------------------------------------------------------------------------
+// Composition tier — adjacency analysis for contextTopic() entries
+// -----------------------------------------------------------------------------
+// WHAT THIS DOES
+//   Library Context Entries are written to stand alone, so when several land close
+//   together in one document they can restate the same rule or cite the same statute
+//   twice. The composition tier records where every entry actually landed
+//   ("prescan"), groups near-neighbours into "windows", then scores each window for
+//   overlap ("screening"). It only measures and reports; it never rewrites text.
+//
+// HOW TO USE IT
+//   1. Set 'prescan_enabled' => true and leave 'dry_run' => true.
+//   2. Create a document. Two artifacts appear under:
+//        userfiles/{assn_id}/documents/{doc_folder}/.composition/
+//      and a readable summary lands in that document's reports/ folder.
+//   3. Read the summary. Too many windows flagged? Raise 'similarity_threshold' or
+//      lower 'adjacency_char_gap'. Real redundancy missed? Do the opposite.
+//   4. Change ONE value, regenerate, compare. Every report echoes the settings that
+//      produced it, so a report can always be matched back to its tuning.
+//
+// TUNING QUICK REFERENCE
+//   adjacency_char_gap       higher => more entries counted as neighbours
+//   window_max_entries       higher => larger windows (costlier in later phases)
+//   similarity_threshold     higher => fewer windows flagged
+//   sentence_dup_threshold   higher => only near-identical sentences flagged
+//   flag_repeated_citations  true   => flag when 2+ entries cite the same statute
+//
+// SAFETY
+//   'prescan_enabled' => false disables the whole tier, including sentinels.
+//   'dry_run' => true is enforced in this release; AI rewriting is not wired yet.
+$composition_tuning = [
+    'prescan_enabled'        => in_array(strtolower(trim((string)(getenv('COMPOSITION_PRESCAN_ENABLED') ?: '0'))), ['1', 'true', 'yes', 'on'], true),
+    'dry_run'                => true,
+    'adjacency_char_gap'     => (int)(getenv('COMPOSITION_ADJACENCY_CHAR_GAP') ?: 1200),
+    'window_max_entries'     => (int)(getenv('COMPOSITION_WINDOW_MAX_ENTRIES') ?: 4),
+    'window_max_chars'       => (int)(getenv('COMPOSITION_WINDOW_MAX_CHARS') ?: 8000),
+    'similarity_threshold'   => (float)(getenv('COMPOSITION_SIMILARITY_THRESHOLD') ?: 0.18),
+    'sentence_dup_threshold' => (float)(getenv('COMPOSITION_SENTENCE_DUP_THRESHOLD') ?: 0.60),
+    'flag_repeated_citations' => !in_array(strtolower(trim((string)(getenv('COMPOSITION_FLAG_REPEATED_CITATIONS') ?: '1'))), ['0', 'false', 'no', 'off'], true),
+];
+
+if ($composition_tuning['adjacency_char_gap'] < 0) {
+    $composition_tuning['adjacency_char_gap'] = 0;
+}
+if ($composition_tuning['window_max_entries'] < 2) {
+    $composition_tuning['window_max_entries'] = 2;
+}
+if ($composition_tuning['window_max_chars'] < 1000) {
+    $composition_tuning['window_max_chars'] = 1000;
+}
+foreach (['similarity_threshold', 'sentence_dup_threshold'] as $compositionRatioKey) {
+    if ($composition_tuning[$compositionRatioKey] < 0) {
+        $composition_tuning[$compositionRatioKey] = 0.0;
+    } elseif ($composition_tuning[$compositionRatioKey] > 1) {
+        $composition_tuning[$compositionRatioKey] = 1.0;
+    }
+}
+
+// Derived so any tuning change invalidates downstream caches without manual edits.
+$composition_tuning['thresholds_version'] = 'thr-' . substr(hash('sha256', json_encode([
+    $composition_tuning['adjacency_char_gap'],
+    $composition_tuning['window_max_entries'],
+    $composition_tuning['window_max_chars'],
+    $composition_tuning['similarity_threshold'],
+    $composition_tuning['sentence_dup_threshold'],
+    $composition_tuning['flag_repeated_citations'],
+])), 0, 10);
+
 // Secrets must come from environment variables, not source-controlled files.
 $ai_api_key = (string)getenv('AI_API_KEY');  // Required for AI features; set via .env or platform secrets
 $ai_api_base = getenv('AI_API_BASE') ?: "https://api.anthropic.com/v1";

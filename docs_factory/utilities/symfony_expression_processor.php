@@ -33,9 +33,42 @@ require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../../vendor/autoload.php';
 require_once __DIR__ . '/../src/TemplateExpressionHandler.php';
 require_once __DIR__ . '/../src/LegalPackageResolver.php';
+require_once __DIR__ . '/../src/CompositionLedger.php';
+require_once __DIR__ . '/../src/CompositionScreener.php';
 
 use HOAKit\TemplateExpressionHandler;
 use HOAKit\LegalPackageResolver;
+
+/** Writes the screening JSON plus the human-readable summary; returns the report path. */
+function compositionWriteArtifacts(
+    HOAKit\CompositionLedger $ledger,
+    HOAKit\CompositionScreener $screener,
+    array $prescan,
+    array $screening,
+    string $assnId,
+    string $docFolder,
+    string $runId
+): string {
+    global $path_userfiles;
+
+    @file_put_contents(
+        $ledger->screeningPath(),
+        (string)json_encode($screening, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
+    );
+
+    $safeRun = preg_replace('/[^A-Za-z0-9\-_.]/', '_', $runId !== '' ? $runId : date('Ymd-His'));
+    $reportsDir = rtrim((string)$path_userfiles, '/') . '/' . $assnId
+        . '/documents/' . trim($docFolder, '/') . '/reports/';
+
+    if (!is_dir($reportsDir) && !@mkdir($reportsDir, 0777, true) && !is_dir($reportsDir)) {
+        return '';
+    }
+
+    $reportPath = $reportsDir . 'Report_Composition-' . $safeRun . '.md';
+    @file_put_contents($reportPath, $screener->renderReport($prescan, $screening));
+
+    return $reportPath;
+}
 
 // Set JSON response headers
 header('Content-Type: application/json');
@@ -61,14 +94,6 @@ try {
             $n = strtolower(trim((string)$v));
             return in_array($n, ['1', 'true', 'yes', 'on'], true);
         };
-
-        // Provide a stable template identity for occurrence-scoped auto.infer keys.
-        if (!isset($variables['__templatePath']) || trim((string)$variables['__templatePath']) === '') {
-            $ctxTemplatePath = trim((string)($context['templatePath'] ?? $context['templateFile'] ?? ''));
-            if ($ctxTemplatePath !== '') {
-                $variables['__templatePath'] = $ctxTemplatePath;
-            }
-        }
 
         // Debug logging
         error_log("🔍 SYMFONY PROCESSOR: Received variables count: " . count($variables));
@@ -285,6 +310,53 @@ try {
             'expression' => $expression,
             'usingSymfony' => true
         ];
+    } elseif ($action === 'compositionFinalize') {
+        // Replaces contextTopic() sentinels in the settled document, then writes the
+        // Phase 1 prescan and Phase 2 screening artifacts for that run.
+        $markdown = (string)($_POST['markdown'] ?? '');
+        $assnId = trim((string)($_POST['assn_id'] ?? ''));
+        $docFolder = trim((string)($_POST['generated_doc_folder'] ?? ''));
+        $runId = trim((string)($_POST['generation_run_id'] ?? ''));
+        $templateId = trim((string)($_POST['template_id'] ?? ''));
+        $jurisdictionKey = trim((string)($_POST['jurisdiction_key'] ?? ''));
+
+        $ledger = new HOAKit\CompositionLedger($assnId, $docFolder, $runId);
+
+        if (!$ledger->isUsable()) {
+            $response = [
+                'success' => false,
+                'error' => 'Composition finalize requires assn_id and generated_doc_folder.',
+                'markdown' => $markdown,
+            ];
+        } else {
+            $prescan = $ledger->buildPrescan($markdown, $templateId, $jurisdictionKey);
+            $ledger->writePrescan($prescan);
+
+            $screener = new HOAKit\CompositionScreener($composition_tuning ?? []);
+            $windows = $screener->buildWindows((array)($prescan['occurrences'] ?? []));
+            $screening = $screener->screen($windows, $ledger->readStore());
+
+            $substitution = $ledger->substitute($markdown);
+
+            $reportPath = compositionWriteArtifacts($ledger, $screener, $prescan, $screening, $assnId, $docFolder, $runId);
+
+            if (empty($substitution['unresolved'])) {
+                $ledger->discardStore();
+            }
+
+            $response = [
+                'success' => true,
+                'markdown' => $substitution['markdown'],
+                'substituted' => $substitution['substituted'],
+                'unresolved' => $substitution['unresolved'],
+                'prescan_path' => $ledger->prescanPath(),
+                'screening_path' => $ledger->screeningPath(),
+                'report_path' => $reportPath,
+                'stats' => $prescan['stats'] ?? [],
+                'window_count' => $screening['window_count'] ?? 0,
+                'flagged_count' => $screening['flagged_count'] ?? 0,
+            ];
+        }
     } elseif ($action === 'translateError') {
         // Error message translation using unified pattern system
         $errorMessage = $_POST['errorMessage'] ?? '';

@@ -1,10 +1,10 @@
 {
-    "run_id": "run_d814e8f91a6e8427",
-    "checked_at": "2026-07-28T18:48:15+00:00",
+    "run_id": "run_1dce1bfd9347a9cc",
+    "checked_at": "2026-07-31T00:07:55+00:00",
     "jurisdiction": "us/ca",
     "level": "system",
-    "category": "arc",
-    "topic_key": "arc/decision_timeline",
+    "category": "disclosure",
+    "topic_key": "disclosure/assessment_disclosure",
     "source_index": null,
     "context_key": "",
     "record_count": 1,
@@ -13,22 +13,22 @@
     "status": "completed",
     "records": [
         {
-            "record_id": "chk_8aef5b93d5334e062bfe",
+            "record_id": "chk_d4e5a6c186cf57a1e550",
             "record_stage": "synthesis",
             "source_index": null,
             "context_key": "",
-            "checked_at": "2026-07-28T18:48:47+00:00",
+            "checked_at": "2026-07-31T00:08:27+00:00",
             "jurisdiction": "us/ca",
             "level": "system",
             "entity": {
                 "type": "context_entry",
-                "topic_key": "arc/decision_timeline",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/arc/decision_timeline.md"
+                "topic_key": "disclosure/assessment_disclosure",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/disclosure/assessment_disclosure.md"
             },
             "sources_consulted": [
                 {
                     "citation": "California Civil Code \u00a74000 et seq. (Davis-Stirling Common Interest Development Act)",
-                    "consulted_at": "2026-07-28T18:48:15+00:00",
+                    "consulted_at": "2026-07-31T00:07:55+00:00",
                     "source_index": 0,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displayexpandedbranch.xhtml?tocCode=CIV&division=4.&title=&part=&chapter=&article=",
                     "change_effective_date": "2025-01-01",
@@ -36,7 +36,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a74040 (Individual notice elections)",
-                    "consulted_at": "2026-07-28T18:48:15+00:00",
+                    "consulted_at": "2026-07-31T00:07:55+00:00",
                     "source_index": 1,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4040&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -44,7 +44,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a74765 (Architectural review procedures)",
-                    "consulted_at": "2026-07-28T18:48:15+00:00",
+                    "consulted_at": "2026-07-31T00:07:55+00:00",
                     "source_index": 2,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4765&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -52,7 +52,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a74935 (Executive Sessions)",
-                    "consulted_at": "2026-07-28T18:48:15+00:00",
+                    "consulted_at": "2026-07-31T00:07:55+00:00",
                     "source_index": 3,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=4935&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -60,7 +60,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75100 et seq. (Elections)",
-                    "consulted_at": "2026-07-28T18:48:15+00:00",
+                    "consulted_at": "2026-07-31T00:07:55+00:00",
                     "source_index": 4,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5100&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -68,7 +68,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75200 et seq. (Member Record Inspection)",
-                    "consulted_at": "2026-07-28T18:48:15+00:00",
+                    "consulted_at": "2026-07-31T00:07:55+00:00",
                     "source_index": 5,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5200&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -76,7 +76,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75300 (Annual Budget Report)",
-                    "consulted_at": "2026-07-28T18:48:15+00:00",
+                    "consulted_at": "2026-07-31T00:07:55+00:00",
                     "source_index": 6,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5300&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -84,7 +84,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75310 (Annual Policy Statement)",
-                    "consulted_at": "2026-07-28T18:48:15+00:00",
+                    "consulted_at": "2026-07-31T00:07:55+00:00",
                     "source_index": 7,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5310&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -92,7 +92,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75855 (Discipline procedures and notice)",
-                    "consulted_at": "2026-07-28T18:48:15+00:00",
+                    "consulted_at": "2026-07-31T00:07:55+00:00",
                     "source_index": 8,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5855&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -100,7 +100,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75900 et seq. (Internal Dispute Resolution)",
-                    "consulted_at": "2026-07-28T18:48:15+00:00",
+                    "consulted_at": "2026-07-31T00:07:55+00:00",
                     "source_index": 9,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5900&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -108,7 +108,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75925 et seq. (Pre-litigation ADR; Request for Resolution)",
-                    "consulted_at": "2026-07-28T18:48:15+00:00",
+                    "consulted_at": "2026-07-31T00:07:55+00:00",
                     "source_index": 10,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5925&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -116,7 +116,7 @@
                 },
                 {
                     "citation": "California Civil Code \u00a75965 (ADR notice in annual policy statement)",
-                    "consulted_at": "2026-07-28T18:48:15+00:00",
+                    "consulted_at": "2026-07-31T00:07:55+00:00",
                     "source_index": 11,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=5965&lawCode=CIV",
                     "change_effective_date": "2025-01-01",
@@ -124,7 +124,7 @@
                 },
                 {
                     "citation": "California Corporations Code \u00a77210 et seq. (Nonprofit Mutual Benefit Corporations)",
-                    "consulted_at": "2026-07-28T18:48:15+00:00",
+                    "consulted_at": "2026-07-31T00:07:55+00:00",
                     "source_index": 12,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7210&lawCode=CORP",
                     "change_effective_date": "2025-01-01",
@@ -132,7 +132,7 @@
                 },
                 {
                     "citation": "California Corporations Code \u00a77231 (Director duty of care and business judgment protection)",
-                    "consulted_at": "2026-07-28T18:48:15+00:00",
+                    "consulted_at": "2026-07-31T00:07:55+00:00",
                     "source_index": 13,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7231&lawCode=CORP",
                     "change_effective_date": "2025-01-01",
@@ -140,7 +140,7 @@
                 },
                 {
                     "citation": "California Evidence Code \u00a7\u00a71115-1128 (Mediation confidentiality)",
-                    "consulted_at": "2026-07-28T18:48:15+00:00",
+                    "consulted_at": "2026-07-31T00:07:55+00:00",
                     "source_index": 14,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1115&lawCode=EVID",
                     "change_effective_date": "2025-01-01",
@@ -148,7 +148,7 @@
                 },
                 {
                     "citation": "California Code of Civil Procedure \u00a7\u00a71285 et seq. (Confirmation of arbitration awards)",
-                    "consulted_at": "2026-07-28T18:48:15+00:00",
+                    "consulted_at": "2026-07-31T00:07:55+00:00",
                     "source_index": 15,
                     "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1285&lawCode=CCP",
                     "change_effective_date": "2025-01-01",
@@ -156,27 +156,17 @@
                 },
                 {
                     "citation": "Lamden v. La Jolla Shores Clubdominium Homeowners Assn. (1999) 21 Cal.4th 249",
-                    "consulted_at": "2026-07-28T18:48:15+00:00",
+                    "consulted_at": "2026-07-31T00:07:55+00:00",
                     "source_index": 16,
                     "url": "https://scocal.stanford.edu/opinion/lamden-v-la-jolla-shores-clubdominium-homeowners-association-31613",
                     "change_effective_date": "2025-01-01",
                     "notes": "California Supreme Court \u2014 judicial deference to HOA board decisions on ordinary maintenance matters."
                 }
             ],
-            "previous_text": "Most US state common-interest statutes, and most well-drafted CC&Rs, require an architectural decision within a defined period after a complete application is received \u2014 typically 30 to 60 days. Some jurisdictions provide that an application is deemed approved if the association does not act within the stated period; others require an explicit decision and treat silence as nothing more than a procedural failure.\n\nThe deadline ordinarily runs from the date the application is **complete**, not from the date it is first submitted. Requesting additional information from the applicant is appropriate, but the association should respond promptly and not use information requests to extend the timeline indefinitely.",
-            "recommended_text": "Most US state common-interest statutes, and most well-drafted CC&Rs, require an architectural decision within a defined period after a complete application is received \u2014 typically 30 to 60 days. Some jurisdictions provide that an application is deemed approved if the association does not act within the stated period; others require an explicit decision and treat silence as nothing more than a procedural failure.\n\nThe deadline ordinarily runs from the date the application is **complete**, not from the date it is first submitted. Requesting additional information from the applicant is appropriate, but the association should respond promptly and not use information requests to extend the timeline indefinitely.",
-            "accepted_text": "Most US state common-interest statutes, and most well-drafted CC&Rs, require an architectural decision within a defined period after a complete application is received \u2014 typically 30 to 60 days. Some jurisdictions provide that an application is deemed approved if the association does not act within the stated period; others require an explicit decision and treat silence as nothing more than a procedural failure.\n\nThe deadline ordinarily runs from the date the application is **complete**, not from the date it is first submitted. Requesting additional information from the applicant is appropriate, but the association should respond promptly and not use information requests to extend the timeline indefinitely.",
-            "context_entry_parameters": {
-                "must_include": [
-                    "legal requirements",
-                    "process",
-                    "timing",
-                    "caveat that an association should not have a policy that deems an application approved if no action is taken within a certain time limit as that would indicate a procedural lapse and denial of due process"
-                ],
-                "must_avoid": [
-                    "source of authority, which is discussed elsewhere"
-                ]
-            },
+            "previous_text": "California Civil Code \u00a75310 requires the board of {assn_name} to distribute an annual policy statement to members 30 to 90 days before the end of our fiscal year. This is the same window that applies to the annual budget report under \u00a75300, so the two documents are often prepared together.\n\nThe statement must give members information about our policies and, at a minimum, include the items \u00a75310 lists, such as:\n\n- The name and address of the person designated to receive official communications for the association.\n- A general description of the association's policies and practices for enforcing lien rights and other legal remedies to collect delinquent assessments.\n- A statement describing our discipline policy, including any schedule of penalties for violations (see also \u00a75855, which governs notice and hearing procedures when the board considers discipline).\n- A summary of dispute-resolution options, including the internal dispute resolution (\"IDR\") procedures under \u00a7\u00a75900\u20135920 and the alternative dispute resolution (\"ADR\") summary that \u00a75965 requires us to provide annually.\n- Information on any requirements for association approval of physical changes to property, along with the architectural review procedures under \u00a74765.\n- The mailing address for overnight payment of assessments.\n- Notice of a member's option to receive general notices by individual delivery, consistent with the delivery elections described in \u00a74040.\n\nBefore distribution, the board should confirm the statement reflects our current operating policies and current statutory references. Because several of these disclosures track specific statutory language\u2014particularly the \u00a75965 ADR summary, which must include the exact notice language the statute prescribes\u2014it is worth reviewing the current code text each year, since the Legislature amends these provisions from time to time.\n\nPreparing an accurate, complete annual policy statement is more than a compliance task; it is one of the clearest ways we keep members informed about how our community operates and how disputes are resolved.",
+            "recommended_text": "California Civil Code \u00a75310 requires the board of {assn_name} to distribute an annual policy statement to members 30 to 90 days before the end of our fiscal year. This is the same window that applies to the annual budget report under \u00a75300, so the two documents are often prepared together.\n\nThe statement must give members information about our policies and, at a minimum, include the items \u00a75310 lists, such as:\n\n- The name and address of the person designated to receive official communications for the association.\n- A general description of the association's policies and practices for enforcing lien rights and other legal remedies to collect delinquent assessments.\n- A statement describing our discipline policy, including any schedule of penalties for violations (see also \u00a75855, which governs notice and hearing procedures when the board considers discipline).\n- A summary of dispute-resolution options, including the internal dispute resolution (\"IDR\") procedures under \u00a7\u00a75900\u20135920 and the alternative dispute resolution (\"ADR\") summary that \u00a75965 requires us to provide annually.\n- Information on any requirements for association approval of physical changes to property, along with the architectural review procedures under \u00a74765.\n- The mailing address for overnight payment of assessments.\n- Notice of a member's option to receive general notices by individual delivery, consistent with the delivery elections described in \u00a74040.\n\nBefore distribution, the board should confirm the statement reflects our current operating policies and current statutory references. Because several of these disclosures track specific statutory language\u2014particularly the \u00a75965 ADR summary, which must include the exact notice language the statute prescribes\u2014it is worth reviewing the current code text each year, since the Legislature amends these provisions from time to time.\n\nPreparing an accurate, complete annual policy statement is more than a compliance task; it is one of the clearest ways we keep members informed about how our community operates and how disputes are resolved.",
+            "accepted_text": "California Civil Code \u00a75310 requires the board of {assn_name} to distribute an annual policy statement to members 30 to 90 days before the end of our fiscal year. This is the same window that applies to the annual budget report under \u00a75300, so the two documents are often prepared together.\n\nThe statement must give members information about our policies and, at a minimum, include the items \u00a75310 lists, such as:\n\n- The name and address of the person designated to receive official communications for the association.\n- A general description of the association's policies and practices for enforcing lien rights and other legal remedies to collect delinquent assessments.\n- A statement describing our discipline policy, including any schedule of penalties for violations (see also \u00a75855, which governs notice and hearing procedures when the board considers discipline).\n- A summary of dispute-resolution options, including the internal dispute resolution (\"IDR\") procedures under \u00a7\u00a75900\u20135920 and the alternative dispute resolution (\"ADR\") summary that \u00a75965 requires us to provide annually.\n- Information on any requirements for association approval of physical changes to property, along with the architectural review procedures under \u00a74765.\n- The mailing address for overnight payment of assessments.\n- Notice of a member's option to receive general notices by individual delivery, consistent with the delivery elections described in \u00a74040.\n\nBefore distribution, the board should confirm the statement reflects our current operating policies and current statutory references. Because several of these disclosures track specific statutory language\u2014particularly the \u00a75965 ADR summary, which must include the exact notice language the statute prescribes\u2014it is worth reviewing the current code text each year, since the Legislature amends these provisions from time to time.\n\nPreparing an accurate, complete annual policy statement is more than a compliance task; it is one of the clearest ways we keep members informed about how our community operates and how disputes are resolved.",
+            "context_entry_parameters": [],
             "risk_classification": "low_risk",
             "confidence": 0.62,
             "decision": "accepted",
@@ -186,7 +176,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "author"
             },
-            "reviewed_at": "2026-07-28T18:49:42+00:00",
+            "reviewed_at": "2026-07-31T00:08:41+00:00",
             "provider": "anthropic",
             "model": "claude-opus-4-8",
             "prompt_version": "1.0",
@@ -195,20 +185,15 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": true,
+            "auto_applied": false,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ],
-            "applied_at": "2026-07-28T19:00:06+00:00",
-            "applied_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com"
-            }
+            ]
         }
     ],
-    "updated_at": "2026-07-28T18:48:47+00:00"
+    "updated_at": "2026-07-31T00:08:27+00:00"
 }

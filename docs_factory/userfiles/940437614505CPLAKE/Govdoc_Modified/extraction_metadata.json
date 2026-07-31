@@ -5,28 +5,39 @@
         "CP Lakes CC&R's.pdf": "e940901cb1b36d876e72e05bf32c6c4b73f6e6a56fdc2cc74dfe277c46c50b9e"
     },
     "extracted_topics": [
-        "disclosure/assessment_disclosure",
         "assessments/regular_assessment_procedures",
-        "assessments/general_and_notices",
-        "assessments/special_assessment_procedures",
         "fiduciary/standard_of_care",
         "fiduciary/business_judgment",
-        "corp_structure/quasi_government",
         "rules/amendment_procedures",
-        "rules/enforcement_consistency",
         "election/ballot_requirements",
-        "election/timeline",
         "election/quorum",
-        "open_meeting/member_participation",
         "open_meeting/executive_session",
         "open_meeting/notice_requirement",
         "open_meeting/minutes_requirement",
         "reserve/study_requirement",
         "enforcement/idrs",
-        "enforcement/due_process",
         "arc/appeal_rights",
-        "arc/approval_authority"
+        "corp_structure/quasi_government",
+        "disclosure/assessment_disclosure",
+        "arc/approval_authority",
+        "assessments/general_and_notices",
+        "assessments/special_assessment_procedures",
+        "enforcement/due_process",
+        "rules/enforcement_consistency"
     ],
-    "conflicts": [],
-    "last_extraction": "2026-07-29T23:29:55+00:00"
+    "conflicts": {
+        "disclosure/assessment_disclosure": [
+            {
+                "source": "CC&Rs Article IV",
+                "text": "Such lien, when delinquent, may be enforced by sale by the Association ... after failure of the owner to pay such assessment",
+                "reason": "Civil Code §§5700–5720 bar nonjudicial foreclosure unless the delinquency exceeds $1,800 or is 12 months old, with pre-lien notice, IDR offer, and recorded board vote."
+            },
+            {
+                "source": "CP Lakes Bylaws, assessment duties provision (p. 10)",
+                "text": "or record a notice of assessment pursuant to Civil Code Secti[on]",
+                "reason": "Cites a former Civil Code section; lien recordation is now governed by §§5650–5675, which require an itemized pre-lien notice before recording."
+            }
+        ]
+    },
+    "last_extraction": "2026-07-31T16:36:20+00:00"
 }

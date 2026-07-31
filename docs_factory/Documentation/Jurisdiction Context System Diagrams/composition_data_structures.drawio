@@ -1,0 +1,72 @@
+<mxfile host="app.diagrams.net" modified="2026-07-30T00:00:00.000Z" agent="HOA-Kit" version="24.0.0">
+  <diagram name="Composition data structures" id="composition-structures">
+    <mxGraphModel dx="1100" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="tuning" value="$composition_tuning (config.php)" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="290" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="tuningBody" value="prescan_enabled : bool&#10;dry_run : bool (forced true)&#10;adjacency_char_gap : int = 1200&#10;window_max_entries : int = 4&#10;window_max_chars : int = 8000&#10;similarity_threshold : float = 0.18&#10;sentence_dup_threshold : float = 0.60&#10;flag_repeated_citations : bool = true&#10;thresholds_version : derived hash" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;whiteSpace=wrap;" vertex="1" parent="tuning">
+          <mxGeometry y="30" width="290" height="200" as="geometry" />
+        </mxCell>
+
+        <mxCell id="store" value="entries_{run}.json — run-scoped entry store" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="400" y="40" width="330" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="storeBody" value="key = content_hash (sha256, 12 hex)&#10;&#10;  topic_key : string&#10;  jurisdiction_key : string&#10;  resolved_tier : govdoc_modified |&#10;                  system_jurisdiction&#10;  content : string&#10;  content_char_length : int&#10;  recorded_at : ISO-8601" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;whiteSpace=wrap;" vertex="1" parent="store">
+          <mxGeometry y="30" width="330" height="170" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sentinel" value="Sentinel emitted in place of content" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="790" y="40" width="270" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="sentinelBody" value="&lt;!--ctx:{topic_key}:{content_hash}--&gt;&#10;&#10;HTML comment: survives markdown&#10;untouched and renders invisibly." style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;whiteSpace=wrap;" vertex="1" parent="sentinel">
+          <mxGeometry y="30" width="270" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="prescan" value="prescan_{run}.json — schema prescan-v1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="320" width="330" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="prescanBody" value="schema_version · run_id · assn_id&#10;template_id · jurisdiction_key&#10;generated_at · document_char_length&#10;&#10;occurrences[] → see Occurrence&#10;&#10;topics_summary[]&#10;  topic_key · occurrences[] · total_chars&#10;&#10;stats&#10;  occurrence_count · distinct_topics&#10;  repeated_topics · tier_counts&#10;  entries_missing_from_store" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;whiteSpace=wrap;" vertex="1" parent="prescan">
+          <mxGeometry y="30" width="330" height="300" as="geometry" />
+        </mxCell>
+
+        <mxCell id="occ" value="Occurrence record" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="420" y="320" width="330" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="occBody" value="occurrence_index : int (document order)&#10;sentinel : string&#10;topic_key : string&#10;content_hash : string&#10;resolved_tier : string&#10;jurisdiction_key : string&#10;content_char_length : int&#10;found_in_store : bool&#10;sentinel_char_offset : int&#10;heading_path : string[]&#10;gap_before_chars : int|null&#10;gap_after_chars : int|null&#10;&#10;Gaps measure prose BETWEEN entries,&#10;which is what adjacency depends on." style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;whiteSpace=wrap;" vertex="1" parent="occ">
+          <mxGeometry y="30" width="330" height="300" as="geometry" />
+        </mxCell>
+
+        <mxCell id="screening" value="screening_{run}.json — schema screening-v1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="790" y="320" width="270" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="screeningBody" value="tuning (echoed)&#10;window_count · flagged_count&#10;&#10;windows[]&#10;  window_id&#10;  occurrence_indexes[]&#10;  topic_keys[]&#10;  heading_path[]&#10;  entry_chars&#10;  flagged : bool&#10;  signals&#10;    block_similarity&#10;    duplicate_sentence&#10;    repeated_citation&#10;  scores&#10;    max_jaccard&#10;    max_sentence_similarity&#10;  pair_scores[]&#10;  duplicate_sentences[]&#10;  repeated_citations[]" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;whiteSpace=wrap;" vertex="1" parent="screening">
+          <mxGeometry y="30" width="270" height="300" as="geometry" />
+        </mxCell>
+
+        <mxCell id="window" value="Window formation rule" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="40" y="700" width="500" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="windowBody" value="Two consecutive occurrences are NEIGHBOURS when either:&#10;  1. gap_before_chars &lt;= adjacency_char_gap, or&#10;  2. heading_path is identical and non-empty&#10;&#10;Neighbours chain transitively into a window, capped by&#10;window_max_entries and window_max_chars.&#10;Windows of a single entry are discarded." style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;whiteSpace=wrap;" vertex="1" parent="window">
+          <mxGeometry y="30" width="500" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="signals" value="Screening signals (no AI)" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="580" y="700" width="480" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="signalsBody" value="1. Block similarity — 5-gram shingle Jaccard across entry pairs,&#10;   citations stripped first so they cannot inflate the score.&#10;2. Duplicate sentence — token-set Jaccard per sentence pair.&#10;3. Repeated citation — same statute cited by 2+ entries.&#10;&#10;A window is flagged when ANY signal fires." style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;whiteSpace=wrap;" vertex="1" parent="signals">
+          <mxGeometry y="30" width="480" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;endArrow=open;" edge="1" parent="1" source="store" target="sentinel"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="s2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;" edge="1" parent="1" source="store" target="prescan"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="s3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;" edge="1" parent="1" source="prescan" target="occ"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="s4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=open;" edge="1" parent="1" source="occ" target="screening"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="s5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;endArrow=open;" edge="1" parent="1" source="tuning" target="screening"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

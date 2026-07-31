@@ -1,0 +1,330 @@
+<?php
+
+namespace HOAKit;
+
+/**
+ * CompositionLedger — Phase 1 of the composition tier.
+ *
+ * contextTopic() resolves to a sentinel comment instead of content while the
+ * generation pass loop runs. Once the document settles, every sentinel sits in
+ * its true final position, which is the only point where entry adjacency can be
+ * measured. This class owns that run-scoped store, the prescan artifact, and the
+ * substitution that puts real content back.
+ *
+ * Storage: userfiles/{assn_id}/documents/{doc_folder}/.composition/
+ */
+class CompositionLedger
+{
+    public const SENTINEL_PATTERN = '/<!--ctx:([^:>]+):([0-9a-f]+)-->/';
+
+    private string $assnId;
+    private string $docFolder;
+    private string $runId;
+
+    public function __construct(string $assnId, string $docFolder, string $runId)
+    {
+        $this->assnId = trim($assnId);
+        $this->docFolder = trim($docFolder, '/');
+        $this->runId = preg_replace('/[^A-Za-z0-9\-_.]/', '_', trim($runId)) ?: 'run';
+    }
+
+    public function isUsable(): bool
+    {
+        return $this->assnId !== '' && $this->docFolder !== '';
+    }
+
+    public static function sentinelFor(string $topicKey, string $contentHash): string
+    {
+        return '<!--ctx:' . $topicKey . ':' . $contentHash . '-->';
+    }
+
+    public static function hashContent(string $content): string
+    {
+        return substr(hash('sha256', $content), 0, 12);
+    }
+
+    /**
+     * Records one resolved entry and returns the sentinel to emit in its place.
+     */
+    public function recordEntry(string $topicKey, string $jurisdictionKey, string $tier, string $content): string
+    {
+        $contentHash = self::hashContent($content);
+
+        $this->mutateStore(function (array $store) use ($topicKey, $jurisdictionKey, $tier, $content, $contentHash): array {
+            $store[$contentHash] = [
+                'topic_key' => $topicKey,
+                'jurisdiction_key' => $jurisdictionKey,
+                'resolved_tier' => $tier,
+                'content' => $content,
+                'content_char_length' => strlen($content),
+                'recorded_at' => date('c'),
+            ];
+            return $store;
+        });
+
+        return self::sentinelFor($topicKey, $contentHash);
+    }
+
+    /**
+     * Walks the settled document and describes every sentinel in true reading order.
+     *
+     * Offsets and gaps are measured against the sentinel document, not the final
+     * one, because the prose between two entries is what determines adjacency.
+     */
+    public function buildPrescan(string $markdown, string $templateId, string $jurisdictionKey): array
+    {
+        $store = $this->readStore();
+        $headings = $this->buildHeadingIndex($markdown);
+
+        $occurrences = [];
+        $previousEnd = null;
+
+        if (preg_match_all(self::SENTINEL_PATTERN, $markdown, $matches, PREG_OFFSET_CAPTURE | PREG_SET_ORDER)) {
+            foreach ($matches as $index => $match) {
+                $offset = (int)$match[0][1];
+                $topicKey = (string)$match[1][0];
+                $contentHash = (string)$match[2][0];
+                $entry = $store[$contentHash] ?? null;
+
+                $occurrences[] = [
+                    'occurrence_index' => $index + 1,
+                    'sentinel' => (string)$match[0][0],
+                    'topic_key' => $topicKey,
+                    'content_hash' => $contentHash,
+                    'resolved_tier' => (string)($entry['resolved_tier'] ?? 'unknown'),
+                    'jurisdiction_key' => (string)($entry['jurisdiction_key'] ?? $jurisdictionKey),
+                    'content_char_length' => (int)($entry['content_char_length'] ?? 0),
+                    'found_in_store' => $entry !== null,
+                    'sentinel_char_offset' => $offset,
+                    'heading_path' => $this->headingPathAt($headings, $offset),
+                    'gap_before_chars' => $previousEnd === null ? null : max(0, $offset - $previousEnd),
+                ];
+
+                $previousEnd = $offset + strlen((string)$match[0][0]);
+            }
+        }
+
+        $count = count($occurrences);
+        foreach ($occurrences as $i => $occurrence) {
+            $occurrences[$i]['gap_after_chars'] = ($i + 1 < $count)
+                ? $occurrences[$i + 1]['gap_before_chars']
+                : null;
+        }
+
+        return [
+            'schema_version' => 'prescan-v1',
+            'run_id' => $this->runId,
+            'assn_id' => $this->assnId,
+            'template_id' => $templateId,
+            'jurisdiction_key' => $jurisdictionKey,
+            'generated_at' => date('c'),
+            'document_char_length' => strlen($markdown),
+            'occurrences' => $occurrences,
+            'topics_summary' => $this->summarizeTopics($occurrences),
+            'stats' => $this->summarizeStats($occurrences),
+        ];
+    }
+
+    /**
+     * Replaces sentinels with their stored content.
+     *
+     * @return array{markdown:string, substituted:int, unresolved:array}
+     */
+    public function substitute(string $markdown): array
+    {
+        $store = $this->readStore();
+        $substituted = 0;
+        $unresolved = [];
+
+        $result = preg_replace_callback(
+            self::SENTINEL_PATTERN,
+            function (array $m) use ($store, &$substituted, &$unresolved): string {
+                $topicKey = (string)$m[1];
+                $contentHash = (string)$m[2];
+                if (!isset($store[$contentHash]['content'])) {
+                    $unresolved[] = ['topic_key' => $topicKey, 'content_hash' => $contentHash];
+                    return '';
+                }
+                $substituted++;
+                return (string)$store[$contentHash]['content'];
+            },
+            $markdown
+        );
+
+        return [
+            'markdown' => is_string($result) ? $result : $markdown,
+            'substituted' => $substituted,
+            'unresolved' => $unresolved,
+        ];
+    }
+
+    public function writePrescan(array $prescan): bool
+    {
+        return $this->writeJson($this->prescanPath(), $prescan);
+    }
+
+    public function prescanPath(): string
+    {
+        return $this->baseDir() . 'prescan_' . $this->runId . '.json';
+    }
+
+    public function screeningPath(): string
+    {
+        return $this->baseDir() . 'screening_' . $this->runId . '.json';
+    }
+
+    public function readStore(): array
+    {
+        $path = $this->storePath();
+        if (!is_file($path)) {
+            return [];
+        }
+        $decoded = json_decode((string)@file_get_contents($path), true);
+        return is_array($decoded) ? $decoded : [];
+    }
+
+    public function discardStore(): void
+    {
+        $path = $this->storePath();
+        if (is_file($path)) {
+            @unlink($path);
+        }
+    }
+
+    private function storePath(): string
+    {
+        return $this->baseDir() . 'entries_' . $this->runId . '.json';
+    }
+
+    private function baseDir(): string
+    {
+        global $path_userfiles;
+
+        return rtrim((string)$path_userfiles, '/') . '/' . $this->assnId
+            . '/documents/' . $this->docFolder . '/.composition/';
+    }
+
+    /** Read-modify-write under an exclusive lock; entries arrive across separate requests. */
+    private function mutateStore(callable $mutator): void
+    {
+        $path = $this->storePath();
+        $dir = dirname($path);
+        if (!is_dir($dir) && !@mkdir($dir, 0777, true) && !is_dir($dir)) {
+            return;
+        }
+
+        $handle = @fopen($path, 'c+');
+        if ($handle === false) {
+            return;
+        }
+
+        if (flock($handle, LOCK_EX)) {
+            $size = (int)@filesize($path);
+            $raw = $size > 0 ? (string)fread($handle, $size) : '';
+            $decoded = json_decode($raw, true);
+            $store = is_array($decoded) ? $decoded : [];
+
+            $store = $mutator($store);
+
+            ftruncate($handle, 0);
+            rewind($handle);
+            fwrite($handle, (string)json_encode($store, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+            fflush($handle);
+            flock($handle, LOCK_UN);
+        }
+
+        fclose($handle);
+    }
+
+    private function writeJson(string $path, array $payload): bool
+    {
+        $dir = dirname($path);
+        if (!is_dir($dir) && !@mkdir($dir, 0777, true) && !is_dir($dir)) {
+            return false;
+        }
+        $encoded = json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        return @file_put_contents($path, (string)$encoded) !== false;
+    }
+
+    /** @return array<int, array{offset:int, depth:int, title:string}> */
+    private function buildHeadingIndex(string $markdown): array
+    {
+        $headings = [];
+        $offset = 0;
+        $inFence = false;
+
+        foreach (preg_split('/\r\n|\n|\r/', $markdown) ?: [] as $line) {
+            $trimmed = ltrim($line);
+
+            if (str_starts_with($trimmed, '```') || str_starts_with($trimmed, '~~~')) {
+                $inFence = !$inFence;
+            } elseif (!$inFence && preg_match('/^(#{1,6})\s+(.+?)\s*#*\s*$/', $trimmed, $m)) {
+                $headings[] = [
+                    'offset' => $offset,
+                    'depth' => strlen($m[1]),
+                    'title' => trim($m[2]),
+                ];
+            }
+
+            $offset += strlen($line) + 1;
+        }
+
+        return $headings;
+    }
+
+    /** @return array<int, string> */
+    private function headingPathAt(array $headings, int $offset): array
+    {
+        $stack = [];
+        foreach ($headings as $heading) {
+            if ($heading['offset'] > $offset) {
+                break;
+            }
+            $stack = array_slice($stack, 0, $heading['depth'] - 1);
+            $stack[$heading['depth'] - 1] = $heading['title'];
+        }
+
+        return array_values(array_filter($stack, static fn($v) => is_string($v) && $v !== ''));
+    }
+
+    private function summarizeTopics(array $occurrences): array
+    {
+        $byTopic = [];
+        foreach ($occurrences as $occurrence) {
+            $key = (string)$occurrence['topic_key'];
+            if (!isset($byTopic[$key])) {
+                $byTopic[$key] = ['topic_key' => $key, 'occurrences' => [], 'total_chars' => 0];
+            }
+            $byTopic[$key]['occurrences'][] = (int)$occurrence['occurrence_index'];
+            $byTopic[$key]['total_chars'] += (int)$occurrence['content_char_length'];
+        }
+
+        ksort($byTopic, SORT_STRING);
+        return array_values($byTopic);
+    }
+
+    private function summarizeStats(array $occurrences): array
+    {
+        $tierCounts = [];
+        $topics = [];
+        $missing = 0;
+
+        foreach ($occurrences as $occurrence) {
+            $tier = (string)$occurrence['resolved_tier'];
+            $tierCounts[$tier] = ($tierCounts[$tier] ?? 0) + 1;
+            $topics[(string)$occurrence['topic_key']] = true;
+            if (empty($occurrence['found_in_store'])) {
+                $missing++;
+            }
+        }
+
+        $distinct = count($topics);
+        return [
+            'occurrence_count' => count($occurrences),
+            'distinct_topics' => $distinct,
+            'repeated_topics' => max(0, count($occurrences) - $distinct),
+            'tier_counts' => $tierCounts,
+            'entries_missing_from_store' => $missing,
+        ];
+    }
+}

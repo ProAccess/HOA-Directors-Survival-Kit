@@ -7992,14 +7992,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     return _resolveLegal('contextTopic', topicKey);
                 }
 
-                function legalExists(topicKey, contextKey = '') {
-                    return _resolveLegal('legalExists', topicKey, contextKey) === 'true'
-                        || _resolveLegal('legalExists', topicKey, contextKey) === '1'
-                        || _resolveLegal('legalExists', topicKey, contextKey) === true;
+                function legalExists(topicKey) {
+                    const resolved = _resolveLegal('legalExists', topicKey);
+                    return resolved === 'true' || resolved === '1' || resolved === true;
                 }
 
-                function legalVersion(topicKey, contextKey = '') {
-                    return _resolveLegal('legalVersion', topicKey, contextKey);
+                function legalVersion(topicKey) {
+                    return _resolveLegal('legalVersion', topicKey);
                 }
 
                 function numberToWords(num) {

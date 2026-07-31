@@ -2215,13 +2215,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <input type="hidden" id="crJurisdiction">
                     <input type="hidden" id="crRecordId">
                     <p class="mb-2"><strong>Topic:</strong> <span id="crTopicDisplay"></span></p>
-                    <div class="form-row">
-                        <div class="form-group col-md-6">
-                            <label><strong>Context Key</strong> <small class="text-muted">(variant scope)</small></label>
-                            <input type="text" id="crContextKey" list="crContextKeyList" class="form-control" placeholder="(optional)">
-                            <datalist id="crContextKeyList"></datalist>
-                        </div>
-                    </div>
+                    <input type="hidden" id="crContextKey" value="">
+                    <datalist id="crContextKeyList"></datalist>
                     <div class="form-row">
                         <div class="form-group col-md-4">
                             <label><strong>Previous Text</strong></label>
@@ -4553,10 +4548,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         function _normalizeContextKey(raw) {
-            const value = String(raw || '').trim().toLowerCase();
-            const cleaned = value.replace(/[^a-z0-9._-]/g, '');
-            if (!cleaned || cleaned === '.' || cleaned === '-') return '';
-            return cleaned;
+            return '';
         }
 
         function _contextKeyProfilesNormalized() {
@@ -5056,9 +5048,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<option value="canonical"' + (displayMode === 'canonical' ? ' selected' : '') + '>Canonical (1 per topic/context)</option>' +
                 '<option value="source"' + (displayMode === 'source' ? ' selected' : '') + '>Source records (all)</option>' +
                 '</select>' +
-                '<label class="mb-0" for="check-context-' + safeId + '" style="font-size:0.85em">Context:</label>' +
-                '<input id="check-context-' + safeId + '" list="check-context-list-' + safeId + '" class="form-control form-control-sm" style="width:180px" value="' + escapeHtml(_normalizeContextKey(String(state.checkContext || run.context_key || ''))) + '" onchange="_setCheckContext(\'' + jKey + '\', this.value)" />' +
-                '<datalist id="check-context-list-' + safeId + '">' + _contextKeyDatalistOptionsHtml(String(state.checkContext || run.context_key || '')) + '</datalist>' +
                 '<label class="mb-0" for="check-filter-' + safeId + '" style="font-size:0.85em">Decision:</label>' +
                 '<select id="check-filter-' + safeId + '" class="form-control form-control-sm" style="width:160px" onchange="_setCheckFilter(\'' + jKey + '\', this.value)">' +
                 '<option value=""' + (filterVal === '' ? ' selected' : '') + '>All</option>' +

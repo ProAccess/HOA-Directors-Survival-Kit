@@ -1,0 +1,228 @@
+{
+    "models": {
+        "anthropic|claude-opus-4-8": {
+            "samples": [
+                {
+                    "topic": "disclosure/assessment_disclosure",
+                    "attempt": 1,
+                    "ok": false,
+                    "truncated": true,
+                    "base_len": 2098,
+                    "output_tokens": 1500,
+                    "tokens_per_base_char": 0.71497,
+                    "duration_ms": 22357,
+                    "at": "2026-07-31T07:17:29+00:00"
+                },
+                {
+                    "topic": "disclosure/assessment_disclosure",
+                    "attempt": 2,
+                    "ok": false,
+                    "truncated": true,
+                    "base_len": 2098,
+                    "output_tokens": 1683,
+                    "tokens_per_base_char": 0.80219,
+                    "duration_ms": 22504,
+                    "at": "2026-07-31T07:17:51+00:00"
+                },
+                {
+                    "topic": "disclosure/assessment_disclosure",
+                    "attempt": 1,
+                    "ok": false,
+                    "truncated": true,
+                    "base_len": 2098,
+                    "output_tokens": 1500,
+                    "tokens_per_base_char": 0.71497,
+                    "duration_ms": 21553,
+                    "at": "2026-07-31T07:23:06+00:00"
+                },
+                {
+                    "topic": "disclosure/assessment_disclosure",
+                    "attempt": 2,
+                    "ok": false,
+                    "truncated": true,
+                    "base_len": 2098,
+                    "output_tokens": 1683,
+                    "tokens_per_base_char": 0.80219,
+                    "duration_ms": 24274,
+                    "at": "2026-07-31T07:23:30+00:00"
+                },
+                {
+                    "topic": "disclosure/assessment_disclosure",
+                    "attempt": 1,
+                    "ok": false,
+                    "truncated": true,
+                    "base_len": 2098,
+                    "output_tokens": 1500,
+                    "tokens_per_base_char": 0.71497,
+                    "duration_ms": 22311,
+                    "at": "2026-07-31T07:23:59+00:00"
+                },
+                {
+                    "topic": "disclosure/assessment_disclosure",
+                    "attempt": 2,
+                    "ok": false,
+                    "truncated": true,
+                    "base_len": 2098,
+                    "output_tokens": 2181,
+                    "tokens_per_base_char": 1.03956,
+                    "duration_ms": 29025,
+                    "at": "2026-07-31T07:24:28+00:00"
+                },
+                {
+                    "topic": "disclosure/assessment_disclosure",
+                    "attempt": 1,
+                    "ok": false,
+                    "truncated": true,
+                    "base_len": 2098,
+                    "output_tokens": 1500,
+                    "tokens_per_base_char": 0.71497,
+                    "duration_ms": 22238,
+                    "at": "2026-07-31T07:25:12+00:00"
+                },
+                {
+                    "topic": "disclosure/assessment_disclosure",
+                    "attempt": 2,
+                    "ok": false,
+                    "truncated": true,
+                    "base_len": 2098,
+                    "output_tokens": 2181,
+                    "tokens_per_base_char": 1.03956,
+                    "duration_ms": 28360,
+                    "at": "2026-07-31T07:25:41+00:00"
+                },
+                {
+                    "topic": "disclosure/assessment_disclosure",
+                    "attempt": 1,
+                    "ok": false,
+                    "truncated": true,
+                    "base_len": 2098,
+                    "output_tokens": 1500,
+                    "tokens_per_base_char": 0.71497,
+                    "duration_ms": 22169,
+                    "at": "2026-07-31T07:26:24+00:00"
+                },
+                {
+                    "topic": "disclosure/assessment_disclosure",
+                    "attempt": 2,
+                    "ok": false,
+                    "truncated": true,
+                    "base_len": 2098,
+                    "output_tokens": 1683,
+                    "tokens_per_base_char": 0.80219,
+                    "duration_ms": 23820,
+                    "at": "2026-07-31T07:26:47+00:00"
+                },
+                {
+                    "topic": "disclosure/assessment_disclosure",
+                    "attempt": 1,
+                    "ok": false,
+                    "truncated": true,
+                    "base_len": 2098,
+                    "output_tokens": 1500,
+                    "tokens_per_base_char": 0.71497,
+                    "duration_ms": 21366,
+                    "at": "2026-07-31T07:36:04+00:00"
+                },
+                {
+                    "topic": "disclosure/assessment_disclosure",
+                    "attempt": 2,
+                    "ok": false,
+                    "truncated": true,
+                    "base_len": 2098,
+                    "output_tokens": 2181,
+                    "tokens_per_base_char": 1.03956,
+                    "duration_ms": 28778,
+                    "at": "2026-07-31T07:36:32+00:00"
+                },
+                {
+                    "topic": "disclosure/assessment_disclosure",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 2082,
+                    "output_tokens": 2673,
+                    "tokens_per_base_char": 1.28386,
+                    "duration_ms": 36840,
+                    "at": "2026-07-31T07:42:46+00:00"
+                },
+                {
+                    "topic": "arc/approval_authority",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 1982,
+                    "output_tokens": 1305,
+                    "tokens_per_base_char": 0.65843,
+                    "duration_ms": 16821,
+                    "at": "2026-07-31T16:31:40+00:00"
+                },
+                {
+                    "topic": "assessments/general_and_notices",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 1819,
+                    "output_tokens": 1359,
+                    "tokens_per_base_char": 0.74711,
+                    "duration_ms": 19282,
+                    "at": "2026-07-31T16:32:25+00:00"
+                },
+                {
+                    "topic": "assessments/special_assessment_procedures",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 2113,
+                    "output_tokens": 1258,
+                    "tokens_per_base_char": 0.59536,
+                    "duration_ms": 16458,
+                    "at": "2026-07-31T16:33:07+00:00"
+                },
+                {
+                    "topic": "election/timeline",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 1788,
+                    "output_tokens": 710,
+                    "tokens_per_base_char": 0.39709,
+                    "duration_ms": 9878,
+                    "at": "2026-07-31T16:34:27+00:00"
+                },
+                {
+                    "topic": "enforcement/due_process",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 1765,
+                    "output_tokens": 1252,
+                    "tokens_per_base_char": 0.70935,
+                    "duration_ms": 16487,
+                    "at": "2026-07-31T16:35:04+00:00"
+                },
+                {
+                    "topic": "open_meeting/member_participation",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 2330,
+                    "output_tokens": 887,
+                    "tokens_per_base_char": 0.38069,
+                    "duration_ms": 13119,
+                    "at": "2026-07-31T16:35:41+00:00"
+                },
+                {
+                    "topic": "rules/enforcement_consistency",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 2478,
+                    "output_tokens": 1533,
+                    "tokens_per_base_char": 0.61864,
+                    "duration_ms": 19755,
+                    "at": "2026-07-31T16:36:20+00:00"
+                }
+            ]
+        }
+    }
+}

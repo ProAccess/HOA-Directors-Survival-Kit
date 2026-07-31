@@ -49,6 +49,7 @@ class TemplateExpressionHandler
     private int $insertInvocationCounter = 0;
     private array $insertTraceBuffer = [];
     private ?GovdocModifiedService $govdocModifiedService = null;
+    private ?CompositionLedger $compositionLedger = null;
 
     public function __construct()
     {
@@ -613,6 +614,12 @@ class TemplateExpressionHandler
         $resolveContextTopic = function ($topicKey) {
             $this->insertInvocationCounter++;
 
+            $country   = (string)($this->availableVariables['country']    ?? '');
+            $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
+            $jKey = $this->legalResolver !== null
+                ? $this->legalResolver::jurisdictionKeyFromProfile($country, $stateAbbr)
+                : '';
+
             // Tier 0: User's governing-document-customized entry (highest priority)
             if ($this->govdocModifiedService !== null) {
                 $modified = $this->govdocModifiedService->getTopicContent((string)$topicKey);
@@ -624,7 +631,7 @@ class TemplateExpressionHandler
                         'source'            => 'Govdoc_Modified',
                         'final_length'      => strlen($modified),
                     ]);
-                    return $modified;
+                    return $this->emitContextTopicContent((string)$topicKey, $jKey, 'govdoc_modified', $modified);
                 }
             }
 
@@ -638,9 +645,6 @@ class TemplateExpressionHandler
                 return '';
             }
 
-            $country   = (string)($this->availableVariables['country']    ?? '');
-            $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
-            $jKey = $this->legalResolver::jurisdictionKeyFromProfile($country, $stateAbbr);
             $base = $this->legalResolver->content((string)$topicKey, $jKey, 'insert');
 
             if (trim((string)$base) === '') {
@@ -657,7 +661,8 @@ class TemplateExpressionHandler
                 return (string)$base;
             }
 
-            return $this->applyGoverningInsertOverlay((string)$topicKey, $jKey, (string)$base, $this->insertInvocationCounter);
+            $final = $this->applyGoverningInsertOverlay((string)$topicKey, $jKey, (string)$base, $this->insertInvocationCounter);
+            return $this->emitContextTopicContent((string)$topicKey, $jKey, 'system_jurisdiction', (string)$final);
         };
 
         // contextTopic — canonical legal package function.
@@ -675,15 +680,15 @@ class TemplateExpressionHandler
         // legalExists — returns true if any tier has content for this topic+jurisdiction
         $this->expressionLanguage->register(
             'legalExists',
-            function ($topicKey, $contextKey = '""') {
-                return sprintf('legalExists(%s, %s)', $topicKey, $contextKey);
+            function ($topicKey) {
+                return sprintf('legalExists(%s)', $topicKey);
             },
-            function ($arguments, $topicKey, $contextKey = '') {
+            function ($arguments, $topicKey) {
                 if ($this->legalResolver === null) return false;
                 $country   = (string)($this->availableVariables['country']    ?? '');
                 $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
                 $jKey = $this->legalResolver::jurisdictionKeyFromProfile($country, $stateAbbr);
-                return $this->legalResolver->exists((string)$topicKey, $jKey, (string)$contextKey);
+                return $this->legalResolver->exists((string)$topicKey, $jKey);
             }
         );
         $this->availableFunctions[] = 'legalExists';
@@ -691,15 +696,15 @@ class TemplateExpressionHandler
         // legalVersion — returns version/effective-date string for provenance reporting
         $this->expressionLanguage->register(
             'legalVersion',
-            function ($topicKey, $contextKey = '""') {
-                return sprintf('legalVersion(%s, %s)', $topicKey, $contextKey);
+            function ($topicKey) {
+                return sprintf('legalVersion(%s)', $topicKey);
             },
-            function ($arguments, $topicKey, $contextKey = '') {
+            function ($arguments, $topicKey) {
                 if ($this->legalResolver === null) return 'no resolver';
                 $country   = (string)($this->availableVariables['country']    ?? '');
                 $stateAbbr = (string)($this->availableVariables['state_abbr'] ?? '');
                 $jKey = $this->legalResolver::jurisdictionKeyFromProfile($country, $stateAbbr);
-                return $this->legalResolver->version((string)$topicKey, $jKey, (string)$contextKey);
+                return $this->legalResolver->version((string)$topicKey, $jKey);
             }
         );
         $this->availableFunctions[] = 'legalVersion';
@@ -760,6 +765,71 @@ class TemplateExpressionHandler
         }
 
         $this->generationContext = $context;
+        $this->compositionLedger = $this->makeCompositionLedger($context);
+    }
+
+    /** Sentinel mode is opt-in so only the flow that performs substitution can turn it on. */
+    private function makeCompositionLedger(array $context): ?CompositionLedger
+    {
+        if (!$this->toBool($context['composition_prescan_enabled'] ?? false)) {
+            return null;
+        }
+
+        $ledger = new CompositionLedger(
+            (string)($context['assn_id'] ?? ''),
+            (string)($context['generated_doc_folder'] ?? ''),
+            (string)($context['generation_run_id'] ?? '')
+        );
+
+        return $ledger->isUsable() ? $ledger : null;
+    }
+
+    private function emitContextTopicContent(string $topicKey, string $jKey, string $tier, string $content): string
+    {
+        $content = $this->dropDanglingExpressionBraces($topicKey, $content);
+
+        if ($this->compositionLedger === null || trim($content) === '') {
+            return $content;
+        }
+
+        return $this->compositionLedger->recordEntry($topicKey, $jKey, $tier, $content);
+    }
+
+    /**
+     * Truncated govdoc/AI content can end mid-expression. A single dangling "{"
+     * makes the document brace scanner consume everything after it, which surfaces
+     * as "unclosed expression" plus hundreds of phantom errors elsewhere.
+     */
+    private function dropDanglingExpressionBraces(string $topicKey, string $content): string
+    {
+        if ($content === '' || !str_contains($content, '{')) {
+            return $content;
+        }
+
+        $openOffsets = [];
+        $length = strlen($content);
+        for ($i = 0; $i < $length; $i++) {
+            $char = $content[$i];
+            if ($char === '{') {
+                $openOffsets[] = $i;
+            } elseif ($char === '}' && !empty($openOffsets)) {
+                array_pop($openOffsets);
+            }
+        }
+
+        if (empty($openOffsets)) {
+            return $content;
+        }
+
+        $cutAt = (int)$openOffsets[0];
+        error_log(sprintf(
+            'TemplateExpressionHandler: contextTopic("%s") returned %d unclosed brace(s); truncating at offset %d to protect document parsing.',
+            $topicKey,
+            count($openOffsets),
+            $cutAt
+        ));
+
+        return rtrim(substr($content, 0, $cutAt));
     }
 
     private function applyGoverningInsertOverlay(string $topicKey, string $jKey, string $baseContent, int $occurrence): string

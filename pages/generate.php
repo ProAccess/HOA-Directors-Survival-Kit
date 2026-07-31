@@ -138,6 +138,25 @@
         el.textContent = safe;
     }
 
+    let topicTestElapsedTimer = null;
+
+    // Extraction can run for minutes; a live counter distinguishes slow from hung.
+    function startTopicTestElapsed(label) {
+        stopTopicTestElapsed();
+        const startedAt = Date.now();
+        const tick = () => setTopicTestMessage(`${label} (${Math.round((Date.now() - startedAt) / 1000)}s)`);
+        tick();
+        topicTestElapsedTimer = setInterval(tick, 1000);
+        return startedAt;
+    }
+
+    function stopTopicTestElapsed() {
+        if (topicTestElapsedTimer !== null) {
+            clearInterval(topicTestElapsedTimer);
+            topicTestElapsedTimer = null;
+        }
+    }
+
     function setTopicTestBusy(isBusy) {
         const busy = !!isBusy;
         const top = document.getElementById('topicTestSpinnerTop');
@@ -285,10 +304,10 @@
 
         saveTopicTestPrefs();
 
-        setTopicTestMessage('Running single-topic extraction test...');
         output.value = '';
         setTopicTestBusy(true);
         setTopicTestRunBusy(true);
+        const startedAt = startTopicTestElapsed('Running single-topic extraction test...');
 
         try {
             const data = new FormData();
@@ -303,18 +322,36 @@
             });
             const json = resp.ok ? await resp.json() : null;
             if (!resp.ok || !json || !json.success) {
-                throw new Error((json && json.error) ? json.error : `HTTP ${resp.status}`);
+                const failMessage = (json && json.error) ? json.error : `HTTP ${resp.status}`;
+                const failSecs = (json && Number.isFinite(Number(json.duration_secs))) ?
+                    Number(json.duration_secs) :
+                    (Date.now() - startedAt) / 1000;
+                throw Object.assign(new Error(failMessage), {
+                    elapsedSecs: failSecs,
+                    rawExcerpt: (json && json.raw_excerpt) ? String(json.raw_excerpt) : ''
+                });
             }
 
             const status = json.ai_modified ? 'changed' : 'unchanged';
             const source = json.source || 'live';
-            const duration = Number.isFinite(Number(json.duration_secs)) ? Number(json.duration_secs).toFixed(2) : '?';
-            setTopicTestMessage(`Completed: ${status} (${source}, ${duration}s).`, 'success');
+            const duration = Number.isFinite(Number(json.duration_secs)) ?
+                Number(json.duration_secs) :
+                (Date.now() - startedAt) / 1000;
+            stopTopicTestElapsed();
+            setTopicTestMessage(`Completed: ${status} (${source}, ${duration.toFixed(2)}s).`, 'success');
             output.value = String(json.content || '');
             saveTopicTestPrefs();
         } catch (e) {
-            setTopicTestMessage(`Test failed: ${e.message}`, 'error');
+            stopTopicTestElapsed();
+            const failedSecs = Number.isFinite(Number(e && e.elapsedSecs)) ?
+                Number(e.elapsedSecs) :
+                (Date.now() - startedAt) / 1000;
+            setTopicTestMessage(`Test failed after ${failedSecs.toFixed(1)}s: ${e.message}`, 'error');
+            if (e && e.rawExcerpt) {
+                output.value = '--- AI response excerpt (diagnostic) ---\n\n' + e.rawExcerpt;
+            }
         } finally {
+            stopTopicTestElapsed();
             setTopicTestBusy(false);
             setTopicTestRunBusy(false);
         }
@@ -968,7 +1005,9 @@
             // 0=cache-first, >0=refresh first N inserts, -1=refresh all inserts.
             overlay_refresh_budget: Number(window?.HOA_CONFIG?.overlayRefreshBudget ?? <?php echo (int)$overlay_refresh_budget_default; ?>),
             // Centralized switch for detailed report traces.
-            report_trace: <?php echo $generation_report_detailed_trace_enabled ? 'true' : 'false'; ?>
+            report_trace: <?php echo $generation_report_detailed_trace_enabled ? 'true' : 'false'; ?>,
+            // Sentinel mode: contextTopic() defers content until the document settles.
+            composition_prescan_enabled: <?php echo !empty($composition_tuning['prescan_enabled']) ? 'true' : 'false'; ?> && !isAuthorModeTestPublish && !!assnIdForGeneration && !!generatedFolderForRun
         };
         const governingOverlayActive = aiEnhanceEnabled && !isAuthorModeTestPublish;
 
@@ -1684,6 +1723,57 @@
             }
 
             passNumber++;
+        }
+
+        // Sentinels must never survive into a finished document.
+        if (window._createDocGenerationContext?.composition_prescan_enabled) {
+            try {
+                const finalizeData = new FormData();
+                finalizeData.append('action', 'compositionFinalize');
+                finalizeData.append('markdown', String(textMarkup || ''));
+                finalizeData.append('assn_id', assnIdForGeneration);
+                finalizeData.append('generated_doc_folder', generatedFolderForRun);
+                finalizeData.append('generation_run_id', generationRunId);
+                finalizeData.append('template_id', [sel_pub_folder, sel_pub_filename].filter(Boolean).join('/'));
+                finalizeData.append('jurisdiction_key', String(window?.fields?.state_abbr?.value ? ('us/' + String(window.fields.state_abbr.value).toLowerCase()) : ''));
+
+                const finalizeResp = await fetch('<?php echo $url_symfony_processor; ?>', {
+                    method: 'POST',
+                    body: finalizeData
+                });
+                const finalizeResult = await finalizeResp.json();
+
+                if (finalizeResult?.success && typeof finalizeResult.markdown === 'string') {
+                    textMarkup = finalizeResult.markdown;
+                    textDisplay = textMarkup;
+                    window._compositionResult = {
+                        substituted: finalizeResult.substituted,
+                        unresolved: finalizeResult.unresolved || [],
+                        window_count: finalizeResult.window_count,
+                        flagged_count: finalizeResult.flagged_count,
+                        report_path: finalizeResult.report_path
+                    };
+                    console.log(`🧩 Composition: ${finalizeResult.substituted} entries placed, ${finalizeResult.flagged_count}/${finalizeResult.window_count} windows flagged`);
+                    if ((finalizeResult.unresolved || []).length > 0) {
+                        console.warn('⚠️ Composition: unresolved sentinels', finalizeResult.unresolved);
+                        genErrors.push(`Composition could not restore ${finalizeResult.unresolved.length} Context Entry placeholder(s).`);
+                        genErrNum++;
+                    }
+                } else {
+                    throw new Error(finalizeResult?.error || 'compositionFinalize returned no markdown');
+                }
+            } catch (compositionError) {
+                console.error('❌ Composition finalize failed:', compositionError);
+                genErrors.push(`Composition finalize failed: ${compositionError.message}`);
+                genErrNum++;
+            }
+
+            const leftoverSentinels = (String(textMarkup || '').match(/<!--ctx:[^>]*-->/g) || []).length;
+            if (leftoverSentinels > 0) {
+                console.error(`❌ Composition: ${leftoverSentinels} sentinel(s) remain in the document`);
+                genErrors.push(`${leftoverSentinels} Context Entry placeholder(s) remain unresolved in the generated document.`);
+                genErrNum++;
+            }
         }
 
         // Report-first diagnostics: summarize what happened in the include +

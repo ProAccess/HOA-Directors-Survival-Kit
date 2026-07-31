@@ -1,0 +1,94 @@
+<mxfile host="app.diagrams.net" modified="2026-07-30T00:00:00.000Z" agent="HOA-Kit" version="24.0.0">
+  <diagram name="Composition process flow" id="composition-flow">
+    <mxGraphModel dx="1100" dy="1600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="1500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="laneClient" value="Browser — pages/generate.php" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#b3b3b3;verticalAlign=top;align=left;spacingLeft=10;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="30" y="30" width="400" height="700" as="geometry" />
+        </mxCell>
+        <mxCell id="laneServer" value="Server — PHP (HOAKit)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#b3b3b3;verticalAlign=top;align=left;spacingLeft=10;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="460" y="30" width="410" height="700" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n1" value="Template contains&#10;{contextTopic(&quot;arc/decision_timeline&quot;)}" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="60" y="70" width="340" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n2" value="Multi-pass loop (max 10 passes)&#10;includes expand · variables resolve" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="60" y="150" width="340" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n3" value="composition_prescan_enabled?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="120" y="230" width="220" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n4" value="NO — return entry content directly&#10;(Test &amp; Debug, Test Publish, publish)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="60" y="340" width="340" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n5" value="YES — record entry, return sentinel&#10;&lt;!--ctx:topic:contenthash--&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="500" y="230" width="330" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n6" value="CompositionLedger::recordEntry()&#10;→ .composition/entries_{run}.json" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="500" y="310" width="330" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n7" value="Loop settles — every sentinel now&#10;sits in its true final position" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="60" y="430" width="340" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n8" value="POST action=compositionFinalize" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="60" y="520" width="340" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n9" value="PHASE 1 · buildPrescan()&#10;order · offsets · heading paths · gaps" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="500" y="400" width="330" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n10" value="PHASE 2 · buildWindows() + screen()&#10;block similarity · duplicate sentence · repeated citation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="500" y="480" width="330" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n11" value="substitute()&#10;sentinels → real entry content" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="500" y="570" width="330" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n12" value="Guard: zero sentinels remain?&#10;otherwise raise a generation error" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="110" y="590" width="240" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a1" value="prescan_{run}.json" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="500" y="760" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="screening_{run}.json" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="690" y="760" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" value="reports/Report_Composition-{run}.md&#10;(human readable, echoes tuning)" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="500" y="830" width="370" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="note1" value="Phases 3–4 (AI harmonization) are NOT wired.&#10;This tier only measures and reports." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;dashed=1;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="30" y="760" width="440" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="n1" target="n2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="n2" target="n3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="n3" target="n4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="n3" target="n5"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="n5" target="n6"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;" edge="1" parent="1" source="n6" target="n7"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="n7" target="n8"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="n8" target="n9"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="n9" target="n10"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="n10" target="n11"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;" edge="1" parent="1" source="n11" target="n12"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;endArrow=open;" edge="1" parent="1" source="n9" target="a1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;endArrow=open;" edge="1" parent="1" source="n10" target="a2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;endArrow=open;" edge="1" parent="1" source="n10" target="a3"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

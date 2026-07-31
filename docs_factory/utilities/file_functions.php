@@ -1643,6 +1643,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'success' => false,
                 'error' => (string)($result['error'] ?? 'Topic test failed.'),
                 'raw_excerpt' => (string)($result['raw_excerpt'] ?? ''),
+                'duration_secs' => round(microtime(true) - $started, 2),
             ]);
             exit;
         }

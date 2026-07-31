@@ -16,6 +16,10 @@ class GovdocModifiedService
 {
     const MODIFIED_DIR  = 'Govdoc_Modified';
     const METADATA_FILE = 'extraction_metadata.json';
+    const CALIBRATION_FILE = 'extraction_calibration.json';
+
+    private const CALIBRATION_SAMPLE_LIMIT = 60;
+    private const CALIBRATION_MIN_SAMPLES = 5;
 
     private string $assnId;
     private string $assnRoot;
@@ -186,6 +190,11 @@ class GovdocModifiedService
         if ($aiModified) {
             $this->saveTopicFile($topicKey, $cleanContent);
             $this->markTopicExtracted($topicKey, $conflicts);
+        }
+
+        $clean = $this->sanitizeTopicKey($topicKey);
+        if ($clean !== '' && is_file($this->modifiedDir . $clean . '.failure.txt')) {
+            @unlink($this->modifiedDir . $clean . '.failure.txt');
         }
 
         return [
@@ -415,7 +424,7 @@ class GovdocModifiedService
             '9) Otherwise set status="unchanged" and return the original subtopic discussion text unchanged (except harmless whitespace normalization).',
             '10) If in-scope conflicts exist, include them in conflicts even when omitted from entry. If none exist, return conflicts as [].',
             '11) Include only in-scope conflicts in conflicts. Do not report out-of-scope conflicts.',
-            '12) For each conflict object, use source + brief quote + reason. Keep reason concrete and statute-based.',
+            '12) For each conflict object, use source + brief quote + reason. Keep the quote under 25 words and the reason under 40 words, concrete and statute-based.',
             '13) Match the voice/style of the original discussion. Keep concise, readable paragraphs. Prefer italics over bold for emphasis.',
             '14) Length control: keep entry close to base length; do not exceed about 115% of base length.',
             '15) Do not add headings, preamble, process narration, or analysis text.',
@@ -455,12 +464,15 @@ class GovdocModifiedService
             . $govdocBlock;
 
         try {
+            $initialMaxTokens = $this->extractionMaxTokens($baseContent);
+            $attemptStart = microtime(true);
             $result = $client->createMessage(
                 [['role' => 'user', 'content' => $user]],
                 $system,
-                1200,
+                $initialMaxTokens,
                 null
             );
+            $this->recordAttempt($topicKey, 1, $baseContent, $result, $attemptStart);
             if (empty($result['ok']) || !is_array($result['response'] ?? null)) {
                 $error = (string)($result['error'] ?? 'AI request failed');
 
@@ -472,12 +484,15 @@ class GovdocModifiedService
                         . "\n\n---\n\nGOVERNING DOCUMENTS (compact context):\n\n"
                         . $this->buildFocusedGovdocBlock($topicKey, $govdocTexts, 12000);
 
-                    $retry = $client->createMessage(
+                    // Compact the input and widen the deadline; a short budget truncates the entry.
+                    $retryStart = microtime(true);
+                    $retry = $this->makeRetryClient($client, 2)->createMessage(
                         [['role' => 'user', 'content' => $retryUser]],
                         $system,
-                        800,
+                        $this->extractionMaxTokens($baseContent),
                         null
                     );
+                    $this->recordAttempt($topicKey, 2, $baseContent, $retry, $retryStart);
 
                     if (!empty($retry['ok']) && is_array($retry['response'] ?? null)) {
                         $retryRaw = $this->extractTextFromAiResponse($retry['response']);
@@ -528,12 +543,14 @@ class GovdocModifiedService
                     . "\n\n---\n\nGOVERNING DOCUMENTS (compact context):\n\n"
                     . $this->buildFocusedGovdocBlock($topicKey, $govdocTexts, 12000);
 
-                $retry = $client->createMessage(
+                $emptyRetryStart = microtime(true);
+                $retry = $this->makeRetryClient($client, 2)->createMessage(
                     [['role' => 'user', 'content' => $retryUser]],
                     $system,
-                    800,
+                    $this->extractionMaxTokens($baseContent, 1.35),
                     null
                 );
+                $this->recordAttempt($topicKey, 2, $baseContent, $retry, $emptyRetryStart);
                 if (!empty($retry['ok']) && is_array($retry['response'] ?? null)) {
                     $retryRaw = $this->extractTextFromAiResponse($retry['response']);
                     if ($retryRaw !== '') {
@@ -549,7 +566,13 @@ class GovdocModifiedService
                         }
                         return [
                             'success' => false,
-                            'error' => (string)($parsedRetry['error'] ?? 'Invalid AI JSON response'),
+                            'error' => $this->recordExtractionFailure(
+                                $topicKey,
+                                $retryRaw,
+                                $retry['response'] ?? null,
+                                $this->extractionMaxTokens($baseContent, 1.35),
+                                (string)($parsedRetry['error'] ?? 'Invalid AI JSON response')
+                            ),
                             'content' => $baseContent,
                             'conflicts' => [],
                             'raw_excerpt' => $this->buildErrorRawExcerpt($retryRaw),
@@ -567,12 +590,19 @@ class GovdocModifiedService
                     . "\n\n---\n\nGOVERNING DOCUMENTS (compact context):\n\n"
                     . $this->buildFocusedGovdocBlock($topicKey, $govdocTexts, 12000);
 
-                $retry = $client->createMessage(
+                // A confirmed truncation needs materially more room; an unused cap costs nothing.
+                $retryMaxTokens = $this->aiResponseWasTruncated((array)($result['response'] ?? []))
+                    ? $this->extractionMaxTokens($baseContent, 2.5)
+                    : $this->extractionMaxTokens($baseContent);
+
+                $parseRetryStart = microtime(true);
+                $retry = $this->makeRetryClient($client, 2)->createMessage(
                     [['role' => 'user', 'content' => $retryUser]],
                     $system,
-                    800,
+                    $retryMaxTokens,
                     null
                 );
+                $this->recordAttempt($topicKey, 2, $baseContent, $retry, $parseRetryStart);
 
                 if (!empty($retry['ok']) && is_array($retry['response'] ?? null)) {
                     $retryRaw = $this->extractTextFromAiResponse($retry['response']);
@@ -589,7 +619,7 @@ class GovdocModifiedService
                         }
 
                         $nonJsonFallback = $this->fallbackIfNonJsonProse($retryRaw, $baseContent);
-                        if ($nonJsonFallback !== null) {
+                        if ($nonJsonFallback !== null && $this->describeIncompleteExtraction($nonJsonFallback, $baseContent) === '') {
                             return [
                                 'success' => true,
                                 'content' => $nonJsonFallback,
@@ -601,7 +631,13 @@ class GovdocModifiedService
 
                         return [
                             'success' => false,
-                            'error' => (string)($parsedRetry['error'] ?? 'Invalid AI JSON response'),
+                            'error' => $this->recordExtractionFailure(
+                                $topicKey,
+                                $retryRaw,
+                                $retry['response'] ?? null,
+                                $retryMaxTokens,
+                                (string)($parsedRetry['error'] ?? 'Invalid AI JSON response')
+                            ),
                             'content' => $baseContent,
                             'conflicts' => [],
                             'raw_excerpt' => $this->buildErrorRawExcerpt($retryRaw),
@@ -610,7 +646,7 @@ class GovdocModifiedService
                 }
 
                 $nonJsonFallback = $this->fallbackIfNonJsonProse($raw, $baseContent);
-                if ($nonJsonFallback !== null) {
+                if ($nonJsonFallback !== null && $this->describeIncompleteExtraction($nonJsonFallback, $baseContent) === '') {
                     return [
                         'success' => true,
                         'content' => $nonJsonFallback,
@@ -622,7 +658,13 @@ class GovdocModifiedService
 
                 return [
                     'success' => false,
-                    'error' => (string)($parsed['error'] ?? 'Invalid AI JSON response'),
+                    'error' => $this->recordExtractionFailure(
+                        $topicKey,
+                        $raw,
+                        $result['response'] ?? null,
+                        $initialMaxTokens,
+                        (string)($parsed['error'] ?? 'Invalid AI JSON response')
+                    ),
                     'content' => $baseContent,
                     'conflicts' => [],
                     'raw_excerpt' => $this->buildErrorRawExcerpt($raw),
@@ -651,7 +693,7 @@ class GovdocModifiedService
         }
     }
 
-    private function makeExtractionAiClient()
+    private function makeExtractionAiClient(int $timeoutSecs = 0)
     {
         if (!function_exists('getConfiguredAiProvider') || !function_exists('getConfiguredAiProviderConfig')) {
             return \makeConfiguredAiClient();
@@ -681,7 +723,9 @@ class GovdocModifiedService
         }
 
         // Ensure extraction timeout is explicitly elevated for this pathway.
-        $timeoutOverride = (int)(getenv('AI_EXTRACTION_TIMEOUT_SECS') ?: 60);
+        $timeoutOverride = $timeoutSecs > 0
+            ? $timeoutSecs
+            : (int)(getenv('AI_EXTRACTION_TIMEOUT_SECS') ?: 60);
         $cfg['timeout_secs'] = max((int)($cfg['timeout_secs'] ?? 30), max(30, $timeoutOverride));
 
         try {
@@ -718,15 +762,9 @@ class GovdocModifiedService
                 if (!is_array($decoded)) {
                     $decoded = json_decode($this->repairLikelyJson($candidate), true);
                 }
-                if (!is_array($decoded)) {
-                    $decoded = $this->salvageTruncatedExtractionJson($candidate);
-                }
             }
             if (!is_array($decoded)) {
                 $decoded = json_decode($this->repairLikelyJson($text), true);
-            }
-            if (!is_array($decoded)) {
-                $decoded = $this->salvageTruncatedExtractionJson($text);
             }
         }
 
@@ -745,6 +783,11 @@ class GovdocModifiedService
         }
 
         $content = $this->normalizeAiExtractionOutput($entry, $baseContent);
+
+        $incomplete = $this->describeIncompleteExtraction($content, $baseContent);
+        if ($incomplete !== '') {
+            return ['ok' => false, 'error' => 'Incomplete AI extraction (' . $incomplete . ')'];
+        }
 
         if ($status === '') {
             $status = ($content === $baseContent) ? 'unchanged' : 'modified';
@@ -837,85 +880,302 @@ class GovdocModifiedService
         return trim((string)$s);
     }
 
-    /**
-     * Best-effort recovery for truncated JSON where status and entry start
-     * correctly but output is cut off before closing braces/quotes.
-     */
-    private function salvageTruncatedExtractionJson(string $text): ?array
+    /** Providers report truncation explicitly; inferring it from malformed JSON is unreliable. */
+    private function aiResponseWasTruncated(?array $response): bool
     {
-        $statusMatch = [];
-        if (!preg_match('/"status"\s*:\s*"(modified|unchanged)"/i', $text, $statusMatch)) {
-            return null;
+        if (!is_array($response)) {
+            return false;
         }
-        $status = strtolower(trim((string)($statusMatch[1] ?? '')));
-        if ($status !== 'modified' && $status !== 'unchanged') {
+
+        $stop = strtolower(trim((string)($response['stop_reason'] ?? '')));
+        if ($stop === 'max_tokens' || $stop === 'length') {
+            return true;
+        }
+
+        $finish = strtolower(trim((string)($response['choices'][0]['finish_reason'] ?? '')));
+
+        return $finish === 'length';
+    }
+
+    /** Output budget from measured tokens-per-base-char, falling back to an estimate before evidence exists. */
+    private function extractionMaxTokens(string $baseContent, float $multiplier = 1.0): int
+    {
+        $baseLength = max(1, mb_strlen($baseContent));
+
+        $observedRatio = $this->calibrationPercentile('tokens_per_base_char', 0.90);
+        $budget = $observedRatio !== null
+            ? (int)ceil($baseLength * $observedRatio * 1.35)
+            // Output carries the rewritten entry plus a conflicts array plus JSON escaping, and
+            // dense statutory text runs well under 2 chars/token, so it exceeds the base length.
+            : (int)ceil($baseLength * 1.5);
+
+        $budget = (int)ceil($budget * max(1.0, $multiplier));
+
+        // A cap is free unless consumed, so err high: truncation destroys content, headroom does not.
+        return max(2000, min(16000, $budget));
+    }
+
+    /** Deadline tracks observed latency and widens per attempt, so drifting provider speed self-corrects. */
+    private function extractionTimeoutSecs(int $attempt = 1): int
+    {
+        $configuredFloor = (int)(getenv('AI_EXTRACTION_TIMEOUT_SECS') ?: 60);
+
+        $observedMs = $this->calibrationPercentile('duration_ms', 0.95);
+        $anchor = $observedMs !== null
+            ? (int)ceil(($observedMs / 1000) * 1.5)
+            : $configuredFloor;
+
+        $scaled = (int)ceil(max($configuredFloor, $anchor) * (1.0 + (0.5 * max(0, $attempt - 1))));
+
+        return max(30, min(300, $scaled));
+    }
+
+    private function makeRetryClient($fallbackClient, int $attempt)
+    {
+        try {
+            return $this->makeExtractionAiClient($this->extractionTimeoutSecs($attempt));
+        } catch (\Throwable $e) {
+            return $fallbackClient;
+        }
+    }
+
+    private function aiResponseOutputTokens(?array $response): int
+    {
+        if (!is_array($response)) {
+            return 0;
+        }
+        $usage = is_array($response['usage'] ?? null) ? $response['usage'] : [];
+
+        return (int)($usage['output_tokens'] ?? $usage['completion_tokens'] ?? 0);
+    }
+
+    /** Verbosity and latency are properties of the provider/model pair, not of any association. */
+    private function extractionModelSignature(): string
+    {
+        $provider = function_exists('getConfiguredAiProvider')
+            ? trim((string)getConfiguredAiProvider())
+            : '';
+
+        $model = trim((string)(getenv('AI_EXTRACTION_MODEL') ?: ''));
+        if ($model === '') {
+            $model = trim((string)(getenv('AI_LEGAL_MODEL') ?: ''));
+        }
+        if ($model === '' && function_exists('getConfiguredAiProviderConfig')) {
+            $cfg = getConfiguredAiProviderConfig($provider !== '' ? $provider : null);
+            if (is_array($cfg)) {
+                $model = trim((string)($cfg['model'] ?? ''));
+            }
+        }
+        if ($model === '') {
+            $model = trim((string)(getenv('AI_MODEL') ?: ''));
+        }
+
+        return ($provider !== '' ? $provider : 'unknown') . '|' . ($model !== '' ? $model : 'default');
+    }
+
+    /** Shared across associations: every association calls the same provider for the same base entries. */
+    private function calibrationPath(): string
+    {
+        return dirname(__DIR__) . '/gendocs/legal_packages/cache/' . self::CALIBRATION_FILE;
+    }
+
+    private function recordAttempt(string $topicKey, int $attempt, string $baseContent, array $result, float $startedAt): void
+    {
+        $response = is_array($result['response'] ?? null) ? $result['response'] : null;
+        $outputTokens = $this->aiResponseOutputTokens($response);
+        $baseLength = max(1, mb_strlen($baseContent));
+        $truncated = $this->aiResponseWasTruncated($response);
+
+        $this->recordExtractionSample([
+            'topic' => $topicKey,
+            'attempt' => $attempt,
+            // Only clean completions calibrate; a truncated run reports the cap, not the need.
+            'ok' => (!empty($result['ok']) && $response !== null && !$truncated),
+            'truncated' => $truncated,
+            'base_len' => mb_strlen($baseContent),
+            'output_tokens' => $outputTokens,
+            'tokens_per_base_char' => $outputTokens > 0 ? round($outputTokens / $baseLength, 5) : 0,
+            'duration_ms' => (int)round((microtime(true) - $startedAt) * 1000),
+        ]);
+    }
+
+    private function recordExtractionSample(array $sample): void
+    {
+        $path = $this->calibrationPath();
+        $dir = dirname($path);
+        if (!is_dir($dir) && !@mkdir($dir, 0777, true)) {
+            return;
+        }
+
+        // Shared file: serialize writers on a dedicated lock so concurrent runs cannot lose samples.
+        $lock = @fopen($path . '.lock', 'c');
+        if ($lock === false) {
+            return;
+        }
+
+        try {
+            if (!flock($lock, LOCK_EX)) {
+                return;
+            }
+
+            $decoded = is_file($path)
+                ? json_decode((string)@file_get_contents($path), true)
+                : null;
+            $buckets = is_array($decoded['models'] ?? null) ? $decoded['models'] : [];
+
+            $key = $this->extractionModelSignature();
+            $samples = is_array($buckets[$key]['samples'] ?? null) ? $buckets[$key]['samples'] : [];
+
+            $sample['at'] = date('c');
+            $samples[] = $sample;
+            if (count($samples) > self::CALIBRATION_SAMPLE_LIMIT) {
+                $samples = array_slice($samples, -self::CALIBRATION_SAMPLE_LIMIT);
+            }
+            $buckets[$key] = ['samples' => $samples];
+
+            $payload = json_encode(['models' => $buckets], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+            if (!is_string($payload)) {
+                return;
+            }
+
+            // Publish by rename so a reader always sees a complete file, never a torn one.
+            $tmp = $path . '.tmp.' . getmypid();
+            if (@file_put_contents($tmp, $payload) !== false) {
+                @rename($tmp, $path);
+            } else {
+                @unlink($tmp);
+            }
+        } finally {
+            flock($lock, LOCK_UN);
+            fclose($lock);
+        }
+    }
+
+    /** Percentile over successful runs; null until there is enough evidence to trust. */
+    private function calibrationPercentile(string $field, float $percentile): ?float
+    {
+        $path = $this->calibrationPath();
+        if (!is_file($path)) {
             return null;
         }
 
-        $entryKeyMatch = [];
-        if (!preg_match('/"entry"\s*:\s*"/', $text, $entryKeyMatch, PREG_OFFSET_CAPTURE)) {
-            return null;
-        }
+        $decoded = json_decode((string)@file_get_contents($path), true);
+        $key = $this->extractionModelSignature();
+        $samples = is_array($decoded['models'][$key]['samples'] ?? null)
+            ? $decoded['models'][$key]['samples']
+            : [];
 
-        $marker = $entryKeyMatch[0][0] ?? '';
-        $offset = (int)($entryKeyMatch[0][1] ?? -1);
-        if ($marker === '' || $offset < 0) {
-            return null;
-        }
-
-        $start = $offset + strlen($marker);
-        $rest = substr($text, $start);
-        if ($rest === false || $rest === '') {
-            return null;
-        }
-
-        $encoded = '';
-        $escaped = false;
-        $closed = false;
-        $len = strlen($rest);
-        for ($i = 0; $i < $len; $i++) {
-            $ch = $rest[$i];
-            if ($escaped) {
-                $encoded .= $ch;
-                $escaped = false;
+        $values = [];
+        foreach ($samples as $sample) {
+            if (empty($sample['ok'])) {
                 continue;
             }
-            if ($ch === '\\') {
-                $encoded .= $ch;
-                $escaped = true;
-                continue;
+            $value = (float)($sample[$field] ?? 0);
+            if ($value > 0) {
+                $values[] = $value;
             }
-            if ($ch === '"') {
-                $closed = true;
-                break;
-            }
-            $encoded .= $ch;
         }
 
-        if ($encoded === '') {
+        if (count($values) < self::CALIBRATION_MIN_SAMPLES) {
             return null;
         }
 
-        // If truncated mid-escape, drop the trailing slash so JSON string decode can succeed.
-        if (!$closed && str_ends_with($encoded, '\\')) {
-            $encoded = substr($encoded, 0, -1);
+        return $this->robustPercentile($values, $percentile);
+    }
+
+    /**
+     * Percentile after trimming the extreme top of the sample set: a single aberrant run
+     * cannot set policy, but a sustained shift still moves the result.
+     */
+    private function robustPercentile(array $values, float $percentile): float
+    {
+        sort($values);
+        $count = count($values);
+
+        $trim = (int)ceil($count * 0.05);
+        if ($trim > 0 && ($count - $trim) >= 3) {
+            $values = array_slice($values, 0, $count - $trim);
         }
 
-        $decodedEntry = json_decode('"' . $encoded . '"', true);
-        if (!is_string($decodedEntry) || trim($decodedEntry) === '') {
-            $decodedEntry = str_replace(['\\n', '\\r', '\\t'], ["\n", "\r", "\t"], $encoded);
+        $index = (int)ceil($percentile * count($values)) - 1;
+
+        return (float)$values[max(0, min(count($values) - 1, $index))];
+    }
+
+    /**
+     * Returns why extracted content looks cut off, or '' when it passes.
+     * Truncated legal text that reads as complete is more dangerous than no text.
+     */
+    private function describeIncompleteExtraction(string $content, string $baseContent): string
+    {
+        $trimmed = trim($content);
+        if ($trimmed === '') {
+            return 'empty entry';
         }
 
-        $decodedEntry = trim((string)$decodedEntry);
-        if ($decodedEntry === '') {
-            return null;
+        $depth = 0;
+        $length = strlen($trimmed);
+        for ($i = 0; $i < $length; $i++) {
+            if ($trimmed[$i] === '{') {
+                $depth++;
+            } elseif ($trimmed[$i] === '}' && $depth > 0) {
+                $depth--;
+            }
+        }
+        if ($depth > 0) {
+            return $depth . ' unclosed expression brace(s)';
         }
 
-        return [
-            'status' => $status,
-            'entry' => $decodedEntry,
-            'conflicts' => [],
-        ];
+        $baseLength = strlen(trim($baseContent));
+        if ($baseLength > 0 && strlen($trimmed) < (int)floor($baseLength * 0.5)) {
+            return 'entry is ' . strlen($trimmed) . ' chars against a ' . $baseLength . ' char base';
+        }
+
+        $tail = preg_replace('/[\s*_`"\'\)\]\x{201D}\x{2019}]+$/u', '', $trimmed);
+        if (!is_string($tail) || $tail === '') {
+            return 'entry has no terminal sentence punctuation';
+        }
+        if (!in_array(substr($tail, -1), ['.', '!', '?'], true)) {
+            return 'entry ends mid-sentence: "' . mb_substr($tail, -45) . '"';
+        }
+
+        return '';
+    }
+
+    /** Persists the unparseable response so a failure can be inspected instead of guessed at. */
+    private function recordExtractionFailure(string $topicKey, string $raw, ?array $response, int $requestedMaxTokens, string $parseError): string
+    {
+        $stopReason = is_array($response) ? trim((string)($response['stop_reason'] ?? '')) : '';
+        $stopReason = $stopReason !== '' ? $stopReason : 'n/a';
+        $outputTokens = $this->aiResponseOutputTokens($response);
+
+        $clean = $this->sanitizeTopicKey($topicKey);
+        if ($clean !== '') {
+            $path = $this->modifiedDir . $clean . '.failure.txt';
+            $dir = dirname($path);
+            if (is_dir($dir) || @mkdir($dir, 0777, true)) {
+                @file_put_contents($path, sprintf(
+                    "topic: %s\nwhen: %s\nparse_error: %s\nstop_reason: %s\noutput_tokens: %d\nrequested_max_tokens: %d\nraw_length: %d\n\n--- RAW RESPONSE ---\n%s\n",
+                    $topicKey,
+                    date('c'),
+                    $parseError,
+                    $stopReason,
+                    $outputTokens,
+                    $requestedMaxTokens,
+                    strlen($raw),
+                    $raw
+                ));
+            }
+        }
+
+        return sprintf(
+            '%s [stop_reason=%s, output_tokens=%d/%d, raw_len=%d]',
+            $parseError,
+            $stopReason,
+            $outputTokens,
+            $requestedMaxTokens,
+            strlen($raw)
+        );
     }
 
     private function buildErrorRawExcerpt(string $raw): string
@@ -924,7 +1184,16 @@ class GovdocModifiedService
         if ($flat === '') {
             return '';
         }
-        return mb_substr($flat, 0, 400);
+
+        $length = mb_strlen($flat);
+        if ($length <= 900) {
+            return $flat;
+        }
+
+        // Head shows the shape of the response; tail shows where it stopped.
+        return mb_substr($flat, 0, 450)
+            . ' […' . ($length - 900) . ' chars omitted…] '
+            . mb_substr($flat, -450);
     }
 
     private function fallbackIfNonJsonProse(string $raw, string $baseContent): ?string

@@ -30,7 +30,7 @@
  *
  *   --- Admin dashboard (Phase 1) ---
  *   getReviewStatus         – per-jurisdiction last_verified / next_review_due summary
- *   getCoverageMatrix       – topic_key × jurisdiction matrix of Context Entry presence (legacy matrix payload)
+ *   getCoverageMatrix       – topic_key × jurisdiction matrix of Context Entry presence
  *   markSourceVerified      – stamp one source's last_verified date
  *   markJurisdictionVerified – stamp top-level last_verified, bump version
  *   recordAttorneyReview    – append attorney-review event to audit log
@@ -124,12 +124,6 @@ function authorBase(): string
     // because they are an author-level resource, not a template artifact.
     $path = __DIR__ . '/../authorfiles/' . $uid . '/legal_packages';
 
-    // One-time migration: if legacy path exists and new path doesn't, move it.
-    $legacy = __DIR__ . '/../authorfiles/' . $uid . '/templates/legal_packages';
-    if (!is_dir($path) && is_dir($legacy)) {
-        @rename($legacy, $path);
-    }
-
     if (!is_dir($path)) {
         mkdir($path, 0775, true);
     }
@@ -141,11 +135,6 @@ function authorBaseForUid(int $uid): string
 {
     if ($uid <= 0) return '';
     $path = __DIR__ . '/../authorfiles/' . $uid . '/legal_packages';
-    $legacy = __DIR__ . '/../authorfiles/' . $uid . '/templates/legal_packages';
-    if (!is_dir($path) && is_dir($legacy)) {
-        // Read path only: do not migrate here.
-        $path = $legacy;
-    }
     if (!is_dir($path)) return '';
     return realpath($path) ?: $path;
 }
@@ -394,9 +383,6 @@ function performRolloutArtifactRegeneration(int $batchSize = 150): array
             continue;
         }
         $sub = preg_replace('/\.md$/', '', $name);
-        if (strpos($sub, '--ctx-') !== false) {
-            continue;
-        }
         if ($category !== '' && $sub !== '') {
             $existingCanonicalTopics[$category . '/' . $sub] = true;
         }
@@ -915,8 +901,7 @@ function buildContentInventory(string $jKey, string $variant, bool $includeFallb
         ];
     }
 
-    // Variant retained for API compatibility; storage is canonical base .md.
-    $variant = $variant === 'section' ? 'full' : 'brief';
+    // Context Entry storage is canonical {sub_key}.md.
     $inventory = [];
     foreach ($categories as $cat => $catData) {
         $keys = array_keys($catData['topic_keys'] ?? []);
@@ -1012,12 +997,8 @@ function buildUnifiedCanonicalInventory(string $jKey, bool $includeFallback = tr
 function legalCanonicalFilename(string $sub, string $type, string $contextKey = ''): string
 {
     // Canonical current model: single Context Entry file per topic key.
-    // Keep type parameter for API compatibility only.
-    $normalizedContext = normalizeContextKey($contextKey);
-    if ($normalizedContext === '') {
-        return $sub . '.md';
-    }
-    return $sub . '--ctx-' . contextKeySlug($normalizedContext) . '.md';
+    // Type argument is ignored for canonical Context Entry files.
+    return $sub . '.md';
 }
 
 function resolveLegalFilePath(string $base, string $jKey, string $topicKey, string $type, string $contextKey = ''): array
@@ -1029,23 +1010,13 @@ function resolveLegalFilePath(string $base, string $jKey, string $topicKey, stri
 
     [$cat, $sub] = $parts;
 
-    $normalizedContext = normalizeContextKey($contextKey);
-    $canonicalRel = 'jurisdictions/' . $jKey . '/' . $cat . '/' . legalCanonicalFilename($sub, $type, $normalizedContext);
+    $canonicalRel = 'jurisdictions/' . $jKey . '/' . $cat . '/' . legalCanonicalFilename($sub, $type, '');
     $canonicalFull = safePath($base, $canonicalRel);
     if ($canonicalFull !== false && file_exists($canonicalFull)) {
-        return ['full' => $canonicalFull, 'rel' => $canonicalRel, 'cat' => $cat, 'sub' => $sub, 'isCanonical' => true, 'context_key' => $normalizedContext];
+        return ['full' => $canonicalFull, 'rel' => $canonicalRel, 'cat' => $cat, 'sub' => $sub, 'isCanonical' => true, 'context_key' => ''];
     }
 
-    // Non-default context keys fall back to the default canonical file.
-    if ($normalizedContext !== '') {
-        $defaultRel = 'jurisdictions/' . $jKey . '/' . $cat . '/' . legalCanonicalFilename($sub, $type, '');
-        $defaultFull = safePath($base, $defaultRel);
-        if ($defaultFull !== false && file_exists($defaultFull)) {
-            return ['full' => $defaultFull, 'rel' => $defaultRel, 'cat' => $cat, 'sub' => $sub, 'isCanonical' => true, 'context_key' => ''];
-        }
-    }
-
-    return ['full' => null, 'rel' => $canonicalRel, 'cat' => $cat, 'sub' => $sub, 'isCanonical' => true, 'context_key' => $normalizedContext];
+    return ['full' => null, 'rel' => $canonicalRel, 'cat' => $cat, 'sub' => $sub, 'isCanonical' => true, 'context_key' => ''];
 }
 
 /** Return template roots to scan for insert usage. */
@@ -1069,7 +1040,7 @@ function dependencyTemplateRoots(): array
     return $roots;
 }
 
-/** Parse legal content references from a markdown-like file (canonical + compatibility syntax). */
+/** Parse legal content references from markdown-like content. */
 function parseLegalReferences(string $content): array
 {
     $refs = [];
@@ -1079,7 +1050,7 @@ function parseLegalReferences(string $content): array
         if (preg_match_all('/\{contextTopic\("([^"]+)"\)\}/', $line, $mInsert, PREG_SET_ORDER)) {
             foreach ($mInsert as $hit) {
                 $refs[] = [
-                    // Keep legacy kind labels for compatibility with existing reporting fields.
+                    // Keep stable field names used by reporting records.
                     'kind' => 'snippet',
                     'topic_key' => (string)$hit[1],
                     'line' => $idx + 1,
@@ -1104,7 +1075,7 @@ function parseLegalReferencesFromLine(string $line, string $topicKeyFilter = '')
                 continue;
             }
             $refs[] = [
-                // Keep legacy kind labels for compatibility with existing reporting fields.
+                // Keep stable field names used by reporting records.
                 'kind' => 'snippet',
                 'topic_key' => $hitTopic,
                 'expression' => (string)($hit[0] ?? ''),
@@ -1162,7 +1133,7 @@ function buildResolvedLegalPreviews(array $rows, string $topicKeyFilter = '', st
             $fallbackKey = (string)($ref['fallback_key'] ?? '');
             $resolvedMeta = null;
             if ($refContextKey === 'occurrence') {
-                $resolvedMeta = $resolver->contentWithMeta($hitTopic, $jKey, 'insert', $fallbackKey, 'occurrence');
+                $resolvedMeta = $resolver->contentWithMeta($hitTopic, $jKey, 'insert', $fallbackKey);
             }
             $currentVersion = ($resolvedMeta !== null)
                 ? (string)($resolvedMeta['version'] ?? $resolver->version($hitTopic, $jKey))
@@ -1279,20 +1250,10 @@ function buildDependencyIndex(string $jurisdiction = ''): array
     };
 
     $resolveReferenceJurisdiction = static function (string $topicKey, string $kind, string $jKey) use ($author, $system, $fallbackChainFor): string {
-        // Resolve by jurisdiction tier only. The dependency color should not
-        // depend on legacy snippet/section or brief/full distinctions.
+        // Resolve by jurisdiction tier only.
         $cleanTopic = preg_replace('/[^a-zA-Z0-9_\-\/]/', '', (string)$topicKey);
         if ($cleanTopic === '' || str_contains($cleanTopic, '..') || str_starts_with($cleanTopic, '/')) {
             return $jKey;
-        }
-
-        // Legacy filenames may still carry suffixes on disk, but the resolver
-        // now treats them as implementation detail only.
-        $parts = explode('/', $cleanTopic);
-        $last = end($parts);
-        if (preg_match('/^(.*)_(brief|full)$/', (string)$last, $m)) {
-            $parts[count($parts) - 1] = (string)$m[1];
-            $cleanTopic = implode('/', $parts);
         }
 
         $suffixes = [
@@ -3098,10 +3059,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
     $runMode = in_array($runMode, ['full', 'synthesis_only', 'evidence_only'], true) ? $runMode : 'full';
     $processed = [];
     if (!empty($existingRun['records']) && is_array($existingRun['records'])) {
-        // Collapse any pre-existing duplicate records for the same topic key
-        // (legacy runs may still carry both a 'snippet' and 'section' record
-        // from before the unified single-entry model). Keep the most recently
-        // reviewed/checked record per topic key + source index.
+        // Keep the most recently reviewed/checked record per topic key + source index.
         $deduped = dedupeCheckRecordsByTopicKey($existingRun['records']);
 
         foreach ($deduped as $existingRecord) {
@@ -3670,7 +3628,7 @@ function tkmTopicFiles(string $base, string $jKey, string $topicKey): array
     $files = [];
     foreach (scandir($dir) ?: [] as $name) {
         if ($name === '.' || $name === '..') continue;
-        if (!preg_match('/^' . preg_quote($sub, '/') . '(?:\.md|--ctx-[a-z0-9\-]+\.md|_(?:brief|full)\.md|\.(?:snippet|section)\.md)$/', $name)) {
+        if (!preg_match('/^' . preg_quote($sub, '/') . '\.md$/', $name)) {
             continue;
         }
         $full = $dir . '/' . $name;
@@ -5383,7 +5341,7 @@ switch ($action) {
             requireLegalMaint();
             $jKey    = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $topicKey = $params['topic_key'] ?? '';       // e.g. fiduciary/standard_of_care
-            $contextKey = normalizeContextKey((string)($params['context_key'] ?? ''));
+            $contextKey = '';
             $type    = ($params['type'] ?? 'snippet') === 'section' ? 'section' : 'snippet';
             $layer   = ($params['layer'] ?? 'author') === 'system' ? 'system' : 'author';
 
@@ -5423,7 +5381,7 @@ switch ($action) {
             requireLegalMaint();
             $jKey     = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $topicKey = $params['topic_key'] ?? '';
-            $contextKey = normalizeContextKey((string)($params['context_key'] ?? ''));
+            $contextKey = '';
             $type     = ($params['type'] ?? 'snippet') === 'section' ? 'section' : 'snippet';
             $layer    = ($params['layer'] ?? 'author') === 'system' ? 'system' : 'author';
             $content  = $params['content'] ?? '';
@@ -5452,7 +5410,7 @@ switch ($action) {
             requireLegalMaint();
             $jKey     = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $topicKey = $params['topic_key'] ?? '';
-            $contextKey = normalizeContextKey((string)($params['context_key'] ?? ''));
+            $contextKey = '';
             $type     = ($params['type'] ?? 'snippet') === 'section' ? 'section' : 'snippet';
             $layer    = ($params['layer'] ?? 'author') === 'system' ? 'system' : 'author';
 
