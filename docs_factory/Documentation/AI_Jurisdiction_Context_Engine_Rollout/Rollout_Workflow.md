@@ -141,7 +141,7 @@ Output:
 
 ## Next Documentation Linkage
 When preparing full system documentation in:
-- docs_factory/Documentation/AI_Jurisdiction_Context_Engine/Technical_Guide.md
+- docs_factory/Documentation/administrator_guide/01_Technical_Guide.md
 
 Include diagrams from:
 - docs_factory/Jurisdiction Context System Diagrams/

@@ -1,3 +1,7 @@
+<!-- GENERATED FILE - DO NOT EDIT HERE.
+     Canonical source: docs_factory/Documentation/administrator_guide/reference-rollout/CA_Row_Reverification_2026-05-28.md
+     Regenerate: php docs_factory/utilities/sync_guides_to_templates.php -->
+
 # California Row Reverification (2026-05-28)
 
 ## Objective

@@ -1,3 +1,7 @@
+<!-- GENERATED FILE - DO NOT EDIT HERE.
+     Canonical source: docs_factory/Documentation/administrator_guide/04_Utility_Inventory.md
+     Regenerate: php docs_factory/utilities/sync_guides_to_templates.php -->
+
 # Jurisdiction Context Engine Utility Inventory
 
 ## Keep (Reusable Core)
@@ -81,7 +85,7 @@
   - /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/verify_ca_source_access.php
   - Writes: docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/CA_Access_Verification_Report.csv
 - Verify source accessibility for any jurisdiction (generic):
-  - /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/verify_jurisdiction_source_access.php --seed=<seed_csv> --jurisdiction=<jurisdiction_key> --anchor-url=<expanded_branch_or_toc_url> --section-url-template=<url_with_{section}> --title-pattern=<title_with_{section}> --output=<report_csv>
+  - /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/verify_jurisdiction_source_access.php --seed=<seed_csv> --jurisdiction=<jurisdiction_key> --anchor-url=<expanded_branch_or_toc_url> --section-url-template=<url_with_[section]> --title-pattern=<title_with_[section]> --output=<report_csv>
   - California example output: docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/CA_Access_Verification_Report_Generic.csv
   - Strategy reference: docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/Cross_Jurisdiction_Access_Strategy.md
 - Build California rewrite evidence bundle (retrieval-first):

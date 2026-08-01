@@ -1,3 +1,7 @@
+<!-- GENERATED FILE - DO NOT EDIT HERE.
+     Canonical source: docs_factory/Documentation/author_guide/03_Cover_Author_Mode.md
+     Regenerate: php docs_factory/utilities/sync_guides_to_templates.php -->
+
 # Cover Guide for Authors
 
 This guide is for template authors working in Author Mode.
@@ -26,15 +30,15 @@ After selecting a cover, confirm the saved status line in the Cover section upda
 The system tries cover files in this order:
 1. The cover currently selected in Publication Properties for this template/document.
 2. Template-local cover folder (preferred):
-   - docs_factory/authorfiles/[user_ID]/templates/[Template_Name]/cover/
+   - docs_factory/authorfiles/[author_ID]/templates/[Template_Name]/cover/
 3. Author cover template library:
-   - docs_factory/authorfiles/[user_ID]/cover_templates/
+   - docs_factory/authorfiles/[author_ID]/cover_templates/
 4. Shared global cover templates (last fallback):
    - docs_factory/publications/cover_templates/
 
 ## Where Final Cover Files Should Live
 For predictable results, keep final cover assets in the template-local cover folder:
-- docs_factory/authorfiles/[user_ID]/templates/[Template_Name]/cover/
+- docs_factory/authorfiles/[author_ID]/templates/[Template_Name]/cover/
 
 This reduces confusion when multiple versions of similarly named covers exist.
 

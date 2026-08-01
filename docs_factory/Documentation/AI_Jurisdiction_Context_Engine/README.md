@@ -25,7 +25,7 @@ To avoid fragmented or conflicting guidance:
 
 - [Technical Guide](./Technical_Guide.md) — Architecture and maintenance reference for coders and system maintainers.
 - [Context Entries User Guide Chapter Draft](./Context_Entries_User_Guide.md) — Chapter material intended to be merged into the overall app User Guide.
-- [App User Guide](../App_User_Guide.md) — Primary user-facing guide where the Context Entries chapter belongs.
+- [App User Guide](../author_guide/01_App_User_Guide.md) — Primary user-facing guide where the Context Entries chapter belongs.
 
 ## Companion Diagrams
 
@@ -43,8 +43,8 @@ Additional diagrams may be added later if a specific workflow or architecture st
 These manuals are being built from the strongest existing references in the repository:
 
 - [docs_factory/gendocs/legal_packages/README.md](../../gendocs/legal_packages/README.md)
-- [docs_factory/Documentation/AI_Phase0_Operator_Runbook.md](../AI_Phase0_Operator_Runbook.md)
-- [docs_factory/Documentation/Jurisdiction_Author_System_Layers_Diagram.md](../Jurisdiction_Author_System_Layers_Diagram.md)
+- [docs_factory/Documentation/author_guide/02_AI_Phase0_Operator_Runbook.md](../author_guide/02_AI_Phase0_Operator_Runbook.md)
+- [docs_factory/Documentation/author_guide/appendices/A1_Jurisdiction_Author_System_Layers.md](../author_guide/appendices/A1_Jurisdiction_Author_System_Layers.md)
 - [docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/Rollout_Workflow.md](../AI_Jurisdiction_Context_Engine_Rollout/Rollout_Workflow.md)
 - [docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/AI_Research_Prompt_Pack.md](../AI_Jurisdiction_Context_Engine_Rollout/AI_Research_Prompt_Pack.md)
 - [docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/AI_Research_Output_Merge_Guide.md](../AI_Jurisdiction_Context_Engine_Rollout/AI_Research_Output_Merge_Guide.md)

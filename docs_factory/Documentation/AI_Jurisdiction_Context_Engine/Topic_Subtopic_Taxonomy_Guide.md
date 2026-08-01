@@ -85,5 +85,5 @@ So overlap across sources is expected, while taxonomy itself remains centrally g
 - `docs_factory/gendocs/legal_packages/manifest.json`
 - `docs_factory/gendocs/legal_packages/context_entry_catalog.json`
 - `docs_factory/utilities/legal_maint.php`
-- `docs_factory/Documentation/AI_Jurisdiction_Context_Engine/Technical_Guide.md`
+- `docs_factory/Documentation/administrator_guide/01_Technical_Guide.md`
 - `docs_factory/Documentation/AI_Jurisdiction_Context_Engine/Verify_Source_Process_Guide.md`

@@ -157,7 +157,7 @@ Context Entries should be integrated as a chapter in this overall user guide, no
 
 Current chapter draft content is maintained at:
 
-- [Context Entries User Guide Chapter Draft](./AI_Jurisdiction_Context_Engine/Context_Entries_User_Guide.md)
+- [Context Entries User Guide Chapter Draft](../administrator_guide/02_Context_Entries_User_Guide.md)
 
 That chapter should be merged into this guide once the app-wide chapter sequence is finalized.
 
@@ -196,7 +196,7 @@ Expected: `Has homes` if true, empty if false
 `{ifThenElse(num_homes >= 500, "Large", num_homes >= 150, "Medium", "Small")}`
 
 3. Nested conditional:
-`{ifThenElse(has_pool, ifThenElse(num_homes > 200, "Large pool community", "Pool community"), "No pool")}`
+`{ifThenElse(pools > 0, ifThenElse(num_homes > 200, "Large pool community", "Pool community"), "No pool")}`
 ### Chapter 6: Publish And Output Management
 
 The Publish area is where you choose an output format, set document properties, configure optional features like a cover page, and produce your final file. The steps below walk through each part.
@@ -340,4 +340,4 @@ User-facing workflows stay in this guide.
 
 Implementation architecture, resolver behavior, endpoint contracts, cache/audit internals, and maintenance guidance for coders remain in:
 
-- [Jurisdiction Context Engine Technical Guide](./AI_Jurisdiction_Context_Engine/Technical_Guide.md)
+- [Jurisdiction Context Engine Technical Guide](../administrator_guide/01_Technical_Guide.md)

@@ -1,3 +1,7 @@
+<!-- GENERATED FILE - DO NOT EDIT HERE.
+     Canonical source: docs_factory/Documentation/author_guide/01_App_User_Guide.md
+     Regenerate: php docs_factory/utilities/sync_guides_to_templates.php -->
+
 # Directors' Survival Kit App User Guide
 
 ## Purpose
@@ -128,7 +132,7 @@ Context Entries should be integrated as a chapter in this overall user guide, no
 
 Current chapter draft content is maintained at:
 
-- [Context Entries User Guide Chapter Draft](./AI_Jurisdiction_Context_Engine/Context_Entries_User_Guide.md)
+- [Context Entries User Guide Chapter Draft](../administrator_guide/02_Context_Entries_User_Guide.md)
 
 That chapter should be merged into this guide once the app-wide chapter sequence is finalized.
 
@@ -139,35 +143,35 @@ Use this quick checklist when validating `ifThenElse(cond1, value1, cond2, value
 ### Core Behavior Checks
 
 1. First true condition wins.
-Example: `{ifThenElse(1 == 1, "A", 2 == 2, "B", "Z")}`
+Example: `[ifThenElse(1 == 1, "A", 2 == 2, "B", "Z")]`
 Expected: `A`
 
 2. Second condition used when first is false.
-Example: `{ifThenElse(1 == 2, "A", 2 == 2, "B", "Z")}`
+Example: `[ifThenElse(1 == 2, "A", 2 == 2, "B", "Z")]`
 Expected: `B`
 
 3. Else value used when no condition matches.
-Example: `{ifThenElse(1 == 2, "A", 2 == 3, "B", "Z")}`
+Example: `[ifThenElse(1 == 2, "A", 2 == 3, "B", "Z")]`
 Expected: `Z`
 
 4. No else value returns empty string when no condition matches.
-Example: `{ifThenElse(1 == 2, "A", 2 == 3, "B")}`
+Example: `[ifThenElse(1 == 2, "A", 2 == 3, "B")]`
 Expected: empty output
 
 5. Optional single-pair form works.
-Example: `{ifThenElse(num_homes > 0, "Has homes")}`
+Example: `[ifThenElse(num_homes > 0, "Has homes")]`
 Expected: `Has homes` if true, empty if false
 
 ### HOA-Focused Examples
 
 1. State branching:
-`{ifThenElse(state_abbr == "CA", "Davis-Stirling", state_abbr == "FL", "Florida statutes", "state law")}`
+`[ifThenElse(state_abbr == "CA", "Davis-Stirling", state_abbr == "FL", "Florida statutes", "state law")]`
 
 2. Size tiering:
-`{ifThenElse(num_homes >= 500, "Large", num_homes >= 150, "Medium", "Small")}`
+`[ifThenElse(num_homes >= 500, "Large", num_homes >= 150, "Medium", "Small")]`
 
 3. Nested conditional:
-`{ifThenElse(pools > 0, ifThenElse(num_homes > 200, "Large pool community", "Pool community"), "No pool")}`
+`[ifThenElse(pools > 0, ifThenElse(num_homes > 200, "Large pool community", "Pool community"), "No pool")]`
 ### Chapter 6: Publish And Output Management
 
 The Publish area is where you choose an output format, set document properties, configure optional features like a cover page, and produce your final file. The steps below walk through each part.
@@ -243,9 +247,9 @@ The system looks for a cover file in a specific order. If it cannot find a usabl
 
 1. The cover you selected and saved in Publication Properties for this specific document.
 2. Cover files stored in the document's own cover folder:
-   `docs_factory/userfiles/{assn_ID}/documents/[Document_Name]/cover/`
+   `docs_factory/userfiles/[assn_ID]/documents/[Document_Name]/cover/`
 3. Cover templates you have saved to your user library:
-   `docs_factory/userfiles/{assn_ID}/cover_templates/`
+   `docs_factory/userfiles/[assn_ID]/cover_templates/`
 4. Shared global cover templates (last resort):
    `docs_factory/publications/cover_templates/`
 
@@ -311,4 +315,4 @@ User-facing workflows stay in this guide.
 
 Implementation architecture, resolver behavior, endpoint contracts, cache/audit internals, and maintenance guidance for coders remain in:
 
-- [Jurisdiction Context Engine Technical Guide](./AI_Jurisdiction_Context_Engine/Technical_Guide.md)
+- [Jurisdiction Context Engine Technical Guide](../administrator_guide/01_Technical_Guide.md)

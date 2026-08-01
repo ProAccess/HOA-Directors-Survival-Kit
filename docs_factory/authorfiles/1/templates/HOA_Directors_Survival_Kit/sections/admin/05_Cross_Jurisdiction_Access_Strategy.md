@@ -1,3 +1,7 @@
+<!-- GENERATED FILE - DO NOT EDIT HERE.
+     Canonical source: docs_factory/Documentation/administrator_guide/05_Cross_Jurisdiction_Access_Strategy.md
+     Regenerate: php docs_factory/utilities/sync_guides_to_templates.php -->
+
 # Cross-Jurisdiction Access Strategy
 
 ## Goal
@@ -22,8 +26,8 @@ Use:
   --seed=<seed_csv> \
   --jurisdiction=<jurisdiction_key> \
   --anchor-url=<expanded_branch_or_toc_url> \
-  --section-url-template=<url_with_{section}> \
-  --title-pattern=<expected_page_title_with_{section}> \
+  --section-url-template=<url_with_[section]> \
+  --title-pattern=<expected_page_title_with_[section]> \
   --output=<report_csv>
 
 Optional:
@@ -34,7 +38,7 @@ Optional:
 - Jurisdiction: us/ca
 - Anchor URL: Davis-Stirling expanded-branch
 - Section URL template: codes_displaySection CIV endpoint
-- Title pattern: California Code,  CIV {section}.
+- Title pattern: California Code,  CIV [section].
 
 ## Fallback Use
 If direct section text extraction fails:

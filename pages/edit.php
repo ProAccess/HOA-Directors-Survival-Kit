@@ -1,5 +1,7 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 include_once("../docs_factory/config.php"); // Include globals
 include_once("../docs_factory/utilities/secure.php"); // Include security functions
 include_once("../docs_factory/utilities/publications_manifest.php"); // Include publication manifest helpers
@@ -1276,8 +1278,8 @@ if (!isset($imageFormats)) {
                 }
 
                 // Fallback: try to get from PHP variable directly
-                const phpAssnId = '<?php echo $assn_ID; ?>';
-                if (phpAssnId && phpAssnId !== '' && phpAssnId !== '<?php echo $assn_ID; ?>') {
+                const phpAssnId = <?php echo json_encode(isset($assn_ID) ? (string)$assn_ID : (isset($_SESSION['assn_ID']) ? (string)$_SESSION['assn_ID'] : '')); ?>;
+                if (phpAssnId && phpAssnId !== '') {
                     return phpAssnId;
                 }
 
@@ -17650,7 +17652,7 @@ You can test various expressions:
             // Create mock environment for generate.php functions
             if (typeof sel_pub_name === 'undefined') window.sel_pub_name = currentFile ? currentFile.replace(/\.(md|Rmd)$/i, '') + " (Template Test)" : "Template Test";
             if (typeof sel_pub_ID === 'undefined') window.sel_pub_ID = "test_template"; // This flag triggers template author mode in genDoc2
-            if (typeof sel_pub_filename === 'undefined') window.sel_pub_filename = currentFile || "<?php echo $system_config['temp_patterns']['template_test']; ?>";
+            if (typeof sel_pub_filename === 'undefined') window.sel_pub_filename = currentFile || "<?php echo htmlspecialchars($publish_config['temp_patterns']['template_test'] ?? 'template_test.md', ENT_QUOTES, 'UTF-8'); ?>";
             if (typeof sel_pub_folder === 'undefined') window.sel_pub_folder = currentPath || "";
 
             // Create mock sel_pub_div for genDoc2 compatibility
@@ -23572,7 +23574,7 @@ You can test various expressions:
         // Generate template test filename - use config-defined pattern
         function getTemplateTestFileName() {
             // Use config-defined template test filename
-            return "<?php echo $system_config['temp_patterns']['template_test']; ?>";
+            return "<?php echo htmlspecialchars($publish_config['temp_patterns']['template_test'] ?? 'template_test.md', ENT_QUOTES, 'UTF-8'); ?>";
         }
 
         // Save the template test file

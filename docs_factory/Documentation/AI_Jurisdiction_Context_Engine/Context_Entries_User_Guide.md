@@ -4,7 +4,7 @@
 
 This document is chapter-draft content intended for inclusion in the overall app user guide:
 
-- [Directors' Survival Kit App User Guide](../App_User_Guide.md)
+- [Directors' Survival Kit App User Guide](../author_guide/01_App_User_Guide.md)
 
 It remains here temporarily so Context Entries material can be iterated without blocking app-wide guide assembly.
 
@@ -145,6 +145,6 @@ The remaining sections of this chapter should be drafted next in this order:
 
 ## Companion References
 
-- [AI Phase 0 Operator Runbook](../AI_Phase0_Operator_Runbook.md)
-- [Jurisdiction Author/System Layers Diagram](../Jurisdiction_Author_System_Layers_Diagram.md)
+- [AI Phase 0 Operator Runbook](../author_guide/02_AI_Phase0_Operator_Runbook.md)
+- [Jurisdiction Author/System Layers Diagram](../author_guide/appendices/A1_Jurisdiction_Author_System_Layers.md)
 - [Rollout Workflow](../AI_Jurisdiction_Context_Engine_Rollout/Rollout_Workflow.md)

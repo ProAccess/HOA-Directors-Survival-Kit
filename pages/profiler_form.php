@@ -582,7 +582,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 }
 
                 // Use config-based cleanup for template test files
-                const testFileName = '<?php echo $system_config["temp_patterns"]["template_test"]; ?>';
+                const testFileName = <?php echo json_encode($publish_config['temp_patterns']['template_test'] ?? 'template_test.md'); ?>;
                 await cleanupTemplateTestFile(assn_ID, testFileName);
 
             } catch (error) {
@@ -646,9 +646,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // Enhanced cleanup function that uses config-based patterns (for future expansion)
         async function cleanupConfiguredTempFiles(assn_ID, patterns = []) {
             const tempPatterns = {
-                template_test: '<?php echo $system_config["temp_patterns"]["template_test"]; ?>',
-                temp_prefix: '<?php echo $system_config["temp_patterns"]["temp_prefix"]; ?>',
-                test_files: '<?php echo $system_config["temp_patterns"]["test_files"]; ?>'
+                template_test: <?php echo json_encode($publish_config['temp_patterns']['template_test'] ?? 'template_test.md'); ?>,
+                temp_prefix: <?php echo json_encode($publish_config['temp_patterns']['temp_prefix'] ?? 'temp_'); ?>,
+                test_files: <?php echo json_encode($publish_config['temp_patterns']['test_files'] ?? 'test_'); ?>
             };
 
             // If no specific patterns provided, use template test cleanup
@@ -4751,7 +4751,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         //layout: layout // Make layout available to Vue instance
                     },
                     mounted: function() {
-                        showAccordionTab("setup", !canAccessSetupSection()); // Show for admin/author, hide for normal users
+                        // Setup panel should start hidden; authorized users can toggle it with Ctrl-Shift-P.
+                        showAccordionTab("setup", false);
                         this.fetchGoverningDocsRetentionStatus();
                     }
                 })

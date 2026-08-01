@@ -1,3 +1,7 @@
+<!-- GENERATED FILE - DO NOT EDIT HERE.
+     Canonical source: docs_factory/Documentation/author_guide/05_Technical_Guide_Excerpt.md
+     Regenerate: php docs_factory/utilities/sync_guides_to_templates.php -->
+
 # Jurisdiction Context Engine Technical Guide
 
 ## Purpose
@@ -13,18 +17,6 @@ This guide intentionally uses a more technical treatment than the app user guide
 ## Scope And Depth
 
 This guide has no hard length limit. It should be as detailed as required for effective maintenance, safe refactoring, and reliable onboarding of future coders.
-
-## Table Of Contents
-
-1. System Boundaries, Directory Layout, and Naming Model
-2. Resolver Chain and Layer Resolution Behavior
-3. Canonical Taxonomy and Coverage Model
-4. Template Integration Contract
-5. Safe Change Playbooks
-6. Source Maintenance and Review Lifecycle
-7. Data Persistence and State
-8. Cache and Troubleshooting
-9. Change Management and Anti-Patterns
 
 ## System Role In The Application
 

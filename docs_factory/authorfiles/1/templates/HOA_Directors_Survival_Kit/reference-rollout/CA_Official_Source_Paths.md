@@ -1,3 +1,7 @@
+<!-- GENERATED FILE - DO NOT EDIT HERE.
+     Canonical source: docs_factory/Documentation/administrator_guide/reference-rollout/CA_Official_Source_Paths.md
+     Regenerate: php docs_factory/utilities/sync_guides_to_templates.php -->
+
 # California Official Source Paths
 
 Use these as the preferred entry points for California legal source research.
