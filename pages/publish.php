@@ -8354,15 +8354,25 @@
                 const formData = new FormData();
                 formData.append('action', 'scheduleCleanup');
                 formData.append('assn_ID', authorId);
+                // Send both parameters for compatibility. Backend normalizes to filesystem path.
                 formData.append('pathFile', outputFile);
+                formData.append('file_path', filePath);
                 formData.append('max_age', '300'); // 5 minutes
 
-                await fetch('/docs_factory/utilities/file_functions.php', {
+                const response = await fetch('/docs_factory/utilities/file_functions.php', {
                     method: 'POST',
                     body: formData
                 });
+                const result = await response.json();
 
-                console.log(`🧹 Scheduled cleanup for preview file: ${fileName}`);
+                if (result && result.success) {
+                    console.log(`🧹 Scheduled cleanup for preview file: ${fileName}`);
+                } else {
+                    console.warn(`Warning: Could not schedule cleanup for ${fileName}`);
+                    if (result && result.error) {
+                        console.warn('Cleanup scheduling error details:', result.error);
+                    }
+                }
             }
         } catch (error) {
             console.error('Error scheduling preview cleanup:', error);

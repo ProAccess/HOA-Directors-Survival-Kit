@@ -1042,6 +1042,18 @@ if ($validation_expression_cap < 50) {
     $validation_expression_cap = 5000;
 }
 
+// Batched expression evaluation sends many template expressions per request instead of
+// one HTTP round-trip each. Any error inside a batch falls back to per-expression
+// evaluation so author-facing diagnostics and auto-fix suggestions stay precise.
+$batch_expression_evaluation_raw = strtolower(trim((string)(getenv('BATCH_EXPRESSION_EVALUATION') ?: '1')));
+$batch_expression_evaluation = in_array($batch_expression_evaluation_raw, ['1', 'true', 'yes', 'on'], true);
+$expression_batch_size = (int)(getenv('EXPRESSION_BATCH_SIZE') ?: 50);
+if ($expression_batch_size < 2) {
+    $expression_batch_size = 2;
+} elseif ($expression_batch_size > 250) {
+    $expression_batch_size = 250;
+}
+
 // ==============================
 // TEMPLATE INCLUDE SYSTEM
 // ==============================

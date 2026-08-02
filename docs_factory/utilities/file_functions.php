@@ -4599,7 +4599,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($action === 'scheduleCleanup') {
         // AUTHOR MODE ONLY: Schedule file cleanup after specified delay
         $file_path = $_POST['file_path'] ?? '';
+        $pathFile = $_POST['pathFile'] ?? '';
+        $assn_ID = $_POST['assn_ID'] ?? '';
         $max_age = (int)($_POST['max_age'] ?? 300); // Default 5 minutes
+
+        // Compatibility bridge: callers may pass a relative path as pathFile.
+        // Normalize into an absolute filesystem path under author/user roots.
+        if (empty($file_path) && !empty($pathFile)) {
+            $normalizedRel = ltrim(str_replace('\\', '/', (string)$pathFile), '/');
+
+            // Prefer author-mode path when assn_ID is present and author folder exists.
+            if (!empty($assn_ID)) {
+                $authorCandidate = rtrim((string)$path_authorfiles, '/') . '/' . $assn_ID . '/templates/' . $normalizedRel;
+                if (file_exists($authorCandidate)) {
+                    $file_path = $authorCandidate;
+                }
+            }
+
+            // Fallback to user documents path when author path not found.
+            if (empty($file_path) && !empty($assn_ID)) {
+                $userCandidate = rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/documents/' . $normalizedRel;
+                if (file_exists($userCandidate)) {
+                    $file_path = $userCandidate;
+                }
+            }
+
+            // Last resort: if caller already provided an absolute path-like value, keep it.
+            if (empty($file_path) && (strpos($pathFile, '/') === 0 || preg_match('/^[A-Za-z]:\\\\/', (string)$pathFile))) {
+                $file_path = (string)$pathFile;
+            }
+        }
 
         if (empty($file_path)) {
             echo json_encode(['success' => false, 'error' => 'File path is required']);

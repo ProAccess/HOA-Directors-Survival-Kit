@@ -148,6 +148,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             validationForceFresh: <?php echo json_encode($validation_force_fresh_enabled ?? false); ?>,
             validationDetailedIncludeChecks: <?php echo json_encode($validation_detailed_include_checks ?? false); ?>,
             validationExpressionCap: <?php echo (int)($validation_expression_cap ?? 400); ?>,
+            batchExpressionEvaluation: <?php echo json_encode($batch_expression_evaluation ?? true); ?>,
+            expressionBatchSize: <?php echo (int)($expression_batch_size ?? 50); ?>,
             // Template evaluation configuration
             maxDocEvalTimeSecs: <?php echo $max_doc_eval_time_secs; ?>, // Maximum time for document expression evaluation
             governingSuggestions: <?php echo json_encode($governing_suggestions_config ?? []); ?>,
@@ -7544,7 +7546,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         }
 
         // Helper function to call Symfony processor
-        async function callSymfonyProcessor(expression, templateData, context) {
+        // rawContent bypasses single-expression wrapping so a batch of expressions can be sent in one request.
+        async function callSymfonyProcessor(expression, templateData, context, rawContent = null) {
             return new Promise((resolve, reject) => {
                 const symfonyUrl = '<?php echo $url_symfony_processor; ?>';
                 Logger.debug(`🔗 Symfony URL: ${symfonyUrl}`);
@@ -7648,7 +7651,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     dataType: 'json',
                     data: {
                         action: 'processTemplate',
-                        content: `{${expression}}`, // Wrap in braces for processing
+                        content: rawContent !== null ? rawContent : `{${expression}}`, // Wrap in braces for processing
                         variables: flattenedData, // Send flattened data
                         runtimeVariables: window._symphonyRuntimeVars || {}, // Send accumulated runtime variables
                         context: contextWithLegal,
@@ -7758,6 +7761,113 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     }
                 });
             });
+        }
+
+        // Profile data, then JavaScript let() variables, then Symfony runtime variables.
+        function buildCurrentEvaluationData(templateData) {
+            const currentDataForEvaluation = {};
+
+            for (const key in templateData) {
+                if (templateData[key] && typeof templateData[key] === 'object' && 'value' in templateData[key]) {
+                    currentDataForEvaluation[key] = templateData[key].value;
+                } else {
+                    currentDataForEvaluation[key] = templateData[key];
+                }
+            }
+
+            if (window.fields) {
+                for (const key in window.fields) {
+                    if (window.fields[key] && typeof window.fields[key] === 'object' && 'value' in window.fields[key]) {
+                        currentDataForEvaluation[key] = window.fields[key].value;
+                    } else if (window.fields[key] !== undefined) {
+                        currentDataForEvaluation[key] = window.fields[key];
+                    }
+                }
+            }
+
+            if (window._symphonyRuntimeVars) {
+                for (const key in window._symphonyRuntimeVars) {
+                    currentDataForEvaluation[key] = window._symphonyRuntimeVars[key];
+                }
+            }
+
+            return currentDataForEvaluation;
+        }
+
+        function expressionBatchKey(storedExpr) {
+            return `${storedExpr.startIndex}|${storedExpr.innerExpression}`;
+        }
+
+        // Side-effect expressions keep one request each: inserts consume the overlay refresh
+        // budget per call, and let()/include ordering must stay sequential.
+        function isBatchableExpression(storedExpr) {
+            const text = String(storedExpr?.innerExpression || '').trim();
+            if (!text || storedExpr.hasSyntaxError || storedExpr.isLetExpression) {
+                return false;
+            }
+            if (/^(let|contextTopic|insert|include|includeOnce|require|requireOnce)\s*\(/i.test(text)) {
+                return false;
+            }
+            // The PHP matcher stops at the first closing brace, so nested braces stay unbatched.
+            return !text.includes('}');
+        }
+
+        // Evaluates expressions in grouped requests. Returns a Map of results; any expression
+        // missing from the Map is evaluated individually by the caller, preserving full diagnostics.
+        async function evaluateExpressionsInBatches(expressions, templateData, context) {
+            const resultsByKey = new Map();
+
+            if (!window.HOA_CONFIG?.batchExpressionEvaluation) {
+                return resultsByKey;
+            }
+
+            const batchSize = Math.max(2, Number(window.HOA_CONFIG?.expressionBatchSize || 50));
+            const batchable = (expressions || []).filter(isBatchableExpression);
+            if (batchable.length < 2) {
+                return resultsByKey;
+            }
+
+            const separator = `__HOA_EXPR_SEP_${Date.now()}_${Math.random().toString(36).slice(2, 10)}__`;
+            let batchedCount = 0;
+            let requestCount = 0;
+
+            for (let start = 0; start < batchable.length; start += batchSize) {
+                const chunk = batchable.slice(start, start + batchSize);
+                const content = chunk.map(e => `{${e.innerExpression}}`).join(separator);
+
+                try {
+                    requestCount++;
+                    const response = await callSymfonyProcessor(null, templateData, context, content);
+                    const parts = String(response.result ?? '').split(separator);
+
+                    if (parts.length !== chunk.length) {
+                        Logger.debug(`↩️ Batch returned ${parts.length} slot(s) for ${chunk.length} expression(s); using per-expression evaluation`);
+                        continue;
+                    }
+
+                    chunk.forEach((storedExpr, idx) => {
+                        resultsByKey.set(expressionBatchKey(storedExpr), {
+                            success: true,
+                            value: parts[idx],
+                            method: 'symfony-batch',
+                            occurrenceCacheStats: {
+                                hits: 0,
+                                misses: 0
+                            }
+                        });
+                    });
+                    batchedCount += chunk.length;
+                } catch (batchError) {
+                    // Leave the whole batch to per-expression evaluation so the author still
+                    // gets precise error attribution, position data, and auto-fix suggestions.
+                    Logger.debug(`↩️ Batch failed; ${chunk.length} expression(s) will be evaluated individually`);
+                }
+            }
+
+            if (batchedCount > 0) {
+                Logger.debug(`⚡ Batched ${batchedCount} expression(s) into ${requestCount} request(s)`);
+            }
+            return resultsByKey;
         }
 
         // Helper function for JavaScript evaluation fallback
@@ -9205,8 +9315,24 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             let processedInsertExpressions = 0;
 
             if (sortedNonLetExpressions.length > MAX_EXPRESSIONS_TO_PROCESS) {
-                console.warn(`⚠️ PERFORMANCE LIMIT: Processing only ${MAX_EXPRESSIONS_TO_PROCESS} of ${sortedNonLetExpressions.length} expressions to prevent browser hang`);
+                // Not a failure: the uncapped multi-pass stage below resolves the remainder.
+                Logger.debug(`📦 Staged evaluation: ${MAX_EXPRESSIONS_TO_PROCESS} of ${sortedNonLetExpressions.length} expressions in this stage, remainder handled by multi-pass`);
             }
+
+            // Resolved once per run rather than per expression; used for include() path resolution.
+            const currentPathFile = localStorage.getItem("currentPathFile") || ""; // edit.php stores in localStorage
+            let templateDir = currentPathFile ? currentPathFile.substring(0, currentPathFile.lastIndexOf('/')) : "";
+            const templatesIndex = templateDir.indexOf('templates/');
+            if (templatesIndex !== -1) {
+                templateDir = templateDir.substring(templatesIndex + 'templates/'.length);
+            }
+
+            const batchResults = await evaluateExpressionsInBatches(
+                expressionsToProcess,
+                buildCurrentEvaluationData(templateData), {
+                    templateDir
+                }
+            );
 
             Logger.debug(`🔍 Starting evaluation loop for ${expressionsToProcess.length} expressions`);
             for (let i = 0; i < expressionsToProcess.length; i++) {
@@ -9277,46 +9403,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 }
 
                 try {
-                    // 🔄 CRITICAL FIX: Rebuild dataForEvaluation to include variables from let() expressions
-                    const currentDataForEvaluation = {};
+                    // Rebuilt per expression because let() can introduce variables mid-run.
+                    const currentDataForEvaluation = buildCurrentEvaluationData(templateData);
 
-                    // First, add original templateData
-                    for (const key in templateData) {
-                        if (templateData[key] && typeof templateData[key] === 'object' && 'value' in templateData[key]) {
-                            currentDataForEvaluation[key] = templateData[key].value;
-                        } else {
-                            currentDataForEvaluation[key] = templateData[key];
-                        }
-                    }
-
-                    // Then overlay any new variables from window.fields (created by JavaScript let() calls)
-                    if (window.fields) {
-                        for (const key in window.fields) {
-                            if (window.fields[key] && typeof window.fields[key] === 'object' && 'value' in window.fields[key]) {
-                                currentDataForEvaluation[key] = window.fields[key].value;
-                            } else if (window.fields[key] !== undefined) {
-                                currentDataForEvaluation[key] = window.fields[key];
-                            }
-                        }
-                    }
-
-                    // Finally, overlay Symfony runtime variables (created by Symfony let() calls)
-                    if (window._symphonyRuntimeVars) {
-                        for (const key in window._symphonyRuntimeVars) {
-                            currentDataForEvaluation[key] = window._symphonyRuntimeVars[key];
-                        }
-                    }
-
-                    // Get current template directory for include() path resolution
-                    const currentPathFile = localStorage.getItem("currentPathFile") || ""; // edit.php stores in localStorage
-                    let templateDir = currentPathFile ? currentPathFile.substring(0, currentPathFile.lastIndexOf('/')) : "";
-                    // Extract only template-relative portion (after 'templates/')
-                    const templatesIndex = templateDir.indexOf('templates/');
-                    if (templatesIndex !== -1) {
-                        templateDir = templateDir.substring(templatesIndex + 'templates/'.length);
-                    }
-
-                    const evalResult = await evaluateExpression(storedExpr.innerExpression, currentDataForEvaluation, {
+                    const batchedResult = batchResults.get(expressionBatchKey(storedExpr));
+                    const evalResult = batchedResult || await evaluateExpression(storedExpr.innerExpression, currentDataForEvaluation, {
                         templateDir
                     });
 

@@ -299,9 +299,9 @@ Directors of Cypress Point Lakes owe our members a fiduciary duty, meaning they 
 
 In practice, the duty of loyalty means promptly disclosing any material conflict of interest and stepping aside from deliberation and voting whenever a director's impartiality could reasonably be questioned. Any transaction involving a director or a related party (for example, hiring a company owned by a director's spouse) should be reviewed under a documented conflict-of-interest procedure and approved only when the terms are fair to the association and consistent with our governing documents and applicable law.
 
-Because ours is a Condominium in California, we are governed by the Davis-Stirling Common Interest Development Act (California Civil Code section 4000 and following), which sets the framework for how our board must operate. As a nonprofit mutual benefit corporation, our directors are also guided by the standards of conduct in the California Corporations Code (section 7210 and following). California courts likewise defer to good-faith board decisions made after reasonable investigation; in Lamden v. La Jolla Shores Clubdominium Homeowners Assn. (1999) 21 Cal.4th 249, the California Supreme Court recognized a rule of judicial deference to a board's discretionary maintenance and repair decisions when the board acts in good faith, upon reasonable investigation, and in the community's best interests.
+Because ours is a Condominium association in California, we are governed by the Davis-Stirling Common Interest Development Act (California Civil Code section 4000 and following), which sets the framework for how our board must operate. As a nonprofit mutual benefit corporation, our directors are also guided by the standards of conduct in the California Corporations Code (section 7210 and following). California courts likewise defer to good-faith board decisions made after reasonable investigation; in Lamden v. La Jolla Shores Clubdominium Homeowners Assn. (1999) 21 Cal.4th 249, the California Supreme Court recognized a rule of judicial deference to a board's discretionary maintenance and repair decisions when the board acts in good faith, upon reasonable investigation, and in the community's best interests.
 
-With our board of ~ (num_directors) ~ directors sharing these responsibilities, keeping clear written records of disclosures, recusals, and approvals protects both individual directors and the community as a whole. When in doubt about a potential conflict, the safest course is to disclose it early and let the disinterested directors decide.
+With our board of 7 directors sharing these responsibilities, keeping clear written records of disclosures, recusals, and approvals protects both individual directors and the community as a whole. When in doubt about a potential conflict, the safest course is to disclose it early and let the disinterested directors decide.
 
 ## The social environment
 
@@ -363,7 +363,7 @@ Board membership rotates; the Association's business does not. Projects start un
 - *Become familiar with our Bylaws and Declaration.* Read them through, mark what you don't understand, and learn to find your way around them. Plan to know them well by the end of your first year — as a director, you are responsible for seeing that they are followed.
 
 ![](images-md/logo-CAI.png){position=float-right width=30%}
-Review CAI periodicals for articles on HOA management best practices and new laws. (If you're not receiving them soon after joining, ask our ~ (acting_secretary) ~ .) And plan to attend at least one educational seminar or webinar in your first year. The good ones do two things at once: they show you the real complexity of HOA management, and they hand you knowledge you can put to work immediately.
+Review CAI periodicals for articles on HOA management best practices and new laws. (If you're not receiving them soon after joining, ask our Community Manager.) And plan to attend at least one educational seminar or webinar in your first year. The good ones do two things at once: they show you the real complexity of HOA management, and they hand you knowledge you can put to work immediately.
 
 ### Your first 90 days
 
@@ -624,7 +624,7 @@ This is a living document. So that we keep building on what we've learned rather
 
 ## Maintaining your Director's Binder
 
-While serving on the Board, file final versions of policies and important resolutions in the *Policies* section after they're passed. That practice gets them into our permanent record and keeps them visible to future Boards. *Do not* file transient documents — minutes, agendas, or manager's reports — in this binder; our Secretary and ~ (mg_reference) ~ keep the full sets of those records.
+While serving on the Board, file final versions of policies and important resolutions in the *Policies* section after they're passed. That practice gets them into our permanent record and keeps them visible to future Boards. *Do not* file transient documents — minutes, agendas, or manager's reports — in this binder; our Secretary and Community Manager keep the full sets of those records.
 
 When you retire from the Board, return your binder in good order to the President or Secretary for the next director to inherit.
 
@@ -692,7 +692,7 @@ The allocation below has worked well for us and for other associations. Based on
 
 Someone has to be responsible for making sure the whole thing works. That's the President. The President sets the course and, more than any other single director, shapes the success of the Association. Presidential duties include:
 
-- Be principal liaison with the ~ (mg_reference) ~ and communicate with him or her as necessary between Board meetings.
+- Be principal liaison with the Community Manager and communicate with him or her as necessary between Board meetings.
 - Ensure committees are appointed as needed and that each has a charter, objectives, and the resources to meet them. Coordinate people and resources. Encourage volunteers and monitor their progress.
 - Anticipate and plan for upcoming issues and activities.
 - Monitor Association activities and ensure follow-through to completion.
@@ -711,11 +711,11 @@ Run the meetings. Board meetings are the pivot point: this is where the course g
 
 Things that keep meetings moving and productive:
 
-- Prepare a specific agenda for each meeting — not just "Call to Order, Unfinished Business, New Business." Draw items from the Activities Tracking Report, the Periodic Events Calendar, ongoing projects, and member requests. Consult the ~ (mg_reference) ~ for additional items. Keep a running list between meetings. (An [example agenda](#example_agenda) appears in [Directors' Topics](#directors_topics).)
+- Prepare a specific agenda for each meeting — not just "Call to Order, Unfinished Business, New Business." Draw items from the Activities Tracking Report, the Periodic Events Calendar, ongoing projects, and member requests. Consult the Community Manager for additional items. Keep a running list between meetings. (An [example agenda](#example_agenda) appears in [Directors' Topics](#directors_topics).)
 - Delegate complex or time-consuming topics to committees, or schedule separate meetings for them, rather than letting them swallow the regular agenda.
 - When you put a problem onto the agenda, also propose a solution. Encourage other directors to do the same. Even if the proposal isn't adopted, it seeds the discussion and spares the Board the trap of drafting policies or letters on the spot — which produces poor results and unnecessarily long meetings.
 - Be familiar with the rules of procedure we've adopted. Now and then you'll need to invoke one to settle a procedural question or keep a meeting under control.
-- Meet with the ~ (mg_ref) ~ mid-way between Board meetings to track the Activities Tracking Report.  at least once every 2-3 weeks.
+- Meet with the manager mid-way between Board meetings to track the Activities Tracking Report.  at least once every 2-3 weeks.
 - Maintain the Periodic Events Calendar. Bring upcoming items to the Board's attention as needed, and move calendar entries onto the Activities Tracking Report when active follow-through is required.
 - Review the newsletter before it publishes. The newsletter occasionally references legally sensitive issues, and since it's the Board's communications arm we're responsible for what it says. A pre-publication read by the President is the right safeguard.
 - Be familiar with the content of our website.
@@ -737,7 +737,7 @@ A month-by-month schedule of activities the President typically attends to appea
 
 The following items pass from an outgoing President to an incoming one:
 
-- Records: Our ~ (mg_reference) ~ maintains the complete off-site record set; the President keeps a working set for on-site access. Transfer active files to the incoming President; move inactive records to the Secretary for archiving.
+- Records: Our Community Manager maintains the complete off-site record set; the President keeps a working set for on-site access. Transfer active files to the incoming President; move inactive records to the Secretary for archiving.
 - Master key ring with keys to all common-area facilities.
 - Key to the irrigation control box.
 - Key to padlocks on the common-area breaker boxes.
@@ -752,14 +752,14 @@ The Treasurer oversees the Association's financial affairs:
 
 ### General
 
-Once or twice each month, our ~ (mg_reference) ~ will send you vendors' invoices along with checks already made out to them. Review and sign the checks, then deliver them to the President to review, sign and mail.  In reviewing each invoice:
+Once or twice each month, our Community Manager will send you vendors' invoices along with checks already made out to them. Review and sign the checks, then deliver them to the President to review, sign and mail.  In reviewing each invoice:
 
 - Verify that the check amount matches the invoice amount, or reconcile any difference.
 - Verify that the invoice amount is consistent with what we agreed upon or expected from the vendor, or reconcile any difference.
 - Verify the check is being posted to the correct account — for example, a check to replace an outdoor light should be posted to Lighting Repairs, not Office Supplies.
 - Verify we haven't been double-billed and that the bill hasn't already been paid.
-- If you find a problem with a check or bill you can't figure out, contact the ~ (mg_reference) ~ for an explanation.
-- Provide financial control by reviewing monthly statements and the cash journal for correct allocation, double billings, and other discrepancies. Work with the ~ (mg_ref) ~ to resolve any problems.
+- If you find a problem with a check or bill you can't figure out, contact the Community Manager for an explanation.
+- Provide financial control by reviewing monthly statements and the cash journal for correct allocation, double billings, and other discrepancies. Work with the manager to resolve any problems.
 - Analyze trends in expense and reserve account activity, and keep an eye on budget versus actual.
 - Initiate and see through the annual budget process.
 - Review the audit report.
@@ -775,7 +775,7 @@ As with every director, the Treasurer should also volunteer for other tasks and 
 
 ### Treasurer's Inventory
 
-Our ~ (mg_reference) ~ maintains the complete set of Association records off site. As a backup and for convenient on-site access and analysis, the Treasurer keeps a working set as well. If you become Treasurer, coordinate with the outgoing Treasurer to receive one or more boxes of records, which include:
+Our Community Manager maintains the complete set of Association records off site. As a backup and for convenient on-site access and analysis, the Treasurer keeps a working set as well. If you become Treasurer, coordinate with the outgoing Treasurer to receive one or more boxes of records, which include:
 
 - Our budget
 - Financial statements
@@ -784,7 +784,7 @@ Our ~ (mg_reference) ~ maintains the complete set of Association records off sit
 - Copies of CD and other bank statements
 - Other records relevant to our finances
 
-Each month you'll receive from our ~ (mg_ref) ~ the latest journals, statements, and invoices. File them in the appropriate folders. Annually, or as folders fill, start new ones. Keep them neat and organized for the next Treasurer.
+Each month you'll receive from our manager the latest journals, statements, and invoices. File them in the appropriate folders. Annually, or as folders fill, start new ones. Keep them neat and organized for the next Treasurer.
 
 ## Secretary
 
@@ -793,7 +793,7 @@ Each month you'll receive from our ~ (mg_ref) ~ the latest journals, statements,
 - Take notes and produce meeting minutes in the absence of the property manager.
 - Be responsible for recording and archiving all important Association documents — rules, policies, resolutions, ballots.
 - You may be asked by the President to maintain the [Activity Tracking Report](#activities_tracking_rep).
-- Be the keeper of our ~ (formal_name) ~ corporate seal.
+- Be the keeper of our C. P. Lakes Association corporate seal.
 
 As a director, the Secretary should also expect to volunteer for other tasks and projects as they arise. Distributing the load keeps it manageable for everyone.
 
@@ -802,7 +802,7 @@ As a director, the Secretary should also expect to volunteer for other tasks and
 Ensure that copies of the following — and other important documents — are placed into the Secretary's files and that the files stay current:
 
 - regular meeting minutes
-- ~ (mg_ref) ~ 's reports
+- manager's reports
 
 - the current [activity tracking reports](#activities_tracking_rep)
 - resolutions
@@ -818,17 +818,17 @@ As each significant new resolution or policy is passed and printed in final form
 ### As-Needed
 
 - Prepare and help distribute announcements and notices.
-- Take minutes at meetings when the ~ (mg_ref) ~ isn't present.
+- Take minutes at meetings when the manager isn't present.
 
 ### Secretary's Inventory
 
-Our ~ (mg_reference) ~ maintains the complete set of Association records off site. As a backup and for on-site access and analysis, the Secretary keeps a working set as well. If you become Secretary, coordinate with the outgoing Secretary to receive these items and records:
+Our Community Manager maintains the complete set of Association records off site. As a backup and for on-site access and analysis, the Secretary keeps a working set as well. If you become Secretary, coordinate with the outgoing Secretary to receive these items and records:
 
 - Minutes of Board meetings
-- Copies of ~ (mg_ref) ~ 's reports presented at each Board meeting
+- Copies of manager's reports presented at each Board meeting
 - All newsletters we have ever published
 - Copies of all letters and notices we have ever sent to members
-- Copies of key correspondence (letters to members, vendors, etc.) — noting that the President and ~ (mg_reference) ~  also keep files
+- Copies of key correspondence (letters to members, vendors, etc.) — noting that the President and Community Manager also keep files
 - The Cypress Point Lakes corporate seal (if we have one). Use it to emboss important documents — amendments, ballot tally sheets — and to emboss gold foil seals on certificates of appreciation that an awards committee prepares for valued volunteers. We present those certificates at our Annual Meeting in September.
 
 Many of these records — especially newsletters, correspondence, and notices — serve as legal evidence that notice requirements were met. Keep everything neat and organized for your successor.
@@ -863,11 +863,11 @@ An example agenda appears below. The standard sections:
 
 **Treasurer's Report** — The Treasurer flags any significant operating expenses or reserves draws, any unusual conditions or trends, and the overall state of our finances.
 
-**Manager's report** — Our ~ (mg_reference) ~ reports on all significant management activites, important correspondence and notices, bid results, progress on projects, etc.
+**Manager's report** — Our Community Manager reports on all significant management activites, important correspondence and notices, bid results, progress on projects, etc.
 
 **Other Committee Reports** — Each reporting committee should be named on the agenda. The slot gives committee participants visibility, thanks them, and validates their contributions.
 
-**Activities Tracking Report** — This [control document](#activities_tracking_rep) tracks tasks assigned to volunteers and our ~ (mg_ref) ~  so nothing falls through the cracks. It lists maintenance items, project assignments, and management tasks with priority, owner, and target dates. Keeping it on every agenda guarantees regular review — and the certainty of review has a way of getting things done.
+**Activities Tracking Report** — This [control document](#activities_tracking_rep) tracks tasks assigned to volunteers and our manager so nothing falls through the cracks. It lists maintenance items, project assignments, and management tasks with priority, owner, and target dates. Keeping it on every agenda guarantees regular review — and the certainty of review has a way of getting things done.
 
 **Unfinished Business** — Historically called *Old* business. Much of it has typically been addressed under Community Managers and other committee reports earlier. Anything still outstanding is taken up here.
 
@@ -904,7 +904,7 @@ C. P. Lakes Association{style align=center}\
 
 1. [Other committee reports go here]
 
-1. ~ (mg_reference) ~ s Report
+1. Community Managers Report
 
 1.  Activities Tracking Report Review
 
@@ -986,7 +986,7 @@ It is tempting — and legally questionable in many states — to treat reserve 
 
 ## Our annual budget
 
-Each year, the Board must adopt a budget for the coming fiscal year. The Treasurer is primarily responsible for this process, working closely with our ~ (mg_reference) ~ ,  and preparation should begin early enough to allow time for Board review, any required member notice period, and adoption before the new fiscal year begins.
+Each year, the Board must adopt a budget for the coming fiscal year. The Treasurer is primarily responsible for this process, working closely with our Community Manager,  and preparation should begin early enough to allow time for Board review, any required member notice period, and adoption before the new fiscal year begins.
 
 A sound budget process includes:
 
@@ -2832,7 +2832,7 @@ The two notices are our *Courtesy Reminder* and *Vehicle Violation* forms:
 02. Residents may become extremely frustrated by certain vehicle-rule violations, such as vehicles parked where they should not be. Providing residents with Courtesy Reminder forms both relieves frustration—by allowing residents to take constructive action with the support of the association—and educates offenders about our rules. Because these are simply notices about what our rules are, rather than real *tickets* carrying actual fines, any member may post them.
 03. Because the two-part NCR forms produce copies for our records, those copies help document the offenses and strengthen our position should enforcement become necessary.
 
-**Vehicle Violation** — for use only by Board members and management, or others specifically authorized by the Board, such as a Parking and Vehicles Committee. (See charter for that committee.) We use this form under these circumstances: 1. Typically, we will use it for all vehicle violations occurring after we have collected three Courtesy Reminders documenting vehicle violations by the same offender. Should the offense happen a fourth time (or more), a member of the Parking and Vehicles Committee, a Board member or the ~ (mg_reference) ~  or other party specifically authorized by the Board may be contacted either to place a Vehicle Violation notice upon a windshield or to send it to the responsible property owner, if known. 1. This form may be used without previous Courtesy Reminder notices for blatant violations of well-known city vehicle ordinances or state vehicle code or association rules where there is risk to property or safety, for example, parking in a fire lane.
+**Vehicle Violation** — for use only by Board members and management, or others specifically authorized by the Board, such as a Parking and Vehicles Committee. (See charter for that committee.) We use this form under these circumstances: 1. Typically, we will use it for all vehicle violations occurring after we have collected three Courtesy Reminders documenting vehicle violations by the same offender. Should the offense happen a fourth time (or more), a member of the Parking and Vehicles Committee, a Board member or the Community Manager  or other party specifically authorized by the Board may be contacted either to place a Vehicle Violation notice upon a windshield or to send it to the responsible property owner, if known. 1. This form may be used without previous Courtesy Reminder notices for blatant violations of well-known city vehicle ordinances or state vehicle code or association rules where there is risk to property or safety, for example, parking in a fire lane.
 
 After a Vehicle Violation notice has been issued, another form entitled *Notice of hearing* should also be sent to the property owner, pursuant to our Bylaws and Rules Enforcement Policy requirements for such notice, notifying the owner of a hearing for consideration of levying a fine. (That form and the disciplinary hearing are discussed later in this section.) The form also provides the option that the violator may elect not to contest the violation and not to attend the hearing by paying a fine as listed under *Fine Schedules * in the Policies section of the Directors' Binder. This has the benefit of allowing uncontested violations to be resolved easily and without a hearing while informing the alleged violator of the right to a hearing.
 
@@ -3044,11 +3044,11 @@ Due process requires:
 * Giving the subject the opportunity to examine evidence
 * Having witnesses present so the subject may cross-examine them (withholding names risks a successful challenge)
 
-Prepare thoroughly to avoid continuances. Compile all documents, evidence, and witnesses in advance. The President typically prepares and presents the Association's case with the ~ (mg_reference) ~ 's assistance, though any designated person may do so. Accommodate reasonable scheduling requests from the owner.
+Prepare thoroughly to avoid continuances. Compile all documents, evidence, and witnesses in advance. The President typically prepares and presents the Association's case with the Community Manager's assistance, though any designated person may do so. Accommodate reasonable scheduling requests from the owner.
 
 An owner's absence does not cancel the hearing. Continue, consider facts favorable to the absent owner, and make an objective determination. Unless extenuating circumstances are clear, failing to assess a penalty weakens future enforcement. If a violation is confirmed, apply penalties consistent with our fine schedule.
 
-The  ~ (mg_reference) ~ or Secretary should then notify the owner in writing per Bylaws requirements, levy the assessment, track payments, and add interest charges as provided.
+The Community Manager or Secretary should then notify the owner in writing per Bylaws requirements, levy the assessment, track payments, and add interest charges as provided.
 
 \newpage
 

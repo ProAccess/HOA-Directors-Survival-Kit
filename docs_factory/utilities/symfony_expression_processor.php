@@ -527,6 +527,25 @@ function flattenNestedExpressions($content)
             $inner = $matches[2];
             $after = $matches[3];
 
+            // If the nested token appears inside a quoted string segment,
+            // convert it to explicit concatenation so the variable resolves.
+            // Example:
+            //   "our board of {num_directors} directors"
+            // becomes:
+            //   "our board of " ~ num_directors ~ " directors"
+            $doubleBefore = preg_match_all('/(?<!\\\\)"/', $before);
+            $doubleAfter = preg_match_all('/(?<!\\\\)"/', $after);
+            $singleBefore = preg_match_all('/(?<!\\\\)\'/', $before);
+            $singleAfter = preg_match_all('/(?<!\\\\)\'/', $after);
+
+            $insideDoubleQuotedSegment = ($doubleBefore % 2 === 1) && ($doubleAfter % 2 === 1);
+            $insideSingleQuotedSegment = ($singleBefore % 2 === 1) && ($singleAfter % 2 === 1);
+
+            if ($insideDoubleQuotedSegment || $insideSingleQuotedSegment) {
+                $quote = $insideDoubleQuotedSegment ? '"' : "'";
+                return '{' . $before . $quote . ' ~ ' . trim($inner) . ' ~ ' . $quote . $after . '}';
+            }
+
             // Simple flattening: if it's just concatenation, flatten it
             if (empty($before) && empty($after)) {
                 return '{' . $inner . '}';
