@@ -1,5 +1,16 @@
 <?php
 
+$site_name = "Directors' Survival Kit"; // Name of site
+define('OUR_AUTHOR_ID', '1');  // Our own author ID for published templates
+$service_email = "service@proaccess.com"; // Service email
+$noreply_email = "no-reply@proaccess.com"; // No reply email
+$admin_email = "georgemarkle@icloud.com"; // Legacy contact/admin email (no longer used for role authorization).
+
+// Site globals used to set up the site and provide security.
+$app_version = "1.0.0"; // Version of the site
+$debug = false;   // Detailed technical debugging (Developer Mode)
+$verbose = false; // User-friendly status messages
+
 // Load .env file for environment configuration (local development and Docker)
 // When moving to Docker: copy the same .env to the server (keep it outside git)
 
@@ -16,30 +27,6 @@ if (file_exists(__DIR__ . '/../.env')) {
         }
     }
 }
-
-// Site globals used to set up the site and provide security.
-$app_version = "1.0.0"; // Version of the site
-$debug = false;   // Detailed technical debugging (Developer Mode)
-$verbose = false; // User-friendly status messages
-
-// For testing pre-publish validation checks. Normally false (0); set to true to force a fresh validation run on every request.
-$validation_timing_enabled_raw = strtolower(trim((string)(getenv('VALIDATION_TIMING_ENABLED') ?: '0')));
-$validation_timing_enabled = $debug || in_array($validation_timing_enabled_raw, ['1', 'true', 'yes', 'on'], true);
-$validation_force_fresh_enabled_raw = strtolower(trim((string)(getenv('VALIDATION_FORCE_FRESH') ?: '0')));
-$validation_force_fresh_enabled = in_array($validation_force_fresh_enabled_raw, ['1', 'true', 'yes', 'on'], true);
-$validation_detailed_include_checks_raw = strtolower(trim((string)(getenv('VALIDATION_DETAILED_INCLUDE_CHECKS') ?: '0')));
-$validation_detailed_include_checks = in_array($validation_detailed_include_checks_raw, ['1', 'true', 'yes', 'on'], true);
-$validation_expression_cap = (int)(getenv('VALIDATION_EXPRESSION_CAP') ?: 400);
-if ($validation_expression_cap < 50) {
-    $validation_expression_cap = 50;
-} elseif ($validation_expression_cap > 5000) {
-    $validation_expression_cap = 5000;
-}
-$site_name = "Directors' Survival Kit"; // Name of site
-define('OUR_AUTHOR_ID', '1');  // Our own author ID for published templates
-$service_email = "service@proaccess.com"; // Service email
-$noreply_email = "no-reply@proaccess.com"; // No reply email
-$admin_email = "georgemarkle@icloud.com"; // Legacy contact/admin email (no longer used for role authorization).
 
 // Cloudflare Turnstile (bot protection)
 if (!defined('TURNSTILE_SITE_KEY')) {
@@ -1039,6 +1026,20 @@ function getFileOperationBasePath($user_id)
         // For normal mode, use userfiles with the assn_id
         return $path_userfiles . $user_id . '/' . getAreaSegment();
     }
+}
+
+// For testing pre-publish validation checks. Normally false (0); set to true to force a fresh validation run on every request.
+$validation_timing_enabled_raw = strtolower(trim((string)(getenv('VALIDATION_TIMING_ENABLED') ?: '0')));
+$validation_timing_enabled = $debug || in_array($validation_timing_enabled_raw, ['1', 'true', 'yes', 'on'], true);
+$validation_force_fresh_enabled_raw = strtolower(trim((string)(getenv('VALIDATION_FORCE_FRESH') ?: '0')));
+$validation_force_fresh_enabled = in_array($validation_force_fresh_enabled_raw, ['1', 'true', 'yes', 'on'], true);
+$validation_detailed_include_checks_raw = strtolower(trim((string)(getenv('VALIDATION_DETAILED_INCLUDE_CHECKS') ?: '0')));
+$validation_detailed_include_checks = in_array($validation_detailed_include_checks_raw, ['1', 'true', 'yes', 'on'], true);
+$validation_expression_cap = (int)(getenv('VALIDATION_EXPRESSION_CAP') ?: 400);
+if ($validation_expression_cap < 50) {
+    $validation_expression_cap = 50;
+} elseif ($validation_expression_cap > 5000) {
+    $validation_expression_cap = 5000;
 }
 
 // ==============================

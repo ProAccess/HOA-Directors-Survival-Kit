@@ -4318,12 +4318,37 @@
     }
 
     // Main publishing function
-    async function pubDoc(templateName = null, rootMdFile = null, selectedFormat = null, preProcessedContent = null) {
+    async function pubDoc(templateName = null, rootMdFile = null, selectedFormat = null, preProcessedContent = null, templateRowId = null) {
         const errMsgEl = document.getElementById('publish_pubGenErrMsg');
         const assn_ID = fields.assn_ID.value;
         const propsContainer = document.getElementById('yamlEditorControlsContainer');
+        let statusTimerHandle = null;
+        const updatePubDocStatus = (message) => {
+            if (!templateRowId) return;
+            showProcessingStatusInTemplateRow(
+                templateRowId,
+                `<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"> ${message}`,
+                '#007bff'
+            );
+        };
+        const stopTimedStatus = () => {
+            if (statusTimerHandle) {
+                clearInterval(statusTimerHandle);
+                statusTimerHandle = null;
+            }
+        };
+        const startTimedStatus = (baseMessage) => {
+            stopTimedStatus();
+            const startedAt = Date.now();
+            updatePubDocStatus(`${baseMessage} (0s)`);
+            statusTimerHandle = setInterval(() => {
+                const elapsedSecs = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
+                updatePubDocStatus(`${baseMessage} (${elapsedSecs}s)`);
+            }, 1000);
+        };
 
         try {
+            updatePubDocStatus('Saving settings...');
             // Step 1: Save YAML changes (no status message)
             const yamlSaveResult = await saveYamlChanges(propsContainer, assn_ID, errMsgEl);
             if (!yamlSaveResult.success) {
@@ -4354,6 +4379,7 @@
             console.log(`🚀 PUBDOC: Current mode check: ${currentMode}, isTemplateSpecificCall: ${isTemplateSpecificCall}`);
             if (currentMode === 'author') {
                 console.log("🎭 Author Mode Test Publish: Using enhanced genDoc2() pipeline");
+                updatePubDocStatus('Preparing test profile...');
 
                 // Footer system removed - using integrated table row instead
 
@@ -4381,7 +4407,9 @@
                     if (preProcessedContent) {
                         console.log(`✅ Using pre-processed content from validation (${preProcessedContent.length} chars) - skipping reload`);
                         templateContent = preProcessedContent;
+                        updatePubDocStatus('Using prepared content...');
                     } else {
+                        updatePubDocStatus('Loading template content...');
                         window.Logger.debug(`Loading template content from disk: ${selectedPublication.markdownFile}`);
                         templateContent = await loadTemplateContent(selectedPublication.markdownFile);
                     }
@@ -4402,12 +4430,14 @@
                     }
 
                     // Use enhanced genDoc2() with author mode options  
+                    startTimedStatus('Processing includes and expressions...');
                     const genResult = await genDoc2(templateFolderPath, templateContent, null, {
                         isAuthorMode: true,
                         selectedProfile: selectedProfile,
                         validationMode: true, // Always do validation first
                         skipPreValidation: !!preProcessedContent // Avoid duplicate base-template validation when already validated above
                     });
+                    stopTimedStatus();
 
                     if (!genResult.success && genResult.errorType === 'TEMPLATE_VALIDATION_FAILED') {
                         // Template has errors - always show detailed error information
@@ -4434,6 +4464,7 @@
                     if (genResult.success) {
                         // Template validation passed
                         console.log("✅ Template validation passed, proceeding with conversion");
+                        startTimedStatus(`Converting to ${String(selectedPublication.format || '').toUpperCase()}...`);
 
                         // For template-specific calls, don't show validation messages in main error area  
                         if (!templateName) {
@@ -4456,9 +4487,11 @@
                         // 🚀 UNIFIED PIPELINE: Both Test & Debug and Test Publish now use the same enhanced conversion
 
                         const convertResult = await convertProcessedTemplate(genResult.processedContent, selectedPublication, testProfileAssociationID, errMsgEl);
+                        stopTimedStatus();
 
                         if (convertResult.success) {
                             console.log("🎉 Template conversion successful - proceeding with preview setup");
+                            updatePubDocStatus('Preparing preview...');
                             await addDocumentPreviewForAuthorMode(convertResult, selectedPublication, errMsgEl, isTemplateSpecificCall);
 
                             if (!isTemplateSpecificCall) {
@@ -4489,6 +4522,7 @@
                     throw new Error(genResult?.message || 'Template generation failed before conversion.');
 
                 } catch (templateError) {
+                    stopTimedStatus();
                     console.error("Error in author mode template processing:", templateError);
 
                     errMsgEl.innerHTML = `
@@ -4507,6 +4541,7 @@
             errMsgEl.innerHTML = ""; // Clear previous messages
             console.log(`🚀 PUBDOC STEP 3: Processing publication: ${selectedPublication.name}`);
             console.log(`🚀 PUBDOC STEP 3: Is template-specific call: ${isTemplateSpecificCall}`);
+            startTimedStatus(`Converting to ${String(selectedPublication.format || '').toUpperCase()}...`);
 
             try {
                 const result = await convertSinglePublication(
@@ -4516,6 +4551,7 @@
                     errMsgEl,
                     templateName
                 );
+                stopTimedStatus();
 
                 if (!result.success) {
                     errMsgEl.innerHTML += `<b>Error publishing ${selectedPublication.name}:</b> ${result.message}<br>`;
@@ -4558,12 +4594,14 @@
                     };
                 }
             } catch (convError) {
+                stopTimedStatus();
                 console.error(`Error converting ${selectedPublication.name}:`, convError);
                 errMsgEl.innerHTML += `<b>Error publishing ${selectedPublication.name}:</b> ${convError.message}<br>`;
                 throw convError;
             }
 
         } catch (error) {
+            stopTimedStatus();
             console.error("Error in pubDoc:", error);
             if (errMsgEl) {
                 errMsgEl.innerHTML += `<b>Publishing failed: ${error.message}</b><br>`;
@@ -5174,6 +5212,16 @@
         Logger.debug('🔍 Starting Test Publish template validation...', selectedTemplate);
         const perfEnabled = !!window.HOA_CONFIG?.validationTiming;
         const perfStart = perfEnabled ? performance.now() : 0;
+        const templateIdForStatus = window._currentValidationTemplateId ||
+            (selectedTemplate.publicationName || (selectedTemplate.selectedMdFile || '').split('/')[0] || 'template').replace(/[^a-zA-Z0-9]/g, '_');
+        const updateValidationProgress = (msg) => {
+            if (typeof showProcessingStatusInTemplateRow !== 'function') return;
+            showProcessingStatusInTemplateRow(
+                templateIdForStatus,
+                `<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"> Validating: ${msg}`,
+                window.HOA_THEME_COLORS?.darkest || '#183F71'
+            );
+        };
 
         // 🚀 SIMPLE CACHE BYPASS: If bypassCache is true, clear validation cache first
         if (selectedTemplate.bypassCache) {
@@ -5241,6 +5289,7 @@
 
                     if (staleDetected) {
                         Logger.debug('♻️ Cache stale for template or included file; running full validation now.');
+                        updateValidationProgress('cache stale, revalidating changed files...');
                         for (const path of pathsToVerify) {
                             const normalizedPath = path.startsWith('templates/') ? path.substring('templates/'.length) : path;
                             const prefixedPath = path.startsWith('templates/') ? path : 'templates/' + path;
@@ -5251,6 +5300,7 @@
                         saveValidationTracking();
                     } else {
                         Logger.debug('⚡ Using cached template validation status:', selectedTemplate.selectedMdFile);
+                        updateValidationProgress('all validation files unchanged (cache hit)');
                         if (perfEnabled) {
                             const elapsed = Math.round(performance.now() - perfStart);
                             console.log(`⏱️ Validation timing [cache-hit]: total=${elapsed}ms template=${selectedTemplate.selectedMdFile}`);
@@ -5260,7 +5310,11 @@
                             result: {
                                 success: true,
                                 totalErrors: 0,
-                                cachedValidation: true
+                                cachedValidation: true,
+                                progressSummary: {
+                                    mode: 'cache-hit',
+                                    detail: 'all validation files unchanged'
+                                }
                             },
                             selectedTemplate
                         };
@@ -5268,6 +5322,7 @@
                 }
 
                 Logger.debug('⚡ Using cached template validation status:', selectedTemplate.selectedMdFile);
+                updateValidationProgress('using cached validation status');
                 if (perfEnabled) {
                     const elapsed = Math.round(performance.now() - perfStart);
                     console.log(`⏱️ Validation timing [cache-hit]: total=${elapsed}ms template=${selectedTemplate.selectedMdFile}`);
@@ -5277,7 +5332,11 @@
                     result: {
                         success: true,
                         totalErrors: 0,
-                        cachedValidation: true
+                        cachedValidation: true,
+                        progressSummary: {
+                            mode: 'cache-hit',
+                            detail: 'cached validation status reused'
+                        }
                     },
                     selectedTemplate
                 };
@@ -5332,31 +5391,38 @@
                 return out;
             };
 
-            const discoveredIncludes = new Set();
-            const visited = new Set();
-            const collectIncludesRecursive = async (relativeFilePath, content) => {
-                if (!content) return;
-                const includeNames = extractIncludeFileNames(content);
-                for (const includeName of includeNames) {
-                    if (!includeName) continue;
-                    if (!discoveredIncludes.has(includeName)) {
-                        discoveredIncludes.add(includeName);
-                    }
+            // Use existing include membership map when available to avoid repeated recursive scans.
+            // Recompute only when forcing fresh or when map missing.
+            let discoveredIncludes = window.templateIncludedFiles?.get(templateFolder) || null;
+            const shouldRecomputeIncludeGraph = selectedTemplate.bypassCache || !(discoveredIncludes instanceof Set);
 
-                    const nestedRelativePath = includeName;
-                    const nestedFullPath = `${templateFolder}/${nestedRelativePath}`;
-                    if (visited.has(nestedFullPath)) continue;
-                    visited.add(nestedFullPath);
-                    try {
-                        const nestedContent = await loadTemplateContent(nestedFullPath);
-                        await collectIncludesRecursive(nestedRelativePath, nestedContent);
-                    } catch (nestedLoadErr) {
-                        // Missing nested include will be reported during include file validation pass.
-                    }
-                }
-            };
+            if (shouldRecomputeIncludeGraph) {
+                discoveredIncludes = new Set();
+                const visited = new Set();
+                const collectIncludesRecursive = async (relativeFilePath, content) => {
+                    if (!content) return;
+                    const includeNames = extractIncludeFileNames(content);
+                    for (const includeName of includeNames) {
+                        if (!includeName) continue;
+                        if (!discoveredIncludes.has(includeName)) {
+                            discoveredIncludes.add(includeName);
+                        }
 
-            await collectIncludesRecursive(selectedTemplate.selectedMdFile, templateContent);
+                        const nestedRelativePath = includeName;
+                        const nestedFullPath = `${templateFolder}/${nestedRelativePath}`;
+                        if (visited.has(nestedFullPath)) continue;
+                        visited.add(nestedFullPath);
+                        try {
+                            const nestedContent = await loadTemplateContent(nestedFullPath);
+                            await collectIncludesRecursive(nestedRelativePath, nestedContent);
+                        } catch (nestedLoadErr) {
+                            // Missing nested include will be reported during include file validation pass.
+                        }
+                    }
+                };
+
+                await collectIncludesRecursive(selectedTemplate.selectedMdFile, templateContent);
+            }
 
             // Keep included-file map authoritative for badges and dependency checks.
             if (!window.templateIncludedFiles) {
@@ -5366,6 +5432,7 @@
 
             const includePaths = Array.from(discoveredIncludes).map(fileName => `${templateFolder}/${fileName}`);
             Logger.debug(`📌 Include-chain precheck: discovered ${includePaths.length} include file(s).`);
+            updateValidationProgress(`include chain discovered (${includePaths.length} file${includePaths.length === 1 ? '' : 's'})`);
 
             // If no includes are present, keep current differentiated validation fallback.
             if (includePaths.length > 0) {
@@ -5379,11 +5446,20 @@
                     timings: {}
                 };
 
+                let skippedValidCount = 0;
+                let revalidatedCount = 0;
+                let processedCount = 0;
+
+                updateValidationProgress(`checking include files [0/${includePaths.length}]...`);
+
                 for (const fullPath of includePaths) {
+                    processedCount++;
                     const entry = getValidationEntry(fullPath);
                     let needsValidation = selectedTemplate.bypassCache || !entry || entry.validated !== true;
 
-                    if (!needsValidation && entry && entry.timestamp && typeof checkFileModificationTime === 'function') {
+                    // Fast path: when not forcing fresh, trust validated entries and avoid
+                    // per-file mod-time network checks on every publish click.
+                    if (!needsValidation && selectedTemplate.bypassCache && entry && entry.timestamp && typeof checkFileModificationTime === 'function') {
                         const modified = await checkFileModificationTime(fullPath, entry.timestamp);
                         if (modified) {
                             needsValidation = true;
@@ -5396,9 +5472,16 @@
                     }
 
                     if (!needsValidation) {
+                        skippedValidCount++;
+                        const shortName = String(fullPath).split('/').pop() || fullPath;
+                        updateValidationProgress(`skip unchanged ${processedCount}/${includePaths.length}: ${shortName}`);
                         Logger.debug(`✅ Include precheck: unchanged valid file skipped: ${fullPath}`);
                         continue;
                     }
+
+                    revalidatedCount++;
+                    const shortName = String(fullPath).split('/').pop() || fullPath;
+                    updateValidationProgress(`checking ${processedCount}/${includePaths.length}: ${shortName}`);
 
                     try {
                         const fileContent = await loadTemplateContent(fullPath);
@@ -5456,6 +5539,20 @@
                 // Persist cache removals for modified include dependencies.
                 saveValidationTracking();
 
+                includeValidationResult.progressSummary = {
+                    mode: 'include-precheck',
+                    includes: includePaths.length,
+                    skipped: skippedValidCount,
+                    checked: revalidatedCount,
+                    errors: includeValidationResult.filesWithErrors.length
+                };
+
+                updateValidationProgress(`done includes=${includePaths.length}, skipped=${skippedValidCount}, checked=${revalidatedCount}, errors=${includeValidationResult.filesWithErrors.length}`);
+
+                if (window.HOA_CONFIG?.debug) {
+                    console.log(`🧪 Include precheck summary: includes=${includePaths.length}, skippedValid=${skippedValidCount}, revalidated=${revalidatedCount}, filesWithErrors=${includeValidationResult.filesWithErrors.length}`);
+                }
+
                 // Preserve existing flow/output shape.
                 const tAnalyzeStart = perfEnabled ? performance.now() : 0;
                 const analyzeResult = await analyzeValidationResult(includeValidationResult, selectedTemplate);
@@ -5468,6 +5565,7 @@
             }
 
             // 🆕 DIFFERENTIATED VALIDATION: Use Test & Debug approach with primary template validation first
+            updateValidationProgress('running primary/combined fallback checks...');
             Logger.debug('🔄 Running differentiated template validation (Test & Debug approach)...');
             const tDiffStart = perfEnabled ? performance.now() : 0;
             const validationResult = await validateTemplateWithDifferentiatedApproach(
@@ -5796,9 +5894,7 @@
         // PHASE 1: Process includes (adapted from Test & Debug)
         window.Logger.debug('Phase 1: Processing include statements');
         const phase1Start = perfEnabled ? performance.now() : 0;
-        // Correctness first for Test Publish: validate each included file individually
-        // so we can attribute failures to the actual file, not just the parent.
-        const detailedIncludeValidation = true;
+        const detailedIncludeValidation = !!window.HOA_CONFIG?.validationDetailedIncludeChecks;
         let currentTextContent = templateContent;
         let includesProcessed = false;
         const includedFiles = []; // Track all included files for validation
@@ -20504,6 +20600,8 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 showProcessingStatusInTemplateRow(templateId,
                     '<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"> Validating...',
                     window.HOA_THEME_COLORS?.darkest || '#183F71');
+                const validationUiStartedAt = performance.now();
+                const minValidationUiMs = 700;
 
                 const forceFreshValidation = window.FORCE_BYPASS_CACHE === true || !!window.HOA_CONFIG?.validationForceFresh;
                 console.log(`🔍 Author mode - running template validation (${forceFreshValidation ? 'forcing fresh' : 'cache-first'})...`, selectedMdFile);
@@ -20513,13 +20611,23 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                     formatKey: selectedFormat,
                     bypassCache: forceFreshValidation
                 });
-                validationResult = await validateSelectedTemplate({
-                    publicationName: templateName,
-                    selectedMdFile: selectedMdFile,
-                    formatKey: selectedFormat,
-                    bypassCache: forceFreshValidation,
-                    skipValidationStateUpdates: true
-                });
+                window._currentValidationTemplateId = templateId;
+                try {
+                    validationResult = await validateSelectedTemplate({
+                        publicationName: templateName,
+                        selectedMdFile: selectedMdFile,
+                        formatKey: selectedFormat,
+                        bypassCache: forceFreshValidation,
+                        skipValidationStateUpdates: true
+                    });
+                } finally {
+                    window._currentValidationTemplateId = null;
+                }
+
+                const validationUiElapsedMs = performance.now() - validationUiStartedAt;
+                if (validationUiElapsedMs < minValidationUiMs) {
+                    await new Promise(resolve => setTimeout(resolve, minValidationUiMs - validationUiElapsedMs));
+                }
 
                 console.log(`� Validation result:`, validationResult);
 
@@ -20585,6 +20693,20 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
                 console.log('✅ Validation gate passed, proceeding to final pipeline checks');
 
+                // Reflect successful validation immediately in badges/icons
+                // so users see the result before longer conversion steps complete.
+                try {
+                    const templateFolder = selectedMdFile.split('/')[0] || '';
+                    const includeSet = window.templateIncludedFiles?.get(templateFolder) || new Set();
+                    const includePaths = Array.from(includeSet).map(file =>
+                        String(file).includes('/') ? String(file) : `${templateFolder}/${file}`
+                    );
+                    await markTemplateAsValidated(selectedMdFile, includePaths);
+                    console.log(`✅ Immediate badge update: marked ${1 + includePaths.length} file(s) validated after validation gate passed`);
+                } catch (markError) {
+                    console.warn('⚠️ Could not apply immediate validation badge update:', markError);
+                }
+
                 // Show validation success in template row
                 showValidationSuccessInTemplateRow(templateId);
             } else {
@@ -20596,15 +20718,22 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 };
             }
 
-            // PHASE 2: Final pipeline (genDoc2 validation + conversion)
+            // PHASE 2: Conversion steps (post-validation processing + conversion)
             const formatDisplayName = PUBLISH_CONFIG.supported_formats[selectedFormat]?.display_name || selectedFormat;
+            const progressSummary = validationResult?.result?.progressSummary || validationResult?.progressSummary || null;
+            let finalValidationMessage = 'Starting conversion...';
+            if (progressSummary?.mode === 'include-precheck') {
+                finalValidationMessage = `Starting conversion... precheck summary: ${progressSummary.includes} files, skipped ${progressSummary.skipped}, checked ${progressSummary.checked}, errors ${progressSummary.errors}`;
+            } else if (progressSummary?.mode === 'cache-hit') {
+                finalValidationMessage = `Starting conversion... ${progressSummary.detail || 'cache hit'}`;
+            }
             showProcessingStatusInTemplateRow(templateId,
-                `<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"> Final validation checks...`,
+                `<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"> ${finalValidationMessage}`,
                 '#007bff');
 
             const processedContent = validationResult?.result?.processedContent || validationResult?.processedContent || null;
             window.Logger.debug(`Calling pubDoc() with template: ${templateName}/${rootMdFile}, format: ${selectedFormat}, processedContent: ${processedContent ? 'provided' : 'will load fresh'}`);
-            const pubDocResult = await pubDoc(templateName, rootMdFile, selectedFormat, processedContent);
+            const pubDocResult = await pubDoc(templateName, rootMdFile, selectedFormat, processedContent, templateId);
             if (!pubDocResult || pubDocResult.success !== true) {
                 throw new Error('Publish pipeline did not complete successfully.');
             }
@@ -21780,9 +21909,18 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
     function showProcessingStatusInTemplateRow(templateId, message, color = '#007bff') {
         const statusDiv = document.getElementById(`template-status-${templateId}`);
         if (statusDiv) {
-            statusDiv.innerHTML = `<span style="color: ${color};">${message}</span>`;
+            const spinnerMatch = String(message || '').match(/<img[^>]*>/i);
+            const spinnerHtml = spinnerMatch ? spinnerMatch[0] : '';
+            const textOnly = spinnerHtml ? String(message).replace(spinnerMatch[0], '').trim() : String(message || '');
+
+            statusDiv.innerHTML = `
+                <div style="display:flex; align-items:center; justify-content:flex-end; gap:10px; width:100%;">
+                    <span style="color: ${color};">${textOnly}</span>
+                    ${spinnerHtml ? `<span style="flex:0 0 auto; width:24px; display:inline-flex; align-items:center; justify-content:center;">${spinnerHtml}</span>` : ''}
+                </div>
+            `;
             statusDiv.style.display = 'block';
-            statusDiv.style.textAlign = 'right'; // Right-justify to appear near buttons
+            statusDiv.style.textAlign = 'right'; // Right-justify status block near buttons
 
             // Scroll to ensure status message is visible, especially for last template in table
             setTimeout(() => {

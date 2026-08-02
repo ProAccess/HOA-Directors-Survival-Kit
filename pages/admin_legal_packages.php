@@ -1111,7 +1111,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             </li>
             <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#tab-manifest-guidance" role="tab"
-                    title="Edit global defaults and category defaults for Context Entry guidance, and open topic-level guidance overrides when needed.">
+                    title="Edit global defaults and topic category defaults for Context Entry guidance, and open topic-level guidance overrides when needed.">
                     <i class="fa fa-list-alt"></i> Edit Guidance Defaults
                 </a>
             </li>
@@ -1450,7 +1450,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             <!-- ====== MANIFEST GUIDANCE TAB ====== -->
             <div class="tab-pane fade" id="tab-manifest-guidance" role="tabpanel">
                 <p class="text-muted mb-3">
-                    Manage Context Entry guidance defaults and category defaults, and open topic-level override editing
+                    Manage Context Entry guidance defaults and topic category defaults, and open topic-level override editing
                     for any Topic/Subtopic.
                 </p>
                 <div id="mgStatus" class="alert alert-light py-2 px-3" style="display:none;font-size:0.9em"></div>
@@ -1458,29 +1458,31 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <div class="border rounded p-2 mb-3" style="background:#f8f9fb">
                     <div class="d-flex flex-wrap align-items-center justify-content-between mb-2" style="gap:10px">
                         <strong><i class="fa fa-sliders-h"></i> Guidance Defaults Editor</strong>
-                        <div class="d-flex" style="gap:6px">
+                    </div>
+                    <small class="text-muted d-block mb-3">Left column is Global Defaults. Right column is Topic Category Defaults. Matching fields are aligned row-by-row for easier comparison and editing.</small>
+
+                    <div class="row" style="font-size:0.82em;color:#6c757d;margin-bottom:4px">
+                        <div class="col-md-6 d-flex align-items-center justify-content-between" style="gap:8px">
+                            <strong>Global Defaults</strong>
                             <button class="btn btn-sm btn-primary" id="btnMgSaveGlobalDefaults" title="Save global guidance defaults (system-level).">
                                 <i class="fa fa-save"></i> Save Global Defaults
                             </button>
-                            <button class="btn btn-sm btn-primary" id="btnMgSaveCategoryDefaults" title="Save defaults for selected category (system-level).">
-                                <i class="fa fa-save"></i> Save Category Defaults
+                        </div>
+                        <div class="col-md-6 d-flex align-items-center justify-content-between" style="gap:8px">
+                            <strong>Topic Category Defaults</strong>
+                            <button class="btn btn-sm btn-primary" id="btnMgSaveCategoryDefaults" title="Save defaults for selected topic category (system-level).">
+                                <i class="fa fa-save"></i> Save Topic Category Defaults
                             </button>
                         </div>
-                    </div>
-                    <small class="text-muted d-block mb-3">Left column is Global Defaults. Right column is Category Defaults. Matching fields are aligned row-by-row for easier comparison and editing.</small>
-
-                    <div class="row" style="font-size:0.82em;color:#6c757d;margin-bottom:4px">
-                        <div class="col-md-6"><strong>Global Defaults</strong></div>
-                        <div class="col-md-6"><strong>Category Defaults</strong></div>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group col-md-6 mb-2">
                             <label class="mb-1"><strong>Scope</strong></label>
-                            <input type="text" class="form-control form-control-sm" value="All categories" readonly>
+                            <input type="text" class="form-control form-control-sm" value="All topic categories" readonly>
                         </div>
                         <div class="form-group col-md-6 mb-2">
-                            <label class="mb-1"><strong>Category</strong></label>
+                            <label class="mb-1"><strong>Topic Category</strong></label>
                             <select id="mgCategorySelect" class="form-control form-control-sm"></select>
                         </div>
                     </div>
@@ -1596,9 +1598,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <div class="d-flex flex-wrap align-items-center justify-content-between mb-2" style="gap:10px">
                         <strong><i class="fa fa-search"></i> Preview Effective Guidance</strong>
                         <div class="d-flex align-items-center" style="gap:8px">
-                            <small class="text-muted">Computed as Global Defaults + Category Defaults + Topic Override.</small>
-                            <button class="btn btn-sm btn-outline-secondary" id="btnMgCopyPreviewToCategory" title="Copy currently previewed effective guidance values into Category Defaults fields.">
-                                <i class="fa fa-arrow-up"></i> Copy Preview -> Category Defaults
+                            <small class="text-muted">Computed as Global Defaults + Topic Category Defaults + Topic Override.</small>
+                            <button class="btn btn-sm btn-outline-secondary" id="btnMgCopyPreviewToCategory" title="Copy currently previewed effective guidance values into Topic Category Defaults fields.">
+                                <i class="fa fa-arrow-up"></i> Copy Preview -> Topic Category Defaults
                             </button>
                         </div>
                     </div>
@@ -9210,7 +9212,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const sel = document.getElementById('mgCategorySelect');
             const categoryKey = String(sel?.value || '').trim();
             if (!categoryKey) {
-                _mgSetStatus('Select a category before saving category defaults.', 'error');
+                _mgSetStatus('Select a topic category before saving topic category defaults.', 'error');
                 return;
             }
 
@@ -9225,7 +9227,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }
                 _mgState.categoryDefaults[categoryKey] = (res && typeof res.defaults === 'object' && res.defaults) ? res.defaults : {};
                 _mgLoadSelectedCategoryDefaults();
-                _mgSetStatus('Category defaults saved for ' + categoryKey + '.', 'success');
+                _mgSetStatus('Topic category defaults saved for ' + categoryKey + '.', 'success');
             } catch (e) {
                 _mgSetStatus(_friendlyActionError('save_category_guidance_defaults', e.message), 'error');
             }
@@ -9278,7 +9280,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             const src = [
                 'Global Defaults',
-                categoryDefaults && Object.keys(categoryDefaults).length ? ('Category Defaults (' + category + ')') : 'Category Defaults (none)',
+                categoryDefaults && Object.keys(categoryDefaults).length ? ('Topic Category Defaults (' + category + ')') : 'Topic Category Defaults (none)',
                 topicOverride && Object.keys(topicOverride).length ? ('Topic Override (' + topicKey + ')') : 'Topic Override (none)',
             ];
             summaryEl.value = src.join(' + ');
@@ -9295,20 +9297,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
             if (!categoryKey) {
-                _mgSetStatus('Select a category first, then copy preview values.', 'error');
+                _mgSetStatus('Select a topic category first, then copy preview values.', 'error');
                 return;
             }
 
             const topicCategory = _mgTopicCategory(topicKey);
             if (topicCategory !== categoryKey) {
-                if (!confirm('The preview topic belongs to category "' + topicCategory + '", but the selected category is "' + categoryKey + '".\n\nCopy anyway?')) {
+                if (!confirm('The preview topic belongs to topic category "' + topicCategory + '", but the selected topic category is "' + categoryKey + '".\n\nCopy anyway?')) {
                     return;
                 }
             }
 
             const effective = _getTopicGuidanceParamsFromForm(_mgFieldIds.preview);
             _setTopicGuidanceParamsInForm(effective, _mgFieldIds.category);
-            _mgSetStatus('Copied preview values into Category Defaults editor. Review and click Save Category Defaults to persist.', 'info');
+            _mgSetStatus('Copied preview values into Topic Category Defaults editor. Review and click Save Topic Category Defaults to persist.', 'info');
         }
 
         function _mgBuildRowsFromManifest(manifest) {
@@ -9643,7 +9645,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const topicGuidance = _getTopicGuidanceParamsFromForm(_topicGuidanceFieldIds.addTopic);
 
             if (!/^[a-z0-9_-]+$/.test(categoryKey)) {
-                alert('Category key is required and must use lowercase letters, numbers, underscore, or hyphen.');
+                alert('Topic category key is required and must use lowercase letters, numbers, underscore, or hyphen.');
                 return;
             }
             if (!/^[a-z0-9_-]+$/.test(subKey)) {
@@ -11660,6 +11662,122 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             });
         }
 
+        function _ecInsertEditorTopicList() {
+            return _contextEntryDialogTopics();
+        }
+
+        function _ecUpdateInsertEditorNavButtons(topicKeyOverride = '') {
+            const prevBtn = document.getElementById('btnEcEditorPrev');
+            const nextBtn = document.getElementById('btnEcEditorNext');
+            if (!prevBtn || !nextBtn) return;
+
+            const ctx = _ecState.editor || {};
+            const topicKey = String(topicKeyOverride || ctx.topicKey || '').trim();
+            const list = _ecInsertEditorTopicList();
+            const idx = list.indexOf(topicKey);
+
+            prevBtn.disabled = (idx <= 0);
+            nextBtn.disabled = (idx < 0 || idx >= (list.length - 1));
+        }
+
+        function _showInsertEditorNavigateConfirmDialog(directionLabel) {
+            return new Promise(resolve => {
+                const modalId = 'lpInsertEditorNavigateModal-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+                const html =
+                    '<div class="modal fade" id="' + modalId + '" tabindex="-1" role="dialog" aria-hidden="true">' +
+                    '<div class="modal-dialog modal-dialog-centered" role="document">' +
+                    '<div class="modal-content">' +
+                    '<div class="modal-header">' +
+                    '<h5 class="modal-title">Keep Changes Before Navigating?</h5>' +
+                    '<button type="button" class="close" data-dismiss="modal" aria-label="Close">' +
+                    '<span aria-hidden="true">&times;</span></button></div>' +
+                    '<div class="modal-body">' +
+                    '<p class="mb-2">You have unsaved Context Entry Insert changes for this Topic/Subtopic.</p>' +
+                    '<p class="mb-0 text-muted" style="font-size:0.9em">Choose <strong>Save Changes</strong> to keep your edits before moving ' + escapeHtml(directionLabel) + ', or <strong>Discard Changes</strong> to continue without saving.</p>' +
+                    '</div>' +
+                    '<div class="modal-footer">' +
+                    '<button type="button" class="btn btn-secondary" data-role="cancel">Cancel</button>' +
+                    '<button type="button" class="btn btn-outline-danger" data-role="discard">Discard Changes</button>' +
+                    '<button type="button" class="btn btn-primary" data-role="save">Save Changes</button>' +
+                    '</div></div></div></div>';
+
+                const wrapper = document.createElement('div');
+                wrapper.innerHTML = html;
+                const modalEl = wrapper.firstChild;
+                document.body.appendChild(modalEl);
+
+                let resolved = false;
+                const done = choice => {
+                    if (resolved) return;
+                    resolved = true;
+                    $('#' + modalId).modal('hide');
+                    resolve(choice);
+                };
+
+                modalEl.querySelector('[data-role="cancel"]').addEventListener('click', () => done('cancel'));
+                modalEl.querySelector('[data-role="discard"]').addEventListener('click', () => done('discard'));
+                modalEl.querySelector('[data-role="save"]').addEventListener('click', () => done('save'));
+
+                $('#' + modalId).on('hidden.bs.modal', function() {
+                    if (!resolved) resolve('cancel');
+                    $(this).remove();
+                });
+
+                $('#' + modalId).modal({
+                    backdrop: 'static',
+                    keyboard: false,
+                    show: true
+                });
+            });
+        }
+
+        async function _ecNavigateInsertEditor(offset) {
+            const ctx = _ecState.editor;
+            const ta = document.getElementById('ecCellEditorText');
+            if (!ctx || !ta) return;
+
+            const list = _ecInsertEditorTopicList();
+            const idx = list.indexOf(String(ctx.topicKey || '').trim());
+            if (idx < 0) return;
+
+            const nextIdx = idx + Number(offset || 0);
+            if (nextIdx < 0 || nextIdx >= list.length) return;
+
+            const hasUnsaved = ta.value !== String(ctx.content || '');
+            if (hasUnsaved) {
+                const navDirection = Number(offset || 0) < 0 ? 'to the previous Topic/Subtopic' : 'to the next Topic/Subtopic';
+                const navChoice = await _showInsertEditorNavigateConfirmDialog(navDirection);
+                if (navChoice === 'cancel') return;
+                if (navChoice === 'save') {
+                    const saved = await _ecSaveCurrentCell({
+                        closeDialog: false,
+                        returnToPreview: false,
+                    });
+                    if (!saved) {
+                        return;
+                    }
+                }
+            }
+
+            const nextTopicKey = list[nextIdx];
+            const nextJKey = String(ctx.jurisdiction || _ecState.jurisdiction || '').trim();
+
+            try {
+                const loaded = await _ecLoadCellFile(ctx.kind, nextTopicKey, ctx.layer, nextJKey);
+                _ecLaunchEditor({
+                    kind: ctx.kind,
+                    topicKey: nextTopicKey,
+                    jurisdiction: nextJKey,
+                    layer: ctx.layer,
+                    content: loaded.content || '',
+                    isNew: !loaded.exists,
+                    transferFromKind: null,
+                });
+            } catch (e) {
+                alert('Failed to navigate to ' + nextTopicKey + ': ' + (e.message || String(e)));
+            }
+        }
+
         function _ecLaunchEditor(ctx) {
             _ecState.editor = ctx;
             const label = 'Context Entry';
@@ -11675,10 +11793,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<select id="ecEditorJurisdictionSelect" class="form-control form-control-sm" style="max-width:420px">' + levelOptions + '</select>' +
                 '<span id="ecEditorJurisdictionStatus" class="text-muted" style="font-size:0.85em"></span>' +
                 '</div>' +
-                '<div class="mb-2 text-muted">' +
+                '<div class="mb-2 text-muted d-flex flex-wrap align-items-center justify-content-between" style="gap:8px">' +
+                '<div>' +
                 '<strong>Jurisdiction:</strong> <span id="ecEditorJurisdictionLabel">' + escapeHtml(ctx.jurisdiction || _ecState.jurisdiction) + '</span> &middot; ' +
                 '<strong>Layer:</strong> ' + escapeHtml(ctx.layer) + ' &middot; ' +
-                '<strong>Topic:</strong> ' + escapeHtml(ctx.topicKey) +
+                '<strong>Topic:</strong> <span id="ecEditorTopicLabel">' + escapeHtml(ctx.topicKey) + '</span>' +
+                '</div>' +
+                '<span style="display:inline-flex;gap:6px;justify-content:flex-end">' +
+                '<button type="button" class="btn btn-sm btn-outline-secondary" id="btnEcEditorPrev" disabled>&lt; Previous</button>' +
+                '<button type="button" class="btn btn-sm btn-outline-secondary" id="btnEcEditorNext" disabled>Next &gt;</button>' +
+                '</span>' +
                 '</div>' +
                 '<div class="mb-2 d-flex flex-wrap" style="gap:8px;align-items:center">' +
                 '<div style="width:360px;max-width:100%">' +
@@ -11706,14 +11830,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 bodyHtml: dialogMsg,
                 width: 'min(96vw, 1100px)',
                 buttons: [{
-                        text: 'Cancel',
+                        text: 'Done',
                         class: 'btn btn-secondary',
                         onClick: _ecCloseDialog,
                     },
                     {
                         text: 'Save',
                         class: 'btn btn-primary',
-                        onClick: _ecSaveCurrentCell,
+                        onClick: () => _ecSaveCurrentCell({
+                            closeDialog: false,
+                            returnToPreview: false,
+                        }),
                     },
                 ]
             });
@@ -11723,9 +11850,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const sel = document.getElementById('ecEditorJurisdictionSelect');
                 const status = document.getElementById('ecEditorJurisdictionStatus');
                 const lbl = document.getElementById('ecEditorJurisdictionLabel');
+                const prevTopicBtn = document.getElementById('btnEcEditorPrev');
+                const nextTopicBtn = document.getElementById('btnEcEditorNext');
                 if (ta) {
                     ta.value = ctx.content || '';
                     _ecWireInsertToolbar(ctx);
+                    _ecUpdateInsertEditorNavButtons(ctx.topicKey || '');
+
+                    if (prevTopicBtn) {
+                        prevTopicBtn.addEventListener('click', () => _ecNavigateInsertEditor(-1));
+                    }
+                    if (nextTopicBtn) {
+                        nextTopicBtn.addEventListener('click', () => _ecNavigateInsertEditor(1));
+                    }
+
                     const updateMeta = (exists) => {
                         if (lbl) lbl.textContent = String(ctx.jurisdiction || _ecState.jurisdiction || '');
                         if (status) {
@@ -11774,10 +11912,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }, 0);
         }
 
-        async function _ecSaveCurrentCell() {
+        async function _ecSaveCurrentCell(options = {}) {
+            const closeDialog = options.closeDialog !== false;
+            const returnToPreview = options.returnToPreview !== false;
             const ctx = _ecState.editor;
             const ta = document.getElementById('ecCellEditorText');
-            if (!ctx || !ta) return;
+            if (!ctx || !ta) return false;
+            const status = document.getElementById('ecEditorJurisdictionStatus');
 
             try {
                 await call('saveFile', {
@@ -11795,32 +11936,50 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         layer: ctx.layer,
                     });
                 }
-                _ecState.suppressReturnOnClose = true;
-                _ecCloseDialog();
+                ctx.content = ta.value;
+                ctx.isNew = false;
+                ctx.transferFromKind = null;
+
                 ecLoadContentGrid(_ecState.jurisdiction);
 
-                const rtn = _ecState.returnToPreviewAfterSave;
-                _ecState.returnToPreviewAfterSave = null;
-                if (rtn && rtn.path) {
-                    const tabTarget = (rtn.source_tab === 'edit-content') ? '#tab-edit-content' : '#tab-deps';
-                    const tabLink = document.querySelector('#lpTabs a[href="' + tabTarget + '"]');
-                    if (tabLink) {
-                        $(tabLink).tab('show');
-                    }
+                if (closeDialog) {
+                    _ecState.suppressReturnOnClose = true;
+                    _ecCloseDialog();
+                } else if (status) {
+                    status.textContent = 'Saved.';
                     setTimeout(() => {
-                        openReferencePreview(
-                            rtn.scope || 'author',
-                            rtn.path || '',
-                            parseInt(rtn.line || 1, 10) || 1,
-                            rtn.topic_key || '',
-                            rtn.source_tab || 'deps',
-                            rtn.jurisdiction || '',
-                            rtn.base_jurisdiction || ''
-                        );
-                    }, 160);
+                        if (status.textContent === 'Saved.') {
+                            status.textContent = '';
+                        }
+                    }, 1500);
                 }
+
+                if (returnToPreview) {
+                    const rtn = _ecState.returnToPreviewAfterSave;
+                    _ecState.returnToPreviewAfterSave = null;
+                    if (rtn && rtn.path) {
+                        const tabTarget = (rtn.source_tab === 'edit-content') ? '#tab-edit-content' : '#tab-deps';
+                        const tabLink = document.querySelector('#lpTabs a[href="' + tabTarget + '"]');
+                        if (tabLink) {
+                            $(tabLink).tab('show');
+                        }
+                        setTimeout(() => {
+                            openReferencePreview(
+                                rtn.scope || 'author',
+                                rtn.path || '',
+                                parseInt(rtn.line || 1, 10) || 1,
+                                rtn.topic_key || '',
+                                rtn.source_tab || 'deps',
+                                rtn.jurisdiction || '',
+                                rtn.base_jurisdiction || ''
+                            );
+                        }, 160);
+                    }
+                }
+                return true;
             } catch (e) {
                 alert('Save failed: ' + (e.message || String(e)));
+                return false;
             }
         }
 

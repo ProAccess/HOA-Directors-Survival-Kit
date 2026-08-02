@@ -150,11 +150,11 @@ special_author_overrides:
 
 
 
-\newpage
+\newpage 
 
 ## ABSOLUTE DISCLAIMER
 
- **THIS SOFTWARE-AS-A-SERVICE (SAS) AND ANY DOCUMENTS DERIVED THEREFROM ARE PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS AND DISTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS OR DISTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.**
+**THIS SOFTWARE-AS-A-SERVICE (SAS) AND ANY DOCUMENTS DERIVED THEREFROM ARE PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS AND DISTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS OR DISTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE SERVICE OR DOCUMENTS DERIVED THEREFROM, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.**
  
 **DO NOT PUBLISH OR DISTRIBUTE ANY DOCUMENTS DERIVED THEREFROM WITHOUT THE APPROVAL OF YOUR ASSOCIATION’S ATTORNEY SPECIALIZING IN COMMON INTEREST DEVELOPMENT LAW.**
 
@@ -163,7 +163,7 @@ special_author_overrides:
 ___
 \newpage
 
-### This is a customized draft of Cypress Point Lakes Directors Handbook
+### This is a customized draft of templates
 
 Because each community is unique, it is impossible to anticipate every highly specific requirement when developing an intelligent automated document generation system. Although information provided about Cypress Point Lakes enabled substantial customization during the generation process, this material should not be regarded as complete or final. Rather, this is a ***starter*** draft—ready for your volunteer association members to review and then further refine for your association. Your Board may wish to designate an editor to make such changes.
 
@@ -954,7 +954,7 @@ ___
 | | | | | | ***Current*** |
 | 1 | 3 | 5/13/2026 | 6/15/2026 | Sarah | Have exterior light fixtures and electrical boxes painted |
 | 2 | 3 | 5/13/2026 | 6/15/2026 | Jim & Kevin | Locate source of replacement mailboxes to fit current mailbox standards. |
-| 4 | 4 | 5/13/2026 | 5/22/2026 | Sarah | Send "Final notice to correct condition" to 417 Windmill Lane |
+| 4 | 4 | 5/13/2026 | 5/22/2026 | Sarah | Send "Final notice to correct condition" to 417 |
 | 6 | 4 | 5/13/2026 | 7/8/2026 | Sarah | Establish budget expense account for CAI membership dues plus nominal amounts for educational events and publications. |
 | | | | | | |
 | | | | | | ***Standing*** |
@@ -965,7 +965,7 @@ ___
 | | | | | | ***Completed*** |
 | 22 | 5 | | | Sarah | Deck constructed without ACC application. Get ACC application from 340. |
 | 23 | 5 | | 3/10/2026 | Sarah | Lamps 28, 29, 34 out. Replace. |
-| 24 | 3 | | 5/1/2026 | Sarah | Dead plants at 147 Wildflower Lane still not removed or replaced. Send notice if not corrected by 5/31. |
+| 24 | 3 | | 5/1/2026 | Sarah | Dead plants at 147 still not removed or replaced. Send notice if not corrected by 5/31. |
 ___
 \newpage
 
@@ -1213,28 +1213,28 @@ Notice the **annual reserve contribution** calculated in the reserve study repor
 
 | Component / Basis | Est. Life | Est. Remain. Life | Replacement Cost | % Funded | Annual Funding | % Transfer |
 | ----------- | -: | --: | ---: | --: | --: | --: |
-| **Roofs** - 38 residential building envelope(s) | 25 | 18 | 186,189 | 28% | 7,448 | 11.5% |
-| **Siding** - 38 residential building envelope(s) | 30 | 20 | 159,590 | 33.3% | 5,320 | 8.2% |
+| **Roofs** - 38 residential building envelope(s) | 25 | 18 | 0 | 28% | 0 | 0% |
+| **Siding** - 38 residential building envelope(s) | 30 | 20 | 0 | 33.3% | 0 | 0% |
 | **Balconies** - 302 dwelling-facing balcony/deck structures | 25 | 16 | 
-79,795 | 36% | 3,192 | 4.9% |
-| **Asphalt** - Streets, drives, and parking | 20 | 12 | 106,393 | 40% | 5,320 | 8.2% |
-| **Sidewalks** - Sidewalks and paths | 35 | 25 | 148,951 | 28.6% | 4,256 | 6.6% |
-| **Underground Pipes** - Common-area underground water, sewer, and drainage lines | 40 | 30 | 170,230 | 25% | 4,256 | 6.6% |
-| **Pool Pump** - 2 pool circulation pump assembly(ies) | 15 | 10 | 31,918 | 33.3% | 2,128 | 3.3% |
-| **Pool Filter** - 2 pool filtration vessel(s) | 12 | 8 | 19,151 | 33.3% | 1,596 | 2.5% |
-| **Pool Furniture** - Pool deck furniture, shade fixtures, and accessories | 12 | 7 | 12,767 | 41.7% | 1,064 | 1.6% |
-| **Pool Replaster** - 2 pool shell finish/plaster cycle(s) | 15 | 12 | 47,877 | 20% | 3,192 | 4.9% |
-| **Tennis Court Resurfacing** - 2 tennis court(s) | 10 | 6 | 21,279 | 40% | 2,128 | 3.3% |
-| **Tennis Court Replacement** - 2 tennis court(s) | 30 | 20 | 47,877 | 33.3% | 1,596 | 2.5% |
-| **Clubhouse Roof** - 1 Clubhouse roof system(s) | 30 | 20 | 79,795 | 33.3% | 2,660 | 4.1% |
-| **Clubhouse Windows/Siding** - 1 Clubhouse window and siding assembly(ies) | 25 | 15 | 53,197 | 40% | 2,128 | 3.3% |
-| **Clubhouse Refurbishment** - 1 clubhouse facility(ies) | 20 | 15 | 63,836 | 25% | 3,192 | 4.9% |
-| **Fences & Gates** - Perimeter fencing, pedestrian gates, and vehicle gates | 25 | 18 | 93,094 | 28% | 3,724 | 5.7% |
+0 | 36% | 0 | 0% |
+| **Asphalt** - Streets, drives, and parking | 20 | 12 | 0 | 40% | 0 | 0% |
+| **Sidewalks** - Sidewalks and paths | 35 | 25 | 0 | 28.6% | 0 | 0% |
+| **Underground Pipes** - Common-area underground water, sewer, and drainage lines | 40 | 30 | 0 | 25% | 0 | 0% |
+| **Pool Pump** - 2 pool circulation pump assembly(ies) | 15 | 10 | 0 | 33.3% | 0 | 0% |
+| **Pool Filter** - 2 pool filtration vessel(s) | 12 | 8 | 0 | 33.3% | 0 | 0% |
+| **Pool Furniture** - Pool deck furniture, shade fixtures, and accessories | 12 | 7 | 0 | 41.7% | 0 | 0% |
+| **Pool Replaster** - 2 pool shell finish/plaster cycle(s) | 15 | 12 | 0 | 20% | 0 | 0% |
+| **Tennis Court Resurfacing** - 2 tennis court(s) | 10 | 6 | 0 | 40% | 0 | 0% |
+| **Tennis Court Replacement** - 2 tennis court(s) | 30 | 20 | 0 | 33.3% | 0 | 0% |
+| **Clubhouse Roof** - 1 Clubhouse roof system(s) | 30 | 20 | 0 | 33.3% | 0 | 0% |
+| **Clubhouse Windows/Siding** - 1 Clubhouse window and siding assembly(ies) | 25 | 15 | 0 | 40% | 0 | 0% |
+| **Clubhouse Refurbishment** - 1 clubhouse facility(ies) | 20 | 15 | 0 | 25% | 0 | 0% |
+| **Fences & Gates** - Perimeter fencing, pedestrian gates, and vehicle gates | 25 | 18 | 0 | 28% | 0 | 0% |
 | **Elevator Systems** - Not applicable for this profile | 30 | 20 | 0 | 33.3% | 0 | 0% |
-| **Laundry Equipment** - 4 laundry room(s) | 15 | 10 | 31,918 | 33.3% | 2,128 | 3.3% |
-| **Lighting** - Common-area poles, bollards, fixtures, and control components | 20 | 12 | 63,836 | 40% | 3,192 | 4.9% |
-| **Irrigation** - Controllers, valves, mains/laterals, and irrigation appurtenances | 25 | 15 | 106,393 | 40% | 4,256 | 6.6% |
-| **Signage** - Monument, directional, and regulatory sign assemblies | 20 | 12 | 42,557 | 40% | 2,128 | 3.3% |
+| **Laundry Equipment** - 4 laundry room(s) | 15 | 10 | 0 | 33.3% | 0 | 0% |
+| **Lighting** - Common-area poles, bollards, fixtures, and control components | 20 | 12 | 0 | 40% | 0 | 0% |
+| **Irrigation** - Controllers, valves, mains/laterals, and irrigation appurtenances | 25 | 15 | 0 | 40% | 0 | 0% |
+| **Signage** - Monument, directional, and regulatory sign assemblies | 20 | 12 | 0 | 40% | 0 | 0% |
 | **Total annual reserve contribution** |  |  |  |  | **64,900** | **100%** |
 
 This example is *not* a complete reserve study but rather a short example. A real study should include all major reserve components, current condition data, and current replacement pricing.
@@ -1320,11 +1320,11 @@ Example Monthly Income Statement for Cypress Point Lakes{style align=center size
 | ---: | ---- | ---: | ---: | ---: |
 | 4000 | Assessment income | 18,333 | 110,000 | 212,300 |
 | 4900 | Other income (interest, late fees, etc.) | 108 | 649 | 1,298 |
-|  | **Total income** | **18,442** | **110,649** | **213,598** |
+|  | **Total income** | **18,442** | **110,649** | **2,123,001,298** |
 | 5000-7999 | Operating expenses | (12,283) | (73,700) | (147,400) |
-|  | **Net operating surplus (deficit)** | **6,158** | **36,949** | **66,198** |
+|  | **Net operating surplus (deficit)** | **6,158** | **36,949** | **2,122,853,898** |
 | 9000 | Reserve transfer | (5,408) | (32,450) | (64,900) |
-|  | **Net after reserve transfer** | **750** | **4,499** | **1,298** |
+|  | **Net after reserve transfer** | **750** | **4,499** | **2,122,788,998** |
 
 <br>
 
@@ -1362,16 +1362,16 @@ Example Balance Sheet Snapshot for Cypress Point Lakes{style align=center size=1
 | 1110 | Reserve cash | 142,780 |
 | 1200 | Accounts receivable | 1,467 |
 | 1300 | Prepaid expenses | 917 |
-|  | **Total assets** | **163,588** |
+|  | **Total assets** | **184,251,427,801,467** |
 |  | **Liabilities** |  |
 | 2100 | Accounts payable | 1,474 |
 | 2300 | Prepaid assessments | 3,300 |
-|  | **Total liabilities** | **4,774** |
+|  | **Total liabilities** | **14,743,300** |
 |  | **Equity / Fund balances** |  |
-| 3100 | Operating fund balance | 16,034 |
+| 3100 | Operating fund balance | 0 |
 | 3200 | Reserve fund balance | 142,780 |
-|  | **Total equity / fund balances** | **158,814** |
-|  | **Liabilities + equity** | **163,588** |
+|  | **Total equity / fund balances** | **0** |
+|  | **Liabilities + equity** | **NaN** |
 
 <br>
 
