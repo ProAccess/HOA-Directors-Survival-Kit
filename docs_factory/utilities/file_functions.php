@@ -1126,6 +1126,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($action === 'processGoverningDocument') {
         header('Content-Type: application/json');
 
+        // pdftotext/ghostscript plus an AI call; progress is tracked in
+        // extraction_progress.json, not the session, so the lock can go now.
+        session_write_close();
+
         // Enforce age-based retention before processing any previously uploaded
         // governing document.
         runGoverningDocsRetentionPurge($rel_pages_base_dir, 'governing_docs/');
@@ -1212,6 +1216,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     } elseif ($action === 'checkAiProviderHealth') {
         header('Content-Type: application/json');
+
+        // Outbound provider request; do not hold the session lock across it.
+        session_write_close();
 
         if (!function_exists('getConfiguredAiProviderConfig') || !function_exists('getConfiguredAiProvider')) {
             echo json_encode([
@@ -1835,6 +1842,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         @set_time_limit(0);
         @ini_set('max_execution_time', '0');
 
+        // author_id is the only session value this branch needs; capture it and drop
+        // the lock before any govdoc loading so other requests are not serialized.
+        $authorIdForLegal = $_SESSION['author_id'] ?? null;
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_write_close();
+        }
+
         $topicKeys = (array)(json_decode($_POST['topic_keys'] ?? '[]', true) ?: []);
 
         if ($assn_ID === '') {
@@ -2004,10 +2018,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         // Build LegalPackageResolver to retrieve base content per topic.
-        $authorIdForLegal = $_SESSION['author_id'] ?? null;
-        if (session_status() === PHP_SESSION_ACTIVE) {
-            session_write_close();
-        }
         $authorLegalBase  = $authorIdForLegal ? rtrim(getAuthorfilesLegalPackagesPath($authorIdForLegal), '/') : '';
         $legalResolver    = new \HOAKit\LegalPackageResolver($authorLegalBase, APP_ROOT . '/docs_factory/gendocs/legal_packages');
 

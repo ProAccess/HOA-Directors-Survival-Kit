@@ -1070,6 +1070,7 @@ class TemplateExpressionHandler
         // Merge provided variables with any runtime variables created by let()
         // Runtime variables (from let()) take precedence over incoming variables
         $this->availableVariables = array_merge($variables, $this->availableVariables);
+        $normalizedVariables = $this->normalizeVariablesForEvaluation($this->availableVariables);
 
         // 🔧 SMART OPERATOR CONVERSION: Convert + to ~ for string concatenation
         // This allows JavaScript-style string concatenation to work in Symfony
@@ -1095,7 +1096,7 @@ class TemplateExpressionHandler
         }
 
         try {
-            $result = $this->expressionLanguage->evaluate($expression, $this->availableVariables);
+            $result = $this->expressionLanguage->evaluate($expression, $normalizedVariables);
             if ($debug) {
                 error_log("✅ SUCCESS: $expressionPreview → " . (is_string($result) ? substr($result, 0, 50) : json_encode($result)));
             }
@@ -1126,14 +1127,44 @@ class TemplateExpressionHandler
                 'error' => $this->formatErrorForAuthors($e, $expression, $this->availableVariables),
                 'errorOffset' => $errorOffset // 1-based offset within the expression text
             ];
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             return [
                 'success' => false,
                 'result' => null,
                 'expression' => $expression,
-                'error' => $this->formatGenericErrorForAuthors($e, $expression, $this->availableVariables)
+                'error' => $this->formatGenericErrorForAuthors($e, $expression, $normalizedVariables)
             ];
         }
+    }
+
+    private function normalizeVariablesForEvaluation(array $variables): array
+    {
+        $normalized = [];
+        foreach ($variables as $key => $value) {
+            $normalized[$key] = $this->normalizeScalarForMath($value);
+        }
+        return $normalized;
+    }
+
+    private function normalizeScalarForMath($value)
+    {
+        if (!is_string($value)) {
+            return $value;
+        }
+
+        $trimmed = trim($value);
+        if ($trimmed === '') {
+            return $value;
+        }
+
+        // Convert common numeric string formats (including comma separators)
+        // to numbers so Symfony arithmetic does not hit PHP 8 TypeErrors.
+        $candidate = str_replace([',', '$', '%'], '', $trimmed);
+        if (!preg_match('/^-?\d+(?:\.\d+)?$/', $candidate)) {
+            return $value;
+        }
+
+        return str_contains($candidate, '.') ? (float)$candidate : (int)$candidate;
     }
 
     /**
@@ -1548,8 +1579,16 @@ class TemplateExpressionHandler
     /**
      * Format generic errors for template authors
      */
-    private function formatGenericErrorForAuthors(\Exception $e, string $expression, array $variables): string
+    private function formatGenericErrorForAuthors(\Throwable $e, string $expression, array $variables): string
     {
+        if ($e instanceof \TypeError) {
+            $msg = $e->getMessage();
+            if (stripos($msg, 'Unsupported operand types') !== false && strpos($msg, '+') !== false) {
+                return "❌ Type Mismatch in Arithmetic\n" .
+                    "💡 One or more values used with '+' are text rather than numbers.\n" .
+                    "🔍 Expression: {$expression}";
+            }
+        }
         return "❌ Expression Error: {$e->getMessage()}\n" .
             "🔍 Expression: {$expression}";
     }
@@ -1557,8 +1596,9 @@ class TemplateExpressionHandler
     /**
      * Implementation of numberToWords function (simplified version)
      */
-    private function numberToWords(int $number): string
+    private function numberToWords($number): string
     {
+        $number = (int)round((float)$number);
         if ($number < 0) return 'negative ' . $this->numberToWords(-$number);
         if ($number == 0) return 'zero';
 
@@ -1603,7 +1643,8 @@ class TemplateExpressionHandler
         if (is_string($year) && strlen($year) === 4) {
             $year = (int)$year;
         }
-        return date('Y') - $year;
+        $yearInt = is_numeric($year) ? (int)$year : 0;
+        return (int)date('Y') - $yearInt;
     }
 
     /**
@@ -1654,9 +1695,10 @@ class TemplateExpressionHandler
     /**
      * Implementation of pluralize function
      */
-    private function pluralize(int $count, string $singular, ?string $plural = null): string
+    private function pluralize($count, string $singular, ?string $plural = null): string
     {
-        if ($count === 1) return $singular;
+        $countNum = is_numeric($count) ? (float)$count : 0.0;
+        if ((int)round($countNum) === 1) return $singular;
         return $plural ?? $singular . 's';
     }
 
@@ -1664,11 +1706,12 @@ class TemplateExpressionHandler
      * Implementation of conditionalPlural function
      * Matches JavaScript implementation in profiler_form.php
      */
-    private function conditionalPlural(string $fieldname, int $format, string $word, string $post = ''): string
+    private function conditionalPlural(string $fieldname, $format, string $word, string $post = ''): string
     {
         try {
             // Get the numeric value from the field
             $num = (int)($this->availableVariables[$fieldname] ?? 0);
+            $formatInt = is_numeric($format) ? (int)$format : 0;
 
             if (!$num) {
                 return ''; // Return empty string if no items
@@ -1678,8 +1721,8 @@ class TemplateExpressionHandler
             $result = $num > 1 ? $word . 's' : $word;
 
             // Include number if format is not 0
-            if ($format) {
-                if ($format === 2) {
+            if ($formatInt) {
+                if ($formatInt === 2) {
                     // Use numberToWords for format 2
                     $result = $this->numberToWords($num) . ' ' . $result;
                 } else {

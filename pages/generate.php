@@ -978,6 +978,7 @@
         const isAuthorModeTestPublish = authorModeOptions?.isAuthorMode || false;
         const selectedProfile = authorModeOptions?.selectedProfile || null;
         const validationMode = authorModeOptions?.validationMode || false;
+        const skipPreValidation = authorModeOptions?.skipPreValidation || false;
         const requireDocWindow = (window?.HOA_CONFIG?.debug === true);
 
         // Provide generation context to expression evaluation/Symfony processing.
@@ -1419,7 +1420,7 @@
 
         // 🚨 PRE-VALIDATION: Validate base template before include processing
         // This catches errors in the main template file (like {assn_namex}) before includes
-        if (isAuthorModeTestPublish && validationMode) {
+        if (isAuthorModeTestPublish && validationMode && !skipPreValidation) {
             console.log('🔍 PRE-VALIDATION: Checking base template for errors before include processing...');
 
             try {
@@ -1510,6 +1511,8 @@
                     expressionErrors: errorTracker.expressionErrors
                 };
             }
+        } else if (isAuthorModeTestPublish && validationMode && skipPreValidation) {
+            console.log('⏭️ PRE-VALIDATION: Skipped (already validated in Test Publish pipeline).');
         }
 
         // --- Multi-pass processing for includes and expressions ---
@@ -1521,6 +1524,7 @@
         while (passNumber <= maxPasses) {
             console.log(`🔄 Processing pass ${passNumber}: checking for includes and expressions`);
             let contentChanged = false;
+            let includesFoundThisPass = false;
 
             // 🔄 CRITICAL FIX: Reset included files registry at start of each pass
             // This prevents requireOnce() function calls during expression evaluation from
@@ -1539,7 +1543,6 @@
                     docWindow_param.document.getElementById('genStatus').innerHTML = `Pass ${passNumber}: Processing includes...`;
                 }
 
-                let includesFoundThisPass = false;
                 // Support both legacy ${include(...)} and new {requireOnce(...)}, {include(...)}, {require(...)} syntax
                 regex = /(?:\$\{include\(([^)]+)\)\s*\}|\{(include|includeOnce|require|requireOnce)\(([^)]+)\)\s*\})/g;
 
@@ -1574,7 +1577,9 @@
                         contentChanged = true;
                         regex.lastIndex = 0; // Reset regex index after modification
                         console.log(`✅ ${includeFunction} processed: ${filePath} (${result.length} chars)`);
-                        break; // Process one include at a time, then restart the loop
+                        // Continue scanning this pass so we can expand all includes before
+                        // invoking the expensive expression-resolution phase.
+                        continue;
                     } catch (includeError) {
                         let errorMsg = `Unable to find or load included file: ${filePath}. Error: ${includeError.message}`;
                         console.error(`Error processing ${includeFunction}:`, includeError);
@@ -1609,6 +1614,19 @@
                         /* ignore */
                     }
                 }
+            }
+
+            // Performance optimization: expand includes to a stable document first,
+            // then run expression resolution once. Evaluating expressions on every
+            // include pass repeatedly re-scans large content and triggers cap warnings.
+            if (includesFoundThisPass) {
+                console.log(`⏭️ Pass ${passNumber}: Skipping expression resolution until include expansion stabilizes`);
+                if (passNumber === maxPasses) {
+                    console.warn(`⚠️ Maximum passes (${maxPasses}) reached while expanding includes - stopping to prevent infinite loop`);
+                    break;
+                }
+                passNumber++;
+                continue;
             }
 
             // --- Pass B: Process Expressions ---
@@ -1884,15 +1902,93 @@
 
         // Author Mode Validation: Check for errors and decide whether to continue
         if (isAuthorModeTestPublish && validationMode) {
-            if (errorTracker.totalErrors > 0) {
-                console.log(`🚨 Author Mode Validation: Template has ${errorTracker.totalErrors} errors`);
+            const trackedExpressionErrors = Array.isArray(genErrors) ? genErrors.filter(Boolean) : [];
+            const trackedIncludeErrors = Array.isArray(filesWithErrors) ? filesWithErrors.filter(Boolean) : [];
+            const hasAnyValidationError =
+                errorTracker.totalErrors > 0 ||
+                genErrNum > 0 ||
+                trackedExpressionErrors.length > 0 ||
+                trackedIncludeErrors.length > 0;
+
+            if (hasAnyValidationError) {
+                const dedupeErrors = (items, toKey) => {
+                    const out = [];
+                    const seen = new Set();
+                    for (const item of items || []) {
+                        const key = toKey(item);
+                        if (!seen.has(key)) {
+                            seen.add(key);
+                            out.push(item);
+                        }
+                    }
+                    return out;
+                };
+
+                // Backfill errorTracker from global counters so UI gets actionable details.
+                if (trackedExpressionErrors.length > 0 && (!errorTracker.expressionErrors || errorTracker.expressionErrors.length === 0)) {
+                    errorTracker.expressionErrors = trackedExpressionErrors.slice(0, 50).map(err => ({
+                        pass: 'genDoc2',
+                        error: err.error || err.enhancedError || (typeof err === 'string' ? err : JSON.stringify(err)),
+                        expression: err.expression || err.fullMatch || 'unknown',
+                        location: err.lineNumber ? `line ${err.lineNumber}` : 'template expression'
+                    }));
+                }
+                if (trackedIncludeErrors.length > 0 && (!errorTracker.includeErrors || errorTracker.includeErrors.length === 0)) {
+                    errorTracker.includeErrors = trackedIncludeErrors.slice(0, 50).map(fileErr => ({
+                        filePath: fileErr.filePath || fileErr.filename || fileErr,
+                        error: fileErr.error || 'Include-related validation error'
+                    }));
+                }
+
+                // Normalize expression errors: de-duplicate cascades from merged-content passes.
+                errorTracker.expressionErrors = dedupeErrors(
+                    (errorTracker.expressionErrors || []).map(err => ({
+                        ...err,
+                        isBlockingError: !!(err.isBlockingError || err.cannotFixInDebugger),
+                        errorType: err.errorType || null,
+                        lineNumber: err.lineNumber || null
+                    })),
+                    (err) => [
+                        err.errorType || '',
+                        err.lineNumber || '',
+                        String(err.expression || '').trim(),
+                        String(err.error || '').trim()
+                    ].join('|')
+                );
+
+                // If a blocking syntax error exists (for example unclosed expression),
+                // report only blocking syntax errors to avoid misleading cascade counts.
+                const blockingExpressionErrors = (errorTracker.expressionErrors || []).filter(err =>
+                    err.isBlockingError || err.errorType === 'unclosed_expression' || /Unclosed expression/i.test(String(err.error || ''))
+                );
+                if (blockingExpressionErrors.length > 0) {
+                    errorTracker.expressionErrors = dedupeErrors(
+                        blockingExpressionErrors,
+                        (err) => [err.errorType || '', err.lineNumber || '', String(err.error || '').trim()].join('|')
+                    );
+                }
+
+                // Normalize include errors to unique file-level failures.
+                errorTracker.includeErrors = dedupeErrors(
+                    (errorTracker.includeErrors || []).map(err => ({
+                        ...err,
+                        filePath: err.filePath || err.filename || ''
+                    })),
+                    (err) => [String(err.filePath || '').trim(), String(err.error || '').trim()].join('|')
+                );
+
+                const mergedErrorCount = (errorTracker.expressionErrors || []).length + (errorTracker.includeErrors || []).length;
+                errorTracker.totalErrors = mergedErrorCount;
+                const errorWord = mergedErrorCount === 1 ? 'error' : 'errors';
+
+                console.log(`🚨 Author Mode Validation: Template has ${mergedErrorCount} ${errorWord}`);
 
                 return {
                     success: false,
                     errorType: 'TEMPLATE_VALIDATION_FAILED',
                     errors: errorTracker,
                     redirectToTestDebug: true,
-                    message: `Template has ${errorTracker.totalErrors} errors. Please use Edit → Test & Debug to resolve them.`,
+                    message: `Template has ${mergedErrorCount} ${errorWord}. Please use Edit → Test & Debug to resolve ${mergedErrorCount === 1 ? 'it' : 'them'}.`,
                     includeErrors: errorTracker.includeErrors,
                     expressionErrors: errorTracker.expressionErrors
                 };

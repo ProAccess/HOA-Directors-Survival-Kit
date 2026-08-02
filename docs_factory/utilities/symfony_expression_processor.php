@@ -378,7 +378,7 @@ try {
     }
 
     echo json_encode($response);
-} catch (Exception $e) {
+} catch (\Throwable $e) {
     $errorResponse = [
         'success' => false,
         'error' => $e->getMessage(),

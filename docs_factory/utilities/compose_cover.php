@@ -27,6 +27,10 @@ $userId = $_SESSION['assn_ID'] ?? null;
 $authorIdInt = $authorId !== null ? (int) $authorId : null;
 $canWriteGlobal = $isAuthorMode && $authorIdInt !== null && $authorIdInt > 0 && $authorIdInt < 10;
 
+// Imagick/rsvg/ghostscript work below is slow; release the session lock so other
+// requests for this user are not serialized behind it.
+session_write_close();
+
 // Read JSON payload
 $payload = json_decode(file_get_contents('php://input'), true);
 if (!is_array($payload)) {

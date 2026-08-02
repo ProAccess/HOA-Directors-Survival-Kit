@@ -173,5 +173,12 @@
         "jurisdiction_key": "us/ca",
         "additions": [],
         "conflicts": []
+    },
+    "9985b9e01aaa4db2a934fd0e2d5178355d97bef2a16ad50efa1d77b99b7c5d02": {
+        "created_at": "2026-08-02T01:17:50+00:00",
+        "topic_key": "open_meeting/member_participation",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
     }
 }

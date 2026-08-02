@@ -894,7 +894,7 @@ Were we to defer a required increase of funding to reserves, *we would be borrow
 
 ### Reserve funding summary
 
-Notice the **annual reserve contribution** calculated in the reserve study report is divided by 12 and transferred to one of the last lines in the budget: **Monthly Reserve Transfer.** In this example, the budgeted reserve transfer equals *${commafy({commafy(stmt_reserve_transfer_annual_example)})} annually*, or about *${commafy(reserve_transfer_monthly_example)} per month* total, which is approximately *${commafy(reserve_transfer_monthly_per_home_example)} per home per month*.
+Notice the **annual reserve contribution** calculated in the reserve study report is divided by 12 and transferred to one of the last lines in the budget: **Monthly Reserve Transfer.** In this example, the budgeted reserve transfer equals *${commafy(stmt_reserve_transfer_annual_example)} annually*, or about *${commafy(reserve_transfer_monthly_example)} per month* total, which is approximately *${commafy(reserve_transfer_monthly_per_home_example)} per home per month*.
 
 \newpage
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  

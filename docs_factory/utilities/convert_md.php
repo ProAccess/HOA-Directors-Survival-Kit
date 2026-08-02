@@ -10,6 +10,10 @@ require_once __DIR__ . '/../src/LegalZoneProcessor.php';
 use HOAKit\LegalPackageResolver;
 use HOAKit\LegalZoneProcessor;
 
+// R/pandoc renders can run for minutes; holding the session lock would block every
+// other request for this user. $_SESSION stays readable after this call.
+session_write_close();
+
 // Lightweight logging helpers honoring config flags
 function log_debug_msg($msg)
 {

@@ -1,22 +1,23 @@
-Internal Dispute Resolution (IDR) for {assn_name} is governed by California Civil Code §§5900–5920. The statute requires that we provide a *fair, reasonable, and expeditious* procedure for resolving disputes between our association and a member, and that we make that procedure available to a member at no cost. In practice this process is commonly called "meet and confer."
+# Your Markdown text here...
 
-IDR applies to a dispute between our association and a member involving their rights, duties, or liabilities under the Davis-Stirling Act, under the Nonprofit Mutual Benefit Corporation Law, or under our governing documents (§5900).
+What you enter here as *Markdown* text will appear in the *Preview* pane on the right, formatted almost as it will appear when published. You will see a more precise representation of how your document will appear when you test your template using the *Test Publish* tab above.
 
-*Required elements (§§5905, 5910).* We must adopt an IDR procedure that, at minimum:
+The *beauty* of creating documents in this Markdown format is that **it is readable and editable by humans *and* AI agents** and software applications and can then be output in a variety of formats, such as Word documents, Web (html), PDF, or other formats. It is also customizable.
 
-- May be invoked by either our association or a member;
-- Provides that either party may request a meeting and requires the parties to meet and confer in good faith if the other party agrees to participate;
-- Provides that a member may not be charged a fee to participate;
-- Provides that a resolution reached is memorialized in writing and, if signed by both parties and consistent with the law and our governing documents, is enforceable.
+Learn about creating these Markdown files by clicking the ***Markdown Cheatsheet*** button above. And learn to control how images and captions display by clicking the ***Image Cheatsheet*** button.
 
-*Default procedure (§5915).* If we have not adopted our own fair, reasonable, and expeditious procedure, the statutory default in §5915 applies. Under the default:
+For authors who wish to create customizable templates like this to share on this site, select *Author Mode*, which adds advanced, customizing features like:
 
-- Either party may request the other to meet and confer to resolve the dispute; a request by a member must be in writing;
-- A request by our association must be delivered by individual delivery to the member (see §4040);
-- The member may refuse a request to meet and confer, but our association may not refuse a member's request;
-- The board must designate a director to meet and confer on our association's behalf;
-- A resolution reached and agreed to by the parties is binding and judicially enforceable only if the agreement is in writing and signed by the parties, and the person signing for our association is authorized to bind the board.
+- **variables** and **conditional text** which, when combined, enable remarkable customization for an organization from its profile.
+- **Template testing** using profiles for various types of HOAs to gauge how well your template customizes for them.
 
-*Annual disclosure (§5310).* Our annual policy statement must summarize the IDR procedure available to members under this article.
+## Editing Documents
 
-*Relationship to other proceedings.* IDR does not replace the disciplinary process under §5855 that we must follow before imposing a fine or other discipline for a rule violation, though the parties may use IDR to try to resolve the underlying dispute. IDR is also distinct from the pre-litigation Alternative Dispute Resolution (ADR) required by §§5925–5965 as a prerequisite to filing certain civil actions, and from the separate ADR summary that §5965 requires in our annual policy statement.
+Click *File* menu button above to open an existing document or create a new one.
+
+### A word about images
+
+Markdown allows you to insert images and captions. But don't expect to see them sized and positioned as you've specified when looking at the Previews. There, you should see only the bare images with no captions. But you will see your images and captions properly sized and positioned in the final, published form, including in 'Test Publish.' 
+
+Finally, I also created special, powerful *Lua Filters* that allow you to set the size, position and alignment of images and captions, including *floating* images allowing text to flow to the left or right around your images.
+                

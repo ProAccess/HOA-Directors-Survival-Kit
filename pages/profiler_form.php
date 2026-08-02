@@ -144,6 +144,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // Logging configuration
             debug: <?php echo json_encode($debug); ?>,
             verbose: <?php echo json_encode($verbose ?? false); ?>,
+            validationTiming: <?php echo json_encode($validation_timing_enabled ?? false); ?>,
+            validationForceFresh: <?php echo json_encode($validation_force_fresh_enabled ?? false); ?>,
+            validationDetailedIncludeChecks: <?php echo json_encode($validation_detailed_include_checks ?? false); ?>,
+            validationExpressionCap: <?php echo (int)($validation_expression_cap ?? 400); ?>,
             // Template evaluation configuration
             maxDocEvalTimeSecs: <?php echo $max_doc_eval_time_secs; ?>, // Maximum time for document expression evaluation
             governingSuggestions: <?php echo json_encode($governing_suggestions_config ?? []); ?>,
@@ -7353,7 +7357,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 if (window._fullTemplateData) {
                                     window._fullTemplateData[varName] = varValue;
                                 }
-                                console.log(`✅ Updated templateData with let() variable: ${varName} = ${varValue}`);
+                                Logger.debug(`✅ Updated templateData with let() variable: ${varName} = ${varValue}`);
                             } else {
                                 console.warn(`⚠️ let() variable ${varName} not found in window.fields after evaluation`);
                             }
@@ -7688,15 +7692,15 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         }
 
                         if (response.success && response.errorCount === 0) {
-                            // Ensure processedContent exists before trying to use it
-                            if (!response.processedContent) {
+                            // Empty string is valid output for let()/assignment-style expressions.
+                            if (!Object.prototype.hasOwnProperty.call(response, 'processedContent')) {
                                 console.warn(`⚠️ Symfony response missing processedContent:`, response);
                                 reject(new Error('Symfony response missing processedContent'));
                                 return;
                             }
 
                             resolve({
-                                result: response.processedContent.replace(/^\{|\}$/g, ''), // Remove wrapper braces
+                                result: response.processedContent,
                                 method: 'symfony',
                                 insertTraceBuffer: response.insertTraceBuffer || [],
                                 forceOverlayRefreshUsed: !!contextWithLegal.force_overlay_refresh,
@@ -8420,7 +8424,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 preview,
                                 reason: 'starts with # or .'
                             });
-                            console.log(`🏷️ SKIPPING: Found Pandoc attribute syntax at position ${startIndex}: ${text.substring(Math.max(0, startIndex - 10), startIndex + 20)}`);
+                            Logger.debug(`🏷️ SKIPPING: Found Pandoc attribute syntax at position ${startIndex}: ${text.substring(Math.max(0, startIndex - 10), startIndex + 20)}`);
                             // Skip to the closing brace
                             let skipTo = text.indexOf('}', startIndex);
                             i = skipTo >= 0 ? skipTo + 1 : i + 1;
@@ -9193,7 +9197,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             Logger.debug(`🔍 Sorted ${sortedNonLetExpressions.length} expressions for evaluation`);
 
             // 🚨 SAFETY LIMIT: For template testing with many errors, limit processing to prevent browser hang
-            const MAX_EXPRESSIONS_TO_PROCESS = 400; // Process first 400 errors only - each makes async HTTP call
+            const MAX_EXPRESSIONS_TO_PROCESS = Number(window.HOA_CONFIG?.validationExpressionCap || 400);
             const expressionsToProcess = sortedNonLetExpressions.slice(0, MAX_EXPRESSIONS_TO_PROCESS);
             Logger.debug(`🔍 Will process ${expressionsToProcess.length} expressions (limit: ${MAX_EXPRESSIONS_TO_PROCESS})`);
 
@@ -9521,7 +9525,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 });
 
                 if (conversionsMade > 0) {
-                    console.log(`   🔧 Converted ${conversionsMade} " + expr + " pattern(s) to {expr} format`);
+                    Logger.debug(`   🔧 Converted ${conversionsMade} " + expr + " pattern(s) to {expr} format`);
                     processedText = newText;
                 }
 
@@ -12175,7 +12179,19 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             post = post ?? ""; // Ensure post string exists
             let result = ""; // Initialize result
             try {
-                const num = Number(fields[fn].value) ?? 0; // Get number of items
+                let rawValue;
+                if (typeof fn === 'string' && fields && fields[fn] && typeof fields[fn] === 'object' && 'value' in fields[fn]) {
+                    // Legacy mode: field name passed in
+                    rawValue = fields[fn].value;
+                } else if (fn && typeof fn === 'object' && 'value' in fn) {
+                    // Modern mode: field wrapper object passed directly
+                    rawValue = fn.value;
+                } else {
+                    // Modern mode: direct numeric value passed in
+                    rawValue = fn;
+                }
+
+                const num = Number(rawValue);
                 if (!num) { // If no items or undefined
                     return ""; // Return empty string if no items
                 }
@@ -12189,7 +12205,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     result = result + post; // Add post string
                 }
             } catch (e) {
-                console.warn("Cannot determine if plural is needed for field \'" + fn + "\'.");
+                Logger.debug("Cannot determine if plural is needed for field '" + fn + "'.");
             }
             return result; // Return result                                   
         }

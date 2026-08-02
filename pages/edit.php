@@ -14393,6 +14393,13 @@ setTimeout(() => {
                         console.log('🧹 Clearing publish template cache after save');
                         invalidateTemplateCache();
                     }
+
+                    // Broadcast save event so publish validation state can invalidate stale entries.
+                    document.dispatchEvent(new CustomEvent('hoakit:file-saved', {
+                        detail: {
+                            pathFile: cleanPathFile || currentPathFile || ''
+                        }
+                    }));
                     
                     return true; // Indicate success
                 } else {
@@ -14552,6 +14559,13 @@ setTimeout(() => {
                         console.log('🧹 Clearing publish template cache after Save As');
                         invalidateTemplateCache();
                     }
+
+                    // Broadcast save event so publish validation state can invalidate stale entries.
+                    document.dispatchEvent(new CustomEvent('hoakit:file-saved', {
+                        detail: {
+                            pathFile: fullPathToSave || currentPathFile || ''
+                        }
+                    }));
 
                     return true; // Indicate success
 

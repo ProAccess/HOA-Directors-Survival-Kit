@@ -35,6 +35,10 @@ if (!isset($_SESSION['is_author_mode']) || !$_SESSION['is_author_mode']) {
     exit;
 }
 
+// Release the session lock before the subprocess; otherwise every other request
+// for this session (file_functions.php, etc.) blocks until this one finishes.
+session_write_close();
+
 $raw = file_get_contents('php://input');
 $input = json_decode($raw ?: '[]', true);
 if (!is_array($input)) {
@@ -61,7 +65,44 @@ if (!is_file($syncScript)) {
     exit;
 }
 
-$php = PHP_BINARY ?: 'php';
+/**
+ * PHP_BINARY is not the CLI binary under Apache/FastCGI; php-cgi blocks on stdin.
+ */
+function resolveCliPhpBinary(): ?string
+{
+    $candidates = [];
+
+    if (PHP_SAPI === 'cli' && defined('PHP_BINARY') && PHP_BINARY !== '') {
+        $candidates[] = PHP_BINARY;
+    }
+    if (defined('PHP_BINDIR') && PHP_BINDIR !== '') {
+        $candidates[] = PHP_BINDIR . '/php';
+    }
+    foreach (glob('/Applications/MAMP/bin/php/php*/bin/php') ?: [] as $mampPhp) {
+        $candidates[] = $mampPhp;
+    }
+    $candidates[] = '/usr/bin/php';
+
+    foreach ($candidates as $candidate) {
+        if (is_string($candidate) && $candidate !== '' && is_executable($candidate)) {
+            return $candidate;
+        }
+    }
+
+    return null;
+}
+
+$php = resolveCliPhpBinary();
+if ($php === null) {
+    echo json_encode([
+        'ok' => false,
+        'action' => $action,
+        'stale' => false,
+        'error' => 'No CLI PHP binary available for guide sync'
+    ]);
+    exit;
+}
+
 $command = escapeshellarg($php) . ' ' . escapeshellarg($syncScript);
 if ($action === 'status') {
     $command .= ' --dry-run';
@@ -69,7 +110,7 @@ if ($action === 'status') {
 
 $output = [];
 $exitCode = 0;
-exec($command . ' 2>&1', $output, $exitCode);
+exec($command . ' < /dev/null 2>&1', $output, $exitCode);
 $text = implode("\n", $output);
 
 $summary = [
