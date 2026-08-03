@@ -54,6 +54,15 @@ foreach ($entries as $topicKey => $content) {
     $sentinels[$topicKey] = $ledger->recordEntry($topicKey, 'us/ca', 'system_jurisdiction', $content);
 }
 
+// The same entry placed twice must yield two distinct records, otherwise the two
+// occurrences can never diverge.
+$duplicateSentinel = $ledger->recordEntry(
+    'reserve/study_requirement',
+    'us/ca',
+    'system_jurisdiction',
+    $entries['reserve/study_requirement']
+);
+
 $markdown = "# Directors Handbook\n\n"
     . "## Architectural Review\n\n"
     . "### Who Decides\n\n"
@@ -63,7 +72,9 @@ $markdown = "# Directors Handbook\n\n"
     . $sentinels['arc/decision_timeline'] . "\n\n"
     . "## Reserves\n\n"
     . str_repeat("Reserve planning is the least glamorous and most consequential work a board does. ", 40) . "\n\n"
-    . $sentinels['reserve/study_requirement'] . "\n";
+    . $sentinels['reserve/study_requirement'] . "\n\n"
+    . "Boards sometimes restate the reserve rule later in the same chapter.\n\n"
+    . $duplicateSentinel . "\n";
 
 $prescan = $ledger->buildPrescan($markdown, 'Selftest/Handbook.md', 'us/ca');
 
@@ -74,8 +85,19 @@ $substitution = $ledger->substitute($markdown);
 
 $failures = [];
 
-if ((int)$prescan['stats']['occurrence_count'] !== 3) {
-    $failures[] = 'Expected 3 occurrences, got ' . (int)$prescan['stats']['occurrence_count'];
+if ((int)$prescan['stats']['occurrence_count'] !== 4) {
+    $failures[] = 'Expected 4 occurrences, got ' . (int)$prescan['stats']['occurrence_count'];
+}
+if ($duplicateSentinel === $sentinels['reserve/study_requirement']) {
+    $failures[] = 'Duplicate placement reused the same sentinel; occurrences cannot diverge.';
+}
+if ((int)$prescan['stats']['duplicate_content_placements'] !== 1) {
+    $failures[] = 'Expected 1 duplicate content placement, got '
+        . (int)$prescan['stats']['duplicate_content_placements'];
+}
+$entryKeys = array_column((array)$prescan['occurrences'], 'entry_key');
+if (count($entryKeys) !== count(array_unique($entryKeys))) {
+    $failures[] = 'Entry keys are not unique per occurrence: ' . json_encode($entryKeys);
 }
 if ((int)$prescan['stats']['entries_missing_from_store'] !== 0) {
     $failures[] = 'Some entries were not found in the store.';
@@ -83,7 +105,7 @@ if ((int)$prescan['stats']['entries_missing_from_store'] !== 0) {
 if ($prescan['occurrences'][0]['heading_path'] !== ['Directors Handbook', 'Architectural Review', 'Who Decides']) {
     $failures[] = 'Heading path incorrect: ' . json_encode($prescan['occurrences'][0]['heading_path']);
 }
-if ((int)$substitution['substituted'] !== 3 || !empty($substitution['unresolved'])) {
+if ((int)$substitution['substituted'] !== 4 || !empty($substitution['unresolved'])) {
     $failures[] = 'Substitution did not restore all entries.';
 }
 if (str_contains($substitution['markdown'], '<!--ctx:')) {
@@ -97,6 +119,7 @@ echo "Composition self-test\n";
 echo str_repeat('=', 60) . "\n\n";
 echo "Occurrences        : " . (int)$prescan['stats']['occurrence_count'] . "\n";
 echo "Distinct topics    : " . (int)$prescan['stats']['distinct_topics'] . "\n";
+echo "Duplicate placements: " . (int)$prescan['stats']['duplicate_content_placements'] . "\n";
 echo "Windows built      : " . count($windows) . "\n";
 echo "Windows flagged    : " . (int)$screening['flagged_count'] . "\n";
 echo "Entries restored   : " . (int)$substitution['substituted'] . "\n";

@@ -476,6 +476,24 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             transform: scale(1.5);
         }
 
+        /* Spinner sits beside the first line, not above or inline with wrapped text. */
+        .verify-narrative {
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-end;
+            gap: 18px;
+        }
+
+        .verify-narrative>.verify-spinner {
+            flex: 0 0 auto;
+            margin-top: 7px;
+        }
+
+        /* scale() does not grow the layout box, so the gap above absorbs the overflow. */
+        .verify-narrative>.verify-spinner.fa-spinner.fa-spin {
+            transform: scale(2.25);
+        }
+
         .lp-source-card.verify-active {
             border: 2px solid #2e86de;
             box-shadow: 0 0 0 2px rgba(46, 134, 222, 0.2);
@@ -2489,6 +2507,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
 
+        // Mirrors HOAKit\AI\AbstractAiClient::looksTruncated() so the badge and the
+        // server-side acceptance block always agree.
+        function looksTruncatedText(text) {
+            const trimmed = String(text == null ? '' : text).replace(/\s+$/, '');
+            if (trimmed === '' || trimmed.endsWith('-->')) return false;
+            if (((trimmed.match(/\*/g) || []).length % 2) !== 0) return true;
+            return !['.', '!', '?', ')', ']', '"', '\u201d', '\u2019', ':', ';'].includes(trimmed.slice(-1));
+        }
+
         function fmtDate(s) {
             if (!s) return '<span class="text-muted">—</span>';
             const raw = String(s).trim();
@@ -3883,7 +3910,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }
             }
 
-            return '<div style="text-align:right;line-height:1.25">' + lines.join('<br>') + '</div>';
+            return '<div class="verify-narrative">' +
+                '<i class="fa fa-spinner fa-spin verify-spinner text-info"></i>' +
+                '<div style="text-align:right;line-height:1.25">' + lines.join('<br>') + '</div>' +
+                '</div>';
         }
 
         function _resolveRunningSourceLabel(jKey, sourceIndex) {
@@ -5099,6 +5129,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const changeBadge = changed ?
                         (isAcceptedDecision ? '<span class="badge badge-light border">Change accepted</span>' : '<span class="badge badge-warning">Change recommended</span>') :
                         '<span class="badge badge-secondary">Unchanged</span>';
+                    // Acceptance of truncated text is refused server-side; flag it here so the
+                    // reviewer sees why before trying.
+                    const truncatedBadge = looksTruncatedText(r.accepted_text || r.recommended_text || '') ?
+                        ' <span class="badge badge-danger" title="Text stops mid-sentence or leaves an emphasis marker unclosed. Regenerate before accepting.">Truncated</span>' : '';
                     const recordId = r.record_id || '';
                     const sourceLabel = sourceLabelForRecord(r);
                     const contextKey = String(r.context_key || '');
@@ -5111,7 +5145,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         '<td><input type="checkbox" class="check-row-cb" data-record-id="' + escapeHtml(recordId) + '" /></td>' +
                         '<td><div>' + topicLabel + '</div>' +
                         '<div class="text-muted" style="font-size:0.85em">' + escapeHtml(sourceLabel + contextLabel + stageLabel + sourceMeta) + '</div></td>' +
-                        '<td>' + changeBadge + '</td>' +
+                        '<td>' + changeBadge + truncatedBadge + '</td>' +
                         '<td>' + decisionDisplay + '</td>' +
                         '<td>' + escapeHtml(String(r.confidence ?? '')) + '</td>' +
                         '<td>' + fmtDate(r.checked_at || '') + '</td>' +

@@ -140,6 +140,14 @@ if ($ai_model_strategy !== 'latest_family' && $ai_model_strategy !== 'configured
     $ai_model_strategy = 'configured';
 }
 $ai_prompt_version = getenv('AI_PROMPT_VERSION') ?: "1.0";
+// Floor only. Actual budget and deadline are calibrated from measured behaviour by
+// HOAKit\AI\AiCallCalibrator, so a new model re-learns instead of inheriting stale caps.
+$ai_recommendation_max_tokens = (int)(getenv('AI_RECOMMENDATION_MAX_TOKENS') ?: 8000);
+if ($ai_recommendation_max_tokens < 2000) {
+    $ai_recommendation_max_tokens = 2000;
+} elseif ($ai_recommendation_max_tokens > 32000) {
+    $ai_recommendation_max_tokens = 32000;
+}
 $ai_soft_budget_alert_usd = (float)(getenv('AI_SOFT_BUDGET_ALERT_USD') ?: 10.0);
 $ai_default_schedule = "annual_jan_1";
 
@@ -376,13 +384,17 @@ function getConfiguredAiProviderConfig(?string $providerOverride = null): array
  * Optional model override lets callers switch between default and legal models
  * without hard-coding provider selection logic at the call site.
  */
-function makeConfiguredAiClient(?string $modelOverride = null): \HOAKit\AI\AiClientInterface
+function makeConfiguredAiClient(?string $modelOverride = null, ?int $timeoutOverride = null): \HOAKit\AI\AiClientInterface
 {
     global $ai_model, $ai_model_strategy;
 
     $provider = getConfiguredAiProvider();
     $model = trim((string)($modelOverride ?? $ai_model ?? ''));
     $providerConfig = getConfiguredAiProviderConfig($provider);
+
+    if ($timeoutOverride !== null && $timeoutOverride > 0) {
+        $providerConfig['timeout_secs'] = max((int)($providerConfig['timeout_secs'] ?? 30), $timeoutOverride);
+    }
 
     return \HOAKit\AI\AiClientFactory::makeFromConfig(
         $provider,

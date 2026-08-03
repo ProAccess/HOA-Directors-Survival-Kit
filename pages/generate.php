@@ -1566,6 +1566,57 @@
             console.log('⏭️ PRE-VALIDATION: Skipped (already validated in Test Publish pipeline).');
         }
 
+        // Substitution must run after the document settles (sentinels in final
+        // position) but before the pass loop exits, or entry content lands in the
+        // document with its {variables} never evaluated.
+        let compositionFinalizeDone = false;
+        let duplicateTopicCheckDone = false;
+        const finalizeCompositionEntries = async () => {
+            try {
+                const finalizeData = new FormData();
+                finalizeData.append('action', 'compositionFinalize');
+                finalizeData.append('markdown', String(textMarkup || ''));
+                finalizeData.append('assn_id', assnIdForGeneration);
+                finalizeData.append('generated_doc_folder', generatedFolderForRun);
+                finalizeData.append('generation_run_id', generationRunId);
+                finalizeData.append('template_id', [sel_pub_folder, sel_pub_filename].filter(Boolean).join('/'));
+                finalizeData.append('jurisdiction_key', String(window?.fields?.state_abbr?.value ? ('us/' + String(window.fields.state_abbr.value).toLowerCase()) : ''));
+
+                const finalizeResp = await fetch('<?php echo $url_symfony_processor; ?>', {
+                    method: 'POST',
+                    body: finalizeData
+                });
+                const finalizeResult = await finalizeResp.json();
+
+                if (!finalizeResult?.success || typeof finalizeResult.markdown !== 'string') {
+                    throw new Error(finalizeResult?.error || 'compositionFinalize returned no markdown');
+                }
+
+                textMarkup = finalizeResult.markdown;
+                textDisplay = textMarkup;
+                window._compositionResult = {
+                    substituted: finalizeResult.substituted,
+                    unresolved: finalizeResult.unresolved || [],
+                    window_count: finalizeResult.window_count,
+                    flagged_count: finalizeResult.flagged_count,
+                    report_path: finalizeResult.report_path
+                };
+                console.log(`🧩 Composition: ${finalizeResult.substituted} entries placed, ${finalizeResult.flagged_count}/${finalizeResult.window_count} windows flagged`);
+
+                if ((finalizeResult.unresolved || []).length > 0) {
+                    console.warn('⚠️ Composition: unresolved sentinels', finalizeResult.unresolved);
+                    genErrors.push(`Composition could not restore ${finalizeResult.unresolved.length} Context Entry placeholder(s).`);
+                    genErrNum++;
+                }
+                return true;
+            } catch (compositionError) {
+                console.error('❌ Composition finalize failed:', compositionError);
+                genErrors.push(`Composition finalize failed: ${compositionError.message}`);
+                genErrNum++;
+                return false;
+            }
+        };
+
         // --- Multi-pass processing for includes and expressions ---
         // Continue processing until no more includes or expressions are found
         let processedContent = currentTextContent;
@@ -1714,6 +1765,38 @@
                     insert_topics_detected_pre_resolution: preInsertTopics,
                 });
 
+                // Same topic inserted twice reads as redundancy no rewriting can fix;
+                // it is nearly always a template authoring slip. Checked once, on the
+                // first fully-expanded snapshot.
+                if (!duplicateTopicCheckDone && preInsertMatches.length > 0) {
+                    duplicateTopicCheckDone = true;
+                    const topicCounts = {};
+                    const allTopicsRegex = /\{\s*contextTopic\s*\(\s*"([^"]+)"/gi;
+                    let topicCountMatch;
+                    while ((topicCountMatch = allTopicsRegex.exec(preResolveContent)) !== null) {
+                        const key = topicCountMatch[1];
+                        topicCounts[key] = (topicCounts[key] || 0) + 1;
+                    }
+
+                    const duplicatedTopics = Object.keys(topicCounts)
+                        .filter(key => topicCounts[key] > 1)
+                        .map(key => ({
+                            topic_key: key,
+                            count: topicCounts[key]
+                        }));
+
+                    window._duplicateContextTopics = duplicatedTopics;
+
+                    if (duplicatedTopics.length > 0) {
+                        const detail = duplicatedTopics.map(d => `${d.topic_key} (x${d.count})`).join(', ');
+                        console.warn(`⚠️ Template inserts the same Context Entry topic more than once: ${detail}`);
+                        if (!isAuthorModeTestPublish && docWindow_param && !docWindow_param.closed) {
+                            docWindow_param.document.getElementById('genStatus').innerHTML +=
+                                `<br><span style="color:#8a6d3b; font-size:0.9em;">Duplicate Context Entry topic(s): ${detail}</span>`;
+                        }
+                    }
+                }
+
                 // Update status for both normal mode and template author mode
                 if (!isAuthorModeTestPublish && docWindow_param && !docWindow_param.closed) {
                     const phaseMsg = governingOverlayActive ?
@@ -1784,6 +1867,15 @@
 
             // Check if we should continue to next pass
             if (!contentChanged) {
+                if (window._createDocGenerationContext?.composition_prescan_enabled && !compositionFinalizeDone) {
+                    compositionFinalizeDone = true;
+                    if (await finalizeCompositionEntries()) {
+                        processedContent = textMarkup;
+                        console.log(`🧩 Composition: entries substituted; running one more pass to resolve their expressions`);
+                        passNumber++;
+                        continue;
+                    }
+                }
                 console.log(`✅ Processing complete after ${passNumber} passes - no more changes found`);
                 break;
             } else if (passNumber === maxPasses) {
@@ -1796,51 +1888,30 @@
 
         // Sentinels must never survive into a finished document.
         if (window._createDocGenerationContext?.composition_prescan_enabled) {
-            try {
-                const finalizeData = new FormData();
-                finalizeData.append('action', 'compositionFinalize');
-                finalizeData.append('markdown', String(textMarkup || ''));
-                finalizeData.append('assn_id', assnIdForGeneration);
-                finalizeData.append('generated_doc_folder', generatedFolderForRun);
-                finalizeData.append('generation_run_id', generationRunId);
-                finalizeData.append('template_id', [sel_pub_folder, sel_pub_filename].filter(Boolean).join('/'));
-                finalizeData.append('jurisdiction_key', String(window?.fields?.state_abbr?.value ? ('us/' + String(window.fields.state_abbr.value).toLowerCase()) : ''));
-
-                const finalizeResp = await fetch('<?php echo $url_symfony_processor; ?>', {
-                    method: 'POST',
-                    body: finalizeData
-                });
-                const finalizeResult = await finalizeResp.json();
-
-                if (finalizeResult?.success && typeof finalizeResult.markdown === 'string') {
-                    textMarkup = finalizeResult.markdown;
-                    textDisplay = textMarkup;
-                    window._compositionResult = {
-                        substituted: finalizeResult.substituted,
-                        unresolved: finalizeResult.unresolved || [],
-                        window_count: finalizeResult.window_count,
-                        flagged_count: finalizeResult.flagged_count,
-                        report_path: finalizeResult.report_path
-                    };
-                    console.log(`🧩 Composition: ${finalizeResult.substituted} entries placed, ${finalizeResult.flagged_count}/${finalizeResult.window_count} windows flagged`);
-                    if ((finalizeResult.unresolved || []).length > 0) {
-                        console.warn('⚠️ Composition: unresolved sentinels', finalizeResult.unresolved);
-                        genErrors.push(`Composition could not restore ${finalizeResult.unresolved.length} Context Entry placeholder(s).`);
-                        genErrNum++;
-                    }
-                } else {
-                    throw new Error(finalizeResult?.error || 'compositionFinalize returned no markdown');
-                }
-            } catch (compositionError) {
-                console.error('❌ Composition finalize failed:', compositionError);
-                genErrors.push(`Composition finalize failed: ${compositionError.message}`);
-                genErrNum++;
+            // Fallback for loop exits that bypass the settle point (max passes reached).
+            if (!compositionFinalizeDone) {
+                compositionFinalizeDone = true;
+                await finalizeCompositionEntries();
             }
 
             const leftoverSentinels = (String(textMarkup || '').match(/<!--ctx:[^>]*-->/g) || []).length;
             if (leftoverSentinels > 0) {
                 console.error(`❌ Composition: ${leftoverSentinels} sentinel(s) remain in the document`);
                 genErrors.push(`${leftoverSentinels} Context Entry placeholder(s) remain unresolved in the generated document.`);
+                genErrNum++;
+            }
+
+            // Only flag tokens that name a real profile field, so literal braces
+            // (R chunk markers, image options) are not mistaken for variables.
+            const leftoverTokens = (String(textMarkup || '').match(/\{([a-zA-Z_][a-zA-Z0-9_]*)\}/g) || [])
+                .filter(token => {
+                    const name = token.slice(1, -1);
+                    return !!(window.fields && Object.prototype.hasOwnProperty.call(window.fields, name));
+                });
+            if (leftoverTokens.length > 0) {
+                const uniqueTokens = [...new Set(leftoverTokens)];
+                console.error(`❌ Composition: ${leftoverTokens.length} unresolved template token(s) remain after substitution`, uniqueTokens);
+                genErrors.push(`${leftoverTokens.length} unresolved template variable(s) remain in the generated document: ${uniqueTokens.slice(0, 5).join(', ')}`);
                 genErrNum++;
             }
         }
@@ -2203,7 +2274,6 @@
 
                     docWindow_param.focus();
                 }
-
                 // Save the test file if needed
                 if (typeof saveTemplateTestFile === 'function') {
                     const assn_ID = fields.assn_ID.value;

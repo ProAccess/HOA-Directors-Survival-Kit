@@ -18,9 +18,6 @@ class GovdocModifiedService
     const METADATA_FILE = 'extraction_metadata.json';
     const CALIBRATION_FILE = 'extraction_calibration.json';
 
-    private const CALIBRATION_SAMPLE_LIMIT = 60;
-    private const CALIBRATION_MIN_SAMPLES = 5;
-
     private string $assnId;
     private string $assnRoot;
     private string $modifiedDir;
@@ -883,36 +880,13 @@ class GovdocModifiedService
     /** Providers report truncation explicitly; inferring it from malformed JSON is unreliable. */
     private function aiResponseWasTruncated(?array $response): bool
     {
-        if (!is_array($response)) {
-            return false;
-        }
-
-        $stop = strtolower(trim((string)($response['stop_reason'] ?? '')));
-        if ($stop === 'max_tokens' || $stop === 'length') {
-            return true;
-        }
-
-        $finish = strtolower(trim((string)($response['choices'][0]['finish_reason'] ?? '')));
-
-        return $finish === 'length';
+        return \HOAKit\AI\AiCallCalibrator::wasTruncated($response);
     }
 
     /** Output budget from measured tokens-per-base-char, falling back to an estimate before evidence exists. */
     private function extractionMaxTokens(string $baseContent, float $multiplier = 1.0): int
     {
-        $baseLength = max(1, mb_strlen($baseContent));
-
-        $observedRatio = $this->calibrationPercentile('tokens_per_base_char', 0.90);
-        $budget = $observedRatio !== null
-            ? (int)ceil($baseLength * $observedRatio * 1.35)
-            // Output carries the rewritten entry plus a conflicts array plus JSON escaping, and
-            // dense statutory text runs well under 2 chars/token, so it exceeds the base length.
-            : (int)ceil($baseLength * 1.5);
-
-        $budget = (int)ceil($budget * max(1.0, $multiplier));
-
-        // A cap is free unless consumed, so err high: truncation destroys content, headroom does not.
-        return max(2000, min(16000, $budget));
+        return $this->calibrator()->maxTokens(mb_strlen($baseContent), $multiplier, 2000, 16000);
     }
 
     /** Deadline tracks observed latency and widens per attempt, so drifting provider speed self-corrects. */
@@ -920,14 +894,7 @@ class GovdocModifiedService
     {
         $configuredFloor = (int)(getenv('AI_EXTRACTION_TIMEOUT_SECS') ?: 60);
 
-        $observedMs = $this->calibrationPercentile('duration_ms', 0.95);
-        $anchor = $observedMs !== null
-            ? (int)ceil(($observedMs / 1000) * 1.5)
-            : $configuredFloor;
-
-        $scaled = (int)ceil(max($configuredFloor, $anchor) * (1.0 + (0.5 * max(0, $attempt - 1))));
-
-        return max(30, min(300, $scaled));
+        return $this->calibrator()->timeoutSecs($attempt, $configuredFloor, 300);
     }
 
     private function makeRetryClient($fallbackClient, int $attempt)
@@ -941,12 +908,7 @@ class GovdocModifiedService
 
     private function aiResponseOutputTokens(?array $response): int
     {
-        if (!is_array($response)) {
-            return 0;
-        }
-        $usage = is_array($response['usage'] ?? null) ? $response['usage'] : [];
-
-        return (int)($usage['output_tokens'] ?? $usage['completion_tokens'] ?? 0);
+        return \HOAKit\AI\AiCallCalibrator::outputTokens($response);
     }
 
     /** Verbosity and latency are properties of the provider/model pair, not of any association. */
@@ -979,127 +941,25 @@ class GovdocModifiedService
         return dirname(__DIR__) . '/gendocs/legal_packages/cache/' . self::CALIBRATION_FILE;
     }
 
+    /** Legacy bucket key (provider|model, no flow suffix) preserves samples collected before the shared calibrator. */
+    private function calibrator(): \HOAKit\AI\AiCallCalibrator
+    {
+        return new \HOAKit\AI\AiCallCalibrator(
+            'extraction',
+            $this->extractionModelSignature(),
+            $this->calibrationPath()
+        );
+    }
+
     private function recordAttempt(string $topicKey, int $attempt, string $baseContent, array $result, float $startedAt): void
     {
-        $response = is_array($result['response'] ?? null) ? $result['response'] : null;
-        $outputTokens = $this->aiResponseOutputTokens($response);
-        $baseLength = max(1, mb_strlen($baseContent));
-        $truncated = $this->aiResponseWasTruncated($response);
-
-        $this->recordExtractionSample([
-            'topic' => $topicKey,
-            'attempt' => $attempt,
-            // Only clean completions calibrate; a truncated run reports the cap, not the need.
-            'ok' => (!empty($result['ok']) && $response !== null && !$truncated),
-            'truncated' => $truncated,
-            'base_len' => mb_strlen($baseContent),
-            'output_tokens' => $outputTokens,
-            'tokens_per_base_char' => $outputTokens > 0 ? round($outputTokens / $baseLength, 5) : 0,
-            'duration_ms' => (int)round((microtime(true) - $startedAt) * 1000),
-        ]);
-    }
-
-    private function recordExtractionSample(array $sample): void
-    {
-        $path = $this->calibrationPath();
-        $dir = dirname($path);
-        if (!is_dir($dir) && !@mkdir($dir, 0777, true)) {
-            return;
-        }
-
-        // Shared file: serialize writers on a dedicated lock so concurrent runs cannot lose samples.
-        $lock = @fopen($path . '.lock', 'c');
-        if ($lock === false) {
-            return;
-        }
-
-        try {
-            if (!flock($lock, LOCK_EX)) {
-                return;
-            }
-
-            $decoded = is_file($path)
-                ? json_decode((string)@file_get_contents($path), true)
-                : null;
-            $buckets = is_array($decoded['models'] ?? null) ? $decoded['models'] : [];
-
-            $key = $this->extractionModelSignature();
-            $samples = is_array($buckets[$key]['samples'] ?? null) ? $buckets[$key]['samples'] : [];
-
-            $sample['at'] = date('c');
-            $samples[] = $sample;
-            if (count($samples) > self::CALIBRATION_SAMPLE_LIMIT) {
-                $samples = array_slice($samples, -self::CALIBRATION_SAMPLE_LIMIT);
-            }
-            $buckets[$key] = ['samples' => $samples];
-
-            $payload = json_encode(['models' => $buckets], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
-            if (!is_string($payload)) {
-                return;
-            }
-
-            // Publish by rename so a reader always sees a complete file, never a torn one.
-            $tmp = $path . '.tmp.' . getmypid();
-            if (@file_put_contents($tmp, $payload) !== false) {
-                @rename($tmp, $path);
-            } else {
-                @unlink($tmp);
-            }
-        } finally {
-            flock($lock, LOCK_UN);
-            fclose($lock);
-        }
-    }
-
-    /** Percentile over successful runs; null until there is enough evidence to trust. */
-    private function calibrationPercentile(string $field, float $percentile): ?float
-    {
-        $path = $this->calibrationPath();
-        if (!is_file($path)) {
-            return null;
-        }
-
-        $decoded = json_decode((string)@file_get_contents($path), true);
-        $key = $this->extractionModelSignature();
-        $samples = is_array($decoded['models'][$key]['samples'] ?? null)
-            ? $decoded['models'][$key]['samples']
-            : [];
-
-        $values = [];
-        foreach ($samples as $sample) {
-            if (empty($sample['ok'])) {
-                continue;
-            }
-            $value = (float)($sample[$field] ?? 0);
-            if ($value > 0) {
-                $values[] = $value;
-            }
-        }
-
-        if (count($values) < self::CALIBRATION_MIN_SAMPLES) {
-            return null;
-        }
-
-        return $this->robustPercentile($values, $percentile);
-    }
-
-    /**
-     * Percentile after trimming the extreme top of the sample set: a single aberrant run
-     * cannot set policy, but a sustained shift still moves the result.
-     */
-    private function robustPercentile(array $values, float $percentile): float
-    {
-        sort($values);
-        $count = count($values);
-
-        $trim = (int)ceil($count * 0.05);
-        if ($trim > 0 && ($count - $trim) >= 3) {
-            $values = array_slice($values, 0, $count - $trim);
-        }
-
-        $index = (int)ceil($percentile * count($values)) - 1;
-
-        return (float)$values[max(0, min(count($values) - 1, $index))];
+        $this->calibrator()->record(
+            mb_strlen($baseContent),
+            $result,
+            $startedAt,
+            $attempt,
+            ['topic' => $topicKey]
+        );
     }
 
     /**

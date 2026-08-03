@@ -1430,8 +1430,6 @@ Some records have minimum retention periods set by statute or governing document
 - **Per statute or governing documents** — Election materials (ballots, envelopes, receipt logs, tabulation worksheets) for the period required for election challenges.
 - **Through warranty plus a margin** — Capital project records (specifications, contracts, change orders, inspection reports, lien releases).
 
-{contextTopic("disclosure/annual_disclosure")}
-
 Adopt a written records-retention policy and review it every few years. The Secretary{ifThen(!hasText(mg_type, "self"), " and our " + mg_reference, "")} are jointly responsible for ensuring records are filed in the correct categories and retained for the required period.
 
 ## Where records live
@@ -1476,7 +1474,7 @@ At every Board transition, the outgoing Board ensures that records are passed fo
 ___
 \newpage
 
-# Dispute resolution — IDR and ADR{#dispute_resolution}
+# Dispute resolution{#dispute_resolution}
 
 Disputes are inevitable in any community of {num_homes} {dwelling_type}s. Most dissolve quickly with patient, fair handling. The remainder — if not addressed through a sound process — can consume Board time, drain Association funds, and damage neighbor relationships for years. A documented dispute-resolution path protects everyone.
 

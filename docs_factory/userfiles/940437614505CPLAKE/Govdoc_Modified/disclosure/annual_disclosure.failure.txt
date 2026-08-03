@@ -1,8 +1,8 @@
 topic: disclosure/annual_disclosure
-when: 2026-08-03T01:37:50+00:00
+when: 2026-08-03T03:05:10+00:00
 parse_error: Incomplete AI extraction (entry ends mid-sentence: "A summary of any requirements for association")
 stop_reason: end_turn
-output_tokens: 961
+output_tokens: 960
 requested_max_tokens: 2000
 raw_length: 2756
 

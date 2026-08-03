@@ -5708,7 +5708,7 @@ function buildGoverningDocSuggestionsWithAI(string $text, string $sourceFile): a
             return [];
         }
 
-        $raw = trim((string)($result['response']['content'][0]['text'] ?? ''));
+        $raw = \HOAKit\AI\AbstractAiClient::extractTextFromResponse($result['response'] ?? null);
         if ($raw === '') {
             return [];
         }

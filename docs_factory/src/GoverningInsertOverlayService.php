@@ -345,7 +345,7 @@ class GoverningInsertOverlayService
                 return ['additions' => [], 'conflicts' => [], 'ai_status' => 'ai_request_not_ok', 'ai_response_chars' => 0, 'ai_response_preview' => (string)($result['error'] ?? '')];
             }
 
-            $raw = trim((string)($result['response']['content'][0]['text'] ?? ''));
+            $raw = \HOAKit\AI\AbstractAiClient::extractTextFromResponse($result['response'] ?? null);
             if ($raw === '') {
                 return ['additions' => [], 'conflicts' => [], 'ai_status' => 'ai_empty_text', 'ai_response_chars' => 0, 'ai_response_preview' => ''];
             }

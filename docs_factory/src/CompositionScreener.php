@@ -95,8 +95,8 @@ class CompositionScreener
         foreach ($windows as $window) {
             $profiles = [];
             foreach ($window['occurrences'] as $occurrence) {
-                $hash = (string)$occurrence['content_hash'];
-                $content = (string)($store[$hash]['content'] ?? '');
+                $entryKey = (string)($occurrence['entry_key'] ?? $occurrence['content_hash']);
+                $content = (string)($store[$entryKey]['content'] ?? '');
                 $profiles[] = [
                     'occurrence_index' => (int)$occurrence['occurrence_index'],
                     'topic_key' => (string)$occurrence['topic_key'],

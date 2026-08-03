@@ -62,6 +62,42 @@ abstract class AbstractAiClient implements AiClientInterface
         ];
     }
 
+    /** Models may emit non-text blocks (e.g. thinking) before the text block. */
+    public static function extractTextFromResponse(?array $response): string
+    {
+        $blocks = is_array($response['content'] ?? null) ? $response['content'] : [];
+        $parts = [];
+        foreach ($blocks as $block) {
+            if (!is_array($block)) {
+                continue;
+            }
+            $text = trim((string)($block['text'] ?? ''));
+            if ($text !== '') {
+                $parts[] = $text;
+            }
+        }
+
+        return trim(implode("\n", $parts));
+    }
+
+    /**
+     * Flags entry text that stops mid-sentence, which happens when generation hits
+     * a length limit. Such text must be regenerated even if nothing else changed.
+     */
+    public static function looksTruncated(string $text): bool
+    {
+        $trimmed = rtrim($text);
+        if ($trimmed === '' || str_ends_with($trimmed, '-->')) {
+            return false;
+        }
+        if (substr_count($trimmed, '*') % 2 !== 0) {
+            return true;
+        }
+
+        $last = mb_substr($trimmed, -1);
+        return !in_array($last, ['.', '!', '?', ')', ']', '"', '”', '’', ':', ';'], true);
+    }
+
     public function generateRecommendation(string $previousText, array $sourcesConsulted = [], string $topicType = 'content', int $maxTokens = 800, array $recommendationContext = []): array
     {
         if (!$this->isConfigured()) {
@@ -164,12 +200,31 @@ abstract class AbstractAiClient implements AiClientInterface
         }
         $userPrompt .= "\n\nProvide only the revised " . $topicType . " text for direct insertion into a document. Do not include headings such as Analysis/Revised, and do not include explanatory notes. If the current text already matches the authority(s), return the unchanged text body only. Otherwise, rewrite the affected language to align with the authority(s).";
 
-        $result = $this->createMessage(
-            [['role' => 'user', 'content' => $userPrompt]],
-            $systemPrompt,
-            $maxTokens,
-            null
-        );
+        $sourceTruncated = self::looksTruncated($previousText);
+        if ($sourceTruncated) {
+            $userPrompt .= "\n\nIMPORTANT: the current text above is INCOMPLETE — it stops mid-sentence because an earlier generation was cut off."
+                . " You must return a complete version. Finish the unfinished sentence and any unfinished list, close every emphasis marker, and end with proper terminal punctuation."
+                . " Returning the text unchanged is not acceptable in this case. Do not invent statutory content: if you cannot verify the missing material from the authorities provided, end the affected passage at a complete, accurate sentence instead of guessing.";
+        }
+
+        $messages = [['role' => 'user', 'content' => $userPrompt]];
+        $calibrator = AiCallCalibrator::forFlow('recommendation', (string)$this->model);
+        $baseChars = mb_strlen($previousText);
+        $budget = $calibrator->maxTokens($baseChars, 1.0, max(2000, $maxTokens));
+
+        $startedAt = microtime(true);
+        $result = $this->createMessage($messages, $systemPrompt, $budget, null);
+        $calibrator->record($baseChars, $result, $startedAt, 1);
+        $rawResponseText = !empty($result['ok']) ? self::extractTextFromResponse($result['response'] ?? null) : '';
+
+        // A reasoning model can spend the entire budget thinking and emit no text block.
+        if ($rawResponseText === '' && AiCallCalibrator::wasTruncated($result['response'] ?? null)) {
+            $budget = $calibrator->maxTokens($baseChars, 2.5, max(2000, $budget));
+            $retryStartedAt = microtime(true);
+            $result = $this->createMessage($messages, $systemPrompt, $budget, null);
+            $calibrator->record($baseChars, $result, $retryStartedAt, 2);
+            $rawResponseText = !empty($result['ok']) ? self::extractTextFromResponse($result['response'] ?? null) : '';
+        }
 
         if (!$result['ok']) {
             return [
@@ -181,24 +236,34 @@ abstract class AbstractAiClient implements AiClientInterface
         }
 
         $response = $result['response'];
-        if (!is_array($response) || !isset($response['content'][0]['text'])) {
+        if ($rawResponseText === '') {
+            $blockTypes = [];
+            foreach ((array)($response['content'] ?? []) as $block) {
+                if (is_array($block) && !empty($block['type'])) {
+                    $blockTypes[] = (string)$block['type'];
+                }
+            }
             return [
                 'ok' => false,
-                'error' => 'Invalid response structure from ' . $this->getProviderDisplayName() . '.',
+                'error' => 'Invalid response structure from ' . $this->getProviderDisplayName() . '.'
+                    . ' (stop_reason=' . (string)($response['stop_reason'] ?? 'n/a')
+                    . ', content_types=' . (empty($blockTypes) ? 'none' : implode(', ', array_unique($blockTypes))) . ')',
                 'suggested_text' => $previousText,
                 'confidence' => 0.0,
             ];
         }
 
-        $rawResponseText = trim((string)$response['content'][0]['text']);
         $suggestedText = $this->extractRevisedText($rawResponseText, $previousText);
-        $confidence = 0.75;
+        $stillTruncated = self::looksTruncated($suggestedText);
+        $confidence = $stillTruncated ? 0.3 : 0.75;
 
         return [
             'ok' => true,
             'error' => '',
             'suggested_text' => $suggestedText,
             'confidence' => $confidence,
+            'source_text_truncated' => $sourceTruncated,
+            'still_truncated' => $stillTruncated,
             'provider' => $this->getProviderName(),
             'model' => $this->model,
             'request_id' => $result['request_id'] ?? '',

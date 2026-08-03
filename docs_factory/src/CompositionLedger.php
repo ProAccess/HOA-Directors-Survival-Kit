@@ -15,7 +15,7 @@ namespace HOAKit;
  */
 class CompositionLedger
 {
-    public const SENTINEL_PATTERN = '/<!--ctx:([^:>]+):([0-9a-f]+)-->/';
+    public const SENTINEL_PATTERN = '/<!--ctx:([^:>]+):([0-9a-f]+(?:-\d+)?)-->/';
 
     private string $assnId;
     private string $docFolder;
@@ -33,9 +33,9 @@ class CompositionLedger
         return $this->assnId !== '' && $this->docFolder !== '';
     }
 
-    public static function sentinelFor(string $topicKey, string $contentHash): string
+    public static function sentinelFor(string $topicKey, string $entryKey): string
     {
-        return '<!--ctx:' . $topicKey . ':' . $contentHash . '-->';
+        return '<!--ctx:' . $topicKey . ':' . $entryKey . '-->';
     }
 
     public static function hashContent(string $content): string
@@ -45,24 +45,36 @@ class CompositionLedger
 
     /**
      * Records one resolved entry and returns the sentinel to emit in its place.
+     *
+     * Each call gets its own store key even when two insertions resolve to
+     * identical text, so the occurrences can later diverge independently.
      */
     public function recordEntry(string $topicKey, string $jurisdictionKey, string $tier, string $content): string
     {
         $contentHash = self::hashContent($content);
+        $entryKey = $contentHash . '-1';
 
-        $this->mutateStore(function (array $store) use ($topicKey, $jurisdictionKey, $tier, $content, $contentHash): array {
-            $store[$contentHash] = [
+        $this->mutateStore(function (array $store) use ($topicKey, $jurisdictionKey, $tier, $content, $contentHash, &$entryKey): array {
+            $seq = 1;
+            while (isset($store[$contentHash . '-' . $seq])) {
+                $seq++;
+            }
+            $entryKey = $contentHash . '-' . $seq;
+
+            $store[$entryKey] = [
                 'topic_key' => $topicKey,
                 'jurisdiction_key' => $jurisdictionKey,
                 'resolved_tier' => $tier,
                 'content' => $content,
+                'content_hash' => $contentHash,
+                'occurrence_seq' => $seq,
                 'content_char_length' => strlen($content),
                 'recorded_at' => date('c'),
             ];
             return $store;
         });
 
-        return self::sentinelFor($topicKey, $contentHash);
+        return self::sentinelFor($topicKey, $entryKey);
     }
 
     /**
@@ -83,14 +95,15 @@ class CompositionLedger
             foreach ($matches as $index => $match) {
                 $offset = (int)$match[0][1];
                 $topicKey = (string)$match[1][0];
-                $contentHash = (string)$match[2][0];
-                $entry = $store[$contentHash] ?? null;
+                $entryKey = (string)$match[2][0];
+                $entry = $store[$entryKey] ?? null;
 
                 $occurrences[] = [
                     'occurrence_index' => $index + 1,
                     'sentinel' => (string)$match[0][0],
                     'topic_key' => $topicKey,
-                    'content_hash' => $contentHash,
+                    'entry_key' => $entryKey,
+                    'content_hash' => (string)($entry['content_hash'] ?? $entryKey),
                     'resolved_tier' => (string)($entry['resolved_tier'] ?? 'unknown'),
                     'jurisdiction_key' => (string)($entry['jurisdiction_key'] ?? $jurisdictionKey),
                     'content_char_length' => (int)($entry['content_char_length'] ?? 0),
@@ -140,13 +153,13 @@ class CompositionLedger
             self::SENTINEL_PATTERN,
             function (array $m) use ($store, &$substituted, &$unresolved): string {
                 $topicKey = (string)$m[1];
-                $contentHash = (string)$m[2];
-                if (!isset($store[$contentHash]['content'])) {
-                    $unresolved[] = ['topic_key' => $topicKey, 'content_hash' => $contentHash];
+                $entryKey = (string)$m[2];
+                if (!isset($store[$entryKey]['content'])) {
+                    $unresolved[] = ['topic_key' => $topicKey, 'entry_key' => $entryKey];
                     return '';
                 }
                 $substituted++;
-                return (string)$store[$contentHash]['content'];
+                return (string)$store[$entryKey]['content'];
             },
             $markdown
         );
@@ -307,14 +320,28 @@ class CompositionLedger
     {
         $tierCounts = [];
         $topics = [];
+        $contentHashCounts = [];
         $missing = 0;
 
         foreach ($occurrences as $occurrence) {
             $tier = (string)$occurrence['resolved_tier'];
             $tierCounts[$tier] = ($tierCounts[$tier] ?? 0) + 1;
             $topics[(string)$occurrence['topic_key']] = true;
+            $contentKey = (string)($occurrence['content_hash'] ?? '');
+            if ($contentKey !== '') {
+                $contentHashCounts[$contentKey] = ($contentHashCounts[$contentKey] ?? 0) + 1;
+            }
             if (empty($occurrence['found_in_store'])) {
                 $missing++;
+            }
+        }
+
+        // Occurrences whose text is byte-identical to another occurrence: these need
+        // suppression or a cross-reference, not rewriting.
+        $duplicatePlacements = 0;
+        foreach ($contentHashCounts as $count) {
+            if ($count > 1) {
+                $duplicatePlacements += $count - 1;
             }
         }
 
@@ -323,6 +350,7 @@ class CompositionLedger
             'occurrence_count' => count($occurrences),
             'distinct_topics' => $distinct,
             'repeated_topics' => max(0, count($occurrences) - $distinct),
+            'duplicate_content_placements' => $duplicatePlacements,
             'tier_counts' => $tierCounts,
             'entries_missing_from_store' => $missing,
         ];

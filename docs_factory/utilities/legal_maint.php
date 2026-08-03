@@ -2854,6 +2854,11 @@ function stripAuthorityUpdateGuidanceNotesFromEntry(string $content): string
 
 function buildDeterministicRecommendation(string $previousText, array $item, array $sourcesConsulted, array $rules): array
 {
+    // Deterministic logic cannot complete a cut-off entry, so it must not report a
+    // clean "no change needed" that hides one.
+    $truncationWarning = \HOAKit\AI\AbstractAiClient::looksTruncated($previousText)
+        ? ' WARNING: the current text appears truncated and requires AI regeneration before acceptance.'
+        : '';
     $text = stripAuthorityUpdateGuidanceNotesFromEntry($previousText);
     $trimmed = trim($text);
     $citations = [];
@@ -2887,7 +2892,7 @@ function buildDeterministicRecommendation(string $previousText, array $item, arr
             'changed' => false,
             'confidence' => 0.35,
             'risk' => 'low_risk',
-            'notes' => 'No deterministic change generated because source citation or content was unavailable.',
+            'notes' => 'No deterministic change generated because source citation or content was unavailable.' . $truncationWarning,
         ];
     }
 
@@ -2901,7 +2906,7 @@ function buildDeterministicRecommendation(string $previousText, array $item, arr
             'changed' => false,
             'confidence' => 0.45,
             'risk' => 'low_risk',
-            'notes' => 'No deterministic change generated because the current text already appears to reference the consulted source citations.',
+            'notes' => 'No deterministic change generated because the current text already appears to reference the consulted source citations.' . $truncationWarning,
         ];
     }
 
@@ -2910,7 +2915,7 @@ function buildDeterministicRecommendation(string $previousText, array $item, arr
         'changed' => false,
         'confidence' => 0.62,
         'risk' => 'low_risk',
-        'notes' => 'Deterministic fallback kept text unchanged; consulted source citations were not explicitly present in the current text and should be reviewed in the Sources workflow.',
+        'notes' => 'Deterministic fallback kept text unchanged; consulted source citations were not explicitly present in the current text and should be reviewed in the Sources workflow.' . $truncationWarning,
     ];
 }
 
@@ -2927,7 +2932,8 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
 
     if (!empty($ai_api_key) && !empty($modelForLegal)) {
         try {
-            $client = makeConfiguredAiClient((string)$modelForLegal);
+            $recommendationCalibrator = \HOAKit\AI\AiCallCalibrator::forFlow('recommendation', (string)$modelForLegal);
+            $client = makeConfiguredAiClient((string)$modelForLegal, $recommendationCalibrator->timeoutSecs(1));
 
             $preparedSources = [];
             foreach ($sourcesConsulted as $source) {
@@ -2945,16 +2951,42 @@ function buildRecommendationWithClaudeFallback(string $previousText, array $item
             }
 
             $topicType = (string)($item['type'] ?? 'content');
-            $claudeResult = $client->generateRecommendation($previousText, $preparedSources, $topicType, 800, $recommendationContext);
+            $recommendationBudget = (int)($GLOBALS['ai_recommendation_max_tokens'] ?? 8000);
+            $claudeResult = $client->generateRecommendation($previousText, $preparedSources, $topicType, $recommendationBudget, $recommendationContext);
+
+            // A cut-off entry is a defect, not a state a reviewer should be asked to accept,
+            // so "no change needed" is not an allowed outcome while the source is truncated.
+            $sourceTruncated = \HOAKit\AI\AbstractAiClient::looksTruncated($previousText);
+            if ($sourceTruncated && !empty($claudeResult['ok']) && (string)$claudeResult['suggested_text'] === $previousText) {
+                $retryBudget = $recommendationCalibrator->maxTokens(mb_strlen($previousText), 2.5, $recommendationBudget);
+                $retryClient = makeConfiguredAiClient((string)$modelForLegal, $recommendationCalibrator->timeoutSecs(2));
+                $retry = $retryClient->generateRecommendation($previousText, $preparedSources, $topicType, $retryBudget, $recommendationContext);
+                if (!empty($retry['ok']) && (string)$retry['suggested_text'] !== $previousText) {
+                    $claudeResult = $retry;
+                }
+            }
 
             if ($claudeResult['ok']) {
+                $notes = 'Claude-generated recommendation based on consulted source authority.';
+                if ($sourceTruncated) {
+                    $notes .= ' Current text was detected as truncated, so completion was required.';
+                }
+                if (!empty($claudeResult['still_truncated'])) {
+                    $notes .= ' WARNING: the generated text still appears truncated and needs review before acceptance.';
+                }
+                if ($sourceTruncated && (string)$claudeResult['suggested_text'] === $previousText) {
+                    $notes .= ' WARNING: regeneration did not complete the truncated text.';
+                }
+
                 return [
                     'text' => $claudeResult['suggested_text'],
                     'changed' => ($claudeResult['suggested_text'] !== $previousText),
                     'confidence' => $claudeResult['confidence'],
                     'risk' => 'substantive',
-                    'notes' => 'Claude-generated recommendation based on consulted source authority.',
+                    'notes' => $notes,
                     'source' => 'claude',
+                    'source_text_truncated' => $sourceTruncated,
+                    'still_truncated' => !empty($claudeResult['still_truncated']),
                     'provider' => $claudeResult['provider'] ?? (string)$ai_provider,
                     'request_id' => $claudeResult['request_id'] ?? '',
                 ];
@@ -4765,6 +4797,18 @@ switch ($action) {
                 if (($decision === 'accepted' || $decision === 'accepted_with_edits') && trim($acceptedText) === '') {
                     jsonExit(['error' => 'accepted_text is required for accepted decisions.'], 400);
                 }
+                // Truncated legal text reads as authoritative but stops mid-thought, so it must
+                // never enter the library regardless of how the reviewer got here.
+                if (($decision === 'accepted' || $decision === 'accepted_with_edits')
+                    && \HOAKit\AI\AbstractAiClient::looksTruncated($acceptedText)
+                ) {
+                    jsonExit([
+                        'error' => 'This text appears truncated: it does not end with complete punctuation, or an emphasis marker is left unclosed. Regenerate the entry before accepting it.',
+                        'truncated' => true,
+                        'record_id' => $recordId,
+                        'text_ends_with' => mb_substr(rtrim($acceptedText), -60),
+                    ], 422);
+                }
                 if ($decision === 'accepted' && trim($acceptedText) !== trim($recommendedText)) {
                     $decision = 'accepted_with_edits';
                 }
@@ -5126,6 +5170,17 @@ switch ($action) {
                     continue;
                 }
 
+                if (\HOAKit\AI\AbstractAiClient::looksTruncated($acceptedText)) {
+                    $errors[] = [
+                        'topic_key' => $topicKey,
+                        'context_key' => $contextKey,
+                        'record_id' => (string)($record['record_id'] ?? ''),
+                        'reason' => 'Accepted text appears truncated; refused to write. Regenerate the entry.',
+                        'text_ends_with' => mb_substr(rtrim($acceptedText), -60),
+                    ];
+                    continue;
+                }
+
                 $entry = [
                     'topic_key'       => $topicKey,
                     'type'            => $type,
@@ -5216,6 +5271,7 @@ switch ($action) {
             }
 
             $updated = 0;
+            $blockedTruncated = [];
             foreach ($run['records'] as &$record) {
                 $rId = (string)($record['record_id'] ?? '');
                 if (!in_array($rId, $recordIds)) continue;
@@ -5223,6 +5279,20 @@ switch ($action) {
                 $recordStage = strtolower(trim((string)($record['record_stage'] ?? 'synthesis')));
                 if ($recordStage === 'evidence') {
                     continue;
+                }
+
+                if ($decision === 'accepted' || $decision === 'accepted_with_edits') {
+                    $candidateText = trim((string)($record['accepted_text'] ?? '')) !== ''
+                        ? (string)$record['accepted_text']
+                        : (string)($record['recommended_text'] ?? '');
+                    if (\HOAKit\AI\AbstractAiClient::looksTruncated($candidateText)) {
+                        $blockedTruncated[] = [
+                            'record_id' => $rId,
+                            'topic_key' => (string)($record['entity']['topic_key'] ?? ''),
+                            'text_ends_with' => mb_substr(rtrim($candidateText), -60),
+                        ];
+                        continue;
+                    }
                 }
 
                 $record['decision'] = $decision;
@@ -5243,10 +5313,16 @@ switch ($action) {
                     'layer' => $layer,
                     'decision' => $decision,
                     'record_count' => $updated,
+                    'blocked_truncated_count' => count($blockedTruncated),
                 ]);
             }
 
-            jsonExit(['ok' => true, 'updated_count' => $updated]);
+            jsonExit([
+                'ok' => true,
+                'updated_count' => $updated,
+                'blocked_truncated_count' => count($blockedTruncated),
+                'blocked_truncated' => $blockedTruncated,
+            ]);
         }
 
     case 'getCheckStatistics': {

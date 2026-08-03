@@ -20,9 +20,24 @@ No AI rewriting is performed in this implementation.
 
 Sentinel format:
 
-`<!--ctx:{topic_key}:{content_hash}-->`
+`<!--ctx:{topic_key}:{content_hash}-{n}-->`
 
-After the multi-pass expression loop settles, sentinels now sit in true final document order (including includes and surrounding prose). The finalize step then:
+`{n}` is a per-run sequence number. Two insertions that resolve to byte-identical
+text therefore get separate store records (`{content_hash}-1`, `{content_hash}-2`)
+rather than sharing one. Without this, both occurrences would always render the
+same text and could never diverge.
+
+Substitution happens **inside** the multi-pass expression loop, at the point where
+the document first settles. That position is required for two reasons:
+
+- Sentinels only sit in true final order once includes and surrounding prose have
+  resolved, which is what makes adjacency measurable.
+- Entry content contains template variables such as `{assn_name}`. Substituting
+  after the loop exits would inject those tokens with nothing left to evaluate
+  them, and they would reach the finished document literally.
+
+After substituting, the loop runs one more pass so expressions inside the injected
+content resolve normally. The finalize step:
 
 1. Builds `prescan_{run}.json` from sentinel positions.
 2. Replaces sentinels with original entry content.
@@ -106,7 +121,8 @@ Occurrence record keys:
 - `occurrence_index`
 - `sentinel`
 - `topic_key`
-- `content_hash`
+- `entry_key` (store key: `{content_hash}-{n}`)
+- `content_hash` (bare hash; equal values across occurrences mean identical text)
 - `resolved_tier`
 - `jurisdiction_key`
 - `content_char_length`

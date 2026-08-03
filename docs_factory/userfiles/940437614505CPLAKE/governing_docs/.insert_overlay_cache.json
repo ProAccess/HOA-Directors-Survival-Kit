@@ -229,5 +229,12 @@
         "jurisdiction_key": "us/ca",
         "additions": [],
         "conflicts": []
+    },
+    "4150d515078a18ae478b62beda6452bfcb03eda7050b6bd72d1d8967f8aa8684": {
+        "created_at": "2026-08-03T17:17:57+00:00",
+        "topic_key": "election/candidate_eligibility",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
     }
 }

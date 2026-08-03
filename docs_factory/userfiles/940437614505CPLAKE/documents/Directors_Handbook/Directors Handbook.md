@@ -18,7 +18,7 @@ The preliminary governing-document scan for **Cypress Point Lakes** found **10**
 ## Attorney Review Required
 Before publication or distribution, have your association attorney review these flagged provisions and confirm required revisions. This notice is informational and not legal advice.
 
-Generated at: 2026-08-03T01:57:10+00:00.
+Generated at: 2026-08-03T17:17:39+00:00.
 
 ---
 

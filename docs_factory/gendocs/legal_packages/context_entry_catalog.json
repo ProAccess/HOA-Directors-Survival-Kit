@@ -174,10 +174,36 @@
         "election/inspector": [],
         "election/quorum": [],
         "election/timeline": [],
-        "enforcement/adrs": [],
+        "enforcement/adrs": {
+            "must_include": [
+                "jurisdiction-appropriate authority framing",
+                "plain-language, easily understood governance guidance",
+                "brief allusion to internal dispute resolution in context of dispute resolution process",
+                "any related notice text mandated by statute, with citation"
+            ],
+            "must_avoid": [
+                "legal advice phrasing",
+                "fabricated citations",
+                "dangling conditional clauses",
+                "detailed discussion of internal dispute resolution"
+            ]
+        },
         "enforcement/due_process": [],
         "enforcement/fine_schedule": [],
-        "enforcement/idrs": [],
+        "enforcement/idrs": {
+            "must_include": [
+                "jurisdiction-appropriate authority framing",
+                "plain-language, easily understood governance guidance",
+                "brief allusion to alternative dispute resolution in context of dispute resolution process",
+                "any related notice text mandated by statute, with citation"
+            ],
+            "must_avoid": [
+                "legal advice phrasing",
+                "fabricated citations",
+                "dangling conditional clauses",
+                "detailed discussion of alternative dispute resolution"
+            ]
+        },
         "fiduciary/business_judgment": [],
         "fiduciary/due_diligence": [],
         "fiduciary/duty_of_loyalty": {
